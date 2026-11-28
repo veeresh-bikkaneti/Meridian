@@ -2,13 +2,13 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   decideEnteringFigureTap,
-  decideFirstGesture,
   fallbackLine,
   isRapidFigureTap,
   resolvePlayAbort,
   shouldReplayGreeting,
   shouldMarkGreetingDismissed,
 } from "./storyteller-audio-guards.ts";
+import { decideFirstGesture } from "../lib/storyteller-first-gesture.ts";
 import {
   STORYTELLER_AUDIO_FALLBACK_LINE,
   STORYTELLER_HOME_RETRY_HINT,

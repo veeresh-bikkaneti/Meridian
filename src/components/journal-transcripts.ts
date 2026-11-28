@@ -13,7 +13,7 @@
  * the manifest on open; the CC button and the "Story text" panel appear
  * only for entries present in it.
  */
-import { assetBase } from "./storyteller-lines.ts";
+import { assetBase } from "../lib/asset-base.ts";
 
 export interface JournalTranscriptCue {
   start: number;

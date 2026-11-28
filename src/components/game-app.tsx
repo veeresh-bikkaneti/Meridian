@@ -42,8 +42,6 @@ import {
   type DiscardedNotice,
   type Drop,
 } from "@/game/shell-helpers";
-export { isChallengeRun } from "@/game/shell-helpers";
-export type { Drop } from "@/game/shell-helpers";
 import { createDealer, poolForNewRun, seenStoreFor, mintSeed, wasClearedCelebrated, markClearedCelebrated, clearClearedMark, memorySeenStore, isBandCleared } from "@/game/trail";
 import { MapErrorBoundary } from "./map-error-boundary";
 import { Play } from "./play";
@@ -142,7 +140,7 @@ import {
   celebrationSpec,
   hasCelebratedFirstWin,
   markFirstWinCelebrated,
-} from "./celebration-overlay";
+} from "./celebration-copy";
 import {
   REVEAL_WATCHDOG_MS,
   shouldArmRevealWatchdog,

@@ -191,6 +191,67 @@ describe("platform/no-raw-io", () => {
     assert.deepEqual(hits(test, "platform/no-raw-io"), []);
   });
 
+describe("layer/no-reexport (TD-06.4)", () => {
+  it("mutation check: a re-export in scope fails as an error, not a warning", () => {
+    const messages = lint('export { assetBase } from "../lib/asset-base.ts";\n', "src/components/fixture.ts");
+    const found = hits(messages, "layer/no-reexport");
+    assert.equal(found.length, 1, JSON.stringify(messages));
+    assert.equal(found[0].severity, 2, JSON.stringify(messages));
+  });
+
+  it("fires on a downward re-export, where no-upward-import stays quiet", () => {
+    // The ban is about the middleman, not the direction: a feature
+    // file re-exporting a domain helper is a legal import edge and
+    // still a banned re-export.
+    const messages = lint('export { assetBase } from "../lib/asset-base.ts";\n', "src/components/fixture.ts");
+    assert.deepEqual(hits(messages, "layer/no-upward-import"), []);
+    assert.equal(hits(messages, "layer/no-reexport").length, 1, JSON.stringify(messages));
+  });
+
+  it("fires on both re-export shapes", () => {
+    const file = "src/components/fixture.ts";
+    for (const code of [
+      'export { thing } from "../lib/fixture.ts";\n',
+      'export * from "../lib/fixture.ts";\n',
+    ]) {
+      const messages = lint(code, file);
+      assert.equal(hits(messages, "layer/no-reexport").length, 1, `${code} -> ${JSON.stringify(messages)}`);
+    }
+    // `export type { ... } from` (and the inline `type` modifier)
+    // need the TypeScript parser, which this espree harness does not
+    // run: the live planted failure in play.tsx (G3 proof) covers
+    // those shapes through lint:arch.
+  });
+
+  it("fires in src/routes and src/subjects/shared too", () => {
+    for (const file of ["src/routes/fixture.tsx", "src/subjects/shared/fixture.ts"]) {
+      const messages = lint('export { thing } from "../lib/fixture.ts";\n', file);
+      assert.equal(hits(messages, "layer/no-reexport").length, 1, `${file} -> ${JSON.stringify(messages)}`);
+    }
+  });
+
+  it("stays quiet on a local export with no source, and on re-exports outside scope", () => {
+    const local = lint("const thing = 1;\nexport { thing };\n", "src/components/fixture.ts");
+    assert.deepEqual(hits(local, "layer/no-reexport"), []);
+    for (const file of ["src/game/fixture.ts", "src/lib/fixture.ts", "src/map/fixture.ts", "src/subjects/math/fixture-items.ts"]) {
+      const messages = lint('export { thing } from "../lib/fixture.ts";\n', file);
+      assert.deepEqual(hits(messages, "layer/no-reexport"), [], `${file} -> ${JSON.stringify(messages)}`);
+    }
+  });
+
+  it("stays quiet in test files", () => {
+    const messages = lint('export { thing } from "../lib/fixture.ts";\n', "src/components/fixture.test.ts");
+    assert.deepEqual(hits(messages, "layer/no-reexport"), []);
+  });
+
+  it("pins the message: names the ban and the fix", () => {
+    const messages = lint('export { thing } from "../lib/fixture.ts";\n', "src/components/fixture.ts");
+    const found = hits(messages, "layer/no-reexport");
+    assert.equal(found.length, 1, JSON.stringify(messages));
+    assert.match(found[0].message, /Re-export .* banned.*import from the defining module instead/);
+  });
+});
+
   it("baseline is per-violation: one listed fetch() is suppressed, a second unlisted one fires", async () => {
     // The production baseline no longer holds a fetch() row (TD-02.7
     // cured the last one). This case injects its own baseline next

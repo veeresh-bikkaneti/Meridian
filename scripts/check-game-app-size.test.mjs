@@ -11,13 +11,13 @@ import {
 } from "./check-game-app-size.mjs";
 
 test("ceiling is the measured count after the TD-06.4 shell collapse", () => {
-  assert.equal(GAME_APP_SIZE_CEILING, 2261);
+  assert.equal(GAME_APP_SIZE_CEILING, 2259);
 });
 
 test("the real file is at the ceiling", () => {
   const result = checkGameAppFile(GAME_APP_PATH);
   assert.equal(result.ok, true);
-  assert.equal(result.lineCount, 2261);
+  assert.equal(result.lineCount, 2259);
 });
 
 test("a fake file with ceiling + 1 lines fails and says by how much", () => {
@@ -34,7 +34,7 @@ test("a fake file with ceiling + 1 lines fails and says by how much", () => {
 });
 
 test("a ceiling higher than the real count fails instead of passing silently", () => {
-  const result = checkGameAppSize(2261, GAME_APP_SIZE_CEILING + 1);
+  const result = checkGameAppSize(2259, GAME_APP_SIZE_CEILING + 1);
   assert.equal(result.ok, false);
   assert.match(result.message, /higher than the real count/);
 });

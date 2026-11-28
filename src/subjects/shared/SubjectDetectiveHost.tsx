@@ -54,9 +54,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   HolmesRig,
   WatsonRig,
-  type HolmesPose,
-  type WatsonPose,
 } from "@/components/ui/DetectivePair";
+import { type HolmesPose, type WatsonPose } from "@/game/loop/detective/detective-poses.ts";
 import {
   createDetectiveSpeech,
   type DetectiveSpeaker,

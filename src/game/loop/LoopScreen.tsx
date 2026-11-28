@@ -45,7 +45,7 @@ import {
   hasCelebratedFirstWin,
   markFirstWinCelebrated,
   type CelebrationSpec,
-} from "@/components/celebration-overlay";
+} from "@/components/celebration-copy";
 import {
   activeDeckIdOf,
   buildTierBandedDeck,
