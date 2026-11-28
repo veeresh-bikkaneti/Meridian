@@ -693,10 +693,10 @@ describe("shell-ban baseline (KNOWN/STALE)", () => {
     // through ContentNav (the content-nav owner); the router error
     // page (ErrorScreen) and the board left pageLocalMain.
     pageLocalNav: [],
+    // TD-06.4/TD-05.2: SubjectPicker and SubjectCase render sections
+    // under the shell <main>, so the composer is the only entry left.
     pageLocalMain: [
       "src/components/game-app.tsx",
-      "src/subjects/shared/SubjectCase.tsx",
-      "src/subjects/shared/SubjectPicker.tsx",
     ],
   };
 

@@ -1714,13 +1714,13 @@ export function GameApp() {
   }
 
   // Subject picker lives beside the loop screens: its own early
-  // return, reached from the why-learn card. The picker lists the
-  // released subjects and opens the tapped subject's case itself.
+  // return, reached from the why-learn card. TD-06.4/TD-05.2: the
+  // inert wrapper is the shell <main>; picker/case render sections.
   if (subjectsOpen) {
     return (
       <>
         {mapModeAnnouncer}
-        <div inert={ageSettingsOpen || ageAsk !== null || undefined}>
+        <main inert={ageSettingsOpen || ageAsk !== null || undefined}>
           <MapErrorBoundary surface="Subjects">
             <Suspense fallback={<SessionLoadingFallback label="Loading subjects…" />}>
               <SubjectsHost
@@ -1769,7 +1769,7 @@ export function GameApp() {
               />
             </Suspense>
           </MapErrorBoundary>
-        </div>
+        </main>
         {ageSettingsOpen ? (
           <Suspense fallback={null}>
             <MapErrorBoundary surface="Age settings">
