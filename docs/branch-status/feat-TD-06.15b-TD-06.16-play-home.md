@@ -10,7 +10,7 @@
 
 ## PR
 
-Draft PR #636 — https://github.com/veeresh-bikkaneti/Meridian/pull/636 — remote head `6ceb74ad` (the 4 owner-ruling follow-up commits are `4bbd6551`, `4c9bc509`, `f7f20ae8`, `6ceb74ad`), base main `1a3191ae`. The Polish round below adds 3 commits on top (local head is the docs-refresh commit). Review verdict FAIL at c6f3ee1e (gates all green, DOM changed); fix round below, then the owner-approved Home header add-on as 3 commits, then the CI fix round (head 5cfabb64, CI all 4 green), then the owner-ruling follow-up (4 commits, below), then the Polish round (3 commits, below). Do not merge, do not mark ready. Merge only on Veeresh's word.
+Draft PR #636 — https://github.com/veeresh-bikkaneti/Meridian/pull/636 — remote head `d426f92e` (the 4 owner-ruling follow-up commits are `4bbd6551`, `4c9bc509`, `f7f20ae8`, `6ceb74ad`; the Polish round adds 3 more: `bd50efda`, `6554fa7a`, `d426f92e`), base main `1a3191ae`. Review verdict FAIL at c6f3ee1e (gates all green, DOM changed); fix round below, then the owner-approved Home header add-on as 3 commits, then the CI fix round (head 5cfabb64, CI all 4 green), then the owner-ruling follow-up (4 commits, below), then the Polish round (3 commits, below). Do not merge, do not mark ready. Merge only on Veeresh's word.
 
 ## Goal
 
@@ -33,7 +33,7 @@ Extract Play, PlayLoaded, ChallengeCompleteShell (TD-06.15b) and Home, Choose, h
 
 ## Still unmet
 
-- G4 (CI) re-score on the final head (after the Polish commits are pushed): CI was all 4 green on 6ceb74ad; the Polish commits need a fresh CI run.
+- **Final review PASS at `d426f92e`, waiting on the owner's merge word.** CI all 4 green on `d426f92e` (GitGuardian, build, e2e, e2e-friend-challenge). No merge, no ready.
 - The Home header add-on (3 commits: cream-bar contrast, responsive nav + hamburger, auto-loop compass logo) is done; the owner-ruling follow-up and Polish rounds below refine it.
 - Ceiling `2,277` is **approved by the owner 2026-11-28** (see Polish below). No other cap, baseline, or allowlist raised.
 
@@ -99,7 +99,7 @@ Owner ruling 2026-11-28 (supersedes the CI e2e fix's Join-in-drawer approach): t
 
 | Commit | Entry gzip | Spare (cap 323,865 B) |
 |--------|-----------|----------------------|
-| Base `5cfabb64` (local `320edae11`) | 320,451 B | 3,414 B |
+| Base `5cfabb64` | 320,451 B | 3,414 B |
 | 1 — Join pill in bar (`4bbd6551`) | 320,405 B | 3,460 B |
 | 2 — use-play-main-props test (`4c9bc509`) | 320,419 B | 3,446 B |
 | 3 — lazy guard any path (`f7f20ae8`) | 320,418 B | 3,447 B |
@@ -113,19 +113,19 @@ Owner ruling 2026-11-28 (supersedes the CI e2e fix's Join-in-drawer approach): t
 
 Owner rulings 2026-11-28: (1) darken Join for AAA, scoped only — `.home-v5 .hv5-btn-brown` background `#6b4f18` (7.11:1 on `#fbf7ea`); do NOT change the shared `--hv5-brown-deep` token or other uses; hover `#5f4418` as-is (already 8.42:1). (2) The `GAME_APP_SIZE_CEILING` `2,250 → 2,277` raise is **approved** — ceiling stays at 2,277, game-app.tsx still zero new lines.
 
-- **Commit 1 — `fix(home): darken Join pill for AAA contrast (TD-06.16)` (local `7edb8b31`).** `.home-v5 .hv5-btn-brown` background `var(--hv5-brown-deep)` → `#6b4f18` (1 line, `src/components/home-v5.css`). Hover `#5f4418` untouched; the `--hv5-brown-deep` token and all other uses untouched. Join contrast, browser-measured (computed styles, bg `rgb(107, 79, 24)` on fg `rgb(251, 247, 234)`): **light 7.11:1, dark 7.11:1** — both ≥7:1 (AAA). Gates: tsc PASS, lint:arch PASS, lint:nav PASS, unit (shared-shell + site-header-nav + drawer) 55/55, build:pages PASS, entry 320,412 B (3,453 spare), provenance PASS.
-- **Commit 2 — `test(play): pin hook test to PlayLoaded and catch SubjectPicker.tsx (TD-06.16)` (local `e6366bb3`).** (a) The lazy guard regexes now also allow an optional `.tsx` suffix, so ANY specifier ending in `SubjectPicker.tsx` fails. Planted-fail proof (each plant reverted; clean tree passes 21/21 after each revert): `import X from "./SubjectPicker.tsx"` → FAIL (static-import test); `import X from "@/subjects/shared/SubjectPicker.tsx"` → FAIL (static-import test); `export * from "../shared/SubjectPicker.tsx"` → FAIL (re-export test). The dynamic `import("./SubjectPicker")` still passes. (b) `use-play-main-props.test.ts` is now pinned to PlayLoaded's source (4 new tests, 15 total): PlayLoaded still contains `if (review && run.index >= pool.length)` → `<ReviewComplete` and `if (challenge && (run.index >= pool.length || run.phase === "summary"))` → `<ChallengeCompleteShell`, with review checked BEFORE verdict, and the hook still carries the three `<main>` class strings. Mutation proof: renaming `review` in the condition fails the pin test; reverted, 15/15 pass. Gates: tsc PASS, lint:arch PASS, lint:nav PASS, full `npm test` 3,563/3,563 (src; +4 pin tests), build:pages PASS, entry 320,419 B (3,446 spare), provenance PASS.
-- **Commit 3 — `docs(branch-status): record owner rulings and real remote SHAs (TD-06.16)` (this commit).** Refreshes this doc + the PR body file (real remote SHAs, ceiling approved, e2e line, gzip table, Workers Builds note, lazy-guard `.tsx` proof, Join AAA ratios).
+- **Commit 1 — `fix(home): darken Join pill for AAA contrast (TD-06.16)` (remote `bd50efda`).** `.home-v5 .hv5-btn-brown` background `var(--hv5-brown-deep)` → `#6b4f18` (1 line, `src/components/home-v5.css`). Hover `#5f4418` untouched; the `--hv5-brown-deep` token and all other uses untouched. Join contrast, browser-measured (computed styles, bg `rgb(107, 79, 24)` on fg `rgb(251, 247, 234)`): **light 7.11:1, dark 7.11:1** — both ≥7:1 (AAA). Gates: tsc PASS, lint:arch PASS, lint:nav PASS, unit (shared-shell + site-header-nav + drawer) 55/55, build:pages PASS, entry 320,412 B (3,453 spare), provenance PASS.
+- **Commit 2 — `test(play): pin hook test to PlayLoaded and catch SubjectPicker.tsx (TD-06.16)` (remote `6554fa7a`).** (a) The lazy guard regexes now also allow an optional `.tsx` suffix, so ANY specifier ending in `SubjectPicker.tsx` fails. Planted-fail proof (each plant reverted; clean tree passes 21/21 after each revert): `import X from "./SubjectPicker.tsx"` → FAIL (static-import test); `import X from "@/subjects/shared/SubjectPicker.tsx"` → FAIL (static-import test); `export * from "../shared/SubjectPicker.tsx"` → FAIL (re-export test). The dynamic `import("./SubjectPicker")` still passes. (b) `use-play-main-props.test.ts` is now pinned to PlayLoaded's source (4 new tests, 15 total): PlayLoaded still contains `if (review && run.index >= pool.length)` → `<ReviewComplete` and `if (challenge && (run.index >= pool.length || run.phase === "summary"))` → `<ChallengeCompleteShell`, with review checked BEFORE verdict, and the hook still carries the three `<main>` class strings. Mutation proof: renaming `review` in the condition fails the pin test; reverted, 15/15 pass. Gates: tsc PASS, lint:arch PASS, lint:nav PASS, full `npm test` 3,563/3,563 (src; +4 pin tests), build:pages PASS, entry 320,419 B (3,446 spare), provenance PASS.
+- **Commit 3 — `docs(branch-status): record owner rulings and real remote SHAs (TD-06.16)` (remote `d426f92e`).** Refreshes this doc + the PR body file (real remote SHAs, ceiling approved, e2e line, gzip table, Workers Builds note, lazy-guard `.tsx` proof, Join AAA ratios).
 
 ## Gzip per commit (Polish)
 
 | Commit | Entry gzip | Spare (cap 323,865 B) |
 |--------|-----------|----------------------|
 | Base `6ceb74ad` | 320,419 B | 3,446 B |
-| 1 — Join darken AAA (`7edb8b31`) | 320,412 B | 3,453 B |
-| 2 — hook pin + `.tsx` guard (`e6366bb3`) | 320,419 B | 3,446 B |
-| 3 — docs refresh (this commit) | 320,420 B | 3,445 B |
+| 1 — Join darken AAA (`bd50efda`) | 320,412 B | 3,453 B |
+| 2 — hook pin + `.tsx` guard (`6554fa7a`) | 320,419 B | 3,446 B |
+| 3 — docs refresh (`d426f92e`) | 320,420 B | 3,445 B |
 
 ## Next step
 
-Orchestrator: push the 3 Polish commits, update PR #636 body on GitHub, wait for CI on the final head, re-score G4. No merge, no ready. The 5 header screenshots still need approval to upload/link.
+Final review PASS at `d426f92e`, waiting on the owner's merge word. No merge, no ready. The 5 header screenshots are stale (head aec59b07, Join-in-drawer) and must not be linked; awaiting Dinesh's plain-words go-ahead.
