@@ -414,25 +414,36 @@ describe("TD-06.14 — SubjectsHost keeps SubjectPicker lazy", () => {
     // G3 (PR B): the alias path is the same violation as the
     // relative path — a static import by either spelling drags the
     // subjects chunk into the preloaded route chunk.
+    // TD-06.16 (owner-ruling follow-up): ANY specifier ending in
+    // SubjectPicker is the same violation — "../shared/SubjectPicker",
+    // "@/subjects/SubjectPicker", "./deep/nested/SubjectPicker", or a
+    // bare "SubjectPicker" all statically pull the chunk in. The
+    // specifier pattern is (optional path prefix ending in "/") +
+    // "SubjectPicker", so no path spelling escapes it. A dynamic
+    // import() is not a static import (no `from`, no whitespace
+    // after `import`), so the lazy loader below still passes.
     assert.ok(
-      !/import\s+[^(\n]*from\s+["'](?:\.\/|@\/subjects\/shared\/)SubjectPicker["']/.test(subjectsHostSource),
+      !/import\s+[^(\n]*from\s+["'](?:[^"']*\/)?SubjectPicker["']/.test(subjectsHostSource),
       "SubjectPicker must not be statically imported (it drags the subjects chunk in)",
     );
     assert.ok(
-      !/import\s+["'](?:\.\/|@\/subjects\/shared\/)SubjectPicker["']/.test(subjectsHostSource),
+      !/import\s+["'](?:[^"']*\/)?SubjectPicker["']/.test(subjectsHostSource),
       "SubjectPicker must not be side-effect imported either",
     );
   });
 
-  it("SubjectPicker is not re-exported, by either spelling", () => {
+  it("SubjectPicker is not re-exported, by any path ending in SubjectPicker", () => {
     // S1 (review finding on #636): a re-export is the same violation
     // as a static import — `export … from "./SubjectPicker"` (or the
     // aliased spelling) statically pulls the subjects chunk into the
     // preloaded route chunk, so the guard fails on both. A type-only
     // re-export (`export type { … } from …`) is erased at compile
     // time and stays allowed.
+    // TD-06.16 (owner-ruling follow-up): the specifier is generalized
+    // to ANY path ending in SubjectPicker — `export * from
+    // "../shared/SubjectPicker"` and every other spelling fail too.
     assert.ok(
-      !/export\s+(?:\{[^}]*\}|\*(?:\s+as\s+\w+)?)\s+from\s+["'](?:\.\/|@\/subjects\/shared\/)SubjectPicker["']/.test(subjectsHostSource),
+      !/export\s+(?:\{[^}]*\}|\*(?:\s+as\s+\w+)?)\s+from\s+["'](?:[^"']*\/)?SubjectPicker["']/.test(subjectsHostSource),
       "SubjectPicker must not be re-exported (a re-export statically pulls the subjects chunk in)",
     );
   });
