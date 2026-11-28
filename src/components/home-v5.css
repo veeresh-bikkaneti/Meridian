@@ -103,7 +103,7 @@ body:has(.home-v5) {
   transform: scale(0.965);
 }
 .home-v5 .hv5-btn-brown {
-  background: var(--hv5-brown-deep);
+  background: #6b4f18;
   color: #fbf7ea;
   font-size: 12.5px;
   padding: 14px 24px;
