@@ -112,9 +112,15 @@ describe("the gate holder (the age-profile host, mounted by GameApp)", () => {
     assert.equal(
       // The shared prefix: Home's expression carries one extra term
       // (firstVisitModalOpen, the read-aloud arrival modal) after it.
-      gameApp.split("inert={ageSettingsOpen || ageAsk !== null ||").length - 1,
+      // TD-06.4: both surfaces feed the shell frame's inert flag; the
+      // single return renders one inert wrapper for both.
+      gameApp.split("frame.inert = ageSettingsOpen || ageAsk !== null ||").length - 1,
       2,
       "both surfaces go inert behind the ask-first picker, like the settings overlay",
+    );
+    assert.ok(
+      gameApp.includes("<div inert={frame.inert}>"),
+      "the shell renders one inert wrapper for both surfaces",
     );
   });
 });

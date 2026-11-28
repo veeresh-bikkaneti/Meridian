@@ -641,8 +641,10 @@ describe("page-width tokens (PR 3 Step 4)", () => {
     // is a deliberate 36rem list width with no token in the
     // narrow/wide family; widening it to 48rem would be a visual
     // change, not a refactor. Component-local caps (cards, overlays,
-    // sheets) are not page widths and stay literal too.
-    assert.match(read("src/components/game-app.tsx"), /max-w-xl flex-col/);
+    // sheets) are not page widths and stay literal too. TD-06.4: the
+    // class moved to the shell-main helper with the other screen
+    // roots — the pin follows it there.
+    assert.match(read("src/components/use-play-main-props.ts"), /max-w-xl flex-col/);
     // Cold Trail's play surface widens to 72rem at the menu breakpoint.
     // No token in the narrow/wide family holds 72rem, and converting it
     // to --page-wide (80rem) would move the layout. The screen itself
