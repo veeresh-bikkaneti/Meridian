@@ -10,7 +10,7 @@
 
 ## PR
 
-Draft PR #636 — https://github.com/veeresh-bikkaneti/Meridian/pull/636 — head `c6f3ee1e`, base main `1a3191ae`. Review verdict FAIL at c6f3ee1e (gates all green, DOM changed); fix round below, then the owner-approved Home header add-on as 3 commits. Do not merge, do not mark ready. Merge only on Veeresh's word.
+Draft PR #636 — https://github.com/veeresh-bikkaneti/Meridian/pull/636 — local head is the docs-refresh commit (Commit 4 below; the 4 owner-ruling follow-up commits are `2d51557d0`, `1d7472f2f`, `7c5363d79`, + this commit), remote head `5cfabb64` until the Orchestrator pushes, base main `1a3191ae`. Review verdict FAIL at c6f3ee1e (gates all green, DOM changed); fix round below, then the owner-approved Home header add-on as 3 commits, then the CI fix round (head 5cfabb64, CI all 4 green), then the owner-ruling follow-up (4 commits, below). Do not merge, do not mark ready. Merge only on Veeresh's word.
 
 ## Goal
 
@@ -33,8 +33,9 @@ Extract Play, PlayLoaded, ChallengeCompleteShell (TD-06.15b) and Home, Choose, h
 
 ## Still unmet
 
-- G4 (CI) is not done — CI on c6f3ee1e is superseded by the fix + header commits; re-score on the final head.
-- The Home header add-on (3 commits: cream-bar contrast, responsive nav + hamburger, auto-loop compass logo) runs after this fix round.
+- G4 (CI) re-score on the final head (after the owner-ruling follow-up commits are pushed): CI was all 4 green on 5cfabb64; the follow-up commits need a fresh CI run.
+- The Home header add-on (3 commits: cream-bar contrast, responsive nav + hamburger, auto-loop compass logo) is done; the owner-ruling follow-up below refines it.
+- Ceiling `2,250 → 2,277` is NOT ruled — flagged for an owner ruling (see below); leave the ceiling as-is, do not raise any other cap, baseline, or allowlist.
 
 ## Done (fix round — review FAIL at c6f3ee1e, B1/B2/B3/S1)
 
@@ -85,6 +86,29 @@ Extract Play, PlayLoaded, ChallengeCompleteShell (TD-06.15b) and Home, Choose, h
 - #5 round-loop-a11y 3D(a) — ENVIRONMENTAL/flaky, not a regression: all 8 attempts missed the 1200ms return beat (offsets 1789–3314ms, only 2–3 rAF frames) on this 1.5-CPU VM. The beat logic (`src/map/zoom-space.ts`, `satellite-map.tsx`) is untouched by PR B. No code fix; re-run to confirm.
 - Gates (this iteration): tsc PASS, lint:arch PASS, lint:nav PASS (max-warnings 0), check-game-app-size PASS (2,277/2,277), site-header-nav unit 7/7, shared-shell + drawer 48/48, lazy-boundary pass, build:pages PASS, entry 320,430 B vs 323,865 (3,435 B spare), check:provenance (to confirm at commit).
 
+## Owner ruling follow-up (2026-11-28) — header site-wide, Option A, Join pill in the bar
+
+Owner ruling 2026-11-28 (supersedes the CI e2e fix's Join-in-drawer approach): the header stays **site-wide**; keep Option A breakpoints as built (☰ <820px, More ▾ 820–1364px adaptive, full row ≥1365px); **Join stays in the bar at every width as a compact pill next to ☰** — drop `exitInMenuOnSmallScreens` on Home. The 320px overflow is solved by the compact pill, not by moving Join to the drawer. `GAME_APP_SIZE_CEILING` 2,277 is **not** ruled — leave the ceiling as-is and flag `2,250 → 2,277` in the PR body for an owner ruling. Do not raise any other cap, baseline, or allowlist. game-app.tsx gets **zero new lines** (stay at 2,277).
+
+- **Commit 1 — `fix(home): keep Join pill in header bar on phones (TD-06.16)` (local `2d51557d0`).** Dropped `exitInMenuOnSmallScreens` on Home (choose.tsx:441) and removed the prop entirely from SiteHeader (type, destructuring, `data-exit-menu` attribute, drawer rendering) + the dead `data-exit-menu="sm"` CSS and `.site-header-panel-exit` rule — no screen uses the mechanism anymore, so Join can never be menu-trapped. The Join button now carries two labels: the full "JOIN THE JOURNEY" and a short "Join", toggled by CSS below `--bp-sm` (640px) — the long label is `display:none` at phone widths, so "Join" is the button's accessible name there. Synced `--bp-menu` in styles.css:148 from 1024px to the real 820px handoff. The `layout-overflow.desktop.spec.ts` expectation was updated to the ruling (it asserted Join-in-panel below 640px; it now asserts Join on the actions row at every width and NOT in the panel) — a spec update to match an owner-directed behavior change, not a weakening. Measured in the browser (probe): no overflow at 320/360/390 (scrollWidth == innerWidth), no overlap (logo / Join / Menu), Join 47px tall (≥44px), Join NOT in the drawer, label "Join" at 320 and "JOIN THE JOURNEY" at 640/820. Join contrast 6.06:1 (AA, above the 4.5:1 floor; the existing brown/cream combination does not reach AAA 7:1 — darkening the brown would change the shared `hv5-btn-brown` design, flagged for the owner). Gates: tsc PASS, lint:arch PASS, lint:nav PASS, unit (shared-shell + site-header-nav + drawer) 55/55, build:pages PASS, entry 320,405 B (3,460 spare), layout-overflow + grownups e2e 10/10 PASS, provenance PASS.
+- **Commit 2 — `test(play): unit test use-play-main-props branches against PlayLoaded (TD-06.16)` (local `1d7472f2f`).** New `src/components/use-play-main-props.test.ts` (11 tests): renders the REAL hook (esbuild bundle, react-test-renderer) and asserts its branch order matches PlayLoaded's render order — loading (no places, incl. key mismatch) → review (review run past the end, PlayLoaded:1742) → verdict (challenge run past the end, or in summary phase, PlayLoaded:1753) → map (normal run mid-pool). Covers `data-verdict-settled` on verdict (false initially, true after `settleVerdict`; absent/undefined with no winner block; no settle handlers without a winner), and the settle-flag reset when the verdict branch deactivates. Note: async `act()` hangs under node:test — the test uses sync `act()` throughout. Gates: tsc PASS, lint:arch PASS, lint:nav PASS, new tests 11/11, build:pages PASS, entry 320,419 B (3,446 spare), provenance PASS.
+- **Commit 3 — `fix(lint): lazy guard catches any path ending in SubjectPicker (TD-06.16)` (local `7c5363d79`).** Generalized the three guard regexes in `game-app-lazy-boundary.test.ts` from the two spellings (`./` and `@/subjects/shared/`) to ANY specifier ending in `SubjectPicker` (`(?:[^"']*\/)?SubjectPicker`). The dynamic `import("./SubjectPicker")` still passes (no `from`, no whitespace after `import`); type-only re-exports stay allowed. Planted-fail proof (each plant reverted, clean tree passes 21/21 after each revert): `export * from "../shared/SubjectPicker"` → FAIL (re-export test); `import { SubjectPicker } from "../shared/SubjectPicker"` → FAIL (static-import test); `export { SubjectPicker } from "@/subjects/SubjectPicker"` → FAIL (re-export test); `import SubjectPicker from "./deep/nested/SubjectPicker"` → FAIL (static-import test). Gates: tsc PASS, lint:arch PASS, lint:nav PASS, lazy-boundary 21/21, full `npm test` 3,559/3,559 (src; +11 from Commit 2), build:pages PASS, entry 320,418 B (3,447 spare), provenance PASS.
+- **Commit 4 — `docs(branch-status): refresh #636 record for site-wide header and Option A (TD-06.16)` (this commit).** Refreshes this doc + the PR body file (gzip per commit, ceiling flag, Workers Builds note, lazy-guard proof).
+
+## Gzip per commit (owner-ruling follow-up)
+
+| Commit | Entry gzip | Spare (cap 323,865 B) |
+|--------|-----------|----------------------|
+| Base `5cfabb64` (local `320edae11`) | 320,451 B | 3,414 B |
+| 1 — Join pill in bar (`2d51557d0`) | 320,405 B | 3,460 B |
+| 2 — use-play-main-props test (`1d7472f2f`) | 320,419 B | 3,446 B |
+| 3 — lazy guard any path (`7c5363d79`) | 320,418 B | 3,447 B |
+| 4 — docs refresh (this commit) | 320,419 B | 3,446 B |
+
+## Ceiling flag (owner ruling needed, NOT approved)
+
+- `GAME_APP_SIZE_CEILING` went `2,250 → 2,277` in the fix round (B1 added ~27 composer lines to thread the `<main>` attributes). The ceiling was raised to the real count in that reviewed change. The owner has NOT ruled on 2,277 — leave the ceiling as-is in this follow-up (game-app.tsx stays at 2,277, zero new lines). Flagged here and in the PR body for an owner ruling; do not raise any other cap, baseline, or allowlist.
+
 ## Next step
 
-Orchestrator: push the CI e2e fix commit, re-run the 7 CI specs (endgame-share ×2 and round-loop-a11y 3D(a) to confirm environmental), update PR #636 body, wait for CI on the final head, score G4.
+Orchestrator: push the 4 owner-ruling follow-up commits, update PR #636 body on GitHub, wait for CI on the final head, re-score G4. No merge, no ready. The 5 header screenshots still need Dinesh's approval to upload/link.
