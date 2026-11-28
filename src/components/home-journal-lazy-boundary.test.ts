@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const homeJournalSource = readFileSync(join(here, "home-journal.ts"), "utf8");
-const gameAppSource = readFileSync(join(here, "game-app.tsx"), "utf8");
+const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
 // TD-06.16: the home screen (Choose) moved to choose.tsx; the loader
 // kick lives in Choose's rotation effect, not in game-app.tsx.
 const chooseSource = readFileSync(join(here, "choose.tsx"), "utf8");

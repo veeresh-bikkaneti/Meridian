@@ -49,7 +49,7 @@ export type ShellRegistryEntry = {
   footerNeedle?: string;
   /** File that renders the footer, when it is not the entry's file
    *  (B1/B2, TD-06.16: Home's SiteFooter moved to the composer,
-   *  game-app.tsx, while its SiteHeader stays in choose.tsx). */
+   *  src/routes/-game-app.tsx, while its SiteHeader stays in choose.tsx). */
   footerFile?: string;
   reason?: string;
 };
@@ -58,8 +58,8 @@ export const SHELL_REGISTRY: readonly ShellRegistryEntry[] = [
   // Routes
   // TD-06.16: the home screen (Choose) lives in choose.tsx now; it
   // renders the SiteHeader. B1/B2 moved its SiteFooter to the
-  // composer (game-app.tsx), after the Home </main>.
-  { id: "home", file: "src/components/choose.tsx", header: "SiteHeader", needle: "<SiteHeader", footer: "shell", footerNeedle: "<SiteFooter", footerFile: "src/components/game-app.tsx" },
+  // composer (src/routes/-game-app.tsx), after the Home </main>.
+  { id: "home", file: "src/components/choose.tsx", header: "SiteHeader", needle: "<SiteHeader", footer: "shell", footerNeedle: "<SiteFooter", footerFile: "src/routes/-game-app.tsx" },
   { id: "board", file: "src/routes/board.tsx", header: "SiteHeader", needle: "<SiteHeader", footer: "shell", footerNeedle: "<SiteFooter" },
   { id: "kanban", file: "src/routes/kanban.tsx", header: "PageShell", needle: "<PageShell", footer: "shell" },
   { id: "grownups-pages", file: "src/components/grownups/info-page.tsx", header: "PageShell", needle: "<PageShell", footer: "shell" },
@@ -81,8 +81,8 @@ export const SHELL_REGISTRY: readonly ShellRegistryEntry[] = [
   { id: "in-run-hud", file: "src/components/play-loaded.tsx", header: "exception", footer: "none", reason: "The in-run globe HUD is a game overlay, not a page; its Home control was approved in Round 2. Sole sanctioned shell exception. Moved from the composer in TD-06.15b." },
   // Shrink-only baseline: not yet adopted, named so the test can
   // fail if this list ever grows.
-  { id: "challenge-menu", file: "src/components/game-app.tsx", header: "baseline", footer: "none", reason: "Challenge-a-friend region picker: a hand-placed HomeButton over a <main>, not yet adopted. Baseline, shrink-only." },
-  { id: "session-loading", file: "src/components/game-app.tsx", header: "baseline", footer: "none", reason: "Transient loading fallback; it reserves the destination's header space by design. Baseline, shrink-only." },
+  { id: "challenge-menu", file: "src/routes/-game-app.tsx", header: "baseline", footer: "none", reason: "Challenge-a-friend region picker: a hand-placed HomeButton over a <main>, not yet adopted. Baseline, shrink-only." },
+  { id: "session-loading", file: "src/routes/-game-app.tsx", header: "baseline", footer: "none", reason: "Transient loading fallback; it reserves the destination's header space by design. Baseline, shrink-only." },
   { id: "region-loading", file: "src/components/play.tsx", header: "baseline", footer: "none", reason: "Transient chunk-loading state while a region's places load. Baseline, shrink-only. Moved from the composer in TD-06.15b." },
   { id: "boot-splash", file: "src/components/boot-splash.tsx", header: "SiteHeader", needle: "<SiteHeader", footer: "shell", footerNeedle: "<SiteFooter", reason: "Boot gate splash. It renders the shared frame (SiteHeader, narrow PageColumn, SiteFooter) directly — the same frame PageShell renders — so the first-paint module does not also import PageShell." },
   { id: "router-error", file: "src/lib/error-component.tsx", header: "ErrorScreen", needle: "<ErrorScreen", footer: "none", reason: "The router's own error page, outside GameApp (TD-05.3). ErrorScreen frames itself with SiteHeader and its two exits; a failure page carries no footer." },

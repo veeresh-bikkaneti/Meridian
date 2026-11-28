@@ -43,25 +43,25 @@ import {
   type Drop,
 } from "@/game/shell-helpers";
 import { createDealer, poolForNewRun, seenStoreFor, mintSeed, wasClearedCelebrated, markClearedCelebrated, clearClearedMark, memorySeenStore, isBandCleared } from "@/game/trail";
-import { MapErrorBoundary } from "./map-error-boundary";
-import { Play } from "./play";
+import { MapErrorBoundary } from "@/components/map-error-boundary";
+import { Play } from "@/components/play";
 import {
   shellMainPropsForScreen,
   usePlayMainProps,
   type ShellFrame,
   type ShellScreenKind,
-} from "./use-play-main-props";
-import { Choose, CHOOSE_MAIN_CLASSNAME } from "./choose";
-import { AtlasBackdrop, HeroTrailOverlay, HeroTrekkerOverlay } from "./hero-overlays";
+} from "@/components/use-play-main-props";
+import { Choose, CHOOSE_MAIN_CLASSNAME } from "@/components/choose";
+import { AtlasBackdrop, HeroTrailOverlay, HeroTrekkerOverlay } from "@/components/hero-overlays";
 // Home media slots (TD-06.16): the composer owns the @/assets/** and
-// passport imports (layer-baseline covers game-app.tsx) and passes them
-// to <Choose> as props — choose.tsx may not import them directly.
+// passport imports and passes them to <Choose> as props — choose.tsx
+// may not import them directly.
 import heroMountainUrl from "@/assets/home-v5/hero-mountain.webp";
 import { GEODETECTIVE_FILM, GROWNUPS_FILM, JOURNAL_FILM, coldtrailMediaForBand, reviewMediaForBand, whyLearnMediaForBand } from "@/assets/home-v5/card-media";
-import { EarnedBadgeRow } from "./passport/EarnedBadgeRow";
+import { EarnedBadgeRow } from "@/components/passport/EarnedBadgeRow";
 import { SatelliteMapHost } from "@/map/satellite-map-host";
-import { BootSplash } from "./boot-splash";
-import "./home-v5.css";
+import { BootSplash } from "@/components/boot-splash";
+import "@/components/home-v5.css";
 import {
   VERDICT_GRANDPA_POSTER_URL,
   VERDICT_GRANDPA_VIDEO_URL,
@@ -72,15 +72,15 @@ import {
   challengeRecordedKeyDef,
   challengeRecordedSummaryKeyDef,
   storyKeyDef,
-} from "../platform/storage/keys.ts";
+} from "@/platform/storage/keys.ts";
 import {
   getSessionStorageItem,
   getStorageItem,
   removeSessionStorageItem,
   setSessionStorageItem,
   setStorageItem,
-} from "../platform/storage/browser-storage.ts";
-import type { StorageKeyDef } from "../platform/storage/storage.ts";
+} from "@/platform/storage/browser-storage.ts";
+import type { StorageKeyDef } from "@/platform/storage/storage.ts";
 import {
   initAudio,
   playCardTap,
@@ -93,25 +93,25 @@ import { Button } from "@/components/ui/button";
 import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { RunStartNotice } from "@/components/run-start-notice";
-import { directionalHint } from "./hint-logic";
+import { directionalHint } from "@/components/hint-logic";
 import { canUseHint } from "@/game/age-profile/run-config.ts";
-import { RunSummaryCard } from "./run-summary";
-import { RegionList, StartingView } from "./region-list";
-import { ChallengeMenu } from "./challenge-menu";
-import { ChallengeWelcome } from "./challenge-welcome";
-import { ClearedCelebrationDialog, type ClearedInfo } from "./cleared-celebration";
+import { RunSummaryCard } from "@/components/run-summary";
+import { RegionList, StartingView } from "@/components/region-list";
+import { ChallengeMenu } from "@/components/challenge-menu";
+import { ChallengeWelcome } from "@/components/challenge-welcome";
+import { ClearedCelebrationDialog, type ClearedInfo } from "@/components/cleared-celebration";
 import {
   journalSetAt,
   journalSetByIndex,
   journalSetCount,
   journalSetIndexAt,
-} from "./home-journal";
+} from "@/components/home-journal";
 import {
   isJournalPrefetchAllowedNow,
   resolveJournalPrefetchEntries,
   startJournalPrefetch,
   type JournalPrefetchHandle,
-} from "./journal-prefetch";
+} from "@/components/journal-prefetch";
 // Storyteller banner host (owner directive 2026-10-09): the Storyteller
 // sits IN THE BANNER beside the Meridian branding — always visible, mobile
 // and desktop. React.lazy — the host (and its copy chunk) never lands in
@@ -123,28 +123,28 @@ import {
 // Age-profile system: the parent-set group (7-10 / 10-18 / 18+). Game
 // screens use ONLY this facade — the store is never imported directly.
 // The settings screen is React.lazy: zero initial-bundle cost.
-import { FirstVisitQueue, type FirstVisitPrompt } from "./ui/first-visit-queue";
+import { FirstVisitQueue, type FirstVisitPrompt } from "@/components/ui/first-visit-queue";
 import {
   getAgeGroup,
   isLoopLocked,
 } from "@/game/age-profile";
-import { useAgeProfileHost } from "./age-profile/use-age-profile-host";
+import { useAgeProfileHost } from "@/components/age-profile/use-age-profile-host";
 import { SubjectsHost } from "@/subjects/shared/SubjectsHost";
-import { useShellSession } from "./use-shell-session";
-import { useOverlayQueue } from "./use-overlay-queue";
-import { useRunController } from "./use-run-controller";
-import { useShellRouter } from "./use-shell-router";
-import { useChallengeSurface } from "./use-challenge-surface";
+import { useShellSession } from "@/components/use-shell-session";
+import { useOverlayQueue } from "@/components/use-overlay-queue";
+import { useRunController } from "@/components/use-run-controller";
+import { useShellRouter } from "@/components/use-shell-router";
+import { useChallengeSurface } from "@/components/use-challenge-surface";
 
 import {
   celebrationSpec,
   hasCelebratedFirstWin,
   markFirstWinCelebrated,
-} from "./celebration-copy";
+} from "@/components/celebration-copy";
 import {
   REVEAL_WATCHDOG_MS,
   shouldArmRevealWatchdog,
-} from "./reveal-watchdog";
+} from "@/components/reveal-watchdog";
 import { isEnabled, loadFlags, getObservabilityEndpoint } from "@/lib/flags";
 import {
   installChunkLoadRecovery,
@@ -166,9 +166,9 @@ import {
 import type { MapMode } from "@/lib/map-mode";
 import type { MapMark, MapVariation, ScoutRestoreView } from "@/lib/map-view-types";
 import { useMapMode } from "@/map/use-map-mode";
-import { SCOUT_COPY } from "./scout-copy.ts";
+import { SCOUT_COPY } from "@/components/scout-copy.ts";
 import { TILE_FALLBACK_COPY } from "@/lib/tile-fallback-copy.ts";
-import { MapModeToggle } from "./map-mode-toggle.tsx";
+import { MapModeToggle } from "@/components/map-mode-toggle.tsx";
 import {
   TUTORIAL_EDITION,
   TUTORIAL_REGION_ID,
@@ -178,7 +178,7 @@ import {
   TUTORIAL_INVITE_DISMISS_EVENT,
   type TutorialBeat,
 } from "@/game/tutorial";
-import { TutorialInvite, TutorialOverlay } from "./tutorial-overlay";
+import { TutorialInvite, TutorialOverlay } from "@/components/tutorial-overlay";
 import {
   writeLoopOpen,
   peekLoopProgress,
@@ -197,10 +197,10 @@ import { GeoDetectiveHost } from "@/game/loop/GeoDetectiveHost";
 // default export, so the lazy factories adapt their named exports (the
 // HomeGlobe idiom above).
 import { resetHistory, type ResetHistoryResult } from "@/game/reset-history";
-import { useDifficultyChoice } from "./use-difficulty-choice";
-import { useDeckStatus } from "./use-deck-status";
-import { useChunkReloadNotice } from "./use-chunk-reload-notice";
-import { useResetHistoryToast } from "./use-reset-history-toast";
+import { useDifficultyChoice } from "@/components/use-difficulty-choice";
+import { useDeckStatus } from "@/components/use-deck-status";
+import { useChunkReloadNotice } from "@/components/use-chunk-reload-notice";
+import { useResetHistoryToast } from "@/components/use-reset-history-toast";
 
 /**
  * Watched by the inline crash watchdog injected into _shell.html

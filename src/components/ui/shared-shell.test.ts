@@ -408,7 +408,7 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
   });
 
   it("the region lists sit on SiteHeader (PR 3 Step 3.6): Home everywhere, Back in the back slot", () => {
-    const src = read("src/components/game-app.tsx");
+    const src = read("src/routes/-game-app.tsx");
     const list = read("src/components/region-list.tsx");
     assert.doesNotMatch(src, /<ScreenShell/);
     assert.doesNotMatch(src, /from "@\/components\/ui\/screen-shell"/);
@@ -607,7 +607,7 @@ describe("dead home header CSS (PR 3 Step 4)", () => {
     const css = read("src/components/home-v5.css");
     assert.doesNotMatch(css, /hv5-nav|hv5-brand/);
     // No production markup uses those classes either.
-    for (const file of ["src/components/game-app.tsx", "src/components/ui/site-header.tsx"]) {
+    for (const file of ["src/routes/-game-app.tsx", "src/components/ui/site-header.tsx"]) {
       assert.doesNotMatch(read(file), /hv5-nav|hv5-brand/, file);
     }
   });
@@ -624,7 +624,7 @@ describe("dead home header CSS (PR 3 Step 4)", () => {
 describe("page-width tokens (PR 3 Step 4)", () => {
   it("screen roots use the PageColumn tokens, not literal max-w-3xl / max-w-7xl", () => {
     for (const file of [
-      "src/components/game-app.tsx",
+      "src/routes/-game-app.tsx",
       "src/subjects/shared/SubjectCase.tsx",
       "src/subjects/shared/SubjectPicker.tsx",
     ]) {
@@ -698,7 +698,7 @@ describe("shell-ban baseline (KNOWN/STALE)", () => {
     // TD-06.4/TD-05.2: SubjectPicker and SubjectCase render sections
     // under the shell <main>, so the composer is the only entry left.
     pageLocalMain: [
-      "src/components/game-app.tsx",
+      "src/routes/-game-app.tsx",
     ],
   };
 

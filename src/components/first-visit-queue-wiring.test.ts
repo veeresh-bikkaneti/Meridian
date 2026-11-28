@@ -103,7 +103,7 @@ describe("FirstVisitQueue wiring (item 9)", () => {
   });
 
   it("GameApp feeds the queue in INV4 order and holds the bubble", () => {
-    const app = read("src/components/game-app.tsx");
+    const app = read("src/routes/-game-app.tsx");
     const host = read("src/components/age-profile/use-age-profile-host.tsx");
     const scout = app.indexOf('id: "scout-notice"');
     const tour = app.indexOf('id: "tour-invite"');

@@ -40,7 +40,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
-const gameApp = read("../../components/game-app.tsx");
+const gameApp = read("../../routes/-game-app.tsx");
 const ageHost = read("../../components/age-profile/use-age-profile-host.tsx");
 const subjectPicker = read("./SubjectPicker.tsx");
 const ageAskGate = read("../../components/age-profile/AgeAskGate.tsx");

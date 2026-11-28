@@ -1,5 +1,17 @@
 # Map of game-app.tsx for the Phase 4 split
 
+> TD-06.4 (2026-11-28, branch `refactor/TD-06.4-router-owns-shell-main`):
+> the composer moved from `src/components/game-app.tsx` to
+> `src/routes/-game-app.tsx` (the `-` prefix keeps it out of the
+> TanStack route tree); 2,259 lines at the move; its 10
+> `layer-baseline.json` rows were deleted (the shell layer imports
+> down only, so the old cross-area edges no longer exist) and the
+> LIMITS ratchet lowered to the measured counts (noUpwardImport 92,
+> shell-ban 1). Everything below is the historical map as written at
+> `38468953` — line numbers and the `src/components/game-app.tsx`
+> path in it are STALE; re-grep the new path before trusting any
+> line number here.
+
 Line numbers in this map are from `384689534353bbda4920edaa938d9a5a40d4ab51` (`38468953`). Edge's Part B will move storage ports in this file and will shift those numbers. Re-check the map against main after Part B lands, and before PR 2 (the shrink-only size budget).
 
 This SHA is Phase 1 ports sweep Part A (`#569`), all files except `game-app.tsx`. The file is 8894 lines [tested, `wc -l src/components/game-app.tsx`]. It still talks to `localStorage` and `sessionStorage` directly. It has no `fetch(` and no `new Audio(` [tested, `rg -n '\bfetch\s*\(|new Audio' src/components/game-app.tsx`, no hits]. Audio goes through `@/game/audio/sfx` and `play-guards`. There is no `src/platform` import [tested, `rg -n "from [\"']@/platform" src/components/game-app.tsx`, no hits].

@@ -470,7 +470,7 @@ test("game-app wiring: boot applies the plan's persistSource as an auto record",
     "utf8",
   );
   const gameAppSource = readFileSync(
-    new URL("../components/game-app.tsx", import.meta.url),
+    new URL("../routes/-game-app.tsx", import.meta.url),
     "utf8",
   );
   const start = src.indexOf("planBootMapMode(");

@@ -28,7 +28,7 @@ const film = read("LockedTileFilm.tsx");
 const tile = read("LockedLoop.tsx");
 const css = read("age-profile.css");
 const styles = read("../../styles.css");
-const gameApp = read("../game-app.tsx");
+const gameApp = read("../../routes/-game-app.tsx");
 const host = read("use-age-profile-host.tsx");
 const media = read("../../assets/home-v5/locked-tile-media.ts");
 const assetBytes = (name: string) =>

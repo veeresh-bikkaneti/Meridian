@@ -58,7 +58,7 @@ export const ALLOWLIST = [
   // Production crash watchdog (scripts/crash-watchdog.mjs) reads
   // this flag from the served shell; absence after ~28 s is the
   // boot-failure signal.
-  { file: "src/components/game-app.tsx", pattern: /__meridian_ready/, reason: "production crash-watchdog signal" },
+  { file: "src/routes/-game-app.tsx", pattern: /__meridian_ready/, reason: "production crash-watchdog signal" },
   // Server DB singletons on globalThis (hot-reload safe caching).
   { file: "src/lib/db.ts", pattern: /__(pg|pglite)/, reason: "server DB singletons" },
   // Nitro/Cloudflare runtime env object, read by server config.

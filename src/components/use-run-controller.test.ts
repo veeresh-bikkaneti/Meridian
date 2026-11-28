@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const controllerSource = readFileSync(join(here, "use-run-controller.ts"), "utf8");
-const gameAppSource = readFileSync(join(here, "game-app.tsx"), "utf8");
+const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
 
 describe("Step 7: run controller lives in use-run-controller", () => {
   it("exports useRunController owning commit / openRun / startReview", () => {

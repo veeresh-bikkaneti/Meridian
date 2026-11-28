@@ -79,7 +79,10 @@ function pageRoutes(dirUrl, prefix = "") {
       out.push(...pageRoutes(new URL(`${name}/`, dirUrl), `${prefix}${name}/`));
       continue;
     }
-    if (!name.endsWith(".tsx") || name.startsWith("__")) continue;
+    if (!name.endsWith(".tsx") || name.startsWith("__") || name.startsWith("-")) continue;
+    // "-" files are not routes: TanStack's routeFileIgnorePrefix ("-")
+    // keeps them out of the route tree (e.g. src/routes/-game-app.tsx,
+    // the composer the index route renders), so they have no URL.
     const base = `${prefix}${name.replace(/\.tsx$/, "")}`;
     // File-routing path for a page: dots and slashes both separate
     // segments, index → its directory, and a segment ending in "_" is

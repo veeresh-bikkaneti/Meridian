@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GameApp } from "@/components/game-app";
+import { GameApp } from "@/routes/-game-app";
 import { BootSplash } from "@/components/boot-splash";
 
 // Why `ssr: false` + `pendingComponent` (the React #418 fix):

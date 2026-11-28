@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const shellSource = readFileSync(join(here, "use-shell-session.ts"), "utf8");
-const gameAppSource = readFileSync(join(here, "game-app.tsx"), "utf8");
+const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
 
 describe("Step 5: session / idle / discarded live in use-shell-session", () => {
   it("exports useSessionState and useShellSession", () => {

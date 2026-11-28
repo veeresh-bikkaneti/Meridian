@@ -50,7 +50,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
-const gameApp = read("../../components/game-app.tsx");
+const gameApp = read("../../routes/-game-app.tsx");
 // TD-06.16: the home surfaces (and their ResetHistoryControl renders)
 // live in Choose (choose.tsx) now.
 const choose = read("../../components/choose.tsx");

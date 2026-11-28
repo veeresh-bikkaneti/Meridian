@@ -31,7 +31,7 @@ const read = (name: string) => readFileSync(join(here, name), "utf8");
 const assetBytes = (name: string) => statSync(join(here, name)).size;
 
 const media = read("card-media.ts");
-const gameApp = readFileSync(join(here, "../../components/game-app.tsx"), "utf8");
+const gameApp = readFileSync(join(here, "../../routes/-game-app.tsx"), "utf8");
 // TD-06.16: the CardFilm slots live in Choose (choose.tsx) now; the
 // composer passes the selectors through as a cardMedia prop.
 const choose = readFileSync(join(here, "../../components/choose.tsx"), "utf8");

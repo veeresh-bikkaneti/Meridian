@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const menuSource = readFileSync(join(here, "challenge-menu.tsx"), "utf8");
-const gameAppSource = readFileSync(join(here, "game-app.tsx"), "utf8");
+const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
 
 describe("Step 19: challenge menu lives in challenge-menu.tsx", () => {
   it("exports ChallengeMenu with the region picker", () => {

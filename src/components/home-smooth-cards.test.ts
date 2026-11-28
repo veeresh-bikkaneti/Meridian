@@ -50,7 +50,7 @@ const read = (name: string) => readFileSync(join(here, name), "utf8");
 const css = read("home-v5.css");
 const lazy = read("lazy-home-image.tsx");
 const film = read("card-film.tsx");
-const gameApp = read("game-app.tsx");
+const gameApp = read("../routes/-game-app.tsx");
 // TD-06.16: the art-film slots live in Choose (choose.tsx) now.
 const choose = read("choose.tsx");
 
