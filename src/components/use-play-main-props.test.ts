@@ -28,7 +28,7 @@
 import { describe, it, after } from "node:test";
 import assert from "node:assert/strict";
 import { buildSync } from "esbuild";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -387,5 +387,69 @@ describe("usePlayMainProps branches (TD-06.16)", () => {
     assert.equal(mod.captured()?.verdictSettled, false);
     assert.equal(mod.captured()?.verdictSettledByGesture, false);
     renderer.unmount();
+  });
+});
+
+/* ---------------- PlayLoaded source pin (TD-06.16, polish) ---------------- */
+
+describe("PlayLoaded source pin (TD-06.16)", () => {
+  // The hook's branch order is only correct while PlayLoaded renders
+  // in the same order. Pin the test to PlayLoaded's source so a
+  // reorder (or a renamed branch) fails here instead of silently
+  // drifting the composer's `<main>` away from the screen it wraps.
+  const playLoadedSource = readFileSync(join(here, "play-loaded.tsx"), "utf8");
+  const hookSource = readFileSync(join(here, "use-play-main-props.ts"), "utf8");
+
+  it("review branch: condition + ReviewComplete, before the verdict branch", () => {
+    const reviewAt = playLoadedSource.indexOf("if (review && run.index >= pool.length)");
+    assert.ok(reviewAt >= 0, "PlayLoaded still has the review condition");
+    assert.ok(
+      playLoadedSource.includes("<ReviewComplete"),
+      "PlayLoaded's review branch still renders ReviewComplete",
+    );
+    const verdictAt = playLoadedSource.indexOf(
+      'if (challenge && (run.index >= pool.length || run.phase === "summary"))',
+    );
+    assert.ok(verdictAt >= 0, "PlayLoaded still has the verdict condition");
+    assert.ok(
+      reviewAt < verdictAt,
+      "review is checked before verdict in PlayLoaded (the hook's order depends on it)",
+    );
+  });
+
+  it("verdict branch: condition + ChallengeCompleteShell", () => {
+    assert.ok(
+      playLoadedSource.includes(
+        'if (challenge && (run.index >= pool.length || run.phase === "summary"))',
+      ),
+      "PlayLoaded still has the verdict condition",
+    );
+    assert.ok(
+      playLoadedSource.includes("<ChallengeCompleteShell"),
+      "PlayLoaded's verdict branch still renders ChallengeCompleteShell",
+    );
+  });
+
+  it("branch flags derive from isReviewRun / isChallengeRun", () => {
+    assert.ok(
+      playLoadedSource.includes("const review = isReviewRun(run)"),
+      "PlayLoaded still derives review from isReviewRun",
+    );
+    assert.ok(
+      playLoadedSource.includes("const challenge = isChallengeRun(run)"),
+      "PlayLoaded still derives challenge from isChallengeRun",
+    );
+  });
+
+  it("hook still carries the three <main> class strings", () => {
+    assert.ok(
+      hookSource.includes(LOADING_CLASS),
+      "the hook still carries the loading <main> class",
+    );
+    assert.ok(
+      hookSource.includes(REVIEW_VERDICT_CLASS),
+      "the hook still carries the review/verdict <main> class",
+    );
+    assert.ok(hookSource.includes(MAP_CLASS), "the hook still carries the map <main> class");
   });
 });

@@ -422,12 +422,15 @@ describe("TD-06.14 — SubjectsHost keeps SubjectPicker lazy", () => {
     // "SubjectPicker", so no path spelling escapes it. A dynamic
     // import() is not a static import (no `from`, no whitespace
     // after `import`), so the lazy loader below still passes.
+    // TD-06.16 (polish): the specifier may also end in
+    // "SubjectPicker.tsx" — the ".tsx" suffix is the same module,
+    // so the pattern allows an optional ".tsx" before the quote.
     assert.ok(
-      !/import\s+[^(\n]*from\s+["'](?:[^"']*\/)?SubjectPicker["']/.test(subjectsHostSource),
+      !/import\s+[^(\n]*from\s+["'](?:[^"']*\/)?SubjectPicker(?:\.tsx)?["']/.test(subjectsHostSource),
       "SubjectPicker must not be statically imported (it drags the subjects chunk in)",
     );
     assert.ok(
-      !/import\s+["'](?:[^"']*\/)?SubjectPicker["']/.test(subjectsHostSource),
+      !/import\s+["'](?:[^"']*\/)?SubjectPicker(?:\.tsx)?["']/.test(subjectsHostSource),
       "SubjectPicker must not be side-effect imported either",
     );
   });
@@ -442,8 +445,10 @@ describe("TD-06.14 — SubjectsHost keeps SubjectPicker lazy", () => {
     // TD-06.16 (owner-ruling follow-up): the specifier is generalized
     // to ANY path ending in SubjectPicker — `export * from
     // "../shared/SubjectPicker"` and every other spelling fail too.
+    // TD-06.16 (polish): the specifier may also end in
+    // "SubjectPicker.tsx" — the ".tsx" suffix is the same module.
     assert.ok(
-      !/export\s+(?:\{[^}]*\}|\*(?:\s+as\s+\w+)?)\s+from\s+["'](?:[^"']*\/)?SubjectPicker["']/.test(subjectsHostSource),
+      !/export\s+(?:\{[^}]*\}|\*(?:\s+as\s+\w+)?)\s+from\s+["'](?:[^"']*\/)?SubjectPicker(?:\.tsx)?["']/.test(subjectsHostSource),
       "SubjectPicker must not be re-exported (a re-export statically pulls the subjects chunk in)",
     );
   });
