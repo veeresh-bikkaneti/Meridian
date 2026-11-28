@@ -137,6 +137,10 @@ export type ShellFrame = {
   screen: ShellScreenKind;
   content: ReactNode;
   inert: boolean | undefined;
+  /** Home and Subjects always keep the inert wrapper mounted (B1:
+   *  mounting it only while a sheet is up remounts the whole screen).
+   *  Every other screen renders no wrapper. */
+  wrapInert: boolean;
   before: ReactNode;
   footerAfterMain: ReactNode;
   after: ReactNode;

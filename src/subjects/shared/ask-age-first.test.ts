@@ -122,6 +122,14 @@ describe("the gate holder (the age-profile host, mounted by GameApp)", () => {
       gameApp.includes("<div inert={frame.inert}>"),
       "the shell renders one inert wrapper for both surfaces",
     );
+    assert.ok(
+      // B1: the wrapper is chosen by the frame flag, not by whether
+      // inert is defined — mounting it only while a sheet is up
+      // remounts the whole screen.
+      gameApp.includes("frame.wrapInert") &&
+        !gameApp.includes("frame.inert === undefined ?"),
+      "the inert wrapper stays mounted for Home and Subjects",
+    );
   });
 });
 

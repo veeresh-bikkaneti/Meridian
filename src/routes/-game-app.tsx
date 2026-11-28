@@ -1749,7 +1749,7 @@ export function GameApp() {
   if (readAloudEntry) firstVisitPrompts.push(readAloudEntry);
 
   // TD-06.4: the single shell frame — every branch below fills it in.
-  const frame: ShellFrame = { screen: "fragment", content: null, inert: undefined,
+  const frame: ShellFrame = { screen: "fragment", content: null, inert: undefined, wrapInert: false,
     before: null, footerAfterMain: null, after: null };
 
   if (run) {
@@ -1899,6 +1899,7 @@ export function GameApp() {
     // `<main>` wraps this content; the picker/case render sections.
     frame.screen = "subjects";
     frame.inert = ageSettingsOpen || ageAsk !== null || undefined;
+    frame.wrapInert = true;
     frame.content = (
       <MapErrorBoundary surface="Subjects">
         <Suspense fallback={<SessionLoadingFallback label="Loading subjects…" />}>
@@ -2060,6 +2061,7 @@ export function GameApp() {
     frame.screen = "home";
     frame.before = challengeWelcomeEl;
     frame.inert = ageSettingsOpen || ageAsk !== null || firstVisitModalOpen || undefined;
+    frame.wrapInert = true;
     frame.content = (
       <Choose
         key={historyResetEpoch}
@@ -2206,15 +2208,13 @@ export function GameApp() {
     <>
       {mapModeAnnouncer}
       {frame.before}
-      {/* While the grown-up gate/picker is open it is a full-viewport overlay:
-          the home page underneath (incl. Comet's banner and the footer link)
-          is inert — non-interactive and removed from the tab order. The
-          ask-first age picker is the same class of overlay, so it makes
-          the page inert the same way while it is up. The first-visit
-          arrival modal (the read-aloud sheet) holds the page the same
-          way; its layer renders through the queue's portal, outside
-          this subtree, so going inert never traps the sheet itself. */}
-      {frame.inert === undefined ? inner : <div inert={frame.inert}>{inner}</div>}
+      {/* The grown-up gate/picker is a full-viewport overlay: the page
+          underneath is inert — non-interactive, out of the tab order. The
+          ask-first picker and first-visit sheet hold the page the same way
+          (the sheet portals outside this subtree, so inert never traps it).
+          Home and Subjects always keep the wrapper mounted (frame.wrapInert):
+          toggling it with the sheet would remount the whole screen. */}
+      {frame.wrapInert ? <div inert={frame.inert}>{inner}</div> : inner}
       {frame.after}
     </>
   );
