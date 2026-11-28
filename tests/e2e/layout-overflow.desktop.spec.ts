@@ -109,22 +109,19 @@ test("no horizontal overflow; every header control inside the viewport", async (
       expect(box.x + box.width, `${w}x${h} control #${i} right edge`).toBeLessThanOrEqual(w + 0.5);
     }
 
-    // The Join pill's home: inside the menu panel below the small
-    // breakpoint, on the actions row at and above it.
-    const joinInRow = page.locator(".site-header-actions").getByRole("button", { name: /JOIN THE JOURNEY/ });
+    // The Join pill's home: on the actions row at every width
+    // (owner ruling 2026-11-28 — the compact pill stays in the bar
+    // next to the Menu button; it is never moved into the menu
+    // panel). Below --bp-sm it shows the short "Join" label; at
+    // and above it the full "JOIN THE JOURNEY".
+    const joinInRow = page.locator(".site-header-actions").getByRole("button", { name: /Join/i });
+    await expect(joinInRow, `${w}x${h} Join on the actions row`).toBeVisible();
     if (w < 640) {
-      await expect(joinInRow, `${w}x${h} Join out of the actions row`).toHaveCount(0);
       await page.locator(".site-header-menu-button").click();
-      const joinInPanel = page
-        .locator(".site-header-panel")
-        .getByRole("button", { name: /JOIN THE JOURNEY/ });
-      await expect(joinInPanel, `${w}x${h} Join inside the menu panel`).toBeVisible();
-      const box = (await joinInPanel.boundingBox())!;
-      expect(box.x + box.width, `${w}x${h} panel Join right edge`).toBeLessThanOrEqual(w + 0.5);
+      const joinInPanel = page.locator(".site-header-panel").getByRole("button", { name: /Join/i });
+      await expect(joinInPanel, `${w}x${h} Join NOT in the menu panel`).toHaveCount(0);
       await page.locator(".site-header-menu-button").click();
       await expect(page.locator(".site-header-panel")).toHaveCount(0);
-    } else {
-      await expect(joinInRow, `${w}x${h} Join on the actions row`).toBeVisible();
     }
   }
 });

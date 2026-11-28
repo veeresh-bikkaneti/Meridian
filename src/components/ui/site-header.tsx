@@ -17,10 +17,7 @@
  *   (PR 3 Step 2): "cream" (default) is the page header; "map" is
  *   the over-map chrome (game-chrome surface in styles.css).
  * - Slots never enter the menu panel: End game and mute stay on the
- *   line at every width, so no action can be menu-trapped. The one
- *   exception is a screen that opts into `exitInMenuOnSmallScreens`
- *   (Home's Join pill): below the small breakpoint its exit renders
- *   in the panel because the row physically cannot fit it.
+ *   line at every width, so no action can be menu-trapped.
  * - `status` and `mute` are required-but-nullable on purpose (UX
  *   seat): a screen that earns no status readout or plays no audio
  *   passes null and the omission is a visible choice in its
@@ -83,15 +80,6 @@ type SiteHeaderSlots = {
    *  passes its Join pill here. A screen renders exactly one exit
    *  control — this slot — and no second one at the bottom. */
   endGame?: ReactNode;
-  /** Opt-in (fix/mobile-header-overflow): below the small breakpoint
-   *  the actions row cannot fit the exit pill beside the Menu button
-   *  (the row overflowed the page and pushed Menu off-screen), so
-   *  the exit moves into the menu panel at phone widths. Home opts
-   *  in — its exit is the Join pill. Game screens leave this off:
-   *  their End game stays on the line at every width and is never
-   *  menu-trapped. The move is CSS (styles.css, data-exit-menu);
-   *  this prop only renders the panel copy and sets the attribute. */
-  exitInMenuOnSmallScreens?: boolean;
   /** The surface the header sits on: "cream" (default) or "map"
    *  (over-map chrome). In the map variant the home control defaults
    *  to its secondary variant unless homeVariant says otherwise. */
@@ -121,7 +109,6 @@ export function SiteHeader({
   status,
   mute,
   endGame,
-  exitInMenuOnSmallScreens = false,
   variant = "cream",
   sticky = false,
   className,
@@ -217,7 +204,6 @@ export function SiteHeader({
       data-sticky={sticky ? "true" : undefined}
       data-nav-mode={navMode}
       data-menu-open={menuOpen ? "true" : "false"}
-      data-exit-menu={exitInMenuOnSmallScreens ? "sm" : undefined}
     >
       <div className="site-header-row">
         {home.to ? <BrandHomeButton to="/" /> : <BrandHomeButton onHome={home.onHome} />}
@@ -246,9 +232,6 @@ export function SiteHeader({
       {hasNav ? (
         <SiteHeaderDrawer open={menuOpen} onClose={closeMenu}>
           {navNode}
-          {exitInMenuOnSmallScreens && endGame ? (
-            <div className="site-header-panel-exit">{endGame}</div>
-          ) : null}
         </SiteHeaderDrawer>
       ) : null}
     </header>

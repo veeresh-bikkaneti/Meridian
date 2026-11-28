@@ -438,7 +438,6 @@ export function Choose({
         onHome={scrollTop}
         className="home-rise"
         style={rise(0)}
-        exitInMenuOnSmallScreens
         nav={
           <>
             <button type="button" className="site-header-nav-link" data-nav-section="home-editions" onClick={() => scrollTo("home-editions")}>
@@ -464,7 +463,8 @@ export function Choose({
             className="hv5-btn hv5-btn-brown"
             onClick={() => scrollTo("home-cases")}
           >
-            JOIN THE JOURNEY
+            <span className="site-header-join-label">JOIN THE JOURNEY</span>
+            <span className="site-header-join-label-short">Join</span>
             <svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M1 5.5h12M9 1l4.5 4.5L9 10" stroke="currentColor" fill="none" strokeWidth="1.7" /></svg>
           </button>
         }

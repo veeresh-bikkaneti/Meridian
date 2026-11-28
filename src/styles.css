@@ -145,7 +145,7 @@
    * first subject-card row peeks ~50px into view. */
   --bp-sm: 640px;
   --bp-md: 768px;
-  --bp-menu: 1024px;
+  --bp-menu: 820px;
   --bp-lg: 1280px;
   --gutter: 1rem;
   --header-height: 84px;
@@ -2420,32 +2420,28 @@ body:has(> header.site-header) {
   z-index: var(--z-menu);
 }
 /* The exit slot's wrapper is transparent (display: contents) so
-   the actions row layout is unchanged; the panel copy of the exit
-   exists only when a screen opts into the small-screen move. */
-.site-header-exit {
-  display: contents;
-}
-.site-header-panel-exit {
+   the actions row layout is unchanged. The exit stays on the line
+   at every width (owner ruling 2026-11-28): on phones it is a
+   compact pill (short "Join" label below --bp-sm) beside the Menu
+   button, never moved into the panel. */
+/* Compact Join label (TD-06.16): below --bp-sm the full
+ * "JOIN THE JOURNEY" cannot fit beside the logo and the Menu
+ * button at 320px, so the pill shows the short "Join" label
+ * instead. The long label is display:none, so the short one is
+ * the button's accessible name at phone widths. */
+.site-header-join-label-short {
   display: none;
 }
-/* Below --bp-sm the actions row cannot fit the exit pill beside
- * the Menu button (at 320px the row overflowed the page by 91px
- * and pushed Menu off-screen). A screen that opts in
- * (data-exit-menu="sm" — Home, whose exit is the Join pill) moves
- * its exit into the menu panel at phone widths; game screens do
- * not opt in, so End game is never menu-trapped. */
 @media (max-width: 639.5px) { /* var(--bp-sm) */
-  .site-header[data-exit-menu="sm"] .site-header-actions .site-header-exit {
+  .site-header-join-label {
     display: none;
   }
-  .site-header[data-exit-menu="sm"] .site-header-panel-exit {
-    display: block;
-    margin-top: var(--space-2xs);
+  .site-header-join-label-short {
+    display: inline;
   }
-  .site-header-panel-exit > * {
-    width: 100%;
-    justify-content: center;
-  }
+}
+.site-header-exit {
+  display: contents;
 }
 .site-header-menu-button {
   font-family: var(--font-atlas-body);
