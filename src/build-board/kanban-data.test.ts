@@ -478,6 +478,15 @@ describe("extractSubtaskNums", () => {
     assert.deepEqual(extractSubtaskNums("td-09.1 and TD-09.1 again"), ["TD-09.1"]);
     assert.deepEqual(extractSubtaskNums("fw-08.1"), ["FW-08.1"]);
   });
+
+  it("reads a letter-suffixed sub-id (TD-08.8) without loosening the boundary", () => {
+    assert.deepEqual(extractSubtaskNums("refactor (TD-06.18a)"), ["TD-06.18A"]);
+    assert.deepEqual(extractSubtaskNums("TD-04.4a and td-04.4d"), ["TD-04.4A", "TD-04.4D"]);
+    // The suffix is one letter: a second letter ends the id, so no hit.
+    assert.deepEqual(extractSubtaskNums("TD-04.4ab"), []);
+    // TD-01.1 is still not a hit inside TD-01.10.
+    assert.deepEqual(extractSubtaskNums("TD-01.10"), ["TD-01.10"]);
+  });
 });
 
 describe("applyOverlay numbered pulls and branches", () => {
@@ -1282,6 +1291,9 @@ describe("boardCensus (TD-08.5 live counts)", () => {
     assert.equal(storyNumOf("TD-01.1"), "TD-01");
     assert.equal(storyNumOf("FW-10.3"), "FW-10");
     assert.equal(storyNumOf("TD-08"), null);
+    // Letter-suffixed sub-ids (TD-08.8) split to their story too.
+    assert.equal(storyNumOf("TD-04.4a"), "TD-04");
+    assert.equal(storyNumOf("TD-06.20d"), "TD-06");
   });
 
   it("counts the ledger plus the map, with no live window at all", () => {
