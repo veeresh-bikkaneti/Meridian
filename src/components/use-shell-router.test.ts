@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const routerSource = readFileSync(join(here, "use-shell-router.ts"), "utf8");
-const gameAppSource = readFileSync(join(here, "game-app.tsx"), "utf8");
+const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
 
 describe("Step 10: shell router + boot live in use-shell-router", () => {
   it("exports useShellRouter owning ready / inAppScreen / hash / boot", () => {

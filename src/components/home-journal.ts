@@ -19,7 +19,7 @@
  * unit tests exercise the actual production mechanism.
  */
 import type { JournalNote, JournalSetData } from "./home-journal.data.ts";
-import { assetBase } from "./storyteller-lines.ts";
+import { assetBase } from "../lib/asset-base.ts";
 
 /** One journal window: 30 minutes (B8 amendment, owner 2026-11-09).
  *  Full cycle = 106 entries × 30 min = 53 hours. */

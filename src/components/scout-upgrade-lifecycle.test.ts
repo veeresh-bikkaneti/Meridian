@@ -34,7 +34,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const gameAppSource = readFileSync(join(here, "game-app.tsx"), "utf8");
+const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
 // TD-06.15b: Play's upgrade handler lives in PlayLoaded now.
 const playLoadedSource = readFileSync(join(here, "play-loaded.tsx"), "utf8");
 // Step 8 (TD-06.8): applyScoutUpgrade and the boot qualification live

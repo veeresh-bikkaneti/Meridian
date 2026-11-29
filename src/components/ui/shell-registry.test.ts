@@ -49,7 +49,7 @@ describe("shell registry (PR 3 Step 5)", () => {
     const routes = walk("src/routes");
     for (const route of routes) {
       // index.tsx renders GameApp; its screens are registered
-      // against game-app.tsx. The grown-ups routes render InfoPage,
+      // against src/routes/-game-app.tsx. The grown-ups routes render InfoPage,
       // the registered PageShell host.
       if (route === "src/routes/index.tsx") continue;
       if (registered.has(route)) continue;
@@ -88,7 +88,7 @@ describe("shell registry (PR 3 Step 5)", () => {
   it("negative control: a fake shell-less screen fails validation", () => {
     const fake: ShellRegistryEntry = {
       id: "fake-screen",
-      file: "src/components/game-app.tsx",
+      file: "src/routes/-game-app.tsx",
       header: "SiteHeader",
       needle: "<NoSuchShell",
       footer: "none",
@@ -100,7 +100,7 @@ describe("shell registry (PR 3 Step 5)", () => {
   it("negative control: growing the exception or baseline list fails validation", () => {
     const grown: ShellRegistryEntry = {
       id: "sneaky-exception",
-      file: "src/components/game-app.tsx",
+      file: "src/routes/-game-app.tsx",
       header: "exception",
       footer: "none",
       reason: "trying to skip the shell",
@@ -112,7 +112,7 @@ describe("shell registry (PR 3 Step 5)", () => {
   it("negative control: reviving a footer exception fails validation", () => {
     const revived: ShellRegistryEntry = {
       id: "sneaky-footer-exception",
-      file: "src/components/game-app.tsx",
+      file: "src/routes/-game-app.tsx",
       header: "SiteHeader",
       needle: "<SiteHeader",
       footer: "exception",

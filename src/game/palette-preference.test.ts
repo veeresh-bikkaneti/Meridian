@@ -283,7 +283,7 @@ test("toggle pressed state has a visible brass treatment (panel BLOCK 3 cure)", 
 });
 
 test("game-app wires the toggle hosts and the boot apply", () => {
-  const src = readFileSync(new URL("../components/game-app.tsx", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../routes/-game-app.tsx", import.meta.url), "utf8");
   const toggle = readFileSync(new URL("../components/high-contrast-toggle.tsx", import.meta.url), "utf8");
   // TD-06.15b: the in-game toggle host lives in PlayLoaded now.
   const loaded = readFileSync(new URL("../components/play-loaded.tsx", import.meta.url), "utf8");

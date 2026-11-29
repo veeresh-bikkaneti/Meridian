@@ -37,15 +37,15 @@ test("parseArgs: defaults, --help, --list, unknown flag rejected", () => {
 });
 
 test("archVerdict: at the ratchet passes, one over fails", () => {
-  const at = layerCounts({ noRawIo: entries(0), noUpwardImport: entries(104) });
-  assert.deepEqual(at, { noRawIo: 0, noUpwardImport: 104 });
+  const at = layerCounts({ noRawIo: entries(0), noUpwardImport: entries(92) });
+  assert.deepEqual(at, { noRawIo: 0, noUpwardImport: 92 });
   assert.equal(archVerdict(at).ok, true);
-  const overRaw = archVerdict({ noRawIo: 1, noUpwardImport: 104 });
+  const overRaw = archVerdict({ noRawIo: 1, noUpwardImport: 92 });
   assert.equal(overRaw.ok, false);
   assert.match(overRaw.note, /noRawIo 1 > 0/);
-  const overUp = archVerdict({ noRawIo: 0, noUpwardImport: 105 });
+  const overUp = archVerdict({ noRawIo: 0, noUpwardImport: 93 });
   assert.equal(overUp.ok, false);
-  assert.match(overUp.note, /noUpwardImport 105 > 104/);
+  assert.match(overUp.note, /noUpwardImport 93 > 92/);
 });
 
 test("the raw-I/O ratchet is hard at zero and cannot grow back", () => {
@@ -67,9 +67,9 @@ test("shellBanTotal sums every ban list and ignores the comment", () => {
     pageLocalMain: entries(5),
   };
   assert.equal(shellBanTotal(baseline), 10);
-  assert.equal(navVerdict(3).ok, true);
-  assert.equal(navVerdict(4).ok, false);
-  assert.match(navVerdict(4).note, /shell-ban 4 > 3/);
+  assert.equal(navVerdict(1).ok, true);
+  assert.equal(navVerdict(2).ok, false);
+  assert.match(navVerdict(2).note, /shell-ban 2 > 1/);
 });
 
 test("entry size: exact bytes parse out of the checker output and the limit is enforced", () => {
@@ -181,8 +181,8 @@ function baseDeps(overrides = {}) {
       ["playwright test", { code: 0, stdout: "", stderr: "" }],
     ]),
     readJson: (path) => {
-      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(104) };
-      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(3) };
+      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(92) };
+      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(1) };
       return { suites: [] }; // Playwright report: no failures
     },
     detectChromium: () => ({ found: true, how: "stub" }),
@@ -204,7 +204,7 @@ test("runProfile: a one-row raw-I/O baseline fails the profile even when eslint 
   const deps = baseDeps();
   deps.readJson = (path) => {
     if (path.includes("layer-baseline")) return { noRawIo: entries(1), noUpwardImport: entries(110) };
-    if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(3) };
+    if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(1) };
     return { suites: [] };
   };
   const { rows, exitCode } = await runProfile(deps);
@@ -249,8 +249,8 @@ test("runProfile: a Playwright failure that passes its lone re-run is a flake, n
       ["check:entry-size", { code: 0, stdout: "check-entry-size: entry JS gzip 320,000 B, limit 323,865 B", stderr: "" }],
     ]),
     readJson: (path) => {
-      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(104) };
-      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(3) };
+      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(92) };
+      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(1) };
       // First report has one failure; the lone re-run's report is clean.
       return pwRuns <= 1
         ? {
@@ -281,8 +281,8 @@ test("runProfile: a Playwright failure that fails its lone re-run is a regressio
       ["check:entry-size", { code: 0, stdout: "check-entry-size: entry JS gzip 320,000 B, limit 323,865 B", stderr: "" }],
     ]),
     readJson: (path) => {
-      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(104) };
-      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(3) };
+      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(92) };
+      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(1) };
       return {
         suites: [
           {

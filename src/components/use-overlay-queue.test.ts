@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const queueSource = readFileSync(join(here, "use-overlay-queue.tsx"), "utf8");
-const gameAppSource = readFileSync(join(here, "game-app.tsx"), "utf8");
+const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
 
 describe("Step 6: overlay queue lives in use-overlay-queue", () => {
   it("exports useOverlayQueue owning the overlay state", () => {

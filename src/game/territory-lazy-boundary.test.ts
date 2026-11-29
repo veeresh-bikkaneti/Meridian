@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const territorySource = readFileSync(join(here, "territory.ts"), "utf8");
 const gameAppSource = readFileSync(
-  join(here, "../components/game-app.tsx"),
+  join(here, "../routes/-game-app.tsx"),
   "utf8",
 );
 // TD-06.16: the territory prefetch + edition/case cards live in Choose now.

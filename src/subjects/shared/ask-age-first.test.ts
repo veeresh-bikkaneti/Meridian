@@ -40,7 +40,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
-const gameApp = read("../../components/game-app.tsx");
+const gameApp = read("../../routes/-game-app.tsx");
 const ageHost = read("../../components/age-profile/use-age-profile-host.tsx");
 const subjectPicker = read("./SubjectPicker.tsx");
 const ageAskGate = read("../../components/age-profile/AgeAskGate.tsx");
@@ -112,9 +112,23 @@ describe("the gate holder (the age-profile host, mounted by GameApp)", () => {
     assert.equal(
       // The shared prefix: Home's expression carries one extra term
       // (firstVisitModalOpen, the read-aloud arrival modal) after it.
-      gameApp.split("inert={ageSettingsOpen || ageAsk !== null ||").length - 1,
+      // TD-06.4: both surfaces feed the shell frame's inert flag; the
+      // single return renders one inert wrapper for both.
+      gameApp.split("frame.inert = ageSettingsOpen || ageAsk !== null ||").length - 1,
       2,
       "both surfaces go inert behind the ask-first picker, like the settings overlay",
+    );
+    assert.ok(
+      gameApp.includes("<div inert={frame.inert}>"),
+      "the shell renders one inert wrapper for both surfaces",
+    );
+    assert.ok(
+      // B1: the wrapper is chosen by the frame flag, not by whether
+      // inert is defined — mounting it only while a sheet is up
+      // remounts the whole screen.
+      gameApp.includes("frame.wrapInert") &&
+        !gameApp.includes("frame.inert === undefined ?"),
+      "the inert wrapper stays mounted for Home and Subjects",
     );
   });
 });

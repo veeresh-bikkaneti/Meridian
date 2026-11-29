@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CelebrationOverlay,
+} from "./celebration-overlay";
+import {
   celebrationSeamSpec,
   type CelebrationSpec,
-} from "./celebration-overlay";
+} from "./celebration-copy";
 import { type ClearedInfo } from "./cleared-celebration";
 import { playCelebrationSound } from "@/game/audio/play-guards";
 import { type TutorialBeat } from "@/game/tutorial";

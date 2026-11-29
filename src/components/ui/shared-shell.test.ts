@@ -408,7 +408,7 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
   });
 
   it("the region lists sit on SiteHeader (PR 3 Step 3.6): Home everywhere, Back in the back slot", () => {
-    const src = read("src/components/game-app.tsx");
+    const src = read("src/routes/-game-app.tsx");
     const list = read("src/components/region-list.tsx");
     assert.doesNotMatch(src, /<ScreenShell/);
     assert.doesNotMatch(src, /from "@\/components\/ui\/screen-shell"/);
@@ -607,7 +607,7 @@ describe("dead home header CSS (PR 3 Step 4)", () => {
     const css = read("src/components/home-v5.css");
     assert.doesNotMatch(css, /hv5-nav|hv5-brand/);
     // No production markup uses those classes either.
-    for (const file of ["src/components/game-app.tsx", "src/components/ui/site-header.tsx"]) {
+    for (const file of ["src/routes/-game-app.tsx", "src/components/ui/site-header.tsx"]) {
       assert.doesNotMatch(read(file), /hv5-nav|hv5-brand/, file);
     }
   });
@@ -624,7 +624,7 @@ describe("dead home header CSS (PR 3 Step 4)", () => {
 describe("page-width tokens (PR 3 Step 4)", () => {
   it("screen roots use the PageColumn tokens, not literal max-w-3xl / max-w-7xl", () => {
     for (const file of [
-      "src/components/game-app.tsx",
+      "src/routes/-game-app.tsx",
       "src/subjects/shared/SubjectCase.tsx",
       "src/subjects/shared/SubjectPicker.tsx",
     ]) {
@@ -641,8 +641,10 @@ describe("page-width tokens (PR 3 Step 4)", () => {
     // is a deliberate 36rem list width with no token in the
     // narrow/wide family; widening it to 48rem would be a visual
     // change, not a refactor. Component-local caps (cards, overlays,
-    // sheets) are not page widths and stay literal too.
-    assert.match(read("src/components/game-app.tsx"), /max-w-xl flex-col/);
+    // sheets) are not page widths and stay literal too. TD-06.4: the
+    // class moved to the shell-main helper with the other screen
+    // roots — the pin follows it there.
+    assert.match(read("src/components/use-play-main-props.ts"), /max-w-xl flex-col/);
     // Cold Trail's play surface widens to 72rem at the menu breakpoint.
     // No token in the narrow/wide family holds 72rem, and converting it
     // to --page-wide (80rem) would move the layout. The screen itself
@@ -693,10 +695,10 @@ describe("shell-ban baseline (KNOWN/STALE)", () => {
     // through ContentNav (the content-nav owner); the router error
     // page (ErrorScreen) and the board left pageLocalMain.
     pageLocalNav: [],
+    // TD-06.4/TD-05.2: SubjectPicker and SubjectCase render sections
+    // under the shell <main>, so the composer is the only entry left.
     pageLocalMain: [
-      "src/components/game-app.tsx",
-      "src/subjects/shared/SubjectCase.tsx",
-      "src/subjects/shared/SubjectPicker.tsx",
+      "src/routes/-game-app.tsx",
     ],
   };
 

@@ -9,8 +9,6 @@ import {
   STORYTELLER_AUDIO_FALLBACK_LINE,
   STORYTELLER_RETRY_HINT,
 } from "./storyteller-lines.ts";
-import { decideFirstGesture } from "../lib/storyteller-first-gesture.ts";
-export { decideFirstGesture, type FirstGestureDecision } from "../lib/storyteller-first-gesture.ts";
 
 
 /** Fix C — what to do when play() rejects with AbortError. */

@@ -1,7 +1,7 @@
 /**
  * Architecture guardrails (Phase 0, PR 0.2; `npm run lint:arch`).
  *
- * Two bans, one local plugin (the shell-ban design: flat-config
+ * Three bans, one local plugin (the shell-ban design: flat-config
  * blocks that set the same rule name shadow each other, so the bans
  * are rules of one plugin, not repeated core-rule blocks):
  *
@@ -20,6 +20,18 @@
  *    only through the platform ports (src/platform/**, Phase 1).
  *    Everywhere else in src, a raw fetch( / window.fetch( /
  *    localStorage / sessionStorage access / new Audio( fails.
+ * 3. layer/no-reexport — no `export ... from` in screens and shared
+ *    UI (src/components/**, src/routes/**, src/subjects/shared/**,
+ *    TD-06.4). A re-export hides the dependency edge: an importer
+ *    reads through a middleman instead of the defining module, and
+ *    the middleman's layer stops meaning anything. Import from the
+ *    defining module instead. This ban has NO baseline list — the
+ *    seven in-scope sites were cured in the same change that added
+ *    it, and a new re-export in scope fails outright. Re-exports
+ *    outside scope (barrel files under src/lib, src/map and the
+ *    subject content modules) are untouched by this rule; whether
+ *    the ban extends to them is an open owner question, not a
+ *    silent baseline.
  *
  * Today's violations are recorded per violation in
  * eslint/layer-baseline.json (KNOWN/STALE pattern, like
@@ -413,6 +425,24 @@ const layerPlugin = {
         };
       },
     },
+    "no-reexport": {
+      meta: { type: "problem", schema: [] },
+      create(context) {
+        const report = (node) => {
+          context.report({
+            node,
+            message:
+              "Re-export from another module is banned in screens and shared UI (TD-06.4) — import from the defining module instead. A re-export hides the dependency edge behind a middleman.",
+          });
+        };
+        return {
+          ExportAllDeclaration: report,
+          ExportNamedDeclaration(node) {
+            if (node.source) report(node);
+          },
+        };
+      },
+    },
   },
 };
 
@@ -428,5 +458,15 @@ export const layerArchConfigs = [
     ignores: ["src/**/*.test.ts", "src/**/*.test.tsx"],
     plugins: { platform: layerPlugin },
     rules: { "platform/no-raw-io": "error" },
+  },
+  {
+    files: [
+      "src/components/**/*.{ts,tsx}",
+      "src/routes/**/*.{ts,tsx}",
+      "src/subjects/shared/**/*.{ts,tsx}",
+    ],
+    ignores: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+    plugins: { layer: layerPlugin },
+    rules: { "layer/no-reexport": "error" },
   },
 ];

@@ -37,7 +37,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { assetBase } from "@/components/storyteller-lines";
+import { assetBase } from "@/lib/asset-base";
 import {
   WHY_LEARN_MONTAGE_ALT,
   WHY_LEARN_MONTAGE_PATH,

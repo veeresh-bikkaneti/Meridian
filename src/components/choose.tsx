@@ -14,7 +14,8 @@
 import { preloadTerritory } from "@/game/territory";
 import { type PickerDifficulty } from "@/game/tier-filter";
 import { trailDate } from "@/game/shell-helpers";
-import { CardFilm, type CardFilmMedia } from "./card-film";
+import { CardFilm } from "./card-film";
+import type { CardFilmMedia } from "@/lib/card-film-media";
 import { GlobeChunkFallback } from "./home-globe";
 import { Compass, Flag, Globe2, MapPin } from "lucide-react";
 import { SoundToggle } from "./SoundToggle";

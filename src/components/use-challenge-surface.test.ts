@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const hookSource = readFileSync(join(here, "use-challenge-surface.ts"), "utf8");
-const gameAppSource = readFileSync(join(here, "game-app.tsx"), "utf8");
+const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
 
 describe("Step 9: challenge surface lives in use-challenge-surface", () => {
   it("exports useChallengeSurface owning the receive/preview state", () => {

@@ -19,9 +19,9 @@
  * load should not grow). The one addition is the cleared hook
  * below — a single function slot the picker store wires its
  * change-bus emit into, so this clear announces itself without
- * the bus moving into first load. subject-progress.ts imports
- * and re-exports this module's clear and key, so the store's
- * public API still lives in one place.
+ * the bus moving into first load. Importers read this module
+ * directly (TD-06.4: no re-export through subject-progress.ts),
+ * so the store's public API lives in one place.
  */
 
 import { resolveLocal } from "./storage-slot.ts";

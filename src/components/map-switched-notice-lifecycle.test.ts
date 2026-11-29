@@ -21,7 +21,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const gameAppSource = readFileSync(join(here, "game-app.tsx"), "utf8");
+const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
 // Step 5 (TD-06.7): killIdleSession lives in use-shell-session.ts now.
 const shellSessionSource = readFileSync(join(here, "use-shell-session.ts"), "utf8");
 

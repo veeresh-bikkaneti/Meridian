@@ -50,7 +50,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
-const gameApp = read("../../components/game-app.tsx");
+const gameApp = read("../../routes/-game-app.tsx");
 // TD-06.16: the home surfaces (and their ResetHistoryControl renders)
 // live in Choose (choose.tsx) now.
 const choose = read("../../components/choose.tsx");
@@ -256,7 +256,9 @@ describe("age band picker in the Why Learn flow (defect 4)", () => {
     assert.ok(ageHost.includes("onClose={closeAgeSettings}"), "with the host's own close (focus return)");
     assert.ok(ageHost.includes("onToast={setAgeToast}"), "with the host's own toast");
     assert.ok(
-      branch.includes("inert={ageSettingsOpen || ageAsk !== null || undefined}"),
+      // TD-06.4: the branch feeds the shell frame's inert flag; the
+      // single return renders the inert wrapper around the shell main.
+      branch.includes("frame.inert = ageSettingsOpen || ageAsk !== null || undefined;"),
       "the picker goes inert behind it (and behind the ask-first picker)",
     );
   });

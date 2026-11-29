@@ -103,7 +103,7 @@ describe("FirstVisitQueue wiring (item 9)", () => {
   });
 
   it("GameApp feeds the queue in INV4 order and holds the bubble", () => {
-    const app = read("src/components/game-app.tsx");
+    const app = read("src/routes/-game-app.tsx");
     const host = read("src/components/age-profile/use-age-profile-host.tsx");
     const scout = app.indexOf('id: "scout-notice"');
     const tour = app.indexOf('id: "tour-invite"');
@@ -117,7 +117,10 @@ describe("FirstVisitQueue wiring (item 9)", () => {
     // the queue reports a modal prompt up.
     assert.match(host, /id: "read-aloud-sheet",\s*\n\s*\/\/ Arrival modal/);
     assert.match(host, /modal: true,/);
-    assert.match(app, /inert=\{ageSettingsOpen \|\| ageAsk !== null \|\| firstVisitModalOpen \|\| undefined\}/);
+    // TD-06.4: the condition moved onto the shell frame; the single
+    // return renders one inert wrapper for both surfaces.
+    assert.match(app, /frame\.inert = ageSettingsOpen \|\| ageAsk !== null \|\| firstVisitModalOpen \|\| undefined;/);
+    assert.match(app, /<div inert=\{frame\.inert\}>/);
     // The bubble (fourth prompt) waits for the whole queue, not just the invite.
     assert.match(app, /tutorialInviteVisible=\{firstVisitPrompts\.length > 0\}/);
     // The Scout notice no longer renders outside the queue.

@@ -22,10 +22,8 @@ import {
   wordMsFromDuration,
   type StorytellerLineKey,
 } from "./storyteller-lines";
-import {
-  decideFirstGesture,
-  fallbackLine,
-} from "./storyteller-audio-guards";
+import { fallbackLine } from "./storyteller-audio-guards";
+import { decideFirstGesture } from "../lib/storyteller-first-gesture.ts";
 import { GrandpaMascot } from "./grandpa-mascot";
 import { BoundedText } from "./ui/bounded-text";
 import "./storyteller-mascot.css";

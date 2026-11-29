@@ -392,7 +392,7 @@ export function SubjectCase({
 
   if (!item || !answer) {
     return (
-      <main className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col px-5 pt-2 pb-8 why-learn-screen subject-case-screen">
+      <section className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col px-5 pt-2 pb-8 why-learn-screen subject-case-screen">
         <SiteHeader
           onHome={onExit}
           status={null}
@@ -409,7 +409,7 @@ export function SubjectCase({
         {/* The shared footer (footer standardization, 2026-11-18),
             here in its Stories-lead form, as on the case screen. */}
         <SiteFooter lead={<ReadAloudPrefSettings />} />
-      </main>
+      </section>
     );
   }
 
@@ -490,7 +490,7 @@ export function SubjectCase({
   };
 
   return (
-    <main
+    <section
       className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col px-5 pt-2 pb-8 why-learn-screen subject-case-screen"
       data-testid={`${subjectId}-case`}
       data-band={band}
@@ -647,6 +647,6 @@ export function SubjectCase({
           lead the read-aloud "Stories:" settings — the same lead
           Home carries. End game in the header stays the one exit. */}
       <SiteFooter lead={<ReadAloudPrefSettings />} />
-    </main>
+    </section>
   );
 }

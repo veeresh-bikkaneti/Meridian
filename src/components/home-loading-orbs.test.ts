@@ -25,7 +25,7 @@ const player = read("journal-player.tsx");
 const globe = read("home-globe.tsx");
 const css = read("home-v5.css");
 const styles = readFileSync(join(here, "../styles.css"), "utf8");
-const gameApp = read("game-app.tsx");
+const gameApp = read("../routes/-game-app.tsx");
 // TD-06.16: the journal figures live in Choose (choose.tsx) now.
 const choose = read("choose.tsx");
 

@@ -17,7 +17,7 @@
  * Lives in its own hook (not in game-app.tsx) so the composer's
  * line count stays under the shrink-only ceiling.
  */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ComponentProps, type ReactNode } from "react";
 import { CHALLENGE_REGION_ID } from "@/game/challenge";
 import { placesLoadKey } from "@/game/places-load-key";
 import { resolveRunPool } from "@/game/pool";
@@ -105,4 +105,79 @@ export function usePlayMainProps(run: Run | null) {
     settleVerdict,
     settleVerdictByGesture,
   };
+}
+
+/**
+ * TD-06.4: the per-screen props for the composer's single shell
+ * `<main>`. Pure: given the screen kind and the Play hook's props, it
+ * returns the exact props the branch spread onto its own `<main>`
+ * before the collapse, or null for the screens that render no
+ * `<main>` today (GeoDetective, Cold Trail — their content renders
+ * bare). The subjects shell is a bare `<main>`: the picker/case
+ * sections carry the layout classes and data attributes themselves
+ * (TD-06.4, TD-05.2). The home class arrives as an argument so this
+ * file never imports a screen (choose.tsx owns the constant).
+ */
+export type ShellScreenKind =
+  | "play"
+  | "starting"
+  | "challengeRegions"
+  | "regionList"
+  | "home"
+  | "subjects"
+  | "fragment";
+
+/**
+ * TD-06.4: one screen's worth of shell frame. Each branch of the
+ * composer fills it in; the single return at the end renders the
+ * shell `<main>` (or the content bare for the screens that render
+ * no `<main>` today). Props come from shellMainPropsForScreen.
+ */
+export type ShellFrame = {
+  screen: ShellScreenKind;
+  content: ReactNode;
+  inert: boolean | undefined;
+  /** Home and Subjects always keep the inert wrapper mounted (B1:
+   *  mounting it only while a sheet is up remounts the whole screen).
+   *  Every other screen renders no wrapper. */
+  wrapInert: boolean;
+  before: ReactNode;
+  footerAfterMain: ReactNode;
+  after: ReactNode;
+};
+
+export function shellMainPropsForScreen(
+  screen: ShellScreenKind,
+  playMainProps: ReturnType<typeof usePlayMainProps>["playMainProps"],
+  homeMainClassName: string,
+): ComponentProps<"main"> | null {
+  switch (screen) {
+    case "play":
+      // The hook returns null only with no run; the Play branch never
+      // renders then, so the loading `<main>` stands in defensively.
+      return (
+        playMainProps ?? {
+          className:
+            "mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col justify-center px-5 py-8",
+        }
+      );
+    case "starting":
+      return {
+        className:
+          "mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col justify-center px-5 py-8",
+      };
+    case "challengeRegions":
+      return { className: "mx-auto w-full max-w-(--page-narrow) px-5 py-8" };
+    case "regionList":
+      return {
+        className:
+          "mode-screen mx-auto flex min-h-dvh w-full max-w-xl flex-col px-5 pt-2 pb-8",
+      };
+    case "home":
+      return { className: homeMainClassName };
+    case "subjects":
+      return {};
+    case "fragment":
+      return null;
+  }
 }

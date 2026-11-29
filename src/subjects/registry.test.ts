@@ -240,7 +240,7 @@ it('pins import.meta.glob("./*/index.ts") and has no eager', () => {
   assert.equal(stripped.includes("game-app"), false);
   assert.equal(/import\s+(?!type\b)[\s\S]*?from\s+["']react["']/.test(stripped), false);
   assert.equal(/from\s+["']maplibre-gl["']/.test(stripped), false);
-  const gameApp = readFileSync(new URL("../components/game-app.tsx", import.meta.url), "utf8");
+  const gameApp = readFileSync(new URL("../routes/-game-app.tsx", import.meta.url), "utf8");
   assert.equal(gameApp.includes("subjects/registry"), false);
 });
 

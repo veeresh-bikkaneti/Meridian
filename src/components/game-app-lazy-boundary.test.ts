@@ -30,7 +30,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const gameAppSource = readFileSync(join(here, "game-app.tsx"), "utf8");
+const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
 // Step 7 (TD-06.7): openRun lives in use-run-controller.ts now.
 const runControllerSource = readFileSync(join(here, "use-run-controller.ts"), "utf8");
 // Step 14 (TD-06.10): the TrailScreen lazy factory and the leave

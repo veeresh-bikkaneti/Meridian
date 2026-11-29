@@ -6,7 +6,7 @@
  *
  *   node scripts/check-game-app-size.mjs
  *
- * Counts the lines of src/components/game-app.tsx (wc -l) and exits 1 when
+ * Counts the lines of src/routes/-game-app.tsx (wc -l) and exits 1 when
  * the count is above GAME_APP_SIZE_CEILING, or when the ceiling is higher
  * than the count (a raised ceiling must be lowered to the real count, in
  * its own reviewed change — no silent raising).
@@ -24,9 +24,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const GAME_APP_SIZE_CEILING = 2277;
+export const GAME_APP_SIZE_CEILING = 2259;
 export const GAME_APP_PATH = fileURLToPath(
-  new URL("../src/components/game-app.tsx", import.meta.url),
+  new URL("../src/routes/-game-app.tsx", import.meta.url),
 );
 
 /** Line count of a file, wc -l semantics (newline characters). */
