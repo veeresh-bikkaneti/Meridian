@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { observeResize } from "../lib/observe-resize.ts";
+import { observeResize } from "../../lib/observe-resize.ts";
 
 /**
  * Cartographer's Plate PR3 — "more below" scroll cue (spec §5/§8.1).
@@ -14,7 +14,7 @@ import { observeResize } from "../lib/observe-resize.ts";
  * `role="region"` + an accessible name so keyboard users can reach and
  * scroll it (spec §8.1); the cue is only the visual hint.
  */
-import { BoundedText } from "./ui/bounded-text";
+import { BoundedText } from "./bounded-text";
 
 export function useMoreBelow<T extends HTMLElement>(): {
   ref: React.RefObject<T | null>;

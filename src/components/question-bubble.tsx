@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import { difficultyChip, type Difficulty } from "@/game/scoring";
 import { bubbleHeaderText } from "@/game/question-label";
 import { nameTier } from "@/game/place-name";
-import { PlaceNameText } from "@/components/place-name";
-import { ScrollCue, useMoreBelow } from "@/components/scroll-cue";
+import { PlaceNameText } from "@/components/ui/place-name";
+import { ScrollCue, useMoreBelow } from "@/components/ui/scroll-cue";
 import type { Edition } from "@/game/run";
 
 export type BubbleViewState = "open" | "collapsed" | "dismissed";

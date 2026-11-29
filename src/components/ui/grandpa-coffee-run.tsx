@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "./grandpa-coffee-run.css";
-import "./age-profile/age-profile.css";
+import "../age-profile/age-profile.css";
 import { TRAIL_QUIPS, playAsk, playTrail } from "./grandpa-ask.ts";
 import { BODY as COMET_BODY, BODY_LIGHT as COMET_BODY_LIGHT } from "./comet-mascot.tsx";
 import {
@@ -17,8 +17,8 @@ import {
   getStorageItem,
   setSessionStorageItem,
   setStorageItem,
-} from "../platform/storage/browser-storage.ts";
-import { STORAGE_KEYS } from "../platform/storage/keys.ts";
+} from "../../platform/storage/browser-storage.ts";
+import { STORAGE_KEYS } from "../../platform/storage/keys.ts";
 
 /**
  * Grandpa's Tasting Tour — animated donation scene on the Chart Room home.
@@ -106,7 +106,7 @@ import { STORAGE_KEYS } from "../platform/storage/keys.ts";
 const KOFI_URL = import.meta.env?.VITE_KOFI_URL?.trim() || undefined;
 
 const GrownUpGate = lazy(() =>
-  import("./ui/GrownUpGate.tsx").then((m) => ({ default: m.GrownUpGate })),
+  import("./GrownUpGate.tsx").then((m) => ({ default: m.GrownUpGate })),
 );
 
 // Slow stroll across the dotted path (the kettle pause freezes the

@@ -25,6 +25,7 @@ import { fileURLToPath } from "node:url";
 export const PATTERNS = [
   "src/game/loop/detective/**",
   "src/components/storyteller*",
+  "src/components/ui/storyteller*",
   "tests/e2e/detective*",
   "public/flags.json",
   "public/models/detective/**",

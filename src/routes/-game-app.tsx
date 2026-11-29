@@ -93,7 +93,7 @@ import { Button } from "@/components/ui/button";
 import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { RunStartNotice } from "@/components/run-start-notice";
-import { directionalHint } from "@/components/hint-logic";
+import { directionalHint } from "@/components/ui/hint-logic";
 import { canUseHint } from "@/game/age-profile/run-config.ts";
 import { RunSummaryCard } from "@/components/run-summary";
 import { RegionList, StartingView } from "@/components/region-list";

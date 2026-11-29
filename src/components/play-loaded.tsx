@@ -47,7 +47,7 @@ import { createDealer, poolForNewRun, seenStoreFor, mintSeed, wasClearedCelebrat
 import { resolveRunPool } from "@/game/pool";
 import { MapErrorBoundary } from "./map-error-boundary";
 import { Compass, Flag, Globe2, MapPin, MoreHorizontal } from "lucide-react";
-import { SoundToggle } from "./SoundToggle";
+import { SoundToggle } from "./ui/SoundToggle";
 import {
   FIRST_VISIT_QUEUE_KEY,
   STORAGE_KEYS,
@@ -76,13 +76,13 @@ import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useMemo, useRe
 import { Button } from "@/components/ui/button";
 import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
 import { QuestionBubble, type BubbleViewState } from "./question-bubble";
-import { HintPanel } from "./hint-panel";
+import { HintPanel } from "./ui/hint-panel";
 import { HighContrastToggle } from "./high-contrast-toggle";
-import { directionalHint } from "./hint-logic";
+import { directionalHint } from "./ui/hint-logic";
 import { canUseHint } from "@/game/age-profile/run-config.ts";
 import { ResultCard } from "./result-card";
 import { RunSummaryCard } from "./run-summary";
-import { ShareButton } from "./share-button";
+import { ShareButton } from "./ui/share-button";
 import { ReviewComplete } from "./review-complete";
 import { ClearedCelebrationDialog, type ClearedInfo } from "./cleared-celebration";
 import {

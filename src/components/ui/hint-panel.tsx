@@ -19,7 +19,7 @@
  * hint-logic.ts (mechanical directional nudge — no fabrication).
  */
 import { Lightbulb } from "lucide-react";
-import { CometEmblem } from "@/components/comet-emblem";
+import { CometEmblem } from "@/components/ui/comet-emblem";
 import {
   hintButtonState,
   mascotOffersHint,

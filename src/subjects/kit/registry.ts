@@ -12,10 +12,10 @@
  * The glob runs inside a function, the same way src/lib/flag-registry.ts
  * does, so plain Node can import selectReleased.
  */
-import type { AgeGroup, SubjectModule } from "./kit/types.ts";
+import type { AgeGroup, SubjectModule } from "./types.ts";
 
 const AGE_GROUPS = new Set<string>(["7-10", "10-18", "18+"]);
-const FOLDER = /^\.\/([^/]+)\/index\.ts$/;
+const FOLDER = /^\.\.?\/([^/]+)\/index\.ts$/;
 
 export type SubjectLoader = () => Promise<{ default?: unknown }>;
 
@@ -23,7 +23,7 @@ let cached: Record<string, SubjectLoader> | null = null;
 
 function discoverSubjectLoaders(): Record<string, SubjectLoader> {
   if (!cached) {
-    cached = import.meta.glob("./*/index.ts") as Record<string, SubjectLoader>;
+    cached = import.meta.glob("../*/index.ts") as Record<string, SubjectLoader>;
   }
   return cached;
 }

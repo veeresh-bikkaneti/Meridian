@@ -1,7 +1,7 @@
 /**
  * Journals subject module (Stream D, PR D1) — contract I1.
  *
- * Discovered by src/subjects/registry.ts from this folder. Released
+ * Discovered by src/subjects/kit/registry.ts from this folder. Released
  * progressively (owner rule, Nov 13): D1 ships the Lincoln Memorial,
  * three engineering and geography rows, and their 10-18 stretch items.
  * No clip movie is rendered yet, so each case shows the clip's caption

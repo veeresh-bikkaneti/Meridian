@@ -1,5 +1,5 @@
 import { Component, type ReactElement, type ReactNode } from "react";
-import { grandpaStaticUrl } from "./storyteller-lines";
+import { grandpaStaticUrl } from "./ui/storyteller-lines";
 import "./storyteller-home.css";
 
 // Storyteller banner shell — the lazy chunk's loading skeleton and error

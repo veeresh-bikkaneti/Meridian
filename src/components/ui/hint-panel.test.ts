@@ -5,7 +5,7 @@ import {
   canUseHint,
   hintButtonState,
   mascotOffersHint,
-} from "../game/age-profile/run-config.ts";
+} from "../../game/age-profile/run-config.ts";
 
 test("directionalHint points north for a northern place", () => {
   const bounds: [number, number, number, number] = [-125, 25, -66, 49];

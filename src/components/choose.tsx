@@ -18,14 +18,14 @@ import { CardFilm } from "./card-film";
 import type { CardFilmMedia } from "@/lib/card-film-media";
 import { GlobeChunkFallback } from "./home-globe";
 import { Compass, Flag, Globe2, MapPin } from "lucide-react";
-import { SoundToggle } from "./SoundToggle";
+import { SoundToggle } from "./ui/SoundToggle";
 import { playDifficultySelect } from "@/game/audio/sfx";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode, type RefObject } from "react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
 import { HighContrastToggle } from "./high-contrast-toggle";
-import { CometEmblem } from "./comet-emblem";
+import { CometEmblem } from "./ui/comet-emblem";
 import {
   confidenceText,
   createJournalRotation,

@@ -13,7 +13,7 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("./styles.css", import.meta.url), "utf8");
 const contact = readFileSync(new URL("./routes/contact.tsx", import.meta.url), "utf8");
-const grandpa = readFileSync(new URL("./components/grandpa-coffee-run.tsx", import.meta.url), "utf8");
+const grandpa = readFileSync(new URL("./components/ui/grandpa-coffee-run.tsx", import.meta.url), "utf8");
 
 /** Body of the CSS block whose selector starts with `marker`. */
 function blockBody(text: string, marker: string): string {

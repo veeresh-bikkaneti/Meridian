@@ -665,7 +665,7 @@ describe("result-card PR3 — three-zone scroll architecture", () => {
       "utf8",
     );
     assert.ok(
-      src.includes('} from "@/components/scroll-cue"'),
+      src.includes('} from "@/components/ui/scroll-cue"'),
       "the card must use the shared scroll-cue module",
     );
     assert.ok(

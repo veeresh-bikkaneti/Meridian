@@ -29,7 +29,7 @@
  *     staccato summary — so the gain is computed explicitly.)
  *
  * Caption == audio contract: the script extracts the `text` fields from
- * src/components/storyteller-lines.ts and REFUSES to render unless they
+ * src/components/ui/storyteller-lines.ts and REFUSES to render unless they
  * match the lines below character-for-character. Edit the copy in
  * storyteller-lines.ts first, then run this.
  *
@@ -81,7 +81,7 @@ function fail(msg) {
 /** Extract STORYTELLER_LINES text fields from the TS source (caption==audio gate). */
 async function readCaptionText() {
   const src = await fs.readFile(
-    join(repoRoot, "src/components/storyteller-lines.ts"),
+    join(repoRoot, "src/components/ui/storyteller-lines.ts"),
     "utf8",
   );
   const out = {};

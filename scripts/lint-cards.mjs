@@ -335,8 +335,8 @@ const BLOCK_TEXT_TAGS = new Set(["p", "h1", "h2", "h3", "dd", "dt", "pre", "a"])
 
 const TIER3_FILES = [
   "src/components/result-card.tsx",
-  "src/components/scroll-cue.tsx",
-  "src/components/storyteller.tsx",
+  "src/components/ui/scroll-cue.tsx",
+  "src/components/ui/storyteller.tsx",
 ];
 
 function shortPath(abs) {

@@ -12,7 +12,7 @@ const read = (rel: string) => readFileSync(join(repoRoot, rel), "utf8");
 describe("asset-base (extracted to lib)", () => {
   it("no re-export remains: every importer reads the defining module", () => {
     // TD-06.4: storyteller-lines no longer re-exports assetBase.
-    assert.doesNotMatch(read("src/components/storyteller-lines.ts"), /export \{ assetBase \}/);
+    assert.doesNotMatch(read("src/components/ui/storyteller-lines.ts"), /export \{ assetBase \}/);
     for (const [file, specifier] of [
       ["src/components/home-journal.ts", '"../lib/asset-base.ts"'],
       ["src/components/journal-movies.ts", '"../lib/asset-base.ts"'],

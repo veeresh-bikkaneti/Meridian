@@ -1,7 +1,7 @@
 /**
  * Math subject module (contract I1) — wave 1.
  *
- * Discovered by src/subjects/registry.ts from this folder. It is
+ * Discovered by src/subjects/kit/registry.ts from this folder. It is
  * `released: true`: a playable slice exists for every age band, so it
  * ships (owner rule, Nov 13: release progressively; educator review
  * runs alongside, after release). The case flow is reached through the

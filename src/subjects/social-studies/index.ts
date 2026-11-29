@@ -1,7 +1,7 @@
 /**
  * Social studies subject module (contract I1) — first live slice.
  *
- * Discovered by src/subjects/registry.ts from this folder. It is
+ * Discovered by src/subjects/kit/registry.ts from this folder. It is
  * `released: true`: a playable slice exists for every age band, so it
  * ships (owner rule, Nov 13: release progressively; educator review
  * runs alongside, after release). Reached through the "Why Do We

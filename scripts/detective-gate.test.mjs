@@ -108,6 +108,7 @@ test("README.md is not relevant and src/routes/-game-app.tsx is", () => {
   assert.equal(isRelevant(["src/subjects/shared/SubjectDetectiveHost.tsx"]), true);
   assert.equal(isRelevant(["src/components/ui/shell-registry.ts"]), true);
   assert.equal(isRelevant(["src/components/storyteller.tsx"]), true);
+  assert.equal(isRelevant(["src/components/ui/storyteller.tsx"]), true);
   assert.equal(isRelevant(["tests/e2e/detective-endings.spec.ts"]), true);
   assert.equal(isRelevant(["public/flags.json"]), true);
   assert.equal(isRelevant(["public/models/detective/holmes.glb"]), true);
