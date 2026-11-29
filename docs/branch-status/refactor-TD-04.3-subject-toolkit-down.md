@@ -29,7 +29,7 @@
 
 ## Next step
 
-Reviewer re-checks head `2f3f4832`; the owner merges per-PR on his word only. This seat does nothing further unless a fix brief arrives. Never merge, never mark ready.
+Reviewer re-checks head `eed76020` (code head `2f3f4832`; this commit is docs-only); the owner merges per-PR on his word only. This seat does nothing further unless a fix brief arrives. Never merge, never mark ready.
 
 ## Graph
 
