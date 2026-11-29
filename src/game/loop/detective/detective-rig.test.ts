@@ -46,8 +46,10 @@ const HOOKS_SOURCE = [
 
 register("data:text/javascript," + encodeURIComponent(HOOKS_SOURCE));
 
-const { HolmesRig, WatsonRig, HOLMES_POSES, WATSON_POSES, HIGH_FIVE_CONTACT, CELEBRATE_LAYOUT } =
-  (await import("./DetectivePair.tsx")) as typeof import("./DetectivePair.tsx");
+const { HolmesRig, WatsonRig, HIGH_FIVE_CONTACT, CELEBRATE_LAYOUT } =
+  (await import("../../../components/ui/DetectivePair.tsx")) as typeof import("../../../components/ui/DetectivePair.tsx");
+const { HOLMES_POSES, WATSON_POSES } =
+  (await import("./detective-poses.ts")) as typeof import("./detective-poses.ts");
 
 function renderHolmes(pose: (typeof HOLMES_POSES)[number], facing: "left" | "right", speaking = false) {
   return renderToString(createElement(HolmesRig, { pose, facing, speaking }));

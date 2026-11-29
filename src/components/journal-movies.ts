@@ -9,7 +9,7 @@
  * it: the mapping is fetched, the movies stream from the media repo.
  * Nothing is fetched before the first tap.
  */
-import { assetBase } from "./storyteller-lines.ts";
+import { assetBase } from "../lib/asset-base.ts";
 
 export interface JournalMovieEntry {
   duration: number;

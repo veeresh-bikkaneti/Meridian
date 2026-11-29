@@ -27,9 +27,8 @@ import {
   CELEBRATE_LAYOUT,
   HolmesRig,
   WatsonRig,
-  type HolmesPose,
-  type WatsonPose,
-} from "@/game/loop/detective/DetectivePair";
+} from "@/components/ui/DetectivePair";
+import { type HolmesPose, type WatsonPose } from "@/game/loop/detective/detective-poses.ts";
 import {
   CELEBRATE_JUMP_MS,
   CLAP_HOLD_MS,

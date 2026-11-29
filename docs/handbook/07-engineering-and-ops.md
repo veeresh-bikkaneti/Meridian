@@ -9,7 +9,7 @@
 - **App:** Vite + React + TypeScript — client-heavy single-page app. Homepage route (`src/routes/index.tsx`) renders `<GameApp />`; the home screen is the `Choose` component in `src/components/game-app.tsx`.
 - **Map:** MapLibre GL on satellite tiles, with a lighter **Scout Map** fallback for weak GPUs and tile failures (see 06 §4).
 - **Hero globe (v5):** Three.js `@0.160.0` as a **lazy chunk** — dynamic import only when the hero scrolls near (IntersectionObserver), DPR capped at 1.5, no post-processing, static fallback on reduced-motion / Save-Data / WebGL failure, full disposal on unmount.
-- **Hosting (dual):** Cloudflare Workers (`meridian.knowledgetest.workers.dev`) **and** GitHub Pages. The production build is `npm run build:pages` → `dist/client`, served under the `/Meridian/` base.
+- **Hosting:** Cloudflare Workers (`meridian.knowledgetest.workers.dev`) only. `npm run build:pages` → `dist/client` (static build under the `/Meridian/` base) remains a CI gate; it is not published anywhere.
 - **Flags:** static `public/flags.json` + `src/lib/flags.ts` (see §2).
 - **Tests:** node test runner for unit suites; Playwright for E2E against the built artifact via `serveBuiltArtifact` (route-interception serving `dist/client` at `http://127.0.0.1:4123/Meridian/` — see `tests/e2e/helpers.ts`).
 
@@ -60,7 +60,7 @@ Standing rules around those gates:
 
 **Veeresh, 2026-10-10: the pipeline must be receivable any time a user hits a problem.** Game → Worker → Discord is verified live.
 
-- **Worker:** `meridian-crash-report` at `https://meridian-crash-report.knowledgetest.workers.dev` (`/health`, `/ingest`). `npm run smoke:crash` exercises it (4/4) — except check 4, a known open failure on the workers.dev root (the watchdog markers are absent from the prerendered root HTML; they are present on the Pages shell / `_shell.html`), so do not read "(4/4)" as fully green. The receiver (`meridian-crash-report`) is a Cloudflare Worker deployed as a separate, explicit step — and it has only ever been deployed one way: a **manual API version upload** (every deployment in the Cloudflare API history is `source: api`, `triggered_by: upload`; ground truth API-verified 2026-10-21). `wrangler deploy` was never the mechanism; older doc wording prescribing it was wrong. Bindings ride **with** the version upload: a version that must carry the `DISCORD_WEBHOOK_URL` secret or the `TELEMETRY_COUNTS` KV binding gets them in its upload metadata. There is no "upload first, set the secret afterwards" step — naming a secret without a value is rejected (error 10021), and a script-level secret PUT is blocked (error 10215). Versions and deployments are managed with the ops helper `cf-version.py` (verbs: `list`, `get`, `deployments`, `deploy`), which lives outside this repo, in the crash-report watchdog goal's files. **Telemetry Phase 1 is LIVE** — it went live on 2026-10-21 (deployment `9bd9f669`, version `e3dc6b3b`); the live version carries the webhook as a secret binding in the upload, plus the KV binding. The old "re-set the secret after upload" blocker is therefore historical, not current. The game worker (`meridian`) deploys through Workers Builds on main.
+- **Worker:** `meridian-crash-report` at `https://meridian-crash-report.knowledgetest.workers.dev` (`/health`, `/ingest`). `npm run smoke:crash` exercises it (4/4) — except check 4, a known open failure on the workers.dev root (the watchdog markers are absent from the prerendered root HTML; they are present on the static `build:pages` shell / `_shell.html`), so do not read "(4/4)" as fully green. The receiver (`meridian-crash-report`) is a Cloudflare Worker deployed as a separate, explicit step — and it has only ever been deployed one way: a **manual API version upload** (every deployment in the Cloudflare API history is `source: api`, `triggered_by: upload`; ground truth API-verified 2026-10-21). `wrangler deploy` was never the mechanism; older doc wording prescribing it was wrong. Bindings ride **with** the version upload: a version that must carry the `DISCORD_WEBHOOK_URL` secret or the `TELEMETRY_COUNTS` KV binding gets them in its upload metadata. There is no "upload first, set the secret afterwards" step — naming a secret without a value is rejected (error 10021), and a script-level secret PUT is blocked (error 10215). Versions and deployments are managed with the ops helper `cf-version.py` (verbs: `list`, `get`, `deployments`, `deploy`), which lives outside this repo, in the crash-report watchdog goal's files. **Telemetry Phase 1 is LIVE** — it went live on 2026-10-21 (deployment `9bd9f669`, version `e3dc6b3b`); the live version carries the webhook as a secret binding in the upload, plus the KV binding. The old "re-set the secret after upload" blocker is therefore historical, not current. The game worker (`meridian`) deploys through Workers Builds on main.
 - **Event model** (`docs/observability.md`): field crashes on phones are usually *process kills* (jetsam) — no JS error fires. So the app keeps a **breadcrumb trail** in `sessionStorage` (last 12 milestones: boot → map ready → game loaded) and detects the crash by **asymmetry at next boot** (dirty clean-exit flag + a previous breadcrumb → one `suspected_crash` event carrying the previous trail).
 - Event types (all 14 — the client's `ObservabilityEventType` and the worker's accepted list are the same set, pinned equal by a drift test in `npm test`): the 5 crash-class types (`suspected_crash`, `boot_failure`, `js_error`, `unhandled_rejection`, `map_error`) forward immediately; `tile_failed` and `webgl_context_lost` (hiccup-class) and `storyteller_shown` plus the five `narration_*` types (funnel-class) are counted only; `recovery_outcome` is counted always and forwarded only on `repeat_failure`. History: the six funnel types were emitted from #108 on but the worker rejected them (400, silently dropped) until #194 wave 2 (PR #311); an earlier line here called them "client-side only" — that was wrong, they were always sent.
 - **Privacy:** no PII, no coordinates, no guess content, no stack traces — error name + message only, truncated; per-tab random session id; client hard-caps events at 4096 bytes. Delivery is at-most-once; with no endpoint configured the emitter is a complete no-op.
@@ -119,8 +119,7 @@ flowchart LR
     end
     subgraph "Deploy & hosting"
         GH[GitHub repo<br/>main branch]
-        Actions[GitHub Actions<br/>CI + build:pages]
-        Pages[GitHub Pages<br/>static host]
+        Actions[GitHub Actions<br/>CI + build:pages gate]
         WB[Cloudflare<br/>Workers Builds]
         Worker[meridian worker<br/>meridian.*.workers.dev<br/>stamped meridian-&lt;sha&gt;]
     end
@@ -132,9 +131,8 @@ flowchart LR
         Flags[public/flags.json<br/>network-first via SW]
     end
 
-    GH --> Actions --> Pages
+    GH --> Actions
     GH --> WB --> Worker
-    Browser --> Pages
     Browser --> Worker
     Flags --> Browser
     Browser -->|sendBeacon/fetch<br/>at-most-once, no PII| CrashW --> Discord

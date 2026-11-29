@@ -25,7 +25,6 @@
  */
 
 import { assetBase } from "../lib/asset-base.ts";
-export { assetBase } from "../lib/asset-base.ts";
 
 export interface StorytellerLine {
   /** Exact caption text shown in the caption card. */

@@ -1,10 +1,10 @@
+import { resetContactStateForTests } from "../harness/module-seams.ts";
 import http from "node:http";
 import { test, expect, type Page, type Locator } from "playwright/test";
-import { serveBuiltArtifact, APP_NO_IDLE } from "./helpers";
+import { serveBuiltArtifact, APP_NO_IDLE, answerFirstVisitQueue } from "./helpers";
 import {
   handleContactRequest,
   readContactRuntimeEnv,
-  resetContactStateForTests,
 } from "../../src/lib/contact/contact-handler.server";
 
 /**
@@ -155,6 +155,13 @@ test("full-stack E2E: contact form exercises all moving parts (flags, gate, real
   let simulatedClientIp = "198.51.100.10";
   const serverResponses: Array<{ status: number; body: unknown; headers: Record<string, string> }> =
     [];
+  const browserPosts: Array<{
+    method: string;
+    contentType: string | null;
+    cookie: string | null;
+    referer: string | null;
+    origin: string | null;
+  }> = [];
 
   try {
     // Wire the browser's requests to https://meridian.knowledgetest.workers.dev/api/contact
@@ -168,6 +175,13 @@ test("full-stack E2E: contact form exercises all moving parts (flags, gate, real
       }
       const method = pwReq.method();
       const rawBody = pwReq.postDataBuffer();
+      browserPosts.push({
+        method,
+        contentType: headers.get("content-type"),
+        cookie: headers.get("cookie"),
+        referer: headers.get("referer"),
+        origin: headers.get("origin"),
+      });
       const webReq = new Request(pwReq.url(), {
         method,
         headers,
@@ -198,6 +212,11 @@ test("full-stack E2E: contact form exercises all moving parts (flags, gate, real
 
     // Moving Part 1 & 2: Navigate to /contact, fetch real /flags.json, and unlock GrownUpGate
     await page.goto(APP_NO_IDLE);
+    // The boot splash paints the shared footer too, so the contact link
+    // exists twice until the home screen replaces the splash. The tour
+    // button renders only in the home footer — wait for it, as the
+    // footer-links test above does, so the click names one element.
+    await expect(page.getByTestId("take-tour-link")).toBeVisible();
     await page.getByTestId("contact-link").click();
     await expect(page).toHaveURL(/\/contact$/);
 
@@ -251,6 +270,13 @@ test("full-stack E2E: contact form exercises all moving parts (flags, gate, real
     expect(serverResponses[0].status).toBe(200);
     expect(serverResponses[0].body).toEqual({ ok: true, stored: true });
     expect(serverResponses[0].headers["access-control-allow-origin"]).toBe("http://127.0.0.1:4123");
+    // The post rides the shared transport with no cookies and no referrer.
+    // Origin stays: the server's CORS and Origin guard still sees the page.
+    expect(browserPosts[0]?.method).toBe("POST");
+    expect(browserPosts[0]?.contentType).toContain("application/json");
+    expect(browserPosts[0]?.cookie).toBeNull();
+    expect(browserPosts[0]?.referer).toBeNull();
+    expect(browserPosts[0]?.origin).toBe("http://127.0.0.1:4123");
 
     expect(webhookReceiver.calls).toHaveLength(1);
     expect(webhookReceiver.calls[0].method).toBe("POST");
@@ -435,6 +461,11 @@ test("contact form fails closed if flags.json omits contactEndpoint", async ({ c
   });
 
   await page.goto(APP_NO_IDLE);
+  // Same settle wait as the full-stack test above: the boot splash
+  // paints the shared footer too, so the contact link exists twice
+  // until the home screen replaces the splash; the tour button
+  // renders only in the home footer.
+  await expect(page.getByTestId("take-tour-link")).toBeVisible();
   await page.getByTestId("contact-link").click();
   await expect(page).toHaveURL(/\/contact$/);
 
@@ -561,11 +592,10 @@ test("home UX polish across 6 viewports: unified map-mode pill, whole-card journ
   // which is the point. A first-visit player answers it in one tap
   // before touching the page — do the same here, up front. No
   // assertion below changes; only the answer moved earlier.
-  const readAloudSheet = page.getByTestId("first-visit-queue");
-  if ((await readAloudSheet.count()) > 0 && (await readAloudSheet.getAttribute("data-prompt-id")) === "read-aloud-sheet") {
-    await readAloudSheet.getByRole("button", { name: /Never/ }).click();
-    await expect(page.locator('[data-prompt-id="read-aloud-sheet"]')).toHaveCount(0);
-  }
+  // The invite above is already dismissed, so the helper's invite
+  // step is a no-op here; its sheet step is exactly the answer this
+  // block used to hand-roll.
+  await answerFirstVisitQueue(page);
 
   for (const [w, h] of viewports) {
     await page.setViewportSize({ width: w, height: h });

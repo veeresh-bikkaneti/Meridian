@@ -30,7 +30,39 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const gameAppSource = readFileSync(join(here, "game-app.tsx"), "utf8");
+const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
+// Step 7 (TD-06.7): openRun lives in use-run-controller.ts now.
+const runControllerSource = readFileSync(join(here, "use-run-controller.ts"), "utf8");
+// Step 14 (TD-06.10): the TrailScreen lazy factory and the leave
+// wiring live in src/game/coldtrail/ColdTrailHost.tsx now.
+const coldTrailHostSource = readFileSync(
+  join(here, "../game/coldtrail/ColdTrailHost.tsx"),
+  "utf8",
+);
+// Step 15 (TD-06.11): the LoopScreen lazy factory and the leave
+// wiring live in src/game/loop/GeoDetectiveHost.tsx now.
+const geoDetectiveHostSource = readFileSync(
+  join(here, "../game/loop/GeoDetectiveHost.tsx"),
+  "utf8",
+);
+// TD-06.15b: the SatelliteMap lazy factory lives in
+// src/map/satellite-map-host.tsx now.
+const satelliteMapHostSource = readFileSync(
+  join(here, "../map/satellite-map-host.tsx"),
+  "utf8",
+);
+// TD-06.16: the home screen (Choose) lives in choose.tsx now.
+const chooseSource = readFileSync(join(here, "choose.tsx"), "utf8");
+// TD-06.14 (review finding 4 on #634): the SubjectPicker lazy
+// factory lives in src/subjects/shared/SubjectsHost.tsx now.
+const subjectsHostSource = readFileSync(
+  join(here, "../subjects/shared/SubjectsHost.tsx"),
+  "utf8",
+);
+const chunkReloadNoticeSource = readFileSync(
+  join(here, "use-chunk-reload-notice.ts"),
+  "utf8",
+);
 const loopMapSource = readFileSync(
   join(here, "../game/loop/LoopMap.tsx"),
   "utf8",
@@ -59,19 +91,19 @@ describe("F2 lazy boundary — Loop/Trail are not eagerly imported", () => {
 
   it("both screens are declared via React.lazy over a dynamic import", () => {
     assert.ok(
-      gameAppSource.includes("const LoopScreen = lazy("),
+      geoDetectiveHostSource.includes("const LoopScreen = lazy("),
       "LoopScreen must be a React.lazy component",
     );
     assert.ok(
-      gameAppSource.includes("const TrailScreen = lazy("),
+      coldTrailHostSource.includes("const TrailScreen = lazy("),
       "TrailScreen must be a React.lazy component",
     );
     assert.ok(
-      gameAppSource.includes('import("@/game/loop/LoopScreen")'),
+      geoDetectiveHostSource.includes('import("@/game/loop/LoopScreen")'),
       "the Loop loader must dynamically import the LoopScreen module",
     );
     assert.ok(
-      gameAppSource.includes('import("@/game/coldtrail/TrailScreen")'),
+      coldTrailHostSource.includes('import("@/game/coldtrail/TrailScreen")'),
       "the Trail loader must dynamically import the TrailScreen module",
     );
   });
@@ -113,7 +145,7 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
     );
   });
 
-  it("the loopOpen branch renders LoopScreen inside Suspense + MapErrorBoundary", () => {
+  it("the loopOpen branch renders the GeoDetective host inside Suspense + MapErrorBoundary", () => {
     const branch = segment(gameAppSource, "if (loopOpen) {", "if (coldTrailOpen) {");
     // #210: the boundary carries the surface name for its card copy.
     assert.ok(branch.includes('<MapErrorBoundary surface="GeoDetective">'), "loop branch needs the chunk-failure boundary");
@@ -121,7 +153,22 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       branch.includes('<Suspense fallback={<SessionLoadingFallback label="Loading GeoDetective…" />}>'),
       "loop branch must show the destination-named session fallback while the chunk loads",
     );
-    assert.ok(branch.includes("<LoopScreen"), "loop branch must render LoopScreen");
+    assert.ok(branch.includes("<GeoDetectiveHost"), "loop branch must render GeoDetectiveHost");
+    assert.ok(
+      branch.includes("onLeave={() => setLoopOpen(false)}"),
+      "the host's leave callback must clear the shell's open state",
+    );
+    assert.ok(
+      geoDetectiveHostSource.includes("<LoopScreen"),
+      "the host must render LoopScreen",
+    );
+    // Step 15 (TD-06.11): the leave wiring is split — the host
+    // clears the persisted flag, then the shell callback it was
+    // handed clears the open state.
+    assert.ok(
+      geoDetectiveHostSource.includes("writeLoopOpen(false);"),
+      "leaving GeoDetective must clear the persisted flag (host leave wiring)",
+    );
     // Boundary outside Suspense, mirroring the SatelliteMap render site.
     assert.ok(
       branch.indexOf("<MapErrorBoundary") < branch.indexOf("<Suspense"),
@@ -129,7 +176,7 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
     );
   });
 
-  it("the coldTrailOpen branch renders TrailScreen inside Suspense + MapErrorBoundary", () => {
+  it("the coldTrailOpen branch renders the Cold Trail host inside Suspense + MapErrorBoundary", () => {
     const branch = segment(
       gameAppSource,
       "if (coldTrailOpen) {",
@@ -140,7 +187,11 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       branch.includes('<Suspense fallback={<SessionLoadingFallback label="Loading Cold Trail…" />}>'),
       "trail branch must show the destination-named session fallback while the chunk loads",
     );
-    assert.ok(branch.includes("<TrailScreen"), "trail branch must render TrailScreen");
+    assert.ok(branch.includes("<ColdTrailHost"), "trail branch must render ColdTrailHost");
+    assert.ok(
+      coldTrailHostSource.includes("<TrailScreen"),
+      "the host must render TrailScreen",
+    );
   });
 
   it("BootSplash survives ONLY at the boot !ready gate (PR #203 panel)", () => {
@@ -190,9 +241,16 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       gameAppSource.includes("writeColdTrailOpen(true); setColdTrailOpen(true);"),
       "opening Cold Trail must persist the flag",
     );
+    // Step 14 (TD-06.10): the leave wiring is split — the host
+    // clears the persisted flag, then the shell callback it was
+    // handed clears the open state.
     assert.ok(
-      gameAppSource.includes("writeColdTrailOpen(false); setColdTrailOpen(false);"),
-      "leaving/resetting Cold Trail must clear the persisted flag with the state",
+      coldTrailHostSource.includes("writeColdTrailOpen(false);"),
+      "leaving Cold Trail must clear the persisted flag (host leave wiring)",
+    );
+    assert.ok(
+      gameAppSource.includes("<ColdTrailHost onLeave={() => setColdTrailOpen(false)} />"),
+      "the host's leave callback must clear the shell's open state",
     );
   });
 });
@@ -223,11 +281,19 @@ describe("Core F-4 — no component prefetch; territory-data prefetch kept", () 
       !gameAppSource.includes("void loadTrailScreen().catch"),
       "no fire-and-forget component import may remain for Trail",
     );
+    assert.ok(
+      !coldTrailHostSource.includes("void loadTrailScreen().catch"),
+      "no fire-and-forget component import may remain for Trail (host)",
+    );
+    assert.ok(
+      !geoDetectiveHostSource.includes("void loadLoopScreen().catch"),
+      "no fire-and-forget component import may remain for Loop (host)",
+    );
   });
 
   it("the home case-card buttons fire the territory-data prefetch on hover, focus, and pointerdown", () => {
-    const loopButton = segment(gameAppSource, "onClick={onLoop}", "</button>");
-    const trailButton = segment(gameAppSource, "onClick={onColdTrail}", "</button>");
+    const loopButton = segment(chooseSource, "onClick={onLoop}", "</button>");
+    const trailButton = segment(chooseSource, "onClick={onColdTrail}", "</button>");
     for (const [name, button] of [
       ["GeoDetective", loopButton],
       ["Cold Trail", trailButton],
@@ -250,25 +316,25 @@ describe("#209 — every gameplay chunk load is timeout-bounded", () => {
   // places+territory await. Removing any wrap reopens the hang.
   it("the lazy factories for Loop, Trail, and the satellite map race withChunkTimeout", () => {
     assert.ok(
-      gameAppSource.includes('withChunkTimeout(import("./home-globe"), "the home globe")'),
+      chooseSource.includes('withChunkTimeout(import("./home-globe"), "the home globe")'),
       "the home globe's lazy load must be timeout-bounded too — a hang lands on its chunk fallback (#209)",
     );
     assert.ok(
-      gameAppSource.includes('withChunkTimeout(loadLoopScreen(), "GeoDetective screen")'),
+      geoDetectiveHostSource.includes('withChunkTimeout(loadLoopScreen(), "GeoDetective screen")'),
       "LoopScreen's lazy load must be timeout-bounded (#209)",
     );
     assert.ok(
-      gameAppSource.includes('withChunkTimeout(loadTrailScreen(), "Cold Trail screen")'),
+      coldTrailHostSource.includes('withChunkTimeout(loadTrailScreen(), "Cold Trail screen")'),
       "TrailScreen's lazy load must be timeout-bounded (#209)",
     );
     assert.ok(
-      gameAppSource.includes('withChunkTimeout(import("@/map/satellite-map"), "Satellite map")'),
+      satelliteMapHostSource.includes('withChunkTimeout(import("@/map/satellite-map"), "Satellite map")'),
       "the satellite map's lazy load must be timeout-bounded (#209)",
     );
   });
 
   it("openRun races its places+territory await, so a hang lands in the existing start-error catch", () => {
-    const openRun = segment(gameAppSource, "const openRun = useCallback(", "// \"Try again\" on the in-run start-failure box");
+    const openRun = segment(runControllerSource, "const openRun = useCallback(", "const startReview = useCallback(");
     assert.ok(
       openRun.includes("await withChunkTimeout("),
       "openRun's chunk await must be timeout-bounded (#209)",
@@ -294,27 +360,39 @@ describe("arena Phase 2 (PR #532): boundary-less hosts and notice timing", () =>
   });
 
   it("F4: JournalPlayer is wrapped in its fail-closed local boundary, so Home survives its chunk failure", () => {
-    assert.ok(gameAppSource.includes("<JournalBoundary>"), "the journal player must fail closed in place");
-    assert.ok(gameAppSource.includes("</JournalBoundary>"), "the journal boundary must close around the player");
+    assert.ok(chooseSource.includes("<JournalBoundary>"), "the journal player must fail closed in place");
+    assert.ok(chooseSource.includes("</JournalBoundary>"), "the journal boundary must close around the player");
   });
 
   it("F4: GlobeChunkFallback marks itself so the recovery handler stands down", () => {
+    // TD-06.16: the fallback lives in home-globe.tsx now (choose.tsx
+    // only imports the component — a components/root file may not
+    // import @/assets/** directly).
+    const homeGlobeSource = readFileSync(join(here, "home-globe.tsx"), "utf8");
     assert.ok(
-      gameAppSource.includes('data-chunk-fallback="globe"'),
+      homeGlobeSource.includes('data-chunk-fallback="globe"'),
       "the globe's graceful fallback must carry data-chunk-fallback",
     );
   });
 
   it("F7d: the chunk-reload notice is consumed at the ready point, not in the mount effect", () => {
-    const readyEffect = segment(gameAppSource, "if (ready && !readySignaledRef.current) {", "}, [ready]);");
+    // TD-06.5: the consume lives in the useChunkReloadNotice hook now;
+    // game-app calls the hook's consume at the same ready point, and the
+    // hook module holds the one chunk-recovery consume.
+    const readyEffect = segment(gameAppSource, "if (ready && !readySignaledRef.current) {", "}, [ready, consumeChunkReloadNoticeOnce]);");
     assert.ok(
-      readyEffect.includes("consumeChunkReloadNotice()"),
+      readyEffect.includes("consumeChunkReloadNoticeOnce()"),
       "consume must ride the __meridian_ready signal so a mount-then-stall page keeps its notice for the watchdog",
     );
     assert.equal(
-      gameAppSource.split("consumeChunkReloadNotice()").length - 1,
+      gameAppSource.split("consumeChunkReloadNoticeOnce()").length - 1,
       1,
-      "exactly one consume site",
+      "exactly one consume site in game-app",
+    );
+    assert.equal(
+      chunkReloadNoticeSource.split("consumeChunkReloadNotice()").length - 1,
+      1,
+      "exactly one chunk-recovery consume site, inside the hook",
     );
   });
 
@@ -322,5 +400,71 @@ describe("arena Phase 2 (PR #532): boundary-less hosts and notice timing", () =>
     const notice = segment(gameAppSource, "const loadNotice = startError ? (", "const discardedNoticeEl");
     assert.ok(notice.includes("Try again"), "the non-stale menu card must not be button-less");
     assert.ok(notice.includes("window.location.reload()"), "the menu card's button is a plain reload, like the in-run variant");
+  });
+});
+
+describe("TD-06.14 — SubjectsHost keeps SubjectPicker lazy", () => {
+  // Review finding 4 on #634: nothing pinned that the picker still
+  // loads lazily. A static import would drag the whole subjects
+  // chunk (cases + media) into the preloaded route chunk and every
+  // home visit would pay for it. The picker is why-learn-card intent
+  // only, so it loads through React.lazy behind the composer's
+  // Suspense + MapErrorBoundary.
+  it("SubjectsHost has no static import of SubjectPicker", () => {
+    // G3 (PR B): the alias path is the same violation as the
+    // relative path — a static import by either spelling drags the
+    // subjects chunk into the preloaded route chunk.
+    // TD-06.16 (owner-ruling follow-up): ANY specifier ending in
+    // SubjectPicker is the same violation — "../shared/SubjectPicker",
+    // "@/subjects/SubjectPicker", "./deep/nested/SubjectPicker", or a
+    // bare "SubjectPicker" all statically pull the chunk in. The
+    // specifier pattern is (optional path prefix ending in "/") +
+    // "SubjectPicker", so no path spelling escapes it. A dynamic
+    // import() is not a static import (no `from`, no whitespace
+    // after `import`), so the lazy loader below still passes.
+    // TD-06.16 (polish): the specifier may also end in
+    // "SubjectPicker.tsx" — the ".tsx" suffix is the same module,
+    // so the pattern allows an optional ".tsx" before the quote.
+    assert.ok(
+      !/import\s+[^(\n]*from\s+["'](?:[^"']*\/)?SubjectPicker(?:\.tsx)?["']/.test(subjectsHostSource),
+      "SubjectPicker must not be statically imported (it drags the subjects chunk in)",
+    );
+    assert.ok(
+      !/import\s+["'](?:[^"']*\/)?SubjectPicker(?:\.tsx)?["']/.test(subjectsHostSource),
+      "SubjectPicker must not be side-effect imported either",
+    );
+  });
+
+  it("SubjectPicker is not re-exported, by any path ending in SubjectPicker", () => {
+    // S1 (review finding on #636): a re-export is the same violation
+    // as a static import — `export … from "./SubjectPicker"` (or the
+    // aliased spelling) statically pulls the subjects chunk into the
+    // preloaded route chunk, so the guard fails on both. A type-only
+    // re-export (`export type { … } from …`) is erased at compile
+    // time and stays allowed.
+    // TD-06.16 (owner-ruling follow-up): the specifier is generalized
+    // to ANY path ending in SubjectPicker — `export * from
+    // "../shared/SubjectPicker"` and every other spelling fail too.
+    // TD-06.16 (polish): the specifier may also end in
+    // "SubjectPicker.tsx" — the ".tsx" suffix is the same module.
+    assert.ok(
+      !/export\s+(?:\{[^}]*\}|\*(?:\s+as\s+\w+)?)\s+from\s+["'](?:[^"']*\/)?SubjectPicker(?:\.tsx)?["']/.test(subjectsHostSource),
+      "SubjectPicker must not be re-exported (a re-export statically pulls the subjects chunk in)",
+    );
+  });
+
+  it("SubjectPicker loads only through a dynamic import() inside React.lazy", () => {
+    assert.ok(
+      subjectsHostSource.includes('import("./SubjectPicker")'),
+      "the picker loader must dynamically import the SubjectPicker module",
+    );
+    assert.ok(
+      subjectsHostSource.includes("const SubjectPickerScreen = lazy("),
+      "SubjectPicker must be a React.lazy component",
+    );
+    assert.ok(
+      subjectsHostSource.includes('withChunkTimeout(loadSubjectPicker(), "Subject picker screen")'),
+      "the picker load must be timeout-bounded (#209)",
+    );
   });
 });

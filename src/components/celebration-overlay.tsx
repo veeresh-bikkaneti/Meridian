@@ -21,24 +21,6 @@ import {
   type CelebrationVariant,
 } from "./celebration-copy";
 
-// The copy constant lives in celebration-copy.ts (pure data, unit-testable);
-// it is re-exported here so app code imports it from the overlay module.
-export {
-  CELEBRATION_COPY,
-  celebrationFromSearch,
-  celebrationSeamSpec,
-  celebrationSpec,
-  deckCompleteCelebrationSpec,
-  hasCelebratedFirstWin,
-  markFirstWinCelebrated,
-} from "./celebration-copy";
-export type {
-  CelebrationMomentKey,
-  CelebrationSpec,
-  CelebrationVariant,
-} from "./celebration-copy";
-export type { CharacterName } from "./characters";
-
 export type CelebrationOverlayProps = {
   variant: CelebrationVariant;
   character: CharacterName;

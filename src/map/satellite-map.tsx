@@ -21,17 +21,17 @@ import {
 import { mountStarfield } from "./starfield.ts";
 import { buildScoutStyle } from "./scout-style.ts";
 import { ScoutFallbackMap } from "./scout-fallback.tsx";
-import { isCoarsePointer, mapOptionsForDevice, revealZoomCap, settleZoomCap, SCOUT_MAX_ZOOM_FLAT, SCOUT_MAX_ZOOM_GLOBE } from "./map-options.ts";
+import { isCoarsePointer, mapOptionsForDevice, revealZoomCap, settleZoomCap, SCOUT_MAX_ZOOM_FLAT, SCOUT_MAX_ZOOM_GLOBE } from "../lib/map-options.ts";
 import { SCOUT_UPGRADE_SOAK_MS, type MapMode } from "./capability.ts";
 import { emitTileFailed, emitWebglContextLost, recordMilestone, recordTileErrors } from "@/lib/observability";
+import { harnessAttachMap } from "@/lib/harness-bus";
 import { isWebgl2Unavailable } from "@/lib/webgl2-unavailable";
 export { isWebgl2Unavailable } from "@/lib/webgl2-unavailable";
 import { createTapTracker } from "./tap-tracker.ts";
 import { INITIAL_TILE_STATUS, tileStatusReducer, type TileStatus } from "./tile-status.ts";
 import { nextTileFallbackAction } from "./tile-fallback.ts";
-import { TILE_FALLBACK_COPY } from "./tile-fallback-copy.ts";
+import { TILE_FALLBACK_COPY } from "@/lib/tile-fallback-copy.ts";
 import { variationLine, type MapPoint } from "./variation.ts";
-import type { LengthUnit } from "@/game/units";
 import {
   GLOBE_HOME,
   SPIN_DURATION_MS,
@@ -74,27 +74,10 @@ const PROJECTION_MORPH: ProjectionSpecification["type"] = [
 const CHROME =
   "backdrop-blur-[14px] bg-[rgba(10,12,16,0.72)] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]";
 
-export type MapMark = { lon: number; lat: number; tone: "aim" | "pin" | "spot" };
-
-export type MapVariation = {
-  pin: MapPoint;
-  spot: MapPoint;
-  kilometers: number;
-  radiusKm: number;
-  /** Unit for the miss-line map pill, from unitForEdition — same as the result headline. */
-  unit: LengthUnit;
-};
-
-/**
- * PBI-5: a captured map viewport for state-preserving remounts (the
- * webglcontextlost → Scout Map switch). Re-opens mid-SPACE — center, zoom
- * AND projection — instead of replaying the intro.
- */
-export interface ScoutRestoreView {
-  center: [number, number];
-  zoom: number;
-  projection: "globe" | "mercator";
-}
+// The shared map view types moved down to src/lib (step 8, TD-06.8);
+// they are re-exported here for this module's existing importers.
+export type { MapMark, MapVariation, ScoutRestoreView } from "../lib/map-view-types.ts";
+import type { MapMark, MapVariation, ScoutRestoreView } from "../lib/map-view-types.ts";
 
 const EMPTY = { type: "FeatureCollection" as const, features: [] };
 
@@ -429,12 +412,8 @@ export function SatelliteMap(props: {
   marks?: readonly MapMark[];
   variation?: MapVariation | null;
   /**
-   * E2E hook (DOM contract, follows the data-zoom/data-tile-status pattern):
-   * the current place's true-spot coordinates. The adapter exposes
-   * `__spotScreen()` on the wrapper element, projecting the spot to
-   * wrapper-relative CSS pixels through the live camera so specs can tap
-   * exact spots deterministically (e.g. a guaranteed hit). Null when there
-   * is no active place.
+   * The current place's true-spot coordinates. Null when there is
+   * no active place.
    */
   spot?: { lon: number; lat: number } | null;
   /**
@@ -559,7 +538,7 @@ export function SatelliteMap(props: {
   const suppressNextZoomEndRef = useRef(false);
   // Map center mirror for the DOM contract (data-center-lng/lat). Written on
   // moveend — cheap, stable between gestures, and precise enough (4 decimals
-  // ≈ 11 m) for E2E drag assertions. data-zoom stays rounded for the existing
+  // ≈ 11 m) for drag checks drag assertions. data-zoom stays rounded for the existing
   // zoom-control consumers.
   const [center, setCenter] = useState({ lng: 0, lat: 0 });
   // moveend fires after every gesture — including pure zooms that leave the
@@ -907,7 +886,7 @@ export function SatelliteMap(props: {
     mapModeRef.current = mapMode;
     // Secondary jetsam mitigation: cap the WebGL canvas pixel ratio at
     // 1.5 on coarse-pointer (touch) devices and bound the tile cache —
-    // see src/map/map-options.ts (unit-tested policy). Scout Map caps the
+    // see src/lib/map-options.ts (unit-tested policy). Scout Map caps the
     // pixel ratio at 1 instead (PBI-2).
     const deviceMapOptions = mapOptionsForDevice({
       coarsePointer: isCoarsePointer(),
@@ -1039,65 +1018,38 @@ export function SatelliteMap(props: {
       // Canvas unavailable — the map error boundary covers construction.
     }
 
-    // E2E hook (DOM contract): project the current spot to wrapper-relative
-    // CSS pixels through the live camera. Specs use it to tap exact spots
-    // deterministically (e.g. a guaranteed hit). Returns null when there is
-    // no active place. The closure reads spotRef/mapRef so it always sees
-    // the current place and camera.
     const wrapperEl = wrapperRef.current!;
-    (
-      wrapperEl as unknown as {
-        __spotScreen?: () => { x: number; y: number } | null;
-      }
-    ).__spotScreen = () => {
-      const spot = spotRef.current;
-      const liveMap = mapRef.current;
-      if (!spot || !liveMap) return null;
-      const p = liveMap.project([spot.lon, spot.lat]);
-      const containerRect = liveMap.getCanvasContainer().getBoundingClientRect();
-      const wrapperRect = wrapperEl.getBoundingClientRect();
-      return {
-        x: p.x + (containerRect.left - wrapperRect.left),
-        y: p.y + (containerRect.top - wrapperRect.top),
-      };
-    };
-
-    // E2E seam (mirrors __spotScreen): project an arbitrary lon/lat to
-    // wrapper-relative screen coordinates so specs can tap deterministic
-    // geographic points (e.g. a miss pin on a named place for the
-    // pin-compare-line assertions). Inert in production.
-    (
-      wrapperEl as unknown as {
-        __project?: (lon: number, lat: number) => { x: number; y: number } | null;
-      }
-    ).__project = (lon: number, lat: number) => {
-      const liveMap = mapRef.current;
-      if (!liveMap) return null;
-      const p = liveMap.project([lon, lat]);
-      const containerRect = liveMap.getCanvasContainer().getBoundingClientRect();
-      const wrapperRect = wrapperEl.getBoundingClientRect();
-      return {
-        x: p.x + (containerRect.left - wrapperRect.left),
-        y: p.y + (containerRect.top - wrapperRect.top),
-      };
-    };
-
-    // E2E seam (mirrors __spotScreen): expose a read-only list of the live
-    // map's layer ids so specs can assert the painted boundary band without
-    // touching the network buffer. Returns null when the map is not up.
-    // Inert in production. Deliberately read-only: it reports actual map
-    // state via getStyle().layers and never recomputes which band *should*
-    // paint — that would test the seam, not the product.
-    (
-      wrapperEl as unknown as {
-        __boundaryBand?: () => { layers: string[] } | null;
-      }
-    ).__boundaryBand = () => {
-      const liveMap = mapRef.current;
-      if (!liveMap) return null;
-      const layers = liveMap.getStyle()?.layers.map((l) => l.id) ?? [];
-      return { layers };
-    };
+    harnessAttachMap(wrapperEl, {
+      spotScreen: () => {
+        const spot = spotRef.current;
+        const liveMap = mapRef.current;
+        if (!spot || !liveMap) return null;
+        const p = liveMap.project([spot.lon, spot.lat]);
+        const containerRect = liveMap.getCanvasContainer().getBoundingClientRect();
+        const wrapperRect = wrapperEl.getBoundingClientRect();
+        return {
+          x: p.x + (containerRect.left - wrapperRect.left),
+          y: p.y + (containerRect.top - wrapperRect.top),
+        };
+      },
+      project: (lon, lat) => {
+        const liveMap = mapRef.current;
+        if (!liveMap) return null;
+        const p = liveMap.project([lon, lat]);
+        const containerRect = liveMap.getCanvasContainer().getBoundingClientRect();
+        const wrapperRect = wrapperEl.getBoundingClientRect();
+        return {
+          x: p.x + (containerRect.left - wrapperRect.left),
+          y: p.y + (containerRect.top - wrapperRect.top),
+        };
+      },
+      boundaryBand: () => {
+        const liveMap = mapRef.current;
+        if (!liveMap) return null;
+        const layers = liveMap.getStyle()?.layers.map((l) => l.id) ?? [];
+        return { layers };
+      },
+    });
 
     // Design §2: the starfield mounts behind the map container (first child
     // of the wrapper, own absolute positioning + dark fallback, canvases

@@ -53,9 +53,6 @@ import {
   type Who3D,
 } from "@/game/loop/detective/pair3d.ts";
 import { HOLMES_POSES, WATSON_POSES, type HolmesPose, type WatsonPose } from "@/game/loop/detective/detective-poses.ts";
-export { HOLMES_POSES, WATSON_POSES, type HolmesPose, type WatsonPose } from "@/game/loop/detective/detective-poses.ts";
-
-
 
 export type DetectiveFacing = "left" | "right";
 

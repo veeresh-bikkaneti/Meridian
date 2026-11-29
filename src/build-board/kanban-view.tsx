@@ -8,37 +8,51 @@
  * cards. A story expands into its subtasks; subtasks never
  * render as top-level cards.
  *
- * Data flow, three stages, each labelled by the stamp:
- *  1. The bundled snapshot (kanban.json, via loadSnapshot)
- *     renders first — "snapshot from <asOf>".
- *  2. On mount the per-deploy public snapshot
- *     (loadPublicSnapshot: build-board.json, refreshed every
- *     deploy) swaps in when it validates — "snapshot · built
- *     <builtAt>". Any failure keeps the bundled copy.
- *  3. The live overlay (loadKanbanLive) applies on top of
- *     whichever snapshot is showing: applyOverlay moves
- *     subtasks, story columns are recomputed with storyRollup
- *     (the stored rollup is never trusted), stories whose
- *     column changed FLIP to their new home within the motion
- *     budget, and the stamp turns live — "live · checked
- *     <time>". A failed check keeps the last good state under
- *     its snapshot label: the board never claims to be live
- *     when it is not.
+ * Data flow:
+ *  1. Ask GitHub for pulls, branches and open bug issues
+ *     (refreshKanbanLive). Success renders the ledger stories
+ *     with columns derived live from GitHub, plus extra cards
+ *     for GitHub-only items, and the stamp
+ *     "Live · fetched HH:MM". The lane counts are a census over
+ *     the ledger, the PR number map and the live window
+ *     (TD-08.5), so an item that fell out of the 500-PR window
+ *     still counts.
+ *  2. Failure (offline, 403, 429, malformed) renders the
+ *     snapshot — the per-deploy public file when it validates,
+ *     otherwise the bundled kanban.json — under a visible
+ *     "Offline snapshot from <asOf>" banner.
+ *  3. The board polls GitHub every 5 minutes while it is
+ *     visible (paused while hidden), plus a re-check on
+ *     focus/visibility once the 5-minute cache expires. A
+ *     failed poll after a live success keeps the last good
+ *     live state with a stale stamp; a rate-limited answer
+ *     pauses polling for 60 minutes.
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   applyOverlay,
+  boardCensus,
+  deriveBoardItems,
+  deriveBugCards,
   freeToClaim,
   loadSnapshot,
   storyRollup,
   storySeatTags,
+  type BugCard as BugCardData,
   type Column,
+  type DerivedCard,
   type Lane,
   type Snapshot,
   type Story,
   type Subtask,
+  unledgeredCards,
 } from "./kanban-data";
-import { loadKanbanLive, loadPublicSnapshot } from "./kanban-live";
+import {
+  loadPublicSnapshot,
+  refreshKanbanLive,
+  startKanbanPolling,
+  type KanbanRefresh,
+} from "./kanban-live";
 import { Gauges } from "./gauges";
 import { beginMotion, endMotion, motionSettled } from "./motion-budget";
 import snapshotJson from "./kanban.json";
@@ -49,7 +63,7 @@ const BUNDLED: Snapshot = loadSnapshot(snapshotJson);
 type Stamp =
   | { kind: "bundled" }
   | { kind: "public"; builtAt?: string; asOf: string }
-  | { kind: "live"; at: number };
+  | { kind: "live"; at: number; stale?: boolean };
 
 function stampText(stamp: Stamp, bundledAsOf: string): string {
   switch (stamp.kind) {
@@ -67,11 +81,12 @@ function stampText(stamp: Stamp, bundledAsOf: string): string {
             minute: "2-digit",
           })}`;
     }
-    case "live":
-      return `live · checked ${new Date(stamp.at).toLocaleTimeString("en-US", {
-        hour: "numeric",
-        minute: "2-digit",
-      })}`;
+    case "live": {
+      const d = new Date(stamp.at);
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return `Live · fetched ${hh}:${mm}${stamp.stale ? " (last check failed)" : ""}`;
+    }
   }
 }
 
@@ -242,6 +257,76 @@ function StoryCard({
   );
 }
 
+function LiveCard({ item, laneLabel }: { item: DerivedCard; laneLabel: string }) {
+  return (
+    <article
+      className="kb-card kb-story"
+      data-lane={item.lane}
+      data-story-id={item.id}
+      data-group={item.unnumbered ? "Unnumbered" : "numbered"}
+    >
+      <div className="kb-story-top">
+        <div className="kb-story-main">
+          <div className="kb-card-lane">{item.unnumbered ? "Unnumbered" : laneLabel}</div>
+          <div className="kb-card-title">
+            {item.num ? (
+              <span className="kb-num">{item.num}</span>
+            ) : (
+              <span className="kb-num">Unnumbered</span>
+            )}{" "}
+            {item.title}
+          </div>
+          {item.seatTags.length > 0 ? (
+            <div className="kb-seat-tags">
+              {item.seatTags.map((tag) => (
+                <span key={tag} className="kb-chip kb-chip-seat" data-seat-tag={tag}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          ) : null}
+          {item.note ? <span className="kb-chip kb-chip-note">{item.note}</span> : null}
+          {item.prs.length > 0 ? (
+            <div className="kb-card-links">
+              {item.prs.map((pr) => (
+                <a key={pr.number} className="kb-chip" href={pr.href}>
+                  #{pr.number}
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function BugCard({ bug, laneLabel }: { bug: BugCardData; laneLabel: string }) {
+  return (
+    <article
+      className="kb-card kb-bug"
+      data-bug-id={bug.issue.number}
+      data-col={bug.col}
+      data-lane={bug.lane}
+    >
+      <div className="kb-story-top">
+        <div className="kb-story-main">
+          <div className="kb-card-lane">{laneLabel}</div>
+          <div className="kb-card-title">
+            <span className="kb-num">#{bug.issue.number}</span> {bug.issue.title}
+          </div>
+          <div className="kb-card-links">
+            <span className="kb-chip kb-chip-bug">Bug</span>
+            <a className="kb-chip" href={bug.issue.htmlUrl}>
+              Issue #{bug.issue.number}
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* The view                                                            */
 /* ------------------------------------------------------------------ */
@@ -249,12 +334,21 @@ function StoryCard({
 export function KanbanView() {
   const [snapshot, setSnapshot] = useState<Snapshot>(BUNDLED);
   const [subtasks, setSubtasks] = useState<Subtask[]>(BUNDLED.subtasks);
+  const [items, setItems] = useState<DerivedCard[]>([]);
+  const [bugs, setBugs] = useState<BugCardData[]>([]);
+  const [bugsUnavailable, setBugsUnavailable] = useState(false);
+  const [mode, setMode] = useState<"pending" | "live" | "offline">("pending");
   const [stamp, setStamp] = useState<Stamp>({ kind: "bundled" });
   const [lane, setLane] = useState<Lane | "all">("all");
   const [claimOnly, setClaimOnly] = useState(false);
   const [calm, setCalm] = useState(false);
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
   const boardRef = useRef<HTMLDivElement>(null);
+  /* The effect below closes over the first render. Later refreshes
+   * must still lane cards against the snapshot on screen (the
+   * public file, once it has loaded). */
+  const snapshotRef = useRef(snapshot);
+  snapshotRef.current = snapshot;
   /* Story positions captured just before the overlay swap,
    * consumed by the layout effect below to FLIP the moved ones. */
   const firstRects = useRef<Map<string, DOMRect> | null>(null);
@@ -264,34 +358,69 @@ export function KanbanView() {
   const calmRef = useRef(calm);
   calmRef.current = calm;
 
-  /* Stages 2 and 3 of the data flow (see the header note): the
-   * per-deploy public snapshot first, then the live overlay on
-   * top of whichever snapshot won. Each failure keeps the last
-   * good state and its label. */
+  /* GitHub first. The snapshot renders only when that check fails.
+   * The board polls every 5 minutes while it is visible (paused
+   * while hidden), plus a re-check on focus/visibility once the
+   * cache expires. A failed poll after a live success keeps the
+   * last good live state with a stale stamp. */
   useEffect(() => {
     let active = true;
-    void (async () => {
-      let base = BUNDLED;
-      const pub = await loadPublicSnapshot();
-      if (!active) return;
+    let hadLive = false;
+    const apply = async (
+      event: "mount" | "focus" | "visible" | "tick",
+    ): Promise<KanbanRefresh> => {
+      const pubPromise = event === "mount" ? loadPublicSnapshot() : Promise.resolve(null);
+      const resultPromise = refreshKanbanLive({ event });
+      const pub = await pubPromise;
+      const result = await resultPromise;
+      if (!active) return { action: "skip" };
+      const board = pub ?? snapshotRef.current;
       if (pub) {
-        base = pub;
         setSnapshot(pub);
         setSubtasks(pub.subtasks);
-        setStamp({ kind: "public", builtAt: pub.builtAt, asOf: pub.asOf });
       }
-      const live = await loadKanbanLive();
-      if (!active || !live) return;
+      if (result.action === "skip") return result;
+      if (result.action === "fallback") {
+        if (hadLive) {
+          setStamp((prev) =>
+            prev.kind === "live" ? { ...prev, stale: true } : prev,
+          );
+        } else {
+          setSubtasks(board.subtasks);
+          setMode("offline");
+        }
+        return result;
+      }
       const rects = new Map<string, DOMRect>();
       boardRef.current
         ?.querySelectorAll<HTMLElement>("[data-story-id]")
         .forEach((el) => rects.set(el.dataset.storyId as string, el.getBoundingClientRect()));
       firstRects.current = rects;
-      setSubtasks(applyOverlay(base.subtasks, live.pulls, live.branches));
-      setStamp({ kind: "live", at: live.fetchedAt });
-    })();
+      setSubtasks(applyOverlay(board.subtasks, result.state.pulls, result.state.branches));
+      setItems(deriveBoardItems(result.state.pulls, result.state.branches, board));
+      setBugs(deriveBugCards(result.state.issues, result.state.pulls));
+      setBugsUnavailable(result.state.issuesUnavailable);
+      setStamp({ kind: "live", at: result.state.fetchedAt });
+      setMode("live");
+      hadLive = true;
+      return result;
+    };
+    void apply("mount");
+    const onFocus = () => void apply("focus");
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void apply("visible");
+    };
+    const stopPolling = startKanbanPolling({
+      apply: () => apply("tick"),
+      isHidden: () => document.visibilityState === "hidden",
+    });
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       active = false;
+      stopPolling();
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisible);
     };
   }, []);
 
@@ -350,23 +479,44 @@ export function KanbanView() {
   );
 
   const laneLabel = (id: Lane) => snapshot.lanes.find((l) => l.id === id)?.label ?? id;
-  const laneCountsFor = (key: Lane | "all") => ({
-    stories:
-      key === "all"
-        ? snapshot.stories.length
-        : snapshot.stories.filter((s) => s.lane === key).length,
-    tasks:
-      key === "all" ? subtasks.length : subtasks.filter((s) => s.lane === key).length,
-  });
+  /* Live counts come from the census (TD-08.5): the union of
+   * the ledger, the PR number map and the live window, with
+   * stories and tasks counted separately — never the window
+   * length, which capped both at the number of derived cards. */
+  const census = useMemo(() => boardCensus(snapshot, items), [snapshot, items]);
+  const laneCountsFor = (key: Lane | "all") => {
+    if (mode === "live") {
+      const c = census[key];
+      return { stories: c.stories, tasks: c.tasks };
+    }
+    return {
+      stories:
+        key === "all"
+          ? snapshot.stories.length
+          : snapshot.stories.filter((s) => s.lane === key).length,
+      tasks: key === "all" ? subtasks.length : subtasks.filter((s) => s.lane === key).length,
+    };
+  };
 
   const visibleStories = snapshot.stories.filter(
     (story) =>
       (lane === "all" || story.lane === lane) &&
       (!claimOnly || freeStoryIds.has(story.id)),
   );
+  /* Live mode ignores free-to-claim: every ledger story renders,
+   * with its subtask columns derived from GitHub. */
+  const liveStories = snapshot.stories.filter(
+    (story) => lane === "all" || story.lane === lane,
+  );
+  /* Derived cards with no ledger row: a card whose id matches a
+   * ledger subtask num is folded into that subtask, not shown
+   * twice. */
+  const extras = useMemo(() => unledgeredCards(items, subtasks), [items, subtasks]);
   /* In free-to-claim mode the matching stories render
-   * auto-expanded; outside it, expansion is the reader's own. */
-  const openStories: ReadonlySet<string> = claimOnly ? freeStoryIds : expanded;
+   * auto-expanded; outside it, expansion is the reader's own.
+   * Live mode never auto-expands: the button is hidden there. */
+  const openStories: ReadonlySet<string> =
+    claimOnly && mode !== "live" ? freeStoryIds : expanded;
   const toggleStory = (id: string) =>
     setExpanded((prev) => {
       const next = new Set(prev);
@@ -389,7 +539,13 @@ export function KanbanView() {
           queued, blocked, being built, in review and done — for the people and agents
           building Meridian.
         </p>
-        <span className="kb-stamp">{stampText(stamp, snapshot.asOf)}</span>
+        <span className={`kb-stamp${mode === "offline" ? " kb-offline" : ""}`} role="status">
+          {mode === "offline"
+            ? `Offline snapshot from ${snapshot.asOf}`
+            : mode === "pending"
+              ? "Checking GitHub…"
+              : stampText(stamp, snapshot.asOf)}
+        </span>
         <Gauges gaugeInfo={snapshot.gaugeInfo} calm={calm} />
         <div className="kb-controls">
           <div className="kb-seg" role="group" aria-label="Swimlane">
@@ -408,14 +564,16 @@ export function KanbanView() {
             })}
           </div>
           <div className="kb-toggles">
-            <button
-              type="button"
-              className="kb-claim"
-              aria-pressed={claimOnly}
-              onClick={() => setClaimOnly((on) => !on)}
-            >
-              Free to claim {freeSubs.length}
-            </button>
+            {mode !== "live" ? (
+              <button
+                type="button"
+                className="kb-claim"
+                aria-pressed={claimOnly}
+                onClick={() => setClaimOnly((on) => !on)}
+              >
+                Free to claim {freeSubs.length}
+              </button>
+            ) : null}
             <button
               type="button"
               className="kb-calm-toggle"
@@ -426,19 +584,41 @@ export function KanbanView() {
             </button>
           </div>
         </div>
+        {mode === "live" ? (
+          <p className="kb-count-note">
+            Counts include the checked-in ledger plus the last 500 updated PRs
+            {census.all.unnumbered > 0 ? ` · ${census.all.unnumbered} unnumbered` : ""}
+            {bugsUnavailable
+              ? " · bug list unavailable"
+              : bugs.length > 0
+                ? ` · ${bugs.length} open bug${bugs.length === 1 ? "" : "s"}`
+                : ""}
+          </p>
+        ) : null}
         <div className="kb-board" ref={boardRef}>
-          {snapshot.columns.map((col) => {
-            const colStories = visibleStories.filter(
-              (story) => rollups.get(story.id)?.col === col,
-            );
-            return (
-              <section key={col} className="kb-col" data-col={col} aria-label={col}>
-                <h2>
-                  {col}
-                  <span>{colStories.length}</span>
-                </h2>
-                {colStories.length > 0 ? (
-                  colStories.map((story) => (
+          {mode === "pending" ? (
+            <div className="kb-empty">Checking GitHub…</div>
+          ) : mode === "live" ? (
+            snapshot.columns.map((col) => {
+              const colStories = liveStories.filter(
+                (story) => rollups.get(story.id)?.col === col,
+              );
+              const colExtras = extras.filter(
+                (item) => item.col === col && (lane === "all" || item.lane === lane),
+              );
+              const extraNumbered = colExtras.filter((item) => !item.unnumbered);
+              const extraUnnumbered = colExtras.filter((item) => item.unnumbered);
+              const colBugs = bugs.filter(
+                (bug) => bug.col === col && (lane === "all" || bug.lane === lane),
+              );
+              const total = colStories.length + colExtras.length + colBugs.length;
+              return (
+                <section key={col} className="kb-col" data-col={col} aria-label={col}>
+                  <h2>
+                    {col}
+                    <span>{total}</span>
+                  </h2>
+                  {colStories.map((story) => (
                     <StoryCard
                       key={story.id}
                       story={story}
@@ -451,13 +631,54 @@ export function KanbanView() {
                       onToggle={() => toggleStory(story.id)}
                       freeIds={freeIds}
                     />
-                  ))
-                ) : (
-                  <div className="kb-empty">Nothing here yet</div>
-                )}
-              </section>
-            );
-          })}
+                  ))}
+                  {extraNumbered.map((item) => (
+                    <LiveCard key={item.id} item={item} laneLabel={laneLabel(item.lane)} />
+                  ))}
+                  {extraUnnumbered.length > 0 ? <p className="kb-group">Unnumbered</p> : null}
+                  {extraUnnumbered.map((item) => (
+                    <LiveCard key={item.id} item={item} laneLabel={laneLabel(item.lane)} />
+                  ))}
+                  {colBugs.map((bug) => (
+                    <BugCard key={bug.issue.number} bug={bug} laneLabel={laneLabel(bug.lane)} />
+                  ))}
+                  {total === 0 ? <div className="kb-empty">Nothing here yet</div> : null}
+                </section>
+              );
+            })
+          ) : (
+            snapshot.columns.map((col) => {
+              const colStories = visibleStories.filter(
+                (story) => rollups.get(story.id)?.col === col,
+              );
+              return (
+                <section key={col} className="kb-col" data-col={col} aria-label={col}>
+                  <h2>
+                    {col}
+                    <span>{colStories.length}</span>
+                  </h2>
+                  {colStories.length > 0 ? (
+                    colStories.map((story) => (
+                      <StoryCard
+                        key={story.id}
+                        story={story}
+                        laneLabel={laneLabel(story.lane)}
+                        rollup={rollups.get(story.id) as { col: Column; done: number; total: number }}
+                        subtasks={story.subtasks
+                          .map((id) => subtasksById.get(id))
+                          .filter((s): s is Subtask => Boolean(s))}
+                        open={openStories.has(story.id)}
+                        onToggle={() => toggleStory(story.id)}
+                        freeIds={freeIds}
+                      />
+                    ))
+                  ) : (
+                    <div className="kb-empty">Nothing here yet</div>
+                  )}
+                </section>
+              );
+            })
+          )}
         </div>
       </div>
     </div>

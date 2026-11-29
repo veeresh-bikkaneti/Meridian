@@ -166,14 +166,23 @@ describe("SiteHeader", () => {
     const src = read("src/components/ui/site-header.tsx");
     assert.match(src, /data-nav-section=\{item\.sectionId\}/);
     assert.match(src, /aria-current", "location"/);
-    assert.match(src, /onPanelClick/);
     assert.match(src, /setMenuOpen\(false\)/);
+    // The pick-to-close lives in the drawer now (TD-06.16): a click
+    // on a nav link inside the panel closes it.
+    const drawer = read("src/components/ui/site-header-drawer.ts");
+    assert.match(drawer, /closest\("\.site-header-nav-link"\)/);
+    assert.match(drawer, /onClose\(\)/);
   });
 
   it("menu button is a 44px-class control, collapsed, and the panel (with the slots outside it) is closed", async () => {
     const html = await render("SiteHeader", base);
     assert.match(html, /site-header-menu-button/);
     assert.match(html, /aria-expanded="false"/);
+    // Icon button (TD-06.16): named "Open menu", with the Menu glyph
+    // and the "Menu" label both present for the CSS swap below 820px.
+    assert.match(html, /aria-label="Open menu"/);
+    assert.match(html, /site-header-menu-icon/);
+    assert.match(html, /site-header-menu-label/);
     assert.doesNotMatch(html, /site-header-panel/);
   });
 
@@ -364,36 +373,56 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
     assert.doesNotMatch(src, /<footer|<header/);
   });
 
+  it("the boot splash sits in the shared frame: narrow column, header, footer, no page-local main", () => {
+    const src = read("src/components/boot-splash.tsx");
+    assert.match(src, /<PageColumn width="narrow">/);
+    assert.match(src, /<SiteHeader to="\/" status=\{null\} mute=\{null\} \/>/);
+    assert.match(src, /<SiteFooter \/>/);
+    assert.doesNotMatch(src, /<main[\s>]/);
+    assert.match(src, /Geography, math and science/);
+    assert.match(read("src/components/boot-splash.css"), /\.boot-splash-mark/);
+  });
+
   it("the grown-ups pages sit on PageShell (PR 3 Step 3.1): header Home + footer, no hand-built frame", () => {
     const src = read("src/components/grownups/info-page.tsx");
     assert.match(src, /<PageShell header=\{\{ to: "\/", status: null, mute: null \}\} width="narrow">/);
+    assert.match(src, /<ContentNav className="gp-doors" label="Grown-ups pages">/);
+    assert.doesNotMatch(src, /<nav[\s>]/);
+    assert.doesNotMatch(src, /<main[\s>]/);
     assert.doesNotMatch(src, /gp-wrap/);
   });
 
   it("Review and Challenge complete sit on SiteHeader (PR 3 Step 3.7): the one Home at the top", () => {
-    const src = read("src/components/game-app.tsx");
+    const review = read("src/components/review-complete.tsx");
+    const complete = read("src/components/challenge-complete.tsx");
     assert.equal(
-      src.split("<SiteHeader onHome={onDone} status={null} mute={null} />").length - 1,
+      review.split("<SiteHeader onHome={onDone} status={null} mute={null} />").length - 1 +
+        complete.split("<SiteHeader onHome={onDone} status={null} mute={null} />").length - 1,
       2,
       "both end-of-flow screens render the shared header",
     );
-    assert.match(src, /data-testid="review-complete"/);
-    assert.match(src, /testId="challenge-done"/);
+    assert.match(review, /data-testid="review-complete"/);
+    // TD-06.15b: the challenge-done EndOfFlowHome lives in
+    // PlayLoaded (it hands it to ChallengeCompleteShell as a slot).
+    assert.match(read("src/components/play-loaded.tsx"), /testId="challenge-done"/);
   });
 
   it("the region lists sit on SiteHeader (PR 3 Step 3.6): Home everywhere, Back in the back slot", () => {
-    const src = read("src/components/game-app.tsx");
+    const src = read("src/routes/-game-app.tsx");
+    const list = read("src/components/region-list.tsx");
     assert.doesNotMatch(src, /<ScreenShell/);
     assert.doesNotMatch(src, /from "@\/components\/ui\/screen-shell"/);
-    assert.match(src, /<SiteHeader onHome=\{onBack\} status=\{null\} mute=\{null\} \/>/);
-    assert.match(src, /data-testid="back-button"/);
+    assert.match(list, /<SiteHeader onHome=\{onBack\} status=\{null\} mute=\{null\} \/>/);
+    assert.match(list, /data-testid="back-button"/);
     assert.match(src, /onHome=\{\(\) => setMenu\(null\)\}/);
   });
 
-  it("Cold Trail sits on SiteHeader (PR 3 Step 3.5): stars in status, mute in mute, no px-2 Home override", () => {
+  it("Cold Trail sits on PageShell: stars in status, mute in mute, no page-local main", () => {
     const src = read("src/game/coldtrail/TrailScreen.tsx");
-    assert.match(src, /<SiteHeader\s+onHome=\{onLeave\}/);
-    assert.match(src, /mute=\{<SoundToggle testId="sound-toggle-trail"/);
+    assert.match(src, /<PageShell/);
+    assert.match(src, /onHome: onLeave/);
+    assert.match(src, /mute: <SoundToggle testId="sound-toggle-trail"/);
+    assert.doesNotMatch(src, /<main[\s>]/);
     assert.doesNotMatch(src, /<HomeButton/);
     assert.doesNotMatch(src, /from "@\/components\/ui\/home-button"/);
     assert.doesNotMatch(src, /className="px-2"/);
@@ -401,7 +430,8 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
   });
 
   it("the pool error is the shared ErrorScreen (PR 3 Step 3.8): failure copy on its props, one recovery door", () => {
-    const src = read("src/components/game-app.tsx");
+    // TD-06.15b: the pool-error branch lives in Play now.
+    const src = read("src/components/play.tsx");
     const branch = src.slice(src.indexOf("if (poolError)"), src.indexOf("if (!places)"));
     assert.match(branch, /<ErrorScreen/);
     assert.match(branch, /title="Couldn't load places\."/);
@@ -411,14 +441,16 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
     assert.doesNotMatch(branch, /<main/);
   });
 
-  it("GeoDetective's header carries no className override (PR 3 Step 3.11): the shell's sticky prop instead", async () => {
+  it("GeoDetective sits on PageShell: sticky header, no className override, no page-local main", async () => {
     const src = read("src/game/loop/LoopScreen.tsx");
     assert.doesNotMatch(src, /screen-home-bar -mx-5 px-5/);
-    const tag = src.slice(src.indexOf("<SiteHeader"), src.indexOf("status={", src.indexOf("<SiteHeader")));
-    assert.match(tag, /sticky/);
-    assert.doesNotMatch(tag, /className/);
-    const header = read("src/components/ui/site-header.tsx");
-    assert.match(header, /data-sticky=\{sticky \? "true" : undefined\}/);
+    assert.match(src, /<PageShell/);
+    assert.doesNotMatch(src, /<main[\s>]/);
+    const header = src.slice(src.indexOf("header={{"), src.indexOf("status:", src.indexOf("header={{")));
+    assert.match(header, /sticky:\s*true/);
+    assert.doesNotMatch(header, /className/);
+    const shellHeader = read("src/components/ui/site-header.tsx");
+    assert.match(shellHeader, /data-sticky=\{sticky \? "true" : undefined\}/);
     const css = read("src/styles.css");
     assert.match(css, /\.site-header\[data-sticky="true"\] \{\s+position: sticky;/);
     const html = await render("SiteHeader", { onHome: () => {}, status: null, mute: null, sticky: true });
@@ -575,7 +607,7 @@ describe("dead home header CSS (PR 3 Step 4)", () => {
     const css = read("src/components/home-v5.css");
     assert.doesNotMatch(css, /hv5-nav|hv5-brand/);
     // No production markup uses those classes either.
-    for (const file of ["src/components/game-app.tsx", "src/components/ui/site-header.tsx"]) {
+    for (const file of ["src/routes/-game-app.tsx", "src/components/ui/site-header.tsx"]) {
       assert.doesNotMatch(read(file), /hv5-nav|hv5-brand/, file);
     }
   });
@@ -592,10 +624,7 @@ describe("dead home header CSS (PR 3 Step 4)", () => {
 describe("page-width tokens (PR 3 Step 4)", () => {
   it("screen roots use the PageColumn tokens, not literal max-w-3xl / max-w-7xl", () => {
     for (const file of [
-      "src/components/game-app.tsx",
-      "src/components/boot-splash.tsx",
-      "src/game/loop/LoopScreen.tsx",
-      "src/game/coldtrail/TrailScreen.tsx",
+      "src/routes/-game-app.tsx",
       "src/subjects/shared/SubjectCase.tsx",
       "src/subjects/shared/SubjectPicker.tsx",
     ]) {
@@ -612,14 +641,22 @@ describe("page-width tokens (PR 3 Step 4)", () => {
     // is a deliberate 36rem list width with no token in the
     // narrow/wide family; widening it to 48rem would be a visual
     // change, not a refactor. Component-local caps (cards, overlays,
-    // sheets) are not page widths and stay literal too.
-    assert.match(read("src/components/game-app.tsx"), /max-w-xl flex-col/);
-    // Same reason, Cold Trail's wide band: its healthy-path root
-    // widens to 72rem at the large breakpoint (lg:max-w-6xl). No
-    // token in the narrow/wide family holds 72rem, and converting
-    // it to --page-wide (80rem) would move the layout, so the
-    // literal stays — its base width is the token above.
-    assert.match(read("src/game/coldtrail/TrailScreen.tsx"), /lg:max-w-6xl/);
+    // sheets) are not page widths and stay literal too. TD-06.4: the
+    // class moved to the shell-main helper with the other screen
+    // roots — the pin follows it there.
+    assert.match(read("src/components/use-play-main-props.ts"), /max-w-xl flex-col/);
+    // Cold Trail's play surface widens to 72rem at the menu breakpoint.
+    // No token in the narrow/wide family holds 72rem, and converting it
+    // to --page-wide (80rem) would move the layout. The screen itself
+    // sits in PageShell's narrow column; the 72rem override lives in
+    // the shell CSS, not a page-local max-width class.
+    const trail = read("src/game/coldtrail/TrailScreen.tsx");
+    assert.match(trail, /<PageShell[\s\S]*width="narrow"/);
+    assert.doesNotMatch(trail, /max-w-3xl|max-w-7xl|max-w-6xl|lg:max-w-/);
+    assert.match(css, /\.coldtrail-screen--wide > div \{\s*max-width: 72rem;/);
+    const loop = read("src/game/loop/LoopScreen.tsx");
+    assert.match(loop, /<PageShell[\s\S]*width="narrow"/);
+    assert.doesNotMatch(loop, /max-w-3xl|max-w-7xl|max-w-\(--page-/);
   });
 });
 
@@ -644,23 +681,24 @@ describe("shell-ban baseline (KNOWN/STALE)", () => {
   // adding or removing an entry fails here until a person edits
   // this record on purpose, in the same change that cures a file.
   const FROZEN_BASELINE: Record<string, string[]> = {
-    homeButtonImport: ["src/components/game-app.tsx", "src/game/loop/LoopScreen.tsx", "src/subjects/shared/SubjectCase.tsx"],
+    homeButtonImport: [],
+    // TD-05.4: LoopScreen and SubjectCase were cured — end-of-flow
+    // Home renders through the shared EndOfFlowHome owner, so their
+    // homeButtonImport entries are gone. game-app.tsx followed in
+    // TD-05.4 PR 2 (same owner), so the list is now empty.
     // Why Learn D1 (2026-11-18): SubjectPicker was cured — the
     // picker sits in the shared --page-wide container and its
     // lg:max-w-none is gone — so the maxWNone baseline is empty.
     maxWNone: [],
     pageLocalHeaderFooter: [],
-    pageLocalNav: ["src/components/grownups/info-page.tsx", "src/routes/board.tsx"],
+    // TD-05.3: the grown-ups doors and the board view switcher render
+    // through ContentNav (the content-nav owner); the router error
+    // page (ErrorScreen) and the board left pageLocalMain.
+    pageLocalNav: [],
+    // TD-06.4/TD-05.2: SubjectPicker and SubjectCase render sections
+    // under the shell <main>, so the composer is the only entry left.
     pageLocalMain: [
-      "src/components/boot-splash.tsx",
-      "src/components/game-app.tsx",
-      "src/components/grownups/info-page.tsx",
-      "src/game/coldtrail/TrailScreen.tsx",
-      "src/game/loop/LoopScreen.tsx",
-      "src/lib/error-component.tsx",
-      "src/routes/board.tsx",
-      "src/subjects/shared/SubjectCase.tsx",
-      "src/subjects/shared/SubjectPicker.tsx",
+      "src/routes/-game-app.tsx",
     ],
   };
 
@@ -686,9 +724,21 @@ describe("shell-ban baseline (KNOWN/STALE)", () => {
   });
 
   it("the shared components themselves are never baselined", () => {
-    const all = Object.values(baseline).flat();
-    for (const own of ["site-header", "site-footer", "page-column", "page-shell", "pill", "error-screen", "first-visit-queue"]) {
+    // Skip the comment: it names the owners in prose (TD-05.4 record).
+    const all = Object.entries(baseline)
+      .filter(([kind]) => kind !== "comment")
+      .flatMap(([, files]) => files);
+    for (const own of ["site-header", "site-footer", "page-column", "page-shell", "pill", "error-screen", "first-visit-queue", "content-nav", "end-of-flow-home"]) {
       assert.ok(!all.some((f) => f.includes(own)), own);
+    }
+  });
+
+  it("TD-05.4: the cured screens render EndOfFlowHome, not a HomeButton import", () => {
+    for (const file of ["src/game/loop/LoopScreen.tsx", "src/subjects/shared/SubjectCase.tsx"]) {
+      const src = read(file);
+      assert.doesNotMatch(src, patterns.homeButtonImport, `${file} still imports HomeButton`);
+      assert.match(src, /@\/components\/ui\/end-of-flow-home/, `${file} does not render EndOfFlowHome`);
+      assert.match(src, /<EndOfFlowHome/, `${file} does not render EndOfFlowHome`);
     }
   });
 });

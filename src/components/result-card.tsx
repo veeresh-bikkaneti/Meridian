@@ -14,7 +14,7 @@ import { SHARE_URL } from "@/game/share-action";
 import { ShareButton } from "./share-button";
 import type { Starter } from "@/game/starters";
 import { Button } from "@/components/ui/button";
-import type { Drop } from "./game-app";
+import type { Drop } from "@/game/shell-helpers";
 import { X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { splitLede } from "./story-lede";

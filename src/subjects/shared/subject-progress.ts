@@ -43,11 +43,6 @@ import {
 } from "../../platform/storage/browser-storage.ts";
 import { STORAGE_KEYS } from "../../platform/storage/keys.ts";
 
-export {
-  clearAllSubjectProgress,
-  SUBJECT_PROGRESS_KEY,
-} from "../../game/subject-progress-store-key.ts";
-
 /** Completed unit ids per subject id: `{ [subjectId]: string[] }`. */
 export type SubjectProgress = { [subjectId: string]: string[] };
 

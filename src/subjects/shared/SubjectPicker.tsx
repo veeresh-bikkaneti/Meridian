@@ -314,7 +314,7 @@ export default function SubjectPicker({
   const rows = released ? pickerRows(released, band) : [];
 
   return (
-    <main
+    <section
       className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-wide) flex-col px-5 pt-2 pb-8 why-learn-screen subject-picker-screen"
       data-testid="subject-picker"
       data-band={band}
@@ -504,6 +504,6 @@ export default function SubjectPicker({
           follows the band state, and Grandpa's band rides under
           the links like on every other page. */}
       <SiteFooter lead={<Pill>Ages {band}</Pill>} onGrownUps={onOpenAgeSettings} />
-    </main>
+    </section>
   );
 }

@@ -6,7 +6,7 @@ import { formatLength, loopGradeBand, unitForLoopTarget } from "@/game/units";
 import { preloadTerritory } from "@/game/territory";
 import { nameTier } from "@/game/place-name";
 import { PlaceNameText } from "@/components/place-name";
-import { FlagImg } from "@/components/flag-img";
+import { FlagImg } from "@/components/ui/flag-img";
 import { flagEntry } from "@/lib/flag-registry";
 import { isEnabled } from "@/lib/flags";
 import { numberWord } from "@/lib/number-words";
@@ -21,9 +21,8 @@ import { writeSessionItem } from "../../platform/storage/browser-storage.ts";
 import { STORAGE_KEYS } from "../../platform/storage/keys.ts";
 import { calendarDate } from "@/game/daily";
 import { Button } from "@/components/ui/button";
-import { HomeButton } from "@/components/ui/home-button";
-import { SiteHeader } from "@/components/ui/site-header";
-import { SiteFooter } from "@/components/ui/site-footer";
+import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
+import { PageShell } from "@/components/ui/page-shell";
 import { ErrorScreen } from "@/components/ui/error-screen";
 import { SoundToggle } from "@/components/SoundToggle";
 import { ShareButton } from "@/components/share-button";
@@ -33,7 +32,6 @@ import { LoopSessionSummaryPanel } from "./LoopSessionSummary.tsx";
 import { displayLoopName, fetchLoopIndex, isDuplicateGuess, unlabeledSpotEntry } from "./evaluate";
 import { LoopMap, ringAnnouncement, type LoopMapHandle } from "./LoopMap";
 import { LoopMapBoundary, LoopMapOffLine } from "./loop-map-boundary";
-import { loopPuzzleFromSearch } from "./day";
 import {
   playConfirmGuess,
   playDeal,
@@ -47,7 +45,7 @@ import {
   hasCelebratedFirstWin,
   markFirstWinCelebrated,
   type CelebrationSpec,
-} from "@/components/celebration-overlay";
+} from "@/components/celebration-copy";
 import {
   activeDeckIdOf,
   buildTierBandedDeck,
@@ -97,7 +95,7 @@ function normalizeSnapshotBand(b: AgeBandId | LegacySnapshotBand): AgeBandId {
 
 import { HintPanel } from "@/components/hint-panel";
 import { PackShelf } from "@/components/pack-shelf";
-import { CORE_DECK_ID as SHELF_CORE_DECK_ID, deckLabelForId, toShelfDeckId } from "@/components/pack-shelf-data";
+import { CORE_DECK_ID as SHELF_CORE_DECK_ID, deckLabelForId, toShelfDeckId } from "@/components/ui/pack-shelf-data";
 import { directionalHint } from "@/components/hint-logic";
 import { awardCleanRoundBadge, type PassportBadge } from "@/game/passport/badges";
 import {
@@ -283,14 +281,13 @@ async function fetchJson<T>(url: string, isValid: (value: unknown) => value is T
   return parsed;
 }
 
-/**
- * E2E seam: `?loop-puzzle=<index>` pins the dealt puzzle for the mount,
- * skipping the deck (no pop, no deck side effects). Inert when absent or
- * invalid — production play always deals from the deck.
- */
+/** Pinned puzzle index when a harness names one; otherwise null. */
 function seamPuzzleIndex(poolSize: number): number | null {
   if (typeof location === "undefined") return null;
-  const index = loopPuzzleFromSearch(location.search);
+  const index =
+    (globalThis as { mh?: { loopPuzzle?: (s: string) => number | null } }).mh?.loopPuzzle?.(
+      location.search,
+    ) ?? null;
   return index !== null && index < poolSize ? index : null;
 }
 
@@ -647,7 +644,7 @@ export function LoopScreen({
         // reveal, do NOT deal a fresh mystery.
         dealIndex = next.current.index;
       } else if (seam !== null) {
-        // E2E seam: deal the pinned puzzle directly — the deck is untouched.
+        // Pinned path: deal the pinned puzzle directly — the deck is untouched.
         // Only applies when no mystery is open.
         dealIndex = seam;
         const seamConfig = captureDealConfig();
@@ -958,37 +955,35 @@ export function LoopScreen({
   }
 
   return (
-    <main className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col px-5 py-8">
-      {/* The shared shell header (fix/ui-shared-shell, Round 2
-          adoption): HomeButton ("Home") top-left, then the fixed
+    <div className="mode-screen loop-screen">
+      {/* The shared page shell: Home in the header, then the fixed
           slots — the case readout, the one mute, End game. The
-          shell's sticky prop keeps the bar pinned over the case
-          (PR 3 Step 3.11 — it replaces the hand-rolled
-          screen-home-bar className override; the shell's gutter and
-          row geometry carry the layout, so the Home control sits
-          exactly where every other screen's sits). The mute is the
-          same master toggle as everywhere: one persisted key
-          (meridian.sound), one implementation (SoundToggle.tsx,
-          owner 2026-11-10). The pair has no speaker of its own. */}
-      <SiteHeader
-        onHome={onLeave}
-        sticky
-        status={<p className="text-sm text-fg">Case #{caseNo}</p>}
-        mute={<SoundToggle testId="sound-toggle-loop" className="atlas-sound-toggle" />}
-        endGame={
-          store && load.phase === "ready" && !endedSummary ? (
-            <Button
-              variant="secondary"
-              data-testid="end-game-button"
-              className="min-h-[44px]"
-              onClick={() => setEndChoiceOpen(true)}
-              ref={endGameOpenerRef}
-            >
-              End game
-            </Button>
-          ) : undefined
-        }
-      />
+          shell's sticky prop keeps the bar pinned over the case.
+          The mute is the same master toggle as everywhere: one
+          persisted key (meridian.sound), one implementation
+          (SoundToggle.tsx). The pair has no speaker of its own.
+          End-of-flow still uses HomeButton, not the header lockup. */}
+      <PageShell
+        header={{
+          onHome: onLeave,
+          sticky: true,
+          status: <p className="text-sm text-fg">Case #{caseNo}</p>,
+          mute: <SoundToggle testId="sound-toggle-loop" className="atlas-sound-toggle" />,
+          endGame:
+            store && load.phase === "ready" && !endedSummary ? (
+              <Button
+                variant="secondary"
+                data-testid="end-game-button"
+                className="min-h-[44px]"
+                onClick={() => setEndChoiceOpen(true)}
+                ref={endGameOpenerRef}
+              >
+                End game
+              </Button>
+            ) : undefined,
+        }}
+        width="narrow"
+      >
       <div className="mt-4">
         <h1 ref={headingRef} tabIndex={-1} className="mode-title text-4xl text-fg sm:text-5xl">GeoDetective</h1>
         <p className="mt-3 max-w-md text-lg text-fg">
@@ -1200,11 +1195,11 @@ export function LoopScreen({
         />
       ) : null}
 
-      {/* The shared footer (fix/ui-shared-shell): the route links +
-          kids-privacy note every screen carries. No page actions live
-          inside it — End game stays in the header slot above. */}
-      <SiteFooter />
-    </main>
+      {/* The shared footer rides in the page shell: the route links
+          and the kids-privacy note. No page actions live inside it —
+          End game stays in the header slot above. */}
+      </PageShell>
+    </div>
   );
 }
 
@@ -2244,7 +2239,7 @@ function LoopReveal({
             🔎 Next mystery
           </Button>
           <p className="text-center text-sm text-muted">Case #{caseNo} is on your desk.</p>
-          <HomeButton onHome={onLeave} testId="home-button-end" className="min-h-[48px]" />
+          <EndOfFlowHome onHome={onLeave} testId="home-button-end" className="min-h-[48px]" />
         </div>
         <p role="status" aria-live="polite" className="sr-only">
           {revealAnnouncement}

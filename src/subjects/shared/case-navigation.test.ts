@@ -50,7 +50,11 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
-const gameApp = read("../../components/game-app.tsx");
+const gameApp = read("../../routes/-game-app.tsx");
+// TD-06.16: the home surfaces (and their ResetHistoryControl renders)
+// live in Choose (choose.tsx) now.
+const choose = read("../../components/choose.tsx");
+const ageHost = read("../../components/age-profile/use-age-profile-host.tsx");
 const resetControl = read("../../components/reset-history-control.tsx");
 const subjectCase = read("./SubjectCase.tsx");
 const subjectPicker = read("./SubjectPicker.tsx");
@@ -161,14 +165,14 @@ describe("reset in the Why Learn flow (defect 3)", () => {
     assert.ok(resetControl.includes("export function ResetHistoryControl("), "the control is exported");
   });
 
-  it("GameApp renders the shared control and no longer defines it in place", () => {
+  it("Choose renders the shared control and no longer defines it in place", () => {
     assert.ok(
-      gameApp.includes('import { ResetHistoryControl } from "./reset-history-control";'),
-      "GameApp imports the shared control",
+      choose.includes('import { ResetHistoryControl } from "./reset-history-control";'),
+      "Choose imports the shared control",
     );
-    assert.ok(!gameApp.includes("function ResetHistoryControl("), "no second in-place definition");
+    assert.ok(!choose.includes("function ResetHistoryControl("), "no second in-place definition");
     assert.ok(
-      gameApp.split("<ResetHistoryControl onReset={onResetHistory} />").length - 1 >= 2,
+      choose.split("<ResetHistoryControl onReset={onResetHistory} />").length - 1 >= 2,
       "the home surfaces keep rendering it",
     );
   });
@@ -244,11 +248,17 @@ describe("age band picker in the Why Learn flow (defect 4)", () => {
   it("GameApp hosts the age settings over the subjects branch too", () => {
     const branch = subjectsBranch(gameApp);
     assert.ok(branch.includes("onOpenAgeSettings={openAgeSettings}"), "the picker gets the opener");
-    assert.ok(branch.includes("<AgeProfileSettings"), "the settings flow renders in this branch");
-    assert.ok(branch.includes("onClose={closeAgeSettings}"), "with GameApp's own close (focus return)");
-    assert.ok(branch.includes("onToast={setAgeToast}"), "with GameApp's own toast");
     assert.ok(
-      branch.includes("inert={ageSettingsOpen || ageAsk !== null || undefined}"),
+      branch.includes("{ageSettings(run !== null || loopOpen)}"),
+      "the settings flow renders in this branch",
+    );
+    assert.ok(ageHost.includes("<AgeProfileSettings"), "the host builds the settings element");
+    assert.ok(ageHost.includes("onClose={closeAgeSettings}"), "with the host's own close (focus return)");
+    assert.ok(ageHost.includes("onToast={setAgeToast}"), "with the host's own toast");
+    assert.ok(
+      // TD-06.4: the branch feeds the shell frame's inert flag; the
+      // single return renders the inert wrapper around the shell main.
+      branch.includes("frame.inert = ageSettingsOpen || ageAsk !== null || undefined;"),
       "the picker goes inert behind it (and behind the ask-first picker)",
     );
   });
