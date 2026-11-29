@@ -10,7 +10,7 @@
 
 ## PR
 
-Draft. Number and URL are filled in the follow-up commit once GitHub assigns them.
+Draft [#638](https://github.com/veeresh-bikkaneti/Meridian/pull/638).
 
 ## Goal
 
