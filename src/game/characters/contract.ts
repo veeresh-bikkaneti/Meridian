@@ -18,8 +18,11 @@
  *   needs the voice before the rig loads, so voice is module data.
  */
 
-/** One pose: JSON-shaped rig data only the character's renderer reads. */
-export type CharacterPoseData = Readonly<Record<string, unknown>>;
+/** One pose: rig data only the character's renderer reads. Typed as
+ * plain `object` (not a Record) so real pose tables whose pose type
+ * is an interface without an index signature — Pose3D in
+ * src/game/loop/detective/pair3d-poses.ts — still fit the table. */
+export type CharacterPoseData = object;
 
 /** A loaded character rig: the heavy part, fetched via load(). */
 export interface CharacterRig {

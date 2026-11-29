@@ -13,7 +13,8 @@ import {
   discoverCharacters,
   type CharacterModuleLoader,
 } from "./registry.ts";
-import type { CharacterModule } from "./contract.ts";
+import type { CharacterModule, CharacterRig } from "./contract.ts";
+import { HOLMES_POSES_3D, WATSON_POSES_3D } from "../loop/detective/pair3d-poses.ts";
 
 function character(
   id: string,
@@ -95,6 +96,16 @@ it("throws when the id does not match the folder", async () => {
     ),
     /must match/,
   );
+});
+
+it("accepts the real Holmes and Watson pose tables as rig poses", () => {
+  // Regression (PR #645 fix 1): Pose3D is an interface with no index
+  // signature, so these assignments fail typecheck if
+  // CharacterPoseData ever narrows back to a Record type.
+  const holmesPoses: CharacterRig["poses"] = HOLMES_POSES_3D;
+  const watsonPoses: CharacterRig["poses"] = WATSON_POSES_3D;
+  assert.ok(holmesPoses["dock"], "Holmes rest pose must be in his table");
+  assert.ok(watsonPoses["station-idle"], "Watson rest pose must be in his table");
 });
 
 it("keeps the glob lazy: no eager flag in the registry source", () => {
