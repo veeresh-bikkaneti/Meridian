@@ -6,7 +6,7 @@ import { renderToString } from "react-dom/server";
 import { dirname, resolve as resolvePath } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const REPO_ROOT = resolvePath(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const REPO_ROOT = resolvePath(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
 // Minimal .tsx load hook (node's --experimental-strip-types does not
 // handle .tsx; same approach as result-card.test.ts, trimmed to the
@@ -31,8 +31,8 @@ const HOOKS_SOURCE = [
   "  return nextLoad(url, context);",
   "}",
   "export async function resolve(specifier, context, nextResolve) {",
-  "  if (specifier === './ui/bounded-text' && context.parentURL.endsWith('scroll-cue.tsx')) {",
-  "    return { url: new URL('./ui/bounded-text.tsx', context.parentURL).href, shortCircuit: true };",
+  "  if (specifier === './bounded-text' && context.parentURL.endsWith('scroll-cue.tsx')) {",
+  "    return { url: new URL('./bounded-text.tsx', context.parentURL).href, shortCircuit: true };",
   "  }",
   "  return nextResolve(specifier, context);",
   "}",

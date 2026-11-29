@@ -63,7 +63,7 @@ describe("M0 — motion tokens", () => {
 });
 
 describe("M1 — storyteller enter/exit curves (durations frozen)", () => {
-  const css = () => read("src/components/storyteller-mascot.css");
+  const css = () => read("src/components/ui/storyteller-mascot.css");
 
   it("storyteller-in: 220ms + soft-land token", () => {
     assert.match(
@@ -138,7 +138,7 @@ describe("M2 — GeoDetective clue-reveal Rise", () => {
 });
 
 describe("M3 — grandpa-coffee-run curves only", () => {
-  const css = () => read("src/components/grandpa-coffee-run.css");
+  const css = () => read("src/components/ui/grandpa-coffee-run.css");
 
   it("kettle-drop (both beats): 2800ms frozen, soft-land token", () => {
     const hits = css().match(/animation:\s*kettle-drop\s+2800ms\s+var\(--ease-soft-land\)\s+forwards;/g);
@@ -177,7 +177,7 @@ describe("M3 — grandpa-coffee-run curves only", () => {
 });
 
 describe("M4 — grandpa WAAPI squash easing labels", () => {
-  const src = () => read("src/components/grandpa-mascot.tsx");
+  const src = () => read("src/components/ui/grandpa-mascot.tsx");
   const GLIDE = "cubic-bezier(0.61,1,0.88,1)";
   const POP = "cubic-bezier(0.34,1.3,0.64,1)";
 

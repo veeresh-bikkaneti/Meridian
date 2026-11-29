@@ -17,9 +17,9 @@
  * or the figure is hovered or clicked. The speaker toggle is the only mute.
  */
 
-import { isSoundEnabled } from "../game/audio/sfx.ts";
-import { createVoice } from "../platform/audio/browser-voice.ts";
-import type { VoiceHandle } from "../platform/audio/voice.ts";
+import { isSoundEnabled } from "../../game/audio/sfx.ts";
+import { createVoice } from "../../platform/audio/browser-voice.ts";
+import type { VoiceHandle } from "../../platform/audio/voice.ts";
 
 export const TRAIL_QUIPS = [
   "These hills did not ask my knees for permission.",

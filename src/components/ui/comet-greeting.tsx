@@ -2,8 +2,8 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouse
 import { createPortal } from "react-dom";
 import { Volume2 } from "lucide-react";
 import { isSoundEnabled } from "@/game/audio/sfx";
-import { createVoice } from "../platform/audio/browser-voice.ts";
-import type { VoiceHandle } from "../platform/audio/voice.ts";
+import { createVoice } from "../../platform/audio/browser-voice.ts";
+import type { VoiceHandle } from "../../platform/audio/voice.ts";
 import {
   COMET_GREETING_LINES,
   greetingAudioUrl,

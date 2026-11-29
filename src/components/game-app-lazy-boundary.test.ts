@@ -64,7 +64,7 @@ const chunkReloadNoticeSource = readFileSync(
   "utf8",
 );
 const loopMapSource = readFileSync(
-  join(here, "../game/loop/LoopMap.tsx"),
+  join(here, "ui/LoopMap.tsx"),
   "utf8",
 );
 

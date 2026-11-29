@@ -219,11 +219,11 @@ it("sorts released subjects by id with localeCompare en", async () => {
   );
 });
 
-it('pins import.meta.glob("./*/index.ts") and has no eager', () => {
+it('pins import.meta.glob("../*/index.ts") and has no eager', () => {
   assert.equal(typeof (import.meta as { glob?: unknown }).glob, "undefined");
   const raw = readFileSync(new URL("./registry.ts", import.meta.url), "utf8");
   const stripped = raw.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
-  const needle = 'import.meta.glob("./*/index.ts")';
+  const needle = 'import.meta.glob("../*/index.ts")';
   const at = stripped.indexOf(needle);
   assert.ok(at >= 0, "glob pattern missing");
   let depth = 0;
@@ -240,7 +240,7 @@ it('pins import.meta.glob("./*/index.ts") and has no eager', () => {
   assert.equal(stripped.includes("game-app"), false);
   assert.equal(/import\s+(?!type\b)[\s\S]*?from\s+["']react["']/.test(stripped), false);
   assert.equal(/from\s+["']maplibre-gl["']/.test(stripped), false);
-  const gameApp = readFileSync(new URL("../routes/-game-app.tsx", import.meta.url), "utf8");
+  const gameApp = readFileSync(new URL("../../routes/-game-app.tsx", import.meta.url), "utf8");
   assert.equal(gameApp.includes("subjects/registry"), false);
 });
 
@@ -249,7 +249,7 @@ it("the picker's released list includes the real math module", async () => {
   // modules. Math is released (owner rule, Nov 13: a playable slice
   // exists for every band), so it must appear with its wave-1 units.
   const listed = await selectReleased({
-    "./math/index.ts": () => import("./math/index.ts"),
+    "./math/index.ts": () => import("../math/index.ts"),
   });
   assert.deepEqual(
     listed.map((s) => s.id),

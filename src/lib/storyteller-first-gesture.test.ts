@@ -12,10 +12,10 @@ const read = (rel: string) => readFileSync(join(repoRoot, rel), "utf8");
 describe("storyteller-first-gesture (extracted to lib)", () => {
   it("the guards file no longer re-exports it; callers import the defining module", () => {
     // TD-06.4: storyteller-audio-guards carries only its own guards.
-    assert.doesNotMatch(read("src/components/storyteller-audio-guards.ts"), /decideFirstGesture/);
+    assert.doesNotMatch(read("src/components/ui/storyteller-audio-guards.ts"), /decideFirstGesture/);
     assert.match(
-      read("src/components/storyteller.tsx"),
-      /import \{ decideFirstGesture \} from "\.\.\/lib\/storyteller-first-gesture\.ts"/,
+      read("src/components/ui/storyteller.tsx"),
+      /import \{ decideFirstGesture \} from "\.\.\/\.\.\/lib\/storyteller-first-gesture\.ts"/,
     );
   });
   it("decision table is unchanged", () => {

@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
-const shelf = read("pack-shelf.tsx");
+const shelf = read("ui/pack-shelf.tsx");
 const loopScreen = read("../game/loop/LoopScreen.tsx");
 const trailScreen = read("../game/coldtrail/TrailScreen.tsx");
 const lockedLoop = read("age-profile/LockedLoop.tsx");

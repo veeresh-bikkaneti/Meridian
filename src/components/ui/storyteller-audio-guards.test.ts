@@ -8,7 +8,7 @@ import {
   shouldReplayGreeting,
   shouldMarkGreetingDismissed,
 } from "./storyteller-audio-guards.ts";
-import { decideFirstGesture } from "../lib/storyteller-first-gesture.ts";
+import { decideFirstGesture } from "../../lib/storyteller-first-gesture.ts";
 import {
   STORYTELLER_AUDIO_FALLBACK_LINE,
   STORYTELLER_HOME_RETRY_HINT,

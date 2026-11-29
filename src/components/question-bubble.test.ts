@@ -248,7 +248,7 @@ describe("redesign 2026-10-11 — compact card: name stays, instructions fold", 
 
   it("the scroll cue is wired: useMoreBelow + ScrollCue (spec §5/§8.1)", () => {
     assert.ok(
-      source.includes('} from "@/components/scroll-cue"'),
+      source.includes('} from "@/components/ui/scroll-cue"'),
       "the bubble must use the shared scroll-cue module",
     );
     assert.ok(

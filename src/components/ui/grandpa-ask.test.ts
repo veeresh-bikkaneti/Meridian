@@ -1,14 +1,14 @@
-import { currentVoiceOwner } from "../../tests/harness/module-seams.ts";
+import { currentVoiceOwner } from "../../../tests/harness/module-seams.ts";
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { playCough, playTrail } from "./grandpa-ask.ts";
 import {
   stopAllVoices,
-} from "../game/audio/voice-channel.ts";
+} from "../../game/audio/voice-channel.ts";
 import {
   setLocalBackend,
   type GameEnumerableStorageBackend,
-} from "../game/storage-slot.ts";
+} from "../../game/storage-slot.ts";
 
 // ---------------------------------------------------------------------------
 // Old-Safari-semantics AudioContext fake.

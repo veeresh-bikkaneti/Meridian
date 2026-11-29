@@ -11,7 +11,7 @@ import { poolSizeFor } from "@/game/generated-places";
 import { COUNTRIES, STATES, type Region } from "@/game/regions";
 import type { Edition } from "@/game/run";
 import { Button } from "@/components/ui/button";
-import { ShareButton } from "./share-button";
+import { ShareButton } from "./ui/share-button";
 
 /**
  * Step 19 (TD-06.9) — the challenge region picker and its "challenge

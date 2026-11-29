@@ -5,14 +5,14 @@ import { useAutoAnimate } from "@/hooks/use-auto-animate";
 import { formatLength, loopGradeBand, unitForLoopTarget } from "@/game/units";
 import { preloadTerritory } from "@/game/territory";
 import { nameTier } from "@/game/place-name";
-import { PlaceNameText } from "@/components/place-name";
+import { PlaceNameText } from "@/components/ui/place-name";
 import { FlagImg } from "@/components/ui/flag-img";
 import { flagEntry } from "@/lib/flag-registry";
 import { isEnabled } from "@/lib/flags";
 import { numberWord } from "@/lib/number-words";
 import { buildDetectiveHostProps } from "./detective/detective-host-props";
-import { GradeChip } from "@/components/grade-chip";
-import { ScrollCue, useMoreBelow } from "@/components/scroll-cue";
+import { GradeChip } from "@/components/ui/grade-chip";
+import { ScrollCue, useMoreBelow } from "@/components/ui/scroll-cue";
 import { BRAND } from "@/game/brand";
 import { shareLoopText } from "@/game/share";
 import { isNewBuildDeployed, staleRefreshRecentlyUsed } from "@/game/build-staleness";
@@ -24,14 +24,14 @@ import { Button } from "@/components/ui/button";
 import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
 import { PageShell } from "@/components/ui/page-shell";
 import { ErrorScreen } from "@/components/ui/error-screen";
-import { SoundToggle } from "@/components/SoundToggle";
-import { ShareButton } from "@/components/share-button";
+import { SoundToggle } from "@/components/ui/SoundToggle";
+import { ShareButton } from "@/components/ui/share-button";
 import { GuessInput } from "./guess-input";
 import { nextWatchdogCount, shouldArmClueWatchdog } from "./clue-watchdog";
 import { LoopSessionSummaryPanel } from "./LoopSessionSummary.tsx";
 import { displayLoopName, fetchLoopIndex, isDuplicateGuess, unlabeledSpotEntry } from "./evaluate";
-import { LoopMap, ringAnnouncement, type LoopMapHandle } from "./LoopMap";
-import { LoopMapBoundary, LoopMapOffLine } from "./loop-map-boundary";
+import { LoopMap, ringAnnouncement, type LoopMapHandle } from "../../components/ui/LoopMap";
+import { LoopMapBoundary, LoopMapOffLine } from "../../components/ui/loop-map-boundary";
 import {
   playConfirmGuess,
   playDeal,
@@ -93,10 +93,10 @@ function normalizeSnapshotBand(b: AgeBandId | LegacySnapshotBand): AgeBandId {
   return b;
 }
 
-import { HintPanel } from "@/components/hint-panel";
-import { PackShelf } from "@/components/pack-shelf";
+import { HintPanel } from "@/components/ui/hint-panel";
+import { PackShelf } from "@/components/ui/pack-shelf";
 import { CORE_DECK_ID as SHELF_CORE_DECK_ID, deckLabelForId, toShelfDeckId } from "@/components/ui/pack-shelf-data";
-import { directionalHint } from "@/components/hint-logic";
+import { directionalHint } from "@/components/ui/hint-logic";
 import { awardCleanRoundBadge, type PassportBadge } from "@/game/passport/badges";
 import {
   LOOP_CORE_DECK_ID,
@@ -124,7 +124,7 @@ const CLUE_TIERS = ["Geography", "Climate", "History", "The Hook", "Giveaway"] a
 const HOOK_TIER_INDEX = 3;
 
 // The Storyteller mascot stays out of the initial bundle (lazy chunk).
-const StorytellerNarration = lazy(() => import("@/components/storyteller"));
+const StorytellerNarration = lazy(() => import("@/components/ui/storyteller"));
 
 // Holmes & Watson (U5): same lazy-chunk discipline — and the host is
 // only ever mounted behind the detectivePair flag (default off), so a

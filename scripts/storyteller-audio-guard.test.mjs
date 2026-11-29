@@ -12,7 +12,7 @@
  *   greetings — greet-01…06.mp3 (home banner, via storyteller-assets.json)
  *   pokes     — poke-01…05.mp3  (home banner, via storyteller-assets.json)
  *   narration — reveal-01 / hook-01 / summary-01.mp3 (story cards,
- *               via src/components/storyteller-lines.ts)
+ *               via src/components/ui/storyteller-lines.ts)
  *
  * Tier 1 (always, no tools needed): the exact 14-file set is present —
  * no clip added, removed, or renamed — and every clip's first MP3 frame
@@ -45,7 +45,7 @@ import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const AUDIO_DIR = path.join(REPO_ROOT, "public/audio/storyteller");
-const LINES_TS = path.join(REPO_ROOT, "src/components/storyteller-lines.ts");
+const LINES_TS = path.join(REPO_ROOT, "src/components/ui/storyteller-lines.ts");
 
 export const FAMILIES = {
   greetings: ["greet-01", "greet-02", "greet-03", "greet-04", "greet-05", "greet-06"],
@@ -155,7 +155,7 @@ test(
         lufs >= LUFS_MIN && lufs <= LUFS_MAX,
         `${name}.mp3 integrated loudness ${lufs} LUFS is outside the accepted ` +
           `${LUFS_MIN}…${LUFS_MAX} LUFS envelope (shipped clips measure −16.5…−17.4). ` +
-          `This usually means the clip was re-rendered — see src/components/storyteller-lines.ts.`,
+          `This usually means the clip was re-rendered — see src/components/ui/storyteller-lines.ts.`,
       );
     }
   },

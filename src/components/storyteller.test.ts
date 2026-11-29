@@ -9,7 +9,7 @@ import {
   grandpaStaticUrl,
   storytellerAudioUrl,
   wordMsFromDuration,
-} from "./storyteller-lines.ts";
+} from "./ui/storyteller-lines.ts";
 import {
   claimFirstRevealNarration,
 } from "./storyteller-claim.ts";

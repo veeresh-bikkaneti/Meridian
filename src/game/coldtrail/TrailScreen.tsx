@@ -4,10 +4,10 @@ import { formatLength, unitForLoopTarget } from "@/game/units";
 import { preloadTerritory } from "@/game/territory";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/ui/page-shell";
-import { SoundToggle } from "@/components/SoundToggle";
+import { SoundToggle } from "@/components/ui/SoundToggle";
 import { FlagImg } from "@/components/ui/flag-img";
 import { flagEntry } from "@/lib/flag-registry";
-import { PackShelf } from "@/components/pack-shelf";
+import { PackShelf } from "@/components/ui/pack-shelf";
 import {
   FIRST_PACK_ID,
   initialTrailDeck,
@@ -17,8 +17,8 @@ import {
 import { playConfirmGuess, playLose, playWin } from "@/game/audio/sfx";
 import { playCelebrationSound } from "@/game/audio/play-guards";
 import { resolveBand, type AgeBandId } from "@/game/age-profile";
-import { LoopMap } from "../loop/LoopMap";
-import { LoopMapBoundary, LoopMapOffLine } from "../loop/loop-map-boundary";
+import { LoopMap } from "../../components/ui/LoopMap";
+import { LoopMapBoundary, LoopMapOffLine } from "../../components/ui/loop-map-boundary";
 import { TILE_FALLBACK_COPY } from "@/lib/tile-fallback-copy";
 import { coldtrailCaseCount, getColdtrailCase } from "./cases";
 import {

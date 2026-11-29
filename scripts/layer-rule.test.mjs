@@ -137,7 +137,7 @@ describe("layer/no-upward-import", () => {
 
   it("stays quiet on style, image and JSON imports from components and lib (TD-04.2: assets are the lowest layer)", () => {
     const cases = [
-      ['import "./age-profile/age-profile.css";\n', "src/components/grandpa-coffee-run.tsx"],
+      ['import "./age-profile/age-profile.css";\n', "src/components/ui/grandpa-coffee-run.tsx"],
       ['import img from "@/assets/home-v5/globe-fallback.webp";\nconsole.log(img);\n', "src/components/home-globe.tsx"],
       ['import media from "../../assets/home-v5/locked-tile-media";\nconsole.log(media);\n', "src/components/age-profile/LockedTileFilm.tsx"],
       ['import meta from "./site.json";\nconsole.log(meta);\n', "src/lib/og/share-meta.ts"],

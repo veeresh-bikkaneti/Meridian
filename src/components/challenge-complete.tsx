@@ -42,7 +42,7 @@ import type { Starter } from "@/game/starters";
 import type { Run } from "@/game/run";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
-import { ShareButton } from "./share-button";
+import { ShareButton } from "./ui/share-button";
 import { usePrefersReducedMotion } from "../hooks/use-prefers-reduced-motion";
 import {
   getSessionStorageItem,

@@ -98,7 +98,7 @@ export const ALLOWLIST = [
   { file: "src/components/ui/bounded-text.tsx", pattern: /.*/, reason: "DEV-only tripwire (import.meta.env.DEV guard); never ships" },
   { file: "src/components/ui/summary-celebration-line.ts", pattern: /.*/, reason: "dependency-injection design note, no test-only code" },
   { file: "src/components/journal-prefetch.ts", pattern: /.*/, reason: "fetch-design note; specs intercept the network, no hook" },
-  { file: "src/components/grandpa-coffee-run.tsx", pattern: /.*/, reason: "data-tour-scroll is the tour's own attribute" },
+  { file: "src/components/ui/grandpa-coffee-run.tsx", pattern: /.*/, reason: "data-tour-scroll is the tour's own attribute" },
   { file: "src/game/easy-curation.ts", pattern: /.*/, reason: "product logic exported so tests can reach it; not a hook" },
   // The map-mode hook's boot-qualification comment records the #154
   // test bypass that was REMOVED (the harness spoofs device signals);

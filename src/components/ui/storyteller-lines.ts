@@ -24,7 +24,7 @@
  * loudness, so a stray re-render cannot ship silently.
  */
 
-import { assetBase } from "../lib/asset-base.ts";
+import { assetBase } from "../../lib/asset-base.ts";
 
 export interface StorytellerLine {
   /** Exact caption text shown in the caption card. */

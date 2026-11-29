@@ -218,7 +218,7 @@ const HOOKS_SOURCE = [
   "  if (specifier.endsWith('.css')) {",
   "    return { url: EMPTY_URL, shortCircuit: true };",
   "  }",
-  "  if (specifier === './storyteller' && context.parentURL && context.parentURL.endsWith('storyteller-home.tsx')) {",
+  "  if (specifier === './ui/storyteller' && context.parentURL && context.parentURL.endsWith('storyteller-home.tsx')) {",
   "    return { url: STUB_URL, shortCircuit: true };",
   "  }",
   "  if (specifier.startsWith('@/')) {",

@@ -63,7 +63,7 @@
  */
 import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import type { AgeGroup, SubjectModule, SubjectProps } from "../kit/types.ts";
-import { listReleasedSubjects } from "../registry";
+import { listReleasedSubjects } from "../kit/registry";
 import { getAgeGroup, loadProfile, onAgeProfileChanged } from "@/game/age-profile";
 import type { ProfileStatus } from "@/game/age-profile";
 import AgeBandControl from "@/components/age-profile/AgeBandControl";

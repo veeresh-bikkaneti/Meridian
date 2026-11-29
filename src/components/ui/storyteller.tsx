@@ -7,8 +7,8 @@ import {
 } from "react";
 import { RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { isSoundEnabled } from "@/game/audio/sfx";
-import { createVoice } from "../platform/audio/browser-voice.ts";
-import type { VoiceHandle } from "../platform/audio/voice.ts";
+import { createVoice } from "../../platform/audio/browser-voice.ts";
+import type { VoiceHandle } from "../../platform/audio/voice.ts";
 import { CURRENT_BUILD_ID } from "@/game/build-staleness";
 import {
   getObservability,
@@ -23,9 +23,9 @@ import {
   type StorytellerLineKey,
 } from "./storyteller-lines";
 import { fallbackLine } from "./storyteller-audio-guards";
-import { decideFirstGesture } from "../lib/storyteller-first-gesture.ts";
+import { decideFirstGesture } from "../../lib/storyteller-first-gesture.ts";
 import { GrandpaMascot } from "./grandpa-mascot";
-import { BoundedText } from "./ui/bounded-text";
+import { BoundedText } from "./bounded-text";
 import "./storyteller-mascot.css";
 
 // Storyteller narration — the old Greek storyteller's voice.
