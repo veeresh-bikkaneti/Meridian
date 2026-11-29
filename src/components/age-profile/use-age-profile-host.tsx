@@ -42,7 +42,7 @@ import type { FirstVisitPrompt } from "../ui/first-visit-queue";
 import "./age-profile.css";
 import { LockedLoop } from "./LockedLoop";
 import { ReadAloudPrefPrompt, READ_ALOUD_PREF_HEADING_ID } from "./ReadAloudPrefPrompt";
-import { ReadAloudPrefSettings } from "./ReadAloudPrefSettings";
+import { ReadAloudPrefSettings } from "../ui/age-profile/ReadAloudPrefSettings";
 
 const AgeProfileSettings = lazy(() => import("./AgeProfileSettings"));
 const AgeAskGate = lazy(() => import("./AgeAskGate"));

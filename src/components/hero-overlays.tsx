@@ -20,7 +20,7 @@ import { useEffect, useRef, useState } from "react";
  * his "very subtle" note: bigger pulse core + halo + comet tail,
  * larger/brisker trail dots, wider flag wave. Zero new assets.
  *
- * Motion gates mirror CardFilm (card-film.tsx), the same pattern
+ * Motion gates mirror CardFilm (ui/card-film.tsx), the same pattern
  * the trekker overlay below uses: prefers-reduced-motion (the
  * shared hook, so an OS flip mid-session lands on the still too),
  * Save-Data, or deviceMemory ≤ 2 — any of them means the pulse and
@@ -212,7 +212,7 @@ export function HeroTrailOverlay() {
  * and out inside it), sitting on the leg, not a second weather
  * layer.
  *
- * Gates mirror CardFilm (card-film.tsx): prefers-reduced-motion
+ * Gates mirror CardFilm (ui/card-film.tsx): prefers-reduced-motion
  * (the shared hook), Save-Data, or deviceMemory ≤ 2 get the STILL
  * instead — the same SVG with its clock paused mid-climb
  * (t = 7.25s: both poles on the ground, front planted, rear at

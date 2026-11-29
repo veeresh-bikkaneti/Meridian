@@ -1424,7 +1424,7 @@ body:has(.home-v5) {
 
 /* ---------- card films (feat/home-card-films) ----------
    The two game cards' .hv5-pic slots now host a governed film
-   (CardFilm, card-film.tsx) instead of a still photo. These rules
+   (CardFilm, ui/card-film.tsx) instead of a still photo. These rules
    only fill the EXISTING .hv5-pic box: the box geometry (width,
    margins, aspect ratio — including the ≤680px override) is set by
    the .hv5-pic rules above and must not change here; the Grandpa

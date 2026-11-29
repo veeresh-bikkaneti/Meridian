@@ -14,7 +14,7 @@
 import { preloadTerritory } from "@/game/territory";
 import { type PickerDifficulty } from "@/game/tier-filter";
 import { trailDate } from "@/game/shell-helpers";
-import { CardFilm } from "./card-film";
+import { CardFilm } from "./ui/card-film";
 import type { CardFilmMedia } from "@/lib/card-film-media";
 import { GlobeChunkFallback } from "./home-globe";
 import { Compass, Flag, Globe2, MapPin } from "lucide-react";
@@ -49,7 +49,7 @@ import { withChunkTimeout } from "@/lib/chunk-timeout";
 import { peekLoopProgress } from "@/game/loop/store";
 import { REVIEW_DECK_COPY } from "@/game/review-deck";
 import { type ResetHistoryResult } from "@/game/reset-history";
-import { ResetHistoryControl } from "./reset-history-control";
+import { ResetHistoryControl } from "./ui/reset-history-control";
 import { AtlasBackdrop, HeroTrailOverlay, HeroTrekkerOverlay } from "./hero-overlays";
 
 const StorytellerHomeHost = lazy(() => import("./storyteller-home"));

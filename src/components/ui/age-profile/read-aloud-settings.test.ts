@@ -20,7 +20,7 @@ import { renderToString } from "react-dom/server";
 import { dirname, resolve as resolvePath } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const REPO_ROOT = resolvePath(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const REPO_ROOT = resolvePath(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
 
 const HOOKS_SOURCE = [
   "import { statSync } from 'node:fs';",
@@ -59,7 +59,7 @@ const { ReadAloudPrefSettings } = (await import(
   "./ReadAloudPrefSettings.tsx"
 )) as typeof import("./ReadAloudPrefSettings.tsx");
 const { setReadAloudPref } = await import("@/game/age-profile/read-aloud-pref.ts");
-const { __resetReadAloudPrefMemory } = await import("../../../tests/harness/module-seams.ts");
+const { __resetReadAloudPrefMemory } = await import("../../../../tests/harness/module-seams.ts");
 
 function clearStorage() {
   backing.clear();

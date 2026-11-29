@@ -29,7 +29,7 @@ import { renderToString } from "react-dom/server";
 import { dirname, resolve as resolvePath } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const REPO_ROOT = resolvePath(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const REPO_ROOT = resolvePath(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..");
 const BANDS_URL = pathToFileURL(resolvePath(REPO_ROOT, "src", "game", "age-profile", "bands.ts")).href;
 
 // The facade stub: real band table, broken profile. `band: null`
@@ -91,7 +91,7 @@ const HOOKS_SOURCE = [
 register("data:text/javascript," + encodeURIComponent(HOOKS_SOURCE));
 
 const { default: AgeBandControl } = (await import("./AgeBandControl.tsx")) as typeof import("./AgeBandControl.tsx");
-const { AGE_BANDS, AGE_BAND_IDS } = await import("../../game/age-profile/bands.ts");
+const { AGE_BANDS, AGE_BAND_IDS } = await import("../../../game/age-profile/bands.ts");
 
 test("a set profile with its band missing renders the chooser, never an empty pill", () => {
   const html = renderToString(createElement(AgeBandControl, {}));

@@ -108,7 +108,7 @@ import { Pill } from "@/components/ui/pill";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
 import { SiteFooter } from "@/components/ui/site-footer";
-import { ReadAloudPrefSettings } from "@/components/age-profile/ReadAloudPrefSettings";
+import { ReadAloudPrefSettings } from "@/components/ui/age-profile/ReadAloudPrefSettings";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { advanceCasePhase, type AnswerFor, type CasePhase } from "../kit/answer";
 import { recordDistinctWrong, typedWrongKey } from "./lose-reveal";

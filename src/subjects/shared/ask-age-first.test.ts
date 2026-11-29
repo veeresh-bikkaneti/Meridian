@@ -187,7 +187,7 @@ describe("the Why Learn path (amendment: the page asks itself)", () => {
 });
 
 describe("the picker page's band control (amendment)", () => {
-  const bandControl = read("../../components/age-profile/AgeBandControl.tsx");
+  const bandControl = read("../../components/ui/age-profile/AgeBandControl.tsx");
 
   it("lives in the age-profile UI module and writes only through the store's own paths", () => {
     assert.ok(
@@ -228,7 +228,7 @@ describe("the picker page's band control (amendment)", () => {
 
   it("the picker hosts the control in its title block and names no band it does not have", () => {
     assert.ok(
-      subjectPicker.includes('import AgeBandControl from "@/components/age-profile/AgeBandControl";'),
+      subjectPicker.includes('import AgeBandControl from "@/components/ui/age-profile/AgeBandControl";'),
       "hosted by the picker",
     );
     assert.ok(

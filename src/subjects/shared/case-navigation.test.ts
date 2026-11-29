@@ -55,7 +55,7 @@ const gameApp = read("../../routes/-game-app.tsx");
 // live in Choose (choose.tsx) now.
 const choose = read("../../components/choose.tsx");
 const ageHost = read("../../components/age-profile/use-age-profile-host.tsx");
-const resetControl = read("../../components/reset-history-control.tsx");
+const resetControl = read("../../components/ui/reset-history-control.tsx");
 const subjectCase = read("./SubjectCase.tsx");
 const subjectPicker = read("./SubjectPicker.tsx");
 
@@ -167,7 +167,7 @@ describe("reset in the Why Learn flow (defect 3)", () => {
 
   it("Choose renders the shared control and no longer defines it in place", () => {
     assert.ok(
-      choose.includes('import { ResetHistoryControl } from "./reset-history-control";'),
+      choose.includes('import { ResetHistoryControl } from "./ui/reset-history-control";'),
       "Choose imports the shared control",
     );
     assert.ok(!choose.includes("function ResetHistoryControl("), "no second in-place definition");

@@ -72,7 +72,7 @@ register("data:text/javascript," + encodeURIComponent(HOOKS_SOURCE));
 const { useAgeProfileHost } = (await import("./use-age-profile-host.tsx")) as typeof import("./use-age-profile-host.tsx");
 type AgeProfileHost = import("./use-age-profile-host.tsx").AgeProfileHost;
 const { LockedLoop } = (await import("./LockedLoop.tsx")) as typeof import("./LockedLoop.tsx");
-const { ReadAloudPrefSettings } = (await import("./ReadAloudPrefSettings.tsx")) as typeof import("./ReadAloudPrefSettings.tsx");
+const { ReadAloudPrefSettings } = (await import("../ui/age-profile/ReadAloudPrefSettings.tsx")) as typeof import("../ui/age-profile/ReadAloudPrefSettings.tsx");
 const { ReadAloudPrefPrompt, READ_ALOUD_PREF_HEADING_ID } = (await import("./ReadAloudPrefPrompt.tsx")) as typeof import("./ReadAloudPrefPrompt.tsx");
 const { setReadAloudPref } = await import("@/game/age-profile/read-aloud-pref");
 const { __resetReadAloudPrefMemory } = await import("../../../tests/harness/module-seams.ts");

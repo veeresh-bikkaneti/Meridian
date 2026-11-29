@@ -35,7 +35,7 @@ export type SpeechMode = "auto" | "tap" | "off";
 export interface DegradationInputs {
   /** prefers-reduced-motion (src/hooks/use-prefers-reduced-motion.ts). */
   reducedMotion: boolean;
-  /** navigator.connection.saveData (card-film.tsx's gate pattern). */
+  /** navigator.connection.saveData (ui/card-film.tsx's gate pattern). */
   saveData: boolean;
   /** navigator.deviceMemory in GB, or null where the browser hides it. */
   deviceMemory: number | null;
@@ -188,7 +188,7 @@ export function watsonReplayCueVisible(input: {
 /* Environment reads (host-side helpers — NOT part of the pure matrix) */
 /* ------------------------------------------------------------------ */
 
-/** Save-Data + deviceMemory, read exactly as card-film.tsx reads them.
+/** Save-Data + deviceMemory, read exactly as ui/card-film.tsx reads them.
  * Guarded: any failure means "no signal", never a throw into the game. */
 export function readConnectionSignals(): {
   saveData: boolean;
