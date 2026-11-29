@@ -26,7 +26,7 @@
  * element's resting state IS the film's final frame.
  */
 import type { CSSProperties } from "react";
-import type { ClueSceneDescription, ClueScenePhase } from "../kit/clue-scene-types";
+import type { ClueSceneDescription, ClueScenePhase } from "../../../subjects/kit/clue-scene-types";
 
 const delay = (s: number): CSSProperties => ({ animationDelay: `${s.toFixed(2)}s` });
 const slideFrom = (fx: number, fy: number, s: number): CSSProperties =>

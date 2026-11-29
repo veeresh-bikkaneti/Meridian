@@ -22,14 +22,14 @@ const here = dirname(fileURLToPath(import.meta.url));
 const read = (path: string) => readFileSync(path, "utf8");
 
 const scene = read(join(here, "ClueScene.tsx"));
-const subjectCase = read(join(here, "SubjectCase.tsx"));
-const mathCase = read(join(here, "..", "math", "MathCase.tsx"));
-const gkCase = read(join(here, "..", "general-knowledge", "GeneralKnowledgeCase.tsx"));
-const physicsCase = read(join(here, "..", "physics", "PhysicsCase.tsx"));
-const chemistryCase = read(join(here, "..", "chemistry", "ChemistryCase.tsx"));
-const socialStudiesCase = read(join(here, "..", "social-studies", "SocialStudiesCase.tsx"));
-const audioPort = read(join(here, "..", "..", "platform", "audio", "browser-voice.ts"));
-const styles = read(join(here, "..", "..", "styles.css"));
+const subjectCase = read(join(here, "..", "..", "..", "subjects", "shared", "SubjectCase.tsx"));
+const mathCase = read(join(here, "..", "..", "..", "subjects", "math", "MathCase.tsx"));
+const gkCase = read(join(here, "..", "..", "..", "subjects", "general-knowledge", "GeneralKnowledgeCase.tsx"));
+const physicsCase = read(join(here, "..", "..", "..", "subjects", "physics", "PhysicsCase.tsx"));
+const chemistryCase = read(join(here, "..", "..", "..", "subjects", "chemistry", "ChemistryCase.tsx"));
+const socialStudiesCase = read(join(here, "..", "..", "..", "subjects", "social-studies", "SocialStudiesCase.tsx"));
+const audioPort = read(join(here, "..", "..", "..", "platform", "audio", "browser-voice.ts"));
+const styles = read(join(here, "..", "..", "..", "styles.css"));
 
 describe("clue scene wiring", () => {
   it("SubjectCase passes only the phase, never the answer", () => {

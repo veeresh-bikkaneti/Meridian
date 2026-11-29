@@ -15,15 +15,11 @@
     "src/game/loop/LoopScreen.tsx|@/components/scroll-cue",
     "src/game/loop/LoopScreen.tsx|@/components/share-button",
     "src/game/loop/LoopScreen.tsx|@/components/storyteller",
-    "src/subjects/chemistry/ChemistryCase.tsx|../shared/ClueScene",
     "src/subjects/chemistry/ChemistryCase.tsx|../shared/SubjectCase",
-    "src/subjects/general-knowledge/GeneralKnowledgeCase.tsx|../shared/ClueScene",
     "src/subjects/general-knowledge/GeneralKnowledgeCase.tsx|../shared/SubjectCase",
     "src/subjects/journals/JournalsCase.tsx|../shared/SubjectCase",
     "src/subjects/journals/JournalsCase.tsx|@/game/loop/LoopScreen",
-    "src/subjects/math/MathCase.tsx|../shared/ClueScene",
     "src/subjects/math/MathCase.tsx|../shared/SubjectCase",
-    "src/subjects/physics/PhysicsCase.tsx|../shared/ClueScene",
     "src/subjects/physics/PhysicsCase.tsx|../shared/SubjectCase",
     "src/subjects/shared/SubjectCase.tsx|@/components/age-profile/ReadAloudPrefSettings",
     "src/subjects/shared/SubjectCase.tsx|@/game/loop/LoopScreen",
@@ -31,7 +27,6 @@
     "src/subjects/shared/SubjectPicker.tsx|@/components/age-profile/AgeBandControl",
     "src/subjects/shared/SubjectPicker.tsx|@/components/card-film",
     "src/subjects/shared/SubjectPicker.tsx|@/components/reset-history-control",
-    "src/subjects/social-studies/SocialStudiesCase.tsx|../shared/ClueScene",
     "src/subjects/social-studies/SocialStudiesCase.tsx|../shared/SubjectCase"
   ],
   "noRawIo": []

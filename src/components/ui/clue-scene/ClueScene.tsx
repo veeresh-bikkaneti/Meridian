@@ -51,7 +51,7 @@ import {
   type ClueSceneDescription,
   type ClueScenePhase,
   type ClueSceneSummary,
-} from "../kit/clue-scene-types";
+} from "../../../subjects/kit/clue-scene-types";
 import { seeded } from "./clue-scene-easing";
 import {
   ArrayGridScene,
@@ -126,8 +126,8 @@ import {
   UnitFitScene,
 } from "./clue-scene-kinds-d";
 import { FractionFillScene, FractionSliceScene } from "./clue-scene-kinds-e";
-import { useVoice } from "../../platform/audio/use-voice";
-import { getReadAloudPref } from "../../game/age-profile/read-aloud-pref";
+import { useVoice } from "../../../platform/audio/use-voice";
+import { getReadAloudPref } from "../../../game/age-profile/read-aloud-pref";
 
 export type { ClueScenePhase };
 

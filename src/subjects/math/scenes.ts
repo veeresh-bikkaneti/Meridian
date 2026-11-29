@@ -2,7 +2,7 @@
  * Math clue scenes — one scene description per item, in data,
  * next to the answers in answers.ts. A later item needs only a
  * new description here, never new code: the renderer
- * (src/subjects/shared/ClueScene.tsx) reads these.
+ * (src/components/ui/clue-scene/ClueScene.tsx) reads these.
  *
  * Answer-blindness is structural, the subject-host-props.ts
  * pattern: a description carries only the givens from the item's

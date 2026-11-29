@@ -35,7 +35,7 @@ import {
   groupTicks,
   type ClueSceneDescription,
   type ClueScenePhase,
-} from "../kit/clue-scene-types";
+} from "../../../subjects/kit/clue-scene-types";
 import { seeded } from "./clue-scene-easing";
 
 const delay = (s: number): CSSProperties => ({ animationDelay: `${s.toFixed(2)}s` });

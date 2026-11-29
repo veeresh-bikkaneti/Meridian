@@ -2,7 +2,7 @@
  * Physics clue scenes — one scene description per item, in
  * data, next to the answers in answers.ts (the math and
  * general-knowledge scenes.ts pattern). The renderer
- * (src/subjects/shared/ClueScene.tsx) reads these; a later item
+ * (src/components/ui/clue-scene/ClueScene.tsx) reads these; a later item
  * needs only a new description here, never new code.
  *
  * Answer-blindness is structural, as in math: a description

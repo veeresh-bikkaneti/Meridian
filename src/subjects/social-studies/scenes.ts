@@ -2,7 +2,7 @@
  * Social studies clue scenes — one scene description per item,
  * in data, next to the answers in answers.ts (the math,
  * physics, chemistry and general-knowledge scenes.ts pattern).
- * The renderer (src/subjects/shared/ClueScene.tsx) reads
+ * The renderer (src/components/ui/clue-scene/ClueScene.tsx) reads
  * these; a later item needs only a new description here, never
  * new code.
  *
