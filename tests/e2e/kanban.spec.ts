@@ -96,7 +96,7 @@ test("no page-level horizontal overflow and 18 story cards at five viewports", a
     await expect(page.getByText("TD-01", { exact: true })).toBeVisible();
     await expandAllStories(page);
     await expect(page.getByText("TD-01.1", { exact: true })).toBeVisible();
-    await expect(page.locator(".kb-num")).toHaveCount(63);
+    await expect(page.locator(".kb-num")).toHaveCount(77);
     const expanded = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
       innerWidth: window.innerWidth,
@@ -301,24 +301,24 @@ test("backfilled numbers show live, genuine unknowns stay Unnumbered, counts are
   await expect(page.locator(".kb-group", { hasText: "Unnumbered" }).first()).toBeVisible();
 
   // The lane counts are the census (ledger + map + window):
-  // 19 stories and 47 tasks — distinct numbers, and neither is
+  // 19 stories and 61 tasks — distinct numbers, and neither is
   // the 3-pull fixture window length. Lanes follow the ledger:
-  // Architecture is TD-01..07 and TD-09 (8/23), Tech debt is
+  // Architecture is TD-01..07 and TD-09 (8/37), Tech debt is
   // TD-10..16 plus TD-08 / TD-08.1 / TD-10.5 (8/17). The window's
   // numbered cards sit on those lanes: TD-02.5 and TD-10.5.
-  await expect(page.getByRole("button", { name: /19 stories, 47 tasks/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /19 stories, 61 tasks/ })).toBeVisible();
 
   const tab = (label: string) =>
     page.getByRole("group", { name: "Swimlane" }).getByRole("button", { name: label });
   await expect(tab("Tech debt · 8 stories, 17 tasks")).toBeVisible();
-  await expect(tab("Architecture · 8 stories, 23 tasks")).toBeVisible();
+  await expect(tab("Architecture · 8 stories, 37 tasks")).toBeVisible();
   await expect(tab("Product · 3 stories, 7 tasks")).toBeVisible();
   const numberedCards = page.locator('.kb-story[data-group="numbered"]');
   await tab("Tech debt · 8 stories, 17 tasks").click();
   await expect(numberedCards).toHaveCount(1);
   await expect(numberedCards.and(page.locator('[data-lane="tech-debt"]'))).toHaveCount(1);
   await expect(page.locator(".kb-story", { hasText: "TD-10.5" })).toBeVisible();
-  await tab("Architecture · 8 stories, 23 tasks").click();
+  await tab("Architecture · 8 stories, 37 tasks").click();
   // TD-02.5 folded into its story, so no numbered card remains
   // on this lane; the TD-02 story itself is still here.
   await expect(numberedCards).toHaveCount(0);
@@ -340,7 +340,7 @@ test("a 403 shows the offline snapshot banner", async ({ page, context }) => {
   );
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(KANBAN_URL);
-  await expect(page.locator(".kb-stamp")).toHaveText(/Offline snapshot from 2026-11-23/);
+  await expect(page.locator(".kb-stamp")).toHaveText(/Offline snapshot from 2026-11-29/);
   await expect(page.locator(".kb-story")).toHaveCount(18);
 });
 
@@ -362,7 +362,7 @@ test("falls back to the snapshot, labelled, when the live check cannot complete"
   await expect.poll(() => githubCalled).toBe(true);
 });
 
-test("free to claim marks exactly the 18 free subtasks", async ({ page }) => {
+test("free to claim marks exactly the 20 free subtasks", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await openKanban(page);
 
@@ -371,8 +371,8 @@ test("free to claim marks exactly the 18 free subtasks", async ({ page }) => {
   // Free-to-claim mode shows the stories that hold a free
   // subtask, auto-expanded, each free subtask badged — 18 of
   // them on the snapshot, and no two overlap in owns.
-  await expect(page.locator(".kb-chip-free")).toHaveCount(18);
-  await expect(page.locator(".kb-sub-free")).toHaveCount(18);
+  await expect(page.locator(".kb-chip-free")).toHaveCount(20);
+  await expect(page.locator(".kb-sub-free")).toHaveCount(20);
 });
 
 test("the board polls every 5 minutes while visible and keeps the last good state when a poll fails (TD-08.7)", async ({

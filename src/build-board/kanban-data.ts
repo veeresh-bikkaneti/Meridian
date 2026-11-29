@@ -2,7 +2,7 @@
  * Build-board data, schema v2: stories with subtasks.
  *
  * A STORY is the card on the board; a SUBTASK is one work item
- * inside it (the 45 handover items). Subtasks never render as
+ * inside it (the 59 handover items). Subtasks never render as
  * top-level cards. This module owns the snapshot shape and its
  * validation, the live-overlay rule, the story rollup and the
  * free-to-claim view — all pure, no fetching: kanban-live feeds
@@ -182,7 +182,7 @@ export interface PullInfo {
 export function extractSubtaskNums(text: string): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
-  const re = /(?:^|[^a-z0-9])((?:TD|FW)-\d{2}\.\d+)(?=$|[^a-z0-9])/gi;
+  const re = /(?:^|[^a-z0-9])((?:TD|FW)-\d{2}\.\d+[a-z]?)(?=$|[^a-z0-9])/gi;
   for (const match of text.matchAll(re)) {
     const num = match[1].toUpperCase();
     if (seen.has(num)) continue;
@@ -937,7 +937,7 @@ export function laneCounts<T extends { lane: Lane }>(
 
 /** The story-level id inside a subtask id (`TD-01.1` → `TD-01`), else null. */
 export function storyNumOf(num: string): string | null {
-  const match = /^((?:TD|FW)-\d{2})\.\d+$/i.exec(num);
+  const match = /^((?:TD|FW)-\d{2})\.\d+[a-z]?$/i.exec(num);
   return match ? match[1].toUpperCase() : null;
 }
 

@@ -821,7 +821,7 @@ describe("loadPublicSnapshot", () => {
       assert.ok(snap);
       assert.equal(snap.schemaVersion, 2);
       assert.equal(snap.stories.length, 18);
-      assert.equal(snap.subtasks.length, 45);
+      assert.equal(snap.subtasks.length, 59);
       assert.equal(stub.calls.length, 1);
       assert.equal(stub.calls[0]?.url, buildBoardUrl());
     } finally {
