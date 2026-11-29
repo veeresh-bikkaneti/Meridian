@@ -93,7 +93,7 @@ import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "rea
 import type { AgeGroup, SubjectProps, UnitItem } from "../kit/types.ts";
 import { getAgeGroup } from "@/game/age-profile";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { ClueCard } from "@/game/loop/LoopScreen";
+import { ClueCard } from "@/components/ui/clue-card";
 import {
   celebrationSpec,
   hasCelebratedFirstWin,

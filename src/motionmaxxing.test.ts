@@ -92,10 +92,11 @@ describe("M1 — storyteller enter/exit curves (durations frozen)", () => {
 });
 
 describe("M2 — GeoDetective clue-reveal Rise", () => {
-  const loop = () => read("src/game/loop/LoopScreen.tsx");
+  const rise = () => read("src/components/ui/rise.tsx");
+  const card = () => read("src/components/ui/clue-card.tsx");
 
   it("stagger table has uneven 50–70ms gaps", () => {
-    const m = loop().match(/const CLUE_RISE_DELAY_MS = \[([^\]]+)\]/);
+    const m = rise().match(/const CLUE_RISE_DELAY_MS = \[([^\]]+)\]/);
     assert.ok(m, "CLUE_RISE_DELAY_MS missing");
     const delays = m![1].split(",").map((s) => Number(s.trim()));
     assert.deepEqual(delays, [0, 60, 125, 185, 255]);
@@ -105,7 +106,7 @@ describe("M2 — GeoDetective clue-reveal Rise", () => {
   });
 
   it("Rise: 400ms snap-settle when motion allowed, 150ms opacity fade when reduced", () => {
-    const src = loop();
+    const src = rise();
     assert.ok(
       src.includes('transitionDuration: reduced ? "150ms" : "400ms"'),
       "400ms/150ms duration contract",
@@ -118,14 +119,13 @@ describe("M2 — GeoDetective clue-reveal Rise", () => {
   });
 
   it("Rise takes an optional index and ClueCard passes the clue index", () => {
-    const src = loop();
-    assert.match(src, /index\?:\s*number;/, "Rise accepts optional index");
-    assert.match(src, /<Rise key=\{`revealed-\$\{index\}`\} reduced=\{reduced\} index=\{index\}>/);
+    assert.match(rise(), /index\?:\s*number;/, "Rise accepts optional index");
+    assert.match(card(), /<Rise key=\{`revealed-\$\{index\}`\} reduced=\{reduced\} index=\{index\}>/);
   });
 
   it("no stagger delay leaks into the reduced-motion fade", () => {
     assert.ok(
-      loop().includes("index === undefined || reduced ? 0 :"),
+      rise().includes("index === undefined || reduced ? 0 :"),
       "delay forced to 0 under reduced motion",
     );
   });
