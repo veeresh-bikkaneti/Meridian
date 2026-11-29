@@ -1,7 +1,7 @@
 {
  "schemaVersion": 2,
- "asOf": "2026-11-23",
- "mainSha": "5930e9304bccb9eb38db7ce57bd04698c416be61",
+ "asOf": "2026-11-29",
+ "mainSha": "0b7fddef315c1400b9d4a85525b04ddf7dc8ad49",
  "sources": [
   "handover-docs/HANDOVER.md",
   "handover-docs/plan/",
@@ -34,21 +34,21 @@
    "label": "Raw browser I/O outside the ports",
    "start": 178,
    "startRef": "first baseline, #548 (7bc4d8f2)",
-   "now": 45,
+   "now": 0,
    "target": 0
   },
   "noUpwardImport": {
    "label": "Wrong-direction imports",
    "start": 154,
    "startRef": "before upward imports A (#573); the very first baseline in #548 had 157",
-   "now": 129,
+   "now": 0,
    "target": 0
   },
   "shellBan": {
    "label": "Screens building their own layout",
    "start": 15,
    "startRef": "main cbc119c3, 2026-11-18",
-   "now": 14,
+   "now": 1,
    "target": 0
   }
  },
@@ -295,12 +295,22 @@
     "arch-split.map",
     "arch-split.size-budget",
     "arch-split.modules",
-    "arch-split.router"
+    "arch-split.router",
+    "arch-split.run-storage-out",
+    "arch-split.helpers-out",
+    "arch-split.screen-character-seam",
+    "arch-split.shell-notices-out",
+    "arch-split.session-frame-registry",
+    "arch-split.home-frame-out",
+    "arch-split.boot-hooks",
+    "arch-split.run-flow-hook",
+    "arch-split.home-actions-hook",
+    "arch-split.shell-main-zero"
    ],
    "rollup": {
-    "col": "Blocked",
+    "col": "Backlog",
     "done": 1,
-    "total": 4
+    "total": 14
    }
   },
   {
@@ -317,12 +327,16 @@
    "subtasks": [
     "arch-imports.batch-a",
     "arch-imports.rulings",
-    "arch-imports.subject-contracts"
+    "arch-imports.subject-contracts",
+    "arch-imports.clue-card-down",
+    "arch-imports.settings-pieces-down",
+    "arch-imports.subject-case-config",
+    "arch-imports.imports-hard-zero"
    ],
    "rollup": {
-    "col": "Blocked",
-    "done": 1,
-    "total": 3
+    "col": "Backlog",
+    "done": 4,
+    "total": 7
    }
   },
   {
@@ -433,7 +447,6 @@
    "prompt": "02",
    "owner": "agent (prompt 02)",
    "owns": [
-    "src/components/pack-shelf-data.ts",
     "src/components/ui/pack-shelf-data.ts",
     "src/lib/"
    ],
@@ -562,7 +575,7 @@
     "src/platform/transport/use-transport.ts"
    ],
    "ownsStatus": "known",
-   "ownsNote": null,
+   "ownsNote": "Deleted in #579 — the deletion is this card’s work, so the path stays as the record.",
    "dependsOn": [],
    "blockedBy": null,
    "gate": "Prove it is unused with grep first (prompt 09 item 2)",
@@ -887,7 +900,7 @@
     ".github/workflows/pages.yml"
    ],
    "ownsStatus": "known",
-   "ownsNote": "Same file and same PR as arch-pages.retire; this card closes when that PR merges.",
+   "ownsNote": "Same file and same PR as arch-pages.retire. The file was deleted in #577 — the deletion is this card’s work, so the path stays as the record.",
    "dependsOn": [
     "arch-pages.retire"
    ],
@@ -1011,7 +1024,7 @@
    "owner": "unassigned",
    "owns": [
     "src/platform/audio/",
-    "src/subjects/shared/ClueScene.tsx"
+    "src/components/ui/clue-scene/ClueScene.tsx"
    ],
    "ownsStatus": "known",
    "ownsNote": null,
@@ -1087,7 +1100,7 @@
    "owner": "unassigned",
    "owns": [
     "src/platform/transport/",
-    "src/components/pack-shelf-data.ts"
+    "src/components/ui/pack-shelf-data.ts"
    ],
    "ownsStatus": "known",
    "ownsNote": null,
@@ -1161,7 +1174,7 @@
    "prompt": "01",
    "owner": "agent (prompt 01) reviews; Veeresh merges",
    "owns": [
-    "src/components/game-app.tsx",
+    "src/routes/-game-app.tsx",
     "src/platform/storage/keys.ts",
     "eslint/layer-baseline.json",
     "docs/branch-status/phase1-ports-part-b.md"
@@ -1330,7 +1343,7 @@
     "src/lib/error-component.tsx",
     "src/routes/board.tsx",
     "src/subjects/shared/",
-    "src/subjects/registry.ts",
+    "src/subjects/kit/registry.ts",
     "src/components/ui/page-shell.tsx",
     "src/components/ui/shell-registry.ts",
     "src/components/ui/site-footer.tsx",
@@ -1469,7 +1482,7 @@
    "prompt": "06",
    "owner": "agent (prompt 06)",
    "owns": [
-    "src/components/game-app.tsx"
+    "src/routes/-game-app.tsx"
    ],
    "ownsStatus": "partial",
    "ownsNote": "Plus one new size-budget test; the docs name no path for it.",
@@ -1508,14 +1521,14 @@
    "prompt": "06",
    "owner": "agent (prompt 06)",
    "owns": [
-    "src/components/game-app.tsx",
-    "src/components/atlas-map.tsx",
-    "src/features/",
+    "src/routes/-game-app.tsx",
+    "src/map/atlas-map.tsx",
+    "src/routes/-game-app/",
     "eslint/layer-baseline.json",
     "eslint/shell-ban-baseline.json"
    ],
    "ownsStatus": "partial",
-   "ownsNote": "New module folder is src/features/<name>/ or whatever ARCHITECTURE.md names. 6 to 8 serial PRs; checklist is 21 game-app + 9 atlas-map upward rows.",
+   "ownsNote": "New module folder is src/routes/-game-app/, created by these module moves. 6 to 8 serial PRs; checklist is 21 game-app + 9 atlas-map upward rows.",
    "dependsOn": [
     "arch-split.size-budget"
    ],
@@ -1550,7 +1563,7 @@
    "prompt": "06",
    "owner": "agent (prompt 06)",
    "owns": [
-    "src/components/game-app.tsx",
+    "src/routes/-game-app.tsx",
     "src/routes/"
    ],
    "ownsStatus": "partial",
@@ -1771,7 +1784,9 @@
     "arch-split.modules",
     "arch-split.router",
     "arch-imports.rulings",
-    "arch-imports.subject-contracts"
+    "arch-imports.subject-contracts",
+    "arch-imports.imports-hard-zero",
+    "arch-split.shell-main-zero"
    ],
    "blockedBy": "All three baselines must be 0 (today 45, 129, 14)",
    "gate": null,
@@ -1800,7 +1815,7 @@
     ".github/workflows/pages.yml"
    ],
    "ownsStatus": "known",
-   "ownsNote": "Keep the build:pages script; it is a CI gate.",
+   "ownsNote": "Keep the build:pages script; it is a CI gate. The workflow file itself was deleted in #577 — the deletion is this card’s work, so the path stays as the record.",
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
@@ -2085,6 +2100,564 @@
     "id": "adult-band-rows-playable",
     "title": "Adult-band rows playable",
     "dep": "None"
+   }
+  },
+  {
+   "id": "arch-imports.clue-card-down",
+   "num": "TD-04.4a",
+   "story": "arch-imports",
+   "title": "Move the clue card down into the shared UI folder",
+   "lane": "architecture",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/components/ui/clue-card.tsx",
+    "src/game/loop/LoopScreen.tsx"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 642,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/642"
+    }
+   ],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-04.4a-clue-card-down",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-04.4a-clue-card-down"
+    }
+   ],
+   "evidence": "Done in #642 (merged 2026-11-29): the clue card lives in src/components/ui/ and the screens import it from there.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-imports.settings-pieces-down",
+   "num": "TD-04.4b",
+   "story": "arch-imports",
+   "title": "Move the settings pieces down into the shared UI folder",
+   "lane": "architecture",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/components/ui/ReadAloudPrefSettings.tsx",
+    "src/components/ui/AgeBandControl.tsx",
+    "src/components/ui/reset-history-control.tsx",
+    "src/components/ui/card-film.tsx"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 642,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/642"
+    }
+   ],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-04.4b-settings-pieces-down",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-04.4b-settings-pieces-down"
+    }
+   ],
+   "evidence": "Done in #642 (merged 2026-11-29): the read-aloud settings, age band, reset-history and card-film pieces live in src/components/ui/.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-imports.subject-case-config",
+   "num": "TD-04.4c",
+   "story": "arch-imports",
+   "title": "Turn each subject screen wrapper into a plain config",
+   "lane": "architecture",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/subjects/chemistry/case-config.tsx",
+    "src/subjects/general-knowledge/case-config.tsx",
+    "src/subjects/journals/case-config.tsx",
+    "src/subjects/math/case-config.tsx",
+    "src/subjects/physics/case-config.tsx",
+    "src/subjects/social-studies/case-config.tsx"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [
+    "arch-imports.clue-card-down"
+   ],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 642,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/642"
+    }
+   ],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-04.4c-subject-case-config",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-04.4c-subject-case-config"
+    }
+   ],
+   "evidence": "Done in #642 (merged 2026-11-29): each subject exports a case config and the shell builds the case screen.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-imports.imports-hard-zero",
+   "num": "TD-04.4d",
+   "story": "arch-imports",
+   "title": "Check for stale test fakes and lock the zero import count",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "eslint/layer-baseline.json",
+    "scripts/layer-baseline.test.mjs"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [
+    "arch-imports.clue-card-down",
+    "arch-imports.settings-pieces-down",
+    "arch-imports.subject-case-config"
+   ],
+   "blockedBy": null,
+   "gate": "imports = 0 locked",
+   "prs": [],
+   "issues": [],
+   "branches": [
+    {
+     "name": "test/TD-04.4d-imports-hard-zero",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/test/TD-04.4d-imports-hard-zero"
+    }
+   ],
+   "evidence": "Upward imports reached zero in #642 and the rulings are recorded in #600. What is left: a checker for stale test fakes.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-split.run-storage-out",
+   "num": "TD-06.18a",
+   "story": "arch-split",
+   "title": "Move the run storage out of the game screen file",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": "4",
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/routes/-game-app.tsx"
+   ],
+   "ownsStatus": "partial",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": "≤ 2,050 lines",
+   "prs": [],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-06.18a-run-storage-out",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.18a-run-storage-out"
+    }
+   ],
+   "evidence": "Not started.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-split.helpers-out",
+   "num": "TD-06.18b",
+   "story": "arch-split",
+   "title": "Move the helper functions out of the game screen file",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": "4",
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/routes/-game-app.tsx"
+   ],
+   "ownsStatus": "partial",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "dependsOn": [
+    "arch-split.run-storage-out"
+   ],
+   "blockedBy": null,
+   "gate": "≤ 1,950 lines",
+   "prs": [],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-06.18b-composer-helpers-out",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.18b-composer-helpers-out"
+    }
+   ],
+   "evidence": "Not started.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-split.screen-character-seam",
+   "num": "TD-06.19a",
+   "story": "arch-split",
+   "title": "Put a seam between the screens and the characters",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": "4",
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/game/screens/",
+    "src/game/characters/"
+   ],
+   "ownsStatus": "partial",
+   "ownsNote": "Both folders are created by TD-06.19a; the seam leaves the game screen file untouched.",
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": "seam, 0 composer lines",
+   "prs": [],
+   "issues": [],
+   "branches": [
+    {
+     "name": "feat/TD-06.19a-screen-character-seam",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/TD-06.19a-screen-character-seam"
+    }
+   ],
+   "evidence": "Not started.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-split.shell-notices-out",
+   "num": "TD-06.19b",
+   "story": "arch-split",
+   "title": "Move the shell notices out of the game screen file",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": "4",
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/routes/-game-app.tsx"
+   ],
+   "ownsStatus": "partial",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "dependsOn": [
+    "arch-split.helpers-out"
+   ],
+   "blockedBy": null,
+   "gate": "≤ 1,720 lines",
+   "prs": [],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-06.19b-shell-notices-out",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.19b-shell-notices-out"
+    }
+   ],
+   "evidence": "Not started.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-split.session-frame-registry",
+   "num": "TD-06.19c",
+   "story": "arch-split",
+   "title": "Give the session frames one shared registry",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": "4",
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/routes/-game-app.tsx"
+   ],
+   "ownsStatus": "partial",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "dependsOn": [
+    "arch-split.screen-character-seam",
+    "arch-split.shell-notices-out"
+   ],
+   "blockedBy": null,
+   "gate": "≤ 1,580 lines",
+   "prs": [],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-06.19c-session-frame-registry",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.19c-session-frame-registry"
+    }
+   ],
+   "evidence": "Not started.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-split.home-frame-out",
+   "num": "TD-06.19d",
+   "story": "arch-split",
+   "title": "Move the home frame out of the game screen file",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": "4",
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/routes/-game-app.tsx"
+   ],
+   "ownsStatus": "partial",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "dependsOn": [
+    "arch-split.session-frame-registry"
+   ],
+   "blockedBy": null,
+   "gate": "≤ 1,450 lines",
+   "prs": [],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-06.19d-home-frame-out",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.19d-home-frame-out"
+    }
+   ],
+   "evidence": "Not started.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-split.boot-hooks",
+   "num": "TD-06.20a",
+   "story": "arch-split",
+   "title": "Move the boot steps into hooks",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": "4",
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/routes/-game-app.tsx"
+   ],
+   "ownsStatus": "partial",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "dependsOn": [
+    "arch-split.home-frame-out"
+   ],
+   "blockedBy": null,
+   "gate": "≤ 1,250 lines",
+   "prs": [],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-06.20a-boot-hooks",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.20a-boot-hooks"
+    }
+   ],
+   "evidence": "Not started.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-split.run-flow-hook",
+   "num": "TD-06.20b",
+   "story": "arch-split",
+   "title": "Move the run flow into a hook",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": "4",
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/routes/-game-app.tsx"
+   ],
+   "ownsStatus": "partial",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "dependsOn": [
+    "arch-split.boot-hooks"
+   ],
+   "blockedBy": null,
+   "gate": "≤ 1,050 lines",
+   "prs": [],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-06.20b-run-flow-hook",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.20b-run-flow-hook"
+    }
+   ],
+   "evidence": "Not started.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-split.home-actions-hook",
+   "num": "TD-06.20c",
+   "story": "arch-split",
+   "title": "Move the home actions into a hook",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": "4",
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/routes/-game-app.tsx"
+   ],
+   "ownsStatus": "partial",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "dependsOn": [
+    "arch-split.run-flow-hook"
+   ],
+   "blockedBy": null,
+   "gate": "≤ 880 lines",
+   "prs": [],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-06.20c-home-actions-hook",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.20c-home-actions-hook"
+    }
+   ],
+   "evidence": "Not started.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-split.shell-main-zero",
+   "num": "TD-06.20d",
+   "story": "arch-split",
+   "title": "Leave only the shell and the entry point in the game screen file",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": "4",
+   "prompt": null,
+   "owner": null,
+   "owns": [
+    "src/routes/-game-app.tsx",
+    "src/components/ui/shell-main.tsx"
+   ],
+   "ownsStatus": "partial",
+   "ownsNote": "shell-main.tsx is created by TD-06.20d.",
+   "dependsOn": [
+    "arch-split.home-actions-hook",
+    "arch-imports.imports-hard-zero"
+   ],
+   "blockedBy": null,
+   "gate": "≤ 800 lines, shell-ban 0",
+   "prs": [],
+   "issues": [],
+   "branches": [
+    {
+     "name": "refactor/TD-06.20d-shell-main-zero",
+     "role": "work",
+     "match": "exact",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.20d-shell-main-zero"
+    }
+   ],
+   "evidence": "Not started.",
+   "v1": {
+    "index": -1,
+    "id": "",
+    "title": "",
+    "dep": ""
    }
   }
  ]

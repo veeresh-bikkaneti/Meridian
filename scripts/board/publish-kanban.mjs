@@ -27,7 +27,7 @@
  *     it is gitignored, never committed.
  *
  * Validation (fail loud, write NOTHING on error): schemaVersion
- * is 2; 18 stories and 45 subtasks; ids unique across stories
+ * is 2; 18 stories and 59 subtasks; ids unique across stories
  * and subtasks together; every story and subtask has a
  * non-empty `num`, unique across both; every subtask sits in
  * exactly one story's subtasks list and names that story; every
@@ -51,7 +51,7 @@ const KANBAN_PATH = join(ROOT, "src", "build-board", "kanban.json");
 const PUBLIC_PATH = join(ROOT, "public", "build-board.json");
 const EXPECTED_SCHEMA_VERSION = 2;
 const EXPECTED_STORY_COUNT = 18;
-const EXPECTED_SUBTASK_COUNT = 45;
+const EXPECTED_SUBTASK_COUNT = 59;
 const GAUGE_KEYS = ["noRawIo", "noUpwardImport", "shellBan"];
 
 function fail(message) {

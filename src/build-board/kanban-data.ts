@@ -2,7 +2,7 @@
  * Build-board data, schema v2: stories with subtasks.
  *
  * A STORY is the card on the board; a SUBTASK is one work item
- * inside it (the 45 handover items). Subtasks never render as
+ * inside it (the 59 handover items). Subtasks never render as
  * top-level cards. This module owns the snapshot shape and its
  * validation, the live-overlay rule, the story rollup and the
  * free-to-claim view — all pure, no fetching: kanban-live feeds
