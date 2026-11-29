@@ -11,7 +11,7 @@ import {
   deckCompleteCelebrationSpec,
   type CelebrationMomentKey,
   type CelebrationVariant,
-} from "./celebration-copy.ts";
+} from "./ui/celebration-copy.ts";
 
 const words = (s: string): number => s.split(/\s+/).filter(Boolean).length;
 

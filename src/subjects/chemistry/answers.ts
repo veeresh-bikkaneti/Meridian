@@ -10,7 +10,7 @@
  * and no temperature is stated. No biology in any question.
  */
 import { CHEMISTRY_RECORDS, toAnswerEntry } from "./items.ts";
-import type { AnswerEntry } from "../shared/answer.ts";
+import type { AnswerEntry } from "../kit/answer.ts";
 
 export type ChemistryAnswerEntry = AnswerEntry;
 

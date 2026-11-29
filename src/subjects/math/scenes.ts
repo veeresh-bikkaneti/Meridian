@@ -2,7 +2,7 @@
  * Math clue scenes — one scene description per item, in data,
  * next to the answers in answers.ts. A later item needs only a
  * new description here, never new code: the renderer
- * (src/subjects/shared/ClueScene.tsx) reads these.
+ * (src/components/ui/clue-scene/ClueScene.tsx) reads these.
  *
  * Answer-blindness is structural, the subject-host-props.ts
  * pattern: a description carries only the givens from the item's
@@ -31,8 +31,8 @@
  * it is scene-resistant per the expansion inventory and stays
  * text-only on the owner's word only.
  */
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
-import type { AgeGroup } from "../registry.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
+import type { AgeGroup } from "../kit/types.ts";
 import { itemsForGroup } from "./items.ts";
 
 export type { ClueSceneDescription };
@@ -44,7 +44,7 @@ export {
   summaryStepCount,
   summaryStepLine,
   summaryStepStart,
-} from "../shared/clue-scene-types.ts";
+} from "../kit/clue-scene-types.ts";
 
 export const MATH_CLUE_SCENES: Record<string, ClueSceneDescription> = {
 

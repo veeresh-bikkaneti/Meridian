@@ -17,7 +17,7 @@ import {
   answerFor,
   operaYearsEntry,
 } from "./answers.ts";
-import { currentYear, yearsSince } from "../shared/years.ts";
+import { currentYear, yearsSince } from "../kit/years.ts";
 import generalKnowledgeModule from "./index.ts";
 
 it("adapter reads every curated general-knowledge row", () => {

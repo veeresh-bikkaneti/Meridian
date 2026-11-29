@@ -39,7 +39,7 @@ const read = (path: string) => readFileSync(path, "utf8");
 
 const subjectCase = read(join(here, "SubjectCase.tsx"));
 const mathCase = read(join(here, "..", "math", "MathCase.tsx"));
-const clueScene = read(join(here, "ClueScene.tsx"));
+const clueScene = read(join(here, "..", "..", "components", "ui", "clue-scene", "ClueScene.tsx"));
 
 /** A named region of a source file, from a marker to the next marker. */
 function region(source: string, from: string, to: string): string {

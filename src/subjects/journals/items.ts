@@ -38,7 +38,7 @@
  * time. The records above were generated from the adapter's output;
  * its override tables stay as the derivation record.
  */
-import type { AgeGroup, UnitItem } from "../registry.ts";
+import type { AgeGroup, UnitItem } from "../kit/types.ts";
 import greatLeaders from "../../../docs/scaling/journals/great-leaders/clips.json" with { type: "json" };
 import technology from "../../../docs/scaling/journals/technology/clips.json" with { type: "json" };
 import modernWorld from "../../../docs/scaling/journals/modern-world/clips.json" with { type: "json" };

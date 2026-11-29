@@ -7,8 +7,8 @@
  * plan's poster/caption fallback). Rows without a caption file show the
  * question only.
  */
-import type { SubjectProps, UnitItem } from "../registry";
-import type { CelebrationSpec } from "@/components/celebration-copy";
+import type { SubjectProps, UnitItem } from "../kit/types.ts";
+import type { CelebrationSpec } from "@/components/ui/celebration-copy";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { ClueCard } from "@/game/loop/LoopScreen";
 import { SubjectCase } from "../shared/SubjectCase";

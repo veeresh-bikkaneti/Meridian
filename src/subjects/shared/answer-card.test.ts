@@ -46,7 +46,7 @@ import {
   advanceCasePhase,
   parseTypedNumber,
   type AnswerEntry,
-} from "./answer.ts";
+} from "../kit/answer.ts";
 
 /** Test-only fixture: number entry with a choice follow-up. */
 const NUMBER_ENTRY: AnswerEntry = {

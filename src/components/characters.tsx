@@ -1,13 +1,13 @@
 import type { JSX } from "react";
 
+import type { CharacterName } from "./ui/character-name";
+
 /**
  * The Chart Room Crew (spec §5) — Meridian-original characters, drawn as
  * pure SVG primitives (circles, rounded rects, ellipses, polygons).
  * No external assets; palette matches the Chart Room theme
  * (sea-chart ink #f0e7d2 + brass #e8b64c on deep sea #10222a).
  */
-
-export type CharacterName = "nova" | "blip" | "rusty" | "comet";
 
 const INK = "#0c181d";
 const BRASS = "#e8b64c";

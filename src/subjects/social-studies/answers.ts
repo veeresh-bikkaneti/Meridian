@@ -14,7 +14,7 @@
  * per the screened-topics limit for money questions).
  */
 import { SOCIAL_STUDIES_RECORDS, toAnswerEntry } from "./items.ts";
-import type { AnswerEntry } from "../shared/answer.ts";
+import type { AnswerEntry } from "../kit/answer.ts";
 
 export type SocialStudiesAnswerEntry = AnswerEntry;
 

@@ -37,11 +37,11 @@
  * keeps the plain "Not quite" feedback (owner decision,
  * 2026-11-19).
  */
-import type { SubjectProps } from "../registry";
-import type { CelebrationSpec } from "@/components/celebration-copy";
+import type { SubjectProps } from "../kit/types.ts";
+import type { CelebrationSpec } from "@/components/ui/celebration-copy";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { SubjectCase } from "../shared/SubjectCase";
-import { ClueScene, ClueSummaryText } from "../shared/ClueScene";
+import { ClueScene, ClueSummaryText } from "@/components/ui/clue-scene/ClueScene";
 import { itemsForGroup } from "./items";
 import { answerFor } from "./answers";
 import { clueSceneFor, showsSummaryOnWrong } from "./scenes";

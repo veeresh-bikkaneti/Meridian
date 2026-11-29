@@ -42,7 +42,7 @@
  * Deal order: SOCIAL_STUDIES_ITEM_IDS below — the live slice, in deal
  * order per band (v1 slice, then the v2 wave).
  */
-import type { AgeGroup, UnitItem } from "../registry.ts";
+import type { AgeGroup, UnitItem } from "../kit/types.ts";
 import rows from "../../../docs/scaling/social-studies/items.json" with { type: "json" };
 import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
 

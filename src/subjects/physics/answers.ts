@@ -6,7 +6,7 @@
  * only: the next physics PR deletes this file.
  */
 import { PHYSICS_RECORDS, toAnswerEntry } from "./items.ts";
-import type { AnswerEntry } from "../shared/answer.ts";
+import type { AnswerEntry } from "../kit/answer.ts";
 
 export type PhysicsAnswerEntry = AnswerEntry;
 

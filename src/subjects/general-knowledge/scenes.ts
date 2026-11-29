@@ -2,7 +2,7 @@
  * General knowledge clue scenes — one scene description per
  * item, in data, next to the answers in answers.ts (the math
  * scenes.ts pattern). The renderer
- * (src/subjects/shared/ClueScene.tsx) reads these; a later item
+ * (src/components/ui/clue-scene/ClueScene.tsx) reads these; a later item
  * needs only a new description here, never new code.
  *
  * Answer-blindness is structural, as in math: a description
@@ -37,8 +37,8 @@
  * film's decade hops and their counting ticks are computed from
  * the year at play time.
  */
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
-import { currentYear, yearsSince } from "../shared/years.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
+import { currentYear, yearsSince } from "../kit/years.ts";
 import { OPERA_OPENED_YEAR } from "./answers.ts";
 
 export type { ClueSceneDescription };
@@ -48,7 +48,7 @@ export {
   summaryStepCount,
   summaryStepLine,
   summaryStepStart,
-} from "../shared/clue-scene-types.ts";
+} from "../kit/clue-scene-types.ts";
 
 /**
  * The opera-years-ago description for a given current year.

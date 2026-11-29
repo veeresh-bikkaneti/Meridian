@@ -21,8 +21,8 @@
  */
 import { JOURNAL_RECORDS, toAnswerEntry } from "./items.ts";
 import type { SubjectItem } from "./items.ts";
-import type { AnswerEntry, AnswerFor } from "../shared/answer.ts";
-import { currentYear, yearsSince } from "../shared/years.ts";
+import type { AnswerEntry, AnswerFor } from "../kit/answer.ts";
+import { currentYear, yearsSince } from "../kit/years.ts";
 
 export { currentYear, yearsSince };
 

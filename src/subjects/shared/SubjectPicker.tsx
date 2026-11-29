@@ -62,7 +62,7 @@
  * the pills are simply there, and the tap guard holds.
  */
 import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
-import type { AgeGroup, SubjectModule, SubjectProps } from "../registry";
+import type { AgeGroup, SubjectModule, SubjectProps } from "../kit/types.ts";
 import { listReleasedSubjects } from "../registry";
 import { getAgeGroup, loadProfile, onAgeProfileChanged } from "@/game/age-profile";
 import type { ProfileStatus } from "@/game/age-profile";
@@ -72,7 +72,7 @@ import type { ResetHistoryResult } from "@/game/reset-history";
 import { withChunkTimeout } from "@/lib/chunk-timeout";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { CardFilm } from "@/components/card-film";
-import type { CelebrationSpec } from "@/components/celebration-copy";
+import type { CelebrationSpec } from "@/components/ui/celebration-copy";
 import { SUBJECT_CARD_MEDIA, SUBJECT_CARD_STILLS } from "@/assets/why-learn/subject-card-media";
 import { pickerRows } from "./picker-rows";
 import {

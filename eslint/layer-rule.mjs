@@ -60,7 +60,7 @@ import { createRequire } from "node:module";
 
 /** The layer map, lowest first. One source of truth. */
 export const LAYERS = [
-  { id: "content", level: 1, owns: ["src/game/data/**", "src/subjects/**/items.ts", "src/subjects/**/answers.ts", "src/assets/**", "any non-code import target (styles, images, JSON, fonts, media)"] },
+  { id: "content", level: 1, owns: ["src/game/data/**", "src/subjects/**/items.ts", "src/subjects/**/answers.ts", "src/subjects/kit/**", "src/assets/**", "any non-code import target (styles, images, JSON, fonts, media)"] },
   { id: "domain", level: 2, owns: ["src/game/**/*.ts (not a screen)", "src/lib/** (pure helpers)"] },
   { id: "platform", level: 3, owns: ["src/platform/**"] },
   { id: "shared-ui", level: 4, owns: ["src/components/ui/**", "src/hooks/**"] },
@@ -96,6 +96,7 @@ export function classify(p) {
   if (p.startsWith("src/assets/")) return "content";
   if (HAS_EXTENSION.test(p) && !CODE_FILE.test(p)) return "content";
   if (p.startsWith("src/game/data/")) return "content";
+  if (p.startsWith("src/subjects/kit/")) return "content";
   if (p.startsWith("src/subjects/") && (baseName(p) === "items" || baseName(p) === "answers")) return "content";
   if (p.startsWith("src/platform/")) return "platform";
   if (p.startsWith("src/routes/") || p === "src/router.tsx") return "shell";

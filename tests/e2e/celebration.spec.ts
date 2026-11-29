@@ -1,7 +1,7 @@
 import { test, expect } from "playwright/test";
 import { serveBuiltArtifact } from "./helpers";
 import { installSfxStub } from "./sfx-stub";
-import { CELEBRATION_COPY } from "../../src/components/celebration-copy";
+import { CELEBRATION_COPY } from "../../src/components/ui/celebration-copy";
 
 /**
  * Celebration overlay E2E (celebration spec §7.6) — driven through the

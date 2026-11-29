@@ -42,7 +42,7 @@
  * data file (which this module never edits). rounds.json is PROPOSED
  * example rounds only — it is not read here.
  */
-import type { AgeGroup, UnitItem } from "../registry.ts";
+import type { AgeGroup, UnitItem } from "../kit/types.ts";
 import rows from "../../../docs/scaling/general-knowledge/items.json" with { type: "json" };
 import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
 

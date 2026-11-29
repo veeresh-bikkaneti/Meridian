@@ -2,7 +2,7 @@
  * Social studies clue scenes — one scene description per item,
  * in data, next to the answers in answers.ts (the math,
  * physics, chemistry and general-knowledge scenes.ts pattern).
- * The renderer (src/subjects/shared/ClueScene.tsx) reads
+ * The renderer (src/components/ui/clue-scene/ClueScene.tsx) reads
  * these; a later item needs only a new description here, never
  * new code.
  *
@@ -36,7 +36,7 @@
  * the question's givens, drawn spatially, with the winner
  * unmarked before the pick.
  */
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 
 export type { ClueSceneDescription };
 export {
@@ -45,7 +45,7 @@ export {
   summaryStepCount,
   summaryStepLine,
   summaryStepStart,
-} from "../shared/clue-scene-types.ts";
+} from "../kit/clue-scene-types.ts";
 
 export const SOCIAL_STUDIES_CLUE_SCENES: Record<string, ClueSceneDescription> = {
   "social-studies:region:area-by-squares": {

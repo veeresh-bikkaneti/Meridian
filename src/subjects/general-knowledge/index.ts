@@ -9,7 +9,7 @@
  * by this module; if a later wave adds a scene it goes inside load()
  * only.
  */
-import type { SubjectModule } from "../registry.ts";
+import type { SubjectModule } from "../kit/types.ts";
 import { generalKnowledgeUnits } from "./items.ts";
 
 const generalKnowledgeModule: SubjectModule = {

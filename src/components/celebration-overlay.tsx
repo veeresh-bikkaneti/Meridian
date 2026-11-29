@@ -1,6 +1,7 @@
 import { useEffect, useRef, type JSX } from "react";
 import "./celebration-overlay.css";
-import { Character, type CharacterName } from "./characters";
+import { Character } from "./characters";
+import type { CharacterName } from "./ui/character-name";
 import { ConfettiCanvas } from "./confetti";
 import { usePrefersReducedMotion } from "../hooks/use-prefers-reduced-motion";
 // Static import: play-guards is tiny and already in the main bundle (game-app,
@@ -19,7 +20,7 @@ import {
   CELEBRATION_SFX,
   CELEBRATION_VARIANT_LABEL,
   type CelebrationVariant,
-} from "./celebration-copy";
+} from "./ui/celebration-copy";
 
 export type CelebrationOverlayProps = {
   variant: CelebrationVariant;

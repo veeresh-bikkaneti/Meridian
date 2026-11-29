@@ -140,7 +140,7 @@ import {
   celebrationSpec,
   hasCelebratedFirstWin,
   markFirstWinCelebrated,
-} from "@/components/celebration-copy";
+} from "@/components/ui/celebration-copy";
 import {
   REVEAL_WATCHDOG_MS,
   shouldArmRevealWatchdog,

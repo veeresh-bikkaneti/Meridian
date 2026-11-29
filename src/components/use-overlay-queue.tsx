@@ -5,7 +5,7 @@ import {
 import {
   celebrationSeamSpec,
   type CelebrationSpec,
-} from "./celebration-copy";
+} from "./ui/celebration-copy";
 import { type ClearedInfo } from "./cleared-celebration";
 import { playCelebrationSound } from "@/game/audio/play-guards";
 import { type TutorialBeat } from "@/game/tutorial";

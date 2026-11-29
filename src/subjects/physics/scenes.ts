@@ -2,7 +2,7 @@
  * Physics clue scenes — one scene description per item, in
  * data, next to the answers in answers.ts (the math and
  * general-knowledge scenes.ts pattern). The renderer
- * (src/subjects/shared/ClueScene.tsx) reads these; a later item
+ * (src/components/ui/clue-scene/ClueScene.tsx) reads these; a later item
  * needs only a new description here, never new code.
  *
  * Answer-blindness is structural, as in math: a description
@@ -40,7 +40,7 @@
  * stretch is the speed itself, 4 kilometres in 1 hour, marked
  * along the 12-kilometre road). Physics is complete: 24 of 24.
  */
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 
 export type { ClueSceneDescription };
 export {
@@ -49,7 +49,7 @@ export {
   summaryStepCount,
   summaryStepLine,
   summaryStepStart,
-} from "../shared/clue-scene-types.ts";
+} from "../kit/clue-scene-types.ts";
 
 export const PHYSICS_CLUE_SCENES: Record<string, ClueSceneDescription> = {
   "physics:push:which-way": {

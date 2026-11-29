@@ -42,7 +42,7 @@ import { pathToFileURL } from "node:url";
 
 export const LIMITS = {
   noRawIo: 0,
-  noUpwardImport: 80,
+  noUpwardImport: 27,
   shellBan: 1,
   entryBytes: 323_865,
 };
