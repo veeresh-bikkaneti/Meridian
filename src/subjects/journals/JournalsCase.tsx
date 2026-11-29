@@ -10,7 +10,7 @@
 import type { SubjectProps, UnitItem } from "../kit/types.ts";
 import type { CelebrationSpec } from "@/components/ui/celebration-copy";
 import type { ResetHistoryResult } from "@/game/reset-history";
-import { ClueCard } from "@/game/loop/LoopScreen";
+import { ClueCard } from "@/components/ui/clue-card";
 import { SubjectCase } from "../shared/SubjectCase";
 import { itemsForGroup, captionRefFor } from "./items";
 import { answerFor } from "./answers";

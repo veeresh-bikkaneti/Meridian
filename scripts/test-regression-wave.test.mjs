@@ -37,15 +37,15 @@ test("parseArgs: defaults, --help, --list, unknown flag rejected", () => {
 });
 
 test("archVerdict: at the ratchet passes, one over fails", () => {
-  const at = layerCounts({ noRawIo: entries(0), noUpwardImport: entries(12) });
-  assert.deepEqual(at, { noRawIo: 0, noUpwardImport: 12 });
+  const at = layerCounts({ noRawIo: entries(0), noUpwardImport: entries(6) });
+  assert.deepEqual(at, { noRawIo: 0, noUpwardImport: 6 });
   assert.equal(archVerdict(at).ok, true);
-  const overRaw = archVerdict({ noRawIo: 1, noUpwardImport: 12 });
+  const overRaw = archVerdict({ noRawIo: 1, noUpwardImport: 6 });
   assert.equal(overRaw.ok, false);
   assert.match(overRaw.note, /noRawIo 1 > 0/);
-  const overUp = archVerdict({ noRawIo: 0, noUpwardImport: 13 });
+  const overUp = archVerdict({ noRawIo: 0, noUpwardImport: 7 });
   assert.equal(overUp.ok, false);
-  assert.match(overUp.note, /noUpwardImport 13 > 12/);
+  assert.match(overUp.note, /noUpwardImport 7 > 6/);
 });
 
 test("the raw-I/O ratchet is hard at zero and cannot grow back", () => {
@@ -181,7 +181,7 @@ function baseDeps(overrides = {}) {
       ["playwright test", { code: 0, stdout: "", stderr: "" }],
     ]),
     readJson: (path) => {
-      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(12) };
+      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(6) };
       if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(1) };
       return { suites: [] }; // Playwright report: no failures
     },
@@ -249,7 +249,7 @@ test("runProfile: a Playwright failure that passes its lone re-run is a flake, n
       ["check:entry-size", { code: 0, stdout: "check-entry-size: entry JS gzip 320,000 B, limit 323,865 B", stderr: "" }],
     ]),
     readJson: (path) => {
-      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(12) };
+      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(6) };
       if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(1) };
       // First report has one failure; the lone re-run's report is clean.
       return pwRuns <= 1
@@ -281,7 +281,7 @@ test("runProfile: a Playwright failure that fails its lone re-run is a regressio
       ["check:entry-size", { code: 0, stdout: "check-entry-size: entry JS gzip 320,000 B, limit 323,865 B", stderr: "" }],
     ]),
     readJson: (path) => {
-      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(12) };
+      if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(6) };
       if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(1) };
       return {
         suites: [

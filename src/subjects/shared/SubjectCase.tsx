@@ -93,7 +93,7 @@ import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "rea
 import type { AgeGroup, SubjectProps, UnitItem } from "../kit/types.ts";
 import { getAgeGroup } from "@/game/age-profile";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { ClueCard } from "@/game/loop/LoopScreen";
+import { ClueCard } from "@/components/ui/clue-card";
 import {
   celebrationSpec,
   hasCelebratedFirstWin,
@@ -108,7 +108,7 @@ import { Pill } from "@/components/ui/pill";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
 import { SiteFooter } from "@/components/ui/site-footer";
-import { ReadAloudPrefSettings } from "@/components/age-profile/ReadAloudPrefSettings";
+import { ReadAloudPrefSettings } from "@/components/ui/ReadAloudPrefSettings";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { advanceCasePhase, type AnswerFor, type CasePhase } from "../kit/answer";
 import { recordDistinctWrong, typedWrongKey } from "./lose-reveal";

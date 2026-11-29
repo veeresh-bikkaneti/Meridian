@@ -12,8 +12,8 @@ const read = (rel: string) => readFileSync(join(repoRoot, rel), "utf8");
 describe("card-film-media (extracted to lib)", () => {
   it("no re-export remains: card-film keeps its own import, choose reads the defining module", () => {
     // TD-06.4: card-film no longer re-exports CardFilmMedia.
-    assert.doesNotMatch(read("src/components/card-film.tsx"), /export type \{ CardFilmMedia \}/);
-    assert.match(read("src/components/card-film.tsx"), /import type \{ CardFilmMedia \} from "@\/lib\/card-film-media"/);
+    assert.doesNotMatch(read("src/components/ui/card-film.tsx"), /export type \{ CardFilmMedia \}/);
+    assert.match(read("src/components/ui/card-film.tsx"), /import type \{ CardFilmMedia \} from "@\/lib\/card-film-media"/);
     assert.match(read("src/components/choose.tsx"), /import type \{ CardFilmMedia \} from "@\/lib\/card-film-media"/);
     const media: CardFilmMedia = { videoUrl: "v", posterUrl: "p", stillUrl: "s" };
     assert.equal(media.videoUrl, "v");

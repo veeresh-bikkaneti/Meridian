@@ -30,7 +30,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (name: string) => readFileSync(join(here, name), "utf8");
 
-const film = read("card-film.tsx");
+const film = read("ui/card-film.tsx");
 const css = read("home-v5.css");
 const gameApp = read("../routes/-game-app.tsx");
 // TD-06.16: the CardFilm slots live in Choose (choose.tsx) now.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CardFilmMedia } from "@/lib/card-film-media";
-import { usePrefersReducedMotion } from "../hooks/use-prefers-reduced-motion";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import type { AgeBandId } from "@/game/age-profile";
 
 /**

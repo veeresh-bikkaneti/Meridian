@@ -56,8 +56,8 @@ const HOOKS_SOURCE = [
 register("data:text/javascript," + encodeURIComponent(HOOKS_SOURCE));
 
 const { ReadAloudPrefSettings } = (await import(
-  "./ReadAloudPrefSettings.tsx"
-)) as typeof import("./ReadAloudPrefSettings.tsx");
+  "../ui/ReadAloudPrefSettings.tsx"
+)) as typeof import("../ui/ReadAloudPrefSettings.tsx");
 const { setReadAloudPref } = await import("@/game/age-profile/read-aloud-pref.ts");
 const { __resetReadAloudPrefMemory } = await import("../../../tests/harness/module-seams.ts");
 

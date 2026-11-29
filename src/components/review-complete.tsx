@@ -14,7 +14,7 @@ import { CHALLENGE_REVIEW_LABEL } from "@/game/challenge";
 import { REVIEW_DECK_COPY } from "@/game/review-deck";
 import { type ResetHistoryResult } from "@/game/reset-history";
 import { type PlaceResult } from "@/game/run";
-import { ResetHistoryControl } from "./reset-history-control";
+import { ResetHistoryControl } from "@/components/ui/reset-history-control";
 
 export type ReviewCompleteProps = {
   results: PlaceResult[];

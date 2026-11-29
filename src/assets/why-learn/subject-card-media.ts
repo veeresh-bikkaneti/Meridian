@@ -21,7 +21,7 @@ import globeStillUrl from "../home-v5/globe-fallback.webp";
  * picker's card pictures, kept beside why-learn-art.ts the way
  * src/assets/home-v5/card-media.ts serves the home cards. Every card
  * renders through the one shared CardFilm component
- * (src/components/card-film.tsx), which takes each card's film, poster
+ * (src/components/ui/card-film.tsx), which takes each card's film, poster
  * and still from here and nowhere else — a re-animated take ships by
  * replacing the files beside this module, never by editing component
  * code.
