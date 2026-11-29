@@ -41,7 +41,7 @@
 import { CURRENT_BUILD_ID } from "../game/build-staleness.ts";
 import { isUncleanShutdown, type CleanExitStorage } from "../game/clean-exit.ts";
 import { resolveLocal, resolveSession } from "../game/storage-slot.ts";
-import { hasDurableMapCrashMarker, writeDurableMapCrashMarker } from "../map/capability.ts";
+import { hasDurableMapCrashMarker, writeDurableMapCrashMarker } from "./map-crash-marker.ts";
 import { parseRuntimeUA } from "./ua-parse.ts";
 import { isChunkLoadError, shouldReportChunkFailure, CHUNK_RELOAD_KEY } from "./chunk-recovery.ts";
 

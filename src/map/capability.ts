@@ -40,13 +40,19 @@ import {
 import { STORAGE_KEYS } from "../platform/storage/keys.ts";
 import type { MapMode } from "../lib/map-mode.ts";
 export type { MapMode } from "../lib/map-mode.ts";
+import {
+  hasDurableMapCrashMarker as hasDurableMapCrashMarkerDown,
+  writeDurableMapCrashMarker as writeDurableMapCrashMarkerDown,
+  MAP_CRASH_MARKER_KEY,
+  MAP_MODE_DECAY_MS,
+} from "../lib/map-crash-marker.ts";
+export { MAP_CRASH_MARKER_KEY, MAP_MODE_DECAY_MS };
 
 
 /** Single map-attributed storage key — never shared with other features. */
 export const MAP_MODE_STORAGE_KEY = "meridian:map-mode";
 
-/** Auto-assigned modes older than this decay back to unassigned. */
-export const MAP_MODE_DECAY_MS = 7 * 24 * 60 * 60 * 1000;
+/** Auto-assigned modes older than MAP_MODE_DECAY_MS decay back to unassigned. */
 
 /**
  * deviceMemory at or below this (GB) qualifies as low-memory — but only as
@@ -350,30 +356,23 @@ export function readCoarsePointer(): boolean {
 // ---------------------------------------------------------------------------
 // Durable map-crash marker (issue #330, fix item 3)
 //
-// The session-scoped prior-crash signal (sessionStorage breadcrumb +
-// clean-exit flag) dies with the tab, so a crash loop could restart from
-// a clean slate on a fresh visit. When a boot *detects* a map-attributed
-// crash through that session signal, observability also writes this
-// timestamped marker to localStorage. Later boots consult it under the
-// same 7-day decay as auto map-mode records. It is an auto signal: a
-// manual record still outranks it, and it never changes what the
-// suspected_crash beacon reports — only how long the demotion input lasts.
+// The marker core lives in the domain layer (src/lib/map-crash-marker.ts,
+// TD-04.2) with the storage injected. These wrappers keep the
+// platform-backed default: no storage passed means the real
+// localStorage through the storage port.
 // ---------------------------------------------------------------------------
-
-/** localStorage key for the durable map-crash marker. */
-export const MAP_CRASH_MARKER_KEY = "meridian:map-crash";
 
 /** Persist the durable marker at `now` (epoch ms). Never throws. */
 export function writeDurableMapCrashMarker(
   storage?: Pick<Storage, "setItem"> | null,
   now: number = Date.now(),
 ): void {
+  if (storage) {
+    writeDurableMapCrashMarkerDown(storage, now);
+    return;
+  }
   try {
-    if (storage) {
-      storage.setItem(MAP_CRASH_MARKER_KEY, JSON.stringify({ at: now }));
-    } else {
-      setStorageItem(STORAGE_KEYS.mapCrashMarker, { at: now });
-    }
+    setStorageItem(STORAGE_KEYS.mapCrashMarker, { at: now });
   } catch {
     // Storage blocked/full — the session signal still works for this tab.
   }
@@ -388,10 +387,9 @@ export function hasDurableMapCrashMarker(
   storage?: Pick<Storage, "getItem"> | null,
   now: number = Date.now(),
 ): boolean {
+  if (storage) return hasDurableMapCrashMarkerDown(storage, now);
   try {
-    const parsed: unknown = storage
-      ? readJsonValue(storage.getItem(MAP_CRASH_MARKER_KEY))
-      : getStorageItem(STORAGE_KEYS.mapCrashMarker);
+    const parsed: unknown = getStorageItem(STORAGE_KEYS.mapCrashMarker);
     if (!parsed || typeof parsed !== "object") return false;
     const at = (parsed as { at?: unknown }).at;
     if (typeof at !== "number" || !Number.isFinite(at)) return false;

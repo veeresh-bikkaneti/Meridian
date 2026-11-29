@@ -135,6 +135,30 @@ describe("layer/no-upward-import", () => {
     assert.match(found[0].message, /never the reverse/);
   });
 
+  it("stays quiet on style, image and JSON imports from components and lib (TD-04.2: assets are the lowest layer)", () => {
+    const cases = [
+      ['import "./age-profile/age-profile.css";\n', "src/components/grandpa-coffee-run.tsx"],
+      ['import img from "@/assets/home-v5/globe-fallback.webp";\nconsole.log(img);\n', "src/components/home-globe.tsx"],
+      ['import media from "../../assets/home-v5/locked-tile-media";\nconsole.log(media);\n', "src/components/age-profile/LockedTileFilm.tsx"],
+      ['import meta from "./site.json";\nconsole.log(meta);\n', "src/lib/og/share-meta.ts"],
+      ['import "../components/age-profile/age-profile.css";\n', "src/lib/fixture-helper.ts"],
+    ];
+    for (const [code, file] of cases) {
+      const messages = lint(code, file);
+      assert.deepEqual(hits(messages, "layer/no-upward-import"), [], `${file} -> ${JSON.stringify(messages)}`);
+    }
+  });
+
+  it("fires on a code file under src/assets importing a screen (TD-04.2)", () => {
+    const messages = lint(
+      'import { HomeGlobe } from "../../components/home-globe.tsx";\nconsole.log(HomeGlobe);\n',
+      "src/assets/home-v5/fixture.ts",
+    );
+    const found = hits(messages, "layer/no-upward-import");
+    assert.equal(found.length, 1, JSON.stringify(messages));
+    assert.match(found[0].message, /Upward import: content \(layer 1\) must not import feature \(layer 5\)/);
+  });
+
   it("stays quiet on a downward import and on subjects importing game", () => {
     const down = lint(
       'import { clearAllSubjectProgress } from "./subject-progress-store-key.ts";\nconsole.log(clearAllSubjectProgress);\n',
