@@ -27,7 +27,7 @@ characters. New files only; the composer is not wired yet
 | noUpwardImport baseline rows | 0 | 0 |
 | noRawIo baseline rows | 0 | 0 |
 | `src/routes/-game-app.tsx` lines | 2,259 (ceiling 2,259) | 2,259, diff 0 lines |
-| Entry JS gzip | 320,856 B | 320,865 B (+9 B; every entry chunk's raw bytes identical — hash-churn gzip noise only; limit 323,865 B) |
+| Entry JS gzip | 320,856 B | 320,865 B (delta is build-ID noise: +9 B in the build run, +5 B in the review run; every entry chunk's raw bytes identical; limit 323,865 B) |
 | `npm test` | green on main | 3,572 pass / 0 fail (src suite tail; both suites exit 0) |
 
 Gates on head: `tsc --noEmit` clean; `lint:arch` 0; `lint:nav` 0;
