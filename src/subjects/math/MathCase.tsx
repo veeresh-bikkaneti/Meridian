@@ -38,7 +38,7 @@
  * 2026-11-19).
  */
 import type { SubjectProps } from "../kit/types.ts";
-import type { CelebrationSpec } from "@/components/celebration-copy";
+import type { CelebrationSpec } from "@/components/ui/celebration-copy";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { SubjectCase } from "../shared/SubjectCase";
 import { ClueScene, ClueSummaryText } from "../shared/ClueScene";

@@ -1,7 +1,7 @@
-import { getStorageItem, setStorageItem } from "../platform/storage/browser-storage.ts";
-import { STORAGE_KEYS } from "../platform/storage/keys.ts";
+import { getStorageItem, setStorageItem } from "../../platform/storage/browser-storage.ts";
+import { STORAGE_KEYS } from "../../platform/storage/keys.ts";
 
-import type { CharacterName } from "./characters";
+import type { CharacterName } from "./character-name";
 
 /**
  * Celebration copy — "The Chart Room Crew" (spec §5).

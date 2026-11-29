@@ -99,7 +99,7 @@ import {
   hasCelebratedFirstWin,
   markFirstWinCelebrated,
   type CelebrationSpec,
-} from "@/components/celebration-copy";
+} from "@/components/ui/celebration-copy";
 import { AnswerCard } from "./AnswerCard";
 import { usedInLine } from "./used-in-line";
 import { buildSubjectDetectiveHostProps } from "./subject-host-props";

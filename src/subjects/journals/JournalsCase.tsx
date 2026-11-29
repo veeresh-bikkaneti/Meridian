@@ -8,7 +8,7 @@
  * question only.
  */
 import type { SubjectProps, UnitItem } from "../kit/types.ts";
-import type { CelebrationSpec } from "@/components/celebration-copy";
+import type { CelebrationSpec } from "@/components/ui/celebration-copy";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { ClueCard } from "@/game/loop/LoopScreen";
 import { SubjectCase } from "../shared/SubjectCase";

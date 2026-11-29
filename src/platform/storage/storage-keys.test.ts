@@ -44,7 +44,7 @@ import {
 } from "../../game/reset-history.ts";
 import { SOUND_KEY } from "../../game/audio/sfx.ts";
 import { STALE_REFRESH_KEY } from "../../game/build-staleness.ts";
-import { FIRST_WIN_KEY } from "../../components/celebration-copy.ts";
+import { FIRST_WIN_KEY } from "../../components/ui/celebration-copy.ts";
 import {
   AUTO_NARRATION_KEY,
   GREET_DAY_KEY,
