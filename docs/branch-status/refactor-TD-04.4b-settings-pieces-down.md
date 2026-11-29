@@ -2,7 +2,28 @@
 
 ## Status
 
-**In progress** — one commit landed locally, draft PR not yet opened. Base: origin/main `647beb3f` (#641).
+**SUPERSEDED by PR #642 (merged 2026-11-29 13:54 CST as 0b7fddef).** Do not merge this PR. Main now has noUpwardImport **0** and the four modules already live in `src/components/ui/`. This branch is based on 647beb3f and conflicts with main (mergeable: false, dirty). Closing is Veeresh's call; I never close.
+
+## What #642 did (verified live on main 0b7fddef)
+
+- ReadAloudPrefSettings → `src/components/ui/ReadAloudPrefSettings.tsx` (directly under ui/, NOT ui/age-profile/)
+- AgeBandControl → `src/components/ui/AgeBandControl.tsx` (directly under ui/)
+- reset-history-control → `src/components/ui/reset-history-control.tsx` (same as this PR)
+- card-film → `src/components/ui/card-film.tsx` (same as this PR, alias fix included)
+- Importers updated (SubjectPicker, SubjectCase, use-age-profile-host all use `@/components/ui/...`)
+- noUpwardImport **0**, LIMITS **0**, baseline empty.
+- Tests NOT moved (age-band-control.test.ts, read-aloud-settings.test.ts stay in src/components/age-profile/; card-film.test.ts stays in src/components/).
+
+## What this PR uniquely has (not on main)
+
+- ReadAloudPrefSettings/AgeBandControl in `ui/age-profile/` (conflicts with main's `ui/` layout — merging would duplicate the modules).
+- The 3 test files moved to ui/ (main left them in place).
+- A few more comment-path updates (hero-overlays, home-v5.css, detective-degradation say ui/card-film.tsx here; still card-film.tsx on main).
+- Baseline 8 / LIMITS 8 (stale vs main's 0).
+
+## Why not merge main into this branch
+
+Merging 0b7fddef would discard this branch's core changes (the modules are already moved on main, in a different layout for 2 of them) and leave duplicates. The goal (noUpwardImport −4, 12 → 8) is already exceeded on main (12 → 0). The right action is to close #646 as superseded.
 
 ## Goal
 
