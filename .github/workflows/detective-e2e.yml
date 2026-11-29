@@ -1,39 +1,50 @@
 # Holmes & Watson browser specs (every detective-* Playwright project).
 #
-# The main e2e job in node.js.yml runs a short fixed list and none of the
-# detective specs, so a green CI said nothing about them (PR 387 review,
-# 2026-11-10). This job runs them all on the PR head, and on main as the
-# baseline, so each failure can be read as new or already there.
+# Runs on every pull request into main and every push to main, so the
+# check always reports. A required check that never reports sits pending
+# and blocks the merge forever.
+#
+# `changes` decides relevance (push and workflow_dispatch always run).
+# `detective` runs only when relevant. `detective-gate` always reports:
+# pass when detective succeeded, or when it was skipped because nothing
+# relevant changed; fail on failure, cancellation, or a failed `changes`
+# job. Require the check name `detective-gate`. Do not require `detective`:
+# that job is skipped on irrelevant pull requests.
 name: Detective e2e
 
 on:
   pull_request:
     branches: [ "main" ]
-    paths:
-      - "src/game/loop/detective/**"
-      - "src/components/storyteller*"
-      - "tests/e2e/detective*"
-      - "public/flags.json"
-      - "public/models/detective/**"
-      - "public/audio/detective/**"
-      - "playwright.config.ts"
-      - ".github/workflows/detective-e2e.yml"
+  push:
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
-  detective:
-    timeout-minutes: 75
+  changes:
     runs-on: ubuntu-24.04
-    # main is the known baseline: its result is shown, never blocks.
-    continue-on-error: ${{ matrix.side == 'main' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        side: [ head, main ]
+    outputs:
+      relevant: ${{ steps.relevant.outputs.relevant }}
     steps:
     - uses: actions/checkout@v4
       with:
-        ref: ${{ matrix.side == 'main' && 'main' || github.event.pull_request.head.sha || github.sha }}
+        fetch-depth: 0
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22.x
+    - name: Decide whether the detective specs apply
+      id: relevant
+      env:
+        BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.sha }}
+        HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+      run: node scripts/detective-gate.mjs relevant "$BASE_SHA" "$HEAD_SHA"
+
+  detective:
+    needs: changes
+    if: needs.changes.outputs.relevant == 'true'
+    timeout-minutes: 75
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
     - uses: actions/setup-node@v4
       with:
         node-version: 22.x
@@ -51,9 +62,25 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: detective-e2e-${{ matrix.side }}
+        name: detective-e2e
         path: |
           detective-results.json
           playwright-report/
           test-results/
         retention-days: 7
+
+  detective-gate:
+    needs: [changes, detective]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22.x
+    - name: Pass or fail the merge check
+      env:
+        GATE_CHANGES: ${{ needs.changes.result }}
+        GATE_DETECTIVE: ${{ needs.detective.result }}
+        GATE_RELEVANT: ${{ needs.changes.outputs.relevant }}
+      run: node scripts/detective-gate.mjs verdict
