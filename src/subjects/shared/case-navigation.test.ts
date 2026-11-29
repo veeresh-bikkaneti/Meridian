@@ -44,7 +44,9 @@ import { fileURLToPath } from "node:url";
  *    band does not lock GeoDetective.
  * 6. The case and the picker render the control only on that
  *    condition — absent (never disabled) when nothing is resumable.
- * 7. Every subject wrapper forwards the two new props.
+ * 7. The picker forwards the two new props to every case it builds
+ *    (TD-04 PR B: the per-subject wrappers are case configs now; the
+ *    one consumer spreads the props into SubjectCase).
  */
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -55,7 +57,7 @@ const gameApp = read("../../routes/-game-app.tsx");
 // live in Choose (choose.tsx) now.
 const choose = read("../../components/choose.tsx");
 const ageHost = read("../../components/age-profile/use-age-profile-host.tsx");
-const resetControl = read("../../components/reset-history-control.tsx");
+const resetControl = read("../../components/ui/reset-history-control.tsx");
 const subjectCase = read("./SubjectCase.tsx");
 const subjectPicker = read("./SubjectPicker.tsx");
 
@@ -79,7 +81,7 @@ describe("boot landing (defect 1)", () => {
       "the never-persisted rule stays documented at the state",
     );
     assert.ok(
-      subjectPicker.includes("useState<{ title: string; Case: CaseComponent } | null>(null)"),
+      subjectPicker.includes("useState<{ title: string; config: SubjectCaseConfig } | null>(null)"),
       "the picker's opened case starts null",
     );
   });
@@ -167,7 +169,7 @@ describe("reset in the Why Learn flow (defect 3)", () => {
 
   it("Choose renders the shared control and no longer defines it in place", () => {
     assert.ok(
-      choose.includes('import { ResetHistoryControl } from "./reset-history-control";'),
+      choose.includes('import { ResetHistoryControl } from "@/components/ui/reset-history-control";'),
       "Choose imports the shared control",
     );
     assert.ok(!choose.includes("function ResetHistoryControl("), "no second in-place definition");
@@ -191,23 +193,26 @@ describe("reset in the Why Learn flow (defect 3)", () => {
     );
   });
 
-  it("every subject wrapper forwards the case controls", () => {
-    const wrappers = [
-      "../math/MathCase.tsx",
-      "../physics/PhysicsCase.tsx",
-      "../chemistry/ChemistryCase.tsx",
-      "../general-knowledge/GeneralKnowledgeCase.tsx",
-      "../social-studies/SocialStudiesCase.tsx",
-      "../journals/JournalsCase.tsx",
+  it("every subject case config is in place; the picker forwards the case controls", () => {
+    const configs = [
+      "../math/case-config.tsx",
+      "../physics/case-config.tsx",
+      "../chemistry/case-config.tsx",
+      "../general-knowledge/case-config.tsx",
+      "../social-studies/case-config.tsx",
+      "../journals/case-config.tsx",
     ];
-    for (const rel of wrappers) {
+    for (const rel of configs) {
       const src = read(rel);
-      assert.ok(src.includes("onEndGame?: () => void;"), `${rel} forwards End game`);
-      assert.ok(
-        src.includes("onResetHistory?: () => ResetHistoryResult;"),
-        `${rel} forwards the reset`,
-      );
+      assert.ok(src.includes("export default"), `${rel} default-exports its config`);
     }
+    // One consumer builds every case (TD-04 PR B): the controls reach
+    // each subject's screen through the picker's SubjectCase render.
+    assert.ok(subjectPicker.includes("onEndGame={onEndGame}"), "picker forwards End game to the case");
+    assert.ok(
+      subjectPicker.includes("onResetHistory={onResetHistory}"),
+      "picker forwards the reset to the case",
+    );
   });
 });
 
@@ -326,19 +331,20 @@ describe("resume control on the Why Learn screens (defect 2, amendment)", () => 
     assert.ok(subjectPicker.includes("loopInProgress={loopInProgress}"), "the condition forwarded with it");
   });
 
-  it("every subject wrapper forwards the resume props", () => {
-    const wrappers = [
-      "../math/MathCase.tsx",
-      "../physics/PhysicsCase.tsx",
-      "../chemistry/ChemistryCase.tsx",
-      "../general-knowledge/GeneralKnowledgeCase.tsx",
-      "../social-studies/SocialStudiesCase.tsx",
-      "../journals/JournalsCase.tsx",
+  it("every subject case config is in place; the picker forwards the resume props", () => {
+    const configs = [
+      "../math/case-config.tsx",
+      "../physics/case-config.tsx",
+      "../chemistry/case-config.tsx",
+      "../general-knowledge/case-config.tsx",
+      "../social-studies/case-config.tsx",
+      "../journals/case-config.tsx",
     ];
-    for (const rel of wrappers) {
+    for (const rel of configs) {
       const src = read(rel);
-      assert.ok(src.includes("onResumeCase?: () => void;"), `${rel} forwards the resume handler`);
-      assert.ok(src.includes("loopInProgress?: boolean;"), `${rel} forwards the resumable flag`);
+      assert.ok(src.includes("export default"), `${rel} default-exports its config`);
     }
+    assert.ok(subjectPicker.includes("onResumeCase={onResumeCase}"), "picker forwards the resume handler to the case");
+    assert.ok(subjectPicker.includes("loopInProgress={loopInProgress}"), "picker forwards the resumable flag to the case");
   });
 });

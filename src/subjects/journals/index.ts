@@ -17,7 +17,7 @@ const journalsModule: SubjectModule = {
   groups: ["7-10", "10-18", "18+"],
   released: true,
   units: journalUnits(),
-  load: () => import("./JournalsCase"),
+  load: () => import("./case-config"),
 };
 
 export default journalsModule;

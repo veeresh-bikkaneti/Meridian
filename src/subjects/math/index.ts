@@ -19,7 +19,7 @@ const mathModule: SubjectModule = {
   groups: ["7-10", "10-18", "18+"],
   released: true,
   units: mathUnits(),
-  load: () => import("./MathCase"),
+  load: () => import("./case-config"),
 };
 
 export default mathModule;

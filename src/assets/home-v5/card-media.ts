@@ -34,7 +34,7 @@ import whyLearnAdultStillUrl from "./why-learn-still-adult.webp";
  * and Review, Journal, and Grown-ups (the `.hv5-art` slots).
  *
  * All five cards render through the one shared CardFilm component
- * (src/components/card-film.tsx), which imports each card's film,
+ * (src/components/ui/card-film.tsx), which imports each card's film,
  * poster, and still from here and nowhere else — so a re-animated
  * take ships by replacing the files beside this module, never by
  * editing component code. Keep it that way. There is one motion

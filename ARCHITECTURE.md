@@ -17,6 +17,16 @@ or `src/game` (for example `src/components/grownups`, `src/subjects/math`).
 Top-level files directly in `src/components` are one shared area,
 `components/root`, until Phase 4 splits them.
 
+## Guardrail state: zero, no baseline
+
+As of TD-07.2 (2026-11-29) there are no upward imports and no raw-I/O
+touches outside the platform ports: `eslint/layer-baseline.json` holds
+two empty lists and must stay that way. A new violation is cured by
+moving the shared code down a layer, never by adding a baseline
+entry \u2014 `scripts/layer-baseline.test.mjs` fails if either list is
+non-empty, and `LIMITS.noUpwardImport` in
+`scripts/test-regression-wave.mjs` is 0.
+
 ## Layers, lowest first
 
 ### 1. Content

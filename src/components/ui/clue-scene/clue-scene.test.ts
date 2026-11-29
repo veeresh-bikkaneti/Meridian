@@ -23,11 +23,12 @@ const read = (path: string) => readFileSync(path, "utf8");
 
 const scene = read(join(here, "ClueScene.tsx"));
 const subjectCase = read(join(here, "..", "..", "..", "subjects", "shared", "SubjectCase.tsx"));
-const mathCase = read(join(here, "..", "..", "..", "subjects", "math", "MathCase.tsx"));
-const gkCase = read(join(here, "..", "..", "..", "subjects", "general-knowledge", "GeneralKnowledgeCase.tsx"));
-const physicsCase = read(join(here, "..", "..", "..", "subjects", "physics", "PhysicsCase.tsx"));
-const chemistryCase = read(join(here, "..", "..", "..", "subjects", "chemistry", "ChemistryCase.tsx"));
-const socialStudiesCase = read(join(here, "..", "..", "..", "subjects", "social-studies", "SocialStudiesCase.tsx"));
+const kitTypes = read(join(here, "..", "..", "..", "subjects", "kit", "types.ts"));
+const mathCase = read(join(here, "..", "..", "..", "subjects", "math", "case-config.tsx"));
+const gkCase = read(join(here, "..", "..", "..", "subjects", "general-knowledge", "case-config.tsx"));
+const physicsCase = read(join(here, "..", "..", "..", "subjects", "physics", "case-config.tsx"));
+const chemistryCase = read(join(here, "..", "..", "..", "subjects", "chemistry", "case-config.tsx"));
+const socialStudiesCase = read(join(here, "..", "..", "..", "subjects", "social-studies", "case-config.tsx"));
 const audioPort = read(join(here, "..", "..", "..", "platform", "audio", "browser-voice.ts"));
 const styles = read(join(here, "..", "..", "..", "styles.css"));
 
@@ -44,7 +45,7 @@ describe("clue scene wiring", () => {
       "the phase is solved once the case is done, or once a lose-path reveal's supportive line has been heard",
     );
     assert.ok(
-      subjectCase.includes('phase: "setup" | "solved"'),
+      kitTypes.includes('phase: "setup" | "solved"'),
       "the hook's phase type is the two-phase contract",
     );
   });
@@ -71,7 +72,7 @@ describe("clue scene wiring", () => {
     assert.ok(gkCase.includes('if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;'));
     assert.ok(gkCase.includes("clueSceneFor(item.id)"));
     assert.ok(gkCase.includes("<ClueScene"));
-    assert.ok(gkCase.includes("resultExtra={"), "general knowledge passes the hook");
+    assert.ok(gkCase.includes("resultExtra:"), "general knowledge passes the hook");
     assert.ok(gkCase.includes("ClueSummaryText"), "as the summary's standing text");
   });
 
@@ -79,7 +80,7 @@ describe("clue scene wiring", () => {
     assert.ok(physicsCase.includes('if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;'));
     assert.ok(physicsCase.includes("clueSceneFor(item.id)"));
     assert.ok(physicsCase.includes("<ClueScene"));
-    assert.ok(physicsCase.includes("resultExtra={"), "physics passes the hook");
+    assert.ok(physicsCase.includes("resultExtra:"), "physics passes the hook");
     assert.ok(physicsCase.includes("ClueSummaryText"), "as the summary's standing text");
   });
 
@@ -87,7 +88,7 @@ describe("clue scene wiring", () => {
     assert.ok(socialStudiesCase.includes('if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;'));
     assert.ok(socialStudiesCase.includes("clueSceneFor(item.id)"));
     assert.ok(socialStudiesCase.includes("<ClueScene"));
-    assert.ok(socialStudiesCase.includes("resultExtra={"), "social studies passes the hook");
+    assert.ok(socialStudiesCase.includes("resultExtra:"), "social studies passes the hook");
     assert.ok(socialStudiesCase.includes("ClueSummaryText"), "as the summary's standing text");
   });
 
@@ -95,7 +96,7 @@ describe("clue scene wiring", () => {
     assert.ok(chemistryCase.includes('if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;'));
     assert.ok(chemistryCase.includes("clueSceneFor(item.id)"));
     assert.ok(chemistryCase.includes("<ClueScene"));
-    assert.ok(chemistryCase.includes("resultExtra={"), "chemistry passes the hook");
+    assert.ok(chemistryCase.includes("resultExtra:"), "chemistry passes the hook");
     assert.ok(chemistryCase.includes("ClueSummaryText"), "as the summary's standing text");
   });
 
@@ -182,7 +183,7 @@ describe("clue scene summary (act 3)", () => {
     );
     assert.ok(loseAt > extraAt, "the lose-reveal section follows the solved section in source");
     assert.ok(loseExtraAt > loseAt, "the lose reveal's standing text renders inside its section");
-    assert.ok(mathCase.includes("resultExtra={"), "math passes the hook");
+    assert.ok(mathCase.includes("resultExtra:"), "math passes the hook");
     assert.ok(mathCase.includes("ClueSummaryText"), "as the summary's standing text");
     assert.ok(scene.includes('data-testid="clue-summary-text"'));
   });

@@ -61,17 +61,18 @@
  * settings re-deals this list under the store's full-access read);
  * the pills are simply there, and the tap guard holds.
  */
-import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
-import type { AgeGroup, SubjectModule, SubjectProps } from "../kit/types.ts";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
+import type { AgeGroup, SubjectCaseConfig, SubjectModule, SubjectProps } from "../kit/types.ts";
+import { SubjectCase } from "./SubjectCase";
 import { listReleasedSubjects } from "../kit/registry";
 import { getAgeGroup, loadProfile, onAgeProfileChanged } from "@/game/age-profile";
 import type { ProfileStatus } from "@/game/age-profile";
-import AgeBandControl from "@/components/age-profile/AgeBandControl";
-import { ResetHistoryControl } from "@/components/reset-history-control";
+import AgeBandControl from "@/components/ui/AgeBandControl";
+import { ResetHistoryControl } from "@/components/ui/reset-history-control";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { withChunkTimeout } from "@/lib/chunk-timeout";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { CardFilm } from "@/components/card-film";
+import { CardFilm } from "@/components/ui/card-film";
 import type { CelebrationSpec } from "@/components/ui/celebration-copy";
 import { SUBJECT_CARD_MEDIA, SUBJECT_CARD_STILLS } from "@/assets/why-learn/subject-card-media";
 import { pickerRows } from "./picker-rows";
@@ -118,16 +119,6 @@ const SUBJECT_ONE_LINERS: Record<string, string> = {
   // a released card must not promise what it already delivers.
   journals: "Field notes from real places",
 };
-
-type CaseComponent = ComponentType<
-  SubjectProps & {
-    onCelebrate?: (spec: CelebrationSpec) => void;
-    onEndGame?: () => void;
-    onResetHistory?: () => ResetHistoryResult;
-    onResumeCase?: () => void;
-    loopInProgress?: boolean;
-  }
->;
 
 export default function SubjectPicker({
   group,
@@ -176,7 +167,7 @@ export default function SubjectPicker({
   const [profileStatus, setProfileStatus] = useState<ProfileStatus>(() => loadProfile().status);
   const [released, setReleased] = useState<SubjectModule[] | null>(null);
   const [listFailed, setListFailed] = useState(false);
-  const [opened, setOpened] = useState<{ title: string; Case: CaseComponent } | null>(null);
+  const [opened, setOpened] = useState<{ title: string; config: SubjectCaseConfig } | null>(null);
   const [openFailed, setOpenFailed] = useState<string | null>(null);
   // Per-subject progress (subject-progress.ts): which subjects
   // have a solved unit recorded. It drives each card's Reset
@@ -270,9 +261,9 @@ export default function SubjectPicker({
     ) : undefined;
 
   if (opened) {
-    const Case = opened.Case;
     return (
-      <Case
+      <SubjectCase
+        {...opened.config}
         group={band}
         tier="full"
         onExit={onExit}
@@ -304,7 +295,7 @@ export default function SubjectPicker({
     setOpenFailed(null);
     withChunkTimeout(mod.load(), `${mod.title} case screen`)
       .then((loaded) => {
-        setOpened({ title: mod.title, Case: loaded.default as CaseComponent });
+        setOpened({ title: mod.title, config: loaded.default });
       })
       .catch(() => {
         setOpenFailed(mod.title);

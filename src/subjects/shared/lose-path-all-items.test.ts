@@ -170,10 +170,10 @@ describe("items without a summary system on this base stay off the path", () => 
 
   it("at least one item per other subject per band: no reveal through the Math gate, wrapper passes no lose hook", () => {
     const subjects = [
-      ["physics", physicsItemsForGroup, "../physics/PhysicsCase.tsx"],
-      ["chemistry", chemistryItemsForGroup, "../chemistry/ChemistryCase.tsx"],
-      ["general-knowledge", generalKnowledgeItemsForGroup, "../general-knowledge/GeneralKnowledgeCase.tsx"],
-      ["social-studies", socialStudiesItemsForGroup, "../social-studies/SocialStudiesCase.tsx"],
+      ["physics", physicsItemsForGroup, "../physics/case-config.tsx"],
+      ["chemistry", chemistryItemsForGroup, "../chemistry/case-config.tsx"],
+      ["general-knowledge", generalKnowledgeItemsForGroup, "../general-knowledge/case-config.tsx"],
+      ["social-studies", socialStudiesItemsForGroup, "../social-studies/case-config.tsx"],
     ] as const;
     for (const [name, forGroup, casePath] of subjects) {
       const wrapper = read(join(here, casePath));
@@ -354,9 +354,9 @@ describe("the supportive line (owner decision, 2026-11-19)", () => {
     assert.ok(lose.includes("{LOSE_SUPPORT_LINE}"), "the reveal renders the shared line");
     // Both item kinds share this one reveal section — a covered
     // item adds its summary via resultExtra below the lines, and
-    // MathCase's resultExtra self-gates on a summary existing, so
+    // The math config's resultExtra self-gates on a summary existing, so
     // a summary-less item's reveal is the two lines alone.
-    const mathCase = read(join(here, "..", "math", "MathCase.tsx"));
+    const mathCase = read(join(here, "..", "math", "case-config.tsx"));
     assert.ok(
       mathCase.includes("if (!description?.summary) return null;"),
       "the summary text self-gates: a summary-less item renders no summary in the reveal",

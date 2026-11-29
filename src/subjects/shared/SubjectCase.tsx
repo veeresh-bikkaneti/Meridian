@@ -23,8 +23,10 @@
  * or a pick's value. The win fires GameApp's existing celebration
  * through onCelebrate, on the same first-win guard LoopScreen uses.
  *
- * Each subject's own case component is a thin wrapper that passes its
- * title, its test-id prefix, its band items and its answer lookup.
+ * Each subject's own case-config.tsx default-exports the config this
+ * screen is built from — its title, its test-id prefix, its band items
+ * and its answer lookup (TD-04 PR B: the picker builds the screen from
+ * the config; there is no per-subject wrapper component).
  *
  * Living Atlas (feat/why-learn-living-atlas): the case screens carry
  * the picker's world — both shells take the why-learn-screen scope
@@ -90,10 +92,10 @@
  * the choice is unchanged.
  */
 import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
-import type { AgeGroup, SubjectProps, UnitItem } from "../kit/types.ts";
+import type { AgeGroup, SubjectCaseConfig, SubjectProps, UnitItem } from "../kit/types.ts";
 import { getAgeGroup } from "@/game/age-profile";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { ClueCard } from "@/game/loop/LoopScreen";
+import { ClueCard } from "@/components/ui/clue-card";
 import {
   celebrationSpec,
   hasCelebratedFirstWin,
@@ -108,7 +110,7 @@ import { Pill } from "@/components/ui/pill";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
 import { SiteFooter } from "@/components/ui/site-footer";
-import { ReadAloudPrefSettings } from "@/components/age-profile/ReadAloudPrefSettings";
+import { ReadAloudPrefSettings } from "@/components/ui/ReadAloudPrefSettings";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { advanceCasePhase, type AnswerFor, type CasePhase } from "../kit/answer";
 import { recordDistinctWrong, typedWrongKey } from "./lose-reveal";
@@ -139,50 +141,6 @@ function loseSupportClipUrl(): string {
 // hosts, so the pair's chunk is fetched only when a subject case
 // actually mounts. The host self-gates on detectivePair.
 const SubjectDetectiveHost = lazy(() => import("./SubjectDetectiveHost"));
-
-export type SubjectCaseConfig = {
-  /** Subject title as kids see it ("Math", "Physics", …). */
-  title: string;
-  /** The registry subject id: the key progress is recorded under,
-   * and the prefix for data-testids ("math" keeps math-case,
-   * math-result, …). */
-  subjectId: string;
-  /** The subject's playable items for one age band, in deal order. */
-  itemsForGroup: (group: AgeGroup) => UnitItem[];
-  /** The subject's answer lookup, keyed by item id. */
-  answerFor: AnswerFor;
-  /** Optional card shown above the question (Journals: the clip's
-   * caption text). Absent for every other subject: no change. */
-  lead?: (item: UnitItem, reduced: boolean) => ReactNode;
-  /** Optional live scene above the clue card (Math pilot,
-   * feat/clue-scene-pilot: a short drawn film for the item's clue).
-   * Answer-blind by construction, like the detective host: the
-   * hook receives the item, a phase derived from this flow's own
-   * state ("solved" once the case is done — or, on a `loseReveal`
-   * item, once a wrong pick has revealed the summary — "setup"
-   * before either), the reduced-motion flag and the band — never
-   * the answer, a choice, or a pick. Absent for every other
-   * subject: no change. */
-  scene?: (item: UnitItem, phase: "setup" | "solved", reduced: boolean, band: AgeGroup) => ReactNode;
-  /** Optional extra block inside the SOLVED result section
-   * (act 3: the summary's full script as standing text). The
-   * section renders only once the case is done, so this hook is
-   * the post-solve counterpart of `lead` — it receives the item,
-   * the reduced-motion flag and the band. Absent for subjects
-   * without post-solve extras: no change. */
-  resultExtra?: (item: UnitItem, reduced: boolean, band: AgeGroup) => ReactNode;
-  /** Optional L1 lose path: passing this hook at all opts the
-   * subject in — on the entry question, EVERY item's second
-   * distinct wrong answer reveals (the supportive line, the
-   * answer-first line, and the item's act-3 summary where one
-   * exists), while the first wrong answer (and any repeat of
-   * it) leaves the player at the answer card's "try again".
-   * The hook's return value no longer gates the counting: it
-   * names which items' summaries play as the explanation (the
-   * summary rendering and narration self-gate on that).
-   * Absent, every wrong answer behaves exactly as before. */
-  loseReveal?: (item: UnitItem, band: AgeGroup) => boolean;
-};
 
 export function SubjectCase({
   title,

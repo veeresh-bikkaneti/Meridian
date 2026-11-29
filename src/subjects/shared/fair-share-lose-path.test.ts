@@ -38,7 +38,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const read = (path: string) => readFileSync(path, "utf8");
 
 const subjectCase = read(join(here, "SubjectCase.tsx"));
-const mathCase = read(join(here, "..", "math", "MathCase.tsx"));
+const mathCase = read(join(here, "..", "math", "case-config.tsx"));
 const clueScene = read(join(here, "..", "..", "components", "ui", "clue-scene", "ClueScene.tsx"));
 
 /** A named region of a source file, from a marker to the next marker. */
@@ -94,8 +94,8 @@ describe("the lose-path gate and the pilot item", () => {
 });
 
 describe("(a) a wrong pick on fair-share reveals the answer line, then the summary", () => {
-  it("MathCase passes the gate as the case's loseReveal hook", () => {
-    assert.ok(mathCase.includes("loseReveal={(item, band) => showsSummaryOnWrong(item.id, band)}"));
+  it("the math case config passes the gate as the case's loseReveal hook", () => {
+    assert.ok(mathCase.includes("loseReveal: (item, band) => showsSummaryOnWrong(item.id, band)"));
   });
 
   it("the reveal is set only on the wrong-answer path, on the entry question", () => {

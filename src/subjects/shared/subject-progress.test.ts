@@ -265,6 +265,7 @@ describe("subject-progress change events on the shared path (no storage argument
 
 describe("subject-progress wiring (source pins)", () => {
   const subjectCase = read("./SubjectCase.tsx");
+const kitTypes = read("../kit/types.ts");
   const picker = read("./SubjectPicker.tsx");
 
   it("SubjectCase records the unit on a correct pick in the main phase only", () => {
@@ -282,7 +283,7 @@ describe("subject-progress wiring (source pins)", () => {
     // The save key is the required subjectId config field, never a
     // test id: renaming a data-testid must not be able to orphan a
     // player's saved progress (Unit B, PR 533).
-    assert.ok(subjectCase.includes("subjectId: string;"), "subjectId is a required SubjectCase config field");
+    assert.ok(kitTypes.includes("subjectId: string;"), "subjectId is a required SubjectCase config field");
     assert.ok(
       subjectCase.includes('if (phase === "main") recordUnitComplete(subjectId, item.id);'),
       "the main-phase record is keyed by subjectId",
@@ -292,19 +293,19 @@ describe("subject-progress wiring (source pins)", () => {
       subjectCase.includes("data-testid={`${subjectId}-case`}"),
       "the rendered test ids derive from subjectId, so they stay byte-identical",
     );
-    // Every subject wrapper binds subjectId to its registry id —
+    // Every subject case config binds subjectId to its registry id —
     // the same strings the store already holds for players.
     const callers: Array<[string, string]> = [
-      ["../chemistry/ChemistryCase.tsx", "chemistry"],
-      ["../general-knowledge/GeneralKnowledgeCase.tsx", "general-knowledge"],
-      ["../journals/JournalsCase.tsx", "journals"],
-      ["../math/MathCase.tsx", "math"],
-      ["../physics/PhysicsCase.tsx", "physics"],
-      ["../social-studies/SocialStudiesCase.tsx", "social-studies"],
+      ["../chemistry/case-config.tsx", "chemistry"],
+      ["../general-knowledge/case-config.tsx", "general-knowledge"],
+      ["../journals/case-config.tsx", "journals"],
+      ["../math/case-config.tsx", "math"],
+      ["../physics/case-config.tsx", "physics"],
+      ["../social-studies/case-config.tsx", "social-studies"],
     ];
     for (const [rel, id] of callers) {
       const src = read(rel);
-      assert.ok(src.includes(`subjectId="${id}"`), `${rel} passes subjectId="${id}"`);
+      assert.ok(src.includes(`subjectId: "${id}"`), `${rel} passes subjectId: "${id}"`);
       assert.ok(!src.includes("testIdPrefix"), `${rel} no longer passes a test-id prefix`);
     }
   });

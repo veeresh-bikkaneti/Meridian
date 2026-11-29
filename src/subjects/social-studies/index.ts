@@ -18,7 +18,7 @@ const socialStudiesModule: SubjectModule = {
   groups: ["7-10", "10-18", "18+"],
   released: true,
   units: socialStudiesUnits(),
-  load: () => import("./SocialStudiesCase"),
+  load: () => import("./case-config"),
 };
 
 export default socialStudiesModule;

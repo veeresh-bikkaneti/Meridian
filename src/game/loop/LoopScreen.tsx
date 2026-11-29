@@ -32,6 +32,7 @@ import { LoopSessionSummaryPanel } from "./LoopSessionSummary.tsx";
 import { displayLoopName, fetchLoopIndex, isDuplicateGuess, unlabeledSpotEntry } from "./evaluate";
 import { LoopMap, ringAnnouncement, type LoopMapHandle } from "../../components/ui/LoopMap";
 import { LoopMapBoundary, LoopMapOffLine } from "../../components/ui/loop-map-boundary";
+import { ClueCard, Rise } from "@/components/ui/clue-card";
 import {
   playConfirmGuess,
   playDeal,
@@ -192,50 +193,6 @@ function usePrefersReducedMotion(): boolean {
     return () => query.removeEventListener("change", onChange);
   }, []);
   return reduced;
-}
-
-/** Clue-reveal stagger (motionmaxxing M2): uneven 50–70ms gaps keep the
- * cascade organic. Only applied when a clue index is supplied and motion
- * is allowed — under reduced motion every Rise lands as an instant fade. */
-const CLUE_RISE_DELAY_MS = [0, 60, 125, 185, 255];
-
-/** Single rise on mount; opacity-only fade under reduced motion. */
-function Rise({
-  children,
-  reduced,
-  index,
-}: {
-  children: React.ReactNode;
-  reduced: boolean;
-  /** Clue position (0-based) — drives the M2 stagger; omitted = no delay. */
-  index?: number;
-}) {
-  const [entered, setEntered] = useState(false);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setEntered(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-  const stateClass = entered
-    ? reduced
-      ? "opacity-100"
-      : "translate-y-0 opacity-100"
-    : reduced
-      ? "opacity-0"
-      : "translate-y-4 opacity-0";
-  const delay =
-    index === undefined || reduced ? 0 : (CLUE_RISE_DELAY_MS[index] ?? 0);
-  return (
-    <div
-      className={`transition-all ${stateClass}`}
-      style={{
-        transitionDuration: reduced ? "150ms" : "400ms",
-        transitionTimingFunction: "var(--ease-snap-settle)",
-        transitionDelay: `${delay}ms`,
-      }}
-    >
-      {children}
-    </div>
-  );
 }
 
 function isLoopManifest(value: unknown): value is LoopManifest {
@@ -1938,41 +1895,6 @@ function PlaceSheet({
         </div>
       </div>
     </div>
-  );
-}
-
-export function ClueCard({
-  tier,
-  index,
-  text,
-  revealed,
-  reduced,
-}: {
-  tier: string;
-  index: number;
-  text: string;
-  revealed: boolean;
-  reduced: boolean;
-}) {
-  const body = revealed ? (
-    <Rise key={`revealed-${index}`} reduced={reduced} index={index}>
-      <p className="mt-1 text-fg">{text}</p>
-    </Rise>
-  ) : (
-    <p className="mt-1 text-sm text-muted">
-      <span aria-hidden="true">🔒 </span>Unlocks after your next guess.
-    </p>
-  );
-  return (
-    <article
-      aria-label={`Clue ${index + 1}: ${tier}${revealed ? "" : " (locked)"}`}
-      className="mode-card p-4"
-    >
-      <p className="name-eyebrow">
-        Clue {index + 1} · {tier}
-      </p>
-      {body}
-    </article>
   );
 }
 

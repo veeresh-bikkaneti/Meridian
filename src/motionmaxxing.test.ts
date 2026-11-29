@@ -92,7 +92,7 @@ describe("M1 — storyteller enter/exit curves (durations frozen)", () => {
 });
 
 describe("M2 — GeoDetective clue-reveal Rise", () => {
-  const loop = () => read("src/game/loop/LoopScreen.tsx");
+  const loop = () => read("src/components/ui/clue-card.tsx"); // Rise + ClueCard moved to shared-ui (TD-04 PR B)
 
   it("stagger table has uneven 50–70ms gaps", () => {
     const m = loop().match(/const CLUE_RISE_DELAY_MS = \[([^\]]+)\]/);
