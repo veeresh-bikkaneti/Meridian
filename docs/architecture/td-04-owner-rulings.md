@@ -8,15 +8,15 @@ are recorded here so the repo holds them, not just chat and memory.
 
 | # | Question | Ruling | Date | PR |
 |---|----------|--------|------|----|
-| 1 | Treat non-code assets (CSS, webp, json, `src/assets`) as the bottom layer. | **Yes.** Assets are the bottom layer; the lint config treats them that way. | 2026-11-28 | not open yet |
-| 2 | Give the map crash marker (`src/lib/observability.ts` importing `../map/capability.ts`) a domain home that takes the storage as a parameter. | **Not asked separately.** The TD-04.2 change does it behaviour-neutrally, and the owner confirms it at review. | 2026-11-28 | not open yet |
+| 1 | Treat non-code assets (CSS, webp, json, `src/assets`) as the bottom layer. | **Yes.** Assets are the bottom layer; the lint config treats them that way. | 2026-11-28 | #639 (merged) |
+| 2 | Give the map crash marker (`src/lib/observability.ts` importing `../map/capability.ts`) a domain home that takes the storage as a parameter. | **Done.** #639 moved the crash marker down to `src/lib/map-crash-marker.ts`; the storage is injected by the caller as a required parameter. | 2026-11-28 | #639 (merged) |
 | 3 | Leave atlas-map's 9 map-engine rows for Phase 4. | **Done.** #610 moved atlas-map into `src/map`; no atlas row remains in the baseline. | 2026-11-28 | #610 (merged) |
-| 4 | Where does the shared runtime kit (shared React pieces) live? | **Yes — move the shared subject pieces down to a lower shared folder** (answers, clue types, registry types, celebration text). The kit sits at layer 1, plus celebration copy in `components/ui`. | 2026-11-28 | not open yet |
+| 4 | Where does the shared runtime kit (shared React pieces) live? | **Yes — move the shared subject pieces down to a lower shared folder** (answers, clue types, registry types, celebration text). The kit sits at layer 1 in `src/subjects/kit/` (the builder default), plus celebration copy in `src/components/ui/`. | 2026-11-28 | not open yet |
 
 Notes on the PR column: "not open yet" means no pull request is open for
-that change at the time of writing. The TD-04.2 work exists as branch
-`refactor/TD-04.2-assets-css-lowest-layer` on origin (11 asset rows); the
-TD-04.3 work has no branch yet. Fill in the PR numbers when the PRs open.
+that change at the time of writing. TD-04.2 is done (#639, merged; the
+branch was deleted after the merge). The TD-04.3 work has no branch yet.
+Fill in the PR numbers when the PRs open.
 
 ## Earlier rulings this record builds on
 
@@ -34,30 +34,33 @@ TD-04.3 work has no branch yet. Fill in the PR numbers when the PRs open.
 
 ## Path to zero
 
-Upward imports now: **92**. The planned PRs, in order:
+Upward imports now: **80** (main `2133b661`). Snapshot at main `37533e95`
+(2026-11-28): 92. The planned PRs, in order:
 
-1. **TD-04.2 assets** — the 11 asset rows move to the bottom layer.
-2. **TD-04.3 toolkit** — the shared runtime kit moves down to layer 1.
+1. **TD-04.2 assets** — done (#639, merged): 12 baseline rows removed
+   (11 asset rows + the crash marker).
+2. **TD-04.3 toolkit** — the shared runtime kit moves down to layer 1
+   (`src/subjects/kit/`, the builder default).
 3. **TD-04 leftovers to zero** — the remaining upward imports are removed.
 4. **TD-06 composer split** — the composer shrinks to 800 lines or fewer.
 
-## Live numbers (main `37533e95`, measured before writing)
+## Live numbers (main `2133b661`, measured before writing)
 
 | Measure | Value |
 |---------|-------|
-| `noUpwardImport` | 92 |
+| `noUpwardImport` | 80 |
 | `noRawIo` | 0 |
 | shell-ban total | 1 (`pageLocalMain`: `src/routes/-game-app.tsx`) |
 | `GAME_APP_SIZE_CEILING` | 2,259 |
 | composer (`src/routes/-game-app.tsx`) | 2,259 lines |
 | atlas rows in the baseline | 0 |
-| entry gzip cap | 323,865 B |
+| entry gzip (CI) | 320,745 B (cap 323,865 B) |
 
 Commands that reproduce them (from the repo root):
 
 ```sh
 node -e "console.log(require('./eslint/layer-baseline.json').noUpwardImport.length)"
-# 92
+# 80
 node -e "console.log(require('./eslint/layer-baseline.json').noRawIo.length)"
 # 0
 node -e "const b=require('./eslint/shell-ban-baseline.json'); let t=0; for (const k of Object.keys(b)) if (Array.isArray(b[k])) t+=b[k].length; console.log(t)"
