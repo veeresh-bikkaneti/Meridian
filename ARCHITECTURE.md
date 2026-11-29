@@ -21,9 +21,12 @@ Top-level files directly in `src/components` are one shared area,
 
 ### 1. Content
 
-- Owns: `src/game/data/**`, and `src/subjects/**/items.ts` and `answers.ts`.
-- Data only: places, questions, answers. No logic, no imports from any
-  higher layer.
+- Owns: `src/game/data/**`, `src/subjects/**/items.ts` and `answers.ts`,
+  everything under `src/assets/**`, and every non-code import target
+  (styles, images, JSON, fonts, media) wherever it sits.
+- Data and assets only: places, questions, answers, pictures, styles.
+  No logic, no imports from any higher layer — an asset file that
+  imports code is an upward import and fails the lint.
 
 ### 2. Domain and stores
 
