@@ -15,7 +15,11 @@
  *    falls out of the map, because src/subjects' non-content code
  *    sits in the feature layer, above game's domain layer — so a
  *    game -> subjects import is an upward import, while the legal
- *    reverse (subjects depending on game) points down.
+ *    reverse (subjects depending on game) points down. Assets are
+ *    the lowest layer (TD-04.2): everything under src/assets/** and
+ *    every non-code import target (styles, images, JSON, fonts,
+ *    media) classifies as content, so any layer may import them and
+ *    they may import no code back.
  * 2. platform/no-raw-io — fetch, Web Storage and Audio are touched
  *    only through the platform ports (src/platform/**, Phase 1).
  *    Everywhere else in src, a raw fetch( / window.fetch( /
@@ -56,7 +60,7 @@ import { createRequire } from "node:module";
 
 /** The layer map, lowest first. One source of truth. */
 export const LAYERS = [
-  { id: "content", level: 1, owns: ["src/game/data/**", "src/subjects/**/items.ts", "src/subjects/**/answers.ts"] },
+  { id: "content", level: 1, owns: ["src/game/data/**", "src/subjects/**/items.ts", "src/subjects/**/answers.ts", "src/assets/**", "any non-code import target (styles, images, JSON, fonts, media)"] },
   { id: "domain", level: 2, owns: ["src/game/**/*.ts (not a screen)", "src/lib/** (pure helpers)"] },
   { id: "platform", level: 3, owns: ["src/platform/**"] },
   { id: "shared-ui", level: 4, owns: ["src/components/ui/**", "src/hooks/**"] },
@@ -79,9 +83,18 @@ export function relPath(filename) {
   return i >= 0 ? p.slice(i) : p;
 }
 
+const CODE_FILE = /\.(ts|tsx|mts|cts)$/;
+const HAS_EXTENSION = /\.[a-z0-9]+$/i;
+
 /** The layer a repo-relative path sits in, or null when out of scope. */
 export function classify(p) {
   if (!p.startsWith("src/") || OUT_OF_SCOPE.has(p) || isTest(p)) return null;
+  // Assets and non-code targets are the lowest layer wherever they
+  // live (TD-04.2, owner ruling 2026-11-28): everything under
+  // src/assets/**, and any file whose extension is not a code
+  // extension — styles, images, JSON, fonts, media.
+  if (p.startsWith("src/assets/")) return "content";
+  if (HAS_EXTENSION.test(p) && !CODE_FILE.test(p)) return "content";
   if (p.startsWith("src/game/data/")) return "content";
   if (p.startsWith("src/subjects/") && (baseName(p) === "items" || baseName(p) === "answers")) return "content";
   if (p.startsWith("src/platform/")) return "platform";
