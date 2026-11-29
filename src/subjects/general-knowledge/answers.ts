@@ -19,8 +19,8 @@
  * (review runs alongside release, owner rule Nov 13).
  */
 import { GENERAL_KNOWLEDGE_RECORDS, toAnswerEntry } from "./items.ts";
-import type { AnswerEntry } from "../shared/answer.ts";
-import { currentYear, yearsSince } from "../shared/years.ts";
+import type { AnswerEntry } from "../kit/answer.ts";
+import { currentYear, yearsSince } from "../kit/years.ts";
 
 export type GeneralKnowledgeAnswerEntry = AnswerEntry;
 

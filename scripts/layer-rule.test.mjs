@@ -171,6 +171,24 @@ describe("layer/no-upward-import", () => {
     );
     assert.deepEqual(hits(subjectsSide, "layer/no-upward-import"), []);
   });
+
+  it("fires on a kit file importing a screen (TD-04.3: kit is content, layer 1)", () => {
+    const messages = lint(
+      'import { SubjectCase } from "../shared/SubjectCase.tsx";\nconsole.log(SubjectCase);\n',
+      "src/subjects/kit/fixture.ts",
+    );
+    const found = hits(messages, "layer/no-upward-import");
+    assert.equal(found.length, 1, JSON.stringify(messages));
+    assert.match(found[0].message, /Upward import: content \(layer 1\) must not import feature \(layer 5\)/);
+  });
+
+  it("stays quiet when a subject items.ts imports the kit (TD-04.3)", () => {
+    const messages = lint(
+      'import type { AgeGroup } from "../kit/types.ts";\nconsole.log("x");\n',
+      "src/subjects/math/items.ts",
+    );
+    assert.deepEqual(hits(messages, "layer/no-upward-import"), [], JSON.stringify(messages));
+  });
 });
 
 describe("platform/no-raw-io", () => {

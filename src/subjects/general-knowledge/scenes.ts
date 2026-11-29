@@ -37,8 +37,8 @@
  * film's decade hops and their counting ticks are computed from
  * the year at play time.
  */
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
-import { currentYear, yearsSince } from "../shared/years.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
+import { currentYear, yearsSince } from "../kit/years.ts";
 import { OPERA_OPENED_YEAR } from "./answers.ts";
 
 export type { ClueSceneDescription };
@@ -48,7 +48,7 @@ export {
   summaryStepCount,
   summaryStepLine,
   summaryStepStart,
-} from "../shared/clue-scene-types.ts";
+} from "../kit/clue-scene-types.ts";
 
 /**
  * The opera-years-ago description for a given current year.

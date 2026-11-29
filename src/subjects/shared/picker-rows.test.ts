@@ -5,7 +5,7 @@
  */
 import { it } from "node:test";
 import assert from "node:assert/strict";
-import type { SubjectModule, UnitItem } from "../registry.ts";
+import type { SubjectModule, UnitItem } from "../kit/types.ts";
 import { PLANNED_SUBJECTS, pickerRows } from "./picker-rows.ts";
 
 function unit(id: string, group: UnitItem["group"]): UnitItem {

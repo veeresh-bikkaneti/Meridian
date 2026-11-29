@@ -16,7 +16,7 @@ import assert from "node:assert/strict";
 import { validateJournalRecords } from "./validate.ts";
 import { journalUnits, JOURNAL_RECORDS } from "./items.ts";
 import type { SubjectAnswer } from "./items.ts";
-import type { AnswerEntry } from "../shared/answer.ts";
+import type { AnswerEntry } from "../kit/answer.ts";
 import { journalAnswers } from "./answers.ts";
 import fixture from "./__fixtures__/main-7c04e3a7.json" with { type: "json" };
 

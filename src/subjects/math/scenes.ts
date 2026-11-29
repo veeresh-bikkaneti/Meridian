@@ -31,8 +31,8 @@
  * it is scene-resistant per the expansion inventory and stays
  * text-only on the owner's word only.
  */
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
-import type { AgeGroup } from "../registry.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
+import type { AgeGroup } from "../kit/types.ts";
 import { itemsForGroup } from "./items.ts";
 
 export type { ClueSceneDescription };
@@ -44,7 +44,7 @@ export {
   summaryStepCount,
   summaryStepLine,
   summaryStepStart,
-} from "../shared/clue-scene-types.ts";
+} from "../kit/clue-scene-types.ts";
 
 export const MATH_CLUE_SCENES: Record<string, ClueSceneDescription> = {
 

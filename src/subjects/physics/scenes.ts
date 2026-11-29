@@ -40,7 +40,7 @@
  * stretch is the speed itself, 4 kilometres in 1 hour, marked
  * along the 12-kilometre road). Physics is complete: 24 of 24.
  */
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 
 export type { ClueSceneDescription };
 export {
@@ -49,7 +49,7 @@ export {
   summaryStepCount,
   summaryStepLine,
   summaryStepStart,
-} from "../shared/clue-scene-types.ts";
+} from "../kit/clue-scene-types.ts";
 
 export const PHYSICS_CLUE_SCENES: Record<string, ClueSceneDescription> = {
   "physics:push:which-way": {

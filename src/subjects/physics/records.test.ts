@@ -14,7 +14,7 @@ import assert from "node:assert/strict";
 import { validatePhysicsRecords } from "./validate.ts";
 import { physicsUnits, PHYSICS_RECORDS } from "./items.ts";
 import type { SubjectAnswer } from "./items.ts";
-import type { AnswerEntry } from "../shared/answer.ts";
+import type { AnswerEntry } from "../kit/answer.ts";
 import { PHYSICS_ANSWERS } from "./answers.ts";
 import fixture from "./__fixtures__/main-64071587.json" with { type: "json" };
 

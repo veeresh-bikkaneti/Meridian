@@ -52,7 +52,7 @@ import { itemsForGroup as physicsItemsForGroup } from "../physics/items.ts";
 import { itemsForGroup as chemistryItemsForGroup } from "../chemistry/items.ts";
 import { itemsForGroup as generalKnowledgeItemsForGroup } from "../general-knowledge/items.ts";
 import { itemsForGroup as socialStudiesItemsForGroup } from "../social-studies/items.ts";
-import type { AgeGroup } from "../registry.ts";
+import type { AgeGroup } from "../kit/types.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (path: string) => readFileSync(path, "utf8");

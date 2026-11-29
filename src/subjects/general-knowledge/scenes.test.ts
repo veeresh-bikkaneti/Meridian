@@ -30,8 +30,8 @@ import {
 } from "./scenes.ts";
 import { GENERAL_KNOWLEDGE_ANSWERS, OPERA_OPENED_YEAR, operaYearsEntry } from "./answers.ts";
 import { itemsForGroup } from "./items.ts";
-import { yearsSince } from "../shared/years.ts";
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
+import { yearsSince } from "../kit/years.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 
 const IDS_710 = itemsForGroup("7-10").map((item) => item.id);
 const IDS_1018 = itemsForGroup("10-18").map((item) => item.id);

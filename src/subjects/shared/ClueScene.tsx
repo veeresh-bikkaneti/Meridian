@@ -51,7 +51,7 @@ import {
   type ClueSceneDescription,
   type ClueScenePhase,
   type ClueSceneSummary,
-} from "./clue-scene-types";
+} from "../kit/clue-scene-types";
 import { seeded } from "./clue-scene-easing";
 import {
   ArrayGridScene,

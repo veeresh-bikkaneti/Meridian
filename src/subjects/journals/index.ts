@@ -8,7 +8,7 @@
  * text as its lead. Narration is text only: the voice channel is not on
  * main.
  */
-import type { SubjectModule } from "../registry.ts";
+import type { SubjectModule } from "../kit/types.ts";
 import { journalUnits } from "./items.ts";
 
 const journalsModule: SubjectModule = {

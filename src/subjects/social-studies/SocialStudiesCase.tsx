@@ -19,7 +19,7 @@
  * standing text (the narrated performance itself lives in the
  * scene).
  */
-import type { SubjectProps } from "../registry";
+import type { SubjectProps } from "../kit/types.ts";
 import type { CelebrationSpec } from "@/components/celebration-copy";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { SubjectCase } from "../shared/SubjectCase";

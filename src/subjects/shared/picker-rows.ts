@@ -8,7 +8,7 @@
  * shows as a disabled "Coming soon" row (owner rule, Nov 13: release
  * progressively; bands with nothing playable show "Coming soon").
  */
-import type { AgeGroup, SubjectModule } from "../registry";
+import type { AgeGroup, SubjectModule } from "../kit/types.ts";
 
 export type PlannedSubject = { id: string; title: string };
 

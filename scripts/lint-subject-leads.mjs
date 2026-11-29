@@ -22,7 +22,7 @@
  *                units those miss.
  *   YEAR         a literal current year (2020s on) is stored in child-read
  *                text. Years-ago answers are computed at play time with
- *                currentYear()/yearsSince() (src/subjects/shared/years.ts);
+ *                currentYear()/yearsSince() (src/subjects/kit/years.ts);
  *                clip rows store "currentYear - <event year>" (owner,
  *                4e454f06, 9a95f663, 94a0d7ef, 7625cac8). Subjects are
  *                evaluated with the device clock pinned to PIN_YEAR, so a
@@ -253,7 +253,7 @@ const FIX = {
   GIVEAWAY:
     "the lead is shown before the question, so it must not contain the answer: show the clip's question-free why as the lead, or ask about something the lead does not say (src/subjects/<id>/answers.ts)",
   YEAR:
-    "never store the current year: compute it at play time with currentYear()/yearsSince() from src/subjects/shared/years.ts, or write \"currentYear - <event year>\" in clip rows (owner rule)",
+    "never store the current year: compute it at play time with currentYear()/yearsSince() from src/subjects/kit/years.ts, or write \"currentYear - <event year>\" in clip rows (owner rule)",
   MEASUREMENT:
     "place stories carry no measurements (owner rule): reword the clip text, or move the number into the math hook (the answer prompt in src/subjects/<id>/answers.ts)",
 };

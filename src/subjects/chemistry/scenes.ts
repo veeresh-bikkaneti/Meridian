@@ -35,7 +35,7 @@
  * bubble-reaction, rust-change, glow-rate, atom-tally,
  * column-cousins).
  */
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 
 export type { ClueSceneDescription };
 export {
@@ -44,7 +44,7 @@ export {
   summaryStepCount,
   summaryStepLine,
   summaryStepStart,
-} from "../shared/clue-scene-types.ts";
+} from "../kit/clue-scene-types.ts";
 
 export const CHEMISTRY_CLUE_SCENES: Record<string, ClueSceneDescription> = {
   "chemistry:states:solid-liquid": {

@@ -12,7 +12,7 @@
  * use a point for decimals.
  */
 import { useEffect, useRef, useState } from "react";
-import { parseTypedNumber } from "./answer.ts";
+import { parseTypedNumber } from "../kit/answer.ts";
 
 export function AnswerCard({
   prompt,
