@@ -1,12 +1,5 @@
 {
-  "comment": "KNOWN violations of the architecture guardrails (eslint/layer-rule.mjs), regenerated 2026-11-20 on main b740197d8e510806097cb882fd13c7b5f52c0c32. Entries are per violation: noUpwardImport is \"file|specifier\" (the specifier exactly as written) and noRawIo is \"file|what\" (one entry per call site, duplicates kept). Each list can only shrink: a rule suppresses a violation only while an entry with its exact key remains, and scripts/layer-baseline.test.mjs fails when a file's baselined keys no longer match its live violations. Permanent exemptions (test files, src/platform/** itself) live in the rule file, not here.",
-  "noUpwardImport": [
-    "src/subjects/chemistry/ChemistryCase.tsx|../shared/SubjectCase",
-    "src/subjects/general-knowledge/GeneralKnowledgeCase.tsx|../shared/SubjectCase",
-    "src/subjects/journals/JournalsCase.tsx|../shared/SubjectCase",
-    "src/subjects/math/MathCase.tsx|../shared/SubjectCase",
-    "src/subjects/physics/PhysicsCase.tsx|../shared/SubjectCase",
-    "src/subjects/social-studies/SocialStudiesCase.tsx|../shared/SubjectCase"
-  ],
+  "comment": "ZERO, NO BASELINE (TD-07.2, 2026-11-29): both lists are empty and must stay empty. The layer guardrails (eslint/layer-rule.mjs) hold with no known violations \u2014 every upward import and every raw-I/O touch outside the platform ports has been cured by moving the shared code down a layer. scripts/layer-baseline.test.mjs fails if either list is non-empty: a new violation is fixed in the code, never baselined. Permanent exemptions (test files, src/platform/** itself) live in the rule file, not here.",
+  "noUpwardImport": [],
   "noRawIo": []
 }

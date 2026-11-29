@@ -18,7 +18,7 @@ const chemistryModule: SubjectModule = {
   groups: ["7-10", "10-18", "18+"],
   released: true,
   units: chemistryUnits(),
-  load: () => import("./ChemistryCase"),
+  load: () => import("./case-config"),
 };
 
 export default chemistryModule;

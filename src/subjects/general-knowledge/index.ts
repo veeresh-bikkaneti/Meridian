@@ -18,7 +18,7 @@ const generalKnowledgeModule: SubjectModule = {
   groups: ["7-10", "10-18", "18+"],
   released: true,
   units: generalKnowledgeUnits(),
-  load: () => import("./GeneralKnowledgeCase"),
+  load: () => import("./case-config"),
 };
 
 export default generalKnowledgeModule;

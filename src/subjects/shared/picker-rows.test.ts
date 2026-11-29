@@ -27,7 +27,10 @@ function mod(id: string, title: string, units: UnitItem[]): SubjectModule {
     groups: ["7-10", "10-18", "18+"],
     released: true,
     units,
-    load: () => Promise.resolve({ default: () => null }),
+    load: () =>
+      Promise.resolve({
+        default: { title, subjectId: id, itemsForGroup: () => [], answerFor: () => null },
+      }),
   };
 }
 

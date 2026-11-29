@@ -18,7 +18,7 @@ const physicsModule: SubjectModule = {
   groups: ["7-10", "10-18", "18+"],
   released: true,
   units: physicsUnits(),
-  load: () => import("./PhysicsCase"),
+  load: () => import("./case-config"),
 };
 
 export default physicsModule;
