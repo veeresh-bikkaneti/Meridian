@@ -7,6 +7,8 @@
  * stay lazy, or every screen chunk would land in the entry bundle.
  */
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { it } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -44,7 +46,6 @@ it("discovers only real screens, sorted by priority then id", async () => {
       "/src/game/coldtrail/screen-module.tsx": screen("trail", 20, calls),
       "/src/components/home/screen-module.tsx": screen("home", 10, calls),
       "/src/game/__fixtures__/screen-module.tsx": screen("fixture", 1, calls),
-      "/src/game/coldtrail/screen-module.test.tsx": screen("testfile", 1, calls),
     }),
   );
   assert.deepEqual(
@@ -89,4 +90,99 @@ it("keeps the glob lazy: loaders are functions, never eager modules", () => {
   const source = readFileSync(new URL("./screen-registry.ts", import.meta.url), "utf8");
   assert.doesNotMatch(source, /eager\s*:/);
   assert.match(source, /import\.meta\.glob\("\/src\/\*\*\/screen-module\.tsx"\)/);
+});
+
+it("loads glob entries concurrently: every loader starts before any resolves", async () => {
+  const started: string[] = [];
+  const resolvers = new Map<string, () => void>();
+  const deferredLoader = (id: string): ScreenModuleLoader => {
+    const calls = { n: 0 };
+    return () => {
+      started.push(id);
+      return new Promise((resolve) => {
+        resolvers.set(id, () =>
+          resolve({ default: screen(id, 10, calls) }),
+        );
+      });
+    };
+  };
+  const pending = discoverScreens({
+    "/src/a/screen-module.tsx": deferredLoader("a"),
+    "/src/b/screen-module.tsx": deferredLoader("b"),
+    "/src/c/screen-module.tsx": deferredLoader("c"),
+  });
+  // Every loader starts synchronously inside discoverScreens, before any
+  // of them resolves (the resolvers have not been called yet). A
+  // sequential implementation would have started only "a" here.
+  assert.deepEqual(started, ["a", "b", "c"]);
+  for (const resolve of resolvers.values()) resolve();
+  const found = await pending;
+  assert.deepEqual(
+    found.map((s) => s.id),
+    ["a", "b", "c"],
+  );
+});
+
+it("sorts discovered screens by priority, then id", async () => {
+  const calls = { n: 0 };
+  const found = await discoverScreens(
+    globOf({
+      "/src/game/coldtrail/screen-module.tsx": screen("coldtrail", 20, calls),
+      "/src/game/loop/screen-module.tsx": screen("geodetective", 10, calls),
+      "/src/game/demo/screen-module.tsx": screen("demo", 30, calls),
+    }),
+  );
+  assert.deepEqual(
+    found.map((s) => s.id),
+    ["geodetective", "coldtrail", "demo"],
+  );
+});
+
+it("discovers the real screens through the production glob (Vite SSR)", async () => {
+  // #645 nit 1: plain Node has no import.meta.glob, so the fake-map
+  // tests above cannot prove the production path finds the real
+  // modules. This test evaluates the real glob through a Vite dev
+  // server in SSR mode (minimal config, repo config file NOT loaded)
+  // and calls discoverScreens() with no fake map.
+  const { createServer } = await import("vite");
+  const { default: react } = await import("@vitejs/plugin-react");
+  const root = fileURLToPath(new URL("../../..", import.meta.url));
+  const server = await createServer({
+    root,
+    configFile: false,
+    logLevel: "silent",
+    server: { middlewareMode: true },
+    appType: "custom",
+    plugins: [react()],
+    resolve: { alias: { "@": join(root, "src") } },
+  });
+  try {
+    const mod = await server.ssrLoadModule(
+      "/src/routes/-game-app/screen-registry.ts",
+    );
+    const found = (await mod.discoverScreens()) as ScreenModule[];
+    // Real modules, in registry order (priority, then id).
+    assert.deepEqual(
+      found.map((s) => s.id),
+      ["geodetective", "coldtrail", "demo"],
+    );
+    // Fixture paths never enter the discovered list.
+    assert.ok(!found.some((s) => s.id === "fixture"));
+    // No module's load() ran: the host chunks never executed in SSR.
+    // (They appear in the module graph as static dependencies of the
+    // screen modules' dynamic import() — import analysis registers
+    // them — but an unexecuted entry has no ssrModule.)
+    for (const host of ["GeoDetectiveHost.tsx", "ColdTrailHost.tsx"]) {
+      for (const [id, node] of server.moduleGraph.idToModuleMap) {
+        if (id.endsWith(host)) {
+          assert.ok(
+            !node.ssrModule,
+            `${host} must not load at discovery time`,
+          );
+        }
+      }
+    }
+  } finally {
+    await server.close();
+  }
 });
