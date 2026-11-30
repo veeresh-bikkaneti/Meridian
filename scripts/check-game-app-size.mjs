@@ -35,7 +35,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const GAME_APP_SIZE_CEILING = 1670;
+export const GAME_APP_SIZE_CEILING = 1550;
 export const GAME_APP_PATH = fileURLToPath(
   new URL("../src/routes/-game-app.tsx", import.meta.url),
 );

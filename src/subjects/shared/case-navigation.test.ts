@@ -53,6 +53,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
 const gameApp = read("../../routes/-game-app.tsx");
+// TD-06.19c: the subjects branch lives in the frame helper now
+// (src/components/frame-sessions.tsx); the composer calls
+// fillSessionFrame once after the boot gate.
+const frameSessions = read("../../components/frame-sessions.tsx");
 // TD-06.16: the home surfaces (and their ResetHistoryControl renders)
 // live in Choose (choose.tsx) now.
 const choose = read("../../components/choose.tsx");
@@ -61,11 +65,11 @@ const resetControl = read("../../components/ui/reset-history-control.tsx");
 const subjectCase = read("./SubjectCase.tsx");
 const subjectPicker = read("./SubjectPicker.tsx");
 
-/** The subjects branch of GameApp's render (the picker mount). */
+/** The subjects branch of the frame helper's fill (the picker mount). */
 function subjectsBranch(source: string): string {
-  const start = source.indexOf("if (subjectsOpen) {");
+  const start = source.indexOf("if (ctx.subjectsOpen) {");
   assert.ok(start >= 0, "subjects branch exists");
-  const end = source.indexOf("if (starting) {", start);
+  const end = source.indexOf("if (ctx.starting) {", start);
   assert.ok(end > start, "subjects branch is bounded");
   return source.slice(start, end);
 }
@@ -145,10 +149,10 @@ describe("case screen game controls (defect 2)", () => {
   });
 
   it("GameApp wires the subjects branch to its own handleEndGame", () => {
-    const branch = subjectsBranch(gameApp);
+    const branch = subjectsBranch(frameSessions);
     assert.ok(branch.includes("onEndGame={() => {"), "the picker receives an End game handler");
-    assert.ok(branch.includes("handleEndGame();"), "it is GameApp's own session end");
-    assert.ok(branch.includes("setSubjectsOpen(false);"), "and it leaves the subjects for Home");
+    assert.ok(branch.includes("ctx.handleEndGame();"), "it is GameApp's own session end");
+    assert.ok(branch.includes("ctx.setSubjectsOpen(false);"), "and it leaves the subjects for Home");
   });
 });
 
@@ -185,10 +189,10 @@ describe("reset in the Why Learn flow (defect 3)", () => {
       !subjectCase.includes("<ResetHistoryControl onReset={onResetHistory} />"),
       "case footer control removed — one exit word per screen (item 6)",
     );
-    const branch = subjectsBranch(gameApp);
-    assert.ok(branch.includes("const result = handleResetHistory();"), "GameApp's own reset flow");
+    const branch = subjectsBranch(frameSessions);
+    assert.ok(branch.includes("const result = ctx.handleResetHistory();"), "GameApp's own reset flow");
     assert.ok(
-      branch.includes("if (result.failed.length === 0) setSubjectsOpen(false);"),
+      branch.includes("if (result.failed.length === 0) ctx.setSubjectsOpen(false);"),
       "a clean reset leaves the subjects so Home shows the success toast",
     );
   });
@@ -251,10 +255,10 @@ describe("age band picker in the Why Learn flow (defect 4)", () => {
   });
 
   it("GameApp hosts the age settings over the subjects branch too", () => {
-    const branch = subjectsBranch(gameApp);
-    assert.ok(branch.includes("onOpenAgeSettings={openAgeSettings}"), "the picker gets the opener");
+    const branch = subjectsBranch(frameSessions);
+    assert.ok(branch.includes("onOpenAgeSettings={ctx.openAgeSettings}"), "the picker gets the opener");
     assert.ok(
-      branch.includes("{ageSettings(run !== null || loopOpen)}"),
+      branch.includes("{ctx.ageSettings(ctx.run !== null || ctx.loopOpen)}"),
       "the settings flow renders in this branch",
     );
     assert.ok(ageHost.includes("<AgeProfileSettings"), "the host builds the settings element");
@@ -263,7 +267,7 @@ describe("age band picker in the Why Learn flow (defect 4)", () => {
     assert.ok(
       // TD-06.4: the branch feeds the shell frame's inert flag; the
       // single return renders the inert wrapper around the shell main.
-      branch.includes("frame.inert = ageSettingsOpen || ageAsk !== null || undefined;"),
+      branch.includes("frame.inert = ctx.ageSettingsOpen || ctx.ageAsk !== null || undefined;"),
       "the picker goes inert behind it (and behind the ask-first picker)",
     );
   });
@@ -298,14 +302,14 @@ describe("resume control on the Why Learn screens (defect 2, amendment)", () => 
   });
 
   it("the subjects branch offers resume on Home's own condition", () => {
-    const branch = subjectsBranch(gameApp);
-    assert.ok(branch.includes("peekLoopProgress().inProgress"), "the loop store decides resumability");
+    const branch = subjectsBranch(frameSessions);
+    assert.ok(branch.includes("ctx.peekLoopProgress().inProgress"), "the loop store decides resumability");
     assert.ok(
-      branch.includes('!isLoopLocked(ageBand, "geodetective")'),
+      branch.includes('!ctx.isLoopLocked(ctx.ageBand, "geodetective")'),
       "a locked band never offers it (Home renders the locked card instead)",
     );
     assert.ok(
-      branch.includes("if (openGeoDetective()) setSubjectsOpen(false);"),
+      branch.includes("if (ctx.openGeoDetective()) ctx.setSubjectsOpen(false);"),
       "resume runs the shared tap-in and closes the subjects behind it",
     );
   });

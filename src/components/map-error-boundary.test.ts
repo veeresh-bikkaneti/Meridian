@@ -24,6 +24,9 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const boundarySource = readFileSync(join(here, "map-error-boundary.tsx"), "utf8");
 const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
+// TD-06.19c: the GeoDetective / Cold Trail render sites live in the
+// frame helper now (src/components/frame-sessions.tsx).
+const frameSessionsSource = readFileSync(join(here, "frame-sessions.tsx"), "utf8");
 
 /** The source between two markers (both must exist). */
 function segment(src: string, from: string, to: string): string {
@@ -73,13 +76,16 @@ describe("#210 boundary probes staleness and routes to the update prompt", () =>
   });
 
   it("game-app passes the real surface at the GeoDetective and Cold Trail sites", () => {
+    // TD-06.19c: the two sites share one registry block in the frame
+    // helper, so the surface is the isGeoDetective ternary — each
+    // screen still names its own destination (#210).
     assert.ok(
-      gameAppSource.includes('<MapErrorBoundary surface="GeoDetective">'),
-      "the LoopScreen site must name GeoDetective (#210)",
+      frameSessionsSource.includes('const isGeoDetective = screenId === "geodetective";'),
+      "the registry block must know which screen it renders",
     );
     assert.ok(
-      gameAppSource.includes('<MapErrorBoundary surface="Cold Trail">'),
-      "the TrailScreen site must name Cold Trail (#210)",
+      frameSessionsSource.includes('surface={isGeoDetective ? "GeoDetective" : "Cold Trail"}'),
+      "the LoopScreen site must name GeoDetective and the TrailScreen site Cold Trail (#210)",
     );
   });
 
