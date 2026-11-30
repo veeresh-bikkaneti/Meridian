@@ -38,8 +38,8 @@ const EXTENSIONS = [
 const SPECIFIER_RE = /specifier\s*===\s*(['"])([^'"\n]+)\1/g;
 const PARENT_RE = /parentURL\.endsWith\(\s*(['"])([^'"\n]+)\1\s*\)/;
 const BUILTINS = new Set(builtinModules);
-/** This checker's own test holds stub text as fixture strings; it is not a live hook. */
-const SELF_TEST = "scripts/check-stub-specifiers.test.mjs";
+/** This checker and its test hold stub text in comments and fixture strings; neither is a live hook. */
+const SELF_FILES = new Set(["scripts/check-stub-specifiers.mjs", "scripts/check-stub-specifiers.test.mjs"]);
 
 const isFile = (path) => {
   try {
@@ -107,7 +107,7 @@ export function checkStubSpecifiers({ root = DEFAULT_ROOT } = {}) {
   const files = repoFiles.filter(
     (rel) =>
       SOURCE_RE.test(rel) &&
-      rel !== SELF_TEST &&
+      !SELF_FILES.has(rel) &&
       SCAN_DIRS.some((dir) => rel.startsWith(`${dir}/`)),
   );
   const problems = [];
