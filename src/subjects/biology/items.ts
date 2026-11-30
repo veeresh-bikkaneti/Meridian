@@ -21,7 +21,7 @@
  * No clue scenes exist yet — biology items use the shared case flow
  * only. Media is empty for all records.
  */
-import type { AgeGroup, UnitItem } from "../registry.ts";
+import type { AgeGroup, UnitItem } from "../kit/types.ts";
 import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
 
 export { SubjectItemSchema } from "../math/items.ts";

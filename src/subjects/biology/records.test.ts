@@ -15,7 +15,7 @@ import {
   toAnswerEntry,
 } from "./items.ts";
 import type { SubjectAnswer } from "./items.ts";
-import type { AnswerEntry } from "../shared/answer.ts";
+import type { AnswerEntry } from "../kit/answer.ts";
 
 // Pin: the zod mirror (SubjectAnswer) must stay the same shape as the
 // shared AnswerEntry.

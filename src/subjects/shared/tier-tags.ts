@@ -9,7 +9,7 @@
  * Kept in this dedicated module rather than on SubjectItem so frozen
  * record fixtures and UnitItem projections remain unchanged.
  */
-import type { AgeGroup } from "../registry.ts";
+import type { AgeGroup } from "../kit/types.ts";
 
 export type CurriculumTierTag = "T2" | "T3";
 
