@@ -11,7 +11,7 @@
  * into every consumer (proven on the TD-06.18a review).
  *
  * Subpaths are NOT flagged: "@/routes/-game-app/run-storage" and
- * "./session-loading-fallback" are the sanctioned way to reach the
+ * "./-session-loading-fallback" are the sanctioned way to reach the
  * extracted modules. This file is skipped by the scan — it names the
  * forbidden specifiers as literals.
  */
