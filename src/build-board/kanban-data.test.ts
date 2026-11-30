@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
 import branchesFixture from "./__fixtures__/github/branches.json" with { type: "json" };
 import pullsFixture from "./__fixtures__/github/pulls-by-number.json" with { type: "json" };
 import snapshotJson from "./kanban.json" with { type: "json" };
@@ -15,6 +18,7 @@ import {
   extractStoryNums,
   extractSubtaskNums,
   freeToClaim,
+  gaugeFraction,
   isBlockedLabel,
   laneCounts,
   laneForItem,
@@ -51,6 +55,31 @@ function fixtureBranches(): Set<string> {
 
 function snapshot(): Snapshot {
   return loadSnapshot(snapshotJson);
+}
+
+/** Repo root, for checking owns paths against disk (TD-04.4d). */
+const REPO_ROOT = fileURLToPath(new URL("../../", import.meta.url));
+
+/**
+ * The owns paths that are missing on disk while their card has no
+ * ownsNote to explain them. A note excuses only that card's missing
+ * paths; an existing path always passes.
+ */
+function unexplainedOwns(
+  cards: readonly { num: string; owns?: readonly string[]; ownsNote?: string | null }[],
+  exists: (path: string) => boolean,
+): string[] {
+  const problems: string[] = [];
+  for (const card of cards) {
+    const explained = typeof card.ownsNote === "string" && card.ownsNote.trim().length > 0;
+    /* Stories are rollups with no owns of their own; only subtasks carry paths. */
+    for (const path of card.owns ?? []) {
+      if (!exists(path) && !explained) {
+        problems.push(`${card.num}: owns "${path}" is not on disk and the card has no ownsNote`);
+      }
+    }
+  }
+  return problems;
 }
 
 function subtaskByV1Id(snap: Snapshot, v1Id: string): Subtask {
@@ -1402,5 +1431,60 @@ describe("boardCensus (TD-08.5 live counts)", () => {
     assert.equal(census.all.stories, 19);
     // TD-06.5 inherits architecture from TD-06; the story already counts.
     assert.deepEqual(census.architecture, { stories: 8, tasks: 38, unnumbered: 0 });
+  });
+});
+
+describe("owns paths exist on disk (TD-04.4d, #644 F2)", () => {
+  const diskExists = (path: string) => existsSync(join(REPO_ROOT, path));
+
+  it("every owns path exists on disk, or its card carries an ownsNote", () => {
+    const snap = snapshot();
+    assert.deepEqual(unexplainedOwns([...snap.stories, ...snap.subtasks], diskExists), []);
+  });
+
+  it("a missing owns path on a card with no ownsNote fails, naming the card and the path", () => {
+    assert.deepEqual(
+      unexplainedOwns(
+        [{ num: "TD-99.1", owns: ["src/components/game-app.tsx"], ownsNote: null }],
+        diskExists,
+      ),
+      ['TD-99.1: owns "src/components/game-app.tsx" is not on disk and the card has no ownsNote'],
+    );
+  });
+
+  it("a card's ownsNote explains its missing paths, and an empty note explains nothing", () => {
+    const planned = [{ num: "TD-99.2", owns: ["src/planned/new-file.ts"], ownsNote: "Created by TD-99.2." }];
+    assert.deepEqual(unexplainedOwns(planned, diskExists), []);
+    const blank = [{ num: "TD-99.3", owns: ["src/planned/new-file.ts"], ownsNote: "  " }];
+    assert.equal(unexplainedOwns(blank, diskExists).length, 1);
+  });
+});
+
+describe("composer-lines gauge (TD-04.4d)", () => {
+  /* The envelope is locked and carries no composer key: the gauge is
+   * synthesized in code, so a copy without a measurement shows null. */
+  it("is synthesized in code with start 2,277 and target 800, and reads null without a measurement", () => {
+    const gauge = snapshot().gaugeInfo.gameAppLines;
+    assert.equal(gauge.start, 2277);
+    assert.equal(gauge.target, 800);
+    assert.equal(gauge.now, null);
+  });
+
+  it("takes the published measurement when the publish step wrote one", () => {
+    const published = {
+      ...snapshotJson,
+      gauges: { ...snapshotJson.gauges, gameAppLines: { now: 1500 } },
+    };
+    assert.equal(loadSnapshot(published).gaugeInfo.gameAppLines.now, 1500);
+  });
+
+  it("the journey fraction is cleared over the span to target; a 0 target keeps cleared / start", () => {
+    const composer = { label: "", startRef: "", start: 2277, target: 800, now: 1670 };
+    assert.equal(gaugeFraction(composer), 607 / 1477);
+    const baseline = { label: "", startRef: "", start: 154, target: 0, now: 129 };
+    assert.equal(gaugeFraction(baseline), 25 / 154);
+    assert.equal(gaugeFraction({ ...composer, now: 2400 }), 0, "above the start clears nothing");
+    assert.equal(gaugeFraction({ ...composer, now: 700 }), 1, "past the target caps at 1");
+    assert.equal(gaugeFraction({ ...composer, now: null }), 0, "unmeasured reads as 0");
   });
 });

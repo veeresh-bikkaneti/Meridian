@@ -58,6 +58,13 @@ test("the raw-I/O ratchet is hard at zero and cannot grow back", () => {
   assert.match(oldCap.note, /noRawIo 13 > 0/);
 });
 
+test("the upward-import ratchet is hard at zero and cannot grow back (TD-04.4d)", () => {
+  assert.equal(LIMITS.noUpwardImport, 0);
+  const one = archVerdict({ noRawIo: 0, noUpwardImport: 1 });
+  assert.equal(one.ok, false);
+  assert.match(one.note, /noUpwardImport 1 > 0/);
+});
+
 test("shellBanTotal sums every ban list and ignores the comment", () => {
   const baseline = {
     comment: "not a list",

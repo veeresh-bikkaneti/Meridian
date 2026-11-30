@@ -19,12 +19,16 @@
  *     row counts.
  *   - eslint/shell-ban-baseline.json — every ban list's rows,
  *     summed.
+ *   - src/routes/-game-app.tsx — measured for the composer-lines
+ *     gauge (scripts/board/game-app-lines.mjs). Read only.
  *
  * Writes (atomically, and only after every check passes):
  *   - public/build-board.json — the envelope verbatim, with each
- *     gauges.<name>.now refreshed from the baselines and a
- *     `builtAt` ISO stamp added. The file is a build artifact:
- *     it is gitignored, never committed.
+ *     gauges.<name>.now refreshed from the baselines, the
+ *     gauges.gameAppLines entry built from the measured file (the
+ *     locked envelope has no such key), and a `builtAt` ISO stamp
+ *     added. The file is a build artifact: it is gitignored, never
+ *     committed.
  *
  * Validation (fail loud, write NOTHING on error): schemaVersion
  * is 2; 18 stories and 59 subtasks; ids unique across stories
@@ -43,6 +47,7 @@
 import { readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gameAppLinesGauge } from "./game-app-lines.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const LAYER_BASELINE_PATH = join(ROOT, "eslint", "layer-baseline.json");
@@ -183,11 +188,16 @@ function main() {
   validateEnvelope(envelope);
 
   const nows = readGaugeNows();
+  const gameApp = gameAppLinesGauge(ROOT);
   const built = {
     ...envelope,
-    gauges: Object.fromEntries(
-      GAUGE_KEYS.map((key) => [key, { ...envelope.gauges[key], now: nows[key] }]),
-    ),
+    gauges: {
+      ...Object.fromEntries(
+        GAUGE_KEYS.map((key) => [key, { ...envelope.gauges[key], now: nows[key] }]),
+      ),
+      /* Built here, not in the locked kanban.json (TD-04.4d). */
+      gameAppLines: gameApp,
+    },
     builtAt: new Date().toISOString(),
   };
 
@@ -195,7 +205,7 @@ function main() {
 
   console.log(
     `gauges now: noRawIo ${nows.noRawIo}, noUpwardImport ${nows.noUpwardImport}, ` +
-      `shellBan ${nows.shellBan}`,
+      `shellBan ${nows.shellBan}, composer lines ${gameApp.now} (target ${gameApp.target})`,
   );
   console.log(
     `builtAt: ${built.builtAt}; ${envelope.stories.length} stories, ` +
