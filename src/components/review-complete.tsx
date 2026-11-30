@@ -5,6 +5,13 @@
  * A fragment, not a <main>: the composer (game-app) renders the
  * <main> wrapper at the call site, so this file adds no
  * pageLocalMain row. Takes EndOfFlowHome, not HomeButton.
+ *
+ * End of a review session: the due queue is exhausted — bounded and
+ * completable by design (ADHD-friendly). Cards answered correctly
+ * come back later, further out every time; missed cards are due
+ * again right away, so a quick retry is always one tap away from
+ * the picker. (This note sat orphaned at the game composer's tail
+ * after the screen moved out; TD-06.19b relocated it here.)
  */
 import { Button } from "@/components/ui/button";
 import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
