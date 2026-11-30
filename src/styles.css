@@ -2550,6 +2550,27 @@ body:has(> header.site-header) {
     gap: 16px;
   }
 }
+/* Container-fit collapse (fix/header-nav-overlap): SiteHeaderNav
+ * measures the full row against the box the header actually gives
+ * it and sets data-nav-collapsed when it cannot fit — a capped page
+ * column (Home's row is 1208px at every viewport ≥1280px) starves
+ * the row at window widths where every viewport rule above says it
+ * fits, and on prod GET INVOLVED slid under the Join pill with the
+ * Menu button hidden. Collapsed is the below-820px arrangement at
+ * any width: the inline row hides (the panel inside the row is
+ * exempt — it is not the row's nav), the Menu button shows, and
+ * the menu panel may open. These selectors outrank the ≥820px
+ * hides above on specificity (the extra attribute), not on order
+ * alone. Join never moves: it stays on the actions row. */
+.site-header[data-nav-collapsed="true"] .site-header-row > .site-header-nav:not(.site-header-panel) {
+  display: none;
+}
+.site-header[data-nav-mode="inline"][data-nav-collapsed="true"] .site-header-menu-button {
+  display: inline-flex;
+}
+.site-header[data-nav-collapsed="true"] > .site-header-panel {
+  display: flex;
+}
 /* Phone widths (fix/geo-endgame-overflow): the header's gaps and the
  * exit pill's inline padding shrink so a full game cluster fits a
  * 320px page. On GeoDetective the row (Home + case readout + mute +
