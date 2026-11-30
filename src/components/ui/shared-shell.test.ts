@@ -628,10 +628,26 @@ describe("page-width tokens (PR 3 Step 4)", () => {
       "src/subjects/shared/SubjectCase.tsx",
       "src/subjects/shared/SubjectPicker.tsx",
     ]) {
-      const src = read(file);
-      assert.doesNotMatch(src, /max-w-3xl|max-w-7xl/, file);
-      assert.match(src, /max-w-\(--page-(narrow|wide)\)/, file);
+      assert.doesNotMatch(read(file), /max-w-3xl|max-w-7xl/, file);
     }
+    for (const file of [
+      "src/subjects/shared/SubjectCase.tsx",
+      "src/subjects/shared/SubjectPicker.tsx",
+    ]) {
+      assert.match(read(file), /max-w-\(--page-(narrow|wide)\)/, file);
+    }
+    // TD-06.18b: the composer's token match above rode on the
+    // session loading fallback's section root (max-w-(--page-narrow))
+    // — the composer's screen roots proper get their tokens from the
+    // shell-main helper. The fallback moved verbatim beside the
+    // composer, so its token pin follows it to the new file (the
+    // pin-follows-the-class precedent, TD-06.4 below). The composer
+    // keeps the no-literal-widths assertion above.
+    assert.match(
+      read("src/routes/-game-app/-session-loading-fallback.tsx"),
+      /max-w-\(--page-(narrow|wide)\)/,
+      "src/routes/-game-app/-session-loading-fallback.tsx",
+    );
     // Token values are the shipped sizes, so the swap changes nothing
     // on screen: --page-narrow is Tailwind's 3xl, --page-wide its 7xl.
     const css = read("src/styles.css");
