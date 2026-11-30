@@ -436,10 +436,7 @@ export const SOCIAL_STUDIES_RECORDS: SubjectItem[] = [
     "id": "social-studies:economics:real-purchasing-power",
     "group": "10-18",
     "objective": "After this, a learner can calculate how nominal wage growth and price-index inflation combine to change real purchasing power, shown by selecting the inflation-adjusted hourly wage.",
-    "standard": {
-      "code": "D2.Eco.1.9-12",
-      "source": "https://www.socialstudies.org/system/files/2021-12/se-85062021332.pdf"
-    },
+    "standard": "UNVERIFIED",
     "why": "A raise in paycheck numbers does not always buy more goods if everyday prices climb faster over the same stretch. Measuring true purchasing power requires adjusting nominal pay by the price index.",
     "buildsOn": [
       "math-number:fractions:percent",
@@ -475,7 +472,7 @@ export const SOCIAL_STUDIES_RECORDS: SubjectItem[] = [
       "code": "D2.Geo.11.9-12",
       "source": "https://www.socialstudies.org/system/files/2021-12/se-85062021332.pdf"
     },
-    "why": "Growing cities often pair water-saving rules with new housing so municipal reservoirs stay within capacity. Predicting whether a water supply will hold requires multiplying the changed population by the changed per-person rate rather than adding percentage changes.",
+    "why": "When two growing towns draw from one reservoir, every liter one town uses is a liter its neighbour cannot. Predicting whether a shared supply will hold requires multiplying the changed population by the changed per-person rate rather than adding percentage changes.",
     "buildsOn": [
       "social-studies:region:density",
       "math-number:fractions:percent"
@@ -484,7 +481,7 @@ export const SOCIAL_STUDIES_RECORDS: SubjectItem[] = [
       "urban planning: sizing municipal infrastructure for growing populations"
     ],
     "answer": {
-      "prompt": "An example coastal city of 400,000 residents uses 150 liters of water per person each day. If the population grows by 50% while conservation lowers per-person daily use by 20%, what is the city's new total daily water demand?",
+      "prompt": "Two example towns share one reservoir. Town A has 400,000 residents who each use 150 liters of water per day. If Town A's population grows by 50% while conservation lowers per-person daily use by 20%, what is Town A's new total daily water demand?",
       "choices": [
         "48 million liters",
         "72 million liters",
@@ -493,7 +490,7 @@ export const SOCIAL_STUDIES_RECORDS: SubjectItem[] = [
       ],
       "correct": "72 million liters",
       "value": 72,
-      "derivation": "Step 1: new population = 400,000 × 1.50 = 600,000 residents. Step 2: new per-person daily use = 150 L × (1 − 0.20) = 120 L/person. Step 3: total daily demand = 600,000 × 120 L = 72,000,000 L = 72 million liters."
+      "derivation": "Step 1: new population = 400,000 × 1.50 = 600,000 residents. Step 2: new per-person daily use = 150 L × (1 − 0.20) = 120 L/person. Step 3: total daily demand = 600,000 × 120 L = 72,000,000 L = 72 million liters. Whatever Town A draws is unavailable to Town B, so the towns must agree how to share the reservoir."
     },
     "provenance": {
       "source": "https://www.socialstudies.org/system/files/2021-12/se-85062021332.pdf",

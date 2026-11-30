@@ -31,8 +31,10 @@ ingest. `[[wikilinks]]` are relative to `wiki/`.
 ## Analyses
 
 - [[item-verification-2026-11-30]] — verification ledger for this
-  branch's 45 items: 2 block, 10 fixes, coverage gaps.
-  (source: raw/us-education-curriculum/REVISION-2026-11-30-item-verification.md)
+  branch's 45 items: 2 block, 10 fixes, coverage gaps; corrections
+  applied the same day.
+  (source: raw/us-education-curriculum/REVISION-2026-11-30-item-verification.md;
+  source: raw/us-education-curriculum/REVISION-2026-11-30-corrections-applied.md)
 
 ## Entities
 

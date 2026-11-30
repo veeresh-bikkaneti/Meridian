@@ -20,6 +20,16 @@ Studies 2 (source: raw/us-education-curriculum/REVISION-2026-11-30-item-verifica
 - No item is ready to flip `UNVERIFIED`; that needs a human
   educator's sign-off after fixes (source: raw/us-education-curriculum/REVISION-2026-11-30-item-verification.md#6-totals).
 
+## Corrections applied (2026-11-30)
+
+The owner approved all proposed corrections. Eleven were applied:
+#1 now uses van Helmont's willow experiment, #3 a duck's webbed feet,
+#10 no longer states its answer, and the anchor, attribution and
+wording fixes landed. #44's mismatched code was removed but its C3
+indicator is Data not available, because the C3 site was unreachable
+(source: raw/us-education-curriculum/REVISION-2026-11-30-corrections-applied.md#1-changes-per-finding). Every item stays UNVERIFIED
+pending human educator review (source: raw/us-education-curriculum/REVISION-2026-11-30-corrections-applied.md#3-still-open).
+
 ## Coverage gaps in this branch's items
 
 Environmental Studies T4, Traffic & Road Rules T4 and Situational

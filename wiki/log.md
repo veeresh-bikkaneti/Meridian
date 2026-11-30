@@ -133,3 +133,12 @@ by recomputation: 2 block (#1, #3), 10 fixes proposed, 17 confirmed,
 T4, Situational Awareness T3. Corrections proposed only. Added
 [[item-verification-2026-11-30]] and updated [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-11-30-item-verification.md)
+
+## [2026-11-30] update | Ledger corrections applied
+
+Applied the owner-approved corrections to 15 items in Biology, General
+Knowledge and Social Studies: two replaced examples (#1, #3), one
+de-giveaway (#10), anchor and attribution fixes, and the #44 code
+removed pending the C3 text. All gates pass. Updated
+[[item-verification-2026-11-30]] and [[index]].
+(source: raw/us-education-curriculum/REVISION-2026-11-30-corrections-applied.md)

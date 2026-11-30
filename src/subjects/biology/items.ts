@@ -59,20 +59,20 @@ export const BIOLOGY_RECORDS: SubjectItem[] = [
       "code": "5-LS1-1",
       "source": "https://www.nextgenscience.org/search-standards"
     },
-    "why": "A seed grew in a dark cupboard with only water — no sunlight and no soil nutrients added. Where did the new stem and leaves come from? Watching is not enough; you need evidence.",
+    "why": "Long ago, a scientist named Jan Baptist van Helmont planted a small willow in a pot of soil he had carefully weighed, and gave it nothing but rain. Years later the willow had grown huge, yet the soil had barely changed. So where did all that new wood and leaf come from?",
     "buildsOn": [],
     "useElsewhere": [
       "chemistry: understanding where the mass in a growing plant really comes from"
     ],
     "answer": {
-      "prompt": "A bean seed in a dark cupboard grew a stem and leaves using only water. Where did the plant get most of its growth material?",
+      "prompt": "Van Helmont's willow gained about 164 pounds in five years, while its soil lost only about 2 ounces. Where did the willow get most of the material it grew from?",
       "choices": [
         "From the soil",
         "From air and water",
         "From sunlight energy alone"
       ],
       "correct": "From air and water",
-      "derivation": "NGSS 5-LS1-1: plants get the materials they need for growth chiefly from air and water."
+      "derivation": "Van Helmont weighed a willow and its soil over five years: the tree grew from about 5 to about 169 pounds while the soil lost only about 2 ounces, so the new mass did not come from the soil. NGSS 5-LS1-1: plants get the materials they need for growth chiefly from air and water. Van Helmont himself credited water alone; the carbon in the wood comes from the air."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -113,20 +113,20 @@ export const BIOLOGY_RECORDS: SubjectItem[] = [
       "code": "4-LS1-1",
       "source": "https://www.nextgenscience.org/search-standards"
     },
-    "why": "A woodpecker hammers trees all day without hurting its head. Why not? Looking closely at its anatomy reveals how body structures match what an animal needs to do.",
+    "why": "A duck glides across a pond, then shoots ahead without opening its wings. Look underneath the surface: part of its body is built for exactly that job. Matching body parts to the jobs they do is how scientists explain how animals survive.",
     "buildsOn": [],
     "useElsewhere": [
       "physics: how structures absorb and distribute force"
     ],
     "answer": {
-      "prompt": "A woodpecker hammers trees all day. What helps protect its brain from injury?",
+      "prompt": "A duck swims quickly across a pond. Which part of its body is shaped to help it move through the water?",
       "choices": [
-        "It has a very small brain",
-        "Its skull has spongy bone that absorbs shock",
-        "It pecks very gently"
+        "Its webbed feet, which push back against the water like paddles",
+        "Its bright feathers, which make the water slippery",
+        "Its beak, which pulls it forward through the water"
       ],
-      "correct": "Its skull has spongy bone that absorbs shock",
-      "derivation": "NGSS 4-LS1-1: internal and external structures support survival; the woodpecker's spongy skull bone is a structure matched to its behaviour."
+      "correct": "Its webbed feet, which push back against the water like paddles",
+      "derivation": "NGSS 4-LS1-1: internal and external structures support survival, growth, behaviour, and reproduction. Ducks push back and down with large webbed feet set far back on the body to make forward thrust (Ducks Unlimited), and a study in Scientific Reports found that duck feet work like oars."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -252,10 +252,7 @@ export const BIOLOGY_RECORDS: SubjectItem[] = [
     "id": "biology:life-heredity:family-resemblance",
     "group": "10-18",
     "objective": "After this, a learner can explain that genes are located on chromosomes and that each gene carries instructions for specific proteins, which determine traits, shown by identifying how traits are inherited.",
-    "standard": {
-      "code": "MS-LS3-1",
-      "source": "https://www.nextgenscience.org/search-standards"
-    },
+    "standard": {"code": "MS-LS3-2", "source": "https://www.nextgenscience.org/search-standards"},
     "why": "Two siblings have the same parents but one has curly hair and the other straight. How can the same parents produce children with different traits? Genes, located on chromosomes, carry different instructions.",
     "buildsOn": [],
     "useElsewhere": [
@@ -269,7 +266,7 @@ export const BIOLOGY_RECORDS: SubjectItem[] = [
         "One sibling exercised more"
       ],
       "correct": "Each inherited a different combination of gene variants (alleles) from their parents",
-      "derivation": "MS-LS3-1: genes on chromosomes carry instructions for proteins that determine traits; each child inherits a unique combination."
+      "derivation": "MS-LS3-2: sexual reproduction gives offspring two sets of chromosomes, one from each parent, so each child inherits a new combination of gene variants (alleles); asexual reproduction gives offspring identical genetic information."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -322,14 +319,14 @@ export const BIOLOGY_RECORDS: SubjectItem[] = [
       "math: interpreting logistic growth models"
     ],
     "answer": {
-      "prompt": "A valley's prey supported about 30 wolves. The pack grew to 45, then prey crashed and 18 wolves died. What was the valley's approximate carrying capacity for wolves?",
+      "prompt": "Biologists counted a valley's wolves each winter for five years: 28, 31, 29, 30, 30. Then the pack grew to 45, prey crashed, and the pack fell to 27. What is the valley's approximate carrying capacity for wolves?",
       "choices": [
-        "About 18 wolves",
+        "About 27 wolves",
         "About 30 wolves",
         "About 45 wolves"
       ],
       "correct": "About 30 wolves",
-      "derivation": "HS-LS2-1: carrying capacity is the population an ecosystem can sustain; the stable level before overshoot was ~30."
+      "derivation": "HS-LS2-1: carrying capacity is the population an ecosystem's resources can sustain. The counts level off near 30 for five years before the overshoot to 45 and the crash, so the capacity is about 30."
     },
     "provenance": "UNVERIFIED",
     "media": [],

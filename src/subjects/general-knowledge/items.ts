@@ -434,7 +434,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
   {
     "id": "general-knowledge:safety:bicycle-traffic-rules",
     "group": "10-18",
-    "objective": "After this, a student can apply NHTSA Bicycle Safer Journey and MUTCD rules by riding on the right side in the same direction as traffic, wearing a fitted helmet, and obeying road signs.",
+    "objective": "After this, a student can apply state traffic laws and NHTSA bicycle safety guidance by riding on the right side in the same direction as traffic, wearing a fitted helmet, and obeying road signs.",
     "standard": "UNVERIFIED",
     "why": "Cyclists share the road under traffic laws just like drivers, yet many riders guess wrong about which side of a two-way street to use. Choosing the proper lane and direction keeps you predictable to drivers turning out of driveways and intersections.",
     "buildsOn": [
@@ -444,14 +444,14 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
       "everyday life: riding bicycles safely on neighborhood roads and shared lanes"
     ],
     "answer": {
-      "prompt": "When riding a bicycle on a two-way street with no bike path, which side and direction should you ride under NHTSA Bicycle Safer Journey and MUTCD traffic rules?",
+      "prompt": "When riding a bicycle on a two-way street with no bike path, which side and direction should you ride under state traffic laws and NHTSA bicycle safety guidance?",
       "choices": [
         "On the left side facing oncoming cars so you can watch them",
         "On the right side riding in the same direction as traffic",
         "Switching sides at each block depending on parked cars"
       ],
       "correct": "On the right side riding in the same direction as traffic",
-      "derivation": "Under NHTSA Bicycle Safer Journey and state traffic laws aligned with the MUTCD, bicycles follow the rules of the road: ride on the right side in the same direction as traffic, obey stop and yield signs, signal turns, and wear a properly fitted helmet."
+      "derivation": "NHTSA bicycle safety guidance: ride on the right in the same direction as other vehicles ('go with the flow'). Many state laws define a bicycle on the road as a vehicle, so cyclists also obey stop and yield signs, signal turns, and wear a properly fitted helmet."
     },
     "provenance": {
       "source": "https://www.nhtsa.gov/book/countermeasures-that-work/bicycle-safety/countermeasures/other-strategies-behavior-change-1",
@@ -598,7 +598,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
         "Speed up slightly so momentum carries the car across before water enters the engine"
       ],
       "correct": "Do not enter the flooded dip; safely pull off or turn around to take higher ground and an alternate route",
-      "derivation": "Scan (obscured lane markings and standing water at dusk), assess (water depth, road washout, and current are invisible, and shallow-looking water can stall or sweep a vehicle), decide (avoid unknown depth), act (turn around safely onto higher ground). Protocol layered on NHTSA hazard-anticipation principles."
+      "derivation": "Scan (obscured lane markings and standing water at dusk), assess (water depth, road washout, and current are invisible, and shallow-looking water can stall or sweep a vehicle), decide (avoid unknown depth), act (turn around safely onto higher ground). Protocol layered on the National Weather Service's Turn Around Don't Drown guidance: the depth of water over a road and the condition of the road beneath cannot be judged by eye, and 12 inches of fast-moving water can carry off a small car."
     },
     "provenance": {
       "source": "https://www.nhtsa.gov/road-safety/teen-driving",
@@ -733,10 +733,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
     "id": "general-knowledge:environment:weathering-erosion-layers",
     "group": "7-10",
     "objective": "After this, a child can infer landscape history from rock layers and fossil locations, explaining that deeper undisturbed sedimentary layers formed earlier than layers near the top.",
-    "standard": {
-      "code": "ESS1.C",
-      "source": "https://www.nextgenscience.org/understanding-standards/understanding-standards"
-    },
+    "standard": {"code": "4-ESS1-1", "source": "https://www.nextgenscience.org/search-standards"},
     "why": "Canyon walls often show stacked bands of rock with shells buried deep near the bottom and leaf prints higher up. Reading those bands is like turning pages in Earth's history book, where rain and wind slowly carve the surface.",
     "buildsOn": [],
     "useElsewhere": [
@@ -750,7 +747,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
         "Both fossils formed on the exact same day during one afternoon storm"
       ],
       "correct": "The bottom layer formed earlier, when water covered the area before the upper land layer formed",
-      "derivation": "NGSS ESS1.C (3-5): landforms, weathering, erosion, and fossil order in rock layers show landscape history—undisturbed lower layers formed earlier than upper layers."
+      "derivation": "NGSS 4-ESS1-1: patterns in rock formations and fossils in rock layers are evidence of how a landscape changed over time; undisturbed lower layers formed earlier than upper layers."
     },
     "provenance": {
       "source": "https://www.nextgenscience.org/understanding-standards/understanding-standards",
@@ -793,10 +790,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
     "id": "general-knowledge:environment:watershed-storm-runoff",
     "group": "7-10",
     "objective": "After this, a child can explain how surface cover affects water runoff and soil erosion during rainstorms, identifying why grassy slopes protect stream clarity better than bare dirt.",
-    "standard": {
-      "code": "ESS2.C",
-      "source": "https://www.nextgenscience.org/understanding-standards/understanding-standards"
-    },
+    "standard": {"code": "4-ESS2-1", "source": "https://www.nextgenscience.org/search-standards"},
     "why": "After a heavy spring rainstorm, water rushes downhill toward local creeks and ponds. What covers the ground makes a huge difference to whether rainwater soaks in gently or carries mud straight into the stream.",
     "buildsOn": [
       "general-knowledge:environment:weathering-erosion-layers"
@@ -812,7 +806,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
         "Both streams look identical because rainwater never touches the ground"
       ],
       "correct": "The stream below the grassy hillside, because plant stems slow the runoff and roots hold soil in place",
-      "derivation": "NGSS ESS2.C / ESS1.C (3-5): water shapes landforms through erosion and runoff, while vegetation slows surface flow and anchors soil."
+      "derivation": "NGSS 4-ESS2-1: observations give evidence of the rate of erosion by water, ice, wind, or vegetation; the amount of vegetation is one variable, because plant stems slow surface runoff and roots anchor soil."
     },
     "provenance": {
       "source": "https://www.nextgenscience.org/understanding-standards/understanding-standards",
@@ -825,10 +819,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
     "id": "general-knowledge:environment:rain-shadow-systems",
     "group": "10-18",
     "objective": "After this, a student can explain how Earth's water cycle, air-mass movement, and mountain landforms interact to produce wet windward slopes and dry rain-shadow valleys.",
-    "standard": {
-      "code": "MS-ESS2",
-      "source": "https://www.nextgenscience.org/search-standards"
-    },
+    "standard": {"code": "MS-ESS2-6", "source": "https://www.nextgenscience.org/search-standards"},
     "why": "Hikers on the ocean-facing side of a tall coastal mountain range often pack rain jackets, while towns just across the ridge sit in dry desert scrub. Rising air masses and landforms interact to create sharp local climate differences.",
     "buildsOn": [
       "general-knowledge:environment:watershed-storm-runoff"
@@ -844,7 +835,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
         "It freezes permanently at the peak and stops all wind from reaching the valley"
       ],
       "correct": "Having shed most of its water vapor while rising, the sinking air warms and stays dry",
-      "derivation": "NGSS MS-ESS2 (ESS2.C/D): moist air cools and condenses on the windward slope, then descends on the leeward side drier and warmer, creating a rain shadow."
+      "derivation": "NGSS MS-ESS2-6: regional climates vary with latitude, altitude, and the distribution of land. Moist air cools and condenses on the windward slope, then descends the leeward side drier and warmer, creating a rain shadow."
     },
     "provenance": {
       "source": "https://www.nextgenscience.org/search-standards",
@@ -857,10 +848,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
     "id": "general-knowledge:environment:plate-boundary-hazards",
     "group": "10-18",
     "objective": "After this, a student can explain why earthquakes and active volcanoes cluster along narrow global belts by connecting natural hazards to interactions at tectonic plate boundaries.",
-    "standard": {
-      "code": "MS-ESS2",
-      "source": "https://www.nextgenscience.org/search-standards"
-    },
+    "standard": {"code": "MS-ESS3-2", "source": "https://www.nextgenscience.org/search-standards"},
     "why": "Earthquakes and active volcanoes do not appear randomly across the globe—plotting recent events on a world map reveals narrow belts winding across ocean basins and continental edges.",
     "buildsOn": [
       "general-knowledge:environment:weathering-erosion-layers"
@@ -876,7 +864,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
         "Because deep underground rivers carve caverns beneath mountain peaks"
       ],
       "correct": "Because Earth's crust is broken into moving tectonic plates whose edges collide, pull apart, or slide past one another",
-      "derivation": "NGSS MS-ESS2 (ESS2.B Plate Tectonics) and MS-ESS3: seismic and volcanic belts trace tectonic plate boundaries where lithospheric plates interact."
+      "derivation": "NGSS MS-ESS3-2: mapping the history of natural hazards in a region, combined with an understanding of the related geologic forces, helps forecast where future events are likely. Earthquake and volcano belts trace tectonic plate boundaries where plates collide, pull apart, or slide past one another."
     },
     "provenance": {
       "source": "https://www.nextgenscience.org/search-standards",
@@ -1040,7 +1028,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
     "group": "10-18",
     "objective": "After this, a student can describe how NCF-Envirothon's rotating Current Environmental Issue functions as both a 100-point fifth field station and the shared theme of the Oral Presentation.",
     "standard": "UNVERIFIED",
-    "why": "Beyond the four permanent natural-resource stations, NCF-Envirothon challenges teams each year with a rotating Current Environmental Issue such as Sustainable Agriculture or Water Resources. Every station exam carries an equal slice of the written field score.",
+    "why": "Beyond the four permanent natural-resource stations, NCF-Envirothon challenges teams each year with a rotating Current Environmental Issue, such as Non-Point Source Pollution: It Begins at Home! Every station exam carries an equal slice of the written field score.",
     "buildsOn": [
       "general-knowledge:envirothon:soils-horizons",
       "general-knowledge:envirothon:aquatic-macroinvertebrates",
@@ -1070,7 +1058,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
   {
     "id": "general-knowledge:envirothon:oral-presentation",
     "group": "10-18",
-    "objective": "After this, a student can explain why NCF-Envirothon weights the Oral Presentation at 200 points: teams must integrate all five station areas into an actionable management plan for judges.",
+    "objective": "After this, a student can describe what the NCF-Envirothon Oral Presentation asks of a team: a practical plan that solves an environmental problem tied to the year's Current Issue, presented to a judging panel.",
     "standard": "UNVERIFIED",
     "why": "Field tests prove a team knows science facts, but conservation leaders also have to convince landowners, agencies, and communities to act. In the NCF-Envirothon Oral Presentation, a student team steps before a scoring panel to defend a practical solution.",
     "buildsOn": [
@@ -1080,14 +1068,14 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
       "social-studies: communicating evidence-based public policy and land-use plans"
     ],
     "answer": {
-      "prompt": "Why does the NCF-Envirothon Oral Presentation carry double the points (200 points) of a single written station test (100 points)?",
+      "prompt": "In the NCF-Envirothon Oral Presentation, worth 200 of the competition's 700 points, what must a team do?",
       "choices": [
-        "Because teams must synthesize all five resource areas into a feasible, real-world management plan for the annual Current Issue and answer judges' questions",
-        "Because teams recite memorized species lists faster than other schools",
-        "Because each judge awards points only for poster artwork and costumes"
+        "Present a plan that solves an environmental problem tied to the year's Current Issue",
+        "Recite memorized species lists faster than other schools",
+        "Show poster artwork and costumes for the judges to score"
       ],
-      "correct": "Because teams must synthesize all five resource areas into a feasible, real-world management plan for the annual Current Issue and answer judges' questions",
-      "derivation": "NCF-Envirothon competition rules: each written station is scored out of 100 while the Oral Presentation is scored out of 200 (of 700 total), rewarding integrated management planning and defense before judges."
+      "correct": "Present a plan that solves an environmental problem tied to the year's Current Issue",
+      "derivation": "NCF-Envirothon Oral Presentations: teams present a plan proposing a solution to an environmental problem related to the Current Issue. It is scored out of 200 of the 700 total points; the other 500 come from five 100-point station tests."
     },
     "provenance": {
       "source": "https://envirothon.org/the-competition/",
@@ -1128,7 +1116,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
   {
     "id": "general-knowledge:envirothon:rangeland-grazing-ecology",
     "group": "10-18",
-    "objective": "After this, a student can apply Kansas Rangeland Management principles by explaining how rotational grazing and adequate stubble height sustain deep prairie grass roots and prevent erosion.",
+    "objective": "After this, a student can explain how leaving half of the grass leaf and resting a pasture between grazings lets native prairie grasses keep photosynthesizing and rebuild their roots.",
     "standard": "UNVERIFIED",
     "why": "On Kansas tallgrass and mixed-grass prairies, ranchers and conservationists balance livestock forage with wildlife nesting cover and ground protection. Overgrazing weakens perennial native bunchgrasses and opens bare ground to invasive weeds and washouts.",
     "buildsOn": [
@@ -1141,12 +1129,12 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "In Kansas Rangeland Management, why do rotational grazing plans move cattle between pastures and leave a healthy stubble height on native prairie grasses before resting a paddock?",
       "choices": [
-        "To allow grass leaves to photosynthesize and rebuild deep root reserves while preventing soil compaction and erosion",
+        "To let grass leaves keep photosynthesizing and rebuild root reserves before the next grazing",
         "To force cattle to eat woody shrubs down to bare dirt every spring",
         "To eliminate all deep-rooted native grasses so shallow annual weeds take over"
       ],
-      "correct": "To allow grass leaves to photosynthesize and rebuild deep root reserves while preventing soil compaction and erosion",
-      "derivation": "KACD Kansas Rangeland Management principles: leaving adequate leaf stubble and rotating pastures lets perennial native grasses photosynthesize, restore deep root systems, hold soil against erosion, and maintain forage productivity."
+      "correct": "To let grass leaves keep photosynthesizing and rebuild root reserves before the next grazing",
+      "derivation": "USDA NRCS prescribed-grazing guidance: leaving at least half of a plant's leaf area after each grazing event ('take half, leave half') keeps enough leaf surface for photosynthesis and regrowth, and time between grazing events lets leaf and root tissue recover."
     },
     "provenance": {
       "source": "https://www.kacd.net/envirothon.cfm",
