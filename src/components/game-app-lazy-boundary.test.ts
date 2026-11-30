@@ -59,6 +59,12 @@ const subjectsHostSource = readFileSync(
   join(here, "../subjects/shared/SubjectsHost.tsx"),
   "utf8",
 );
+// TD-06.18b: SessionLoadingFallback lives in
+// src/routes/-game-app/session-loading-fallback.tsx now.
+const sessionLoadingFallbackSource = readFileSync(
+  join(here, "../routes/-game-app/session-loading-fallback.tsx"),
+  "utf8",
+);
 const chunkReloadNoticeSource = readFileSync(
   join(here, "use-chunk-reload-notice.ts"),
   "utf8",
@@ -205,14 +211,15 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       "the boot !ready gate keeps the BootSplash",
     );
     // Phase 0 slice 1: `export type Drop` moved verbatim to
-    // src/game/shell-helpers.ts, so the segment now ends at the next
-    // declaration after the fallback (ModelAvailability). What the
-    // segment pins — the fallback's role="status" + spinner — is unchanged.
-    const fallback = segment(
-      gameAppSource,
-      "function SessionLoadingFallback",
-      'type ModelAvailability = "available"',
-    );
+    // src/game/shell-helpers.ts, so the segment ended at the next
+    // declaration after the fallback (ModelAvailability). TD-06.18b:
+    // SessionLoadingFallback itself moved verbatim to
+    // src/routes/-game-app/session-loading-fallback.tsx, a file that
+    // holds only the component, so the whole file is the segment.
+    // What the pin checks — the fallback's role="status" + spinner —
+    // is unchanged; the <Suspense fallback={...}> call sites stay
+    // pinned on the composer above.
+    const fallback = sessionLoadingFallbackSource;
     assert.ok(fallback.includes('role="status"'), "the session fallback must announce");
     assert.ok(
       fallback.includes("meridian-spinner"),
