@@ -336,14 +336,14 @@ export function buildShellNotices(input: ShellNoticesInput): ShellNotices {
     </div>
   ) : null;
 
-/**
- * The mc2 welcome card (Package A): shown on Home after a challenge
- * link validates, BEFORE anything is displaced. It states the route
- * (places + region), the circle, the fairness line, and — when the
- * player has a game in progress — that their game is saved and waiting.
- * One action: Start. The displacement commits on that tap, never on
- * the link's arrival (manifest C6).
- */
+  /**
+   * The mc2 welcome card (Package A): shown on Home after a challenge
+   * link validates, BEFORE anything is displaced. It states the route
+   * (places + region), the circle, the fairness line, and — when the
+   * player has a game in progress — that their game is saved and waiting.
+   * One action: Start. The displacement commits on that tap, never on
+   * the link's arrival (manifest C6).
+   */
   // The received-challenge welcome card: an overlay on Home, shown
   // only between a validated mc2 boot and the player's Start tap.
   const challengeWelcomeEl = pendingChallenge ? (

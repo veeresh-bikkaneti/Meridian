@@ -502,8 +502,12 @@ describe("arena Phase 2 (PR #532): boundary-less hosts and notice timing", () =>
   it("F8: the menu loadNotice card offers a reload button beside the message", () => {
     // TD-06.19b: loadNotice is built in the shell-notices module now;
     // the card body segment is read from there.
+    // TD-06.19c (#649 nit 3): the label pin is the Button's own
+    // content, not any mention — the segment also carries an F8
+    // comment naming "Try again", which the old loose pin accepted
+    // even with the button deleted.
     const notice = segment(shellNoticesSource, "const loadNotice = startError ? (", "const discardedNoticeEl");
-    assert.ok(notice.includes("Try again"), "the non-stale menu card must not be button-less");
+    assert.ok(/>\s*Try again\s*<\/Button>/.test(notice), "the non-stale menu card must not be button-less");
     assert.ok(notice.includes("window.location.reload()"), "the menu card's button is a plain reload, like the in-run variant");
   });
 });
