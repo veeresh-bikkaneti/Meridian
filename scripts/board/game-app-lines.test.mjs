@@ -7,7 +7,9 @@
  */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -38,15 +40,31 @@ test("the gauge's now is the composer file's measured line count", () => {
   assert.equal(gameAppLinesGauge(repoRoot).now, measured);
 });
 
-test("publish writes the same measured now into public/build-board.json", () => {
+test("publish writes the measured now to --out and leaves public/build-board.json unchanged", () => {
   const measured = countLines(readFileSync(composerPath, "utf8"));
-  const run = spawnSync(process.execPath, [join(here, "publish-kanban.mjs")], {
-    cwd: repoRoot,
-    encoding: "utf8",
-  });
-  assert.equal(run.status, 0, run.stderr);
-  const published = JSON.parse(readFileSync(join(repoRoot, "public", "build-board.json"), "utf8"));
-  assert.equal(published.gauges.gameAppLines.now, measured);
-  assert.equal(published.gauges.gameAppLines.start, 2277);
-  assert.equal(published.gauges.gameAppLines.target, 800);
+  const publicPath = join(repoRoot, "public", "build-board.json");
+  const beforeExists = existsSync(publicPath);
+  const beforeHash = beforeExists
+    ? createHash("sha256").update(readFileSync(publicPath)).digest("hex")
+    : null;
+  const dir = mkdtempSync(join(tmpdir(), "kanban-publish-"));
+  const out = join(dir, "build-board.json");
+  try {
+    const run = spawnSync(process.execPath, [join(here, "publish-kanban.mjs"), "--out", out], {
+      cwd: repoRoot,
+      encoding: "utf8",
+    });
+    assert.equal(run.status, 0, run.stderr);
+    const published = JSON.parse(readFileSync(out, "utf8"));
+    assert.equal(published.gauges.gameAppLines.now, measured);
+    assert.equal(published.gauges.gameAppLines.start, 2277);
+    assert.equal(published.gauges.gameAppLines.target, 800);
+    assert.equal(existsSync(publicPath), beforeExists);
+    if (beforeExists) {
+      const afterHash = createHash("sha256").update(readFileSync(publicPath)).digest("hex");
+      assert.equal(afterHash, beforeHash);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
