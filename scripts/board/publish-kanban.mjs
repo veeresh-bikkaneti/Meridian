@@ -5,6 +5,7 @@
  * script only ever refreshes the mechanical part.
  *
  *   node scripts/board/publish-kanban.mjs
+ *   node scripts/board/publish-kanban.mjs --out <path>
  *
  * Wired into `prebuild` and `prebuild:pages`, so every build
  * rewrites public/build-board.json BEFORE vite build copies
@@ -45,7 +46,7 @@
  * on disk are the truth.
  */
 import { readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gameAppLinesGauge } from "./game-app-lines.mjs";
 
@@ -183,6 +184,21 @@ function writeAtomic(path, data) {
   }
 }
 
+function outputPath(argv = process.argv) {
+  const index = argv.indexOf("--out");
+  if (index === -1) return PUBLIC_PATH;
+  const value = argv[index + 1];
+  if (!value || value.startsWith("-")) fail("--out requires a path");
+  return resolve(value);
+}
+
+/** Same console path as before when writing the default file. */
+function displayOut(path) {
+  const rel = relative(ROOT, path);
+  if (rel === "" || rel.startsWith(`..${sep}`) || rel === "..") return path;
+  return rel.split(sep).join("/");
+}
+
 function main() {
   const envelope = readJson(KANBAN_PATH, "kanban.json");
   validateEnvelope(envelope);
@@ -201,7 +217,8 @@ function main() {
     builtAt: new Date().toISOString(),
   };
 
-  writeAtomic(PUBLIC_PATH, built);
+  const out = outputPath();
+  writeAtomic(out, built);
 
   console.log(
     `gauges now: noRawIo ${nows.noRawIo}, noUpwardImport ${nows.noUpwardImport}, ` +
@@ -209,14 +226,16 @@ function main() {
   );
   console.log(
     `builtAt: ${built.builtAt}; ${envelope.stories.length} stories, ` +
-      `${envelope.subtasks.length} subtasks -> public/build-board.json ` +
+      `${envelope.subtasks.length} subtasks -> ${displayOut(out)} ` +
       `(src/build-board/kanban.json untouched)`,
   );
 }
 
-try {
-  main();
-} catch (err) {
-  console.error(`publish-kanban: ${err.message}`);
-  process.exit(1);
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  try {
+    main();
+  } catch (err) {
+    console.error(`publish-kanban: ${err.message}`);
+    process.exit(1);
+  }
 }

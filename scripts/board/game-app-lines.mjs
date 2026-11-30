@@ -17,25 +17,27 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import gameAppLinesGaugeJson from "../../src/build-board/game-app-lines-gauge.json" with { type: "json" };
 
 export const GAME_APP_FILE = "src/routes/-game-app.tsx";
 
-/** Label, starting point and target. `now` is measured, never stored. */
-export const GAME_APP_LINES_GAUGE = Object.freeze({
-  label: "Composer lines",
-  startRef: "approved peak, #636 (2,277 lines)",
-  start: 2277,
-  target: 800,
-});
+/** Label, starting point and target, read from the one shared config. `now` is measured, never stored. */
+export const GAME_APP_LINES_GAUGE = Object.freeze(gameAppLinesGaugeJson);
 
-/** Line count with `wc -l` semantics: the number of newline characters. */
+/**
+ * Line count with `wc -l` semantics: the number of newline characters.
+ * @param {string} text
+ */
 export function countLines(text) {
   let lines = 0;
   for (const ch of text) if (ch === "\n") lines += 1;
   return lines;
 }
 
-/** The gauge object for the publish step, with `now` measured from the file on disk. */
+/**
+ * The gauge object for the publish step, with `now` measured from the file on disk.
+ * @param {string} root
+ */
 export function gameAppLinesGauge(root) {
   const text = readFileSync(join(root, GAME_APP_FILE), "utf8");
   return { ...GAME_APP_LINES_GAUGE, now: countLines(text) };

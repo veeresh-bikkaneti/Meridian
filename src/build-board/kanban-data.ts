@@ -33,6 +33,7 @@
  * names another PR's id (the #612 / TD-06.3 clash).
  */
 import { PR_NUMBER_MAP, mappedIdsFor } from "./pr-number-map.ts";
+import gameAppLinesGaugeJson from "./game-app-lines-gauge.json" with { type: "json" };
 
 export type Lane = "tech-debt" | "architecture" | "product";
 
@@ -142,16 +143,12 @@ export type GaugeKey = "noRawIo" | "noUpwardImport" | "shellBan" | "gameAppLines
 
 /**
  * The composer-lines gauge is built in code, never seeded in the
- * locked kanban.json (TD-04.4d). `start` and `target` match
- * scripts/board/game-app-lines.mjs; `now` is the measured line count
- * the publish step writes (null in a copy with no measurement).
+ * locked kanban.json (TD-04.4d). Label, startRef, start and target
+ * are the one shared config in game-app-lines-gauge.json. `now` is
+ * the measured line count the publish step writes (null in a copy
+ * with no measurement).
  */
-export const GAME_APP_LINES_GAUGE = {
-  label: "Composer lines",
-  startRef: "approved peak, #636 (2,277 lines)",
-  start: 2277,
-  target: 800,
-} as const;
+export const GAME_APP_LINES_GAUGE = gameAppLinesGaugeJson;
 
 /**
  * The share of the journey from start to target that is done, 0..1:
