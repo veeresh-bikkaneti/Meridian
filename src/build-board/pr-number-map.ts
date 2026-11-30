@@ -106,6 +106,11 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
     evidence:
       "titled TD-06.3, but #610 already shipped that id, and it is not TD-06.5 either; stays Unnumbered until it is closed",
   },
+  {
+    pr: 642,
+    ids: ["TD-04.4a", "TD-04.4b", "TD-04.4c"],
+    evidence: "kanban.json closes TD-04.4a, TD-04.4b and TD-04.4c",
+  },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(
