@@ -24,19 +24,37 @@
  * 2400px window the full-spacing row can overflow its box while
  * every viewport breakpoint says it fits — on prod GET INVOLVED
  * slid under the Join pill with the Menu button display:none.
- * There the nav reports the overflow through onCollapseChange and
- * the shell collapses the row behind the Menu button (the
- * data-nav-collapsed rules in styles.css), the same owner as below
- * 820px. Where the row genuinely fits at full spacing it stays
- * inline, at any window width.
+ * The fit ladder there, each step measured (never viewport-keyed):
+ *   1. full spacing; if the row overflows,
+ *   2. compact spacing — the band's values, set through
+ *      data-nav-compact on the header (styles.css); if it still
+ *      overflows,
+ *   3. collapse: onCollapseChange reports it and the shell hides the
+ *      row behind the Menu button (the data-nav-collapsed rules in
+ *      styles.css), the same owner as below 820px.
+ * Where the row fits at full spacing it stays full, and where it
+ * fits compact it stays inline, at any window width.
  *
  * The fit is a real overflow check, not a width guess: the row
  * renders full, a layout effect compares scrollWidth to clientWidth
  * (the row is min-width: 0 so it can shrink to the space the header
- * gives it), and only then splits or collapses. A resize, a font
- * load, or a change in the nav's own box re-probes by rendering
- * full again first — the layout effect decides before paint, so
- * the full row never flashes.
+ * gives it), and only then splits, compacts or collapses.
+ *
+ * Settling. A change to the header's data-nav-* attribute reaches
+ * the nav's computed style two animation frames late (measured in
+ * the browser: the attribute is set, the nav still reads the old
+ * gap after one frame, the new one after two). Measuring in the
+ * same task would read the old geometry and make the wrong step.
+ * So every such change goes through settle(): the nav is hidden
+ * (visibility only, its layout kept) for those frames, then one
+ * re-probe runs on the settled styles. The nav is never painted in
+ * a state that was not measured.
+ *
+ * The re-probe is driven by the ROW's inline size, which does not
+ * depend on the nav's state: a resize, a font load, or a change in
+ * the row's width re-probes by rendering full again first. Watching
+ * the nav's own box instead would loop (compact → full → overflow →
+ * compact), and would stop watching while collapsed, where the box is 0.
  *
  * Plain .ts with createElement (like home-button.ts) so the node
  * unit harness can render it.
@@ -50,6 +68,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -80,10 +99,21 @@ export type SiteHeaderNavRowProps = {
   navRef: RefObject<HTMLElement | null>;
   /** Links kept inline in "more" mode (the adaptive count). */
   visibleCount: number;
+  /** True while the header's attribute-driven styles settle: the nav
+   * keeps its layout but is not painted. */
+  settling?: boolean;
 };
 
 /** The row itself, mode-driven so the node harness can render both. */
-export function SiteHeaderNavRow({ items, mode, moreOpen, onMoreToggle, navRef, visibleCount }: SiteHeaderNavRowProps) {
+export function SiteHeaderNavRow({
+  items,
+  mode,
+  moreOpen,
+  onMoreToggle,
+  navRef,
+  visibleCount,
+  settling = false,
+}: SiteHeaderNavRowProps) {
   const moreButtonRef = useRef<HTMLButtonElement>(null);
   const { visible, rest } =
     mode === "more"
@@ -94,12 +124,13 @@ export function SiteHeaderNavRow({ items, mode, moreOpen, onMoreToggle, navRef, 
     onMoreToggle(false);
     moreButtonRef.current?.focus();
   };
+  const navStyle: CSSProperties | undefined = settling ? { visibility: "hidden" } : undefined;
   return createElement(
     Fragment,
     null,
     createElement(
       "nav",
-      { ref: navRef, className: "site-header-nav", "aria-label": "Site" },
+      { ref: navRef, className: "site-header-nav", "aria-label": "Site", style: navStyle },
       ...visible,
       showMore
         ? createElement(
@@ -128,13 +159,18 @@ export function SiteHeaderNavRow({ items, mode, moreOpen, onMoreToggle, navRef, 
 export function SiteHeaderNav({
   navNode,
   onCollapseChange,
+  onCompactChange,
 }: {
   navNode: ReactNode;
-  /** Reports the container-fit collapse: true when the full row
-   * overflows the box the header gives it outside the More band,
-   * so the shell hides the inline row and shows the Menu button.
-   * Called only on a change; a re-probe clears it first. */
+  /** Reports the container-fit collapse: true when the row still
+   * overflows at compact spacing outside the More band, so the shell
+   * hides the inline row and shows the Menu button. Called only on a
+   * change; a re-probe clears it first. */
   onCollapseChange?: (collapsed: boolean) => void;
+  /** Reports the compact spacing (ladder step 2): true when the full
+   * row overflows outside the More band and the header switches to
+   * the band's values. Called only on a change. */
+  onCompactChange?: (compact: boolean) => void;
 }) {
   /* Unwrap a top-level fragment: Home (and the navItems-built node)
    * pass the nav as <>…</>, and Children.toArray of a fragment
@@ -151,28 +187,57 @@ export function SiteHeaderNav({
    * and only ever shrinks (see the layout effect below). */
   const [visibleCount, setVisibleCount] = useState(MORE_VISIBLE_COUNT);
   const [probe, setProbe] = useState(0);
+  /* Settling (see the file header): while the attribute-driven styles
+   * catch up, the probe waits and the nav is not painted. */
+  const [settling, setSettling] = useState(false);
+  const settlingRef = useRef(false);
+  const settleFrame = useRef(0);
   /* Container-fit collapse (see the file header): outside the More
-   * band, an overflowing full row collapses behind the Menu button
-   * instead of splitting. The ref mirrors the state so the callback
-   * fires once per change, never per render. */
+   * band, a row that still overflows at compact spacing collapses
+   * behind the Menu button instead of splitting. The ref mirrors the
+   * state so the callback fires once per change, never per render. */
   const [collapsed, setCollapsed] = useState(false);
   const collapsedRef = useRef(false);
+  const settle = () => {
+    settlingRef.current = true;
+    setSettling(true);
+    cancelAnimationFrame(settleFrame.current);
+    settleFrame.current = requestAnimationFrame(() => {
+      settleFrame.current = requestAnimationFrame(() => {
+        settleFrame.current = 0;
+        settlingRef.current = false;
+        setSettling(false);
+        setProbe((p) => p + 1);
+      });
+    });
+  };
   const applyCollapsed = (next: boolean) => {
     if (collapsedRef.current === next) return;
     collapsedRef.current = next;
     setCollapsed(next);
     onCollapseChange?.(next);
+    settle();
   };
-  const modeRef = useRef(mode);
-  modeRef.current = mode;
+  /* Compact spacing (ladder step 2): outside the More band the full
+   * row can overflow while the band's compact values fit. Same
+   * change-only contract as the collapse above. */
+  const [compact, setCompact] = useState(false);
+  const compactRef = useRef(false);
+  const applyCompact = (next: boolean) => {
+    if (compactRef.current === next) return;
+    compactRef.current = next;
+    setCompact(next);
+    onCompactChange?.(next);
+    settle();
+  };
   /* One re-probe for every trigger below: render full first
-   * (collapse cleared, so the shell shows the row), then the
-   * layout effect decides. setMode("full") is a no-op when
-   * already full; the probe bump still re-runs the measurement. */
+   * (compact and collapse cleared, so the shell shows the row), then
+   * the layout effect decides once the styles have settled. */
   const recheck = () => {
     setMode("full");
+    applyCompact(false);
     applyCollapsed(false);
-    setProbe((p) => p + 1);
+    settle();
   };
 
   // Measure only the full row: in "more" mode the row is short by
@@ -184,9 +249,13 @@ export function SiteHeaderNav({
   // count only ever decreases here, so this converges.
   // While collapsed the shell hides the row (its widths read 0), so
   // the measurement waits for a re-probe to render it full again.
+  // Outside the band the ladder runs: full → compact → collapsed.
+  // Each step changes an attribute, so the next step's measurement
+  // waits for settle() — a step fires only on settled geometry.
   useLayoutEffect(() => {
     const el = navRef.current;
     if (!el) return;
+    if (settlingRef.current) return;
     if (collapsed) return;
     if (mode === "full") {
       if (el.scrollWidth > el.clientWidth + 1) {
@@ -194,7 +263,8 @@ export function SiteHeaderNav({
           setMode("more");
           setVisibleCount(MORE_VISIBLE_COUNT);
         } else if (window.matchMedia(MENU_MIN).matches) {
-          applyCollapsed(true);
+          if (!compactRef.current) applyCompact(true);
+          else applyCollapsed(true);
         }
       }
       return;
@@ -202,7 +272,7 @@ export function SiteHeaderNav({
     if (el.scrollWidth > el.clientWidth + 1 && visibleCount > 1) {
       setVisibleCount((c) => Math.max(1, c - 1));
     }
-  }, [mode, probe, visibleCount, collapsed]);
+  }, [mode, probe, visibleCount, collapsed, compact]);
 
   // A resize or a font load re-probes.
   // fonts.ready alone is not enough: it resolves with the first
@@ -212,13 +282,9 @@ export function SiteHeaderNav({
   // spec as a nav stuck overflowing at 1920px until a manual
   // resize. loadingdone fires for every later batch too.
   // A resize also gets ONE trailing re-probe two frames later:
-  // the first measurement can run while the previous band's
-  // styles are still on the row (the same settle lag the box
-  // observer below covers for the collapse), which in-band reads
-  // as an overflow and sticks the row in "more" after the compact
-  // spacing lands. One-shot per resize, so it cannot loop: the
-  // trailing measurement reads the settled geometry and agrees
-  // with whatever state it leaves.
+  // the trailing measurement reads the settled geometry and agrees
+  // with whatever state it leaves. One-shot per resize, so it
+  // cannot loop.
   useEffect(() => {
     let frames = 0;
     const onResize = () => {
@@ -234,27 +300,30 @@ export function SiteHeaderNav({
     return () => {
       window.removeEventListener("resize", onResize);
       cancelAnimationFrame(frames);
+      cancelAnimationFrame(settleFrame.current);
       document.fonts?.removeEventListener?.("loadingdone", recheck);
     };
   }, []);
 
-  // The nav's own box is the last word on fit. A resize can be
-  // measured while the previous band's styles are still on the
-  // row — JS sees the new viewport a frame before layout settles
-  // (measured on the layout-overflow spec: the 1920px probe read
-  // the 1280px compact geometry, scrollWidth 589, and no event
-  // fired when the full spacing landed a frame later). When the
-  // box itself changes size, re-probe from the settled geometry;
-  // observeResize defers to the next frame, past the settle.
-  // Gated to the full row: in "more" mode the count-shrink loop
-  // owns the fit, and while collapsed the box is 0 by construction
-  // (re-probing then would un-collapse into the same measurement
-  // forever).
+  // The row's inline size is the last word on fit. Home's row is
+  // capped below the window, so a container can widen or narrow with
+  // no window resize: a change in the row's width re-probes from the
+  // settled geometry — whether or not the nav is collapsed (the
+  // collapsed nav is hidden, so the row is the one box still
+  // measurable and the only one that can unfold it).
+  // Watching the nav's OWN box instead would loop: compact and full
+  // change that box, so each probe would re-trigger the next. The
+  // row's width does not depend on the nav's state, so this fires
+  // only when the container really changed. observeResize defers to
+  // the next frame, past the settle.
   useEffect(() => {
-    const el = navRef.current;
-    if (!el) return;
-    return observeResize(el, () => {
-      if (collapsedRef.current || modeRef.current !== "full") return;
+    const row = navRef.current?.closest<HTMLElement>(".site-header-row");
+    if (!row) return;
+    let inline = -1;
+    return observeResize(row, () => {
+      const next = row.clientWidth;
+      if (next === inline) return;
+      inline = next;
       recheck();
     });
   }, []);
@@ -266,5 +335,6 @@ export function SiteHeaderNav({
     onMoreToggle: setMoreOpen,
     navRef,
     visibleCount,
+    settling,
   });
 }
