@@ -1,6 +1,6 @@
 # TD-06.19c — session screens fill the frame from their own module
 
-Branch: `refactor/TD-06.19c-session-frame-registry` · Base: `42c013bd` (TD-06.19b merged, PR #649)
+Branch: `refactor/TD-06.19c-session-frame-registry` · Base: `42c013bd` (TD-06.19b merged, PR #649) · Merged origin/main `e83d24a` (#650 + #651) at `2ef8780`, clean, no conflicts; re-measured below.
 
 ## Done
 
@@ -62,8 +62,8 @@ Home branches, and the screen-registry discovery state:
 | noUpwardImport rows | 0 | 0 |
 | noRawIo rows | 0 | 0 |
 | Shell-ban rows | 1 | 1 |
-| Entry gzip | 321,240 B (measured on this base) | 322,464 B (+1,224, limit 323,865; 1,401 B spare) |
-| `npm test` | 3,604 src + 1,325 scripts | 3,608 src (+4 new) + 1,325 scripts, 0 fail |
+| Entry gzip | 321,240 B (measured on this base) | 322,647 B (+1,407 vs base, limit 323,865; 1,218 B spare) |
+| `npm test` | 3,604 src + 1,325 scripts | 3,615 src (+4 new, +7 from main #650/#651) + 1,336 scripts, 0 fail |
 
 ## Gates
 
@@ -73,8 +73,11 @@ Home branches, and the screen-registry discovery state:
   check-game-app-size; `node scripts/check-game-app-size.mjs` at the
   ceiling; `node scripts/check-test-seams.mjs` PASS;
   `npm run check:provenance` PASSED.
-- Build: `build:pages` green; `check:entry-size` 322,464 B ≤ 323,865 B;
+- Build: `build:pages` green; `check:entry-size` 322,647 B ≤ 323,865 B
+  (322,464 B before the main merge; #650's header change adds 183 B);
   `check:seam-bundle` PASS; `git diff src/routeTree.gen.ts` empty.
+  The new #651 check `scripts/check-stub-specifiers.mjs` passes
+  ("9 resolve-hook stubs, all resolve").
 - Source-pin repoints, each repointed (never weakened) after the move:
   `game-app-lazy-boundary.test.ts` (5 pins + 1 new composer-call pin),
   `map-error-boundary.test.ts` (#210 surface ternary),
