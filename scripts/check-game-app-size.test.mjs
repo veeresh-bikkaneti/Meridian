@@ -10,14 +10,14 @@ import {
   GAME_APP_SIZE_CEILING,
 } from "./check-game-app-size.mjs";
 
-test("ceiling is the measured count after the TD-06.18a run-storage extraction", () => {
-  assert.equal(GAME_APP_SIZE_CEILING, 2045);
+test("ceiling is the measured count after the TD-06.18b composer-helpers extraction", () => {
+  assert.equal(GAME_APP_SIZE_CEILING, 1880);
 });
 
 test("the real file is at the ceiling", () => {
   const result = checkGameAppFile(GAME_APP_PATH);
   assert.equal(result.ok, true);
-  assert.equal(result.lineCount, 2045);
+  assert.equal(result.lineCount, 1880);
 });
 
 test("a fake file with ceiling + 1 lines fails and says by how much", () => {

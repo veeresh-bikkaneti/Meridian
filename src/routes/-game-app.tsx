@@ -6,7 +6,6 @@ import {
   stampCleanExitDirty,
 } from "@/game/clean-exit";
 import { ADMIN1_BY_COUNTRY, COUNTRIES, findRegion, STATES, greaterSideKm } from "@/game/regions";
-import { rewriteStory } from "@/game/rewrite";
 import { shouldFireAiStory } from "@/game/story-ai";
 import { continueRun, dropPin, endRun, isResumable, resumeRun, startRun, type Edition, type Run, type RunPhase } from "@/game/run";
 import { type PickerDifficulty } from "@/game/tier-filter";
@@ -51,6 +50,13 @@ import {
   readMc3Run,
   readRun,
 } from "@/routes/-game-app/run-storage";
+// TD-06.18b: the remaining top-level helpers live in their own
+// modules beside the composer (see each file's header).
+import { SessionLoadingFallback } from "@/routes/-game-app/session-loading-fallback";
+import { revealStory } from "@/routes/-game-app/story-rewrite";
+import { type Menu } from "@/routes/-game-app/menu";
+import { globeTierSplitFor } from "@/routes/-game-app/globe-tier-split";
+import { startNoticeTarget } from "@/routes/-game-app/start-notice";
 import { MapErrorBoundary } from "@/components/map-error-boundary";
 import { Play } from "@/components/play";
 import {
@@ -79,13 +85,10 @@ import {
   STORAGE_KEYS,
   challengeRecordedKeyDef,
   challengeRecordedSummaryKeyDef,
-  storyKeyDef,
 } from "@/platform/storage/keys.ts";
 import {
-  getStorageItem,
   removeSessionStorageItem,
   setSessionStorageItem,
-  setStorageItem,
 } from "@/platform/storage/browser-storage.ts";
 import {
   initAudio,
@@ -158,7 +161,6 @@ import {
   shouldReportChunkFailure,
 } from "@/lib/chunk-recovery";
 import { consumeRetryScreen } from "@/lib/persisted-screen";
-import { resolveGlobeTierSplit } from "@/lib/globe-tier-split";
 import {
   emitEvent,
   installGlobalErrorHandlers,
@@ -252,151 +254,6 @@ import {
   type ChallengeCreation,
   type ChallengeRoute,
 } from "@/game/challenge";
-
-/**
- * Suspense fallback while a play-intent screen chunk (GeoDetective /
- * Cold Trail) downloads — PR #203 panel (Design BLOCK): the boot splash
- * it replaces is bottom-anchored brand markup with no status role, so
- * in-session it was silent to screen readers and visually unrelated to
- * the top-anchored screens it precedes. This clone of MapLoadingFallback's
- * pill sits at the top of the same shell the destination screens render
- * (reserved header space, no layout jump on arrival), NAMES the
- * destination, and announces via role="status". BootSplash remains only
- * at the boot !ready gate. Focus is not stranded: the destination
- * screens focus their heading on mount.
- */
-function SessionLoadingFallback({ label }: { label: string }) {
-  // TD-06.4: a section — the shell owns the single `<main>`.
-  return (
-    <section className="mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col px-5 py-8">
-      <div
-        role="status"
-        data-testid="session-loading"
-        className="flex items-center gap-2.5 self-start rounded-full border border-line bg-surface py-2.5 pr-5 pl-3.5 text-sm font-medium text-fg"
-      >
-        <span
-          aria-hidden="true"
-          className="meridian-spinner block h-4 w-4 rounded-full border-2 border-muted/40 border-t-fg"
-        />
-        {label}
-      </div>
-    </section>
-  );
-}
-
-type ModelAvailability = "available" | "downloadable" | "downloading" | "unavailable";
-
-type NanoSession = {
-  prompt: (input: string) => Promise<string>;
-  destroy?: () => void;
-};
-
-type LanguageModelGlobal = {
-  availability: () => Promise<string>;
-  create: () => Promise<NanoSession>;
-};
-
-function isLanguageModel(value: unknown): value is LanguageModelGlobal {
-  if (!value || typeof value !== "object") return false;
-  const model = value as { availability?: unknown; create?: unknown };
-  return typeof model.availability === "function" && typeof model.create === "function";
-}
-
-function readLanguageModel(): LanguageModelGlobal | null {
-  const host = globalThis as { LanguageModel?: unknown };
-  return isLanguageModel(host.LanguageModel) ? host.LanguageModel : null;
-}
-
-function asAvailability(status: string): ModelAvailability {
-  if (
-    status === "available" ||
-    status === "downloadable" ||
-    status === "downloading" ||
-    status === "unavailable"
-  ) {
-    return status;
-  }
-  return "unavailable";
-}
-
-async function modelAvailability(): Promise<ModelAvailability> {
-  const model = readLanguageModel();
-  if (!model) return "unavailable";
-  try {
-    return asAvailability(await model.availability());
-  } catch {
-    return "unavailable";
-  }
-}
-
-function readCachedStory(placeId: string): string | null {
-  // The port's story def reads missing, unreadable or blocked as
-  // null — a miss, so the story is built, as before.
-  const cached = getStorageItem(storyKeyDef(placeId));
-  if (cached === null || cached.trim() === "") return null;
-  return cached;
-}
-
-function writeCachedStory(placeId: string, text: string) {
-  // A private window can refuse the cache; the port swallows that.
-  // The story still shows once.
-  setStorageItem(storyKeyDef(placeId), text);
-}
-
-async function askRewrite(authored: string): Promise<string> {
-  const model = readLanguageModel();
-  if (!model) throw new Error("LanguageModel is missing");
-  const status = asAvailability(await model.availability());
-  if (status !== "available") throw new Error("LanguageModel is not available");
-  const session = await model.create();
-  try {
-    const reply = await session.prompt(
-      `Rewrite the story in two sentences. Do not add facts.\n\n${authored}`,
-    );
-    if (typeof reply !== "string") throw new Error("unexpected rewrite");
-    return reply;
-  } finally {
-    session.destroy?.();
-  }
-}
-
-async function revealStory(placeId: string, authored: string): Promise<string> {
-  const result = await rewriteStory({
-    placeId,
-    authored,
-    cached: readCachedStory(placeId),
-    availability: await modelAvailability(),
-    ask: askRewrite,
-  });
-  if (result.store !== null) writeCachedStory(placeId, result.store);
-  return result.text;
-}
-
-/**
- * Where the player is in the edition picker. The picker drills down
- * Globe -> Country -> State: `countries` lists the playable countries, and
- * `admin1` lists one country's states/provinces (each level is playable).
- * The run's `Edition` type is unchanged — only the menu needs the extra
- * level.
- */
-type Menu =
-  | { kind: "countries" }
-  | { kind: "states" }
-  | { kind: "challengeRegions" }
-  | { kind: "admin1"; countryId: string; countryName: string; from: "countries" | "states" };
-
-/**
- * The globeTierSplit decision for a run's pool load. Only the Globe consults
- * the flag (and thereby waits for flags.json, at most ~1.5s, only on the first
- * Globe run of a page load); every other region gets false at once. Both
- * placesFor call sites use this one helper, and the resolver caches the first
- * answer, so a run's two loads can never disagree.
- */
-function globeTierSplitFor(edition: Edition, regionId: string): Promise<boolean> {
-  return edition === "globe" && regionId === "globe"
-    ? resolveGlobeTierSplit()
-    : Promise.resolve(false);
-}
 
 export function GameApp() {
   // SFX autoplay gate (audio spec §7): the AudioContext is created on the
@@ -2004,28 +1861,6 @@ export function GameApp() {
       {frame.after}
     </>
   );
-}
-
-/** Display names of the learning paths, used by the in-run start notice. */
-const BAND_LABELS: Record<PickerDifficulty, string> = {
-  easy: "Easy",
-  medium: "Medium",
-  hard: "Hard",
-};
-
-/**
- * What the in-run start notice calls the thing being loaded: the band name
- * when the player stays in the same place and only changes the learning path
- * (celebration "Try Medium"), otherwise the place name (Hard-clear "Try
- * <neighbor>", "Try <country>", "Play the Globe").
- */
-function startNoticeTarget(
-  run: Run,
-  target: { edition: Edition; regionId: string; regionName: string; choice: PickerDifficulty },
-): { label: string; scope: "band" | "region" } {
-  return target.edition === run.edition && target.regionId === run.regionId
-    ? { label: BAND_LABELS[target.choice], scope: "band" }
-    : { label: target.regionId === "globe" ? "the Globe" : target.regionName, scope: "region" };
 }
 
 /**
