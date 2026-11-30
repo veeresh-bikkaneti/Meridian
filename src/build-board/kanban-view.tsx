@@ -2,7 +2,7 @@
  * /kanban — the build board view (Option A mockup, ported): the
  * board content only — the route wraps it in the shared PageShell
  * (round 2), so this file renders no header, footer, column or
- * main landmark of its own. Inside: the three baseline gauges,
+ * main landmark of its own. Inside: the four gauges,
  * the lane segment with story and subtask counts, the
  * free-to-claim and Calm toggles, and the five columns of STORY
  * cards. A story expands into its subtasks; subtasks never

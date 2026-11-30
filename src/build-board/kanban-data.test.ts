@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import branchesFixture from "./__fixtures__/github/branches.json" with { type: "json" };
@@ -36,6 +36,7 @@ import {
 } from "./kanban-data.ts";
 import { PR_NUMBER_MAP, mappedIdsFor } from "./pr-number-map.ts";
 import { parseGithubBranches, parseGithubPull } from "./kanban-live.ts";
+import { gameAppLinesGauge } from "../../scripts/board/game-app-lines.mjs";
 
 /* The recorded GitHub state (fixtures/github, recorded 2026-11-23)
  * parsed into the slices the overlay reads. */
@@ -1476,6 +1477,15 @@ describe("composer-lines gauge (TD-04.4d)", () => {
       gauges: { ...snapshotJson.gauges, gameAppLines: { now: 1500 } },
     };
     assert.equal(loadSnapshot(published).gaugeInfo.gameAppLines.now, 1500);
+  });
+
+  it("parity: loadSnapshot gameAppLines matches gameAppLinesGauge except now", () => {
+    const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+    const { now: snapshotNow, ...fromSnapshot } = loadSnapshot(snapshotJson).gaugeInfo.gameAppLines;
+    const { now: publishNow, ...fromPublish } = gameAppLinesGauge(root);
+    assert.equal(snapshotNow, null);
+    assert.equal(typeof publishNow, "number");
+    assert.deepEqual(fromSnapshot, fromPublish);
   });
 
   it("the journey fraction is cleared over the span to target; a 0 target keeps cleared / start", () => {
