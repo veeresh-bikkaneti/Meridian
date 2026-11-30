@@ -52,7 +52,7 @@ import {
 } from "@/routes/-game-app/run-storage";
 // TD-06.18b: the remaining top-level helpers live in their own
 // modules beside the composer (see each file's header).
-import { SessionLoadingFallback } from "@/routes/-game-app/session-loading-fallback";
+import { SessionLoadingFallback } from "@/routes/-game-app/-session-loading-fallback";
 import { revealStory } from "@/routes/-game-app/story-rewrite";
 import { type Menu } from "@/routes/-game-app/menu";
 import { globeTierSplitFor } from "@/routes/-game-app/globe-tier-split";

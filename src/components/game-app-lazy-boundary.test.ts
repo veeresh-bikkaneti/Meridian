@@ -60,9 +60,9 @@ const subjectsHostSource = readFileSync(
   "utf8",
 );
 // TD-06.18b: SessionLoadingFallback lives in
-// src/routes/-game-app/session-loading-fallback.tsx now.
+// src/routes/-game-app/-session-loading-fallback.tsx now.
 const sessionLoadingFallbackSource = readFileSync(
-  join(here, "../routes/-game-app/session-loading-fallback.tsx"),
+  join(here, "../routes/-game-app/-session-loading-fallback.tsx"),
   "utf8",
 );
 const chunkReloadNoticeSource = readFileSync(
@@ -214,7 +214,7 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
     // src/game/shell-helpers.ts, so the segment ended at the next
     // declaration after the fallback (ModelAvailability). TD-06.18b:
     // SessionLoadingFallback itself moved verbatim to
-    // src/routes/-game-app/session-loading-fallback.tsx, a file that
+    // src/routes/-game-app/-session-loading-fallback.tsx, a file that
     // holds only the component, so the whole file is the segment.
     // What the pin checks — the fallback's role="status" + spinner —
     // is unchanged; the <Suspense fallback={...}> call sites stay
