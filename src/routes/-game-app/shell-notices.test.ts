@@ -113,7 +113,7 @@ function baseInput(overrides: Partial<ShellInput> = {}): ShellInput {
     challengeBootNotice: null,
     pendingChallenge: null,
     welcomeMapPick: null,
-    mapMode: "trekker",
+    mapMode: "full",
     setWelcomeMapPick: noop,
     setPendingChallenge: noop,
     startPendingChallenge: noop,
@@ -247,8 +247,8 @@ test("map-switched notice: on/off copy follows the mode, and it never carries a 
   assert.match(onOut, /data-testid="map-switched-notice"/);
   assert.ok(onOut.includes(SCOUT_COPY.switchedNoticeOn), "scout copy shown");
   assert.doesNotMatch(onOut, /role="status"/);
-  const off = buildShellNotices(baseInput({ mapSwitchedNote: "trekker" }));
-  assert.ok(html(off.mapSwitchedNotice).includes(SCOUT_COPY.switchedNoticeOff), "trekker copy shown");
+  const off = buildShellNotices(baseInput({ mapSwitchedNote: "full" }));
+  assert.ok(html(off.mapSwitchedNotice).includes(SCOUT_COPY.switchedNoticeOff), "full-map copy shown");
 });
 
 test("auto-scout notice: off renders nothing, on keeps testid and copy with no live role", () => {
@@ -291,7 +291,7 @@ test("challenge welcome: off renders nothing, on is the welcome card with the co
   assert.equal(props.hasSavedRun, true);
   assert.equal(props.mapMode, "scout", "the welcome pick wins over the current mode");
   const fallback = buildShellNotices(baseInput({ pendingChallenge: { route, hasSavedRun: false } }));
-  assert.equal((fallback.challengeWelcomeEl as ReactElement).props.mapMode, "trekker");
+  assert.equal(((fallback.challengeWelcomeEl as ReactElement).props as Record<string, unknown>).mapMode, "full");
 });
 
 // --- First-visit queue -----------------------------------------------------------
