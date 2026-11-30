@@ -195,6 +195,12 @@ export function SiteHeaderNav({
   // cleared, so the shell shows the row), then the layout effect
   // above decides. setMode("full") is a no-op when already full;
   // the probe bump still re-runs the measurement.
+  // fonts.ready alone is not enough: it resolves with the first
+  // batch, so a face that swaps in afterwards widens the row (the
+  // brand lockup and the link text both grow, the nav box shrinks)
+  // with no re-probe pending — measured on the layout-overflow
+  // spec as a nav stuck overflowing at 1920px until a manual
+  // resize. loadingdone fires for every later batch too.
   useEffect(() => {
     const recheck = () => {
       setMode("full");
@@ -203,7 +209,11 @@ export function SiteHeaderNav({
     };
     window.addEventListener("resize", recheck);
     document.fonts?.ready.then(recheck).catch(() => {});
-    return () => window.removeEventListener("resize", recheck);
+    document.fonts?.addEventListener?.("loadingdone", recheck);
+    return () => {
+      window.removeEventListener("resize", recheck);
+      document.fonts?.removeEventListener?.("loadingdone", recheck);
+    };
   }, []);
 
   return createElement(SiteHeaderNavRow, {

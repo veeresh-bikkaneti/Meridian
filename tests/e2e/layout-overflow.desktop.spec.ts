@@ -149,27 +149,44 @@ test("Home header: the nav never slides under Join at the capped row (1280/1920/
     await page.evaluate(() => window.scrollTo(0, 0));
     await waitForHeaderSettled(page);
     // The header box does not move when the nav collapses, so the
-    // box-settle above can win the race against the resize recheck.
-    // Poll the nav's own state instead: it must end up either
-    // fitting inline or hidden behind the Menu button — never
-    // overflowing. (On main this poll times out at 1920/2400.)
+    // box-settle above can win the race against the resize recheck:
+    // a not-yet-measured row is perfectly "stable" and reads as the
+    // old geometry. Settle on consistency instead — the nav state
+    // must read "collapsed" or "fits" twice in a row; "overflowing"
+    // never settles. On main the poll times out at 1920/2400 and
+    // the geometry assertions below then fail on the link edges
+    // with the measured numbers.
     await expect
-      .poll(
-        async () =>
-          page.evaluate(() => {
-            const nav = document.querySelector(
-              ".site-header-row > nav.site-header-nav:not(.site-header-panel)",
-            );
-            if (!nav || getComputedStyle(nav).display === "none") return "collapsed";
-            const act = document.querySelector(".site-header-actions")!.getBoundingClientRect();
-            const fits = [...nav.querySelectorAll(".site-header-nav-link")].every(
-              (el) => el.getBoundingClientRect().right <= act.left + 1,
-            );
-            return fits ? "fits" : "overflowing";
-          }),
-        { timeout: 10_000 },
-      )
-      .not.toBe("overflowing");
+      .poll(async () => page.evaluate(() => window.innerWidth), { timeout: 5_000 })
+      .toBe(w);
+    let lastState = "overflowing";
+    let streak = 0;
+    try {
+      await expect
+        .poll(
+          async () => {
+            const state = await page.evaluate(() => {
+              const nav = document.querySelector(
+                ".site-header-row > nav.site-header-nav:not(.site-header-panel)",
+              );
+              if (!nav || getComputedStyle(nav).display === "none") return "collapsed";
+              const act = document.querySelector(".site-header-actions")!.getBoundingClientRect();
+              const fits = [...nav.querySelectorAll(".site-header-nav-link")].every(
+                (el) => el.getBoundingClientRect().right <= act.left + 1,
+              );
+              return fits ? "fits" : "overflowing";
+            });
+            streak = state === lastState && state !== "overflowing" ? streak + 1 : 0;
+            lastState = state;
+            return streak >= 1;
+          },
+          { timeout: 10_000 },
+        )
+        .toBe(true);
+    } catch {
+      // Settled overflowing: fall through and let the geometry
+      // assertions name the overlap precisely.
+    }
 
     // Join stays on the actions row at every width (owner ruling
     // 2026-11-28).
@@ -198,15 +215,15 @@ test("Home header: the nav never slides under Join at the capped row (1280/1920/
         };
       });
       expect(geo.links.length, `${w} inline nav links`).toBeGreaterThanOrEqual(7);
+      // One row first: the nav and the actions share a vertical
+      // centre — a wrapped row fails here before any edge is read.
+      expect(Math.abs(geo.navCy - geo.actionsCy), `${w} nav/actions on one row`).toBeLessThanOrEqual(2);
       for (const link of geo.links) {
         expect(
           link.right,
           `${w} "${link.label}" right edge vs actions left ${Math.round(geo.actionsLeft)}`,
         ).toBeLessThanOrEqual(geo.actionsLeft + 1);
       }
-      // One row: the nav and the actions share a vertical centre —
-      // no two-row wrap.
-      expect(Math.abs(geo.navCy - geo.actionsCy), `${w} nav/actions on one row`).toBeLessThanOrEqual(2);
     } else {
       // Collapsed: the Menu button owns the nav and every label —
       // GET INVOLVED included — is reachable from the open panel.
