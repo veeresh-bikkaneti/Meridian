@@ -104,12 +104,17 @@ describe("FirstVisitQueue wiring (item 9)", () => {
 
   it("GameApp feeds the queue in INV4 order and holds the bubble", () => {
     const app = read("src/routes/-game-app.tsx");
+    // TD-06.19b: the queue is built by the shell-notices module beside
+    // the composer now; the order markers live there. The composer
+    // assertions below (the queue's render site and the bubble hold)
+    // stay on the composer.
+    const notices = read("src/routes/-game-app/-shell-notices.tsx");
     const host = read("src/components/age-profile/use-age-profile-host.tsx");
-    const scout = app.indexOf('id: "scout-notice"');
-    const tour = app.indexOf('id: "tour-invite"');
+    const scout = notices.indexOf('id: "scout-notice"');
+    const tour = notices.indexOf('id: "tour-invite"');
     // The sheet entry itself is built by the age-profile host
-    // (TD-06.6); GameApp pushes it third, after scout and tour.
-    const sheet = app.indexOf("firstVisitPrompts.push(readAloudEntry)");
+    // (TD-06.6); the notices module pushes it third, after scout and tour.
+    const sheet = notices.indexOf("firstVisitPrompts.push(readAloudEntry)");
     assert.ok(scout >= 0 && tour > scout && sheet > tour, "queue order: scout → tour → read-aloud");
     assert.match(app, /<FirstVisitQueue prompts=\{firstVisitPrompts\} seenKey=\{FIRST_VISIT_QUEUE_KEY\} placement="overlay" onModalChange=\{setFirstVisitModalOpen\} \/>/);
     // Arrival modal (2026-11-20): the read-aloud sheet — and only the

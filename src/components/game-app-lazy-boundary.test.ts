@@ -65,6 +65,12 @@ const sessionLoadingFallbackSource = readFileSync(
   join(here, "../routes/-game-app/-session-loading-fallback.tsx"),
   "utf8",
 );
+// TD-06.19b: the notice elements (loadNotice, discardedNoticeEl, …)
+// live in src/routes/-game-app/-shell-notices.tsx now.
+const shellNoticesSource = readFileSync(
+  join(here, "../routes/-game-app/-shell-notices.tsx"),
+  "utf8",
+);
 const chunkReloadNoticeSource = readFileSync(
   join(here, "use-chunk-reload-notice.ts"),
   "utf8",
@@ -404,7 +410,9 @@ describe("arena Phase 2 (PR #532): boundary-less hosts and notice timing", () =>
   });
 
   it("F8: the menu loadNotice card offers a reload button beside the message", () => {
-    const notice = segment(gameAppSource, "const loadNotice = startError ? (", "const discardedNoticeEl");
+    // TD-06.19b: loadNotice is built in the shell-notices module now;
+    // the card body segment is read from there.
+    const notice = segment(shellNoticesSource, "const loadNotice = startError ? (", "const discardedNoticeEl");
     assert.ok(notice.includes("Try again"), "the non-stale menu card must not be button-less");
     assert.ok(notice.includes("window.location.reload()"), "the menu card's button is a plain reload, like the in-run variant");
   });

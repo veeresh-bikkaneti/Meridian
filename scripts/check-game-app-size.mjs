@@ -11,11 +11,15 @@
  * than the count (a raised ceiling must be lowered to the real count, in
  * its own reviewed change — no silent raising).
  *
- * The ceiling is the measured count after TD-06.18b (game-app-map
- * step 18b: SessionLoadingFallback, the story/on-device-model
- * cluster, the Menu type, globeTierSplitFor, and BAND_LABELS /
- * startNoticeTarget extracted to modules beside the composer in
- * src/routes/-game-app/) on base bb739aca. The TD-06.18a step
+ * The ceiling is the measured count after TD-06.19b (game-app-map
+ * step 19b: the shell notice elements — the reset and idle toasts,
+ * the map-mode and discarded-run announcers, the load / idle /
+ * map-switch / auto-scout / challenge notices and the first-visit
+ * queue — extracted to src/routes/-game-app/-shell-notices.tsx) on
+ * base b7401dd1. The TD-06.18b step before it (SessionLoadingFallback,
+ * the story/on-device-model cluster, the Menu type, globeTierSplitFor,
+ * and BAND_LABELS / startNoticeTarget extracted to modules beside the
+ * composer in src/routes/-game-app/) measured 1,880. The TD-06.18a step
  * before it (the run storage helpers — readRunFrom and its
  * wrappers, the slot clearers and poolForRunStart — extracted to
  * src/routes/-game-app/run-storage.ts) measured 2,045. Later
@@ -31,7 +35,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const GAME_APP_SIZE_CEILING = 1880;
+export const GAME_APP_SIZE_CEILING = 1670;
 export const GAME_APP_PATH = fileURLToPath(
   new URL("../src/routes/-game-app.tsx", import.meta.url),
 );
