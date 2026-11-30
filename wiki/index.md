@@ -28,6 +28,12 @@ ingest. `[[wikilinks]]` are relative to `wiki/`.
   Biology hardening, and T2→T3 runtime sequencing (`92` `10-18` tags).
   (source: raw/us-education-curriculum/REVISION-2026-11-26-wave-closure.md)
 
+## Analyses
+
+- [[item-verification-2026-11-30]] — verification ledger for this
+  branch's 45 items: 2 block, 10 fixes, coverage gaps.
+  (source: raw/us-education-curriculum/REVISION-2026-11-30-item-verification.md)
+
 ## Entities
 
 None yet. (source: raw/README.md)

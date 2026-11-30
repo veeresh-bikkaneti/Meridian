@@ -74,7 +74,11 @@
 
 - Provenance fix (`2026-11-30`, owner: "Fix the two provenance commits, force-push approved"): removed the `Co-authored-by: veeresh-bikkaneti <…>` trailer from `c60158d` and `6cb8436`; every branch commit after `447ff41` got a new hash (tree byte-identical, messages differ only by the two trailer lines). Force-pushed with lease from `4b04c55` to `d5f6bad`. Hashes in this file now cite the rewritten commits. `check:provenance` PASSED.
 
+- Item verification pass (`2026-11-30`, owner: "i need the currculum verfied" and "go" on the recommended plan): ledger at `raw/us-education-curriculum/REVISION-2026-11-30-item-verification.md`, summary at `wiki/analyses/item-verification-2026-11-30.md`. 45 items in scope (Wave A was 11, not 10). Results: 2 block (#1 seed-in-dark keyed answer wrong; #3 woodpecker shock-absorber claim contradicted by Van Wassenbergh et al. 2022), 10 fixes proposed, 3 imprecise codes, 1 partly verified, 17 confirmed, 12 not checked this pass. All 13 computed answers recompute [Tested]. No item content changed; nothing flipped from `UNVERIFIED`. Item `derivation` fields were not pointed at the ledger, because that would edit items (ruled out: corrections are proposals only).
+
 ## Next step
+- Owner: approve or reject the 12 proposed corrections in `raw/us-education-curriculum/REVISION-2026-11-30-item-verification.md` §3 (the two blocks first). Approved ones land as a separate content change with subject-expert and age-band educator review.
+- Next verification pass: the 12 items not checked this pass, then the 132 items already on `main`, one subject per pass.
 - Owner: decide whether to open the PR (panel review of the final tip) and whether to split it into one-slice PRs (Constitution rule 3: research docs / Biology card / Waves A-C / T2->T3 wiring are four slices).
 - Owner: the confidence scale given on 2026-11-30 (High = 3+ agreeing primary sources) differs from the pack's 2026-11-25 standard (High = 2+ independent primary sources); re-scoring the pack's tags is an owner-reserved change, not done.
 - Human educator review of `src/subjects/biology/educator-review-packet.md` (14 `UNVERIFIED` Biology items) and `docs/scaling/humanities/screened-topics.md` (`educator-gate-rubric.md` sign-off).

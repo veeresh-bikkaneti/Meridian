@@ -124,3 +124,12 @@ and runtime T2→T3 sequencing in `SubjectCase.tsx` (`92` `10-18` tags:
 `47` T2, `45` T3). Updated [[us-education-curriculum]],
 [[why-learn-tiers]], and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-11-26-wave-closure.md)
+
+## [2026-11-30] analysis | Item verification ledger (45 items)
+
+Verified the 45 items this branch adds against primary sources and
+by recomputation: 2 block (#1, #3), 10 fixes proposed, 17 confirmed,
+12 not checked this pass; coverage gaps at Environmental T4, Traffic
+T4, Situational Awareness T3. Corrections proposed only. Added
+[[item-verification-2026-11-30]] and updated [[index]].
+(source: raw/us-education-curriculum/REVISION-2026-11-30-item-verification.md)
