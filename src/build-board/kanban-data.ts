@@ -133,11 +133,38 @@ export interface GaugeInfo {
   label: string;
   start: number;
   startRef: string;
-  now: number;
+  /** null only for the composer-lines gauge when no measurement was published. */
+  now: number | null;
   target: number;
 }
 
-export type GaugeKey = "noRawIo" | "noUpwardImport" | "shellBan";
+export type GaugeKey = "noRawIo" | "noUpwardImport" | "shellBan" | "gameAppLines";
+
+/**
+ * The composer-lines gauge is built in code, never seeded in the
+ * locked kanban.json (TD-04.4d). `start` and `target` match
+ * scripts/board/game-app-lines.mjs; `now` is the measured line count
+ * the publish step writes (null in a copy with no measurement).
+ */
+export const GAME_APP_LINES_GAUGE = {
+  label: "Composer lines",
+  startRef: "approved peak, #636 (2,277 lines)",
+  start: 2277,
+  target: 800,
+} as const;
+
+/**
+ * The share of the journey from start to target that is done, 0..1:
+ * (start - now) / (start - target). For a target of 0 that is
+ * cleared / start, so the three baseline rings are unchanged.
+ * Unmeasured (now null) or a degenerate span reads as 0.
+ */
+export function gaugeFraction(info: GaugeInfo): number {
+  if (info.now === null) return 0;
+  const span = info.start - info.target;
+  if (span <= 0) return 0;
+  return Math.min(1, Math.max(0, (info.start - info.now) / span));
+}
 
 export interface Snapshot {
   schemaVersion: 2;
@@ -579,6 +606,11 @@ export function loadSnapshot(json: unknown): Snapshot {
     }
     gaugeInfo[key] = g as GaugeInfo;
   }
+  const gameAppRaw = gaugesRaw.gameAppLines as Partial<GaugeInfo> | undefined;
+  gaugeInfo.gameAppLines = {
+    ...GAME_APP_LINES_GAUGE,
+    now: typeof gameAppRaw?.now === "number" ? gameAppRaw.now : null,
+  };
   if (!Array.isArray(data.hotFiles) || !data.hotFiles.every((h) => typeof h === "string")) {
     throw new Error("kanban snapshot: hotFiles must be an array of strings");
   }

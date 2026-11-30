@@ -1,32 +1,33 @@
 /**
- * The three baseline gauges: how far each lint-architecture
- * baseline has cleared since its starting count, on the way to
- * its target of zero. Ported from the approved Option A mockup:
+ * The board's gauges: how far each one has cleared since its
+ * starting count, on the way to its target. Three are lint-architecture
+ * baselines (target 0); the fourth is the composer's line count, which
+ * targets 800 (TD-04.4d). Ported from the approved Option A mockup:
  * an SVG ring that sweeps once on mount (double-rAF, then a CSS
  * transition does the moving), the current count large, and the
  * progress since the start beside it ("129 · 25 cleared since
- * 154"). The ring fills with the cleared share (cleared / start)
- * and is decoration for the numbers beside it — the counts are
- * real text, so Calm mode and prefers-reduced-motion (kanban.css
- * kills the transition) lose nothing.
+ * 154"). The ring fills with the share of the journey from start to
+ * target, (start - now) / (start - target). For a target of 0 that is
+ * cleared / start, as before. The ring is decoration for the numbers
+ * beside it; the counts are real text, so Calm mode and
+ * prefers-reduced-motion (kanban.css kills the transition) lose nothing.
  *
  * Values come from the snapshot envelope's gaugeInfo
  * ({label, start, now, target} per gauge): `start` is fixed in
- * the curated file, `now` is refreshed per deploy by
+ * code or the curated file, `now` is refreshed per deploy by
  * scripts/board/publish-kanban.mjs.
  */
 import { useEffect, useState } from "react";
-import type { GaugeInfo, GaugeKey } from "./kanban-data";
+import { gaugeFraction, type GaugeInfo, type GaugeKey } from "./kanban-data";
 
 const RING_R = 26;
 const RING_C = 2 * Math.PI * RING_R;
 
-const GAUGE_KEYS: GaugeKey[] = ["noRawIo", "noUpwardImport", "shellBan"];
+const GAUGE_KEYS: GaugeKey[] = ["noRawIo", "noUpwardImport", "shellBan", "gameAppLines"];
 
 function Gauge({ info, calm }: { info: GaugeInfo; calm: boolean }) {
-  const cleared = Math.max(0, info.start - info.now);
-  const frac = info.start > 0 ? cleared / info.start : 0;
-  const targetOffset = RING_C * (1 - frac);
+  const cleared = info.now === null ? 0 : Math.max(0, info.start - info.now);
+  const targetOffset = RING_C * (1 - gaugeFraction(info));
   /* Calm (and reduced motion, via CSS) shows the ring already at
    * its final offset: no sweep is started at all. */
   const [offset, setOffset] = useState(calm ? targetOffset : RING_C);
@@ -64,9 +65,11 @@ function Gauge({ info, calm }: { info: GaugeInfo; calm: boolean }) {
       </svg>
       <div>
         <div className="kb-gauge-name">{info.label}</div>
-        <b className="kb-gauge-now">{info.now}</b>{" "}
+        <b className="kb-gauge-now">{info.now ?? "—"}</b>{" "}
         <span className="kb-gauge-sub">
-          · {cleared} cleared since {info.start}
+          {info.now === null
+            ? "· not measured in this copy"
+            : `· ${cleared} cleared since ${info.start}`}
         </span>
         <div className="kb-gauge-sub">target {info.target}</div>
       </div>
