@@ -83,6 +83,7 @@ export const SHELL_REGISTRY: readonly ShellRegistryEntry[] = [
   // fail if this list ever grows.
   { id: "challenge-menu", file: "src/routes/-game-app.tsx", header: "baseline", footer: "none", reason: "Challenge-a-friend region picker: a hand-placed HomeButton over a <main>, not yet adopted. Baseline, shrink-only." },
   { id: "session-loading", file: "src/routes/-game-app/-session-loading-fallback.tsx", header: "baseline", footer: "none", reason: "Transient loading fallback; it reserves the destination's header space by design. Baseline, shrink-only." },
+  { id: "shell-notices", file: "src/routes/-game-app/-shell-notices.tsx", header: "baseline", footer: "none", reason: "Not a screen: the notice-element builders beside the composer (TD-06.19b); the composer places every element inside the registered screens. Baseline, shrink-only." },
   { id: "region-loading", file: "src/components/play.tsx", header: "baseline", footer: "none", reason: "Transient chunk-loading state while a region's places load. Baseline, shrink-only. Moved from the composer in TD-06.15b." },
   { id: "boot-splash", file: "src/components/boot-splash.tsx", header: "SiteHeader", needle: "<SiteHeader", footer: "shell", footerNeedle: "<SiteFooter", reason: "Boot gate splash. It renders the shared frame (SiteHeader, narrow PageColumn, SiteFooter) directly — the same frame PageShell renders — so the first-paint module does not also import PageShell." },
   { id: "router-error", file: "src/lib/error-component.tsx", header: "ErrorScreen", needle: "<ErrorScreen", footer: "none", reason: "The router's own error page, outside GameApp (TD-05.3). ErrorScreen frames itself with SiteHeader and its two exits; a failure page carries no footer." },
@@ -98,6 +99,7 @@ export const HEADER_BASELINE: readonly string[] = [
   "region-loading",
   "root-layout",
   "session-loading",
+  "shell-notices",
 ];
 
 export function validateRegistry(
