@@ -14,6 +14,10 @@
  * its small module descriptor; a screen's component loads only when
  * a caller invokes that module's own load().
  */
+import {
+  CHUNK_LOAD_TIMEOUT_MS,
+  withChunkTimeout,
+} from "../../lib/chunk-timeout.ts";
 import type { ScreenModule } from "../../game/screens/contract.ts";
 
 /** One glob entry: a lazy loader for a screen-module namespace. */
@@ -47,21 +51,31 @@ function isSkippedPath(path: string): boolean {
 /**
  * Discover all screens from a glob map (the real lazy glob by
  * default; unit tests pass a fake map, so no Vite is needed).
- * Fixture paths are skipped. Loaders run concurrently; results are
- * validated in glob order, so a malformed module or a duplicate id
- * throws deterministically. Results sort by priority, then id. A
+ * Fixture paths are skipped. Loaders run concurrently, and each is
+ * raced against the chunk-load bound (#209): a hung screen-module
+ * chunk rejects with ChunkLoadTimeoutError instead of leaving the
+ * boot splash up forever. Results are validated in glob order, so a
  * malformed module or a duplicate id throws: a plug-in seam fails
- * loud at startup rather than dropping a screen silently. No
- * module's load() is called here.
+ * loud at startup rather than dropping a screen silently. Results
+ * sort by priority, then id. No module's load() is called here.
+ * `timeoutMs` is for tests; production uses the shared chunk bound.
  */
 export async function discoverScreens(
   globMap: Record<string, ScreenModuleLoader> = lazyScreenGlob(),
+  options?: { readonly timeoutMs?: number },
 ): Promise<ScreenModule[]> {
+  const timeoutMs = options?.timeoutMs ?? CHUNK_LOAD_TIMEOUT_MS;
   const entries = Object.entries(globMap).filter(
     ([path]) => !isSkippedPath(path),
   );
   const loaded = await Promise.all(
-    entries.map(async ([path, loader]) => ({ path, mod: await loader() })),
+    entries.map(async ([path, loader]) => ({
+      path,
+      // loader() is the dynamic import of screen-module.tsx. A hung
+      // import never rejects, so the race is what lets the boot gate's
+      // failure path run.
+      mod: await withChunkTimeout(loader(), path, timeoutMs),
+    })),
   );
   const found: ScreenModule[] = [];
   const seen = new Map<string, string>();

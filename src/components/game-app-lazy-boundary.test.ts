@@ -430,6 +430,14 @@ describe("#209 — every gameplay chunk load is timeout-bounded", () => {
       satelliteMapHostSource.includes('withChunkTimeout(import("@/map/satellite-map"), "Satellite map")'),
       "the satellite map's lazy load must be timeout-bounded (#209)",
     );
+    // TD-06.19c: the host chunks themselves are now dynamic imports
+    // (screen.load inside the frame helper). That factory is a new
+    // gameplay chunk load and has to take the same race — the inner
+    // Loop/Trail wraps do not cover a hung host import.
+    assert.ok(
+      frameSessionsSource.includes("withChunkTimeout(screen.load(), `${screen.id} host`)"),
+      "the registry host chunk must be timeout-bounded (#209)",
+    );
   });
 
   it("openRun races its places+territory await, so a hang lands in the existing start-error catch", () => {

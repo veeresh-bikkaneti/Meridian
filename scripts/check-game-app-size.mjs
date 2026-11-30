@@ -11,12 +11,14 @@
  * than the count (a raised ceiling must be lowered to the real count, in
  * its own reviewed change — no silent raising).
  *
- * The ceiling is the measured count after TD-06.19b (game-app-map
- * step 19b: the shell notice elements — the reset and idle toasts,
+ * The ceiling is the measured count after TD-06.19c (game-app-map
+ * step 19c: the five session branches extracted to
+ * src/components/frame-sessions.tsx) — 1,550 lines. The TD-06.19b
+ * step before it (the shell notice elements — the reset and idle toasts,
  * the map-mode and discarded-run announcers, the load / idle /
  * map-switch / auto-scout / challenge notices and the first-visit
- * queue — extracted to src/routes/-game-app/-shell-notices.tsx) on
- * base b7401dd1. The TD-06.18b step before it (SessionLoadingFallback,
+ * queue — extracted to src/routes/-game-app/-shell-notices.tsx) measured
+ * 1,670 on base b7401dd1. The TD-06.18b step before it (SessionLoadingFallback,
  * the story/on-device-model cluster, the Menu type, globeTierSplitFor,
  * and BAND_LABELS / startNoticeTarget extracted to modules beside the
  * composer in src/routes/-game-app/) measured 1,880. The TD-06.18a step

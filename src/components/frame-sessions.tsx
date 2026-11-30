@@ -7,6 +7,7 @@ import {
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
 } from "react";
+import { withChunkTimeout } from "@/lib/chunk-timeout";
 import { Play } from "@/components/play";
 import {
   ClearedCelebrationDialog,
@@ -158,7 +159,11 @@ function screenComponentFor(
 ): LazyExoticComponent<ComponentType<ScreenProps>> {
   const cached = screenComponents.get(screen.id);
   if (cached) return cached;
-  const lazyScreen = lazy(() => screen.load());
+  // #209: load() is a dynamic import of the host chunk. A hung import
+  // never settles, so without this race the session fallback spins
+  // forever and MapErrorBoundary never shows its card. The lazy
+  // component is still created once per id (see the cache above).
+  const lazyScreen = lazy(() => withChunkTimeout(screen.load(), `${screen.id} host`));
   screenComponents.set(screen.id, lazyScreen);
   return lazyScreen;
 }

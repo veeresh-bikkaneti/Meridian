@@ -15,6 +15,7 @@ import {
   discoverScreens,
   type ScreenModuleLoader,
 } from "./screen-registry.ts";
+import { ChunkLoadTimeoutError } from "../../lib/chunk-timeout.ts";
 import type { ScreenModule } from "../../game/screens/contract.ts";
 
 function screen(id: string, priority: number, loadCalls: { n: number }): ScreenModule {
@@ -90,6 +91,38 @@ it("keeps the glob lazy: loaders are functions, never eager modules", () => {
   const source = readFileSync(new URL("./screen-registry.ts", import.meta.url), "utf8");
   assert.doesNotMatch(source, /eager\s*:/);
   assert.match(source, /import\.meta\.glob\("\/src\/\*\*\/screen-module\.tsx"\)/);
+  // #209: the boot gate waits on this promise. An unbounded loader
+  // that never settles would pin BootSplash with no error card.
+  assert.match(source, /withChunkTimeout\(loader\(\), path, timeoutMs\)/);
+});
+
+it("a hung loader rejects with ChunkLoadTimeoutError naming its path", async () => {
+  const hung: ScreenModuleLoader = () => new Promise(() => {});
+  const started = Date.now();
+  await assert.rejects(
+    discoverScreens(
+      { "/src/game/loop/screen-module.tsx": hung },
+      { timeoutMs: 30 },
+    ),
+    (err: unknown) => {
+      assert.ok(err instanceof ChunkLoadTimeoutError);
+      assert.equal(err.chunkLabel, "/src/game/loop/screen-module.tsx");
+      assert.equal(err.timeoutMs, 30);
+      return true;
+    },
+  );
+  assert.ok(Date.now() - started < 2_000, "the rejection lands at the bound, not eventually");
+});
+
+it("a loader rejection passes through untouched", async () => {
+  // Chunk classification keys off the original dynamic-import message.
+  // Wrapping it would hide a failed screen-module fetch from that check.
+  const original = new Error("Failed to fetch dynamically imported module");
+  const loader: ScreenModuleLoader = () => Promise.reject(original);
+  await assert.rejects(
+    discoverScreens({ "/src/a/screen-module.tsx": loader }, { timeoutMs: 1_000 }),
+    (err: unknown) => err === original,
+  );
 });
 
 it("loads glob entries concurrently: every loader starts before any resolves", async () => {

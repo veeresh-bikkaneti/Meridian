@@ -136,6 +136,15 @@ Home branches, and the screen-registry discovery state:
 
 ## Notes
 
+- Review fix, pre-merge: the new dynamic imports were not #209-bounded.
+  `discoverScreens` races every screen-module loader against
+  `withChunkTimeout` (a hung glob used to pin BootSplash forever; the
+  boot gate waits on `screens === null` and only leaves it when the
+  promise settles). `fillSessionFrame` races `screen.load()` the same
+  way, so a hung GeoDetective / Cold Trail host chunk reaches
+  MapErrorBoundary instead of spinning the session fallback. The inner
+  Loop/Trail wraps do not cover that outer host import. Original
+  loader rejections still pass through untouched.
 - Workers Builds does not run on PR heads.
 - Deferred, named in the PR: TD-06.19d (menu / Home branches stay in
   the composer until the frame helper takes them); the chunk-reload
