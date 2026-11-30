@@ -41,14 +41,14 @@
  * gives it), and only then splits, compacts or collapses.
  *
  * Settling. A change to the header's data-nav-* attribute reaches
- * the nav's computed style two animation frames late (measured in
- * the browser: the attribute is set, the nav still reads the old
- * gap after one frame, the new one after two). Measuring in the
- * same task would read the old geometry and make the wrong step.
- * So every such change goes through settle(): the nav is hidden
- * (visibility only, its layout kept) for those frames, then one
- * re-probe runs on the settled styles. The nav is never painted in
- * a state that was not measured.
+ * the nav's and the Menu button's computed style two to three
+ * animation frames late (measured in the browser). Measuring in the
+ * same task reads the old geometry and makes the wrong step: a Menu
+ * button still shown widens the actions block and re-collapses a
+ * row that fits. So every such change goes through settle(): the nav
+ * is hidden (visibility only, its layout kept) until the computed
+ * styles match the refs, then one re-probe runs on them. The nav is
+ * never painted in a state that was not measured.
  *
  * The re-probe is driven by the ROW's inline size, which does not
  * depend on the nav's state: a resize, a font load, or a change in
@@ -86,6 +86,9 @@ export const MORE_BAND = "(min-width: 820px) and (max-width: 1364.5px)";
 /** Below this width CSS hides the inline nav and the Menu button
  * owns it, so the measured collapse only applies at or above it. */
 export const MENU_MIN = "(min-width: 820px)";
+/** Frames the probe waits for the styles to settle before it measures
+ * anyway. A guard only: the predicate normally settles in two or three. */
+const SETTLE_MAX_FRAMES = 12;
 
 export function splitNavItems(items: ReactNode[], visibleCount: number = MORE_VISIBLE_COUNT) {
   return { visible: items.slice(0, visibleCount), rest: items.slice(visibleCount) };
@@ -198,18 +201,42 @@ export function SiteHeaderNav({
    * state so the callback fires once per change, never per render. */
   const [collapsed, setCollapsed] = useState(false);
   const collapsedRef = useRef(false);
+  /* True once the computed styles show what the refs say: the nav is
+   * hidden exactly when collapsed, the Menu button is shown exactly
+   * then, and outside the More band the nav gap is the compact value
+   * or the full one. The header's attribute lag varies by element
+   * (measured: the nav and the Menu button updated three frames after
+   * the attribute), so a fixed frame count is not enough. Below 820px
+   * CSS owns the whole row and there is nothing to wait for. */
+  const stylesSettled = () => {
+    const nav = navRef.current;
+    const menu = nav?.closest("header")?.querySelector<HTMLElement>(".site-header-menu-button");
+    if (!nav || !menu || !window.matchMedia(MENU_MIN).matches) return true;
+    const navHidden = getComputedStyle(nav).display === "none";
+    const menuHidden = getComputedStyle(menu).display === "none";
+    if (navHidden !== collapsedRef.current || menuHidden === collapsedRef.current) return false;
+    if (!collapsedRef.current && !window.matchMedia(MORE_BAND).matches) {
+      return getComputedStyle(nav).columnGap === (compactRef.current ? "10px" : "34px");
+    }
+    return true;
+  };
   const settle = () => {
     settlingRef.current = true;
     setSettling(true);
     cancelAnimationFrame(settleFrame.current);
-    settleFrame.current = requestAnimationFrame(() => {
-      settleFrame.current = requestAnimationFrame(() => {
+    let frames = 0;
+    const step = () => {
+      frames += 1;
+      if (frames >= SETTLE_MAX_FRAMES || stylesSettled()) {
         settleFrame.current = 0;
         settlingRef.current = false;
         setSettling(false);
         setProbe((p) => p + 1);
-      });
-    });
+        return;
+      }
+      settleFrame.current = requestAnimationFrame(step);
+    };
+    settleFrame.current = requestAnimationFrame(step);
   };
   const applyCollapsed = (next: boolean) => {
     if (collapsedRef.current === next) return;
