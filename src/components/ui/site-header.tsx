@@ -116,6 +116,13 @@ export function SiteHeader({
   ...home
 }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  /* Container-fit collapse (SiteHeaderNav measures it): the full
+   * nav row does not fit the row this header actually gets — a
+   * capped page column can starve it at any window width — so the
+   * inline row hides and the Menu button owns the nav, exactly as
+   * below 820px. The styles.css data-nav-collapsed rules do the
+   * showing/hiding; this state only carries the measurement. */
+  const [navCollapsed, setNavCollapsed] = useState(false);
   /* Derived current-section highlight (N1, as staged in Phase A):
    * the host writes the section id into the hash with replaceState
    * (GameApp's scrollTo), which fires no event — so this mirrors the
@@ -203,12 +210,15 @@ export function SiteHeader({
       data-variant={variant}
       data-sticky={sticky ? "true" : undefined}
       data-nav-mode={navMode}
+      data-nav-collapsed={navCollapsed ? "true" : undefined}
       data-menu-open={menuOpen ? "true" : "false"}
     >
       <div className="site-header-row">
         {home.to ? <BrandHomeButton to="/" /> : <BrandHomeButton onHome={home.onHome} />}
         {back}
-        {navMode === "inline" && hasNav ? <SiteHeaderNav navNode={navNode} /> : null}
+        {navMode === "inline" && hasNav ? (
+          <SiteHeaderNav navNode={navNode} onCollapseChange={setNavCollapsed} />
+        ) : null}
         <div className="site-header-actions">
           {status}
           {mute}

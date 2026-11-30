@@ -532,6 +532,29 @@ describe("header fit (Round 2, A.2): the row can never wrap", () => {
     // can no longer wrap under its label.
     assert.match(block(".site-header-nav-link"), /display: inline-flex/);
   });
+
+  it("container-fit collapse: data-nav-collapsed re-shows the Menu button and the panel, and hides only the row's nav", () => {
+    const css = read("src/styles.css");
+    const block = (selector: string) => {
+      const start = css.indexOf(`${selector} {`);
+      assert.ok(start >= 0, selector);
+      return css.slice(start, css.indexOf("}", start));
+    };
+    // The ≥820px viewport rule hides the Menu button for inline
+    // headers; the collapse the nav measures from its own box must
+    // be able to win over it, or a capped column (Home: 1208px at
+    // every viewport ≥1280px) leaves the nav overflowing under
+    // Join with no Menu to open.
+    assert.match(
+      block('.site-header[data-nav-mode="inline"][data-nav-collapsed="true"] .site-header-menu-button'),
+      /display: inline-flex/,
+    );
+    assert.match(
+      block('.site-header[data-nav-collapsed="true"] .site-header-row > .site-header-nav:not(.site-header-panel)'),
+      /display: none/,
+    );
+    assert.match(block('.site-header[data-nav-collapsed="true"] > .site-header-panel'), /display: flex/);
+  });
 });
 
 describe("44px hit-box floor (UX pin)", () => {
