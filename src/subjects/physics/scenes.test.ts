@@ -26,7 +26,7 @@ import {
 } from "./scenes.ts";
 import { PHYSICS_ANSWERS } from "./answers.ts";
 import { itemsForGroup } from "./items.ts";
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 
 /** The seven forces-and-motion items wave 4 built. */
 const WAVE4_IDS = [

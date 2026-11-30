@@ -2,7 +2,7 @@
  * Chemistry clue scenes — one scene description per item, in
  * data, next to the answers in answers.ts (the math, physics
  * and general-knowledge scenes.ts pattern). The renderer
- * (src/subjects/shared/ClueScene.tsx) reads these; a later item
+ * (src/components/ui/clue-scene/ClueScene.tsx) reads these; a later item
  * needs only a new description here, never new code.
  *
  * Answer-blindness is structural, as in physics: a description
@@ -35,7 +35,7 @@
  * bubble-reaction, rust-change, glow-rate, atom-tally,
  * column-cousins).
  */
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 
 export type { ClueSceneDescription };
 export {
@@ -44,7 +44,7 @@ export {
   summaryStepCount,
   summaryStepLine,
   summaryStepStart,
-} from "../shared/clue-scene-types.ts";
+} from "../kit/clue-scene-types.ts";
 
 export const CHEMISTRY_CLUE_SCENES: Record<string, ClueSceneDescription> = {
   "chemistry:states:solid-liquid": {

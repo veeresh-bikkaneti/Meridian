@@ -27,10 +27,10 @@ import {
   placeColumns,
   elapsedMinutes,
   fittingUnit,
-} from "../shared/clue-scene-types.ts";
+} from "../kit/clue-scene-types.ts";
 import { MATH_ANSWERS } from "./answers.ts";
 import { itemsForGroup } from "./items.ts";
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 
 const ALL_IDS = itemsForGroup("7-10").map((item) => item.id);
 

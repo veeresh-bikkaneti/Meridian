@@ -46,7 +46,7 @@ import "../age-profile/age-profile.css";
 // in at the page foot. (On Home the scene used to arrive with the
 // lazy game-app chunk; this keeps the same weight class.)
 const GrandpaCoffeeRun = lazy(() =>
-  import("../grandpa-coffee-run.tsx").then((m) => ({
+  import("./grandpa-coffee-run.tsx").then((m) => ({
     default: m.GrandpaCoffeeRun,
   })),
 );

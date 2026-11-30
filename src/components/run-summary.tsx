@@ -2,7 +2,7 @@ import type { JSX } from "react";
 import { Suspense, lazy, useEffect, useRef } from "react";
 
 // The Storyteller mascot stays out of the initial bundle (lazy chunk).
-const StorytellerNarration = lazy(() => import("./storyteller"));
+const StorytellerNarration = lazy(() => import("./ui/storyteller"));
 // Unit B: the detective pair's game-end celebration also stays out of
 // the initial bundle — and out of the DOM entirely unless the
 // detectivePair flag is on (the prop below is the only door).
@@ -20,7 +20,7 @@ import { SHARE_URL, sessionShareText } from "@/game/share-action";
 import { LEARNING_COPY, type GrowthSummary } from "@/game/learning";
 import { REVIEW_DECK_COPY } from "@/game/review-deck";
 import { Button } from "@/components/ui/button";
-import { ShareButton } from "./share-button";
+import { ShareButton } from "./ui/share-button";
 
 /**
  * #306: the ONE height of the summary caption slot. The slot holds this

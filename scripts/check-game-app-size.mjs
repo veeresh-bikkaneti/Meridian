@@ -6,22 +6,38 @@
  *
  *   node scripts/check-game-app-size.mjs
  *
- * Counts the lines of src/components/game-app.tsx (wc -l) and exits 1 when
+ * Counts the lines of src/routes/-game-app.tsx (wc -l) and exits 1 when
  * the count is above GAME_APP_SIZE_CEILING, or when the ceiling is higher
  * than the count (a raised ceiling must be lowered to the real count, in
  * its own reviewed change — no silent raising).
  *
- * The ceiling is the measured count after TD-06.5 (game-app-map step 3:
- * the four leaf hooks extracted) on base 9314c6de. Later Phase 4 module
- * PRs may only lower it.
+ * The ceiling is the measured count after TD-06.19b (game-app-map
+ * step 19b: the shell notice elements — the reset and idle toasts,
+ * the map-mode and discarded-run announcers, the load / idle /
+ * map-switch / auto-scout / challenge notices and the first-visit
+ * queue — extracted to src/routes/-game-app/-shell-notices.tsx) on
+ * base b7401dd1. The TD-06.18b step before it (SessionLoadingFallback,
+ * the story/on-device-model cluster, the Menu type, globeTierSplitFor,
+ * and BAND_LABELS / startNoticeTarget extracted to modules beside the
+ * composer in src/routes/-game-app/) measured 1,880. The TD-06.18a step
+ * before it (the run storage helpers — readRunFrom and its
+ * wrappers, the slot clearers and poolForRunStart — extracted to
+ * src/routes/-game-app/run-storage.ts) measured 2,045. Later
+ * Phase 4 module PRs may only lower it — except a review-mandated
+ * fix that restores the DOM: the TD-06.16 fix round (B1/B2,
+ * PR #636) raised it from 2,250 to 2,277 because the composer must
+ * own the Play `<main>` props derivation call and the Home
+ * SiteFooter placement; the B1 derivation itself lives in
+ * use-play-main-props.ts, so the composer carries only the hook
+ * call, the Play props and the footer JSX.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const GAME_APP_SIZE_CEILING = 8800;
+export const GAME_APP_SIZE_CEILING = 1670;
 export const GAME_APP_PATH = fileURLToPath(
-  new URL("../src/components/game-app.tsx", import.meta.url),
+  new URL("../src/routes/-game-app.tsx", import.meta.url),
 );
 
 /** Line count of a file, wc -l semantics (newline characters). */

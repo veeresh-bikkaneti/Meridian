@@ -5,7 +5,7 @@
  */
 import { it } from "node:test";
 import assert from "node:assert/strict";
-import type { SubjectModule, UnitItem } from "../registry.ts";
+import type { SubjectModule, UnitItem } from "../kit/types.ts";
 import { PLANNED_SUBJECTS, pickerRows } from "./picker-rows.ts";
 
 function unit(id: string, group: UnitItem["group"]): UnitItem {
@@ -27,7 +27,10 @@ function mod(id: string, title: string, units: UnitItem[]): SubjectModule {
     groups: ["7-10", "10-18", "18+"],
     released: true,
     units,
-    load: () => Promise.resolve({ default: () => null }),
+    load: () =>
+      Promise.resolve({
+        default: { title, subjectId: id, itemsForGroup: () => [], answerFor: () => null },
+      }),
   };
 }
 

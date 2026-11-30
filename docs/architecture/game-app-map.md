@@ -1,5 +1,17 @@
 # Map of game-app.tsx for the Phase 4 split
 
+> TD-06.4 (2026-11-28, branch `refactor/TD-06.4-router-owns-shell-main`):
+> the composer moved from `src/components/game-app.tsx` to
+> `src/routes/-game-app.tsx` (the `-` prefix keeps it out of the
+> TanStack route tree); 2,259 lines at the move; its 10
+> `layer-baseline.json` rows were deleted (the shell layer imports
+> down only, so the old cross-area edges no longer exist) and the
+> LIMITS ratchet lowered to the measured counts (noUpwardImport 92,
+> shell-ban 1). Everything below is the historical map as written at
+> `38468953` — line numbers and the `src/components/game-app.tsx`
+> path in it are STALE; re-grep the new path before trusting any
+> line number here.
+
 Line numbers in this map are from `384689534353bbda4920edaa938d9a5a40d4ab51` (`38468953`). Edge's Part B will move storage ports in this file and will shift those numbers. Re-check the map against main after Part B lands, and before PR 2 (the shrink-only size budget).
 
 This SHA is Phase 1 ports sweep Part A (`#569`), all files except `game-app.tsx`. The file is 8894 lines [tested, `wc -l src/components/game-app.tsx`]. It still talks to `localStorage` and `sessionStorage` directly. It has no `fetch(` and no `new Audio(` [tested, `rg -n '\bfetch\s*\(|new Audio' src/components/game-app.tsx`, no hits]. Audio goes through `@/game/audio/sfx` and `play-guards`. There is no `src/platform` import [tested, `rg -n "from [\"']@/platform" src/components/game-app.tsx`, no hits].
@@ -147,6 +159,8 @@ Shared shell hooks are listed once in the state table at the end of this section
 
 These mount on top of a screen, usually Home or a run. They are not `inAppScreen` values.
 
+Since TD-06.19b the notice elements themselves (idle warning, reset toast, map-mode announcer, load / discarded-run / idle / map-switch / auto-scout / challenge-boot notices, challenge welcome card, first-visit queue) are built by `buildPreBootNotices` / `buildShellNotices` in `src/routes/-game-app/-shell-notices.tsx`; the composer owns the state listed here and keeps every placement site. The chunk-reload toast is the exception — it stays in the composer until TD-06.20.
+
 | Surface | Trigger | I/O | Primary tests |
 | :--- | :--- | :--- | :--- |
 | Age settings | `ageSettingsOpen`, 4308-4318, 3773+ | profile store via the lazy screen | `tests/e2e/ask-age-first.spec.ts`, age-profile settings toast unit test |
@@ -231,19 +245,19 @@ Related, not counted in the 21 upward-import rows: `noRawIo` lists 32 game-app r
 
 | # | Specifier | Import site | Curing PR |
 | ---: | :--- | :--- | :--- |
-| 1 | `./age-profile/AgeAskGate` | 180 | Age-profile host. The import moves into `src/components/age-profile/` (same area). Overlays Home and Subjects via `ageAsk`. |
-| 2 | `./age-profile/AgeProfileSettings` | 179 | Age-profile host (`ageSettingsOpen`, 4308-4318, 3773+). |
-| 3 | `./age-profile/LockedLoop` | 148 | Age-profile host, passed into Home as a slot at 5261. Home must not import it. |
-| 4 | `./age-profile/ReadAloudPrefPrompt` | 149 | Age-profile host, first-visit queue at 4259-4264. |
-| 5 | `./age-profile/ReadAloudPrefSettings` | 152 | Age-profile host, same queue. |
-| 6 | `./age-profile/age-profile.css` | 147 | Age-profile host, not Home. |
+| 1 | `./age-profile/AgeAskGate` | 180 | Age-profile host. The import moves into `src/components/age-profile/` (same area). Overlays Home and Subjects via `ageAsk`. — cured in TD-06.6. |
+| 2 | `./age-profile/AgeProfileSettings` | 179 | Age-profile host (`ageSettingsOpen`, 4308-4318, 3773+). — cured in TD-06.6. |
+| 3 | `./age-profile/LockedLoop` | 148 | Age-profile host, passed into Home as a slot at 5261. Home must not import it. — cured in TD-06.6. |
+| 4 | `./age-profile/ReadAloudPrefPrompt` | 149 | Age-profile host, first-visit queue at 4259-4264. — cured in TD-06.6. |
+| 5 | `./age-profile/ReadAloudPrefSettings` | 152 | Age-profile host, same queue. — cured in TD-06.6. |
+| 6 | `./age-profile/age-profile.css` | 147 | Age-profile host, not Home. — cured in TD-06.6. |
 | 7 | `./passport/EarnedBadgeRow` | 153 | Last PR: the thin layer-6 router passes a slot into Home at 5298. Home must not import passport. |
 | 8 | `@/assets/home-v5/card-media` | 78 | Last PR: the thin router passes URLs or media objects into Home, unless `src/assets/**` has already been reclassified as layer 1. |
 | 9 | `@/assets/home-v5/globe-fallback.webp` | 73, used 199 | Last PR, same slot rule as 8. |
 | 10 | `@/assets/home-v5/hero-mountain.webp` | 72 | Last PR, same slot rule as 8. |
 | 11 | `@/assets/verdict/grandpa-media` | 74-77 | Last PR: the thin router passes poster and video URLs into Challenge complete, used at 6066-6077, unless assets have been reclassified. |
-| 12 | `@/game/coldtrail/TrailScreen` | 304, 315 | Cold Trail host PR. The import moves into `src/game/coldtrail/ColdTrailHost.tsx` (same area). |
-| 13 | `@/game/loop/LoopScreen` | 303, 310 | GeoDetective host PR. The import moves into `src/game/loop/GeoDetectiveHost.tsx` (same area). |
+| 12 | `@/game/coldtrail/TrailScreen` | 304, 315 | Cold Trail host PR. The import moves into `src/game/coldtrail/ColdTrailHost.tsx` (same area). — cured in TD-06.10. |
+| 13 | `@/game/loop/LoopScreen` | 303, 310 | GeoDetective host PR. The import moves into `src/game/loop/GeoDetectiveHost.tsx` (same area). — cured in TD-06.11. |
 | 14 | `@/map/capability` types | 253 | Map-mode hook PR. The import moves into `src/map/` (same area as `capability.ts`). |
 | 15 | `@/map/capability` values | 254-261 | Same map-mode hook PR. |
 | 16 | `@/map/map-options` | 263 | Same map-mode hook PR (`isCoarsePointer`). |
@@ -375,24 +389,27 @@ Final order. Extraction steps follow published shared-state row counts, fewest f
 | later | Deferred: storage, history, saveData, and language-model ports in `src/platform`. | 0 | ~400 | Wait for edge's Part B. That lane owns those files now. |
 | 2 | Shrink-only size budget test for `game-app.tsx` | 0 | test only | After Part B merges. Locks that this file only shrinks from then on. |
 | 3 | Leaf hooks: difficulty, deck status, chunk-reload notice, reset toast | 1 each | ~130 | |
-| 4 | Age-profile hook and overlay host | 2 | ~150 | Cures checklist rows 1-6. |
-| 5 | Session hook, idle watchdog, discarded notice | 3 | ~220 | |
-| 6 | Overlay queue: first-visit, tutorial or invite, celebration or cleared | 3 | ~200 | |
-| 7 | Run controller (`commit`, `openRun`, `startReview`) | 3 | ~350 | Pulled forward of the challenge hook. B had placed this after a 5-row step. |
-| 8 | Map-mode hook in `src/map` | 4 | ~280 | Cures checklist rows 14-18 and 20. |
-| 9 | Challenge receive and preview hook | 5 | ~280 | |
-| 10 | Router hook and remaining boot, `inAppScreen` and hash or history | 6 | ~700 | Hook extract only. The file stays in `src/components/`. |
-| 11 | Challenge welcome | 3 | ~170 | Views start here, after their state owners exist. Then fewest shared-state rows first among views. |
-| 12 | Challenge complete and verdict | 3 | ~675 | Same view-after-owners rule. |
-| 13 | Review complete | 4 | ~85 | Same view-after-owners rule. |
-| 14 | Cold Trail host, `src/game/coldtrail/ColdTrailHost.tsx` | 4 | ~110 | Same view-after-owners rule. Cures checklist row 12. |
-| 15 | GeoDetective host, `src/game/loop/GeoDetectiveHost.tsx` | 6 | ~100 | Same view-after-owners rule. Cures checklist row 13. |
-| 16 | Region list | 7 | ~160 | Same view-after-owners rule. |
-| 17 | Starting view | 9, view uses 1 | ~40 | Same view-after-owners rule. `openRun` stays with the run controller. |
-| 18 | Subjects host, `src/subjects/shared/SubjectsHost.tsx` | 10 | ~180 | Same view-after-owners rule. Cures checklist row 21. Tied with the challenge menu at 10 rows. |
-| 19 | Challenge menu | 10 | ~60 | Same view-after-owners rule. Tied with the subjects host at 10 rows. |
-| 20 | Play and PlayLoaded | 23 | ~2370 | Cures checklist row 19. Extract the high-contrast toggle as a slot before this step and Home. |
-| 21 | Home, Choose and heroes | 28 | ~1270 | |
+| 4 | Age-profile hook and overlay host | 2 | ~150 | Cures checklist rows 1-6. Done in TD-06.6 (`use-age-profile-host.tsx` in `src/components/age-profile/`); the composer's one leftover host import is the new baseline row the §2 preamble allows, cleared in the last PR. |
+| 5 | Session hook, idle watchdog, discarded notice | 3 | ~220 | Done in TD-06.7 (`use-shell-session.ts` in `src/components/`). |
+| 6 | Overlay queue: first-visit, tutorial or invite, celebration or cleared | 3 | ~200 | Done in TD-06.7 (`use-overlay-queue.tsx` in `src/components/`). |
+| 7 | Run controller (`commit`, `openRun`, `startReview`) | 3 | ~350 | Pulled forward of the challenge hook. B had placed this after a 5-row step. Done in TD-06.7 (`use-run-controller.ts` in `src/components/`). |
+| 8 | Map-mode hook in `src/map` | 4 | ~280 | Cures checklist rows 14-18 and 20. Done in TD-06.8 (`use-map-mode.ts` in `src/map/`; `map-options` and the satellite view types moved down to `src/lib`, the tile-fallback shim is deleted. `capability.ts` stays in `src/map`: its default storage path goes through the platform storage port, which the domain layer may not import — the hook imports it same-area instead). |
+| 9 | Challenge receive and preview hook | 5 | ~280 | Done in TD-06.9 (`use-challenge-surface.ts` in `src/components/`; the router hook keeps receiving the two setters from it). |
+| 10 | Router hook and remaining boot, `inAppScreen` and hash or history | 6 | ~700 | Hook extract only. The file stays in `src/components/`. Done in TD-06.7 (`use-shell-router.ts` in `src/components/`). |
+| 11 | Challenge welcome | 3 | ~170 | Views start here, after their state owners exist. Then fewest shared-state rows first among views. Done in TD-06.9 (`challenge-welcome.tsx` in `src/components/`; the composer keeps the overlay call site). |
+| 12 | Challenge complete and verdict | 3 | ~675 | Same view-after-owners rule. Done in TD-06.9 (`challenge-complete.tsx` in `src/components/`; the poster/video URLs and the end-of-flow HomeButton arrive as slots from the composer; registry `challenge-complete` row retargets). Cure round 2: the page shell and the verdict settle flags live in `ChallengeCompleteShell` in `game-app.tsx` (already in `pageLocalMain`), restoring shell-ban to 6 — the first cut had lifted the flags to the PlayLoaded branch, which regressed two friend-challenge specs, and the round-1 shell file grew the baseline and was reverted. |
+| 13 | Review complete | 4 | ~85 | Same view-after-owners rule. Done in TD-06.12 (`review-complete.tsx` in `src/components/`; the composer keeps the `<main>` wrapper at the call site, so no new pageLocalMain row; registry `review-complete` row retargets). |
+| 14 | Cold Trail host, `src/game/coldtrail/ColdTrailHost.tsx` | 4 | ~110 | Same view-after-owners rule. Cures checklist row 12. Done in TD-06.10 (`ColdTrailHost.tsx` in `src/game/coldtrail/` owns the lazy `TrailScreen` and the leave wiring — the persisted-flag clear plus the shell close callback; the composer's render site keeps the Suspense + `MapErrorBoundary` wrappers, and its one leftover host import is the new baseline row the §2 preamble allows, cleared in the last PR). |
+| 15 | GeoDetective host, `src/game/loop/GeoDetectiveHost.tsx` | 6 | ~100 | Same view-after-owners rule. Cures checklist row 13. Done in TD-06.11 (`GeoDetectiveHost.tsx` in `src/game/loop/` owns the lazy `LoopScreen` and the leave wiring — the persisted-flag clear plus the shell close callback; the shell's celebration callback passes through untouched; the composer's render site keeps the Suspense + `MapErrorBoundary` wrappers, and its one leftover host import is the new baseline row the §2 preamble allows, cleared in the last PR). |
+| 16 | Region list | 7 | ~160 | Same view-after-owners rule. Done in TD-06.13 (`region-list.tsx` in `src/components/`; the composer keeps the `<main>` wrapper at each call site, so no new pageLocalMain row; registry `region-list` row retargets). |
+| 17 | Starting view | 9, view uses 1 | ~40 | Same view-after-owners rule. `openRun` stays with the run controller. Done in TD-06.13 (`StartingView` in `src/components/region-list.tsx`; the composer keeps the `<main>` wrapper at the call site). |
+| 18 | Subjects host, `src/subjects/shared/SubjectsHost.tsx` | 10 | ~180 | Same view-after-owners rule. Cures checklist row 21. Tied with the challenge menu at 10 rows. Done in TD-06.14 (`SubjectsHost.tsx` in `src/subjects/shared/` owns the lazy `SubjectPicker`; the composer's render site keeps the Suspense + `MapErrorBoundary` wrappers, and the layer-baseline key swaps count-neutrally to `SubjectsHost`). SubjectCase / SubjectPicker keep their `pageLocalMain` rows: their `<main>` carries screen-specific classes (`mode-screen`, `why-learn-screen`, `subject-picker-screen` / `subject-case-screen`) and data attributes PageShell cannot express — curing them would be a visual change. |
+| 19 | Challenge menu | 10 | ~60 | Same view-after-owners rule. Tied with the subjects host at 10 rows. Done in TD-06.9 (`challenge-menu.tsx` in `src/components/`; the composer keeps the `<main>` shell and HomeButton, the boot notice arrives as a slot, and the tap sound wraps the pick). |
+| 20 | Play and PlayLoaded | 23 | ~2370 | Cures checklist row 19. Extract the high-contrast toggle as a slot before this step and Home. Done in TD-06.15a (`high-contrast-toggle.tsx` in `src/components/`; Play and Home render it directly). Done in TD-06.15b (PR B): Play, PlayLoaded and ChallengeCompleteShell in `src/components/` (`play.tsx`, `play-loaded.tsx`, `challenge-complete-shell.tsx`); the lazy SatelliteMap lives in `src/map/satellite-map-host.tsx` and arrives as a `mapHost` slot. Per Veeresh's ruling (2026-11-27) the shell owns the only `<main>` — the extracted files render sections carrying the branch classes, and game-app.tsx wraps the `<Play>` call site in a plain `<main>`; the pageLocalMain allowlist is untouched. |
+| 21 | Home, Choose and heroes | 28 | ~1270 | Done in TD-06.16 (PR B): `Choose` in `src/components/choose.tsx` (with the lazy `StorytellerHomeHost` / `JournalPlayer` / `HomeGlobe` factories and the territory prefetch); `HeroTrailOverlay`, `HeroTrekkerOverlay` and `AtlasBackdrop` in `src/components/hero-overlays.tsx`. Per Veeresh's ruling (2026-11-27) the shell owns the only `<main>` — Choose renders a `<section>` carrying the `atlas-home home-v5` classes, and game-app.tsx wraps the `<Choose>` call site in a plain `<main>`; the pageLocalMain allowlist is untouched; registry `home` row retargets to choose.tsx. The picker block stays as-is (PR C removes it). |
+| 18a | Run storage helpers, `src/routes/-game-app/run-storage.ts` | 0 | ~215 | First cut of the routes-era composer. The saved-game readers and clearers (`readRunFrom`, `readRun`, `readMc2Run`, `clearMc2Run`, `readMc3Run`, `clearMc3Run`, `clearDrop`) and `poolForRunStart` move verbatim beside the composer: they drive the platform storage port (layer 3), so the domain (layer 2) cannot hold them, and the composer is their only consumer. Done in TD-06.18a (composer 2,259 → 2,045 lines; the fail-closed reads are covered by `run-storage.test.ts` beside the module). |
+| 18b | Remaining composer helpers, `src/routes/-game-app/` modules | 0 | ~165 | Second cut of the routes-era composer: the rest of its top-level helpers move verbatim beside it — `SessionLoadingFallback` (`session-loading-fallback.tsx`), the story / on-device model cluster (`story-rewrite.ts`: `ModelAvailability`, `NanoSession`, `LanguageModelGlobal`, `isLanguageModel`, `readLanguageModel`, `asAvailability`, `modelAvailability`, `readCachedStory`, `writeCachedStory`, `askRewrite`, `revealStory`), the picker `Menu` type (`menu.ts`), `globeTierSplitFor` (`globe-tier-split.ts`), and `BAND_LABELS` / `startNoticeTarget` (`start-notice.ts`). The story cluster drives the platform storage port (layer 3), so the domain (layer 2) cannot hold it; the composer is every module's only consumer. The composer keeps only `GameApp`, its imports, and the `__meridian_ready` global; the two orphan JSDoc blocks at its tail stay for TD-06.19b. Done in TD-06.18b (composer 2,045 → 1,880 lines; `start-notice.test.ts` and the story-cache fail-closed tests sit beside their modules, and `no-composer-import.test.ts` guards the cycle `lint:arch` cannot see: only `src/routes/index.tsx` may import the composer itself). |
+| 19b | Shell notices, `src/routes/-game-app/-shell-notices.tsx` | 0 | ~250 | Third cut of the routes-era composer: the notice elements move verbatim beside it — the reset and idle toasts, the map-mode announcer, the in-run start notice, the load / discarded-run / idle / map-switch / auto-scout / challenge-boot notices, the challenge welcome card and the first-visit prompt queue — built by two pure functions (`buildPreBootNotices` before the `if (!ready)` boot return, `buildShellNotices` once after it; no hooks, so the boot path stays hook-safe). The composer keeps all notice state and every placement site in the same position (the announcer is still the first child of the final return; the discarded-run announcer is still always mounted on Home). The two orphan JSDoc blocks at the composer's tail are placed: the mc2 welcome note moves with the welcome card into the module, and the review-session note joins `src/components/review-complete.tsx`. The chunk-reload toast stays in the composer until TD-06.20. Done in TD-06.19b (composer 1,880 → 1,670 lines; `shell-notices.test.ts` beside the module renders every notice on and off and pins the announcer order). |
 | last | Move the remaining thin router to `src/routes`. Retarget `index.tsx` and the `Drop` type import. Rewrite any relative imports still on the file. | 0 | remaining glue | Only once the file routes and holds no screen state. Cures leftover slot imports (rows 7-11) from layer 6. |
 
 ## 5. Statechart of top-level screen routing

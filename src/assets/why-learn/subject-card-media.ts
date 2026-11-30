@@ -1,4 +1,3 @@
-import type { CardFilmMedia } from "@/lib/card-film-media";
 import mathVideoUrl from "./math-film.mp4";
 import mathPosterUrl from "./math-poster.webp";
 import mathStillUrl from "./math-still.webp";
@@ -22,7 +21,7 @@ import globeStillUrl from "../home-v5/globe-fallback.webp";
  * picker's card pictures, kept beside why-learn-art.ts the way
  * src/assets/home-v5/card-media.ts serves the home cards. Every card
  * renders through the one shared CardFilm component
- * (src/components/card-film.tsx), which takes each card's film, poster
+ * (src/components/ui/card-film.tsx), which takes each card's film, poster
  * and still from here and nowhere else — a re-animated take ships by
  * replacing the files beside this module, never by editing component
  * code.
@@ -60,7 +59,10 @@ import globeStillUrl from "../home-v5/globe-fallback.webp";
  * townscape's buildings include a church tower, standing as one
  * piece of town architecture among the houses.
  */
-export const SUBJECT_CARD_MEDIA: Record<string, CardFilmMedia> = {
+export const SUBJECT_CARD_MEDIA: Record<
+  string,
+  { videoUrl: string; posterUrl: string; stillUrl: string }
+> = {
   math: { videoUrl: mathVideoUrl, posterUrl: mathPosterUrl, stillUrl: mathStillUrl },
   physics: { videoUrl: physicsVideoUrl, posterUrl: physicsPosterUrl, stillUrl: physicsStillUrl },
   chemistry: {

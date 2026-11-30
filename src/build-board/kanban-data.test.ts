@@ -5,10 +5,12 @@ import pullsFixture from "./__fixtures__/github/pulls-by-number.json" with { typ
 import snapshotJson from "./kanban.json" with { type: "json" };
 import {
   applyOverlay,
+  boardCensus,
   COLUMNS,
   columnForPull,
   columnRank,
   deriveBoardItems,
+  deriveBugCards,
   extractItemKey,
   extractStoryNums,
   extractSubtaskNums,
@@ -17,13 +19,18 @@ import {
   laneCounts,
   laneForItem,
   loadSnapshot,
+  standingForPulls,
+  storyNumOf,
   storyRollup,
   storySeatTags,
   type Column,
+  type DerivedCard,
   type PullInfo,
   type Snapshot,
   type Subtask,
+  unledgeredCards,
 } from "./kanban-data.ts";
+import { PR_NUMBER_MAP, mappedIdsFor } from "./pr-number-map.ts";
 import { parseGithubBranches, parseGithubPull } from "./kanban-live.ts";
 
 /* The recorded GitHub state (fixtures/github, recorded 2026-11-23)
@@ -88,18 +95,18 @@ function pullsOf(...entries: [number, Partial<PullInfo>][]): Map<number, PullInf
 }
 
 describe("loadSnapshot (schema v2)", () => {
-  it("loads the seeded kanban.json: 18 stories, 45 subtasks", () => {
+  it("loads the seeded kanban.json: 18 stories, 59 subtasks", () => {
     const snap = snapshot();
     assert.equal(snap.stories.length, 18);
-    assert.equal(snap.subtasks.length, 45);
-    assert.equal(new Set(snap.subtasks.map((s) => s.id)).size, 45);
+    assert.equal(snap.subtasks.length, 59);
+    assert.equal(new Set(snap.subtasks.map((s) => s.id)).size, 59);
     assert.deepEqual(
       {
         noRawIo: snap.gaugeInfo.noRawIo.now,
         noUpwardImport: snap.gaugeInfo.noUpwardImport.now,
         shellBan: snap.gaugeInfo.shellBan.now,
       },
-      { noRawIo: 45, noUpwardImport: 129, shellBan: 14 },
+      { noRawIo: 0, noUpwardImport: 0, shellBan: 1 },
     );
     assert.equal(snap.gaugeInfo.noRawIo.start, 178);
     assert.equal(snap.gaugeInfo.noUpwardImport.start, 154);
@@ -189,12 +196,26 @@ describe("loadSnapshot (schema v2)", () => {
         "arch-imports.batch-a": "TD-04.1",
         "arch-imports.rulings": "TD-04.2",
         "arch-imports.subject-contracts": "TD-04.3",
+        "arch-imports.clue-card-down": "TD-04.4a",
+        "arch-imports.settings-pieces-down": "TD-04.4b",
+        "arch-imports.subject-case-config": "TD-04.4c",
+        "arch-imports.imports-hard-zero": "TD-04.4d",
         "arch-shell.nav-tests": "TD-05.1",
         "arch-shell.sweep": "TD-05.2",
         "arch-split.map": "TD-06.1",
         "arch-split.size-budget": "TD-06.2",
         "arch-split.modules": "TD-06.3",
         "arch-split.router": "TD-06.4",
+        "arch-split.run-storage-out": "TD-06.18a",
+        "arch-split.helpers-out": "TD-06.18b",
+        "arch-split.screen-character-seam": "TD-06.19a",
+        "arch-split.shell-notices-out": "TD-06.19b",
+        "arch-split.session-frame-registry": "TD-06.19c",
+        "arch-split.home-frame-out": "TD-06.19d",
+        "arch-split.boot-hooks": "TD-06.20a",
+        "arch-split.run-flow-hook": "TD-06.20b",
+        "arch-split.home-actions-hook": "TD-06.20c",
+        "arch-split.shell-main-zero": "TD-06.20d",
         "arch-gates.contracts": "TD-07.1",
         "arch-gates.flip": "TD-07.2",
         "arch-pages.retire": "TD-09.1",
@@ -253,8 +274,15 @@ describe("applyOverlay on the recorded fixtures", () => {
       counts[s.lane] ??= { Backlog: 0, Blocked: 0, "In progress": 0, "In review": 0, Done: 0 };
       counts[s.lane][s.col] += 1;
     }
+    // TD-08.7 commit 4: the live column wins in both directions,
+    // so arch-ports.game-app moves In review → In progress on
+    // the open draft PR 571. Every other subtask keeps its
+    // filed column on the recorded state — except the three
+    // TD-04.4 cards filed Done on their closes PR #642: the
+    // recorded fixtures predate #642, so on this window they
+    // fall back to Backlog, not verified live (TD-08.8).
     assert.deepEqual(counts["architecture"], {
-      Backlog: 3, Blocked: 8, "In progress": 0, "In review": 1, Done: 11,
+      Backlog: 17, Blocked: 8, "In progress": 1, "In review": 0, Done: 11,
     });
     assert.deepEqual(counts["tech-debt"], {
       Backlog: 11, Blocked: 4, "In progress": 0, "In review": 0, Done: 0,
@@ -262,10 +290,15 @@ describe("applyOverlay on the recorded fixtures", () => {
     assert.deepEqual(counts["product"], {
       Backlog: 5, Blocked: 2, "In progress": 0, "In review": 0, Done: 0,
     });
-    // No subtask moves at all on the recorded state.
-    for (const s of out) {
-      assert.equal(s.col, snap.subtasks.find((x) => x.id === s.id)?.col, s.id);
-    }
+    const moved = out
+      .filter((s) => s.col !== snap.subtasks.find((x) => x.id === s.id)?.col)
+      .map((s) => `${s.id}: ${snap.subtasks.find((x) => x.id === s.id)?.col} -> ${s.col}`);
+    assert.deepEqual(moved, [
+      "arch-ports.game-app: In review -> In progress",
+      "arch-imports.clue-card-down: Done -> Backlog",
+      "arch-imports.settings-pieces-down: Done -> Backlog",
+      "arch-imports.subject-case-config: Done -> Backlog",
+    ]);
   });
 
   it("keeps the 7 FINDINGS §1 subtasks in their snapshot columns (their PRs are ref, not closes)", () => {
@@ -289,16 +322,16 @@ describe("applyOverlay on the recorded fixtures", () => {
     }
   });
 
-  it("forward only: PR 571 is an open draft, but its subtask stays In review", () => {
+  it("live evidence wins both ways: PR 571 is an open draft, so its subtask is In progress (TD-08.7)", () => {
     const snap = snapshot();
     const task = snap.subtasks.find((s) => s.id === "arch-ports.game-app");
     assert.ok(task);
     assert.equal(task.col, "In review");
     const [out] = applyOverlay([task], fixturePulls(), fixtureBranches());
-    assert.equal(out.col, "In review");
+    assert.equal(out.col, "In progress");
   });
 
-  it("a closed-unmerged closes PR keeps the column and adds the note", () => {
+  it("a closed-unmerged closes PR moves its subtask to Backlog and adds the note (TD-08.7)", () => {
     const task = makeSubtask({
       col: "In review",
       prs: [{ number: 571, role: "closes", href: "https://example.test/pull/571" }],
@@ -308,7 +341,7 @@ describe("applyOverlay on the recorded fixtures", () => {
       pullsOf([571, { state: "closed", merged: false }]),
       new Set(),
     );
-    assert.equal(out.col, "In review");
+    assert.equal(out.col, "Backlog");
     assert.equal(out.note, "closed unmerged");
   });
 
@@ -359,7 +392,7 @@ describe("applyOverlay on the recorded fixtures", () => {
     assert.equal(out.note, undefined);
   });
 
-  it("work branches: exact and prefix matches give In progress, never a step back", () => {
+  it("work branches: exact and prefix matches give In progress, and live evidence wins both ways (TD-08.7)", () => {
     const exact = makeSubtask({
       branches: [{ name: "feat/work", role: "work", match: "exact", href: null }],
     });
@@ -375,7 +408,7 @@ describe("applyOverlay on the recorded fixtures", () => {
       branches: [{ name: "feat/work", role: "work", match: "exact", href: null }],
     });
     const [c] = applyOverlay([reviewing], new Map(), new Set(["feat/work"]));
-    assert.equal(c.col, "In review");
+    assert.equal(c.col, "In progress");
   });
 
   it("does not mutate the input subtasks", () => {
@@ -384,6 +417,75 @@ describe("applyOverlay on the recorded fixtures", () => {
     });
     applyOverlay([task], pullsOf([10, { state: "closed", merged: true }]), new Set());
     assert.equal(task.col, "Backlog");
+  });
+});
+
+describe("applyOverlay without live evidence (TD-08.7)", () => {
+  it("a filed Done with no evidence falls back to Backlog, marked not verified live", () => {
+    const [out] = applyOverlay(
+      [makeSubtask({ col: "Done" })],
+      new Map(),
+      new Set(),
+    );
+    assert.equal(out.col, "Backlog");
+    assert.equal(out.note, "not verified live");
+  });
+
+  it("a filed In review or In progress with no evidence falls back the same way", () => {
+    for (const col of ["In review", "In progress"] as const) {
+      const [out] = applyOverlay([makeSubtask({ col })], new Map(), new Set());
+      assert.equal(out.col, "Backlog");
+      assert.equal(out.note, "not verified live");
+    }
+  });
+
+  it("a filed Backlog or Blocked with no evidence stands, with no note", () => {
+    for (const col of ["Backlog", "Blocked"] as const) {
+      const [out] = applyOverlay([makeSubtask({ col })], new Map(), new Set());
+      assert.equal(out.col, col);
+      assert.equal(out.note, undefined);
+    }
+  });
+
+  it("evidence beats the fallback: a merged PR still means Done", () => {
+    const [out] = applyOverlay(
+      [makeSubtask({ col: "Done", prs: [{ number: 10, role: "closes", href: "https://example.test/pull/10" }] })],
+      pullsOf([10, { state: "closed", merged: true }]),
+      new Set(),
+    );
+    assert.equal(out.col, "Done");
+    assert.equal(out.note, undefined);
+  });
+});
+
+describe("unledgeredCards (TD-08.7)", () => {
+  const card = (id: string, num: string | null): DerivedCard => ({
+    id,
+    num,
+    title: id,
+    col: "Backlog",
+    lane: "product",
+    prs: [],
+    seatTags: [],
+    unnumbered: num === null,
+  });
+
+  it("folds a card whose id matches a ledger subtask num, keeps the rest", () => {
+    const subtasks = [makeSubtask({ num: "TD-08.4" }), makeSubtask({ num: "TD-01.1" })];
+    const cards = unledgeredCards(
+      [card("TD-08.4", "TD-08.4"), card("FW-99.9", "FW-99.9"), card("unnumbered:pr:1", null)],
+      subtasks,
+    );
+    assert.deepEqual(
+      cards.map((c) => c.id),
+      ["FW-99.9", "unnumbered:pr:1"],
+    );
+  });
+
+  it("a card keyed by a ledger story num stays as an extra", () => {
+    const subtasks = [makeSubtask({ num: "TD-08.4" })];
+    const cards = unledgeredCards([card("TD-08", "TD-08")], subtasks);
+    assert.equal(cards.length, 1);
   });
 });
 
@@ -397,6 +499,15 @@ describe("extractSubtaskNums", () => {
     assert.deepEqual(extractSubtaskNums("xTD-01.1"), []);
     assert.deepEqual(extractSubtaskNums("td-09.1 and TD-09.1 again"), ["TD-09.1"]);
     assert.deepEqual(extractSubtaskNums("fw-08.1"), ["FW-08.1"]);
+  });
+
+  it("reads a letter-suffixed sub-id (TD-08.8) without loosening the boundary", () => {
+    assert.deepEqual(extractSubtaskNums("refactor (TD-06.18a)"), ["TD-06.18A"]);
+    assert.deepEqual(extractSubtaskNums("TD-04.4a and td-04.4d"), ["TD-04.4A", "TD-04.4D"]);
+    // The suffix is one letter: a second letter ends the id, so no hit.
+    assert.deepEqual(extractSubtaskNums("TD-04.4ab"), []);
+    // TD-01.1 is still not a hit inside TD-01.10.
+    assert.deepEqual(extractSubtaskNums("TD-01.10"), ["TD-01.10"]);
   });
 });
 
@@ -472,7 +583,7 @@ describe("applyOverlay numbered pulls and branches", () => {
     assert.equal(noted.note, "closed unmerged");
   });
 
-  it("stays forward-only when the auto signal ranks lower", () => {
+  it("live evidence wins both ways when the auto signal ranks lower (TD-08.7)", () => {
     const reviewing = makeSubtask({
       num: "FW-08.1",
       col: "In review",
@@ -482,7 +593,7 @@ describe("applyOverlay numbered pulls and branches", () => {
       pullsOf([3, { state: "open", draft: true, headRef: "feat/fw-08.1-globe" }]),
       new Set(["feat/fw-08.1-globe"]),
     );
-    assert.equal(out.col, "In review");
+    assert.equal(out.col, "In progress");
     assert.equal(out.note, undefined);
   });
 
@@ -589,7 +700,7 @@ describe("storyRollup", () => {
       Backlog: 7, Blocked: 0, "In progress": 0, "In review": 0, Done: 0,
     });
     assert.deepEqual(counts["architecture"], {
-      Backlog: 2, Blocked: 3, "In progress": 0, "In review": 1, Done: 2,
+      Backlog: 4, Blocked: 1, "In progress": 0, "In review": 1, Done: 2,
     });
     assert.deepEqual(counts["product"], {
       Backlog: 3, Blocked: 0, "In progress": 0, "In review": 0, Done: 0,
@@ -611,16 +722,18 @@ describe("storyRollup", () => {
 });
 
 describe("freeToClaim", () => {
-  it("returns exactly the 18 free subtasks on the snapshot", () => {
+  it("returns exactly the 20 free subtasks on the snapshot", () => {
     const snap = snapshot();
     const free = freeToClaim(snap.subtasks, snap.hotFiles);
-    assert.equal(free.length, 18);
+    assert.equal(free.length, 20);
     assert.deepEqual(
       free.map((s) => s.id).sort(),
       [
+        "arch-imports.imports-hard-zero",
         "arch-pages.retire",
         "arch-ports.storyteller-home",
         "arch-shell.sweep",
+        "arch-split.screen-character-seam",
         "prod-3d.globe",
         "prod-grow.adult-band",
         "prod-grow.pennant",
@@ -698,7 +811,7 @@ describe("laneCounts", () => {
   it("totals subtasks per lane on the real seed", () => {
     assert.deepEqual(laneCounts(snapshot().subtasks), {
       "tech-debt": 15,
-      architecture: 23,
+      architecture: 37,
       product: 7,
     });
   });
@@ -742,7 +855,7 @@ describe("deriveBoardItems", () => {
     });
   });
 
-  it("keeps the most advanced column when several pulls share one item", () => {
+  it("resolves several pulls on one item by the whole-set rule (TD-08.7)", () => {
     const pulls = new Map<number, PullInfo>([
       [40, pull({ title: "draft TD-11.1", draft: true, state: "open" })],
       [41, pull({ title: "review TD-11.1", draft: false, state: "open", labels: ["C:Atlas"] })],
@@ -758,7 +871,10 @@ describe("deriveBoardItems", () => {
     assert.equal(byNum.get("TD-11.1")?.title, "draft TD-11.1");
     assert.deepEqual(byNum.get("TD-11.1")?.seatTags, ["C:Atlas"]);
     assert.equal(byNum.get("TD-12.2")?.col, "Blocked");
-    assert.equal(byNum.get("TD-09.1")?.col, "Done");
+    // TD-08.7 changed this: a merged pull plus an open pull is
+    // In review, not Done — the old most-advanced rule let one
+    // merged pull declare the card finished.
+    assert.equal(byNum.get("TD-09.1")?.col, "In review");
     assert.deepEqual(byNum.get("TD-09.1")?.prs.map((pr) => pr.number), [44, 45]);
   });
 
@@ -775,28 +891,45 @@ describe("deriveBoardItems", () => {
   });
 
   it("counts a numbered branch with no pull as In progress", () => {
-    const cards = deriveBoardItems(new Map(), new Set(["chore/td-08.4-kanban-github-derived"]));
+    const cards = deriveBoardItems(
+      new Map(),
+      new Set(["chore/td-08.4-kanban-github-derived"]),
+      snapshot(),
+    );
     assert.equal(cards.length, 1);
     assert.equal(cards[0]?.num, "TD-08.4");
     assert.equal(cards[0]?.col, "In progress");
+    // TD-08 is not a ledger story, so TD-08.4 keeps the heuristic.
     assert.equal(cards[0]?.lane, "tech-debt");
     assert.equal(cards[0]?.title, "chore/td-08.4-kanban-github-derived");
   });
 
-  it("lanes TD as tech-debt, arch and phase as architecture, and the rest as product", () => {
+  it("uses the ledger lane, else the parent story, else the heuristic", () => {
+    const snap = snapshot();
+    // TD-04.2 is architecture in the ledger, even when the text says phase.
+    assert.equal(laneForItem("TD-04.2", ["phase1/rules"], snap), "architecture");
+    // TD-06.6 is not a ledger row; it inherits architecture from TD-06.
+    assert.equal(laneForItem("TD-06.6", ["phase2/td-06.6-age-host"], snap), "architecture");
+    // No parent story: TD-08.1 stays tech-debt. TD-10.5 inherits TD-10.
+    assert.equal(laneForItem("TD-08.1", [], snap), "tech-debt");
+    assert.equal(laneForItem("TD-10.5", [], snap), "tech-debt");
+    assert.equal(laneForItem("FW-11.1", ["feat/fw-11.1-lighthouse"], snap), "product");
+    assert.equal(laneForItem(null, ["arch-pages"], snap), "architecture");
+    assert.equal(laneForItem(null, ["phase2/shell-sweep"], snap), "architecture");
+    // Without a snapshot the heuristic is unchanged: TD beats phase text.
     assert.equal(laneForItem("TD-04.2", ["phase1/rules"]), "tech-debt");
-    assert.equal(laneForItem("FW-11.1", ["feat/fw-11.1-lighthouse"]), "product");
-    assert.equal(laneForItem(null, ["arch-pages"]), "architecture");
-    assert.equal(laneForItem(null, ["phase2/shell-sweep"]), "architecture");
     const cards = deriveBoardItems(
       new Map([
         [1, pull({ title: "Phase 2 shell", headRef: "phase2/shell-sweep" })],
         [2, pull({ title: "FW-99.9 not in the ledger" })],
+        [3, pull({ title: "TD-06.6 age-profile host", headRef: "phase2/td-06.6-age-host" })],
       ]),
       new Set(),
+      snap,
     );
     assert.equal(cards.find((card) => card.unnumbered)?.lane, "architecture");
     assert.equal(cards.find((card) => card.num === "FW-99.9")?.lane, "product");
+    assert.equal(cards.find((card) => card.num === "TD-06.6")?.lane, "architecture");
     assert.equal(cards.find((card) => card.num === "FW-99.9")?.col, "In review");
   });
 
@@ -809,5 +942,465 @@ describe("deriveBoardItems", () => {
     assert.equal(cards[0]?.col, "Backlog");
     assert.equal(cards[0]?.note, "closed unmerged");
     assert.equal(cards.some((card) => card.num === "TD-01.1"), false);
+  });
+});
+
+describe("standingForPulls (TD-08.7 whole-set rule)", () => {
+  const pull = (info: Partial<PullInfo>): PullInfo => ({
+    state: "open",
+    draft: false,
+    merged: false,
+    ...info,
+  });
+  const closesHref = (number: number) => `https://example.test/pull/${number}`;
+
+  it("needs every pull settled for Done", () => {
+    assert.deepEqual(standingForPulls([pull({ state: "closed", merged: true })]), {
+      col: "Done",
+    });
+    assert.deepEqual(
+      standingForPulls([
+        pull({ state: "closed", merged: true }),
+        pull({ state: "closed", merged: false }),
+      ]),
+      { col: "Done" },
+    );
+    assert.deepEqual(standingForPulls([pull({ state: "closed", merged: false })]), {
+      col: "Backlog",
+      note: "closed unmerged",
+    });
+    assert.deepEqual(
+      standingForPulls([
+        pull({ state: "closed", merged: true }),
+        pull({ state: "open", draft: true }),
+      ]),
+      { col: "In progress" },
+    );
+    assert.deepEqual(
+      standingForPulls([
+        pull({ state: "closed", merged: true }),
+        pull({ state: "open", draft: false }),
+      ]),
+      { col: "In review" },
+    );
+    assert.deepEqual(
+      standingForPulls([pull({ state: "closed", merged: true, labels: ["C:blocked"] })]),
+      { col: "Blocked" },
+    );
+    assert.deepEqual(standingForPulls([]), { col: "Backlog" });
+  });
+
+  it("TD-06.9 shape: merged PRs plus open drafts stay In progress, not Done", () => {
+    const pulls = new Map<number, PullInfo>([
+      [626, pull({ title: "TD-06.9 challenge surface", state: "closed", merged: true })],
+      [631, pull({ title: "TD-06.9 challenge surface", state: "closed", merged: true })],
+      [630, pull({ title: "TD-06.9 challenge surface", state: "open", draft: true })],
+      [632, pull({ title: "TD-06.9 challenge surface", state: "open", draft: true })],
+    ]);
+    const cards = deriveBoardItems(pulls, new Set());
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0]?.num, "TD-06.9");
+    assert.equal(cards[0]?.col, "In progress");
+    assert.deepEqual(
+      cards[0]?.prs.map((pr) => pr.number),
+      [626, 631, 630, 632],
+    );
+  });
+
+  it("TD-06.9 shape with an open non-draft is In review", () => {
+    const pulls = new Map<number, PullInfo>([
+      [626, pull({ title: "TD-06.9 challenge surface", state: "closed", merged: true })],
+      [632, pull({ title: "TD-06.9 challenge surface", state: "open", draft: false })],
+    ]);
+    const [card] = deriveBoardItems(pulls, new Set());
+    assert.equal(card?.col, "In review");
+  });
+
+  it("TD-05.4 shape: one merged plus one open draft is In progress", () => {
+    const pulls = new Map<number, PullInfo>([
+      [1, pull({ title: "TD-05.4 first", state: "closed", merged: true })],
+      [2, pull({ title: "TD-05.4 second", state: "open", draft: true })],
+    ]);
+    const [card] = deriveBoardItems(pulls, new Set());
+    assert.equal(card?.num, "TD-05.4");
+    assert.equal(card?.col, "In progress");
+  });
+
+  it("TD-06.9 shape through the overlay: open drafts hold the card at In progress", () => {
+    const task = makeSubtask({
+      col: "Backlog",
+      prs: [626, 631, 630, 632].map((number) => ({
+        number,
+        role: "closes" as const,
+        href: closesHref(number),
+      })),
+    });
+    const [out] = applyOverlay(
+      [task],
+      pullsOf(
+        [626, { state: "closed", merged: true }],
+        [631, { state: "closed", merged: true }],
+        [630, { state: "open", draft: true }],
+        [632, { state: "open", draft: true }],
+      ),
+      new Set(),
+    );
+    assert.equal(out.col, "In progress");
+  });
+
+  it("all merged through the overlay is Done", () => {
+    const task = makeSubtask({
+      col: "Backlog",
+      prs: [10, 11].map((number) => ({
+        number,
+        role: "closes" as const,
+        href: closesHref(number),
+      })),
+    });
+    const [done] = applyOverlay(
+      [task],
+      pullsOf(
+        [10, { state: "closed", merged: true }],
+        [11, { state: "closed", merged: true }],
+      ),
+      new Set(),
+    );
+    assert.equal(done.col, "Done");
+  });
+
+  it("a blocked label wins on a derived card", () => {
+    // The overlay's forward-only clamp (rank Blocked = Backlog)
+    // keeps this from the snapshot until commit 4 removes the
+    // clamp for evidenced subtasks; the shared rule itself
+    // already returns Blocked, asserted above.
+    const pulls = new Map<number, PullInfo>([
+      [20, pull({ title: "TD-06.9 blocked", state: "closed", merged: true })],
+      [21, pull({ title: "TD-06.9 blocked", state: "open", draft: false, labels: ["blocked"] })],
+    ]);
+    const [card] = deriveBoardItems(pulls, new Set());
+    assert.equal(card?.col, "Blocked");
+  });
+});
+
+describe("deriveBugCards (TD-08.7)", () => {
+  const issue = (number: number, title = `bug ${number}`) => ({
+    number,
+    title,
+    htmlUrl: `https://github.com/veeresh-bikkaneti/Meridian/issues/${number}`,
+  });
+  const issuesOf = (...numbers: number[]) =>
+    new Map(numbers.map((n) => [n, issue(n)]));
+  const pullsOf = (...rows: [number, Partial<PullInfo>][]) =>
+    new Map(rows.map(([n, info]) => [n, { state: "open", draft: false, merged: false, ...info } as PullInfo]));
+
+  it("files bugs Backlog under the product lane, sorted by number", () => {
+    const cards = deriveBugCards(issuesOf(590, 478), new Map());
+    assert.deepEqual(
+      cards.map((c) => c.issue.number),
+      [478, 590],
+    );
+    assert.ok(cards.every((c) => c.col === "Backlog" && c.lane === "product"));
+    assert.deepEqual(cards[0]?.linkedPrs, []);
+  });
+
+  it("an open pull mentioning #N in its title or head ref moves the bug to In progress", () => {
+    const byTitle = deriveBugCards(
+      issuesOf(590),
+      pullsOf([10, { title: "fix: crash on load, refs #590" }]),
+    );
+    assert.equal(byTitle[0]?.col, "In progress");
+    assert.deepEqual(byTitle[0]?.linkedPrs, [10]);
+    const byRef = deriveBugCards(
+      issuesOf(590),
+      pullsOf([11, { headRef: "fix/crash-590", title: "fix: crash" }]),
+    );
+    // The head ref carries "590" without "#", so it does not count.
+    assert.equal(byRef[0]?.col, "Backlog");
+    const byHashRef = deriveBugCards(
+      issuesOf(590),
+      pullsOf([12, { headRef: "fix/#590-crash" }]),
+    );
+    assert.equal(byHashRef[0]?.col, "In progress");
+  });
+
+  it("a merged pull that only says Refs #N does not move the bug", () => {
+    const cards = deriveBugCards(
+      issuesOf(590),
+      pullsOf([10, { state: "closed", merged: true, title: "Refs #590, landed" }]),
+    );
+    assert.equal(cards[0]?.col, "Backlog");
+    assert.deepEqual(cards[0]?.linkedPrs, []);
+  });
+
+  it("does not match a longer number: #5901 and #1590 are not #590", () => {
+    const cards = deriveBugCards(
+      issuesOf(590),
+      pullsOf(
+        [10, { title: "fix #5901" }],
+        [11, { title: "fix #1590" }],
+        [12, { title: "fix (#590)" }],
+      ),
+    );
+    assert.equal(cards[0]?.col, "In progress");
+    assert.deepEqual(cards[0]?.linkedPrs, [12]);
+  });
+
+  it("a bug the ledger already links still gets its own card", () => {
+    // deriveBugCards is ledger-blind by design: #478 keeps its
+    // ledger chip, and still appears as a bug card.
+    const cards = deriveBugCards(issuesOf(478), new Map());
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0]?.issue.number, 478);
+    assert.equal(cards[0]?.col, "Backlog");
+  });
+});
+
+describe("pr-number-map (TD-08.5 backfill)", () => {
+  it("agrees with every closes link recorded in the ledger", () => {
+    for (const sub of snapshot().subtasks) {
+      for (const pr of sub.prs) {
+        if (pr.role !== "closes") continue;
+        assert.ok(
+          mappedIdsFor(pr.number)?.includes(sub.num),
+          `#${pr.number} closes ${sub.num} in the ledger, so the map must carry it`,
+        );
+      }
+    }
+  });
+
+  it("never steals an id the ledger lists the PR only as ref for", () => {
+    assert.deepEqual(mappedIdsFor(552), ["TD-01.2"]);
+    assert.deepEqual(mappedIdsFor(563), ["TD-02.2"]);
+    assert.deepEqual(mappedIdsFor(565), ["TD-02.3"]);
+    assert.deepEqual(mappedIdsFor(560), ["TD-07.1"]);
+    assert.equal(mappedIdsFor(545), undefined);
+    assert.equal(mappedIdsFor(546), undefined);
+    assert.equal(mappedIdsFor(553), undefined);
+    assert.equal(mappedIdsFor(556), undefined);
+    for (const row of PR_NUMBER_MAP) {
+      for (const id of row.ids) {
+        assert.ok(extractSubtaskNums(id).length > 0 || extractStoryNums(id).length > 0);
+      }
+    }
+  });
+
+  it("pins #614 to TD-10.5 even when head.ref says td-10.1", () => {
+    const cards = deriveBoardItems(
+      pullsOf([
+        614,
+        {
+          title: "chore: drop the baselined shims",
+          headRef: "chore/td-10.1-drop-baselined-shims",
+          state: "open",
+          draft: true,
+        },
+      ]),
+      new Set(),
+      snapshot(),
+    );
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0]?.num, "TD-10.5");
+    assert.equal(cards[0]?.lane, "tech-debt");
+    assert.equal(cards[0]?.unnumbered, false);
+    assert.equal(cards.some((card) => card.num === "TD-10.1"), false);
+  });
+
+  it("keeps #612 off the TD-06.3 card #610 owns, and off TD-06.5", () => {
+    const cards = deriveBoardItems(
+      pullsOf(
+        [610, { title: "TD-06.3 game-app size ratchet", state: "closed", merged: true }],
+        [612, { title: "TD-06.3 game-app size ratchet", state: "open", draft: true }],
+      ),
+      new Set(),
+    );
+    const td063 = cards.find((card) => card.num === "TD-06.3");
+    assert.deepEqual(td063?.prs.map((pr) => pr.number), [610]);
+    assert.equal(cards.some((card) => card.num === "TD-06.5"), false);
+    const clash = cards.find((card) => card.prs.some((pr) => pr.number === 612));
+    assert.equal(clash?.unnumbered, true);
+    assert.equal(clash?.num, null);
+  });
+
+  it("backfills #571 as TD-02.5 in architecture, not Unnumbered", () => {
+    const cards = deriveBoardItems(
+      pullsOf([
+        571,
+        {
+          title: "Phase 1 Part B: game-app onto the storage port",
+          headRef: "phase1/ports-part-b",
+          state: "closed",
+          merged: true,
+        },
+      ]),
+      new Set(),
+      snapshot(),
+    );
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0]?.num, "TD-02.5");
+    assert.equal(cards[0]?.lane, "architecture");
+    assert.equal(cards[0]?.unnumbered, false);
+    assert.equal(cards[0]?.col, "Done");
+  });
+
+  it("chips the multi-id #605 onto both TD-11.1 and TD-11.2", () => {
+    const cards = deriveBoardItems(
+      pullsOf([
+        605,
+        {
+          title: "refactor(forms): post contact and board forms through the transport port",
+          headRef: "feat/slice-a-forms-network-port",
+          state: "closed",
+          merged: true,
+        },
+      ]),
+      new Set(),
+    );
+    assert.deepEqual(
+      cards.map((card) => card.num).sort(),
+      ["TD-11.1", "TD-11.2"],
+    );
+    for (const card of cards) {
+      assert.deepEqual(card.prs.map((pr) => pr.number), [605]);
+      assert.equal(card.col, "Done");
+    }
+  });
+
+  it("keeps a genuinely unnumbered pull in the Unnumbered group", () => {
+    const cards = deriveBoardItems(
+      pullsOf([
+        616,
+        {
+          title: "test(e2e): settle the boot splash before the credits-link click",
+          headRef: "vibe/credits-link-dup-700c6b",
+          state: "closed",
+          merged: true,
+        },
+      ]),
+      new Set(),
+    );
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0]?.unnumbered, true);
+    assert.equal(cards[0]?.num, null);
+  });
+
+  it("does not let #614 auto-attach to TD-10.1 in the snapshot overlay", () => {
+    const snap = snapshot();
+    const out = applyOverlay(
+      snap.subtasks,
+      pullsOf([
+        614,
+        { headRef: "chore/td-10.1-drop-baselined-shims", state: "open", draft: true },
+      ]),
+      new Set(),
+    );
+    const td101 = out.find((sub) => sub.num === "TD-10.1");
+    assert.equal(td101?.prs.some((pr) => pr.number === 614), false);
+  });
+
+  it("enriches both TD-11.1 and TD-11.2 with #605 in the snapshot overlay", () => {
+    const snap = snapshot();
+    const out = applyOverlay(
+      snap.subtasks,
+      pullsOf([605, { state: "closed", merged: true }]),
+      new Set(),
+    );
+    for (const num of ["TD-11.1", "TD-11.2"]) {
+      assert.ok(out.find((sub) => sub.num === num)?.prs.some((pr) => pr.number === 605));
+    }
+  });
+});
+
+describe("boardCensus (TD-08.5 live counts)", () => {
+  it("splits a subtask id into its story id", () => {
+    assert.equal(storyNumOf("TD-01.1"), "TD-01");
+    assert.equal(storyNumOf("FW-10.3"), "FW-10");
+    assert.equal(storyNumOf("TD-08"), null);
+    // Letter-suffixed sub-ids (TD-08.8) split to their story too.
+    assert.equal(storyNumOf("TD-04.4a"), "TD-04");
+    assert.equal(storyNumOf("TD-06.20d"), "TD-06");
+  });
+
+  it("counts the ledger plus the map, with no live window at all", () => {
+    const census = boardCensus(snapshot(), []);
+    // Ledger: 18 stories, 59 tasks. The map adds TD-08.1 and
+    // TD-10.5 as tasks and TD-08 as a story — ids the stale
+    // ledger does not hold. Lanes follow the ledger: TD-01..07
+    // and TD-09 are architecture (8/37). Tech-debt is TD-10..16
+    // plus TD-08, TD-08.1 and TD-10.5 (8/17). Product stays 3/7.
+    assert.deepEqual(census.all, { stories: 19, tasks: 61, unnumbered: 0 });
+    assert.deepEqual(census.architecture, { stories: 8, tasks: 37, unnumbered: 0 });
+    assert.deepEqual(census["tech-debt"], { stories: 8, tasks: 17, unnumbered: 0 });
+    assert.deepEqual(census.product, { stories: 3, tasks: 7, unnumbered: 0 });
+    assert.notEqual(census.all.stories, census.all.tasks);
+  });
+
+  it("never turns the default branch into an Unnumbered card", () => {
+    const items = deriveBoardItems(new Map(), new Set(["main", "spike-notes"]));
+    assert.deepEqual(
+      items.map((item) => item.title),
+      ["spike-notes"],
+    );
+  });
+
+  it("files each live id under the same lane as its card", () => {
+    const snap = snapshot();
+    const items = deriveBoardItems(
+      pullsOf(
+        [9003, { title: "TD-06.6 age-profile host", headRef: "phase2/td-06.6-age-host" }],
+        [9004, { title: "FW-77.1 arch-pages tidy", headRef: "arch-pages/fw-77.1" }],
+      ),
+      new Set(),
+      snap,
+    );
+    const byNum = new Map(items.map((item) => [item.num, item.lane]));
+    // TD-06.6 inherits TD-06 even though the branch says phase2.
+    assert.equal(byNum.get("TD-06.6"), "architecture");
+    assert.equal(byNum.get("FW-77.1"), "architecture");
+    const census = boardCensus(snap, items);
+    // TD-06 already counts, so only the task is new. FW-77 is a
+    // new architecture story (arch- in the ref) with one task.
+    assert.deepEqual(census.architecture, { stories: 9, tasks: 39, unnumbered: 0 });
+    assert.deepEqual(census["tech-debt"], { stories: 8, tasks: 17, unnumbered: 0 });
+    assert.deepEqual(census.product, { stories: 3, tasks: 7, unnumbered: 0 });
+    assert.deepEqual(census.all, { stories: 20, tasks: 63, unnumbered: 0 });
+  });
+
+  it("is not the window length: a 3-pull window still yields the full census", () => {
+    const snap = snapshot();
+    const items = deriveBoardItems(
+      pullsOf(
+        [571, { state: "closed", merged: true, headRef: "phase1/ports-part-b" }],
+        [616, { title: "credits-link fix", headRef: "vibe/credits-link-dup-700c6b" }],
+        [9001, { title: "feat: FW-99.9 not in the ledger" }],
+      ),
+      new Set(),
+      snap,
+    );
+    const census = boardCensus(snap, items);
+    assert.ok(census.all.stories > items.length);
+    assert.ok(census.all.tasks > items.length);
+    // TD-01.1 is counted even though #543 is absent from the window.
+    // #571 is TD-02.5 (already in the ledger, architecture).
+    // FW-99.9 adds one product story and one product task.
+    assert.equal(census.all.tasks, 62);
+    assert.equal(census.all.stories, 20);
+    assert.equal(census.all.unnumbered, 1);
+    assert.deepEqual(census.architecture, { stories: 8, tasks: 37, unnumbered: 0 });
+    assert.deepEqual(census["tech-debt"], { stories: 8, tasks: 17, unnumbered: 0 });
+    assert.deepEqual(census.product, { stories: 4, tasks: 8, unnumbered: 1 });
+  });
+
+  it("counts a live id the ledger lacks, such as TD-06.5", () => {
+    const snap = snapshot();
+    const items = deriveBoardItems(
+      pullsOf([9002, { title: "TD-06.5 entry chunk guard", state: "open", draft: true }]),
+      new Set(),
+      snap,
+    );
+    const census = boardCensus(snap, items);
+    assert.equal(census.all.tasks, 62);
+    assert.equal(census.all.stories, 19);
+    // TD-06.5 inherits architecture from TD-06; the story already counts.
+    assert.deepEqual(census.architecture, { stories: 8, tasks: 38, unnumbered: 0 });
   });
 });

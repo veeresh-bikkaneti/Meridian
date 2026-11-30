@@ -63,7 +63,7 @@ describe("M0 — motion tokens", () => {
 });
 
 describe("M1 — storyteller enter/exit curves (durations frozen)", () => {
-  const css = () => read("src/components/storyteller-mascot.css");
+  const css = () => read("src/components/ui/storyteller-mascot.css");
 
   it("storyteller-in: 220ms + soft-land token", () => {
     assert.match(
@@ -92,7 +92,7 @@ describe("M1 — storyteller enter/exit curves (durations frozen)", () => {
 });
 
 describe("M2 — GeoDetective clue-reveal Rise", () => {
-  const loop = () => read("src/game/loop/LoopScreen.tsx");
+  const loop = () => read("src/components/ui/clue-card.tsx"); // Rise + ClueCard moved to shared-ui (TD-04 PR B)
 
   it("stagger table has uneven 50–70ms gaps", () => {
     const m = loop().match(/const CLUE_RISE_DELAY_MS = \[([^\]]+)\]/);
@@ -138,7 +138,7 @@ describe("M2 — GeoDetective clue-reveal Rise", () => {
 });
 
 describe("M3 — grandpa-coffee-run curves only", () => {
-  const css = () => read("src/components/grandpa-coffee-run.css");
+  const css = () => read("src/components/ui/grandpa-coffee-run.css");
 
   it("kettle-drop (both beats): 2800ms frozen, soft-land token", () => {
     const hits = css().match(/animation:\s*kettle-drop\s+2800ms\s+var\(--ease-soft-land\)\s+forwards;/g);
@@ -177,7 +177,7 @@ describe("M3 — grandpa-coffee-run curves only", () => {
 });
 
 describe("M4 — grandpa WAAPI squash easing labels", () => {
-  const src = () => read("src/components/grandpa-mascot.tsx");
+  const src = () => read("src/components/ui/grandpa-mascot.tsx");
   const GLIDE = "cubic-bezier(0.61,1,0.88,1)";
   const POP = "cubic-bezier(0.34,1.3,0.64,1)";
 
@@ -270,14 +270,16 @@ describe("M6 — edition-card press feedback", () => {
   });
 
   it("navigation fires immediately — no JS delay in the card click path", () => {
-    const src = read("src/components/game-app.tsx");
-    const tap = src.match(/const withCardTap = useCallback\(\s*\([\s\S]*?\),\s*\[\],?\s*\);/);
+    const src = read("src/routes/-game-app.tsx");
+    const tap = src.match(/const withCardTap = useCallback\(\s*\([\s\S]*?\}\s*,\s*\[\]\s*\);/);
     assert.ok(tap, "withCardTap missing");
     assert.match(tap![0], /playCardTap\(\);\s*open\(\);/s, "tap sound then immediate open()");
     assert.ok(!/setTimeout|requestAnimationFrame/.test(tap![0]), "no timer in the click path");
-    assert.ok(src.includes('onClick={onState}'), "v5 edition rows wire onClick directly (State)");
-    assert.ok(src.includes('onClick={onCountry}'), "v5 edition rows wire onClick directly (Country)");
-    assert.ok(src.includes('onClick={onGlobe}'), "v5 edition rows wire onClick directly (Globe)");
+    // TD-06.16: the v5 edition rows live in Choose (choose.tsx) now.
+    const choose = read("src/components/choose.tsx");
+    assert.ok(choose.includes('onClick={onState}'), "v5 edition rows wire onClick directly (State)");
+    assert.ok(choose.includes('onClick={onCountry}'), "v5 edition rows wire onClick directly (Country)");
+    assert.ok(choose.includes('onClick={onGlobe}'), "v5 edition rows wire onClick directly (Globe)");
   });
 });
 
@@ -298,7 +300,8 @@ describe("M7 — atlas entrance stagger retune", () => {
   });
 
   it("rise() emits uneven 60–100ms gaps, --d retired", () => {
-    const src = read("src/components/game-app.tsx");
+    // TD-06.16: RISE_DELAY and rise() live in Choose (choose.tsx) now.
+    const src = read("src/components/choose.tsx");
     const m = src.match(/const RISE_DELAY:\s*Record<number,\s*string>\s*=\s*{([^}]+)}/);
     assert.ok(m, "RISE_DELAY table missing");
     const delays = [...m![1].matchAll(/(\d+):\s*"(\d+)ms"/g)].map((x) => Number(x[2]));

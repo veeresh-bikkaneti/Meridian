@@ -67,6 +67,11 @@ describe("layer baseline (KNOWN/STALE)", () => {
     assert.deepEqual(kinds, ["noRawIo", "noUpwardImport"]);
   });
 
+  it("both lists are empty: zero, no baseline (TD-07.2)", () => {
+    assert.deepEqual(baseline.noUpwardImport, [], "noUpwardImport must stay empty \u2014 cure the import, never baseline it");
+    assert.deepEqual(baseline.noRawIo, [], "noRawIo must stay empty \u2014 cure the call site, never baseline it");
+  });
+
   it("every noUpwardImport entry matches the file's live import violations", () => {
     for (const [file, entries] of byFile(baseline.noUpwardImport)) {
       assertSameKeys(file, entries, liveKeys(file, importViolationKeys));

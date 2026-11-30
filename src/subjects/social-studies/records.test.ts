@@ -14,7 +14,7 @@ import assert from "node:assert/strict";
 import { validateSocialStudiesRecords } from "./validate.ts";
 import { socialStudiesUnits, SOCIAL_STUDIES_RECORDS } from "./items.ts";
 import type { SubjectAnswer } from "./items.ts";
-import type { AnswerEntry } from "../shared/answer.ts";
+import type { AnswerEntry } from "../kit/answer.ts";
 import { SOCIAL_STUDIES_ANSWERS } from "./answers.ts";
 import fixture from "./__fixtures__/main-38468953.json" with { type: "json" };
 

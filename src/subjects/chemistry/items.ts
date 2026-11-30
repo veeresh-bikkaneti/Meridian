@@ -40,7 +40,7 @@
  * Deal order: CHEMISTRY_ITEM_IDS below — the live slice, in deal order
  * per band (v2: 5 / 8 / 3).
  */
-import type { AgeGroup, UnitItem } from "../registry.ts";
+import type { AgeGroup, UnitItem } from "../kit/types.ts";
 import rows from "../../../docs/scaling/chemistry/items.json" with { type: "json" };
 import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
 

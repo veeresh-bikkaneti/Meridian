@@ -5,14 +5,14 @@ import { useAutoAnimate } from "@/hooks/use-auto-animate";
 import { formatLength, loopGradeBand, unitForLoopTarget } from "@/game/units";
 import { preloadTerritory } from "@/game/territory";
 import { nameTier } from "@/game/place-name";
-import { PlaceNameText } from "@/components/place-name";
+import { PlaceNameText } from "@/components/ui/place-name";
 import { FlagImg } from "@/components/ui/flag-img";
 import { flagEntry } from "@/lib/flag-registry";
 import { isEnabled } from "@/lib/flags";
 import { numberWord } from "@/lib/number-words";
 import { buildDetectiveHostProps } from "./detective/detective-host-props";
-import { GradeChip } from "@/components/grade-chip";
-import { ScrollCue, useMoreBelow } from "@/components/scroll-cue";
+import { GradeChip } from "@/components/ui/grade-chip";
+import { ScrollCue, useMoreBelow } from "@/components/ui/scroll-cue";
 import { BRAND } from "@/game/brand";
 import { shareLoopText } from "@/game/share";
 import { isNewBuildDeployed, staleRefreshRecentlyUsed } from "@/game/build-staleness";
@@ -21,17 +21,18 @@ import { writeSessionItem } from "../../platform/storage/browser-storage.ts";
 import { STORAGE_KEYS } from "../../platform/storage/keys.ts";
 import { calendarDate } from "@/game/daily";
 import { Button } from "@/components/ui/button";
-import { HomeButton } from "@/components/ui/home-button";
+import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
 import { PageShell } from "@/components/ui/page-shell";
 import { ErrorScreen } from "@/components/ui/error-screen";
-import { SoundToggle } from "@/components/SoundToggle";
-import { ShareButton } from "@/components/share-button";
+import { SoundToggle } from "@/components/ui/SoundToggle";
+import { ShareButton } from "@/components/ui/share-button";
 import { GuessInput } from "./guess-input";
 import { nextWatchdogCount, shouldArmClueWatchdog } from "./clue-watchdog";
 import { LoopSessionSummaryPanel } from "./LoopSessionSummary.tsx";
 import { displayLoopName, fetchLoopIndex, isDuplicateGuess, unlabeledSpotEntry } from "./evaluate";
-import { LoopMap, ringAnnouncement, type LoopMapHandle } from "./LoopMap";
-import { LoopMapBoundary, LoopMapOffLine } from "./loop-map-boundary";
+import { LoopMap, ringAnnouncement, type LoopMapHandle } from "../../components/ui/LoopMap";
+import { LoopMapBoundary, LoopMapOffLine } from "../../components/ui/loop-map-boundary";
+import { ClueCard, Rise } from "@/components/ui/clue-card";
 import {
   playConfirmGuess,
   playDeal,
@@ -45,7 +46,7 @@ import {
   hasCelebratedFirstWin,
   markFirstWinCelebrated,
   type CelebrationSpec,
-} from "@/components/celebration-overlay";
+} from "@/components/ui/celebration-copy";
 import {
   activeDeckIdOf,
   buildTierBandedDeck,
@@ -93,10 +94,10 @@ function normalizeSnapshotBand(b: AgeBandId | LegacySnapshotBand): AgeBandId {
   return b;
 }
 
-import { HintPanel } from "@/components/hint-panel";
-import { PackShelf } from "@/components/pack-shelf";
+import { HintPanel } from "@/components/ui/hint-panel";
+import { PackShelf } from "@/components/ui/pack-shelf";
 import { CORE_DECK_ID as SHELF_CORE_DECK_ID, deckLabelForId, toShelfDeckId } from "@/components/ui/pack-shelf-data";
-import { directionalHint } from "@/components/hint-logic";
+import { directionalHint } from "@/components/ui/hint-logic";
 import { awardCleanRoundBadge, type PassportBadge } from "@/game/passport/badges";
 import {
   LOOP_CORE_DECK_ID,
@@ -124,7 +125,7 @@ const CLUE_TIERS = ["Geography", "Climate", "History", "The Hook", "Giveaway"] a
 const HOOK_TIER_INDEX = 3;
 
 // The Storyteller mascot stays out of the initial bundle (lazy chunk).
-const StorytellerNarration = lazy(() => import("@/components/storyteller"));
+const StorytellerNarration = lazy(() => import("@/components/ui/storyteller"));
 
 // Holmes & Watson (U5): same lazy-chunk discipline — and the host is
 // only ever mounted behind the detectivePair flag (default off), so a
@@ -192,50 +193,6 @@ function usePrefersReducedMotion(): boolean {
     return () => query.removeEventListener("change", onChange);
   }, []);
   return reduced;
-}
-
-/** Clue-reveal stagger (motionmaxxing M2): uneven 50–70ms gaps keep the
- * cascade organic. Only applied when a clue index is supplied and motion
- * is allowed — under reduced motion every Rise lands as an instant fade. */
-const CLUE_RISE_DELAY_MS = [0, 60, 125, 185, 255];
-
-/** Single rise on mount; opacity-only fade under reduced motion. */
-function Rise({
-  children,
-  reduced,
-  index,
-}: {
-  children: React.ReactNode;
-  reduced: boolean;
-  /** Clue position (0-based) — drives the M2 stagger; omitted = no delay. */
-  index?: number;
-}) {
-  const [entered, setEntered] = useState(false);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setEntered(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-  const stateClass = entered
-    ? reduced
-      ? "opacity-100"
-      : "translate-y-0 opacity-100"
-    : reduced
-      ? "opacity-0"
-      : "translate-y-4 opacity-0";
-  const delay =
-    index === undefined || reduced ? 0 : (CLUE_RISE_DELAY_MS[index] ?? 0);
-  return (
-    <div
-      className={`transition-all ${stateClass}`}
-      style={{
-        transitionDuration: reduced ? "150ms" : "400ms",
-        transitionTimingFunction: "var(--ease-snap-settle)",
-        transitionDelay: `${delay}ms`,
-      }}
-    >
-      {children}
-    </div>
-  );
 }
 
 function isLoopManifest(value: unknown): value is LoopManifest {
@@ -1941,41 +1898,6 @@ function PlaceSheet({
   );
 }
 
-export function ClueCard({
-  tier,
-  index,
-  text,
-  revealed,
-  reduced,
-}: {
-  tier: string;
-  index: number;
-  text: string;
-  revealed: boolean;
-  reduced: boolean;
-}) {
-  const body = revealed ? (
-    <Rise key={`revealed-${index}`} reduced={reduced} index={index}>
-      <p className="mt-1 text-fg">{text}</p>
-    </Rise>
-  ) : (
-    <p className="mt-1 text-sm text-muted">
-      <span aria-hidden="true">🔒 </span>Unlocks after your next guess.
-    </p>
-  );
-  return (
-    <article
-      aria-label={`Clue ${index + 1}: ${tier}${revealed ? "" : " (locked)"}`}
-      className="mode-card p-4"
-    >
-      <p className="name-eyebrow">
-        Clue {index + 1} · {tier}
-      </p>
-      {body}
-    </article>
-  );
-}
-
 /**
  * Win/loss reveal. The endless-run ResultCard is hard-coupled to the run
  * model (Run/Drop/ScoredPlace) — fabricating one for the Loop would invent
@@ -2239,7 +2161,7 @@ function LoopReveal({
             🔎 Next mystery
           </Button>
           <p className="text-center text-sm text-muted">Case #{caseNo} is on your desk.</p>
-          <HomeButton onHome={onLeave} testId="home-button-end" className="min-h-[48px]" />
+          <EndOfFlowHome onHome={onLeave} testId="home-button-end" className="min-h-[48px]" />
         </div>
         <p role="status" aria-live="polite" className="sr-only">
           {revealAnnouncement}

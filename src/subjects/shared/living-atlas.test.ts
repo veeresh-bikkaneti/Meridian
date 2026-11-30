@@ -97,7 +97,7 @@ describe("Subject card media — films for five cards, none for the globe", () =
   });
 
   it("the picker plays the films through the shared CardFilm governance", () => {
-    assert.ok(picker.includes('import { CardFilm } from "@/components/card-film"'), "the one shared card-film component");
+    assert.ok(picker.includes('import { CardFilm } from "@/components/ui/card-film"'), "the one shared card-film component");
     assert.ok(picker.includes("media={media}"), "media comes from the module, never named in the picker");
     assert.ok(picker.includes('testId={`subject-film-${row.id}`}'), "a stable test id per card film");
   });

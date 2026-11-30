@@ -90,7 +90,7 @@ const HOOKS_SOURCE = [
 
 register("data:text/javascript," + encodeURIComponent(HOOKS_SOURCE));
 
-const { default: AgeBandControl } = (await import("./AgeBandControl.tsx")) as typeof import("./AgeBandControl.tsx");
+const { default: AgeBandControl } = (await import("../ui/AgeBandControl.tsx")) as typeof import("../ui/AgeBandControl.tsx");
 const { AGE_BANDS, AGE_BAND_IDS } = await import("../../game/age-profile/bands.ts");
 
 test("a set profile with its band missing renders the chooser, never an empty pill", () => {

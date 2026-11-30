@@ -24,7 +24,7 @@ import {
 } from "./scenes.ts";
 import { SOCIAL_STUDIES_ANSWERS } from "./answers.ts";
 import { itemsForGroup } from "./items.ts";
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 
 const IDS_710 = [
   "social-studies:region:area-by-squares",

@@ -17,7 +17,7 @@
  * - The arch and nav ratchets are checked against the baseline counts,
  *   not just the eslint exit code: noRawIo is at its hard floor — the
  *   baseline is empty and must stay that way (a re-baselined row fails
- *   the profile) — noUpwardImport <= 120, shell-ban <= 10. Baselines can
+ *   the profile) — noUpwardImport is 0 (TD-07.2 hard zero: the baseline is empty and must stay that way), shell-ban <= 1. Baselines can
  *   only shrink; a count above the cap fails even if eslint passed.
  * - Entry size must stay <= 323,865 B gzip; the exact byte count is
  *   printed either way.
@@ -42,8 +42,8 @@ import { pathToFileURL } from "node:url";
 
 export const LIMITS = {
   noRawIo: 0,
-  noUpwardImport: 120,
-  shellBan: 10,
+  noUpwardImport: 0,
+  shellBan: 1,
   entryBytes: 323_865,
 };
 

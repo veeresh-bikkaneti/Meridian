@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { StorytellerMascot, isPlayAbort, useCelebrationActive, useTourActive } from "./storyteller";
-import { fallbackLine, shouldReplayGreeting, decideEnteringFigureTap, isRapidFigureTap, shouldMarkGreetingDismissed } from "./storyteller-audio-guards";
-import { STORYTELLER_HOME_RETRY_HINT } from "./storyteller-lines";
+import { StorytellerMascot, isPlayAbort, useCelebrationActive, useTourActive } from "./ui/storyteller";
+import { fallbackLine, shouldReplayGreeting, decideEnteringFigureTap, isRapidFigureTap, shouldMarkGreetingDismissed } from "./ui/storyteller-audio-guards";
+import { STORYTELLER_HOME_RETRY_HINT } from "./ui/storyteller-lines";
 import { isSoundEnabled } from "@/game/audio/sfx";
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel";
 import { getRaw } from "../platform/transport/browser-transport.ts";

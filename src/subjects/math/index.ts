@@ -1,7 +1,7 @@
 /**
  * Math subject module (contract I1) — wave 1.
  *
- * Discovered by src/subjects/registry.ts from this folder. It is
+ * Discovered by src/subjects/kit/registry.ts from this folder. It is
  * `released: true`: a playable slice exists for every age band, so it
  * ships (owner rule, Nov 13: release progressively; educator review
  * runs alongside, after release). The case flow is reached through the
@@ -10,7 +10,7 @@
  * this module; if a later wave adds a scene it goes inside load()
  * only.
  */
-import type { SubjectModule } from "../registry.ts";
+import type { SubjectModule } from "../kit/types.ts";
 import { mathUnits } from "./items.ts";
 
 const mathModule: SubjectModule = {
@@ -19,7 +19,7 @@ const mathModule: SubjectModule = {
   groups: ["7-10", "10-18", "18+"],
   released: true,
   units: mathUnits(),
-  load: () => import("./MathCase"),
+  load: () => import("./case-config"),
 };
 
 export default mathModule;

@@ -58,11 +58,11 @@ const loopScreenSource = readFileSync(
   "utf8",
 );
 const boundarySource = readFileSync(
-  join(here, "../loop/loop-map-boundary.tsx"),
+  join(here, "../../components/ui/loop-map-boundary.tsx"),
   "utf8",
 );
 const loopMapSource = readFileSync(
-  join(here, "../loop/LoopMap.tsx"),
+  join(here, "../../components/ui/LoopMap.tsx"),
   "utf8",
 );
 const satelliteSource = readFileSync(
@@ -101,8 +101,8 @@ describe("WebGL2 fix — Cold Trail contains the map constructor throw", () => {
   it("pin 1: TrailScreen imports the GeoDetective map boundary", () => {
     assert.match(
       trailSource,
-      /import\s*\{[^}]*\bLoopMapBoundary\b[^}]*\}\s*from\s*["']\.\.\/loop\/loop-map-boundary["']\s*;/,
-      "TrailScreen must import LoopMapBoundary from ../loop/loop-map-boundary (any quote style / import list)",
+      /import\s*\{[^}]*\bLoopMapBoundary\b[^}]*\}\s*from\s*["']\.\.\/\.\.\/components\/ui\/loop-map-boundary["']\s*;/,
+      "TrailScreen must import LoopMapBoundary from ../../components/ui/loop-map-boundary (any quote style / import list)",
     );
   });
 

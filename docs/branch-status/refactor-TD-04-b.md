@@ -1,0 +1,30 @@
+# Branch status — refactor/TD-04-imports-to-zero (PR B)
+
+- **Branch:** `refactor/TD-04-imports-to-zero`
+- **Base:** `647beb3fdac43dcac9e8984accfd9a29b456e024` (origin/main; TD-04 PR A #641 merged)
+- **PR:** draft, opened from this branch (PR B of TD-04, with TD-07.2 hard zero; PR A merged first, per the sequence)
+- **Goal:** cure the last 12 `noUpwardImport` rows and land the hard zero: ClueCard and the shared settings pieces move down to shared-ui (layer 4); subjects export config and the shell builds the case screen; the layer baseline ends empty with `LIMITS.noUpwardImport = 0`.
+- **Work tree note:** built in `~/workspace/td-04-b/repo` instead of a /tmp clone (/tmp is a 512M tmpfs that cannot hold this repo + node_modules); same clean-tarball discipline.
+
+## Done
+- **G2 (6 rows).** `ClueCard` extracted from `LoopScreen.tsx` into `src/components/ui/clue-card.tsx`; its mount-rise helper `Rise` + `CLUE_RISE_DELAY_MS` moved with it (LoopScreen imports both back, downward). `ReadAloudPrefSettings`, `AgeBandControl`, `ResetHistoryControl`, `CardFilm` moved to `src/components/ui/`; every importer rewritten (SubjectCase, SubjectPicker, choose, review-complete, use-age-profile-host); no re-export shims. Baseline 12 → 6, `LIMITS.noUpwardImport` 12 → 6 (commit 1).
+- **G3 (6 rows).** Each subject's `*Case.tsx` wrapper is replaced by `case-config.tsx` in the same folder, default-exporting the same props object (`title`, `subjectId`, `itemsForGroup`, `answerFor`, and the `scene` / `resultExtra` / `loseReveal` / `lead` hooks each subject already passed — all six wrappers were pure config, no logic beyond it). `SubjectCaseConfig` moved from `SubjectCase.tsx` into `src/subjects/kit/types.ts` (layer 1) so a subject folder can name the type without importing the screen; `SubjectModule.load()` now returns `{ default: SubjectCaseConfig }`, each subject's `index.ts` loads `./case-config`, and the one consumer (SubjectPicker, `mod.load()` under `withChunkTimeout`) builds `<SubjectCase {...config} {...props}/>`.
+- **G4 (TD-07.2 hard zero).** `eslint/layer-baseline.json` keeps both lists **empty** (file stays; comment now reads "zero, no baseline"); `LIMITS.noUpwardImport = 0`; a permanent test in `scripts/layer-baseline.test.mjs` fails if either list is non-empty; `ARCHITECTURE.md` gained the "Guardrail state: zero, no baseline" section.
+- **Rows removed (all 12).** B2: `JournalsCase.tsx|@/game/loop/LoopScreen`, `SubjectCase.tsx|@/game/loop/LoopScreen`. B3: `SubjectCase.tsx|@/components/age-profile/ReadAloudPrefSettings`, `SubjectPicker.tsx|@/components/age-profile/AgeBandControl`, `SubjectPicker.tsx|@/components/card-film`, `SubjectPicker.tsx|@/components/reset-history-control`. B1: the six `*Case.tsx|../shared/SubjectCase` rows (chemistry, general-knowledge, journals, math, physics, social-studies).
+- **Source-reading pins repointed** to the new paths/shapes (PR A's lesson: a moved module's pins and stubs move in the same commit): motionmaxxing M2 reads (Rise/ClueCard now in clue-card.tsx), card-film + home-smooth-cards reads, card-film-media, living-atlas / ask-age-first picker specifiers, case-navigation (reset-control read, choose import string, the two wrapper-forwarding tests re-pinned to the single-consumer shape: each case-config default-exports and the picker forwards the controls into SubjectCase), clue-scene (case reads; `resultExtra={` → `resultExtra:`; the phase-type pin now reads kit/types.ts), fair-share-lose-path (`loseReveal={` → `loseReveal:`), lose-path-all-items + subject-progress (case-config paths; `subjectId="…"` → `subjectId: "…"`), age-band-control / read-aloud-settings / use-age-profile-host dynamic imports, picker-rows fixture (fake module now returns a minimal config).
+
+## Gates (head tree)
+- `npm run typecheck` clean; `npm test` 1314 (scripts) + 3562 (src) passed / 0 failed; `npm run lint:arch` + `npm run lint:nav` clean at `--max-warnings 0`; `node --test scripts/layer-rule.test.mjs scripts/layer-baseline.test.mjs` green (incl. the new zero test).
+- Entry JS gzip **320,869 B** ≤ 323,865 B limit; game-app.tsx 2,259 lines = ceiling (untouched); noUpwardImport **0**; noRawIo **0**; shell-ban 1.
+- `npm run check:provenance`: real local run of `scripts/check-provenance.mjs` on the reproduced commit range in a scratch repo — PASSED for both commits.
+- Planted failures (run, captured, reverted): P3 one row re-added to the baseline → the zero test FAILS (and the staleness test with it); P4 `LIMITS.noUpwardImport` raised to 1 → regression-wave test FAILS; P5 math `case-config.tsx` importing `../shared/SubjectCase` → `lint:arch` FAILS (`layer/no-upward-import`, subjects/math -> subjects/shared); P6 `export * from` added in `src/components/ui/` → `layer/no-reexport` FAILS.
+- Narrow e2e (base vs head, same specs): shared-shell-adoption.desktop, math-subject, journals-subject, celebration = 25 passed / 1 failed on BOTH base and head — the one failure is the same journals-subject Lincoln Memorial test on pristine base (local-only, pre-existing). Zero differences.
+
+## Open
+- Nothing in scope. The TD-06 composer split (Edge) starts only after this PR merges.
+
+## Next
+- Reviewer seat, then the owner's merge word. Workers Builds does not run on PR heads.
+
+## Graph
+Graph delta (repo §7 — `docs/knowledge/graph.json` not edited on branches): module relocations and one contract change, no concept nodes added or removed. Edges that change endpoints: SubjectCase/JournalsCase → ClueCard (now `src/components/ui/clue-card.tsx`); LoopScreen → Rise/ClueCard (now `src/components/ui/clue-card.tsx`); SubjectCase → ReadAloudPrefSettings, SubjectPicker → AgeBandControl/ResetHistoryControl/CardFilm, choose/review-complete → ResetHistoryControl/CardFilm, use-age-profile-host → ReadAloudPrefSettings (all now `src/components/ui/`). Edges removed: the six subjects → `../shared/SubjectCase` wrapper edges; replaced by SubjectPicker → SubjectCase (the shell builds the screen) and each subject's `index.ts` → its own `case-config.tsx`. Type edge moved: `SubjectCaseConfig` now defined in `src/subjects/kit/types.ts`.

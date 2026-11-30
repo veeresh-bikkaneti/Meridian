@@ -1,0 +1,270 @@
+/**
+ * SiteHeaderNav: the header's inline nav row with the responsive
+ * "More" split (TD-06.16, commit 2). In the 820–1364px band the row
+ * shows the full nav only if it fits on one line; otherwise the
+ * first MORE_VISIBLE_COUNT links stay inline and the rest move
+ * behind a "More" button (ChevronDown) that opens the shared drawer
+ * panel. Below 820px the whole row is hidden by CSS and the Menu
+ * button owns the nav.
+ * (The band starts at 820px, not 768px: at 768px only two links
+ * fit the row, so CONTACT — fourth in Home's nav — fell behind
+ * More with no Menu button to reach it, and the grownups spec
+ * times out on the hidden Menu button. At 820px three links +
+ * More fit, and below that the Menu button is the right pattern.
+ * The band runs to 1364px, not 1023px: the full row needs 1365px
+ * of viewport, so at 1024px the squeezed full nav (613px) overflows
+ * its 510px box and the last link overlaps Join — the More split
+ * is the mechanism for "doesn't fit" at every width below 1365px.
+ * It only splits where the row actually overflows; where the full
+ * row fits (e.g. 1280px) it stays full.)
+ *
+ * Above the band the fit is still measured, never assumed from the
+ * viewport: a page column can cap the row well below the window
+ * (Home's column is 1208px at every viewport ≥1280px), so at a
+ * 2400px window the full-spacing row can overflow its box while
+ * every viewport breakpoint says it fits — on prod GET INVOLVED
+ * slid under the Join pill with the Menu button display:none.
+ * There the nav reports the overflow through onCollapseChange and
+ * the shell collapses the row behind the Menu button (the
+ * data-nav-collapsed rules in styles.css), the same owner as below
+ * 820px. Where the row genuinely fits at full spacing it stays
+ * inline, at any window width.
+ *
+ * The fit is a real overflow check, not a width guess: the row
+ * renders full, a layout effect compares scrollWidth to clientWidth
+ * (the row is min-width: 0 so it can shrink to the space the header
+ * gives it), and only then splits or collapses. A resize, a font
+ * load, or a change in the nav's own box re-probes by rendering
+ * full again first — the layout effect decides before paint, so
+ * the full row never flashes.
+ *
+ * Plain .ts with createElement (like home-button.ts) so the node
+ * unit harness can render it.
+ */
+import {
+  Children,
+  createElement,
+  Fragment,
+  isValidElement,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
+import { ChevronDown } from "lucide-react";
+import { SiteHeaderDrawer } from "./site-header-drawer.ts";
+import { observeResize } from "../../lib/observe-resize.ts";
+
+/** Links kept inline when the row splits. This is the STARTING
+ * count, not a promise: where the header gives the nav little room
+ * the row still overflows with four links, and the nav shrinks the
+ * count until the row fits. */
+export const MORE_VISIBLE_COUNT = 4;
+/** The band where the More split applies. */
+export const MORE_BAND = "(min-width: 820px) and (max-width: 1364.5px)";
+/** Below this width CSS hides the inline nav and the Menu button
+ * owns it, so the measured collapse only applies at or above it. */
+export const MENU_MIN = "(min-width: 820px)";
+
+export function splitNavItems(items: ReactNode[], visibleCount: number = MORE_VISIBLE_COUNT) {
+  return { visible: items.slice(0, visibleCount), rest: items.slice(visibleCount) };
+}
+
+export type SiteHeaderNavRowProps = {
+  items: ReactNode[];
+  mode: "full" | "more";
+  moreOpen: boolean;
+  onMoreToggle: (open: boolean) => void;
+  navRef: RefObject<HTMLElement | null>;
+  /** Links kept inline in "more" mode (the adaptive count). */
+  visibleCount: number;
+};
+
+/** The row itself, mode-driven so the node harness can render both. */
+export function SiteHeaderNavRow({ items, mode, moreOpen, onMoreToggle, navRef, visibleCount }: SiteHeaderNavRowProps) {
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const { visible, rest } =
+    mode === "more"
+      ? splitNavItems(items, visibleCount)
+      : { visible: items, rest: [] as ReactNode[] };
+  const showMore = rest.length > 0;
+  const closeMore = () => {
+    onMoreToggle(false);
+    moreButtonRef.current?.focus();
+  };
+  return createElement(
+    Fragment,
+    null,
+    createElement(
+      "nav",
+      { ref: navRef, className: "site-header-nav", "aria-label": "Site" },
+      ...visible,
+      showMore
+        ? createElement(
+            "button",
+            {
+              ref: moreButtonRef,
+              type: "button",
+              className: "site-header-nav-link site-header-more-button",
+              "aria-expanded": moreOpen,
+              "aria-haspopup": true,
+              onClick: () => onMoreToggle(!moreOpen),
+            },
+            "More",
+            createElement(ChevronDown, { className: "site-header-more-chevron size-4", "aria-hidden": true }),
+          )
+        : null,
+    ),
+    createElement(
+      SiteHeaderDrawer,
+      { open: moreOpen, onClose: closeMore, className: "site-header-more-panel" },
+      ...rest,
+    ),
+  );
+}
+
+export function SiteHeaderNav({
+  navNode,
+  onCollapseChange,
+}: {
+  navNode: ReactNode;
+  /** Reports the container-fit collapse: true when the full row
+   * overflows the box the header gives it outside the More band,
+   * so the shell hides the inline row and shows the Menu button.
+   * Called only on a change; a re-probe clears it first. */
+  onCollapseChange?: (collapsed: boolean) => void;
+}) {
+  /* Unwrap a top-level fragment: Home (and the navItems-built node)
+   * pass the nav as <>…</>, and Children.toArray of a fragment
+   * element returns the fragment itself, not its items — the split
+   * would see one item and never fire. */
+  const frag =
+    isValidElement<{ children?: ReactNode }>(navNode) && navNode.type === Fragment ? navNode : null;
+  const inner = frag ? frag.props.children : navNode;
+  const items = Children.toArray(inner);
+  const navRef = useRef<HTMLElement>(null);
+  const [mode, setMode] = useState<"full" | "more">("full");
+  const [moreOpen, setMoreOpen] = useState(false);
+  /* Visible links while in "more" mode. Starts at MORE_VISIBLE_COUNT
+   * and only ever shrinks (see the layout effect below). */
+  const [visibleCount, setVisibleCount] = useState(MORE_VISIBLE_COUNT);
+  const [probe, setProbe] = useState(0);
+  /* Container-fit collapse (see the file header): outside the More
+   * band, an overflowing full row collapses behind the Menu button
+   * instead of splitting. The ref mirrors the state so the callback
+   * fires once per change, never per render. */
+  const [collapsed, setCollapsed] = useState(false);
+  const collapsedRef = useRef(false);
+  const applyCollapsed = (next: boolean) => {
+    if (collapsedRef.current === next) return;
+    collapsedRef.current = next;
+    setCollapsed(next);
+    onCollapseChange?.(next);
+  };
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+  /* One re-probe for every trigger below: render full first
+   * (collapse cleared, so the shell shows the row), then the
+   * layout effect decides. setMode("full") is a no-op when
+   * already full; the probe bump still re-runs the measurement. */
+  const recheck = () => {
+    setMode("full");
+    applyCollapsed(false);
+    setProbe((p) => p + 1);
+  };
+
+  // Measure only the full row: in "more" mode the row is short by
+  // construction, so its scrollWidth says nothing about the full row.
+  // Then, in "more" mode, measure the shortened row too: four links
+  // + More is 382px at the compact gap and the nav only has ~306px
+  // at 820px, so the More button would land under the Join pill and
+  // never be clickable. Shrink the count until the row fits; the
+  // count only ever decreases here, so this converges.
+  // While collapsed the shell hides the row (its widths read 0), so
+  // the measurement waits for a re-probe to render it full again.
+  useLayoutEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    if (collapsed) return;
+    if (mode === "full") {
+      if (el.scrollWidth > el.clientWidth + 1) {
+        if (window.matchMedia(MORE_BAND).matches) {
+          setMode("more");
+          setVisibleCount(MORE_VISIBLE_COUNT);
+        } else if (window.matchMedia(MENU_MIN).matches) {
+          applyCollapsed(true);
+        }
+      }
+      return;
+    }
+    if (el.scrollWidth > el.clientWidth + 1 && visibleCount > 1) {
+      setVisibleCount((c) => Math.max(1, c - 1));
+    }
+  }, [mode, probe, visibleCount, collapsed]);
+
+  // A resize or a font load re-probes.
+  // fonts.ready alone is not enough: it resolves with the first
+  // batch, so a face that swaps in afterwards widens the row (the
+  // brand lockup and the link text both grow, the nav box shrinks)
+  // with no re-probe pending — measured on the layout-overflow
+  // spec as a nav stuck overflowing at 1920px until a manual
+  // resize. loadingdone fires for every later batch too.
+  // A resize also gets ONE trailing re-probe two frames later:
+  // the first measurement can run while the previous band's
+  // styles are still on the row (the same settle lag the box
+  // observer below covers for the collapse), which in-band reads
+  // as an overflow and sticks the row in "more" after the compact
+  // spacing lands. One-shot per resize, so it cannot loop: the
+  // trailing measurement reads the settled geometry and agrees
+  // with whatever state it leaves.
+  useEffect(() => {
+    let frames = 0;
+    const onResize = () => {
+      recheck();
+      cancelAnimationFrame(frames);
+      frames = requestAnimationFrame(() => {
+        frames = requestAnimationFrame(recheck);
+      });
+    };
+    window.addEventListener("resize", onResize);
+    document.fonts?.ready.then(recheck).catch(() => {});
+    document.fonts?.addEventListener?.("loadingdone", recheck);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(frames);
+      document.fonts?.removeEventListener?.("loadingdone", recheck);
+    };
+  }, []);
+
+  // The nav's own box is the last word on fit. A resize can be
+  // measured while the previous band's styles are still on the
+  // row — JS sees the new viewport a frame before layout settles
+  // (measured on the layout-overflow spec: the 1920px probe read
+  // the 1280px compact geometry, scrollWidth 589, and no event
+  // fired when the full spacing landed a frame later). When the
+  // box itself changes size, re-probe from the settled geometry;
+  // observeResize defers to the next frame, past the settle.
+  // Gated to the full row: in "more" mode the count-shrink loop
+  // owns the fit, and while collapsed the box is 0 by construction
+  // (re-probing then would un-collapse into the same measurement
+  // forever).
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    return observeResize(el, () => {
+      if (collapsedRef.current || modeRef.current !== "full") return;
+      recheck();
+    });
+  }, []);
+
+  return createElement(SiteHeaderNavRow, {
+    items,
+    mode,
+    moreOpen,
+    onMoreToggle: setMoreOpen,
+    navRef,
+    visibleCount,
+  });
+}

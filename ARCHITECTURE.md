@@ -17,13 +17,27 @@ or `src/game` (for example `src/components/grownups`, `src/subjects/math`).
 Top-level files directly in `src/components` are one shared area,
 `components/root`, until Phase 4 splits them.
 
+## Guardrail state: zero, no baseline
+
+As of TD-07.2 (2026-11-29) there are no upward imports and no raw-I/O
+touches outside the platform ports: `eslint/layer-baseline.json` holds
+two empty lists and must stay that way. A new violation is cured by
+moving the shared code down a layer, never by adding a baseline
+entry \u2014 `scripts/layer-baseline.test.mjs` fails if either list is
+non-empty, and `LIMITS.noUpwardImport` in
+`scripts/test-regression-wave.mjs` is 0.
+
 ## Layers, lowest first
 
 ### 1. Content
 
-- Owns: `src/game/data/**`, and `src/subjects/**/items.ts` and `answers.ts`.
-- Data only: places, questions, answers. No logic, no imports from any
-  higher layer.
+- Owns: `src/game/data/**`, `src/subjects/**/items.ts` and `answers.ts`,
+  `src/subjects/kit/**`, everything under `src/assets/**`, and every
+  non-code import target
+  (styles, images, JSON, fonts, media) wherever it sits.
+- Data and assets only: places, questions, answers, pictures, styles.
+  No logic, no imports from any higher layer — an asset file that
+  imports code is an upward import and fails the lint.
 
 ### 2. Domain and stores
 

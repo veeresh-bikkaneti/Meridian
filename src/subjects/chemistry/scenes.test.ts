@@ -24,7 +24,7 @@ import {
 } from "./scenes.ts";
 import { CHEMISTRY_ANSWERS } from "./answers.ts";
 import { itemsForGroup } from "./items.ts";
-import type { ClueSceneDescription } from "../shared/clue-scene-types.ts";
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 
 /** The five ages 7-10 items wave 7 builds. */
 const IDS_710 = [

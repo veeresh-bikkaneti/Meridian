@@ -17,10 +17,7 @@
  *   (PR 3 Step 2): "cream" (default) is the page header; "map" is
  *   the over-map chrome (game-chrome surface in styles.css).
  * - Slots never enter the menu panel: End game and mute stay on the
- *   line at every width, so no action can be menu-trapped. The one
- *   exception is a screen that opts into `exitInMenuOnSmallScreens`
- *   (Home's Join pill): below the small breakpoint its exit renders
- *   in the panel because the row physically cannot fit it.
+ *   line at every width, so no action can be menu-trapped.
  * - `status` and `mute` are required-but-nullable on purpose (UX
  *   seat): a screen that earns no status readout or plays no audio
  *   passes null and the omission is a visible choice in its
@@ -40,9 +37,12 @@
  *   dialect: theme + atlas tokens only — the header never reads the
  *   home-scoped --hv5-* tokens).
  */
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import { Menu } from "lucide-react";
 import { BrandHomeButton } from "./home-button.ts";
+import { SiteHeaderDrawer } from "./site-header-drawer.ts";
+import { SiteHeaderNav } from "./site-header-nav.ts";
 import { cn } from "@/lib/cn";
 
 export type SiteNavItem = {
@@ -80,15 +80,6 @@ type SiteHeaderSlots = {
    *  passes its Join pill here. A screen renders exactly one exit
    *  control — this slot — and no second one at the bottom. */
   endGame?: ReactNode;
-  /** Opt-in (fix/mobile-header-overflow): below the small breakpoint
-   *  the actions row cannot fit the exit pill beside the Menu button
-   *  (the row overflowed the page and pushed Menu off-screen), so
-   *  the exit moves into the menu panel at phone widths. Home opts
-   *  in — its exit is the Join pill. Game screens leave this off:
-   *  their End game stays on the line at every width and is never
-   *  menu-trapped. The move is CSS (styles.css, data-exit-menu);
-   *  this prop only renders the panel copy and sets the attribute. */
-  exitInMenuOnSmallScreens?: boolean;
   /** The surface the header sits on: "cream" (default) or "map"
    *  (over-map chrome). In the map variant the home control defaults
    *  to its secondary variant unless homeVariant says otherwise. */
@@ -118,7 +109,6 @@ export function SiteHeader({
   status,
   mute,
   endGame,
-  exitInMenuOnSmallScreens = false,
   variant = "cream",
   sticky = false,
   className,
@@ -126,6 +116,13 @@ export function SiteHeader({
   ...home
 }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  /* Container-fit collapse (SiteHeaderNav measures it): the full
+   * nav row does not fit the row this header actually gets — a
+   * capped page column can starve it at any window width — so the
+   * inline row hides and the Menu button owns the nav, exactly as
+   * below 820px. The styles.css data-nav-collapsed rules do the
+   * showing/hiding; this state only carries the measurement. */
+  const [navCollapsed, setNavCollapsed] = useState(false);
   /* Derived current-section highlight (N1, as staged in Phase A):
    * the host writes the section id into the hash with replaceState
    * (GameApp's scrollTo), which fires no event — so this mirrors the
@@ -135,6 +132,11 @@ export function SiteHeader({
    * whose section matches carries aria-current="location" and the
    * data-current hook the filled-tile style keys on. */
   const headerRef = useRef<HTMLElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    menuButtonRef.current?.focus();
+  };
   useEffect(() => {
     const update = () => {
       const root = headerRef.current;
@@ -156,12 +158,6 @@ export function SiteHeader({
       window.removeEventListener("click", onClick);
     };
   }, []);
-  /* The menu panel closes after a section pick (N1): a click on a
-   * nav item inside the panel is a pick, so the panel closes. The
-   * inline nav row is not inside the panel and is untouched. */
-  const onPanelClick = (event: MouseEvent<HTMLElement>) => {
-    if ((event.target as HTMLElement).closest(".site-header-nav-link")) setMenuOpen(false);
-  };
   const navNode: ReactNode =
     nav ??
     (navItems ? (
@@ -214,16 +210,14 @@ export function SiteHeader({
       data-variant={variant}
       data-sticky={sticky ? "true" : undefined}
       data-nav-mode={navMode}
+      data-nav-collapsed={navCollapsed ? "true" : undefined}
       data-menu-open={menuOpen ? "true" : "false"}
-      data-exit-menu={exitInMenuOnSmallScreens ? "sm" : undefined}
     >
       <div className="site-header-row">
         {home.to ? <BrandHomeButton to="/" /> : <BrandHomeButton onHome={home.onHome} />}
         {back}
         {navMode === "inline" && hasNav ? (
-          <nav className="site-header-nav" aria-label="Site">
-            {navNode}
-          </nav>
+          <SiteHeaderNav navNode={navNode} onCollapseChange={setNavCollapsed} />
         ) : null}
         <div className="site-header-actions">
           {status}
@@ -231,24 +225,24 @@ export function SiteHeader({
           {endGame ? <span className="site-header-exit">{endGame}</span> : null}
           {hasNav ? (
             <button
+              ref={menuButtonRef}
               type="button"
               className="site-header-menu-button"
+              aria-label="Open menu"
               aria-expanded={menuOpen}
               data-open={menuOpen ? "true" : "false"}
               onClick={() => setMenuOpen((open) => !open)}
             >
-              Menu
+              <Menu className="site-header-menu-icon size-5" aria-hidden="true" />
+              <span className="site-header-menu-label">Menu</span>
             </button>
           ) : null}
         </div>
       </div>
-      {hasNav && menuOpen ? (
-        <nav className="site-header-nav site-header-panel" aria-label="Site" data-open="true" onClick={onPanelClick}>
+      {hasNav ? (
+        <SiteHeaderDrawer open={menuOpen} onClose={closeMenu}>
           {navNode}
-          {exitInMenuOnSmallScreens && endGame ? (
-            <div className="site-header-panel-exit">{endGame}</div>
-          ) : null}
-        </nav>
+        </SiteHeaderDrawer>
       ) : null}
     </header>
   );

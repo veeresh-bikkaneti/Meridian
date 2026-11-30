@@ -1,7 +1,7 @@
 /**
  * Chemistry subject module (contract I1) — first live slice.
  *
- * Discovered by src/subjects/registry.ts from this folder. It is
+ * Discovered by src/subjects/kit/registry.ts from this folder. It is
  * `released: true`: a playable slice exists for every age band, so it
  * ships (owner rule, Nov 13: release progressively; educator review
  * runs alongside, after release). Reached through the "Why Do We
@@ -9,7 +9,7 @@
  * by this module; if a later wave adds a scene it goes inside load()
  * only.
  */
-import type { SubjectModule } from "../registry.ts";
+import type { SubjectModule } from "../kit/types.ts";
 import { chemistryUnits } from "./items.ts";
 
 const chemistryModule: SubjectModule = {
@@ -18,7 +18,7 @@ const chemistryModule: SubjectModule = {
   groups: ["7-10", "10-18", "18+"],
   released: true,
   units: chemistryUnits(),
-  load: () => import("./ChemistryCase"),
+  load: () => import("./case-config"),
 };
 
 export default chemistryModule;

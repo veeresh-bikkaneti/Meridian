@@ -58,7 +58,7 @@ export const ALLOWLIST = [
   // Production crash watchdog (scripts/crash-watchdog.mjs) reads
   // this flag from the served shell; absence after ~28 s is the
   // boot-failure signal.
-  { file: "src/components/game-app.tsx", pattern: /__meridian_ready/, reason: "production crash-watchdog signal" },
+  { file: "src/routes/-game-app.tsx", pattern: /__meridian_ready/, reason: "production crash-watchdog signal" },
   // Server DB singletons on globalThis (hot-reload safe caching).
   { file: "src/lib/db.ts", pattern: /__(pg|pglite)/, reason: "server DB singletons" },
   // Nitro/Cloudflare runtime env object, read by server config.
@@ -98,8 +98,12 @@ export const ALLOWLIST = [
   { file: "src/components/ui/bounded-text.tsx", pattern: /.*/, reason: "DEV-only tripwire (import.meta.env.DEV guard); never ships" },
   { file: "src/components/ui/summary-celebration-line.ts", pattern: /.*/, reason: "dependency-injection design note, no test-only code" },
   { file: "src/components/journal-prefetch.ts", pattern: /.*/, reason: "fetch-design note; specs intercept the network, no hook" },
-  { file: "src/components/grandpa-coffee-run.tsx", pattern: /.*/, reason: "data-tour-scroll is the tour's own attribute" },
+  { file: "src/components/ui/grandpa-coffee-run.tsx", pattern: /.*/, reason: "data-tour-scroll is the tour's own attribute" },
   { file: "src/game/easy-curation.ts", pattern: /.*/, reason: "product logic exported so tests can reach it; not a hook" },
+  // The map-mode hook's boot-qualification comment records the #154
+  // test bypass that was REMOVED (the harness spoofs device signals);
+  // the comment is the guard's history, not a seam.
+  { file: "src/map/use-map-mode.ts", pattern: /.*/, reason: "comment records a removed bypass (issue #154); no test-only code" },
 ];
 
 const COMMENT_PHRASES =

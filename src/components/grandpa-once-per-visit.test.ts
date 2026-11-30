@@ -188,7 +188,7 @@ function loadModule(): Promise<GrandpaModule> {
     const entry = join(bundleDir, "entry.tsx");
     writeFileSync(
       entry,
-      `export { GrandpaCoffeeRun } from ${JSON.stringify(join(here, "grandpa-coffee-run.tsx"))};`,
+      `export { GrandpaCoffeeRun } from ${JSON.stringify(join(here, "ui/grandpa-coffee-run.tsx"))};`,
     );
     const outfile = join(bundleDir, "bundle.mjs");
     await build({

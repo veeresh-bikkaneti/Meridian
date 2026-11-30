@@ -1,7 +1,7 @@
 /**
  * Architecture guardrails (Phase 0, PR 0.2; `npm run lint:arch`).
  *
- * Two bans, one local plugin (the shell-ban design: flat-config
+ * Three bans, one local plugin (the shell-ban design: flat-config
  * blocks that set the same rule name shadow each other, so the bans
  * are rules of one plugin, not repeated core-rule blocks):
  *
@@ -15,11 +15,27 @@
  *    falls out of the map, because src/subjects' non-content code
  *    sits in the feature layer, above game's domain layer — so a
  *    game -> subjects import is an upward import, while the legal
- *    reverse (subjects depending on game) points down.
+ *    reverse (subjects depending on game) points down. Assets are
+ *    the lowest layer (TD-04.2): everything under src/assets/** and
+ *    every non-code import target (styles, images, JSON, fonts,
+ *    media) classifies as content, so any layer may import them and
+ *    they may import no code back.
  * 2. platform/no-raw-io — fetch, Web Storage and Audio are touched
  *    only through the platform ports (src/platform/**, Phase 1).
  *    Everywhere else in src, a raw fetch( / window.fetch( /
  *    localStorage / sessionStorage access / new Audio( fails.
+ * 3. layer/no-reexport — no `export ... from` in screens and shared
+ *    UI (src/components/**, src/routes/**, src/subjects/shared/**,
+ *    TD-06.4). A re-export hides the dependency edge: an importer
+ *    reads through a middleman instead of the defining module, and
+ *    the middleman's layer stops meaning anything. Import from the
+ *    defining module instead. This ban has NO baseline list — the
+ *    seven in-scope sites were cured in the same change that added
+ *    it, and a new re-export in scope fails outright. Re-exports
+ *    outside scope (barrel files under src/lib, src/map and the
+ *    subject content modules) are untouched by this rule; whether
+ *    the ban extends to them is an open owner question, not a
+ *    silent baseline.
  *
  * Today's violations are recorded per violation in
  * eslint/layer-baseline.json (KNOWN/STALE pattern, like
@@ -44,7 +60,7 @@ import { createRequire } from "node:module";
 
 /** The layer map, lowest first. One source of truth. */
 export const LAYERS = [
-  { id: "content", level: 1, owns: ["src/game/data/**", "src/subjects/**/items.ts", "src/subjects/**/answers.ts"] },
+  { id: "content", level: 1, owns: ["src/game/data/**", "src/subjects/**/items.ts", "src/subjects/**/answers.ts", "src/subjects/kit/**", "src/assets/**", "any non-code import target (styles, images, JSON, fonts, media)"] },
   { id: "domain", level: 2, owns: ["src/game/**/*.ts (not a screen)", "src/lib/** (pure helpers)"] },
   { id: "platform", level: 3, owns: ["src/platform/**"] },
   { id: "shared-ui", level: 4, owns: ["src/components/ui/**", "src/hooks/**"] },
@@ -67,10 +83,20 @@ export function relPath(filename) {
   return i >= 0 ? p.slice(i) : p;
 }
 
+const CODE_FILE = /\.(ts|tsx|mts|cts)$/;
+const HAS_EXTENSION = /\.[a-z0-9]+$/i;
+
 /** The layer a repo-relative path sits in, or null when out of scope. */
 export function classify(p) {
   if (!p.startsWith("src/") || OUT_OF_SCOPE.has(p) || isTest(p)) return null;
+  // Assets and non-code targets are the lowest layer wherever they
+  // live (TD-04.2, owner ruling 2026-11-28): everything under
+  // src/assets/**, and any file whose extension is not a code
+  // extension — styles, images, JSON, fonts, media.
+  if (p.startsWith("src/assets/")) return "content";
+  if (HAS_EXTENSION.test(p) && !CODE_FILE.test(p)) return "content";
   if (p.startsWith("src/game/data/")) return "content";
+  if (p.startsWith("src/subjects/kit/")) return "content";
   if (p.startsWith("src/subjects/") && (baseName(p) === "items" || baseName(p) === "answers")) return "content";
   if (p.startsWith("src/platform/")) return "platform";
   if (p.startsWith("src/routes/") || p === "src/router.tsx") return "shell";
@@ -413,6 +439,24 @@ const layerPlugin = {
         };
       },
     },
+    "no-reexport": {
+      meta: { type: "problem", schema: [] },
+      create(context) {
+        const report = (node) => {
+          context.report({
+            node,
+            message:
+              "Re-export from another module is banned in screens and shared UI (TD-06.4) — import from the defining module instead. A re-export hides the dependency edge behind a middleman.",
+          });
+        };
+        return {
+          ExportAllDeclaration: report,
+          ExportNamedDeclaration(node) {
+            if (node.source) report(node);
+          },
+        };
+      },
+    },
   },
 };
 
@@ -428,5 +472,15 @@ export const layerArchConfigs = [
     ignores: ["src/**/*.test.ts", "src/**/*.test.tsx"],
     plugins: { platform: layerPlugin },
     rules: { "platform/no-raw-io": "error" },
+  },
+  {
+    files: [
+      "src/components/**/*.{ts,tsx}",
+      "src/routes/**/*.{ts,tsx}",
+      "src/subjects/shared/**/*.{ts,tsx}",
+    ],
+    ignores: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+    plugins: { layer: layerPlugin },
+    rules: { "layer/no-reexport": "error" },
   },
 ];

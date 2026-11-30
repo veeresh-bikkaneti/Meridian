@@ -62,7 +62,7 @@ the sequence above:
   every gate calls.
 - `compose-packs.mjs` — takes a pack id as its argument and composes
   any pack's clue files, manifest, and sidecar from its records.
-- The shelf and runtime (`src/components/pack-shelf*`,
+- The shelf and runtime (`src/components/ui/pack-shelf*`,
   `src/game/loop/packs.ts`) read packs from their manifests; a
   second pack appears by shipping its manifest and sidecar.
 

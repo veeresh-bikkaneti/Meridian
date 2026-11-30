@@ -109,22 +109,136 @@ test("no horizontal overflow; every header control inside the viewport", async (
       expect(box.x + box.width, `${w}x${h} control #${i} right edge`).toBeLessThanOrEqual(w + 0.5);
     }
 
-    // The Join pill's home: inside the menu panel below the small
-    // breakpoint, on the actions row at and above it.
-    const joinInRow = page.locator(".site-header-actions").getByRole("button", { name: /JOIN THE JOURNEY/ });
+    // The Join pill's home: on the actions row at every width
+    // (owner ruling 2026-11-28 — the compact pill stays in the bar
+    // next to the Menu button; it is never moved into the menu
+    // panel). Below --bp-sm it shows the short "Join" label; at
+    // and above it the full "JOIN THE JOURNEY".
+    const joinInRow = page.locator(".site-header-actions").getByRole("button", { name: /Join/i });
+    await expect(joinInRow, `${w}x${h} Join on the actions row`).toBeVisible();
     if (w < 640) {
-      await expect(joinInRow, `${w}x${h} Join out of the actions row`).toHaveCount(0);
       await page.locator(".site-header-menu-button").click();
-      const joinInPanel = page
-        .locator(".site-header-panel")
-        .getByRole("button", { name: /JOIN THE JOURNEY/ });
-      await expect(joinInPanel, `${w}x${h} Join inside the menu panel`).toBeVisible();
-      const box = (await joinInPanel.boundingBox())!;
-      expect(box.x + box.width, `${w}x${h} panel Join right edge`).toBeLessThanOrEqual(w + 0.5);
+      const joinInPanel = page.locator(".site-header-panel").getByRole("button", { name: /Join/i });
+      await expect(joinInPanel, `${w}x${h} Join NOT in the menu panel`).toHaveCount(0);
       await page.locator(".site-header-menu-button").click();
       await expect(page.locator(".site-header-panel")).toHaveCount(0);
+    }
+  }
+});
+
+test("Home header: the nav never slides under Join at the capped row (1280/1920/2400)", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(APP_NO_IDLE);
+  await expect(page.locator("header.site-header")).toHaveCount(1);
+  await dismissFirstVisitQueue(page);
+
+  // The Home column is capped (--page-wide 80rem minus md:px-9), so
+  // the header row is 1208px at EVERY viewport ≥1280 — a viewport
+  // breakpoint cannot see the fit. At 1920/2400 on main the
+  // full-spacing seven-item row overflows its 684px box and
+  // GET INVOLVED slides ~87px under the Join pill, with the Menu
+  // button display:none. The fit must be decided from the row the
+  // header actually gets: inline only while every link clears the
+  // actions block, otherwise collapsed behind the Menu button.
+  const inlineNav = page.locator(".site-header-row > nav.site-header-nav:not(.site-header-panel)");
+  const actions = page.locator(".site-header-actions");
+  const menuButton = page.locator(".site-header-menu-button");
+
+  for (const w of [1280, 1920, 2400]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await waitForHeaderSettled(page);
+    // The header box does not move when the nav collapses, so the
+    // box-settle above can win the race against the resize recheck:
+    // a not-yet-measured row is perfectly "stable" and reads as the
+    // old geometry. Settle on consistency instead — the nav state
+    // must read "collapsed" or "fits" twice in a row; "overflowing"
+    // never settles. On main the poll times out at 1920/2400 and
+    // the geometry assertions below then fail on the link edges
+    // with the measured numbers.
+    await expect
+      .poll(async () => page.evaluate(() => window.innerWidth), { timeout: 5_000 })
+      .toBe(w);
+    let lastState = "overflowing";
+    let streak = 0;
+    try {
+      await expect
+        .poll(
+          async () => {
+            const state = await page.evaluate(() => {
+              const nav = document.querySelector(
+                ".site-header-row > nav.site-header-nav:not(.site-header-panel)",
+              );
+              if (!nav || getComputedStyle(nav).display === "none") return "collapsed";
+              const act = document.querySelector(".site-header-actions")!.getBoundingClientRect();
+              const fits = [...nav.querySelectorAll(".site-header-nav-link")].every(
+                (el) => el.getBoundingClientRect().right <= act.left + 1,
+              );
+              return fits ? "fits" : "overflowing";
+            });
+            streak = state === lastState && state !== "overflowing" ? streak + 1 : 0;
+            lastState = state;
+            return streak >= 1;
+          },
+          { timeout: 10_000 },
+        )
+        .toBe(true);
+    } catch {
+      // Settled overflowing: fall through and let the geometry
+      // assertions name the overlap precisely.
+    }
+
+    // Join stays on the actions row at every width (owner ruling
+    // 2026-11-28).
+    await expect(
+      actions.getByRole("button", { name: /Join/i }),
+      `${w} Join on the actions row`,
+    ).toBeVisible();
+
+    if (await inlineNav.isVisible()) {
+      const geo = await page.evaluate(() => {
+        const nav = document.querySelector(
+          ".site-header-row > nav.site-header-nav:not(.site-header-panel)",
+        )!;
+        const act = document.querySelector(".site-header-actions")!;
+        const actBox = act.getBoundingClientRect();
+        const links = [...nav.querySelectorAll(".site-header-nav-link")].map((el) => {
+          const b = el.getBoundingClientRect();
+          return { right: b.right, cy: b.top + b.height / 2, label: el.textContent ?? "" };
+        });
+        const navBox = nav.getBoundingClientRect();
+        return {
+          actionsLeft: actBox.left,
+          actionsCy: actBox.top + actBox.height / 2,
+          navCy: navBox.top + navBox.height / 2,
+          links,
+        };
+      });
+      expect(geo.links.length, `${w} inline nav links`).toBeGreaterThanOrEqual(7);
+      // One row first: the nav and the actions share a vertical
+      // centre — a wrapped row fails here before any edge is read.
+      expect(Math.abs(geo.navCy - geo.actionsCy), `${w} nav/actions on one row`).toBeLessThanOrEqual(2);
+      for (const link of geo.links) {
+        expect(
+          link.right,
+          `${w} "${link.label}" right edge vs actions left ${Math.round(geo.actionsLeft)}`,
+        ).toBeLessThanOrEqual(geo.actionsLeft + 1);
+      }
     } else {
-      await expect(joinInRow, `${w}x${h} Join on the actions row`).toBeVisible();
+      // Collapsed: the Menu button owns the nav and every label —
+      // GET INVOLVED included — is reachable from the open panel.
+      await expect(menuButton, `${w} Menu button when collapsed`).toBeVisible();
+      await menuButton.click();
+      const panel = page.locator(".site-header-panel");
+      await expect(panel, `${w} menu panel`).toBeVisible();
+      for (const label of ["EXPEDITIONS", "CASES", "ABOUT", "CONTACT", "WHAT’S COMING", "JOURNAL", "GET INVOLVED"]) {
+        await expect(
+          panel.locator("button:visible, a:visible").filter({ hasText: label }).first(),
+          `${w} "${label}" reachable in the panel`,
+        ).toBeVisible();
+      }
+      await menuButton.click();
+      await expect(panel).toHaveCount(0);
     }
   }
 });

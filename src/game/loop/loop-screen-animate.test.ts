@@ -75,7 +75,7 @@ const HOOKS_SOURCE = [
   "}",
   "export async function resolve(specifier, context, nextResolve) {",
   "  if (specifier === '@formkit/auto-animate') return { url: AA_STUB_URL, shortCircuit: true };",
-  "  if (specifier === './LoopMap' && context.parentURL && context.parentURL.endsWith('LoopScreen.tsx')) return { url: LOOPMAP_STUB_URL, shortCircuit: true };",
+  "  if (specifier === '../../components/ui/LoopMap' && context.parentURL && context.parentURL.endsWith('LoopScreen.tsx')) return { url: LOOPMAP_STUB_URL, shortCircuit: true };",
   "  if (specifier === '@tanstack/react-router') return { url: ROUTER_STUB_URL, shortCircuit: true };",
   "  if (specifier.startsWith('@/')) {",
   "    const hit = tryBase(resolvePath(ROOT, 'src', specifier.slice(2)));",
