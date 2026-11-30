@@ -126,121 +126,265 @@ test("no horizontal overflow; every header control inside the viewport", async (
   }
 });
 
-test("Home header: the nav never slides under Join at the capped row (1280/1920/2400)", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(APP_NO_IDLE);
-  await expect(page.locator("header.site-header")).toHaveCount(1);
-  await dismissFirstVisitQueue(page);
-
-  // The Home column is capped (--page-wide 80rem minus md:px-9), so
-  // the header row is 1208px at EVERY viewport ≥1280 — a viewport
-  // breakpoint cannot see the fit. At 1920/2400 on main the
-  // full-spacing seven-item row overflows its 684px box and
-  // GET INVOLVED slides ~87px under the Join pill, with the Menu
-  // button display:none. The fit must be decided from the row the
-  // header actually gets: inline only while every link clears the
-  // actions block, otherwise collapsed behind the Menu button.
-  const inlineNav = page.locator(".site-header-row > nav.site-header-nav:not(.site-header-panel)");
-  const actions = page.locator(".site-header-actions");
-  const menuButton = page.locator(".site-header-menu-button");
-
-  for (const w of [1280, 1920, 2400]) {
-    await page.setViewportSize({ width: w, height: 900 });
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await waitForHeaderSettled(page);
-    // The header box does not move when the nav collapses, so the
-    // box-settle above can win the race against the resize recheck:
-    // a not-yet-measured row is perfectly "stable" and reads as the
-    // old geometry. Settle on consistency instead — the nav state
-    // must read "collapsed" or "fits" twice in a row; "overflowing"
-    // never settles. On main the poll times out at 1920/2400 and
-    // the geometry assertions below then fail on the link edges
-    // with the measured numbers.
+/** Settle the inline nav at the current viewport. A viewport change
+ *  can leave a not-yet-re-probed state that reads "stable" for a
+ *  frame, so the nav signature (collapse, compact, display, row width,
+ *  nav box, link edges) must read the same twice in a row — the
+ *  #650 consistency rule. The timeout is expected on a broken build,
+ *  where the nav never settles; it falls through so the geometry
+ *  assertions name the overlap with the measured numbers. */
+async function waitForNavSettled(page: Page) {
+  let last = "";
+  try {
     await expect
-      .poll(async () => page.evaluate(() => window.innerWidth), { timeout: 5_000 })
-      .toBe(w);
-    let lastState = "overflowing";
-    let streak = 0;
-    try {
-      await expect
-        .poll(
-          async () => {
-            const state = await page.evaluate(() => {
-              const nav = document.querySelector(
-                ".site-header-row > nav.site-header-nav:not(.site-header-panel)",
-              );
-              if (!nav || getComputedStyle(nav).display === "none") return "collapsed";
-              const act = document.querySelector(".site-header-actions")!.getBoundingClientRect();
-              const fits = [...nav.querySelectorAll(".site-header-nav-link")].every(
-                (el) => el.getBoundingClientRect().right <= act.left + 1,
-              );
-              return fits ? "fits" : "overflowing";
-            });
-            streak = state === lastState && state !== "overflowing" ? streak + 1 : 0;
-            lastState = state;
-            return streak >= 1;
-          },
-          { timeout: 10_000 },
-        )
-        .toBe(true);
-    } catch {
-      // Settled overflowing: fall through and let the geometry
-      // assertions name the overlap precisely.
-    }
+      .poll(
+        async () => {
+          const sig = await page.evaluate(() => {
+            const h = document.querySelector("header.site-header")!;
+            const row = h.querySelector(".site-header-row")!;
+            const nav = row.querySelector<HTMLElement>(":scope > nav.site-header-nav");
+            const edges = nav
+              ? [...nav.querySelectorAll(".site-header-nav-link")]
+                  .map((el) => Math.round(el.getBoundingClientRect().right))
+                  .join(",")
+              : "";
+            return [
+              h.getAttribute("data-nav-collapsed"),
+              h.getAttribute("data-nav-compact"),
+              nav ? getComputedStyle(nav).display : "none",
+              row.clientWidth,
+              Math.round(nav?.getBoundingClientRect().width ?? 0),
+              edges,
+            ].join("|");
+          });
+          const same = sig === last;
+          last = sig;
+          return same;
+        },
+        { timeout: 10_000 },
+      )
+      .toBe(true);
+  } catch {
+    // Expected on a broken build (the nav never settles): fall
+    // through so the geometry assertions name the overlap.
+  }
+}
 
-    // Join stays on the actions row at every width (owner ruling
-    // 2026-11-28).
+/** ResizeObserver loop complaints seen during the spec. */
+function watchResizeLoops(page: Page): string[] {
+  const seen: string[] = [];
+  page.on("console", (m) => {
+    if (m.type() === "error" && /ResizeObserver loop/.test(m.text())) seen.push(m.text());
+  });
+  page.on("pageerror", (e) => {
+    if (/ResizeObserver loop/.test(e.message)) seen.push(e.message);
+  });
+  return seen;
+}
+
+const PANEL_LABELS = ["EXPEDITIONS", "CASES", "ABOUT", "CONTACT", "WHAT’S COMING", "JOURNAL", "GET INVOLVED"];
+
+/** Every label is reachable from the open menu panel (GET INVOLVED
+ *  included). */
+async function expectPanelLabels(page: Page, tag: string) {
+  const panel = page.locator(".site-header-panel");
+  await expect(panel, `${tag} menu panel`).toBeVisible();
+  for (const label of PANEL_LABELS) {
     await expect(
-      actions.getByRole("button", { name: /Join/i }),
-      `${w} Join on the actions row`,
+      panel.locator("button:visible, a:visible").filter({ hasText: label }).first(),
+      `${tag} "${label}" reachable in the panel`,
     ).toBeVisible();
+  }
+}
 
-    if (await inlineNav.isVisible()) {
+/** Narrows the Home column below the 1208px cap, so the row no
+ *  longer fits at any compact spacing. */
+const NARROW_HOME = ".atlas-home { max-width: 900px !important; }";
+
+test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
+  test("A: inline at the capped row at 1280/1366/1600/1920/2400, compact from 1365", async ({ page }) => {
+    test.setTimeout(180_000);
+    const loops = watchResizeLoops(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(APP_NO_IDLE);
+    await expect(page.locator("header.site-header")).toHaveCount(1);
+    await dismissFirstVisitQueue(page);
+
+    const header = page.locator("header.site-header");
+    const inlineNav = page.locator(".site-header-row > nav.site-header-nav");
+    const menuButton = page.locator(".site-header-menu-button");
+    const actions = page.locator(".site-header-actions");
+
+    for (const w of [1280, 1366, 1600, 1920, 2400]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await waitForHeaderSettled(page);
+      await waitForNavSettled(page);
+
+      await expect(header, `${w} not collapsed`).not.toHaveAttribute("data-nav-collapsed");
+      if (w >= 1365) {
+        await expect(header, `${w} compact spacing on`).toHaveAttribute("data-nav-compact", "true");
+      }
+      await expect(inlineNav, `${w} inline nav visible`).toBeVisible();
+      await expect(inlineNav.locator(".site-header-nav-link"), `${w} seven inline links`).toHaveCount(7);
+      await expect(menuButton, `${w} Menu button not visible`).toBeHidden();
+      await expect(actions.getByRole("button", { name: /Join/i }), `${w} Join on the actions row`).toBeVisible();
+
       const geo = await page.evaluate(() => {
-        const nav = document.querySelector(
-          ".site-header-row > nav.site-header-nav:not(.site-header-panel)",
-        )!;
-        const act = document.querySelector(".site-header-actions")!;
-        const actBox = act.getBoundingClientRect();
-        const links = [...nav.querySelectorAll(".site-header-nav-link")].map((el) => {
-          const b = el.getBoundingClientRect();
-          return { right: b.right, cy: b.top + b.height / 2, label: el.textContent ?? "" };
-        });
+        const nav = document.querySelector(".site-header-row > nav.site-header-nav")!;
+        const act = document.querySelector(".site-header-actions")!.getBoundingClientRect();
         const navBox = nav.getBoundingClientRect();
         return {
-          actionsLeft: actBox.left,
-          actionsCy: actBox.top + actBox.height / 2,
+          actionsLeft: act.left,
+          actionsCy: act.top + act.height / 2,
+          navRight: navBox.right,
           navCy: navBox.top + navBox.height / 2,
-          links,
+          links: [...nav.querySelectorAll(".site-header-nav-link")].map((el) => ({
+            right: el.getBoundingClientRect().right,
+            label: el.textContent ?? "",
+          })),
         };
       });
-      expect(geo.links.length, `${w} inline nav links`).toBeGreaterThanOrEqual(7);
-      // One row first: the nav and the actions share a vertical
-      // centre — a wrapped row fails here before any edge is read.
+      // One row first: a wrapped row fails the centre check before any edge.
       expect(Math.abs(geo.navCy - geo.actionsCy), `${w} nav/actions on one row`).toBeLessThanOrEqual(2);
+      expect(geo.navRight, `${w} nav right edge vs actions left ${Math.round(geo.actionsLeft)}`).toBeLessThanOrEqual(
+        geo.actionsLeft + 1,
+      );
       for (const link of geo.links) {
         expect(
           link.right,
           `${w} "${link.label}" right edge vs actions left ${Math.round(geo.actionsLeft)}`,
         ).toBeLessThanOrEqual(geo.actionsLeft + 1);
       }
-    } else {
-      // Collapsed: the Menu button owns the nav and every label —
-      // GET INVOLVED included — is reachable from the open panel.
-      await expect(menuButton, `${w} Menu button when collapsed`).toBeVisible();
-      await menuButton.click();
-      const panel = page.locator(".site-header-panel");
-      await expect(panel, `${w} menu panel`).toBeVisible();
-      for (const label of ["EXPEDITIONS", "CASES", "ABOUT", "CONTACT", "WHAT’S COMING", "JOURNAL", "GET INVOLVED"]) {
-        await expect(
-          panel.locator("button:visible, a:visible").filter({ hasText: label }).first(),
-          `${w} "${label}" reachable in the panel`,
-        ).toBeVisible();
-      }
-      await menuButton.click();
-      await expect(panel).toHaveCount(0);
     }
-  }
+    expect(loops, "ResizeObserver loop errors during A").toEqual([]);
+  });
+
+  test("B: folds only when it truly cannot fit (819 menu; 1920 with a narrowed column)", async ({ page }) => {
+    test.setTimeout(120_000);
+    const loops = watchResizeLoops(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(APP_NO_IDLE);
+    await expect(page.locator("header.site-header")).toHaveCount(1);
+    await dismissFirstVisitQueue(page);
+
+    const header = page.locator("header.site-header");
+    const inlineNav = page.locator(".site-header-row > nav.site-header-nav");
+    const menuButton = page.locator(".site-header-menu-button");
+    const panel = page.locator(".site-header-panel");
+
+    // 819px: below the band the Menu button owns the nav, as before.
+    await page.setViewportSize({ width: 819, height: 900 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await waitForHeaderSettled(page);
+    await waitForNavSettled(page);
+    await expect(inlineNav, "819 inline row hidden").toBeHidden();
+    await expect(menuButton, "819 Menu visible").toBeVisible();
+    await menuButton.click();
+    await expectPanelLabels(page, "819");
+    await menuButton.click();
+    await expect(panel).toHaveCount(0);
+
+    // 1920 with the column narrowed: the row cannot fit even compact,
+    // so it collapses behind Menu and every label is in the panel.
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await waitForHeaderSettled(page);
+    await waitForNavSettled(page);
+    const narrow = await page.addStyleTag({ content: NARROW_HOME });
+    await waitForNavSettled(page);
+    await expect(header, "1920 narrowed collapsed").toHaveAttribute("data-nav-collapsed", "true");
+    await expect(menuButton, "1920 narrowed Menu visible").toBeVisible();
+    await menuButton.click();
+    await expectPanelLabels(page, "1920 narrowed");
+    await menuButton.click();
+    await expect(panel).toHaveCount(0);
+    await narrow.evaluate((el) => el.remove());
+
+    expect(loops, "ResizeObserver loop errors during B").toEqual([]);
+  });
+
+  test("C: unfolding with no window resize closes the menu; re-folding leaves it closed", async ({ page }) => {
+    test.setTimeout(120_000);
+    const loops = watchResizeLoops(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(APP_NO_IDLE);
+    await expect(page.locator("header.site-header")).toHaveCount(1);
+    await dismissFirstVisitQueue(page);
+
+    const header = page.locator("header.site-header");
+    const inlineNav = page.locator(".site-header-row > nav.site-header-nav");
+    const menuButton = page.locator(".site-header-menu-button");
+    const panel = page.locator(".site-header-panel");
+
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await waitForHeaderSettled(page);
+    await waitForNavSettled(page);
+    const narrow = await page.addStyleTag({ content: NARROW_HOME });
+    await waitForNavSettled(page);
+    await expect(header).toHaveAttribute("data-nav-collapsed", "true");
+    await menuButton.click();
+    await expect(panel, "menu open while collapsed").toBeVisible();
+    await expect(header).toHaveAttribute("data-menu-open", "true");
+
+    // Widen the column back by removing the injected style. No
+    // setViewportSize: only the row's width changes.
+    await narrow.evaluate((el) => el.remove());
+    await waitForNavSettled(page);
+    await expect(header, "unfolded: data-nav-collapsed absent").not.toHaveAttribute("data-nav-collapsed");
+    const links = inlineNav.locator(".site-header-nav-link");
+    await expect(links, "unfolded: seven inline links").toHaveCount(7);
+    for (let i = 0; i < 7; i++) {
+      await expect(links.nth(i), `unfolded: inline link #${i} visible`).toBeVisible();
+    }
+    await expect(header, "unfolded: menu closed").toHaveAttribute("data-menu-open", "false");
+    await expect(panel, "unfolded: panel gone").toHaveCount(0);
+
+    // Re-fold: the nav collapses again, with the panel still closed.
+    const again = await page.addStyleTag({ content: NARROW_HOME });
+    await waitForNavSettled(page);
+    await expect(header, "re-folded: collapsed").toHaveAttribute("data-nav-collapsed", "true");
+    await expect(header, "re-folded: menu still closed").toHaveAttribute("data-menu-open", "false");
+    await expect(panel, "re-folded: panel closed").toHaveCount(0);
+    await again.evaluate((el) => el.remove());
+
+    expect(loops, "ResizeObserver loop errors during C").toEqual([]);
+  });
+
+  test("D: no oscillation at 1920 at rest (zero compact/collapse flips over 2000 ms)", async ({ page }) => {
+    test.setTimeout(120_000);
+    const loops = watchResizeLoops(page);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(APP_NO_IDLE);
+    await expect(page.locator("header.site-header")).toHaveCount(1);
+    await dismissFirstVisitQueue(page);
+
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await waitForHeaderSettled(page);
+    await waitForNavSettled(page);
+
+    await page.evaluate(() => {
+      const h = document.querySelector("header.site-header")!;
+      const w = window as unknown as { __navFlips: number; __navObs: MutationObserver };
+      w.__navFlips = 0;
+      w.__navObs = new MutationObserver((records) => {
+        for (const r of records) {
+          if (r.attributeName === "data-nav-compact" || r.attributeName === "data-nav-collapsed") w.__navFlips += 1;
+        }
+      });
+      w.__navObs.observe(h, { attributes: true, attributeFilter: ["data-nav-compact", "data-nav-collapsed"] });
+    });
+    await page.waitForTimeout(2000);
+    const flips = await page.evaluate(() => {
+      const w = window as unknown as { __navFlips: number; __navObs: MutationObserver };
+      w.__navObs.disconnect();
+      return w.__navFlips;
+    });
+    expect(flips, "data-nav-compact / data-nav-collapsed changes over 2000 ms at rest").toBe(0);
+    expect(loops, "ResizeObserver loop errors during D").toEqual([]);
+  });
 });
 
 test("first-visit read-aloud sheet fits 320x568; every option reachable", async ({ page }) => {

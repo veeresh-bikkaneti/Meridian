@@ -2519,9 +2519,11 @@ body:has(> header.site-header) {
   background: var(--hv5-card);
   border-color: var(--hv5-line);
 }
-/* The Menu button only exists below 820px (TD-06.16): from 820px the
- * nav is inline (full, or first links + More), so there is nothing
- * for Menu to open. The handoff sits at 820px, not 768px: at 768px
+/* The Menu button shows below 820px (TD-06.16), and at any width where
+ * the container-fit collapse sets data-nav-collapsed="true" (see the
+ * block below). From 820px the nav is inline (full, compact, or first
+ * links + More) unless it collapses, so there is nothing for Menu to
+ * open otherwise. The handoff sits at 820px, not 768px: at 768px
  * only two links fit the row, so CONTACT — fourth in Home's nav —
  * fell behind More with no Menu button to reach it (the grownups
  * spec times out on the hidden Menu button). At 820px three links
@@ -2627,6 +2629,27 @@ body:has(> header.site-header) {
   .site-header-nav {
     gap: 10px;
   }
+}
+
+/* Compact spacing above the band (fix/header-nav-wide-inline). The
+ * capped Home row is 1208px at every viewport ≥1280px, and the full
+ * spacing (34px gaps, 12.5px type) cannot fit it above 1364.5px even
+ * though the band's compact values do. SiteHeaderNav sets
+ * data-nav-compact on the header only when the full row overflows
+ * outside the band, and this block gives it the values the band uses.
+ * The nav gap is 10px, not the band's 14px in the rule above: the More
+ * band rule (a split-mode rule, but it applies to the whole band) sets
+ * 10px, so 10px is the geometry 1280 renders today. Scoped to the
+ * inline row, so the open menu panel keeps its full type. */
+.site-header[data-nav-compact="true"] > .site-header-row {
+  gap: 16px;
+}
+.site-header[data-nav-compact="true"] > .site-header-row > .site-header-nav {
+  gap: 10px;
+}
+.site-header[data-nav-compact="true"] > .site-header-row .site-header-nav-link {
+  font-size: 12px;
+  letter-spacing: 0.06em;
 }
 
 .site-pill {
