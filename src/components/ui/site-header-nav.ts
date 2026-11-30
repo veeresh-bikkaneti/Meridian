@@ -211,12 +211,29 @@ export function SiteHeaderNav({
   // with no re-probe pending — measured on the layout-overflow
   // spec as a nav stuck overflowing at 1920px until a manual
   // resize. loadingdone fires for every later batch too.
+  // A resize also gets ONE trailing re-probe two frames later:
+  // the first measurement can run while the previous band's
+  // styles are still on the row (the same settle lag the box
+  // observer below covers for the collapse), which in-band reads
+  // as an overflow and sticks the row in "more" after the compact
+  // spacing lands. One-shot per resize, so it cannot loop: the
+  // trailing measurement reads the settled geometry and agrees
+  // with whatever state it leaves.
   useEffect(() => {
-    window.addEventListener("resize", recheck);
+    let frames = 0;
+    const onResize = () => {
+      recheck();
+      cancelAnimationFrame(frames);
+      frames = requestAnimationFrame(() => {
+        frames = requestAnimationFrame(recheck);
+      });
+    };
+    window.addEventListener("resize", onResize);
     document.fonts?.ready.then(recheck).catch(() => {});
     document.fonts?.addEventListener?.("loadingdone", recheck);
     return () => {
-      window.removeEventListener("resize", recheck);
+      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(frames);
       document.fonts?.removeEventListener?.("loadingdone", recheck);
     };
   }, []);
