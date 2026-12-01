@@ -2010,3 +2010,37 @@ test("F2: the default dwell probe sees a data-map-error-card element for ANY sur
   assert.deepEqual(afterFirst.pending, [DWELL_MS]);
   assert.equal(reloadsFinal, 1);
 });
+
+test("465-U: the text dwell probe matches every MapErrorBoundary surface heading, not only the map", () => {
+  // Issue 465: the probe used to scan for the map sentence only, so a
+  // GeoDetective / Cold Trail / Subjects card ("Couldn’t load GeoDetective.")
+  // never started the 10s announcement when the attribute probe was absent.
+  // The shared prefix is the curly apostrophe (U+2019) every boundary
+  // heading renders. An ASCII "Couldn't load …" card is a different
+  // surface and must not dwell (the next test).
+  for (const surface of ["the map", "GeoDetective", "Cold Trail", "Subjects"]) {
+    const { ss } = stubStorageMap();
+    const w = stubWindow(ss, `Couldn’t load ${surface}.`);
+    installChunkLoadRecovery();
+    w.dispatch("vite:preloadError");
+    w.flush();
+    const pending = w.timers.map((t) => t.ms);
+    const reloads = w.state.reloads;
+    w.cleanup();
+    assert.equal(reloads, 0, `${surface}: reload must wait out the announcement`);
+    assert.deepEqual(pending, [DWELL_MS], surface);
+  }
+});
+
+test("465-U: an ASCII Couldn't-load card is not a MapErrorBoundary and does not dwell", () => {
+  const { ss } = stubStorageMap();
+  const w = stubWindow(ss, "Couldn't load places.");
+  installChunkLoadRecovery();
+  w.dispatch("vite:preloadError");
+  w.flush();
+  const reloads = w.state.reloads;
+  const pending = w.timers.map((t) => t.ms);
+  w.cleanup();
+  assert.equal(reloads, 1, "a non-boundary alert must not defer recovery");
+  assert.deepEqual(pending, []);
+});

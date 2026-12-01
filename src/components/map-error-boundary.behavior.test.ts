@@ -46,6 +46,7 @@ type BoundaryClass = new (props: {
   render: () => ReactNode;
   retry: () => void;
   goHome: () => void;
+  componentDidCatch: (error: Error) => void;
 };
 
 type BoundaryModule = {
@@ -237,6 +238,36 @@ describe("MapErrorBoundary on ErrorScreen embedded (PR 3 Step 3.9)", () => {
         /Your game is safe — this tab is running an older copy\. Refresh to get the new version and keep playing\./,
       );
       assert.deepEqual(buttonLabels(html), ["Refresh", "Home"]);
+    } finally {
+      browser.restore();
+    }
+  });
+
+  it("issue 465: a confirmed-stale chunk failure reloads without a Refresh tap", async () => {
+    // The 2026-11-14 capture: LoopScreen's dynamic import 404'd while
+    // entering GeoDetective, the staleness probe confirmed the deploy,
+    // and the chunk-recovery handler stood down for the Refresh card.
+    // The boundary must issue the guarded reload itself. The captured
+    // error string is the one isChunkLoadError classifies.
+    const browser = stubBrowser();
+    try {
+      const mod = await loadBoundary();
+      browser.wireBundle(mod);
+      const g = globalThis as { mh?: { s?: () => Promise<boolean> } };
+      g.mh = { ...(g.mh ?? {}), s: () => Promise.resolve(true) };
+      const instance = new mod.MapErrorBoundary({ surface: "GeoDetective" });
+      instance.componentDidCatch(
+        new TypeError(
+          "Failed to fetch dynamically imported module: https://meridian.example/assets/LoopScreen-old.js",
+        ),
+      );
+      await Promise.resolve();
+      assert.equal(
+        browser.reloads(),
+        1,
+        "the boundary reloads onto the fresh build; standing down must not strand the player",
+      );
+      assert.equal(browser.session.getItem("meridian.chunkReloadSurface"), "GeoDetective");
     } finally {
       browser.restore();
     }

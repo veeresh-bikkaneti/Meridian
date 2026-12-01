@@ -169,11 +169,21 @@ export const CHUNK_RELOAD_NOTICE_KEY = "meridian.chunkReloadNotice";
 export const CHUNK_RELOAD_NOTICE_MAX_AGE_MS = 900_000;
 
 /**
- * The MapErrorBoundary card's heading copy (map-error-boundary.tsx).
- * The dwell probe scans rendered text for this string — the same
- * arrangement as STALE_OFFER_COPY and the crash watchdog; keep in sync.
+ * Shared heading prefix rendered by every MapErrorBoundary surface
+ * (`${MAP_ERROR_CARD_PREFIX}${surface}.`). The dwell text probe scans
+ * for this prefix, not the map-only sentence: GeoDetective, Cold Trail
+ * and Subjects otherwise skip the announcement (issue 465). The curly
+ * apostrophe (U+2019) is load-bearing — other "Couldn't load …" cards
+ * use an ASCII apostrophe and must not defer recovery.
  */
-export const MAP_ERROR_CARD_COPY = "Couldn’t load the map.";
+export const MAP_ERROR_CARD_PREFIX = "Couldn’t load ";
+
+/**
+ * The default surface's heading (map-error-boundary.tsx, surface
+ * omitted). Kept as the full sentence so callers and 11-U0 can pin
+ * the codepoints; the probe itself matches MAP_ERROR_CARD_PREFIX.
+ */
+export const MAP_ERROR_CARD_COPY = `${MAP_ERROR_CARD_PREFIX}the map.`;
 
 /**
  * The app's confirmed-stale offer copy, rendered by game-app.tsx,
@@ -326,9 +336,10 @@ function defaultStaleOfferVisible(): boolean {
 function defaultMapErrorCardVisible(): boolean {
   // F2: every MapErrorBoundary card carries data-map-error-card, so
   // the dwell probe matches ANY surface's card, not only the map's
-  // copy. The legacy copy match stays as the fallback for cards
-  // rendered by an older shell. Each probe is guarded separately: a
-  // document without querySelector must still reach the text scan.
+  // copy. The text fallback matches MAP_ERROR_CARD_PREFIX (issue 465)
+  // for a card whose attribute is missing. Each probe is guarded
+  // separately: a document without querySelector must still reach
+  // the text scan.
   try {
     if (typeof document.querySelector === "function" && document.querySelector("[data-map-error-card]")) return true;
   } catch {
@@ -339,8 +350,10 @@ function defaultMapErrorCardVisible(): boolean {
     if (!body) return false;
     // innerText for the same reason as defaultStaleOfferVisible:
     // rendered text only, never this module's own bundled copy string.
+    // Prefix, not the map sentence: every surface's heading shares it
+    // (issue 465). The attribute probe above is the primary signal.
     const text = body.innerText ?? body.textContent ?? "";
-    return text.includes(MAP_ERROR_CARD_COPY);
+    return text.includes(MAP_ERROR_CARD_PREFIX);
   } catch {
     return false;
   }
