@@ -8,7 +8,7 @@
   Owner's word, 2026-12-01: lazy-load it anyway.
 - **Change (as designed from the measured shell surface):**
   1. New leaf `src/game/session-constants.ts` — `IDLE_TIMEOUT_MS`,
-     `DIFFICULTY_LABELS`, `EDITION_LABELS` move here (pure data);
+     `DIFFICULTY_LABELS`, `EDITION_LABELS` move here (pure data plus the two dependency-free idle helpers);
      `session.ts` imports + re-exports them (the scoring-version.ts
      pattern from TD-06.17b). Shell files and `question-label.ts` /
      `share-action.ts` read the labels from the leaf.
@@ -26,9 +26,10 @@
   3. The three shell files (`routes/-game-app.tsx`,
      `use-shell-router.ts`, `use-shell-session.ts`) import functions
      from the facade and constants from the leaf; types still come from
-     `session.ts` (erased). Lazy importers (play, play-loaded,
-     run-summary, reset-history, …) keep importing the real module from
-     their own chunks — the same module instance.
+     `session.ts` (erased). Lazy importers were expected to keep
+     importing the real module from their own chunks — SUPERSEDED by
+     the build: Play is composed into the shell bundle, so they were
+     rewired to the facade/leaf (see "Scope as built").
 - **Acceptance:** a `session-*.js` chunk exists in the build output and
   is absent from `dist/client/_shell.html` modulepreloads;
   `check:entry-size` passes with the spare grown; no behavior change
@@ -67,11 +68,11 @@ entry-graph importer.
 
 | Measure | Base `2ed57ed0` | This branch |
 | :--- | :--- | :--- |
-| Entry JS gzip | 321,097 B | **320,840 B** |
-| Spare under the 323,865 B cap | 2,768 B | **3,025 B** |
-| `session-*.js` chunk | folded into routes | **2,071 B gzip, lazy** |
+| Entry JS gzip | 321,097 B | **320,880 B** |
+| Spare under the 323,865 B cap | 2,768 B | **2,985 B** |
+| `session-*.js` chunk | folded into routes | **≈2.07 KB gzip, lazy** |
 
-The net is −257 B, not the chunk's full −2,071 B: chunk re-factoring
+The net is −217 B, not the chunk's full ≈2.07 KB: chunk re-factoring
 re-homes shared helpers as modules move (the same effect as
 TD-06.17b). What the issue asked for is the structural fact: the
 session module is no longer first-load; it loads on demand behind the
@@ -82,14 +83,47 @@ storage chunk family) are the deliberate price.
 ## Gates (local, narrow per repo rule; CI carries the full suite)
 
 - `tsc --noEmit` clean; `lint:arch` exit 0; `lint-cards` GATE PASSED.
-- Touched-area unit tests: 177 pass, 0 fail (session family, facade +
-  boundary pins, reset-history, share-action, challenge, run,
-  run-controller, day, storage-keys, territory pins).
+- Touched-area unit tests: 180 pass, 0 fail. The exact file set
+  (14 files): session, session-facade, session-lazy-boundary,
+  reset-history, share-action, challenge, challenge-mc3, run,
+  loop/day, use-run-controller, game-app-lazy-boundary,
+  home-journal-lazy-boundary, territory-lazy-boundary,
+  territory-preload.
 - Sabotage checks: reverting play-loaded's or use-shell-router's
   facade import to `@/game/session` fails the boundary pin; restored
   green.
 - Executed wiring: share-action's cumulative-breakdown suite preloads
   the facade (as boot does) and formats real rates through it.
+
+## Panel (2026-12-01, on 135b3293)
+
+Six clean-context seats, zero BLOCKs: Architect, Senior Developer,
+Frontend Developer, UX Researcher, Game Designer and DevEx all
+APPROVE-WITH-NITS. (The DevEx persona file does not exist in the
+persona pack; that seat proceeded as a records reviewer and
+disclosed it.) Convergent cures landed in one round (a2fb8c4d):
+
+- preloadSession is timeout-bounded (SESSION_PRELOAD_TIMEOUT_MS =
+  10,000, #209's territory bound): a hung chunk fetch fails closed
+  into a session-less boot instead of holding the splash; the hung
+  attempt is evicted and a late landing still heals the cache. An
+  executed test covers it (Senior Developer + UX Researcher).
+- The boot effect kicks preloadSession() at its top, so the exits
+  that set ready without entering bootSavedRunBody (unclean-shutdown,
+  challenge resumes) still warm the module before the first
+  ensureSession (UX Researcher; boundary-pinned).
+- play.tsx's dead session imports dropped (9 names, zero uses —
+  pre-existing on main; Senior Developer).
+- Facade clearSession documents the injected-storage split
+  (Architect); the fire-and-forget boot tail call carries its
+  never-rejects rationale (Frontend).
+- Records: capsule items 1 and 3 corrected; the narrow test set is
+  enumerated above; the session chunk size is stated as about
+  2.07 KB (gzip method noise of a few bytes between builds) (DevEx).
+
+Scoped re-votes on the cured tip: Senior Developer + UX Researcher
+(code cures), Architect + DevEx (read-back). Game Player runs on the
+cured tip.
 
 ## Next
 
