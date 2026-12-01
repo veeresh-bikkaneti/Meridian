@@ -24,8 +24,10 @@ import {
  *    "Share score" → the exact session share text lands on the clipboard,
  *    button feedback is "Copied ✓".
  * 2. Native-share path (`navigator.share` stubbed via addInitScript):
- *    the stub is called exactly once with { title, text, url }, the
- *    clipboard is left untouched, feedback is "Shared ✓".
+ *    the stub is called exactly once with { title, text } and no `url`
+ *    key — the session text already contains the link, and share sheets
+ *    append `url` after `text` (#590). The clipboard is left untouched,
+ *    feedback is "Shared ✓".
  *
  * Both runs play exactly one place (a guaranteed miss), then end the game
  * through the "End game" control — the same end-game flow as
@@ -310,7 +312,8 @@ test("end-game share: mocked navigator.share is called once, clipboard untouched
       () => (window as unknown as { __shareCalls: unknown[] }).__shareCalls,
     );
     expect(calls).toHaveLength(1);
-    expect(calls[0]).toEqual({ title: "Meridian score", text: expected, url: SITE_URL });
+    expect(calls[0]).toEqual({ title: "Meridian score", text: expected });
+    expect(expected.split(SITE_URL).length - 1).toBe(1);
 
     await expect(
       dialog.getByRole("button", { name: "Shared ✓", exact: true }),
