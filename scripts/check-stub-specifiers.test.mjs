@@ -36,6 +36,77 @@ const hookTest = (stubLine) =>
     "}",
   ].join("\n");
 
+test("a plain hook split over lines still pairs the specifier with its parent", () => {
+  const stubs = findResolveStubs(
+    [
+      "export async function resolve(specifier, context, nextResolve) {",
+      "  if (",
+      "    specifier === './bounded-text' &&",
+      "    context.parentURL.endsWith('parent.tsx')",
+      "  ) return {};",
+      "}",
+    ].join("\n"),
+  );
+  assert.deepEqual(stubs, [{ line: 3, specifier: "./bounded-text", parent: "parent.tsx" }]);
+});
+
+test("an array-of-strings hook split over two elements keeps the parent", () => {
+  const stubs = findResolveStubs(
+    [
+      "const HOOKS_SOURCE = [",
+      '  "  if (specifier === \'./bounded-text\' &&",',
+      '  "      context.parentURL.endsWith(\'scroll-cue.tsx\')) {",',
+      "].join(\"\\n\");",
+    ].join("\n"),
+  );
+  assert.deepEqual(stubs, [{ line: 2, specifier: "./bounded-text", parent: "scroll-cue.tsx" }]);
+});
+
+test("two or-ed specifiers in one condition share that condition's parent", () => {
+  const stubs = findResolveStubs(
+    "  if (specifier === './a' || specifier === './b' && context.parentURL.endsWith('p.tsx')) return {};",
+  );
+  assert.deepEqual(stubs, [
+    { line: 1, specifier: "./a", parent: "p.tsx" },
+    { line: 1, specifier: "./b", parent: "p.tsx" },
+  ]);
+});
+
+test("a later separate endsWith is not attached to an earlier unconditioned stub", () => {
+  const stubs = findResolveStubs(
+    [
+      "  if (specifier === './bounded-text') return {};",
+      "  if (context.parentURL.endsWith('x.tsx')) return {};",
+    ].join("\n"),
+  );
+  assert.deepEqual(stubs, [{ line: 1, specifier: "./bounded-text", parent: null }]);
+});
+
+test("a split stub whose parent was renamed fails on the specifier line", () => {
+  const root = fixture({
+    "src/components/ui/scroll-cue-renamed.tsx": "",
+    "src/components/ui/bounded-text.tsx": "",
+    "src/components/ui/scroll-cue.test.ts": [
+      "const HOOKS_SOURCE = [",
+      '  "export async function resolve(specifier, context, nextResolve) {",',
+      '  "  if (specifier === \'./bounded-text\' &&",',
+      '  "      context.parentURL.endsWith(\'scroll-cue.tsx\')) {",',
+      '  "  return nextResolve(specifier, context);",',
+      '  "}",',
+      "].join(\"\\n\");",
+    ].join("\n"),
+  });
+  try {
+    const { problems } = checkStubSpecifiers({ root });
+    assert.equal(problems.length, 1);
+    assert.equal(problems[0].kind, "missing-parent");
+    assert.match(problems[0].message, /src\/components\/ui\/scroll-cue\.test\.ts:3/);
+    assert.match(problems[0].message, /parentURL\.endsWith\("scroll-cue\.tsx"\)/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("findResolveStubs reads the specifier and the parentURL condition", () => {
   const stubs = findResolveStubs(
     [

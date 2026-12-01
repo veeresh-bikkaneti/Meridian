@@ -7,6 +7,10 @@
  *
  *   if (specifier === './bounded-text' && context.parentURL.endsWith('scroll-cue.tsx')) ...
  *
+ * The condition is the whole `if (`, even when it is split across lines
+ * or across consecutive quoted array elements. A `parentURL.endsWith`
+ * in a later, separate statement is not part of that condition.
+ *
  * When the faked module or the faked parent is renamed, the stub keeps
  * matching nothing and the test stays green (#641 did exactly that).
  * This checker fails on both shapes:
@@ -37,6 +41,9 @@ const EXTENSIONS = [
 ];
 const SPECIFIER_RE = /specifier\s*===\s*(['"])([^'"\n]+)\1/g;
 const PARENT_RE = /parentURL\.endsWith\(\s*(['"])([^'"\n]+)\1\s*\)/;
+const IF_RE = /if\s*\(/g;
+/** One array element whose whole line is a quoted string (hooks are joined with newlines). */
+const ARRAY_STRING_LINE = /^(\s*)(["'])(.*)\2,?\s*$/;
 const BUILTINS = new Set(builtinModules);
 /** This checker and its test hold stub text in comments and fixture strings; neither is a live hook. */
 const SELF_FILES = new Set(["scripts/check-stub-specifiers.mjs", "scripts/check-stub-specifiers.test.mjs"]);
@@ -71,15 +78,75 @@ function listRepoFiles(root) {
   return out;
 }
 
-/** Every resolve-hook stub in one source text: { line, specifier, parent } (parent null when unconditioned). */
-export function findResolveStubs(source) {
-  const stubs = [];
-  source.split("\n").forEach((text, index) => {
-    for (const match of text.matchAll(SPECIFIER_RE)) {
-      const parent = PARENT_RE.exec(text);
-      stubs.push({ line: index + 1, specifier: match[2], parent: parent ? parent[2] : null });
+/** Join quoted array-element lines into the hook text they become at runtime. */
+function logicalSource(source) {
+  return source
+    .split("\n")
+    .map((line) => {
+      const match = line.match(ARRAY_STRING_LINE);
+      if (!match) return line;
+      return match[1] + match[3].replace(/\\(["'\\])/g, "$1");
+    })
+    .join("\n");
+}
+
+/** Index of the `)` that closes the `(` at `openIndex`, skipping strings. -1 if none. */
+function matchingParen(text, openIndex) {
+  let depth = 0;
+  let quote = null;
+  for (let i = openIndex; i < text.length; i++) {
+    const c = text[i];
+    if (quote) {
+      if (c === "\\") {
+        i += 1;
+        continue;
+      }
+      if (c === quote) quote = null;
+      continue;
     }
-  });
+    if (c === "'" || c === '"' || c === "`") {
+      quote = c;
+      continue;
+    }
+    if (c === "(") depth += 1;
+    else if (c === ")") {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+/**
+ * The `parentURL.endsWith` inside the `if (` condition that holds this
+ * specifier, or null. A later, separate `if` is not attached.
+ */
+function parentForSpecifier(text, specIndex) {
+  IF_RE.lastIndex = 0;
+  let span = null;
+  for (const match of text.matchAll(IF_RE)) {
+    if (match.index > specIndex) break;
+    const open = match.index + match[0].lastIndexOf("(");
+    const close = matchingParen(text, open);
+    if (close !== -1 && specIndex > open && specIndex < close) span = [open, close];
+  }
+  if (!span) return null;
+  const parent = PARENT_RE.exec(text.slice(span[0], span[1] + 1));
+  return parent ? parent[2] : null;
+}
+
+/** Every resolve-hook stub: { line, specifier, parent } (parent null when the condition names none). */
+export function findResolveStubs(source) {
+  const logical = logicalSource(source);
+  const stubs = [];
+  for (const match of logical.matchAll(SPECIFIER_RE)) {
+    const line = logical.slice(0, match.index).split("\n").length;
+    stubs.push({
+      line,
+      specifier: match[2],
+      parent: parentForSpecifier(logical, match.index),
+    });
+  }
   return stubs;
 }
 

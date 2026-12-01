@@ -123,6 +123,10 @@ export function SiteHeader({
    * below 820px. The styles.css data-nav-collapsed rules do the
    * showing/hiding; this state only carries the measurement. */
   const [navCollapsed, setNavCollapsed] = useState(false);
+  /* Compact spacing (SiteHeaderNav's ladder step 2): outside the More
+   * band the full row overflowed and the header switches to the
+   * band's values through data-nav-compact. Only styles.css reads it. */
+  const [navCompact, setNavCompact] = useState(false);
   /* Derived current-section highlight (N1, as staged in Phase A):
    * the host writes the section id into the hash with replaceState
    * (GameApp's scrollTo), which fires no event — so this mirrors the
@@ -136,6 +140,28 @@ export function SiteHeader({
   const closeMenu = () => {
     setMenuOpen(false);
     menuButtonRef.current?.focus();
+  };
+  /* The nav reports the container-fit collapse. When the nav UNFOLDS
+   * while the menu is open, the menu closes: its panel hides at 820px
+   * and would otherwise re-appear already open on the next collapse.
+   * closeMenu() is not used — its focus() targets the Menu button,
+   * which is hidden by then. Focus that was inside the panel moves to
+   * the first inline link once the row has rendered. This runs from
+   * SiteHeaderNav's first-render closure, so it reads refs and
+   * stable setters only. */
+  const menuOpenRef = useRef(false);
+  menuOpenRef.current = menuOpen;
+  const onNavCollapse = (collapsed: boolean) => {
+    setNavCollapsed(collapsed);
+    if (collapsed || !menuOpenRef.current) return;
+    const root = headerRef.current;
+    const focusInPanel = !!root?.querySelector(".site-header-panel")?.contains(document.activeElement);
+    setMenuOpen(false);
+    if (focusInPanel) {
+      requestAnimationFrame(() =>
+        root?.querySelector<HTMLElement>(".site-header-row > nav.site-header-nav .site-header-nav-link")?.focus(),
+      );
+    }
   };
   useEffect(() => {
     const update = () => {
@@ -211,13 +237,14 @@ export function SiteHeader({
       data-sticky={sticky ? "true" : undefined}
       data-nav-mode={navMode}
       data-nav-collapsed={navCollapsed ? "true" : undefined}
+      data-nav-compact={navCompact ? "true" : undefined}
       data-menu-open={menuOpen ? "true" : "false"}
     >
       <div className="site-header-row">
         {home.to ? <BrandHomeButton to="/" /> : <BrandHomeButton onHome={home.onHome} />}
         {back}
         {navMode === "inline" && hasNav ? (
-          <SiteHeaderNav navNode={navNode} onCollapseChange={setNavCollapsed} />
+          <SiteHeaderNav navNode={navNode} onCollapseChange={onNavCollapse} onCompactChange={setNavCompact} />
         ) : null}
         <div className="site-header-actions">
           {status}

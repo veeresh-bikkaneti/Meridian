@@ -445,3 +445,44 @@ test("the board polls every 5 minutes while visible and keeps the last good stat
   await page.clock.fastForward(5 * 60_000);
   await expect.poll(() => githubUrls.length).toBe(firstRound + 6);
 });
+
+test("the composer-lines gauge shows the published count, and a dash when unpublished", async ({
+  page,
+}) => {
+  const publishedPath = "dist/client/build-board.json";
+  const published = JSON.parse(readFileSync(publishedPath, "utf8")) as {
+    gauges: { gameAppLines: { now: number } };
+  };
+  const composer = readFileSync("src/routes/-game-app.tsx", "utf8");
+  let newlines = 0;
+  for (const ch of composer) if (ch === "\n") newlines += 1;
+  expect(published.gauges.gameAppLines.now).toBe(newlines);
+
+  await page.route("**/build-board.json*", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: readFileSync(publishedPath, "utf8"),
+    });
+  });
+  await openKanban(page);
+  await expect(page.locator(".kb-gauge")).toHaveCount(4);
+  const gauge = page.locator(".kb-gauge").filter({
+    has: page.locator(".kb-gauge-name", { hasText: /^Composer lines$/ }),
+  });
+  await expect(gauge).toHaveCount(1);
+  await expect(gauge.locator(".kb-gauge-now")).toHaveText(String(published.gauges.gameAppLines.now));
+  await expect(gauge).toContainText("target 800");
+
+  await page.unroute("**/build-board.json*");
+  await page.route("**/build-board.json*", async (route) => {
+    await route.fulfill({ status: 404, body: "missing" });
+  });
+  await openKanban(page);
+  const fallback = page.locator(".kb-gauge").filter({
+    has: page.locator(".kb-gauge-name", { hasText: /^Composer lines$/ }),
+  });
+  await expect(fallback.locator(".kb-gauge-now")).toHaveText("—");
+  await expect(fallback).toContainText("not measured in this copy");
+});
+
