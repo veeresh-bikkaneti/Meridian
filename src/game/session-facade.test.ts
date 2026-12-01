@@ -79,6 +79,22 @@ test("after the module lands, calls delegate to the real functions", async () =>
   }
 });
 
+test("preloadSession is timeout-bounded: a hung import resolves fail-closed and the next call retries", async () => {
+  let attempts = 0;
+  setSessionModuleImporter(() => {
+    attempts += 1;
+    return new Promise<SessionModule>(() => {}); // never settles
+  });
+  try {
+    await preloadSession(20);
+    assert.equal(attempts, 1, "the hung import was attempted once");
+    assert.equal(readSession(), null, "still fail-closed after the timeout");
+    assert.equal(attempts, 2, "the hung attempt was evicted, so the next call retries");
+  } finally {
+    setSessionModuleImporter(null);
+  }
+});
+
 test("calls before the module lands fail closed and kick exactly one import", async () => {
   let imports = 0;
   setSessionModuleImporter(() => {

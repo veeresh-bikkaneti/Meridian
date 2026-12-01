@@ -89,7 +89,6 @@ describe("TD-06.17c — the shell reaches the session module only through the fa
       ["use-shell-router", routerSource],
       ["use-shell-session", shellSessionSource],
       ["-game-app", gameAppSource],
-      ["play", playSource],
       ["play-loaded", playLoadedSource],
       ["run-summary", runSummarySource],
     ] as const) {
@@ -104,6 +103,13 @@ describe("TD-06.17c — the shell reaches the session module only through the fa
     }
   });
 
+  it("play.tsx imports no session runtime names at all (its session surface was dead)", () => {
+    const fromSession = importedNames(playSource, "@/game/session");
+    assert.deepEqual(fromSession.runtime, [], "play.tsx must not import runtime names from \"@/game/session\"");
+    const fromFacade = importedNames(playSource, "@/game/session-facade");
+    assert.deepEqual(fromFacade.runtime, [], "play.tsx uses no facade functions — types only");
+  });
+
   it("the boot awaits preloadSession() before the first restore read", () => {
     const bodyStart = routerSource.indexOf("async function bootSavedRunBody");
     assert.ok(bodyStart >= 0, "bootSavedRunBody is async (TD-06.17c)");
@@ -111,6 +117,20 @@ describe("TD-06.17c — the shell reaches the session module only through the fa
     const readAt = routerSource.indexOf("readSession()", bodyStart);
     assert.ok(awaitAt > bodyStart, "bootSavedRunBody awaits preloadSession()");
     assert.ok(readAt > awaitAt, "the first restore readSession() comes after the await");
+  });
+
+  it("the boot effect warms the module before any exit that bypasses the body", () => {
+    const kickAt = routerSource.indexOf("void preloadSession();");
+    const uncleanAt = routerSource.indexOf("if (isUncleanShutdown())");
+    assert.ok(kickAt >= 0, "the boot effect kicks preloadSession()");
+    assert.ok(
+      uncleanAt > kickAt,
+      "the kick precedes the unclean-shutdown exit, which sets ready without entering bootSavedRunBody",
+    );
+    assert.ok(
+      facadeSource.includes("SESSION_PRELOAD_TIMEOUT_MS = 10_000"),
+      "the boot await is timeout-bounded (#209's territory bound)",
+    );
   });
 
   it("label readers outside the shell import the leaf, not the module", () => {

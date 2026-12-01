@@ -155,6 +155,13 @@ export function useShellRouter(deps: ShellRouterDeps) {
     // memory until flags resolve and provide the endpoint (possibly
     // null = transport disabled), then flush. Never throws.
     initObservability();
+    // TD-06.17c: warm the session module from the very start of boot.
+    // bootSavedRunBody awaits it before its restore reads, but two
+    // exits set ready without entering that body (the unclean-shutdown
+    // exit below and the challenge-resume commits) — the kick means
+    // the first ensureSession after those exits still delegates
+    // instead of failing closed on an unlanded module.
+    void preloadSession();
     // Crash-loop breaker: the previous page wrote a run but never unloaded
     // — the process was killed mid-game. Clear the stale run and land on
     // the menu instead of replaying the identical heavy path. A missing
@@ -363,6 +370,8 @@ export function useShellRouter(deps: ShellRouterDeps) {
       });
       return;
     }
+    // Fire-and-forget is deliberate: the body never rejects
+    // (preloadSession resolves on failure; every exit is a state set).
     void bootSavedRunBody();
     }
 

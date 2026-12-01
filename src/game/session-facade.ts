@@ -86,11 +86,30 @@ function loadSessionModule(): Promise<SessionModule | null> {
   return modulePromise;
 }
 
+/** The boot's bound on the session-module fetch (#209's territory
+ * precedent): a chunk fetch that neither resolves nor rejects must
+ * fail closed into a session-less boot, never hold the splash. */
+export const SESSION_PRELOAD_TIMEOUT_MS = 10_000;
+
 /** Load the session module. The boot chain awaits this before the
- * first restore read. Resolves once the module lands or the import
- * settles as failed; never rejects. */
-export function preloadSession(): Promise<void> {
-  return loadSessionModule().then(() => undefined);
+ * first restore read. Resolves once the module lands, the import
+ * settles as failed, or `timeoutMs` elapses — a hung attempt is
+ * evicted so the next call retries, and if the hung import ever does
+ * land it still heals the cache for later calls. Never rejects. */
+export function preloadSession(
+  timeoutMs: number = SESSION_PRELOAD_TIMEOUT_MS,
+): Promise<void> {
+  const attempt = loadSessionModule();
+  return new Promise<void>((resolve) => {
+    const timer = setTimeout(() => {
+      if (modulePromise === attempt) modulePromise = null;
+      resolve();
+    }, timeoutMs);
+    attempt.then(() => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
 }
 
 /** The stored session, or null when none survives / the module has
@@ -113,7 +132,10 @@ export function writeSession(session: Session): void {
   loadedModule.writeSession(session);
 }
 
-/** Clear the stored session; reports whether the real clear ran. */
+/** Clear the stored session (ambient storage); reports whether the
+ * real clear ran. Callers holding an INJECTED storage backend (the
+ * Start-over reset) use clearSession in session-storage.ts directly —
+ * this facade wrapper has no target parameter by design. */
 export function clearSession(): boolean {
   if (!loadedModule) {
     void loadSessionModule();
