@@ -8,13 +8,17 @@ import { isPickerDifficulty, type PickerDifficulty } from "@/game/tier-filter";
 import {
   bankPlace,
   clearDiscardedShadow,
-  DIFFICULTY_LABELS,
-  EDITION_LABELS,
   endSession,
   formatSuccessRate,
   isSessionLive,
   startSession,
   summarizeSession,
+} from "@/game/session-facade";
+import {
+  DIFFICULTY_LABELS,
+  EDITION_LABELS,
+} from "@/game/session-constants";
+import {
   type Session,
   type SessionSummary,
 } from "@/game/session";

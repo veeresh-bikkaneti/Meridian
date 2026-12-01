@@ -123,7 +123,10 @@ export interface SessionFrameCtx {
     opts?: { fresh?: boolean; tutorial?: boolean },
   ) => Promise<void>;
   replaceSession: (session: Session | null) => void;
-  startSession: (dateKey: string, now: number) => Session;
+  // TD-06.17c: the composer's startSession comes from the session
+  // facade; null means the module has not landed (unreachable after
+  // boot — replaceSession accepts null, so the type stays honest).
+  startSession: (dateKey: string, now: number) => Session | null;
   trailDate: () => string;
   setMapSwitchedNote: (note: null) => void;
   landHomeFocusRef: { current: boolean };

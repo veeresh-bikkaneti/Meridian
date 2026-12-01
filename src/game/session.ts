@@ -3,6 +3,38 @@ import type { Run } from "./run.ts";
 import { backfillDifficultyChoice } from "./run.ts";
 import { PICKER_DIFFICULTIES, type PickerDifficulty } from "./tier-filter.ts";
 import { resolveLocal, resolveSession } from "./storage-slot.ts";
+import { IDLE_TIMEOUT_MS } from "./session-constants.ts";
+import {
+  clearDiscardedShadow,
+  clearSession,
+  clearDiscardedShadowFrom,
+  DISCARDED_NOTICE_KEY,
+  SESSION_KEY,
+  type SessionStorageLike,
+} from "./session-storage.ts";
+
+// TD-06.17c: the storage keys and clear operations live in
+// session-storage.ts (the leaf reset-history.ts may import without
+// pinning this module in the entry graph); re-exported here so every
+// existing "@/game/session" importer keeps working.
+export {
+  clearDiscardedShadow,
+  clearSession,
+  clearDiscardedShadowFrom,
+  DISCARDED_NOTICE_KEY,
+  SESSION_KEY,
+};
+
+// TD-06.17c: these five names live in session-constants.ts (the leaf
+// the entry graph may import statically); re-exported here so every
+// existing "@/game/session" importer keeps working.
+export {
+  DIFFICULTY_LABELS,
+  EDITION_LABELS,
+  IDLE_TIMEOUT_MS,
+  idleTimeoutFromSearch,
+  idleWarnMsFor,
+} from "./session-constants.ts";
 
 /**
  * Session score: the score a player accumulates across edition switches.
@@ -16,10 +48,6 @@ import { resolveLocal, resolveSession } from "./storage-slot.ts";
  * edition, per difficulty, and per region.
  */
 
-export const SESSION_KEY = "meridian.session";
-
-/** Two minutes of no interaction kills the session (player back to home). */
-export const IDLE_TIMEOUT_MS = 2 * 60 * 1000;
 
 /** Score accumulated for one edition within the session. */
 export type EditionScore = {
@@ -273,13 +301,6 @@ export function formatSuccessRate(hits: number, places: number): string {
   return rate === null ? "—" : `${rate}%`;
 }
 
-/** Human labels for the per-difficulty success-rate breakdown. */
-export const DIFFICULTY_LABELS: Record<PickerDifficulty, string> = {
-  easy: "Easy",
-  medium: "Medium",
-  hard: "Hard",
-};
-
 /** Tally the banked places into the end-of-game summary. */
 export function summarizeSession(session: Session): SessionSummary {
   const placesPlayed = session.placesPlayed;
@@ -336,29 +357,6 @@ export function seedSessionFromRun(session: Session, run: Run): Session {
     });
   }
   return next;
-}
-
-/** Idle window. A harness may override it; otherwise the default stands. */
-export function idleTimeoutFromSearch(
-  search: string,
-  fallback: number = IDLE_TIMEOUT_MS,
-): number {
-  return (
-    (globalThis as { mh?: { i?: (s: string, fb: number) => number } }).mh?.i?.(search, fallback) ??
-    fallback
-  );
-}
-
-/** Human labels for the per-edition score breakdown. */
-export const EDITION_LABELS: Record<Edition, string> = {
-  globe: "Globe",
-  country: "Country",
-  state: "State",
-};
-
-/** Warn threshold for a given timeout: 30 s before the kick, or halfway for short E2E timeouts. */
-export function idleWarnMsFor(timeoutMs: number): number {
-  return timeoutMs > 60_000 ? timeoutMs - 30_000 : Math.floor(timeoutMs / 2);
 }
 
 function isEdition(value: unknown): value is Edition {
@@ -513,7 +511,6 @@ export function readSession(): Session | null {
  * reason (inactivity / new day) is derived at boot from its fields.
  * NEVER written for ended sessions; consumed (deleted) at first show.
  */
-export const DISCARDED_NOTICE_KEY = "meridian.discarded-notice";
 
 export type DiscardedShadow = {
   totalScore: number;
@@ -578,14 +575,6 @@ export function writeDiscardedShadow(shadow: DiscardedShadow): void {
   }
 }
 
-export function clearDiscardedShadow(): void {
-  try {
-    resolveLocal()?.removeItem(DISCARDED_NOTICE_KEY);
-  } catch {
-    // A stale shadow is fail-closed at read time (shape-checked).
-  }
-}
-
 export function writeSession(session: Session): void {
   try {
     resolveSession()?.setItem(SESSION_KEY, JSON.stringify(session));
@@ -604,90 +593,6 @@ export function writeSession(session: Session): void {
       dateKey: session.dateKey,
       lastActivityAt: session.lastActivityAt,
     });
-  }
-}
-
-type SessionStorageLike = {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-  removeItem(key: string): void;
-};
-
-/**
- * Drop the persisted session. With no argument this keeps the original
- * behaviour (the global sessionStorage, errors swallowed — the in-memory
- * copy is dropped by the caller too). The "Start over" reset passes its
- * injected storage and reads the return value: removal follows
- * resetProfile()'s precedent (on failure, overwrite with the empty
- * value — "" reads back as no session, since readSession fails closed
- * on an empty payload), and true is returned only when a re-read proves
- * the key is gone or emptied.
- */
-export function clearSession(target?: SessionStorageLike): boolean {
-  const s = target ?? resolveSession();
-  if (!s) return true; // No storage = nothing was ever persisted.
-  // Fix round M1: only a session that actually existed may take its
-  // shadow with it. A no-op clear (no stored session — e.g. the idle
-  // activity listener persisting a null session on any click) must
-  // never destroy an unrelated preserved record, such as a shadow
-  // deferred past an mc2 notice for a later boot.
-  let hadStoredSession = false;
-  try {
-    const raw = s.getItem(SESSION_KEY);
-    hadStoredSession = raw !== null && raw !== "";
-  } catch {
-    hadStoredSession = false;
-  }
-  try {
-    s.removeItem(SESSION_KEY);
-  } catch {
-    try {
-      s.setItem(SESSION_KEY, "");
-    } catch {
-      // Both paths blocked; the verification below reports it.
-    }
-  }
-  try {
-    const raw = s.getItem(SESSION_KEY);
-    const cleared = raw === null || raw === "";
-    // Removing the session removes its shadow too: a deliberately
-    // reset session must never resurrect as a discarded-game notice.
-    if (cleared && hadStoredSession) clearDiscardedShadow();
-    return cleared;
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Fix round 2: the injected-storage twin of clearDiscardedShadow, for
- * the Start-over reset path (resetHistory). The global
- * clearDiscardedShadow() cannot serve reset: resetHistory's contract
- * is injected storage, and its U-R6 rule forbids touching the globals.
- * Removal mirrors clearSession's precedent (on failure, overwrite with
- * the empty value — "" reads back as no shadow, since the shadow read
- * fails closed on an empty payload), and true is returned only when a
- * re-read proves the key is gone or emptied. No storage means nothing
- * was ever persisted, so the step reports success.
- */
-export function clearDiscardedShadowFrom(
-  storage?: SessionStorageLike,
-): boolean {
-  if (!storage) return true;
-  try {
-    storage.removeItem(DISCARDED_NOTICE_KEY);
-  } catch {
-    try {
-      storage.setItem(DISCARDED_NOTICE_KEY, "");
-    } catch {
-      // Both paths blocked; the verification below reports it.
-    }
-  }
-  try {
-    const raw = storage.getItem(DISCARDED_NOTICE_KEY);
-    return raw === null || raw === "";
-  } catch {
-    return false;
   }
 }
 

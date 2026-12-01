@@ -56,7 +56,8 @@ import {
   isIdleExpired,
   readDiscardedShadow,
   clearDiscardedShadow,
-} from "@/game/session";
+  preloadSession,
+} from "@/game/session-facade";
 import { isTutorialRunPool } from "@/game/tutorial";
 import { removeSessionStorageItem } from "../platform/storage/browser-storage.ts";
 import { STORAGE_KEYS } from "../platform/storage/keys.ts";
@@ -339,7 +340,7 @@ export function useShellRouter(deps: ShellRouterDeps) {
         if (!isEnabled("friendChallenges")) {
           noticeMc2Discard();
           clearMc2Run();
-          bootSavedRunBody(true);
+          await bootSavedRunBody(true);
           return;
         }
         const today = {
@@ -358,11 +359,11 @@ export function useShellRouter(deps: ShellRouterDeps) {
         }
         noticeMc2Discard();
         clearMc2Run();
-        bootSavedRunBody(true);
+        await bootSavedRunBody(true);
       });
       return;
     }
-    bootSavedRunBody();
+    void bootSavedRunBody();
     }
 
     /**
@@ -452,7 +453,11 @@ export function useShellRouter(deps: ShellRouterDeps) {
     // whole, so a preserved shadow survives for a later boot instead of
     // being silently consumed. A resumed run still retires the notice
     // via commit() — that is the retire rule, not an overwrite.
-    function bootSavedRunBody(preserveNotice = false) {
+    async function bootSavedRunBody(preserveNotice = false) {
+    // TD-06.17c: the session module loads on demand through the facade;
+    // the restore reads below must not run before it lands. This await
+    // sits behind the same splash gate as the territory preloads.
+    await preloadSession();
     const saved = readRun();
     if (saved && saved.regionId === CHALLENGE_REGION_ID) {
       void loadFlags().then(async () => {

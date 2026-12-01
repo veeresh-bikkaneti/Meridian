@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { afterEach, describe, it } from "node:test";
+import { afterEach, before, describe, it } from "node:test";
 import { nativeShareData, shareScore, sessionShareText, SHARE_URL } from "./share-action.ts";
+import { preloadSession } from "./session-facade.ts";
 import { BRAND } from "./brand.ts";
 import { shareOrigin } from "../lib/og/share-meta.ts";
 import type { Session, SessionSummary } from "./session.ts";
@@ -286,6 +287,11 @@ describe("sessionShareText — build origin", () => {
 });
 
 describe("sessionShareText — cumulative breakdown", () => {
+  // TD-06.17c: share-action reaches formatSuccessRate through the
+  // session facade; land the real module first, as boot does.
+  before(async () => {
+    await preloadSession();
+  });
   const mixed: SessionSummary = {
     totalScore: 473,
     placesPlayed: 12,

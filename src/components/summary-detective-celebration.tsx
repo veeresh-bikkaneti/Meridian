@@ -56,7 +56,12 @@ import {
 import { createCelebrationLinePlayer } from "@/components/ui/summary-celebration-line";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { isEnabled } from "@/lib/flags";
-import { EDITION_LABELS, type SessionSummary } from "@/game/session";
+import {
+  EDITION_LABELS,
+} from "@/game/session-constants";
+import {
+  type SessionSummary,
+} from "@/game/session";
 import "@/game/loop/detective/detective.css";
 
 type CelebrateStep = "jump" | "high-five" | "clap" | "settle";

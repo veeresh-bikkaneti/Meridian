@@ -2,9 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   clearDiscardedShadow,
   clearSession,
-  IDLE_TIMEOUT_MS,
-  idleTimeoutFromSearch,
-  idleWarnMsFor,
   isIdleExpired,
   isSessionLive,
   readSession,
@@ -13,6 +10,13 @@ import {
   summarizeSession,
   touchSession,
   writeSession,
+} from "@/game/session-facade";
+import {
+  IDLE_TIMEOUT_MS,
+  idleTimeoutFromSearch,
+  idleWarnMsFor,
+} from "@/game/session-constants";
+import {
   type Session,
 } from "@/game/session";
 import {
@@ -134,7 +138,7 @@ export function useShellSession(deps: ShellSessionDeps) {
           return touchSession(prev, now);
         }
         let fresh = startSession(dateKey, now);
-        if (nextRun && nextRun.results.length > 0) {
+        if (fresh && nextRun && nextRun.results.length > 0) {
           fresh = seedSessionFromRun(fresh, nextRun);
         }
         return fresh;
