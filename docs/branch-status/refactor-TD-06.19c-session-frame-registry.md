@@ -70,8 +70,8 @@ Home branches, and the screen-registry discovery state:
 | noUpwardImport rows | 0 | 0 |
 | noRawIo rows | 0 | 0 |
 | Shell-ban rows | 1 | 1 |
-| Entry gzip | 321,240 B (measured on this base) | 322,647 B (+1,407 vs base, limit 323,865; 1,218 B spare) |
-| `npm test` | 3,604 src + 1,325 scripts | 3,615 src (+4 new, +7 from main #650/#651) + 1,336 scripts, 0 fail |
+| Entry gzip | 321,240 B (measured on this base) | 323,195 B at `ed59f4e` (+1,955 vs base, limit 323,865; 670 B spare) |
+| `npm test` | 3,604 src + 1,325 scripts | 3,621 src + 1,341 scripts, 0 fail (full run at `ed59f4e`) |
 
 ## Gates
 
@@ -81,8 +81,9 @@ Home branches, and the screen-registry discovery state:
   check-game-app-size; `node scripts/check-game-app-size.mjs` at the
   ceiling; `node scripts/check-test-seams.mjs` PASS;
   `npm run check:provenance` PASSED.
-- Build: `build:pages` green; `check:entry-size` 322,647 B ≤ 323,865 B
-  (322,464 B before the main merge; #650's header change adds 183 B);
+- Build: `build:pages` green; `check:entry-size` 323,195 B ≤ 323,865 B
+  at `ed59f4e` (322,464 B before the main merge; #650's header change
+  adds 183 B; the `ed59f4e` residual fix accounts for the rest);
   `check:seam-bundle` PASS; `git diff src/routeTree.gen.ts` empty.
   The new #651 check `scripts/check-stub-specifiers.mjs` passes
   ("9 resolve-hook stubs, all resolve").
@@ -182,6 +183,19 @@ Home branches, and the screen-registry discovery state:
   the composer until the frame helper takes them); the chunk-reload
   toast and its hook stay in the composer until TD-06.20.
 - Open questions: none. Next step: siloed review of the draft PR.
+- Review cures (panel pass on `ed59f4e`, records + pins only): the
+  Numbers table above was restamped with values measured at
+  `ed59f4e` (entry 323,195 B; full `npm test` 3,621 src + 1,341
+  scripts, 0 fail). The two fail-loud throws (an open flag with no
+  claimant in `fillSessionFrame`, and the discovery rethrow in the
+  composer) land on the router's `defaultErrorComponent`
+  (`AppErrorComponent`, `src/router.tsx`), which renders the shared
+  ErrorScreen — a recoverable card, never a white screen; the boot
+  wait itself renders `BootSplash`. A new pin
+  (`src/game/screens/screen-callbacks.test.ts`) covers every claimed
+  production screen: its face fields are present and its adapter
+  forwards `onLeave` to its host, so a module cannot silently drop
+  the leave callback into the `?? noop` default.
 
 ## Graph
 

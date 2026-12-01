@@ -170,10 +170,13 @@ function screenComponentFor(
 }
 
 // load() erases a module's richer props to the contract type; this cast
-// restores them at the one site that renders a screen. Each module's
-// adapter declares exactly these optional props, so the cast cannot hide
-// a missing callback — and the retargeted lazy-boundary test pins the
-// onLeave wiring in this file's source.
+// restores them at the one site that renders a screen. The contract
+// cannot carry these props itself: onCelebrate's type (CelebrationSpec)
+// lives in shared-ui, and the layer rule gives the contract no
+// import-type exemption to name it. Each module's adapter declares
+// exactly these optional props, so the cast cannot hide a missing
+// callback — and the retargeted lazy-boundary test pins the onLeave
+// wiring in this file's source.
 type ScreenWithSessionCallbacks = LazyExoticComponent<
   ComponentType<
     ScreenProps & {
