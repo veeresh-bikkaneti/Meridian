@@ -336,6 +336,7 @@ code the error names; never weaken the check.
 | Never store the current year in child-read text: subjects read it at play time (`currentYear()` / `yearsSince()` in `src/subjects/shared/years.ts`); clip rows write `currentYear - <year>` | `npm run lint:subjects` (YEAR rule; subjects evaluated with the clock pinned to 2091) | `YEAR <where>: "<year>" -> never store the current year …` |
 | A lead shown before the question (a subject's `why`, or a caption used as the lead) never contains the answer | `npm run lint:subjects` (GIVEAWAY rule) | `GIVEAWAY <where>: "<token>" -> the lead is shown before the question …` |
 | One voice at a time: a file that creates an audio element imports `claimVoice()` (`src/game/audio/voice-channel.ts`); a tapped line calls `play()` before any `await` in its function (iOS gesture) | `npm run lint:nav` (`eslint/voice-channel-rule.mjs`, CI `build`) | `… never imports the voice channel …` / `play() after an await in the same function …` |
+| A share sheet shows a link once: `navigator.share` is called only as `nativeShareData(...)` (`src/game/share-action.ts`), which omits `url` when `text` already contains that non-empty URL | `npm run lint:nav` (`eslint/share-payload-rule.mjs`, CI `build`) and `src/game/share-action.test.ts` | `navigator.share appends url after text, so the link shows twice. Fix: call nativeShareData(input)` |
 
 ## 13. Local markdown knowledge base
 

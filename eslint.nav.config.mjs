@@ -5,7 +5,8 @@
  * bans (eslint/shell-ban-rule.mjs — no home-control imports outside the
  * rule-file owners (SiteHeader, EndOfFlowHome), no
  * page-local header/footer/nav/main, no max-w-none; today's violations baselined in
- * eslint/shell-ban-baseline.json). The layering guard that used to
+ * eslint/shell-ban-baseline.json), and one link per share sheet
+ * (eslint/share-payload-rule.mjs). The layering guard that used to
  * live here (src/game never imports src/subjects) folded into the
  * architecture rules in Phase 0 PR 0.2: layer/no-upward-import in
  * eslint/layer-rule.mjs, gated by `npm run lint:arch`.
@@ -14,6 +15,7 @@
  */
 import tseslint from "typescript-eslint";
 import { homeLabelConfig } from "./eslint/home-label-rule.mjs";
+import { sharePayloadConfig } from "./eslint/share-payload-rule.mjs";
 import { voiceChannelConfig } from "./eslint/voice-channel-rule.mjs";
 import { shellBanConfigs } from "./eslint/shell-ban-rule.mjs";
 
@@ -27,5 +29,6 @@ export default [
   },
   homeLabelConfig,
   voiceChannelConfig,
+  sharePayloadConfig,
   ...shellBanConfigs,
 ];
