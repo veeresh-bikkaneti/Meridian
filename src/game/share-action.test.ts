@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { shareScore, sessionShareText, SHARE_URL } from "./share-action.ts";
+import { nativeShareData, shareScore, sessionShareText, SHARE_URL } from "./share-action.ts";
 import { BRAND } from "./brand.ts";
 import { shareOrigin } from "../lib/og/share-meta.ts";
 import type { Session, SessionSummary } from "./session.ts";
@@ -43,8 +43,37 @@ const summary: SessionSummary = {
   regions: [],
 };
 
+describe("nativeShareData", () => {
+  const textWithLink =
+    "meridian October 3\nhttps://meridian.knowledgetest.workers.dev/\n1,000 over 5 places · 200 avg/place · Globe";
+
+  it("omits url when text already contains that URL", () => {
+    const data = nativeShareData({ title: "Meridian score", text: textWithLink, url: SHARE_URL });
+    assert.deepEqual(data, { title: "Meridian score", text: textWithLink });
+    assert.equal("url" in data, false);
+    assert.equal(data.text.split(SHARE_URL).length - 1, 1);
+  });
+
+  it("passes url when text does not already contain it", () => {
+    const text = "Challenge a friend! Same places, same circle for everyone.";
+    assert.deepEqual(nativeShareData({ title: "Meridian challenge", text, url: SHARE_URL }), {
+      title: "Meridian challenge",
+      text,
+      url: SHARE_URL,
+    });
+  });
+
+  it("does not treat an empty url as already present", () => {
+    assert.deepEqual(nativeShareData({ title: "t", text: "the text", url: "" }), {
+      title: "t",
+      text: "the text",
+      url: "",
+    });
+  });
+});
+
 describe("shareScore — Web Share path", () => {
-  it("calls navigator.share with the exact title/text/url payload", async () => {
+  it("omits url from navigator.share when the text already contains it", async () => {
     const calls: unknown[] = [];
     setNavigator({
       share: async (payload: unknown) => {
@@ -52,19 +81,30 @@ describe("shareScore — Web Share path", () => {
       },
       clipboard: { writeText: async () => assert.fail("clipboard must not be used") },
     });
+    const text =
+      "meridian October 3\nhttps://meridian.knowledgetest.workers.dev/\n1,000 over 5 places · 200 avg/place · Globe";
     const outcome = await shareScore({
       title: "Meridian score",
-      text: "meridian October 3\nhttps://meridian.knowledgetest.workers.dev/\n1,000 over 5 places · 200 avg/place · Globe",
+      text,
       url: SHARE_URL,
     });
     assert.equal(outcome, "shared");
-    assert.deepEqual(calls, [
-      {
-        title: "Meridian score",
-        text: "meridian October 3\nhttps://meridian.knowledgetest.workers.dev/\n1,000 over 5 places · 200 avg/place · Globe",
-        url: "https://meridian.knowledgetest.workers.dev/",
+    assert.deepEqual(calls, [{ title: "Meridian score", text }]);
+    assert.equal("url" in (calls[0] as object), false);
+  });
+
+  it("passes url to navigator.share when the text does not contain it", async () => {
+    const calls: unknown[] = [];
+    setNavigator({
+      share: async (payload: unknown) => {
+        calls.push(payload);
       },
-    ]);
+      clipboard: { writeText: async () => assert.fail("clipboard must not be used") },
+    });
+    const text = "Challenge a friend! Same places, same circle for everyone.";
+    const outcome = await shareScore({ title: "Meridian challenge", text, url: SHARE_URL });
+    assert.equal(outcome, "shared");
+    assert.deepEqual(calls, [{ title: "Meridian challenge", text, url: SHARE_URL }]);
   });
 
   it("user-dismissed share sheet (AbortError) reports cancelled and stays quiet", async () => {
@@ -133,6 +173,21 @@ describe("shareScore — Web Share path", () => {
 });
 
 describe("shareScore — clipboard fallback", () => {
+  it("writes the text once when navigator.share is unavailable, even if the text contains the url", async () => {
+    const written: string[] = [];
+    setNavigator({
+      clipboard: {
+        writeText: async (text: string) => {
+          written.push(text);
+        },
+      },
+    });
+    const text = `Challenge a friend!\n${SHARE_URL}`;
+    const outcome = await shareScore({ title: "t", text, url: SHARE_URL });
+    assert.equal(outcome, "copied");
+    assert.deepEqual(written, [text]);
+  });
+
   it("writes the exact text when navigator.share is unavailable", async () => {
     const written: string[] = [];
     setNavigator({

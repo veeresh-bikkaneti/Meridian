@@ -17,6 +17,29 @@ import { WORKERS_ORIGIN } from "../lib/og/share-meta.ts";
 export type ShareOutcome = "shared" | "copied" | "cancelled" | "failed";
 
 /**
+ * Data for `navigator.share`.
+ *
+ * WhatsApp, Messages, and the Android sheet append `url` after `text`.
+ * Session and challenge texts already contain the link, so passing both
+ * shows it twice. Omit `url` when `text` already contains that exact
+ * non-empty URL. An empty `url` is not a match (`includes("")` is always
+ * true) and is still passed through.
+ *
+ * This is the only legal argument to `navigator.share`
+ * (eslint/share-payload-rule.mjs).
+ */
+export function nativeShareData(input: {
+  title: string;
+  text: string;
+  url: string;
+}): { title: string; text: string; url?: string } {
+  if (input.url.length > 0 && input.text.includes(input.url)) {
+    return { title: input.title, text: input.text };
+  }
+  return { title: input.title, text: input.text, url: input.url };
+}
+
+/**
  * Share a score line through the native share sheet when available,
  * falling back to the clipboard. Zero-cost: no third-party SDKs.
  *
@@ -31,7 +54,7 @@ export async function shareScore(input: {
 }): Promise<ShareOutcome> {
   if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
     try {
-      await navigator.share({ title: input.title, text: input.text, url: input.url });
+      await navigator.share(nativeShareData(input));
       return "shared";
     } catch (err) {
       // A dismissed share sheet throws AbortError — the user changed their

@@ -5,6 +5,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 import { homeLabelConfig } from "./eslint/home-label-rule.mjs";
+import { sharePayloadConfig } from "./eslint/share-payload-rule.mjs";
 import { voiceChannelConfig } from "./eslint/voice-channel-rule.mjs";
 
 /** Flat ESLint config for the TanStack Start app-builder template. */
@@ -50,6 +51,8 @@ export default tseslint.config(
   homeLabelConfig,
   // One voice at a time: see eslint/voice-channel-rule.mjs.
   voiceChannelConfig,
+  // One link per share sheet: see eslint/share-payload-rule.mjs.
+  sharePayloadConfig,
   // Layering (src/game never imports src/subjects) folded into the
   // architecture rules in Phase 0 PR 0.2: see eslint/layer-rule.mjs,
   // gated by `npm run lint:arch` (not part of this editor config).
