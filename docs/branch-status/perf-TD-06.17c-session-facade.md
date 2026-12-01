@@ -67,11 +67,11 @@ entry-graph importer.
 
 | Measure | Base `2ed57ed0` | This branch |
 | :--- | :--- | :--- |
-| Entry JS gzip | 321,097 B | **320,852 B** |
-| Spare under the 323,865 B cap | 2,768 B | **3,013 B** |
+| Entry JS gzip | 321,097 B | **320,840 B** |
+| Spare under the 323,865 B cap | 2,768 B | **3,025 B** |
 | `session-*.js` chunk | folded into routes | **2,071 B gzip, lazy** |
 
-The net is −245 B, not the chunk's full −2,071 B: chunk re-factoring
+The net is −257 B, not the chunk's full −2,071 B: chunk re-factoring
 re-homes shared helpers as modules move (the same effect as
 TD-06.17b). What the issue asked for is the structural fact: the
 session module is no longer first-load; it loads on demand behind the
