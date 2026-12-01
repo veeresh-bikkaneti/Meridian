@@ -31,13 +31,18 @@
  * own the Play `<main>` props derivation call and the Home
  * SiteFooter placement; the B1 derivation itself lives in
  * use-play-main-props.ts, so the composer carries only the hook
- * call, the Play props and the footer JSX.
+ * call, the Play props and the footer JSX. TD-06.17c (PR #658)
+ * raises it from 1,550 to 1,556: the composer now imports the
+ * session surface from the facade and the constants leaf (two
+ * import blocks where one stood) and carries the facade's
+ * fail-closed guards (the bank fallback and the end-game base
+ * check) — panel-reviewed as part of that PR.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const GAME_APP_SIZE_CEILING = 1550;
+export const GAME_APP_SIZE_CEILING = 1556;
 export const GAME_APP_PATH = fileURLToPath(
   new URL("../src/routes/-game-app.tsx", import.meta.url),
 );

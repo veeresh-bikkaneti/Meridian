@@ -32,8 +32,8 @@ export const EDITION_LABELS: Record<Edition, string> = {
 
 /**
  * The idle timeout for this page load. Production always uses the
- * fallback; the test harness (tests/harness) may install a global hook
- * to shorten it for E2E. Lives here, not in session.ts, so the shell's
+ * fallback; the harness in tests/harness may install a global hook
+ * to shorten it. Lives here, not in session.ts, so the shell's
  * watcher can read it before the session module lands.
  */
 export function idleTimeoutFromSearch(

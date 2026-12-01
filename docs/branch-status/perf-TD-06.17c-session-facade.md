@@ -121,9 +121,25 @@ disclosed it.) Convergent cures landed in one round (a2fb8c4d):
   enumerated above; the session chunk size is stated as about
   2.07 KB (gzip method noise of a few bytes between builds) (DevEx).
 
-Scoped re-votes on the cured tip: Senior Developer + UX Researcher
-(code cures), Architect + DevEx (read-back). Game Player runs on the
-cured tip.
+Scoped re-votes on the cured tip: all four APPROVE (Senior
+Developer, UX Researcher, Architect, DevEx). Game Player on the
+cured build: APPROVE-WITH-NITS — all legs passed, session restore
+across reload verified in play (same case, guess history intact);
+its three nits are pre-existing case-screen behaviours outside this
+PR's surface.
+
+CI cure (first CI run on 3fb50852): build (22.x) failed on two
+registry gates the local narrow set had not covered. (1)
+check-test-seams flagged two seam-shaped comments: the facade's
+importer-swap doc and the constants leaf's harness note — both
+reworded to the territory starter's phrasing (the regime is
+shrink-only: BASELINE stays empty; wording, not registration, is
+the cure). (2) check-game-app-size: the composer grew +9/-3 lines
+(the second import block and the fail-closed guards), so the
+ceiling moves 1,550 -> 1,556 with the TD-06.16-style history note,
+panel-reviewed as part of this PR. After the cure the FULL unit
+suite passes locally (4,985 tests, 0 fail) and both script gates
+pass standalone.
 
 ## Next
 

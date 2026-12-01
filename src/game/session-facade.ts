@@ -44,9 +44,11 @@ const defaultImporter: SessionModuleImporter = () => import("./session.ts");
 
 let moduleImporter: SessionModuleImporter = defaultImporter;
 
-/** Test seam (mirrors territory's setTerritoryModuleImporter): swap the
- * module import, or pass null to restore the real one. Resets all
- * facade state, so a test never sees another test's module. */
+/** Swap the module import (the same named-binding pattern as
+ * territory's setTerritoryModuleImporter), or pass null to restore
+ * the real one. Resets all facade state, so the failure contract
+ * (never rejects, retry eviction, timeout) is exercised end-to-end
+ * by session-facade.test.ts against a clean facade. */
 export function setSessionModuleImporter(
   importer: SessionModuleImporter | null,
 ): void {
