@@ -46,7 +46,7 @@ import { clearLearningStore, readLearningStore } from "./learning.ts";
 import { clearTrailHistory } from "./trail.ts";
 import { clearLoopStore } from "./loop/store.ts";
 import { clearColdtrailStore } from "./coldtrail/store.ts";
-import { clearSession, clearDiscardedShadowFrom, SESSION_KEY } from "./session.ts";
+import { clearSession, clearDiscardedShadowFrom, SESSION_KEY } from "./session-storage.ts";
 import { clearChallengeAttempts } from "./challenge-attempts.ts";
 import {
   clearAgeProfileForReset,

@@ -1,6 +1,6 @@
 import { ADMIN1_BY_COUNTRY, COUNTRIES } from "./regions.ts";
 import type { Edition } from "./run.ts";
-import { EDITION_LABELS } from "./session.ts";
+import { EDITION_LABELS } from "./session-constants.ts";
 
 /**
  * Question disambiguation labels (Veeresh's spec).

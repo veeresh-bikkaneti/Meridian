@@ -6,15 +6,6 @@ import type { Starter } from "@/game/starters";
 import { backfillDifficultyChoice, continueRun, dropPin, endRun, isResumable, resumeRun, startRun, type Edition, type Run, type RunPhase } from "@/game/run";
 import { isPickerDifficulty, type PickerDifficulty } from "@/game/tier-filter";
 import {
-  bankPlace,
-  clearDiscardedShadow,
-  DIFFICULTY_LABELS,
-  EDITION_LABELS,
-  endSession,
-  formatSuccessRate,
-  isSessionLive,
-  startSession,
-  summarizeSession,
   type Session,
   type SessionSummary,
 } from "@/game/session";

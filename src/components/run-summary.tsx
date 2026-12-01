@@ -11,9 +11,13 @@ const SummaryDetectiveCelebration = lazy(
 );
 import { formatLength, unitForSessionSummary } from "@/game/units";
 import {
+  formatSuccessRate,
+} from "@/game/session-facade";
+import {
   DIFFICULTY_LABELS,
   EDITION_LABELS,
-  formatSuccessRate,
+} from "@/game/session-constants";
+import {
   type SessionSummary,
 } from "@/game/session";
 import { SHARE_URL, sessionShareText } from "@/game/share-action";

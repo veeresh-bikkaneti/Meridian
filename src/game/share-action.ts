@@ -1,5 +1,6 @@
 import type { SessionSummary } from "./session.ts";
-import { DIFFICULTY_LABELS, formatSuccessRate } from "./session.ts";
+import { DIFFICULTY_LABELS } from "./session-constants.ts";
+import { formatSuccessRate } from "./session-facade.ts";
 import { shareText } from "./share.ts";
 import { WORKERS_ORIGIN } from "../lib/og/share-meta.ts";
 

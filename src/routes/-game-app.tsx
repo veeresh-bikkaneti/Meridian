@@ -13,13 +13,17 @@ import { dealingPoolFor } from "@/game/easy-curation";
 import {
   bankPlace,
   clearDiscardedShadow,
-  DIFFICULTY_LABELS,
-  EDITION_LABELS,
   endSession,
   formatSuccessRate,
   isSessionLive,
   startSession,
   summarizeSession,
+} from "@/game/session-facade";
+import {
+  DIFFICULTY_LABELS,
+  EDITION_LABELS,
+} from "@/game/session-constants";
+import {
   type Session,
   type SessionSummary,
 } from "@/game/session";
@@ -1062,7 +1066,8 @@ export function GameApp() {
         // Sessions are date-scoped like runs: a UTC-midnight rollover starts
         // a fresh session rather than silently dropping banks into a stale one.
         if (!prev || prev.ended) return prev;
-        const base = prev.dateKey === dateKey ? prev : startSession(dateKey, Date.now());
+        const base =
+          prev.dateKey === dateKey ? prev : (startSession(dateKey, Date.now()) ?? prev);
         return bankPlace(base, input);
       });
       // Celebration audio (spec §3): streak milestones + first-ever win.
@@ -1127,6 +1132,7 @@ export function GameApp() {
     updateSession((prev) => {
       const base =
         prev && isSessionLive(prev, dateKey) ? prev : startSession(dateKey, now);
+      if (!base) return prev;
       summary = summarizeSession(base);
       const ended = endSession(base);
       return ended;

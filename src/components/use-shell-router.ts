@@ -56,7 +56,8 @@ import {
   isIdleExpired,
   readDiscardedShadow,
   clearDiscardedShadow,
-} from "@/game/session";
+  preloadSession,
+} from "@/game/session-facade";
 import { isTutorialRunPool } from "@/game/tutorial";
 import { removeSessionStorageItem } from "../platform/storage/browser-storage.ts";
 import { STORAGE_KEYS } from "../platform/storage/keys.ts";
@@ -154,6 +155,13 @@ export function useShellRouter(deps: ShellRouterDeps) {
     // memory until flags resolve and provide the endpoint (possibly
     // null = transport disabled), then flush. Never throws.
     initObservability();
+    // TD-06.17c: warm the session module from the very start of boot.
+    // bootSavedRunBody awaits it before its restore reads, but two
+    // exits set ready without entering that body (the unclean-shutdown
+    // exit below and the challenge-resume commits) — the kick means
+    // the first ensureSession after those exits still delegates
+    // instead of failing closed on an unlanded module.
+    void preloadSession();
     // Crash-loop breaker: the previous page wrote a run but never unloaded
     // — the process was killed mid-game. Clear the stale run and land on
     // the menu instead of replaying the identical heavy path. A missing
@@ -339,7 +347,7 @@ export function useShellRouter(deps: ShellRouterDeps) {
         if (!isEnabled("friendChallenges")) {
           noticeMc2Discard();
           clearMc2Run();
-          bootSavedRunBody(true);
+          await bootSavedRunBody(true);
           return;
         }
         const today = {
@@ -358,11 +366,13 @@ export function useShellRouter(deps: ShellRouterDeps) {
         }
         noticeMc2Discard();
         clearMc2Run();
-        bootSavedRunBody(true);
+        await bootSavedRunBody(true);
       });
       return;
     }
-    bootSavedRunBody();
+    // Fire-and-forget is deliberate: the body never rejects
+    // (preloadSession resolves on failure; every exit is a state set).
+    void bootSavedRunBody();
     }
 
     /**
@@ -452,7 +462,11 @@ export function useShellRouter(deps: ShellRouterDeps) {
     // whole, so a preserved shadow survives for a later boot instead of
     // being silently consumed. A resumed run still retires the notice
     // via commit() — that is the retire rule, not an overwrite.
-    function bootSavedRunBody(preserveNotice = false) {
+    async function bootSavedRunBody(preserveNotice = false) {
+    // TD-06.17c: the session module loads on demand through the facade;
+    // the restore reads below must not run before it lands. This await
+    // sits behind the same splash gate as the territory preloads.
+    await preloadSession();
     const saved = readRun();
     if (saved && saved.regionId === CHALLENGE_REGION_ID) {
       void loadFlags().then(async () => {

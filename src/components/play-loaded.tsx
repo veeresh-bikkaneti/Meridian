@@ -14,13 +14,17 @@ import { dealingPoolFor } from "@/game/easy-curation";
 import {
   bankPlace,
   clearDiscardedShadow,
-  DIFFICULTY_LABELS,
-  EDITION_LABELS,
   endSession,
   formatSuccessRate,
   isSessionLive,
   startSession,
   summarizeSession,
+} from "@/game/session-facade";
+import {
+  DIFFICULTY_LABELS,
+  EDITION_LABELS,
+} from "@/game/session-constants";
+import {
   type Session,
   type SessionSummary,
 } from "@/game/session";
@@ -737,7 +741,7 @@ export function PlayLoaded({
   // formatSuccessRate never prints "0%" — with zero places the mode simply
   // isn't listed.
   const breakdownDifficulties = session
-    ? summarizeSession(session).byDifficulty.filter((d) => d.places > 0)
+    ? (summarizeSession(session)?.byDifficulty.filter((d) => d.places > 0) ?? [])
     : [];
 
   // Escape closes the score breakdown for keyboard users (it holds no
@@ -1949,7 +1953,7 @@ export function PlayLoaded({
                   data-testid="session-score-breakdown"
                   className="pointer-events-auto absolute top-full right-0 z-40 mt-1 w-44 rounded-md border border-line bg-surface p-2 text-xs shadow-lg"
                 >
-                  {summarizeSession(session).byEdition.map((b) => (
+                  {(summarizeSession(session)?.byEdition ?? []).map((b) => (
                     <div key={b.edition} className="flex items-center justify-between py-1">
                       <span className="text-muted">{EDITION_LABELS[b.edition]}</span>
                       <span className="font-semibold tabular-nums text-fg">
