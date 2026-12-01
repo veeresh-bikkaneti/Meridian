@@ -71,6 +71,22 @@ const shellNoticesSource = readFileSync(
   join(here, "../routes/-game-app/-shell-notices.tsx"),
   "utf8",
 );
+// TD-06.19c: the five session branches live in the frame helper now
+// (src/components/frame-sessions.tsx); the composer calls
+// fillSessionFrame once after the boot gate, and the two registry
+// screens render through their own screen modules.
+const frameSessionsSource = readFileSync(
+  join(here, "frame-sessions.tsx"),
+  "utf8",
+);
+const loopScreenModuleSource = readFileSync(
+  join(here, "../game/loop/screen-module.tsx"),
+  "utf8",
+);
+const coldTrailScreenModuleSource = readFileSync(
+  join(here, "../game/coldtrail/screen-module.tsx"),
+  "utf8",
+);
 const chunkReloadNoticeSource = readFileSync(
   join(here, "use-chunk-reload-notice.ts"),
   "utf8",
@@ -157,18 +173,90 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
     );
   });
 
-  it("the loopOpen branch renders the GeoDetective host inside Suspense + MapErrorBoundary", () => {
-    const branch = segment(gameAppSource, "if (loopOpen) {", "if (coldTrailOpen) {");
-    // #210: the boundary carries the surface name for its card copy.
-    assert.ok(branch.includes('<MapErrorBoundary surface="GeoDetective">'), "loop branch needs the chunk-failure boundary");
-    assert.ok(
-      branch.includes('<Suspense fallback={<SessionLoadingFallback label="Loading GeoDetective…" />}>'),
-      "loop branch must show the destination-named session fallback while the chunk loads",
+  it("the composer fills the session frame through fillSessionFrame, once, after the boot gate", () => {
+    // TD-06.19c: the five session branches live in the helper; the
+    // composer owns the frame, the discovery state, and the menu / Home
+    // branches below the call.
+    assert.equal(
+      gameAppSource.split("fillSessionFrame(frame, sessionCtx)").length - 1,
+      1,
+      "the composer must call fillSessionFrame exactly once",
     );
-    assert.ok(branch.includes("<GeoDetectiveHost"), "loop branch must render GeoDetectiveHost");
     assert.ok(
-      branch.includes("onLeave={() => setLoopOpen(false)}"),
-      "the host's leave callback must clear the shell's open state",
+      gameAppSource.indexOf("if (!ready || screens === null) {") <
+        gameAppSource.indexOf("fillSessionFrame(frame, sessionCtx)"),
+      "the frame fill runs after the boot gate",
+    );
+    assert.ok(
+      !gameAppSource.includes("<GeoDetectiveHost"),
+      "the composer must not render GeoDetectiveHost directly",
+    );
+    assert.ok(
+      !gameAppSource.includes("<ColdTrailHost"),
+      "the composer must not render ColdTrailHost directly",
+    );
+    assert.ok(
+      !gameAppSource.includes("<StartingView"),
+      "the composer must not render StartingView directly",
+    );
+    assert.ok(
+      !gameAppSource.includes("<Play\n"),
+      "the composer must not render Play directly",
+    );
+    assert.ok(
+      !gameAppSource.includes("<ClearedCelebrationDialog"),
+      "the composer must not render ClearedCelebrationDialog directly",
+    );
+  });
+
+  it("the loopOpen branch renders the GeoDetective host inside Suspense + MapErrorBoundary", () => {
+    // TD-06.19c: the branch lives in the frame helper. The module
+    // claims loopOpen and names its own card; the helper does not
+    // hardcode the screen id.
+    const branch = segment(
+      frameSessionsSource,
+      "const open = { loopOpen: ctx.loopOpen",
+      "if (ctx.subjectsOpen) {",
+    );
+    assert.ok(
+      loopScreenModuleSource.includes("wants: (state) => state.open?.loopOpen === true"),
+      "GeoDetective must claim the loop flag itself",
+    );
+    assert.ok(
+      loopScreenModuleSource.includes('surface: "GeoDetective"'),
+      "the GeoDetective module must name its own error-card surface (#210)",
+    );
+    assert.ok(
+      loopScreenModuleSource.includes('loadingLabel: "Loading GeoDetective…"'),
+      "the GeoDetective module must name its own session fallback",
+    );
+    assert.ok(
+      loopScreenModuleSource.includes('releaseFlag: "loopOpen"'),
+      "leaving GeoDetective must release only the loop flag",
+    );
+    assert.ok(
+      branch.includes("surface={face.surface}"),
+      "the registry block's boundary must use the module's surface (#210)",
+    );
+    assert.ok(
+      branch.includes("label={face.loadingLabel}"),
+      "the registry block must show the module's session fallback while the chunk loads",
+    );
+    assert.ok(
+      branch.includes("releaseOpenFlag[face.releaseFlag]"),
+      "leave must use the module's release flag, not a screen-id ternary",
+    );
+    assert.ok(
+      frameSessionsSource.includes("loopOpen: (ctx) => ctx.setLoopOpen(false)"),
+      "the loop flag's closer must clear the shell's open state",
+    );
+    assert.ok(
+      !branch.includes('screenId === "geodetective"'),
+      "the helper must not hardcode the GeoDetective screen id",
+    );
+    assert.ok(
+      loopScreenModuleSource.includes("<GeoDetectiveHost"),
+      "the GeoDetective module must render GeoDetectiveHost",
     );
     assert.ok(
       geoDetectiveHostSource.includes("<LoopScreen"),
@@ -189,17 +277,41 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
   });
 
   it("the coldTrailOpen branch renders the Cold Trail host inside Suspense + MapErrorBoundary", () => {
+    // TD-06.19c: same registry block as the loop branch. Cold Trail
+    // names its own card and claims only its own flag.
     const branch = segment(
-      gameAppSource,
-      "if (coldTrailOpen) {",
-      "// Chunk loading state:",
+      frameSessionsSource,
+      "const open = { loopOpen: ctx.loopOpen",
+      "if (ctx.subjectsOpen) {",
     );
-    assert.ok(branch.includes('<MapErrorBoundary surface="Cold Trail">'), "trail branch needs the chunk-failure boundary");
     assert.ok(
-      branch.includes('<Suspense fallback={<SessionLoadingFallback label="Loading Cold Trail…" />}>'),
-      "trail branch must show the destination-named session fallback while the chunk loads",
+      coldTrailScreenModuleSource.includes("wants: (state) => state.open?.coldTrailOpen === true"),
+      "Cold Trail must claim the cold-trail flag itself",
     );
-    assert.ok(branch.includes("<ColdTrailHost"), "trail branch must render ColdTrailHost");
+    assert.ok(
+      coldTrailScreenModuleSource.includes('surface: "Cold Trail"'),
+      "the Cold Trail module must name its own error-card surface (#210)",
+    );
+    assert.ok(
+      coldTrailScreenModuleSource.includes('loadingLabel: "Loading Cold Trail…"'),
+      "the Cold Trail module must name its own session fallback",
+    );
+    assert.ok(
+      coldTrailScreenModuleSource.includes('releaseFlag: "coldTrailOpen"'),
+      "leaving Cold Trail must release only the cold-trail flag",
+    );
+    assert.ok(
+      frameSessionsSource.includes("coldTrailOpen: (ctx) => ctx.setColdTrailOpen(false)"),
+      "the cold-trail flag's closer must clear the shell's open state",
+    );
+    assert.ok(
+      branch.includes("surface={face.surface}"),
+      "Cold Trail uses the same module-owned surface slot",
+    );
+    assert.ok(
+      coldTrailScreenModuleSource.includes("<ColdTrailHost"),
+      "the Cold Trail module must render ColdTrailHost",
+    );
     assert.ok(
       coldTrailHostSource.includes("<TrailScreen"),
       "the host must render TrailScreen",
@@ -212,7 +324,14 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       "no Suspense boundary may fall back to the silent boot splash in-session",
     );
     assert.ok(
-      gameAppSource.includes('if (!ready) {') &&
+      !frameSessionsSource.includes("fallback={<BootSplash />}"),
+      "the frame helper's Suspense boundaries must not fall back to the silent boot splash either",
+    );
+    // TD-06.19c: the boot gate also waits for the screen registry
+    // discovery (screens === null) — the splash still covers the
+    // discovery window, so a slow glob never flashes Home.
+    assert.ok(
+      gameAppSource.includes('if (!ready || screens === null) {') &&
         gameAppSource.includes("return <BootSplash />;"),
       "the boot !ready gate keeps the BootSplash",
     );
@@ -223,8 +342,9 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
     // src/routes/-game-app/-session-loading-fallback.tsx, a file that
     // holds only the component, so the whole file is the segment.
     // What the pin checks — the fallback's role="status" + spinner —
-    // is unchanged; the <Suspense fallback={...}> call sites stay
-    // pinned on the composer above.
+    // is unchanged; the <Suspense fallback={...}> call sites are
+    // pinned in the frame helper (registry + subjects branches) and
+    // the composer (Home age settings).
     const fallback = sessionLoadingFallbackSource;
     assert.ok(fallback.includes('role="status"'), "the session fallback must announce");
     assert.ok(
@@ -262,8 +382,9 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       "leaving Cold Trail must clear the persisted flag (host leave wiring)",
     );
     assert.ok(
-      gameAppSource.includes("<ColdTrailHost onLeave={() => setColdTrailOpen(false)} />"),
-      "the host's leave callback must clear the shell's open state",
+      frameSessionsSource.includes("coldTrailOpen: (ctx) => ctx.setColdTrailOpen(false)") &&
+        frameSessionsSource.includes("onLeave={() => release(ctx)}"),
+      "the screen's leave callback must clear the shell's open state",
     );
   });
 });
@@ -344,6 +465,14 @@ describe("#209 — every gameplay chunk load is timeout-bounded", () => {
       satelliteMapHostSource.includes('withChunkTimeout(import("@/map/satellite-map"), "Satellite map")'),
       "the satellite map's lazy load must be timeout-bounded (#209)",
     );
+    // TD-06.19c: the host chunks themselves are now dynamic imports
+    // (screen.load inside the frame helper). That factory is a new
+    // gameplay chunk load and has to take the same race — the inner
+    // Loop/Trail wraps do not cover a hung host import.
+    assert.ok(
+      frameSessionsSource.includes("withChunkTimeout(screen.load(), `${screen.id} host`)"),
+      "the registry host chunk must be timeout-bounded (#209)",
+    );
   });
 
   it("openRun races its places+territory await, so a hang lands in the existing start-error catch", () => {
@@ -368,7 +497,11 @@ describe("arena Phase 2 (PR #532): boundary-less hosts and notice timing", () =>
   });
 
   it("F4: every AgeProfileSettings render site renders inside MapErrorBoundary", () => {
-    const sites = gameAppSource.split('<MapErrorBoundary surface="Age settings">').length - 1;
+    // TD-06.19c: one site moved to the frame helper (subjects
+    // branch); the other stays in the composer (Home).
+    const sites =
+      gameAppSource.split('<MapErrorBoundary surface="Age settings">').length - 1 +
+      frameSessionsSource.split('<MapErrorBoundary surface="Age settings">').length - 1;
     assert.equal(sites, 2, "both settings sites (subjects branch and Home) are wrapped");
   });
 
@@ -412,8 +545,12 @@ describe("arena Phase 2 (PR #532): boundary-less hosts and notice timing", () =>
   it("F8: the menu loadNotice card offers a reload button beside the message", () => {
     // TD-06.19b: loadNotice is built in the shell-notices module now;
     // the card body segment is read from there.
+    // TD-06.19c (#649 nit 3): the label pin is the Button's own
+    // content, not any mention — the segment also carries an F8
+    // comment naming "Try again", which the old loose pin accepted
+    // even with the button deleted.
     const notice = segment(shellNoticesSource, "const loadNotice = startError ? (", "const discardedNoticeEl");
-    assert.ok(notice.includes("Try again"), "the non-stale menu card must not be button-less");
+    assert.ok(/>\s*Try again\s*<\/Button>/.test(notice), "the non-stale menu card must not be button-less");
     assert.ok(notice.includes("window.location.reload()"), "the menu card's button is a plain reload, like the in-run variant");
   });
 });

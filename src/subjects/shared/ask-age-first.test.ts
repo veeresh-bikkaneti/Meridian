@@ -41,17 +41,21 @@ const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
 const gameApp = read("../../routes/-game-app.tsx");
+// TD-06.19c: the subjects branch lives in the frame helper now
+// (src/components/frame-sessions.tsx); the composer calls
+// fillSessionFrame once after the boot gate.
+const frameSessions = read("../../components/frame-sessions.tsx");
 const ageHost = read("../../components/age-profile/use-age-profile-host.tsx");
 const subjectPicker = read("./SubjectPicker.tsx");
 const ageAskGate = read("../../components/age-profile/AgeAskGate.tsx");
 const ageProfileSettings = read("../../components/age-profile/AgeProfileSettings.tsx");
 const bands = read("../../game/age-profile/bands.ts");
 
-/** The subjects branch of GameApp's render (the picker mount). */
+/** The subjects branch of the frame helper's fill (the picker mount). */
 function subjectsBranch(source: string): string {
-  const start = source.indexOf("if (subjectsOpen) {");
+  const start = source.indexOf("if (ctx.subjectsOpen) {");
   assert.ok(start >= 0, "subjects branch exists");
-  const end = source.indexOf("if (starting) {", start);
+  const end = source.indexOf("if (ctx.starting) {", start);
   assert.ok(end > start, "subjects branch is bounded");
   return source.slice(start, end);
 }
@@ -104,8 +108,11 @@ describe("the gate holder (the age-profile host, mounted by GameApp)", () => {
   });
 
   it("renders the gate over Home and over the subjects branch, each inert behind it", () => {
+    // TD-06.19c: the subjects overlay lives in the frame helper now;
+    // Home's stays in the composer — one site each.
     assert.equal(
-      gameApp.split("{ageAskOverlay}").length - 1,
+      gameApp.split("{ageAskOverlay}").length - 1 +
+        frameSessions.split("{ctx.ageAskOverlay}").length - 1,
       2,
       "the overlay renders in the subjects branch and on Home",
     );
@@ -114,7 +121,10 @@ describe("the gate holder (the age-profile host, mounted by GameApp)", () => {
       // (firstVisitModalOpen, the read-aloud arrival modal) after it.
       // TD-06.4: both surfaces feed the shell frame's inert flag; the
       // single return renders one inert wrapper for both.
-      gameApp.split("frame.inert = ageSettingsOpen || ageAsk !== null ||").length - 1,
+      // TD-06.19c: the subjects flag is spelled through ctx in the
+      // helper; Home's keeps the bare spelling in the composer.
+      gameApp.split("frame.inert = ageSettingsOpen || ageAsk !== null ||").length - 1 +
+        frameSessions.split("frame.inert = ctx.ageSettingsOpen || ctx.ageAsk !== null ||").length - 1,
       2,
       "both surfaces go inert behind the ask-first picker, like the settings overlay",
     );
@@ -141,14 +151,14 @@ describe("the Why Learn path (amendment: the page asks itself)", () => {
   });
 
   it("GameApp passes the picker no gate — only the change write's run input", () => {
-    const branch = subjectsBranch(gameApp);
+    const branch = subjectsBranch(frameSessions);
     assert.ok(!branch.includes("onAskAgeFirst"), "the picker takes no gate prop");
     assert.ok(
-      branch.includes("bandChangeRunInProgress={run !== null}"),
+      branch.includes("bandChangeRunInProgress={ctx.run !== null}"),
       "a live subject round is the picker's only deferral input (item 17)",
     );
     assert.ok(
-      !branch.includes("bandChangeRunInProgress={run !== null || loopOpen}"),
+      !branch.includes("bandChangeRunInProgress={ctx.run !== null || ctx.loopOpen}"),
       "a background GeoDetective case no longer defers the picker's band change (item 17)",
     );
     assert.ok(!subjectPicker.includes("onAskAgeFirst"), "the prop is gone from the picker too");
@@ -159,7 +169,9 @@ describe("the Why Learn path (amendment: the page asks itself)", () => {
     // leaving an open case as a run in progress; the picker does not,
     // because its band event has no round boundary of its own to land
     // on while a case sits open — deferring it starved the re-deal.
-    const settingsMounts = gameApp.split("ageSettings(run !== null || loopOpen)").length - 1;
+    const settingsMounts =
+      gameApp.split("ageSettings(run !== null || loopOpen)").length - 1 +
+      frameSessions.split("ctx.ageSettings(ctx.run !== null || ctx.loopOpen)").length - 1;
     assert.equal(settingsMounts, 2, "both settings mounts keep the loopOpen expression");
     assert.ok(
       ageHost.includes("runInProgress={runInProgress}"),
@@ -252,11 +264,11 @@ describe("the picker page's band control (amendment)", () => {
 
 describe("Resume your case", () => {
   it("the subjects branch asks first, then runs the shared resume verbatim", () => {
-    const branch = subjectsBranch(gameApp);
+    const branch = subjectsBranch(frameSessions);
     const resume = region(branch, "onResumeCase={() => {", "}}");
-    assert.ok(resume.includes("askAgeFirst(() => {"), "the resume is held behind the ask");
+    assert.ok(resume.includes("ctx.askAgeFirst(() => {"), "the resume is held behind the ask");
     assert.ok(
-      resume.includes("if (openGeoDetective()) setSubjectsOpen(false);"),
+      resume.includes("if (ctx.openGeoDetective()) ctx.setSubjectsOpen(false);"),
       "and the resume itself is unchanged — the shared tap-in, subjects closing behind it",
     );
   });
