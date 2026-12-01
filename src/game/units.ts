@@ -6,6 +6,9 @@
  *   - endless editions: state edition (always USA states) and the
  *     "united-states" country run → miles; every other edition/region → km.
  *   - GeoDetective: the mystery target's territory — USA ("840") → miles.
+ *     (That one derivation reads the lazy territory data, so it lives in
+ *     territory.ts as `unitForLoopTarget`; everything here stays pure
+ *     and first-load-safe.)
  *
  * Distances, grade bands, and share text all follow this rule. (Share
  * text carries no distances today — main editions share scores only and
@@ -16,7 +19,6 @@
  */
 import type { Edition } from "./run.ts";
 import { formatDistance } from "./geo.ts";
-import { territoryAt } from "./territory.ts";
 import type { LonLat } from "./types.ts";
 
 export type LengthUnit = "km" | "mi";
@@ -52,21 +54,6 @@ export function unitForSessionSummary(
   return regions.every((r) => unitForEdition(r.edition, r.regionId) === "mi")
     ? "mi"
     : "km";
-}
-
-/**
- * Unit for a GeoDetective mystery, from the target's territory. Fail
- * closed: an unresolvable territory (ocean-adjacent targets) reads km —
- * the edition default. The territory data is lazy (territory.ts, F2b),
- * so "unresolvable" also covers "not loaded yet"; the Loop / Trail
- * screens preload it on mount and re-render when it lands.
- */
-export function unitForLoopTarget(target: LonLat): LengthUnit {
-  try {
-    return territoryAt(target)?.key === USA_TERRITORY_KEY ? "mi" : "km";
-  } catch {
-    return "km";
-  }
 }
 
 /**

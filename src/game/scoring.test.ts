@@ -12,7 +12,7 @@ import {
   regionBonusFor,
   scorePlace,
 } from "./scoring.ts";
-import { preloadTerritory } from "./territory.ts";
+import { preloadTerritory } from "./territory-preload.ts";
 
 // F2b: the countries-50m data behind scorePlace's region bonus is lazy
 // (territory.ts) — preload it once so the lookups below run against the

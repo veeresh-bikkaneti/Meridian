@@ -224,7 +224,11 @@ test("challenge.ts does not import trail or touch the browser or Node Buffer", (
   assert.doesNotMatch(src, /from\s+["'][^"']*trail/);
   assert.doesNotMatch(src, /document|localStorage|fetch|window/);
   assert.doesNotMatch(src, /\bBuffer\b/);
-  const scoring = readFileSync(new URL("./scoring.ts", import.meta.url), "utf8");
+  // TD-06.17b: the constant moved to its own leaf (scoring-version.ts)
+  // so the shell's boot check stays out of the territory chunk's graph;
+  // scoring.ts re-exports it. The invariant is unchanged: the version
+  // is a literal 3 in source.
+  const scoring = readFileSync(new URL("./scoring-version.ts", import.meta.url), "utf8");
   assert.match(scoring, /export const SCORING_VERSION = 3\b/);
 });
 

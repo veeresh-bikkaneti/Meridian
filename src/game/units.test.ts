@@ -6,11 +6,10 @@ import {
   loopGradeBand,
   scoreGradeBand,
   unitForEdition,
-  unitForLoopTarget,
   unitForSessionSummary,
   USA_TERRITORY_KEY,
 } from "./units.ts";
-import { preloadTerritory } from "./territory.ts";
+import { preloadTerritory, unitForLoopTarget } from "./territory.ts";
 
 // F2b: unitForLoopTarget reads the lazy countries-50m data (territory.ts)
 // — preload it once so the derivations below run against the real data,

@@ -18,7 +18,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { scorePlace } from "./scoring.ts";
-import { preloadTerritory } from "./territory.ts";
+import { preloadTerritory } from "./territory-preload.ts";
 
 const PARIS: [number, number] = [2.3522, 48.8566];
 const NEAR_ORLEANS: [number, number] = [2.3522, 47.7766]; // ~120 km south, still France

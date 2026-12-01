@@ -17,7 +17,7 @@ import {
   type Run,
 } from "@/game/run";
 import { trailDate } from "@/game/shell-helpers";
-import { SCORING_VERSION } from "@/game/scoring";
+import { SCORING_VERSION } from "@/game/scoring-version";
 import { type PickerDifficulty } from "@/game/tier-filter";
 import { mintSeed, seenStoreFor } from "@/game/trail";
 import { isEnabled, loadFlags } from "@/lib/flags";

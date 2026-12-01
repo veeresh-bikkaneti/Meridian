@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState, type JSX } from "react";
 import { clampLat, normalizeLon } from "@/game/geo";
-import { formatLength, unitForLoopTarget } from "@/game/units";
-import { preloadTerritory } from "@/game/territory";
+import { formatLength } from "@/game/units";
+// Split imports are deliberate (TD-06.17b): the unit reader lives in
+// territory.ts (this screen's own lazy chunk), while the load is started
+// through the starter so first-load code never statically imports it.
+import { unitForLoopTarget } from "@/game/territory";
+import { preloadTerritory } from "@/game/territory-preload";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/ui/page-shell";
 import { SoundToggle } from "@/components/ui/SoundToggle";

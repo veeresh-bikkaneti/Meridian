@@ -1,7 +1,7 @@
 import type { Edition } from "./run.ts";
 import { ADMIN1_BY_COUNTRY, type Region } from "./regions.ts";
 import { distanceScore } from "./score.ts";
-import { territoryAt } from "./territory.ts";
+import { territoryAt } from "./territory-preload.ts";
 import type { LonLat, RingId } from "./types.ts";
 
 /**
@@ -22,7 +22,11 @@ import type { LonLat, RingId } from "./types.ts";
  * until `preloadTerritory()` has landed — game-app's openRun awaits it
  * before any run commits, so scoring in a real run always sees the data.
  */
-export const SCORING_VERSION = 3 as const;
+// The version stamp lives on its own leaf (scoring-version.ts) so the
+// shell's boot check does not drag this module — and the territory data
+// behind it — into the first-load set (TD-06.17b). Re-exported here so
+// existing scoring importers keep working.
+export { SCORING_VERSION } from "./scoring-version.ts";
 
 /** Flat kindness bonus for the right area, shown as an explicit line item. */
 export const REGION_BONUS = 15 as const;

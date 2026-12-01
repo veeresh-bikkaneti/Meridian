@@ -36,7 +36,7 @@ import {
   type ChallengeRoute,
 } from "@/game/challenge";
 import { placesFor } from "@/game/generated-places";
-import { preloadTerritory } from "@/game/territory";
+import { preloadTerritory } from "@/game/territory-preload";
 import {
   startRun,
   resumeRun,
@@ -60,7 +60,7 @@ import {
 import { isTutorialRunPool } from "@/game/tutorial";
 import { removeSessionStorageItem } from "../platform/storage/browser-storage.ts";
 import { STORAGE_KEYS } from "../platform/storage/keys.ts";
-import { SCORING_VERSION } from "@/game/scoring";
+import { SCORING_VERSION } from "@/game/scoring-version";
 import { REVIEW_DECK_REGION_ID } from "@/game/review-deck";
 import { writeLoopOpen } from "@/game/loop/store";
 import { writeColdTrailOpen } from "@/game/coldtrail/store";

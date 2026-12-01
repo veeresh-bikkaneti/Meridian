@@ -7,6 +7,7 @@ import {
   convertCountries,
 } from "../lib/atlas-geometry.ts";
 import type { LonLat } from "./types.ts";
+import { USA_TERRITORY_KEY, type LengthUnit } from "./units.ts";
 
 type CountryFeature = {
   id?: string | number;
@@ -224,6 +225,25 @@ export function territoryAt(point: LonLat): Territory | null {
     };
   }
   return null;
+}
+
+/**
+ * Unit for a GeoDetective mystery, from the target's territory. Fail
+ * closed: an unresolvable territory (ocean-adjacent targets) reads km —
+ * the edition default. The territory data is lazy (this module, F2b),
+ * so "unresolvable" also covers "not loaded yet"; the Loop / Trail
+ * screens preload it on mount and re-render when it lands.
+ *
+ * Lives here, not in units.ts (TD-06.17b): it reads territoryAt, and
+ * units.ts is in the first-load set — the static import that used to
+ * sit there dragged this whole chunk into the entry preloads.
+ */
+export function unitForLoopTarget(target: LonLat): LengthUnit {
+  try {
+    return territoryAt(target)?.key === USA_TERRITORY_KEY ? "mi" : "km";
+  } catch {
+    return "km";
+  }
 }
 
 /**
