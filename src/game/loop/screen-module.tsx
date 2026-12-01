@@ -26,7 +26,10 @@ type GeoDetectiveScreenProps = ScreenProps & {
 const geoDetectiveScreen: ScreenModule = {
   id: "geodetective",
   priority: 10,
-  wants: (state) => state.screen === "geodetective",
+  surface: "GeoDetective",
+  loadingLabel: "Loading GeoDetective…",
+  releaseFlag: "loopOpen",
+  wants: (state) => state.open?.loopOpen === true,
   load: () =>
     import("./GeoDetectiveHost.tsx").then(({ GeoDetectiveHost }) => ({
       default: ({ onLeave, onCelebrate }: GeoDetectiveScreenProps) => (

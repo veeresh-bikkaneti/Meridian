@@ -24,7 +24,10 @@ type ColdTrailScreenProps = ScreenProps & {
 const coldTrailScreen: ScreenModule = {
   id: "coldtrail",
   priority: 20,
-  wants: (state) => state.screen === "coldtrail",
+  surface: "Cold Trail",
+  loadingLabel: "Loading Cold Trail…",
+  releaseFlag: "coldTrailOpen",
+  wants: (state) => state.open?.coldTrailOpen === true,
   load: () =>
     import("./ColdTrailHost.tsx").then(({ ColdTrailHost }) => ({
       default: ({ onLeave }: ColdTrailScreenProps) => (

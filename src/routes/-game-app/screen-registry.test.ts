@@ -195,10 +195,13 @@ it("discovers the real screens through the production glob (Vite SSR)", async ()
     );
     const found = (await mod.discoverScreens()) as ScreenModule[];
     // Real modules, in registry order (priority, then id).
+    // Real modules only. A proof module must not ship: the fake-map
+    // test above is the third-module plug-in proof.
     assert.deepEqual(
       found.map((s) => s.id),
-      ["geodetective", "coldtrail", "demo"],
+      ["geodetective", "coldtrail"],
     );
+    assert.ok(!found.some((s) => s.id === "demo"));
     // Fixture paths never enter the discovered list.
     assert.ok(!found.some((s) => s.id === "fixture"));
     // No module's load() ran: the host chunks never executed in SSR.

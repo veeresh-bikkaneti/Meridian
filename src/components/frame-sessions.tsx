@@ -24,6 +24,7 @@ import type {
   ScreenProps,
   ScreenState,
 } from "@/game/screens/contract";
+import { pickScreen, sessionScreenFace } from "@/game/screens/pick-screen";
 import type { CelebrationSpec } from "@/components/ui/celebration-copy";
 import type { ShellFrame } from "@/components/use-play-main-props";
 import type { Edition, Run } from "@/game/run";
@@ -182,6 +183,13 @@ type ScreenWithSessionCallbacks = LazyExoticComponent<
   >
 >;
 
+// One closer per shell flag. A module names the flag it releases;
+// adding a flag means one entry here, not a screen-id ternary.
+const releaseOpenFlag: Record<string, (ctx: SessionFrameCtx) => void> = {
+  loopOpen: (ctx) => ctx.setLoopOpen(false),
+  coldTrailOpen: (ctx) => ctx.setColdTrailOpen(false),
+};
+
 /**
  * Fill the shell frame with one of the five session branches. Returns
  * true when a session branch filled the frame, false when no session
@@ -307,49 +315,38 @@ export function fillSessionFrame(
     return true;
   }
 
-  // Registry screens: GeoDetective lives outside the run machine: its
-  // own screen, its own storage namespace, its own deck rhythm. An
-  // in-progress run takes precedence (the player is mid-game); otherwise
-  // the open flag wins. Cold Trail lives next to the loop edition: its
-  // own screen, its own storage namespace. A mid-case reload resumes
-  // from meridian.coldtrail.v2, and the persisted open flag restores
-  // the screen itself (PR #203). The flags map to a screen id in
-  // today's priority order, and the first discovered module whose
-  // wants() claims that id renders. A flag with no claiming module
-  // fails loud — a dropped screen must never fall through to Home
-  // silently.
-  const screenId = ctx.loopOpen
-    ? "geodetective"
-    : ctx.coldTrailOpen
-      ? "coldtrail"
-      : null;
-  if (screenId) {
-    const state: ScreenState = { screen: screenId, subjectId: null };
-    const screen = ctx.screens.find((candidate) => candidate.wants(state));
+  // Registry screens. GeoDetective and Cold Trail claim themselves
+  // from the shell flags (`wants` reads `open`); pickScreen applies
+  // priority, so the helper never names a screen id. An open flag
+  // with no claimant throws — a dropped screen must not fall through
+  // to Home. Leave clears only the flag that module releases, so a
+  // GeoDetective leave while Cold Trail is also open still reveals
+  // Cold Trail.
+  const open = { loopOpen: ctx.loopOpen, coldTrailOpen: ctx.coldTrailOpen };
+  if (ctx.loopOpen || ctx.coldTrailOpen) {
+    const state: ScreenState = { screen: "", subjectId: null, open };
+    const screen = pickScreen(ctx.screens, state);
     if (!screen) {
       throw new Error(
-        `frame-sessions: no screen module claims "${screenId}" ` +
+        `frame-sessions: no screen module claims an open shell flag ` +
           `(discovered: ${ctx.screens.map((candidate) => candidate.id).join(", ") || "none"})`,
       );
     }
+    const face = sessionScreenFace(screen);
+    const release = releaseOpenFlag[face.releaseFlag];
+    if (!release) {
+      throw new Error(
+        `frame-sessions: "${screen.id}" release flag "${face.releaseFlag}" is not a shell flag`,
+      );
+    }
     const Screen = screenComponentFor(screen) as unknown as ScreenWithSessionCallbacks;
-    const isGeoDetective = screenId === "geodetective";
     frame.screen = "fragment";
     frame.content = (
-      <MapErrorBoundary surface={isGeoDetective ? "GeoDetective" : "Cold Trail"}>
-        <Suspense
-          fallback={
-            <SessionLoadingFallback
-              label={isGeoDetective ? "Loading GeoDetective…" : "Loading Cold Trail…"}
-            />
-          }
-        >
+      <MapErrorBoundary surface={face.surface}>
+        <Suspense fallback={<SessionLoadingFallback label={face.loadingLabel} />}>
           <Screen
             state={state}
-            onLeave={() => {
-              if (isGeoDetective) ctx.setLoopOpen(false);
-              else ctx.setColdTrailOpen(false);
-            }}
+            onLeave={() => release(ctx)}
             onCelebrate={(spec) => ctx.setCelebration(spec)}
           />
         </Suspense>

@@ -15,32 +15,40 @@ Home branches, and the screen-registry discovery state:
   the boot gate also waits for `screens !== null`, so a slow glob never
   flashes Home. A discovery failure fails loud (a state updater that
   rethrows on the next render) instead of silently dropping a screen.
-- The helper maps flags to a screen id in today's priority order (run >
-  loopOpen > coldTrailOpen > subjectsOpen > starting) and renders the
-  first discovered module whose `wants()` claims it; a flag with no
-  claiming module throws instead of falling through to Home.
+- Play, Subjects, and starting stay a verbatim move. GeoDetective and
+  Cold Trail claim themselves: each module's `wants` reads
+  `state.open`, and `pickScreen` (`src/game/screens/pick-screen.ts`)
+  keeps today's priority (run > loopOpen > coldTrailOpen >
+  subjectsOpen > starting). An open flag with no claimant throws
+  instead of falling through to Home. Leave clears only the flag that
+  module names (`releaseFlag`), so a GeoDetective leave while Cold
+  Trail is also open still reveals Cold Trail.
 - Cold Trail and GeoDetective plug in via the screen registry
   (`src/routes/-game-app/screen-registry.ts`): `discoverScreens()` loads
   the filtered entries concurrently (nit 4), the fixture filter drops
   `__fixtures__` paths before loading (nit 2), and the dead `.test.tsx`
-  branch is gone (nit 3). A demo third module (`src/game/demo/`)
-  proves the plug-in shape — discovered, never rendered. The registry
-  is covered by a Vite SSR production-path test (nit 1): the real glob
-  discovers exactly `["geodetective", "coldtrail", "demo"]` in priority
-  order, the fixture module is absent, and no host entry has been
-  loaded (`ssrModule` null).
-- No new `HEADER_BASELINE` row: the helper imports only same-area
+  branch is gone (nit 3). The third-module plug-in proof is the
+  fake-map sort test (a `demo` id at priority 30). No proof module
+  ships: the production glob discovers exactly
+  `["geodetective", "coldtrail"]`, the fixture module is absent, and
+  no host entry has been loaded (`ssrModule` null).
+- No new `HEADER_BASELINE` row: the helper imports same-area
   components (`Play`, `ClearedCelebrationDialog`, `StartingView`,
-  `MapErrorBoundary`), assets (the verdict Grandpa URLs), and types.
+  `MapErrorBoundary`), the domain `pick-screen` helper, assets (the
+  verdict Grandpa URLs), and types.
   Shell / cross-area pieces (SubjectsHost, SatelliteMapHost, the age
   host, the notice elements) arrive in `SessionFrameCtx` from the
   composer, which already imports them. The helper renders no main
   element — the composer keeps the one main — so the shell registry's
   `pageLocalMain` baseline (`["src/routes/-game-app.tsx"]`) is unchanged.
-- The contract (`src/game/screens/contract.ts`) is untouched: it cannot
-  name `CelebrationSpec` (shared-ui, level 4; the layer rule has no
+- The contract (`src/game/screens/contract.ts`) still cannot name
+  `CelebrationSpec` (shared-ui, level 4; the layer rule has no
   `import type` exemption), so callbacks reach screens through optional
-  props plus one documented cast at the helper's render site.
+  props plus one documented cast at the helper's render site. It does
+  gain an optional `open` bag and optional `surface` / `loadingLabel` /
+  `releaseFlag` strings. Discovery does not require those strings;
+  render fails loud when a claimed screen omits them. The helper does
+  not invent a screen id.
 - Lazy components are cached per screen id in the helper's module scope
   (`Map<string, LazyExoticComponent>`) — creating `lazy()` during render
   would remount and re-suspend every render.
@@ -145,6 +153,30 @@ Home branches, and the screen-registry discovery state:
   MapErrorBoundary instead of spinning the session fallback. The inner
   Loop/Trail wraps do not cover that outer host import. Original
   loader rejections still pass through untouched.
+- Residual, same pre-merge pass. Ruled out, not coded: rewriting the
+  boot gate so Home does not wait on discovery (the gate pin stays);
+  replacing `loopOpen` / `coldTrailOpen` with one `openScreenId`
+  (persistence and the boot-retry marker would both move); deleting
+  `|| loopOpen` from `ageSettings(run !== null || loopOpen)` in the
+  composer (source-pinned on purpose, item 17, pre-existing). A new
+  shell flag still needs composer state plus one `releaseOpenFlag`
+  entry; TypeScript does not exhaust the string against that map, so
+  a typo throws at render. `subjectsHost: ComponentType<any>` still
+  drops prop checking (`no-explicit-any` is off). Discovery of the two
+  real screen-module chunks still gates boot, on purpose, so a
+  retry-marker GeoDetective or Cold Trail boot cannot flash Home.
+- Merged origin/main through `b4553c6` (#654) and `a3440bf` (#652)
+  at `5bd8aba`, clean, no conflicts. The earlier duplicate merge
+  commits `054e8a0` / `27d4a52` were left as-is.
+
+## Correct (rule, where it lives, what proves it)
+
+| Mistake | Fix level | Enforcer |
+| :--- | :--- | :--- |
+| A gameplay chunk loaded with no timeout. Happened again on the new screen-module and host imports after Loop, Trail, map, and subjects were already wrapped. | Architecture: one wrap in `discoverScreens`, one in `screenComponentFor`. A new screen module cannot forget it. | Hung-loader test in `screen-registry.test.ts` (names the path; an original `Failed to fetch dynamically imported module` still passes through) and the lazy-boundary pin `withChunkTimeout(screen.load(), \`${screen.id} host\`)`. |
+| A proof module shipped inside the production glob. `__fixtures__` was filtered, then `src/game/demo/` was committed and discovered at boot. | Delete the file. The plug-in shape stays as a fake map. | Vite SSR test expects exactly `["geodetective", "coldtrail"]` and `id !== "demo"`. That assertion failed on the shipped file (actual three ids) before the delete. |
+| The helper copied screen ids (`screenId === "geodetective"`, surface ternary) that can drift from the module. | One owner: `wants` plus `pickScreen`. Card name, fallback label, and leave flag live on the module. | `pick-screen.test.ts` (both flags, a closed flag, a priority swap, a bare module) and source pins that fail if `screenId === "geodetective"` or the surface ternary returns. |
+
 - Workers Builds does not run on PR heads.
 - Deferred, named in the PR: TD-06.19d (menu / Home branches stay in
   the composer until the frame helper takes them); the chunk-reload
@@ -154,7 +186,10 @@ Home branches, and the screen-registry discovery state:
 ## Graph
 
 - Nodes added: `src/components/frame-sessions.tsx` (feature, components/root),
-  `src/game/loop/screen-module.tsx`, `src/game/coldtrail/screen-module.tsx`,
-  `src/game/demo/screen-module.tsx` (feature, game areas loop/coldtrail/demo).
-- Edges: frame-sessions `documents` the five session branches;
-  the screen modules `depend-on` `src/game/screens/contract.ts`.
+  `src/game/loop/screen-module.tsx`, `src/game/coldtrail/screen-module.tsx`
+  (feature, game areas loop/coldtrail),
+  `src/game/screens/pick-screen.ts` (domain).
+- Edges: frame-sessions `documents` the five session branches and
+  `depend-on` `pick-screen`; the screen modules `depend-on`
+  `src/game/screens/contract.ts`. `src/game/demo/screen-module.tsx`
+  was removed before merge — it is not a node.

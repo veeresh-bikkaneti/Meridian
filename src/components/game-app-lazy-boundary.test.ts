@@ -210,36 +210,53 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
   });
 
   it("the loopOpen branch renders the GeoDetective host inside Suspense + MapErrorBoundary", () => {
-    // TD-06.19c: the branch lives in the frame helper's registry
-    // block now; the composer calls fillSessionFrame once (pinned
-    // above). One registry block serves both screens, so the surface
-    // and the fallback label are the isGeoDetective ternary —
-    // GeoDetective still gets "GeoDetective" and its named fallback.
+    // TD-06.19c: the branch lives in the frame helper. The module
+    // claims loopOpen and names its own card; the helper does not
+    // hardcode the screen id.
     const branch = segment(
       frameSessionsSource,
-      "const screenId = ctx.loopOpen",
+      "const open = { loopOpen: ctx.loopOpen",
       "if (ctx.subjectsOpen) {",
     );
     assert.ok(
-      frameSessionsSource.includes('const isGeoDetective = screenId === "geodetective";'),
-      "the registry block must know which screen it renders",
-    );
-    // #210: the boundary carries the surface name for its card copy.
-    assert.ok(
-      branch.includes('surface={isGeoDetective ? "GeoDetective" : "Cold Trail"}'),
-      "the registry block's boundary must carry the destination-named surface",
+      loopScreenModuleSource.includes("wants: (state) => state.open?.loopOpen === true"),
+      "GeoDetective must claim the loop flag itself",
     );
     assert.ok(
-      branch.includes('label={isGeoDetective ? "Loading GeoDetective…" : "Loading Cold Trail…"}'),
-      "the registry block must show the destination-named session fallback while the chunk loads",
+      loopScreenModuleSource.includes('surface: "GeoDetective"'),
+      "the GeoDetective module must name its own error-card surface (#210)",
+    );
+    assert.ok(
+      loopScreenModuleSource.includes('loadingLabel: "Loading GeoDetective…"'),
+      "the GeoDetective module must name its own session fallback",
+    );
+    assert.ok(
+      loopScreenModuleSource.includes('releaseFlag: "loopOpen"'),
+      "leaving GeoDetective must release only the loop flag",
+    );
+    assert.ok(
+      branch.includes("surface={face.surface}"),
+      "the registry block's boundary must use the module's surface (#210)",
+    );
+    assert.ok(
+      branch.includes("label={face.loadingLabel}"),
+      "the registry block must show the module's session fallback while the chunk loads",
+    );
+    assert.ok(
+      branch.includes("releaseOpenFlag[face.releaseFlag]"),
+      "leave must use the module's release flag, not a screen-id ternary",
+    );
+    assert.ok(
+      frameSessionsSource.includes("loopOpen: (ctx) => ctx.setLoopOpen(false)"),
+      "the loop flag's closer must clear the shell's open state",
+    );
+    assert.ok(
+      !branch.includes('screenId === "geodetective"'),
+      "the helper must not hardcode the GeoDetective screen id",
     );
     assert.ok(
       loopScreenModuleSource.includes("<GeoDetectiveHost"),
       "the GeoDetective module must render GeoDetectiveHost",
-    );
-    assert.ok(
-      branch.includes("if (isGeoDetective) ctx.setLoopOpen(false);"),
-      "the screen's leave callback must clear the shell's open state",
     );
     assert.ok(
       geoDetectiveHostSource.includes("<LoopScreen"),
@@ -260,19 +277,36 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
   });
 
   it("the coldTrailOpen branch renders the Cold Trail host inside Suspense + MapErrorBoundary", () => {
-    // TD-06.19c: same registry block as the loop branch (see above).
+    // TD-06.19c: same registry block as the loop branch. Cold Trail
+    // names its own card and claims only its own flag.
     const branch = segment(
       frameSessionsSource,
-      "const screenId = ctx.loopOpen",
+      "const open = { loopOpen: ctx.loopOpen",
       "if (ctx.subjectsOpen) {",
     );
     assert.ok(
-      branch.includes('surface={isGeoDetective ? "GeoDetective" : "Cold Trail"}'),
-      "the registry block's boundary must carry the destination-named surface",
+      coldTrailScreenModuleSource.includes("wants: (state) => state.open?.coldTrailOpen === true"),
+      "Cold Trail must claim the cold-trail flag itself",
     );
     assert.ok(
-      branch.includes('label={isGeoDetective ? "Loading GeoDetective…" : "Loading Cold Trail…"}'),
-      "the registry block must show the destination-named session fallback while the chunk loads",
+      coldTrailScreenModuleSource.includes('surface: "Cold Trail"'),
+      "the Cold Trail module must name its own error-card surface (#210)",
+    );
+    assert.ok(
+      coldTrailScreenModuleSource.includes('loadingLabel: "Loading Cold Trail…"'),
+      "the Cold Trail module must name its own session fallback",
+    );
+    assert.ok(
+      coldTrailScreenModuleSource.includes('releaseFlag: "coldTrailOpen"'),
+      "leaving Cold Trail must release only the cold-trail flag",
+    );
+    assert.ok(
+      frameSessionsSource.includes("coldTrailOpen: (ctx) => ctx.setColdTrailOpen(false)"),
+      "the cold-trail flag's closer must clear the shell's open state",
+    );
+    assert.ok(
+      branch.includes("surface={face.surface}"),
+      "Cold Trail uses the same module-owned surface slot",
     );
     assert.ok(
       coldTrailScreenModuleSource.includes("<ColdTrailHost"),
@@ -348,7 +382,8 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       "leaving Cold Trail must clear the persisted flag (host leave wiring)",
     );
     assert.ok(
-      frameSessionsSource.includes("else ctx.setColdTrailOpen(false);"),
+      frameSessionsSource.includes("coldTrailOpen: (ctx) => ctx.setColdTrailOpen(false)") &&
+        frameSessionsSource.includes("onLeave={() => release(ctx)}"),
       "the screen's leave callback must clear the shell's open state",
     );
   });
