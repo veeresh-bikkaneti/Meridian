@@ -15,7 +15,7 @@ import {
 import type { FetchLike } from "./evaluate.ts";
 import { packNameIndex } from "./names-codec.ts";
 import { preloadAdmin1Boundaries } from "../reverse-geocode.ts";
-import { preloadTerritory } from "../territory.ts";
+import { preloadTerritory } from "../territory-preload.ts";
 
 // F2b: unlabeledSpotEntry names taps via resolvePin → territoryAt, whose
 // countries-50m data is lazy (territory.ts) — preload it once so the tap

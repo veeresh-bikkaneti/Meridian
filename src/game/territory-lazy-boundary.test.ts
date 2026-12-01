@@ -15,6 +15,14 @@
  * WIRING, in the repo's established source-pin style (cf.
  * game-app-lazy-boundary.test.ts): no static import may creep back, and
  * every gameplay entry point must start or await the preload.
+ *
+ * TD-06.17b (issue #621): the loader MODULE joins the data behind the
+ * lazy boundary. The shell's three entry-graph files (use-shell-router,
+ * use-run-controller, Choose) import `preloadTerritory` from
+ * territory-preload.ts, a starter that dynamically imports
+ * territory.ts; the lazy screens keep importing territory.ts directly.
+ * The starter's runtime contract is executed in
+ * territory-preload.test.ts.
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
@@ -59,6 +67,15 @@ const trailScreenSource = readFileSync(
   "utf8",
 );
 const scoringSource = readFileSync(join(here, "scoring.ts"), "utf8");
+// TD-06.17b: the entry-graph starter that dynamically imports territory.ts.
+const territoryPreloadSource = readFileSync(
+  join(here, "territory-preload.ts"),
+  "utf8",
+);
+const reverseGeocodeSource = readFileSync(
+  join(here, "reverse-geocode.ts"),
+  "utf8",
+);
 
 /** The source between two markers (both must exist). */
 function segment(src: string, from: string, to: string): string {
@@ -96,8 +113,8 @@ describe("F2b lazy boundary — territory.ts holds no static atlas import", () =
 describe("F2b wiring — gameplay entry points start or await the preload", () => {
   it("Choose imports preloadTerritory", () => {
     assert.ok(
-      chooseSource.includes('import { preloadTerritory } from "@/game/territory"'),
-      "Choose must import the territory preload",
+      chooseSource.includes('import { preloadTerritory } from "@/game/territory-preload"'),
+      "Choose must import the territory preload (via the entry-graph starter, TD-06.17b)",
     );
   });
 
@@ -187,6 +204,87 @@ describe("F2b wiring — gameplay entry points start or await the preload", () =
         `${name} must start preloadTerritory on mount and re-render when it lands`,
       );
     }
+  });
+});
+
+describe("TD-06.17b — the shell reaches the loader only through the starter", () => {
+  it("the entry-graph files import the starter, never territory.ts itself", () => {
+    // A static import of territory.ts from any of these puts the loader
+    // chunk back in the first-load preload set (issue #621).
+    for (const [name, src] of [
+      ["use-shell-router", routerSource],
+      ["use-run-controller", runControllerSource],
+      ["Choose", chooseSource],
+    ] as const) {
+      assert.ok(
+        src.includes('import { preloadTerritory } from "@/game/territory-preload"'),
+        `${name} must import preloadTerritory from the starter`,
+      );
+      assert.ok(
+        !src.includes('from "@/game/territory"'),
+        `${name} must not statically import territory.ts`,
+      );
+    }
+  });
+
+  it("the starter loads territory.ts through a cached dynamic import", () => {
+    assert.ok(
+      territoryPreloadSource.includes('import("./territory.ts")'),
+      "the starter must reach territory.ts via a dynamic import()",
+    );
+    assert.ok(
+      territoryPreloadSource.includes("if (!modulePromise)"),
+      "the module import must be guarded by the cached promise (import-once)",
+    );
+    assert.ok(
+      territoryPreloadSource.includes("mod.preloadTerritory()"),
+      "every starter call must delegate to the real preloadTerritory",
+    );
+  });
+
+  it("Play is composed into the shell bundle, so its preloads use the starter too", () => {
+    // frame-sessions statically composes Play → play-loaded → result-card
+    // into the routes chunk: a static territory import from any of them
+    // re-enters the preload set through the back door.
+    for (const [name, src] of [
+      ["play-loaded", playLoadedSource],
+      ["result-card", resultCardSource],
+      ["LoopScreen", loopScreenSource],
+      ["TrailScreen", trailScreenSource],
+    ] as const) {
+      assert.ok(
+        src.includes('from "@/game/territory-preload"'),
+        `${name} must start the territory load through the starter`,
+      );
+      assert.ok(
+        !/import \{[^}]*preloadTerritory[^}]*\} from "@\/game\/territory"/.test(src),
+        `${name} must not import preloadTerritory from territory.ts directly`,
+      );
+    }
+  });
+
+  it("the sync readers in scoring and reverse-geocode read through the starter", () => {
+    // scorePlace and resolvePin read territoryAt synchronously; both
+    // modules are reachable from the shell bundle, so the read must go
+    // through the starter's fail-closed delegation, never a static
+    // import of territory.ts.
+    for (const [name, src] of [
+      ["scoring", scoringSource],
+      ["reverse-geocode", reverseGeocodeSource],
+    ] as const) {
+      assert.ok(
+        src.includes('import { territoryAt } from "./territory-preload.ts"'),
+        `${name} must import territoryAt from the starter`,
+      );
+      assert.ok(
+        !src.includes('import { territoryAt } from "./territory.ts"'),
+        `${name} must not statically import territory.ts`,
+      );
+    }
+    assert.ok(
+      territoryPreloadSource.includes("loadedModule.territoryAt(point)"),
+      "the starter's reader must delegate to the loaded module",
+    );
   });
 });
 

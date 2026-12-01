@@ -2,8 +2,9 @@ import { Fragment, Suspense, lazy, useCallback, useEffect, useRef, useState } fr
 import { ChevronDown } from "lucide-react";
 import { useOnlineStatus } from "@/hooks/use-online-status";
 import { useAutoAnimate } from "@/hooks/use-auto-animate";
-import { formatLength, loopGradeBand, unitForLoopTarget } from "@/game/units";
-import { preloadTerritory } from "@/game/territory";
+import { formatLength, loopGradeBand } from "@/game/units";
+import { unitForLoopTarget } from "@/game/territory";
+import { preloadTerritory } from "@/game/territory-preload";
 import { nameTier } from "@/game/place-name";
 import { PlaceNameText } from "@/components/ui/place-name";
 import { FlagImg } from "@/components/ui/flag-img";

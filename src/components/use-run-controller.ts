@@ -24,7 +24,7 @@ import {
   emptyReviewDeck,
   readReviewDeck,
 } from "@/game/review-deck";
-import { preloadTerritory } from "@/game/territory";
+import { preloadTerritory } from "@/game/territory-preload";
 import { placesFor } from "@/game/generated-places";
 import { trailDate, type DiscardedNotice } from "@/game/shell-helpers";
 import { type ClearedInfo } from "./cleared-celebration";
@@ -40,7 +40,7 @@ import {
   preloadAdmin1Boundaries,
   preloadAdmin1ForCountry,
   admin1ChunkIso2ForRegion,
-} from "@/game/reverse-geocode";
+} from "@/game/admin1";
 import { withChunkTimeout } from "@/lib/chunk-timeout";
 import { isChunkLoadError, shouldReportChunkFailure } from "@/lib/chunk-recovery";
 import { resolveSession } from "../game/storage-slot.ts";

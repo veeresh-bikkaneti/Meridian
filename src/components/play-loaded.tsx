@@ -4,7 +4,7 @@ import { distanceKm } from "@/game/geo";
 import { formatLength, unitForEdition } from "@/game/units";
 import { isHit, radiusKm } from "@/game/radius";
 import { placesFor, poolSizeFor, storyForBand } from "@/game/generated-places";
-import { preloadTerritory } from "@/game/territory";
+import { preloadTerritory } from "@/game/territory-preload";
 import type { Starter } from "@/game/starters";
 import { ADMIN1_BY_COUNTRY, COUNTRIES, findRegion, STATES, greaterSideKm } from "@/game/regions";
 import { shouldFireAiStory } from "@/game/story-ai";

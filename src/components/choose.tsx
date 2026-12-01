@@ -11,7 +11,7 @@
  * from the composer (lockedLoop, mapModeControl) — never reclassified.
  * SiteFooter renders in the composer, after </main> (B2).
  */
-import { preloadTerritory } from "@/game/territory";
+import { preloadTerritory } from "@/game/territory-preload";
 import { type PickerDifficulty } from "@/game/tier-filter";
 import { trailDate } from "@/game/shell-helpers";
 import { CardFilm } from "@/components/ui/card-film";

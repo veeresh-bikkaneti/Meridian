@@ -31,7 +31,7 @@ import {
 } from "./reverse-geocode.ts";
 import {
   preloadTerritory,
-} from "./territory.ts";
+} from "./territory-preload.ts";
 
 test("importing the module parses no admin-1 boundaries", () => {
   assert.deepEqual(

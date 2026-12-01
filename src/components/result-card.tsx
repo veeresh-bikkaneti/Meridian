@@ -21,7 +21,7 @@ import { splitLede } from "./story-lede";
 import { useAiSportsTeams, withSportsLine } from "@/game/sports-ai";
 import { useAiStory, AI_STORY_BADGE } from "@/game/story-ai";
 import { revealPinCompare } from "@/game/reverse-geocode";
-import { preloadTerritory } from "@/game/territory";
+import { preloadTerritory } from "@/game/territory-preload";
 import { ScrollCue, useMoreBelow } from "@/components/ui/scroll-cue";
 import { ReadAloudButton } from "@/components/ui/ReadAloudButton";
 import { audioMode, resolveBand } from "@/game/age-profile";

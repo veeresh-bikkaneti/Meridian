@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { formatLength, unitForLoopTarget, unitForSessionSummary } from "./units.ts";
+import { formatLength, unitForSessionSummary } from "./units.ts";
+import { unitForLoopTarget } from "./territory.ts";
 import { preloadTerritory } from "./territory.ts";
 
 // F2b: unitForLoopTarget reads the lazy countries-50m data (territory.ts)
