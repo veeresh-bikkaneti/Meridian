@@ -3,6 +3,7 @@ import { ErrorScreen } from "@/components/ui/error-screen";
 import {
   attemptGuardedChunkReload,
   isChunkLoadError,
+  MAP_ERROR_CARD_PREFIX,
   markChunkReloadNotice,
   shouldReportChunkFailure,
 } from "@/lib/chunk-recovery";
@@ -328,7 +329,7 @@ export class MapErrorBoundary extends Component<
               embedded
               onRetry={this.retry}
               onHome={persisted ? this.goHome : undefined}
-              title={`Couldn’t load ${surface}.`}
+              title={`${MAP_ERROR_CARD_PREFIX}${surface}.`}
               body="Your game is safe — it just didn’t finish loading. Check your connection, then try again."
               actions={{ retryLabel: "Try again" }}
             />
