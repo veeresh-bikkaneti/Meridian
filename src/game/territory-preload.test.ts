@@ -59,22 +59,47 @@ test("the module import is cached, but every call delegates to the real preload"
 
 test("the sync reader fails closed to null before the module lands, then delegates", async () => {
   const paris = { key: "250", name: "France", continent: null } as const;
-  setTerritoryModuleImporter(() =>
-    Promise.resolve({
+  let imports = 0;
+  setTerritoryModuleImporter(() => {
+    imports += 1;
+    return Promise.resolve({
       preloadTerritory: () => Promise.resolve(),
       territoryAt: () => paris,
-    }),
-  );
+    });
+  });
   try {
     // No preload yet in this test's flow: the reader must answer null
     // (fail-closed), never throw and never invent a territory.
     assert.equal(territoryAt([2.35, 48.85]), null, "unloaded module reads fail-closed");
+    // Kick-on-read, pinned by name: unlike territory.ts's own reader
+    // (which never starts anything), a read here starts the MODULE
+    // import — never the data load, which stays preloadTerritory's job.
+    assert.equal(imports, 1, "the read kicked exactly one module import");
     await preloadTerritory();
     assert.deepEqual(
       territoryAt([2.35, 48.85]),
       paris,
       "after the load, reads delegate to the real territoryAt",
     );
+  } finally {
+    setTerritoryModuleImporter(null);
+  }
+});
+
+test("the timeout bound is forwarded to the real preload untouched", async () => {
+  let seenTimeout: number | undefined;
+  setTerritoryModuleImporter(() =>
+    Promise.resolve({
+      preloadTerritory: (timeoutMs?: number) => {
+        seenTimeout = timeoutMs;
+        return Promise.resolve();
+      },
+      territoryAt: () => null,
+    }),
+  );
+  try {
+    await preloadTerritory(4321);
+    assert.equal(seenTimeout, 4321, "a caller's timeout reaches territory.ts as given");
   } finally {
     setTerritoryModuleImporter(null);
   }

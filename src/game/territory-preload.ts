@@ -58,7 +58,16 @@ let loadedModule: TerritoryModule | null = null;
 
 function loadTerritoryModule(): Promise<TerritoryModule | null> {
   if (!modulePromise) {
-    modulePromise = moduleImporter().then(
+    // A synchronously-throwing importer (a test seam can; the real
+    // import() cannot) must fail closed like a rejected import, never
+    // throw out of a reader.
+    let attempt: Promise<TerritoryModule>;
+    try {
+      attempt = moduleImporter();
+    } catch {
+      attempt = Promise.reject(new Error("territory module import threw"));
+    }
+    modulePromise = attempt.then(
       (mod) => {
         loadedModule = mod;
         return mod;
@@ -66,7 +75,12 @@ function loadTerritoryModule(): Promise<TerritoryModule | null> {
       () => {
         // Chunk-level failure: evict so the next call retries, and
         // resolve null — the caller maps that to "not loaded", the
-        // same fail-closed state as a failed data load.
+        // same fail-closed state as a failed data load. Deliberately
+        // NOT wired into the chunk-reload flow: this chunk is an
+        // enhancement (bonus + naming), so a stale-deploy 404 leaves
+        // the game fully playable with those values absent — never
+        // wrong — until the next start retries, instead of reloading
+        // the page over a non-critical chunk.
         modulePromise = null;
         return null;
       },
@@ -92,10 +106,11 @@ export function territoryAt(
 
 /** Start (or re-start, after a failed data load) the territory data
  * load. Resolves once the data lands or the load settles as failed;
- * never rejects. Identical contract to territory.ts's preloadTerritory. */
-export function preloadTerritory(): Promise<void> {
+ * never rejects. Same contract as territory.ts's preloadTerritory,
+ * including the optional timeout bound (#209), forwarded untouched. */
+export function preloadTerritory(timeoutMs?: number): Promise<void> {
   return loadTerritoryModule().then((mod) =>
-    mod ? mod.preloadTerritory() : undefined,
+    mod ? mod.preloadTerritory(timeoutMs) : undefined,
   );
 }
 

@@ -237,8 +237,8 @@ describe("TD-06.17b — the shell reaches the loader only through the starter", 
       "the module import must be guarded by the cached promise (import-once)",
     );
     assert.ok(
-      territoryPreloadSource.includes("mod.preloadTerritory()"),
-      "every starter call must delegate to the real preloadTerritory",
+      territoryPreloadSource.includes("mod.preloadTerritory(timeoutMs)"),
+      "every starter call must delegate to the real preloadTerritory (timeout forwarded)",
     );
   });
 
