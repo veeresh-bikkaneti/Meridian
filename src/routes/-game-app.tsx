@@ -57,7 +57,9 @@ import { type Menu } from "@/routes/-game-app/menu";
 import { globeTierSplitFor } from "@/routes/-game-app/globe-tier-split";
 import { buildPreBootNotices, buildShellNotices } from "@/routes/-game-app/-shell-notices";
 import { MapErrorBoundary } from "@/components/map-error-boundary";
-import { Play } from "@/components/play";
+import { fillSessionFrame, type SessionFrameCtx } from "@/components/frame-sessions";
+import { discoverScreens } from "@/routes/-game-app/screen-registry";
+import type { ScreenModule } from "@/game/screens/contract";
 import {
   shellMainPropsForScreen,
   usePlayMainProps,
@@ -75,10 +77,6 @@ import { EarnedBadgeRow } from "@/components/passport/EarnedBadgeRow";
 import { SatelliteMapHost } from "@/map/satellite-map-host";
 import { BootSplash } from "@/components/boot-splash";
 import "@/components/home-v5.css";
-import {
-  VERDICT_GRANDPA_POSTER_URL,
-  VERDICT_GRANDPA_VIDEO_URL,
-} from "@/assets/verdict/grandpa-media";
 import {
   FIRST_VISIT_QUEUE_KEY,
   STORAGE_KEYS,
@@ -103,9 +101,8 @@ import { SiteFooter } from "@/components/ui/site-footer";
 import { directionalHint } from "@/components/ui/hint-logic";
 import { canUseHint } from "@/game/age-profile/run-config.ts";
 import { RunSummaryCard } from "@/components/run-summary";
-import { RegionList, StartingView } from "@/components/region-list";
+import { RegionList } from "@/components/region-list";
 import { ChallengeMenu } from "@/components/challenge-menu";
-import { ClearedCelebrationDialog, type ClearedInfo } from "@/components/cleared-celebration";
 import {
   journalSetAt,
   journalSetByIndex,
@@ -187,18 +184,18 @@ import {
   peekLoopProgress,
 } from "@/game/loop/store";
 import { writeColdTrailOpen } from "@/game/coldtrail/store";
-import { ColdTrailHost } from "@/game/coldtrail/ColdTrailHost";
-import { GeoDetectiveHost } from "@/game/loop/GeoDetectiveHost";
 // F2 bundle split: GeoDetective (Loop) and Cold Trail are play-intent
 // screens — they render only when the player opens them (B7: never on
 // boot from a saved loopOpen flag — tap-in only). Both screens statically
 // import LoopMap, which value-imports maplibre-gl (~1.1 MB) and its
 // stylesheet, so a static import here pulled the whole map library into
-// the preloaded route chunk. They are React.lazy instead — the
-// SatelliteMap pattern below — so MapLibre loads on demand, behind
-// Suspense + MapErrorBoundary at the render sites. The screens have no
-// default export, so the lazy factories adapt their named exports (the
-// HomeGlobe idiom above).
+// the preloaded route chunk. They load through the screen registry
+// instead (TD-06.19c): the composer discovers the screen modules once
+// at boot and the frame helper renders the claimed one behind Suspense
+// + MapErrorBoundary. The hosts still React.lazy their screens — the
+// SatelliteMap pattern — so MapLibre loads on demand. The screens have
+// no default export, so the lazy factories adapt their named exports
+// (the HomeGlobe idiom above).
 import { resetHistory, type ResetHistoryResult } from "@/game/reset-history";
 import { useDifficultyChoice } from "@/components/use-difficulty-choice";
 import { useDeckStatus } from "@/components/use-deck-status";
@@ -1143,7 +1140,33 @@ export function GameApp() {
     mapModeAnnouncement,
   });
 
-  if (!ready) {
+  // TD-06.19c: the screen registry is discovered once at boot. The
+  // frame helper cannot import the registry (shell layer) and cannot
+  // await discovery during render, so the composer owns the state and
+  // hands the modules to fillSessionFrame. A discovery failure fails
+  // loud: throwing from the state updater surfaces it on the next
+  // render instead of silently dropping a screen.
+  const [screens, setScreens] = useState<ScreenModule[] | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void discoverScreens().then(
+      (found) => {
+        if (alive) setScreens(found);
+      },
+      (error: unknown) => {
+        if (alive) {
+          setScreens(() => {
+            throw error;
+          });
+        }
+      },
+    );
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  if (!ready || screens === null) {
     // The boot splash lives in boot-splash.tsx: the index route
     // paints the very same component as its served-HTML fallback
     // (the route is ssr:false — see src/routes/index.tsx), so the
@@ -1162,7 +1185,6 @@ export function GameApp() {
     discardedNoticeAnnouncer,
     idleNotice,
     mapSwitchedNotice,
-    autoScoutNotice,
     challengeBootNoticeEl,
     challengeWelcomeEl,
     firstVisitPrompts,
@@ -1201,225 +1223,83 @@ export function GameApp() {
   const frame: ShellFrame = { screen: "fragment", content: null, inert: undefined, wrapInert: false,
     before: null, footerAfterMain: null, after: null };
 
-  if (run) {
-    frame.screen = "play";
-    frame.content = (
-      <Play
-        mapHost={SatelliteMapHost}
-        globeTierSplitFor={globeTierSplitFor}
-        revealStory={revealStory}
-        verdictGrandpaPosterUrl={VERDICT_GRANDPA_POSTER_URL}
-        verdictGrandpaVideoUrl={VERDICT_GRANDPA_VIDEO_URL}
-        clearDrop={clearDrop}
-        poolForRunStart={poolForRunStart}
-        run={run}
-        session={session}
-        onRun={commit}
-        onBankPlace={bankScoredPlace}
-        onEndGame={handleEndGame}
-        tutorial={tutorial}
-        onTutorialAdvance={setTutorial}
-        onTutorialEnd={endTutorial}
-        onEditions={() => {
-          // Back to the picker WITHOUT ending the game: the session (and
-          // its score) stays alive across the edition switch.
-          setStartError(null);
-          clearDrop();
-          setRun(null);
-          setMenu(null);
-        }}
-        onChallengeDone={handleChallengeDone}
-        onChallengeRetry={(route) => startPendingChallenge(route)}
-        onSummaryDone={() => {
-          // End game already ended the session; drop it and go home.
-          // 3C focus return rides the landHomeFocusRef effect: the flag
-          // below arms it, and the effect retries after every commit,
-          // clearing only once the home heading actually takes focus —
-          // so the return survives Choose mounting after this commit.
-          landHomeFocusRef.current = true;
-          setStartError(null);
-          clearDrop();
-          setRun(null);
-          setMenu(null);
-          replaceSession(null);
-          // #188: session end retires the switched notice (same
-          // lifecycle rule as killIdleSession) — it must not carry
-          // into the fresh session the player starts from Home.
-          setMapSwitchedNote(null);
-        }}
-        onReplayed={() => {
-          // Play again after End game: the old session ended with the
-          // summary, so the replay starts a brand-new session.
-          replaceSession(startSession(trailDate(), Date.now()));
-          // #188: a fresh session never inherits the old session's
-          // switched notice — same retirement as summary-done.
-          setMapSwitchedNote(null);
-        }}
-        onReviewDeck={handleReviewDeck}
-        onResetHistory={handleResetHistory}
-        onReviewChallenge={handleReviewChallenge}
-        onCleared={(info) => setCleared(info)}
-        mapMode={mapMode}
-        onManualMapMode={handleManualMapMode}
-        applyMapMode={applyMapMode}
-        applySessionMapMode={applySessionMapMode}
-        scoutUpgradeEligible={scoutUpgradeEligible}
-        onScoutUpgrade={applyScoutUpgrade}
-        readStoredMapMode={readStoredMapMode}
-        celebrationOpen={cleared !== null}
-        ageBand={ageBand}
-        onPlacesChange={setPlayPlacesState}
-        verdictSettled={verdictSettled}
-        verdictSettledByGesture={verdictSettledByGesture}
-        onSettleVerdict={settleVerdict}
-        onSettleVerdictByGesture={settleVerdictByGesture}
-      />
-    );
-    frame.after = (
-      <>
-        {cleared ? (
-          <ClearedCelebrationDialog
-            info={cleared}
-            onDismiss={() => setCleared(null)}
-            onPlayBand={(edition, regionId, regionName, choice) => {
-              // The player's explicit band choice follows them: persist it
-              // so the picker's highlighted button matches after a
-              // promotion (the promoted band used to live on
-              // run.difficultyChoice only, leaving the picker stale).
-              setDifficultyChoice(choice);
-              // Dismiss first: the new run replaces the screen (openRun's
-              // loading state), and its own backstop decides whether the
-              // fresh band deserves a celebration.
-              setCleared(null);
-              // Celebration buttons always start a FRESH run in the chosen
-              // band — never resume the just-finished one.
-              void openRun(edition, regionId, regionName, choice, { fresh: true });
-            }}
-            onBrowseEditions={() => {
-              // Back to the edition picker WITHOUT ending the game: the
-              // session (and its score) stays alive, like the Editions
-              // button mid-run.
-              setStartError(null);
-              setCleared(null);
-              clearDrop();
-              setRun(null);
-              setMenu(null);
-            }}
-          />
-        ) : null}
-        {celebrationOverlay}
-        {runStartNotice}
-        {resetToastEl}
-        {idleToast}
-      </>
-    );
-  } else if (loopOpen) {
-    // GeoDetective lives outside the run machine: its own screen, its own
-    // storage namespace, its own deck rhythm. An in-progress run takes
-    // precedence (the player is mid-game); otherwise the open flag wins.
-    frame.screen = "fragment";
-    frame.content = (
-      <MapErrorBoundary surface="GeoDetective">
-        <Suspense fallback={<SessionLoadingFallback label="Loading GeoDetective…" />}>
-          <GeoDetectiveHost
-            onLeave={() => setLoopOpen(false)}
-            onCelebrate={(spec) => setCelebration(spec)}
-          />
-        </Suspense>
-      </MapErrorBoundary>
-    );
-    frame.after = (<>{celebrationOverlay}{idleToast}</>);
-  } else if (coldTrailOpen) {
-    // Cold Trail lives next to the loop edition: its own screen, its own
-    // storage namespace. A mid-case reload resumes from meridian.coldtrail.v2,
-    // and the persisted open flag restores the screen itself (PR #203).
-    frame.screen = "fragment";
-    frame.content = (
-      <MapErrorBoundary surface="Cold Trail">
-        <Suspense fallback={<SessionLoadingFallback label="Loading Cold Trail…" />}>
-          <ColdTrailHost onLeave={() => setColdTrailOpen(false)} />
-        </Suspense>
-      </MapErrorBoundary>
-    );
-    frame.after = (<>{celebrationOverlay}{idleToast}</>);
-  } else if (subjectsOpen) {
-    // Subject picker lives beside the loop screens: its own branch,
-    // reached from the why-learn card. TD-06.4/TD-05.2: the shell
-    // `<main>` wraps this content; the picker/case render sections.
-    frame.screen = "subjects";
-    frame.inert = ageSettingsOpen || ageAsk !== null || undefined;
-    frame.wrapInert = true;
-    frame.content = (
-      <MapErrorBoundary surface="Subjects">
-        <Suspense fallback={<SessionLoadingFallback label="Loading subjects…" />}>
-          <SubjectsHost
-            group={getAgeGroup()}
-            tier="full"
-            onExit={() => setSubjectsOpen(false)}
-            onCelebrate={(spec) => setCelebration(spec)}
-            onEndGame={() => {
-              handleEndGame();
-              setSubjectsOpen(false);
-            }}
-            onResetHistory={() => {
-              const result = handleResetHistory();
-              if (result.failed.length === 0) setSubjectsOpen(false);
-              return result;
-            }}
-            loopInProgress={
-              peekLoopProgress().inProgress &&
-              !isLoopLocked(ageBand, "geodetective")
-            }
-            onResumeCase={() => {
-              // Home's GeoDetective tap-in, shared verbatim: the
-              // saved mystery resumes from the loop store. The
-              // subjects close behind it, so the loop's own
-              // leave lands on Home exactly as it does from the
-              // card. Nothing in the subject case is carried
-              // over or discarded specially — leaving a case is
-              // the Home button's own path. Ask-first (owner
-              // decision, 2026-11-14): with no band set the age
-              // picker answers first and the resume runs off
-              // the pick, so a mystery never resumes under a
-              // silently defaulted band.
-              askAgeFirst(() => {
-                if (openGeoDetective()) setSubjectsOpen(false);
-              });
-            }}
-            // Item 17: only a live subject round defers the
-            // picker's band-change event. A GeoDetective case
-            // left open (loopOpen) is not a round on this page —
-            // counting it deferred the event to a boundary the
-            // picker never hits, so its counts never re-dealt.
-            // The settings mounts keep `|| loopOpen`: leaving a
-            // case IS a run in progress for their confirm flow.
-            bandChangeRunInProgress={run !== null}
-            onOpenAgeSettings={openAgeSettings}
-          />
-        </Suspense>
-      </MapErrorBoundary>
-    );
-    frame.after = (
-      <>
-        {ageSettingsOpen ? (
-          <Suspense fallback={null}>
-            <MapErrorBoundary surface="Age settings">
-              {ageSettings(run !== null || loopOpen)}
-            </MapErrorBoundary>
-          </Suspense>
-        ) : null}
-        {ageAskOverlay}
-        {ageToastNode}
-        {celebrationOverlay}
-        {idleToast}
-      </>
-    );
-  } else if (starting) {
-    // Chunk loading state: the region's places are being fetched. The menu is
-    // replaced (no double-taps) until the load resolves or fails closed.
-    frame.screen = "starting";
-    frame.content = <StartingView regionName={starting.regionName} />;
-    frame.after = (<>{celebrationOverlay}{idleToast}</>);
+  // TD-06.19c: the five session branches live in fillSessionFrame
+  // (src/components/frame-sessions.tsx). The composer keeps the frame,
+  // the discovery state, and the menu / Home branches below.
+  const sessionCtx: SessionFrameCtx = {
+    run,
+    loopOpen,
+    coldTrailOpen,
+    subjectsOpen,
+    starting,
+    screens,
+    satelliteMapHost: SatelliteMapHost,
+    subjectsHost: SubjectsHost,
+    sessionLoadingFallback: SessionLoadingFallback,
+    celebrationOverlay,
+    idleToast,
+    runStartNotice,
+    resetToastEl,
+    globeTierSplitFor,
+    revealStory,
+    clearDrop,
+    poolForRunStart,
+    session,
+    commit,
+    bankScoredPlace,
+    handleEndGame,
+    tutorial,
+    setTutorial,
+    endTutorial,
+    handleChallengeDone,
+    startPendingChallenge,
+    handleReviewDeck,
+    handleResetHistory,
+    handleReviewChallenge,
+    mapMode,
+    handleManualMapMode,
+    applyMapMode,
+    applySessionMapMode,
+    scoutUpgradeEligible,
+    applyScoutUpgrade,
+    readStoredMapMode,
+    ageBand,
+    setPlayPlacesState,
+    verdictSettled,
+    verdictSettledByGesture,
+    settleVerdict,
+    settleVerdictByGesture,
+    cleared,
+    setStartError,
+    setRun,
+    setMenu,
+    setCleared,
+    setDifficultyChoice,
+    openRun,
+    replaceSession,
+    startSession,
+    trailDate,
+    setMapSwitchedNote,
+    landHomeFocusRef,
+    setLoopOpen,
+    setColdTrailOpen,
+    setCelebration,
+    getAgeGroup,
+    setSubjectsOpen,
+    peekLoopProgress,
+    isLoopLocked,
+    askAgeFirst,
+    openGeoDetective,
+    openAgeSettings,
+    ageSettings,
+    ageSettingsOpen,
+    ageAsk,
+    ageAskOverlay,
+    ageToastNode,
+  };
+  if (fillSessionFrame(frame, sessionCtx)) {
+    // A session branch filled the frame; the menu / Home branches
+    // below do not run.
   } else if (menu?.kind === "challengeRegions") {
     frame.screen = "challengeRegions";
     frame.content = (

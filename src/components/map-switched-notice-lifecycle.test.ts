@@ -24,6 +24,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
 // Step 5 (TD-06.7): killIdleSession lives in use-shell-session.ts now.
 const shellSessionSource = readFileSync(join(here, "use-shell-session.ts"), "utf8");
+// TD-06.19c: the Play callbacks (onSummaryDone, onReplayed) live in
+// the frame helper now (src/components/frame-sessions.tsx).
+const frameSessionsSource = readFileSync(join(here, "frame-sessions.tsx"), "utf8");
 
 /** The source between two markers (both must exist). */
 function segment(src: string, from: string, to: string): string {
@@ -53,7 +56,7 @@ describe("#188 switched notice is retired when the session ends", () => {
 
   it("the summary-done path clears mapSwitchedNote", () => {
     const done = segment(
-      gameAppSource,
+      frameSessionsSource,
       "onSummaryDone={() => {",
       "onReplayed={() => {",
     );
@@ -65,9 +68,9 @@ describe("#188 switched notice is retired when the session ends", () => {
 
   it("the other summary exits (Play again, Review) clear it too", () => {
     const replayed = segment(
-      gameAppSource,
+      frameSessionsSource,
       "onReplayed={() => {",
-      "onReviewDeck={handleReviewDeck}",
+      "onReviewDeck={ctx.handleReviewDeck}",
     );
     assert.ok(
       replayed.includes("setMapSwitchedNote(null);"),

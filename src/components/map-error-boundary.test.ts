@@ -24,6 +24,17 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const boundarySource = readFileSync(join(here, "map-error-boundary.tsx"), "utf8");
 const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
+// TD-06.19c: the GeoDetective / Cold Trail render sites live in the
+// frame helper now (src/components/frame-sessions.tsx).
+const frameSessionsSource = readFileSync(join(here, "frame-sessions.tsx"), "utf8");
+const loopScreenModuleSource = readFileSync(
+  join(here, "../game/loop/screen-module.tsx"),
+  "utf8",
+);
+const coldTrailScreenModuleSource = readFileSync(
+  join(here, "../game/coldtrail/screen-module.tsx"),
+  "utf8",
+);
 
 /** The source between two markers (both must exist). */
 function segment(src: string, from: string, to: string): string {
@@ -63,8 +74,16 @@ describe("#210 boundary probes staleness and routes to the update prompt", () =>
       "the neutral heading must default to the map for the map render site",
     );
     assert.ok(
-      boundarySource.includes("Couldn’t load ${surface}."),
-      "the neutral heading must name the wrapped surface, not a hardcoded destination",
+      boundarySource.includes("${MAP_ERROR_CARD_PREFIX}${surface}."),
+      "the neutral heading must be the shared dwell prefix plus the surface (issue 465)",
+    );
+    assert.ok(
+      boundarySource.includes("MAP_ERROR_CARD_PREFIX"),
+      "the heading and the dwell text probe must share one prefix",
+    );
+    assert.ok(
+      !boundarySource.includes("Couldn’t load ${surface}."),
+      "a handwritten heading drifts from the dwell probe — use MAP_ERROR_CARD_PREFIX",
     );
     assert.ok(
       !boundarySource.includes("the map just didn&rsquo;t finish"),
@@ -73,13 +92,23 @@ describe("#210 boundary probes staleness and routes to the update prompt", () =>
   });
 
   it("game-app passes the real surface at the GeoDetective and Cold Trail sites", () => {
+    // TD-06.19c: each module names its own surface; the helper passes
+    // that string through. A swapped or dropped name fails here (#210).
     assert.ok(
-      gameAppSource.includes('<MapErrorBoundary surface="GeoDetective">'),
+      loopScreenModuleSource.includes('surface: "GeoDetective"'),
       "the LoopScreen site must name GeoDetective (#210)",
     );
     assert.ok(
-      gameAppSource.includes('<MapErrorBoundary surface="Cold Trail">'),
+      coldTrailScreenModuleSource.includes('surface: "Cold Trail"'),
       "the TrailScreen site must name Cold Trail (#210)",
+    );
+    assert.ok(
+      frameSessionsSource.includes("surface={face.surface}"),
+      "the helper must pass the module's surface into MapErrorBoundary (#210)",
+    );
+    assert.ok(
+      !frameSessionsSource.includes('surface={isGeoDetective ? "GeoDetective" : "Cold Trail"}'),
+      "the helper must not keep a screen-id ternary for the surface (#210)",
     );
   });
 
