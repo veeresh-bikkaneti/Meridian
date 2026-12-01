@@ -74,8 +74,16 @@ describe("#210 boundary probes staleness and routes to the update prompt", () =>
       "the neutral heading must default to the map for the map render site",
     );
     assert.ok(
-      boundarySource.includes("Couldn’t load ${surface}."),
-      "the neutral heading must name the wrapped surface, not a hardcoded destination",
+      boundarySource.includes("${MAP_ERROR_CARD_PREFIX}${surface}."),
+      "the neutral heading must be the shared dwell prefix plus the surface (issue 465)",
+    );
+    assert.ok(
+      boundarySource.includes("MAP_ERROR_CARD_PREFIX"),
+      "the heading and the dwell text probe must share one prefix",
+    );
+    assert.ok(
+      !boundarySource.includes("Couldn’t load ${surface}."),
+      "a handwritten heading drifts from the dwell probe — use MAP_ERROR_CARD_PREFIX",
     );
     assert.ok(
       !boundarySource.includes("the map just didn&rsquo;t finish"),
