@@ -104,4 +104,4 @@ No hook or notice-state moves (TD-06.20). The composer's `<main>` stays (TD-06.2
 
 ## Rollback
 
-`git revert <sha>` on this branch. The ceiling and the composer move together, so a partial revert of only the helper will fail `check-game-app-size`.
+`git revert 30f1d8f3f79611f3828bfa4fed0ab259a2c7ca08` on this branch. The ceiling and the composer move together, so a partial revert of only the helper will fail `check-game-app-size`.
