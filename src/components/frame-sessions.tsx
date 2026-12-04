@@ -25,6 +25,7 @@ import type {
   ScreenState,
 } from "@/game/screens/contract";
 import { pickScreen, sessionScreenFace } from "@/game/screens/pick-screen";
+import { pendingDiscovery, PENDING_SCREEN_LABEL } from "@/game/screens/pending-discovery";
 import type { CelebrationSpec } from "@/components/ui/celebration-copy";
 import type { ShellFrame } from "@/components/use-play-main-props";
 import type { Edition, Run } from "@/game/run";
@@ -66,8 +67,11 @@ export interface SessionFrameCtx {
     regionName: string;
     choice: PickerDifficulty;
   } | null;
-  // Registry: discovered once by the composer at boot, never null here.
-  screens: ScreenModule[];
+  // Registry: discovered once by the composer at boot. Null until
+  // that settles (TD-06.19d: Home does not wait). A stored error is
+  // thrown from this helper only when a registry flag is open.
+  screens: ScreenModule[] | null;
+  screensError: unknown;
   // Cross-area / shell components (the composer already imports them).
   satelliteMapHost: PlayProps["mapHost"];
   subjectsHost: ComponentType<any>;
@@ -330,6 +334,22 @@ export function fillSessionFrame(
   // Cold Trail.
   const open = { loopOpen: ctx.loopOpen, coldTrailOpen: ctx.coldTrailOpen };
   if (ctx.loopOpen || ctx.coldTrailOpen) {
+    // TD-06.19d: a registry flag opened before discovery settled
+    // shows the session fallback, never Home. A failed discovery
+    // throws here — the same error-boundary path as before, now
+    // only when a session screen was actually requested.
+    const gate = pendingDiscovery(ctx.screens, ctx.screensError, true);
+    if (gate.kind === "failed") throw gate.error;
+    if (gate.kind === "loading") {
+      frame.screen = "fragment";
+      frame.content = (
+        <SessionLoadingFallback label={PENDING_SCREEN_LABEL} />
+      );
+      return true;
+    }
+    if (ctx.screens === null) {
+      throw new Error("frame-sessions: registry flag open with no modules");
+    }
     const state: ScreenState = { screen: "", subjectId: null, open };
     const screen = pickScreen(ctx.screens, state);
     if (!screen) {

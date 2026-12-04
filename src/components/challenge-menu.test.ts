@@ -17,6 +17,8 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const menuSource = readFileSync(join(here, "challenge-menu.tsx"), "utf8");
 const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
+// TD-06.19d: the menu's call site moved into the home frame helper.
+const frameHomeSource = readFileSync(join(here, "frame-home.tsx"), "utf8");
 
 describe("Step 19: challenge menu lives in challenge-menu.tsx", () => {
   it("exports ChallengeMenu with the region picker", () => {
@@ -40,13 +42,17 @@ describe("Step 19: challenge menu lives in challenge-menu.tsx", () => {
     assert.doesNotMatch(menuSource, /from "@\/components\/ui\/home-button"/);
   });
 
-  it("the composer keeps the shell, the HomeButton, and the tap sound", () => {
-    assert.ok(gameAppSource.includes("<ChallengeMenu"));
-    assert.ok(gameAppSource.includes("notice={challengeBootNoticeEl}"));
-    assert.ok(gameAppSource.includes("onDismissPreview={() => setChallengePreview(null)}"));
-    assert.ok(gameAppSource.includes("playCardTap();"));
-    assert.ok(gameAppSource.includes("void pickChallengeRegion(edition, regionId);"));
+  it("the home frame keeps the HomeButton and the tap sound; the composer keeps the main", () => {
+    assert.ok(frameHomeSource.includes("<ChallengeMenu"));
+    assert.ok(frameHomeSource.includes("notice={ctx.challengeBootNoticeEl}"));
+    assert.ok(frameHomeSource.includes("onDismissPreview={() => ctx.setChallengePreview(null)}"));
+    assert.ok(frameHomeSource.includes("playCardTap();"));
+    assert.ok(frameHomeSource.includes("void ctx.pickChallengeRegion(edition, regionId);"));
+    assert.doesNotMatch(frameHomeSource, /<main[\s>]/);
+    assert.ok(gameAppSource.includes("<main"));
     assert.doesNotMatch(gameAppSource, /challengeMenuHeadingRef/);
+    assert.doesNotMatch(frameHomeSource, /challengeMenuHeadingRef/);
     assert.doesNotMatch(gameAppSource, /challengePreviewEl/);
+    assert.doesNotMatch(frameHomeSource, /challengePreviewEl/);
   });
 });
