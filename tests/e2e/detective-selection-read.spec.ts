@@ -56,10 +56,12 @@ import {
  * - (e) A second, different place confirmed while the first guess's
  *   name + ack is still playing (the machine is in that guess's
  *   SELECTION_READ, not the pick-only SEARCH_IDLE window of (c)/(d)).
- *   The game counts the second guess, the second place's name plays
- *   after the first read (it does not replace it), and the case
- *   continues into the next clue read. "You beat me to it!" is not
- *   part of this contract.
+ *   Owner ruling, 2026-12-04: Option B — INTERRUPT, not queue. The
+ *   game counts the second guess, the first read is cut, and the
+ *   second place's name starts before the first read's clips have
+ *   finished (clip-order), the case continues into the next clue
+ *   read (clue-2), and "You beat me to it!" is not part of this
+ *   contract (no-beat-me).
  *
  * Speech is observed on the harness's play() record and the network
  * layer (detective-u10.ts), never on DOM state alone. The sandbox
@@ -353,7 +355,7 @@ test("(d) a pick confirmed just after its name clip ends keeps the guess reactio
     .toBe(true);
 });
 
-test("(e) a second guess confirmed during the first guess's selection read is counted and spoken after it", async ({
+test("(e) a second guess confirmed during the first guess's selection read is counted and interrupts it", async ({
   page,
   context,
 }) => {
@@ -403,32 +405,71 @@ test("(e) a second guess confirmed during the first guess's selection read is co
   const list = page.getByTestId("loop-guesses");
   // Each row paints the city twice (two .place-name.dossier-name spans),
   // so an exact text match is two nodes. The listitem's accessible name
-  // is unique: "Guess N: City, Country. …".
+  // is unique: "Guess N: City, Country. …". A leaving row's exit
+  // animation (useAutoAnimate) can leave a second identical listitem
+  // in the DOM for a few frames, so wait for the leftover to leave —
+  // exactly one row per guess — before asserting visibility.
+  await expect(
+    list.getByRole("listitem", { name: /Guess 1: Shanghai, China/ }),
+  ).toHaveCount(1, { timeout: 30_000 });
   await expect(
     list.getByRole("listitem", { name: /Guess 1: Shanghai, China/ }),
   ).toBeVisible();
   await expect(
     list.getByRole("listitem", { name: /Guess 2: Beijing, China/ }),
+  ).toHaveCount(1, { timeout: 30_000 });
+  await expect(
+    list.getByRole("listitem", { name: /Guess 2: Beijing, China/ }),
   ).toBeVisible();
 
-  // Beijing's name plays after Shanghai's read, not instead of it.
+  // clip-order (interrupt): Beijing's name starts BEFORE Shanghai's
+  // read has finished — the confirm cut it. Two shapes, one verdict:
+  // if the cut landed during Shanghai's name clip, Shanghai's ack
+  // never plays at all (stopSpeech flushed it, so no ack sits
+  // between the two names in the play record); if it landed during
+  // the ack, that ack's element stands cut — paused, not ended,
+  // stopped short of its duration. Under the old queue the ack
+  // always played to its end before Beijing's name, so this poll
+  // never settles there.
   await expect
     .poll(
       async () => {
         const plays = await detectiveOnly(page);
         const a = plays.findIndex((u) => u.includes(SH_CLIP));
         const b = plays.findIndex((u) => u.includes(BJ_CLIP));
-        return a >= 0 && b > a;
+        if (a < 0 || b < 0) return "waiting";
+        const ackBetween = plays
+          .slice(a + 1, b)
+          .find((u) => ACK_POOL.test(u));
+        if (!ackBetween) return "interrupted";
+        const ackClip = ackBetween.split("/").slice(-2).join("/");
+        const cut = await page.evaluate((clip) => {
+          const w = window as unknown as {
+            __detectiveAudios?: HTMLMediaElement[];
+          };
+          const el = (w.__detectiveAudios ?? []).find((x) =>
+            (x.currentSrc || x.src || "").includes(clip),
+          );
+          if (!el) return false;
+          return (
+            el.paused &&
+            !el.ended &&
+            Number.isFinite(el.duration) &&
+            el.currentTime < el.duration - 0.05
+          );
+        }, ackClip);
+        return cut ? "interrupted" : "queued";
       },
       { timeout: 120_000 },
     )
-    .toBe(true);
+    .toBe("interrupted");
   const played = await detectiveOnly(page);
   expect(played.filter((u) => u.includes(SH_CLIP)).length).toBeGreaterThan(0);
   expect(played.filter((u) => u.includes(BJ_CLIP)).length).toBeGreaterThan(0);
+  // no-beat-me: the clue-chain interrupt line is not part of this path.
   expect(played.some((u) => u.includes("beat-me"))).toBe(false);
 
-  // The case continues: the next clue read still arrives.
+  // clue-2: the case continues — the next clue read still arrives.
   await expect
     .poll(
       async () =>
