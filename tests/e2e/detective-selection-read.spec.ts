@@ -12,6 +12,7 @@ import {
   installDetectiveRecorder,
   openSeamCase,
   waitForSearchIdle,
+  currentPhase,
 } from "./detective-u10";
 
 /**
@@ -52,6 +53,15 @@ import {
  *   clue unlock still takes the deferred-guess branch: suspicion
  *   plays exactly once, the name is never re-read, and the case
  *   continues to clue 2.
+ * - (e) A second, different place confirmed while the first guess's
+ *   name + ack is still playing (the machine is in that guess's
+ *   SELECTION_READ, not the pick-only SEARCH_IDLE window of (c)/(d)).
+ *   Owner ruling, 2026-12-04: Option B — INTERRUPT, not queue. The
+ *   game counts the second guess, the first read is cut, and the
+ *   second place's name starts before the first read's clips have
+ *   finished (clip-order), the case continues into the next clue
+ *   read (clue-2), and "You beat me to it!" is not part of this
+ *   contract (no-beat-me).
  *
  * Speech is observed on the harness's play() record and the network
  * layer (detective-u10.ts), never on DOM state alone. The sandbox
@@ -341,6 +351,132 @@ test("(d) a pick confirmed just after its name clip ends keeps the guess reactio
           u.includes(`case-${CASE}/clue-2.mp3`),
         ),
       { timeout: 120_000 },
+    )
+    .toBe(true);
+});
+
+test("(e) a second guess confirmed during the first guess's selection read is counted and interrupts it", async ({
+  page,
+  context,
+}) => {
+  await fulfillFlagsOn(context);
+  // Slower than real time so the first guess's name + ack is still
+  // playing after the second place is searched. A confirm that lands
+  // a frame after the read has already drained hits NOTE_MARK and the
+  // clue-chain interrupt, which is a different path.
+  await installDetectiveRecorder(context, 0.25);
+  await openSeamCase(page, CASE);
+  await waitForSearchIdle(page);
+
+  const shanghai = entryByName("shanghai");
+  const beijing = entryByName("beijing");
+  const SH_CLIP = "names/1796236.mp3"; // Shanghai, China — has a clip.
+  const BJ_CLIP = "names/1816670.mp3"; // Beijing, China — has a clip.
+
+  await guessByEntryId(page, shanghai.id, "Shanghai");
+  // The confirm has moved the machine into the guess's SELECTION_READ
+  // and the name clip has started. This is not the pick-only window.
+  await expect
+    .poll(
+      async () => {
+        const plays = await detectiveOnly(page);
+        const phase = await currentPhase(page);
+        return plays.some((u) => u.includes(SH_CLIP)) && phase === "SELECTION_READ";
+      },
+      { timeout: 60_000 },
+    )
+    .toBe(true);
+
+  const box = page.getByRole("combobox", { name: "Search the map" });
+  await box.click();
+  await box.fill("Beijing");
+  const option = page.locator(
+    `li[role="option"][data-entry-id="${beijing.id}"]`,
+  );
+  await expect(option).toBeVisible({ timeout: 30_000 });
+  await option.click();
+  await expect(page.getByRole("dialog")).toBeVisible({ timeout: 15_000 });
+  // Still inside the first guess's read. Confirming here is the hole.
+  expect(await currentPhase(page)).toBe("SELECTION_READ");
+  await page.getByRole("button", { name: "Guess this place" }).click();
+
+  // Two guesses spent: the header shows the NEXT guess number.
+  await expect(page.getByText(/Guess 3 of/).first()).toBeVisible();
+  const list = page.getByTestId("loop-guesses");
+  // Each row paints the city twice (two .place-name.dossier-name spans),
+  // so an exact text match is two nodes. The listitem's accessible name
+  // is unique: "Guess N: City, Country. …". A leaving row's exit
+  // animation (useAutoAnimate) can leave a second identical listitem
+  // in the DOM for a few frames, so wait for the leftover to leave —
+  // exactly one row per guess — before asserting visibility.
+  await expect(
+    list.getByRole("listitem", { name: /Guess 1: Shanghai, China/ }),
+  ).toHaveCount(1, { timeout: 30_000 });
+  await expect(
+    list.getByRole("listitem", { name: /Guess 1: Shanghai, China/ }),
+  ).toBeVisible();
+  await expect(
+    list.getByRole("listitem", { name: /Guess 2: Beijing, China/ }),
+  ).toHaveCount(1, { timeout: 30_000 });
+  await expect(
+    list.getByRole("listitem", { name: /Guess 2: Beijing, China/ }),
+  ).toBeVisible();
+
+  // clip-order (interrupt): Beijing's name starts BEFORE Shanghai's
+  // read has finished — the confirm cut it. Two shapes, one verdict:
+  // if the cut landed during Shanghai's name clip, Shanghai's ack
+  // never plays at all (stopSpeech flushed it, so no ack sits
+  // between the two names in the play record); if it landed during
+  // the ack, that ack's element stands cut — paused, not ended,
+  // stopped short of its duration. Under the old queue the ack
+  // always played to its end before Beijing's name, so this poll
+  // never settles there.
+  await expect
+    .poll(
+      async () => {
+        const plays = await detectiveOnly(page);
+        const a = plays.findIndex((u) => u.includes(SH_CLIP));
+        const b = plays.findIndex((u) => u.includes(BJ_CLIP));
+        if (a < 0 || b < 0) return "waiting";
+        const ackBetween = plays
+          .slice(a + 1, b)
+          .find((u) => ACK_POOL.test(u));
+        if (!ackBetween) return "interrupted";
+        const ackClip = ackBetween.split("/").slice(-2).join("/");
+        const cut = await page.evaluate((clip) => {
+          const w = window as unknown as {
+            __detectiveAudios?: HTMLMediaElement[];
+          };
+          const el = (w.__detectiveAudios ?? []).find((x) =>
+            (x.currentSrc || x.src || "").includes(clip),
+          );
+          if (!el) return false;
+          return (
+            el.paused &&
+            !el.ended &&
+            Number.isFinite(el.duration) &&
+            el.currentTime < el.duration - 0.05
+          );
+        }, ackClip);
+        return cut ? "interrupted" : "queued";
+      },
+      { timeout: 120_000 },
+    )
+    .toBe("interrupted");
+  const played = await detectiveOnly(page);
+  expect(played.filter((u) => u.includes(SH_CLIP)).length).toBeGreaterThan(0);
+  expect(played.filter((u) => u.includes(BJ_CLIP)).length).toBeGreaterThan(0);
+  // no-beat-me: the clue-chain interrupt line is not part of this path.
+  expect(played.some((u) => u.includes("beat-me"))).toBe(false);
+
+  // clue-2: the case continues — the next clue read still arrives.
+  await expect
+    .poll(
+      async () =>
+        (await detectiveOnly(page)).some((u) =>
+          u.includes(`case-${CASE}/clue-2.mp3`),
+        ),
+      { timeout: 180_000 },
     )
     .toBe(true);
 });
