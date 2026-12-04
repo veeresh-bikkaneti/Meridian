@@ -1,10 +1,12 @@
 /**
  * TD-14.4 — unit tests for the seedSeenExcept dealing-pool coverage guard
  * (issue #314). Three proof obligations, per the story:
- *   (a) PASS on the current live tree (with the measured census asserted);
+ *   (a) the measured census is pinned, and the live tree is clean: the
+ *       two japan/easy seeds that once sat outside the pool were
+ *       retargeted to in-pool places (owner ruling, issue #314);
  *   (b) FAIL by id when a planted forced id is absent from its band pool;
- *   (c) FAIL if a listed exception vanishes (KNOWN_MISSING gone stale,
- *       KNOWN_DYNAMIC_SITES gone stale, or an unlisted dynamic call site).
+ *   (c) FAIL if a listed exception vanishes (KNOWN_DYNAMIC_SITES gone
+ *       stale, or an unlisted dynamic call site).
  * Plus a pool-math sanity pin (US country aggregation + japan easy rung),
  * so the guard's own replication of dealingPoolFor cannot drift unnoticed.
  */
@@ -13,7 +15,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { runGuard, bandPoolIds, KNOWN_MISSING } from "./check-seed-seen-except.mjs";
+import { runGuard, bandPoolIds } from "./check-seed-seen-except.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -45,24 +47,18 @@ test("guard semantics: japan easy engages the storied rung (>= EASY_MIN_POOL 25)
   const pool = bandPoolIds(ROOT, "country", "japan", "easy");
   assert.equal(pool.rung, "storied");
   assert.ok(pool.size >= 25, `storied rung must clear EASY_MIN_POOL, got ${pool.size}`);
-  assert.ok(!pool.ids.has("gn-1853909"), "Osaka (tier 1, no history) sits outside the storied rung — the documented KNOWN_MISSING finding");
+  assert.ok(!pool.ids.has("gn-1853909"), "Osaka (tier 1, no history) sits outside the storied rung — the issue #314 finding");
 });
 
 test("(a) PASS on the current tree, with the measured census", () => {
-  const { entries, failures, documentedMissing } = guardWithPatches();
+  const { entries, failures } = guardWithPatches();
   assert.equal(failures.length, 0, `expected a clean current tree, got: ${failures.map((f) => f.reason).join(" | ")}`);
-  // Census measured on the branch's base main 7dbf62eb — if these counts
-  // move, a spec gained or lost a seed call site; update this test AND the
-  // KNOWN_* lists in the same PR.
+  // Census measured on the branch's base main 7f3ad527 — if these counts
+  // move, a spec gained or lost a seed call site; update this test in the
+  // same PR.
   assert.equal(entries.length, 29, "29 seedSeenExcept call sites");
   assert.equal(new Set(entries.map((e) => e.spec)).size, 12, "across 12 spec files");
   assert.equal(new Set(entries.filter((e) => e.kind === "fixed").map((e) => e.keepId)).size, 19, "19 distinct forced ids");
-  // The two documented findings are on record, not silent:
-  assert.deepEqual(
-    documentedMissing.map((d) => `${d.spec}:${d.id}`).sort(),
-    ["admin1-narrow.desktop.spec.ts:gn-1850147", "admin1-narrow.desktop.spec.ts:gn-1853909"],
-    "KNOWN_MISSING must exactly match the two measured japan/easy findings",
-  );
 });
 
 test("(b) a planted forced id absent from the pool FAILS by id and spec path", () => {
@@ -89,19 +85,6 @@ test("(b, shape C) a planted page-only-local TARGET_ID absent from the pool FAIL
   );
 });
 
-test("(c) a vanished KNOWN_MISSING entry (seed fixed or regen restored it) FAILS as stale", () => {
-  const files = liveFiles();
-  const admin = files.get("admin1-narrow.desktop.spec.ts");
-  assert.ok(admin !== undefined, "admin1-narrow.desktop.spec.ts is in the live tree");
-  // Retarget Osaka's seed at a place that IS in the japan/easy storied pool:
-  // the KNOWN_MISSING entry for gn-1853909 then matches nothing and must FAIL.
-  const patched = guardWithPatches(new Map([["admin1-narrow.desktop.spec.ts", admin.replace(`const OSAKA_ID = "gn-1853909";`, `const OSAKA_ID = "gn-1848522";`)]]));
-  const stale = patched.failures.filter((f) => /stale KNOWN_MISSING/.test(f.reason));
-  assert.equal(stale.length, 1, "exactly the Osaka entry goes stale");
-  assert.match(stale[0].reason, /gn-1853909/);
-  assert.equal(patched.failures.length, 1, "the retargeted id itself is in the pool, so no new failure");
-});
-
 test("(c) an unlisted dynamic-shaped call site FAILS", () => {
   const planted = guardWithPatches(
     new Map([["unlisted-dynamic.spec.ts", `await seedSeenExcept(page, regionId, keep, catalog, "easy");`]]),
@@ -125,11 +108,4 @@ test("(c) a vanished KNOWN_DYNAMIC_SITES exception FAILS as stale", () => {
     planted.failures.some((f) => f.spec === "cleared-mode.spec.ts" && /listed dynamic exception vanished/.test(f.reason)),
     "a dynamic exception whose call site vanished must fail",
   );
-});
-
-test("KNOWN_MISSING documents exactly the two japan/easy findings — nothing else hides there", () => {
-  assert.deepEqual(Object.keys(KNOWN_MISSING).sort(), [
-    "admin1-narrow.desktop.spec.ts:gn-1850147",
-    "admin1-narrow.desktop.spec.ts:gn-1853909",
-  ]);
 });

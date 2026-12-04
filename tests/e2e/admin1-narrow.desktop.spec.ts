@@ -45,6 +45,11 @@ import {
  * The pin-side city is whatever pool place is nearest the tap
  * (integer-rounded screen point — cf. the Italy aborted-chunk test), so
  * the assertions pin the regions and the "near" qualifier, not the city.
+ *
+ * The line now renders as a <dl> ledger (dt/dd pairs), so the assertions
+ * read the two <dd> halves instead of one concatenated string; display
+ * names carry zero-width spaces after hyphens (place-name.tsx), which
+ * the France expectations spell out as \u200B.
  */
 test.setTimeout(240_000);
 
@@ -55,8 +60,8 @@ test.beforeEach(async ({ context }) => {
 // Forced questions (id | name | subdivision | difficulty band).
 const PARIS_ID = "gn-2988507"; // Paris, Île-de-France — easy (1)
 const MARSEILLE_ID = "gn-2995469"; // Marseille, Provence-Alpes-Côte d'Azur — easy (1)
-const TOKYO_ID = "gn-1850147"; // Tokyo, Tokyo — easy (1)
-const OSAKA_ID = "gn-1853909"; // Osaka, Osaka — easy (1)
+const KYOTO_ID = "gn-1857910"; // Kyoto, Kyoto — easy (1)
+const NAGASAKI_ID = "gn-1856177"; // Nagasaki, Nagasaki — easy (1)
 
 test("country (France): Marseille pin, Paris truth — the card names both regions", async ({
   page,
@@ -89,41 +94,43 @@ test("country (France): Marseille pin, Paris truth — the card names both regio
   await expect(nextPlaceButton(page)).toBeVisible({ timeout: 15_000 });
   const line = card.getByTestId("pin-compare-line");
   await expect(line).toBeVisible({ timeout: 15_000 });
-  await expect(line).toHaveText(
-    /Your pin: near .+, Provence-Alpes-Côte d'Azur · True spot: Paris, Île-de-France/,
-  );
+  const dds = line.locator("dd");
+  await expect(dds.nth(0)).toHaveText(/near .+, Provence-\u200BAlpes-\u200BCôte d'Azur/);
+  await expect(dds.nth(1)).toHaveText("Paris, Île-\u200Bde-\u200BFrance");
 });
 
-test("country (Japan): Osaka pin, Tokyo truth — the card names both prefectures", async ({
+test("country (Japan): Nagasaki pin, Kyoto truth — the card names both prefectures", async ({
   page,
 }: {
   page: Page;
 }) => {
   const allIds = poolIds("country", "japan");
 
-  // Run A: force Osaka first; record its settled screen point.
+  // Run A: force Nagasaki first; record its settled screen point.
   await freshBoot(page);
-  await seedSeenExcept(page, "country", "japan", OSAKA_ID, allIds, "easy");
+  await seedSeenExcept(page, "country", "japan", NAGASAKI_ID, allIds, "easy");
   await pickBand(page, "Easy");
   await startCountryRun(page, "Japan");
-  expect(await readQuestion(page)).toBe("Find Osaka, Osaka.");
-  const osakaPin = await waitForSpotSettle(page);
+  expect(await readQuestion(page)).toBe("Find Nagasaki, Nagasaki.");
+  const nagasakiPin = await waitForSpotSettle(page);
 
-  // Run B: force Tokyo; drop the pin on Osaka (~400 km — a miss).
+  // Run B: force Kyoto; drop the pin on Nagasaki (~600 km — a miss).
   await freshBoot(page);
-  await seedSeenExcept(page, "country", "japan", TOKYO_ID, allIds, "easy");
+  await seedSeenExcept(page, "country", "japan", KYOTO_ID, allIds, "easy");
   await pickBand(page, "Easy");
   await startCountryRun(page, "Japan");
-  expect(await readQuestion(page)).toBe("Find Tokyo, Tokyo.");
+  expect(await readQuestion(page)).toBe("Find Kyoto, Kyoto.");
   await waitForSpotSettle(page);
   await waitForAdmin1Chunk(page, "jp");
 
-  const { phase } = await commitPin(page, osakaPin.x, osakaPin.y);
+  const { phase } = await commitPin(page, nagasakiPin.x, nagasakiPin.y);
   expect(phase).toBe("done");
 
   const card = resultCard(page);
   await expect(nextPlaceButton(page)).toBeVisible({ timeout: 15_000 });
   const line = card.getByTestId("pin-compare-line");
   await expect(line).toBeVisible({ timeout: 15_000 });
-  await expect(line).toHaveText(/Your pin: near .+, Osaka · True spot: Tokyo, Tokyo/);
+  const dds = line.locator("dd");
+  await expect(dds.nth(0)).toHaveText(/near .+, Nagasaki/);
+  await expect(dds.nth(1)).toHaveText("Kyoto, Kyoto");
 });
