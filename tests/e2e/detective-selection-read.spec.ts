@@ -12,6 +12,7 @@ import {
   installDetectiveRecorder,
   openSeamCase,
   waitForSearchIdle,
+  currentPhase,
 } from "./detective-u10";
 
 /**
@@ -52,6 +53,13 @@ import {
  *   clue unlock still takes the deferred-guess branch: suspicion
  *   plays exactly once, the name is never re-read, and the case
  *   continues to clue 2.
+ * - (e) A second, different place confirmed while the first guess's
+ *   name + ack is still playing (the machine is in that guess's
+ *   SELECTION_READ, not the pick-only SEARCH_IDLE window of (c)/(d)).
+ *   The game counts the second guess, the second place's name plays
+ *   after the first read (it does not replace it), and the case
+ *   continues into the next clue read. "You beat me to it!" is not
+ *   part of this contract.
  *
  * Speech is observed on the harness's play() record and the network
  * layer (detective-u10.ts), never on DOM state alone. The sandbox
@@ -341,6 +349,84 @@ test("(d) a pick confirmed just after its name clip ends keeps the guess reactio
           u.includes(`case-${CASE}/clue-2.mp3`),
         ),
       { timeout: 120_000 },
+    )
+    .toBe(true);
+});
+
+test("(e) a second guess confirmed during the first guess's selection read is counted and spoken after it", async ({
+  page,
+  context,
+}) => {
+  await fulfillFlagsOn(context);
+  // Rate 1 (not the default speed-up) so the first guess's name + ack
+  // is still playing while the second place is searched and confirmed.
+  await installDetectiveRecorder(context, 1);
+  await openSeamCase(page, CASE);
+  await waitForSearchIdle(page);
+
+  const shanghai = entryByName("shanghai");
+  const beijing = entryByName("beijing");
+  const SH_CLIP = "names/1796236.mp3"; // Shanghai, China — has a clip.
+  const BJ_CLIP = "names/1816670.mp3"; // Beijing, China — has a clip.
+
+  await guessByEntryId(page, shanghai.id, "Shanghai");
+  // The confirm has moved the machine into the guess's SELECTION_READ
+  // and the name clip has started. This is not the pick-only window.
+  await expect
+    .poll(
+      async () => {
+        const plays = await detectiveOnly(page);
+        const phase = await currentPhase(page);
+        return plays.some((u) => u.includes(SH_CLIP)) && phase === "SELECTION_READ";
+      },
+      { timeout: 60_000 },
+    )
+    .toBe(true);
+
+  const box = page.getByRole("combobox", { name: "Search the map" });
+  await box.click();
+  await box.fill("Beijing");
+  const option = page.locator(
+    `li[role="option"][data-entry-id="${beijing.id}"]`,
+  );
+  await expect(option).toBeVisible({ timeout: 30_000 });
+  await option.click();
+  await expect(page.getByRole("dialog")).toBeVisible({ timeout: 15_000 });
+  // Still inside the first guess's read. Confirming here is the hole.
+  expect(await currentPhase(page)).toBe("SELECTION_READ");
+  await page.getByRole("button", { name: "Guess this place" }).click();
+
+  // Two guesses spent: the header shows the NEXT guess number.
+  await expect(page.getByText(/Guess 3 of/).first()).toBeVisible();
+  const guesses = page.getByRole("region", { name: "Your guesses" });
+  await expect(guesses.getByText(/Shanghai/)).toBeVisible();
+  await expect(guesses.getByText(/Beijing/)).toBeVisible();
+
+  // Beijing's name plays after Shanghai's read, not instead of it.
+  await expect
+    .poll(
+      async () => {
+        const plays = await detectiveOnly(page);
+        const a = plays.findIndex((u) => u.includes(SH_CLIP));
+        const b = plays.findIndex((u) => u.includes(BJ_CLIP));
+        return a >= 0 && b > a;
+      },
+      { timeout: 120_000 },
+    )
+    .toBe(true);
+  const played = await detectiveOnly(page);
+  expect(played.filter((u) => u.includes(SH_CLIP)).length).toBeGreaterThan(0);
+  expect(played.filter((u) => u.includes(BJ_CLIP)).length).toBeGreaterThan(0);
+  expect(played.some((u) => u.includes("beat-me"))).toBe(false);
+
+  // The case continues: the next clue read still arrives.
+  await expect
+    .poll(
+      async () =>
+        (await detectiveOnly(page)).some((u) =>
+          u.includes(`case-${CASE}/clue-2.mp3`),
+        ),
+      { timeout: 180_000 },
     )
     .toBe(true);
 });

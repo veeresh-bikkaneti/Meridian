@@ -143,11 +143,21 @@ the re-run panel and the flip owner can check them off one by one.
     manifest: **115.1 Hz / 138 wpm, status flagged** — outside
     Watson's 82–100 Hz target, inside the wider 78–127 Hz family
     band. The K6 ear pass must explicitly pass or re-render it.
-- **FG-7 · Guess-during-reading is dropped.** `guessConfirmed` is a
-  no-op outside the SEARCH phases, so a guess confirmed while a clue
-  read is playing is silently dropped by the machine.
-  **Trigger/cure:** pendingGuess symmetry (the pendingClue /
-  pendingEnd pattern) is required before the flip.
+- **FG-7 · Guess confirmed outside a search.** The clue-chain half
+  (`CASE_OPEN` / `READING` / `THINKING_BEAT` / `NOTE_MARK` /
+  `ASK_NEXT`) was cured in #387 / #421 by interrupt: speech stops,
+  Watson says "You beat me to it!" when he was mid-clue, and Holmes
+  reads the pick. The remaining hole — `guessConfirmed` during
+  `SELECTION_READ` — is cured by a queue (default A, #373): the
+  guess is counted and its name + ack waits until the current
+  selection read drains, then speaks. "You beat me to it!" is not
+  used on that path. A later `clueUnlocked` in the same window
+  appends behind the first pending clue; clues are still read one
+  at a time, in order. `pendingEnd` still wins at the drain.
+  `OFF`, `CELEBRATE`, `FAIL_READ`, `POUT`, `DEBRIEF`, and
+  `CASE_OPEN` while `instructionsStep === "awaiting"` stay no-ops.
+  No ADR ratifies queue vs interrupt vs gating the Guess button
+  for this window.
 - **FG-8 · Dock overlaps MapLibre attribution at 390 px.** Capture
   stills f04/f05 and still-2 show the dock over the attribution.
   **Trigger/cure:** move the dock or the attribution before the flip.

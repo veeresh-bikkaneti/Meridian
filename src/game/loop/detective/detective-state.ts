@@ -196,6 +196,15 @@ export interface DetectiveState {
    * pendingGuessConfirm: the marker/payload pair marks the clue as
    * the deferred guess's bridge payload.) */
   pendingClue: number | null;
+  /**
+   * Clues unlocked behind `pendingClue` while a guess read is in
+   * flight, in arrival order. `pendingClue` stays the bridge's next
+   * clue (exactly one). A later unlock appends here instead of
+   * replacing it, so every unlocked clue is read once, one at a time,
+   * in order. The head starts on the ordinary bridge; each later
+   * entry starts when the previous clue's ladder rests.
+   */
+  pendingClueQueue: readonly number[];
   /** A case ending that arrived mid-selection-read; applied when the
    * read drains so Holmes never talks over his own selection line. */
   pendingEnd: "solved" | "failed" | null;
@@ -214,6 +223,16 @@ export interface DetectiveState {
    * guessConfirmed, into that same queue — and the bridge never
    * speaks it again. */
   pendingGuessConfirm: number | null;
+  /**
+   * Guesses confirmed while a SELECTION_READ (name + ack) is still
+   * playing. FIFO. Each is spoken — name + one ack, with the same
+   * already-named dedup as a guess read at rest — when the current
+   * read drains, before the miss-beat / ASK_NEXT / clue bridge.
+   * A pendingEnd at that drain discards the queue: no guess speech
+   * after the case has closed. Not pendingGuessConfirm: that marker
+   * means "this pending clue belongs to a deferred pick-read confirm".
+   */
+  pendingGuessReads: readonly { placeId: string }[];
   /** Which read the ladder last armed: false while the read that
    * drains next is a PICK read (armed via speakSelection) with a
    * guess read queued behind it in the player; true while a GUESS
@@ -309,8 +328,10 @@ export function initialDetectiveState(
     celebrateSpeechDone: false,
     answerPlaceId: null,
     pendingClue: null,
+    pendingClueQueue: [],
     pendingEnd: null,
     pendingGuessConfirm: null,
+    pendingGuessReads: [],
     selectionReadInFlight: false,
     selectionReadKind: null,
     askNextSpoken: false,
@@ -682,7 +703,9 @@ function enterCelebrate(
       readingStep: null,
       pendingEnd: null,
       pendingClue: null,
+      pendingClueQueue: [],
       pendingGuessConfirm: null,
+      pendingGuessReads: [],
       selectionReadInFlight,
       selectionReadKind: null,
       pendingSelection: null,
@@ -752,7 +775,9 @@ function enterFailRead(
       readingStep: null,
       pendingEnd: null,
       pendingClue: null,
+      pendingClueQueue: [],
       pendingGuessConfirm: null,
+      pendingGuessReads: [],
       selectionReadInFlight,
       selectionReadKind: null,
       pendingSelection: null,
@@ -763,8 +788,87 @@ function enterFailRead(
   );
 }
 
+/** Remember an unlock that lands during a selection read without
+ * replacing an earlier pending clue. The first clue stays in
+ * pendingClue (the bridge's head). Each later clue appends, in
+ * arrival order, and is read once the previous ladder rests. */
+function enqueuePendingClue(
+  state: DetectiveState,
+  n: number,
+): Step & { view: DetectiveView } {
+  if (state.pendingClue === null || state.pendingClue === n) {
+    return result({ ...state, pendingClue: n });
+  }
+  if (state.pendingClueQueue.includes(n)) return result(state);
+  return result({
+    ...state,
+    pendingClueQueue: [...state.pendingClueQueue, n],
+  });
+}
+
+/** Speak one queued guess read (name + one ack) and stay in
+ * SELECTION_READ. No stopSpeech, no "You beat me to it!". The
+ * already-named dedup is the same triple the at-rest confirm uses.
+ * guessesConfirmed was incremented when the guess was accepted. */
+function speakQueuedGuess(
+  state: DetectiveState,
+  placeId: string,
+  rng: () => number,
+): Step & { view: DetectiveView } {
+  const alreadyNamed =
+    state.lastNamed !== null &&
+    state.lastNamed.placeId === placeId &&
+    state.lastNamed.guesses === state.guessesConfirmed &&
+    state.lastNamed.clue === state.clueIndex;
+  const ack = alreadyNamed ? null : takeAck(state, rng);
+  const lines: DetectiveEffect[] = alreadyNamed
+    ? state.selectionReadInFlight
+      ? [{ type: "continue" }]
+      : []
+    : [
+        speak({ kind: "name", placeId }),
+        speak({ kind: "fixed", id: ack!.ackId }),
+      ];
+  return result(
+    {
+      ...state,
+      phase: "SELECTION_READ",
+      selectionReadInFlight: true,
+      selectionReadKind: "direct",
+      selectionReadDone: false,
+      lastNamed: null,
+      acksPlayed: ack ? ack.acksPlayed : state.acksPlayed,
+      acksUsed: ack ? ack.acksUsed : state.acksUsed,
+    },
+    lines,
+  );
+}
+
+/** A selection read just drained. A pending ending wins and discards
+ * any guess reactions still queued — no leftover guess speech after
+ * the case closes. Otherwise the next queued guess is spoken before
+ * the miss-beat / ASK_NEXT / clue bridge. */
+function drainSelectionRead(
+  state: DetectiveState,
+  rng: () => number,
+): Step & { view: DetectiveView } {
+  if (state.pendingEnd !== null) {
+    return afterSelectionRead({ ...state, pendingGuessReads: [] });
+  }
+  const next = state.pendingGuessReads[0];
+  if (next !== undefined) {
+    return speakQueuedGuess(
+      { ...state, pendingGuessReads: state.pendingGuessReads.slice(1) },
+      next.placeId,
+      rng,
+    );
+  }
+  return afterSelectionRead(state);
+}
+
 /** After a selection read drains: a pending ending wins, then a pending
- * clue goes through ASK_NEXT, otherwise back to searching. */
+ * clue goes through ASK_NEXT, otherwise back to searching. Queued
+ * guess reactions are spoken by drainSelectionRead before this runs. */
 function afterSelectionRead(state: DetectiveState): Step & { view: DetectiveView } {
   if (state.pendingEnd === "solved") return enterCelebrate(state, state.selectionReadInFlight);
   if (state.pendingEnd === "failed") return enterFailRead(state, state.selectionReadInFlight);
@@ -843,7 +947,9 @@ function cutWatsonRead(
       readingStep: "cut",
       pendingSelection: null,
       pendingClue: null,
+      pendingClueQueue: [],
       pendingGuessConfirm: null,
+      pendingGuessReads: [],
       selectionReadInFlight: false,
       selectionReadKind: null,
       askNextSpoken: false,
@@ -908,7 +1014,9 @@ function interruptWithGuess(
       readingStep: null,
       openTarget: 0,
       pendingClue: null,
+      pendingClueQueue: [],
       pendingGuessConfirm: null,
+      pendingGuessReads: [],
       ringAnimating: true,
       lastPausePoint: null,
       pendingSelection: null,
@@ -1091,10 +1199,14 @@ export function transition(
           // payload — pendingClue carries the clue, the marker
           // beside it records whose it is. The clips drain as one
           // queue event and that drain runs the ordinary bridge off
-          // pendingClue (afterSelectionRead).
+          // pendingClue (afterSelectionRead). A later unlock in this
+          // same read must not replace that pair.
+          if (state.pendingClue !== null && state.pendingClue !== n) {
+            return enqueuePendingClue(state, n);
+          }
           return result({ ...state, pendingGuessConfirm: n, pendingClue: n });
         }
-        return result({ ...state, pendingClue: n });
+        return enqueuePendingClue(state, n);
       }
       // From ASK_NEXT the ask was already spoken (sheetClosed path or
       // the pending path) — go straight to the clue.
@@ -1104,6 +1216,16 @@ export function transition(
     case "guessConfirmed": {
       if (INTERRUPTIBLE_PHASES.has(state.phase)) {
         return interruptWithGuess(state, event.placeId, rng);
+      }
+      // A second (or later) guess confirmed while this guess's name
+      // + ack is still playing. Count it and queue the reaction.
+      // Do not stop the current read and do not say beat-me.
+      if (state.phase === "SELECTION_READ") {
+        return result({
+          ...state,
+          guessesConfirmed: state.guessesConfirmed + 1,
+          pendingGuessReads: [...state.pendingGuessReads, { placeId: event.placeId }],
+        });
       }
       if (state.phase !== "SEARCH_IDLE" && state.phase !== "SEARCH_AREA") {
         return noOp(state);
@@ -1296,6 +1418,17 @@ export function transition(
           if (state.openTarget > state.clueIndex && state.clueIndex >= 1) {
             return startClue(state, state.clueIndex + 1, state.selectionReadInFlight);
           }
+          // A clue unlocked behind the bridge's head, while a guess
+          // read was in flight. The head already played (or is this
+          // ladder). Read the next one now — one at a time, in order.
+          const queuedClue = state.pendingClueQueue[0];
+          if (queuedClue !== undefined && queuedClue !== state.clueIndex) {
+            return startClue(
+              { ...state, pendingClueQueue: state.pendingClueQueue.slice(1) },
+              queuedClue,
+              state.selectionReadInFlight,
+            );
+          }
           // ack-decode drained → guessing phase, Holmes to the dock.
           return restingResult({
             ...state,
@@ -1303,7 +1436,7 @@ export function transition(
             readingStep: null,
           }, rng);
         case "SELECTION_READ":
-          return afterSelectionRead(state);
+          return drainSelectionRead(state, rng);
         case "ASK_NEXT": {
           if (state.pendingGuessConfirm !== null) {
             // The guess bridge's ASK_NEXT just spoke (suspicion):
