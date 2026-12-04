@@ -401,10 +401,15 @@ test("(e) a second guess confirmed during the first guess's selection read is co
   // Two guesses spent: the header shows the NEXT guess number.
   await expect(page.getByText(/Guess 3 of/).first()).toBeVisible();
   const list = page.getByTestId("loop-guesses");
-  // Exact name text: the row's accessible name also contains the city,
-  // so a substring match is two elements and strict mode fails.
-  await expect(list.getByText("Shanghai, China", { exact: true })).toBeVisible();
-  await expect(list.getByText("Beijing, China", { exact: true })).toBeVisible();
+  // Each row paints the city twice (two .place-name.dossier-name spans),
+  // so an exact text match is two nodes. The listitem's accessible name
+  // is unique: "Guess N: City, Country. …".
+  await expect(
+    list.getByRole("listitem", { name: /Guess 1: Shanghai, China/ }),
+  ).toBeVisible();
+  await expect(
+    list.getByRole("listitem", { name: /Guess 2: Beijing, China/ }),
+  ).toBeVisible();
 
   // Beijing's name plays after Shanghai's read, not instead of it.
   await expect
