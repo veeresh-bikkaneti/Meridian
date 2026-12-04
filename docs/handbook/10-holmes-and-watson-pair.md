@@ -148,16 +148,23 @@ the re-run panel and the flip owner can check them off one by one.
   `ASK_NEXT`) was cured in #387 / #421 by interrupt: speech stops,
   Watson says "You beat me to it!" when he was mid-clue, and Holmes
   reads the pick. The remaining hole — `guessConfirmed` during
-  `SELECTION_READ` — is cured by a queue (default A, #373): the
-  guess is counted and its name + ack waits until the current
-  selection read drains, then speaks. "You beat me to it!" is not
-  used on that path. A later `clueUnlocked` in the same window
-  appends behind the first pending clue; clues are still read one
-  at a time, in order. `pendingEnd` still wins at the drain.
+  `SELECTION_READ` — was first cured by a queue (default A, #373):
+  the guess was counted and its name + ack waited until the
+  current selection read drained, then spoke. **Superseded by the
+  owner's final ruling, 2026-12-04: Option B — interrupt, not
+  queue.** A guess confirmed during `SELECTION_READ` now stops
+  the current read at once and speaks its name + ack in the same
+  step. The clue on screen is untouched, and a clue unlocked in
+  the same window stays pending (the deferred-guess marker
+  included), so its unlock still bridges when the interrupting
+  read drains. Rapid repeats interrupt each other — latest wins,
+  nothing is queued. "You beat me to it!" is not used on that
+  path. A later `clueUnlocked` in the same window appends behind
+  the first pending clue; clues are still read one at a time, in
+  order. `pendingEnd` still wins at the drain, and a guess
+  confirmed after a stored ending is counted, not spoken.
   `OFF`, `CELEBRATE`, `FAIL_READ`, `POUT`, `DEBRIEF`, and
   `CASE_OPEN` while `instructionsStep === "awaiting"` stay no-ops.
-  No ADR ratifies queue vs interrupt vs gating the Guess button
-  for this window.
 - **FG-8 · Dock overlaps MapLibre attribution at 390 px.** Capture
   stills f04/f05 and still-2 show the dock over the attribution.
   **Trigger/cure:** move the dock or the attribution before the flip.
