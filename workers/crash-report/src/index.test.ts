@@ -3734,6 +3734,49 @@ test("T4 every counter write sets expirationTtl (90 days); ops records 7 days", 
   }
 });
 
+test("T4 pin: every production kv.put site in index.ts passes expirationTtl (#338)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("./index.ts", import.meta.url), "utf8");
+  // Slice each kv.put(...) call out of the source (paren-matched) so a TTL
+  // dropped at one site cannot hide behind the next site's TTL. The T4 spy
+  // above only drives ingest; this pin also covers the scheduled health
+  // writes (probe / record / incident), which no ingest test reaches.
+  const calls: string[] = [];
+  for (const m of src.matchAll(/kv\.put\(/g)) {
+    let depth = 0;
+    let end = m.index;
+    for (; end < src.length; end++) {
+      if (src[end] === "(") depth++;
+      else if (src[end] === ")") {
+        depth--;
+        if (depth === 0) {
+          end++;
+          break;
+        }
+      }
+    }
+    calls.push(src.slice(m.index, end));
+  }
+  // The boundedKv wrapper forwards the caller's options; it is a
+  // passthrough, not a write site, and must not grow a TTL of its own.
+  const sites = calls.filter((c) => !c.startsWith("kv.put(key, value, options)"));
+  assert.equal(calls.length - sites.length, 1, "exactly one boundedKv passthrough");
+  assert.equal(sites.length, 5, "five production kv.put sites");
+  const expected: Array<[string, string]> = [
+    ["DELIVERY_RECORD_KEY", "OPS_RECORD_TTL_SECONDS"],
+    ["JSON.stringify(bucket)", "COUNT_BUCKET_TTL_SECONDS"],
+    ["HEALTH_PROBE_KEY", "KV_MIN_TTL_SECONDS"],
+    ["HEALTH_RECORD_KEY", "OPS_RECORD_TTL_SECONDS"],
+    ["HEALTH_INCIDENT_KEY", "HEALTH_INCIDENT_TTL_SECONDS"],
+  ];
+  for (const [anchor, ttl] of expected) {
+    const site = sites.find((c) => c.includes(anchor));
+    assert.ok(site, `kv.put site for ${anchor} exists`);
+    assert.ok(site.includes(`expirationTtl: ${ttl}`), `${anchor} put passes expirationTtl: ${ttl}`);
+  }
+  assert.equal(COUNT_BUCKET_TTL_SECONDS, 90 * 24 * 3600);
+});
+
 test("T4 stored count maps are numerically normalised on read (corrBuilds/cantTellGroups/others); old buckets still read", async () => {
   const map = new Map<string, string>();
   const kv: KvLike = { get: async (k: string) => map.get(k) ?? null, put: async (k: string, v: string) => void map.set(k, v) };

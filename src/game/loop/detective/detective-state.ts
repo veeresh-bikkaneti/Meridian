@@ -196,6 +196,15 @@ export interface DetectiveState {
    * pendingGuessConfirm: the marker/payload pair marks the clue as
    * the deferred guess's bridge payload.) */
   pendingClue: number | null;
+  /**
+   * Clues unlocked behind `pendingClue` while a guess read is in
+   * flight, in arrival order. `pendingClue` stays the bridge's next
+   * clue (exactly one). A later unlock appends here instead of
+   * replacing it, so every unlocked clue is read once, one at a time,
+   * in order. The head starts on the ordinary bridge; each later
+   * entry starts when the previous clue's ladder rests.
+   */
+  pendingClueQueue: readonly number[];
   /** A case ending that arrived mid-selection-read; applied when the
    * read drains so Holmes never talks over his own selection line. */
   pendingEnd: "solved" | "failed" | null;
@@ -309,6 +318,7 @@ export function initialDetectiveState(
     celebrateSpeechDone: false,
     answerPlaceId: null,
     pendingClue: null,
+    pendingClueQueue: [],
     pendingEnd: null,
     pendingGuessConfirm: null,
     selectionReadInFlight: false,
@@ -682,6 +692,7 @@ function enterCelebrate(
       readingStep: null,
       pendingEnd: null,
       pendingClue: null,
+      pendingClueQueue: [],
       pendingGuessConfirm: null,
       selectionReadInFlight,
       selectionReadKind: null,
@@ -752,6 +763,7 @@ function enterFailRead(
       readingStep: null,
       pendingEnd: null,
       pendingClue: null,
+      pendingClueQueue: [],
       pendingGuessConfirm: null,
       selectionReadInFlight,
       selectionReadKind: null,
@@ -760,6 +772,64 @@ function enterFailRead(
       openTarget: 0,
     },
     [speak({ kind: "answer" })],
+  );
+}
+
+/** Remember an unlock that lands during a selection read without
+ * replacing an earlier pending clue. The first clue stays in
+ * pendingClue (the bridge's head). Each later clue appends, in
+ * arrival order, and is read once the previous ladder rests. */
+function enqueuePendingClue(
+  state: DetectiveState,
+  n: number,
+): Step & { view: DetectiveView } {
+  if (state.pendingClue === null || state.pendingClue === n) {
+    return result({ ...state, pendingClue: n });
+  }
+  if (state.pendingClueQueue.includes(n)) return result(state);
+  return result({
+    ...state,
+    pendingClueQueue: [...state.pendingClueQueue, n],
+  });
+}
+
+/** A guess confirmed while a selection read is still playing
+ * (owner ruling, 2026-12-04: Option B — interrupt, not queue).
+ * The current read stops at once and this guess's name + ack speak
+ * now, in this same step — the reaction never waits for the read it
+ * cut. No "You beat me to it!": that line belongs to the clue-chain
+ * interrupt. The clue on screen is untouched — clueIndex stands and
+ * the pending clue pair (pendingClue / pendingGuessConfirm /
+ * pendingClueQueue) is preserved, so the interrupted clue stays
+ * readable and its unlock still bridges when this read drains.
+ * A guess that lands after a case ending was stored (pendingEnd)
+ * is counted but not spoken: no guess speech after the case closes.
+ * Rapid repeats: each new guess stops the previous reaction and
+ * speaks its own — latest wins, nothing is queued. */
+function interruptSelectionReadWithGuess(
+  state: DetectiveState,
+  placeId: string,
+  rng: () => number,
+): Step & { view: DetectiveView } {
+  const counted = { ...state, guessesConfirmed: state.guessesConfirmed + 1 };
+  if (state.pendingEnd !== null) return result(counted);
+  const ack = takeAck(state, rng);
+  return result(
+    {
+      ...counted,
+      phase: "SELECTION_READ",
+      selectionReadInFlight: true,
+      selectionReadKind: "direct",
+      selectionReadDone: false,
+      lastNamed: null,
+      acksPlayed: ack.acksPlayed,
+      acksUsed: ack.acksUsed,
+    },
+    [
+      { type: "stopSpeech" },
+      speak({ kind: "name", placeId }),
+      speak({ kind: "fixed", id: ack.ackId }),
+    ],
   );
 }
 
@@ -843,6 +913,7 @@ function cutWatsonRead(
       readingStep: "cut",
       pendingSelection: null,
       pendingClue: null,
+      pendingClueQueue: [],
       pendingGuessConfirm: null,
       selectionReadInFlight: false,
       selectionReadKind: null,
@@ -908,6 +979,7 @@ function interruptWithGuess(
       readingStep: null,
       openTarget: 0,
       pendingClue: null,
+      pendingClueQueue: [],
       pendingGuessConfirm: null,
       ringAnimating: true,
       lastPausePoint: null,
@@ -1091,10 +1163,14 @@ export function transition(
           // payload — pendingClue carries the clue, the marker
           // beside it records whose it is. The clips drain as one
           // queue event and that drain runs the ordinary bridge off
-          // pendingClue (afterSelectionRead).
+          // pendingClue (afterSelectionRead). A later unlock in this
+          // same read must not replace that pair.
+          if (state.pendingClue !== null && state.pendingClue !== n) {
+            return enqueuePendingClue(state, n);
+          }
           return result({ ...state, pendingGuessConfirm: n, pendingClue: n });
         }
-        return result({ ...state, pendingClue: n });
+        return enqueuePendingClue(state, n);
       }
       // From ASK_NEXT the ask was already spoken (sheetClosed path or
       // the pending path) — go straight to the clue.
@@ -1104,6 +1180,13 @@ export function transition(
     case "guessConfirmed": {
       if (INTERRUPTIBLE_PHASES.has(state.phase)) {
         return interruptWithGuess(state, event.placeId, rng);
+      }
+      // A second (or later) guess confirmed while a selection read
+      // is still playing. Option B (owner, 2026-12-04): interrupt —
+      // the current read stops and this guess's reaction speaks now.
+      // No queue, and no beat-me (that line is the clue chain's).
+      if (state.phase === "SELECTION_READ") {
+        return interruptSelectionReadWithGuess(state, event.placeId, rng);
       }
       if (state.phase !== "SEARCH_IDLE" && state.phase !== "SEARCH_AREA") {
         return noOp(state);
@@ -1295,6 +1378,17 @@ export function transition(
           // Holmes's ack straight away — no ask in between.
           if (state.openTarget > state.clueIndex && state.clueIndex >= 1) {
             return startClue(state, state.clueIndex + 1, state.selectionReadInFlight);
+          }
+          // A clue unlocked behind the bridge's head, while a guess
+          // read was in flight. The head already played (or is this
+          // ladder). Read the next one now — one at a time, in order.
+          const queuedClue = state.pendingClueQueue[0];
+          if (queuedClue !== undefined && queuedClue !== state.clueIndex) {
+            return startClue(
+              { ...state, pendingClueQueue: state.pendingClueQueue.slice(1) },
+              queuedClue,
+              state.selectionReadInFlight,
+            );
           }
           // ack-decode drained → guessing phase, Holmes to the dock.
           return restingResult({
