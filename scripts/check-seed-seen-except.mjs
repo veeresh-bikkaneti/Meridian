@@ -288,40 +288,13 @@ export const KNOWN_DYNAMIC_SITES = {
   "difficulty-picker.spec.ts": "keep ids built from live chunk tier data (tier 1-2 / 4-5) — live pool by construction",
 };
 
-/**
- * Forced ids KNOWN to sit outside their band's dealing pool on the current
- * dataset (TD-14.4 measured these on branch cut from main 7dbf62eb):
- * admin1-narrow forces Osaka and Tokyo on country/japan/easy, but the easy
- * storied rung (29 places, history-bearing tier-1 + curated) does not
- * include them — both lack a `history` enrichment. At runtime the seed
- * marks every raw-pool id seen except the keep, the storied rung comes back
- * fully seen, poolForNewRun resets the cycle, and an arbitrary storied
- * place deals — the spec then asserts "Find Osaka/Tokyo" against a random
- * question. That is issue #314's silent rot, already live on main in a spec
- * outside the routine CI e2e list.
- *
- * This lane does NOT own that spec (no mass spec edits) and does not drop
- * the seeds, so the two sites are recorded here instead: the gate stays
- * green for every other PR, the finding is printed on every run, and the
- * moment the dataset regen returns their history (or the spec's owner fixes
- * the seed) the entry goes stale and the guard FAILS "stale KNOWN_MISSING —
- * remove the entry". Nothing can rot here silently in either direction.
- */
-export const KNOWN_MISSING = {
-  "admin1-narrow.desktop.spec.ts:gn-1853909": "Osaka gn-1853909: tier-1, no history hook, outside the country/japan/easy storied rung — the forced deal cannot land (issue #314, TD-14.4 report)",
-  "admin1-narrow.desktop.spec.ts:gn-1850147": "Tokyo gn-1850147: tier-1, no history hook, outside the country/japan/easy storied rung — the forced deal cannot land (issue #314, TD-14.4 report)",
-};
 
 
 /** Run the guard. files: Map<specBasename, content> for tests/e2e (*.spec.ts). */
 export function runGuard(root, files) {
   const entries = [];
   const failures = [];
-  const documentedMissing = [];
   const poolCache = {};
-
-  /** `${spec}:${keepId}` of live fixed call sites, for staleness checks. */
-  const liveForcedKeys = new Set();
 
   for (const [spec, content] of files) {
     const calls = extractCallSites(spec, content);
@@ -339,7 +312,6 @@ export function runGuard(root, files) {
         continue;
       }
       const key = `${call.edition}/${call.region}/${call.band}`;
-      liveForcedKeys.add(`${spec}:${call.keepId}`);
       let pool = poolCache[key];
       try {
         const computed = bandPoolIds(root, call.edition, call.region, call.band);
@@ -355,11 +327,6 @@ export function runGuard(root, files) {
         continue;
       }
       if (pool && !pool.ids.has(call.keepId)) {
-        const known = KNOWN_MISSING[`${spec}:${call.keepId}`];
-        if (known) {
-          documentedMissing.push({ spec, line: call.line, id: call.keepId, reason: known });
-          continue;
-        }
         failures.push({
           spec,
           line: call.line,
@@ -377,17 +344,7 @@ export function runGuard(root, files) {
     }
   }
 
-  // Stale-exception check 2: every KNOWN_MISSING entry must still be a live,
-  // genuinely-out-of-pool forced id. If the call site no longer forces the id,
-  // or the id is back in its band pool (regen restored it / seed fixed), the
-  // entry is stale and MUST be removed — the guard fails so it cannot linger.
-  for (const [entryKey, reason] of Object.entries(KNOWN_MISSING)) {
-    if (!liveForcedKeys.has(entryKey)) {
-      failures.push({ spec: entryKey.split(":")[0], id: entryKey.split(":").slice(1).join(":"), reason: `stale KNOWN_MISSING entry: ${entryKey} no longer forces that id — remove the entry (${reason})` });
-    }
-  }
-
-  return { entries, failures, documentedMissing, poolCache };
+  return { entries, failures, poolCache };
 }
 
 /** Live scan of tests/e2e/*.spec.ts from the repo root. */
@@ -402,20 +359,15 @@ export function runGuardLive(root) {
 
 function main() {
   const root = process.cwd();
-  const { entries, failures, poolCache, documentedMissing } = runGuardLive(root);
+  const { entries, failures, poolCache } = runGuardLive(root);
   const specCount = new Set(entries.map((e) => e.spec)).size;
   console.log(`seedSeenExcept guard: ${entries.length} call sites, ${new Set(entries.filter((e) => e.kind === "fixed").map((e) => e.keepId)).size} distinct forced ids, across ${specCount} specs`);
   console.log(`seedSeenExcept guard: band pools — ${Object.entries(poolCache).map(([k, v]) => `${k}(${v.rung}, ${v.size})`).join(", ")}`);
-  if (documentedMissing.length > 0) {
-    for (const d of documentedMissing) {
-      console.error(`KNOWN MISSING (documented, not a gate failure — see KNOWN_MISSING in this script and TD-14.4) [${d.spec}:${d.line}] ${d.reason}`);
-    }
-  }
   if (failures.length > 0) {
     for (const f of failures) console.error(`FAIL [${f.spec}${f.line ? `:${f.line}` : ""}] ${f.reason}`);
     process.exit(1);
   }
-  console.log("GATE PASSED: every forced id is in its band's dealing pool or a documented, deliberate KNOWN_MISSING entry; every dynamic call site is a listed, present exception.");
+  console.log("GATE PASSED: every forced id is in its band's dealing pool; every dynamic call site is a listed, present exception.");
 }
 
 if (process.argv[1] && process.argv[1].endsWith("check-seed-seen-except.mjs")) main();
