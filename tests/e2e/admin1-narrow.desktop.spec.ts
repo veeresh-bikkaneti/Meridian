@@ -45,6 +45,11 @@ import {
  * The pin-side city is whatever pool place is nearest the tap
  * (integer-rounded screen point — cf. the Italy aborted-chunk test), so
  * the assertions pin the regions and the "near" qualifier, not the city.
+ *
+ * The line now renders as a <dl> ledger (dt/dd pairs), so the assertions
+ * read the two <dd> halves instead of one concatenated string; display
+ * names carry zero-width spaces after hyphens (place-name.tsx), which
+ * the France expectations spell out as \u200B.
  */
 test.setTimeout(240_000);
 
@@ -89,9 +94,9 @@ test("country (France): Marseille pin, Paris truth — the card names both regio
   await expect(nextPlaceButton(page)).toBeVisible({ timeout: 15_000 });
   const line = card.getByTestId("pin-compare-line");
   await expect(line).toBeVisible({ timeout: 15_000 });
-  await expect(line).toHaveText(
-    /Your pin: near .+, Provence-Alpes-Côte d'Azur · True spot: Paris, Île-de-France/,
-  );
+  const dds = line.locator("dd");
+  await expect(dds.nth(0)).toHaveText(/near .+, Provence-\u200BAlpes-\u200BCôte d'Azur/);
+  await expect(dds.nth(1)).toHaveText("Paris, Île-\u200Bde-\u200BFrance");
 });
 
 test("country (Japan): Nagasaki pin, Kyoto truth — the card names both prefectures", async ({
@@ -125,5 +130,7 @@ test("country (Japan): Nagasaki pin, Kyoto truth — the card names both prefect
   await expect(nextPlaceButton(page)).toBeVisible({ timeout: 15_000 });
   const line = card.getByTestId("pin-compare-line");
   await expect(line).toBeVisible({ timeout: 15_000 });
-  await expect(line).toHaveText(/Your pin: near .+, Nagasaki · True spot: Kyoto, Kyoto/);
+  const dds = line.locator("dd");
+  await expect(dds.nth(0)).toHaveText(/near .+, Nagasaki/);
+  await expect(dds.nth(1)).toHaveText("Kyoto, Kyoto");
 });
