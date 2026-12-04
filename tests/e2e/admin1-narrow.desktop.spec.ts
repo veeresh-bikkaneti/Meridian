@@ -55,8 +55,8 @@ test.beforeEach(async ({ context }) => {
 // Forced questions (id | name | subdivision | difficulty band).
 const PARIS_ID = "gn-2988507"; // Paris, Île-de-France — easy (1)
 const MARSEILLE_ID = "gn-2995469"; // Marseille, Provence-Alpes-Côte d'Azur — easy (1)
-const TOKYO_ID = "gn-1850147"; // Tokyo, Tokyo — easy (1)
-const OSAKA_ID = "gn-1853909"; // Osaka, Osaka — easy (1)
+const KYOTO_ID = "gn-1857910"; // Kyoto, Kyoto — easy (1)
+const NAGASAKI_ID = "gn-1856177"; // Nagasaki, Nagasaki — easy (1)
 
 test("country (France): Marseille pin, Paris truth — the card names both regions", async ({
   page,
@@ -94,36 +94,36 @@ test("country (France): Marseille pin, Paris truth — the card names both regio
   );
 });
 
-test("country (Japan): Osaka pin, Tokyo truth — the card names both prefectures", async ({
+test("country (Japan): Nagasaki pin, Kyoto truth — the card names both prefectures", async ({
   page,
 }: {
   page: Page;
 }) => {
   const allIds = poolIds("country", "japan");
 
-  // Run A: force Osaka first; record its settled screen point.
+  // Run A: force Nagasaki first; record its settled screen point.
   await freshBoot(page);
-  await seedSeenExcept(page, "country", "japan", OSAKA_ID, allIds, "easy");
+  await seedSeenExcept(page, "country", "japan", NAGASAKI_ID, allIds, "easy");
   await pickBand(page, "Easy");
   await startCountryRun(page, "Japan");
-  expect(await readQuestion(page)).toBe("Find Osaka, Osaka.");
-  const osakaPin = await waitForSpotSettle(page);
+  expect(await readQuestion(page)).toBe("Find Nagasaki, Nagasaki.");
+  const nagasakiPin = await waitForSpotSettle(page);
 
-  // Run B: force Tokyo; drop the pin on Osaka (~400 km — a miss).
+  // Run B: force Kyoto; drop the pin on Nagasaki (~600 km — a miss).
   await freshBoot(page);
-  await seedSeenExcept(page, "country", "japan", TOKYO_ID, allIds, "easy");
+  await seedSeenExcept(page, "country", "japan", KYOTO_ID, allIds, "easy");
   await pickBand(page, "Easy");
   await startCountryRun(page, "Japan");
-  expect(await readQuestion(page)).toBe("Find Tokyo, Tokyo.");
+  expect(await readQuestion(page)).toBe("Find Kyoto, Kyoto.");
   await waitForSpotSettle(page);
   await waitForAdmin1Chunk(page, "jp");
 
-  const { phase } = await commitPin(page, osakaPin.x, osakaPin.y);
+  const { phase } = await commitPin(page, nagasakiPin.x, nagasakiPin.y);
   expect(phase).toBe("done");
 
   const card = resultCard(page);
   await expect(nextPlaceButton(page)).toBeVisible({ timeout: 15_000 });
   const line = card.getByTestId("pin-compare-line");
   await expect(line).toBeVisible({ timeout: 15_000 });
-  await expect(line).toHaveText(/Your pin: near .+, Osaka · True spot: Tokyo, Tokyo/);
+  await expect(line).toHaveText(/Your pin: near .+, Nagasaki · True spot: Kyoto, Kyoto/);
 });

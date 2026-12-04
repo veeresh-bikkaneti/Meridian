@@ -1,9 +1,9 @@
 /**
  * TD-14.4 — unit tests for the seedSeenExcept dealing-pool coverage guard
  * (issue #314). Three proof obligations, per the story:
- *   (a) the measured census is pinned, and the live tree's ONLY failures
- *       are the two measured japan/easy findings (issue #314's open seeds
- *       in admin1-narrow.desktop.spec.ts — no allowlist hides them);
+ *   (a) the measured census is pinned, and the live tree is clean: the
+ *       two japan/easy seeds that once sat outside the pool were
+ *       retargeted to in-pool places (owner ruling, issue #314);
  *   (b) FAIL by id when a planted forced id is absent from its band pool;
  *   (c) FAIL if a listed exception vanishes (KNOWN_DYNAMIC_SITES gone
  *       stale, or an unlisted dynamic call site).
@@ -50,27 +50,15 @@ test("guard semantics: japan easy engages the storied rung (>= EASY_MIN_POOL 25)
   assert.ok(!pool.ids.has("gn-1853909"), "Osaka (tier 1, no history) sits outside the storied rung — the issue #314 finding");
 });
 
-test("(a) census pinned; the live tree's only failures are the two japan/easy findings", () => {
+test("(a) PASS on the current tree, with the measured census", () => {
   const { entries, failures } = guardWithPatches();
+  assert.equal(failures.length, 0, `expected a clean current tree, got: ${failures.map((f) => f.reason).join(" | ")}`);
   // Census measured on the branch's base main 7f3ad527 — if these counts
   // move, a spec gained or lost a seed call site; update this test in the
   // same PR.
   assert.equal(entries.length, 29, "29 seedSeenExcept call sites");
   assert.equal(new Set(entries.map((e) => e.spec)).size, 12, "across 12 spec files");
   assert.equal(new Set(entries.filter((e) => e.kind === "fixed").map((e) => e.keepId)).size, 19, "19 distinct forced ids");
-  // Issue #314's open seeds: Osaka and Tokyo are forced on
-  // country/japan/easy but sit outside its storied rung. The tightened
-  // guard FAILS on them — no allowlist — until an owner ruling retargets,
-  // drops, or enriches those seeds. Every other live seed is in pool.
-  assert.deepEqual(
-    failures.map((f) => `${f.spec}:${f.line}:${f.id}`).sort(),
-    [
-      "admin1-narrow.desktop.spec.ts:106:gn-1853909",
-      "admin1-narrow.desktop.spec.ts:114:gn-1850147",
-    ],
-    "the tightened guard fails on exactly the two measured japan/easy seeds",
-  );
-  for (const f of failures) assert.match(f.reason, /country\/japan\/easy/);
 });
 
 test("(b) a planted forced id absent from the pool FAILS by id and spec path", () => {
