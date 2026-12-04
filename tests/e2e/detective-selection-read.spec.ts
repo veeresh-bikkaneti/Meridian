@@ -358,9 +358,11 @@ test("(e) a second guess confirmed during the first guess's selection read is co
   context,
 }) => {
   await fulfillFlagsOn(context);
-  // Rate 1 (not the default speed-up) so the first guess's name + ack
-  // is still playing while the second place is searched and confirmed.
-  await installDetectiveRecorder(context, 1);
+  // Slower than real time so the first guess's name + ack is still
+  // playing after the second place is searched. A confirm that lands
+  // a frame after the read has already drained hits NOTE_MARK and the
+  // clue-chain interrupt, which is a different path.
+  await installDetectiveRecorder(context, 0.25);
   await openSeamCase(page, CASE);
   await waitForSearchIdle(page);
 
