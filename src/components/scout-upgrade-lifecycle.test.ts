@@ -40,6 +40,9 @@ const playLoadedSource = readFileSync(join(here, "play-loaded.tsx"), "utf8");
 // Step 8 (TD-06.8): applyScoutUpgrade and the boot qualification live
 // in the map-mode hook now (src/map/use-map-mode.ts).
 const mapModeHookSource = readFileSync(join(here, "../map/use-map-mode.ts"), "utf8");
+// #332/#334: the map's upgrade timer wiring and the timer module itself.
+const satelliteMapSource = readFileSync(join(here, "../map/satellite-map.tsx"), "utf8");
+const timerSource = readFileSync(join(here, "../map/scout-upgrade-timer.ts"), "utf8");
 
 /** The source between two markers (both must exist). */
 function segment(src: string, from: string, to: string): string {
@@ -161,3 +164,92 @@ describe("#330 cure: a manual choice after trial boot disarms the upgrade", () =
     );
   });
 });
+
+describe("#334 gate: the production timer routes through shouldFireScoutUpgrade", () => {
+  it("the timer module evaluates the real gate", () => {
+    assert.ok(
+      timerSource.includes("shouldFireScoutUpgrade(gate)"),
+      "the timer must call shouldFireScoutUpgrade — the tested gate is the shipped gate",
+    );
+    assert.ok(
+      timerSource.includes("scoutReadyAtMs: readyAtMs"),
+      "the gate is fed the recorded scout-ready timestamp",
+    );
+  });
+
+  it("satellite-map arms the timer, not a raw soak timeout", () => {
+    assert.ok(
+      satelliteMapSource.includes("createScoutUpgradeTimer({"),
+      "the map must build the upgrade timer from the shared module",
+    );
+    assert.ok(
+      satelliteMapSource.includes("scoutUpgradeTimer.markScoutReady()"),
+      "the first idle marks scout-ready on the timer",
+    );
+    assert.ok(
+      !satelliteMapSource.includes("SCOUT_UPGRADE_SOAK_MS"),
+      "no raw soak constant may remain in the map — the gate owns the soak",
+    );
+  });
+
+  it("teardown, context loss and render error all cancel the timer", () => {
+    const cancels = satelliteMapSource.split("scoutUpgradeTimer.cancel()").length - 1;
+    assert.equal(cancels, 3, "error handler, context-loss handler and effect cleanup each cancel");
+  });
+});
+
+describe("#332 phase guard: a deferred fire is released at the natural break", () => {
+  it("the timer's break test excludes an in-flight reveal beat", () => {
+    assert.ok(
+      satelliteMapSource.includes('controllerRef.current?.beatKind !== "reveal"'),
+      "isAtNaturalBreak must read the controller's beat kind",
+    );
+  });
+
+  it("reveal-done notifies the timer", () => {
+    const done = segment(
+      satelliteMapSource,
+      'case "reveal-done": {',
+      "default: {",
+    );
+    assert.ok(
+      done.includes("notifyNaturalBreak()"),
+      "the reveal-done intent must release a deferred upgrade",
+    );
+  });
+});
+
+describe("#332 focus: the upgrade remount returns focus to the map wrapper", () => {
+  it("the fire path records the focus decision before calling the owner", () => {
+    const fire = segment(
+      satelliteMapSource,
+      "onFire: () => {",
+      "scoutUpgradeTimerRef.current = scoutUpgradeTimer;",
+    );
+    const decideAt = fire.indexOf("shouldRestoreMapFocus(");
+    const callAt = fire.indexOf("owner({");
+    assert.ok(decideAt >= 0, "the fire path must decide focus restoration");
+    assert.ok(callAt > decideAt, "the decision is recorded before the remount is triggered");
+    assert.ok(
+      fire.includes("pendingScoutUpgradeFocusRestore = true;"),
+      "a restorable fire sets the module flag for the next mount",
+    );
+  });
+
+  it("a full-mode mount consumes the flag by focusing its wrapper", () => {
+    const mount = segment(
+      satelliteMapSource,
+      "useEffect(() => {\n    if (props.mapMode",
+      "// eslint-disable-next-line react-hooks/exhaustive-deps",
+    );
+    assert.ok(
+      mount.includes("wrapperRef.current?.focus();"),
+      "the consuming mount itself focuses the new map wrapper (the retry path's pattern) — a match elsewhere in the file does not count",
+    );
+    assert.ok(
+      mount.includes('props.mapMode === "scout"'),
+      "a scout mount clears the flag without focusing (the upgrade did not land)",
+    );
+  });
+});
+
