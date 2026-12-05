@@ -53,6 +53,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
 const gameApp = read("../../routes/-game-app.tsx");
+// TD-06.20a: the pageshow (bfcache) listener lives in the boot-effects
+// hook now; the composer keeps the reset callback it calls.
+const bootEffects = read("../../routes/-game-app/use-boot-effects.ts");
 // TD-06.19c: the subjects branch lives in the frame helper now
 // (src/components/frame-sessions.tsx); the composer calls
 // fillSessionFrame once after the boot gate.
@@ -93,14 +96,18 @@ describe("boot landing (defect 1)", () => {
   });
 
   it("a back/forward-cache restore closes the tap-in screens", () => {
-    assert.ok(gameApp.includes('window.addEventListener("pageshow"'), "pageshow listener registered");
-    const start = gameApp.indexOf("const onPageShow = (e: PageTransitionEvent)");
+    assert.ok(bootEffects.includes('window.addEventListener("pageshow"'), "pageshow listener registered");
+    const start = bootEffects.indexOf("const onPageShow = (e: PageTransitionEvent)");
     assert.ok(start >= 0, "the restore handler exists");
-    const handler = gameApp.slice(start, gameApp.indexOf("}, []);", start));
+    const handler = bootEffects.slice(start, bootEffects.indexOf("}, [restoreHome]);", start));
     assert.ok(handler.includes("if (!e.persisted) return;"), "only cache restores act");
-    assert.ok(handler.includes("setSubjectsOpen(false);"), "subjects close on restore");
-    assert.ok(handler.includes("writeLoopOpen(false);"), "the loop's stored flag clears with it");
-    assert.ok(handler.includes("setLoopOpen(false);"), "the loop closes on restore (B7)");
+    assert.ok(handler.includes("restoreHome();"), "a cache restore runs the composer's reset");
+    const resetStart = gameApp.indexOf("const restoreHomeOnBfcache = useCallback(() => {");
+    assert.ok(resetStart >= 0, "the composer's reset callback exists");
+    const reset = gameApp.slice(resetStart, gameApp.indexOf("}, [clearAgeAsk]);", resetStart));
+    assert.ok(reset.includes("setSubjectsOpen(false);"), "subjects close on restore");
+    assert.ok(reset.includes("writeLoopOpen(false);"), "the loop's stored flag clears with it");
+    assert.ok(reset.includes("setLoopOpen(false);"), "the loop closes on restore (B7)");
   });
 });
 

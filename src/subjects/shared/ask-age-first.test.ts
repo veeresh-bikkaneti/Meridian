@@ -41,6 +41,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
 const gameApp = read("../../routes/-game-app.tsx");
+// TD-06.20a: the pageshow (bfcache) listener lives in the boot-effects
+// hook now; the composer keeps the reset callback it calls.
+const bootEffects = read("../../routes/-game-app/use-boot-effects.ts");
 // TD-06.19c: the subjects branch lives in the frame helper now.
 const frameSessions = read("../../components/frame-sessions.tsx");
 // TD-06.19d: Home's ask-first wiring lives in frame-home.tsx.
@@ -76,11 +79,17 @@ describe("the gate holder (the age-profile host, mounted by GameApp)", () => {
       "the held continuation starts empty and is never persisted",
     );
     const handler = region(
-      gameApp,
+      bootEffects,
       "const onPageShow = (e: PageTransitionEvent)",
-      "}, []);",
+      "}, [restoreHome]);",
     );
-    assert.ok(handler.includes("clearAgeAsk();"), "a cache restore drops the held continuation");
+    assert.ok(handler.includes("restoreHome();"), "a cache restore runs the composer's reset");
+    const reset = region(
+      gameApp,
+      "const restoreHomeOnBfcache = useCallback(() => {",
+      "}, [clearAgeAsk]);",
+    );
+    assert.ok(reset.includes("clearAgeAsk();"), "the reset drops the held continuation");
     const clear = region(ageHost, "const clearAgeAsk = useCallback(", ");");
     assert.ok(clear.includes("setAgeAsk(null)"), "the host's clear drops the hold");
   });
