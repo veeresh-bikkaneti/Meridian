@@ -1637,6 +1637,34 @@ test("boot-health counter: increments per unfinished boot, resets only on a posi
   assert.equal(capPayload?.unfinishedBoots, 99, "streak capped at 99");
 });
 
+test("#342: a stored unfinished streak of 5000 reads back at the cap", () => {
+  const durable = makeStorage({
+    [BOOT_HEALTH_KEY]: JSON.stringify({ v: 1, unfinished: 5000, lastUnfinishedAt: 5 }),
+  });
+  const { transport, beacons } = makeTransport(true);
+  const obs = createObservability({
+    storage: makeStorage(),
+    durableStorage: durable,
+    transport,
+    endpoint: "https://example.com/ingest",
+    now: () => 9000,
+    randomId: () => "streak-cap",
+    device: DEVICE,
+    buildId: "b",
+    isUnclean: () => false,
+  });
+  obs.init();
+  obs.emit({ type: "js_error", ts: 9000, buildId: "b", error: { name: "Error", message: "x" } });
+  const stamped = JSON.parse(beacons.at(-1)!.body) as ObservabilityEvent;
+  assert.equal(stamped.type, "js_error");
+  assert.equal(stamped.unfinishedBoots, 99, "tampered streak above 99 is capped on read");
+  assert.equal(
+    (JSON.parse(durable.getItem(BOOT_HEALTH_KEY) as string) as { unfinished: number }).unfinished,
+    5000,
+    "this boot does not rewrite the stored counter",
+  );
+});
+
 test("boot-health counter never touches the #331 map-crash marker", () => {
   const durable = makeStorage();
   const store = makeStorage({ [BREADCRUMB_KEY]: prevBreadcrumbJson({ lastMilestone: "map_init_start" }) });
