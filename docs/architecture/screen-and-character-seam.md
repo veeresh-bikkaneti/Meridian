@@ -41,15 +41,16 @@ Nothing registers them by hand, and the game file
 | `src/routes/-game-app/screen-registry.ts` | shell (6) | Screen modules are `.tsx` (feature, 5); only the shell may point at every layer. |
 
 Both globs are built inside a function and never eager — the pattern
-from `src/subjects/kit/registry.ts`. Neither registry is imported by
-the app yet, so the seam costs the entry bundle zero bytes;
-TD-06.19c wires `discoverScreens()` into the composer.
+from `src/subjects/kit/registry.ts`. The composer imports and calls
+`discoverScreens()` (TD-06.19c, #653). The character registry is
+intentionally uncalled until the pair migrates: the `holmes/` and
+`watson/` folders register with it, no host loads them yet, and the
+character seam costs the entry bundle zero bytes.
 
 ## Follow-ups (not in this story)
 
-- Migrate the detective pair into `src/game/characters/holmes/` and
-  `src/game/characters/watson/` (pose tables from
-  `src/game/loop/detective/pair3d-poses.ts` become their rigs).
-- TD-06.19c: the composer consumes `discoverScreens()`; the existing
-  hosts (`ColdTrailHost`, `GeoDetectiveHost`) gain `screen-module.tsx`
-  wrappers in their own folders.
+- Finish migrating the detective pair: the hosts discover and load the
+  registered rigs behind `detectivePair`, `pair3d.ts` takes rigs as
+  parameters, and `src/game/loop/detective/pair3d-poses.ts` is deleted
+  once nothing reads it. Holmes and Watson stay two modules; the
+  Storyteller, Grandpa, and Comet stay out of this seam.
