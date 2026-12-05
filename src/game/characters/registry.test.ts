@@ -15,6 +15,8 @@ import {
 } from "./registry.ts";
 import type { CharacterModule, CharacterRig } from "./contract.ts";
 import { HOLMES_POSES_3D, WATSON_POSES_3D } from "../loop/detective/pair3d-poses.ts";
+import holmesModule from "./holmes/index.ts";
+import watsonModule from "./watson/index.ts";
 
 function character(
   id: string,
@@ -73,6 +75,35 @@ it("keeps rig load() lazy: not called at discovery, poses load on demand", async
   const rig = await found[0]!.load();
   assert.equal(calls.n, 1);
   assert.ok(rig.poses[rig.restPose], "restPose must be a key of poses");
+});
+
+it("discovers the real holmes and watson folders, without calling load()", async () => {
+  // Plain Node has no import.meta.glob, so the map is built from the
+  // real index modules; the production glob stays pinned lazy by the
+  // source test at the bottom of this file.
+  const calls = { n: 0 };
+  const counted = (mod: CharacterModule): CharacterModule => ({
+    ...mod,
+    load: () => {
+      calls.n += 1;
+      return mod.load();
+    },
+  });
+  const found = await discoverCharacters({
+    "./watson/index.ts": () =>
+      Promise.resolve({ default: counted(watsonModule) }),
+    "./holmes/index.ts": () =>
+      Promise.resolve({ default: counted(holmesModule) }),
+  });
+  assert.deepEqual(
+    found.map((c) => c.id),
+    ["holmes", "watson"],
+  );
+  assert.deepEqual(
+    found.map((c) => c.displayName),
+    ["Holmes", "Watson"],
+  );
+  assert.equal(calls.n, 0);
 });
 
 it("throws on a duplicate character id", async () => {
