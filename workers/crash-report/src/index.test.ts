@@ -43,6 +43,9 @@ import {
   setSleepForTests,
   UncorroboratedSummary,
   COUNT_BUCKET_TTL_SECONDS,
+  COUNT_OVERFLOW_KEY,
+  MAX_BUILD_KEYS,
+  MAX_ERROR_NAME_KEYS,
   evaluateHealth,
   runScheduledHealth,
   HEALTH_CRON,
@@ -1909,6 +1912,48 @@ test("counting v2: the 33rd distinct group tallies under other (hard cap 32)", a
   const bucket = (await store.readBucket(bucketKey(hourLabelOf(t0), "tile_failed")))!;
   assert.equal(Object.keys(bucket.groups).length, MAX_GROUP_KEYS + 1, "32 real keys + other");
   assert.equal(bucket.groups["other"], 1);
+});
+
+test("#342: 40 distinct error names and builds stay within the cap plus one overflow key", async () => {
+  const { store } = memoryStore();
+  const cfg = thresholdConfig({});
+  const t0 = Date.UTC(2026, 10, 3, 18, 5, 0);
+  const posted = 40;
+  for (let i = 0; i < posted; i++) {
+    const id = String(i).padStart(2, "0");
+    await recordTelemetry(
+      store,
+      validEvent({
+        type: "js_error",
+        buildId: `build-${id}`,
+        error: { name: `Name${id}`, message: "x" },
+      }) as unknown as CrashReportEvent,
+      t0,
+      cfg,
+      "corroborated",
+    );
+  }
+  const bucket = (await store.readBucket(bucketKey(hourLabelOf(t0), "js_error")))!;
+  const checks: Array<[string, Record<string, number>, number]> = [
+    ["errorNames", bucket.errorNames, MAX_ERROR_NAME_KEYS],
+    ["builds", bucket.builds, MAX_BUILD_KEYS],
+  ];
+  for (const [label, map, cap] of checks) {
+    assert.ok(
+      Object.keys(map).length <= cap + 1,
+      `${label} holds ${Object.keys(map).length} keys; cap is ${cap} plus one overflow`,
+    );
+    assert.equal(
+      map[COUNT_OVERFLOW_KEY],
+      posted - cap,
+      `${label} overflow counts the names that did not fit`,
+    );
+    assert.equal(
+      Object.values(map).reduce((a, b) => a + b, 0),
+      posted,
+      `${label} counts still add up to every posted event`,
+    );
+  }
 });
 
 test("counting v2: an old-shape bucket in KV reads back with v2 defaults", async () => {
