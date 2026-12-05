@@ -1962,6 +1962,12 @@ export interface CountBucket {
 
 /** Hard cap on distinct group keys per bucket; the next tallies "other". */
 export const MAX_GROUP_KEYS = 32;
+/** Same ceiling for the builds dimension (#342). The threshold predicate reads corrBuilds, which stays uncapped. */
+export const MAX_BUILD_KEYS = 32;
+/** Same ceiling for error names (#342). Messages are never stored. */
+export const MAX_ERROR_NAME_KEYS = 32;
+/** Named overflow bucket for a capped count map. Counted, never dropped. */
+export const COUNT_OVERFLOW_KEY = "other";
 
 export function emptyBucket(): CountBucket {
   return {
@@ -2142,6 +2148,21 @@ function bump(map: Record<string, number>, key: string): void {
   map[key] = (map[key] ?? 0) + 1;
 }
 
+/**
+ * Bump `key` while the map is under `cap` distinct keys (a key already
+ * present always increments). The next new key tallies COUNT_OVERFLOW_KEY
+ * so the names that did not fit stay in the total. Returns the key
+ * actually tallied.
+ */
+function bumpCapped(map: Record<string, number>, key: string, cap: number): string {
+  if (key in map || Object.keys(map).length < cap) {
+    bump(map, key);
+    return key;
+  }
+  bump(map, COUNT_OVERFLOW_KEY);
+  return COUNT_OVERFLOW_KEY;
+}
+
 /** Group key (§5.2): build × OS × OS major × device class. */
 export function groupKeyOf(event: CrashReportEvent): string {
   const dev = (event.device ?? {}) as { os?: unknown; osVersion?: unknown; deviceClass?: unknown };
@@ -2161,12 +2182,7 @@ export function groupKeyOf(event: CrashReportEvent): string {
  * reads the cap decision from its one owner.
  */
 function bumpGroup(groups: Record<string, number>, key: string): string {
-  if (key in groups || Object.keys(groups).length < MAX_GROUP_KEYS) {
-    bump(groups, key);
-    return key;
-  }
-  bump(groups, "other");
-  return "other";
+  return bumpCapped(groups, key, MAX_GROUP_KEYS);
 }
 
 export interface TelemetryRecordResult {
@@ -2195,7 +2211,7 @@ export async function recordTelemetry(
     const key = bucketKey(hour, event.type);
     const bucket = (await store.readBucket(key)) ?? emptyBucket();
     bucket.total += 1;
-    bump(bucket.builds, event.buildId);
+    bumpCapped(bucket.builds, event.buildId, MAX_BUILD_KEYS);
     bump(bucket.editions, event.edition ?? "—");
     bump(bucket.regions, event.regionId ?? "—");
     bump(bucket.devices, deviceBucketOf(event));
@@ -2228,7 +2244,11 @@ export async function recordTelemetry(
     bump(bucket.severities, severityKeyOf(event));
     bump(bucket.milestones, event.lastMilestone ?? "—");
     bump(bucket.modes, typeof event.mapMode === "string" && event.mapMode ? event.mapMode : "unknown");
-    bump(bucket.errorNames, event.error ? scrubErrorText(event.error.name, 80) || "—" : "none");
+    bumpCapped(
+      bucket.errorNames,
+      event.error ? scrubErrorText(event.error.name, 80) || "—" : "none",
+      MAX_ERROR_NAME_KEYS,
+    );
     bucket.firstAt = bucket.firstAt === 0 ? now : Math.min(bucket.firstAt, now);
     bucket.lastAt = Math.max(bucket.lastAt, now);
     const hourStart = hourBucketStart(now);
@@ -2550,7 +2570,7 @@ export async function renderDigest(
       // first place S1 appears — and only in an hour that counted S1.
       (hourCountsS1(rows) ? `${S1_DIGEST_GLOSS}\n` : "") +
       `\n` +
-      lines.join("\n") +
+      lines.join("\n\n") +
       `\n\nalerts this hour: ${firedAlerts.length > 0 ? firedAlerts.map((t) => `${t} threshold`).join(", ") : "none"}`
     );
   } catch (err) {

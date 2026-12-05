@@ -376,6 +376,9 @@ How to read it, top to bottom:
    It names, one by one, the four facts the classifier needed and
    which ones were missing (✗) or present (✓). Different missing
    facts print a different line, so the gap is never a guess.
+   `lcV` is the classifier logic version (this build stamps `2`).
+   A missing `lcV` is an older build, and the report is not called
+   harmless.
 5. **`device:` is the phone, in one line:** the old `ios/mobile`
    bucket, then the device class (`phone`), the browser and its
    version, the engine, and the OS version. "(UA-parsed)" is a
@@ -421,6 +424,7 @@ suspected_crash 1 · first 17:42 · last 17:42
   builds: c6853be ×1 · editions: state ×1 · regions: nebraska ×1
   groups: c6853be|ios|16|phone ×1
   verdicts: developer_needed/fg_kill_current ×1 · severities: S1 ×1 · modes: scout ×1 · steps: map_init_start ×1
+
 js_error 1 · first 17:05 · last 17:05
   builds: 2a0527f ×1 · editions: state ×1 · regions: nebraska ×1
   groups: 2a0527f|android|unknown|phone ×1
@@ -439,10 +443,16 @@ Reading notes:
 - **`first` / `last`** are the first and last arrival times inside
   the hour. A total of 20 with first ≈ last is a burst; the same 20
   spread across the hour is a steady rate. Different problems.
+- **`steps:`** prints the stored step name, and it means the same
+  thing as the alert's "last step". `map_init_start` is **map loading**.
+  `game_loaded` is playing. The example above keeps the stored name,
+  because that is what the worker posts.
 - **`groups:`** is the cross-tab that answers "is this one kind of
   device?": build | OS | OS major version | device class. Groups are
   capped at 32 distinct keys per hour-bucket; anything beyond that
-  tallies under `other`.
+  tallies under `other`. Builds and error names use that same cap
+  and the same `other` bucket. The threshold check still counts
+  every build, so a single noisy build cannot hide in `other`.
 - **`severities:`** counts the hour's severity grades per type
   (issue #345), including `ungraded` for reports whose verdict
   carries no grade. Grade precedence, worst first, is

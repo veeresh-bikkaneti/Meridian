@@ -1098,6 +1098,9 @@ const STAMPED_TYPES = new Set([...CRASH_CLASS_TYPES, "recovery_outcome"]);
 /** localStorage key for the §4.3 durable unfinished-boot counter. */
 export const BOOT_HEALTH_KEY = "meridian:boot-health";
 
+/** §4.3: the write path already stops at 99. Read must too, so a tampered store cannot stamp higher. */
+const MAX_UNFINISHED_BOOT_STREAK = 99;
+
 export function createObservability(deps: ObservabilityDeps = {}): Observability {
   const storage: ObsStorage | null = deps.storage !== undefined ? deps.storage : defaultStorage();
   const durableStorage: ObsStorage | null =
@@ -1216,7 +1219,7 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
       return {
         unfinished:
           typeof p.unfinished === "number" && Number.isFinite(p.unfinished)
-            ? Math.max(0, Math.floor(p.unfinished))
+            ? Math.min(MAX_UNFINISHED_BOOT_STREAK, Math.max(0, Math.floor(p.unfinished)))
             : 0,
         lastUnfinishedAt:
           typeof p.lastUnfinishedAt === "number" && Number.isFinite(p.lastUnfinishedAt)
@@ -1580,7 +1583,7 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
       try {
         const storedHealth = readBootHealth();
         if (unclean && prev) {
-          unfinishedBoots = Math.min(99, storedHealth.unfinished + 1);
+          unfinishedBoots = Math.min(MAX_UNFINISHED_BOOT_STREAK, storedHealth.unfinished + 1);
           writeBootHealth({ unfinished: unfinishedBoots, lastUnfinishedAt: now() });
         } else if (!unclean && prev && storedHealth.unfinished > 0) {
           unfinishedBoots = 0;
@@ -1825,9 +1828,13 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
       // §4.1: this session's parsed snapshot, taken once at creation.
       // The raw-UA device slot is gone from the trail (§4.1).
       runtime: runtimeFacts(),
-      // §2.2: state stamps start false; the listener installed below
-      // (same init) updates them at every transition from here on.
-      bgTerminal: false,
+      // §2.2: bgTerminal starts from the visibility observed at creation.
+      // A tab that boots already hidden never fires visibilitychange, so
+      // a hardcoded false would stamp that kill as a foreground kill.
+      // No document, or a visible one, stays false — nothing is claimed
+      // that was not observed. trailStuck is still written only on a
+      // later transition. vis still means this build tracks visibility.
+      bgTerminal: documentHiddenNow(),
       trailStuck: false,
       // [GRAFT] This build installs visibility tracking in this same
       // init() — the marker is what licenses the vis-gated false in
@@ -1836,6 +1843,20 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
     };
     persist();
     installVisibilityTracking();
+  }
+
+  function documentHiddenNow(): boolean {
+    try {
+      const doc =
+        deps.document !== undefined
+          ? deps.document
+          : typeof document !== "undefined"
+            ? document
+            : null;
+      return !!doc && doc.visibilityState === "hidden";
+    } catch {
+      return false;
+    }
   }
 
   /**
