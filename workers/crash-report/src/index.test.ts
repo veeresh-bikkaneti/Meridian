@@ -2259,6 +2259,7 @@ test("golden: renderDigest for the §5.3 two-event hour (full string)", async ()
       "  builds: c6853be ×1 · editions: state ×1 · regions: nebraska ×1",
       "  groups: c6853be|ios|16|phone ×1",
       "  verdicts: developer_needed/fg_kill_current ×1 · severities: S1 ×1 · modes: scout ×1 · steps: map_init_start ×1",
+      "",
       "js_error 1 · first 17:05 · last 17:05",
       "  builds: 2a0527f ×1 · editions: state ×1 · regions: nebraska ×1",
       "  groups: 2a0527f|android|unknown|phone ×1",
@@ -2267,6 +2268,33 @@ test("golden: renderDigest for the §5.3 two-event hour (full string)", async ()
       "alerts this hour: none",
     ].join("\n"),
   );
+});
+
+test("#342: digest type blocks are separated by exactly one blank line", async () => {
+  const { store } = memoryStore();
+  const cfg = thresholdConfig({});
+  const t0 = Date.UTC(2026, 10, 4, 9, 5, 0);
+  for (const type of ["suspected_crash", "boot_failure", "js_error"]) {
+    await recordTelemetry(
+      store,
+      validEvent({ type, buildId: "b1" }) as unknown as CrashReportEvent,
+      t0,
+      cfg,
+      "corroborated",
+    );
+  }
+  const digest = await renderDigest(store, t0 + HOUR_MS);
+  assert.ok(digest, "digest produced");
+  const lines = digest.split("\n");
+  const headers = lines
+    .map((line, index) => ({ line, index }))
+    .filter(({ line }) => /^(suspected_crash|boot_failure|js_error) /.test(line));
+  assert.equal(headers.length, 3, "three type blocks");
+  for (let n = 1; n < headers.length; n++) {
+    const at = headers[n].index;
+    assert.equal(lines[at - 1], "", `one blank line before ${headers[n].line}`);
+    assert.notEqual(lines[at - 2], "", `not two blank lines before ${headers[n].line}`);
+  }
 });
 
 test("digest: caps are labelled with (+N more) remainders and ties break key-asc", async () => {

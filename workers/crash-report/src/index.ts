@@ -2570,7 +2570,7 @@ export async function renderDigest(
       // first place S1 appears — and only in an hour that counted S1.
       (hourCountsS1(rows) ? `${S1_DIGEST_GLOSS}\n` : "") +
       `\n` +
-      lines.join("\n") +
+      lines.join("\n\n") +
       `\n\nalerts this hour: ${firedAlerts.length > 0 ? firedAlerts.map((t) => `${t} threshold`).join(", ") : "none"}`
     );
   } catch (err) {
