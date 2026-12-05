@@ -41,10 +41,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
 const gameApp = read("../../routes/-game-app.tsx");
-// TD-06.19c: the subjects branch lives in the frame helper now
-// (src/components/frame-sessions.tsx); the composer calls
-// fillSessionFrame once after the boot gate.
+// TD-06.19c: the subjects branch lives in the frame helper now.
 const frameSessions = read("../../components/frame-sessions.tsx");
+// TD-06.19d: Home's ask-first wiring lives in frame-home.tsx.
+const frameHome = read("../../components/frame-home.tsx");
 const ageHost = read("../../components/age-profile/use-age-profile-host.tsx");
 const subjectPicker = read("./SubjectPicker.tsx");
 const ageAskGate = read("../../components/age-profile/AgeAskGate.tsx");
@@ -108,10 +108,10 @@ describe("the gate holder (the age-profile host, mounted by GameApp)", () => {
   });
 
   it("renders the gate over Home and over the subjects branch, each inert behind it", () => {
-    // TD-06.19c: the subjects overlay lives in the frame helper now;
-    // Home's stays in the composer — one site each.
+    // TD-06.19d: Home's overlay lives in frame-home; the subjects
+    // overlay stays in frame-sessions — one site each.
     assert.equal(
-      gameApp.split("{ageAskOverlay}").length - 1 +
+      frameHome.split("{ctx.ageAskOverlay}").length - 1 +
         frameSessions.split("{ctx.ageAskOverlay}").length - 1,
       2,
       "the overlay renders in the subjects branch and on Home",
@@ -119,11 +119,8 @@ describe("the gate holder (the age-profile host, mounted by GameApp)", () => {
     assert.equal(
       // The shared prefix: Home's expression carries one extra term
       // (firstVisitModalOpen, the read-aloud arrival modal) after it.
-      // TD-06.4: both surfaces feed the shell frame's inert flag; the
-      // single return renders one inert wrapper for both.
-      // TD-06.19c: the subjects flag is spelled through ctx in the
-      // helper; Home's keeps the bare spelling in the composer.
-      gameApp.split("frame.inert = ageSettingsOpen || ageAsk !== null ||").length - 1 +
+      // TD-06.19d: both surfaces spell the flag through ctx.
+      frameHome.split("frame.inert = ctx.ageSettingsOpen || ctx.ageAsk !== null ||").length - 1 +
         frameSessions.split("frame.inert = ctx.ageSettingsOpen || ctx.ageAsk !== null ||").length - 1,
       2,
       "both surfaces go inert behind the ask-first picker, like the settings overlay",
@@ -135,9 +132,11 @@ describe("the gate holder (the age-profile host, mounted by GameApp)", () => {
     assert.ok(
       // B1: the wrapper is chosen by the frame flag, not by whether
       // inert is defined — mounting it only while a sheet is up
-      // remounts the whole screen.
-      gameApp.includes("frame.wrapInert") &&
-        !gameApp.includes("frame.inert === undefined ?"),
+      // remounts the whole screen. Home sets the flag in fillHomeFrame.
+      frameHome.includes("frame.wrapInert = true;") &&
+        gameApp.includes("frame.wrapInert") &&
+        !gameApp.includes("frame.inert === undefined ?") &&
+        !frameHome.includes("frame.inert === undefined ?"),
       "the inert wrapper stays mounted for Home and Subjects",
     );
   });
@@ -145,8 +144,8 @@ describe("the gate holder (the age-profile host, mounted by GameApp)", () => {
 
 describe("the Why Learn path (amendment: the page asks itself)", () => {
   it("the card tap opens the picker directly — no modal ask on this path", () => {
-    const handler = region(gameApp, 'onWhyLearn={withCardTap("why-learn", () => {', "})}");
-    assert.ok(handler.includes("setSubjectsOpen(true);"), "the tap opens the picker");
+    const handler = region(frameHome, 'onWhyLearn={ctx.withCardTap("why-learn", () => {', "})}");
+    assert.ok(handler.includes("ctx.setSubjectsOpen(true);"), "the tap opens the picker");
     assert.ok(!handler.includes("askAgeFirst"), "the modal gate no longer holds this path — the page's pills ask");
   });
 
@@ -170,7 +169,7 @@ describe("the Why Learn path (amendment: the page asks itself)", () => {
     // because its band event has no round boundary of its own to land
     // on while a case sits open — deferring it starved the re-deal.
     const settingsMounts =
-      gameApp.split("ageSettings(run !== null || loopOpen)").length - 1 +
+      frameHome.split("ctx.ageSettings(ctx.run !== null || ctx.loopOpen)").length - 1 +
       frameSessions.split("ctx.ageSettings(ctx.run !== null || ctx.loopOpen)").length - 1;
     assert.equal(settingsMounts, 2, "both settings mounts keep the loopOpen expression");
     assert.ok(
@@ -274,16 +273,16 @@ describe("Resume your case", () => {
   });
 
   it("Home's card asks first only in its resume mode; a fresh deal is not gated", () => {
-    const handler = region(gameApp, 'onLoop={withCardTap("mystery", () => {', "})}");
+    const handler = region(frameHome, 'onLoop={ctx.withCardTap("mystery", () => {', "})}");
     assert.ok(
       handler.includes("if (peekLoopProgress().inProgress) {"),
       "the gate keys on a mystery actually being mid-play",
     );
-    const gatedAt = handler.indexOf("askAgeFirst(() => {");
-    const directAt = handler.indexOf("openGeoDetective();", gatedAt);
+    const gatedAt = handler.indexOf("ctx.askAgeFirst(() => {");
+    const directAt = handler.indexOf("ctx.openGeoDetective();", gatedAt);
     const elseAt = handler.indexOf("} else {");
     assert.ok(gatedAt >= 0 && directAt > gatedAt, "resume mode: ask, then tap in");
-    assert.ok(elseAt > directAt && handler.indexOf("openGeoDetective();", elseAt) > elseAt, "fresh deal: the tap-in runs directly");
+    assert.ok(elseAt > directAt && handler.indexOf("ctx.openGeoDetective();", elseAt) > elseAt, "fresh deal: the tap-in runs directly");
   });
 });
 

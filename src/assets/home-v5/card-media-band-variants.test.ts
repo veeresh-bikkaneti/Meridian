@@ -32,6 +32,7 @@ const assetBytes = (name: string) => statSync(join(here, name)).size;
 
 const media = read("card-media.ts");
 const gameApp = readFileSync(join(here, "../../routes/-game-app.tsx"), "utf8");
+const frameHome = readFileSync(join(here, "../../components/frame-home.tsx"), "utf8");
 // TD-06.16: the CardFilm slots live in Choose (choose.tsx) now; the
 // composer passes the selectors through as a cardMedia prop.
 const choose = readFileSync(join(here, "../../components/choose.tsx"), "utf8");
@@ -161,6 +162,7 @@ describe("whyLearnMediaForBand — full matrix (scale-play card)", () => {
     assert.ok(choose.includes('<CardFilm className="hv5-pic" media={cardMedia.whyLearnMediaForBand(ageBand)} testId="card-film-why-learn" band={ageBand} />'));
     assert.ok(!/WHY_LEARN_FILM/.test(choose), "no direct record in Choose");
     assert.ok(!/WHY_LEARN_FILM/.test(gameApp), "no direct record in game-app");
+    assert.ok(!/WHY_LEARN_FILM/.test(frameHome), "no direct record in the home frame");
   });
 
   it("all three films stay under the ~400 KB cap", () => {
@@ -206,7 +208,7 @@ describe("Choose wiring — the selectors are the only band→media path", () =>
   });
 
   it("neither file names a variant record directly", () => {
-    for (const [name, src] of [["game-app", gameApp], ["Choose", choose]] as const) {
+    for (const [name, src] of [["game-app", gameApp], ["Choose", choose], ["frame-home", frameHome]] as const) {
       assert.ok(!src.includes("COLDTRAIL_FILM_LITTLE_EXPLORER"), `LE record only reachable via its selector (${name})`);
       assert.ok(!src.includes("REVIEW_FILM_TRAIL_SCOUT"), `TS record only reachable via its selector (${name})`);
       assert.ok(!src.includes("media={COLDTRAIL_FILM}"), `standard Cold Trail record no longer wired directly (${name})`);

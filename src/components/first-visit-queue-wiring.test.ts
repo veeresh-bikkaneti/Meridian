@@ -105,10 +105,11 @@ describe("FirstVisitQueue wiring (item 9)", () => {
   it("GameApp feeds the queue in INV4 order and holds the bubble", () => {
     const app = read("src/routes/-game-app.tsx");
     // TD-06.19b: the queue is built by the shell-notices module beside
-    // the composer now; the order markers live there. The composer
-    // assertions below (the queue's render site and the bubble hold)
-    // stay on the composer.
+    // the composer now; the order markers live there. TD-06.19d: the
+    // queue's render site moved with Home into frame-home.tsx. The
+    // bubble hold and the inert wrapper render stay on the composer.
     const notices = read("src/routes/-game-app/-shell-notices.tsx");
+    const home = read("src/components/frame-home.tsx");
     const host = read("src/components/age-profile/use-age-profile-host.tsx");
     const scout = notices.indexOf('id: "scout-notice"');
     const tour = notices.indexOf('id: "tour-invite"');
@@ -116,20 +117,21 @@ describe("FirstVisitQueue wiring (item 9)", () => {
     // (TD-06.6); the notices module pushes it third, after scout and tour.
     const sheet = notices.indexOf("firstVisitPrompts.push(readAloudEntry)");
     assert.ok(scout >= 0 && tour > scout && sheet > tour, "queue order: scout → tour → read-aloud");
-    assert.match(app, /<FirstVisitQueue prompts=\{firstVisitPrompts\} seenKey=\{FIRST_VISIT_QUEUE_KEY\} placement="overlay" onModalChange=\{setFirstVisitModalOpen\} \/>/);
+    assert.match(home, /<FirstVisitQueue prompts=\{ctx\.firstVisitPrompts\} seenKey=\{FIRST_VISIT_QUEUE_KEY\} placement="overlay" onModalChange=\{ctx\.setFirstVisitModalOpen\} \/>/);
     // Arrival modal (2026-11-20): the read-aloud sheet — and only the
     // sheet — is flagged modal, and the Home page goes inert while
     // the queue reports a modal prompt up.
     assert.match(host, /id: "read-aloud-sheet",\s*\n\s*\/\/ Arrival modal/);
     assert.match(host, /modal: true,/);
-    // TD-06.4: the condition moved onto the shell frame; the single
-    // return renders one inert wrapper for both surfaces.
-    assert.match(app, /frame\.inert = ageSettingsOpen \|\| ageAsk !== null \|\| firstVisitModalOpen \|\| undefined;/);
+    // TD-06.19d: the condition lives on the home frame; the composer
+    // still renders the one inert wrapper.
+    assert.match(home, /frame\.inert = ctx\.ageSettingsOpen \|\| ctx\.ageAsk !== null \|\| ctx\.firstVisitModalOpen \|\| undefined;/);
     assert.match(app, /<div inert=\{frame\.inert\}>/);
     // The bubble (fourth prompt) waits for the whole queue, not just the invite.
-    assert.match(app, /tutorialInviteVisible=\{firstVisitPrompts\.length > 0\}/);
+    assert.match(home, /tutorialInviteVisible=\{ctx\.firstVisitPrompts\.length > 0\}/);
     // The Scout notice no longer renders outside the queue.
     assert.doesNotMatch(app, /\{autoScoutNotice\}/);
+    assert.doesNotMatch(home, /\{ctx\.autoScoutNotice\}/);
   });
 
   it("the send-off overlay ends when the case screen mounts (item 34)", () => {

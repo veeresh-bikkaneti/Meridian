@@ -9,7 +9,7 @@
  * (B1: byte-equivalent to main's Home <main>). The picker block stays
  * as-is (PR C removes it). Passport and @/assets/** arrive as slots
  * from the composer (lockedLoop, mapModeControl) — never reclassified.
- * SiteFooter renders in the composer, after </main> (B2).
+ * SiteFooter renders in frame-home.tsx, after the shell main (B2, TD-06.19d).
  */
 import { preloadTerritory } from "@/game/territory-preload";
 import { type PickerDifficulty } from "@/game/tier-filter";

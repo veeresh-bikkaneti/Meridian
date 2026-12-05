@@ -48,8 +48,9 @@ export type ShellRegistryEntry = {
    *  is not PageShell (PageShell renders SiteFooter itself). */
   footerNeedle?: string;
   /** File that renders the footer, when it is not the entry's file
-   *  (B1/B2, TD-06.16: Home's SiteFooter moved to the composer,
-   *  src/routes/-game-app.tsx, while its SiteHeader stays in choose.tsx). */
+   *  (B1/B2, TD-06.16: Home's SiteFooter moved to the composer;
+   *  TD-06.19d: it now lives in frame-home.tsx, still after the
+   *  Home main, while SiteHeader stays in choose.tsx). */
   footerFile?: string;
   reason?: string;
 };
@@ -58,8 +59,9 @@ export const SHELL_REGISTRY: readonly ShellRegistryEntry[] = [
   // Routes
   // TD-06.16: the home screen (Choose) lives in choose.tsx now; it
   // renders the SiteHeader. B1/B2 moved its SiteFooter to the
-  // composer (src/routes/-game-app.tsx), after the Home </main>.
-  { id: "home", file: "src/components/choose.tsx", header: "SiteHeader", needle: "<SiteHeader", footer: "shell", footerNeedle: "<SiteFooter", footerFile: "src/routes/-game-app.tsx" },
+  // composer; TD-06.19d moved that placement into frame-home.tsx,
+  // still after the Home main.
+  { id: "home", file: "src/components/choose.tsx", header: "SiteHeader", needle: "<SiteHeader", footer: "shell", footerNeedle: "<SiteFooter", footerFile: "src/components/frame-home.tsx" },
   { id: "board", file: "src/routes/board.tsx", header: "SiteHeader", needle: "<SiteHeader", footer: "shell", footerNeedle: "<SiteFooter" },
   { id: "kanban", file: "src/routes/kanban.tsx", header: "PageShell", needle: "<PageShell", footer: "shell" },
   { id: "grownups-pages", file: "src/components/grownups/info-page.tsx", header: "PageShell", needle: "<PageShell", footer: "shell" },

@@ -36,13 +36,15 @@
  * session surface from the facade and the constants leaf (two
  * import blocks where one stood) and carries the facade's
  * fail-closed guards (the bank fallback and the end-game base
- * check) — panel-reviewed as part of that PR.
+ * check) — panel-reviewed as part of that PR. TD-06.19d lowers it
+ * to 1,379: the challenge menu, the three region lists, and Home
+ * moved into src/components/frame-home.tsx.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const GAME_APP_SIZE_CEILING = 1556;
+export const GAME_APP_SIZE_CEILING = 1379;
 export const GAME_APP_PATH = fileURLToPath(
   new URL("../src/routes/-game-app.tsx", import.meta.url),
 );

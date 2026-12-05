@@ -1,11 +1,11 @@
 import { distanceKm } from "@/game/geo";
-import { placesFor, poolSizeFor, storyForBand } from "@/game/generated-places";
+import { placesFor, storyForBand } from "@/game/generated-places";
 import { CURRENT_BUILD_ID, isNewBuildDeployed, staleRefreshRecentlyUsed } from "@/game/build-staleness";
 import {
   handlePageHide,
   stampCleanExitDirty,
 } from "@/game/clean-exit";
-import { ADMIN1_BY_COUNTRY, COUNTRIES, findRegion, STATES, greaterSideKm } from "@/game/regions";
+import { findRegion, STATES, greaterSideKm } from "@/game/regions";
 import { shouldFireAiStory } from "@/game/story-ai";
 import { continueRun, dropPin, endRun, isResumable, resumeRun, startRun, type Edition, type Run, type RunPhase } from "@/game/run";
 import { type PickerDifficulty } from "@/game/tier-filter";
@@ -62,6 +62,7 @@ import { globeTierSplitFor } from "@/routes/-game-app/globe-tier-split";
 import { buildPreBootNotices, buildShellNotices } from "@/routes/-game-app/-shell-notices";
 import { MapErrorBoundary } from "@/components/map-error-boundary";
 import { fillSessionFrame, type SessionFrameCtx } from "@/components/frame-sessions";
+import { fillHomeFrame, type HomeFrameCtx } from "@/components/frame-home";
 import { discoverScreens } from "@/routes/-game-app/screen-registry";
 import type { ScreenModule } from "@/game/screens/contract";
 import {
@@ -70,19 +71,16 @@ import {
   type ShellFrame,
   type ShellScreenKind,
 } from "@/components/use-play-main-props";
-import { Choose, CHOOSE_MAIN_CLASSNAME } from "@/components/choose";
+import { CHOOSE_MAIN_CLASSNAME } from "@/components/choose";
 import { AtlasBackdrop, HeroTrailOverlay, HeroTrekkerOverlay } from "@/components/hero-overlays";
 // Home media slots (TD-06.16): the composer owns the @/assets/** and
-// passport imports and passes them to <Choose> as props — choose.tsx
+// passport imports and passes them to Choose as props — choose.tsx
 // may not import them directly.
-import heroMountainUrl from "@/assets/home-v5/hero-mountain.webp";
-import { GEODETECTIVE_FILM, GROWNUPS_FILM, JOURNAL_FILM, coldtrailMediaForBand, reviewMediaForBand, whyLearnMediaForBand } from "@/assets/home-v5/card-media";
 import { EarnedBadgeRow } from "@/components/passport/EarnedBadgeRow";
 import { SatelliteMapHost } from "@/map/satellite-map-host";
 import { BootSplash } from "@/components/boot-splash";
 import "@/components/home-v5.css";
 import {
-  FIRST_VISIT_QUEUE_KEY,
   STORAGE_KEYS,
   challengeRecordedKeyDef,
   challengeRecordedSummaryKeyDef,
@@ -100,13 +98,9 @@ import { playCelebrationSound, safePlay, soundAudible } from "@/game/audio/play-
 import { applyPalettePreference } from "@/game/palette-preference";
 import { Suspense, useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
-import { SiteFooter } from "@/components/ui/site-footer";
 import { directionalHint } from "@/components/ui/hint-logic";
 import { canUseHint } from "@/game/age-profile/run-config.ts";
 import { RunSummaryCard } from "@/components/run-summary";
-import { RegionList } from "@/components/region-list";
-import { ChallengeMenu } from "@/components/challenge-menu";
 import {
   journalSetAt,
   journalSetByIndex,
@@ -130,11 +124,7 @@ import {
 // Age-profile system: the parent-set group (7-10 / 10-18 / 18+). Game
 // screens use ONLY this facade — the store is never imported directly.
 // The settings screen is React.lazy: zero initial-bundle cost.
-import { FirstVisitQueue } from "@/components/ui/first-visit-queue";
-import {
-  getAgeGroup,
-  isLoopLocked,
-} from "@/game/age-profile";
+import { getAgeGroup, isLoopLocked } from "@/game/age-profile";
 import { useAgeProfileHost } from "@/components/age-profile/use-age-profile-host";
 import { SubjectsHost } from "@/subjects/shared/SubjectsHost";
 import { useShellSession } from "@/components/use-shell-session";
@@ -174,7 +164,6 @@ import type { MapMark, MapVariation, ScoutRestoreView } from "@/lib/map-view-typ
 import { useMapMode } from "@/map/use-map-mode";
 import { SCOUT_COPY } from "@/components/scout-copy.ts";
 import { TILE_FALLBACK_COPY } from "@/lib/tile-fallback-copy.ts";
-import { MapModeToggle } from "@/components/map-mode-toggle.tsx";
 import {
   TUTORIAL_EDITION,
   TUTORIAL_REGION_ID,
@@ -522,7 +511,7 @@ export function GameApp() {
     useChunkReloadNotice();
   // "Start over" reset (manifest 2026-10-28): the success toast reuses
   // the age-toast styling/lifetime, and historyResetEpoch is the
-  // refresh pin (D14) — bumping it remounts <Choose> (re-reading the
+  // refresh pin (D14) — bumping it remounts Choose (re-reading the
   // mount-only home surfaces) and re-runs useDeckStatus in place.
   const { resetToast, historyResetEpoch, showResetSuccess } = useResetHistoryToast();
   // The ask-first gate overlay: the gate element is the age-profile
@@ -1146,13 +1135,16 @@ export function GameApp() {
     mapModeAnnouncement,
   });
 
-  // TD-06.19c: the screen registry is discovered once at boot. The
+  // TD-06.19d: the screen registry is discovered once at mount. The
   // frame helper cannot import the registry (shell layer) and cannot
-  // await discovery during render, so the composer owns the state and
-  // hands the modules to fillSessionFrame. A discovery failure fails
-  // loud: throwing from the state updater surfaces it on the next
-  // render instead of silently dropping a screen.
+  // await discovery during render, so the composer owns the state.
+  // Home does not wait on it. A failure is stored and thrown from
+  // the session frame only when a registry flag is actually open —
+  // a stale descriptor must not take Home down. The glob stays lazy
+  // (screen-registry.ts); this effect is still the only caller.
+  // BootSplash below covers !ready only.
   const [screens, setScreens] = useState<ScreenModule[] | null>(null);
+  const [screensError, setScreensError] = useState<unknown>(null);
   useEffect(() => {
     let alive = true;
     void discoverScreens().then(
@@ -1160,11 +1152,7 @@ export function GameApp() {
         if (alive) setScreens(found);
       },
       (error: unknown) => {
-        if (alive) {
-          setScreens(() => {
-            throw error;
-          });
-        }
+        if (alive) setScreensError(error);
       },
     );
     return () => {
@@ -1172,7 +1160,7 @@ export function GameApp() {
     };
   }, []);
 
-  if (!ready || screens === null) {
+  if (!ready) {
     // The boot splash lives in boot-splash.tsx: the index route
     // paints the very same component as its served-HTML fallback
     // (the route is ssr:false — see src/routes/index.tsx), so the
@@ -1239,6 +1227,7 @@ export function GameApp() {
     subjectsOpen,
     starting,
     screens,
+    screensError,
     satelliteMapHost: SatelliteMapHost,
     subjectsHost: SubjectsHost,
     sessionLoadingFallback: SessionLoadingFallback,
@@ -1306,230 +1295,64 @@ export function GameApp() {
   if (fillSessionFrame(frame, sessionCtx)) {
     // A session branch filled the frame; the menu / Home branches
     // below do not run.
-  } else if (menu?.kind === "challengeRegions") {
-    frame.screen = "challengeRegions";
-    frame.content = (
-      <>
-        <EndOfFlowHome onHome={() => setMenu(null)} variant="secondary" />
-        <ChallengeMenu
-          notice={challengeBootNoticeEl}
-          pickError={challengePickError}
-          preview={challengePreview}
-          onDismissPreview={() => setChallengePreview(null)}
-          onPickRegion={(edition, regionId) => {
-            playCardTap();
-            void pickChallengeRegion(edition, regionId);
-          }}
-        />
-      </>
-    );
-    frame.after = (<>{celebrationOverlay}{idleToast}</>);
-  } else if (menu?.kind === "countries") {
-    // Only countries with a playable pool — never a dead end.
-    const regions = COUNTRIES.filter((country) => poolSizeFor("country", country.id) > 0);
-    frame.screen = "regionList";
-    frame.content = (
-      <RegionList
-        title="Country"
-        subtitle="Play a country whole — or drill into its states where available."
-        regions={regions}
-        notice={<>{challengeBootNoticeEl}{loadNotice}</>}
-        kind="home"
-        onBack={() => setMenu(null)}
-        onChoose={(region) => {
-          const subdivisions = ADMIN1_BY_COUNTRY[region.id] ?? [];
-          if (subdivisions.length > 0) {
-            setMenu({ kind: "admin1", countryId: region.id, countryName: region.name, from: "countries" });
-          } else {
-            openRun("country", region.id, region.name, difficultyChoice);
-          }
-        }}
-      />
-    );
-    frame.after = (<>{celebrationOverlay}{idleToast}</>);
-  } else if (menu?.kind === "states") {
-    // Only countries with a playable pool AND states/provinces — never a dead end.
-    // The poolSize half matches the Country list's invariant (line above): a country
-    // whose admin-1 map lands before its question pool must not be listed, or every
-    // state click would hit the fail-closed deal-time gate. Today that is just the
-    // United States; more countries appear here as admin-1 pools land, with no USA
-    // hardcoding in the picker itself.
-    const regions = COUNTRIES.filter(
-      (country) =>
-        poolSizeFor("country", country.id) > 0 && (ADMIN1_BY_COUNTRY[country.id] ?? []).length > 0,
-    );
-    frame.screen = "regionList";
-    frame.content = (
-      <RegionList
-        title="State"
-        subtitle="Choose a country, then one of its states."
-        regions={regions}
-        kind="home"
-        onBack={() => setMenu(null)}
-        onChoose={(region) =>
-          setMenu({ kind: "admin1", countryId: region.id, countryName: region.name, from: "states" })
-        }
-      />
-    );
-    frame.after = (<>{celebrationOverlay}{idleToast}</>);
-  } else if (menu?.kind === "admin1") {
-    const regions = ADMIN1_BY_COUNTRY[menu.countryId] ?? [];
-    frame.screen = "regionList";
-    frame.content = (
-      <RegionList
-        title={menu.countryName}
-        subtitle={`Play the whole ${menu.countryName}, or pick a state.`}
-        regions={regions}
-        notice={<>{challengeBootNoticeEl}{loadNotice}</>}
-        headerAction={{
-          label: `Play entire ${menu.countryName}`,
-          onClick: () => openRun("country", menu.countryId, menu.countryName, difficultyChoice),
-        }}
-        kind="back"
-        onBack={() => setMenu({ kind: menu.from })}
-        onHome={() => setMenu(null)}
-        onChoose={(region) => openRun("state", region.id, region.name, difficultyChoice)}
-      />
-    );
-    frame.after = (<>{celebrationOverlay}{idleToast}</>);
   } else {
-    frame.screen = "home";
-    frame.before = challengeWelcomeEl;
-    frame.inert = ageSettingsOpen || ageAsk !== null || firstVisitModalOpen || undefined;
-    frame.wrapInert = true;
-    frame.content = (
-      <Choose
-        key={historyResetEpoch}
-        onState={withCardTap("State", () => setMenu({ kind: "states" }))}
-        onCountry={withCardTap("Country", () => setMenu({ kind: "countries" }))}
-        onGlobe={withCardTap("Globe", () => openRun("globe", "globe", "Globe", difficultyChoice))}
-        onBegin={withCardTap("Globe", () => openRun("globe", "globe", "Globe", difficultyChoice))}
-        onLoop={withCardTap("mystery", () => {
-          // Ask-first (owner decision, 2026-11-14): the card is the
-          // resume offer while a mystery is mid-play, and a resume is
-          // a case start — with no band set the age picker answers
-          // first and the tap-in runs off the pick. A fresh deal (no
-          // mystery in progress) is a main-game loop start, the class
-          // the store's no-profile default was decided for, and is
-          // not gated here.
-          if (peekLoopProgress().inProgress) {
-            askAgeFirst(() => {
-              openGeoDetective();
-            });
-          } else {
-            openGeoDetective();
-          }
-        })}
-        onColdTrail={withCardTap("coldtrail", () => { writeColdTrailOpen(true); setColdTrailOpen(true); })}      onReview={startReview}
-        challengeEnabled={friendChallengesOn}
-        whyLearnEnabled
-        onWhyLearn={withCardTap("why-learn", () => {
-          // Ask-first (owner decision, 2026-11-14), contained in the
-          // Why Learn workflow (Radhae, voice call 2026-11-15): the
-          // picker opens directly — its page carries the band ask
-          // itself (AgeBandControl's pills while no band is set),
-          // and no case can start from that page until a band is
-          // picked. The modal ask above still guards the paths that
-          // bypass the page ("Resume your case").
-          setSubjectsOpen(true);
-        })}
-        onChallenge={withCardTap("challenge", openChallengePicker)}
-        onResetHistory={handleResetHistory}
-        deck={deckStatus}
-        difficultyChoice={difficultyChoice}
-        onDifficultyChoice={setDifficultyChoice}
-        tutorialInvite={
-          firstVisitPrompts.length > 0 ? (
-            // Round 2 (Q1, owner-ruled): prompts overlay below the
-            // header instead of rendering in-flow above it, where
-            // they pushed the header down the page. placement="flow"
-            // restores the old in-flow render in one line.
-            <FirstVisitQueue prompts={firstVisitPrompts} seenKey={FIRST_VISIT_QUEUE_KEY} placement="overlay" onModalChange={setFirstVisitModalOpen} />
-          ) : null
-        }
-        tutorialInviteVisible={firstVisitPrompts.length > 0}
-        suppressGreeting={!bootQualified}
-        ageBand={ageBand}
-        onGrownUpOpen={openAgeSettings}
-        headingRef={homeHeadingRef}
-        mapModeControl={
-          // Block C: the map-mode control lives on Home as a single unified
-          // pill button showing both the Layers icon and current mode label.
-          <MapModeToggle context="home" mapMode={mapMode} onSelect={handleHomeMapMode} />
-        }
-        lockedLoop={lockedLoop}
-        heroMountainUrl={heroMountainUrl}
-        cardMedia={{
-          geodetectiveFilm: GEODETECTIVE_FILM,
-          grownupsFilm: GROWNUPS_FILM,
-          journalFilm: JOURNAL_FILM,
-          coldtrailMediaForBand,
-          reviewMediaForBand,
-          whyLearnMediaForBand,
-        }}
-        earnedBadgeRow={<EarnedBadgeRow />}
-        notice={
-          <>
-            {challengeBootNoticeEl}
-            {mapSwitchedNotice}
-            {discardedNoticeAnnouncer}
-            {discardedNoticeEl}
-            {idleNotice}
-            {loadNotice}
-          </>
-        }
-        homeToast={
-          chunkReloadNotice && !ageToast ? (
-            <div
-              role="status"
-              data-testid="chunk-reload-notice"
-              className="relative z-10 mt-3 mx-auto flex w-full max-w-md items-center justify-between gap-3 rounded-xl border border-line bg-surface pl-4 pr-1 py-1 text-sm text-fg shadow-xl"
-            >
-              <span>{"Meridian had to reload. You're back! Keep playing!"}</span>
-              <button
-                type="button"
-                aria-label="Close"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-fg"
-                onClick={dismissChunkReloadNotice}
-              >
-                ✕
-              </button>
-            </div>
-          ) : null
-        }
-    />
-    );
-    frame.footerAfterMain = (
-      // B2 (TD-06.16): SiteFooter sits after `</main>` again, like on
-      // main — the footer (incl. Grandpa's coffee-run band) spans the
-      // full width under the centred column. width="wide" matches the
-      // column's own width and gutters.
-      <SiteFooter
-        lead={readAloudPrefSettings}
-        onGrownUps={openAgeSettings}
-        onTakeTour={onTakeTour}
-        width="wide"
-        grandpaTour
-        grandpaAnchor
-      />
-    );
-    frame.after = (
-      <>
-        {ageSettingsOpen ? (
-          <Suspense fallback={null}>
-            <MapErrorBoundary surface="Age settings">
-              {ageSettings(run !== null || loopOpen)}
-            </MapErrorBoundary>
-          </Suspense>
-        ) : null}
-        {ageAskOverlay}
-        {ageToastNode}
-        {resetToastEl}
-        {celebrationOverlay}
-        {idleToast}
-      </>
-    );
-
+    // TD-06.19d: challenge menu, region lists, and Home.
+    const homeCtx: HomeFrameCtx = {
+      menu,
+      setMenu,
+      challengeBootNoticeEl,
+      challengePickError,
+      challengePreview,
+      setChallengePreview,
+      pickChallengeRegion,
+      celebrationOverlay,
+      idleToast,
+      loadNotice,
+      difficultyChoice,
+      openRun,
+      challengeWelcomeEl,
+      ageSettingsOpen,
+      ageAsk,
+      firstVisitModalOpen,
+      historyResetEpoch,
+      withCardTap,
+      setColdTrailOpen,
+      startReview,
+      friendChallengesOn,
+      askAgeFirst,
+      openGeoDetective,
+      setSubjectsOpen,
+      openChallengePicker,
+      handleResetHistory,
+      deck: deckStatus,
+      setDifficultyChoice,
+      firstVisitPrompts,
+      setFirstVisitModalOpen,
+      bootQualified,
+      ageBand,
+      openAgeSettings,
+      homeHeadingRef,
+      mapMode,
+      handleHomeMapMode,
+      lockedLoop,
+      earnedBadgeRow: <EarnedBadgeRow />,
+      mapSwitchedNotice,
+      discardedNoticeAnnouncer,
+      discardedNoticeEl,
+      idleNotice,
+      chunkReloadNotice,
+      ageToast,
+      dismissChunkReloadNotice,
+      readAloudPrefSettings,
+      onTakeTour,
+      run,
+      loopOpen,
+      ageSettings,
+      ageAskOverlay,
+      ageToastNode,
+      resetToastEl,
+    };
+    fillHomeFrame(frame, homeCtx);
   }
 
   const mainProps = shellMainPropsForScreen(frame.screen, playMainProps, CHOOSE_MAIN_CLASSNAME);

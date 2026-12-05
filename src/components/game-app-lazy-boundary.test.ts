@@ -79,6 +79,10 @@ const frameSessionsSource = readFileSync(
   join(here, "frame-sessions.tsx"),
   "utf8",
 );
+// TD-06.19d: the challenge menu, region lists, and Home live in
+// src/components/frame-home.tsx. Cold Trail's persist-on-open and
+// Home's age-settings boundary moved with that branch.
+const frameHomeSource = readFileSync(join(here, "frame-home.tsx"), "utf8");
 const loopScreenModuleSource = readFileSync(
   join(here, "../game/loop/screen-module.tsx"),
   "utf8",
@@ -183,7 +187,7 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       "the composer must call fillSessionFrame exactly once",
     );
     assert.ok(
-      gameAppSource.indexOf("if (!ready || screens === null) {") <
+      gameAppSource.indexOf("if (!ready) {") <
         gameAppSource.indexOf("fillSessionFrame(frame, sessionCtx)"),
       "the frame fill runs after the boot gate",
     );
@@ -327,13 +331,22 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       !frameSessionsSource.includes("fallback={<BootSplash />}"),
       "the frame helper's Suspense boundaries must not fall back to the silent boot splash either",
     );
-    // TD-06.19c: the boot gate also waits for the screen registry
-    // discovery (screens === null) — the splash still covers the
-    // discovery window, so a slow glob never flashes Home.
+    // TD-06.19d: BootSplash survives only at the !ready gate. Screen
+    // discovery no longer holds the splash — a slow or failed
+    // descriptor chunk must not block Home.
+    const bootGate = gameAppSource.slice(
+      gameAppSource.indexOf("if (!ready) {"),
+      gameAppSource.indexOf("return <BootSplash />;", gameAppSource.indexOf("if (!ready) {")),
+    );
     assert.ok(
-      gameAppSource.includes('if (!ready || screens === null) {') &&
+      gameAppSource.includes("if (!ready) {") &&
         gameAppSource.includes("return <BootSplash />;"),
       "the boot !ready gate keeps the BootSplash",
+    );
+    assert.ok(
+      !bootGate.includes("screens === null") &&
+        !gameAppSource.includes("if (!ready || screens === null)"),
+      "the boot gate must not wait on screen discovery",
     );
     // Phase 0 slice 1: `export type Drop` moved verbatim to
     // src/game/shell-helpers.ts, so the segment ended at the next
@@ -371,7 +384,7 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       "boot must not read the persisted Cold Trail flag for its landing (368 rule)",
     );
     assert.ok(
-      gameAppSource.includes("writeColdTrailOpen(true); setColdTrailOpen(true);"),
+      frameHomeSource.includes("writeColdTrailOpen(true); ctx.setColdTrailOpen(true);"),
       "opening Cold Trail must persist the flag",
     );
     // Step 14 (TD-06.10): the leave wiring is split — the host
@@ -497,12 +510,18 @@ describe("arena Phase 2 (PR #532): boundary-less hosts and notice timing", () =>
   });
 
   it("F4: every AgeProfileSettings render site renders inside MapErrorBoundary", () => {
-    // TD-06.19c: one site moved to the frame helper (subjects
-    // branch); the other stays in the composer (Home).
+    // TD-06.19d: both sites live in frame helpers — subjects in
+    // frame-sessions, Home in frame-home. The composer no longer
+    // mounts either.
     const sites =
-      gameAppSource.split('<MapErrorBoundary surface="Age settings">').length - 1 +
+      frameHomeSource.split('<MapErrorBoundary surface="Age settings">').length - 1 +
       frameSessionsSource.split('<MapErrorBoundary surface="Age settings">').length - 1;
     assert.equal(sites, 2, "both settings sites (subjects branch and Home) are wrapped");
+    assert.equal(
+      gameAppSource.split('<MapErrorBoundary surface="Age settings">').length - 1,
+      0,
+      "the composer does not mount Age settings itself",
+    );
   });
 
   it("F4: JournalPlayer is wrapped in its fail-closed local boundary, so Home survives its chunk failure", () => {

@@ -57,6 +57,8 @@ const gameApp = read("../../routes/-game-app.tsx");
 // (src/components/frame-sessions.tsx); the composer calls
 // fillSessionFrame once after the boot gate.
 const frameSessions = read("../../components/frame-sessions.tsx");
+// TD-06.19d: Home's card tap lives in frame-home.tsx.
+const frameHome = read("../../components/frame-home.tsx");
 // TD-06.16: the home surfaces (and their ResetHistoryControl renders)
 // live in Choose (choose.tsx) now.
 const choose = read("../../components/choose.tsx");
@@ -288,15 +290,15 @@ describe("resume control on the Why Learn screens (defect 2, amendment)", () => 
     assert.ok(body.includes("writeLoopOpen(true);"), "it records the open flag, as the card's tap did");
     assert.ok(body.includes("setLoopOpen(true);"), "it opens the loop, as the card's tap did");
     assert.ok(
-      gameApp.includes('onLoop={withCardTap("mystery", () => {'),
+      frameHome.includes('onLoop={ctx.withCardTap("mystery", () => {'),
       "Home's card routes to the shared tap-in (no second implementation)",
     );
-    const loopStart = gameApp.indexOf('onLoop={withCardTap("mystery"');
-    const loopHandler = gameApp.slice(loopStart, gameApp.indexOf("})}", loopStart));
-    assert.ok(loopHandler.includes("openGeoDetective();"), "the card's tap-in is the shared one");
+    const loopStart = frameHome.indexOf('onLoop={ctx.withCardTap("mystery"');
+    const loopHandler = frameHome.slice(loopStart, frameHome.indexOf("})}", loopStart));
+    assert.ok(loopHandler.includes("ctx.openGeoDetective();"), "the card's tap-in is the shared one");
     assert.ok(
       loopHandler.includes("peekLoopProgress().inProgress") &&
-        loopHandler.includes("askAgeFirst(() => {"),
+        loopHandler.includes("ctx.askAgeFirst(() => {"),
       "ask-first amendment: the card's resume offer asks first when no band is set",
     );
   });
