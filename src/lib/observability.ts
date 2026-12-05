@@ -1828,9 +1828,13 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
       // §4.1: this session's parsed snapshot, taken once at creation.
       // The raw-UA device slot is gone from the trail (§4.1).
       runtime: runtimeFacts(),
-      // §2.2: state stamps start false; the listener installed below
-      // (same init) updates them at every transition from here on.
-      bgTerminal: false,
+      // §2.2: bgTerminal starts from the visibility observed at creation.
+      // A tab that boots already hidden never fires visibilitychange, so
+      // a hardcoded false would stamp that kill as a foreground kill.
+      // No document, or a visible one, stays false — nothing is claimed
+      // that was not observed. trailStuck is still written only on a
+      // later transition. vis still means this build tracks visibility.
+      bgTerminal: documentHiddenNow(),
       trailStuck: false,
       // [GRAFT] This build installs visibility tracking in this same
       // init() — the marker is what licenses the vis-gated false in
@@ -1839,6 +1843,20 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
     };
     persist();
     installVisibilityTracking();
+  }
+
+  function documentHiddenNow(): boolean {
+    try {
+      const doc =
+        deps.document !== undefined
+          ? deps.document
+          : typeof document !== "undefined"
+            ? document
+            : null;
+      return !!doc && doc.visibilityState === "hidden";
+    } catch {
+      return false;
+    }
   }
 
   /**

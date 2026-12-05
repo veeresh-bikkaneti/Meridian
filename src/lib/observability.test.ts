@@ -596,6 +596,62 @@ test("visibility: absent document degrades silently (node --test has no DOM)", (
   assert.equal(obs.getBreadcrumb()?.lastMilestone, "boot_start");
 });
 
+test("#342: a tab booted already hidden does not stamp a foreground kill", () => {
+  const doc = makeDocument();
+  doc.visibilityState = "hidden";
+  const store = makeStorage();
+  const { transport, beacons } = makeTransport(true);
+  const prev = createObservability({
+    storage: store,
+    transport,
+    document: doc,
+    endpoint: "https://example.com/ingest",
+    now: () => 2000,
+    randomId: () => "hid-boot",
+    device: DEVICE,
+    buildId: "b",
+    isUnclean: () => false,
+  });
+  prev.init();
+  const stored = JSON.parse(store.getItem(BREADCRUMB_KEY) as string) as {
+    bgTerminal?: boolean;
+    vis?: boolean;
+  };
+  assert.equal(stored.vis, true, "the visibility marker is unchanged");
+  assert.equal(stored.bgTerminal, true, "hidden at creation is the terminal state");
+  prev.recordMilestone("game_loaded");
+  store.setItem(CLEAN_EXIT_KEY, "0");
+
+  const nextStore = makeStorage(Object.fromEntries(store.raw));
+  const next = createObservability({
+    storage: nextStore,
+    transport,
+    document: makeDocument(),
+    endpoint: "https://example.com/ingest",
+    now: () => 3000,
+    randomId: () => "hid-next",
+    device: DEVICE,
+    buildId: "b",
+    isUnclean: () => true,
+  });
+  next.init();
+  assert.equal(beacons.length, 1);
+  const event = JSON.parse(beacons[0].body) as ObservabilityEvent;
+  assert.equal(event.type, "suspected_crash");
+  assert.equal(event.bgTerminal, true, "a hidden-tab kill is not stamped as a foreground kill");
+  assert.notEqual(
+    classifyCrashVerdict({
+      type: "suspected_crash",
+      lastMilestone: event.lastMilestone,
+      bgTerminal: event.bgTerminal === true,
+      buildReplaced: event.buildReplaced === true,
+      trailStuck: event.trailStuck === true,
+      lcV: typeof event.lcV === "string" ? event.lcV : undefined,
+    }).whyKey,
+    "fg_kill_current",
+  );
+});
+
 test("visibility: a backgrounded trail classifies the next-boot suspected_crash", () => {
   // Full runtime path: game session -> backgrounded -> killed (no pagehide)
   // -> next boot emits suspected_crash with lastMilestone "backgrounded".
