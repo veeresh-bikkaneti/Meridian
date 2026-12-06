@@ -22,7 +22,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { buildSync } from "esbuild";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -271,5 +271,104 @@ describe("MapErrorBoundary on ErrorScreen embedded (PR 3 Step 3.9)", () => {
     } finally {
       browser.restore();
     }
+  });
+});
+
+/**
+ * Static fallback chunk (older-iPhone map load): when the MapLibre
+ * chunk fails to load, times out, or fails to parse, the satellite
+ * map HOST swaps in ScoutFallbackMap instead of leaving the player on
+ * this boundary's reload card (a parse failure reloads into the same
+ * failure forever). These tests drive the host's real boundary class
+ * and the host function's real element tree, plus source pins for the
+ * preload and the unhooked static import.
+ */
+type HostModule = {
+  MapChunkBoundary: new (props: { children: ReactNode; fallback: ReactNode }) => {
+    state: { error: Error | null };
+    render: () => ReactNode;
+  };
+  SatelliteMapHost: (props: Record<string, unknown>) => {
+    type: unknown;
+    props: { fallback: { props: { children: { props: Record<string, unknown> } } }; children: unknown };
+  };
+};
+
+let hostPromise: Promise<HostModule> | undefined;
+function loadHost(): Promise<HostModule> {
+  hostPromise ??= (async () => {
+    const dir = mkdtempSync(join(tmpdir(), "map-host-test-"));
+    const entry = join(dir, "entry.tsx");
+    writeFileSync(
+      entry,
+      `export { MapChunkBoundary, SatelliteMapHost } from ${JSON.stringify(join(here, "../map/satellite-map-host.tsx"))};`,
+    );
+    const outfile = join(dir, "bundle.mjs");
+    buildSync({
+      entryPoints: [entry],
+      bundle: true,
+      platform: "node",
+      format: "esm",
+      outfile,
+      banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" },
+      alias: {
+        react: dirname(req.resolve("react/package.json")),
+        "react-dom": dirname(req.resolve("react-dom/package.json")),
+        scheduler: dirname(req.resolve("scheduler/package.json")),
+      },
+      loader: { ".css": "empty" },
+      logLevel: "silent",
+    });
+    return (await import(pathToFileURL(outfile).href)) as HostModule;
+  })();
+  return hostPromise;
+}
+
+describe("SatelliteMapHost chunk-failure fallback (static fallback chunk)", () => {
+  it("MapChunkBoundary renders children until an error, then the fallback", async () => {
+    const mod = await loadHost();
+    const boundary = new mod.MapChunkBoundary({ children: "MAP", fallback: "FALLBACK" });
+    assert.equal(boundary.render(), "MAP");
+    boundary.state = { error: new SyntaxError("Unexpected token '{'") };
+    assert.equal(boundary.render(), "FALLBACK");
+  });
+
+  it("the host wires the fallback with the map's own marks/spot/reveal/aim props", async () => {
+    const mod = await loadHost();
+    const marks = [{ lon: 1, lat: 2, tone: "pin" }];
+    const spot = { lon: 3, lat: 4 };
+    const onAim = () => {};
+    const tree = mod.SatelliteMapHost({
+      edition: "country",
+      regionName: "Testland",
+      marks,
+      spot,
+      variation: { some: "variation" },
+      onAim,
+    });
+    assert.equal(tree.type, mod.MapChunkBoundary, "host renders through MapChunkBoundary");
+    const fallbackProps = tree.props.fallback.props.children.props;
+    assert.equal(fallbackProps.marks, marks);
+    assert.equal(fallbackProps.spot, spot);
+    assert.equal(fallbackProps.revealed, true, "variation present means revealed, as in the in-map render");
+    assert.equal(fallbackProps.onAim, onAim);
+  });
+
+  it("source pins: fallback preloads before MapLibre, no reload, no static import in the map chunk", () => {
+    const hostSource = readFileSync(join(here, "../map/satellite-map-host.tsx"), "utf8");
+    assert.ok(
+      hostSource.includes('void import("@/map/scout-fallback")'),
+      "host preloads the fallback chunk at module load",
+    );
+    assert.ok(!hostSource.includes("location.reload"), "host never reloads on a chunk failure");
+    const mapSource = readFileSync(join(here, "../map/satellite-map.tsx"), "utf8");
+    assert.ok(
+      !/import\s*\{\s*ScoutFallbackMap\s*\}\s*from/.test(mapSource),
+      "satellite-map must not statically import ScoutFallbackMap (it would join the MapLibre chunk)",
+    );
+    assert.ok(
+      mapSource.includes('import("./scout-fallback.tsx")'),
+      "satellite-map lazy-loads the fallback for its in-map paths",
+    );
   });
 });
