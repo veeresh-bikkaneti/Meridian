@@ -1,13 +1,14 @@
 import { test, expect } from "playwright/test";
 import {
   serveBuiltArtifact,
-  spotViewportPoint,
+  settledSpotViewportPoint,
   tapHitsMap,
   commitPin,
   readPhase,
   dismissTileOverlayIfPresent,
   loopNameIndex,
   openMysteryPlaceId,
+  startCountryRun,
 } from "./helpers";
 import {
   installSfxStub,
@@ -127,8 +128,24 @@ function wrongQueries(targetId: string, count = 5): string[] {
 }
 
 test("home: card tap fires on gesture-created context; toggle persists and silences", async ({
+  context,
   page,
 }) => {
+  // Precondition: "Resume your case" gates on an active age profile
+  // (ask-age-first); seed one so the second tap enters GeoDetective
+  // instead of opening the age-picker modal.
+  await context.addInitScript(() => {
+    localStorage.setItem(
+      "meridian.ageProfile.v1",
+      JSON.stringify({
+        status: "active",
+        band: "10-18",
+        updatedAt: new Date().toISOString(),
+        changeCount: 0,
+        schemaVersion: 2,
+      }),
+    );
+  });
   await page.goto(BASE);
   const dossier = page.getByRole("button", { name: /Solve a mystery|Resume your case/ });
   await expect(dossier).toBeVisible({ timeout: 30_000 });
@@ -306,7 +323,10 @@ test("globe spin: NO loop texture (disabled per Veeresh 2026-10-06)", async ({
 
 test("streak milestone: crossing 10 plays the small cheer", async ({ page }) => {
   test.slow(); // reload-restore round-trip plus a full reveal
-  await startGlobeAim(page);
+  // Use the flat Country edition so every deal is on the visible map
+  // (no far-side Globe occlusion).
+  await page.goto(NO_IDLE);
+  await startCountryRun(page, "France");
 
   // Isolate the cheer: the first-win fanfare shares the C-major triad, so
   // mark it celebrated — this bank must voice only the milestone cheer.
@@ -327,7 +347,7 @@ test("streak milestone: crossing 10 plays the small cheer", async ({ page }) => 
   await dismissTileOverlayIfPresent(page);
 
   // The exact spot is a guaranteed hit (distance ~0).
-  const spot = await spotViewportPoint(page);
+  const spot = await settledSpotViewportPoint(page);
   expect(spot, "the true spot must project").not.toBeNull();
   expect(await tapHitsMap(page, spot!.x, spot!.y)).toBe(true);
 
@@ -338,9 +358,19 @@ test("streak milestone: crossing 10 plays the small cheer", async ({ page }) => 
   expect(["story", "done"]).toContain(phase);
 
   // Small cheer: deterministic C5→E5→G5 triangle triad, staggered 70 ms.
-  // (The endless game wires no ring/win sounds, so the triad is the cheer.)
-  const freshFreqs = (await oscRecords(page)).slice(before.length).map((o) => o.freq);
-  for (const f of [523.25, 659.25, 783.99]) {
-    expect(freshFreqs).toContain(f);
-  }
+  // playWin() voices square-wave C5/E5/G5 on every hit, so filter to
+  // triangle oscillators and poll until all three staggered notes land.
+  const triad = [523.25, 659.25, 783.99];
+  await expect
+    .poll(
+      async () => {
+        const fresh = (await oscRecords(page))
+          .slice(before.length)
+          .filter((o) => o.type === "triangle")
+          .map((o) => o.freq);
+        return triad.every((f) => fresh.includes(f));
+      },
+      { timeout: 10_000 },
+    )
+    .toBe(true);
 });

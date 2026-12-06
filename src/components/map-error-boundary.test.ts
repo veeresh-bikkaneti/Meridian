@@ -24,6 +24,9 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const boundarySource = readFileSync(join(here, "map-error-boundary.tsx"), "utf8");
 const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
+// TD-06.20b: refreshForNewBuild lives in the run-flow hook beside
+// the composer now.
+const runFlowSource = readFileSync(join(here, "../routes/-game-app/use-run-flow.ts"), "utf8");
 // TD-06.19c: the GeoDetective / Cold Trail render sites live in the
 // frame helper now (src/components/frame-sessions.tsx).
 const frameSessionsSource = readFileSync(join(here, "frame-sessions.tsx"), "utf8");
@@ -118,8 +121,8 @@ describe("#210 boundary probes staleness and routes to the update prompt", () =>
       "the boundary must use the shared stale-refresh key",
     );
     assert.ok(
-      gameAppSource.includes("setSessionStorageItem(STORAGE_KEYS.staleRefresh, Date.now())"),
-      "game-app must arm the same guard through the registry def (STORAGE_KEYS.staleRefresh carries the shared key)",
+      runFlowSource.includes("setSessionStorageItem(STORAGE_KEYS.staleRefresh, Date.now())"),
+      "the run-flow hook's refreshForNewBuild must arm the same guard through the registry def (STORAGE_KEYS.staleRefresh carries the shared key)",
     );
     const probe = segment(boundarySource, "private startStaleProbe", "private focusAlert");
     assert.ok(

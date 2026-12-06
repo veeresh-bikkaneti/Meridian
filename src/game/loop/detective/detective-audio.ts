@@ -505,6 +505,20 @@ export function detectiveCanAutoPlay(): boolean {
   return shouldAutoPlayReadAloud(getReadAloudPref(), true, soundOn);
 }
 
+/** The browser's own record of a prior user activation (#478): a gesture
+ * that happened before this player existed — the tap that opened the
+ * case — already satisfies the autoplay gesture requirement, so the
+ * player must not re-wait for another one. Absent (Node, older browsers)
+ * this is false, and today's listener behaviour stands unchanged. */
+function hasPriorGesture(): boolean {
+  const activation = (
+    globalThis as {
+      navigator?: { userActivation?: { hasBeenActive?: unknown } };
+    }
+  ).navigator?.userActivation;
+  return activation?.hasBeenActive === true;
+}
+
 export function createDetectiveSpeech(
   opts: DetectiveSpeechOptions = {},
 ): DetectiveSpeechPlayer {
@@ -570,7 +584,7 @@ export function createDetectiveSpeech(
   let disposed = false;
 
   /* -- first-gesture unlock (default clip player only) --------------- */
-  let gestureUnlocked = false;
+  let gestureUnlocked = hasPriorGesture();
   let gestureWaiters: Array<() => void> = [];
   let gestureListenerArmed = false;
   function armGestureListener(): void {

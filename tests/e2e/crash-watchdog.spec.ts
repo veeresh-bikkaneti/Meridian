@@ -20,8 +20,9 @@ import { serveBuiltArtifact, APP_NO_IDLE } from "./helpers";
  * (c) stale build -> the app's own "A new version of Meridian is available."
  *     refresh UI wins; the watchdog stands down (the app booted fine, so
  *     __meridian_ready is set, and the stale copy is an explicit watchdog
- *     stand-down signal too). The chunk-load failure emits nothing to the
- *     observability pipeline (see the note in the test).
+ *     stand-down signal too). Under #532 (shouldReportChunkFailure), a
+ *     first-time chunk failure stays silent for js_error and emits only
+ *     recovery_outcome: "stood_down".
  * (d) no double-report -> a previous kill's state (seeded cleanExit="0" +
  *     breadcrumb, mirrored from observability.spec.ts) makes the app emit
  *     exactly one suspected_crash on boot and none on reload; the watchdog
@@ -161,7 +162,7 @@ test("WebGL-less device: fallback shows the tailored no-WebGL copy", async ({ co
   await page.close();
 });
 
-test("stale build: the app's refresh UI wins, the watchdog stands down, and the chunk error emits one js_error", async ({
+test("stale build: the app's refresh UI wins, the watchdog stands down, and a first-time chunk error emits recovery_outcome stood_down only", async ({
   context,
 }) => {
   await serveBuiltArtifact(context);
@@ -198,25 +199,19 @@ test("stale build: the app's refresh UI wins, the watchdog stands down, and the 
   });
   await expect(page.getByRole("button", { name: "Refresh" })).toBeVisible();
 
-  // The chunk failure emits exactly one js_error to the observability
-  // pipeline (openRun's catch calls setStartError AND emits — the
-  // previously-silent error class). The watchdog still stands down: no
-  // boot_failure. The breadcrumb trail in sessionStorage still carries
+  // Under #532 (shouldReportChunkFailure), a first-time chunk failure
+  // without a prior chunkReloadNotice stays silent for js_error and
+  // resolves the recovery marker with recovery_outcome: "stood_down".
+  // The breadcrumb trail in sessionStorage still carries
   // "data_chunk_load_start" in its history — that history is what a
   // *later* kill's next boot would carry inside suspected_crash.
-  // Slice 2 (PR-time pin update, Liz's word 2026-10-26): the run-start
-  // stand-down now also resolves the recovery marker, ingesting exactly
-  // one recovery_outcome (stood_down) alongside the one js_error.
   await page.waitForTimeout(8_000);
-  expect(ingested).toHaveLength(2);
-  expect(ingested[0].type).toBe("js_error");
-  expect(ingested[1].type).toBe("recovery_outcome");
+  expect(ingested).toHaveLength(1);
+  expect(ingested[0].type).toBe("recovery_outcome");
   expect(
-    (ingested[1] as { recoveryOutcome?: string }).recoveryOutcome,
+    (ingested[0] as { recoveryOutcome?: string }).recoveryOutcome,
   ).toBe("stood_down");
-  expect((ingested[0].error as { message: string }).message).toContain(
-    "Could not load places for Globe",
-  );
+  expect(ingested.filter((e) => e.type === "js_error")).toHaveLength(0);
   // Assert on the breadcrumb HISTORY, not lastMilestone:
   // recordMilestone (src/lib/observability.ts:1451–1471) is
   // last-write-wins, and a menu remount legitimately records
@@ -242,10 +237,9 @@ test("stale build: the app's refresh UI wins, the watchdog stands down, and the 
   await expect(page.locator("#mv")).toHaveCount(0);
   await expect(page.getByText(GENERIC_HEADING, { exact: true })).toHaveCount(0);
   // The watchdog stood down: no boot_failure was ever emitted (the
-  // js_error plus the stood_down recovery_outcome are the only
-  // ingestions).
+  // stood_down recovery_outcome is the only ingestion).
   expect(ingested.filter((e) => e.type === "boot_failure")).toHaveLength(0);
-  expect(ingested).toHaveLength(2);
+  expect(ingested).toHaveLength(1);
 
   await page.close();
 });
