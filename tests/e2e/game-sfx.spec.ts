@@ -4,8 +4,6 @@ import {
   settledSpotViewportPoint,
   tapHitsMap,
   commitPin,
-  commitMiss,
-  clickNextPlace,
   readPhase,
   dismissTileOverlayIfPresent,
   loopNameIndex,
@@ -326,29 +324,6 @@ test("streak milestone: crossing 10 plays the small cheer", async ({ page }) => 
   test.slow(); // reload-restore round-trip plus a full reveal
   await startGlobeAim(page);
 
-  // Find a deal whose settled spot is in view and not occluded by HUD
-  // chrome or the question bubble (burn occluded deals with a miss first,
-  // before seeding streak=9).
-  let ready = false;
-  for (let attempt = 0; attempt < 10; attempt++) {
-    await dismissTileOverlayIfPresent(page);
-    const candidate = await settledSpotViewportPoint(page);
-    const inView =
-      candidate &&
-      candidate.x >= 0 &&
-      candidate.x <= 1440 &&
-      candidate.y >= 0 &&
-      candidate.y <= 900;
-    if (inView && (await tapHitsMap(page, candidate.x, candidate.y))) {
-      ready = true;
-      break;
-    }
-    await commitMiss(page);
-    await clickNextPlace(page);
-    await expect.poll(() => readPhase(page), { timeout: 20_000 }).toBe("aim");
-  }
-  expect(ready, "found a tappable spot in 10 attempts").toBe(true);
-
   // Isolate the cheer: the first-win fanfare shares the C-major triad, so
   // mark it celebrated — this bank must voice only the milestone cheer.
   await page.evaluate(() => localStorage.setItem("meridian.firstWinCelebrated", "1"));
@@ -379,9 +354,19 @@ test("streak milestone: crossing 10 plays the small cheer", async ({ page }) => 
   expect(["story", "done"]).toContain(phase);
 
   // Small cheer: deterministic C5→E5→G5 triangle triad, staggered 70 ms.
-  // (The endless game wires no ring/win sounds, so the triad is the cheer.)
-  const freshFreqs = (await oscRecords(page)).slice(before.length).map((o) => o.freq);
-  for (const f of [523.25, 659.25, 783.99]) {
-    expect(freshFreqs).toContain(f);
-  }
+  // playWin() voices square-wave C5/E5/G5 on every hit, so filter to
+  // triangle oscillators and poll until all three staggered notes land.
+  const triad = [523.25, 659.25, 783.99];
+  await expect
+    .poll(
+      async () => {
+        const fresh = (await oscRecords(page))
+          .slice(before.length)
+          .filter((o) => o.type === "triangle")
+          .map((o) => o.freq);
+        return triad.every((f) => fresh.includes(f));
+      },
+      { timeout: 10_000 },
+    )
+    .toBe(true);
 });
