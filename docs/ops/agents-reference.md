@@ -219,3 +219,237 @@ gate and narrow context resolution, and ahead of model tier. See
   with status one of `queued`, `running`, `blocked`, `ready_for_review`,
   `verified`, `closed`. A child's claim is unverified until checked
   against its evidence.
+
+
+## K. Tiers: match the process to the task
+
+| Tier | Scope | Process |
+| :--- | :--- | :--- |
+| **0 Direct** | Docs, the branch's own status file, config, copy that is not locked | Make the change, run the gates. |
+| **1 Solo TDD** | One bug, one function, a clear repro | Failing test first, then the minimal fix. |
+| **2 Council** | New feature or module, 3+ files, API/storage/schema, `src/game/data/`, security or privacy | `docs/ops/agent-council-protocol.md` |
+
+Unsure → Tier 2. An owner-set tier wins. Never Tier 0: locked copy (owner's
+word for that exact change) and changes to this file, prompts, skills or
+seat definitions (eval discipline, reference §E).
+
+## L. Token economy
+
+Tokens are the budget. Spend them on judgment, never on re-reading.
+
+- **YAGNI.** Build only what a current promise needs. No speculative files,
+  flags, helpers, abstractions or "for later" options. Three plain lines beat
+  a premature helper. Delete what nothing uses.
+- **Levers, in order of saving:** (1) the tier gate: no council a task does
+  not need; (2) narrow context: search, then read the lines you need, never
+  whole trees; check the knowledge graph (§7) before opening files;
+  (3) delegation: a helper's reading stays in the helper's context and only
+  its conclusion comes back; (4) model choice.
+- **Model rule.** The orchestrator uses the strongest model the builder can
+  afford. Worker roles (tester, pen tester, UAT, visual tester, workflow
+  tester, and developer for execution-shaped work) use cheaper capable
+  models, orchestrated as helper agents. Design, review and security calls go
+  to a council of experts that reads summaries and diffs, not bulk output.
+  Never write a vendor or model name into a plan, prompt or doc.
+- **Pay for facts once.** Shared measurements (diffs, counts, greps, gate
+  results) are computed once into an evidence pack; seats and helpers cite it
+  and never re-measure it.
+- **Budget caps** are one shared cap per task, parent and every helper
+  combined:
+
+  | Tier | Cap |
+  | :--- | :--- |
+  | 0 | 25k tokens |
+  | 1 | 100k tokens |
+  | 2 | 400k tokens |
+
+  At the cap: stop and report `BUDGET EXCEEDED` with what is done, what
+  remains and the evidence. No meter exists in this repo, so state an
+  estimate and its uncertainty; never present an estimate as a reading.
+  Splitting work to dodge a cap is a violation. The cap never skips a gate.
+- **Reports are short.** Verdict or outcome first, numbered findings, no
+  preamble, no recap. One complete report, no "also found" follow-ups.
+
+**Orchestrating helpers?** Read `docs/ops/orchestration.md` first. It is part of this file for precedence, like the reference.
+
+**Running an audit?** Use docs/ops/project-audit-checklist.md. AGENTS.md wins if they differ.
+
+### Testing on a budget (owner, 2026-11-11)
+
+The full regression and a full council cost hours of tokens. Test narrowly
+and let CI carry the bulk.
+
+1. **CI runs the full suite.** GitHub Actions (unit, build, `e2e`, and the
+   `Detective e2e` workflow on head and main) costs no tokens. Agents read
+   each run once, when it finishes. No polling, no reruns to "check again".
+   A CI run that matches main's known failures satisfies the §9 E2E gate.
+2. **Locally, run only what the change touches:** the unit tests for the
+   touched area, plus the browser specs that reproduce the bug. Never the
+   full Playwright suite on a builder's machine unless the owner asks.
+3. **Council only for content and spec changes.** A bug fix gets one seat,
+   a test-only change gets none. A spec or content change still gets its
+   subject-expert and age-band educator review before it merges.
+4. **One review pass per PR.** A re-review reads only what changed since the
+   last pass.
+5. **Holmes and Watson smoke set.** For a detective change, run these four
+   browser projects locally, `--workers=1`:
+
+   ```
+   npx playwright test --workers=1 --project=detective-owner-spec \
+     --project=detective-selection-read --project=detective-tapmode-selection \
+     --project=detective-watson-walk
+   ```
+
+   Add the spec that hits the bug if it is not one of these.
+
+None of this relaxes §2's merge authority, and the owner's rule stands: no
+merge of untested code. "Tested" means the targeted local run plus a CI run that
+matches main.
+
+## M. Council seats
+
+A *seat* is one agent session (any tool, at the model tier the seat calls
+for) with one persona and one lens. One agent may hold several seats on a
+small task, except Councilor C, who is always a separate agent.
+
+| Seat | Model tier | Job |
+| :--- | :--- | :--- |
+| **Chair** | Strongest affordable | Architecture, security, scope, tie-breaks, veto, sign-off. Reads summaries, not bulk files. |
+| **Councilor A** | Cheaper capable | Acceptance criteria as Given-When-Then, from the child's view. |
+| **Councilor B** | Cheaper capable | Turns A's criteria into failing tests and contracts. Tests only. |
+| **Councilor C** | Cheaper capable, separate agent | Adversary: assumptions, edge cases, scope creep. Ends with `CHALLENGE: <reasons>` or `NO OBJECTION`. |
+| **Experiential seat** (panels) | Cheaper capable | Uses the thing end to end as a player or reader. Votes only with artifacts (timed log and captures). |
+
+- A **council** designs one Tier 2 task and signs its manifest. A **panel**
+  reviews a PR's final tip. Different bodies; neither stands in for the
+  other.
+- Seats are staffed from persona files loaded verbatim. A seat with no
+  persona file is **VACANT**, never improvised.
+- Panel reviews run the token-optimised seating loop in
+  [`docs/ops/council-panel-loop.md`](docs/ops/council-panel-loop.md): one
+  evidence pack, parallel clean-context seats, a convergence brake, the
+  experiential seat last, scoped re-votes.
+- **Findings standard.** A finding names a concrete input or path, the
+  expected behaviour, the wrong result, and evidence, labelled
+  `[measured]`, `[inferred]` or `[guess]`. No concrete case, no finding. An
+  "owner decided" claim cites the owner's words and date.
+
+## N. Loop engineering
+
+Every task runs one bounded loop:
+
+```text
+plan → one bounded edit → observe the real result → compare with the
+done condition → pass, correct, or stop and escalate
+```
+
+- **Plan first.** Tier 2 uses the manifest; Tier 0/1 use the task capsule
+  (reference, §F) in the PR body or the branch status file. Update the plan
+  when evidence changes scope.
+- **Cycle cap: 5** edit-and-verify cycles per task, shared with every helper;
+  child work never resets it. A re-run forced by proven environment flake
+  (passes when run alone, or fails the same way on main) is not a cycle.
+- **Retries need new evidence** or a changed approach. Repeating and hoping
+  is a stop.
+- **Debate cap: 2 challenge rounds.** Then the Chair decides and records the
+  objection verbatim for the owner.
+- **Convergence brake.** Two seats blocking on the same defect → dispatch the
+  cure now; nobody re-reviews the doomed tip.
+- **Scoped re-vote.** After a cure, only the seats whose surface it touched,
+  plus every seat that blocked, vote again. Records-only cures convert on
+  read-back. Re-measure the delta only.
+- **Stop conditions.** Cap reached, blocked on access, a missing file, or an
+  owner-reserved decision: report in one line and stop. Do not loop.
+- **Done is evidence**, never an agent saying "done".
+- **Handoff note.** Every run ends by updating the branch status file with:
+  done, next step, open questions, and what was ruled out, so a cold agent
+  can resume from it alone.
+
+## O. Knowledge graph maintenance
+
+[`docs/knowledge/graph.json`](docs/knowledge/graph.json) is a small map of
+what exists and how it connects: branches, specs, governing docs and owner
+decisions as nodes; `documents`, `governs`, `depends-on`, `supersedes` and
+`decided-by` as edges. It exists to save tokens: look up where something is
+and what it depends on before you open files.
+
+- **Read it first** when a task asks "where is", "what depends on" or "what
+  did the owner decide".
+- **Integrator-only writes.** Branches never edit `graph.json` (one shared
+  file would collide across parallel branches). A branch lists the nodes and
+  edges it adds or changes in its status file under `## Graph`; the
+  integrator folds them in when the branch merges.
+- **Owner decisions are cited.** A `decision` node carries the owner's words
+  and date. Never mark a decision from a summary.
+- **Supersede, never delete.** A replaced node gets a `supersedes` edge from
+  its replacement.
+- **The graph is checked.** `scripts/knowledge-graph.test.mjs` (part of
+  `npm test`) fails on duplicate ids, edges to unknown nodes, paths that do
+  not exist, or decisions without a source.
+- **Keep it small (YAGNI).** Add a node only when an agent would otherwise
+  search for it. No place data in the graph: places live in the game data.
+
+## P. Quality gates (all mandatory for a PR)
+
+- `npx tsc --noEmit` clean.
+- `npm test` green (scripts and src unit suites; not the worker suite).
+- `npm run test:worker` green; a PR touching `workers/` also needs
+  `npm run typecheck:worker` clean.
+- `node scripts/lint-cards.mjs` prints GATE PASSED.
+- `npm run build:pages` green.
+- Playwright E2E (`tests/e2e/`) against the built artifact via
+  `serveBuiltArtifact` (`127.0.0.1:4123/Meridian/`), run with
+  `--workers=1`, one run at a time per machine. Call a failure a regression
+  only after a lone re-run fails too.
+
+Verification rules (target revision, PASS/FAIL/NOT RUN/UNVERIFIED reports,
+an unavailable checker) are in the reference, §G.
+
+## Q. Local markdown knowledge base
+
+This repo keeps a local markdown knowledge base in `raw/` and `wiki/`,
+following the [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f).
+
+`raw/` is the source of truth. Never modify files inside `raw/`.
+
+`wiki/` is the maintained, interlinked markdown layer between readers
+and the raw sources. It holds `index.md`, `log.md`, `overview.md`, and
+the `sources/`, `entities/`, `concepts/`, and `analyses/` folders.
+
+### Strict Citation Rule (mandatory)
+
+Every factual claim, number, quote, or code reference written in
+`wiki/` MUST include an inline source pointer to the exact raw file
+and location, for example `(source: raw/filename.md#section-or-line)`
+or `(source: raw/doc.pdf, p. 4)`. Never summarize away exact figures
+without linking back to where they live.
+
+### Ingest
+
+When a new file is added to `raw/`:
+
+1. Read the new file in `raw/`.
+2. Write a summary in `wiki/sources/` with full inline citations.
+3. Create or update relevant pages in `wiki/entities/` and
+   `wiki/concepts/` using `[[wikilinks]]` and source citations.
+4. Update `wiki/index.md`.
+5. Append a timestamped entry `## [YYYY-MM-DD] ingest | Title` to
+   `wiki/log.md`.
+
+### Query
+
+1. Read `wiki/index.md` first.
+2. Read the relevant `wiki/` pages.
+3. Follow the `(source: raw/...)` citations back into `raw/` whenever
+   exact numbers, code, or fine-grained details are needed.
+4. Cite both the wiki page and the raw file in the answer.
+
+### Lint
+
+Periodically check the wiki for:
+
+- uncited claims
+- broken `(source: raw/...)` file paths
+- broken `[[wikilinks]]`
+- orphan pages
+- contradictions across pages
