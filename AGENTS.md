@@ -2,7 +2,7 @@
 
 Free geography-and-learning game (Vite + React + TypeScript) for ages 7 and up. Guess places on a satellite map; every reveal shows a kid-friendly story.
 
-This file is the single source of code rules for every seat. It names roles, never a tool, vendor or model. Read `ARCHITECTURE.md` before adding or moving a file. Detail moved out of this file lives in `docs/ops/agents-reference.md`, which is part of this file for precedence: tiers (§K), token caps and testing on a budget (§L), council seats (§M), the loop (§N), the knowledge graph (§O), the full quality-gate list (§P), the local wiki rules (§Q), amendments and the Chair-lift (§A). Council protocol: `docs/ops/agent-council-protocol.md`. Orchestration: `docs/ops/orchestration.md`.
+This file is the single source of code rules for every seat. It names roles, never a tool, vendor or model. Read `ARCHITECTURE.md` before adding or moving a file. Detail moved out of this file lives in `docs/ops/agents-reference.md`, which is part of this file for precedence: tiers (§K), token caps and testing on a budget (§L), council seats (§M), the loop (§N), the knowledge graph (§O), the full quality-gate list (§P), the local wiki rules (§Q), ambiguity and reserved decisions (§B), amendments and the Chair-lift (§A). Council protocol: `docs/ops/agent-council-protocol.md`. Orchestration: `docs/ops/orchestration.md`.
 
 ## Authority and safeguards
 
@@ -33,7 +33,7 @@ This file is the single source of code rules for every seat. It names roles, nev
 - **Editions.** Globe → Country → State drill-down, never hardcoded to US states, with no place labels in the quiz editions. GeoDetective (5-guess mystery) is the one labeled-map exception.
 - **Difficulty is a fame tier** (1–5): Easy 1–2, Medium 2–4, Hard 4–5; every pool keeps a tier-≤2 anchor. A corrupt tier degrades to 3. **Hints are ON by default.**
 - **Age groups:** 7-10, 10-18, 18+. Nothing for under 7. Product decisions of record live in `docs/handbook/README.md`; mark superseded decisions, never delete them.
-- **Card rules (the six principles).** (1) History first, modern identity second. (2) Plain-spoken geography kids can picture: never elevation or coordinates. (3) One memorable hook per card. (4) Short and story-like; stats only when they teach. (5) No fabrication, ever: story and fact fields come from curated notes or the verified pipeline only. (6) No religion as belief, mythology, biology, or contested politics: places stay as architecture or geography with settled facts, balanced across traditions.
+- **Card rules (the six principles).** (1) History first, modern identity second. (2) Plain-spoken geography kids can picture: never elevation or coordinates. (3) One memorable hook per card. (4) Short and story-like; stats only when they teach. (5) No fabrication, ever: no generative fill of place data; story and fact fields come from curated notes or the verified pipeline only. (6) No religion as belief, mythology, biology, or contested politics: places stay as architecture or geography with settled facts, balanced across traditions.
 
 ## Code rules
 
@@ -61,8 +61,8 @@ f. Fix anything found in a-e, then push.
 
 | Rule | Enforcer | Docs-only? |
 | :--- | :--- | :--- |
-| One home control per screen: the brand lockup, accessible name exactly `Meridian home`; no `Home` pill in any header | `npm run lint:nav` (CI `build`); `BrandHomeButton` + `BRAND_HOME_LABEL` | no |
-| Home card grids: no empty cell, one column count per row, equal heights, Home ≥ 44×44 | `tests/e2e/home-layout.spec.ts` | no |
+| One home control per screen: the brand lockup, accessible name exactly `Meridian home`; no `Home` pill in any header; the non-brand home control remains for end-of-flow and non-header surfaces only | `npm run lint:nav` (CI `build`); `BrandHomeButton` + `BRAND_HOME_LABEL` | no |
+| Home card grids: no empty cell, one column count per row, equal heights, Home ≥ 44×44 | `tests/e2e/home-layout.desktop.spec.ts` | no |
 | Screen changes reset scroll in one shared place; Home stays sticky | `tests/e2e/home-layout.desktop.spec.ts` | no |
 | Every PR commit authored `veeresh bikkaneti <57240576+veeresh-bikkaneti@users.noreply.github.com>`; no tool names in commit messages or added lines | `npm run check:provenance` (CI `build`, PRs only) | no |
 | No measurements in place stories (numbers live in math hooks) | `npm run lint:subjects` (CI `build`) | no |
@@ -76,7 +76,6 @@ f. Fix anything found in a-e, then push.
 | Extracted hooks must not import the page back | the existing unit test that asserts this | no |
 | Test seams stay out of the shipped bundle | `npm run check:seam-bundle` | no |
 | Entry gzip stays under the cap | `npm run check:entry-size` | no |
-| Commit identity and no tool names in commits or added lines | `npm run check:provenance` (CI `build`, PRs only) | no |
 | Types and syntax clean | `npm run typecheck`, `npm run check:syntax` | no |
 | Unit tests green | `npm test` | no |
 | Composer target ≤ 800 lines | today's ceiling only, not the 800 target | **yes** |

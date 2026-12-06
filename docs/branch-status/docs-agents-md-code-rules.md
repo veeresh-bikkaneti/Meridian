@@ -26,6 +26,12 @@
 - `wc -l AGENTS.md` — 111 ≤ 120. Diff vs `origin/main`: no `src/` paths, no baseline/LIMITS/cap files, no kanban file.
 - `npm run check:provenance` — first run flagged the pointer file's name in this status file; wording fixed, re-run PASS.
 
+## Owner review fixes (head `e4a40261`, review 2026-12-06)
+- Required fix: home-grid enforcer path corrected to `tests/e2e/home-layout.desktop.spec.ts` (the old path does not exist in the repo).
+- Nits: §B pointer added to the opening list; card rule 5 restores the no-generative-fill ban on place data; duplicate commit-identity row dropped; home-control row restores the end-of-flow / non-header exception.
+- `wc -l AGENTS.md` — 110 ≤ 120. Diff vs `origin/main`: no `src/` paths, no baseline/LIMITS/cap files, no kanban file.
+- `npm run check:provenance` — PASS (re-run after the fix commit).
+
 ## Next step
 - Draft PR review by the owner. Workers Builds does not run on PR heads.
 
