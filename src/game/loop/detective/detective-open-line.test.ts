@@ -98,3 +98,69 @@ test("#478: the open line sounds when the case-opening tap already happened", as
     else delete g.navigator;
   }
 });
+
+test("#478: one voice at a time — the open line plays exactly once", async () => {
+  const g = globalThis as Record<string, unknown>;
+  const prevWindow = g.window;
+  g.window = {
+    addEventListener: (_type: string, _fn: () => void) => {},
+    removeEventListener: (_type: string) => {},
+  };
+  const prevNavigator = Object.getOwnPropertyDescriptor(g, "navigator");
+  Object.defineProperty(g, "navigator", {
+    value: { userActivation: { hasBeenActive: true, isActive: false } },
+    configurable: true,
+  });
+
+  let narratorStops = 0;
+  const narratorClaim = claimVoice(
+    "storyteller-home",
+    () => {
+      narratorStops += 1;
+    },
+    { userInitiated: false },
+  );
+  assert.notEqual(narratorClaim, null);
+
+  const { port, handles } = createFakeVoicePort({
+    soundEnabled: () => true,
+    audible: () => true,
+  });
+  setVoiceFactory(port.createVoice);
+  const player = createDetectiveSpeech({
+    caseIndex: 0,
+    loadManifest: async () => MANIFEST,
+    isSoundOn: () => true,
+    canAutoPlay: () => true,
+  });
+  try {
+    player.enqueue({ kind: "fixed", id: "lets-find-clues" });
+    await tick();
+    await tick();
+    await tick();
+    // One holder at a time: the narrator was stopped once, detective holds.
+    assert.equal(narratorStops, 1);
+    assert.equal(currentVoiceOwner(), "detective");
+    assert.equal(handles.length, 1);
+    // The line sounds once and is never cut.
+    handles[0]?.simulatePlaying();
+    handles[0]?.simulateEnded();
+    await tick();
+    await tick();
+    assert.equal(handles.length, 1);
+    assert.equal(handles[0]?.playCalls, 1);
+    assert.equal(handles[0]?.stopCalls, 0);
+    // The channel is released when the line ends; the narrator never restarts.
+    assert.equal(currentVoiceOwner(), null);
+    assert.equal(narratorStops, 1);
+  } finally {
+    player.dispose();
+    setVoiceFactory(undefined);
+    stopAllVoices();
+    narratorClaim?.release();
+    if (prevWindow === undefined) delete g.window;
+    else g.window = prevWindow;
+    if (prevNavigator) Object.defineProperty(g, "navigator", prevNavigator);
+    else delete g.navigator;
+  }
+});
