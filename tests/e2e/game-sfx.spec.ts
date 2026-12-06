@@ -1,9 +1,11 @@
 import { test, expect } from "playwright/test";
 import {
   serveBuiltArtifact,
-  spotViewportPoint,
+  settledSpotViewportPoint,
   tapHitsMap,
   commitPin,
+  commitMiss,
+  clickNextPlace,
   readPhase,
   dismissTileOverlayIfPresent,
   loopNameIndex,
@@ -127,8 +129,24 @@ function wrongQueries(targetId: string, count = 5): string[] {
 }
 
 test("home: card tap fires on gesture-created context; toggle persists and silences", async ({
+  context,
   page,
 }) => {
+  // Precondition: "Resume your case" gates on an active age profile
+  // (ask-age-first); seed one so the second tap enters GeoDetective
+  // instead of opening the age-picker modal.
+  await context.addInitScript(() => {
+    localStorage.setItem(
+      "meridian.ageProfile.v1",
+      JSON.stringify({
+        status: "active",
+        band: "10-18",
+        updatedAt: new Date().toISOString(),
+        changeCount: 0,
+        schemaVersion: 2,
+      }),
+    );
+  });
   await page.goto(BASE);
   const dossier = page.getByRole("button", { name: /Solve a mystery|Resume your case/ });
   await expect(dossier).toBeVisible({ timeout: 30_000 });
@@ -308,6 +326,29 @@ test("streak milestone: crossing 10 plays the small cheer", async ({ page }) => 
   test.slow(); // reload-restore round-trip plus a full reveal
   await startGlobeAim(page);
 
+  // Find a deal whose settled spot is in view and not occluded by HUD
+  // chrome or the question bubble (burn occluded deals with a miss first,
+  // before seeding streak=9).
+  let ready = false;
+  for (let attempt = 0; attempt < 10; attempt++) {
+    await dismissTileOverlayIfPresent(page);
+    const candidate = await settledSpotViewportPoint(page);
+    const inView =
+      candidate &&
+      candidate.x >= 0 &&
+      candidate.x <= 1440 &&
+      candidate.y >= 0 &&
+      candidate.y <= 900;
+    if (inView && (await tapHitsMap(page, candidate.x, candidate.y))) {
+      ready = true;
+      break;
+    }
+    await commitMiss(page);
+    await clickNextPlace(page);
+    await expect.poll(() => readPhase(page), { timeout: 20_000 }).toBe("aim");
+  }
+  expect(ready, "found a tappable spot in 10 attempts").toBe(true);
+
   // Isolate the cheer: the first-win fanfare shares the C-major triad, so
   // mark it celebrated — this bank must voice only the milestone cheer.
   await page.evaluate(() => localStorage.setItem("meridian.firstWinCelebrated", "1"));
@@ -327,7 +368,7 @@ test("streak milestone: crossing 10 plays the small cheer", async ({ page }) => 
   await dismissTileOverlayIfPresent(page);
 
   // The exact spot is a guaranteed hit (distance ~0).
-  const spot = await spotViewportPoint(page);
+  const spot = await settledSpotViewportPoint(page);
   expect(spot, "the true spot must project").not.toBeNull();
   expect(await tapHitsMap(page, spot!.x, spot!.y)).toBe(true);
 
