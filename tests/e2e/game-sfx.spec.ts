@@ -8,6 +8,7 @@ import {
   dismissTileOverlayIfPresent,
   loopNameIndex,
   openMysteryPlaceId,
+  startCountryRun,
 } from "./helpers";
 import {
   installSfxStub,
@@ -322,7 +323,10 @@ test("globe spin: NO loop texture (disabled per Veeresh 2026-10-06)", async ({
 
 test("streak milestone: crossing 10 plays the small cheer", async ({ page }) => {
   test.slow(); // reload-restore round-trip plus a full reveal
-  await startGlobeAim(page);
+  // Use the flat Country edition so every deal is on the visible map
+  // (no far-side Globe occlusion).
+  await page.goto(NO_IDLE);
+  await startCountryRun(page, "France");
 
   // Isolate the cheer: the first-win fanfare shares the C-major triad, so
   // mark it celebrated — this bank must voice only the milestone cheer.
