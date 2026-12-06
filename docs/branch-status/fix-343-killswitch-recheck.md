@@ -26,8 +26,20 @@ Branch: `fix/343-killswitch-recheck`. PR: draft, `Closes #343`.
   — handler guard + live `trialArmed` getter + comment fixes + pins.
   Committed 4e7707c (6 files, +160/-24).
 - G2: `fix(map): re-arm the Scout upgrade soak when the callback appears
-  after load (#343)` — helper + wiring + pins. (pending commit)
-- G3: (pending) docs.
+  after load (#343)` — helper + wiring + pins. Committed 749d93a (5 files,
+  +202/-6).
+- G3: `docs(map): name the kill-switch fire-time and post-load re-checks (#343)`
+  — feature-flags.md wording. (pending commit)
+
+## Open questions
+- None for this PR. The review loop (Veeresh's `[review]`) is the next input.
+
+## Gate results (G3)
+- Narrow tests (lifecycle + timer + arming + capability + flags): 136 pass /
+  0 fail.
+- `npm run typecheck`: PASS.
+- `npm run check:provenance`: PASSED for origin/main..HEAD.
+- Build skipped for G3: `.md` only, no bundle change (entry stays 322,218 B).
 
 ## Decisions
 - **D1 (sharpening):** the timer already reads `deps.gate.trialArmed` live at
