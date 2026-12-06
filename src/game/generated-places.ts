@@ -464,7 +464,9 @@ function assertValidRecord(
  * a regionId that is not a real chunk name can never become a file path.
  */
 function manifestRegionFor(regionId: string): ManifestRegion {
-  const region = Object.hasOwn(manifest.regions, regionId) ? manifest.regions[regionId] : undefined;
+  // hasOwnProperty.call, not Object.hasOwn: Safari 15.0–15.3 has no
+  // Object.hasOwn and this module ships to the client.
+  const region = Object.prototype.hasOwnProperty.call(manifest.regions, regionId) ? manifest.regions[regionId] : undefined;
   if (!region) {
     throw new Error(`unknown GeoNames region "${regionId}" — refusing to load a chunk`);
   }
@@ -830,7 +832,7 @@ export function poolSizeFor(edition: Edition, regionId: string): number {
   }
   const regions = manifest.regions;
   for (const chunkId of aggregateChunkIds(edition, regionId)) {
-    const region = Object.hasOwn(regions, chunkId) ? regions[chunkId] : undefined;
+    const region = Object.prototype.hasOwnProperty.call(regions, chunkId) ? regions[chunkId] : undefined;
     // The primary chunk counts only when its edition matches the request;
     // subdivision chunks are always folded into the whole-country pool.
     // Invariant: every aggregated chunk id exists in the manifest (locked by

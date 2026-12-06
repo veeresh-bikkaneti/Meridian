@@ -294,5 +294,9 @@ test("game-app wires the toggle hosts and the boot apply", () => {
   assert.ok(choose.includes('testId="high-contrast-toggle"'), "home toggle host");
   assert.ok(loaded.includes('testId="high-contrast-toggle-game"'), "in-game toggle host");
   assert.ok(toggle.includes("data-testid={testId}"), "toggle renders its testId as data-testid");
-  assert.ok(src.includes("applyPalettePreference()"), "boot apply call");
+  // TD-06.20a: the boot apply lives in the boot-effects hook now; the
+  // composer wires it by calling the hook.
+  const bootEffects = readFileSync(new URL("../routes/-game-app/use-boot-effects.ts", import.meta.url), "utf8");
+  assert.ok(bootEffects.includes("applyPalettePreference()"), "boot apply call");
+  assert.ok(src.includes("useBootEffects()"), "the composer calls the boot-effects hook");
 });

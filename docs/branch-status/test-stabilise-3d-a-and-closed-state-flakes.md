@@ -1,6 +1,12 @@
 # Branch status — test/stabilise-3d-a-and-closed-state-flakes
 
-Base: `0c00dfd6` (#662). Test code only; no product behaviour changes.
+Base: `0c00dfd6` (#662); `origin/main` merged in at `554b0e86`
+(#671). Test code only; no product behaviour changes.
+
+Note: this branch name was first used by the parallel lane whose
+3D(a) fix merged as PR #671; the branch was deleted on that merge
+and this lane re-created it for the closed-state fix. This file
+records this lane's work.
 
 ## What this branch changes
 
@@ -48,27 +54,27 @@ never committed and no DOM sampler can record it. Plain runs
 (the CI condition) are 60/60. This caveat is stated in the PR
 body; no 10/10-under-load claim is made.
 
-## 3D(a) — investigated, NOT changed in this branch
+## 3D(a) — landed by the parallel lane (PR #671)
 
-`round-loop-a11y` 3D(a) was reproduced on base (7/20 plain,
-0/20 under saturation load on this VM; CI run 47401426309 shows
-all 8 attempts missing with a 1704 ms frame gap). Two harness
-fix attempts (press from the map's zoom event; plus a 10 ms
-interval observer) did not prove out: after the Next click the
-page's main thread stalls ~1.4–1.7 s on this machine, the camera
-freezes mid-beat, and no in-page observer (rAF, zoom events, or
-timers) fires inside the 1200 ms press window. The changes were
-reverted; the file is byte-identical to base. Open owner
-questions: (1) is the post-Next stall a product bug for a `src/`
-lane, (2) or should the test's 1200 ms wall-clock press bound
-be revisited by the owner.
+This lane reproduced 3D(a) on base (7/20 plain, 0/20 under
+saturation load; CI run 47401426309: all 8 attempts missed with
+a 1704 ms frame gap) and tried two harness fixes (press from the
+map's zoom event; plus a 10 ms interval observer) that did not
+prove out — after the Next click the main thread stalls
+~1.4–1.7 s on this machine and no in-page observer fires inside
+the 1200 ms press window. Those changes were reverted here.
+The parallel lane's per-frame-clock approach merged as PR #671
+(squash `554b0e86`), and this branch carries it via the main
+merge; `tests/e2e/round-loop-a11y.spec.ts` has no diff vs main
+on this branch.
 
 ## Gates
 
 Typecheck, full unit suite, lint:arch, lint:nav, script tests,
-e2e-telemetry guard, game-app-size (unchanged), test-seams,
-provenance, build + entry-size + seam-bundle: see the PR body
-for the final tally. Composer diff vs main
+e2e-telemetry guard, e2e-registration guard, game-app-size,
+test-seams, provenance, build + entry-size + seam-bundle: run
+on the pre-merge head (all pass) and re-run on the merged head;
+see the PR for the final tally. Composer diff vs main
 (`src/routes/-game-app.tsx`) is empty. Nothing moved or renamed.
 
 Workers Builds does not run on PR heads.

@@ -43,6 +43,9 @@ import {
   setSleepForTests,
   UncorroboratedSummary,
   COUNT_BUCKET_TTL_SECONDS,
+  COUNT_OVERFLOW_KEY,
+  MAX_BUILD_KEYS,
+  MAX_ERROR_NAME_KEYS,
   evaluateHealth,
   runScheduledHealth,
   HEALTH_CRON,
@@ -1911,6 +1914,48 @@ test("counting v2: the 33rd distinct group tallies under other (hard cap 32)", a
   assert.equal(bucket.groups["other"], 1);
 });
 
+test("#342: 40 distinct error names and builds stay within the cap plus one overflow key", async () => {
+  const { store } = memoryStore();
+  const cfg = thresholdConfig({});
+  const t0 = Date.UTC(2026, 10, 3, 18, 5, 0);
+  const posted = 40;
+  for (let i = 0; i < posted; i++) {
+    const id = String(i).padStart(2, "0");
+    await recordTelemetry(
+      store,
+      validEvent({
+        type: "js_error",
+        buildId: `build-${id}`,
+        error: { name: `Name${id}`, message: "x" },
+      }) as unknown as CrashReportEvent,
+      t0,
+      cfg,
+      "corroborated",
+    );
+  }
+  const bucket = (await store.readBucket(bucketKey(hourLabelOf(t0), "js_error")))!;
+  const checks: Array<[string, Record<string, number>, number]> = [
+    ["errorNames", bucket.errorNames, MAX_ERROR_NAME_KEYS],
+    ["builds", bucket.builds, MAX_BUILD_KEYS],
+  ];
+  for (const [label, map, cap] of checks) {
+    assert.ok(
+      Object.keys(map).length <= cap + 1,
+      `${label} holds ${Object.keys(map).length} keys; cap is ${cap} plus one overflow`,
+    );
+    assert.equal(
+      map[COUNT_OVERFLOW_KEY],
+      posted - cap,
+      `${label} overflow counts the names that did not fit`,
+    );
+    assert.equal(
+      Object.values(map).reduce((a, b) => a + b, 0),
+      posted,
+      `${label} counts still add up to every posted event`,
+    );
+  }
+});
+
 test("counting v2: an old-shape bucket in KV reads back with v2 defaults", async () => {
   const { kv, store } = memoryStore();
   const key = bucketKey("2026-11-03T17", "js_error");
@@ -2214,6 +2259,7 @@ test("golden: renderDigest for the §5.3 two-event hour (full string)", async ()
       "  builds: c6853be ×1 · editions: state ×1 · regions: nebraska ×1",
       "  groups: c6853be|ios|16|phone ×1",
       "  verdicts: developer_needed/fg_kill_current ×1 · severities: S1 ×1 · modes: scout ×1 · steps: map_init_start ×1",
+      "",
       "js_error 1 · first 17:05 · last 17:05",
       "  builds: 2a0527f ×1 · editions: state ×1 · regions: nebraska ×1",
       "  groups: 2a0527f|android|unknown|phone ×1",
@@ -2222,6 +2268,33 @@ test("golden: renderDigest for the §5.3 two-event hour (full string)", async ()
       "alerts this hour: none",
     ].join("\n"),
   );
+});
+
+test("#342: digest type blocks are separated by exactly one blank line", async () => {
+  const { store } = memoryStore();
+  const cfg = thresholdConfig({});
+  const t0 = Date.UTC(2026, 10, 4, 9, 5, 0);
+  for (const type of ["suspected_crash", "boot_failure", "js_error"]) {
+    await recordTelemetry(
+      store,
+      validEvent({ type, buildId: "b1" }) as unknown as CrashReportEvent,
+      t0,
+      cfg,
+      "corroborated",
+    );
+  }
+  const digest = await renderDigest(store, t0 + HOUR_MS);
+  assert.ok(digest, "digest produced");
+  const lines = digest.split("\n");
+  const headers = lines
+    .map((line, index) => ({ line, index }))
+    .filter(({ line }) => /^(suspected_crash|boot_failure|js_error) /.test(line));
+  assert.equal(headers.length, 3, "three type blocks");
+  for (let n = 1; n < headers.length; n++) {
+    const at = headers[n].index;
+    assert.equal(lines[at - 1], "", `one blank line before ${headers[n].line}`);
+    assert.notEqual(lines[at - 2], "", `not two blank lines before ${headers[n].line}`);
+  }
 });
 
 test("digest: caps are labelled with (+N more) remainders and ties break key-asc", async () => {

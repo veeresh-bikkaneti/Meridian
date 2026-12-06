@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState, type JSX, type KeyboardEvent } from "react";
+import { lazy, Suspense, useEffect, useReducer, useRef, useState, type JSX, type KeyboardEvent } from "react";
 import { Info } from "lucide-react";
 import { Map, Marker, type GeoJSONSource, type LngLat, type ProjectionSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -20,9 +20,21 @@ import {
 } from "./region-index.ts";
 import { mountStarfield } from "./starfield.ts";
 import { buildScoutStyle } from "./scout-style.ts";
-import { ScoutFallbackMap } from "./scout-fallback.tsx";
+// The static fallback is a lazy chunk of its own, never statically
+// part of this MapLibre chunk: if this chunk fails to parse on an
+// older browser, a static import would take the fallback down with
+// it. The host preloads the same fallback chunk before MapLibre, so
+// this lazy load is already warm when the in-map paths below need it.
+const ScoutFallbackMap = lazy(() =>
+  import("./scout-fallback.tsx").then((m) => ({ default: m.ScoutFallbackMap })),
+);
 import { isCoarsePointer, mapOptionsForDevice, revealZoomCap, settleZoomCap, SCOUT_MAX_ZOOM_FLAT, SCOUT_MAX_ZOOM_GLOBE } from "../lib/map-options.ts";
-import { SCOUT_UPGRADE_SOAK_MS, type MapMode } from "./capability.ts";
+import { type MapMode } from "./capability.ts";
+import {
+  createScoutUpgradeTimer,
+  shouldRestoreMapFocus,
+  type ScoutUpgradeTimerHandle,
+} from "./scout-upgrade-timer.ts";
 import { emitTileFailed, emitWebglContextLost, recordMilestone, recordTileErrors } from "@/lib/observability";
 import { harnessAttachMap } from "@/lib/harness-bus";
 import { isWebgl2Unavailable } from "@/lib/webgl2-unavailable";
@@ -115,6 +127,14 @@ function easeInOutCubic(t: number): number {
  * blocked host) — without it the spinner would spin forever.
  */
 const TILE_LOAD_TIMEOUT_MS = 15000;
+
+/**
+ * Issue #332: set by a Scout mount's upgrade fire when focus sat on the
+ * map wrapper (or nowhere) as the fire remounted it away; the next
+ * (full) mount consumes it by focusing its own wrapper. See the mount
+ * effect in the component.
+ */
+let pendingScoutUpgradeFocusRestore = false;
 
 /**
  * Region atlas index, built once per page load (design §3). The geometry
@@ -456,7 +476,7 @@ export function SatelliteMap(props: {
    * Issue #330: fired once when this SCOUT mount is an unknown-memory
    * trial (the owner passes this only then) and the map has proved
    * stable: style loaded (map_ready), first idle render completed, then
-   * SCOUT_UPGRADE_SOAK_MS with no teardown and no context loss. The
+   * the upgrade soak with no teardown and no context loss. The
    * owner switches the session to the full map, storing nothing.
    * Carries the live viewport so the full map reopens in place.
    */
@@ -480,6 +500,26 @@ export function SatelliteMap(props: {
   // soak timer armed in the construction effect never goes stale.
   const onScoutUpgradePropRef = useRef(props.onScoutUpgrade);
   onScoutUpgradePropRef.current = props.onScoutUpgrade;
+  // Issue #332/#334: the upgrade timer for this mount (created in the
+  // construction effect); intent execution notifies it of natural breaks.
+  const scoutUpgradeTimerRef = useRef<ScoutUpgradeTimerHandle | null>(null);
+  // Issue #332: an upgrade fire that found focus on the map wrapper (or
+  // nowhere) asks the NEXT mount — the full map this one is replaced by —
+  // to take focus back. Module-level because the remount destroys this
+  // instance; consumed by the mount effect below, and cleared by any
+  // scout mount so a fire whose upgrade never landed cannot linger.
+  useEffect(() => {
+    if (props.mapMode === "scout") {
+      pendingScoutUpgradeFocusRestore = false;
+      return;
+    }
+    if (pendingScoutUpgradeFocusRestore) {
+      pendingScoutUpgradeFocusRestore = false;
+      wrapperRef.current?.focus();
+    }
+    // Mount-only: the flag is written by the previous instance's fire.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const spotRef = useRef<{ lon: number; lat: number } | null>(null);
   spotRef.current = props.spot ?? null;
   const marksRef = useRef(props.marks);
@@ -961,12 +1001,59 @@ export function SatelliteMap(props: {
     }
     maxBoundsRef.current = initialMaxBounds ?? null;
     mapRef.current = map;
-    // Issue #330: the unknown-memory trial's soak timer (armed in the
-    // load handler below; see its comment there for how the timer
-    // relates to shouldFireScoutUpgrade in src/map/capability.ts).
-    // Cleared on teardown and on context loss — a Scout map that lost
-    // its context has not proved stable.
-    let scoutUpgradeTimer: number | undefined;
+    // Issue #330/#334: the unknown-memory trial's upgrade timer (armed
+    // at the first idle in the load handler below). The timer routes
+    // the fire through shouldFireScoutUpgrade with the recorded
+    // scout-ready timestamp — its static gate fields hold here by
+    // construction, because the owner passes an upgrade callback only
+    // for the armed unknown-memory trial (boot eligibility is set only
+    // for that branch of planBootMapMode, after qualifyMapMode's
+    // precedence order ruled the other conditions out, and only when
+    // the `scoutUpgradeTrial` flag is on; a disarmed trial never
+    // passes a callback, so markScoutReady is never called). Cancelled
+    // on teardown and on context loss — a Scout map that lost its
+    // context has not proved stable.
+    // Issue #332: the fire also waits for a natural break — no reveal
+    // beat in flight (the controller's beatKind is the map-side form of
+    // the app's story + revealDone break: reveal-done is what ends the
+    // beat) and no player gesture in flight.
+    let gestureActive = false;
+    map.on("dragstart", () => (gestureActive = true));
+    map.on("dragend", () => {
+      gestureActive = false;
+      scoutUpgradeTimerRef.current?.notifyNaturalBreak();
+    });
+    map.on("zoomstart", () => (gestureActive = true));
+    map.on("zoomend", () => (gestureActive = false));
+    const scoutUpgradeTimer = createScoutUpgradeTimer({
+      gate: { initialSource: "unknown-memory", trialArmed: true },
+      isAtNaturalBreak: () =>
+        controllerRef.current?.beatKind !== "reveal" && !gestureActive,
+      onFire: () => {
+        try {
+          if (mapModeRef.current !== "scout") return;
+          const owner = onScoutUpgradePropRef.current;
+          const liveMap = mapRef.current;
+          if (!owner || !liveMap) return;
+          // Issue #332: the remount this fire triggers destroys the
+          // focused wrapper; remember whether focus was the map's to
+          // restore (never steal it from another element).
+          if (
+            shouldRestoreMapFocus(document.activeElement, wrapperRef.current, document.body)
+          ) {
+            pendingScoutUpgradeFocusRestore = true;
+          }
+          owner({
+            center: liveMap.getCenter().toArray() as [number, number],
+            zoom: liveMap.getZoom(),
+            projection: logicalProjection(),
+          });
+        } catch {
+          // Upgrade is best-effort: staying in Scout is always safe.
+        }
+      },
+    });
+    scoutUpgradeTimerRef.current = scoutUpgradeTimer;
 
     if (mapMode === "scout") {
       // PBI-4: the outline style has no external resources — any map error
@@ -975,10 +1062,7 @@ export function SatelliteMap(props: {
       map.on("error", () => {
         // Issue #330: a failed Scout render has not proved stable —
         // cancel the upgrade soak so it cannot fire from this mount.
-        if (scoutUpgradeTimer !== undefined) {
-          window.clearTimeout(scoutUpgradeTimer);
-          scoutUpgradeTimer = undefined;
-        }
+        scoutUpgradeTimer.cancel();
         setScoutFallback(true);
       });
     }
@@ -993,10 +1077,7 @@ export function SatelliteMap(props: {
     const onWebglContextLost = () => {
       emitWebglContextLost();
       // Issue #330: a context loss during the soak cancels the upgrade.
-      if (scoutUpgradeTimer !== undefined) {
-        window.clearTimeout(scoutUpgradeTimer);
-        scoutUpgradeTimer = undefined;
-      }
+      scoutUpgradeTimer.cancel();
       try {
         if (mapModeRef.current !== "full") return;
         const owner = onWebglContextLostPropRef.current;
@@ -1268,6 +1349,9 @@ export function SatelliteMap(props: {
             // choreography is over.
             disarmSkip();
             onRevealCompleteRef.current?.();
+            // Issue #332: the reveal is over — a deferred Scout upgrade
+            // may fire now (the timer re-checks the break itself).
+            scoutUpgradeTimerRef.current?.notifyNaturalBreak();
             break;
           }
           default: {
@@ -1612,43 +1696,22 @@ export function SatelliteMap(props: {
       // A flushed queued reveal beat starts here (not via the React effect),
       // so arm tap-to-skip for it as well.
       if (ctl.beatKind === "reveal") skipControlRef.current.arm();
+      // Issue #332: the camera settled — if that settle ended the reveal
+      // beat, a deferred Scout upgrade may fire now.
+      scoutUpgradeTimerRef.current?.notifyNaturalBreak();
     });
 
     map.on("load", () => {
       recordMilestone("map_ready");
-      // Issue #330: arm the unknown-memory trial's upgrade soak. Only a
-      // scout mount with an owner-supplied upgrade callback does this.
-      // The soak starts at the first idle (Scout has no tiles, so idle
-      // is the first completed render) and fires once with the LIVE
-      // viewport, mirroring the context-lost switch's view capture.
-      // This timer implements the soak half of shouldFireScoutUpgrade
-      // (src/map/capability.ts); the gate's other conditions (no stored
-      // record, no prior crash, unknown-memory source, trial armed) hold
-      // by construction, because boot eligibility is only ever set for
-      // the unknown-memory branch of planBootMapMode — after
-      // qualifyMapMode's precedence order has already ruled the other
-      // conditions out, and only when the `scoutUpgradeTrial` flag is on
-      // (GameApp's boot effect awaits the flags load before arming). A
-      // disarmed trial never passes an upgrade callback, so this timer
-      // never arms.
+      // Issue #330/#334: arm the unknown-memory trial's upgrade timer.
+      // Only a scout mount with an owner-supplied upgrade callback does
+      // this. The soak starts at the first idle (Scout has no tiles, so
+      // idle is the first completed render), which the timer records as
+      // the scout-ready timestamp for shouldFireScoutUpgrade; the fire
+      // itself (with the LIVE viewport, mirroring the context-lost
+      // switch's view capture) lives in the timer's onFire above.
       if (mapMode === "scout" && onScoutUpgradePropRef.current) {
-        map.once("idle", () => {
-          scoutUpgradeTimer = window.setTimeout(() => {
-            try {
-              if (mapModeRef.current !== "scout") return;
-              const owner = onScoutUpgradePropRef.current;
-              const liveMap = mapRef.current;
-              if (!owner || !liveMap) return;
-              owner({
-                center: liveMap.getCenter().toArray() as [number, number],
-                zoom: liveMap.getZoom(),
-                projection: logicalProjection(),
-              });
-            } catch {
-              // Upgrade is best-effort: staying in Scout is always safe.
-            }
-          }, SCOUT_UPGRADE_SOAK_MS);
-        });
+        map.once("idle", () => scoutUpgradeTimer.markScoutReady());
       }
       // Must-fix #2: style parsed, tiles in flight — not a verdict either
       // way (the reducer treats map-load as a no-op; the first idle
@@ -1748,7 +1811,8 @@ export function SatelliteMap(props: {
       controllerRef.current = null;
       tapHandlersRef.current = null;
       window.clearTimeout(watchdog);
-      if (scoutUpgradeTimer !== undefined) window.clearTimeout(scoutUpgradeTimer);
+      scoutUpgradeTimer.cancel();
+      scoutUpgradeTimerRef.current = null;
       disarmSkip();
       stopSpin();
       // An unmount mid-intro must not leave the ambient loop playing.
@@ -1953,12 +2017,14 @@ export function SatelliteMap(props: {
         owns the map surface — same aim/commit/scoring flow, no camera.
       */}
       {scoutFallback ? (
-        <ScoutFallbackMap
-          marks={props.marks}
-          spot={props.spot}
-          revealed={props.variation != null}
-          onAim={(lon, lat) => onAimRef.current?.(lon, lat)}
-        />
+        <Suspense fallback={null}>
+          <ScoutFallbackMap
+            marks={props.marks}
+            spot={props.spot}
+            revealed={props.variation != null}
+            onAim={(lon, lat) => onAimRef.current?.(lon, lat)}
+          />
+        </Suspense>
       ) : (
         <div
           ref={containerRef}

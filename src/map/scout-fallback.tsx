@@ -23,7 +23,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import type { MapMark } from "./satellite-map.tsx";
+import type { MapMark } from "../lib/map-view-types.ts";
 
 export interface FallbackRect {
   left: number;
