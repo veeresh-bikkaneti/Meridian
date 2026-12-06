@@ -37,6 +37,7 @@ import {
 } from "./scout-upgrade-timer.ts";
 import { emitTileFailed, emitWebglContextLost, recordMilestone, recordTileErrors } from "@/lib/observability";
 import { harnessAttachMap } from "@/lib/harness-bus";
+import { isEnabled } from "@/lib/flags";
 import { isWebgl2Unavailable } from "@/lib/webgl2-unavailable";
 export { isWebgl2Unavailable } from "@/lib/webgl2-unavailable";
 import { createTapTracker } from "./tap-tracker.ts";
@@ -1004,15 +1005,14 @@ export function SatelliteMap(props: {
     // Issue #330/#334: the unknown-memory trial's upgrade timer (armed
     // at the first idle in the load handler below). The timer routes
     // the fire through shouldFireScoutUpgrade with the recorded
-    // scout-ready timestamp — its static gate fields hold here by
-    // construction, because the owner passes an upgrade callback only
-    // for the armed unknown-memory trial (boot eligibility is set only
-    // for that branch of planBootMapMode, after qualifyMapMode's
-    // precedence order ruled the other conditions out, and only when
-    // the `scoutUpgradeTrial` flag is on; a disarmed trial never
-    // passes a callback, so markScoutReady is never called). Cancelled
-    // on teardown and on context loss — a Scout map that lost its
-    // context has not proved stable.
+    // scout-ready timestamp — the static gate fields hold here by
+    // construction (the owner passes an upgrade callback only for the
+    // armed unknown-memory trial: boot eligibility is set only for that
+    // branch of planBootMapMode, after qualifyMapMode's precedence order
+    // ruled the other conditions out), except trialArmed, which is a
+    // live re-read of the kill-switch flag (#343): a disarm mid-soak
+    // hard-blocks the fire. Cancelled on teardown and on context loss —
+    // a Scout map that lost its context has not proved stable.
     // Issue #332: the fire also waits for a natural break — no reveal
     // beat in flight (the controller's beatKind is the map-side form of
     // the app's story + revealDone break: reveal-done is what ends the
@@ -1026,7 +1026,15 @@ export function SatelliteMap(props: {
     map.on("zoomstart", () => (gestureActive = true));
     map.on("zoomend", () => (gestureActive = false));
     const scoutUpgradeTimer = createScoutUpgradeTimer({
-      gate: { initialSource: "unknown-memory", trialArmed: true },
+      gate: {
+        initialSource: "unknown-memory",
+        // #343: live kill-switch — re-read at every evaluate, so a
+        // mid-soak disarm hard-blocks the fire instead of firing from a
+        // value frozen at construction.
+        get trialArmed() {
+          return isEnabled("scoutUpgradeTrial");
+        },
+      },
       isAtNaturalBreak: () =>
         controllerRef.current?.beatKind !== "reveal" && !gestureActive,
       onFire: () => {

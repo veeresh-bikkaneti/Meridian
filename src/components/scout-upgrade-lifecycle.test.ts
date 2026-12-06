@@ -16,11 +16,11 @@
  *    record stands before it fires.
  *
  * 3. The flag gate (PR #331 panel re-vote cure). The trial's
- *    kill-switch is the `scoutUpgradeTrial` flag: GameApp's boot
- *    effect must await the shared flags load and set eligibility only
- *    when the flag is on — that gated call is the only arming site in
- *    the file — and a manual record landing during the load must
- *    block the arming, mirroring the fire-time guard in (2).
+ *    kill-switch is the `scoutUpgradeTrial` flag: the boot path in
+ *    use-map-mode.ts must await the shared flags load and set
+ *    eligibility only when the flag is on — that gated call is the only
+ *    arming site in the file — and a manual record landing during the
+ *    load must block the arming, mirroring the fire-time guard in (2).
  *
  * This is React state wiring inside GameApp/Play that needs a browser
  * to render end-to-end, so — in the repo's established source-pin
@@ -162,6 +162,17 @@ describe("#330 cure: a manual choice after trial boot disarms the upgrade", () =
       guardAt < fireAt,
       "the manual-record re-check must run BEFORE the upgrade fires",
     );
+    // #343: the kill-switch is re-checked at fire time too — a flag
+    // flipped off after boot must stop this fire, not just the next boot.
+    const flagAt = handler.indexOf('isEnabled("scoutUpgradeTrial")');
+    assert.ok(
+      flagAt >= 0,
+      "handleScoutUpgrade must re-read the kill-switch flag before firing",
+    );
+    assert.ok(
+      flagAt < fireAt,
+      "the kill-switch re-check must run BEFORE the upgrade fires",
+    );
   });
 });
 
@@ -174,6 +185,22 @@ describe("#334 gate: the production timer routes through shouldFireScoutUpgrade"
     assert.ok(
       timerSource.includes("scoutReadyAtMs: readyAtMs"),
       "the gate is fed the recorded scout-ready timestamp",
+    );
+  });
+
+  it("the timer's gate carries a live trialArmed, not a hard-coded true", () => {
+    const construction = segment(
+      satelliteMapSource,
+      "createScoutUpgradeTimer({",
+      "isAtNaturalBreak",
+    );
+    assert.ok(
+      !construction.includes("trialArmed: true"),
+      "the production gate must not freeze trialArmed: true — a mid-soak disarm could not stop the fire",
+    );
+    assert.ok(
+      construction.includes('isEnabled("scoutUpgradeTrial")'),
+      "the gate must re-read the kill-switch flag at evaluate time",
     );
   });
 

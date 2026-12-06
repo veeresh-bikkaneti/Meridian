@@ -1,0 +1,68 @@
+# Branch Status — `fix/343-killswitch-recheck`
+
+Base: `origin/main` 6afb614e (#669, 2026-12-06). Local base commit c65acc0
+(same tree/message/author/committer/dates/parent as 6afb614e, no gpgsig).
+Branch: `fix/343-killswitch-recheck`. PR: draft, `Closes #343`.
+
+## The two gaps (issue #343)
+1. Fire-time: the kill-switch is checked at boot (eligibility) and never again.
+   `handleScoutUpgrade` re-checks only the stored manual record, and the
+   timer's gate freezes `trialArmed: true` at construction.
+2. Async arming: the soak arms only inside `map.on("load")` when the callback
+   already exists — a map that loads + idles before eligibility lands never
+   arms that mount's soak.
+
+## Before → After numbers
+- Entry JS gzip: base 322,221 B (per #669's status doc on this base) → G1 head
+  322,216 B (-5 B; 1,649 B spare, limit 323,865 B).
+- `src/routes/-game-app.tsx`: 1,238 lines, ceiling 1,238 — untouched, diff empty.
+- `eslint/layer-baseline.json`: `noUpwardImport = 0`, `noRawIo = 0` (unchanged).
+- `src/map/satellite-map.tsx`: 2,186 lines (G1: +6 net; G2 helper keeps growth
+  out of this file).
+
+## Commits
+- G1: `fix(map): re-check the Scout upgrade kill-switch at fire time (#343)`
+  — handler guard + live `trialArmed` getter + comment fixes + pins.
+- G2: (pending) helper + wiring.
+- G3: (pending) docs.
+
+## Decisions
+- **D1 (sharpening):** the timer already reads `deps.gate.trialArmed` live at
+  evaluate time, so a mutable-gate behavioral test passes on base's timer.
+  The red-on-main proof for the live gate is the lifecycle source pin at the
+  call site; the timer case is a regression lock. No timer API change —
+  getter, not `getGate` (brief-blessed, smallest diff).
+- **D2 (local-only):** the hatch-git wrapper stripped the user-set `gc.auto 0`
+  from `.git/config` (only core.* keys remain). Reachable objects are not
+  pruned by gc, so the grafted base is safe. Graft + `refs/remotes/origin/main`
+  verified in place.
+- **D3 (tool substitutions):** gh CLI 401-broken → REST route; /sharpen,
+  /architect, /deslop, /correct not installed → plain-text equivalents in
+  `.loop/`; Chromium = ms-playwright 1248, not /usr/bin/google-chrome.
+
+## Gate results (G1)
+- Narrow tests (`lifecycle + timer + capability + flags`): 129 pass / 0 fail
+  (base 127; +2 new: live-gate pin, mid-soak timer case).
+- `npm run typecheck`: PASS.
+- `npm run lint:arch`: PASS (0 warnings). `npm run lint:nav`: PASS (0 warnings).
+- Script tests (`layer-rule + layer-baseline + test-regression-wave +
+  check-game-app-size`): 56 pass / 0 fail.
+- `node scripts/check-game-app-size.mjs`: 1,238 at the 1,238 ceiling.
+- `node scripts/check-test-seams.mjs`: PASS.
+- `npm run check:provenance`: PASSED for origin/main..HEAD.
+- `npm run build:pages && check:entry-size && check:seam-bundle`: PASS
+  (entry 322,216 B, -5 B vs base).
+- `npm test` (full unit suite): 3,715 pass / 0 fail.
+- `npm run check:syntax`: PASS (no post-Safari-15 syntax in dist/client).
+
+## Planted failures
+- (after all goals pass)
+
+## Graph
+- (none — no new nodes/edges beyond this branch's own status file)
+
+"Workers Builds does not run on PR heads."
+
+Chunk 2 (iPhone low-memory scout) is out of scope for this PR; this PR
+unblocks it (its precondition is #343 merged + chunk 1 merged — chunk 1
+landed as #668).

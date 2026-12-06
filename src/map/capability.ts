@@ -420,10 +420,11 @@ export function hasDurableMapCrashMarker(
 //
 // Kill-switch (PR #331 panel cure): the trial is gated by the
 // `scoutUpgradeTrial` feature flag (src/lib/flags.ts, baked-in default
-// true = armed). GameApp's boot effect awaits the shared flags load and
-// only sets upgrade eligibility when the flag is on, so redeploying
-// flags.json with the flag false disarms the trial — Scout-first boot
-// still happens, the upgrade simply never arms — with no code change.
+// true = armed). The boot path in `src/map/use-map-mode.ts` awaits the
+// shared flags load and only sets upgrade eligibility when the flag is
+// on, so redeploying flags.json with the flag false disarms the trial —
+// Scout-first boot still happens, the upgrade simply never arms — with
+// no code change.
 // ---------------------------------------------------------------------------
 
 /**
@@ -445,11 +446,11 @@ export interface ScoutUpgradeGate {
   /** A live stored record (manual or auto) decided this boot's mode. */
   storedRecordPresent?: boolean;
   /**
-   * The `scoutUpgradeTrial` feature flag (src/lib/flags.ts), read by the
-   * caller at boot: false = the trial is disarmed by remote config and
-   * the upgrade must never fire, however stable Scout proves. Absent =
-   * armed — the flag's baked-in default is true, so an omitted value
-   * keeps the shipped #331 behavior byte-for-byte.
+   * The `scoutUpgradeTrial` feature flag (src/lib/flags.ts), re-read
+   * live at evaluate / fire time (#343): false = the trial is disarmed
+   * by remote config and the upgrade must never fire, however stable
+   * Scout proves. Absent = armed — the flag's baked-in default is true,
+   * so an omitted value keeps the shipped #331 behavior.
    */
   trialArmed?: boolean;
   /** Epoch ms when the Scout map finished its first render; null = not yet. */
