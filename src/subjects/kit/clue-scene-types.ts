@@ -165,7 +165,16 @@ export interface ClueSceneSummary {
  * are never names drop to lower case after a lower-case word.
  */
 export function captionText(text: string): string {
-  return text.replace(/(?<=[a-z,] )(The|About)\b/g, (word) => word.toLowerCase());
+  // No regex lookbehind: Safari before 16.4 cannot parse it, and this
+  // module ships in the client clue chunk. Match the word itself and
+  // check the two preceding characters instead of consuming the prefix
+  // — a consumed prefix would swallow the next match's lookbehind
+  // character, so consecutive hits ("visit, The About page") would
+  // only fix the first. The group is non-capturing so the callback's
+  // second argument is the match offset.
+  return text.replace(/\b(?:The|About)\b/g, (word, off: number) =>
+    off >= 2 && /[a-z,] /.test(text.slice(off - 2, off)) ? word.toLowerCase() : word,
+  );
 }
 
 /** How many animation steps a summary paces in total. */

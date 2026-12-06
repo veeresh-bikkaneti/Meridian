@@ -32,7 +32,9 @@ import {
   HOLMES_POSES_3D,
   WATSON_POSES_3D,
   type Pose3D,
+  type Vec3,
 } from "./pair3d-poses.ts";
+import type { CharacterPoseData, CharacterRig } from "../../characters/contract.ts";
 
 export type Who3D = "holmes" | "watson";
 
@@ -52,10 +54,45 @@ export function pair3dAllowed(env: Pair3DEnv): boolean {
   return true;
 }
 
-/** The pose a figure should hold, falling back to the character's rest. */
-export function pose3dFor(who: Who3D, pose: string): Pose3D {
+/** The pose a figure should hold, falling back to the character's rest.
+ * With a loaded character rig, poses come from the rig and the fallback
+ * is the rig's own rest pose; without one, the built-in tables answer
+ * exactly as before. A rig that can serve neither the asked pose nor
+ * its rest pose is rejected loudly rather than silently defaulted. */
+export function pose3dFor(who: Who3D, pose: string, rig?: CharacterRig): Pose3D {
+  if (rig) {
+    const raw = rig.poses[pose] ?? rig.poses[rig.restPose];
+    if (raw === undefined) {
+      throw new Error(
+        `pair3d: the ${who} rig has no pose "${pose}" and its restPose "${rig.restPose}" is not in its pose table`,
+      );
+    }
+    return narrowPose3D(raw);
+  }
   const table = who === "holmes" ? HOLMES_POSES_3D : WATSON_POSES_3D;
   return table[pose] ?? (who === "holmes" ? HOLMES_POSES_3D.dock! : WATSON_POSES_3D["station-idle"]!);
+}
+
+/** The one place a rig's opaque pose data becomes a Pose3D. The
+ * character contract keeps pose data as plain `object` because hosts
+ * never read inside a pose; this renderer does, so it validates the
+ * shape here and throws on anything malformed instead of casting
+ * blindly at every joint read. */
+function narrowPose3D(data: CharacterPoseData): Pose3D {
+  const p = data as { [k: string]: unknown };
+  const vec3 = (v: unknown): v is Vec3 =>
+    Array.isArray(v) && v.length === 3 && v.every((n) => typeof n === "number");
+  const ok =
+    typeof data === "object" &&
+    data !== null &&
+    vec3(p.shoulderL) &&
+    vec3(p.shoulderR) &&
+    vec3(p.head) &&
+    typeof p.elbowL === "number" &&
+    typeof p.elbowR === "number" &&
+    (p.anim === "idle" || p.anim === "walk" || p.anim === "jump" || p.anim === "clap" || p.anim === "nod");
+  if (!ok) throw new Error("pair3d: rig pose data is not a Pose3D (bad joint angles or anim)");
+  return data as Pose3D;
 }
 
 /* ------------------------------------------------------------------ */
@@ -215,11 +252,14 @@ function anglesOf(p: Pose3D, facing: "left" | "right"): Angles {
   };
 }
 
-/** Mount a 3D figure onto a canvas. Returns null until the engine is ready. */
+/** Mount a 3D figure onto a canvas. Returns null until the engine is ready.
+ * The rig, when given, is held for the figure's whole life: update()
+ * resolves poses against it, so a figure never mixes two pose sources. */
 export function mountFigure(
   who: Who3D,
   canvas: HTMLCanvasElement,
   init: { pose: string; facing: "left" | "right"; speaking: boolean; halo: boolean },
+  rig?: CharacterRig,
 ): FigureHandle | null {
   if (!engine) return null;
   const ctx = canvas.getContext("2d");
@@ -252,7 +292,7 @@ export function mountFigure(
   const halfW = (f.height * f.aspect) / 2;
   const camera = new THREE.OrthographicCamera(-halfW, halfW, f.bottom + f.height, f.bottom, 0.1, 50);
   camera.position.set(0, 0, 10);
-  const pose = pose3dFor(who, init.pose);
+  const pose = pose3dFor(who, init.pose, rig);
   const fig: Figure = {
     who,
     canvas,
@@ -271,7 +311,7 @@ export function mountFigure(
   startLoop();
   return {
     update(next) {
-      fig.pose = pose3dFor(who, next.pose);
+      fig.pose = pose3dFor(who, next.pose, rig);
       fig.facing = next.facing;
       fig.speaking = next.speaking;
       fig.halo = next.halo;
