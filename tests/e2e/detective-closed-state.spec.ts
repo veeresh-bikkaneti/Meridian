@@ -92,7 +92,7 @@ async function startClosedSampler(page: Page): Promise<void> {
     const w = window as unknown as { __closedSamples: ClosedSample[] };
     w.__closedSamples = [];
     const count = (sel: string) => document.querySelectorAll(sel).length;
-    const iv = setInterval(() => {
+    const record = () => {
       const root =
         document.querySelector('[data-testid="detective-host"]') ??
         document.querySelector('[data-testid="detective-station"]');
@@ -129,8 +129,26 @@ async function startClosedSampler(page: Page): Promise<void> {
         })(),
       });
       if (w.__closedSamples.length > 6000) w.__closedSamples.shift();
-    }, 50);
+    };
+    // The 50 ms tick alone can miss the SELECTION_READ closed window:
+    // under load a timer slips past the whole window (measured on base:
+    // closed samples only in FAIL_READ/POUT, the window already gone).
+    // Every phase change is a data-phase attribute write and "Case
+    // closed" arriving is a text mutation, so a MutationObserver records
+    // a sample at the moment a window opens or closes — it cannot slip
+    // past a state the DOM actually showed. The tick stays as the
+    // backstop (it also covers any stretch where nothing mutates).
+    const iv = setInterval(record, 50);
+    const obs = new MutationObserver(record);
+    obs.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-phase"],
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
     void iv;
+    void obs;
   });
 }
 
