@@ -53,6 +53,7 @@ import {
   type Who3D,
 } from "@/game/loop/detective/pair3d.ts";
 import { HOLMES_POSES, WATSON_POSES, type HolmesPose, type WatsonPose } from "@/game/loop/detective/detective-poses.ts";
+import type { CharacterRig } from "@/game/characters/contract.ts";
 
 export type DetectiveFacing = "left" | "right";
 
@@ -66,6 +67,11 @@ export interface HolmesRigProps {
    * hostsStaging kill-switch restores the rigs exactly as shipped,
    * including on the summary celebration (cure C5). */
   halo?: boolean;
+  /** Optional loaded character rig for the 3D layer (plug-in
+   * migration): forwarded to mountFigure only — the SVG rig never
+   * reads it. Omit it and the 3D figure uses its built-in pose
+   * tables, exactly as before. No host passes one yet. */
+  rig?: CharacterRig;
 }
 
 export interface WatsonRigProps {
@@ -74,6 +80,8 @@ export interface WatsonRigProps {
   speaking?: boolean;
   /** See HolmesRigProps.halo — same gating, same default. */
   halo?: boolean;
+  /** See HolmesRigProps.rig — same forwarding, same default. */
+  rig?: CharacterRig;
 }
 
 /** Raised-hand contact points for the high-five, in each rig's viewBox units. */
@@ -634,9 +642,10 @@ interface Rig3DProps {
   facing: "left" | "right";
   speaking: boolean;
   halo: boolean;
+  rig?: CharacterRig;
 }
 
-function Rig3DCanvas({ who, pose, facing, speaking, halo }: Rig3DProps): ReactElement {
+function Rig3DCanvas({ who, pose, facing, speaking, halo, rig }: Rig3DProps): ReactElement {
   const ref = useRef<HTMLCanvasElement | null>(null);
   const handle = useRef<FigureHandle | null>(null);
   const latest = useRef({ pose, facing, speaking, halo });
@@ -644,12 +653,12 @@ function Rig3DCanvas({ who, pose, facing, speaking, halo }: Rig3DProps): ReactEl
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
-    handle.current = mountFigure(who, c, latest.current);
+    handle.current = mountFigure(who, c, latest.current, rig);
     return () => {
       handle.current?.dispose();
       handle.current = null;
     };
-  }, [who]);
+  }, [who, rig]);
   useEffect(() => {
     handle.current?.update({ pose, facing, speaking, halo });
   }, [pose, facing, speaking, halo]);
@@ -671,12 +680,12 @@ function withRig3D(who: Who3D, svg: ReactElement, p: Omit<Rig3DProps, "who">, li
 
 export function HolmesRig(props: HolmesRigProps): ReactElement {
   const live = usePair3dLive();
-  const { pose, facing = "right", speaking = false, halo = false } = props;
-  return withRig3D("holmes", <HolmesRigSvg {...props} />, { pose, facing, speaking, halo }, live);
+  const { pose, facing = "right", speaking = false, halo = false, rig } = props;
+  return withRig3D("holmes", <HolmesRigSvg {...props} />, { pose, facing, speaking, halo, rig }, live);
 }
 
 export function WatsonRig(props: WatsonRigProps): ReactElement {
   const live = usePair3dLive();
-  const { pose, facing = "right", speaking = false, halo = false } = props;
-  return withRig3D("watson", <WatsonRigSvg {...props} />, { pose, facing, speaking, halo }, live);
+  const { pose, facing = "right", speaking = false, halo = false, rig } = props;
+  return withRig3D("watson", <WatsonRigSvg {...props} />, { pose, facing, speaking, halo, rig }, live);
 }
