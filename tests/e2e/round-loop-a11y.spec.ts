@@ -467,7 +467,10 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
       const m = liveMap;
       const cc = ctrl;
       let t0 = 0;
-      const now = () => Math.round(performance.now() - t0);
+      // Log stamps stay on the real clock. `realNow` is pointed at the
+      // pre-stub `performance.now` once the beat clock is installed.
+      let realNow = () => performance.now();
+      const now = () => Math.round(realNow() - t0);
       let inPress = false;
       const onZoomEnd = () => log.zoomend.push({ t: now(), z: m.getZoom(), inPress });
       m.on("zoomend", onZoomEnd);
@@ -511,7 +514,50 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
       const zoomAtNext = wrapper.getAttribute("data-zoom");
       const liveAtNext = m.getZoom();
       const frames: { t: number; z: number; bk: string | null }[] = [];
-      t0 = performance.now();
+      // The return beat is 1200 ms of animation time. Under load a real
+      // frame gap can exceed that, so the ease finishes inside one frame
+      // and no mid-flight sample exists. Each real frame (one shared
+      // rAF timestamp, however many subscribers) advances a page-local
+      // clock by 32 ms. That clock drives the ease and the beat guard
+      // only. Log stamps use the saved real clock. The stub stays up
+      // through the press ease and comes off in __z3dCleanup, monotonic
+      // so performance.now() does not jump backwards.
+      const origPerfNow = performance.now.bind(performance);
+      const origRaf = window.requestAnimationFrame.bind(window);
+      const origDateNow = Date.now.bind(Date);
+      realNow = origPerfNow;
+      let virtualNow = origPerfNow();
+      const perfAtStub = virtualNow;
+      const wallAtStub = origDateNow();
+      let lastRealFrame: number | null = null;
+      performance.now = () => virtualNow;
+      Date.now = () => wallAtStub + (virtualNow - perfAtStub);
+      window.requestAnimationFrame = (cb: FrameRequestCallback) =>
+        origRaf((realTs: number) => {
+          if (lastRealFrame !== realTs) {
+            virtualNow += 32;
+            lastRealFrame = realTs;
+          }
+          cb(virtualNow);
+        });
+      let restored = false;
+      const restoreClock = () => {
+        if (restored) return;
+        restored = true;
+        const floor = virtualNow;
+        const dateFloor = wallAtStub + (virtualNow - perfAtStub);
+        performance.now = () => Math.max(origPerfNow(), floor);
+        Date.now = () => Math.max(origDateNow(), dateFloor);
+        window.requestAnimationFrame = origRaf;
+      };
+      const detach = w.__z3dCleanup;
+      w.__z3dCleanup = () => {
+        restoreClock();
+        detach?.();
+      };
+      t0 = realNow();
+      let virtualT0 = virtualNow;
+      const beatNow = () => Math.round(virtualNow - virtualT0);
       next.click();
       return new Promise<{
         pressed: boolean;
@@ -527,11 +573,15 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
         frames: { t: number; z: number; bk: string | null }[];
       }>((resolve) => {
         let sawReturn = false;
-        const done = (pressed: boolean, reason: string, extra: Partial<{ offsetMs: number; liveAtPress: number; beatAtPress: string | null; zoomAtPress: string | null; zoomChangesBeforePress: number; pressZoomends: { t: number; z: number }[] }> = {}) =>
+        const done = (pressed: boolean, reason: string, extra: Partial<{ offsetMs: number; liveAtPress: number; beatAtPress: string | null; zoomAtPress: string | null; zoomChangesBeforePress: number; pressZoomends: { t: number; z: number }[] }> = {}) => {
+          const offsetMs = extra.offsetMs ?? beatNow();
+          // The Zoom in ease keeps reading performance.now(). Hand the
+          // clock back now, but never step it backwards under that ease.
+          restoreClock();
           resolve({
             pressed,
             reason,
-            offsetMs: extra.offsetMs ?? now(),
+            offsetMs,
             zoomAtNext,
             liveAtNext,
             liveAtPress: extra.liveAtPress ?? null,
@@ -541,43 +591,45 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
             pressZoomends: extra.pressZoomends ?? [],
             frames,
           });
-        const frame = () => {
-          const z = m.getZoom();
-          const bk = cc.beatKind;
-          frames.push({ t: now(), z: Math.round(z * 1000) / 1000, bk });
-          if (bk === "return") sawReturn = true;
-          if (bk === "return" && pre - z >= minDelta && liveAtNext - z >= minDelta) {
-            // Retry support: a frame at or past the beat is a timing miss.
-            // Do not press, so the missed attempt leaves no Zoom in press
-            // (zoom step, pending announcement) to leak into the next one.
-            // tPress is read immediately before the click and is used
-            // for both this guard and offsetMs, so a press at ~1199 ms is
-            // never misclassed by time spent inside the click.
-            const zoomAtPress = wrapper.getAttribute("data-zoom");
-            const zoomChangesBeforePress = log.zoom.length;
-            const zoomIn = findButton("Zoom in");
-            if (!zoomIn) return done(false, "no Zoom in button");
-            const n0 = log.zoomend.length;
-            const tPress = now();
-            if (tPress >= beatMs) return done(false, `first in-flight frame at ${tPress} ms, past the ${beatMs} ms beat; not pressed`, { offsetMs: tPress });
-            log.pressT = tPress;
-            inPress = true;
-            zoomIn.click();
-            inPress = false;
-            return done(true, "in-flight", {
-              offsetMs: tPress,
-              liveAtPress: z,
-              beatAtPress: bk,
-              zoomAtPress,
-              zoomChangesBeforePress,
-              pressZoomends: log.zoomend.slice(n0).filter((e) => e.inPress).map(({ t, z }) => ({ t, z })),
-            });
-          }
-          if (sawReturn && bk !== "return") return done(false, "return beat ended before the live zoom left the settled level");
-          if (now() > beatMs + 1000) return done(false, `no in-flight frame within ${beatMs + 1000} ms (sawReturn=${sawReturn})`);
-          requestAnimationFrame(frame);
         };
-        requestAnimationFrame(frame);
+        const frame = () => {
+          try {
+            const z = m.getZoom();
+            const bk = cc.beatKind;
+            frames.push({ t: beatNow(), z: Math.round(z * 1000) / 1000, bk });
+            if (bk === "return") sawReturn = true;
+            if (bk === "return" && pre - z >= minDelta && liveAtNext - z >= minDelta) {
+              const zoomAtPress = wrapper.getAttribute("data-zoom");
+              const zoomChangesBeforePress = log.zoom.length;
+              const zoomIn = findButton("Zoom in");
+              if (!zoomIn) return done(false, "no Zoom in button");
+              const n0 = log.zoomend.length;
+              // Read before the click. A frame at or past the beat is a
+              // miss: do not press, so nothing leaks into the next attempt.
+              const tPress = beatNow();
+              if (tPress >= beatMs) return done(false, `first in-flight frame at ${tPress} ms, past the ${beatMs} ms beat; not pressed`, { offsetMs: tPress });
+              log.pressT = now();
+              inPress = true;
+              zoomIn.click();
+              inPress = false;
+              return done(true, "in-flight", {
+                offsetMs: tPress,
+                liveAtPress: z,
+                beatAtPress: bk,
+                zoomAtPress,
+                zoomChangesBeforePress,
+                pressZoomends: log.zoomend.slice(n0).filter((e) => e.inPress),
+              });
+            }
+            if (sawReturn && bk !== "return") return done(false, "return beat ended before the live zoom left the settled level");
+            if (beatNow() > beatMs + 1000) return done(false, `no in-flight frame within ${beatMs + 1000} ms (sawReturn=${sawReturn})`);
+            window.requestAnimationFrame(frame);
+          } catch (err) {
+            restoreClock();
+            throw err;
+          }
+        };
+        window.requestAnimationFrame(frame);
       });
     },
     { minDelta: IN_FLIGHT_MIN_DELTA, pre: preReturn, beatMs: RETURN_BEAT_MS },
