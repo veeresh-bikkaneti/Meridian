@@ -18,12 +18,15 @@ Branch: `fix/343-killswitch-recheck`. PR: draft, `Closes #343`.
 - `src/routes/-game-app.tsx`: 1,238 lines, ceiling 1,238 — untouched, diff empty.
 - `eslint/layer-baseline.json`: `noUpwardImport = 0`, `noRawIo = 0` (unchanged).
 - `src/map/satellite-map.tsx`: 2,186 lines (G1: +6 net; G2 helper keeps growth
-  out of this file).
+  out of this file) → G2 head 2,218 lines (+32 net: getter + arming wiring +
+  effect + comments; the logic lives in the new helper module).
 
 ## Commits
 - G1: `fix(map): re-check the Scout upgrade kill-switch at fire time (#343)`
   — handler guard + live `trialArmed` getter + comment fixes + pins.
-- G2: (pending) helper + wiring.
+  Committed 4e7707c (6 files, +160/-24).
+- G2: `fix(map): re-arm the Scout upgrade soak when the callback appears
+  after load (#343)` — helper + wiring + pins. (pending commit)
 - G3: (pending) docs.
 
 ## Decisions
@@ -32,6 +35,11 @@ Branch: `fix/343-killswitch-recheck`. PR: draft, `Closes #343`.
   The red-on-main proof for the live gate is the lifecycle source pin at the
   call site; the timer case is a regression lock. No timer API change —
   getter, not `getGate` (brief-blessed, smallest diff).
+- **D4 (G2 fix attempt 1):** the pre-existing pin "satellite-map arms the
+  timer, not a raw soak timeout" asserted the literal
+  `scoutUpgradeTimer.markScoutReady()`, which the approved helper extraction
+  moved into the helper. Pin updated to the new shape (helper construction
+  from the timer + once-idle) — intent preserved, gate not weakened.
 - **D2 (local-only):** the hatch-git wrapper stripped the user-set `gc.auto 0`
   from `.git/config` (only core.* keys remain). Reachable objects are not
   pruned by gc, so the grafted base is safe. Graft + `refs/remotes/origin/main`
@@ -53,6 +61,17 @@ Branch: `fix/343-killswitch-recheck`. PR: draft, `Closes #343`.
 - `npm run build:pages && check:entry-size && check:seam-bundle`: PASS
   (entry 322,216 B, -5 B vs base).
 - `npm test` (full unit suite): 3,715 pass / 0 fail.
+- `npm run check:syntax`: PASS (no post-Safari-15 syntax in dist/client).
+
+## Gate results (G2)
+- Narrow tests (lifecycle + timer + arming + capability + flags): 136 pass /
+  0 fail (G1 129 + 7 new: 5 helper cases + 2 arming pins).
+- `npm run typecheck`: PASS.
+- `npm run lint:arch`: PASS (0 warnings). `npm run lint:nav`: PASS (0 warnings).
+- `npm run build:pages && check:entry-size && check:seam-bundle`: PASS
+  (entry 322,218 B, -3 B vs base; 1,647 B spare).
+- `src/map/satellite-map.tsx`: 2,218 lines; composer diff empty.
+- `npm test` (full unit suite): 3,722 pass / 0 fail (G1 3,715 + 7 new).
 - `npm run check:syntax`: PASS (no post-Safari-15 syntax in dist/client).
 
 ## Planted failures

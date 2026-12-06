@@ -204,14 +204,45 @@ describe("#334 gate: the production timer routes through shouldFireScoutUpgrade"
     );
   });
 
+  it("the soak arms at the first idle even when the callback has not arrived yet", () => {
+    const load = segment(
+      satelliteMapSource,
+      'map.on("load", () => {',
+      "// Must-fix #2",
+    );
+    assert.ok(
+      load.includes('map.once("idle"'),
+      "a scout mount must listen for its first idle regardless of the callback",
+    );
+    assert.ok(
+      !load.includes('if (mapMode === "scout" && onScoutUpgradePropRef.current)'),
+      "the idle listener must not be gated on the callback existing at load time",
+    );
+  });
+
+  it("a callback appearing after load arms the soak, and disappearing cancels it", () => {
+    assert.ok(
+      satelliteMapSource.includes("noteCallback(props.onScoutUpgrade"),
+      "a prop-watch effect must report callback appearances and disappearances to the arming helper",
+    );
+    assert.ok(
+      satelliteMapSource.includes("noteIdle(onScoutUpgradePropRef.current"),
+      "the first idle must report whether the callback is present yet",
+    );
+  });
+
   it("satellite-map arms the timer, not a raw soak timeout", () => {
     assert.ok(
       satelliteMapSource.includes("createScoutUpgradeTimer({"),
       "the map must build the upgrade timer from the shared module",
     );
     assert.ok(
-      satelliteMapSource.includes("scoutUpgradeTimer.markScoutReady()"),
-      "the first idle marks scout-ready on the timer",
+      satelliteMapSource.includes("createScoutUpgradeArming(scoutUpgradeTimer)"),
+      "the first idle arms the timer through the post-load arming helper (#343)",
+    );
+    assert.ok(
+      satelliteMapSource.includes('map.once("idle"'),
+      "the first idle is the arming signal, not a raw soak timeout",
     );
     assert.ok(
       !satelliteMapSource.includes("SCOUT_UPGRADE_SOAK_MS"),
