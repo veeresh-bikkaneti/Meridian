@@ -450,7 +450,10 @@ export interface ScoutUpgradeGate {
    * live at evaluate / fire time (#343): false = the trial is disarmed
    * by remote config and the upgrade must never fire, however stable
    * Scout proves. Absent = armed — the flag's baked-in default is true,
-   * so an omitted value keeps the shipped #331 behavior.
+   * so an omitted value keeps the shipped #331 behavior. The timer gate
+   * (`shouldFireScoutUpgrade`) is the single owner of the fire decision;
+   * the handler's re-check in `src/components/play-loaded.tsx` is
+   * defence in depth.
    */
   trialArmed?: boolean;
   /** Epoch ms when the Scout map finished its first render; null = not yet. */

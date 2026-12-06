@@ -63,6 +63,8 @@ describe("#343 async arming: a disappearing callback cancels the soak", () => {
     assert.equal(r.ready(), 1);
     r.arming.noteCallback(false);
     assert.equal(r.cancelled(), 1);
+    r.arming.noteCallback(false);
+    assert.equal(r.cancelled(), 1, "a second disappearance must not cancel again");
     r.arming.noteCallback(true);
     assert.equal(r.ready(), 1, "a cancelled soak must not re-arm");
     assert.equal(r.cancelled(), 1);

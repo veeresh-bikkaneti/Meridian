@@ -26,24 +26,28 @@ export function createScoutUpgradeArming(
 ): ScoutUpgradeArming {
   let idleReached = false;
   let armed = false;
+  let settled = false;
   return {
     noteIdle: (present) => {
       idleReached = true;
-      if (present && !armed) {
+      if (present && !armed && !settled) {
         timer.markScoutReady();
         armed = true;
       }
     },
     noteCallback: (present) => {
       if (present) {
-        if (idleReached && !armed) {
+        if (idleReached && !armed && !settled) {
           timer.markScoutReady();
           armed = true;
         }
-      } else if (armed) {
+      } else if (armed && !settled) {
         timer.cancel();
-        // Terminal for this mount: armed stays true, so no later
+        // Terminal for this mount: settled stays true, so no later
         // appearance can call markScoutReady again on the settled timer.
+        // `armed` means "the soak is live"; `settled` means "cancelled" —
+        // the two never double as each other.
+        settled = true;
       }
     },
   };

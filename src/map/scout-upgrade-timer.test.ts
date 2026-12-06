@@ -83,7 +83,7 @@ describe("#334 gate: the timer fires through shouldFireScoutUpgrade", () => {
     // by reference, so a flip between markScoutReady and the fire must be
     // seen at evaluate time. (On base this already passes — the timer
     // live-reads; the frozen value was the production call site, pinned
-    // by the lifecycle test. See .loop/goals.md D1.)
+    // by the lifecycle test. See docs/branch-status/fix-343-killswitch-recheck.md, D1.)
     const time = fakeTime();
     let fires = 0;
     const gate: { initialSource: "unknown-memory"; trialArmed: boolean } = {
