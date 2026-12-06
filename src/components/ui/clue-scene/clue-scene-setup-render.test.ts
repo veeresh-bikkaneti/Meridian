@@ -194,5 +194,7 @@ describe("clue scene captions", () => {
     assert.deepEqual(hits, []);
     assert.equal(captionText("so The valley road gets you home first!"), "so the valley road gets you home first!");
     assert.equal(captionText("Greenland sits near the pole. The map"), "Greenland sits near the pole. The map");
+    assert.equal(captionText("visit, The About page"), "visit, the about page");
+    assert.equal(captionText("a The The b"), "a the the b");
   });
 });

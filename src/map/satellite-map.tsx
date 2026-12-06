@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState, type JSX, type KeyboardEvent } from "react";
+import { lazy, Suspense, useEffect, useReducer, useRef, useState, type JSX, type KeyboardEvent } from "react";
 import { Info } from "lucide-react";
 import { Map, Marker, type GeoJSONSource, type LngLat, type ProjectionSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -20,7 +20,14 @@ import {
 } from "./region-index.ts";
 import { mountStarfield } from "./starfield.ts";
 import { buildScoutStyle } from "./scout-style.ts";
-import { ScoutFallbackMap } from "./scout-fallback.tsx";
+// The static fallback is a lazy chunk of its own, never statically
+// part of this MapLibre chunk: if this chunk fails to parse on an
+// older browser, a static import would take the fallback down with
+// it. The host preloads the same fallback chunk before MapLibre, so
+// this lazy load is already warm when the in-map paths below need it.
+const ScoutFallbackMap = lazy(() =>
+  import("./scout-fallback.tsx").then((m) => ({ default: m.ScoutFallbackMap })),
+);
 import { isCoarsePointer, mapOptionsForDevice, revealZoomCap, settleZoomCap, SCOUT_MAX_ZOOM_FLAT, SCOUT_MAX_ZOOM_GLOBE } from "../lib/map-options.ts";
 import { type MapMode } from "./capability.ts";
 import {
@@ -2010,12 +2017,14 @@ export function SatelliteMap(props: {
         owns the map surface — same aim/commit/scoring flow, no camera.
       */}
       {scoutFallback ? (
-        <ScoutFallbackMap
-          marks={props.marks}
-          spot={props.spot}
-          revealed={props.variation != null}
-          onAim={(lon, lat) => onAimRef.current?.(lon, lat)}
-        />
+        <Suspense fallback={null}>
+          <ScoutFallbackMap
+            marks={props.marks}
+            spot={props.spot}
+            revealed={props.variation != null}
+            onAim={(lon, lat) => onAimRef.current?.(lon, lat)}
+          />
+        </Suspense>
       ) : (
         <div
           ref={containerRef}

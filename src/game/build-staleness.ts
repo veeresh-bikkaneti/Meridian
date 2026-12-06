@@ -79,6 +79,17 @@ export function staleRefreshRecentlyUsed(
   return age >= 0 && age <= STALE_REFRESH_MAX_AGE_MS;
 }
 
+/** AbortSignal for a fetch that gives up after `timeoutMs`.
+ *  AbortSignal.timeout itself only exists from Safari 16.0; on older
+ *  Safari fall back to an AbortController + timer so the staleness
+ *  probe still runs (and still times out) there. */
+export function timeoutSignal(timeoutMs: number): AbortSignal {
+  if (typeof AbortSignal.timeout === "function") return AbortSignal.timeout(timeoutMs);
+  const controller = new AbortController();
+  setTimeout(() => controller.abort(), timeoutMs);
+  return controller.signal;
+}
+
 export async function isNewBuildDeployed(deps: StalenessDeps = {}): Promise<boolean> {
   const fetchFn = deps.fetchFn ?? fetch;
   const base = deps.base ?? baseUrl();
@@ -86,7 +97,7 @@ export async function isNewBuildDeployed(deps: StalenessDeps = {}): Promise<bool
   try {
     const res = await fetchFn(`${base}build-meta.json`, {
       cache: "no-store",
-      signal: AbortSignal.timeout(timeoutMs),
+      signal: timeoutSignal(timeoutMs),
     });
     if (!res.ok) return false;
     const meta = (await res.json()) as { buildId?: unknown };
