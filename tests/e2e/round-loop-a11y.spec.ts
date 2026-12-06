@@ -511,7 +511,40 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
       const zoomAtNext = wrapper.getAttribute("data-zoom");
       const liveAtNext = m.getZoom();
       const frames: { t: number; z: number; bk: string | null }[] = [];
-      t0 = performance.now();
+      // The return beat is 1200 ms of animation time. Under load a real
+      // frame gap can exceed that, so the ease finishes inside one frame
+      // and no mid-flight sample exists. Each delivered frame advances a
+      // page-local clock by 32 ms, so the beat's own time cannot skip.
+      // The clock is restored before this promise resolves.
+      const origPerfNow = performance.now.bind(performance);
+      const origRaf = window.requestAnimationFrame.bind(window);
+      const origCaf = window.cancelAnimationFrame.bind(window);
+      const origDateNow = Date.now.bind(Date);
+      let virtualNow = origPerfNow();
+      const perfAtStub = virtualNow;
+      const wallAtStub = origDateNow();
+      let frameOpen = false;
+      performance.now = () => virtualNow;
+      Date.now = () => wallAtStub + (virtualNow - perfAtStub);
+      window.requestAnimationFrame = (cb: FrameRequestCallback) =>
+        origRaf(() => {
+          if (!frameOpen) {
+            virtualNow += 32;
+            frameOpen = true;
+            queueMicrotask(() => {
+              frameOpen = false;
+            });
+          }
+          cb(virtualNow);
+        });
+      window.cancelAnimationFrame = (id: number) => origCaf(id);
+      const restoreClock = () => {
+        performance.now = origPerfNow;
+        Date.now = origDateNow;
+        window.requestAnimationFrame = origRaf;
+        window.cancelAnimationFrame = origCaf;
+      };
+      t0 = virtualNow;
       next.click();
       return new Promise<{
         pressed: boolean;
@@ -527,11 +560,13 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
         frames: { t: number; z: number; bk: string | null }[];
       }>((resolve) => {
         let sawReturn = false;
-        const done = (pressed: boolean, reason: string, extra: Partial<{ offsetMs: number; liveAtPress: number; beatAtPress: string | null; zoomAtPress: string | null; zoomChangesBeforePress: number; pressZoomends: { t: number; z: number }[] }> = {}) =>
+        const done = (pressed: boolean, reason: string, extra: Partial<{ offsetMs: number; liveAtPress: number; beatAtPress: string | null; zoomAtPress: string | null; zoomChangesBeforePress: number; pressZoomends: { t: number; z: number }[] }> = {}) => {
+          const offsetMs = extra.offsetMs ?? now();
+          restoreClock();
           resolve({
             pressed,
             reason,
-            offsetMs: extra.offsetMs ?? now(),
+            offsetMs,
             zoomAtNext,
             liveAtNext,
             liveAtPress: extra.liveAtPress ?? null,
@@ -541,18 +576,13 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
             pressZoomends: extra.pressZoomends ?? [],
             frames,
           });
+        };
         const frame = () => {
           const z = m.getZoom();
           const bk = cc.beatKind;
           frames.push({ t: now(), z: Math.round(z * 1000) / 1000, bk });
           if (bk === "return") sawReturn = true;
           if (bk === "return" && pre - z >= minDelta && liveAtNext - z >= minDelta) {
-            // Retry support: a frame at or past the beat is a timing miss.
-            // Do not press, so the missed attempt leaves no Zoom in press
-            // (zoom step, pending announcement) to leak into the next one.
-            // tPress is read immediately before the click and is used
-            // for both this guard and offsetMs, so a press at ~1199 ms is
-            // never misclassed by time spent inside the click.
             const zoomAtPress = wrapper.getAttribute("data-zoom");
             const zoomChangesBeforePress = log.zoom.length;
             const zoomIn = findButton("Zoom in");
@@ -570,14 +600,14 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
               beatAtPress: bk,
               zoomAtPress,
               zoomChangesBeforePress,
-              pressZoomends: log.zoomend.slice(n0).filter((e) => e.inPress).map(({ t, z }) => ({ t, z })),
+              pressZoomends: log.zoomend.slice(n0).filter((e) => e.inPress).map(({ t, z: zz }) => ({ t, z: zz })),
             });
           }
           if (sawReturn && bk !== "return") return done(false, "return beat ended before the live zoom left the settled level");
           if (now() > beatMs + 1000) return done(false, `no in-flight frame within ${beatMs + 1000} ms (sawReturn=${sawReturn})`);
-          requestAnimationFrame(frame);
+          window.requestAnimationFrame(frame);
         };
-        requestAnimationFrame(frame);
+        window.requestAnimationFrame(frame);
       });
     },
     { minDelta: IN_FLIGHT_MIN_DELTA, pre: preReturn, beatMs: RETURN_BEAT_MS },
