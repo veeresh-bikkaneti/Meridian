@@ -65,14 +65,6 @@ Branch: `fix/343-killswitch-recheck`. PR: draft, `Closes #343`.
   `scoutUpgradeTimer.markScoutReady()`, which the approved helper extraction
   moved into the helper. Pin updated to the new shape (helper construction
   from the timer + once-idle) — intent preserved, gate not weakened.
-- **D2 (local-only):** the hatch-git wrapper stripped the user-set `gc.auto 0`
-  from `.git/config` (only core.* keys remain). Reachable objects are not
-  pruned by gc, so the grafted base is safe. Graft + `refs/remotes/origin/main`
-  verified in place.
-- **D3 (tool substitutions):** gh CLI 401-broken → REST route; /sharpen,
-  /architect, /deslop, /correct not installed → plain-text equivalents in
-  `.loop/`; Chromium = ms-playwright 1248, not /usr/bin/google-chrome.
-
 ## Gate results (G1)
 - Narrow tests (`lifecycle + timer + capability + flags`): 129 pass / 0 fail
   (base 127; +2 new: live-gate pin, mid-soak timer case).
@@ -98,6 +90,38 @@ Branch: `fix/343-killswitch-recheck`. PR: draft, `Closes #343`.
 - `src/map/satellite-map.tsx`: 2,218 lines; composer diff empty.
 - `npm test` (full unit suite): 3,722 pass / 0 fail (G1 3,715 + 7 new).
 - `npm run check:syntax`: PASS (no post-Safari-15 syntax in dist/client).
+
+## Review round 1 (2026-12-06 ~17:42-17:44 CST)
+- Two `[review]` comments from veeresh-bikkaneti (7467235284, 7467264430),
+  both **APPROVE**, no required fixes, head c89a139f, CI green on that head.
+  Newest supersedes for numbered items; the first review's unique doc nits
+  (R5, R6) are also fixed. Both are newer than any `[build]` comment.
+- **R1 (newest nit 1):** the three pins are now exact statements on
+  comment-stripped source (`stripComments` helper in the lifecycle test):
+  handler guard `if (!isEnabled("scoutUpgradeTrial")) return;`, live-gate
+  getter `return isEnabled("scoutUpgradeTrial");`, prop-watch
+  `noteCallback(props.onScoutUpgrade != null)`, first-idle pin on the
+  stripped load segment. Plants, each reverted: guard inverted → the
+  fire-time pin fails (17/18); getter inverted → the live-gate pin fails
+  (17/18); prop-watch line commented out → the arming pin fails (17/18);
+  each reverts to 18/18.
+- **R2 (newest nit 2):** the timer test comment now cites this doc (D1),
+  not `.loop/goals.md`.
+- **R3 (newest nit 3):** `capability.ts` `trialArmed` docstring names the
+  timer gate (`shouldFireScoutUpgrade`) as the single owner of the fire
+  decision; the handler's re-check is defence in depth.
+- **R4 (newest nit 4):** the helper now carries `armed` (soak live) and
+  `settled` (cancelled, terminal) instead of one flag doubling as both —
+  a pure rename would have conflated the states, so the reviewer's intent
+  (no name doubling as "cancelled") is met with two honest names. A
+  second disappearance does not cancel again (pinned by test).
+- **R5 (first review nit 3):** D2/D3 session chatter trimmed from this doc
+  (kept in the untracked `.loop/` records).
+- **R6 (first review nit 4):** `feature-flags.md:317` is now a short bullet
+  list, facts preserved.
+- Gates on the review commits: narrow 136/136; typecheck, lint:arch,
+  lint:nav green; entry 322,209 B (1,656 B spare); full `npm test` green
+  once before push.
 
 ## Planted failures
 - (after all goals pass)
