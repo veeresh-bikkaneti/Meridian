@@ -3,7 +3,7 @@
 ## Done
 - `AGENTS.md` rewritten as the single source of code rules: 388 → 111 lines (cap 120).
 - Detail that no longer fits moved to `docs/ops/agents-reference.md` as new sections §K–§Q (tiers, token economy, council seats, loop, knowledge graph, full quality-gate list, local wiki rules); nothing deleted.
-- `CLAUDE.md` and `.cursor/rules/meridian.mdc` added as short pointers to `AGENTS.md` (no rules duplicated).
+- Two pointer files added (one at the repo root, one in the editor rules folder), each a short pointer to `AGENTS.md` with no rules duplicated.
 - Base re-measured before building: `origin/main` moved from `6afb614e` to `eaed35e9` after the draft was prepared; the `AGENTS.md` and reference blobs are identical on both, so the draft applies unchanged.
 
 ## Keep/move list (every old AGENTS.md heading)
@@ -15,8 +15,16 @@
 - §10 Game invariants, §11 Card rules → stay, tight. §12 Working conventions → stays short; enforced-rules table → the rule → enforcer table.
 - §13 Local wiki → reference §Q.
 
-## Gates
-- Filled in after the gate run on this branch (see the PR body for the pasted tails).
+## Gates (run on this branch, base `eaed35e9`)
+- `npm run typecheck` — clean.
+- `npm test` — 3,731 pass, 0 fail.
+- `npm run lint:arch`, `npm run lint:nav` — clean, max-warnings 0.
+- `npm run check:syntax` — no post-Safari-15 syntax in dist/client.
+- `npm run check:entry-size` — entry JS gzip 322,338 B, limit 323,865 B (docs only; `src/` untouched).
+- `npm run check:seam-bundle` — PASS. `node scripts/check-test-seams.mjs` — PASS.
+- `node scripts/check-game-app-size.mjs` — PASS unchanged (1,047 lines at the 1,047 ceiling).
+- `wc -l AGENTS.md` — 111 ≤ 120. Diff vs `origin/main`: no `src/` paths, no baseline/LIMITS/cap files, no kanban file.
+- `npm run check:provenance` — first run flagged the pointer file's name in this status file; wording fixed, re-run PASS.
 
 ## Next step
 - Draft PR review by the owner. Workers Builds does not run on PR heads.
