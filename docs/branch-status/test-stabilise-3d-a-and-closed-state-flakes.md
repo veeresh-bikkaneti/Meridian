@@ -33,3 +33,10 @@ Not changed. Base under the same CPU load, `--repeat-each=3` for phone SOLVE and
 ## Planted failures
 
 Not run. The 20-repeat gate was not finished.
+
+## Review fixes (head after d9817874)
+
+- Log stamps (`zoom`, `announce`, `zoomend`, `pressT`) use the saved real clock. Virtual time is only the beat guard and `offsetMs`.
+- The virtual clock advances once per real rAF timestamp, shared by every callback in that frame.
+- The stub is removed when the attempt ends, and `performance.now()` / `Date.now()` do not go backwards under the Zoom in ease.
+- Closed-state spec still unchanged. PR title is 3D(a) only.
