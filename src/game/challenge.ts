@@ -224,7 +224,9 @@ export function decodeChallenge(
   if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) return fail("format");
   const obj = parsed as Record<string, unknown>;
   const keys = Object.keys(obj);
-  if (keys.length !== KEYS.length || KEYS.some((key) => !Object.hasOwn(obj, key))) return fail("format");
+  // hasOwnProperty.call, not Object.hasOwn: Safari 15.0–15.3 has no
+  // Object.hasOwn and this module ships to the client.
+  if (keys.length !== KEYS.length || KEYS.some((key) => !Object.prototype.hasOwnProperty.call(obj, key))) return fail("format");
   const { v, e, s, ids, seed } = obj;
   if (typeof v !== "number" || typeof e !== "string" || typeof s !== "number" || typeof seed !== "number") {
     return fail("format");
@@ -444,7 +446,7 @@ function parseMc2Payload(fragment: string): Mc2Payload | { reason: ChallengeFail
   }
   const obj = parsed as Record<string, unknown>;
   const keys = Object.keys(obj);
-  if (keys.length !== MC2_KEYS.length || MC2_KEYS.some((key) => !Object.hasOwn(obj, key))) {
+  if (keys.length !== MC2_KEYS.length || MC2_KEYS.some((key) => !Object.prototype.hasOwnProperty.call(obj, key))) {
     return { reason: "format" };
   }
   const { v, e, r, rad, s, ids, seed } = obj;

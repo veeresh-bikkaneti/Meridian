@@ -1,0 +1,28 @@
+# Non-required gate: the built client bundle must stay parseable on
+# Safari 15 / iOS 15 (see scripts/check-syntax.mjs). Kept out of the
+# required Node.js CI workflow on purpose — this job only guards the
+# syntax floor, it does not gate merges.
+name: Syntax check
+
+on:
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  syntax:
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: "npm"
+      - run: npm ci
+      - name: Build the Pages bundle
+        run: npm run build:pages
+        env:
+          VITE_KOFI_URL: https://ko-fi.com/thesaltandpepperguy
+      - run: npm run check:syntax
