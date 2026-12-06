@@ -29,7 +29,8 @@ Branch: `fix/343-killswitch-recheck`. PR: draft, `Closes #343`.
   after load (#343)` — helper + wiring + pins. Committed 749d93a (5 files,
   +202/-6).
 - G3: `docs(map): name the kill-switch fire-time and post-load re-checks (#343)`
-  — feature-flags.md wording. (pending commit)
+  — feature-flags.md wording. Committed 46b75d7 (2 files, +16/-4).
+  Full diff vs origin/main: 9 files, +374/-30. Working tree clean.
 
 ## Open questions
 - None for this PR. The review loop (Veeresh's `[review]`) is the next input.
@@ -40,6 +41,18 @@ Branch: `fix/343-killswitch-recheck`. PR: draft, `Closes #343`.
 - `npm run typecheck`: PASS.
 - `npm run check:provenance`: PASSED for origin/main..HEAD.
 - Build skipped for G3: `.md` only, no bundle change (entry stays 322,218 B).
+
+## Red-then-green (G4) + plants
+- Red (sources reverted to base, tests at HEAD): narrow 132 run, 126 pass,
+  6 fail — the G1 extended pin, the live-gate pin, both arming pins, the
+  updated arm-timer pin, and the whole arming test file (helper absent).
+  The mid-soak timer case PASSES on base (D1 — regression lock, not red proof).
+- Green (restored to HEAD 46b75d7, tree clean): narrow 136/136 pass.
+- P1 (guard removed): lifecycle 17/18 — only the extended pin fails; reverted
+  → 18/18. P2 (hard-coded `trialArmed: true`): 27/28 — only the live-gate
+  pin fails; the timer case still passes (D1); reverted → 28/28. P3
+  (load-time check only): lifecycle 16/18 — both arming pins fail; reverted
+  → 18/18. Working tree clean after each revert.
 
 ## Decisions
 - **D1 (sharpening):** the timer already reads `deps.gate.trialArmed` live at
