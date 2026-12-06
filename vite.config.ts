@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Plugin } from "vite";
-import { defineConfig } from "vite";
+import { defineConfig, transformWithEsbuild } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -74,15 +74,25 @@ function maplibreWorkerPlugin(): Plugin {
   return {
     name: "maplibre-worker-files",
     apply: "build",
-    generateBundle() {
+    async generateBundle() {
       const environment = (this as { environment?: { name?: string } }).environment?.name;
       if (environment && environment !== "client") return;
       const dir = join("node_modules", "maplibre-gl", "dist");
       for (const name of ["maplibre-gl-worker.mjs", "maplibre-gl-shared.mjs"]) {
+        // These files are copied, not bundled, so build.target never
+        // rewrites them — and the shipped shared file carries class
+        // static blocks, a syntax error before Safari 16.4. Lower the
+        // copies to the same Safari 15 floor as the bundle before
+        // emitting, or scripts/check-syntax.mjs fails on them.
+        const source = readFileSync(join(dir, name), "utf8");
+        const lowered = await transformWithEsbuild(source, name, {
+          loader: "js",
+          target: "safari15",
+        });
         this.emitFile({
           type: "asset",
           fileName: `assets/${name}`,
-          source: readFileSync(join(dir, name)),
+          source: lowered.code,
         });
       }
     },
@@ -241,6 +251,14 @@ export default defineConfig(({ command, isPreview }) => ({
   },
   resolve: { tsconfigPaths: true },
   build: {
+    // Safari 15 / iOS 15 floor: older iPhones (6s/7/SE-1 top out at iOS
+    // 15.8) must be able to parse every client chunk — class static
+    // blocks and other post-15 syntax are a hard syntax error there,
+    // and a chunk that never parses never runs its fallback. Only the
+    // Safari/iOS floor moves down from Vite 8's Baseline default
+    // (safari16.4); the Chromium/Firefox/Edge floors stay modern.
+    // scripts/check-syntax.mjs enforces this on the built dist.
+    target: ["chrome107", "edge107", "firefox104", "safari15", "ios15"],
     rollupOptions: {
       output: {
         advancedChunks: {

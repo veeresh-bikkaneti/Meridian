@@ -49,6 +49,7 @@
     "perf:bundle": "node scripts/bundle-report.mjs",
     "check:entry-size": "node scripts/check-entry-size.mjs",
     "check:seam-bundle": "node scripts/check-seam-bundle.mjs",
+    "check:syntax": "node scripts/check-syntax.mjs",
     "perf:globe-easy": "node scripts/perf-globe-easy.mjs",
     "flags:build": "node scripts/packs/build-flags.mjs",
     "check:flags": "node scripts/packs/check-flags.mjs"
