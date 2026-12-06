@@ -33,6 +33,8 @@ const read = (name: string) => readFileSync(join(here, name), "utf8");
 const film = read("ui/card-film.tsx");
 const css = read("home-v5.css");
 const gameApp = read("../routes/-game-app.tsx");
+// TD-06.20b: the GeoDetective tap-in lives in the run-flow hook now.
+const runFlow = read("../routes/-game-app/use-run-flow.ts");
 // TD-06.16: the CardFilm slots live in Choose (choose.tsx) now.
 const choose = read("choose.tsx");
 const ageProfileHost = read("age-profile/use-age-profile-host.tsx");
@@ -343,8 +345,8 @@ describe("home wiring — five cards, one component, nothing else moves", () => 
 
   it("the locked band still renders LockedLoop, byte-identical branch", () => {
     assert.ok(
-      gameApp.includes('isLoopLocked(ageBand, "geodetective")'),
-      "lock check untouched",
+      runFlow.includes('isLoopLocked(ageBand, "geodetective")'),
+      "lock check untouched (TD-06.20b: in the run-flow hook's openGeoDetective)",
     );
     assert.ok(
       ageProfileHost.includes('<LockedLoop title="GeoDetective" onGrownUpOpen={onGrownUpOpen} />'),
