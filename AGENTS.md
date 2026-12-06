@@ -25,6 +25,8 @@ This file is the single source of code rules for every seat. It names roles, nev
 4. Show code changes as unified diffs, never whole pasted files.
 5. Every new file sits in one layer of `ARCHITECTURE.md`, and its imports point only in the allowed directions. `npm run lint:arch` already enforces the allowed import directions.
 
+If a task cannot be done within these rules, stop and ask.
+
 ## Game invariants and card content rules
 
 - **Learning wins.** Cards are the learning payload; when a mechanic and a learning outcome conflict, learning wins and the trade goes to the owner.
@@ -73,7 +75,7 @@ f. Fix anything found in a-e, then push.
 | Imports point down; raw fetch, storage and audio only in `src/platform` | `npm run lint:arch` (CI `build`) | no |
 | One shared shell; no hand-made header, footer or nav; one home label; one voice | `npm run lint:nav` (CI `build`) | no |
 | `src/routes/-game-app.tsx` must not grow past the current ceiling | `node scripts/check-game-app-size.mjs` (via `npm test` / CI) | no |
-| Extracted hooks must not import the page back | the existing unit test that asserts this | no |
+| Extracted hooks must not import the page back | `src/routes/-game-app/no-composer-import.test.ts` | no |
 | Test seams stay out of the shipped bundle | `npm run check:seam-bundle` | no |
 | Entry gzip stays under the cap | `npm run check:entry-size` | no |
 | Types and syntax clean | `npm run typecheck`, `npm run check:syntax` | no |
@@ -106,5 +108,5 @@ For a risky change, also name one thing the change could break elsewhere and the
 ## Working conventions
 
 - `main` is protected: branch → PR → merge. Stage named files only, never `git add -A`; check the staged diff first. Commit identity is the provenance row above. New commits only: no force-push, rebase or amend of a pushed commit.
-- Per-branch status file: `docs/branch-status/<branch>.md` (`/` → `-`); each branch edits only its own file. Root `BRANCH_STATUS.md` and `docs/knowledge/graph.json` are integrator-only. Merged branches are deleted.
+- Per-branch status file: `docs/branch-status/<branch>.md` (`/` → `-`); each branch edits only its own file. Root `BRANCH_STATUS.md` and `docs/knowledge/graph.json` are integrator-only. Merged branches are deleted (auto-delete setting and leftover-branch report: reference, §H).
 - Do not touch `.scratch/` or other branches' worktrees. Installs go through the audit gate (purpose, source, known vulnerabilities, owner approve/deny) before they land; free options first.

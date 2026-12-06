@@ -32,6 +32,12 @@
 - `wc -l AGENTS.md` — 110 ≤ 120. Diff vs `origin/main`: no `src/` paths, no baseline/LIMITS/cap files, no kanban file.
 - `npm run check:provenance` — PASS (re-run after the fix commit).
 
+## Owner review fixes (head `714b4d22`, review 2026-12-06)
+- Required fix: stale section-number citations retargeted in `docs/ops/orchestration.md` (sections 4–6 → §L–§N, 5 → §M, 3 → §K, 4 → §L) and `docs/ops/project-audit-checklist.md` (5 → §M, 10 and 11 → "Game invariants and card content rules" heading, 4 / Testing on a budget → §L).
+- Nits: merged-branch auto-delete / leftover-branch report now points at reference §H; Constitution closer "If a task cannot be done within these rules, stop and ask" restored; enforcer table names `src/routes/-game-app/no-composer-import.test.ts`; `docs/knowledge/graph.json` pointer left for the integrator at merge (integrator-only file).
+- `wc -l AGENTS.md` — 112 ≤ 120. Diff vs `origin/main`: no `src/` paths, no baseline/LIMITS/cap files, no kanban file.
+- `npm run check:provenance` — PASS (re-run after the fix commit).
+
 ## Next step
 - Draft PR review by the owner. Workers Builds does not run on PR heads.
 
