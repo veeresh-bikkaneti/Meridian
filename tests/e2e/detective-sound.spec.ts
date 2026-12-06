@@ -72,6 +72,12 @@ import {
  *   ≥44×44 px, fully inside the viewport width, and overlapping no
  *   other visible interactive element on the screen. Placement
  *   only — the behaviour is (a)'s.
+ * - (k) #478: after the home narrator speaks on the way in, the first
+ *   subject case plays Watson's open line ("let's find clues") exactly
+ *   once, with no second gesture after the case opens, and the
+ *   narrator is stopped rather than sounding over it. (Opening the
+ *   picker pauses the narrator by design, so "speaks" is proven
+ *   immediately before the picker opens, not at the row click.)
  *
  * Speech is observed on the harness's play() record (detective-u10.ts).
  * The detectivePair flag is already true in the committed flags.json;
@@ -848,4 +854,201 @@ test("(j) TrailScreen toggle placement at phone, tablet and desktop widths", asy
     await page.waitForTimeout(400);
     await expectTogglePlaced(page, "sound-toggle-trail", width);
   }
+});
+
+test("(k) #478: Watson's open line sounds once on the first subject case while the home narrator speaks", async ({
+  page,
+  context,
+}) => {
+  // Quarter speed: the greeting clips are 4-6 s, and the slow-VM path
+  // from the first gesture to the case opening is longer than that. At
+  // 0.25x the greeting is still sounding when the case opens, inside
+  // the 12 s wall-clock cap. The open-line count is unaffected.
+  await installDetectiveRecorder(context, 0.25);
+  await fulfillFlagsOn(context);
+  // The read-aloud "ask once" gate is answered before boot (the issue's
+  // order assumes sound on with stories read aloud): seed pref "always"
+  // so the dialog never blocks the greeting. Mirrors (h)'s sound seeding.
+  await context.addInitScript(() => {
+    localStorage.setItem(
+      "meridian.readAloudPref.v1",
+      JSON.stringify({
+        schemaVersion: 1,
+        value: "always",
+        updatedAt: new Date().toISOString(),
+      }),
+    );
+    // Band pre-selected, as the math specs seed it: the why-learn card
+    // goes straight to "Start exploring" instead of the band picker.
+    localStorage.setItem(
+      "meridian.ageProfile.v1",
+      JSON.stringify({
+        status: "active",
+        band: "7-10",
+        updatedAt: new Date().toISOString(),
+        changeCount: 0,
+        schemaVersion: 2,
+      }),
+    );
+  });
+  await page.goto(BASE);
+  await expect(page.getByTestId("home-heading")).toBeVisible({
+    timeout: 30_000,
+  });
+  // Do NOT dismiss the first-run tutorial invite here: its dismissal
+  // click is the first gesture and consumes the greeting one-shot
+  // while the stray trail clip holds the channel, so the greeting never
+  // sounds and the figure tap only pokes. The figure tap below dismisses
+  // the invite itself and starts the greeting in one gesture.
+  // The first-gesture listener arms only once the asset manifest resolves
+  // (greetAudio non-null): the bubble can appear before that, and a
+  // gesture landing unarmed starts nothing. Wait for the manifest fetch
+  // itself, then the card click is the arming gesture's first test.
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(() => {
+          const entry = performance
+            .getEntriesByType("resource")
+            .find((e) => e.name.includes("storyteller-assets.json"));
+          return entry
+            ? String(
+                (entry as PerformanceResourceTiming).responseStatus ??
+                  "nostatus",
+              )
+            : "pending";
+        }),
+      { timeout: 60_000 },
+    )
+    .toBe("200");
+  // A stray auto-played clip (Grandpa's trail audio, autoplay allowed in
+  // this browser) holds the voice channel until it ends, and the
+  // greeting's autoplay claim fails while anyone speaks — consuming the
+  // one-shot. At quarter speed the clip runs ~12 s: wait for it to end
+  // so the first gesture finds a free channel.
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(() => {
+          const els =
+            (
+              window as unknown as {
+                __detectiveAudios?: HTMLMediaElement[];
+              }
+            ).__detectiveAudios ?? [];
+          const trail = els.find((el) =>
+            (el.currentSrc || el.src).includes("trail-"),
+          );
+          return trail ? trail.ended : false;
+        }),
+      { timeout: 60_000 },
+    )
+    .toBe(true);
+  // The channel release after the clip ends rides a render, and renders
+  // are slow here: let it settle before the first gesture, or the
+  // greeting's autoplay claim finds the channel still held and the
+  // one-shot is consumed with nothing sounding.
+  await page.waitForTimeout(3000);
+  // The first gesture taps the storyteller figure: it starts the greeting
+  // narration directly (a kid tapping the storyteller), which a probe
+  // run proved sounds in this environment. The figure sways forever, so
+  // a pointer click never reports stable: focus it and press Enter
+  // instead — the keydown reaches the same gesture listener and the
+  // button's click handler.
+  await expect(page.getByTestId("storyteller-figure")).toBeVisible({
+    timeout: 30_000,
+  });
+  await page.evaluate(() => {
+    document
+      .querySelector('[data-testid="storyteller-figure"]')
+      ?.focus();
+  });
+  await page.keyboard.press("Enter");
+  const card = page.getByTestId("home-card-why-learn");
+  await expect(card).toBeVisible();
+  // No explicit scroll: the button click scrolls into view itself, and
+  // every second here burns the greeting's 12 s wall-clock cap.
+  await expect
+    .poll(
+      async () =>
+        (await detectivePlays(page)).filter((u) => u.includes("greet-"))
+          .length,
+      { timeout: 30_000 },
+    )
+    .toBeGreaterThan(0);
+  // Restart the greeting right before opening the picker: the first
+  // greeting's 12 s wall-clock cap expires on the slow path to the case.
+  // Dismissing the bubble offers the replay control, and replaying starts
+  // a fresh greeting (and a fresh cap) that preempts anything sounding.
+  await page.getByTestId("storyteller-home-dismiss").click();
+  await expect(page.getByTestId("storyteller-home-replay")).toBeVisible({
+    timeout: 30_000,
+  });
+  await page.getByTestId("storyteller-home-replay").click();
+  // Narrator sounding as the subject is opened: ANY greet element
+  // sounding (the replayed one — the first was stopped by the dismiss).
+  // Checked here, before the picker opens: opening the picker pauses the
+  // home narrator by design, so it is never sounding at the row click —
+  // the session order is what #478 is about (narrator spoke on the way
+  // in, Watson's line must still sound once on the first case).
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const els =
+            (
+              window as unknown as {
+                __detectiveAudios?: HTMLMediaElement[];
+              }
+            ).__detectiveAudios ?? [];
+          return els.some(
+            (el) =>
+              (el.currentSrc || el.src).includes("greet-") &&
+              !el.paused &&
+              !el.ended,
+          );
+        }),
+      { timeout: 5_000 },
+    )
+    .toBe(true);
+  // Open the subject. The row click below is the last gesture before
+  // the host's player exists; no further gesture follows the case opening.
+  await card
+    .getByRole("button", { name: "Why Do We Learn This?: Start exploring" })
+    .click();
+  await expect(page.getByTestId("subject-picker")).toBeVisible({
+    timeout: 30_000,
+  });
+  await page.getByTestId("subject-row-math").click();
+  await expect(page.getByTestId("math-case")).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.getByTestId("subject-detective-pair")).toBeVisible({
+    timeout: 30_000,
+  });
+  // The open line sounds exactly once, with no second gesture.
+  await expect
+    .poll(async () => countIn(await detectivePlays(page), "lets-find-clues"), {
+      timeout: 30_000,
+    })
+    .toBe(1);
+  // The narrator was stopped, never sounding over Watson.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const els =
+            (
+              window as unknown as {
+                __detectiveAudios?: HTMLMediaElement[];
+              }
+            ).__detectiveAudios ?? [];
+          return els
+            .filter((el) => (el.currentSrc || el.src).includes("greet-"))
+            .every((el) => el.paused || el.ended);
+        }),
+      { timeout: 10_000 },
+    )
+    .toBe(true);
+  console.log("[sound-k] #478 open line played once with narrator active");
 });
