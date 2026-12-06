@@ -401,8 +401,6 @@ const zoomLiveText = (page: Page): Promise<string[]> =>
 
 /** RETURN_DURATION_MS in src/map/zoom-space.ts (pinned by its unit test). */
 const RETURN_BEAT_MS = 1200;
-/** Animation time advanced per Playwright clock step while the return beat runs. */
-const RETURN_FRAME_STEP_MS = 32;
 /** Fix round 4: the press fires only once the LIVE camera zoom has left
  *  the settled pre-return level by at least this much (measured, not
  *  assumed from a timer). 0.6, not 0.5: at exactly 0.5 below, the
@@ -415,18 +413,8 @@ const IN_FLIGHT_MIN_DELTA = 0.6;
  * mid-flight in the return beat (see the 3D(a) comment). Moved out of the
  * test body unchanged so the test can retry it on a fresh round.
  */
-/**
- * One attempt at the 3D(a) press. Playwright's clock steps the return
- * beat by RETURN_FRAME_STEP_MS so a stalled real frame cannot skip it.
- * The in-page loop only watches beatKind and live zoom; it does not
- * stub performance.now, Date.now, or requestAnimationFrame.
- */
-async function pressZoomInMidReturn(page: Page, preReturn: number) {
-  // Clock is installed before the map exists (see the 3D(a) test) so
-  // MapLibre's frame loop is the mocked one. Pause at the page's own
-  // current time, then step RETURN_FRAME_STEP_MS.
-  await page.clock.pauseAt(await page.evaluate(() => Date.now()));
-  const pending = page.evaluate(
+function pressZoomInMidReturn(page: Page, preReturn: number) {
+  return page.evaluate(
     ({ minDelta, pre, beatMs }) => {
       type Log = {
         zoom: { t: number; z: string | null }[];
@@ -435,10 +423,12 @@ async function pressZoomInMidReturn(page: Page, preReturn: number) {
         pressT: number | null;
       };
       const w = window as unknown as { __z3d: Log; __z3dCleanup?: () => void };
+      // Detach a previous attempt's observers and zoomend listener.
       w.__z3dCleanup?.();
       const wrapper = document.querySelector(".satellite-map")!;
       const log: Log = { zoom: [], announce: [], zoomend: [], pressT: null };
       w.__z3d = log;
+      // React fiber walk (test-only read): find the SatelliteMap refs.
       type LiveMap = {
         getZoom(): number;
         stop(): unknown;
@@ -477,7 +467,10 @@ async function pressZoomInMidReturn(page: Page, preReturn: number) {
       const m = liveMap;
       const cc = ctrl;
       let t0 = 0;
-      const now = () => Math.round(performance.now() - t0);
+      // Log stamps stay on the real clock. `realNow` is pointed at the
+      // pre-stub `performance.now` once the beat clock is installed.
+      let realNow = () => performance.now();
+      const now = () => Math.round(realNow() - t0);
       let inPress = false;
       const onZoomEnd = () => log.zoomend.push({ t: now(), z: m.getZoom(), inPress });
       m.on("zoomend", onZoomEnd);
@@ -485,6 +478,10 @@ async function pressZoomInMidReturn(page: Page, preReturn: number) {
         log.zoom.push({ t: now(), z: wrapper.getAttribute("data-zoom") }),
       );
       zoomObs.observe(wrapper, { attributes: true, attributeFilter: ["data-zoom"] });
+      // Seed each live region with the text it already holds, so a region
+      // still showing an earlier announcement (e.g. the setup's own Zoom
+      // in/out press) is not logged as new when the next mutation scans it.
+      // A region inserted later, or a text change, is still logged.
       const liveText = (el: Element) => (el.textContent ?? "").trim().replace(/\s+/g, " ");
       const lastByEl = new Map<Element, string>();
       document.querySelectorAll('[aria-live="polite"]').forEach((el) => lastByEl.set(el, liveText(el)));
@@ -504,6 +501,8 @@ async function pressZoomInMidReturn(page: Page, preReturn: number) {
         m.off("zoomend", onZoomEnd);
         w.__z3dCleanup = undefined;
       };
+      // The result card's button reads "Next place" (pinned bar) or
+      // "Next place →" (full card); take the rendered one.
       const findButton = (name: string) =>
         [...document.querySelectorAll("button")].find((b) => {
           const label = (b.getAttribute("aria-label") ?? b.textContent ?? "").trim();
@@ -515,7 +514,52 @@ async function pressZoomInMidReturn(page: Page, preReturn: number) {
       const zoomAtNext = wrapper.getAttribute("data-zoom");
       const liveAtNext = m.getZoom();
       const frames: { t: number; z: number; bk: string | null }[] = [];
-      t0 = performance.now();
+      // The return beat is 1200 ms of animation time. Under load a real
+      // frame gap can exceed that, so the ease finishes inside one frame
+      // and no mid-flight sample exists. Each real frame (one shared
+      // rAF timestamp, however many subscribers) advances a page-local
+      // clock by 32 ms. That clock drives the ease and the beat guard
+      // only. Log stamps use the saved real clock. The stub stays up
+      // through the press ease and comes off in __z3dCleanup, monotonic
+      // so performance.now() does not jump backwards.
+      // page.clock cannot replace this stub: it mocks the JS clocks but
+      // not MapLibre's frame loop, and pauseAt cannot re-sync (PR #675).
+      const origPerfNow = performance.now.bind(performance);
+      const origRaf = window.requestAnimationFrame.bind(window);
+      const origDateNow = Date.now.bind(Date);
+      realNow = origPerfNow;
+      let virtualNow = origPerfNow();
+      const perfAtStub = virtualNow;
+      const wallAtStub = origDateNow();
+      let lastRealFrame: number | null = null;
+      performance.now = () => virtualNow;
+      Date.now = () => wallAtStub + (virtualNow - perfAtStub);
+      window.requestAnimationFrame = (cb: FrameRequestCallback) =>
+        origRaf((realTs: number) => {
+          if (lastRealFrame !== realTs) {
+            virtualNow += 32;
+            lastRealFrame = realTs;
+          }
+          cb(virtualNow);
+        });
+      let restored = false;
+      const restoreClock = () => {
+        if (restored) return;
+        restored = true;
+        const floor = virtualNow;
+        const dateFloor = wallAtStub + (virtualNow - perfAtStub);
+        performance.now = () => Math.max(origPerfNow(), floor);
+        Date.now = () => Math.max(origDateNow(), dateFloor);
+        window.requestAnimationFrame = origRaf;
+      };
+      const detach = w.__z3dCleanup;
+      w.__z3dCleanup = () => {
+        restoreClock();
+        detach?.();
+      };
+      t0 = realNow();
+      let virtualT0 = virtualNow;
+      const beatNow = () => Math.round(virtualNow - virtualT0);
       next.click();
       return new Promise<{
         pressed: boolean;
@@ -531,11 +575,15 @@ async function pressZoomInMidReturn(page: Page, preReturn: number) {
         frames: { t: number; z: number; bk: string | null }[];
       }>((resolve) => {
         let sawReturn = false;
-        const done = (pressed: boolean, reason: string, extra: Partial<{ offsetMs: number; liveAtPress: number; beatAtPress: string | null; zoomAtPress: string | null; zoomChangesBeforePress: number; pressZoomends: { t: number; z: number }[] }> = {}) =>
+        const done = (pressed: boolean, reason: string, extra: Partial<{ offsetMs: number; liveAtPress: number; beatAtPress: string | null; zoomAtPress: string | null; zoomChangesBeforePress: number; pressZoomends: { t: number; z: number }[] }> = {}) => {
+          const offsetMs = extra.offsetMs ?? beatNow();
+          // The Zoom in ease keeps reading performance.now(). Hand the
+          // clock back now, but never step it backwards under that ease.
+          restoreClock();
           resolve({
             pressed,
             reason,
-            offsetMs: extra.offsetMs ?? now(),
+            offsetMs,
             zoomAtNext,
             liveAtNext,
             liveAtPress: extra.liveAtPress ?? null,
@@ -545,65 +593,49 @@ async function pressZoomInMidReturn(page: Page, preReturn: number) {
             pressZoomends: extra.pressZoomends ?? [],
             frames,
           });
+        };
         const frame = () => {
-          const z = m.getZoom();
-          const bk = cc.beatKind;
-          frames.push({ t: now(), z: Math.round(z * 1000) / 1000, bk });
-          if (bk === "return") sawReturn = true;
-          if (bk === "return" && pre - z >= minDelta && liveAtNext - z >= minDelta) {
-            const zoomAtPress = wrapper.getAttribute("data-zoom");
-            const zoomChangesBeforePress = log.zoom.length;
-            const zoomIn = findButton("Zoom in");
-            if (!zoomIn) return done(false, "no Zoom in button");
-            const n0 = log.zoomend.length;
-            // Read before the click. A frame at or past the beat is a
-            // miss: do not press, so nothing leaks into the next attempt.
-            const tPress = now();
-            if (tPress >= beatMs) return done(false, `first in-flight frame at ${tPress} ms, past the ${beatMs} ms beat; not pressed`, { offsetMs: tPress });
-            log.pressT = tPress;
-            inPress = true;
-            zoomIn.click();
-            inPress = false;
-            return done(true, "in-flight", {
-              offsetMs: tPress,
-              liveAtPress: z,
-              beatAtPress: bk,
-              zoomAtPress,
-              zoomChangesBeforePress,
-              pressZoomends: log.zoomend.slice(n0).filter((e) => e.inPress).map(({ t, z }) => ({ t, z })),
-            });
+          try {
+            const z = m.getZoom();
+            const bk = cc.beatKind;
+            frames.push({ t: beatNow(), z: Math.round(z * 1000) / 1000, bk });
+            if (bk === "return") sawReturn = true;
+            if (bk === "return" && pre - z >= minDelta && liveAtNext - z >= minDelta) {
+              const zoomAtPress = wrapper.getAttribute("data-zoom");
+              const zoomChangesBeforePress = log.zoom.length;
+              const zoomIn = findButton("Zoom in");
+              if (!zoomIn) return done(false, "no Zoom in button");
+              const n0 = log.zoomend.length;
+              // Read before the click. A frame at or past the beat is a
+              // miss: do not press, so nothing leaks into the next attempt.
+              const tPress = beatNow();
+              if (tPress >= beatMs) return done(false, `first in-flight frame at ${tPress} ms, past the ${beatMs} ms beat; not pressed`, { offsetMs: tPress });
+              log.pressT = now();
+              inPress = true;
+              zoomIn.click();
+              inPress = false;
+              return done(true, "in-flight", {
+                offsetMs: tPress,
+                liveAtPress: z,
+                beatAtPress: bk,
+                zoomAtPress,
+                zoomChangesBeforePress,
+                pressZoomends: log.zoomend.slice(n0).filter((e) => e.inPress),
+              });
+            }
+            if (sawReturn && bk !== "return") return done(false, "return beat ended before the live zoom left the settled level");
+            if (beatNow() > beatMs + 1000) return done(false, `no in-flight frame within ${beatMs + 1000} ms (sawReturn=${sawReturn})`);
+            window.requestAnimationFrame(frame);
+          } catch (err) {
+            restoreClock();
+            throw err;
           }
-          if (sawReturn && bk !== "return") return done(false, "return beat ended before the live zoom left the settled level");
-          if (now() > beatMs + 1000) return done(false, `no in-flight frame within ${beatMs + 1000} ms (sawReturn=${sawReturn})`);
-          window.requestAnimationFrame(frame);
         };
         window.requestAnimationFrame(frame);
       });
     },
     { minDelta: IN_FLIGHT_MIN_DELTA, pre: preReturn, beatMs: RETURN_BEAT_MS },
   );
-  const budget = RETURN_BEAT_MS + 1000;
-  let elapsed = 0;
-  let result: Awaited<typeof pending> | undefined;
-  try {
-    while (elapsed <= budget) {
-      const raced = await Promise.race([
-        pending.then((value) => ({ ready: true as const, value })),
-        page.clock.runFor(RETURN_FRAME_STEP_MS).then(() => ({ ready: false as const })),
-      ]);
-      elapsed += RETURN_FRAME_STEP_MS;
-      if (raced.ready) {
-        result = raced.value;
-        break;
-      }
-    }
-  } finally {
-    await page.clock.resume();
-  }
-  if (!result) {
-    throw new Error(`3D(a): clock budget ${budget} ms ended before the attempt resolved`);
-  }
-  return result;
 }
 
 /**
@@ -669,8 +701,6 @@ async function nextRevealForReturn(page: Page, maxZoom: number): Promise<number>
 test("3D(a) Zoom in pressed mid return beat zooms from the settled pre-return level and announces it", async ({
   page,
 }) => {
-  await page.clock.install();
-  await page.clock.resume();
   const settled = await settleRevealZoomForReturn(page);
   const { maxZoom } = settled;
   let preReturn = settled.preReturn;
