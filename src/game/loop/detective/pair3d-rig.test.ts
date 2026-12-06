@@ -74,3 +74,38 @@ test("mountFigure takes the rig and update() resolves poses against it", () => {
   assert.match(body, /pose3dFor\(who, init\.pose, rig\)/);
   assert.match(body, /pose3dFor\(who, next\.pose, rig\)/);
 });
+
+/* Prop plumbing through DetectivePair.tsx, pinned on the source: the
+ * component renders in three hosts and this plain node test cannot
+ * mount the 3D layer, so each link of the chain is asserted where it
+ * lives. Without a rig prop every link defaults to today's behaviour:
+ * the mount effect's deps [who, rig] compare rig as undefined, which
+ * re-mounts exactly when [who] did before. */
+const PAIR_SRC = readFileSync(new URL("../../../components/ui/DetectivePair.tsx", import.meta.url), "utf8");
+
+function sliceBetween(src: string, from: string, to: string): string {
+  const a = src.indexOf(from);
+  assert.ok(a >= 0, from);
+  const b = src.indexOf(to, a);
+  assert.ok(b > a, to);
+  return src.slice(a, b);
+}
+
+test("HolmesRig and WatsonRig accept a rig and hand it to withRig3D", () => {
+  assert.match(PAIR_SRC, /export interface HolmesRigProps \{[^}]*rig\?: CharacterRig/s);
+  assert.match(PAIR_SRC, /export interface WatsonRigProps \{[^}]*rig\?: CharacterRig/s);
+  const holmes = sliceBetween(PAIR_SRC, "export function HolmesRig(", "export function WatsonRig(");
+  assert.match(holmes, /withRig3D\("holmes", <HolmesRigSvg \{\.\.\.props\} \/>, \{ pose, facing, speaking, halo, rig \}, live\)/);
+  const watson = PAIR_SRC.slice(PAIR_SRC.indexOf("export function WatsonRig("));
+  assert.match(watson, /withRig3D\("watson", <WatsonRigSvg \{\.\.\.props\} \/>, \{ pose, facing, speaking, halo, rig \}, live\)/);
+});
+
+test("Rig3DCanvas mounts the figure with the rig and re-mounts on rig identity change", () => {
+  assert.match(PAIR_SRC, /interface Rig3DProps \{[^}]*rig\?: CharacterRig/s);
+  const canvas = sliceBetween(PAIR_SRC, "function Rig3DCanvas(", "function withRig3D(");
+  assert.match(canvas, /mountFigure\(who, c, latest\.current, rig\)/);
+  assert.match(canvas, /\}, \[who, rig\]\);/);
+  // withRig3D forwards its whole props object, rig included.
+  const wrap = sliceBetween(PAIR_SRC, "function withRig3D(", "export function HolmesRig(");
+  assert.match(wrap, /<Rig3DCanvas who=\{who\} \{\.\.\.p\} \/>/);
+});
