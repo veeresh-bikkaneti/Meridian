@@ -88,6 +88,7 @@ function maplibreWorkerPlugin(): Plugin {
         const lowered = await transformWithEsbuild(source, name, {
           loader: "js",
           target: "safari15",
+          minify: true,
         });
         this.emitFile({
           type: "asset",
