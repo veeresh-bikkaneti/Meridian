@@ -35,8 +35,13 @@ import {
   shouldRestoreMapFocus,
   type ScoutUpgradeTimerHandle,
 } from "./scout-upgrade-timer.ts";
+import {
+  createScoutUpgradeArming,
+  type ScoutUpgradeArming,
+} from "./scout-upgrade-arming.ts";
 import { emitTileFailed, emitWebglContextLost, recordMilestone, recordTileErrors } from "@/lib/observability";
 import { harnessAttachMap } from "@/lib/harness-bus";
+import { isEnabled } from "@/lib/flags";
 import { isWebgl2Unavailable } from "@/lib/webgl2-unavailable";
 export { isWebgl2Unavailable } from "@/lib/webgl2-unavailable";
 import { createTapTracker } from "./tap-tracker.ts";
@@ -503,6 +508,10 @@ export function SatelliteMap(props: {
   // Issue #332/#334: the upgrade timer for this mount (created in the
   // construction effect); intent execution notifies it of natural breaks.
   const scoutUpgradeTimerRef = useRef<ScoutUpgradeTimerHandle | null>(null);
+  // #343: the post-load arming state for this mount (created in the
+  // construction effect); the prop-watch effect below reports callback
+  // appearances and disappearances to it.
+  const scoutUpgradeArmingRef = useRef<ScoutUpgradeArming | null>(null);
   // Issue #332: an upgrade fire that found focus on the map wrapper (or
   // nowhere) asks the NEXT mount — the full map this one is replaced by —
   // to take focus back. Module-level because the remount destroys this
@@ -1004,15 +1013,14 @@ export function SatelliteMap(props: {
     // Issue #330/#334: the unknown-memory trial's upgrade timer (armed
     // at the first idle in the load handler below). The timer routes
     // the fire through shouldFireScoutUpgrade with the recorded
-    // scout-ready timestamp — its static gate fields hold here by
-    // construction, because the owner passes an upgrade callback only
-    // for the armed unknown-memory trial (boot eligibility is set only
-    // for that branch of planBootMapMode, after qualifyMapMode's
-    // precedence order ruled the other conditions out, and only when
-    // the `scoutUpgradeTrial` flag is on; a disarmed trial never
-    // passes a callback, so markScoutReady is never called). Cancelled
-    // on teardown and on context loss — a Scout map that lost its
-    // context has not proved stable.
+    // scout-ready timestamp — the static gate fields hold here by
+    // construction (the owner passes an upgrade callback only for the
+    // armed unknown-memory trial: boot eligibility is set only for that
+    // branch of planBootMapMode, after qualifyMapMode's precedence order
+    // ruled the other conditions out), except trialArmed, which is a
+    // live re-read of the kill-switch flag (#343): a disarm mid-soak
+    // hard-blocks the fire. Cancelled on teardown and on context loss —
+    // a Scout map that lost its context has not proved stable.
     // Issue #332: the fire also waits for a natural break — no reveal
     // beat in flight (the controller's beatKind is the map-side form of
     // the app's story + revealDone break: reveal-done is what ends the
@@ -1026,7 +1034,15 @@ export function SatelliteMap(props: {
     map.on("zoomstart", () => (gestureActive = true));
     map.on("zoomend", () => (gestureActive = false));
     const scoutUpgradeTimer = createScoutUpgradeTimer({
-      gate: { initialSource: "unknown-memory", trialArmed: true },
+      gate: {
+        initialSource: "unknown-memory",
+        // #343: live kill-switch — re-read at every evaluate, so a
+        // mid-soak disarm hard-blocks the fire instead of firing from a
+        // value frozen at construction.
+        get trialArmed() {
+          return isEnabled("scoutUpgradeTrial");
+        },
+      },
       isAtNaturalBreak: () =>
         controllerRef.current?.beatKind !== "reveal" && !gestureActive,
       onFire: () => {
@@ -1054,6 +1070,8 @@ export function SatelliteMap(props: {
       },
     });
     scoutUpgradeTimerRef.current = scoutUpgradeTimer;
+    const scoutUpgradeArming = createScoutUpgradeArming(scoutUpgradeTimer);
+    scoutUpgradeArmingRef.current = scoutUpgradeArming;
 
     if (mapMode === "scout") {
       // PBI-4: the outline style has no external resources — any map error
@@ -1710,8 +1728,13 @@ export function SatelliteMap(props: {
       // the scout-ready timestamp for shouldFireScoutUpgrade; the fire
       // itself (with the LIVE viewport, mirroring the context-lost
       // switch's view capture) lives in the timer's onFire above.
-      if (mapMode === "scout" && onScoutUpgradePropRef.current) {
-        map.once("idle", () => scoutUpgradeTimer.markScoutReady());
+      // #343: arm the soak at the first idle whether or not the upgrade
+      // callback has arrived yet — a callback that appears after load
+      // arms through the prop-watch effect below, and the helper decides.
+      if (mapMode === "scout") {
+        map.once("idle", () =>
+          scoutUpgradeArming.noteIdle(onScoutUpgradePropRef.current != null),
+        );
       }
       // Must-fix #2: style parsed, tiles in flight — not a verdict either
       // way (the reducer treats map-load as a no-op; the first idle
@@ -1813,6 +1836,7 @@ export function SatelliteMap(props: {
       window.clearTimeout(watchdog);
       scoutUpgradeTimer.cancel();
       scoutUpgradeTimerRef.current = null;
+      scoutUpgradeArmingRef.current = null;
       disarmSkip();
       stopSpin();
       // An unmount mid-intro must not leave the ambient loop playing.
@@ -1840,6 +1864,14 @@ export function SatelliteMap(props: {
       map.remove();
     };
   }, [props.edition, props.regionName, props.mode, props.bounds, mapAttempt]);
+
+  // #343: the upgrade callback may arrive after the map loads (eligibility
+  // lands once the flags load resolves) or disappear mid-flight (going
+  // home clears eligibility). Report both to the arming helper, which arms
+  // the soak on a late appearance and cancels it on a disappearance.
+  useEffect(() => {
+    scoutUpgradeArmingRef.current?.noteCallback(props.onScoutUpgrade != null);
+  }, [props.onScoutUpgrade]);
 
   // Must-fix #2: Retry resets the tile lifecycle and remounts the map (the
   // effect teardown above removes the old instance; `mapAttempt` retriggers
