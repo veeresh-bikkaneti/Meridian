@@ -7,26 +7,13 @@ import {
 } from "@/game/clean-exit";
 import { findRegion, STATES, greaterSideKm } from "@/game/regions";
 import { shouldFireAiStory } from "@/game/story-ai";
-import { continueRun, dropPin, endRun, isResumable, resumeRun, startRun, type Edition, type Run, type RunPhase } from "@/game/run";
-import { type PickerDifficulty } from "@/game/tier-filter";
+import { continueRun, dropPin, endRun, isResumable, resumeRun, startRun, type Run, type RunPhase } from "@/game/run";
 import { dealingPoolFor } from "@/game/easy-curation";
-import {
-  bankPlace,
-  clearDiscardedShadow,
-  endSession,
-  formatSuccessRate,
-  isSessionLive,
-  startSession,
-  summarizeSession,
-} from "@/game/session-facade";
+import { startSession } from "@/game/session-facade";
 import {
   DIFFICULTY_LABELS,
   EDITION_LABELS,
 } from "@/game/session-constants";
-import {
-  type Session,
-  type SessionSummary,
-} from "@/game/session";
 import { scoreRingForEdition } from "@/game/score";
 // Phase 0 shell split (slice 1): pure helpers moved verbatim to
 // src/game/shell-helpers.ts; the shell imports them back.
@@ -63,8 +50,6 @@ import { buildPreBootNotices, buildShellNotices } from "@/routes/-game-app/-shel
 import { MapErrorBoundary } from "@/components/map-error-boundary";
 import { fillSessionFrame, type SessionFrameCtx } from "@/components/frame-sessions";
 import { fillHomeFrame, type HomeFrameCtx } from "@/components/frame-home";
-import { discoverScreens } from "@/routes/-game-app/screen-registry";
-import type { ScreenModule } from "@/game/screens/contract";
 import {
   shellMainPropsForScreen,
   usePlayMainProps,
@@ -85,21 +70,16 @@ import {
   challengeRecordedKeyDef,
   challengeRecordedSummaryKeyDef,
 } from "@/platform/storage/keys.ts";
-import {
-  removeSessionStorageItem,
-  setSessionStorageItem,
-} from "@/platform/storage/browser-storage.ts";
-import {
-  playCardTap,
-  playWin,
-} from "@/game/audio/sfx";
-import { playCelebrationSound, safePlay, soundAudible } from "@/game/audio/play-guards";
+import { removeSessionStorageItem } from "@/platform/storage/browser-storage.ts";
 import {
   useBfcacheHomeReset,
   useBootEffects,
 } from "@/routes/-game-app/use-boot-effects";
 import { useJournalPrefetch } from "@/routes/-game-app/use-journal-prefetch";
-import { Suspense, useCallback, useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useRunStartState } from "@/routes/-game-app/use-run-start-state";
+import { useRunFlow, withCardTap } from "@/routes/-game-app/use-run-flow";
+import { useScreenDiscovery } from "@/routes/-game-app/use-screen-discovery";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { directionalHint } from "@/components/ui/hint-logic";
 import { canUseHint } from "@/game/age-profile/run-config.ts";
@@ -124,11 +104,6 @@ import { useRunController } from "@/components/use-run-controller";
 import { useShellRouter } from "@/components/use-shell-router";
 import { useChallengeSurface } from "@/components/use-challenge-surface";
 
-import {
-  celebrationSpec,
-  hasCelebratedFirstWin,
-  markFirstWinCelebrated,
-} from "@/components/ui/celebration-copy";
 import {
   REVEAL_WATCHDOG_MS,
   shouldArmRevealWatchdog,
@@ -403,51 +378,17 @@ export function GameApp() {
   // Difficulty picker: one choice applies across Globe → Country → State and
   // survives edition switches. Persisted so it survives reloads too.
   const [difficultyChoice, setDifficultyChoice] = useDifficultyChoice();
-  /** Edition card press: the cartographer's tap, then open (SFX audio spec §2.6). */
-  const withCardTap = useCallback(
-    (edition: string, open: () => void) => (e: ReactMouseEvent) => {
-      playCardTap();
-      open();
-    },
-    [],
-  );
-  // Region-selection async boundary: the GeoNames chunk(s) for the chosen
-  // region load here — whole-country runs fetch every subdivision chunk —
-  // before any run exists. `starting` shows the loading
-  // state; `startError` is fail-closed — the run is never started when the
-  // chunk cannot be loaded, and the player stays on the menu. When the tab
-  // is stale (a deploy replaced its hashed chunks), the notice becomes a
-  // one-tap refresh prompt instead of a dead end.
-  // `edition`/`regionId`/`regionName`/`choice` describe what the player asked
-  // for, so the in-run notice (runStartNotice below) can name it.
-  const [starting, setStarting] = useState<{
-    edition: Edition;
-    regionId: string;
-    regionName: string;
-    choice: PickerDifficulty;
-  } | null>(null);
-  const [startError, setStartError] = useState<{
-    message: string;
-    staleBuild: boolean;
-    edition: Edition;
-    regionId: string;
-    regionName: string;
-    choice: PickerDifficulty;
-  } | null>(null);
-  // Run-start generation (re-vote round 3, BLOCK-A): openRun is async —
-  // the chunk load it awaits can outlive the start it belongs to. A
-  // manual map-mode switch mid-load ends the game and lands the player
-  // home, but the parked load used to resolve afterwards and commit
-  // its run anyway: the discarded run resurrected, its record was
-  // re-persisted (undoing the exit's deliberate removal), and Home
-  // unmounted under the player's focus. This counter stamps each
-  // start; the manual switch (and each new start) bumps it, and
-  // openRun checks it after every await — a stale start bails
-  // silently, in the commit path AND the startError catch (a stale
-  // failure must not park an error on the Home the player chose
-  // instead), and its finally must not clear a NEWER start's
-  // loading state.
-  const runStartGenRef = useRef(0);
+  // Run-start state (TD-06.20b): the region-loading state, the
+  // start-error state, the run-start generation ref and the
+  // start-notice lifecycle live in ./-game-app/use-run-start-state.ts.
+  const {
+    starting,
+    setStarting,
+    startError,
+    setStartError,
+    runStartGenRef,
+    dismissStartError,
+  } = useRunStartState(run);
   // Step 5 — session, idle watchdog, discarded notice (use-shell-session).
   const {
     session,
@@ -773,49 +714,22 @@ export function GameApp() {
     return () => window.removeEventListener("pagehide", onPageHide);
   }, []);
 
-  const refreshForNewBuild = useCallback(() => {
-    try {
-      // F6: a timestamp, not "1" — readers honour the mark only
-      // inside the freshness window (staleRefreshRecentlyUsed).
-      // The stamp also prevents a refresh loop when a chunk is
-      // genuinely missing rather than merely outdated. The port
-      // stores the number as JSON text — the same digit bytes
-      // String(Date.now()) wrote here before the port.
-      setSessionStorageItem(STORAGE_KEYS.staleRefresh, Date.now());
-    } catch {
-      // Storage unavailable — reload anyway; the prompt simply reappears.
-    }
-    window.location.reload();
-  }, []);
-
-  // "Try again" on the in-run start-failure box. A failed dynamic import() is
-  // remembered by the browser for the lifetime of the document (Chromium does
-  // not even request the URL again), so calling openRun again in THIS document
-  // cannot recover once a tier file failed to load: reload instead. The picker
-  // opens with the chosen band still selected (onPlayBand persisted it). Do NOT
-  // reuse refreshForNewBuild: it arms the stale-refresh stamp, which would disable
-  // later stale-build detection.
-  const retryLastOpen = useCallback(() => window.location.reload(), []);
-  // "Keep playing": close the box and hand focus back to the game (the box had
-  // it and is about to unmount). The result card's button is "Next place" in
-  // the pinned bar and "Next place →" in the full card; neither has a ref or
-  // test id, so find it by its label, as other code in this file does with
-  // document.querySelector. requestAnimationFrame lets the
-  // unmount finish first.
-  const dismissStartError = useCallback(() => {
-    setStartError(null);
-    window.requestAnimationFrame(() => {
-      const next = Array.from(document.querySelectorAll<HTMLButtonElement>("button")).find(
-        (b) => (b.textContent ?? "").trim().startsWith("Next place"),
-      );
-      next?.focus({ preventScroll: true });
-    });
-  }, []);
-  // The in-run start notice clears when the player moves on: the next place
-  // is dealt (run.index) or the run changes phase.
-  useEffect(() => {
-    setStartError(null);
-  }, [run?.index, run?.phase]);
+  // Session actions (TD-06.20b): the reload pair, the scored-place
+  // bank, the GeoDetective tap-in and End game live in
+  // ./-game-app/use-run-flow.ts.
+  const {
+    refreshForNewBuild,
+    retryLastOpen,
+    bankScoredPlace,
+    openGeoDetective,
+    handleEndGame,
+  } = useRunFlow({
+    updateSession,
+    getSession,
+    setCelebration,
+    setLoopOpen,
+    ageBand,
+  });
 
   // Review-deck status for the picker entry (flag-gated; re-read whenever
   // the app returns to the picker — see useDeckStatus).
@@ -904,120 +818,15 @@ export function GameApp() {
     setMenu(null);
   }, []);
 
-  // Bank one scored place into the session (exactly-once: called only from
-  // the pin-commit path, which appends exactly one result per commit).
-  const bankScoredPlace = useCallback(
-    (input: { edition: Edition; score: number; hit: boolean; distanceKm: number; streakAfter: number; difficultyChoice: PickerDifficulty; regionId: string; regionName: string }) => {
-      const dateKey = trailDate();
-      const prevBest = getSession()?.bestStreak ?? 0;
-      updateSession((prev) => {
-        // Sessions are date-scoped like runs: a UTC-midnight rollover starts
-        // a fresh session rather than silently dropping banks into a stale one.
-        if (!prev || prev.ended) return prev;
-        const base =
-          prev.dateKey === dateKey ? prev : (startSession(dateKey, Date.now()) ?? prev);
-        return bankPlace(base, input);
-      });
-      // Celebration audio (spec §3): streak milestones + first-ever win.
-      // Only hits celebrate — a miss resets the streak, never a milestone.
-      if (input.hit) {
-        // Streak milestones 10/25/50: one small cheer per crossing of the
-        // live streak, with the 5 s anti-annoyance spacing in the guard.
-        const crossed = [10, 25, 50].find(
-          (m) => input.streakAfter >= m && prevBest < m,
-        );
-        if (crossed !== undefined) playCelebrationSound("smallCheer");
-        // First-ever win in any edition, once per lifetime: the Parade
-        // overlay. The endless game plays its own playWin here (GeoDetective
-        // already played its win on the solve — the mystery-solved variant
-        // plays nothing more, so it never doubles).
-        if (!hasCelebratedFirstWin()) {
-          markFirstWinCelebrated();
-          if (soundAudible()) safePlay(playWin);
-          setCelebration(celebrationSpec("mystery-solved", "first-win"));
-        }
-      }
-    },
-    [updateSession, getSession],
-  );
-
-  // GeoDetective tap-in, shared by Home's GeoDetective card and the
-  // Why Learn resume control (fix/case-navigation amendment, owner
-  // decision 2026-11-14): opening is all either surface does — the
-  // loop screen resumes-or-deals from the saved loop store, so a
-  // mystery mid-play comes back exactly where it left off. Locked
-  // bands never open it (Home renders the locked card instead, and
-  // the resume control is absent for them too). Returns whether it
-  // opened, so a caller leaving another screen can stay put when
-  // the guard refuses.
-  const openGeoDetective = useCallback((): boolean => {
-    // Locked for young bands (age-profile): the dossier renders the
-    // locked variant instead, so this guard is belt-and-braces.
-    if (isLoopLocked(ageBand, "geodetective")) return false;
-    // Storyteller home handoff (H1): the loop's locked send-off line
-    // rides along ≤2.5s while the loop loads — navigation never waits
-    // (copy G3). No locked line exists for Cold Trail, so none is sent.
-    window.dispatchEvent(
-      new CustomEvent("meridian:storyteller-sendoff", {
-        detail: { loop: "geodetective" },
-      }),
-    );
-    writeLoopOpen(true);
-    setLoopOpen(true);
-    return true;
-  }, [ageBand]);
-
-  // End game: the session's totals (not the run's) become the summary, and
-  // the session ends — the next game starts a fresh one.
-  const handleEndGame = useCallback((): SessionSummary | null => {
-    // Wave 1 P0 Item 1: a deliberate end never leaves a discarded-game
-    // record — the ended session is finished, not lost. (The ended
-    // write below clears the shadow too; this is belt-and-braces.)
-    clearDiscardedShadow();
-    const dateKey = trailDate();
-    const now = Date.now();
-    let summary: SessionSummary | null = null;
-    updateSession((prev) => {
-      const base =
-        prev && isSessionLive(prev, dateKey) ? prev : startSession(dateKey, now);
-      if (!base) return prev;
-      summary = summarizeSession(base);
-      const ended = endSession(base);
-      return ended;
-    });
-    return summary;
-  }, [updateSession]);
-
   const { resetToastEl, idleToast, mapModeAnnouncer } = buildPreBootNotices({
     resetToast,
     idleWarn,
     mapModeAnnouncement,
   });
 
-  // TD-06.19d: the screen registry is discovered once at mount. The
-  // frame helper cannot import the registry (shell layer) and cannot
-  // await discovery during render, so the composer owns the state.
-  // Home does not wait on it. A failure is stored and thrown from
-  // the session frame only when a registry flag is actually open —
-  // a stale descriptor must not take Home down. The glob stays lazy
-  // (screen-registry.ts); this effect is still the only caller.
-  // BootSplash below covers !ready only.
-  const [screens, setScreens] = useState<ScreenModule[] | null>(null);
-  const [screensError, setScreensError] = useState<unknown>(null);
-  useEffect(() => {
-    let alive = true;
-    void discoverScreens().then(
-      (found) => {
-        if (alive) setScreens(found);
-      },
-      (error: unknown) => {
-        if (alive) setScreensError(error);
-      },
-    );
-    return () => {
-      alive = false;
-    };
-  }, []);
+  // Screen discovery (TD-06.20b): the once-at-mount registry
+  // discovery lives in ./-game-app/use-screen-discovery.ts.
+  const { screens, screensError } = useScreenDiscovery();
 
   if (!ready) {
     // The boot splash lives in boot-splash.tsx: the index route

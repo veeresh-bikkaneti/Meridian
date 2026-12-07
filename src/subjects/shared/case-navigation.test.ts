@@ -56,6 +56,9 @@ const gameApp = read("../../routes/-game-app.tsx");
 // TD-06.20a: the pageshow (bfcache) listener lives in the boot-effects
 // hook now; the composer keeps the reset callback it calls.
 const bootEffects = read("../../routes/-game-app/use-boot-effects.ts");
+// TD-06.20b: the shared GeoDetective tap-in lives in the run-flow
+// hook now; the composer destructures it from there.
+const runFlow = read("../../routes/-game-app/use-run-flow.ts");
 // TD-06.19c: the subjects branch lives in the frame helper now
 // (src/components/frame-sessions.tsx); the composer calls
 // fillSessionFrame once after the boot gate.
@@ -285,11 +288,11 @@ describe("age band picker in the Why Learn flow (defect 4)", () => {
 describe("resume control on the Why Learn screens (defect 2, amendment)", () => {
   it("one GeoDetective tap-in is shared by Home's card and the resume control", () => {
     assert.ok(
-      gameApp.includes("const openGeoDetective = useCallback((): boolean => {"),
+      runFlow.includes("const openGeoDetective = useCallback((): boolean => {"),
       "the shared tap-in exists",
     );
-    const start = gameApp.indexOf("const openGeoDetective = useCallback(");
-    const body = gameApp.slice(start, gameApp.indexOf("}, [ageBand]);", start));
+    const start = runFlow.indexOf("const openGeoDetective = useCallback(");
+    const body = runFlow.slice(start, runFlow.indexOf("}, [ageBand]);", start));
     assert.ok(
       body.includes('if (isLoopLocked(ageBand, "geodetective")) return false;'),
       "the band lock guard is the card's own",

@@ -270,8 +270,10 @@ describe("M6 — edition-card press feedback", () => {
   });
 
   it("navigation fires immediately — no JS delay in the card click path", () => {
-    const src = read("src/routes/-game-app.tsx");
-    const tap = src.match(/const withCardTap = useCallback\(\s*\([\s\S]*?\}\s*,\s*\[\]\s*\);/);
+    // TD-06.20b: withCardTap is a module-level function in the
+    // run-flow hook file now; the composer imports it from there.
+    const src = read("src/routes/-game-app/use-run-flow.ts");
+    const tap = src.match(/export function withCardTap\(edition: string, open: \(\) => void\) \{[\s\S]*?\n\}/);
     assert.ok(tap, "withCardTap missing");
     assert.match(tap![0], /playCardTap\(\);\s*open\(\);/s, "tap sound then immediate open()");
     assert.ok(!/setTimeout|requestAnimationFrame/.test(tap![0]), "no timer in the click path");

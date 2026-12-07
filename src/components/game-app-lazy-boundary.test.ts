@@ -31,6 +31,9 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
+// TD-06.20b: the GeoDetective tap-in (openGeoDetective) lives in the
+// run-flow hook beside the composer now.
+const runFlowSource = readFileSync(join(here, "../routes/-game-app/use-run-flow.ts"), "utf8");
 // Step 7 (TD-06.7): openRun lives in use-run-controller.ts now.
 const runControllerSource = readFileSync(join(here, "use-run-controller.ts"), "utf8");
 // Step 14 (TD-06.10): the TrailScreen lazy factory and the leave
@@ -172,8 +175,8 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
     // The flag itself still exists: tap-in writes it, leave clears it —
     // only the boot restore is gone.
     assert.ok(
-      gameAppSource.includes("writeLoopOpen(true);"),
-      "tap-in must still record the open flag",
+      runFlowSource.includes("writeLoopOpen(true);"),
+      "tap-in must still record the open flag (TD-06.20b: in the run-flow hook's openGeoDetective)",
     );
   });
 

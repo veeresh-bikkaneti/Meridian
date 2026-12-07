@@ -1,42 +1,80 @@
-# test/stabilise-3d-a-and-closed-state-flakes
+# Branch status — test/stabilise-3d-a-and-closed-state-flakes
 
-Base: `248fbf8c3f3e18b172153fadbb601c31fc9a5384` (ancestor of `0c00dfd6`). Open PRs did not touch the allowed files.
+Base: `0c00dfd6` (#662); `origin/main` merged in at `554b0e86`
+(#671). Test code only; no product behaviour changes.
 
-## 3D(a)
+Note: this branch name was first used by the parallel lane whose
+3D(a) fix merged as PR #671; the branch was deleted on that merge
+and this lane re-created it for the closed-state fix. This file
+records this lane's work.
 
-Root cause: `pressZoomInMidReturn` waited on real frames and compared that wall clock to `RETURN_BEAT_MS` (1200). Under CPU load (`nproc` copies of `yes`) frames landed ~1 s apart, so the 1200 ms return ease finished inside one frame. Base attempts logged either `return beat ended before the live zoom left the settled level` or `first in-flight frame at N ms, past the 1200 ms beat`.
+## What this branch changes
 
-Fix (tests only): while the attempt runs, each delivered frame advances a page-local clock by 32 ms (`performance.now` / `Date.now`). The beat can no longer skip. The clock is restored before the attempt promise resolves. Assertions are unchanged: press still requires `beatKind === "return"`, live zoom at least 0.6 below the settled level and the zoom at Next, `offsetMs < 1200`, `data-zoom` still the settled level, and a synchronous `zoomend`.
+`tests/e2e/detective-closed-state.spec.ts` only: the closed-state
+sampler now records a sample on every relevant DOM mutation
+(MutationObserver on `document.body`: `data-phase` attribute
+writes, childList, characterData) in addition to the existing
+50 ms interval, which stays as the backstop. The sample body was
+factored into a `record()` function shared by both. Every
+assertion in `assertClosedWindow` is unchanged (≥5 closed
+samples, ≥1 SELECTION_READ closed sample, bench-free in every
+closed sample, exactly-one casting). Assertion count identical
+to base (12 `expect(` in the file).
 
-Tallies (same Chromium, `--workers=1`):
+## Why
 
-| run | result |
-|---|---|
-| base, plain, 1 | pass, attempt 1, offsetMs=933 |
-| base, load, repeat in progress (killed) | attempts missed as above; later attempts still found an in-beat press via the 8-attempt retry |
-| head, plain, 1 | pass, attempt 1, offsetMs=672 |
-| head, load, repeat-each=6 | 6/6 pass, every run attempt 1 in-beat |
+The 50 ms interval can slip past the whole SELECTION_READ closed
+window under load, failing `detective-gate` intermittently even
+though the bench stayed down. Every phase change is a
+`data-phase` attribute write and "Case closed" arriving is a
+text mutation, so the observer records a sample at the moment a
+window opens or closes — it cannot slip past a state the DOM
+actually showed.
 
-20/20 was not run (each run is ~30–50 s). Not a full G2 tally.
+## Numbers (this VM, 4 CPUs, hermetic e2e, --workers=1)
 
-## detective-closed-state
+| Run | Base | Head |
+| --- | --- | --- |
+| closed-state plain, repeat-each=10 (60 runs) | 59 passed, 1 failed (SELECTION_READ window missed, FAIL desktop 1280) | **60 passed** |
+| closed-state, 4-hog saturation load | 6 SELECTION_READ failures in 34 runs (partial, restart-cut) | 3 failures in 21 runs (partial, restart-cut) |
+| closed-state, 3-hog load | not run | 2 failures in 49 runs (partial, restart-cut) |
+| Plant P2: head minus the observer, 3-hog load, 60 runs | — | 55 passed, **5 failed, all SELECTION_READ sampling, all FAIL desktop 1280** |
 
-Not changed. Base under the same CPU load, `--repeat-each=3` for phone SOLVE and phone FAIL: 6/6 pass. `selectionReadWindow` was 5–17, so the 50 ms sampler did not miss the SELECTION_READ window here. No failing base run in this attempt, so no harness edit.
+The plant proves the observer is load-bearing: remove it and
+the window is missed again at ~2× the head rate under the same
+load.
+
+## Honest limit
+
+Under sustained CPU contention the fix does not reach 10/10:
+the residual failures share one mechanism — under load React
+occasionally batches the SELECTION_READ state update into the
+FAIL_READ commit, so the (closed ∧ SELECTION_READ) DOM state is
+never committed and no DOM sampler can record it. Plain runs
+(the CI condition) are 60/60. This caveat is stated in the PR
+body; no 10/10-under-load claim is made.
+
+## 3D(a) — landed by the parallel lane (PR #671)
+
+This lane reproduced 3D(a) on base (7/20 plain, 0/20 under
+saturation load; CI run 47401426309: all 8 attempts missed with
+a 1704 ms frame gap) and tried two harness fixes (press from the
+map's zoom event; plus a 10 ms interval observer) that did not
+prove out — after the Next click the main thread stalls
+~1.4–1.7 s on this machine and no in-page observer fires inside
+the 1200 ms press window. Those changes were reverted here.
+The parallel lane's per-frame-clock approach merged as PR #671
+(squash `554b0e86`), and this branch carries it via the main
+merge; `tests/e2e/round-loop-a11y.spec.ts` has no diff vs main
+on this branch.
 
 ## Gates
 
-- `npm run typecheck` pass.
-- Entry gzip not re-measured; the diff is a spec only, so the client entry is unchanged.
-- Workers Builds does not run on PR heads.
-- Full `npm test`, lint, entry-size, and the 20/10 repeat gates were not all run in this pass.
+Typecheck, full unit suite, lint:arch, lint:nav, script tests,
+e2e-telemetry guard, e2e-registration guard, game-app-size,
+test-seams, provenance, build + entry-size + seam-bundle: run
+on the pre-merge head (all pass) and re-run on the merged head;
+see the PR for the final tally. Composer diff vs main
+(`src/routes/-game-app.tsx`) is empty. Nothing moved or renamed.
 
-## Planted failures
-
-Not run. The 20-repeat gate was not finished.
-
-## Review fixes (head after d9817874)
-
-- Log stamps (`zoom`, `announce`, `zoomend`, `pressT`) use the saved real clock. Virtual time is only the beat guard and `offsetMs`.
-- The virtual clock advances once per real rAF timestamp, shared by every callback in that frame.
-- The stub is removed when the attempt ends, and `performance.now()` / `Date.now()` do not go backwards under the Zoom in ease.
-- Closed-state spec still unchanged. PR title is 3D(a) only.
+Workers Builds does not run on PR heads.
