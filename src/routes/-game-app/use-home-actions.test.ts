@@ -245,6 +245,7 @@ after(async () => {
 
 function makeDeps() {
   const calls: string[] = [];
+  const openRunOpts: unknown[] = [];
   const rec =
     (name: string) =>
     (v: unknown) => {
@@ -277,6 +278,7 @@ function makeDeps() {
     },
     openRun: (...args: unknown[]) => {
       calls.push(`openRun:${args.map(String).join("|")}`);
+      openRunOpts.push(args[args.length - 1]);
       return Promise.resolve();
     },
     startReview: () => {
@@ -284,12 +286,12 @@ function makeDeps() {
     },
     difficultyChoice: "easy",
   };
-  return { deps, calls };
+  return { deps, calls, openRunOpts };
 }
 
 async function mount() {
   const m = await loadHook();
-  const { deps, calls } = makeDeps();
+  const { deps, calls, openRunOpts } = makeDeps();
   let latest: Actions | null = null;
   const capture = (a: Actions) => {
     latest = a;
@@ -302,6 +304,7 @@ async function mount() {
     m,
     deps,
     calls,
+    openRunOpts,
     actions: () => latest as Actions,
     update: () => {
       m.act(() => {
@@ -427,12 +430,13 @@ describe("useHomeActions review deck and tutorial", () => {
   });
 
   it("take tour hides the invite and opens the tutorial run", async () => {
-    const { calls, actions } = await mount();
+    const { calls, actions, openRunOpts } = await mount();
     actions().onTakeTour();
     assert.deepEqual(calls, [
       "setInviteDismissed:true",
       "openRun:ED_TOUR|REG_TOUR|Tour Region|easy|[object Object]",
     ]);
+    assert.deepEqual(openRunOpts, [{ tutorial: true }]);
   });
 
   it("dismiss invite marks the tour seen and hides the invite", async () => {
