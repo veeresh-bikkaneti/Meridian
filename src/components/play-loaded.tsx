@@ -683,6 +683,9 @@ export function PlayLoaded({
       // the handlers that clear eligibility) stands over the trial,
       // and the upgrade must never override it.
       if (readStoredMapMode()?.source === "manual") return;
+      // #343: re-check the kill-switch at fire time — a flag flipped off
+      // after boot must stop this fire, not just the next boot's arming.
+      if (!isEnabled("scoutUpgradeTrial")) return;
       onScoutUpgrade();
       setScoutSwitchView(view);
       setMapRemountNonce((n) => n + 1);
