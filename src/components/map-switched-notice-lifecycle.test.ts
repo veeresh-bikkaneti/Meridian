@@ -27,6 +27,9 @@ const shellSessionSource = readFileSync(join(here, "use-shell-session.ts"), "utf
 // TD-06.19c: the Play callbacks (onSummaryDone, onReplayed) live in
 // the frame helper now (src/components/frame-sessions.tsx).
 const frameSessionsSource = readFileSync(join(here, "frame-sessions.tsx"), "utf8");
+// TD-06.20c: the manual toggles and the review-deck start live in
+// use-home-actions.ts now.
+const homeActionsSource = readFileSync(join(here, "../routes/-game-app/use-home-actions.ts"), "utf8");
 
 /** The source between two markers (both must exist). */
 function segment(src: string, from: string, to: string): string {
@@ -77,7 +80,7 @@ describe("#188 switched notice is retired when the session ends", () => {
       "Play again starts a fresh session — it must not inherit the notice (#188)",
     );
     const review = segment(
-      gameAppSource,
+      homeActionsSource,
       "const handleReviewDeck = useCallback(",
       "const onTakeTour = useCallback(",
     );
@@ -89,7 +92,7 @@ describe("#188 switched notice is retired when the session ends", () => {
 
   it("control: a manual in-game flip still SETS the notice", () => {
     const manual = segment(
-      gameAppSource,
+      homeActionsSource,
       "const handleManualMapMode = useCallback(",
       "const handleHomeMapMode = useCallback(",
     );

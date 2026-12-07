@@ -35,6 +35,8 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
+// TD-06.20c: the manual toggles live in use-home-actions.ts now.
+const homeActionsSource = readFileSync(join(here, "../routes/-game-app/use-home-actions.ts"), "utf8");
 // TD-06.15b: Play's upgrade handler lives in PlayLoaded now.
 const playLoadedSource = readFileSync(join(here, "play-loaded.tsx"), "utf8");
 // Step 8 (TD-06.8): applyScoutUpgrade and the boot qualification live
@@ -135,7 +137,7 @@ describe("#331 flag-gate cure: the trial arms only when scoutUpgradeTrial is on"
 describe("#330 cure: a manual choice after trial boot disarms the upgrade", () => {
   it("handleManualMapMode clears scoutUpgradeEligible", () => {
     const manual = segment(
-      gameAppSource,
+      homeActionsSource,
       "const handleManualMapMode = useCallback(",
       "const handleHomeMapMode = useCallback(",
     );
@@ -147,7 +149,7 @@ describe("#330 cure: a manual choice after trial boot disarms the upgrade", () =
 
   it("handleHomeMapMode clears scoutUpgradeEligible", () => {
     const home = segment(
-      gameAppSource,
+      homeActionsSource,
       "const handleHomeMapMode = useCallback(",
       "// Block A: land focus on the home heading",
     );
