@@ -20,7 +20,7 @@
 - `npm test` — 3,731 pass, 0 fail.
 - `npm run lint:arch`, `npm run lint:nav` — clean, max-warnings 0.
 - `npm run check:syntax` — no post-Safari-15 syntax in dist/client.
-- `npm run check:entry-size` — entry JS gzip 322,338 B, limit 323,865 B (docs only; `src/` untouched).
+- `npm run check:entry-size` — entry JS gzip 322,348 B, limit 323,865 B (docs only; `src/` untouched).
 - `npm run check:seam-bundle` — PASS. `node scripts/check-test-seams.mjs` — PASS.
 - `node scripts/check-game-app-size.mjs` — PASS unchanged (1,047 lines at the 1,047 ceiling).
 - `wc -l AGENTS.md` — 111 ≤ 120. Diff vs `origin/main`: no `src/` paths, no baseline/LIMITS/cap files, no kanban file.

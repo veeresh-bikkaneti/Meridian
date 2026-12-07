@@ -5,7 +5,7 @@ For precedence this file is part of `AGENTS.md` (rung 3). Read only the
 section `AGENTS.md` points you to. Text below is carried over from the
 2026-10-27 edition with tool-specific wording made neutral; no rule was
 loosened. Where the text says "this file", it means `AGENTS.md` together
-with this reference; "the Constitution below" is `AGENTS.md` §8.
+with this reference; "the Constitution below" is the `Constitution` heading in `AGENTS.md`.
 
 ## A. Amendments, the Chair-lift, and ARCHETYPE (#231)
 
@@ -195,7 +195,7 @@ saves nothing.
 Delegation helps because the worker's reading stays in the worker's
 context, but it is the **third** of four savings levers — after the tier
 gate and narrow context resolution, and ahead of model tier. See
-`AGENTS.md` §4 for the ranking.
+§L (Token economy) for the ranking.
 
 **Delegation discipline (all tiers).**
 
@@ -242,7 +242,7 @@ Tokens are the budget. Spend them on judgment, never on re-reading.
   a premature helper. Delete what nothing uses.
 - **Levers, in order of saving:** (1) the tier gate: no council a task does
   not need; (2) narrow context: search, then read the lines you need, never
-  whole trees; check the knowledge graph (§7) before opening files;
+  whole trees; check the knowledge graph (§O) before opening files;
   (3) delegation: a helper's reading stays in the helper's context and only
   its conclusion comes back; (4) model choice.
 - **Model rule.** The orchestrator uses the strongest model the builder can
@@ -282,7 +282,7 @@ and let CI carry the bulk.
 1. **CI runs the full suite.** GitHub Actions (unit, build, `e2e`, and the
    `Detective e2e` workflow on head and main) costs no tokens. Agents read
    each run once, when it finishes. No polling, no reruns to "check again".
-   A CI run that matches main's known failures satisfies the §9 E2E gate.
+   A CI run that matches main's known failures satisfies the §P E2E gate.
 2. **Locally, run only what the change touches:** the unit tests for the
    touched area, plus the browser specs that reproduce the bug. Never the
    full Playwright suite on a builder's machine unless the owner asks.
@@ -302,7 +302,7 @@ and let CI carry the bulk.
 
    Add the spec that hits the bug if it is not one of these.
 
-None of this relaxes §2's merge authority, and the owner's rule stands: no
+None of this relaxes the merge authority in `AGENTS.md` ("Authority and safeguards"; see also §A), and the owner's rule stands: no
 merge of untested code. "Tested" means the targeted local run plus a CI run that
 matches main.
 
