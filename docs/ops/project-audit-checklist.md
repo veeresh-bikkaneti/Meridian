@@ -10,13 +10,13 @@ You are the lead. The main session plans, integrates and verifies only. Orchestr
 ## Core rules
 
 - **Token economy first.** State the cap and an estimate up front. Report tokens with every result. Stop and ask Veeresh before passing the cap.
-- **Verify every fact, number, version and setting name.** Read the repo files first. Findings standard per AGENTS.md section 5 ([measured], [inferred], [guess]). If you cannot check something, say what and why in one line.
+- **Verify every fact, number, version and setting name.** Read the repo files first. Findings standard per reference §M ([measured], [inferred], [guess]). If you cannot check something, say what and why in one line.
 - **Report when unsure.** Auto-fix only what is proven to keep behavior the same. Everything else goes in the report.
 
 ## 1. Pre-flight and scope
 
-1.0 **Goal check.** Read the README section "A learning journey, not just a quiz", then AGENTS.md sections 10 and 11. Every finding is judged against them.
-1.1 **Budget.** The audit has one total cap for the main session plus every seat. The default is the Tier 2 cap in AGENTS.md section 4 (400k). The running total, the 80 percent stop and the review rounds follow docs/ops/orchestration.md. Reference section I: the cap is shared by the parent and every helper, and with no meter the total is labeled "estimated", never presented as a meter reading.
+1.0 **Goal check.** Read the README section "A learning journey, not just a quiz", then the "Game invariants and card content rules" section of AGENTS.md. Every finding is judged against them.
+1.1 **Budget.** The audit has one total cap for the main session plus every seat. The default is the Tier 2 cap in reference §L (400k). The running total, the 80 percent stop and the review rounds follow docs/ops/orchestration.md. Reference section I: the cap is shared by the parent and every helper, and with no meter the total is labeled "estimated", never presented as a meter reading.
 1.2 **Clean tree.** Run `git status --porcelain`. If anything is modified, staged or untracked and not made by the audit, stop and ask Veeresh to commit or stash it. Record the branch. Do all fixes on a task branch, never main.
 1.3 **Sharpen and map.** Write the pass/fail lines first, then map the audit: Pre-Flight, Discovery, Panel Review, Auto-Fix and TDD, Report.
 1.4 **Tooling.** Find the real commands in package.json, CI workflows and scripts/. Mark each `tested` once it has run. If a kind of tool is missing, say so; do not invent one.
@@ -37,7 +37,7 @@ You are the lead. The main session plans, integrates and verifies only. Orchestr
 
 ## 3. Council panel
 
-Panel per AGENTS.md section 5 and docs/ops/council-panel-loop.md.
+Panel per reference §M and docs/ops/council-panel-loop.md.
 
 1. **One evidence pack:** file paths, line ranges, search hits. Put long excerpts above the instructions.
 2. **Parallel clean-context seats:** Architect, Builder (narrow regression only), Prose (comments, docstrings, logs, report), Verification Reviewer (spec compliance and quality verdicts).
@@ -57,7 +57,7 @@ Fix only when a repo-wide `rg` and static checks show zero behavior change (`tes
 
 1. Run the section 1.4 commands after the fixes.
 2. On any failure, restore only the files this audit changed with `git restore -- <file>`, in a tree that 1.2 proved clean. Never `git reset --hard` or `git clean`. Re-run the gates, then move the item to the report with the exact failure output.
-3. Audits test narrowly and let CI carry the bulk (AGENTS.md section 4, Testing on a budget).
+3. Audits test narrowly and let CI carry the bulk (reference §L, Testing on a budget).
 
 ## 6. Report back
 

@@ -1,4 +1,4 @@
-Read this whenever a task uses helper agents. It adds to AGENTS.md sections 4 to 6 and reference sections I and J. AGENTS.md wins if they differ.
+Read this whenever a task uses helper agents. It adds to reference §L to §N and reference sections I and J. AGENTS.md wins if they differ.
 
 ## 1. Roles
 
@@ -8,11 +8,11 @@ Read this whenever a task uses helper agents. It adds to AGENTS.md sections 4 to
 | Worker   | Cheaper capable                | Builds, writes, searches, tests. Never reviews its own work, merges, or pushes outside its branch. |
 | Reviewer | Cheaper capable, clean context | ACCEPT or REJECT against written pass/fail lines. Never rewrites.                                  |
 
-Council seats are in AGENTS.md section 5. Do not copy them here.
+Council seats are in reference §M. Do not copy them here.
 
 ## 2. Size the effort
 
-Tiers map to AGENTS.md section 3. Inside a tier:
+Tiers map to reference §K. Inside a tier:
 
 - tiny (1 file, under 20 lines): 1 worker, the gate, then 1 reviewer.
 - normal: 2 to 4 workers on separate files, the gate, then 1 reviewer.
@@ -28,7 +28,7 @@ Every brief carries the 9 fields in reference section J. Add only:
 
 ## 4. Token rules
 
-- The cap is the AGENTS.md section 4 tier cap, shared by the lead and every helper. Nobody raises it except Veeresh.
+- The cap is the reference §L tier cap, shared by the lead and every helper. Nobody raises it except Veeresh.
 - After each helper returns, the lead adds the helper's reported usage to a running total. At 80 percent, the lead spawns nothing more and asks Veeresh.
 - A helper that overran gets a smaller brief next time, never a bigger cap.
 - Helpers return 150 words or fewer, plus paths and the SHA. No pasted files or logs.
