@@ -42,7 +42,7 @@ import { CURRENT_BUILD_ID } from "../game/build-staleness.ts";
 import { isUncleanShutdown, type CleanExitStorage } from "../game/clean-exit.ts";
 import { resolveLocal, resolveSession } from "../game/storage-slot.ts";
 import { hasDurableMapCrashMarker, writeDurableMapCrashMarker } from "./map-crash-marker.ts";
-import { parseRuntimeUA } from "./ua-parse.ts";
+import { parseRuntimeUA, type ParsedUA } from "./ua-parse.ts";
 import { isChunkLoadError, shouldReportChunkFailure, CHUNK_RELOAD_KEY } from "./chunk-recovery.ts";
 
 export const BREADCRUMB_KEY = "meridian.breadcrumb";
@@ -198,9 +198,10 @@ export interface Breadcrumb {
   /** §2.2: persisted stuck state, evaluated at backgrounding time. */
   trailStuck?: boolean;
   /**
-   * [GRAFT] Set at trail creation by builds that install visibility
-   * tracking in the same init() — a marker-carrying trail provably had
-   * tracking its whole life, so silent history means never-backgrounded.
+   * [GRAFT] Set by the shared trail seed only when visibility tracking
+   * is actually installed at creation — a marker-carrying trail provably
+   * had tracking its whole life, so silent history means
+   * never-backgrounded. A trail created before init() carries no marker.
    */
   vis?: true;
 }
@@ -378,6 +379,24 @@ function readDisplayMode(engine: string, os: string): string {
 }
 
 /**
+ * Form (§1.2 row 19): derived from deviceClass; the unknown class
+ * falls back to the os-derived rule (keeps the legacy vocabulary —
+ * and the iPad-as-Mac trail reports mobile via its class). This is
+ * the ONE form derivation: runtimeFacts() and legacyCoarseFacts()
+ * both call it, so the full and legacy-coarse stamps can never
+ * disagree on form for the same parsed UA.
+ */
+function deriveForm(parsed: ParsedUA): string {
+  return parsed.deviceClass === "phone" || parsed.deviceClass === "tablet"
+    ? "mobile"
+    : parsed.deviceClass === "desktop"
+      ? "desktop"
+      : parsed.os === "android" || parsed.os === "ios"
+        ? "mobile"
+        : "desktop";
+}
+
+/**
  * The session's runtime facts (§§2.1, 3.3): the parsed UA snapshot
  * merged with the per-session API reads. EVERY manifest device key
  * (except the watchdog-only webgl pair) is present on every return —
@@ -416,17 +435,7 @@ export function runtimeFacts(): DeviceInfo {
   }
   const parsed = parseRuntimeUA(ua, { maxTouchPoints, hasClientHints });
 
-  // Form (§1.2 row 19): derived from deviceClass; the unknown class
-  // falls back to today's os-derived rule (keeps the legacy vocabulary
-  // — and the iPad-as-Mac trail now reports mobile via its class).
-  const form =
-    parsed.deviceClass === "phone" || parsed.deviceClass === "tablet"
-      ? "mobile"
-      : parsed.deviceClass === "desktop"
-        ? "desktop"
-        : parsed.os === "android" || parsed.os === "ios"
-          ? "mobile"
-          : "desktop";
+  const form = deriveForm(parsed);
 
   const raw = collectDeviceInfo();
 
@@ -505,7 +514,13 @@ function legacyCoarseFacts(): DeviceInfo {
         typeof navigator !== "undefined" && typeof navigator.userAgent === "string"
           ? navigator.userAgent
           : "";
-      return parseRuntimeUA(ua, {});
+      // Same touch witness runtimeFacts() passes, so the shared
+      // deriveForm() sees the same deviceClass on both paths.
+      const maxTouchPoints =
+        typeof navigator !== "undefined" && typeof navigator.maxTouchPoints === "number"
+          ? navigator.maxTouchPoints
+          : undefined;
+      return parseRuntimeUA(ua, { maxTouchPoints });
     } catch {
       return parseRuntimeUA("", {});
     }
@@ -513,7 +528,7 @@ function legacyCoarseFacts(): DeviceInfo {
   const d = collectDeviceInfo();
   return {
     os: parsed.os,
-    form: parsed.os === "android" || parsed.os === "ios" ? "mobile" : "desktop",
+    form: deriveForm(parsed),
     dpr: dprBucket(d.dpr),
     screen: screenBucket(d.screenW, d.screenH),
   };
@@ -1378,6 +1393,28 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
     return false;
   }
 
+  /**
+   * #342 (item 5): the device for an emit that did not supply one —
+   * the trail's stored runtime snapshot, NOT a fresh UA parse. The UA
+   * does not change mid-session, so the snapshot stamped at trail
+   * creation carries the same facts a re-parse would produce, without
+   * re-parsing on every event. Funnel events keep the legacy coarse
+   * shape, projected from the same snapshot (its "unknown" dpr/screen
+   * map back to the legacy shape's absent key). With no trail yet,
+   * fall back to the fresh facts exactly as before.
+   */
+  function deviceFromTrail(isFunnel: boolean): DeviceInfo {
+    const snapshot = breadcrumb?.runtime;
+    if (!snapshot) return isFunnel ? legacyCoarseFacts() : runtimeFacts();
+    if (!isFunnel) return snapshot;
+    return {
+      os: snapshot.os,
+      form: snapshot.form,
+      dpr: snapshot.dpr === "unknown" ? undefined : snapshot.dpr,
+      screen: snapshot.screen === "unknown" ? undefined : snapshot.screen,
+    };
+  }
+
   function emit(event: ObservabilityEvent): boolean {
     try {
       const isFunnel = FUNNEL_TYPES.has(event.type);
@@ -1390,10 +1427,10 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
         // Two-level device (§1.1 [GRAFT]): funnel types stamp the
         // LEGACY coarse device only (engagement telemetry — its device
         // surface does not grow); every other type stamps the full
-        // parsed runtimeFacts(). An explicitly supplied device (the
+        // parsed runtime snapshot. An explicitly supplied device (the
         // crashed session's persisted snapshot on suspected_crash)
         // always wins over both levels.
-        device: event.device ?? (isFunnel ? legacyCoarseFacts() : runtimeFacts()),
+        device: event.device ?? deviceFromTrail(isFunnel),
         // PBI-8: every event (including crash reports) carries the game
         // map mode — the Scout adoption / crash-delta signal. An
         // explicit value (incl. "unknown" on crashed-session reports,
@@ -1510,23 +1547,40 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
     if (endpoint) void flushQueue();
   }
 
+  /**
+   * #342 (items 2 + 5): the ONE trail seed both creation sites call
+   * (recordMilestone below and init), so a trail starts the same honest
+   * way whichever site creates it. bgTerminal is the visibility
+   * observed at creation (§2.2: a tab that boots already hidden never
+   * fires a visibilitychange, so a hardcoded false would stamp that
+   * kill as a foreground kill; no document, or a visible one, stays
+   * false — nothing is claimed that was not observed). The vis marker
+   * is stamped only when visibility tracking is actually installed at
+   * creation time — visibilityTracked is installVisibilityTracking()'s
+   * own state — so a trail created before init() does not claim
+   * tracking it never had. trailStuck is still written only on a later
+   * transition.
+   */
+  function seedTrail(lastMilestone: string, withInitialEntry: boolean): Breadcrumb {
+    const trail: Breadcrumb = {
+      sessionId: randomId(),
+      buildId,
+      startedAt: now(),
+      lastMilestone,
+      history: withInitialEntry ? [{ name: lastMilestone, at: now() }] : [],
+      // §4.1: the parsed snapshot replaces the raw-UA device slot.
+      runtime: runtimeFacts(),
+      bgTerminal: documentHiddenNow(),
+      trailStuck: false,
+    };
+    if (visibilityTracked) trail.vis = true;
+    return trail;
+  }
+
   function recordMilestone(name: string, context?: { edition?: string; regionId?: string; chunkId?: string }): void {
     try {
       if (!breadcrumb) {
-        breadcrumb = {
-          sessionId: randomId(),
-          buildId,
-          startedAt: now(),
-          lastMilestone: name,
-          history: [],
-          // §4.1: the parsed snapshot replaces the raw-UA device slot.
-          runtime: runtimeFacts(),
-          // §2.2: classifier state starts false; the visibility
-          // listener updates it at each transition from here on.
-          bgTerminal: false,
-          trailStuck: false,
-          vis: true,
-        };
+        breadcrumb = seedTrail(name, false);
       }
       const at = now();
       breadcrumb.lastMilestone = name;
@@ -1819,30 +1873,16 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
     } catch {
       // Detection failure must never block boot.
     }
-    breadcrumb = {
-      sessionId: randomId(),
-      buildId,
-      startedAt: now(),
-      lastMilestone: "boot_start",
-      history: [{ name: "boot_start", at: now() }],
-      // §4.1: this session's parsed snapshot, taken once at creation.
-      // The raw-UA device slot is gone from the trail (§4.1).
-      runtime: runtimeFacts(),
-      // §2.2: bgTerminal starts from the visibility observed at creation.
-      // A tab that boots already hidden never fires visibilitychange, so
-      // a hardcoded false would stamp that kill as a foreground kill.
-      // No document, or a visible one, stays false — nothing is claimed
-      // that was not observed. trailStuck is still written only on a
-      // later transition. vis still means this build tracks visibility.
-      bgTerminal: documentHiddenNow(),
-      trailStuck: false,
-      // [GRAFT] This build installs visibility tracking in this same
-      // init() — the marker is what licenses the vis-gated false in
-      // the next boot's bgTerminal precedence.
-      vis: true,
-    };
-    persist();
+    // Install visibility tracking BEFORE seeding the trail, so the
+    // seed's vis marker (stamped from the install state) means the
+    // listener really is in place for this trail's whole life — the
+    // marker is what licenses the vis-gated false in the next boot's
+    // bgTerminal precedence. The listener reads the trail through the
+    // closure at event time, so installing before the trail exists is
+    // safe.
     installVisibilityTracking();
+    breadcrumb = seedTrail("boot_start", true);
+    persist();
   }
 
   function documentHiddenNow(): boolean {
@@ -1867,7 +1907,6 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
    */
   function installVisibilityTracking(): void {
     if (visibilityTracked) return;
-    visibilityTracked = true;
     try {
       const doc =
         deps.document !== undefined
@@ -1911,6 +1950,10 @@ export function createObservability(deps: ObservabilityDeps = {}): Observability
           // Trail bookkeeping never breaks gameplay.
         }
       });
+      // Set only once the listener is really in place: this flag is
+      // the seed's source of truth for the vis marker, so it must mean
+      // tracking was installed, not merely attempted.
+      visibilityTracked = true;
     } catch {
       // Visibility tracking is best-effort.
     }
