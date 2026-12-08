@@ -713,10 +713,11 @@ describe("shell-ban baseline (KNOWN/STALE)", () => {
     // page (ErrorScreen) and the board left pageLocalMain.
     pageLocalNav: [],
     // TD-06.4/TD-05.2: SubjectPicker and SubjectCase render sections
-    // under the shell <main>, so the composer is the only entry left.
-    pageLocalMain: [
-      "src/routes/-game-app.tsx",
-    ],
+    // under the shell <main>, so the composer was the only entry left.
+    // TD-06.20d: the composer was cured — the shell <main> moved into
+    // its named owner (src/components/ui/shell-main.tsx) — so the
+    // list is empty and the shell-ban total is 0.
+    pageLocalMain: [],
   };
 
   it("every baseline list matches its frozen record exactly — growing a baseline goes red", () => {
