@@ -53,7 +53,7 @@ the ctx used.
 | shell-ban total / LIMIT | 1 / 1 | 0 / 0 |
 | noUpwardImport / noRawIo | 0 / 0 | 0 / 0 |
 | entry JS gzip | 322,566 B | 322,742 B (+176 B; limit 323,865 B) |
-| `npm test` | not re-run on base (CI carries it) | see Gates |
+| `npm test` | not re-run on base (CI carries it) | 3,753 pass, 0 fail (src) · scripts suite 1,344 tests, 0 fail |
 | narrow e2e (home-layout, shared-shell-adoption, geodetective, coldtrail, ask-age-first) | 40 passed, 11 failed | 40 passed, 11 failed — identical failure set, zero differences |
 | visual-baselines desktop spec | — | 5 skipped locally (environment-gated), exit 0 |
 
