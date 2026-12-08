@@ -22,6 +22,16 @@
  *    arming site in the file — and a manual record landing during the
  *    load must block the arming, mirroring the fire-time guard in (2).
  *
+ * 4. The challenge exclusion (#334 close-out audit). Four of the five
+ *    scout-upgrade wiring behaviours were pinned; the challenge-run
+ *    exclusion in PlayLoaded's handleScoutUpgrade was not — removing
+ *    its challenge guard would have failed no test. The pin below
+ *    asserts the guard runs before the upgrade fires (and before its
+ *    remount side effects), and that `challenge` is derived from
+ *    isChallengeRun(run), so a non-challenge run with the same setup
+ *    still reaches the fire — a pin that cannot distinguish the two
+ *    runs is not a pin.
+ *
  * This is React state wiring inside GameApp/Play that needs a browser
  * to render end-to-end, so — in the repo's established source-pin
  * style (cf. map-switched-notice-lifecycle.test.ts) — this file pins
@@ -328,6 +338,66 @@ describe("#332 focus: the upgrade remount returns focus to the map wrapper", () 
     assert.ok(
       mount.includes('props.mapMode === "scout"'),
       "a scout mount clears the flag without focusing (the upgrade did not land)",
+    );
+  });
+});
+
+describe("#334 challenge exclusion: a challenge run is never scout-upgraded", () => {
+  it("handleScoutUpgrade returns on a challenge run before firing the upgrade", () => {
+    const handler = segment(
+      playLoadedSource,
+      "const handleScoutUpgrade = useCallback(",
+      "// The switch viewport is consumed by the remount",
+    );
+    // Pin the exact statement on the comment-stripped handler (the
+    // #343 nit-1 rule): a commented-out or flipped guard must fail.
+    const stripped = stripComments(handler);
+    const guardAt = stripped.indexOf("if (challenge) return;");
+    assert.ok(
+      guardAt >= 0,
+      "handleScoutUpgrade must return early on a challenge run — a challenge's map is picked at its welcome card and is never re-mapped mid-run",
+    );
+    const fireAt = stripped.indexOf("onScoutUpgrade();");
+    assert.ok(fireAt >= 0, "control: the handler still fires the upgrade");
+    assert.ok(
+      guardAt < fireAt,
+      "the challenge guard must run BEFORE the upgrade fires, or a challenge run would already be upgraded",
+    );
+    const viewAt = stripped.indexOf("setScoutSwitchView(view);");
+    const remountAt = stripped.indexOf("setMapRemountNonce(");
+    assert.ok(
+      viewAt >= 0 && guardAt < viewAt && remountAt >= 0 && guardAt < remountAt,
+      "the challenge guard must also precede the upgrade's remount side effects, so a challenge run is not remounted either",
+    );
+  });
+
+  it("control: a non-challenge run reaches the upgrade — the guard keys off isChallengeRun(run)", () => {
+    assert.ok(
+      playLoadedSource.includes("const challenge = isChallengeRun(run);"),
+      "challenge must be derived from the run itself, so the same setup on a non-challenge run yields false and passes the guard",
+    );
+    const handler = segment(
+      playLoadedSource,
+      "const handleScoutUpgrade = useCallback(",
+      "// The switch viewport is consumed by the remount",
+    );
+    const stripped = stripComments(handler);
+    assert.ok(
+      !stripped.includes("if (!challenge) return;"),
+      "an inverted guard would block every non-challenge run and let challenge runs through",
+    );
+    assert.ok(
+      !stripped.includes("if (true) return;"),
+      "an unconditional return would block the upgrade for every run, challenge or not",
+    );
+    assert.ok(
+      handler.includes("[onScoutUpgrade, challenge, readStoredMapMode]"),
+      "the handler must re-bind when challenge changes, so each run is judged on its own challenge value",
+    );
+    const fireAt = stripped.indexOf("onScoutUpgrade();");
+    assert.ok(
+      fireAt >= 0,
+      "control: with no challenge, the handler still reaches onScoutUpgrade() — the upgrade applies",
     );
   });
 });
