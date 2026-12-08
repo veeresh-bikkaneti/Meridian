@@ -120,6 +120,37 @@ export function recordUnitComplete(subjectId: string, unitId: string, storage?: 
   notifyStorageChanged(SUBJECT_PROGRESS_KEY);
 }
 
+/**
+ * The index of the first item whose id is not in solvedIds — the
+ * case a returning player is dealt. When every item is solved
+ * (or the list is empty) the deck replays from the top: 0.
+ */
+export function firstUnsolvedIndex(itemIds: readonly string[], solvedIds: readonly string[]): number {
+  const solved = new Set(solvedIds);
+  const index = itemIds.findIndex((id) => !solved.has(id));
+  return index === -1 ? 0 : index;
+}
+
+/**
+ * The index "Next case" advances to from current: scanning
+ * forward with wrap, the first unsolved item. When every item
+ * is solved the scan finds none and the plain cycle applies —
+ * (current + 1) % length — so a finished deck replays in order.
+ */
+export function nextUnsolvedIndex(
+  itemIds: readonly string[],
+  solvedIds: readonly string[],
+  current: number,
+): number {
+  if (itemIds.length === 0) return 0;
+  const solved = new Set(solvedIds);
+  for (let step = 1; step <= itemIds.length; step += 1) {
+    const index = (current + step) % itemIds.length;
+    if (!solved.has(itemIds[index])) return index;
+  }
+  return (current + 1) % itemIds.length;
+}
+
 /** True when the subject has at least one recorded solved unit. */
 export function hasSubjectProgress(subjectId: string, storage?: StorageLike): boolean {
   return (readSubjectProgress(storage)[subjectId]?.length ?? 0) > 0;

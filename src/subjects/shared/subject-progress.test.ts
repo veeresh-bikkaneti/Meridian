@@ -22,7 +22,9 @@ import {
 } from "../../game/subject-progress-store-key.ts";
 import {
   clearSubjectProgress,
+  firstUnsolvedIndex,
   hasSubjectProgress,
+  nextUnsolvedIndex,
   onSubjectProgressChanged,
   readSubjectProgress,
   recordUnitComplete,
@@ -109,6 +111,51 @@ describe("subject-progress store", () => {
     assert.deepEqual(readSubjectProgress(blocked), {});
     recordUnitComplete("math", "fair-share", blocked);
     assert.equal(hasSubjectProgress("math", blocked), false);
+  });
+});
+
+describe("progress-aware dealing helpers", () => {
+  const ids = ["a", "b", "c", "d", "e"];
+
+  it("empty progress deals from the top", () => {
+    assert.equal(firstUnsolvedIndex(ids, []), 0);
+    assert.equal(nextUnsolvedIndex(ids, [], 0), 1);
+  });
+
+  it("an empty item list deals index 0 from both helpers", () => {
+    assert.equal(firstUnsolvedIndex([], ["a"]), 0);
+    assert.equal(nextUnsolvedIndex([], ["a"], 0), 0);
+  });
+
+  it("some solved: the first unsolved item is dealt", () => {
+    assert.equal(firstUnsolvedIndex(ids, ["a", "c"]), 1);
+    assert.equal(firstUnsolvedIndex(ids, ["a", "b", "c", "d"]), 4);
+  });
+
+  it("all solved: the first helper wraps to a full replay from the top", () => {
+    assert.equal(firstUnsolvedIndex(ids, [...ids]), 0);
+  });
+
+  it("next skips a solved run from a middle index", () => {
+    assert.equal(nextUnsolvedIndex(ids, ["c", "d"], 1), 4);
+    assert.equal(nextUnsolvedIndex(ids, ["b"], 0), 2);
+  });
+
+  it("next wraps past the end to an unsolved item at the top", () => {
+    assert.equal(nextUnsolvedIndex(["a", "b", "c"], ["c"], 1), 0);
+  });
+
+  it("all solved: next is the plain cycle, wrapping at the end", () => {
+    assert.equal(nextUnsolvedIndex(ids, [...ids], 1), 2);
+    assert.equal(nextUnsolvedIndex(ids, [...ids], 4), 0);
+  });
+
+  it("ids from another band are simply different ids and solve nothing here", () => {
+    const bandA = ["band-a:one", "band-a:two", "band-a:three"];
+    const bandBSolved = ["band-b:one", "band-b:two", "band-b:three"];
+    assert.equal(firstUnsolvedIndex(bandA, bandBSolved), 0);
+    assert.equal(nextUnsolvedIndex(bandA, bandBSolved, 0), 1);
+    assert.equal(firstUnsolvedIndex(bandA, [...bandBSolved, "band-a:one"]), 1);
   });
 });
 
@@ -270,7 +317,8 @@ const kitTypes = read("../kit/types.ts");
 
   it("SubjectCase records the unit on a correct pick in the main phase only", () => {
     assert.ok(
-      subjectCase.includes('import { recordUnitComplete } from "./subject-progress";'),
+      subjectCase.includes('from "./subject-progress";') &&
+        subjectCase.includes("recordUnitComplete,"),
       "the case records through the store's own API",
     );
     assert.ok(
@@ -308,6 +356,29 @@ const kitTypes = read("../kit/types.ts");
       assert.ok(src.includes(`subjectId: "${id}"`), `${rel} passes subjectId: "${id}"`);
       assert.ok(!src.includes("testIdPrefix"), `${rel} no longer passes a test-id prefix`);
     }
+  });
+
+  it("SubjectCase deals progress-aware: first unsolved on mount, next unsolved on Next case", () => {
+    assert.ok(
+      subjectCase.includes("firstUnsolvedIndex("),
+      "the mount deal skips solved items",
+    );
+    assert.ok(
+      subjectCase.includes("readSubjectProgress()[subjectId] ?? []"),
+      "the deal reads this subject's solved ids from the store",
+    );
+    assert.ok(
+      subjectCase.includes("nextUnsolvedIndex("),
+      "Next case advances to the next unsolved item, not the blind cycle",
+    );
+    assert.ok(
+      !subjectCase.includes("useState(0)"),
+      "the case no longer deals from the top on every mount",
+    );
+    assert.ok(
+      !subjectCase.includes("(i + 1) % items.length"),
+      "the blind cycle is gone from the case",
+    );
   });
 
   it("the picker renders one Reset per card, a sibling of the open button, disabled with no progress", () => {
