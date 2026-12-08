@@ -662,6 +662,39 @@ test("package C: review creation deals only from the picked region's catalog, ne
   }
 });
 
+// ============================================================================
+// Issue #590 AC3 pin: the fresh-route share text. Every fresh-creation
+// surface (picker preview, mid-run/reveal preview, summary "new route"
+// secondary, completion secondary) emits this one builder's text, so
+// pinning the builder pins every fresh surface. A fresh route carries
+// NO score hook: the sender never played these places. Whether a
+// non-binding last-run line joins it is an open owner decision on
+// #590; this pin holds the current scoreless shape until then.
+// ============================================================================
+import { buildFreshChallengeShareText } from "./challenge.ts";
+
+test("issue #590: fresh-route share text is byte-exact, scoreless, and carries the link once", () => {
+  const url =
+    "https://meridian.knowledgetest.workers.dev/#c=mc3.QAOBAwkFE1xUEyIaE3rBE2eFvqjre-32UA";
+  const text = buildFreshChallengeShareText({
+    placeCount: 5,
+    regionName: "India",
+    radiusKm: 385,
+    url,
+  });
+  assert.equal(
+    text,
+    "Challenge a friend! 🎯 5 places · India · 385 km circle. Same places, same circle for everyone.\n" +
+      "(Link opens in the Meridian app — newest version.)\n" +
+      url,
+  );
+  // The link appears exactly once in the text itself — the premise
+  // that lets shareScore omit the separate url field (AC1).
+  assert.equal(text.split(url).length - 1, 1);
+  // No score hook on a fresh route — the sender never played it.
+  assert.ok(!/scored/i.test(text), "fresh-route text must not carry a score");
+});
+
 test("package B: the completion fresh deal never sources from the route itself", () => {
   // Manifest §1(f): the secondary deals fresh from the completed route's
   // REGION — the sources are built from the catalog with no runPoolIds,
