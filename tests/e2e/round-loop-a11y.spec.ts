@@ -413,8 +413,41 @@ const IN_FLIGHT_MIN_DELTA = 0.6;
  * mid-flight in the return beat (see the 3D(a) comment). Moved out of the
  * test body unchanged so the test can retry it on a fresh round.
  */
-function pressZoomInMidReturn(page: Page, preReturn: number) {
-  return page.evaluate(
+/** Virtual ms the built-in clock advances per pump step while the beat is frozen. */
+const CLOCK_STEP_MS = 32;
+/** Freeze margin for clock.pauseAt: the page time is read, then pauseAt
+ *  runs a round trip later; the target must stay in the future or pauseAt
+ *  throws "Cannot fast-forward to the past". 3000 ms covers slow-runner
+ *  round trips; the fast-forward fires only idle timers — the reveal is
+ *  settled and no beat is running when the clock freezes. */
+const CLOCK_PAUSE_MARGIN_MS = 3000;
+/** Pump cap: (1200 ms beat + 1000 ms in-page guard) / 32 ms, with margin. */
+const CLOCK_MAX_TICKS = 80;
+
+/** Freeze the built-in clock, retrying the pauseAt race: the page time is
+ *  read, then pauseAt runs a round trip later, and on a slow runner that
+ *  gap can exceed CLOCK_PAUSE_MARGIN_MS (measured: 1 of 5 repeats). A
+ *  past-throw leaves the clock running, so re-read and try again; any
+ *  other error fails at once, and the last past-throw is rethrown. */
+async function freezeClock(page: Page): Promise<void> {
+  let lastError: unknown = null;
+  for (let i = 0; i < 5; i++) {
+    const t = await page.evaluate(() => Date.now());
+    try {
+      await page.clock.pauseAt(t + CLOCK_PAUSE_MARGIN_MS);
+      return;
+    } catch (err) {
+      if (!String((err as Error)?.message ?? err).includes("Cannot fast-forward to the past")) throw err;
+      lastError = err;
+    }
+  }
+  throw lastError;
+}
+
+async function pressZoomInMidReturn(page: Page, preReturn: number) {
+  await freezeClock(page);
+  let settled = false;
+  const pressPromise = page.evaluate(
     ({ minDelta, pre, beatMs }) => {
       type Log = {
         zoom: { t: number; z: string | null }[];
@@ -467,10 +500,10 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
       const m = liveMap;
       const cc = ctrl;
       let t0 = 0;
-      // Log stamps stay on the real clock. `realNow` is pointed at the
-      // pre-stub `performance.now` once the beat clock is installed.
-      let realNow = () => performance.now();
-      const now = () => Math.round(realNow() - t0);
+      // Log stamps read performance.now() (the built-in clock: frozen
+      // until the caller steps it, then monotonic). Only their order
+      // matters — the pressT split below.
+      const now = () => Math.round(performance.now() - t0);
       let inPress = false;
       const onZoomEnd = () => log.zoomend.push({ t: now(), z: m.getZoom(), inPress });
       m.on("zoomend", onZoomEnd);
@@ -516,50 +549,17 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
       const frames: { t: number; z: number; bk: string | null }[] = [];
       // The return beat is 1200 ms of animation time. Under load a real
       // frame gap can exceed that, so the ease finishes inside one frame
-      // and no mid-flight sample exists. Each real frame (one shared
-      // rAF timestamp, however many subscribers) advances a page-local
-      // clock by 32 ms. That clock drives the ease and the beat guard
-      // only. Log stamps use the saved real clock. The stub stays up
-      // through the press ease and comes off in __z3dCleanup, monotonic
-      // so performance.now() does not jump backwards.
-      // page.clock cannot replace this stub: it mocks the JS clocks but
-      // not MapLibre's frame loop, and pauseAt cannot re-sync (PR #675).
-      const origPerfNow = performance.now.bind(performance);
-      const origRaf = window.requestAnimationFrame.bind(window);
-      const origDateNow = Date.now.bind(Date);
-      realNow = origPerfNow;
-      let virtualNow = origPerfNow();
-      const perfAtStub = virtualNow;
-      const wallAtStub = origDateNow();
-      let lastRealFrame: number | null = null;
-      performance.now = () => virtualNow;
-      Date.now = () => wallAtStub + (virtualNow - perfAtStub);
-      window.requestAnimationFrame = (cb: FrameRequestCallback) =>
-        origRaf((realTs: number) => {
-          if (lastRealFrame !== realTs) {
-            virtualNow += 32;
-            lastRealFrame = realTs;
-          }
-          cb(virtualNow);
-        });
-      let restored = false;
-      const restoreClock = () => {
-        if (restored) return;
-        restored = true;
-        const floor = virtualNow;
-        const dateFloor = wallAtStub + (virtualNow - perfAtStub);
-        performance.now = () => Math.max(origPerfNow(), floor);
-        Date.now = () => Math.max(origDateNow(), dateFloor);
-        window.requestAnimationFrame = origRaf;
-      };
-      const detach = w.__z3dCleanup;
-      w.__z3dCleanup = () => {
-        restoreClock();
-        detach?.();
-      };
-      t0 = realNow();
-      let virtualT0 = virtualNow;
-      const beatNow = () => Math.round(virtualNow - virtualT0);
+      // and no mid-flight sample exists. The built-in clock drives the
+      // beat instead (PR #675): the caller freezes the page with
+      // page.clock.pauseAt before this evaluate and steps it 32 ms at a
+      // time with page.clock.runFor while the promise below is pending.
+      // performance.now() and requestAnimationFrame are the clock's
+      // fakes, so the ease and the beat guard advance one step per
+      // pump and the frame loop below always finds a mid-flight frame.
+      // No hand stub: the loop reads performance.now() directly.
+      t0 = performance.now();
+      const beatT0 = t0;
+      const beatNow = () => Math.round(performance.now() - beatT0);
       next.click();
       return new Promise<{
         pressed: boolean;
@@ -577,9 +577,8 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
         let sawReturn = false;
         const done = (pressed: boolean, reason: string, extra: Partial<{ offsetMs: number; liveAtPress: number; beatAtPress: string | null; zoomAtPress: string | null; zoomChangesBeforePress: number; pressZoomends: { t: number; z: number }[] }> = {}) => {
           const offsetMs = extra.offsetMs ?? beatNow();
-          // The Zoom in ease keeps reading performance.now(). Hand the
-          // clock back now, but never step it backwards under that ease.
-          restoreClock();
+          // The caller resumes the built-in clock once this promise
+          // settles; the Zoom in ease then runs on real frames.
           resolve({
             pressed,
             reason,
@@ -627,7 +626,6 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
             if (beatNow() > beatMs + 1000) return done(false, `no in-flight frame within ${beatMs + 1000} ms (sawReturn=${sawReturn})`);
             window.requestAnimationFrame(frame);
           } catch (err) {
-            restoreClock();
             throw err;
           }
         };
@@ -636,6 +634,22 @@ function pressZoomInMidReturn(page: Page, preReturn: number) {
     },
     { minDelta: IN_FLIGHT_MIN_DELTA, pre: preReturn, beatMs: RETURN_BEAT_MS },
   );
+  pressPromise.then(
+    () => {
+      settled = true;
+    },
+    () => {
+      settled = true;
+    },
+  );
+  for (let i = 0; i < CLOCK_MAX_TICKS && !settled; i++) {
+    await page.clock.runFor(CLOCK_STEP_MS);
+  }
+  // Hand the clock back to real time before the caller asserts: the press
+  // ease and the announcement window run on real frames from here. If the
+  // pump cap was hit, resume first so the promise can still settle.
+  await page.clock.resume();
+  return pressPromise;
 }
 
 /**
@@ -727,6 +741,10 @@ test("3D(a) Zoom in pressed mid return beat zooms from the settled pre-return le
   // fresh round and tries again, up to MID_BEAT_MAX_ATTEMPTS, and fails
   // loudly if every attempt misses. The first in-beat attempt is then
   // held to every assertion below, unchanged.
+  // The built-in clock drives the return beat: installed once here (time
+  // keeps flowing until an attempt freezes it), frozen and stepped
+  // inside pressZoomInMidReturn, resumed before the assertions below.
+  await page.clock.install();
   const attempts: string[] = [];
   let press!: Awaited<ReturnType<typeof pressZoomInMidReturn>>;
   for (let attempt = 1; ; attempt++) {
