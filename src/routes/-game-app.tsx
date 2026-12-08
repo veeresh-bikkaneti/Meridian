@@ -9,7 +9,6 @@ import { findRegion, STATES, greaterSideKm } from "@/game/regions";
 import { shouldFireAiStory } from "@/game/story-ai";
 import { continueRun, dropPin, endRun, isResumable, resumeRun, startRun, type Run, type RunPhase } from "@/game/run";
 import { dealingPoolFor } from "@/game/easy-curation";
-import { startSession } from "@/game/session-facade";
 import {
   DIFFICULTY_LABELS,
   EDITION_LABELS,
@@ -23,7 +22,6 @@ import {
   isReviewRun,
   isScoredPlace,
   runResultsTotals,
-  trailDate,
   type DiscardedNotice,
   type Drop,
 } from "@/game/shell-helpers";
@@ -41,13 +39,12 @@ import {
 } from "@/routes/-game-app/run-storage";
 // TD-06.18b: the remaining top-level helpers live in their own
 // modules beside the composer (see each file's header).
-import { SessionLoadingFallback } from "@/routes/-game-app/-session-loading-fallback";
-import { revealStory } from "@/routes/-game-app/story-rewrite";
 import { type Menu } from "@/routes/-game-app/menu";
 import { globeTierSplitFor } from "@/routes/-game-app/globe-tier-split";
 import { buildPreBootNotices, buildShellNotices } from "@/routes/-game-app/-shell-notices";
 import { MapErrorBoundary } from "@/components/map-error-boundary";
-import { fillSessionFrame, type SessionFrameCtx } from "@/components/frame-sessions";
+import { fillSessionFrame } from "@/components/frame-sessions";
+import { buildSessionCtx } from "@/routes/-game-app/build-session-ctx";
 import { fillHomeFrame, type HomeFrameCtx } from "@/components/frame-home";
 import {
   shellMainPropsForScreen,
@@ -61,7 +58,7 @@ import { AtlasBackdrop, HeroTrailOverlay, HeroTrekkerOverlay } from "@/component
 // passport imports and passes them to Choose as props — choose.tsx
 // may not import them directly.
 import { EarnedBadgeRow } from "@/components/passport/EarnedBadgeRow";
-import { SatelliteMapHost } from "@/map/satellite-map-host";
+import { ShellMain } from "@/components/ui/shell-main";
 import { BootSplash } from "@/components/boot-splash";
 import "@/components/home-v5.css";
 import {
@@ -89,9 +86,7 @@ import { RunSummaryCard } from "@/components/run-summary";
 // Age-profile system: the parent-set group (7-10 / 10-18 / 18+). Game
 // screens use ONLY this facade — the store is never imported directly.
 // The settings screen is React.lazy: zero initial-bundle cost.
-import { getAgeGroup, isLoopLocked } from "@/game/age-profile";
 import { useAgeProfileHost } from "@/components/age-profile/use-age-profile-host";
-import { SubjectsHost } from "@/subjects/shared/SubjectsHost";
 import { useShellSession } from "@/components/use-shell-session";
 import { useOverlayQueue } from "@/components/use-overlay-queue";
 import { useRunController } from "@/components/use-run-controller";
@@ -121,10 +116,7 @@ import {
 import type { MapMark, MapVariation, ScoutRestoreView } from "@/lib/map-view-types";
 import { useMapMode } from "@/map/use-map-mode";
 import { TILE_FALLBACK_COPY } from "@/lib/tile-fallback-copy.ts";
-import {
-  writeLoopOpen,
-  peekLoopProgress,
-} from "@/game/loop/store";
+import { writeLoopOpen } from "@/game/loop/store";
 // F2 bundle split: GeoDetective (Loop) and Cold Trail are play-intent
 // screens — they render only when the player opens them (B7: never on
 // boot from a saved loopOpen flag — tap-in only). Both screens statically
@@ -195,30 +187,24 @@ export function GameApp() {
   const readySignaledRef = useRef(false);
   const [run, setRun] = useState<Run | null>(null);
   const [menu, setMenu] = useState<Menu | null>(null);
-  // B1 (TD-06.16): the composer's single `<main>` carries the Play
+  // B1 (TD-06.16): the shell's single `<main>` carries the Play
   // branch's class + data attributes — use-play-main-props.ts owns
   // the derivation, so the composer stays under its line ceiling.
-  const {
-    playMainProps,
-    setPlayPlacesState,
-    verdictSettled,
-    verdictSettledByGesture,
-    settleVerdict,
-    settleVerdictByGesture,
-  } = usePlayMainProps(run);
+  const playMain = usePlayMainProps(run);
+  const { playMainProps } = playMain;
   // Map-mode cluster (game-app-map step 8): the hook in src/map
   // owns the mode state, its notices and announcement, the boot
   // qualification and the apply paths. GameApp threads the values
   // down as props; the manual toggles' handlers live in
   // use-home-actions.ts (TD-06.20c) — they force-home the run
   // and land focus (shell business).
+  const mapModeState = useMapMode();
   const {
     mapMode,
     bootQualified,
     mapModeAnnouncement,
     mapSwitchedNote,
     autoScoutNote,
-    scoutUpgradeEligible,
     welcomeMapPick,
     setMapMode,
     setMapModeAnnouncement,
@@ -226,14 +212,10 @@ export function GameApp() {
     setAutoScoutNote,
     setScoutUpgradeEligible,
     setWelcomeMapPick,
-    applyMapMode,
-    applySessionMapMode,
-    applyScoutUpgrade,
     handleWelcomeMapMode,
     qualifyBootMapMode,
-    readStoredMapMode,
     writeStoredMapMode,
-  } = useMapMode();
+  } = mapModeState;
 
   /**
    * Focus landing for the manual switch's forced exit: the switch
@@ -277,6 +259,7 @@ export function GameApp() {
   // hook in ./age-profile owns the profile state, the ask-first
   // hold, the settings wiring and the toast — GameApp only passes
   // the values and slots on to the screens and Home.
+  const ageProfile = useAgeProfileHost();
   const {
     ageBand,
     ageAsk,
@@ -291,7 +274,7 @@ export function GameApp() {
     lockedLoop,
     readAloudPrefSettings,
     readAloudPrefEntry,
-  } = useAgeProfileHost();
+  } = ageProfile;
 
   // bfcache restore (TD-06.20a): the pageshow listener lives in
   // ./-game-app/use-boot-effects.ts (useBfcacheHomeReset); the reset
@@ -341,10 +324,9 @@ export function GameApp() {
     </Suspense>
   ) : null;
   // Step 6 — overlay queue: first-visit, tutorial / invite, celebration / cleared.
+  const overlayQueue = useOverlayQueue(mapMode);
   const {
-    cleared,
     setCleared,
-    celebration,
     setCelebration,
     dismissCelebration,
     celebrationOverlay,
@@ -355,7 +337,7 @@ export function GameApp() {
     bumpPromptQueue,
     firstVisitModalOpen,
     setFirstVisitModalOpen,
-  } = useOverlayQueue(mapMode);
+  } = overlayQueue;
 
   // Difficulty picker: one choice applies across Globe → Country → State and
   // survives edition switches. Persisted so it survives reloads too.
@@ -372,23 +354,7 @@ export function GameApp() {
     dismissStartError,
   } = useRunStartState(run);
   // Step 5 — session, idle watchdog, discarded notice (use-shell-session).
-  const {
-    session,
-    updateSession,
-    replaceSession,
-    getSession,
-    ensureSession,
-    killIdleSession,
-    idleWarn,
-    idleEndedNote,
-    discardedNotice,
-    discardedNoticeAnnouncement,
-    idleTimeoutMs,
-    idleWarnMs,
-    setDiscardedNotice,
-    setIdleWarn,
-    setIdleEndedNote,
-  } = useShellSession({
+  const shellSession = useShellSession({
     setRun,
     setMenu,
     setTutorial,
@@ -400,9 +366,23 @@ export function GameApp() {
     clearMc2Run,
     clearMc3Run,
   });
+  const {
+    updateSession,
+    replaceSession,
+    getSession,
+    ensureSession,
+    killIdleSession,
+    idleWarn,
+    idleEndedNote,
+    discardedNotice,
+    discardedNoticeAnnouncement,
+    idleTimeoutMs,
+    setDiscardedNotice,
+    setIdleEndedNote,
+  } = shellSession;
 
   // Step 7 — run controller: commit, openRun, startReview (use-run-controller).
-  const { commit, openRun, startReview } = useRunController({
+  const runController = useRunController({
     runStartGenRef,
     setRun,
     setMenu,
@@ -417,26 +397,12 @@ export function GameApp() {
     poolForRunStart,
     globeTierSplitFor,
   });
+  const { commit, openRun, startReview } = runController;
 
   // Step 9 (TD-06.9): the challenge receive/preview surface owns the
   // pending + preview state the router hook writes into, and the
   // commit-on-action callbacks. The composer keeps the render sites.
-  const {
-    challengeBootNotice,
-    setChallengeBootNotice,
-    pendingChallenge,
-    setPendingChallenge,
-    friendChallengesOn,
-    challengePreview,
-    setChallengePreview,
-    challengePickError,
-    setChallengePickError,
-    startPendingChallenge,
-    handleChallengeDone,
-    openChallengePicker,
-    pickChallengeRegion,
-    handleReviewChallenge,
-  } = useChallengeSurface({
+  const challengeSurface = useChallengeSurface({
     commit,
     ensureSession,
     difficultyChoice,
@@ -452,6 +418,19 @@ export function GameApp() {
     clearMc3Run,
     clearDrop,
   });
+  const {
+    challengeBootNotice,
+    setChallengeBootNotice,
+    pendingChallenge,
+    setPendingChallenge,
+    friendChallengesOn,
+    challengePreview,
+    setChallengePreview,
+    challengePickError,
+    startPendingChallenge,
+    openChallengePicker,
+    pickChallengeRegion,
+  } = challengeSurface;
 
   // Step 10 (TD-06.7): the shell router + boot live in use-shell-router.ts.
   // It owns `ready`, the derived `inAppScreen`, the hash / history writer
@@ -524,15 +503,7 @@ export function GameApp() {
   // focus landing, the "Start over" reset, the review-deck start
   // and the tutorial handlers live in
   // ./-game-app/use-home-actions.ts.
-  const {
-    handleManualMapMode,
-    handleHomeMapMode,
-    handleResetHistory,
-    handleReviewDeck,
-    onTakeTour,
-    onDismissInvite,
-    endTutorial,
-  } = useHomeActions({
+  const homeActions = useHomeActions({
     run,
     runStartGenRef,
     setStarting,
@@ -557,6 +528,8 @@ export function GameApp() {
     startReview,
     difficultyChoice,
   });
+  const { handleHomeMapMode, handleResetHistory, onTakeTour, onDismissInvite } =
+    homeActions;
 
   useEffect(() => {
     if (ready) recordMilestone("boot_ready");
@@ -606,19 +579,14 @@ export function GameApp() {
   // Session actions (TD-06.20b): the reload pair, the scored-place
   // bank, the GeoDetective tap-in and End game live in
   // ./-game-app/use-run-flow.ts.
-  const {
-    refreshForNewBuild,
-    retryLastOpen,
-    bankScoredPlace,
-    openGeoDetective,
-    handleEndGame,
-  } = useRunFlow({
+  const runFlow = useRunFlow({
     updateSession,
     getSession,
     setCelebration,
     setLoopOpen,
     ageBand,
   });
+  const { refreshForNewBuild, retryLastOpen, openGeoDetective } = runFlow;
 
   // Review-deck status for the picker entry (flag-gated; re-read whenever
   // the app returns to the picker — see useDeckStatus).
@@ -632,7 +600,7 @@ export function GameApp() {
 
   // Screen discovery (TD-06.20b): the once-at-mount registry
   // discovery lives in ./-game-app/use-screen-discovery.ts.
-  const { screens, screensError } = useScreenDiscovery();
+  const discovery = useScreenDiscovery();
 
   if (!ready) {
     // The boot splash lives in boot-splash.tsx: the index route
@@ -694,78 +662,38 @@ export function GameApp() {
   // TD-06.19c: the five session branches live in fillSessionFrame
   // (src/components/frame-sessions.tsx). The composer keeps the frame,
   // the discovery state, and the menu / Home branches below.
-  const sessionCtx: SessionFrameCtx = {
-    run,
-    loopOpen,
-    coldTrailOpen,
-    subjectsOpen,
-    starting,
-    screens,
-    screensError,
-    satelliteMapHost: SatelliteMapHost,
-    subjectsHost: SubjectsHost,
-    sessionLoadingFallback: SessionLoadingFallback,
-    celebrationOverlay,
-    idleToast,
-    runStartNotice,
-    resetToastEl,
-    globeTierSplitFor,
-    revealStory,
-    clearDrop,
-    poolForRunStart,
-    session,
-    commit,
-    bankScoredPlace,
-    handleEndGame,
-    tutorial,
-    setTutorial,
-    endTutorial,
-    handleChallengeDone,
-    startPendingChallenge,
-    handleReviewDeck,
-    handleResetHistory,
-    handleReviewChallenge,
-    mapMode,
-    handleManualMapMode,
-    applyMapMode,
-    applySessionMapMode,
-    scoutUpgradeEligible,
-    applyScoutUpgrade,
-    readStoredMapMode,
-    ageBand,
-    setPlayPlacesState,
-    verdictSettled,
-    verdictSettledByGesture,
-    settleVerdict,
-    settleVerdictByGesture,
-    cleared,
-    setStartError,
-    setRun,
-    setMenu,
-    setCleared,
-    setDifficultyChoice,
-    openRun,
-    replaceSession,
-    startSession,
-    trailDate,
-    setMapSwitchedNote,
-    landHomeFocusRef,
-    setLoopOpen,
-    setColdTrailOpen,
-    setCelebration,
-    getAgeGroup,
-    setSubjectsOpen,
-    peekLoopProgress,
-    isLoopLocked,
-    askAgeFirst,
-    openGeoDetective,
-    openAgeSettings,
-    ageSettings,
-    ageSettingsOpen,
-    ageAsk,
-    ageAskOverlay,
-    ageToastNode,
-  };
+  // TD-06.20d: the ctx itself is assembled by the hook-free builder
+  // beside the composer (./-game-app/build-session-ctx.ts).
+  const sessionCtx = buildSessionCtx({
+    mapMode: mapModeState,
+    shellSession,
+    runController,
+    challengeSurface,
+    homeActions,
+    runFlow,
+    ageProfile,
+    overlayQueue,
+    playMain,
+    discovery,
+    notices: { idleToast, runStartNotice, resetToastEl },
+    own: {
+      run,
+      loopOpen,
+      coldTrailOpen,
+      subjectsOpen,
+      starting,
+      setRun,
+      setMenu,
+      setStartError,
+      setCleared,
+      setDifficultyChoice,
+      setLoopOpen,
+      setColdTrailOpen,
+      setSubjectsOpen,
+      landHomeFocusRef,
+      ageAskOverlay,
+    },
+  });
   if (fillSessionFrame(frame, sessionCtx)) {
     // A session branch filled the frame; the menu / Home branches
     // below do not run.
@@ -832,7 +760,7 @@ export function GameApp() {
   const mainProps = shellMainPropsForScreen(frame.screen, playMainProps, CHOOSE_MAIN_CLASSNAME);
   const inner = (
     <>
-      {mainProps ? <main {...mainProps}>{frame.content}</main> : frame.content}
+      <ShellMain mainProps={mainProps}>{frame.content}</ShellMain>
       {frame.footerAfterMain}
     </>
   );

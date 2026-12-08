@@ -159,6 +159,10 @@ const NAV_OWNERS = ["src/components/ui/site-header.tsx", "src/components/ui/cont
  *  host, was deleted in PR 3 Step 4. */
 const HOME_CONTROL_OWNERS = ["src/components/ui/site-header.tsx", "src/components/ui/end-of-flow-home.ts"];
 
+/** The shell's one <main> owner (TD-06.20d): ShellMain renders the
+ *  element for every screen; exactly this one file, never a pattern. */
+const MAIN_OWNERS = ["src/components/ui/shell-main.tsx"];
+
 function block(kind, ruleName, extraIgnores = []) {
   return {
     files: ["src/**/*.{ts,tsx}"],
@@ -172,6 +176,6 @@ export const shellBanConfigs = [
   block("homeButtonImport", "no-home-button-import", HOME_CONTROL_OWNERS),
   block("pageLocalHeaderFooter", "no-page-local-header-footer", HEADER_FOOTER_OWNERS),
   block("pageLocalNav", "no-page-local-nav", NAV_OWNERS),
-  block("pageLocalMain", "no-page-local-main"),
+  block("pageLocalMain", "no-page-local-main", MAIN_OWNERS),
   block("maxWNone", "no-max-w-none"),
 ];
