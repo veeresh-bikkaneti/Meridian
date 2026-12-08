@@ -74,9 +74,12 @@ test("shellBanTotal sums every ban list and ignores the comment", () => {
     pageLocalMain: entries(5),
   };
   assert.equal(shellBanTotal(baseline), 10);
-  assert.equal(navVerdict(1).ok, true);
-  assert.equal(navVerdict(2).ok, false);
-  assert.match(navVerdict(2).note, /shell-ban 2 > 1/);
+  // TD-06.20d: the last cure emptied every ban list, so the limit
+  // is hard at zero like the upward-import ratchet.
+  assert.equal(LIMITS.shellBan, 0);
+  assert.equal(navVerdict(0).ok, true);
+  assert.equal(navVerdict(1).ok, false);
+  assert.match(navVerdict(1).note, /shell-ban 1 > 0/);
 });
 
 test("entry size: exact bytes parse out of the checker output and the limit is enforced", () => {
@@ -189,7 +192,7 @@ function baseDeps(overrides = {}) {
     ]),
     readJson: (path) => {
       if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(0) };
-      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(1) };
+      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(0) };
       return { suites: [] }; // Playwright report: no failures
     },
     detectChromium: () => ({ found: true, how: "stub" }),
@@ -211,7 +214,7 @@ test("runProfile: a one-row raw-I/O baseline fails the profile even when eslint 
   const deps = baseDeps();
   deps.readJson = (path) => {
     if (path.includes("layer-baseline")) return { noRawIo: entries(1), noUpwardImport: entries(110) };
-    if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(1) };
+    if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(0) };
     return { suites: [] };
   };
   const { rows, exitCode } = await runProfile(deps);
@@ -257,7 +260,7 @@ test("runProfile: a Playwright failure that passes its lone re-run is a flake, n
     ]),
     readJson: (path) => {
       if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(0) };
-      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(1) };
+      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(0) };
       // First report has one failure; the lone re-run's report is clean.
       return pwRuns <= 1
         ? {
@@ -289,7 +292,7 @@ test("runProfile: a Playwright failure that fails its lone re-run is a regressio
     ]),
     readJson: (path) => {
       if (path.includes("layer-baseline")) return { noRawIo: entries(0), noUpwardImport: entries(0) };
-      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(1) };
+      if (path.includes("shell-ban-baseline")) return { pageLocalMain: entries(0) };
       return {
         suites: [
           {

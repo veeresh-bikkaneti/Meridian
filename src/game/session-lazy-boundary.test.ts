@@ -27,6 +27,10 @@ const sessionSource = read("session.ts");
 const routerSource = read("../components/use-shell-router.ts");
 const shellSessionSource = read("../components/use-shell-session.ts");
 const gameAppSource = read("../routes/-game-app.tsx");
+// TD-06.20d: the composer's session-ctx assembly (and with it the
+// startSession facade import) moved into build-session-ctx.ts beside
+// the composer; the facade-reach pin follows it there.
+const buildSessionCtxSource = read("../routes/-game-app/build-session-ctx.ts");
 // Play is composed into the shell bundle (frame-sessions statically
 // composes it), so its files are entry-graph too — same rule.
 const playSource = read("../components/play.tsx");
@@ -88,7 +92,7 @@ describe("TD-06.17c — the shell reaches the session module only through the fa
     for (const [label, source] of [
       ["use-shell-router", routerSource],
       ["use-shell-session", shellSessionSource],
-      ["-game-app", gameAppSource],
+      ["build-session-ctx", buildSessionCtxSource],
       ["play-loaded", playLoadedSource],
       ["run-summary", runSummarySource],
     ] as const) {
@@ -101,6 +105,15 @@ describe("TD-06.17c — the shell reaches the session module only through the fa
       const fromFacade = importedNames(source, "@/game/session-facade");
       assert.ok(fromFacade.runtime.length > 0, `${label} reaches the session through the facade`);
     }
+    // The composer itself no longer reaches the session at all (the
+    // ctx builder above does, on its behalf) — and it must never
+    // import a session runtime name directly.
+    const composerFromSession = importedNames(gameAppSource, "@/game/session");
+    assert.deepEqual(
+      composerFromSession.runtime,
+      [],
+      `-game-app must not import runtime names from "@/game/session" (got: ${composerFromSession.runtime.join(", ")})`,
+    );
   });
 
   it("play.tsx imports no session runtime names at all (its session surface was dead)", () => {

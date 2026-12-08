@@ -38,13 +38,16 @@
  * fail-closed guards (the bank fallback and the end-game base
  * check) — panel-reviewed as part of that PR. TD-06.19d lowers it
  * to 1,379: the challenge menu, the three region lists, and Home
- * moved into src/components/frame-home.tsx.
+ * moved into src/components/frame-home.tsx. TD-06.20d lowers it
+ * to 781: the shell <main> moved into src/components/ui/shell-main.tsx
+ * and the session ctx assembly into
+ * src/routes/-game-app/build-session-ctx.ts.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const GAME_APP_SIZE_CEILING = 853;
+export const GAME_APP_SIZE_CEILING = 781;
 export const GAME_APP_PATH = fileURLToPath(
   new URL("../src/routes/-game-app.tsx", import.meta.url),
 );
