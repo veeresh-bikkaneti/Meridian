@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { afterEach, before, describe, it } from "node:test";
 import { nativeShareData, shareScore, sessionShareText, SHARE_URL } from "./share-action.ts";
+import { buildFreshChallengeShareText } from "./challenge.ts";
+import { exactRouteTargetShareText } from "./challenge-verdict.ts";
 import { preloadSession } from "./session-facade.ts";
 import { BRAND } from "./brand.ts";
 import { shareOrigin } from "../lib/og/share-meta.ts";
@@ -444,5 +446,95 @@ describe("sessionShareText — cumulative breakdown", () => {
     assert.ok(lines[2].includes(summary.totalScore.toLocaleString("en-US")));
     assert.ok(lines[2].includes(`${summary.placesPlayed} places`));
     assert.ok(lines[2].includes(`${summary.averagePerPlace} avg/place`));
+  });
+});
+
+describe("challenge share texts through shareScore — #590 AC1 payload, AC3 surface pin", () => {
+  // The challenge URL from the #590 report (India, 5 places, 385 km).
+  const challengeUrl =
+    "https://meridian.knowledgetest.workers.dev/#c=mc3.QAOBAwkFE1xUEyIaE3rBE2eFvqjre-32UA";
+
+  it("fresh-route surfaces: the payload is the fresh text, link exactly once, no url field", async () => {
+    const calls: unknown[] = [];
+    setNavigator({
+      share: async (payload: unknown) => {
+        calls.push(payload);
+      },
+      clipboard: { writeText: async () => assert.fail("clipboard must not be used") },
+    });
+    // Every fresh-creation surface (picker preview, mid-run/reveal
+    // preview, summary and completion "new route" secondaries) emits
+    // this builder's text — pinning it here pins what those surfaces
+    // hand the share sheet.
+    const text = buildFreshChallengeShareText({
+      placeCount: 5,
+      regionName: "India",
+      radiusKm: 385,
+      url: challengeUrl,
+    });
+    const outcome = await shareScore({
+      title: "Meridian friend challenge",
+      text,
+      url: challengeUrl,
+    });
+    assert.equal(outcome, "shared");
+    assert.deepEqual(calls, [{ title: "Meridian friend challenge", text }]);
+    assert.equal("url" in (calls[0] as object), false);
+    assert.equal(text.split(challengeUrl).length - 1, 1);
+    assert.ok(!/scored/i.test(text), "fresh-route text carries no score hook");
+  });
+
+  it("summary played-route surface: the payload is the scored exact-route text, link exactly once, no url field", async () => {
+    const calls: unknown[] = [];
+    setNavigator({
+      share: async (payload: unknown) => {
+        calls.push(payload);
+      },
+      clipboard: { writeText: async () => assert.fail("clipboard must not be used") },
+    });
+    // The summary share for a route the sender played (winner block
+    // minted) emits the scored exact-route text — never the fresh text.
+    const text = exactRouteTargetShareText({
+      senderScore: 955,
+      placeCount: 5,
+      regionName: "India",
+      radiusKm: 385,
+      url: challengeUrl,
+    });
+    const outcome = await shareScore({
+      title: "Meridian friend challenge",
+      text,
+      url: challengeUrl,
+    });
+    assert.equal(outcome, "shared");
+    assert.deepEqual(calls, [{ title: "Meridian friend challenge", text }]);
+    assert.equal("url" in (calls[0] as object), false);
+    assert.equal(text.split(challengeUrl).length - 1, 1);
+    assert.ok(text.includes("I scored 955"), "played-route text carries the sender's score");
+  });
+
+  it("clipboard fallback writes the fresh challenge text unchanged", async () => {
+    const written: string[] = [];
+    setNavigator({
+      clipboard: {
+        writeText: async (text: string) => {
+          written.push(text);
+        },
+      },
+    });
+    const text = buildFreshChallengeShareText({
+      placeCount: 5,
+      regionName: "India",
+      radiusKm: 385,
+      url: challengeUrl,
+    });
+    const outcome = await shareScore({
+      title: "Meridian friend challenge",
+      text,
+      url: challengeUrl,
+    });
+    assert.equal(outcome, "copied");
+    assert.deepEqual(written, [text]);
+    assert.equal(written[0].split(challengeUrl).length - 1, 1);
   });
 });
