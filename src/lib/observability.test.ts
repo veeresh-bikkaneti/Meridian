@@ -1989,3 +1989,138 @@ test("default transport posts through the runtime fetch when no transport is inj
     globalThis.fetch = realFetch;
   }
 });
+
+// ---------------------------------------------------------------------------
+// #342 residual (items 2 + 5): recordMilestone trail honesty, one shared
+// seed + form derivation, and emit() reusing the trail runtime snapshot.
+// ---------------------------------------------------------------------------
+
+const UA_ANDROID_PHONE =
+  "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Mobile Safari/537.36";
+const UA_ANDROID_TABLET =
+  "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36";
+const UA_IOS_PHONE =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Mobile/15E148 Safari/604.1";
+const UA_IOS_TABLET =
+  "Mozilla/5.0 (iPad; CPU OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1";
+const UA_WINDOWS_DESKTOP =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36";
+const UA_MAC_DESKTOP =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Safari/605.1.15";
+
+/** Swap the global navigator for the duration of fn, restoring the real one. */
+function withNavigator<T>(nav: Record<string, unknown>, fn: () => T): T {
+  const desc = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  Object.defineProperty(globalThis, "navigator", { value: nav, configurable: true, writable: true });
+  try {
+    return fn();
+  } finally {
+    if (desc) Object.defineProperty(globalThis, "navigator", desc);
+  }
+}
+
+test("#342 residual: a trail created by recordMilestone before init does not claim vis and stamps the real hidden state", () => {
+  const hiddenDoc = makeDocument();
+  hiddenDoc.visibilityState = "hidden";
+  const hiddenStore = makeStorage();
+  const { transport } = makeTransport();
+  const hiddenObs = createObservability({
+    storage: hiddenStore, transport, document: hiddenDoc,
+    now: () => 1000, randomId: () => "pre-init-hidden", device: DEVICE, buildId: "b", isUnclean: () => false,
+  });
+  hiddenObs.recordMilestone("run_start");
+  const hiddenCrumb = hiddenObs.getBreadcrumb();
+  assert.equal(hiddenCrumb?.vis, undefined, "no vis marker before init installs visibility tracking");
+  assert.equal(hiddenCrumb?.bgTerminal, true, "hidden at creation is stamped, not a hardcoded false");
+  const storedHidden = JSON.parse(hiddenStore.getItem(BREADCRUMB_KEY) as string) as { vis?: unknown; bgTerminal?: unknown };
+  assert.ok(!("vis" in storedHidden), "persisted trail carries no vis marker either");
+  assert.equal(storedHidden.bgTerminal, true);
+
+  const visibleDoc = makeDocument();
+  const visibleObs = createObservability({
+    storage: makeStorage(), transport, document: visibleDoc,
+    now: () => 1000, randomId: () => "pre-init-visible", device: DEVICE, buildId: "b", isUnclean: () => false,
+  });
+  visibleObs.recordMilestone("run_start");
+  const visibleCrumb = visibleObs.getBreadcrumb();
+  assert.equal(visibleCrumb?.vis, undefined, "visible pre-init trail also claims no vis marker");
+  assert.equal(visibleCrumb?.bgTerminal, false, "a visible tab stamps false — the state that was observed");
+});
+
+test("#342 residual: both trail-creation sites yield the identical seed", () => {
+  // A document with a visibility state but no listener surface: tracking
+  // cannot install on it, so neither site may claim the vis marker, and
+  // the two seeds must be field-for-field identical.
+  const docWithoutListener = { visibilityState: "hidden" };
+  const { transport } = makeTransport();
+  const viaMilestone = createObservability({
+    storage: makeStorage(), transport, document: docWithoutListener,
+    now: () => 1000, randomId: () => "seed-eq", device: DEVICE, buildId: "b", isUnclean: () => false,
+  });
+  viaMilestone.recordMilestone("boot_start");
+  const viaInit = createObservability({
+    storage: makeStorage(), transport, document: docWithoutListener,
+    now: () => 1000, randomId: () => "seed-eq", device: DEVICE, buildId: "b", isUnclean: () => false,
+  });
+  viaInit.init();
+  assert.deepEqual(viaMilestone.getBreadcrumb(), viaInit.getBreadcrumb(), "one shared seed shape for both creation sites");
+});
+
+test("#342 residual: emit reuses the trail runtime snapshot instead of re-parsing the UA", () => {
+  const store = makeStorage();
+  const { transport, beacons } = makeTransport(true);
+  const obs = createObservability({
+    storage: store, transport, endpoint: "https://example.com/ingest",
+    now: () => 1000, randomId: () => "snap-1", device: DEVICE, buildId: "b", isUnclean: () => false,
+  });
+  let snapshot: unknown;
+  withNavigator({ userAgent: UA_ANDROID_PHONE, maxTouchPoints: 5 }, () => {
+    obs.init();
+    snapshot = obs.getBreadcrumb()?.runtime;
+    assert.equal((snapshot as { os?: string }).os, "android", "trail snapshot taken from the creation-time UA");
+    // The UA "changes" mid-session (a fresh parse would now stamp
+    // windows/desktop): emitted facts must still be the snapshot's.
+    withNavigator({ userAgent: UA_WINDOWS_DESKTOP, maxTouchPoints: 0 }, () => {
+      obs.emit({ type: "js_error", ts: 1000, buildId: "b", error: { name: "Error", message: "x" } });
+      obs.emit({ type: "storyteller_shown", ts: 1000, buildId: "b" });
+    });
+  });
+  assert.equal(beacons.length, 2);
+  const crash = JSON.parse(beacons[0].body) as ObservabilityEvent;
+  assert.deepEqual(crash.device, snapshot, "full device on emit is the trail snapshot, not a re-parse");
+  const funnel = JSON.parse(beacons[1].body) as ObservabilityEvent;
+  assert.equal(funnel.device?.os, "android", "funnel device keeps the snapshot os");
+  assert.equal(funnel.device?.form, "mobile", "funnel device keeps the snapshot form");
+});
+
+test("#342 residual: legacy coarse facts and runtimeFacts agree on form for a UA table", () => {
+  const cases = [
+    { name: "android phone", ua: UA_ANDROID_PHONE, touch: 5, os: "android", form: "mobile" },
+    { name: "android tablet", ua: UA_ANDROID_TABLET, touch: 5, os: "android", form: "mobile" },
+    { name: "ios phone", ua: UA_IOS_PHONE, touch: 5, os: "ios", form: "mobile" },
+    { name: "ios tablet", ua: UA_IOS_TABLET, touch: 5, os: "ios", form: "mobile" },
+    { name: "windows desktop", ua: UA_WINDOWS_DESKTOP, touch: 0, os: "windows", form: "desktop" },
+    { name: "mac desktop", ua: UA_MAC_DESKTOP, touch: 0, os: "mac", form: "desktop" },
+    { name: "ipad-as-mac (mac UA with the touch witness)", ua: UA_MAC_DESKTOP, touch: 5, os: "mac", form: "mobile" },
+    { name: "unknown UA", ua: "", touch: 0, os: "other", form: "desktop" },
+  ];
+  for (const c of cases) {
+    withNavigator({ userAgent: c.ua, maxTouchPoints: c.touch }, () => {
+      const runtime = runtimeFacts();
+      assert.equal(runtime.os, c.os, `${c.name}: runtime os`);
+      assert.equal(runtime.form, c.form, `${c.name}: runtime form`);
+      const { transport, beacons } = makeTransport(true);
+      const obs = createObservability({
+        storage: makeStorage(), transport, endpoint: "https://example.com/ingest",
+        now: () => 1000, randomId: () => "ua-table", device: DEVICE, buildId: "b", isUnclean: () => false,
+      });
+      // No init and no milestone: no trail exists, so this funnel emit
+      // stamps the legacy coarse facts — the legacy path's only surface.
+      obs.emit({ type: "storyteller_shown", ts: 1000, buildId: "b" });
+      assert.equal(beacons.length, 1, `${c.name}: one funnel event`);
+      const funnel = JSON.parse(beacons[0].body) as ObservabilityEvent;
+      assert.equal(funnel.device?.os, runtime.os, `${c.name}: legacy os agrees with runtime`);
+      assert.equal(funnel.device?.form, runtime.form, `${c.name}: legacy form agrees with runtime`);
+    });
+  }
+});
