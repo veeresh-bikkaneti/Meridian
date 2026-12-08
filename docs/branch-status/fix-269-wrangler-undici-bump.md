@@ -15,6 +15,15 @@
   - `node_modules/@cloudflare/vite-plugin/dist/index.mjs` (1.72.1): 111 markers, all `undici@7.30.2`, none below the floor.
   - Nested wrangler 4.171.0 under the plugin: 0 markers, same external `require("undici")` → 7.30.2.
 
+## Gates (final tip, after merging origin/main #681 + #683 + #685)
+
+- `VITE_KOFI_URL=https://ko-fi.com/thesaltandpepperguy npm run build:pages` — PASS.
+- `npm run check:entry-size` — PASS: entry JS gzip 322,653 B, cap 323,865 B (1,212 B to spare). A same-source before-measurement under the old tooling could not be completed on this VM (base-tooling builds died three times: OOM-killed under sibling-lane memory contention, a child-process exit under the same contention, and a service restart mid-build); the change touches devDependencies only, no app source.
+- `npm run typecheck` — PASS. `npm run typecheck:worker` — PASS. `npm run test:worker` — PASS (242/242).
+- `npm test` — PASS (3,756/3,756).
+- `npm run check:provenance` (range = merge-base..HEAD) — PASSED.
+- Not run, per the brief: `wrangler deploy`, Playwright.
+
 ## Open
 
 - Independent review of the draft PR, then the owner's merge word. The builder never reviews or merges this PR.
