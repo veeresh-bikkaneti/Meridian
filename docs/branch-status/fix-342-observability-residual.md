@@ -5,7 +5,8 @@
 derivation / no per-emit UA re-parse), all in `src/lib/observability.ts`.
 Draft PR only. The owner merges.
 
-**Base:** `c5a1b2d7` (origin/main, 2026-12-08).
+**Base:** `c5a1b2d7` at branch creation; rebased onto `b2864bd6` (#681,
+security.txt only — no overlap) before push.
 
 ## Done
 
@@ -60,5 +61,12 @@ Draft PR only. The owner merges.
 
 ## Gates
 
-- typecheck, lint:arch, lint:nav: green.
-- Full test / build + entry-size numbers: recorded in the PR body.
+- typecheck, lint:arch, lint:nav, check:provenance: green.
+- Full `npm test`: green (suite 1: 1,344 tests, 0 fail; suite 2: 3,755
+  tests, 0 fail). First full run hit transient `ENOSPC` writes to the
+  shared 512 MB `/tmp` tmpfs in an unrelated test file
+  (`use-play-main-props.test.ts`, concurrent suites from other worktrees
+  were filling `/tmp`); that file passes 15/15 in isolation and the
+  re-run was fully green with zero ENOSPC.
+- Entry JS gzip: base `b2864bd6` **322,377 B** → head **322,465 B**
+  (+88 B). Limit 323,865 B; 1,400 B to spare.
