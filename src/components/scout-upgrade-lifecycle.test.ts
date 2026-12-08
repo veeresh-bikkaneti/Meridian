@@ -16,11 +16,21 @@
  *    record stands before it fires.
  *
  * 3. The flag gate (PR #331 panel re-vote cure). The trial's
- *    kill-switch is the `scoutUpgradeTrial` flag: GameApp's boot
- *    effect must await the shared flags load and set eligibility only
- *    when the flag is on — that gated call is the only arming site in
- *    the file — and a manual record landing during the load must
- *    block the arming, mirroring the fire-time guard in (2).
+ *    kill-switch is the `scoutUpgradeTrial` flag: the boot path in
+ *    use-map-mode.ts must await the shared flags load and set
+ *    eligibility only when the flag is on — that gated call is the only
+ *    arming site in the file — and a manual record landing during the
+ *    load must block the arming, mirroring the fire-time guard in (2).
+ *
+ * 4. The challenge exclusion (#334 close-out audit). Four of the five
+ *    scout-upgrade wiring behaviours were pinned; the challenge-run
+ *    exclusion in PlayLoaded's handleScoutUpgrade was not — removing
+ *    its challenge guard would have failed no test. The pin below
+ *    asserts the guard runs before the upgrade fires (and before its
+ *    remount side effects), and that `challenge` is derived from
+ *    isChallengeRun(run), so a non-challenge run with the same setup
+ *    still reaches the fire — a pin that cannot distinguish the two
+ *    runs is not a pin.
  *
  * This is React state wiring inside GameApp/Play that needs a browser
  * to render end-to-end, so — in the repo's established source-pin
@@ -35,6 +45,8 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const gameAppSource = readFileSync(join(here, "../routes/-game-app.tsx"), "utf8");
+// TD-06.20c: the manual toggles live in use-home-actions.ts now.
+const homeActionsSource = readFileSync(join(here, "../routes/-game-app/use-home-actions.ts"), "utf8");
 // TD-06.15b: Play's upgrade handler lives in PlayLoaded now.
 const playLoadedSource = readFileSync(join(here, "play-loaded.tsx"), "utf8");
 // Step 8 (TD-06.8): applyScoutUpgrade and the boot qualification live
@@ -51,6 +63,22 @@ function segment(src: string, from: string, to: string): string {
   const end = src.indexOf(to, start + from.length);
   assert.ok(end >= 0, `segment end missing: ${to}`);
   return src.slice(start, end);
+}
+
+/** Strip line comments and block comments (#343 review nit 1: a pin must
+ * fail when its line is commented out, not pass on the text left in the
+ * comment). Naive by design: the asserted statements carry no comment
+ * markers inside string literals, and a mangled URL line elsewhere
+ * cannot satisfy a pin. */
+function stripComments(src: string): string {
+  return src
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .split("\n")
+    .map((line) => {
+      const at = line.indexOf("//");
+      return at >= 0 ? line.slice(0, at) : line;
+    })
+    .join("\n");
 }
 
 describe("#330 cure: the upgrade retires the auto-Scout note", () => {
@@ -119,7 +147,7 @@ describe("#331 flag-gate cure: the trial arms only when scoutUpgradeTrial is on"
 describe("#330 cure: a manual choice after trial boot disarms the upgrade", () => {
   it("handleManualMapMode clears scoutUpgradeEligible", () => {
     const manual = segment(
-      gameAppSource,
+      homeActionsSource,
       "const handleManualMapMode = useCallback(",
       "const handleHomeMapMode = useCallback(",
     );
@@ -131,7 +159,7 @@ describe("#330 cure: a manual choice after trial boot disarms the upgrade", () =
 
   it("handleHomeMapMode clears scoutUpgradeEligible", () => {
     const home = segment(
-      gameAppSource,
+      homeActionsSource,
       "const handleHomeMapMode = useCallback(",
       "// Block A: land focus on the home heading",
     );
@@ -162,6 +190,15 @@ describe("#330 cure: a manual choice after trial boot disarms the upgrade", () =
       guardAt < fireAt,
       "the manual-record re-check must run BEFORE the upgrade fires",
     );
+    // #343: the kill-switch is re-checked at fire time too — a flag
+    // flipped off after boot must stop this fire, not just the next boot.
+    // Review (nit 1): pin the exact statement on the comment-stripped
+    // handler — a flipped guard or a commented-out line must fail.
+    const stripped = stripComments(handler);
+    assert.ok(
+      stripped.includes('if (!isEnabled("scoutUpgradeTrial")) return;'),
+      "handleScoutUpgrade must return early when the kill-switch flag is off",
+    );
   });
 });
 
@@ -177,14 +214,66 @@ describe("#334 gate: the production timer routes through shouldFireScoutUpgrade"
     );
   });
 
+  it("the timer's gate carries a live trialArmed, not a hard-coded true", () => {
+    const construction = stripComments(
+      segment(
+        satelliteMapSource,
+        "createScoutUpgradeTimer({",
+        "isAtNaturalBreak",
+      ),
+    );
+    assert.ok(
+      !construction.includes("trialArmed: true"),
+      "the production gate must not freeze trialArmed: true — a mid-soak disarm could not stop the fire",
+    );
+    assert.ok(
+      construction.includes('return isEnabled("scoutUpgradeTrial");'),
+      "the gate must re-read the kill-switch flag at evaluate time",
+    );
+  });
+
+  it("the soak arms at the first idle even when the callback has not arrived yet", () => {
+    const load = stripComments(
+      segment(
+        satelliteMapSource,
+        'map.on("load", () => {',
+        "// Must-fix #2",
+      ),
+    );
+    assert.ok(
+      load.includes('map.once("idle"'),
+      "a scout mount must listen for its first idle regardless of the callback",
+    );
+    assert.ok(
+      !load.includes('if (mapMode === "scout" && onScoutUpgradePropRef.current)'),
+      "the idle listener must not be gated on the callback existing at load time",
+    );
+  });
+
+  it("a callback appearing after load arms the soak, and disappearing cancels it", () => {
+    const stripped = stripComments(satelliteMapSource);
+    assert.ok(
+      stripped.includes("noteCallback(props.onScoutUpgrade != null)"),
+      "a prop-watch effect must report callback appearances and disappearances to the arming helper",
+    );
+    assert.ok(
+      stripped.includes("noteIdle(onScoutUpgradePropRef.current"),
+      "the first idle must report whether the callback is present yet",
+    );
+  });
+
   it("satellite-map arms the timer, not a raw soak timeout", () => {
     assert.ok(
       satelliteMapSource.includes("createScoutUpgradeTimer({"),
       "the map must build the upgrade timer from the shared module",
     );
     assert.ok(
-      satelliteMapSource.includes("scoutUpgradeTimer.markScoutReady()"),
-      "the first idle marks scout-ready on the timer",
+      satelliteMapSource.includes("createScoutUpgradeArming(scoutUpgradeTimer)"),
+      "the first idle arms the timer through the post-load arming helper (#343)",
+    );
+    assert.ok(
+      satelliteMapSource.includes('map.once("idle"'),
+      "the first idle is the arming signal, not a raw soak timeout",
     );
     assert.ok(
       !satelliteMapSource.includes("SCOUT_UPGRADE_SOAK_MS"),
@@ -249,6 +338,66 @@ describe("#332 focus: the upgrade remount returns focus to the map wrapper", () 
     assert.ok(
       mount.includes('props.mapMode === "scout"'),
       "a scout mount clears the flag without focusing (the upgrade did not land)",
+    );
+  });
+});
+
+describe("#334 challenge exclusion: a challenge run is never scout-upgraded", () => {
+  it("handleScoutUpgrade returns on a challenge run before firing the upgrade", () => {
+    const handler = segment(
+      playLoadedSource,
+      "const handleScoutUpgrade = useCallback(",
+      "// The switch viewport is consumed by the remount",
+    );
+    // Pin the exact statement on the comment-stripped handler (the
+    // #343 nit-1 rule): a commented-out or flipped guard must fail.
+    const stripped = stripComments(handler);
+    const guardAt = stripped.indexOf("if (challenge) return;");
+    assert.ok(
+      guardAt >= 0,
+      "handleScoutUpgrade must return early on a challenge run — a challenge's map is picked at its welcome card and is never re-mapped mid-run",
+    );
+    const fireAt = stripped.indexOf("onScoutUpgrade();");
+    assert.ok(fireAt >= 0, "control: the handler still fires the upgrade");
+    assert.ok(
+      guardAt < fireAt,
+      "the challenge guard must run BEFORE the upgrade fires, or a challenge run would already be upgraded",
+    );
+    const viewAt = stripped.indexOf("setScoutSwitchView(view);");
+    const remountAt = stripped.indexOf("setMapRemountNonce(");
+    assert.ok(
+      viewAt >= 0 && guardAt < viewAt && remountAt >= 0 && guardAt < remountAt,
+      "the challenge guard must also precede the upgrade's remount side effects, so a challenge run is not remounted either",
+    );
+  });
+
+  it("control: a non-challenge run reaches the upgrade — the guard keys off isChallengeRun(run)", () => {
+    assert.ok(
+      playLoadedSource.includes("const challenge = isChallengeRun(run);"),
+      "challenge must be derived from the run itself, so the same setup on a non-challenge run yields false and passes the guard",
+    );
+    const handler = segment(
+      playLoadedSource,
+      "const handleScoutUpgrade = useCallback(",
+      "// The switch viewport is consumed by the remount",
+    );
+    const stripped = stripComments(handler);
+    assert.ok(
+      !stripped.includes("if (!challenge) return;"),
+      "an inverted guard would block every non-challenge run and let challenge runs through",
+    );
+    assert.ok(
+      !stripped.includes("if (true) return;"),
+      "an unconditional return would block the upgrade for every run, challenge or not",
+    );
+    assert.ok(
+      handler.includes("[onScoutUpgrade, challenge, readStoredMapMode]"),
+      "the handler must re-bind when challenge changes, so each run is judged on its own challenge value",
+    );
+    const fireAt = stripped.indexOf("onScoutUpgrade();");
+    assert.ok(
+      fireAt >= 0,
+      "control: with no challenge, the handler still reaches onScoutUpgrade() — the upgrade applies",
     );
   });
 });

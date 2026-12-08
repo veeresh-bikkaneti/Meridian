@@ -78,6 +78,35 @@ describe("#334 gate: the timer fires through shouldFireScoutUpgrade", () => {
     assert.equal(r.fires(), 0);
   });
 
+  it("a trial disarmed mid-soak never fires", () => {
+    // Regression lock on the timer's live read: the gate object is passed
+    // by reference, so a flip between markScoutReady and the fire must be
+    // seen at evaluate time. (On base this already passes — the timer
+    // live-reads; the frozen value was the production call site, pinned
+    // by the lifecycle test. See docs/branch-status/fix-343-killswitch-recheck.md, D1.)
+    const time = fakeTime();
+    let fires = 0;
+    const gate: { initialSource: "unknown-memory"; trialArmed: boolean } = {
+      initialSource: "unknown-memory",
+      trialArmed: true,
+    };
+    const timer = createScoutUpgradeTimer({
+      gate,
+      isAtNaturalBreak: () => true,
+      onFire: () => fires++,
+      now: time.now,
+      schedule: time.schedule,
+      cancelScheduled: time.cancelScheduled,
+    });
+    timer.markScoutReady();
+    time.advance(SCOUT_UPGRADE_SOAK_MS - 1);
+    gate.trialArmed = false;
+    time.advance(1);
+    assert.equal(fires, 0, "a mid-soak disarm must stop the fire");
+    time.advance(60_000);
+    assert.equal(fires, 0, "and it must never fire after");
+  });
+
   it("a non-trial source never fires", () => {
     const r = rig({ gate: { initialSource: "probe" } });
     r.timer.markScoutReady();
