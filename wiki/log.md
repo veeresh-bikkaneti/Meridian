@@ -142,3 +142,15 @@ de-giveaway (#10), anchor and attribution fixes, and the #44 code
 removed pending the C3 text. All gates pass. Updated
 [[item-verification-2026-11-30]] and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-11-30-corrections-applied.md)
+
+## [2026-12-08] ingest | Math-tricks cluster addendum
+
+Recorded the 9-case mental-math cluster (percent cross-out + Ticket
+Method) as a dated addendum: case register with gestures and
+why-lines, RP standards mapping (6.RP.A.3c / 7.RP.A.3 verified;
+Ticket Method and T4 cases `UNVERIFIED`), the 25-misconception
+catalogue, the Teacher/Student wrong-answer dialogue format with
+the owner's 2026-12-08 production lose-path ruling, and
+educator-review queue Q1-Q6. Updated [[us-education-curriculum]]
+and [[index]].
+(source: raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md)

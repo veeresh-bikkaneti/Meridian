@@ -76,6 +76,21 @@
 
 - Item verification pass (`2026-11-30`, owner: "i need the currculum verfied" and "go" on the recommended plan): ledger at `raw/us-education-curriculum/REVISION-2026-11-30-item-verification.md`, summary at `wiki/analyses/item-verification-2026-11-30.md`. 45 items in scope (Wave A was 11, not 10). Results: 2 block (#1 seed-in-dark keyed answer wrong; #3 woodpecker shock-absorber claim contradicted by Van Wassenbergh et al. 2022), 10 fixes proposed, 3 imprecise codes, 1 partly verified, 17 confirmed, 12 not checked this pass. All 13 computed answers recompute [Tested]. No item content changed; nothing flipped from `UNVERIFIED`. Item `derivation` fields were not pointed at the ledger, because that would edit items (ruled out: corrections are proposals only).
 
+- Math-tricks cluster recorded (`2026-12-08`, owner rulings of
+  2026-12-08: the cluster belongs in Why Learn `#why-learn`;
+  curriculum records live in this pack, the production port is
+  built separately on `main`; production lose path wins): added
+  `raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md`
+  (9 gesture game cases for Math: percent cross-out + Ticket
+  Method; standards mapping with 6.RP.A.3c / 7.RP.A.3 verified at
+  thecorestandards.org, Ticket Method and T4 cases `UNVERIFIED`;
+  25-misconception catalogue; Teacher/Student wrong-answer
+  dialogue format; educator-review queue Q1-Q6). Wiki summary,
+  index and log updated per AGENTS.md section 13. Research record
+  only: no code, no content records, no existing `raw/` file
+  edited. Next: educator review Q1-Q6; the port slices run on
+  `main`, not on this branch.
+
 ## Next step
 - Corrections applied (`2026-11-30`, owner: "approve all corrections, apply the fixes"): record at `raw/us-education-curriculum/REVISION-2026-11-30-corrections-applied.md`. 15 items edited across `biology/items.ts`, `general-knowledge/items.ts`, `social-studies/items.ts`; all gates PASS, incl. `lint:subjects` and `subjects-picker.desktop.spec.ts` 7/7. Still open: #44 C3 indicator (www.socialstudies.org unreachable from this environment), #40, and the 12 items not checked.
 - Before merge: subject-expert and age-band educator review of these content changes (AGENTS.md §4); human educator sign-off before any item leaves `UNVERIFIED`.
@@ -111,3 +126,4 @@
 - Add nodes: `raw/us-education-curriculum/evidence/lane7-competitions-olympiads.md`, `lane8-young-scientist-environmental.md`, `lane9-safety-situational-logic.md`, `lane10-district-pacing-pass.md` (evidence lanes) - competition/safety benchmarks and the district pacing-guide pass; document the 2026-11-26 revision node above.
 - Add node: `raw/us-education-curriculum/REVISION-2026-11-26-review-pushback-fixes.md` (revision addendum) - pushback corrections, council finalization, and the owner-decision record; decided-by the owner's review pushback of 2026-11-26; documents the 2026-11-26 revision nodes above.
 - Add node: `raw/us-education-curriculum/REVISION-2026-11-26-wave-closure.md` (revision) - records Waves A-C authoring, Biology hardening, runtime T2->T3 wiring (`92` `10-18` tags), and synchronized `wiki/` + `docs/scaling/` planning updates; documents `raw/us-education-curriculum/REVISION-2026-11-26-review-pushback-fixes.md`.
+- Add node: `raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md` (revision addendum) - records the 9-case math-tricks cluster (cases, RP standards mapping, 25-misconception catalogue, Teacher/Student dialogue format, educator queue Q1-Q6); decided-by the owner's rulings of 2026-12-08 (cluster belongs in Why Learn; records in this pack, port on `main`; production lose path wins); documents `raw/us-education-curriculum/CURRICULUM-DESIGN.md`.

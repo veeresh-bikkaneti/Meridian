@@ -204,3 +204,33 @@ Related concept: [[why-learn-tiers]].
   (source: raw/us-education-curriculum/REVISION-2026-11-26-wave-closure.md#4-biology-hardening-bade5445).
 - **Runtime T2→T3 wiring:** `src/subjects/shared/tier-tags.ts` expanded from `69` to `92` `10-18` tags (`47` T2, `45` T3) and wired into `SubjectCase.tsx` via `sequenceByCurriculumTier()`; `subjects-picker.desktop.spec.ts` verifies all 7 cards (`7/7` PASS); `meridian-audit-vs-plan-2026-11-26.md` remains absent (`Data not available`)
   (source: raw/us-education-curriculum/REVISION-2026-11-26-wave-closure.md#5-runtime-t2t3-sequencing--verification-53eaf071).
+
+## Revision 2026-12-08 — Math-tricks cluster (mental-math game cases)
+
+- A 9-case Math cluster built from two owner-picked reels (percent
+  cross-out; Ticket Method near-base multiplication), 3 cases per age
+  band, each with its trick's gesture as the game move and one
+  retellable why-line; every numeric answer was recomputed from its
+  rule in the sandbox pack (74/74 checks)
+  (source: raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md#1-the-9-cases).
+- Standards mapping: the percent cases anchor to CCSS 6.RP.A.3c and
+  7.RP.A.3 (texts verified at thecorestandards.org, [High 1/1,
+  single issuer]); the Ticket Method has no named standard and the
+  18+ cases sit in T4, so Cases 1, 2, 3, 7, 8, 9 carry record
+  provenance `UNVERIFIED` until educator sign-off
+  (source: raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md#2-standards-mapping-and-record-provenance).
+- 25 named misconceptions, each with a defined wrong-move trigger,
+  form the cluster's catalogue; Case 1's `both-zeros-one-card`
+  dialogue cannot fire on the prototype's current round data
+  (source: raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md#3-misconception-catalogue).
+- The explanation format is a Teacher/Student audio dialogue that
+  plays only on a wrong answer (full dialogue on first offence,
+  one-line stub on repeats); the owner's 2026-12-08 ruling puts the
+  production lose path in force for the port — dialogue on the
+  first wrong, reveal on the second distinct wrong
+  (source: raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md#4-explanation-format-the-teacherstudent-dialogue).
+- Six educator-review queue entries (Q1-Q6) cover the full case
+  review, Ticket Method pedagogy, Case 1's pre-standard placement,
+  the dialogue scripts as spoken copy, the Case 1 dead wire, and
+  the production voice-identity decision
+  (source: raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md#5-educator-review-queue).

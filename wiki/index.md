@@ -27,6 +27,11 @@ ingest. `[[wikilinks]]` are relative to `wiki/`.
   (GK Pillars 3–5, Envirothon + NGSS ESS/LS2, Physics/Chem/SS T3),
   Biology hardening, and T2→T3 runtime sequencing (`92` `10-18` tags).
   (source: raw/us-education-curriculum/REVISION-2026-11-26-wave-closure.md)
+- Revision 2026-12-08 in the same summary — Math-tricks cluster:
+  9 gesture game cases (percent cross-out + Ticket Method), RP
+  standards mapping, 25-misconception catalogue, Teacher/Student
+  wrong-answer dialogue format, educator-review queue Q1-Q6.
+  (source: raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md)
 
 ## Analyses
 
