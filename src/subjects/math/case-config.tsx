@@ -36,18 +36,25 @@
  * supportive and answer lines alone. The first wrong answer
  * keeps the plain "Not quite" feedback (owner decision,
  * 2026-11-19).
+ *
+ * Math tricks (Slice 1): the config's item and answer lookups are
+ * the flag-composed ones from ./tricks — while the `mathTricks`
+ * flag is off (the default), they return exactly the shipped items
+ * and answers; while it is on, each band also deals its 3 trick
+ * cases, appended after the shipped order. The trick cases carry
+ * no scene description, so they play text-only until the trick
+ * stage lands (Slice 2).
  */
 import type { SubjectCaseConfig } from "../kit/types.ts";
 import { ClueScene, ClueSummaryText } from "@/components/ui/clue-scene/ClueScene";
-import { itemsForGroup } from "./items";
-import { answerFor } from "./answers";
+import { answerForWithTricks, itemsForGroupWithTricks } from "./tricks";
 import { clueSceneFor, showsSummaryOnWrong } from "./scenes";
 
 const mathCaseConfig: SubjectCaseConfig = {
   title: "Math",
   subjectId: "math",
-  itemsForGroup,
-  answerFor,
+  itemsForGroup: itemsForGroupWithTricks,
+  answerFor: answerForWithTricks,
   scene: (item, phase, reduced, band) => {
     if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;
     const description = clueSceneFor(item.id);

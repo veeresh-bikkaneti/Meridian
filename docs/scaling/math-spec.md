@@ -338,3 +338,50 @@ These 18+ rows are proposed in v2 Stream F. Each is an UNVERIFIED adult round wi
 - `math-applied:rates:tank-fill`
 - `math-applied:geometry:fence-posts`
 - `math-applied:trig:slope-ratio`
+
+## Math tricks records (Slice 1, behind the `mathTricks` flag)
+
+Nine mental-math trick cases from the owner's case pack — the percent
+cross-out trick and the Ticket Method, three per age band — now live
+in the codebase as validated records in `src/subjects/math/tricks.ts`,
+in the same record shape as the 53 shipped math records and checked
+by the same validator at prebuild. They are **dark**: the
+`mathTricks` flag defaults to off, and while it is off the math
+subject deals exactly the shipped 53 items in their shipped order —
+the trick cases are filtered out at the subject's case config, at
+record level, so the picker, the progress store and the case flow
+need no flag awareness. Turning the flag on (a `public/flags.json`
+redeploy, on the owner's word) appends each band's 3 trick cases
+after its shipped items.
+
+What a beginner needs to know:
+
+- **A trick case is a game whose move is the trick's gesture** —
+  crossing out zeros, dragging chips into ticket boxes, walking a
+  decimal point. Slice 1 is records + flag only: with the flag on,
+  the cases play as ordinary text questions (anchor round, then the
+  follow-up round) until the drag stage lands in Slice 2.
+- **Each record carries two rounds, not the whole case.** A record's
+  answer is one question plus one follow-up — that is all the shared
+  answer shape can hold. A trick case has more rounds, plus gesture
+  data and per-misconception dialogue triggers; those land as data
+  beside the records with Slice 2's trick-stage types. This is a
+  named schema gap, not a silent truncation.
+- **Case 1's follow-up is the two-zero round on purpose** (10% of
+  200: the shells card holds two zeros). The prototype's
+  "both zeros on one card" dialogue could never fire because no
+  round put two zeros on one card; the data is recorded now so the
+  trigger can fire when dialogue playback lands (Slice 3).
+- **Standards follow the registry model** — a real code or the
+  literal `"UNVERIFIED"`, never an invented one. The percent cases
+  that teach the percent standards carry them (6.RP.A.3c, 7.RP.A.3).
+  The Ticket Method is a technique, not a standard, so its records
+  carry `"UNVERIFIED"`; educator review runs after release, as with
+  the shipped records. All 9 records' provenance is `"UNVERIFIED"`,
+  like the shipped 53.
+
+Slices after this one: Slice 2 — the shared drag stage + Case 6
+("Up, Down, Not Home") as the pilot; Slice 3 — the dialogue system
+(Teacher/Student clips on the misconception triggers) for Case 6;
+Slice 4+ — the remaining cases as data, 2–3 per PR. The flag flip is
+the owner's call, after the set he wants live is in.

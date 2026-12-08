@@ -45,7 +45,8 @@ export type FlagName =
   | "board3d"
   | "boardLiveFeed"
   | "buildKanban"
-  | "scalePlay";
+  | "scalePlay"
+  | "mathTricks";
 
 /**
  * Baked-in defaults — MUST equal current production behavior for every
@@ -146,6 +147,17 @@ export const FLAG_DEFAULTS: Record<FlagName, boolean> = {
   // The baked default stays false so a failed flags fetch never shows
   // an unreviewed card to kids.
   scalePlay: false,
+  // Math tricks cases in Why Learn (Slice 1: records + flag, dark).
+  // The 9 mental-math trick cases (percent cross-out, Ticket Method)
+  // join the math subject's dealt items only while this is on; the
+  // records ship in the bundle either way, filtered at the subject's
+  // case config. false = today's math, byte-identical: the same 53
+  // items in the same deal order, and trick answers unreachable.
+  // Ships dark; the flip is a separate owner-gated flags.json
+  // redeploy once the drag stage (Slice 2+) has landed and passed
+  // review. The baked default stays false so a failed flags fetch
+  // never deals an unreviewed case to kids.
+  mathTricks: false,
   // Board v3 molecular map (3D structure view on /board). true = the
   // shipped behaviour: the map view is offered beside the trail.
   // false = kill switch: the board falls back to the trail alone —
