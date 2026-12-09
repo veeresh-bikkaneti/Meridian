@@ -86,6 +86,10 @@ export const SUBJECT_CARD_MEDIA: Record<
  *  the film cards, and the whole picture for general knowledge. */
 export const SUBJECT_CARD_STILLS: Record<string, string> = {
   math: mathStillUrl,
+  // Mental Math stands on math's bridge still as a placeholder: the
+  // subject ships unreleased (its card reads "Coming soon"), and its
+  // own still/film is owed before the release flip.
+  "mental-math": mathStillUrl,
   physics: physicsStillUrl,
   chemistry: chemistryStillUrl,
   "general-knowledge": globeStillUrl,
