@@ -50,14 +50,21 @@ import { fileURLToPath } from "node:url";
  *
  * Slice 3 supersession (issue #695, owner rulings D5/Q3/Q4):
  * pins 2, 3, 5, 6 and 7 are superseded where they touch the
- * subjects screens. The case header now carries "Save and exit"
- * (to the picker, progress kept) and a band-scoped "Start over";
- * "End game" renders nowhere on subjects screens; the
+ * subjects screens. The case header carried "Save and exit"
+ * (to the picker, progress kept) and a band-scoped "Start
+ * over"; "End game" renders nowhere on subjects screens; the
  * GeoDetective resume renders nowhere on subjects screens (the
  * detective flow keeps its own offer, and Home's shared tap-in
  * pin in 5 stands for Home alone); the global Start over sits
- * beside the picker's band control as a pill. The pins below
- * state the new contract.
+ * beside the picker's band control as a pill.
+ *
+ * Back-control supersession (owner-approved 2026-12-09): the
+ * "Save and exit" button leaves the case header; the header's
+ * reserved back slot carries an "All subjects" back control
+ * wired to the same picker-return handler — same action, same
+ * destination, progress kept — and the exit slot carries the
+ * band-scoped "Start over" alone. The pins below state the new
+ * contract.
  */
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -146,10 +153,16 @@ describe("case screen game controls (defect 2)", () => {
     assert.ok(!subjectPicker.includes("sound={"), "the picker passes no sound/wordmark slot");
   });
 
-  it("the case carries Save and exit and Start over in both shells, and no End game (Slice 3)", () => {
+  it("the case carries the All subjects back control and Start over in both shells, and no End game (Slice 3, back control 2026-12-09)", () => {
     // Both SubjectCase branches render the shared SiteHeader with
-    // the Slice 3 header controls in its exit slot, and the legacy
-    // ScreenShell is gone.
+    // the back control in its back slot and the Start over
+    // controls in its exit slot, and the legacy ScreenShell is
+    // gone.
+    assert.equal(
+      subjectCase.split("back={backToSubjectsButton}").length - 1,
+      2,
+      "the case shell and the empty-band shell both take the back slot",
+    );
     assert.equal(
       subjectCase.split("endGame={headerControls}").length - 1,
       2,
@@ -160,9 +173,15 @@ describe("case screen game controls (defect 2)", () => {
       !subjectCase.includes('from "@/components/ui/screen-shell"'),
       "no ScreenShell import",
     );
-    assert.ok(subjectCase.includes('data-testid="save-and-exit-button"'), "the subjects exit word");
+    assert.ok(subjectCase.includes('data-testid="case-back-to-subjects"'), "the back control");
     assert.ok(subjectCase.includes("onClick={onSaveAndExit}"), "wired to the passed handler");
-    assert.ok(subjectCase.includes(">Save and exit<") || subjectCase.includes("Save and exit\n"), "the exit label");
+    assert.ok(subjectCase.includes("All subjects"), "the back label names the destination");
+    assert.ok(
+      !subjectCase.includes('data-testid="save-and-exit-button"'),
+      "Save and exit no longer renders in the case header — the back control absorbs it",
+    );
+    assert.ok(!subjectCase.includes(">Save and exit<"), "the old exit label no longer renders");
+    assert.ok(subjectCase.includes('openerTestId="case-start-over"'), "Start over still rides the exit slot");
     assert.ok(!subjectCase.includes('data-testid="end-game-button"'), "End game no longer renders on a subjects case");
     assert.ok(!subjectCase.includes("onEndGame"), "the case no longer takes End game");
   });
@@ -235,7 +254,7 @@ describe("reset in the Why Learn flow (defect 3)", () => {
     // each subject's screen through the picker's SubjectCase render.
     assert.ok(
       subjectPicker.includes("onSaveAndExit={() => setOpened(null)}"),
-      "picker gives the case its Save and exit — back to this list, progress kept",
+      "picker gives the case its picker-return handler — back to this list, progress kept",
     );
     assert.ok(!subjectPicker.includes("onEndGame={onEndGame}"), "picker no longer forwards End game to the case");
     assert.ok(
@@ -339,7 +358,7 @@ describe("resume control on the Why Learn screens (defect 2, amendment; Slice 3 
     assert.ok(!subjectPicker.includes("onResumeCase"), "the picker takes no detective tap-in");
   });
 
-  it("every subject case config is in place; the picker forwards Save and exit", () => {
+  it("every subject case config is in place; the picker forwards the picker-return handler", () => {
     const configs = [
       "../math/case-config.tsx",
       "../physics/case-config.tsx",

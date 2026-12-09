@@ -14,9 +14,9 @@ import { serveBuiltArtifact } from "./helpers";
  * - an untouched card shows "Open case" and no other controls;
  * - no GeoDetective "Resume your case" and no "End game" render
  *   on any subjects screen;
- * - the case header carries "Save and exit" + "Start over";
- *   solving, then Save and exit, lands on the picker with the
- *   progress intact;
+ * - the case header carries the "All subjects" back control +
+ *   "Start over"; solving, then the back control, lands on the
+ *   picker with the progress intact;
  * - the card's Start over (after its confirm) returns the card
  *   to untouched, and the other band's and the other subject's
  *   seeded progress are byte-identical afterwards;
@@ -116,7 +116,7 @@ async function readProgress(page: Page) {
 }
 
 for (const cfg of BANDS) {
-  test(`band ${cfg.band}: card progress, Resume, Save and exit, card Start over`, async ({
+  test(`band ${cfg.band}: card progress, Resume, back to subjects, card Start over`, async ({
     context,
     page,
   }) => {
@@ -149,20 +149,20 @@ for (const cfg of BANDS) {
     await expect(mathCase).toHaveAttribute("data-item", cfg.secondId);
     await expect(mathCase).toContainText(`Case 2 of ${cfg.total}`);
 
-    // The case header: Save and exit + Start over; no End game,
-    // no detective resume.
-    await expect(page.getByTestId("save-and-exit-button")).toBeVisible();
+    // The case header: the All subjects back control + Start
+    // over; no End game, no detective resume.
+    await expect(page.getByTestId("case-back-to-subjects")).toBeVisible();
     await expect(page.getByTestId("case-start-over")).toBeVisible();
     await expect(page.getByTestId("end-game-button")).toHaveCount(0);
     await expect(page.getByTestId("resume-case-button")).toHaveCount(0);
 
-    // Solve, then Save and exit: back on the picker, progress kept.
+    // Solve, then the back control: back on the picker, progress kept.
     await page
       .getByTestId("math-answer-card")
       .getByRole("button", { name: cfg.secondAnswer, exact: true })
       .click();
     await expect(page.getByTestId("math-result")).toBeVisible();
-    await page.getByTestId("save-and-exit-button").click();
+    await page.getByTestId("case-back-to-subjects").click();
     await expect(page.getByTestId("subject-picker")).toBeVisible();
     await expect(page.getByTestId("subject-progress-math")).toHaveText(
       `2 of ${cfg.total} solved`,

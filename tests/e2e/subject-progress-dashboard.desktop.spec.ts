@@ -121,7 +121,7 @@ test("dashboard shows only the current band, Resume lands on the named case, Sta
 
   // Back to the picker, reopen the dashboard, and Start over Math:
   // confirm first, then only this band's Math progress is gone.
-  await page.getByTestId("save-and-exit-button").click();
+  await page.getByTestId("case-back-to-subjects").click();
   await expect(page.getByTestId("subject-picker")).toBeVisible();
   await openDashboard(page);
   await page.getByTestId("dashboard-start-over-math").click();

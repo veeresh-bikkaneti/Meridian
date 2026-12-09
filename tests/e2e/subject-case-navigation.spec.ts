@@ -8,10 +8,12 @@ import { serveBuiltArtifact } from "./helpers";
  * - A reload inside a case lands on Home, never back inside the case
  *   (the tap-in screens are session-only; boot always lands Home).
  * - The case screen carries the subjects controls in its header
- *   bar: "Meridian home" (the brand home control), then "Save and
- *   exit" (back to the picker, progress kept) and the band-scoped
- *   "Start over" (Slice 3, issue #695). "End game" no longer
- *   renders on subjects case screens.
+ *   bar: "Meridian home" (the brand home control), then the
+ *   "All subjects" back control in the header's back slot (back
+ *   to the picker, progress kept — it absorbs the Slice 3
+ *   "Save and exit" button, which no longer renders) and the
+ *   band-scoped "Start over" (Slice 3, issue #695). "End game"
+ *   no longer renders on subjects case screens.
  * - The picker carries the game's global "Start over" reset
  *   beside the age picker in the hero card (Slice 3, D6), plus
  *   Home's grown-ups entry in the footer: the gate opens, and
@@ -96,17 +98,20 @@ test("a reload inside a case lands on Home, not back in the case", async ({
   expect(errors).toEqual([]);
 });
 
-test("the case screen carries Save and exit and Start over; Save and exit lands on the picker", async ({
+test("the case screen carries the All subjects back control and Start over; the back control lands on the picker", async ({
   page,
   context,
 }) => {
   await setup(context);
   const errors = watchErrors(page);
   await openCase(page);
-  await expect(page.getByTestId("save-and-exit-button")).toBeVisible();
+  const backControl = page.getByTestId("case-back-to-subjects");
+  await expect(backControl).toBeVisible();
+  await expect(backControl).toContainText("All subjects");
+  await expect(page.getByTestId("save-and-exit-button")).toHaveCount(0);
   await expect(page.getByTestId("case-start-over")).toBeVisible();
   await expect(page.getByTestId("end-game-button")).toHaveCount(0);
-  await page.getByTestId("save-and-exit-button").click();
+  await backControl.click();
   await expect(page.getByTestId("subject-picker")).toBeVisible();
   await expect(page.getByTestId("math-case")).toHaveCount(0);
   expect(errors).toEqual([]);

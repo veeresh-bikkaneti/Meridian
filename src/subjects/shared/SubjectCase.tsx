@@ -36,18 +36,22 @@
  * anatomy. Presentation only: items, answers, phases and flow are
  * exactly as before.
  *
- * Game chrome (Slice 3, issue #695, owner rulings D5/Q3/Q4):
- * the header carries two subjects controls — "Save and exit"
- * (leave the case for the picker, keeping everything recorded;
- * the narrower subjects exit, replacing "End game", which ended
- * the whole game session and no longer renders on subjects case
- * screens) and "Start over" (a confirm first, then this band's
- * progress for this subject is cleared and the case re-deals
- * from Case 1 without leaving the case). This supersedes the
- * earlier item-6 removal of the case's Start over and the
- * 2026-11-14 amendment that put the GeoDetective "Resume your
- * case" offer in this header: that offer no longer renders on
- * any subjects screen (a control acts only on its own domain);
+ * Game chrome (Slice 3, issue #695, owner rulings D5/Q3/Q4;
+ * back control, owner-approved 2026-12-09): the header carries
+ * two subjects controls — the "All subjects" back control in
+ * SiteHeader's reserved back slot (leave the case for the
+ * picker, keeping everything recorded; it absorbs the Slice 3
+ * "Save and exit" button — the same handler and destination
+ * under a label that names where it goes. "End game", which
+ * ended the whole game session, no longer renders on subjects
+ * case screens) and "Start over" in the
+ * exit slot (a confirm first, then this band's progress for
+ * this subject is cleared and the case re-deals from Case 1
+ * without leaving the case). This supersedes the earlier
+ * item-6 removal of the case's Start over and the 2026-11-14
+ * amendment that put the GeoDetective "Resume your case"
+ * offer in this header: that offer no longer renders on any
+ * subjects screen (a control acts only on its own domain);
  * the detective flow keeps its own.
  *
  * Clue scenes (feat/clue-scene-pilot): a subject may pass a `scene`
@@ -115,7 +119,7 @@ import { usedInLine } from "./used-in-line";
 import { buildSubjectDetectiveHostProps } from "./subject-host-props";
 import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
 import { Pill } from "@/components/ui/pill";
-import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
 import { SiteHeader } from "@/components/ui/site-header";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { ReadAloudPrefSettings } from "@/components/ui/ReadAloudPrefSettings";
@@ -173,10 +177,10 @@ export function SubjectCase({
   SubjectProps & {
     /** GameApp's celebration trigger (the same one LoopScreen receives). */
     onCelebrate?: (spec: CelebrationSpec) => void;
-    /** Save and exit (Slice 3): leave the case for the picker,
-     * keeping everything recorded. The picker supplies it (it owns
-     * the opened-case state); absent it, no exit control renders —
-     * never a dead button. */
+    /** The case's way back to the picker, keeping everything
+     * recorded. The picker supplies it (it owns the opened-case
+     * state); absent it, no back control renders — never a dead
+     * button. */
     onSaveAndExit?: () => void;
   }) {
   const reduced = usePrefersReducedMotion();
@@ -345,41 +349,42 @@ export function SubjectCase({
     setPhase("main");
   };
 
-  // The header controls for the shell's bar (Slice 3): "Save and
-  // exit" — the subjects exit word, leaving for the picker with
-  // everything recorded — and the band-scoped "Start over" ride
-  // together in SiteHeader's exit slot. No End game here (it ends
-  // the whole session, not this stream) and no GeoDetective
-  // resume (Q3: a control acts only on its own domain).
-  const saveAndExitButton = onSaveAndExit ? (
-    <Button
-      variant="secondary"
-      data-testid="save-and-exit-button"
-      className="min-h-[44px]"
+  // The header's way back (Slice 3, back control 2026-12-09):
+  // the "All subjects" control rides SiteHeader's reserved back
+  // slot, left of the header, and absorbs the old "Save and
+  // exit" button — it is the same action (leave the case for
+  // the picker, everything recorded) through the same handler,
+  // so keeping both would offer one action under two labels in
+  // one header. The exit slot therefore carries only the
+  // band-scoped "Start over", and only when the band has items
+  // to re-deal. No End game here (it ends the whole session,
+  // not this stream) and no GeoDetective resume (Q3: a control
+  // acts only on its own domain).
+  const backToSubjectsButton = onSaveAndExit ? (
+    <button
+      type="button"
+      className="site-header-nav-link"
+      data-testid="case-back-to-subjects"
       onClick={onSaveAndExit}
     >
-      Save and exit
-    </Button>
+      <ArrowLeft className="size-4" aria-hidden="true" />
+      All subjects
+    </button>
   ) : null;
   const headerControls =
-    saveAndExitButton || items.length > 0 ? (
-      <>
-        {saveAndExitButton}
-        {items.length > 0 ? (
-          <BandStartOverControl
-            subjectTitle={title}
-            band={band}
-            openerTestId="case-start-over"
-            onConfirm={startOver}
-          />
-        ) : null}
-      </>
+    items.length > 0 ? (
+      <BandStartOverControl
+        subjectTitle={title}
+        band={band}
+        openerTestId="case-start-over"
+        onConfirm={startOver}
+      />
     ) : undefined;
 
   if (!item || !answer) {
     return (
       <section className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col px-5 pt-2 pb-8 why-learn-screen subject-case-screen">
-        <SiteHeader onHome={onExit} status={null} mute={null} endGame={headerControls} />
+        <SiteHeader onHome={onExit} back={backToSubjectsButton} status={null} mute={null} endGame={headerControls} />
         <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-4 text-3xl text-fg">
           {`${title} case`}
         </h1>
@@ -485,8 +490,9 @@ export function SubjectCase({
     >
       {/* The shared shell (PR 3 Step 3.4): SiteHeader carries the
           one Home control — the legacy ScreenShell's BrandHomeButton
-          lockup goes — with Save and exit and the band-scoped
-          Start over together in its exit slot (Slice 3). The titles are this screen's own
+          lockup goes — with the All subjects back control in
+          its back slot and the band-scoped Start over in its
+          exit slot (Slice 3). The titles are this screen's own
           content block, in the same classes ScreenShell rendered.
           The page's top padding is 8px, not the old frame's 32px:
           the shell header's row carries its own vertical padding
@@ -496,7 +502,7 @@ export function SubjectCase({
           pattern). The end-of-flow Home pill (EndOfFlowHome) in the
           result sections below stays: it is the sanctioned end
           surface, not header/footer chrome. */}
-      <SiteHeader onHome={onExit} status={null} mute={null} endGame={headerControls} />
+      <SiteHeader onHome={onExit} back={backToSubjectsButton} status={null} mute={null} endGame={headerControls} />
       <p className="name-eyebrow mt-4">Case file · Why it matters</p>
       <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-1 text-3xl text-fg">
         {`Why Do We Learn This? — ${title}`}
@@ -615,9 +621,9 @@ export function SubjectCase({
         </p>
       </div>
       {/* No second exit at the bottom: the case's controls live
-          in the header (Slice 3) — Save and exit and the
-          band-scoped Start over — and the footer below is the
-          shared SiteFooter alone. */}
+          in the header (Slice 3) — the All subjects back control
+          and the band-scoped Start over — and the footer below
+          is the shared SiteFooter alone. */}
       {/* The shared footer (footer standardization, 2026-11-18):
           SiteFooter + Grandpa's band under the case, its tailored
           lead the read-aloud "Stories:" settings — the same lead
