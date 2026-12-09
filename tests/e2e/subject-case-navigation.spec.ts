@@ -112,6 +112,38 @@ test("the case screen carries Save and exit and Start over; Save and exit lands 
   expect(errors).toEqual([]);
 });
 
+test("a case opens at the top: its opening content rests fully below the header", async ({
+  page,
+  context,
+}) => {
+  await setup(context);
+  const errors = watchErrors(page);
+  await openCase(page);
+  // Owner report (2026-12-09, repeated): the header navbar was
+  // overlapping the top of the screen. Measured cause: the picker
+  // is scrolled to reach a card, the case swaps in inside the same
+  // host, and nothing reset the scroll — the case opened hundreds
+  // of pixels down with the sticky header sitting on its opening
+  // content. The host now resets scroll on the sub-screen change,
+  // so the case rests at the top: scroll 0, and the case's first
+  // content block (the header's next sibling in the case section)
+  // fully below the header's bottom edge.
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY), { timeout: 10_000 })
+    .toBe(0);
+  const boxes = await page.evaluate(() => {
+    const header = document.querySelector(".site-header");
+    const content = header?.nextElementSibling;
+    if (!header || !content) return null;
+    const h = header.getBoundingClientRect();
+    const c = content.getBoundingClientRect();
+    return { headerBottom: h.bottom, contentTop: c.top };
+  });
+  expect(boxes).not.toBeNull();
+  expect(boxes!.contentTop).toBeGreaterThanOrEqual(boxes!.headerBottom);
+  expect(errors).toEqual([]);
+});
+
 test("Resume your case: never offered on subjects screens, even with a mystery mid-play (Slice 3, Q3)", async ({
   page,
   context,

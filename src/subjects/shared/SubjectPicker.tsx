@@ -67,7 +67,7 @@
  * settings re-deals this list under the store's full-access read);
  * the pills are simply there, and the tap guard holds.
  */
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import type { AgeGroup, SubjectCaseConfig, SubjectModule, SubjectProps } from "../kit/types.ts";
 import { SubjectCase } from "./SubjectCase";
 import { listReleasedSubjects } from "../kit/registry";
@@ -180,6 +180,22 @@ export default function SubjectPicker({
   // the same band + progress state as the cards, so a band change
   // re-scopes it in place, exactly as it re-scopes the cards.
   const [showDashboard, setShowDashboard] = useState(false);
+
+  // Sub-screen changes reset scroll here, in the one host every
+  // Why Learn sub-screen renders through (picker, case, dashboard).
+  // The shell router resets scroll on ITS screen changes
+  // (use-shell-router.ts), but these swaps never change the shell's
+  // screen, so without this the new sub-screen inherits the old
+  // one's scroll: the picker is scrolled to reach a card, the case
+  // swaps in, and it opened hundreds of pixels down with the
+  // sticky header sitting on its opening content (owner report,
+  // 2026-12-09; measured 714px at 1280x800). A layout effect, like
+  // the shell's own reset, so the new screen's first paint already
+  // rests at the top, its banner fully below the header.
+  const subScreen = opened ? "case" : showDashboard ? "dashboard" : "picker";
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [subScreen]);
 
   useEffect(() => onSubjectProgressChanged(() => setSubjectProgress(readSubjectProgress())), []);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
