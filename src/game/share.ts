@@ -1,5 +1,4 @@
 import { BRAND } from "./brand.ts";
-import { WORKERS_ORIGIN } from "../lib/og/share-meta.ts";
 import type { LoopGuess, LoopStatus } from "./loop/types.ts";
 import { LOOP_MAX_GUESSES } from "./loop/types.ts";
 
@@ -37,23 +36,21 @@ export function shareText(input: {
   /** Per-place scores in play order; renders the Wordle-style emoji strip. */
   scores?: number[];
   now?: Date;
-  /** Vite build base. Retained for call-site compatibility; it no longer
-   * selects the share URL — owner ruling 2026-11-09: the share text
-   * always carries the workers.dev URL, in every build. */
+  /** Vite build base. Retained for call-site compatibility; it never
+   * selects the share URL — the composer attaches the workers.dev URL
+   * (owner rulings 2026-11-09 and 2026-12-09). */
   baseUrl?: string;
 }): string {
   const when = shareDateLabel(input.dateKey, input.now ?? new Date());
   const streak = input.bestStreak >= 2 ? ` · 🔥 ${input.bestStreak} best streak` : "";
   const strip = input.scores?.length ? input.scores.map(scoreMark).join("") + "\n" : "";
-  // The site URL gets its own line: messaging apps auto-linkify bare URLs,
-  // so the shared score carries a tappable link back to the game.
-  // Owner ruling 2026-11-09: always workers.dev, for the share text and
-  // for OG meta (`shareOrigin()` in `__root.tsx`), on every Vite base
-  // including the Pages CI artifact.
-  const origin = WORKERS_ORIGIN;
+  // Link-free by design (issue #590): `withShareLink` (share-action.ts)
+  // appends the site URL alone on the last line at share/display time —
+  // messaging apps auto-linkify the bare URL there just the same. The
+  // URL itself is still always workers.dev (owner ruling 2026-11-09):
+  // it reaches the text as SHARE_URL, never from the build base.
   return (
     `${BRAND.shareHost} ${when}\n` +
-    `${origin}\n` +
     strip +
     `${input.totalScore.toLocaleString("en-US")} over ${input.placesPlayed} places · ` +
     `${input.averagePerPlace} avg/place${streak} · ${input.regionName}`
@@ -74,14 +71,15 @@ function loopGuessMark(guess: LoopGuess, isWinningGuess: boolean): string {
 }
 
 /**
- * GeoDetective share text, in the same three-line shape as shareText:
+ * GeoDetective share text, in the same shape as shareText:
  *   line 1: "meridian geodetective <date label>"
- *   line 2: the site URL on its own line (auto-linkified by messaging apps)
- *   line 3: the emoji strip (one slot per guess, ⬜ for unused guesses)
+ *   line 2: the emoji strip (one slot per guess, ⬜ for unused guesses)
  *            plus the result ("solved in N" / "not solved").
- *   line 4 (only when streak > 0): `🔥 N` — the consecutive-solve streak.
- * The best streak rides on line 3 as ` · 🔥 N best streak` (classic
+ *   line 3 (only when streak > 0): `🔥 N` — the consecutive-solve streak.
+ * The best streak rides on line 2 as ` · 🔥 N best streak` (classic
  * convention) whenever bestStreak >= 2.
+ * Link-free like every share-text builder (issue #590): `withShareLink`
+ * appends the site URL alone on the last line at share/display time.
  * Spoiler-free: no place names, no distances.
  */
 export function shareLoopText(input: {
@@ -97,9 +95,9 @@ export function shareLoopText(input: {
    * ` · 🔥 N best streak` when >= 2 (classic convention); hidden when
    * < 2 or unset. */
   bestStreak?: number;
-  /** Vite build base. Retained for call-site compatibility; it no longer
-   * selects the share URL — owner ruling 2026-11-09: the share text
-   * always carries the workers.dev URL, in every build. */
+  /** Vite build base. Retained for call-site compatibility; it never
+   * selects the share URL — the composer attaches the workers.dev URL
+   * (owner rulings 2026-11-09 and 2026-12-09). */
   baseUrl?: string;
 }): string {
   const when = shareDateLabel(input.dateKey, input.now ?? new Date());
@@ -114,6 +112,5 @@ export function shareLoopText(input: {
     typeof input.bestStreak === "number" && input.bestStreak >= 2
       ? ` · 🔥 ${input.bestStreak} best streak`
       : "";
-  const origin = WORKERS_ORIGIN;
-  return `${BRAND.shareHost} geodetective ${when}\n${origin}\n${marks.join("")} ${result}${bestStreakSegment}${streakLine}`;
+  return `${BRAND.shareHost} geodetective ${when}\n${marks.join("")} ${result}${bestStreakSegment}${streakLine}`;
 }

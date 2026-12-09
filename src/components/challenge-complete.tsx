@@ -21,6 +21,7 @@ import {
   routeCeiling,
   type ChallengeWinner,
 } from "@/game/challenge";
+import { withShareLink } from "@/game/share-action";
 import { challengeRouteTuple, readRouteAttempts, recordRouteCompletion } from "@/game/challenge-attempts";
 import {
   classifyVerdict,
@@ -603,12 +604,14 @@ export function ChallengeComplete({
       ? `${window.location.origin}${window.location.pathname}${routeOnlyCreation.fragment}`
       : "";
   const routeOnlyText = routeOnlyCreation
-    ? buildFreshChallengeShareText({
-        placeCount: routeOnlyCreation.placeCount,
-        regionName: routeOnlyCreation.regionName,
-        radiusKm: routeOnlyCreation.radiusKm,
-        url: routeOnlyUrl,
-      })
+    ? withShareLink(
+        buildFreshChallengeShareText({
+          placeCount: routeOnlyCreation.placeCount,
+          regionName: routeOnlyCreation.regionName,
+          radiusKm: routeOnlyCreation.radiusKm,
+        }),
+        routeOnlyUrl,
+      )
     : "";
   const challengeHash = isMc2
     ? (mc2Creation?.fragment ?? null)
@@ -663,12 +666,14 @@ export function ChallengeComplete({
       ? `${window.location.origin}${window.location.pathname}${freshCreation.fragment}`
       : "";
   const freshText = freshCreation
-    ? buildFreshChallengeShareText({
-        placeCount: freshCreation.placeCount,
-        regionName: freshCreation.regionName,
-        radiusKm: freshCreation.radiusKm,
-        url: freshUrl,
-      })
+    ? withShareLink(
+        buildFreshChallengeShareText({
+          placeCount: freshCreation.placeCount,
+          regionName: freshCreation.regionName,
+          radiusKm: freshCreation.radiusKm,
+        }),
+        freshUrl,
+      )
     : "";
   return (
     <>

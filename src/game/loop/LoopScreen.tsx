@@ -19,6 +19,7 @@ import { GradeChip } from "@/components/ui/grade-chip";
 import { ScrollCue, useMoreBelow } from "@/components/ui/scroll-cue";
 import { BRAND } from "@/game/brand";
 import { shareLoopText } from "@/game/share";
+import { withShareLink } from "@/game/share-action";
 import { isNewBuildDeployed, staleRefreshRecentlyUsed } from "@/game/build-staleness";
 import { getRaw } from "../../platform/transport/browser-transport.ts";
 import { writeSessionItem } from "../../platform/storage/browser-storage.ts";
@@ -2232,13 +2233,18 @@ function ShareLoop({
   // The share date is the UTC completion date stamped when the mystery
   // ended — not the deal date, not the clock at share time.
   const dateKey = puzzle.completedAt ?? calendarDate("UTC", new Date());
-  const text = shareLoopText({
-    dateKey,
-    status: puzzle.status,
-    guesses: puzzle.guesses,
-    streak,
-    bestStreak,
-  });
+  // Composed here so the failure-fallback preview below shows the
+  // exact text the share sheet and clipboard carry, link last (#590).
+  const text = withShareLink(
+    shareLoopText({
+      dateKey,
+      status: puzzle.status,
+      guesses: puzzle.guesses,
+      streak,
+      bestStreak,
+    }),
+    BRAND.siteUrl,
+  );
 
   return (
     <div className="flex flex-col gap-3">
