@@ -24,7 +24,6 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MATH_RECORDS, SubjectItemSchema } from "./items.ts";
 import type { SubjectItem } from "./items.ts";
-import { MATH_TRICK_RECORDS } from "./tricks.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..", "..");
@@ -193,11 +192,6 @@ if (isMain) {
   try {
     validateMathRecords(MATH_RECORDS);
     console.log(`math records: ${MATH_RECORDS.length} valid`);
-    // The trick records (behind the mathTricks flag) get the same
-    // checks at the same gate, so a bad trick record fails the build
-    // even while the cases are dark.
-    validateMathRecords(MATH_TRICK_RECORDS);
-    console.log(`math trick records: ${MATH_TRICK_RECORDS.length} valid`);
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;

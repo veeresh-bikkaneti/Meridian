@@ -1,40 +1,39 @@
 /**
- * Math tricks records (Slice 1) — the 9 mental-math trick cases as
- * validated records, gated by the `mathTricks` flag.
+ * Mental Math records — the single validated content source for the
+ * Mental Math subject (the mental-math tricks cluster: percent
+ * cross-out and the Ticket Method, combined with Math Olympiad-style
+ * practice — "tricks to do math fast").
  *
- * Content source: the owner's case pack (percent cross-out trick and
- * the Ticket Method, picked from two reels; every numeric answer in
- * the pack was recomputed from its rule by the pack's checker). The
- * cases: 3 per age band — percent cross-out and the ticket at 7-10,
- * the decimal walk, reverse percent and successive change at 10-18,
- * the generalised ticket, percent chains and a prove-it case at 18+.
+ * The 9 seed cases come from the owner's case pack (percent cross-out
+ * trick and the Ticket Method, picked from two reels; every numeric
+ * answer in the pack was recomputed from its rule by the pack's
+ * checker). The cases: 3 per age band — percent cross-out and the
+ * ticket at 7-10, the decimal walk, reverse percent and successive
+ * change at 10-18, the generalised ticket, percent chains and a
+ * prove-it case at 18+. They first landed as records inside the math
+ * subject (Slice 1 of PR #679, behind a flag); the owner's ruling of
+ * 2026-12-09 made the cluster its own subject card, so the records
+ * live here now, re-namespaced `mental-math:tricks:*`, and math deals
+ * its shipped 53 alone again. New trick families and olympiad sets
+ * arrive as new records (new id namespaces) — growth is data, never
+ * new wiring.
  *
- * The records live beside ./items.ts, NOT inside MATH_RECORDS: the 53
- * shipped records are pinned by a frozen-fixture test, and the trick
- * cases must be invisible while the flag is off. This module holds
- * them in the exact same SubjectItem shape, validated by the same
- * validator (validate.ts runs them at prebuild, next to MATH_RECORDS),
- * and deals them only through the composed lookups at the foot of
- * this file, which the math case config uses:
+ * Each record is one SubjectItem: the UnitItem fields (contract I2)
+ * plus its answer, provenance, media rules and lead policy. Screens
+ * read projections of these records (mentalMathUnits, answerFor);
+ * they never join files by hand.
  *
- * - flag off (the baked-in default): itemsForGroupWithTricks returns
- *   itemsForGroup untouched and answerForWithTricks never answers a
- *   trick id — the dealt math set is byte-identical to main.
- * - flag on: each band gains its 3 trick cases, appended after the
- *   shipped deal order (wave order is a promise to returning players,
- *   so the tricks never reshuffle it).
- *
- * Schema gap (named, not worked around): a trick case is a multi-round
- * drag sequence — the player crosses out zeros, drags chips into
- * ticket boxes, walks a decimal point — but AnswerEntry expresses one
- * question plus one follow-up, and no record field can hold rounds
- * 3+, the gesture data, or the per-misconception dialogue triggers.
- * So each record carries the case's anchor round as its answer and
- * the case's designed second round (for Case 1, the two-zero round
- * below) as its follow-up; the full round lists, drag data and
- * dialogue triggers land with Slice 2's trick-stage description
- * types, as data beside these records. Nothing here invents a
- * parallel answer system.
+ * Schema gap (named, not worked around): a trick case is a
+ * multi-round drag sequence — the player crosses out zeros, drags
+ * chips into ticket boxes, walks a decimal point — but AnswerEntry
+ * expresses one question plus one follow-up, and no record field can
+ * hold rounds 3+, the gesture data, or the per-misconception
+ * dialogue triggers. So each record carries the case's anchor round
+ * as its answer and the case's designed second round (for Case 1,
+ * the two-zero round below) as its follow-up; the full round lists,
+ * drag data and dialogue triggers land with the trick-stage
+ * description types, as data beside these records. Nothing here
+ * invents a parallel answer system.
  *
  * Standards posture (the registry model: a real code or the literal
  * "UNVERIFIED", never an invented one): the percent cases that teach
@@ -44,16 +43,17 @@
  * standard covers it — so its records (and the two adult extensions
  * with no fitting code) carry "UNVERIFIED", with educator review
  * running after release, the registry's stated model. Provenance is
- * "UNVERIFIED" for all 9, like all 53 shipped math records.
+ * "UNVERIFIED" for all 9, like the shipped math records.
  */
-import { isEnabled } from "../../lib/flags.ts";
-import { answerFor } from "./answers.ts";
-import { itemsForGroup, toAnswerEntry, toUnitItem } from "./items.ts";
-import type { AgeGroup, SubjectAnswer, SubjectItem, UnitItem } from "./items.ts";
+import type { AgeGroup, UnitItem } from "../kit/types.ts";
+import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
 
-export const MATH_TRICK_RECORDS: SubjectItem[] = [
+export { SubjectItemSchema } from "../math/items.ts";
+export type { SubjectItem, SubjectAnswer };
+
+export const MENTAL_MATH_RECORDS: SubjectItem[] = [
   {
-    id: "math-number:tricks:ten-percent-treasure",
+    id: "mental-math:tricks:ten-percent-treasure",
     group: "7-10",
     objective:
       "After this, a child can find 10% or 50% of a round number by crossing out one zero from the percent and one from the number, shown by 10% of 80 and 10% of 200.",
@@ -84,7 +84,7 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
     leadPolicy: "answer-not-in-lead",
   },
   {
-    id: "math-number:tricks:ticket-to-twelve",
+    id: "mental-math:tricks:ticket-to-twelve",
     group: "7-10",
     objective:
       "After this, a child can multiply two numbers just above ten with the ticket boxes — cross-add for the left box, multiply the extras for the right, carrying when the right box overflows — shown by 11 × 11 and the carrying 13 × 14.",
@@ -112,13 +112,13 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
     leadPolicy: "answer-not-in-lead",
   },
   {
-    id: "math-number:tricks:square-staircase",
+    id: "mental-math:tricks:square-staircase",
     group: "7-10",
     objective:
       "After this, a child can spot that the gaps between square numbers are the odd numbers climbing by two, and use the pattern to predict the next square before building it, shown by predicting 16 × 16 from the staircase.",
     standard: "UNVERIFIED",
     why: "A staircase of square tiles. Build each square with your ticket, read the steps between them — then name the next square before you build it.",
-    buildsOn: ["math-number:tricks:ticket-to-twelve"],
+    buildsOn: ["mental-math:tricks:ticket-to-twelve"],
     useElsewhere: ["building: square areas read off the pattern of steps, before anything is measured"],
     answer: {
       prompt:
@@ -140,7 +140,7 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
     leadPolicy: "answer-not-in-lead",
   },
   {
-    id: "math-number:tricks:walk-the-point",
+    id: "mental-math:tricks:walk-the-point",
     group: "10-18",
     objective:
       "After this, a learner can find a percent of any whole number by crossing out zeros while they last and walking the decimal point one step per zero still owed, shown by 7% of 400 and 3% of 152.",
@@ -149,7 +149,7 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
       source: "https://www.thecorestandards.org/Math/Content/6/RP/",
     },
     why: "A market stall where prices hide behind percents, and there is no calculator. The zeros will not always save you.",
-    buildsOn: ["math-number:tricks:ten-percent-treasure"],
+    buildsOn: ["mental-math:tricks:ten-percent-treasure"],
     useElsewhere: ["economics: sale prices at a market stall, figured with no calculator"],
     answer: {
       prompt: "What is 7% of 400?",
@@ -171,7 +171,7 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
     leadPolicy: "answer-not-in-lead",
   },
   {
-    id: "math-number:tricks:find-the-whole",
+    id: "mental-math:tricks:find-the-whole",
     group: "10-18",
     objective:
       "After this, a learner can find the whole when given a part and its percent by dividing — including sale and growth problems where the percent was taken of the unknown whole — shown by 45 as 15% of a whole and a 64-coin sale price.",
@@ -180,7 +180,7 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
       source: "https://www.thecorestandards.org/Math/Content/6/RP/",
     },
     why: "Percent problems read backwards. You can see the part; the whole it came from is missing.",
-    buildsOn: ["math-number:tricks:walk-the-point"],
+    buildsOn: ["mental-math:tricks:walk-the-point"],
     useElsewhere: ["economics: the full price behind a sale tag; the starting score behind a grown score"],
     answer: {
       prompt: "45 is 15% of what number?",
@@ -202,7 +202,7 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
     leadPolicy: "answer-not-in-lead",
   },
   {
-    id: "math-number:tricks:up-down-not-home",
+    id: "mental-math:tricks:up-down-not-home",
     group: "10-18",
     objective:
       "After this, a learner can show that a rise of a% followed by a fall of a% never returns to the start, because the second percent acts on a different amount, shown by riding 200 up 10% and down 10%.",
@@ -211,7 +211,7 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
       source: "https://www.thecorestandards.org/Math/Content/7/RP/",
     },
     why: "A price elevator. Everyone says up a percent then down the same percent lands back at the start. Ride it and see.",
-    buildsOn: ["math-number:tricks:walk-the-point"],
+    buildsOn: ["mental-math:tricks:walk-the-point"],
     useElsewhere: ["economics: a price that rose then fell by the same percent is not the price you started with"],
     answer: {
       prompt: "A price of 200 goes up 10%, then the new price goes down 10%. Where does it land?",
@@ -234,13 +234,13 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
     leadPolicy: "answer-not-in-lead",
   },
   {
-    id: "math-number:tricks:any-base-either-side",
+    id: "mental-math:tricks:any-base-either-side",
     group: "18+",
     objective:
       "After this, an adult can run the ticket method at any base and on either side of it — padding the right box to the base's zeros and settling a negative right box by borrowing one base — shown by 98 × 97 and 1006 × 1007.",
     standard: "UNVERIFIED",
     why: "The ticket machine, unlocked: any base, either side of it. Below the base the extras go negative — and the boxes still have to line up. Fit: no code fits; this is an adult extension of the ticket method (the nearest school content is two-digit multiplication, 5.NBT.B.5).",
-    buildsOn: ["math-number:tricks:ticket-to-twelve"],
+    buildsOn: ["mental-math:tricks:ticket-to-twelve"],
     useElsewhere: ["economics: comparing two quotes near a round hundred, in your head"],
     answer: {
       prompt: "Using the ticket at base 100, what is 98 × 97?",
@@ -263,13 +263,13 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
     leadPolicy: "answer-not-in-lead",
   },
   {
-    id: "math-number:tricks:chains-and-undoings",
+    id: "mental-math:tricks:chains-and-undoings",
     group: "18+",
     objective:
       "After this, an adult can chain percent changes as multipliers and find the exact percent that undoes a given rise, shown by the 80 that comes home and the 20% that undoes a 25% rise.",
     standard: "UNVERIFIED",
     why: "A string and a bag of percent beads. String the changes one after another and watch the needle — the beads line up like adding, but every bead multiplies everything already on the string. Fit: no single code fits; this is an adult extension (the nearest school code is 7.RP.A.3, multistep percent problems).",
-    buildsOn: ["math-number:tricks:up-down-not-home"],
+    buildsOn: ["mental-math:tricks:up-down-not-home"],
     useElsewhere: ["economics: undoing a rise exactly — a fee on a fee, a tax, a chain of discounts"],
     answer: {
       prompt: "80 goes up 25%, then the result goes down 20%. Where does it land?",
@@ -292,13 +292,13 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
     leadPolicy: "answer-not-in-lead",
   },
   {
-    id: "math-number:tricks:prove-it-race-it",
+    id: "mental-math:tricks:prove-it-race-it",
     group: "18+",
     objective:
       "After this, an adult can prove both tricks — expanding (10 + a)(10 + b) to expose the two ticket boxes, and showing a crossed-out zero pair is the division by 100 inside p% of n — and estimate a percent by rounding first, shown by the expansion and the 19% of 812 race.",
     standard: "UNVERIFIED",
     why: "The workshop behind the tricks. You have used both of them; now earn them — then race them. Fit: no code fits; this is adult olympiad-style justification and estimation.",
-    buildsOn: ["math-number:tricks:any-base-either-side", "math-number:tricks:walk-the-point"],
+    buildsOn: ["mental-math:tricks:any-base-either-side", "mental-math:tricks:walk-the-point"],
     useElsewhere: ["teaching: a trick you can prove is a tool you can trust in a contest"],
     answer: {
       prompt: "Expand (10 + a)(10 + b). Which piece of the expansion is the ticket's left box?",
@@ -323,47 +323,48 @@ export const MATH_TRICK_RECORDS: SubjectItem[] = [
 ];
 
 /** The trick case ids, in pack order. */
-export const MATH_TRICK_IDS: readonly string[] = MATH_TRICK_RECORDS.map((record) => record.id);
+export const MENTAL_MATH_IDS: readonly string[] = MENTAL_MATH_RECORDS.map((record) => record.id);
 
-const TRICK_BY_ID = new Map(MATH_TRICK_RECORDS.map((record) => [record.id, record]));
-
-/** The trick cases as playable units (the UnitItem projection). */
-export function trickUnits(): UnitItem[] {
-  return MATH_TRICK_RECORDS.map(toUnitItem);
+/** Projection of a record to its UnitItem (contract I2) shape. */
+export function toUnitItem(record: SubjectItem): UnitItem {
+  return {
+    id: record.id,
+    group: record.group,
+    objective: record.objective,
+    standard:
+      record.standard === "UNVERIFIED"
+        ? "UNVERIFIED"
+        : { code: record.standard.code, source: record.standard.source },
+    why: record.why,
+    buildsOn: [...record.buildsOn],
+    useElsewhere: [...record.useElsewhere],
+  };
 }
 
-/** The trick cases for one age band, in pack order. */
-export function trickItemsForGroup(group: AgeGroup): UnitItem[] {
-  return trickUnits().filter((item) => item.group === group);
+/** Projection of a record's answer to the shared answer shape. */
+export function toAnswerEntry(record: SubjectItem): SubjectAnswer {
+  return projectAnswer(record.answer);
 }
 
-/** The answer entry for a trick case id, or null for any other id. */
-export function trickAnswerFor(itemId: string): SubjectAnswer | null {
-  const record = TRICK_BY_ID.get(itemId);
-  return record ? toAnswerEntry(record) : null;
+function projectAnswer(answer: SubjectAnswer): SubjectAnswer {
+  const out: SubjectAnswer = {
+    prompt: answer.prompt,
+    choices: [...answer.choices],
+    correct: answer.correct,
+    derivation: answer.derivation,
+  };
+  if (answer.value !== undefined) out.value = answer.value;
+  if (answer.kind !== undefined) out.kind = answer.kind;
+  if (answer.followUp !== undefined) out.followUp = projectAnswer(answer.followUp);
+  return out;
 }
 
-/** Whether the trick cases are switched on for this session. */
-export function mathTricksEnabled(): boolean {
-  return isEnabled("mathTricks");
+/** The playable units for the subject module (contract I1 `units`). */
+export function mentalMathUnits(): UnitItem[] {
+  return MENTAL_MATH_RECORDS.map(toUnitItem);
 }
 
-/**
- * The case config's item lookup: the shipped band items, with the
- * band's trick cases appended while the flag is on. Flag off, this
- * returns itemsForGroup's own array — the dealt set is main's,
- * untouched.
- */
-export function itemsForGroupWithTricks(group: AgeGroup): UnitItem[] {
-  const base = itemsForGroup(group);
-  return mathTricksEnabled() ? [...base, ...trickItemsForGroup(group)] : base;
-}
-
-/**
- * The case config's answer lookup: shipped answers first (they win
- * every shared id by construction — the id sets are disjoint), then
- * trick answers, and only while the flag is on.
- */
-export function answerForWithTricks(itemId: string): SubjectAnswer | null {
-  return answerFor(itemId) ?? (mathTricksEnabled() ? trickAnswerFor(itemId) : null);
+/** Items for one age band, in pack order. */
+export function itemsForGroup(group: AgeGroup): UnitItem[] {
+  return mentalMathUnits().filter((item) => item.group === group);
 }
