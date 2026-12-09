@@ -26,7 +26,11 @@
  * item for ages 10-18 (expansion wave 2: ten new kinds,
  * chunk-share and rounding-line reused), and the two covered
  * Math items for ages 18+ (expansion wave 3: split-product
- * reused, share-bar new). The one held 18+ item
+ * reused, share-bar new). Wave 4 (issue #692) completes the
+ * 10-18 band: its remaining fifteen items carry ANIMATION-ONLY
+ * descriptions — no summary, because audio is optional per the
+ * owner's ruling and no narration clips were fabricated for
+ * them. The one held 18+ item
  * (math-applied:measure:survey-check) carries no description —
  * it is scene-resistant per the expansion inventory and stays
  * text-only on the owner's word only.
@@ -766,6 +770,149 @@ export const MATH_CLUE_SCENES: Record<string, ClueSceneDescription> = {
       ],
       beats: [0, 3, 1, 1, 0],
     },
+  },
+
+  /* ── Wave 4 (issue #692): the 10-18 band completed ──────────
+     Animation-only descriptions (no summary — audio optional
+     per the owner's ruling). journey-line is reused for the
+     two rates items; the rest ride the wave-4 kinds in
+     clue-scene-kinds-f.tsx. */
+
+  "math-number:division:two-digit-divisors": {
+    kind: "stack-groups",
+    total: 157,
+    perGroup: 12,
+    labelSetup: "Bricks wait in a loose heap beside an empty pallet.",
+    labelSolved: "The bricks load onto pallets, a dozen at a time, and the full pallets are counted.",
+  },
+
+  "math-number:fractions:add-unlike": {
+    kind: "fraction-add",
+    numerator: 1,
+    denominator: 2,
+    otherNumerator: 1,
+    otherDenominator: 3,
+    labelSetup: "Two part-full measures wait side by side.",
+    labelSolved: "Both measures are re-cut into matching parts and poured into one.",
+  },
+
+  "math-applied:trig:missing-angle": {
+    kind: "right-triangle",
+    find: "angle",
+    adjacent: 4,
+    opposite: 1,
+    labelSetup: "A ramp leans against the ground, waiting to be measured.",
+    labelSolved: "The ramp's triangle completes, and its steepness arc names the angle.",
+  },
+
+  "math-number:place:decimal-shifts": {
+    kind: "place-shift",
+    value: 4.6,
+    factor: 10,
+    labelSetup: "Blocks stand in their place columns, the number as it was written.",
+    labelSolved: "Every block slides one place to the left and grows into its new place.",
+  },
+
+  "math-applied:measure:volume-box": {
+    kind: "box-volume",
+    length: 4,
+    width: 3,
+    height: 2,
+    labelSetup: "An empty crate waits to be filled.",
+    labelSolved: "Unit cubes fill the crate layer by layer until it is full.",
+  },
+
+  "math-applied:geometry:coordinates": {
+    kind: "coordinate-grid",
+    firstX: 2,
+    firstY: 5,
+    secondX: 9,
+    secondY: 5,
+    labelSetup: "A bridge and a camp stand as stones on a grid map.",
+    labelSolved: "Stones hop the straight gap between the points, counting the units.",
+  },
+
+  "math-applied:geometry:pythagoras": {
+    kind: "right-triangle",
+    find: "hypotenuse",
+    adjacent: 8,
+    opposite: 6,
+    labelSetup: "A ramp's corner waits on the ground, its board not yet cut.",
+    labelSolved: "The ramp's legs draw first, then the sloping board completes the triangle.",
+  },
+
+  "math-applied:geometry:distance-points": {
+    kind: "coordinate-grid",
+    firstX: 1,
+    firstY: 2,
+    secondX: 4,
+    secondY: 6,
+    labelSetup: "Two stones mark a bridge and a camp on a grid map.",
+    labelSolved: "The straight line closes over the two legs between the points.",
+  },
+
+  "math-applied:geometry:cylinder-volume": {
+    kind: "box-volume",
+    shape: "cylinder",
+    radius: 2,
+    height: 5,
+    pi: 3.14,
+    labelSetup: "An empty rain barrel waits under a grey sky.",
+    labelSolved: "Round discs stack inside the barrel until it is full.",
+  },
+
+  "math-applied:rates:proportion": {
+    kind: "journey-line",
+    totalKm: 8,
+    hours: 2,
+    targetKm: 12,
+    labelSetup: "A walker sets out along a winding path, one stretch of it flagged.",
+    labelSolved: "The walker hops the path in equal hourly hops to the far flag.",
+  },
+
+  "math-applied:rates:rearrange": {
+    kind: "journey-line",
+    totalKm: 12,
+    hours: 1,
+    targetKm: 60,
+    labelSetup: "A rider waits at the start of a long road, the first stretch flagged.",
+    labelSolved: "The rider hops the road in equal hourly hops, counting the hours.",
+  },
+
+  "math-applied:rates:linear-model": {
+    kind: "drain-steps",
+    total: 90,
+    step: 15,
+    labelSetup: "A full tank of water stands with its tap shut.",
+    labelSolved: "The tank drains one equal share a day, and the days are counted.",
+  },
+
+  "math-applied:trig:ratios": {
+    kind: "right-triangle",
+    find: "ratio",
+    opposite: 3,
+    hypotenuse: 5,
+    labelSetup: "A ramp leans in the sun, its rise and slope waiting to be compared.",
+    labelSolved: "The ramp's triangle completes, and the rise is measured against the slope.",
+  },
+
+  "math-applied:trig:missing-side": {
+    kind: "right-triangle",
+    find: "opposite",
+    adjacent: 9,
+    angleDeg: 45,
+    labelSetup: "A pole's shadow stretches across the ground in the sun.",
+    labelSolved: "The shadow and the sun's angle complete the triangle, and the pole rises.",
+  },
+
+  "math-applied:trig:triangle-area": {
+    kind: "triangle-area",
+    firstSide: 10,
+    secondSide: 8,
+    angleDeg: 30,
+    sine: 0.5,
+    labelSetup: "Two edges of a roof panel meet at a corner, the panel not yet cut.",
+    labelSolved: "The panel closes, its height drops to the base, and the sheet is measured.",
   },
 };
 

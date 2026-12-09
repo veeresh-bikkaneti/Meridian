@@ -179,6 +179,26 @@ function givensOf(d: ClueSceneDescription): number[] {
       return [d.distanceFt, d.angleDeg];
     case "flow-counter":
       return [d.perMinute, d.minutesPerDay];
+    case "place-shift":
+      return [d.value, d.factor];
+    case "stack-groups":
+      return [d.total, d.perGroup];
+    case "fraction-add":
+      return [d.numerator, d.denominator, d.otherNumerator, d.otherDenominator];
+    case "drain-steps":
+      return [d.total, d.step];
+    case "right-triangle":
+      return [d.adjacent, d.opposite, d.hypotenuse, d.angleDeg].filter(
+        (n): n is number => n !== undefined,
+      );
+    case "coordinate-grid":
+      return [d.firstX, d.firstY, d.secondX, d.secondY];
+    case "box-volume":
+      return d.shape === "cylinder"
+        ? [d.radius, d.height, d.pi]
+        : [d.length, d.width, d.height];
+    case "triangle-area":
+      return [d.firstSide, d.secondSide, d.angleDeg, d.sine];
   }
 }
 
@@ -335,6 +355,24 @@ function stepCountOf(d: ClueSceneDescription): number {
       return 3; // the full sight line, the height bracket, the final tick
     case "flow-counter":
       return 3; // the minute row, the day field, the power bars + tick
+    case "place-shift":
+      return 2; // the slide into the new places, then the final tick
+    case "stack-groups":
+      return Math.floor(d.total / d.perGroup); // one beat per full group
+    case "fraction-add":
+      return 3; // first shade, second shade, the combined bar
+    case "drain-steps":
+      return Math.round(d.total / d.step); // one beat per step down
+    case "right-triangle":
+      return 3; // the given sides, the completing side, the final tick
+    case "coordinate-grid":
+      return d.firstY === d.secondY || d.firstX === d.secondX
+        ? Math.abs(d.secondX - d.firstX) + Math.abs(d.secondY - d.firstY)
+        : 3; // straight: one hop per unit; else leg, leg, the straight line
+    case "box-volume":
+      return d.height; // one beat per layer (or per disc)
+    case "triangle-area":
+      return 3; // the closing side, the height, the final tick
   }
 }
 
@@ -546,7 +584,7 @@ describe("clue scene descriptions — wave 3 (ages 18+)", () => {
     assert.equal(clueSceneFor("math-applied:measure:survey-check"), null);
     assert.deepEqual(
       Object.keys(MATH_CLUE_SCENES).sort(),
-      [...ALL_IDS, ...BAND2_IDS, ...BAND3_IDS].sort(),
+      [...ALL_IDS, ...BAND2_IDS, ...BAND3_IDS, ...BAND4_IDS].sort(),
     );
   });
 
@@ -892,6 +930,155 @@ describe("clue scene descriptions — wave 2 (ages 10-18)", () => {
         const start = summaryStepStart(summary, step, 0.5);
         assert.ok(start >= (summary.lines[line]?.at ?? 0), `${id}: step ${step} starts inside its line`);
         assert.ok(start < summary.duration, `${id}: step ${step} starts before the clip ends`);
+      }
+    }
+  });
+});
+
+/* ── Wave 4: Math ages 10-18, completed (issue #692) ─────────
+   The band's remaining fifteen items. Coverage is asserted
+   against the LIVE band roster (itemsForGroup), not a frozen
+   list — the frozen wave-2 list above is what let these items
+   ship scene-less. The descriptions are animation-only: no
+   summary, per the owner's ruling that audio is optional, and
+   no narration clips were fabricated for them. The one
+   documented blindness exemption is trig:missing-side: the
+   shadow's length is the question's own given, and at the
+   sun's stated angle the pole's height equals it — the same
+   pattern the pilot ruled for place-compare / rounding-line
+   (the scene draws no triangle at all before the pick, so it
+   marks no height). */
+
+const BAND4_IDS = [
+  "math-number:division:two-digit-divisors",
+  "math-number:fractions:add-unlike",
+  "math-applied:trig:missing-angle",
+  "math-number:place:decimal-shifts",
+  "math-applied:measure:volume-box",
+  "math-applied:geometry:coordinates",
+  "math-applied:geometry:pythagoras",
+  "math-applied:geometry:distance-points",
+  "math-applied:geometry:cylinder-volume",
+  "math-applied:rates:proportion",
+  "math-applied:rates:rearrange",
+  "math-applied:rates:linear-model",
+  "math-applied:trig:ratios",
+  "math-applied:trig:missing-side",
+  "math-applied:trig:triangle-area",
+];
+
+describe("clue scene descriptions — wave 4 (ages 10-18, completed)", () => {
+  it("covers every item on the live 10-18 roster", () => {
+    const roster = itemsForGroup("10-18").map((item) => item.id);
+    for (const id of BAND4_IDS) {
+      assert.ok(roster.includes(id), `${id} is on the live 10-18 roster`);
+    }
+    for (const id of roster) {
+      assert.ok(clueSceneFor(id), `${id} has a scene`);
+    }
+    // The held 18+ item still carries none.
+    assert.equal(clueSceneFor("math-applied:measure:survey-check"), null);
+  });
+
+  it("the wave-4 descriptions are animation-only (no summary)", () => {
+    for (const id of BAND4_IDS) {
+      assert.equal(clueSceneFor(id)!.summary, undefined, `${id}: no summary`);
+    }
+  });
+
+  it("never carries the answer before the pick", () => {
+    for (const id of BAND4_IDS) {
+      const description = clueSceneFor(id)!;
+      const answer = MATH_ANSWERS[id]!;
+      assert.ok(!/\d/.test(description.labelSetup), `${id}: setup label has no digits`);
+      assert.ok(!/\d/.test(description.labelSolved), `${id}: solved label has no digits`);
+      for (const choice of answer.choices) {
+        assert.ok(
+          !new RegExp(`\\b${choice.replace(".", "\\.")}\\b`).test(description.labelSetup),
+          `${id}: setup label must not contain the choice ${choice}`,
+        );
+      }
+      // Givens are the question's own numbers; the answer value
+      // is never one of them — except trig:missing-side, whose
+      // shadow length is the question's given and equals the
+      // height at the stated angle (documented above).
+      if (id !== "math-applied:trig:missing-side") {
+        assert.ok(
+          !givensOf(description).includes(answer.value!),
+          `${id}: answer value is not a scene given`,
+        );
+      }
+    }
+  });
+
+  it("the solved beat's arithmetic lands on the item's answer", () => {
+    for (const id of BAND4_IDS) {
+      const d = clueSceneFor(id)!;
+      const value = MATH_ANSWERS[id]!.value!;
+      switch (d.kind) {
+        case "stack-groups":
+          assert.equal(Math.floor(d.total / d.perGroup), value, id);
+          break;
+        case "fraction-add":
+          assert.ok(
+            Math.abs(d.numerator / d.denominator + d.otherNumerator / d.otherDenominator - value) < 1e-9,
+            id,
+          );
+          break;
+        case "place-shift":
+          assert.ok(Math.abs(d.value * d.factor - value) < 1e-9, id);
+          break;
+        case "drain-steps":
+          assert.equal(d.total / d.step, value, id);
+          break;
+        case "right-triangle":
+          if (d.find === "hypotenuse") {
+            assert.ok(Math.abs(Math.hypot(d.adjacent!, d.opposite!) - value) < 1e-9, id);
+          } else if (d.find === "angle") {
+            // The angle item carries no numeric value; its answer
+            // is the degree string itself (the bearings pattern).
+            assert.equal(
+              Math.round((Math.atan2(d.opposite!, d.adjacent!) * 180) / Math.PI),
+              Number(MATH_ANSWERS[id]!.correct.replace("°", "")),
+              id,
+            );
+          } else if (d.find === "ratio") {
+            assert.ok(Math.abs(d.opposite! / d.hypotenuse! - value) < 1e-9, id);
+          } else {
+            assert.ok(
+              Math.abs(d.adjacent! * Math.tan((d.angleDeg! * Math.PI) / 180) - value) < 1e-9,
+              id,
+            );
+          }
+          break;
+        case "coordinate-grid": {
+          const dx = Math.abs(d.secondX - d.firstX);
+          const dy = Math.abs(d.secondY - d.firstY);
+          assert.equal(dx === 0 || dy === 0 ? dx + dy : Math.hypot(dx, dy), value, id);
+          break;
+        }
+        case "box-volume":
+          if (d.shape === "cylinder") {
+            assert.ok(Math.abs(d.pi * d.radius * d.radius * d.height - value) < 1e-9, id);
+          } else {
+            assert.equal(d.length * d.width * d.height, value, id);
+          }
+          break;
+        case "triangle-area":
+          assert.equal(0.5 * d.firstSide * d.secondSide * d.sine, value, id);
+          break;
+        case "journey-line":
+          // The two rates items ask for the two ends of the same
+          // steady-pace relation: proportion for the per-hour
+          // distance, rearrange for the hours over the target.
+          assert.ok(
+            d.totalKm / d.hours! === value ||
+              Math.round(d.targetKm! / (d.totalKm / d.hours!)) === value,
+            id,
+          );
+          break;
+        default:
+          assert.fail(`${id}: unexpected kind ${d.kind}`);
       }
     }
   });
