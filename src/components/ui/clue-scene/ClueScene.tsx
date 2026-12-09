@@ -131,6 +131,16 @@ import {
   UnitFitScene,
 } from "./clue-scene-kinds-d";
 import { FractionFillScene, FractionSliceScene } from "./clue-scene-kinds-e";
+import {
+  BoxVolumeScene,
+  CoordinateGridScene,
+  DrainStepsScene,
+  FractionAddScene,
+  PlaceShiftScene,
+  RightTriangleScene,
+  StackGroupsScene,
+  TriangleAreaScene,
+} from "./clue-scene-kinds-f";
 import { useVoice } from "../../../platform/audio/use-voice";
 import { getReadAloudPref } from "../../../game/age-profile/read-aloud-pref";
 
@@ -518,6 +528,14 @@ const SUMMARY_STAGGER: Record<ClueSceneDescription["kind"], number> = {
   "stack-drops": 0.55,
   "angle-sight": 0.9,
   "flow-counter": 0.9,
+  "place-shift": 0.5,
+  "stack-groups": 0.5,
+  "fraction-add": 0.9,
+  "drain-steps": 0.7,
+  "right-triangle": 0.85,
+  "coordinate-grid": 0.5,
+  "box-volume": 0.7,
+  "triangle-area": 0.85,
 };
 
 /** The summary clip's URL (public/audio/subjects/, manifest.json). */
@@ -700,6 +718,22 @@ function SceneArt({
       return <AngleSightScene description={description} phase={phase} stepDelay={stepDelay} />;
     case "flow-counter":
       return <FlowCounterScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "place-shift":
+      return <PlaceShiftScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "stack-groups":
+      return <StackGroupsScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "fraction-add":
+      return <FractionAddScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "drain-steps":
+      return <DrainStepsScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "right-triangle":
+      return <RightTriangleScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "coordinate-grid":
+      return <CoordinateGridScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "box-volume":
+      return <BoxVolumeScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "triangle-area":
+      return <TriangleAreaScene description={description} phase={phase} stepDelay={stepDelay} />;
   }
 }
 

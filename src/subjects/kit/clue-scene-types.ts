@@ -1011,4 +1011,114 @@ export type ClueSceneDescription =
       labelSetup: string;
       labelSolved: string;
       summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "place-shift";
+      /** The starting number — a given from the question. */
+      value: number;
+      /** The stretch factor — a given from the question. */
+      factor: number;
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "stack-groups";
+      /** The whole pile — a given from the question. */
+      total: number;
+      /** How many fill one group — a given from the question. */
+      perGroup: number;
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "fraction-add";
+      /** First part: numerator of denominator — givens. */
+      numerator: number;
+      denominator: number;
+      /** Second part, added to the first — givens. */
+      otherNumerator: number;
+      otherDenominator: number;
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "drain-steps";
+      /** The starting amount — a given from the question. */
+      total: number;
+      /** The amount lost at each step — a given. */
+      step: number;
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "right-triangle";
+      /** Which quantity the question asks for; the rest are givens. */
+      find: "hypotenuse" | "opposite" | "angle" | "ratio";
+      /** The ground side, when the question states it. */
+      adjacent?: number;
+      /** The upright side, when the question states it. */
+      opposite?: number;
+      /** The sloping side, when the question states it. */
+      hypotenuse?: number;
+      /** The ground angle in degrees, when stated. */
+      angleDeg?: number;
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "coordinate-grid";
+      /** The first point's grid numbers — givens. */
+      firstX: number;
+      firstY: number;
+      /** The second point's grid numbers — givens. */
+      secondX: number;
+      secondY: number;
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "box-volume";
+      shape?: undefined;
+      /** Cubes along the front — a given from the question. */
+      length: number;
+      /** Cubes along the side — a given from the question. */
+      width: number;
+      /** Cubes high — a given from the question. */
+      height: number;
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "box-volume";
+      shape: "cylinder";
+      /** The round top's radius — a given from the question. */
+      radius: number;
+      /** Discs high — a given from the question. */
+      height: number;
+      /** The circle number the question says to use — a given. */
+      pi: number;
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "triangle-area";
+      /** One side of the panel — a given from the question. */
+      firstSide: number;
+      /** The other side, meeting the first at the angle. */
+      secondSide: number;
+      /** The angle between the sides, in degrees — a given. */
+      angleDeg: number;
+      /** The angle's sine, as the question states it. */
+      sine: number;
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
     };

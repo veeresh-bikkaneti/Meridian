@@ -14,9 +14,11 @@
  * 7-10, 13 for ages 10-18, 2 for ages 18+ — derived from the
  * registry and the scene record on the rebased tree, both
  * directions). The items pinned here as NOT covered are: the 15
- * Math 10-18 overflow items that carry no scene description in
- * any wave, the held survey-check item (no description by
- * design), and every item of the other four subjects — their
+ * Math 10-18 overflow items (wave 4, issue #692, gave them
+ * ANIMATION-ONLY descriptions — a scene, but no summary, so
+ * they stay off this path), the held survey-check item (no
+ * description by design — now the only Math item with none),
+ * and every item of the other four subjects — their
  * wrappers pass scene / resultExtra hooks since the waves, but
  * no loseReveal hook yet, so their lose-path mirror stays a
  * separate follow-on, not this PR.
@@ -86,9 +88,16 @@ describe("the flipped gate covers every item that has a solved summary on this b
     }
   });
 
-  it("the covered set is exactly the scene record — a property, not a list", () => {
+  it("the covered set is exactly the summary-carrying part of the scene record — a property, not a list", () => {
+    // Wave 4 (issue #692) added animation-only descriptions (no
+    // summary) to the record, so the covered set is the record's
+    // summary-carrying subset — still a property of the data,
+    // never a hand-maintained list.
     assert.deepEqual(
-      Object.keys(MATH_CLUE_SCENES).sort(),
+      Object.entries(MATH_CLUE_SCENES)
+        .filter(([, description]) => description.summary)
+        .map(([id]) => id)
+        .sort(),
       COVERED.map((item) => item.id).sort(),
     );
     // The gate's own source names no item, no answer and no band:
@@ -144,15 +153,29 @@ describe("the flipped gate covers every item that has a solved summary on this b
 });
 
 describe("items without a summary system on this base stay off the path", () => {
-  it("every Math item with no scene description stays off the path — the 15 overflow items for ages 10-18", () => {
+  it("every Math item with no scene description stays off the path — only the held survey-check has none", () => {
     const noScene = BANDS.flatMap((band) =>
       mathItemsForGroup(band)
         .filter((item) => !clueSceneFor(item.id))
         .map((item) => ({ item, band })),
     );
-    assert.equal(noScene.length, 16, "15 overflow items (10-18) plus the held survey-check (18+) carry no description");
+    // Wave 4 (issue #692) described the 15 overflow items; the
+    // held survey-check is the only Math item with no description.
+    assert.equal(noScene.length, 1, "only the held survey-check (18+) carries no description");
+    assert.equal(noScene[0]!.item.id, "math-applied:measure:survey-check");
     for (const { item, band } of noScene) {
       assert.equal(showsSummaryOnWrong(item.id, band), false, `${item.id} must not reveal`);
+    }
+  });
+
+  it("the 15 wave-4 items carry a scene but no summary, so they stay off the path", () => {
+    const wave4 = mathItemsForGroup("10-18").filter((item) => {
+      const description = clueSceneFor(item.id);
+      return description && !description.summary;
+    });
+    assert.equal(wave4.length, 15, "the wave-4 descriptions are animation-only");
+    for (const item of wave4) {
+      assert.equal(showsSummaryOnWrong(item.id, "10-18"), false, `${item.id} must not reveal a summary it does not carry`);
     }
   });
 
