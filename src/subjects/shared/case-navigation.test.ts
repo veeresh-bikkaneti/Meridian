@@ -47,6 +47,17 @@ import { fileURLToPath } from "node:url";
  * 7. The picker forwards the two new props to every case it builds
  *    (TD-04 PR B: the per-subject wrappers are case configs now; the
  *    one consumer spreads the props into SubjectCase).
+ *
+ * Slice 3 supersession (issue #695, owner rulings D5/Q3/Q4):
+ * pins 2, 3, 5, 6 and 7 are superseded where they touch the
+ * subjects screens. The case header now carries "Save and exit"
+ * (to the picker, progress kept) and a band-scoped "Start over";
+ * "End game" renders nowhere on subjects screens; the
+ * GeoDetective resume renders nowhere on subjects screens (the
+ * detective flow keeps its own offer, and Home's shared tap-in
+ * pin in 5 stands for Home alone); the global Start over sits
+ * beside the picker's band control as a pill. The pins below
+ * state the new contract.
  */
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -135,36 +146,31 @@ describe("case screen game controls (defect 2)", () => {
     assert.ok(!subjectPicker.includes("sound={"), "the picker passes no sound/wordmark slot");
   });
 
-  it("the case carries the game's End game button in both shells", () => {
-    // PR 3 Step 3.4: both SubjectCase branches render the shared
-    // SiteHeader — End game in its exit slot, the resume control in
-    // its back slot — and the legacy ScreenShell is gone.
+  it("the case carries Save and exit and Start over in both shells, and no End game (Slice 3)", () => {
+    // Both SubjectCase branches render the shared SiteHeader with
+    // the Slice 3 header controls in its exit slot, and the legacy
+    // ScreenShell is gone.
     assert.equal(
-      subjectCase.split("endGame={endGameButton}").length - 1,
+      subjectCase.split("endGame={headerControls}").length - 1,
       2,
       "the case shell and the empty-band shell both take the exit slot",
-    );
-    assert.equal(
-      subjectCase.split("back={resumeButton ?? undefined}").length - 1,
-      2,
-      "both shells carry the resume control in the back slot",
     );
     assert.ok(!subjectCase.includes("<ScreenShell"), "the legacy ScreenShell is gone from the case");
     assert.ok(
       !subjectCase.includes('from "@/components/ui/screen-shell"'),
       "no ScreenShell import",
     );
-    assert.ok(subjectCase.includes('data-testid="end-game-button"'), "same testid as the game's");
-    assert.ok(subjectCase.includes('variant="secondary"'), "same Button variant as GeoDetective's");
-    assert.ok(subjectCase.includes("onClick={onEndGame}"), "wired to the passed handler");
-    assert.ok(subjectCase.includes(">End game<") || subjectCase.includes("End game\n"), "the game's own label");
+    assert.ok(subjectCase.includes('data-testid="save-and-exit-button"'), "the subjects exit word");
+    assert.ok(subjectCase.includes("onClick={onSaveAndExit}"), "wired to the passed handler");
+    assert.ok(subjectCase.includes(">Save and exit<") || subjectCase.includes("Save and exit\n"), "the exit label");
+    assert.ok(!subjectCase.includes('data-testid="end-game-button"'), "End game no longer renders on a subjects case");
+    assert.ok(!subjectCase.includes("onEndGame"), "the case no longer takes End game");
   });
 
-  it("GameApp wires the subjects branch to its own handleEndGame", () => {
+  it("the subjects branch passes no End game to the picker (Slice 3)", () => {
     const branch = subjectsBranch(frameSessions);
-    assert.ok(branch.includes("onEndGame={() => {"), "the picker receives an End game handler");
-    assert.ok(branch.includes("ctx.handleEndGame();"), "it is GameApp's own session end");
-    assert.ok(branch.includes("ctx.setSubjectsOpen(false);"), "and it leaves the subjects for Home");
+    assert.ok(!branch.includes("onEndGame"), "no End game handler reaches the subjects screens");
+    assert.ok(branch.includes("ctx.setSubjectsOpen(false);"), "the branch still wires the subjects leave");
   });
 });
 
@@ -195,11 +201,14 @@ describe("reset in the Why Learn flow (defect 3)", () => {
     );
   });
 
-  it("the picker renders the reset, wired to handleResetHistory; the case no longer does (item 6)", () => {
-    assert.ok(subjectPicker.includes("<ResetHistoryControl onReset={onResetHistory} />"), "picker footer control");
+  it("the picker renders the reset as a pill beside the band control, wired to handleResetHistory; the case does not render it (Slice 3, D6)", () => {
     assert.ok(
-      !subjectCase.includes("<ResetHistoryControl onReset={onResetHistory} />"),
-      "case footer control removed — one exit word per screen (item 6)",
+      subjectPicker.includes("<ResetHistoryControl pill onReset={onResetHistory} />"),
+      "picker hero-row pill control",
+    );
+    assert.ok(
+      !subjectCase.includes("<ResetHistoryControl"),
+      "the case never renders the global reset — its Start over is the band-scoped one",
     );
     const branch = subjectsBranch(frameSessions);
     assert.ok(branch.includes("const result = ctx.handleResetHistory();"), "GameApp's own reset flow");
@@ -224,10 +233,14 @@ describe("reset in the Why Learn flow (defect 3)", () => {
     }
     // One consumer builds every case (TD-04 PR B): the controls reach
     // each subject's screen through the picker's SubjectCase render.
-    assert.ok(subjectPicker.includes("onEndGame={onEndGame}"), "picker forwards End game to the case");
     assert.ok(
-      subjectPicker.includes("onResetHistory={onResetHistory}"),
-      "picker forwards the reset to the case",
+      subjectPicker.includes("onSaveAndExit={() => setOpened(null)}"),
+      "picker gives the case its Save and exit — back to this list, progress kept",
+    );
+    assert.ok(!subjectPicker.includes("onEndGame={onEndGame}"), "picker no longer forwards End game to the case");
+    assert.ok(
+      !subjectPicker.includes("onResetHistory={onResetHistory}"),
+      "picker no longer forwards the global reset to the case",
     );
   });
 });
@@ -259,8 +272,8 @@ describe("age band picker in the Why Learn flow (defect 4)", () => {
 
   it("the picker header is the shared SiteHeader (PR 3 Step 3.3)", () => {
     assert.ok(
-      subjectPicker.includes("<SiteHeader onHome={onExit} status={null} mute={null} back={resumeControl} />"),
-      "SiteHeader carries Home; the resume control rides the back slot",
+      subjectPicker.includes("<SiteHeader onHome={onExit} status={null} mute={null} />"),
+      "SiteHeader carries Home alone — no resume control rides the back slot (Slice 3, Q3)",
     );
     assert.ok(!subjectPicker.includes("<ScreenShell"), "the legacy ScreenShell is gone from the picker");
     assert.ok(!subjectPicker.includes('from "@/components/ui/screen-shell"'), "no ScreenShell import");
@@ -285,7 +298,7 @@ describe("age band picker in the Why Learn flow (defect 4)", () => {
   });
 });
 
-describe("resume control on the Why Learn screens (defect 2, amendment)", () => {
+describe("resume control on the Why Learn screens (defect 2, amendment; Slice 3 supersession)", () => {
   it("one GeoDetective tap-in is shared by Home's card and the resume control", () => {
     assert.ok(
       runFlow.includes("const openGeoDetective = useCallback((): boolean => {"),
@@ -313,41 +326,20 @@ describe("resume control on the Why Learn screens (defect 2, amendment)", () => 
     );
   });
 
-  it("the subjects branch offers resume on Home's own condition", () => {
+  it("the subjects branch offers no resume at all (Slice 3, Q3)", () => {
     const branch = subjectsBranch(frameSessions);
-    assert.ok(branch.includes("ctx.peekLoopProgress().inProgress"), "the loop store decides resumability");
-    assert.ok(
-      branch.includes('!ctx.isLoopLocked(ctx.ageBand, "geodetective")'),
-      "a locked band never offers it (Home renders the locked card instead)",
-    );
-    assert.ok(
-      branch.includes("if (ctx.openGeoDetective()) ctx.setSubjectsOpen(false);"),
-      "resume runs the shared tap-in and closes the subjects behind it",
-    );
+    assert.ok(!branch.includes("onResumeCase"), "no detective tap-in reaches the subjects screens");
+    assert.ok(!branch.includes("loopInProgress"), "the subjects branch no longer reads the loop store for an offer");
   });
 
-  it("the case renders Resume your case only while a mystery is mid-play", () => {
-    assert.ok(subjectCase.includes('data-testid="resume-case-button"'), "the control's testid");
-    assert.ok(subjectCase.includes("Resume your case"), "prod's own label from Home's card");
-    assert.ok(
-      subjectCase.includes('aria-label="GeoDetective: Resume your case"'),
-      "the card's accessible name",
-    );
-    assert.ok(subjectCase.includes("onClick={onResumeCase}"), "wired to the passed handler");
-    assert.ok(
-      subjectCase.includes("onResumeCase && loopInProgress"),
-      "gated on the resumable condition — absent, never disabled, otherwise",
-    );
+  it("neither the case nor the picker renders the detective resume (Slice 3, Q3)", () => {
+    assert.ok(!subjectCase.includes("resume-case-button"), "no resume control in the case header");
+    assert.ok(!subjectCase.includes("onResumeCase"), "the case takes no detective tap-in");
+    assert.ok(!subjectPicker.includes("resume-case-button"), "no resume control in the picker header");
+    assert.ok(!subjectPicker.includes("onResumeCase"), "the picker takes no detective tap-in");
   });
 
-  it("the picker offers the same control and forwards both props to the case", () => {
-    assert.ok(subjectPicker.includes('data-testid="resume-case-button"'), "the picker's own header control");
-    assert.ok(subjectPicker.includes("back={resumeControl}"), "in the shell header's back slot (PR 3 Step 3.3)");
-    assert.ok(subjectPicker.includes("onResumeCase={onResumeCase}"), "forwarded to the opened case");
-    assert.ok(subjectPicker.includes("loopInProgress={loopInProgress}"), "the condition forwarded with it");
-  });
-
-  it("every subject case config is in place; the picker forwards the resume props", () => {
+  it("every subject case config is in place; the picker forwards Save and exit", () => {
     const configs = [
       "../math/case-config.tsx",
       "../physics/case-config.tsx",
@@ -360,7 +352,9 @@ describe("resume control on the Why Learn screens (defect 2, amendment)", () => 
       const src = read(rel);
       assert.ok(src.includes("export default"), `${rel} default-exports its config`);
     }
-    assert.ok(subjectPicker.includes("onResumeCase={onResumeCase}"), "picker forwards the resume handler to the case");
-    assert.ok(subjectPicker.includes("loopInProgress={loopInProgress}"), "picker forwards the resumable flag to the case");
+    assert.ok(
+      subjectPicker.includes("onSaveAndExit={() => setOpened(null)}"),
+      "picker forwards its own picker-return to the case",
+    );
   });
 });

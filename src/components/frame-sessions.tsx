@@ -398,34 +398,10 @@ export function fillSessionFrame(
             tier="full"
             onExit={() => ctx.setSubjectsOpen(false)}
             onCelebrate={(spec: CelebrationSpec) => ctx.setCelebration(spec)}
-            onEndGame={() => {
-              ctx.handleEndGame();
-              ctx.setSubjectsOpen(false);
-            }}
             onResetHistory={() => {
               const result = ctx.handleResetHistory();
               if (result.failed.length === 0) ctx.setSubjectsOpen(false);
               return result;
-            }}
-            loopInProgress={
-              ctx.peekLoopProgress().inProgress &&
-              !ctx.isLoopLocked(ctx.ageBand, "geodetective")
-            }
-            onResumeCase={() => {
-              // Home's GeoDetective tap-in, shared verbatim: the
-              // saved mystery resumes from the loop store. The
-              // subjects close behind it, so the loop's own
-              // leave lands on Home exactly as it does from the
-              // card. Nothing in the subject case is carried
-              // over or discarded specially — leaving a case is
-              // the Home button's own path. Ask-first (owner
-              // decision, 2026-11-14): with no band set the age
-              // picker answers first and the resume runs off
-              // the pick, so a mystery never resumes under a
-              // silently defaulted band.
-              ctx.askAgeFirst(() => {
-                if (ctx.openGeoDetective()) ctx.setSubjectsOpen(false);
-              });
             }}
             // Item 17: only a live subject round defers the
             // picker's band-change event. A GeoDetective case

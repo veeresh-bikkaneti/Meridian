@@ -1313,6 +1313,21 @@ body:has(.home-v5) {
   outline-offset: 2px;
 }
 
+/* Pill dress (Slice 3, issue #695): the Why Learn hero row renders
+   the same opener as a pill beside the age-band control. The face
+   is the fixed cream the subject cards use, with the base rule's
+   own brown text (#77591f on #fffdf6 clears the 4.5:1 floor), a
+   matching border and no underline — the pill shape carries the
+   affordance the underline carried. The 44px floor comes from the
+   base rule's min-height. */
+.reset-history-open--pill {
+  border: 1px solid #77591f;
+  border-radius: 999px;
+  background: #fffdf6;
+  padding: 6px 16px;
+  text-decoration: none;
+}
+
 /* F7 — forced colors: the two-tone ring and the due outline restate
    in system colors so none of them vanishes or goes low-contrast
    when the UA overrides author colors. The Review action stack's

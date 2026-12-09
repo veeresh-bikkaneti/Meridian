@@ -31,18 +31,24 @@
  * AgeProfileSettings: gate → AgePicker), and a band change event
  * re-deals the rows for the new band and closes any open case back
  * to this list (the settings flow's own no-rug-pull rule: a change
- * never swaps a case mid-play). The game's "Start over" reset
- * (ResetHistoryControl + GameApp's handleResetHistory) sits alone
- * in a separated block above the footer, mirroring Home's Review
- * card danger footer; an opened case receives the same reset plus
- * GameApp's End game through its props.
+ * never swaps a case mid-play).
  *
- * Amendment (owner decision, 2026-11-14): the header bar and an
- * opened case also carry "Resume your case" while a GeoDetective
- * mystery is mid-play — the same offer Home's GeoDetective card
- * makes, on the same condition (GameApp reads the loop store and
- * the band lock), wired to GameApp's own GeoDetective tap-in. When
- * nothing is resumable the control is absent, never a dead button.
+ * Slice 3 (issue #695, owner rulings D1–D6/Q3): the game's global
+ * "Start over" reset (ResetHistoryControl + GameApp's
+ * handleResetHistory) sits beside the AgeBandControl in the hero
+ * card, styled as a pill — the separated block above the footer
+ * it used to occupy is removed, not duplicated. Each card carries
+ * its own band-scoped progress: "N of M solved" and a Resume row
+ * naming the first unsolved case (bandProgress in
+ * subject-progress.ts, derived from the same helper the case
+ * deals with), plus — only while the band has progress — an
+ * in-flow Start over pill that confirms, then clears ONLY this
+ * band's progress for this subject. Untouched cards show "Open
+ * case" and nothing else; there is no "Save and exit" on a card
+ * (that control lives only inside a case, D1). The GeoDetective
+ * "Resume your case" offer no longer renders on any subjects
+ * screen (Q3: a control acts only on its own domain); the
+ * detective flow keeps its own offer on its own screens.
  *
  * Ask-first, contained on this page (owner decision 2026-11-14,
  * "Ask first"; page design by Radhae, voice call 2026-11-15): the
@@ -55,8 +61,8 @@
  * silently defaulted band: it takes the player back to the pills
  * instead, and the pick there is what deals this list at a real
  * band. GameApp's modal ask (AgeAskGate) now guards only the case
- * starts that bypass this page — "Resume your case" — where there
- * are no pills to answer. The picker can still be on screen with
+ * starts that bypass this page — Home's GeoDetective resume —
+ * where there are no pills to answer. The picker can still be on screen with
  * no band set (a grown-up resetting the profile from the hosted
  * settings re-deals this list under the store's full-access read);
  * the pills are simply there, and the tap guard holds.
@@ -77,15 +83,16 @@ import type { CelebrationSpec } from "@/components/ui/celebration-copy";
 import { SUBJECT_CARD_MEDIA, SUBJECT_CARD_STILLS } from "@/assets/why-learn/subject-card-media";
 import { pickerRows } from "./picker-rows";
 import {
-  clearSubjectProgress,
+  bandProgress,
+  clearBandSubjectProgress,
   onSubjectProgressChanged,
   readSubjectProgress,
   type SubjectProgress,
 } from "./subject-progress";
+import { BandStartOverControl } from "./BandStartOverControl";
 import { SiteHeader } from "@/components/ui/site-header";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { Pill } from "@/components/ui/pill";
-import { Button } from "@/components/ui/button";
 import { ArrowRight, Atom, BookOpen, Calculator, FlaskConical, Globe2, Users, type LucideIcon } from "lucide-react";
 import { WhyLearnHero } from "./WhyLearnHero";
 import { WhyLearnDrift } from "./WhyLearnDrift";
@@ -124,27 +131,16 @@ export default function SubjectPicker({
   group,
   onExit,
   onCelebrate,
-  onEndGame,
   onResetHistory,
-  onResumeCase,
-  loopInProgress,
   bandChangeRunInProgress,
   onOpenAgeSettings,
 }: SubjectProps & {
   /** GameApp's celebration trigger, passed through to the opened case. */
   onCelebrate?: (spec: CelebrationSpec) => void;
-  /** GameApp's End game, passed through to the opened case's header. */
-  onEndGame?: () => void;
-  /** GameApp's "Start over" reset flow: the picker's footer control
-   * and the opened case's footer both run it. */
+  /** GameApp's global "Start over" reset flow: the hero row's pill
+   * control runs it (the full history wipe, behind its own
+   * confirm dialog). */
   onResetHistory?: () => ResetHistoryResult;
-  /** GameApp's GeoDetective tap-in, passed through to the opened
-   * case's header and offered in this screen's own header bar. */
-  onResumeCase?: () => void;
-  /** Whether a GeoDetective mystery is mid-play and resumable (the
-   * loop store, read by GameApp): the resume control renders only
-   * while this holds, exactly as on Home's GeoDetective card. */
-  loopInProgress?: boolean;
   /** The settings flow's run-in-progress input, passed through to
    * the band control's change write (GameApp passes the same
    * expression it passes AgeProfileSettings): while a run is in
@@ -169,11 +165,11 @@ export default function SubjectPicker({
   const [listFailed, setListFailed] = useState(false);
   const [opened, setOpened] = useState<{ title: string; config: SubjectCaseConfig } | null>(null);
   const [openFailed, setOpenFailed] = useState<string | null>(null);
-  // Per-subject progress (subject-progress.ts): which subjects
-  // have a solved unit recorded. It drives each card's Reset
-  // control — disabled while a subject has nothing to reset —
-  // and follows the store's change bus, so a solve recorded by
-  // an opened case (or a reset tapped here) shows on return.
+  // Per-subject progress (subject-progress.ts): the solved ids
+  // recorded per subject. Each card derives its own band's slice
+  // from it (bandProgress against the band's item ids), and it
+  // follows the store's change bus, so a solve recorded by an
+  // opened case (or a Start over confirmed here) shows on return.
   const [subjectProgress, setSubjectProgress] = useState<SubjectProgress>(() => readSubjectProgress());
   const [resetNotice, setResetNotice] = useState<string | null>(null);
 
@@ -242,24 +238,6 @@ export default function SubjectPicker({
     return () => clearInterval(id);
   }, [reducedMotion, released, band, opened]);
 
-  // "Resume your case" for the header bar — Home's GeoDetective
-  // card offer (same label, same Button, same accessible name),
-  // present only while a mystery is mid-play; the opened case
-  // renders its own beside End game from the same two props.
-  const resumeControl =
-    onResumeCase && loopInProgress ? (
-      <Button
-        variant="secondary"
-        data-testid="resume-case-button"
-        className="min-h-[44px]"
-        onClick={onResumeCase}
-        aria-label="GeoDetective: Resume your case"
-      >
-        <span aria-hidden="true">▶️</span>{" "}
-        Resume your case
-      </Button>
-    ) : undefined;
-
   if (opened) {
     return (
       <SubjectCase
@@ -268,10 +246,7 @@ export default function SubjectPicker({
         tier="full"
         onExit={onExit}
         onCelebrate={onCelebrate}
-        onEndGame={onEndGame}
-        onResetHistory={onResetHistory}
-        onResumeCase={onResumeCase}
-        loopInProgress={loopInProgress}
+        onSaveAndExit={() => setOpened(null)}
       />
     );
   }
@@ -312,9 +287,9 @@ export default function SubjectPicker({
     >
       {/* The shared shell (PR 3 Step 3.3): SiteHeader carries the one
           Home control — the legacy ScreenShell's BrandHomeButton
-          lockup goes — and the resume control rides the header's
-          back slot, beside Home, where ScreenShell's controls sat.
-          The hero card is this screen's own content: the film and
+          lockup goes. No other control rides this header (Slice 3:
+          the GeoDetective resume offer is gone from subjects
+          screens, Q3). The hero card is this screen's own content: the film and
           its titles band keep the classes the picker hero rules in
           styles.css key on (.screen-hero / .screen-hero-band).
           The page's top padding is 8px, not the old frame's 32px:
@@ -322,7 +297,7 @@ export default function SubjectPicker({
           and is ~24px taller than the old home bar — the page
           gives that height back here so the page keeps its
           measured places. */}
-      <SiteHeader onHome={onExit} status={null} mute={null} back={resumeControl} />
+      <SiteHeader onHome={onExit} status={null} mute={null} />
       {/* D1 hero (owner-approved, 2026-11-18): the world band is
           its own section in normal flow, directly under the
           header — the picker-scoped rules in styles.css seat it
@@ -344,9 +319,15 @@ export default function SubjectPicker({
               under the sub line — the three band pills while no
               band is set, one selected-band pill once one is. It
               owns the profile reads and writes; this page only
-              hosts it, beside the band the sub line names. */}
-          <div ref={bandBarRef} className="mt-3">
+              hosts it, beside the band the sub line names. The
+              game's global Start over sits beside it in the same
+              row, styled as a pill (Slice 3, D6): the full history
+              wipe behind its own confirm dialog, relocated here
+              from the block above the footer — one control, one
+              place. */}
+          <div ref={bandBarRef} className="mt-3 flex flex-wrap items-start gap-3">
             <AgeBandControl runInProgress={bandChangeRunInProgress} />
+            {onResetHistory ? <ResetHistoryControl pill onReset={onResetHistory} /> : null}
           </div>
         </div>
       </div>
@@ -378,13 +359,25 @@ export default function SubjectPicker({
           const media = SUBJECT_CARD_MEDIA[row.id];
           const stillUrl = SUBJECT_CARD_STILLS[row.id];
           const riseDelay = `${RISE_DELAYS_MS[i] ?? 1500}ms`;
-          const hasProgress = (subjectProgress[row.id]?.length ?? 0) > 0;
+          // This band's slice of the subject's progress (Slice 3):
+          // the band's item ids come from the released module's
+          // units for this band — the same list pickerRows counts
+          // for the card's case chip — and bandProgress derives
+          // the solved count and the Resume case from them.
+          const bandItemIds = row.module
+            ? row.module.units.filter((unit) => unit.group === band).map((unit) => unit.id)
+            : [];
+          const progress = bandProgress(bandItemIds, subjectProgress[row.id] ?? []);
+          const hasBandProgress = progress.solvedCount > 0;
           return (
-            <li key={row.id} className="relative flex">
+            <li
+              key={row.id}
+              className={`why-learn-card home-rise flex w-full flex-col text-fg${ready ? "" : " is-soon"}${spotIndex === i ? " is-spot" : ""}`}
+              style={{ "--rise-delay": riseDelay } as CSSProperties}
+            >
               <button
                 type="button"
-                className={`why-learn-card home-rise flex w-full flex-col p-4 text-left text-fg${ready ? "" : " is-soon"}${spotIndex === i ? " is-spot" : ""}`}
-                style={{ "--rise-delay": riseDelay } as CSSProperties}
+                className="flex w-full flex-1 flex-col p-4 text-left text-fg"
                 data-testid={`subject-row-${row.id}`}
                 disabled={!ready}
                 aria-disabled={ready ? undefined : "true"}
@@ -429,39 +422,55 @@ export default function SubjectPicker({
                       ? "New journals are on the way."
                       : SUBJECT_ONE_LINERS[row.id] ?? ""}
                   </span>
+                  {ready && hasBandProgress ? (
+                    <span className="mt-1 text-sm text-fg" data-testid={`subject-progress-${row.id}`}>
+                      {`${progress.solvedCount} of ${progress.total} solved`}
+                    </span>
+                  ) : null}
                   <span className="why-learn-go mt-auto pt-2.5">
                     {ready ? (
-                      <>
-                        Open case
-                        <ArrowRight className="size-3.5" aria-hidden="true" focusable="false" />
-                      </>
+                      hasBandProgress ? (
+                        <>
+                          {`Resume · Case ${progress.resumeCase}`}
+                          <span className="wl-resume-of">{` of ${progress.total}`}</span>
+                          <ArrowRight className="size-3.5" aria-hidden="true" focusable="false" />
+                        </>
+                      ) : (
+                        <>
+                          Open case
+                          <ArrowRight className="size-3.5" aria-hidden="true" focusable="false" />
+                        </>
+                      )
                     ) : (
                       "Coming soon"
                     )}
                   </span>
                 </span>
               </button>
-              {/* Per-subject Reset (owner, 2026-11-17: "reset should
-                  be allowed per subject"): a sibling of the card's
-                  open button, never nested inside it, resting at
-                  the card's bottom-right. One tap clears ONLY this
-                  subject's recorded progress; it is disabled while
-                  the subject has nothing recorded. The outcome is
-                  announced through the status line below the grid. */}
-              <Button
-                variant="secondary"
-                size="pill"
-                className="absolute right-3 bottom-3 z-10"
-                data-testid={`subject-reset-${row.id}`}
-                aria-label={`Reset ${row.title}`}
-                disabled={!hasProgress}
-                onClick={() => {
-                  clearSubjectProgress(row.id);
-                  setResetNotice(`${row.title} reset`);
-                }}
-              >
-                Reset
-              </Button>
+              {/* Per-stream Start over (Slice 3): a sibling of the
+                  card's open button, never nested inside it, in an
+                  in-flow action row at the card's foot — the old
+                  overlay Reset pill is removed. It renders only
+                  while this band has progress to clear (an
+                  untouched card shows no dead controls), asks for
+                  confirmation first, and on confirm clears ONLY
+                  this band's progress for this subject. The
+                  outcome is announced through the status line
+                  below the grid. */}
+              {ready && hasBandProgress ? (
+                <div className="px-4 pb-4">
+                  <BandStartOverControl
+                    subjectTitle={row.title}
+                    band={band}
+                    openerTestId={`subject-start-over-${row.id}`}
+                    onConfirm={() => {
+                      clearBandSubjectProgress(row.id, bandItemIds);
+                      setSubjectProgress(readSubjectProgress());
+                      setResetNotice(`${row.title} started over for Ages ${band}`);
+                    }}
+                  />
+                </div>
+              ) : null}
             </li>
           );
         })}
@@ -475,14 +484,6 @@ export default function SubjectPicker({
         <p className="mt-3 text-sm text-fg" role="status">
           {resetNotice}
         </p>
-      ) : null}
-      {/* The game's "Start over" reset, alone in a separated block —
-          Home's Review card danger-footer rule (the destructive
-          action shares neither a row nor a look with play). */}
-      {onResetHistory ? (
-        <div className="mt-10 border-t border-line pt-4">
-          <ResetHistoryControl onReset={onResetHistory} />
-        </div>
       ) : null}
       {/* Age-profile footer entry — the shared SiteFooter (PR 3
           Step 3.3) carrying the same grown-ups link (same label,

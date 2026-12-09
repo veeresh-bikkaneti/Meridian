@@ -7,19 +7,20 @@ import { serveBuiltArtifact } from "./helpers";
  *
  * - A reload inside a case lands on Home, never back inside the case
  *   (the tap-in screens are session-only; boot always lands Home).
- * - The case screen carries the game's own controls in its header
- *   bar: "Meridian home" (the brand home control), then End game
- *   (GameApp's handleEndGame — ending the
- *   session leaves the case for Home), and the game's "Start over"
- *   reset in a separated footer.
- * - The picker footer carries the reset plus Home's grown-ups entry:
- *   the gate opens, and cancelling returns to the picker untouched.
- * - Amendment (owner decision, 2026-11-14): while a GeoDetective
- *   mystery is mid-play, the picker and the case carry "Resume your
- *   case" — Home's own card offer, wired to GameApp's GeoDetective
- *   tap-in. It is absent when nothing is resumable, and tapping it
- *   reopens the same mystery (the loop store's current case), with
- *   the subjects closed behind it so the loop's leave lands Home.
+ * - The case screen carries the subjects controls in its header
+ *   bar: "Meridian home" (the brand home control), then "Save and
+ *   exit" (back to the picker, progress kept) and the band-scoped
+ *   "Start over" (Slice 3, issue #695). "End game" no longer
+ *   renders on subjects case screens.
+ * - The picker carries the game's global "Start over" reset
+ *   beside the age picker in the hero card (Slice 3, D6), plus
+ *   Home's grown-ups entry in the footer: the gate opens, and
+ *   cancelling returns to the picker untouched.
+ * - Slice 3 supersession (Q3): while a GeoDetective mystery is
+ *   mid-play, the picker and the case no longer carry "Resume
+ *   your case" — a resume control acts only on its own domain.
+ *   The mystery itself is untouched in its store; Home's own
+ *   GeoDetective card keeps its offer.
  */
 
 test.setTimeout(120_000);
@@ -95,22 +96,23 @@ test("a reload inside a case lands on Home, not back in the case", async ({
   expect(errors).toEqual([]);
 });
 
-test("the case screen carries End game and Start over; End game lands Home", async ({
+test("the case screen carries Save and exit and Start over; Save and exit lands on the picker", async ({
   page,
   context,
 }) => {
   await setup(context);
   const errors = watchErrors(page);
   await openCase(page);
-  await expect(page.getByTestId("end-game-button")).toBeVisible();
-  await expect(page.getByTestId("reset-history-open")).toBeVisible();
-  await page.getByTestId("end-game-button").click();
-  await expect(page.getByTestId("home-card-why-learn")).toBeVisible();
+  await expect(page.getByTestId("save-and-exit-button")).toBeVisible();
+  await expect(page.getByTestId("case-start-over")).toBeVisible();
+  await expect(page.getByTestId("end-game-button")).toHaveCount(0);
+  await page.getByTestId("save-and-exit-button").click();
+  await expect(page.getByTestId("subject-picker")).toBeVisible();
   await expect(page.getByTestId("math-case")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
-test("Resume your case: offered only with a mystery mid-play, and it reopens that mystery", async ({
+test("Resume your case: never offered on subjects screens, even with a mystery mid-play (Slice 3, Q3)", async ({
   page,
   context,
 }) => {
@@ -139,33 +141,26 @@ test("Resume your case: offered only with a mystery mid-play, and it reopens tha
   await page.getByRole("button", { name: "Meridian home", exact: true }).click();
   await expect(page.getByTestId("home-heading")).toBeVisible();
 
-  // The picker and the case now offer the resume, on Home's terms.
+  // The picker and the case offer no detective resume — a resume
+  // control acts only on its own domain — and the mystery sits
+  // untouched in its store for Home's own offer.
   await openPicker(page);
-  await expect(page.getByTestId("resume-case-button")).toBeVisible();
+  await expect(page.getByTestId("resume-case-button")).toHaveCount(0);
   await page.getByTestId("subject-row-math").click();
   await expect(page.getByTestId("math-case")).toBeVisible();
-  await page.getByTestId("resume-case-button").click();
-
-  // The same mystery reopens — the store's current case is
-  // unchanged, not a fresh deal — and leaving it lands on Home
-  // (the subjects closed behind the resume).
-  await expect(page.getByTestId("loop-screen")).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByTestId("math-case")).toHaveCount(0);
-  const resumed = await page.evaluate(() => {
+  await expect(page.getByTestId("resume-case-button")).toHaveCount(0);
+  const stillDealt = await page.evaluate(() => {
     const raw = localStorage.getItem("meridian.loop.v2");
     const store = raw ? JSON.parse(raw) : null;
     return store?.current
       ? { index: store.current.index, status: store.current.status }
       : null;
   });
-  expect(resumed).toEqual(dealt);
-  await page.getByRole("button", { name: "Meridian home", exact: true }).click();
-  await expect(page.getByTestId("home-heading")).toBeVisible();
-  await expect(page.getByTestId("subject-picker")).toHaveCount(0);
+  expect(stillDealt).toEqual(dealt);
   expect(errors).toEqual([]);
 });
 
-test("the picker footer carries the reset and the grown-ups age entry", async ({
+test("the picker carries the global reset beside the age picker and the grown-ups age entry", async ({
   page,
   context,
 }) => {

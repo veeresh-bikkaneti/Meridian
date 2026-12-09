@@ -17,9 +17,11 @@ import { fileURLToPath } from "node:url";
  * the built artifact.
  *
  * The gated paths, and what each pin holds:
- * 1. Resume your case: the subjects branch's resume and Home's
- *    GeoDetective card in its resume mode both ask first; the
- *    resume itself still runs the shared tap-in verbatim.
+ * 1. Resume your case: Home's GeoDetective card in its resume
+ *    mode asks first; the resume itself still runs the shared
+ *    tap-in verbatim. (Slice 3, issue #695: the subjects screens
+ *    no longer offer the detective resume at all — Q3 — so the
+ *    subjects branch carries no resume pin any more.)
  * 2. The gate is prod's own picker: AgeAskGate hosts AgePicker
  *    and writes through the store's unset path (setBand) before
  *    continuing; backing out writes nothing.
@@ -260,8 +262,8 @@ describe("the picker page's band control (amendment)", () => {
       "the sub line claims a band only when one is set",
     );
     assert.ok(
-      subjectPicker.includes('<div ref={bandBarRef} className="mt-3">'),
-      "the band bar sits in the title block under the sub line (D1 adjustment)",
+      subjectPicker.includes('<div ref={bandBarRef} className="mt-3 flex flex-wrap items-start gap-3">'),
+      "the band bar sits in the title block under the sub line (D1 adjustment), sharing its row with the global Start over pill (Slice 3, D6)",
     );
     assert.ok(
       !subjectPicker.includes('<div ref={bandBarRef} className="mt-5">'),
@@ -271,14 +273,10 @@ describe("the picker page's band control (amendment)", () => {
 });
 
 describe("Resume your case", () => {
-  it("the subjects branch asks first, then runs the shared resume verbatim", () => {
+  it("the subjects branch carries no resume any more (Slice 3, Q3)", () => {
     const branch = subjectsBranch(frameSessions);
-    const resume = region(branch, "onResumeCase={() => {", "}}");
-    assert.ok(resume.includes("ctx.askAgeFirst(() => {"), "the resume is held behind the ask");
-    assert.ok(
-      resume.includes("if (ctx.openGeoDetective()) ctx.setSubjectsOpen(false);"),
-      "and the resume itself is unchanged — the shared tap-in, subjects closing behind it",
-    );
+    assert.ok(!branch.includes("onResumeCase"), "the detective resume is gone from subjects screens");
+    assert.ok(!branch.includes("openGeoDetective"), "the subjects branch never runs the detective tap-in");
   });
 
   it("Home's card asks first only in its resume mode; a fresh deal is not gated", () => {

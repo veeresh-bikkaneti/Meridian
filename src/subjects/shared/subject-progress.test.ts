@@ -21,6 +21,8 @@ import {
   clearAllSubjectProgress,
 } from "../../game/subject-progress-store-key.ts";
 import {
+  bandProgress,
+  clearBandSubjectProgress,
   clearSubjectProgress,
   firstUnsolvedIndex,
   hasSubjectProgress,
@@ -156,6 +158,92 @@ describe("progress-aware dealing helpers", () => {
     assert.equal(firstUnsolvedIndex(bandA, bandBSolved), 0);
     assert.equal(nextUnsolvedIndex(bandA, bandBSolved, 0), 1);
     assert.equal(firstUnsolvedIndex(bandA, [...bandBSolved, "band-a:one"]), 1);
+  });
+});
+
+describe("band-scoped progress (Slice 3)", () => {
+  const MATH_BAND_A = ["math-a:one", "math-a:two", "math-a:three"];
+  const MATH_BAND_B = ["math-b:one", "math-b:two"];
+  const PHYSICS_BAND_A = ["physics-a:one", "physics-a:two"];
+
+  function seedTwoBandsTwoSubjects(s: FakeStorage) {
+    for (const id of MATH_BAND_A) recordUnitComplete("math", id, s);
+    for (const id of MATH_BAND_B) recordUnitComplete("math", id, s);
+    for (const id of PHYSICS_BAND_A) recordUnitComplete("physics", id, s);
+  }
+
+  it("clearing Math@band A leaves Math@band B and Physics@band A byte-identical (the negative pin)", () => {
+    const s = new FakeStorage();
+    seedTwoBandsTwoSubjects(s);
+    const before = readSubjectProgress(s);
+    assert.equal(clearBandSubjectProgress("math", MATH_BAND_A, s), true);
+    const after = readSubjectProgress(s);
+    assert.deepEqual(after, { math: [...MATH_BAND_B], physics: [...PHYSICS_BAND_A] });
+    assert.equal(
+      JSON.stringify(after.physics),
+      JSON.stringify(before.physics),
+      "the other subject's record is byte-identical",
+    );
+    assert.equal(
+      JSON.stringify(after.math),
+      JSON.stringify(MATH_BAND_B),
+      "the same subject's other band is byte-identical — only band A's ids went",
+    );
+  });
+
+  it("clearing a band that is the subject's whole record removes the subject key", () => {
+    const s = new FakeStorage();
+    recordUnitComplete("math", MATH_BAND_A[0], s);
+    recordUnitComplete("physics", PHYSICS_BAND_A[0], s);
+    assert.equal(clearBandSubjectProgress("math", MATH_BAND_A, s), true);
+    assert.deepEqual(readSubjectProgress(s), { physics: [PHYSICS_BAND_A[0]] });
+  });
+
+  it("clearing a band with nothing recorded changes nothing and emits nothing", () => {
+    const s = new FakeStorage();
+    recordUnitComplete("math", MATH_BAND_B[0], s);
+    let events = 0;
+    const off = onSubjectProgressChanged(() => {
+      events += 1;
+    });
+    assert.equal(clearBandSubjectProgress("math", MATH_BAND_A, s), true);
+    assert.equal(clearBandSubjectProgress("chemistry", MATH_BAND_A, s), true);
+    off();
+    assert.equal(events, 0, "no removal, no announcement");
+    assert.deepEqual(readSubjectProgress(s), { math: [MATH_BAND_B[0]] });
+  });
+
+  it("a band clear that removes ids emits exactly once", () => {
+    const s = new FakeStorage();
+    seedTwoBandsTwoSubjects(s);
+    let events = 0;
+    const off = onSubjectProgressChanged(() => {
+      events += 1;
+    });
+    assert.equal(clearBandSubjectProgress("math", MATH_BAND_A, s), true);
+    off();
+    assert.equal(events, 1);
+  });
+
+  it("bandProgress counts only the band's own ids", () => {
+    const solved = [...MATH_BAND_A, PHYSICS_BAND_A[0]];
+    assert.deepEqual(bandProgress(MATH_BAND_A, solved), { solvedCount: 3, total: 3, resumeCase: 1 });
+    assert.deepEqual(bandProgress(PHYSICS_BAND_A, solved), { solvedCount: 1, total: 2, resumeCase: 2 });
+    assert.deepEqual(bandProgress(MATH_BAND_B, solved), { solvedCount: 0, total: 2, resumeCase: 1 });
+  });
+
+  it("the Resume case comes from the first unsolved index, never the solved count", () => {
+    // First and third solved: the solved count is 2, so a
+    // count-derived label would say Case 3 — the first unsolved
+    // case is Case 2, and that is what Resume must name.
+    const progress = bandProgress(MATH_BAND_A, [MATH_BAND_A[0], MATH_BAND_A[2]]);
+    assert.equal(progress.solvedCount, 2);
+    assert.equal(progress.resumeCase, 2);
+  });
+
+  it("all solved: the Resume case wraps to 1 (the deck replays from the top)", () => {
+    assert.equal(bandProgress(MATH_BAND_A, [...MATH_BAND_A]).resumeCase, 1);
+    assert.equal(bandProgress([], []).resumeCase, 1);
   });
 });
 
@@ -381,24 +469,59 @@ const kitTypes = read("../kit/types.ts");
     );
   });
 
-  it("the picker renders one Reset per card, a sibling of the open button, disabled with no progress", () => {
-    assert.ok(picker.includes("data-testid={`subject-reset-${row.id}`}"), "one Reset testid per card row");
-    assert.ok(picker.includes("aria-label={`Reset ${row.title}`}"), "the Reset names its subject");
-    assert.ok(picker.includes("disabled={!hasProgress}"), "disabled while the subject has nothing recorded");
+  it("the picker card carries band progress, a truthful Resume row and an in-flow Start over (Slice 3)", () => {
+    assert.ok(picker.includes("data-testid={`subject-progress-${row.id}`}"), "one progress line per card row");
+    assert.ok(picker.includes("bandProgress(bandItemIds, subjectProgress[row.id] ?? [])"), "the card derives its band slice through the shared helper");
+    assert.ok(picker.includes("`${progress.solvedCount} of ${progress.total} solved`"), "the N of M solved line");
     assert.ok(
-      picker.includes('className="absolute right-3 bottom-3 z-10"'),
-      "the approved card-corner placement",
+      picker.includes("`Resume · Case ${progress.resumeCase}`"),
+      "the Resume row names the first unsolved case, from the helper — not the solved count",
     );
+    assert.ok(picker.includes('className="wl-resume-of"'), "the of-M tail that drops under 560px");
+    assert.ok(picker.includes("data-testid={`subject-start-over-${row.id}`}") || picker.includes("openerTestId={`subject-start-over-${row.id}`}"), "one Start over opener per card row");
     assert.ok(
-      picker.includes('size="pill"'),
-      "the Reset renders through the shared Button's pill size (its look lives in button.tsx)",
+      picker.includes("clearBandSubjectProgress(row.id, bandItemIds)"),
+      "a confirmed Start over clears only this band's ids for this subject",
     );
-    assert.ok(picker.includes("clearSubjectProgress(row.id)"), "a tap clears only that subject");
-    assert.ok(picker.includes("setResetNotice(`${row.title} reset`)"), "the outcome is announced");
+    assert.ok(picker.includes("hasBandProgress ? ("), "the Start over row renders only while the band has progress — no dead controls");
+    assert.ok(!picker.includes("subject-reset-"), "the old overlay Reset pill is gone");
+    assert.ok(!picker.includes("absolute right-3 bottom-3"), "no bottom-right overlay placement survives");
+    assert.ok(!picker.includes("clearSubjectProgress("), "the whole-subject clear is no longer the card's action");
+    assert.ok(
+      picker.includes("setResetNotice(`${row.title} started over for Ages ${band}`)"),
+      "the outcome is announced, scoped to the band",
+    );
     assert.equal(
       picker.split("<AgeBandControl runInProgress={bandChangeRunInProgress} />").length - 1,
       1,
       "exactly one band control render stays on the page",
     );
+  });
+
+  it("the global Start over sits beside the band control as a pill, and nowhere else on the picker (Slice 3, D6)", () => {
+    assert.equal(
+      picker.split("<ResetHistoryControl pill onReset={onResetHistory} />").length - 1,
+      1,
+      "exactly one global Start over render, in its pill dress",
+    );
+    assert.ok(!picker.includes('className="mt-10 border-t border-line pt-4"'), "the old separated block above the footer is removed");
+    const bandAt = picker.indexOf("<AgeBandControl runInProgress={bandChangeRunInProgress} />");
+    const resetAt = picker.indexOf("<ResetHistoryControl pill onReset={onResetHistory} />");
+    assert.ok(bandAt >= 0 && resetAt > bandAt, "the pill sits beside the band control in the hero row");
+  });
+
+  it("no GeoDetective resume and no End game render on the subjects screens (Slice 3, Q3)", () => {
+    assert.ok(!picker.includes("resume-case-button"), "the picker header carries no detective resume");
+    assert.ok(!picker.includes("onResumeCase"), "the picker no longer takes the detective tap-in");
+    assert.ok(!picker.includes("onEndGame"), "the picker no longer takes End game");
+    assert.ok(!subjectCase.includes("resume-case-button"), "the case header carries no detective resume");
+    assert.ok(!subjectCase.includes("end-game-button"), "the case header carries no End game");
+    assert.ok(subjectCase.includes('data-testid="save-and-exit-button"'), "the case header's exit is Save and exit");
+    assert.ok(subjectCase.includes('openerTestId="case-start-over"'), "the case header carries its band-scoped Start over");
+    assert.ok(
+      subjectCase.includes("clearBandSubjectProgress("),
+      "the in-case Start over clears through the same band helper as the card",
+    );
+    assert.ok(picker.includes("onSaveAndExit={() => setOpened(null)}"), "Save and exit lands on the picker");
   });
 });
