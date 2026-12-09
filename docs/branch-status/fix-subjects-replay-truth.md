@@ -11,7 +11,8 @@
 **Status:** Built and gated locally on `873f0b1e` + this branch's commits.
 - Work issue filed: #691.
 - Gates: typecheck clean; `lint:arch`, `lint:nav` clean; `lint:subjects` GATE PASSED; `lint-cards` GATE PASSED; e2e registration PASS (271 specs). Entry JS gzip 322,642 B vs 322,648 B measured on an `origin/main` build the same way (Δ −6 B, entry-neutral; cap 323,865 B).
-- Unit: clue-scene suites 53/53; subjects-area suites 145/145; full `npm test` — see the PR body for the final tally.
+- Unit: clue-scene suites 53/53; subjects-area suites 145/145; full `npm test` — 3,776 pass, 0 fail.
+- Draft PR: #693 (head recorded in the PR body thread as commits land).
 - E2E (this branch's build, workers=1, hermetic): new `clue-scene-replay-truth.desktop.spec.ts` 2/2; `math-clue-scene.desktop.spec.ts` (full 7-10 walk) pass; `physics-clue-scene-710.desktop.spec.ts` pass; `math-clue-scene.reduced.spec.ts` 2/2; `subject-progress-resume.desktop.spec.ts` 3/3.
 - Runtime probe (built page, coin case, desktop): setup arrival 43 named / 43 running; after a Replay click 43 running with the youngest animation clock at ~100 ms (the film visibly restarts); solved phase 59 named / 58 running (no regression).
 - Plant proof: with the setup freeze re-applied in a throwaway edit, the new unit pin fails and the new e2e setup test fails (the solved test still passes); freeze reverted, unit 53/53 and e2e 2/2 pass again.
