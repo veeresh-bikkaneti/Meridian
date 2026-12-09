@@ -8,10 +8,12 @@ import { serveBuiltArtifact } from "./helpers";
  * - A reload inside a case lands on Home, never back inside the case
  *   (the tap-in screens are session-only; boot always lands Home).
  * - The case screen carries the subjects controls in its header
- *   bar: "Meridian home" (the brand home control), then "Save and
- *   exit" (back to the picker, progress kept) and the band-scoped
- *   "Start over" (Slice 3, issue #695). "End game" no longer
- *   renders on subjects case screens.
+ *   bar: "Meridian home" (the brand home control), then "← All
+ *   subjects" in the back slot (the labelled way back to the
+ *   picker, progress kept; spec canvas, 2026-12-09), "Save and
+ *   exit" (also back to the picker, progress kept) and the
+ *   band-scoped "Start over" (Slice 3, issue #695). "End game" no
+ *   longer renders on subjects case screens.
  * - The picker carries the game's global "Start over" reset
  *   beside the age picker in the hero card (Slice 3, D6), plus
  *   Home's grown-ups entry in the footer: the gate opens, and
