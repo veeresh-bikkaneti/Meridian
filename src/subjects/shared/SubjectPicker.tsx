@@ -90,6 +90,9 @@ import {
   type SubjectProgress,
 } from "./subject-progress";
 import { BandStartOverControl } from "./BandStartOverControl";
+import { dashboardBlocks } from "./progress-dashboard";
+import { ProgressDashboard } from "./ProgressDashboard";
+import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { Pill } from "@/components/ui/pill";
@@ -172,6 +175,11 @@ export default function SubjectPicker({
   // opened case (or a Start over confirmed here) shows on return.
   const [subjectProgress, setSubjectProgress] = useState<SubjectProgress>(() => readSubjectProgress());
   const [resetNotice, setResetNotice] = useState<string | null>(null);
+  // The "Your progress" dashboard (Slice 4, issue #696): a screen
+  // inside this flow, opened from the hero row. It derives from
+  // the same band + progress state as the cards, so a band change
+  // re-scopes it in place, exactly as it re-scopes the cards.
+  const [showDashboard, setShowDashboard] = useState(false);
 
   useEffect(() => onSubjectProgressChanged(() => setSubjectProgress(readSubjectProgress())), []);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
@@ -208,10 +216,10 @@ export default function SubjectPicker({
   // Arrival focus, the LoopScreen pattern: land focus on the heading so
   // it is never stranded on the Home card that opened the picker.
   useEffect(() => {
-    if (opened) return;
+    if (opened || showDashboard) return;
     const el = headingRef.current;
     if (el && typeof el.focus === "function") el.focus({ preventScroll: true });
-  }, [opened]);
+  }, [opened, showDashboard]);
 
   // The spotlight (Living Atlas): one ready card at a time on a 4 s
   // clock. Pure decoration — no focus, no state a kid can lose — and
@@ -279,6 +287,32 @@ export default function SubjectPicker({
 
   const rows = released ? pickerRows(released, band) : [];
 
+  if (showDashboard) {
+    return (
+      <section
+        className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-wide) flex-col px-5 pt-2 pb-8 why-learn-screen subject-picker-screen"
+        data-testid="subject-picker"
+        data-band={band}
+      >
+        <SiteHeader onHome={onExit} status={null} mute={null} />
+        <ProgressDashboard
+          band={band}
+          blocks={dashboardBlocks(rows, subjectProgress, band)}
+          onBack={() => setShowDashboard(false)}
+          onResume={(mod) => {
+            setShowDashboard(false);
+            openSubject(mod);
+          }}
+          onStartOver={(block) => {
+            clearBandSubjectProgress(block.id, block.bandItemIds);
+            setSubjectProgress(readSubjectProgress());
+          }}
+        />
+        <SiteFooter lead={<Pill>Ages {band}</Pill>} onGrownUps={onOpenAgeSettings} />
+      </section>
+    );
+  }
+
   return (
     <section
       className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-wide) flex-col px-5 pt-2 pb-8 why-learn-screen subject-picker-screen"
@@ -328,6 +362,18 @@ export default function SubjectPicker({
           <div ref={bandBarRef} className="mt-3 flex flex-wrap items-start gap-3">
             <AgeBandControl runInProgress={bandChangeRunInProgress} />
             {onResetHistory ? <ResetHistoryControl pill onReset={onResetHistory} /> : null}
+            {/* The dashboard's entry (Slice 4): a pill in the same
+                hero row, beside the age-picker cluster, where the
+                approved mock puts it. It opens the "Your
+                progress" screen inside this flow. */}
+            <Button
+              variant="secondary"
+              className="min-h-11 rounded-full"
+              data-testid="your-progress-open"
+              onClick={() => setShowDashboard(true)}
+            >
+              Your progress
+            </Button>
           </div>
         </div>
       </div>
