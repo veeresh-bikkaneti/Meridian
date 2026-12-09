@@ -4243,20 +4243,19 @@ body:has(.why-learn-screen) {
 .clue-scene[data-paused="true"] svg * {
   animation-play-state: paused !important;
 }
-/* Item 16 (Stream W): the SETUP beat stands fully drawn on
-   arrival. The draw-in stagger (0.9s strokes, pops held invisible
-   by backwards fill until 0.35–0.6s) left the first film a child
-   opens — Physics Case 1 was the reported one — looking nearly
-   blank at arrival, and data-paused could hold it there. In the
-   setup phase the frame is simply complete, the same treatment
-   the reduced-motion still gets below; the solved phase keeps its
-   paced performance, and the summary replay still runs paced. */
-.clue-scene[data-phase="setup"] svg * {
-  animation: none !important;
-}
-.clue-scene[data-phase="setup"] .cs-draw {
-  stroke-dashoffset: 0;
-}
+/* The SETUP beat is a film again (issue #691, owner ruling
+   2026-12-08). Item 16 (Stream W) froze this phase to a still —
+   the draw-in stagger left the first film a child opens looking
+   nearly blank at arrival — but a frozen setup made the Replay
+   control a no-op exactly where a child first meets it. The
+   arrival-blank is answered at the root instead: the pause above
+   holds every animation while the scene is off screen or the
+   tab is hidden, so the film plays when the scene is on screen;
+   the stagger stays short; and every element's resting state is
+   the film's final frame, so a finished film stands complete.
+   The setup film draws the givens only — the counting ticks are
+   the derivation, so they stay solved-only, as they were under
+   the freeze. */
 .clue-scene[data-phase="setup"] .cs-tick {
   opacity: 0;
 }

@@ -111,8 +111,10 @@ describe("clue scene wiring", () => {
       "the still frame forces the draw-on strokes drawn (they rest undrawn)",
     );
     assert.ok(styles.includes(".clue-scene[data-still=\"true\"] .cs-tick-final"));
-    // The Replay control is not offered when nothing can move.
-    assert.ok(scene.includes("{!reduced ? ("));
+    // The Replay control is not offered when nothing can move:
+    // never under reduced motion, and only when the mounted film
+    // measured animations of its own (the setup-phase test below).
+    assert.ok(scene.includes("{!reduced && hasMotion ? ("));
   });
 
   it("the film pauses off screen and when the tab is hidden", () => {
@@ -126,6 +128,39 @@ describe("clue scene wiring", () => {
     assert.ok(scene.includes('phase === "setup" ? description.labelSetup : description.labelSolved'));
     assert.ok(scene.includes("Replay the film"));
     assert.ok(scene.includes('data-testid="clue-scene"'));
+  });
+});
+
+describe("setup phase film (issue #691)", () => {
+  it("the setup phase is not frozen: its draw-in film plays", () => {
+    // Stream W Item 16 froze the setup phase (every animation off,
+    // strokes forced drawn), which made Replay a no-op there. The
+    // freeze is gone; the arrival-blank it answered is covered by
+    // the off-screen pause, the short stagger and the resting
+    // final frame instead.
+    assert.ok(
+      !styles.includes('.clue-scene[data-phase="setup"] svg *'),
+      "no stylesheet rule switches off the setup phase's animations",
+    );
+    assert.ok(
+      !styles.includes('.clue-scene[data-phase="setup"] .cs-draw'),
+      "setup strokes draw in with their animation, not forced drawn",
+    );
+  });
+
+  it("the counting ticks stay solved-only in the setup phase", () => {
+    // Ticks are the derivation (the count itself), so the setup
+    // film — givens only — still never shows one.
+    assert.ok(styles.includes('.clue-scene[data-phase="setup"] .cs-tick'));
+  });
+
+  it("Replay is offered only when the mounted film can move", () => {
+    // The gate is measured on the rendered drawing after every
+    // (re)mount, so any phase or state whose animations are off
+    // or absent withholds the control — the setup phase included.
+    assert.ok(scene.includes("getAnimations({ subtree: true })"));
+    assert.ok(scene.includes("setHasMotion(animations.length > 0)"));
+    assert.ok(scene.includes("{!reduced && hasMotion ? ("));
   });
 });
 
