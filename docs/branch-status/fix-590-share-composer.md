@@ -57,6 +57,14 @@ already last).
 - AC2 short link (no worker route, no KV, no slug).
 - AC3 fresh-route score hook (builders gained no score input).
 
+## CI follow-up
+
+- First CI run on `f4002e30`: build (22.x), syntax, changes,
+  e2e-friend-challenge green; e2e failed on one stale spot assertion in
+  `endgame-share.spec.ts` (it expected the URL mid-text, `\n<url>\n`;
+  the app output already matched the new mirror byte-for-byte).
+  Fixed to assert the link last and exactly once.
+
 ## Open
 
 - Reviewer pass, then the owner's merge word. Draft only; the builder

@@ -244,7 +244,10 @@ test("end-game share: clipboard path copies the exact session share text", async
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     expect(clip).toBe(expected);
     expect(clip.startsWith("meridian ")).toBe(true);
-    expect(clip).toContain(`\n${SITE_URL}\n`);
+    // The link rides alone on the last line, exactly once (owner
+    // ruling 2026-12-09, issue #590).
+    expect(clip.endsWith(`\n${SITE_URL}`)).toBe(true);
+    expect(clip.split(SITE_URL).length - 1).toBe(1);
     expect(clip).toContain(inputs.totalScore.toLocaleString("en-US"));
     expect(clip).not.toContain(placeName);
 
