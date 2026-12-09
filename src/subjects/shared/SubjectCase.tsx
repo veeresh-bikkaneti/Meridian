@@ -90,6 +90,16 @@
  * celebration fires, and the detective host still sees a wrong
  * pick. It fires only after a pick, so answer-blindness before
  * the choice is unchanged.
+ *
+ * Progress-aware dealing (fix/subjects-progress-resume): on
+ * mount the case reads the progress store (subject-progress.ts)
+ * and deals the first unsolved item for this subject at the
+ * current band, so re-entering a subject resumes where the
+ * player left off instead of re-dealing a solved case. "Next
+ * case" advances to the next unsolved item from a fresh store
+ * read, wrapping to a full replay only once the whole band is
+ * solved. Recording is unchanged: a correct main-phase answer
+ * records the solve (see onCorrect).
  */
 import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
 import type { AgeGroup, SubjectCaseConfig, SubjectProps, UnitItem } from "../kit/types.ts";
@@ -114,7 +124,12 @@ import { ReadAloudPrefSettings } from "@/components/ui/ReadAloudPrefSettings";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { advanceCasePhase, type AnswerFor, type CasePhase } from "../kit/answer";
 import { recordDistinctWrong, typedWrongKey } from "./lose-reveal";
-import { recordUnitComplete } from "./subject-progress";
+import {
+  firstUnsolvedIndex,
+  nextUnsolvedIndex,
+  readSubjectProgress,
+  recordUnitComplete,
+} from "./subject-progress";
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel";
 import { createVoice } from "../../platform/audio/browser-voice.ts";
 import type { VoiceHandle } from "../../platform/audio/voice.ts";
@@ -183,7 +198,12 @@ export function SubjectCase({
   // profile read so a direct mount still deals the right band.
   const band = group ?? getAgeGroup();
   const items = itemsForGroup(band);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() =>
+    firstUnsolvedIndex(
+      items.map((entry) => entry.id),
+      readSubjectProgress()[subjectId] ?? [],
+    ),
+  );
   const [picked, setPicked] = useState<string | null>(null);
   // L1 lose path: true once the second distinct wrong answer on
   // the entry question has revealed the answer for the current
@@ -439,7 +459,14 @@ export function SubjectCase({
 
   const nextCase = () => {
     stopSupportPlayback();
-    setIndex((i) => (i + 1) % items.length);
+    const solvedIds = readSubjectProgress()[subjectId] ?? [];
+    setIndex((i) =>
+      nextUnsolvedIndex(
+        items.map((entry) => entry.id),
+        solvedIds,
+        i,
+      ),
+    );
     setPicked(null);
     setLoseRevealed(false);
     setSupportHeard(false);
