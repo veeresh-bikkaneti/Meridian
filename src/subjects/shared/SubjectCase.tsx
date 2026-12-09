@@ -100,6 +100,7 @@
  * records the solve (see onCorrect).
  */
 import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft } from "lucide-react";
 import type { AgeGroup, SubjectCaseConfig, SubjectProps, UnitItem } from "../kit/types.ts";
 import { getAgeGroup } from "@/game/age-profile";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
@@ -345,12 +346,18 @@ export function SubjectCase({
     setPhase("main");
   };
 
-  // The header controls for the shell's bar (Slice 3): "Save and
-  // exit" — the subjects exit word, leaving for the picker with
-  // everything recorded — and the band-scoped "Start over" ride
-  // together in SiteHeader's exit slot. No End game here (it ends
-  // the whole session, not this stream) and no GeoDetective
-  // resume (Q3: a control acts only on its own domain).
+  // The header controls for the shell's bar (Slice 3, plus the
+  // spec-canvas ruling 2026-12-09): three controls. "← All
+  // subjects" rides SiteHeader's back slot — the labelled way back
+  // to the subject cards, on the same handler as "Save and exit":
+  // the picker, with everything recorded. It is wayfinding, not a
+  // second exit word; keeping both labels for one action is the
+  // owner's recorded exception (canvas conflict F2). "Save and
+  // exit" — the subjects exit word — and the band-scoped "Start
+  // over" ride together in SiteHeader's exit slot. No End game
+  // here (it ends the whole session, not this stream) and no
+  // GeoDetective resume (Q3: a control acts only on its own
+  // domain).
   const saveAndExitButton = onSaveAndExit ? (
     <Button
       variant="secondary"
@@ -361,6 +368,19 @@ export function SubjectCase({
       Save and exit
     </Button>
   ) : null;
+  const backControl = onSaveAndExit ? (
+    <button
+      type="button"
+      className="site-header-nav-link"
+      data-testid="case-back-to-subjects"
+      onClick={onSaveAndExit}
+    >
+      <span className="site-header-nav-icon" aria-hidden="true">
+        <ArrowLeft className="size-4" />
+      </span>
+      All subjects
+    </button>
+  ) : undefined;
   const headerControls =
     saveAndExitButton || items.length > 0 ? (
       <>
@@ -379,7 +399,7 @@ export function SubjectCase({
   if (!item || !answer) {
     return (
       <section className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col px-5 pt-2 pb-8 why-learn-screen subject-case-screen">
-        <SiteHeader onHome={onExit} status={null} mute={null} endGame={headerControls} />
+        <SiteHeader onHome={onExit} back={backControl} status={null} mute={null} endGame={headerControls} />
         <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-4 text-3xl text-fg">
           {`${title} case`}
         </h1>
@@ -485,8 +505,10 @@ export function SubjectCase({
     >
       {/* The shared shell (PR 3 Step 3.4): SiteHeader carries the
           one Home control — the legacy ScreenShell's BrandHomeButton
-          lockup goes — with Save and exit and the band-scoped
-          Start over together in its exit slot (Slice 3). The titles are this screen's own
+          lockup goes — with "← All subjects" in its back slot and
+          Save and exit and the band-scoped Start over together in
+          its exit slot (Slice 3; back control: spec-canvas ruling
+          2026-12-09). The titles are this screen's own
           content block, in the same classes ScreenShell rendered.
           The page's top padding is 8px, not the old frame's 32px:
           the shell header's row carries its own vertical padding
@@ -496,7 +518,7 @@ export function SubjectCase({
           pattern). The end-of-flow Home pill (EndOfFlowHome) in the
           result sections below stays: it is the sanctioned end
           surface, not header/footer chrome. */}
-      <SiteHeader onHome={onExit} status={null} mute={null} endGame={headerControls} />
+      <SiteHeader onHome={onExit} back={backControl} status={null} mute={null} endGame={headerControls} />
       <p className="name-eyebrow mt-4">Case file · Why it matters</p>
       <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-1 text-3xl text-fg">
         {`Why Do We Learn This? — ${title}`}

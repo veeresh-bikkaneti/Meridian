@@ -112,6 +112,22 @@ test("the case screen carries Save and exit and Start over; Save and exit lands 
   expect(errors).toEqual([]);
 });
 
+test("the case header's back control lands on the picker (spec canvas, 2026-12-09)", async ({
+  page,
+  context,
+}) => {
+  await setup(context);
+  const errors = watchErrors(page);
+  await openCase(page);
+  const back = page.getByTestId("case-back-to-subjects");
+  await expect(back).toBeVisible();
+  await expect(back).toHaveText(/All subjects/);
+  await back.click();
+  await expect(page.getByTestId("subject-picker")).toBeVisible();
+  await expect(page.getByTestId("math-case")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("Resume your case: never offered on subjects screens, even with a mystery mid-play (Slice 3, Q3)", async ({
   page,
   context,
