@@ -151,6 +151,59 @@ export function nextUnsolvedIndex(
   return (current + 1) % itemIds.length;
 }
 
+/**
+ * One band's progress for one subject, derived from the subject's
+ * solved list and the band's own item ids (Slice 3): how many of
+ * the band's cases are solved, the band's total, and the case a
+ * Resume tap lands on. The resume case comes from
+ * firstUnsolvedIndex — the same helper the case screen deals
+ * with — never from the solved count, so the label cannot lie
+ * when a middle case is the first unsolved one. A fully solved
+ * band wraps to a replay, so its resume case is 1.
+ */
+export function bandProgress(
+  itemIds: readonly string[],
+  solvedIds: readonly string[],
+): { solvedCount: number; total: number; resumeCase: number } {
+  const solved = new Set(solvedIds);
+  return {
+    solvedCount: itemIds.filter((id) => solved.has(id)).length,
+    total: itemIds.length,
+    resumeCase: firstUnsolvedIndex(itemIds, solvedIds) + 1,
+  };
+}
+
+/**
+ * Clear ONE band's progress for ONE subject: only solved ids that
+ * belong to the band's item set are removed. Every other id —
+ * the same subject's other bands, every other subject — stays
+ * byte-identical. Returns true only when a re-read proves none
+ * of the band's ids remain for this subject. A clear that removed
+ * something emits exactly one change event; clearing a band with
+ * nothing recorded changes nothing and emits nothing. When the
+ * band's ids were the subject's whole record, the subject's key
+ * goes with them (the clearSubjectProgress shape).
+ */
+export function clearBandSubjectProgress(
+  subjectId: string,
+  bandItemIds: readonly string[],
+  storage?: StorageLike,
+): boolean {
+  const progress: SubjectProgress = { ...readSubjectProgress(storage) };
+  const units = progress[subjectId];
+  if (!units) return true; // Nothing recorded = already clear.
+  const band = new Set(bandItemIds);
+  if (!units.some((id) => band.has(id))) return true; // This band has nothing to clear.
+  const kept = units.filter((id) => !band.has(id));
+  if (kept.length > 0) progress[subjectId] = kept;
+  else delete progress[subjectId];
+  writeSubjectProgress(progress, storage);
+  const remaining = readSubjectProgress(storage)[subjectId] ?? [];
+  const cleared = !remaining.some((id) => band.has(id));
+  if (cleared) notifyStorageChanged(SUBJECT_PROGRESS_KEY);
+  return cleared;
+}
+
 /** True when the subject has at least one recorded solved unit. */
 export function hasSubjectProgress(subjectId: string, storage?: StorageLike): boolean {
   return (readSubjectProgress(storage)[subjectId]?.length ?? 0) > 0;
