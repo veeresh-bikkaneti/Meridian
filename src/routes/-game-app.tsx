@@ -69,6 +69,7 @@ import { useJournalPrefetch } from "@/routes/-game-app/use-journal-prefetch";
 import { useRunStartState } from "@/routes/-game-app/use-run-start-state";
 import { useRunFlow, withCardTap } from "@/routes/-game-app/use-run-flow";
 import { useScreenDiscovery } from "@/routes/-game-app/use-screen-discovery";
+import { useRunUpdateBlock } from "@/routes/-game-app/use-update-block";
 import { useHomeActions } from "@/routes/-game-app/use-home-actions";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -216,7 +217,6 @@ export function GameApp() {
     qualifyBootMapMode,
     writeStoredMapMode,
   } = mapModeState;
-
   /**
    * Focus landing for the manual switch's forced exit: the switch
    * that had focus is destroyed with Play, so on landing home focus
@@ -292,6 +292,7 @@ export function GameApp() {
   // Journal prefetch (TD-06.20a): the pre-warm effect and its
   // warmed-ids ref live in ./-game-app/use-journal-prefetch.ts.
   useJournalPrefetch(run, loopOpen);
+  useRunUpdateBlock(run !== null);
   // Cold Trail (vertical slice): its own screen outside the run machine,
   // persisted under meridian.coldtrail.v2. The open flag
   // (meridian.coldtrail.open) used to restore the screen after a
@@ -338,7 +339,6 @@ export function GameApp() {
     firstVisitModalOpen,
     setFirstVisitModalOpen,
   } = overlayQueue;
-
   // Difficulty picker: one choice applies across Globe → Country → State and
   // survives edition switches. Persisted so it survives reloads too.
   const [difficultyChoice, setDifficultyChoice] = useDifficultyChoice();
