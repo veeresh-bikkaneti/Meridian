@@ -175,7 +175,21 @@ function stubFetch() {
   };
 }
 
+// Every tree renderLoopScreen mounts. The screen's subtree carries live
+// loops (GrandpaCoffeeRun's rAF run, the clue watchdog timer, Rise frames)
+// that keep firing after a test's assertions finish; afterEach unmounts the
+// trees FIRST, while the window/rAF globals still exist, so effect cleanups
+// cancel that work instead of it landing on deleted globals and failing the
+// file with post-test uncaught exceptions (CI, PR #679).
+const liveRenderers = new Set<TestRenderer.ReactTestRenderer>();
+
 afterEach(() => {
+  for (const renderer of liveRenderers) {
+    act(() => {
+      renderer.unmount();
+    });
+  }
+  liveRenderers.clear();
   delete (globalThis as Record<string, unknown>).window;
   delete (globalThis as Record<string, unknown>).fetch;
   delete (globalThis as Record<string, unknown>).requestAnimationFrame;
@@ -213,6 +227,7 @@ function renderLoopScreen() {
       },
     );
   });
+  liveRenderers.add(renderer!);
   return { renderer: renderer!, mocks };
 }
 

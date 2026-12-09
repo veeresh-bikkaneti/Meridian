@@ -69,6 +69,28 @@
   over its base; records ride the lazy subject chunk, never the
   entry set).
 
+## CI cure (2026-12-09)
+
+The first CI run on the reworked head failed `build (22.x)` at the
+`npm test` step: 3,796/3,797 passed and one file,
+`src/game/loop/loop-screen-animate.test.ts`, was marked failed because
+its last test ("reduced motion: the screen still works, zero animation
+engaged") generated asynchronous activity after the test ended —
+uncaught `ReferenceError: window is not defined` /
+`cancelAnimationFrame is not defined`. Root cause: the harness never
+unmounted the rendered LoopScreen tree, whose subtree carries live
+loops (GrandpaCoffeeRun's rAF run, the clue watchdog timer, Rise
+frames); `afterEach` deleted the `window`/rAF globals while that work
+was still pending, so it landed on deleted globals. The branch diff
+does not touch that file or any loop code — a latent harness leak,
+exposed under CI load. Fix (test file only, no assertion changed):
+`afterEach` now unmounts every mounted tree before deleting the
+globals, so effect cleanups cancel the loops while the globals still
+exist. All remaining `build (22.x)` steps (lint:content,
+lint:subjects, lint:nav, lint:arch, test:worker, typecheck:worker —
+none of which ran in the failed CI run) verified green locally
+alongside the full `npm test`.
+
 ## Named schema gap (not worked around)
 
 A trick case is a multi-round drag sequence; `AnswerEntry` holds one
