@@ -3414,6 +3414,18 @@ body:has(.why-learn-screen) {
   outline: 3px solid var(--atlas-ink);
   outline-offset: 3px;
 }
+/* Slice 3: the card frame is the list item now (the open button
+   and the in-flow Start over row are its children, never nested
+   in each other), so the frame takes its focus ring from the
+   button inside it, and a coming-soon card — whose button is
+   disabled — keeps the old no-lift hover. */
+.why-learn-card:focus-within {
+  outline: 3px solid var(--atlas-ink);
+  outline-offset: 3px;
+}
+.why-learn-card.is-soon:hover {
+  transform: none;
+}
 /* The spotlight's gold bloom for the card whose turn it is (the
    meridian-ready-pulse bloom, box-shadow only, fired once per turn
    as the class lands). */
@@ -3535,6 +3547,16 @@ body:has(.why-learn-screen) {
   font-weight: 700;
   letter-spacing: 0.13em;
   color: #77591f;
+}
+/* The Resume row's short form (Slice 3, issue #695; the approved
+   mock's narrow-card fix): under 560px wide the "of M" tail drops
+   so "Resume · Case K" stays on one line beside nothing it can
+   crowd. The full label is the same span — display:none removes
+   the tail from the accessible name too. */
+@media (max-width: 559px) {
+  .wl-resume-of {
+    display: none;
+  }
 }
 /* General knowledge overlay (GkGlobeOverlay.tsx): motion ABOVE the
    pristine globe still, the home hero's recipe — cloud banks at
