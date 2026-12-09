@@ -36,21 +36,19 @@
  * anatomy. Presentation only: items, answers, phases and flow are
  * exactly as before.
  *
- * Game chrome (fix/case-navigation): the shell's header bar carries
- * the game's own End game button beside Home — the GeoDetective
- * header cluster (LoopScreen) — wired to GameApp's handleEndGame.
- * It arrives as an optional prop from the picker; it does not
- * change the case's own flow. (The "Start over" reset this file
- * used to render in a separated footer is gone — item 6, one exit
- * word per screen; see the note at the foot of SubjectCase.)
- *
- * Amendment (owner decision, 2026-11-14): the header bar also
- * carries "Resume your case" while a GeoDetective mystery is
- * mid-play — Home's GeoDetective card offer, on the same condition
- * (GameApp reads the loop store), wired to GameApp's own tap-in,
- * which leaves the case the way the Home button does (the case
- * keeps no state anywhere else; an unsubmitted pick is simply
- * left behind, as on any exit). Absent when nothing is resumable.
+ * Game chrome (Slice 3, issue #695, owner rulings D5/Q3/Q4):
+ * the header carries two subjects controls — "Save and exit"
+ * (leave the case for the picker, keeping everything recorded;
+ * the narrower subjects exit, replacing "End game", which ended
+ * the whole game session and no longer renders on subjects case
+ * screens) and "Start over" (a confirm first, then this band's
+ * progress for this subject is cleared and the case re-deals
+ * from Case 1 without leaving the case). This supersedes the
+ * earlier item-6 removal of the case's Start over and the
+ * 2026-11-14 amendment that put the GeoDetective "Resume your
+ * case" offer in this header: that offer no longer renders on
+ * any subjects screen (a control acts only on its own domain);
+ * the detective flow keeps its own.
  *
  * Clue scenes (feat/clue-scene-pilot): a subject may pass a `scene`
  * hook that renders a short live-drawn film above the clue card.
@@ -90,6 +88,16 @@
  * celebration fires, and the detective host still sees a wrong
  * pick. It fires only after a pick, so answer-blindness before
  * the choice is unchanged.
+ *
+ * Progress-aware dealing (fix/subjects-progress-resume): on
+ * mount the case reads the progress store (subject-progress.ts)
+ * and deals the first unsolved item for this subject at the
+ * current band, so re-entering a subject resumes where the
+ * player left off instead of re-dealing a solved case. "Next
+ * case" advances to the next unsolved item from a fresh store
+ * read, wrapping to a full replay only once the whole band is
+ * solved. Recording is unchanged: a correct main-phase answer
+ * records the solve (see onCorrect).
  */
 import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
 import type { AgeGroup, SubjectCaseConfig, SubjectProps, UnitItem } from "../kit/types.ts";
@@ -111,10 +119,16 @@ import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { ReadAloudPrefSettings } from "@/components/ui/ReadAloudPrefSettings";
-import type { ResetHistoryResult } from "@/game/reset-history";
 import { advanceCasePhase, type AnswerFor, type CasePhase } from "../kit/answer";
 import { recordDistinctWrong, typedWrongKey } from "./lose-reveal";
-import { recordUnitComplete } from "./subject-progress";
+import {
+  clearBandSubjectProgress,
+  firstUnsolvedIndex,
+  nextUnsolvedIndex,
+  readSubjectProgress,
+  recordUnitComplete,
+} from "./subject-progress";
+import { BandStartOverControl } from "./BandStartOverControl";
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel";
 import { createVoice } from "../../platform/audio/browser-voice.ts";
 import type { VoiceHandle } from "../../platform/audio/voice.ts";
@@ -154,36 +168,28 @@ export function SubjectCase({
   group,
   onExit,
   onCelebrate,
-  onEndGame,
-  onResetHistory,
-  onResumeCase,
-  loopInProgress,
+  onSaveAndExit,
 }: SubjectCaseConfig &
   SubjectProps & {
     /** GameApp's celebration trigger (the same one LoopScreen receives). */
     onCelebrate?: (spec: CelebrationSpec) => void;
-    /** GameApp's End game (handleEndGame + leave the subjects): the
-     * header's End game button, the GeoDetective cluster pattern. */
-    onEndGame?: () => void;
-    /** GameApp's "Start over" reset flow (handleResetHistory).
-     * Accepted for the shared wrapper contract; the case renders
-     * no control from it since item 6 (one exit word per screen —
-     * the header's End game is the case's exit). */
-    onResetHistory?: () => ResetHistoryResult;
-    /** GameApp's GeoDetective tap-in (leaves the subjects and opens
-     * the loop, whose screen resumes the saved mystery). */
-    onResumeCase?: () => void;
-    /** Whether a GeoDetective mystery is mid-play and resumable
-     * (the loop store, read by GameApp): the header's resume button
-     * renders only while this holds. */
-    loopInProgress?: boolean;
+    /** Save and exit (Slice 3): leave the case for the picker,
+     * keeping everything recorded. The picker supplies it (it owns
+     * the opened-case state); absent it, no exit control renders —
+     * never a dead button. */
+    onSaveAndExit?: () => void;
   }) {
   const reduced = usePrefersReducedMotion();
   // The registry passes the session's group; fall back to the stored
   // profile read so a direct mount still deals the right band.
   const band = group ?? getAgeGroup();
   const items = itemsForGroup(band);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() =>
+    firstUnsolvedIndex(
+      items.map((entry) => entry.id),
+      readSubjectProgress()[subjectId] ?? [],
+    ),
+  );
   const [picked, setPicked] = useState<string | null>(null);
   // L1 lose path: true once the second distinct wrong answer on
   // the entry question has revealed the answer for the current
@@ -314,50 +320,66 @@ export function SubjectCase({
   const item = items[index] ?? null;
   const answer = item ? answerFor(item.id) : null;
 
-  // The game's header controls for the shell's bar — the same
-  // Buttons, labels and testids as the game's own surfaces
-  // (LoopScreen's End game; Home's GeoDetective card resume); the
-  // handlers are GameApp's own, passed down through the picker.
-  // The resume button renders only while a mystery is mid-play —
-  // Home's card condition — never as a dead control.
-  const resumeButton =
-    onResumeCase && loopInProgress ? (
-      <Button
-        variant="secondary"
-        data-testid="resume-case-button"
-        className="min-h-[44px]"
-        onClick={onResumeCase}
-        aria-label="GeoDetective: Resume your case"
-      >
-        <span aria-hidden="true">▶️</span>{" "}
-        Resume your case
-      </Button>
-    ) : null;
-  // The shared shell's slots (PR 3 Step 3.4): the resume control
-  // rides SiteHeader's back slot beside Home (the picker pattern),
-  // and End game is the header's one exit slot. Same Buttons, labels,
-  // testids and handlers as the legacy ScreenShell controls row.
-  const endGameButton = onEndGame ? (
+  // In-case Start over (Slice 3, D5): the confirm has already
+  // happened in BandStartOverControl — clear ONLY this band's
+  // progress for this subject (the same helper the picker card
+  // uses), then re-deal from the first unsolved case of the
+  // cleared band (Case 1) and reset the case's own state, all
+  // without leaving the case.
+  const startOver = () => {
+    stopSupportPlayback();
+    clearBandSubjectProgress(
+      subjectId,
+      items.map((entry) => entry.id),
+    );
+    setIndex(
+      firstUnsolvedIndex(
+        items.map((entry) => entry.id),
+        readSubjectProgress()[subjectId] ?? [],
+      ),
+    );
+    setPicked(null);
+    setLoseRevealed(false);
+    setSupportHeard(false);
+    wrongKeysRef.current.clear();
+    setPhase("main");
+  };
+
+  // The header controls for the shell's bar (Slice 3): "Save and
+  // exit" — the subjects exit word, leaving for the picker with
+  // everything recorded — and the band-scoped "Start over" ride
+  // together in SiteHeader's exit slot. No End game here (it ends
+  // the whole session, not this stream) and no GeoDetective
+  // resume (Q3: a control acts only on its own domain).
+  const saveAndExitButton = onSaveAndExit ? (
     <Button
       variant="secondary"
-      data-testid="end-game-button"
+      data-testid="save-and-exit-button"
       className="min-h-[44px]"
-      onClick={onEndGame}
+      onClick={onSaveAndExit}
     >
-      End game
+      Save and exit
     </Button>
-  ) : undefined;
+  ) : null;
+  const headerControls =
+    saveAndExitButton || items.length > 0 ? (
+      <>
+        {saveAndExitButton}
+        {items.length > 0 ? (
+          <BandStartOverControl
+            subjectTitle={title}
+            band={band}
+            openerTestId="case-start-over"
+            onConfirm={startOver}
+          />
+        ) : null}
+      </>
+    ) : undefined;
 
   if (!item || !answer) {
     return (
       <section className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col px-5 pt-2 pb-8 why-learn-screen subject-case-screen">
-        <SiteHeader
-          onHome={onExit}
-          status={null}
-          mute={null}
-          back={resumeButton ?? undefined}
-          endGame={endGameButton}
-        />
+        <SiteHeader onHome={onExit} status={null} mute={null} endGame={headerControls} />
         <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-4 text-3xl text-fg">
           {`${title} case`}
         </h1>
@@ -439,7 +461,14 @@ export function SubjectCase({
 
   const nextCase = () => {
     stopSupportPlayback();
-    setIndex((i) => (i + 1) % items.length);
+    const solvedIds = readSubjectProgress()[subjectId] ?? [];
+    setIndex((i) =>
+      nextUnsolvedIndex(
+        items.map((entry) => entry.id),
+        solvedIds,
+        i,
+      ),
+    );
     setPicked(null);
     setLoseRevealed(false);
     setSupportHeard(false);
@@ -456,8 +485,8 @@ export function SubjectCase({
     >
       {/* The shared shell (PR 3 Step 3.4): SiteHeader carries the
           one Home control — the legacy ScreenShell's BrandHomeButton
-          lockup goes — with the resume control in its back slot and
-          End game in its exit slot. The titles are this screen's own
+          lockup goes — with Save and exit and the band-scoped
+          Start over together in its exit slot (Slice 3). The titles are this screen's own
           content block, in the same classes ScreenShell rendered.
           The page's top padding is 8px, not the old frame's 32px:
           the shell header's row carries its own vertical padding
@@ -467,13 +496,7 @@ export function SubjectCase({
           pattern). The end-of-flow Home pill (EndOfFlowHome) in the
           result sections below stays: it is the sanctioned end
           surface, not header/footer chrome. */}
-      <SiteHeader
-        onHome={onExit}
-        status={null}
-        mute={null}
-        back={resumeButton ?? undefined}
-        endGame={endGameButton}
-      />
+      <SiteHeader onHome={onExit} status={null} mute={null} endGame={headerControls} />
       <p className="name-eyebrow mt-4">Case file · Why it matters</p>
       <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-1 text-3xl text-fg">
         {`Why Do We Learn This? — ${title}`}
@@ -591,19 +614,14 @@ export function SubjectCase({
           {loseRevealed ? `${LOSE_SUPPORT_LINE} The answer is ${answer.correct} — here's how.` : ""}
         </p>
       </div>
-      {/* Item 6 slice (Stream W): one exit word per screen. The
-          case used to carry a second exit at the bottom — the
-          game's "Start over" reset under a separated footer —
-          beside the header's End game. The bottom duplicate is
-          removed; End game in the header is the case's one exit
-          word, and the picker keeps its own Start over (its only
-          one). The onResetHistory prop stays in the contract —
-          GameApp and the wrappers still pass it — but the case no
-          longer renders a control from it. */}
+      {/* No second exit at the bottom: the case's controls live
+          in the header (Slice 3) — Save and exit and the
+          band-scoped Start over — and the footer below is the
+          shared SiteFooter alone. */}
       {/* The shared footer (footer standardization, 2026-11-18):
           SiteFooter + Grandpa's band under the case, its tailored
           lead the read-aloud "Stories:" settings — the same lead
-          Home carries. End game in the header stays the one exit. */}
+          Home carries. */}
       <SiteFooter lead={<ReadAloudPrefSettings />} />
     </section>
   );

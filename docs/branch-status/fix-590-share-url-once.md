@@ -21,6 +21,37 @@ Tier 1. Issue #590 AC1 only. AC2 and AC3 stay open (owner choices, not this slic
 
 - Owner: AC2 keep mc3, or a short-link PR. AC3 keep the fresh route scoreless, or add a non-binding last-run line. Neither is decided here.
 
+## Follow-up slice (2026-12-08): AC3 test pin
+
+Rebuilt from current `main` (c5a1b2d7). Finding, first-hand: the AC1
+fix above is already on `main` (PRs #594 and #656) — `shareScore`
+routes through `nativeShareData`, every share surface goes through
+`ShareButton` → `shareScore`, and the payload tests already exist.
+No production code changes in this slice. What was missing, and what
+this slice adds (tests only):
+
+- `challenge.test.ts`: byte-exact pin of `buildFreshChallengeShareText`
+  on the #590 report's own inputs (5 places · India · 385 km) —
+  scoreless, link exactly once. The builder had no direct test.
+- `share-action.test.ts`: the real builder outputs run through
+  `shareScore` with a stubbed `navigator.share` — fresh-route surfaces
+  emit the fresh text, the summary played-route surface emits the
+  scored `exactRouteTargetShareText`; both payloads omit `url` and
+  carry the link exactly once; the clipboard fallback writes the
+  fresh text unchanged.
+- Plant checks: restoring the pre-fix always-send-`url` behaviour
+  fails both new payload tests (and the two pre-existing ones);
+  adding a score line to the fresh builder fails both new fresh-text
+  pins. Plants reverted; the tree carries tests only.
+- Gates: `npm test` 3755 pass / 0 fail; typecheck, `lint:nav`,
+  `lint:arch` pass; `build:pages` + `check:entry-size` 322,575 B
+  (limit 323,865 B; unchanged — test files are not in the entry
+  bundle). Narrow e2e under the lock (`endgame-share` +
+  `friend-challenge-mc3`): 19 passed, 1 skipped, 1 failed on a
+  240 s timeout in the mc3-receive boot test; that test passed on
+  its single re-run (1.8 m) — a load flake on this VM, not a
+  behaviour failure.
+
 ## Graph
 
 - none

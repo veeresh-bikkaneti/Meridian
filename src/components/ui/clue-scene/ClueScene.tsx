@@ -34,7 +34,12 @@
  * is off screen or the tab is hidden (IntersectionObserver +
  * visibilitychange, the GkGlobeOverlay rule). Under reduced
  * motion the parent passes reduced and the scene renders the
- * still frame of the current phase — no animation at all.
+ * still frame of the current phase — no animation at all. The
+ * Replay control is offered only when the mounted film actually
+ * carries animations, measured on the rendered drawing after
+ * every (re)mount: a phase with nothing that can move (the
+ * reduced-motion still, a scene with no animated element) never
+ * shows a control that would replay to the identical frame.
  *
  * The drawing discipline owes to the line-art-animation library
  * (MIT; see clue-scene-easing.ts): lines curve, nothing is
@@ -867,6 +872,22 @@ export function ClueScene({
     [],
   );
 
+  // ── Replay honesty: does the mounted film carry any animation?
+  // Measured on the rendered drawing after every (re)mount — the
+  // animations a phase's stylesheet and scene art actually give
+  // it, not a promise made in data. Zero means nothing can move
+  // in this phase, and the Replay control below stays away.
+  const [hasMotion, setHasMotion] = useState(false);
+  useEffect(() => {
+    if (reduced) {
+      setHasMotion(false);
+      return;
+    }
+    const svg = rootRef.current?.querySelector("svg");
+    const animations = svg?.getAnimations({ subtree: true }) ?? [];
+    setHasMotion(animations.length > 0);
+  }, [runKey, phase, reduced, description]);
+
   const label = phase === "setup" ? description.labelSetup : description.labelSolved;
   const summary = phase === "solved" ? description.summary : undefined;
   const stepDelay =
@@ -898,7 +919,7 @@ export function ClueScene({
         </p>
       ) : null}
       <div className="clue-scene-controls">
-        {!reduced ? (
+        {!reduced && hasMotion ? (
           <button
             type="button"
             className="clue-scene-replay"

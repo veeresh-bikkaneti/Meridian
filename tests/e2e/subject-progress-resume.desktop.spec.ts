@@ -1,0 +1,157 @@
+import { test, expect, type BrowserContext, type Page } from "playwright/test";
+import { serveBuiltArtifact } from "./helpers";
+
+/**
+ * Subject progress resume (fix/subjects-progress-resume, issue
+ * #689): the Why Learn case remembers what a player has solved.
+ *
+ * The owner's report: solve Math question 1 at ages 7-10, go
+ * Home, re-enter Why Learn → Math — the same solved question was
+ * dealt again, because the case dealt from the top on every
+ * mount and never read the progress store its own solves write.
+ *
+ * - The owner's 6 steps are the regression: solve Q1, leave via
+ *   the end-of-flow Home, re-enter — the next unsolved case is
+ *   dealt ("Case 2 of 22"), not the solved one.
+ * - A store already holding the first item solved deals the
+ *   second item on first entry.
+ * - A fully solved band wraps to a full replay from the top.
+ */
+
+test.setTimeout(120_000);
+
+const APP_URL = "http://127.0.0.1:4123/Meridian/?idle-ms=3600000";
+const PROFILE_KEY = "meridian.ageProfile.v1";
+const PROGRESS_KEY = "meridian.subject-progress.v1";
+
+// Math at ages 7-10, in deal order (src/subjects/math/items.ts).
+const MATH_7_10_IDS = [
+  "math-number:groups:skip-count",
+  "math-number:groups:equal-groups",
+  "math-number:tables:buses",
+  "math-number:place:hundreds-tens-ones",
+  "math-number:place:compare",
+  "math-number:place:round",
+  "math-number:place:ten-times",
+  "math-number:tables:facts",
+  "math-number:tables:big-products",
+  "math-number:division:fair-share",
+  "math-number:division:unknown-factor",
+  "math-number:division:remainders",
+  "math-number:division:big-quotients",
+  "math-number:fractions:fair-parts",
+  "math-number:fractions:equivalent",
+  "math-number:fractions:compare-unlike",
+  "math-number:groups:arrays",
+  "math-applied:measure:longer-than",
+  "math-applied:measure:choose-unit",
+  "math-applied:measure:elapsed-time",
+  "math-applied:measure:perimeter",
+  "math-applied:measure:rect-area",
+];
+
+async function setup(context: BrowserContext, solvedMathIds?: string[]) {
+  await serveBuiltArtifact(context);
+  await context.route("**/flags.json", (route) =>
+    route.fulfill({
+      status: 200,
+      body: JSON.stringify({ version: 1, flags: { pwaUpdateToast: true } }),
+      contentType: "application/json; charset=utf-8",
+    }),
+  );
+  await context.addInitScript(
+    ({ profileKey, progressKey, solved }) => {
+      window.localStorage.setItem(
+        profileKey,
+        JSON.stringify({
+          status: "active",
+          band: "7-10",
+          updatedAt: new Date().toISOString(),
+          changeCount: 0,
+          schemaVersion: 2,
+        }),
+      );
+      if (solved) {
+        window.localStorage.setItem(
+          progressKey,
+          JSON.stringify({ math: solved }),
+        );
+      }
+    },
+    { profileKey: PROFILE_KEY, progressKey: PROGRESS_KEY, solved: solvedMathIds },
+  );
+}
+
+async function openMathCase(page: Page) {
+  const card = page.getByTestId("home-card-why-learn");
+  await expect(card).toBeVisible();
+  await card.scrollIntoViewIfNeeded();
+  await card
+    .getByRole("button", { name: "Why Do We Learn This?: Start exploring" })
+    .click();
+  await expect(page.getByTestId("subject-picker")).toBeVisible();
+  await page.getByTestId("subject-row-math").click();
+  await expect(page.getByTestId("math-case")).toBeVisible();
+  await expect(page.getByTestId("math-answer-card")).toBeVisible();
+}
+
+test("owner's 6 steps: a solved Math case is not re-dealt on re-entry", async ({
+  context,
+  page,
+}) => {
+  await setup(context);
+  await page.goto(APP_URL);
+  await openMathCase(page);
+
+  const caseEl = page.getByTestId("math-case");
+  const firstItem = await caseEl.getAttribute("data-item");
+  expect(firstItem).toBe(MATH_7_10_IDS[0]);
+  await expect(caseEl).toContainText("Case 1 of 22");
+
+  // Solve question 1 (the coin case: forty coins in 5s is 8 groups).
+  await page
+    .getByTestId("math-answer-card")
+    .getByRole("button", { name: "8", exact: true })
+    .click();
+  await expect(page.getByTestId("math-result")).toBeVisible();
+
+  // Leave via the end-of-flow Home, then Why Learn → Math again.
+  await page.getByTestId("home-button-end").click();
+  await expect(page.getByTestId("home-card-why-learn")).toBeVisible();
+  await openMathCase(page);
+
+  const secondItem = await page.getByTestId("math-case").getAttribute("data-item");
+  expect(secondItem).not.toBe(firstItem);
+  expect(secondItem).toBe(MATH_7_10_IDS[1]);
+  await expect(page.getByTestId("math-case")).toContainText("Case 2 of 22");
+});
+
+test("seeded progress: the first solved item is skipped on first entry", async ({
+  context,
+  page,
+}) => {
+  await setup(context, [MATH_7_10_IDS[0]]);
+  await page.goto(APP_URL);
+  await openMathCase(page);
+
+  await expect(page.getByTestId("math-case")).toHaveAttribute(
+    "data-item",
+    MATH_7_10_IDS[1],
+  );
+  await expect(page.getByTestId("math-case")).toContainText("Case 2 of 22");
+});
+
+test("all solved: the band wraps to a full replay from the top", async ({
+  context,
+  page,
+}) => {
+  await setup(context, MATH_7_10_IDS);
+  await page.goto(APP_URL);
+  await openMathCase(page);
+
+  await expect(page.getByTestId("math-case")).toHaveAttribute(
+    "data-item",
+    MATH_7_10_IDS[0],
+  );
+  await expect(page.getByTestId("math-case")).toContainText("Case 1 of 22");
+});

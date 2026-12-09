@@ -23,6 +23,13 @@
  * paint functions are idempotent — calling paintBoundaryBand with the same
  * band twice is a no-op, and switching bands removes the old layers.
  *
+ * Issue #333: the countries-50m and states-10m conversions are NOT local
+ * to this module — they go through `src/lib/atlas-geometry.ts`, the one
+ * conversion the region index, the territory preload, and the map's
+ * prebuilt collections already share. The bands retain no second copy
+ * of either atlas; only the land-110m and admin-1 chunk conversions
+ * (different datasets) stay local.
+ *
  * Data provenance (all public domain, Natural Earth):
  * - ne-50m-admin-1.json: nvkelso/natural-earth-vector,
  *   geojson/ne_50m_admin_1_states_provinces.geojson, filtered to
@@ -36,6 +43,7 @@
 import type { Map } from "maplibre-gl";
 import { feature } from "topojson-client";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
+import { convertCountries, convertStates } from "../lib/atlas-geometry.ts";
 
 // All data is loaded via dynamic import (lazy). No static JSON imports —
 // this keeps the 1.2MB NE admin-1 (and the other datasets) out of the
@@ -209,8 +217,13 @@ let countries50mPromise: Promise<FeatureCollection<Geometry> | Feature<Geometry>
 function getCountries50m(): Promise<FeatureCollection<Geometry> | Feature<Geometry>> {
   if (!countries50mPromise) {
     countries50mPromise = import("world-atlas/countries-50m.json", { with: { type: "json" } }).then((mod) => {
-      const topo = mod.default as unknown as { objects: { countries: unknown } };
-      return feature(topo, topo.objects.countries) as unknown as Feature<Geometry>;
+      const topo = mod.default as unknown as { objects: Record<string, unknown> };
+      // Shared conversion (#333): if the region index, the territory
+      // preload, or atlas-data already converted the countries atlas,
+      // this returns that retained collection instead of walking the
+      // arcs again. The dynamic import above keeps the load lazy and
+      // deferred exactly as before.
+      return convertCountries(topo) as unknown as FeatureCollection<Geometry>;
     });
   }
   return countries50mPromise;
@@ -220,8 +233,11 @@ let usStates10mPromise: Promise<FeatureCollection<Geometry> | Feature<Geometry>>
 function getUsStates10m(): Promise<FeatureCollection<Geometry> | Feature<Geometry>> {
   if (!usStates10mPromise) {
     usStates10mPromise = import("us-atlas/states-10m.json", { with: { type: "json" } }).then((mod) => {
-      const topo = mod.default as unknown as { objects: { states: unknown } };
-      return feature(topo, topo.objects.states) as unknown as Feature<Geometry>;
+      const topo = mod.default as unknown as { objects: Record<string, unknown> };
+      // Shared conversion (#333), same seam as getCountries50m. The
+      // merged admin-1 paint shallow-copies features before tagging
+      // them, so the shared originals stay untouched.
+      return convertStates(topo) as unknown as FeatureCollection<Geometry>;
     });
   }
   return usStates10mPromise;
