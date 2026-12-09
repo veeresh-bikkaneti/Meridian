@@ -228,6 +228,6 @@ test("390px: the Resume label shortens to Resume · Case K", async ({ context, p
   await page.setViewportSize({ width: 390, height: 844 });
   await openPicker(page);
   const visibleText = await page.getByTestId("subject-row-math").evaluate((el) => el.innerText);
-  expect(visibleText).toContain("Resume · Case 2");
-  expect(visibleText).not.toContain("of 22");
+  const resumeLine = visibleText.split("\n").find((line) => line.startsWith("Resume"));
+  expect(resumeLine).toBe("Resume · Case 2");
 });
