@@ -7,6 +7,7 @@ import {
   buildFreshChallengeShareText,
   type ChallengeCreation,
 } from "@/game/challenge";
+import { withShareLink } from "@/game/share-action";
 import { poolSizeFor } from "@/game/generated-places";
 import { COUNTRIES, STATES, type Region } from "@/game/regions";
 import type { Edition } from "@/game/run";
@@ -96,12 +97,14 @@ export function ChallengeMenu({
         ? (() => {
             const { creation } = preview;
             const url = `${window.location.origin}${window.location.pathname}${creation.fragment}`;
-            const text = buildFreshChallengeShareText({
-              placeCount: creation.placeCount,
-              regionName: creation.regionName,
-              radiusKm: creation.radiusKm,
+            const text = withShareLink(
+              buildFreshChallengeShareText({
+                placeCount: creation.placeCount,
+                regionName: creation.regionName,
+                radiusKm: creation.radiusKm,
+              }),
               url,
-            });
+            );
             return (
               <div
                 className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
