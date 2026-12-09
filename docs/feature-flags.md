@@ -127,7 +127,6 @@ killed feature by a stale flags.json.
 | `globeTierSplit`   | `false` | Globe loads all five fame-tier files and deals the full canonical pool; on = Easy t1+t2, Medium t2-t4, Hard t4+t5 only |
 | `friendChallenges` | `false` | No challenge entry points: a `#c=` link is stripped from the URL and ignored, the run-summary share button is hidden, and a saved challenge run is dropped instead of resumed |
 | `scoutUpgradeTrial` | `true`  | The #330 upgrade never arms: an unknown-memory touch device still boots Scout first, but the in-session upgrade to the full map never fires — Scout-first boot, manual records, and every other path are untouched |
-| `mathTricks` | `false` | The 9 math-tricks cases (percent cross-out, Ticket Method) stay out of the math subject: the dealt items are the shipped 53 in their shipped order and trick answers are unreachable. On = each band also deals its 3 trick cases, appended after the shipped order (Slice 1: records + flag; the drag stage is Slice 2) |
 
 **`globeTierSplit` and offline play.** With the flag on, the Globe fetches only
 the fame-tier files of the learning path being played, and the service worker
