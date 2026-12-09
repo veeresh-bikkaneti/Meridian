@@ -42,9 +42,15 @@ const RESET_HISTORY_COPY = {
  */
 export function ResetHistoryControl({
   onReset,
+  pill = false,
 }: {
   /** Run the reset; the result decides close-vs-retry. */
   onReset: () => ResetHistoryResult;
+  /** Pill dress (Slice 3, issue #695): the Why Learn hero row
+   * renders the opener as a pill beside the age-band control.
+   * The default keeps the text-link opener the home surfaces
+   * have always rendered — same control, same dialog either way. */
+  pill?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [partial, setPartial] = useState(false);
@@ -86,7 +92,7 @@ export function ResetHistoryControl({
       <button
         type="button"
         ref={openerRef}
-        className="reset-history-open"
+        className={pill ? "reset-history-open reset-history-open--pill" : "reset-history-open"}
         data-testid="reset-history-open"
         onClick={() => setOpen(true)}
       >
