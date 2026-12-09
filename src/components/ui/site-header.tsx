@@ -76,9 +76,12 @@ type SiteHeaderSlots = {
   status: ReactNode | null;
   /** Sound toggle on screens that play audio, null on silent screens. */
   mute: ReactNode | null;
-  /** The screen's one exit control (Button variant="secondary"); home
-   *  passes its Join pill here. A screen renders exactly one exit
-   *  control — this slot — and no second one at the bottom. */
+  /** The screen's exit cluster (Button variant="secondary"); home
+   *  passes its Join pill here. Exactly one control in the cluster
+   *  leaves the screen, and no second exit renders at the bottom; a
+   *  screen may ride an in-place companion beside it (the Why Learn
+   *  case header's band-scoped Start over restarts where it stands —
+   *  it never leaves the screen). */
   endGame?: ReactNode;
   /** The surface the header sits on: "cream" (default) or "map"
    *  (over-map chrome). In the map variant the home control defaults
