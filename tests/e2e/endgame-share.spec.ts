@@ -142,13 +142,15 @@ const DIFFICULTY_LABELS: Record<string, string> = {
 };
 
 /**
- * Mirrors sessionShareText() for the session payload: the three-line
- * session contract (`meridian <date>` / the site URL on its own line /
- * totals — no per-place emoji strip, no place names), then the breakdown
- * the app appends — one line per played difficulty mode (easy → medium →
- * hard), then one line of per-region totals in first-seen order. Rendered
- * straight from the same session record the end-game screen banks, never
- * recomputed: mirrors sessionShareText() exactly.
+ * Mirrors sessionShareText() for the session payload, as composed by
+ * withShareLink: the session contract (`meridian <date>` / totals — no
+ * per-place emoji strip, no place names), then the breakdown the app
+ * appends — one line per played difficulty mode (easy → medium →
+ * hard), then one line of per-region totals in first-seen order — and
+ * the site URL alone on the last line (owner ruling 2026-12-09, issue
+ * #590; it used to ride on line 2). Rendered straight from the same
+ * session record the end-game screen banks, never recomputed: mirrors
+ * sessionShareText() exactly.
  */
 function expectedShareText(input: ShareInputs): string {
   const [year, month, day] = input.dateKey.split("-").map(Number);
@@ -166,7 +168,6 @@ function expectedShareText(input: ShareInputs): string {
     input.bestStreak >= 2 ? ` · 🔥 ${input.bestStreak} best streak` : "";
   const lines = [
     `meridian ${when}\n` +
-      `${SITE_URL}\n` +
       `${input.totalScore.toLocaleString("en-US")} over ${input.placesPlayed} places · ` +
       `${averagePerPlace} avg/place${streak} · ${input.regionName}`,
   ];
@@ -188,6 +189,8 @@ function expectedShareText(input: ShareInputs): string {
         .join(" · "),
     );
   }
+  // The link rides alone on the last line (owner ruling 2026-12-09).
+  lines.push(SITE_URL);
   return lines.join("\n");
 }
 
@@ -241,7 +244,10 @@ test("end-game share: clipboard path copies the exact session share text", async
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     expect(clip).toBe(expected);
     expect(clip.startsWith("meridian ")).toBe(true);
-    expect(clip).toContain(`\n${SITE_URL}\n`);
+    // The link rides alone on the last line, exactly once (owner
+    // ruling 2026-12-09, issue #590).
+    expect(clip.endsWith(`\n${SITE_URL}`)).toBe(true);
+    expect(clip.split(SITE_URL).length - 1).toBe(1);
     expect(clip).toContain(inputs.totalScore.toLocaleString("en-US"));
     expect(clip).not.toContain(placeName);
 

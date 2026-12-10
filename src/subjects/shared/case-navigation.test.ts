@@ -167,6 +167,24 @@ describe("case screen game controls (defect 2)", () => {
     assert.ok(!subjectCase.includes("onEndGame"), "the case no longer takes End game");
   });
 
+  it("the case carries the back control in both shells (spec canvas, 2026-12-09)", () => {
+    // The labelled way back to the subject cards rides SiteHeader's
+    // back slot in the case shell and the empty-band shell alike,
+    // on the same handler as Save and exit (the picker, progress
+    // kept) — wayfinding beside the lockup, never an exit word.
+    assert.equal(
+      subjectCase.split("back={backControl}").length - 1,
+      2,
+      "the case shell and the empty-band shell both take the back slot",
+    );
+    assert.ok(subjectCase.includes('data-testid="case-back-to-subjects"'), "the back control's test id");
+    assert.ok(subjectCase.includes("All subjects"), "the back control's label names the cards");
+    assert.ok(
+      subjectCase.split("onClick={onSaveAndExit}").length - 1 >= 2,
+      "the back control and Save and exit share the picker handler",
+    );
+  });
+
   it("the subjects branch passes no End game to the picker (Slice 3)", () => {
     const branch = subjectsBranch(frameSessions);
     assert.ok(!branch.includes("onEndGame"), "no End game handler reaches the subjects screens");

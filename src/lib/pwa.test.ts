@@ -1,6 +1,7 @@
 import { describe, it, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import { registerServiceWorker, unregisterServiceWorker } from "./pwa.ts";
+import { claimUpdateBlock } from "./update-gate.ts";
 
 /**
  * Focused lifecycle tests for the PWA update policy:
@@ -501,5 +502,138 @@ describe("unregisterServiceWorker — kill-switch cleanup", () => {
     const g = globalThis as Record<string, unknown>;
     delete g.window;
     assert.equal(await unregisterServiceWorker(PROD), false);
+  });
+});
+
+describe("registerServiceWorker — deferred applyUpdate (mid-game gate)", () => {
+  async function handleWithWaiting(dom: ReturnType<typeof installDom>) {
+    const w = makeWorker();
+    w.state = "installed";
+    const origRegister = dom.sw.register;
+    (dom.sw as Record<string, unknown>).register = async (url: string, o: { scope: string }) => {
+      const reg = await (origRegister as typeof origRegister).call(dom.sw, url, o);
+      (reg as ReturnType<typeof makeRegistration>).waiting = w;
+      return reg;
+    };
+    const result = await registerServiceWorker(PROD);
+    assert.ok(result);
+    return { handle: result.handle, worker: w };
+  }
+
+  it("applyUpdate while blocked posts NO SKIP_WAITING and reports deferred", async () => {
+    const dom = installDom();
+    const { handle, worker } = await handleWithWaiting(dom);
+    const release = claimUpdateBlock("test-case");
+    try {
+      assert.equal(handle.applyUpdate(), false);
+      assert.equal(handle.isUpdateDeferred(), true);
+      assert.deepEqual(worker.posted, []);
+      assert.equal(dom.reloads, 0);
+    } finally {
+      handle.cancelDeferredUpdate();
+      release();
+      handle.dispose();
+    }
+  });
+
+  it("unblocking the gate fires the deferred SKIP_WAITING exactly once, then reloads once", async () => {
+    const dom = installDom();
+    const { handle, worker } = await handleWithWaiting(dom);
+    const release = claimUpdateBlock("test-case");
+    try {
+      assert.equal(handle.applyUpdate(), false);
+      assert.deepEqual(worker.posted, []);
+      release();
+      assert.deepEqual(worker.posted, [{ type: "SKIP_WAITING" }]);
+      assert.equal(handle.isUpdateDeferred(), false);
+      dom.sw.fire("controllerchange");
+      dom.sw.fire("controllerchange");
+      assert.equal(dom.reloads, 1);
+    } finally {
+      release();
+      handle.dispose();
+    }
+  });
+
+  it("a second owner's claim keeps the deferral armed until it also releases", async () => {
+    const dom = installDom();
+    const { handle, worker } = await handleWithWaiting(dom);
+    const releaseA = claimUpdateBlock("test-a");
+    const releaseB = claimUpdateBlock("test-b");
+    try {
+      assert.equal(handle.applyUpdate(), false);
+      releaseA();
+      assert.deepEqual(worker.posted, []);
+      assert.equal(handle.isUpdateDeferred(), true);
+      releaseB();
+      assert.deepEqual(worker.posted, [{ type: "SKIP_WAITING" }]);
+    } finally {
+      releaseA();
+      releaseB();
+      handle.dispose();
+    }
+  });
+
+  it("cancelDeferredUpdate prevents the deferred SKIP_WAITING", async () => {
+    const dom = installDom();
+    const { handle, worker } = await handleWithWaiting(dom);
+    const release = claimUpdateBlock("test-case");
+    try {
+      assert.equal(handle.applyUpdate(), false);
+      handle.cancelDeferredUpdate();
+      assert.equal(handle.isUpdateDeferred(), false);
+      release();
+      assert.deepEqual(worker.posted, []);
+      assert.equal(dom.reloads, 0);
+    } finally {
+      release();
+      handle.dispose();
+    }
+  });
+
+  it("dispose prevents the deferred SKIP_WAITING", async () => {
+    const dom = installDom();
+    const { handle, worker } = await handleWithWaiting(dom);
+    const release = claimUpdateBlock("test-case");
+    try {
+      assert.equal(handle.applyUpdate(), false);
+      handle.dispose();
+      assert.equal(handle.isUpdateDeferred(), false);
+      release();
+      assert.deepEqual(worker.posted, []);
+      assert.equal(dom.reloads, 0);
+    } finally {
+      release();
+    }
+  });
+
+  it("subscribers hear deferral flips through the handle", async () => {
+    const dom = installDom();
+    const { handle } = await handleWithWaiting(dom);
+    const release = claimUpdateBlock("test-case");
+    const seen: boolean[] = [];
+    const unsubscribe = handle.subscribe(() => seen.push(handle.isUpdateDeferred()));
+    try {
+      handle.applyUpdate();
+      assert.deepEqual(seen, [true]);
+      handle.cancelDeferredUpdate();
+      assert.deepEqual(seen, [true, false]);
+    } finally {
+      unsubscribe();
+      release();
+      handle.dispose();
+    }
+  });
+
+  it("applyUpdate while unblocked still posts immediately and returns true", async () => {
+    const dom = installDom();
+    const { handle, worker } = await handleWithWaiting(dom);
+    try {
+      assert.equal(handle.applyUpdate(), true);
+      assert.equal(handle.isUpdateDeferred(), false);
+      assert.deepEqual(worker.posted, [{ type: "SKIP_WAITING" }]);
+    } finally {
+      handle.dispose();
+    }
   });
 });

@@ -467,10 +467,12 @@ async function readShareTestInputs(
 }
 
 /**
- * Mirrors sessionShareText() for the session payload: the approved 3-line
- * contract (kept byte-identical for identical inputs), then one line per
- * played difficulty mode (easy → medium → hard), then one line of
- * per-region totals in first-seen order.
+ * Mirrors sessionShareText() for the session payload, as composed by
+ * withShareLink: the approved contract lines (kept byte-identical for
+ * identical inputs), then one line per played difficulty mode
+ * (easy → medium → hard), then one line of per-region totals in
+ * first-seen order, and the site URL alone on the last line (owner
+ * ruling 2026-12-09, issue #590; it used to ride on line 2).
  */
 function expectedSessionShareText(input: ShareTestInputs): string {
   const [year, month, day] = input.dateKey.split("-").map(Number);
@@ -490,7 +492,6 @@ function expectedSessionShareText(input: ShareTestInputs): string {
     input.placesPlayed > 0 ? Math.round(input.totalScore / input.placesPlayed) : 0;
   const base =
     `meridian ${when}\n` +
-    `${SHARE_SITE_URL}\n` +
     `${input.totalScore.toLocaleString("en-US")} over ${input.placesPlayed} places · ` +
     `${averagePerPlace} avg/place${streak} · ${input.regionName}`;
   const lines = [base];
@@ -517,6 +518,8 @@ function expectedSessionShareText(input: ShareTestInputs): string {
         .join(" · "),
     );
   }
+  // The link rides alone on the last line (owner ruling 2026-12-09).
+  lines.push(SHARE_SITE_URL);
   return lines.join("\n");
 }
 

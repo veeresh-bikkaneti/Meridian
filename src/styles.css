@@ -3691,6 +3691,38 @@ body:has(.why-learn-screen) {
    every rule is scoped to .subject-case-screen, and the shared
    components (ClueCard, AnswerCard) keep their own markup, content
    and behaviour. */
+/* Three-control case header (spec canvas, owner ruling
+   2026-12-09): below 768px the lockup + three controls cannot
+   share one row (measured: 388px needed, 350px at 390 and 280px
+   at 320 available), so the BAR ITSELF wraps as one flex
+   container — its background and bottom border enclose both
+   rows, and nothing header-owned renders over the page
+   background. The row element dissolves (display: contents) so
+   the bar's own children are the flex items, and the bar takes
+   over the row's vertical padding, so the rhythm — top padding,
+   row gap, bottom padding — is the bar's own. Row 1 is the
+   lockup + the back control; row 2 is the actions block at full
+   width with the exit pair right-aligned in the exit zone, at
+   the same side inset as row 1. At 768px and above none of this
+   applies: one row inside the bar, exactly as shipped. */
+@media (max-width: 767.5px) {
+  .subject-case-screen .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 34px;
+    row-gap: 10px;
+    padding: 22px 0 18px;
+  }
+  .subject-case-screen .site-header-row {
+    display: contents;
+  }
+  .subject-case-screen .site-header-actions {
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+}
 .subject-case-screen .mode-card {
   background: #fdfbf3;
   border: 1px solid #e3d9c3;

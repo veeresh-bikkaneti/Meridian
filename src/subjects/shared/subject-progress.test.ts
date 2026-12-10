@@ -517,6 +517,7 @@ const kitTypes = read("../kit/types.ts");
     assert.ok(!subjectCase.includes("resume-case-button"), "the case header carries no detective resume");
     assert.ok(!subjectCase.includes("end-game-button"), "the case header carries no End game");
     assert.ok(subjectCase.includes('data-testid="save-and-exit-button"'), "the case header's exit is Save and exit");
+    assert.ok(subjectCase.includes('data-testid="case-back-to-subjects"'), "the case header carries the labelled way back to the cards");
     assert.ok(subjectCase.includes('openerTestId="case-start-over"'), "the case header carries its band-scoped Start over");
     assert.ok(
       subjectCase.includes("clearBandSubjectProgress("),

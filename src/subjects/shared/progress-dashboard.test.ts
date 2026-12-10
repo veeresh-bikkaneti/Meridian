@@ -117,7 +117,7 @@ describe("dashboardBlocks — band scoping (negative first)", () => {
     const blocks = dashboardBlocks(pickerRows(MODULES, "7-10"), {}, "7-10");
     assert.deepEqual(
       blocks.map((b) => b.id),
-      ["math", "physics", "chemistry", "general-knowledge", "social-studies", "journals"],
+      ["math", "mental-math", "physics", "chemistry", "general-knowledge", "social-studies", "journals"],
     );
     const chemistry = blocks.find((b) => b.id === "chemistry")!;
     assert.equal(chemistry.hasProgress, false);

@@ -1,0 +1,63 @@
+# Mental Math Spec — tricks to do math fast
+
+> **Mission (owner, 2026-12-09):** mental math is its own Why Learn
+> card — Mental Math and Math Olympiad combined, "since we are
+> teaching tricks to do math fast". The card is built to grow: new
+> trick families and olympiad sets arrive as records, never as new
+> wiring.
+
+## Header
+
+| Field | Value |
+|---|---|
+| Topic | Mental Math — the mental-math tricks cluster (percent cross-out, Ticket Method) as its own subject, seeded with the owner's 9-case pack |
+| Status | **DARK.** The module ships `released: false` (the house switch); the picker plan already carries the row, so the card reads "Coming soon". The flip is a one-line change on the owner's word, after the trick stage, the dialogue system and the card's own still land. |
+| Branch | `feat/math-tricks-records-flag` (PR #679, reworked from records-inside-math to this subject shape on the owner's 2026-12-09 ruling) |
+| Contract | I1 subject module, I2 unit items (`docs/scaling/contracts.md`) |
+| Item counts | 9 seed cases, 3 per age band (7-10 / 10-18 / 18+) |
+| Data | `src/subjects/mental-math/items.ts` (records), `answers.ts` (projection), `validate.ts` (prebuild gate), `records.test.ts` |
+
+## What a beginner needs to know
+
+- **A trick case is a game whose move is the trick's gesture** —
+  crossing out zeros, dragging chips into ticket boxes, walking a
+  decimal point. This slice is records + module only: once released,
+  the cases play as ordinary text questions (anchor round, then the
+  follow-up round) until the drag stage lands.
+- **Each record carries two rounds, not the whole case.** A record's
+  answer is one question plus one follow-up — that is all the shared
+  answer shape can hold. A trick case has more rounds, plus gesture
+  data and per-misconception dialogue triggers; those land as data
+  beside the records with the trick-stage description types. This is
+  a named schema gap, not a silent truncation.
+- **Case 1's follow-up is the two-zero round on purpose** (10% of
+  200: the shells card holds two zeros). The prototype's
+  "both zeros on one card" dialogue could never fire because no
+  round put two zeros on one card; the data is recorded now so the
+  trigger can fire when dialogue playback lands.
+- **Standards follow the registry model** — a real code or the
+  literal `"UNVERIFIED"`, never an invented one. The percent cases
+  that teach the percent standards carry them (6.RP.A.3c, 7.RP.A.3).
+  The Ticket Method is a technique, not a standard, so its records
+  carry `"UNVERIFIED"`; educator review runs after release, as with
+  the shipped subjects. All 9 records' provenance is `"UNVERIFIED"`.
+- **Growth is data.** A new case is a new record in `items.ts`
+  (families are id namespaces: `mental-math:<family>:<slug>`),
+  checked by the subject's validator and `lint:subjects`. Counts,
+  Resume, the dashboard row and band filtering all derive from the
+  records — no registry, picker or store edit per case. Each new
+  family first lands on the curriculum research branch as a dated
+  addendum (standards, misconception catalogue, educator queue);
+  production records cite it.
+- **The card art is a placeholder.** The picker still stands on
+  math's bridge still (`SUBJECT_CARD_STILLS`); Mental Math's own
+  still/film is owed before the release flip.
+
+## Later slices (each its own PR)
+
+- The shared drag stage with Case 6 ("Up, Down, Not Home") as the
+  pilot; the cases then play their gestures, not just their text.
+- The dialogue system (Teacher/Student clips on the misconception
+  triggers) for Case 6, then the remaining cases as data, 2–3 per PR.
+- The card's own still/film, then the release flip on the owner's
+  word.

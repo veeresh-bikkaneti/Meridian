@@ -11,6 +11,7 @@ import { PageShell } from "@/components/ui/page-shell";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { FlagImg } from "@/components/ui/flag-img";
 import { flagEntry } from "@/lib/flag-registry";
+import { claimUpdateBlock } from "@/lib/update-gate";
 import { PackShelf } from "@/components/ui/pack-shelf";
 import {
   FIRST_PACK_ID,
@@ -162,6 +163,14 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
   // the hook stays above the fail-closed early return.
   const caseIndexNow = store.caseIndex;
   const revealedNow = store.current?.revealed ?? false;
+  // Mid-game update block: a case is in progress from the moment this
+  // screen opens until its reveal — hold the gate claim for exactly
+  // that span, so an accepted PWA update defers to the reveal (or to
+  // the player leaving) instead of reloading mid-case.
+  useEffect(() => {
+    if (revealedNow) return;
+    return claimUpdateBlock("coldtrail-case");
+  }, [revealedNow]);
   useEffect(() => {
     if (revealedNow && !prevRevealedRef.current) resultHeadingRef.current?.focus();
     prevRevealedRef.current = revealedNow;

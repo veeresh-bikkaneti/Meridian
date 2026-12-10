@@ -195,6 +195,7 @@ import {
   type ChallengeRoute,
   type ChallengeWinner,
 } from "@/game/challenge";
+import { withShareLink } from "@/game/share-action";
 import {
   challengeRouteTuple,
   readRouteAttempts,
@@ -1459,12 +1460,14 @@ export function PlayLoaded({
       ? {
           url: `${origin}${fresh.fragment}`,
           label: `New route in ${fresh.regionName} instead`,
-          text: buildFreshChallengeShareText({
-            placeCount: fresh.placeCount,
-            regionName: fresh.regionName,
-            radiusKm: fresh.radiusKm,
-            url: `${origin}${fresh.fragment}`,
-          }),
+          text: withShareLink(
+            buildFreshChallengeShareText({
+              placeCount: fresh.placeCount,
+              regionName: fresh.regionName,
+              radiusKm: fresh.radiusKm,
+            }),
+            `${origin}${fresh.fragment}`,
+          ),
         }
       : null;
     if (exact) {
@@ -1484,13 +1487,15 @@ export function PlayLoaded({
               ? // The exact-with-target form (§Q3): the score hook is
                 // the block's own attested number, so the words and
                 // the wire can never disagree.
-                exactRouteTargetShareText({
-                  senderScore: summaryWinner.senderScore,
-                  placeCount: exact.placeCount,
-                  regionName: exact.regionName,
-                  radiusKm: exact.radiusKm,
-                  url: `${origin}${exact.fragment}`,
-                })
+                withShareLink(
+                  exactRouteTargetShareText({
+                    senderScore: summaryWinner.senderScore,
+                    placeCount: exact.placeCount,
+                    regionName: exact.regionName,
+                    radiusKm: exact.radiusKm,
+                  }),
+                  `${origin}${exact.fragment}`,
+                )
               : `Play the same ${exact.placeCount} places ${regionPhrase}! I scored ${sessionTotal.toLocaleString("en-US")}.\n${CHALLENGE_VERSION_LINE}\n${origin}${exact.fragment}`,
         },
         secondary: freshSecondary,
@@ -1694,12 +1699,14 @@ export function PlayLoaded({
   const runChallengePreviewEl = runChallengePreview ? (() => {
     const creation = runChallengePreview;
     const url = `${window.location.origin}${window.location.pathname}${creation.fragment}`;
-    const text = buildFreshChallengeShareText({
-      placeCount: creation.placeCount,
-      regionName: creation.regionName,
-      radiusKm: creation.radiusKm,
+    const text = withShareLink(
+      buildFreshChallengeShareText({
+        placeCount: creation.placeCount,
+        regionName: creation.regionName,
+        radiusKm: creation.radiusKm,
+      }),
       url,
-    });
+    );
     return (
       <div
         className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"

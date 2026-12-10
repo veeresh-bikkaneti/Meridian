@@ -8,10 +8,12 @@ import { serveBuiltArtifact } from "./helpers";
  * - A reload inside a case lands on Home, never back inside the case
  *   (the tap-in screens are session-only; boot always lands Home).
  * - The case screen carries the subjects controls in its header
- *   bar: "Meridian home" (the brand home control), then "Save and
- *   exit" (back to the picker, progress kept) and the band-scoped
- *   "Start over" (Slice 3, issue #695). "End game" no longer
- *   renders on subjects case screens.
+ *   bar: "Meridian home" (the brand home control), then "← All
+ *   subjects" in the back slot (the labelled way back to the
+ *   picker, progress kept; spec canvas, 2026-12-09), "Save and
+ *   exit" (also back to the picker, progress kept) and the
+ *   band-scoped "Start over" (Slice 3, issue #695). "End game" no
+ *   longer renders on subjects case screens.
  * - The picker carries the game's global "Start over" reset
  *   beside the age picker in the hero card (Slice 3, D6), plus
  *   Home's grown-ups entry in the footer: the gate opens, and
@@ -141,6 +143,22 @@ test("a case opens at the top: its opening content rests fully below the header"
   });
   expect(boxes).not.toBeNull();
   expect(boxes!.contentTop).toBeGreaterThanOrEqual(boxes!.headerBottom);
+  expect(errors).toEqual([]);
+});
+
+test("the case header's back control lands on the picker (spec canvas, 2026-12-09)", async ({
+  page,
+  context,
+}) => {
+  await setup(context);
+  const errors = watchErrors(page);
+  await openCase(page);
+  const back = page.getByTestId("case-back-to-subjects");
+  await expect(back).toBeVisible();
+  await expect(back).toHaveText(/All subjects/);
+  await back.click();
+  await expect(page.getByTestId("subject-picker")).toBeVisible();
+  await expect(page.getByTestId("math-case")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

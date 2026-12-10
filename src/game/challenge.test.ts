@@ -672,16 +672,21 @@ test("package C: review creation deals only from the picked region's catalog, ne
 // #590; this pin holds the current scoreless shape until then.
 // ============================================================================
 import { buildFreshChallengeShareText } from "./challenge.ts";
+import { withShareLink } from "./share-action.ts";
 
 test("issue #590: fresh-route share text is byte-exact, scoreless, and carries the link once", () => {
   const url =
     "https://meridian.knowledgetest.workers.dev/#c=mc3.QAOBAwkFE1xUEyIaE3rBE2eFvqjre-32UA";
-  const text = buildFreshChallengeShareText({
-    placeCount: 5,
-    regionName: "India",
-    radiusKm: 385,
+  // The builder is link-free; the composer attaches the link last.
+  // The composed text below is the byte-exact shipped form.
+  const text = withShareLink(
+    buildFreshChallengeShareText({
+      placeCount: 5,
+      regionName: "India",
+      radiusKm: 385,
+    }),
     url,
-  });
+  );
   assert.equal(
     text,
     "Challenge a friend! 🎯 5 places · India · 385 km circle. Same places, same circle for everyone.\n" +

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { afterEach, before, describe, it } from "node:test";
-import { nativeShareData, shareScore, sessionShareText, SHARE_URL } from "./share-action.ts";
+import { nativeShareData, shareScore, sessionShareText, withShareLink, SHARE_URL } from "./share-action.ts";
 import { buildFreshChallengeShareText } from "./challenge.ts";
 import { exactRouteTargetShareText } from "./challenge-verdict.ts";
 import { preloadSession } from "./session-facade.ts";
@@ -96,7 +96,7 @@ describe("shareScore — Web Share path", () => {
     assert.equal("url" in (calls[0] as object), false);
   });
 
-  it("passes url to navigator.share when the text does not contain it", async () => {
+  it("composes the link into the text when the text does not contain it — payload carries no url field", async () => {
     const calls: unknown[] = [];
     setNavigator({
       share: async (payload: unknown) => {
@@ -107,7 +107,11 @@ describe("shareScore — Web Share path", () => {
     const text = "Challenge a friend! Same places, same circle for everyone.";
     const outcome = await shareScore({ title: "Meridian challenge", text, url: SHARE_URL });
     assert.equal(outcome, "shared");
-    assert.deepEqual(calls, [{ title: "Meridian challenge", text, url: SHARE_URL }]);
+    // shareScore composes once through withShareLink (issue #590): the
+    // link rides at the end of the text, so nativeShareData omits the
+    // separate url field — the payload is exactly {title, text}.
+    assert.deepEqual(calls, [{ title: "Meridian challenge", text: `${text}\n${SHARE_URL}` }]);
+    assert.equal("url" in (calls[0] as object), false);
   });
 
   it("user-dismissed share sheet (AbortError) reports cancelled and stays quiet", async () => {
@@ -171,7 +175,9 @@ describe("shareScore — Web Share path", () => {
     });
     const outcome = await shareScore({ title: "t", text: "the text", url: SHARE_URL });
     assert.equal(outcome, "copied");
-    assert.deepEqual(written, ["the text"]);
+    // The clipboard writes the composed text — the same bytes the
+    // share sheet would have carried (issue #590).
+    assert.deepEqual(written, [`the text\n${SHARE_URL}`]);
   });
 });
 
@@ -191,7 +197,7 @@ describe("shareScore — clipboard fallback", () => {
     assert.deepEqual(written, [text]);
   });
 
-  it("writes the exact text when navigator.share is unavailable", async () => {
+  it("writes the composed text (link attached last) when navigator.share is unavailable", async () => {
     const written: string[] = [];
     setNavigator({
       clipboard: {
@@ -202,7 +208,7 @@ describe("shareScore — clipboard fallback", () => {
     });
     const outcome = await shareScore({ title: "t", text: "the text", url: SHARE_URL });
     assert.equal(outcome, "copied");
-    assert.deepEqual(written, ["the text"]);
+    assert.deepEqual(written, [`the text\n${SHARE_URL}`]);
   });
 
   it("a rejecting clipboard reports failed", async () => {
@@ -225,16 +231,25 @@ describe("shareScore — clipboard fallback", () => {
 });
 
 describe("sessionShareText — session payload contract", () => {
-  it("shares session totals in Veeresh's approved 3-line format", () => {
-    const text = sessionShareText({ summary, regionName: "Nebraska", dateKey: "2026-10-03", now });
+  it("shares session totals in Veeresh's approved format, link on the last line", () => {
+    // The payload is the composed text: builder lines, then the link
+    // alone on the last line (owner ruling 2026-12-09, issue #590 —
+    // the link used to ride on line 2).
+    const text = withShareLink(
+      sessionShareText({ summary, regionName: "Nebraska", dateKey: "2026-10-03", now }),
+      SHARE_URL,
+    );
     assert.equal(
       text,
-      "meridian October 3\nhttps://meridian.knowledgetest.workers.dev/\n12,480 over 60 places · 208 avg/place · 🔥 14 best streak · Nebraska",
+      "meridian October 3\n12,480 over 60 places · 208 avg/place · 🔥 14 best streak · Nebraska\nhttps://meridian.knowledgetest.workers.dev/",
     );
   });
 
   it("contains the game URL and carries no per-place data", () => {
-    const text = sessionShareText({ summary, regionName: "Globe", dateKey: "2026-10-03", now });
+    const text = withShareLink(
+      sessionShareText({ summary, regionName: "Globe", dateKey: "2026-10-03", now }),
+      SHARE_URL,
+    );
     assert.ok(text.includes(BRAND.siteUrl), "payload must carry the game URL");
     // No emoji strip: the session banks totals only, never per-place scores.
     // (`u` flag: without it, the class matches lone surrogates — 🔥's high
@@ -257,32 +272,38 @@ describe("sessionShareText — session payload contract", () => {
 });
 
 describe("sessionShareText — build origin", () => {
-  it("Pages build share carries the Workers link (owner ruling 2026-11-09)", () => {
-    const text = sessionShareText({
-      summary,
-      regionName: "Nebraska",
-      dateKey: "2026-10-03",
-      now,
-      baseUrl: "/Meridian/",
-    });
+  it("Pages build share carries the Workers link, last (owner rulings 2026-11-09, 2026-12-09)", () => {
+    const text = withShareLink(
+      sessionShareText({
+        summary,
+        regionName: "Nebraska",
+        dateKey: "2026-10-03",
+        now,
+        baseUrl: "/Meridian/",
+      }),
+      SHARE_URL,
+    );
     assert.equal(
       text,
-      "meridian October 3\nhttps://meridian.knowledgetest.workers.dev/\n12,480 over 60 places · 208 avg/place · 🔥 14 best streak · Nebraska",
+      "meridian October 3\n12,480 over 60 places · 208 avg/place · 🔥 14 best streak · Nebraska\nhttps://meridian.knowledgetest.workers.dev/",
     );
     assert.equal(text.includes("github.io"), false);
   });
 
   it("Workers build share carries the Workers link, never Pages", () => {
-    const text = sessionShareText({
-      summary,
-      regionName: "Nebraska",
-      dateKey: "2026-10-03",
-      now,
-      baseUrl: "/",
-    });
+    const text = withShareLink(
+      sessionShareText({
+        summary,
+        regionName: "Nebraska",
+        dateKey: "2026-10-03",
+        now,
+        baseUrl: "/",
+      }),
+      SHARE_URL,
+    );
     assert.equal(
       text,
-      "meridian October 3\nhttps://meridian.knowledgetest.workers.dev/\n12,480 over 60 places · 208 avg/place · 🔥 14 best streak · Nebraska",
+      "meridian October 3\n12,480 over 60 places · 208 avg/place · 🔥 14 best streak · Nebraska\nhttps://meridian.knowledgetest.workers.dev/",
     );
     assert.equal(text.includes("github.io"), false);
   });
@@ -314,22 +335,28 @@ describe("sessionShareText — cumulative breakdown", () => {
     ],
   };
 
-  it("appends one line per played difficulty and one region line, after the 3-line contract", () => {
-    const text = sessionShareText({ summary: mixed, regionName: "Nebraska", dateKey: "2026-10-03", now });
+  it("appends one line per played difficulty and one region line, after the contract lines, link last", () => {
+    const text = withShareLink(
+      sessionShareText({ summary: mixed, regionName: "Nebraska", dateKey: "2026-10-03", now }),
+      SHARE_URL,
+    );
     assert.equal(
       text,
       "meridian October 3\n" +
-        "https://meridian.knowledgetest.workers.dev/\n" +
         "473 over 12 places · 39 avg/place · 🔥 3 best streak · Nebraska\n" +
         "Easy 8/10 (80%) · 240 pts\n" +
         "Medium 2/2 (100%) · 233 pts\n" +
-        "Nebraska 300 · Texas 173",
+        "Nebraska 300 · Texas 173\n" +
+        "https://meridian.knowledgetest.workers.dev/",
     );
   });
 
   it("omits unplayed difficulty modes — never shows them as 0%", () => {
-    const text = sessionShareText({ summary: mixed, regionName: "Nebraska", dateKey: "2026-10-03", now });
-    const breakdownLines = text.split("\n").slice(3);
+    const text = withShareLink(
+      sessionShareText({ summary: mixed, regionName: "Nebraska", dateKey: "2026-10-03", now }),
+      SHARE_URL,
+    );
+    const breakdownLines = text.split("\n").filter((l) => /^(Easy|Medium|Hard) /.test(l));
     assert.ok(
       !breakdownLines.some((line) => line.startsWith("Hard ")),
       "unplayed Hard must not appear in the share text",
@@ -338,19 +365,25 @@ describe("sessionShareText — cumulative breakdown", () => {
   });
 
   it("omits the region line when no region was played", () => {
-    const text = sessionShareText({
-      summary: { ...mixed, regions: [] },
-      regionName: "Nebraska",
-      dateKey: "2026-10-03",
-      now,
-    });
-    assert.equal(text.split("\n").length, 5, "3 contract lines + 2 difficulty lines, no region line");
+    const text = withShareLink(
+      sessionShareText({
+        summary: { ...mixed, regions: [] },
+        regionName: "Nebraska",
+        dateKey: "2026-10-03",
+        now,
+      }),
+      SHARE_URL,
+    );
+    assert.equal(text.split("\n").length, 5, "2 contract lines + 2 difficulty lines + the link line, no region line");
     assert.ok(!text.includes("Nebraska 300"), "no region line without played regions");
   });
 
   it("breakdown lines add no emoji beyond the contract line's streak flame", () => {
-    const text = sessionShareText({ summary: mixed, regionName: "Nebraska", dateKey: "2026-10-03", now });
-    const breakdown = text.split("\n").slice(3).join("\n");
+    const text = withShareLink(
+      sessionShareText({ summary: mixed, regionName: "Nebraska", dateKey: "2026-10-03", now }),
+      SHARE_URL,
+    );
+    const breakdown = text.split("\n").slice(2, -1).join("\n");
     // Emoji / pictograph ranges — the "·", "—" and "%" separators are plain text.
     assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(breakdown), "breakdown lines must be emoji-free");
   });
@@ -388,16 +421,21 @@ describe("sessionShareText — cumulative breakdown", () => {
     bank("country", "medium", "ca", "Canada", 73, true, 2);
 
     const summary = summarizeSession(session);
-    const text = sessionShareText({ summary, regionName: "Nebraska", dateKey: "2026-10-03", now });
+    const text = withShareLink(
+      sessionShareText({ summary, regionName: "Nebraska", dateKey: "2026-10-03", now }),
+      SHARE_URL,
+    );
     const lines = text.split("\n");
 
-    // The approved 3-line contract stays byte-identical for identical inputs.
+    // The contract lines stay byte-identical for identical inputs; the
+    // link rides alone on the last line (owner ruling 2026-12-09).
     assert.equal(
-      lines.slice(0, 3).join("\n"),
-      `meridian October 3\nhttps://meridian.knowledgetest.workers.dev/\n` +
+      lines.slice(0, 2).join("\n"),
+      `meridian October 3\n` +
         `${summary.totalScore.toLocaleString("en-US")} over ${summary.placesPlayed} places · ` +
         `${summary.averagePerPlace} avg/place · 🔥 ${summary.bestStreak} best streak · Nebraska`,
     );
+    assert.equal(lines[lines.length - 1], BRAND.siteUrl, "the link rides alone on the last line");
 
     // Every played difficulty mode renders its summary numbers verbatim,
     // in easy → medium → hard order; unplayed modes render nothing.
@@ -442,10 +480,10 @@ describe("sessionShareText — cumulative breakdown", () => {
       .join(" · ");
     assert.ok(lines.includes(expectedRegionLine), "region line must match the summary's per-region scores");
 
-    // Totals on line 3 are the summary's own totals — nothing recomputed.
-    assert.ok(lines[2].includes(summary.totalScore.toLocaleString("en-US")));
-    assert.ok(lines[2].includes(`${summary.placesPlayed} places`));
-    assert.ok(lines[2].includes(`${summary.averagePerPlace} avg/place`));
+    // Totals on the totals line are the summary's own totals — nothing recomputed.
+    assert.ok(lines[1].includes(summary.totalScore.toLocaleString("en-US")));
+    assert.ok(lines[1].includes(`${summary.placesPlayed} places`));
+    assert.ok(lines[1].includes(`${summary.averagePerPlace} avg/place`));
   });
 });
 
@@ -464,14 +502,16 @@ describe("challenge share texts through shareScore — #590 AC1 payload, AC3 sur
     });
     // Every fresh-creation surface (picker preview, mid-run/reveal
     // preview, summary and completion "new route" secondaries) emits
-    // this builder's text — pinning it here pins what those surfaces
-    // hand the share sheet.
-    const text = buildFreshChallengeShareText({
-      placeCount: 5,
-      regionName: "India",
-      radiusKm: 385,
-      url: challengeUrl,
-    });
+    // this builder's text, composed with the link last — pinning it
+    // here pins what those surfaces hand the share sheet.
+    const text = withShareLink(
+      buildFreshChallengeShareText({
+        placeCount: 5,
+        regionName: "India",
+        radiusKm: 385,
+      }),
+      challengeUrl,
+    );
     const outcome = await shareScore({
       title: "Meridian friend challenge",
       text,
@@ -494,13 +534,15 @@ describe("challenge share texts through shareScore — #590 AC1 payload, AC3 sur
     });
     // The summary share for a route the sender played (winner block
     // minted) emits the scored exact-route text — never the fresh text.
-    const text = exactRouteTargetShareText({
-      senderScore: 955,
-      placeCount: 5,
-      regionName: "India",
-      radiusKm: 385,
-      url: challengeUrl,
-    });
+    const text = withShareLink(
+      exactRouteTargetShareText({
+        senderScore: 955,
+        placeCount: 5,
+        regionName: "India",
+        radiusKm: 385,
+      }),
+      challengeUrl,
+    );
     const outcome = await shareScore({
       title: "Meridian friend challenge",
       text,
@@ -522,12 +564,14 @@ describe("challenge share texts through shareScore — #590 AC1 payload, AC3 sur
         },
       },
     });
-    const text = buildFreshChallengeShareText({
-      placeCount: 5,
-      regionName: "India",
-      radiusKm: 385,
-      url: challengeUrl,
-    });
+    const text = withShareLink(
+      buildFreshChallengeShareText({
+        placeCount: 5,
+        regionName: "India",
+        radiusKm: 385,
+      }),
+      challengeUrl,
+    );
     const outcome = await shareScore({
       title: "Meridian friend challenge",
       text,

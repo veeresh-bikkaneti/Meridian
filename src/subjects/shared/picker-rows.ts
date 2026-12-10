@@ -17,6 +17,7 @@ export type PlannedSubject = { id: string; title: string };
  * a row reads ready or coming-soon from the released module alone. */
 export const PLANNED_SUBJECTS: readonly PlannedSubject[] = [
   { id: "math", title: "Math" },
+  { id: "mental-math", title: "Mental Math" },
   { id: "physics", title: "Physics" },
   { id: "chemistry", title: "Chemistry" },
   { id: "general-knowledge", title: "General knowledge" },

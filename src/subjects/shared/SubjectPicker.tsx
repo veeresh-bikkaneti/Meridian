@@ -77,6 +77,7 @@ import AgeBandControl from "@/components/ui/AgeBandControl";
 import { ResetHistoryControl } from "@/components/ui/reset-history-control";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { withChunkTimeout } from "@/lib/chunk-timeout";
+import { claimUpdateBlock } from "@/lib/update-gate";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { CardFilm } from "@/components/ui/card-film";
 import type { CelebrationSpec } from "@/components/ui/celebration-copy";
@@ -96,7 +97,7 @@ import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { Pill } from "@/components/ui/pill";
-import { ArrowRight, Atom, BookOpen, Calculator, FlaskConical, Globe2, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, Atom, BookOpen, Calculator, FlaskConical, Globe2, Users, Zap, type LucideIcon } from "lucide-react";
 import { WhyLearnHero } from "./WhyLearnHero";
 import { WhyLearnDrift } from "./WhyLearnDrift";
 import { WhyLearnWorld } from "./WhyLearnWorld";
@@ -109,6 +110,7 @@ const RISE_DELAYS_MS = [150, 340, 580, 860, 1180, 1540];
 /** Decorative card icons by subject id (aria-hidden; the name is the text). */
 const SUBJECT_ICONS: Record<string, LucideIcon> = {
   math: Calculator,
+  "mental-math": Zap,
   physics: Atom,
   chemistry: FlaskConical,
   "general-knowledge": Globe2,
@@ -120,6 +122,7 @@ const SUBJECT_ICONS: Record<string, LucideIcon> = {
  *  blend, 2026-11-13): short, neutral, factual; the owner may reword. */
 const SUBJECT_ONE_LINERS: Record<string, string> = {
   math: "Why triangles hold up bridges",
+  "mental-math": "Math Olympiad — tricks to do math fast",
   physics: "Why a ball always comes back down",
   chemistry: "Why bread rises and iron rusts",
   "general-knowledge": "Why places are where they are",
@@ -198,6 +201,13 @@ export default function SubjectPicker({
   }, [subScreen]);
 
   useEffect(() => onSubjectProgressChanged(() => setSubjectProgress(readSubjectProgress())), []);
+  // Mid-game update block: while a case is open, hold the gate claim
+  // so an accepted PWA update defers to Save and exit (or the case
+  // otherwise closing) instead of reloading the player out of it.
+  useEffect(() => {
+    if (!opened) return;
+    return claimUpdateBlock("subject-case");
+  }, [opened]);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const bandBarRef = useRef<HTMLDivElement | null>(null);
 

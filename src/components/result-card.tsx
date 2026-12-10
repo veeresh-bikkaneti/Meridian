@@ -10,7 +10,7 @@ import { bubbleHeaderText } from "@/game/question-label";
 import { summarizeRun, type Run } from "@/game/run";
 import { formatBreakdown, comboForStreak, formatFactor } from "@/game/scoring";
 import { shareText } from "@/game/share";
-import { SHARE_URL } from "@/game/share-action";
+import { SHARE_URL, withShareLink } from "@/game/share-action";
 import { ShareButton } from "./ui/share-button";
 import type { Starter } from "@/game/starters";
 import { Button } from "@/components/ui/button";
@@ -136,15 +136,20 @@ function GrowthLine({ line }: { line: string | null | undefined }) {
 }
 
 function ShareResult({ run, copyVariant = "primary" }: { run: Run; copyVariant?: "primary" | "secondary" }) {  const summary = summarizeRun(run);
-  const line = shareText({
-    regionName: run.regionName,
-    dateKey: run.dateKey,
-    totalScore: summary.totalScore,
-    placesPlayed: summary.placesPlayed,
-    averagePerPlace: summary.averagePerPlace,
-    bestStreak: run.bestStreak,
-    scores: run.results.map((r) => r.score),
-  });
+  // Composed here so the <pre> preview below shows the exact text the
+  // share sheet and clipboard carry, link last (issue #590).
+  const line = withShareLink(
+    shareText({
+      regionName: run.regionName,
+      dateKey: run.dateKey,
+      totalScore: summary.totalScore,
+      placesPlayed: summary.placesPlayed,
+      averagePerPlace: summary.averagePerPlace,
+      bestStreak: run.bestStreak,
+      scores: run.results.map((r) => r.score),
+    }),
+    SHARE_URL,
+  );
   return (
     <div className="flex flex-col gap-3">
       <BoundedText

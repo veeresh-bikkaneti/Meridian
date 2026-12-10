@@ -13,12 +13,14 @@ import { PlaceNameText } from "@/components/ui/place-name";
 import { FlagImg } from "@/components/ui/flag-img";
 import { flagEntry } from "@/lib/flag-registry";
 import { isEnabled } from "@/lib/flags";
+import { claimUpdateBlock } from "@/lib/update-gate";
 import { numberWord } from "@/lib/number-words";
 import { buildDetectiveHostProps } from "./detective/detective-host-props";
 import { GradeChip } from "@/components/ui/grade-chip";
 import { ScrollCue, useMoreBelow } from "@/components/ui/scroll-cue";
 import { BRAND } from "@/game/brand";
 import { shareLoopText } from "@/game/share";
+import { withShareLink } from "@/game/share-action";
 import { isNewBuildDeployed, staleRefreshRecentlyUsed } from "@/game/build-staleness";
 import { getRaw } from "../../platform/transport/browser-transport.ts";
 import { writeSessionItem } from "../../platform/storage/browser-storage.ts";
@@ -865,6 +867,14 @@ export function LoopScreen({
   };
 
   const current = store?.current ?? null;
+  // Mid-game update block: while this case is playing, hold the gate
+  // claim so an accepted PWA update defers to the case boundary (won,
+  // lost, or the player leaves) instead of reloading mid-case.
+  const currentStatus = current?.status;
+  useEffect(() => {
+    if (currentStatus !== "playing") return;
+    return claimUpdateBlock("loop-case");
+  }, [currentStatus]);
   const caseNo = store ? caseNumber(store) : 1;
   // Pack sidecar: when the open mystery came from a pack deck, load that
   // pack's loop-meta for its briefing line and pairing blurb. The key is
@@ -2232,13 +2242,18 @@ function ShareLoop({
   // The share date is the UTC completion date stamped when the mystery
   // ended — not the deal date, not the clock at share time.
   const dateKey = puzzle.completedAt ?? calendarDate("UTC", new Date());
-  const text = shareLoopText({
-    dateKey,
-    status: puzzle.status,
-    guesses: puzzle.guesses,
-    streak,
-    bestStreak,
-  });
+  // Composed here so the failure-fallback preview below shows the
+  // exact text the share sheet and clipboard carry, link last (#590).
+  const text = withShareLink(
+    shareLoopText({
+      dateKey,
+      status: puzzle.status,
+      guesses: puzzle.guesses,
+      streak,
+      bestStreak,
+    }),
+    BRAND.siteUrl,
+  );
 
   return (
     <div className="flex flex-col gap-3">

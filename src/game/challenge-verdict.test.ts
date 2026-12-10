@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { withShareLink } from "./share-action.ts";
 import {
   NEAR_MISS_MAX_SHORTFALL,
   VERDICT_HEADLINES,
@@ -122,7 +123,12 @@ test("receipts: the five byte-exact forms; a loss carries no margin number", () 
     "🎯 I scored 800 on this Nebraska route — beat that!",
   );
   assert.equal(
-    exactRouteTargetShareText({ senderScore: 955, placeCount: 10, regionName: "Nebraska", radiusKm: 87, url: "https://x/#c=mc3.AA" }),
+    // Link-free builder + the composer: the composed text is the
+    // byte-exact shipped form, link alone on the last line.
+    withShareLink(
+      exactRouteTargetShareText({ senderScore: 955, placeCount: 10, regionName: "Nebraska", radiusKm: 87 }),
+      "https://x/#c=mc3.AA",
+    ),
     "🎯 I scored 955 on this Nebraska route — 10 places, 87 km circle. Beat that! " +
       "Same places, same circle for everyone.\n(Link opens in the Meridian app — newest version.)\nhttps://x/#c=mc3.AA",
   );
