@@ -20,7 +20,7 @@ import {
 import {
   type SessionSummary,
 } from "@/game/session";
-import { SHARE_URL, sessionShareText } from "@/game/share-action";
+import { SHARE_URL, sessionShareText, withShareLink } from "@/game/share-action";
 import { LEARNING_COPY, type GrowthSummary } from "@/game/learning";
 import { REVIEW_DECK_COPY } from "@/game/review-deck";
 import { Button } from "@/components/ui/button";
@@ -167,8 +167,10 @@ export function RunSummaryCard(props: {
     }
   };
   // Session totals only — no per-place emoji strip; the session banks
-  // totals, never per-place scores (see sessionShareText).
-  const text = sessionShareText({ summary, regionName, dateKey });
+  // totals, never per-place scores (see sessionShareText). Composed
+  // here so the failure-fallback preview below shows the exact text
+  // the share sheet and clipboard carry, link last (issue #590).
+  const text = withShareLink(sessionShareText({ summary, regionName, dateKey }), SHARE_URL);
   // Breakdowns render from the same summary object the share text uses —
   // unplayed difficulty modes are omitted (never shown as 0%), and region
   // names come from the session verbatim.

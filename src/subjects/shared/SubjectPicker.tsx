@@ -77,6 +77,7 @@ import AgeBandControl from "@/components/ui/AgeBandControl";
 import { ResetHistoryControl } from "@/components/ui/reset-history-control";
 import type { ResetHistoryResult } from "@/game/reset-history";
 import { withChunkTimeout } from "@/lib/chunk-timeout";
+import { claimUpdateBlock } from "@/lib/update-gate";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { CardFilm } from "@/components/ui/card-film";
 import type { CelebrationSpec } from "@/components/ui/celebration-copy";
@@ -184,6 +185,13 @@ export default function SubjectPicker({
   const [showDashboard, setShowDashboard] = useState(false);
 
   useEffect(() => onSubjectProgressChanged(() => setSubjectProgress(readSubjectProgress())), []);
+  // Mid-game update block: while a case is open, hold the gate claim
+  // so an accepted PWA update defers to Save and exit (or the case
+  // otherwise closing) instead of reloading the player out of it.
+  useEffect(() => {
+    if (!opened) return;
+    return claimUpdateBlock("subject-case");
+  }, [opened]);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const bandBarRef = useRef<HTMLDivElement | null>(null);
 

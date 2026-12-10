@@ -1,0 +1,427 @@
+/* =====================================================================
+   Roadmap progress bar (ProgressDashboard.tsx): each dashboard row's
+   progress as a game-style LIFE bar — a parchment road with a dotted
+   trail and segment ticks, a glossy green fill at the exact percent,
+   a line-craft runner riding the fill's leading edge, and a chequered
+   finish flag at 100%. Scoped to .roadmap* classes (dashboard rows
+   only) and imported by ProgressDashboard so it ships inside the lazy
+   subjects chunk, never the entry bundle. Under reduced motion every
+   animation rests at the true final state.
+   ===================================================================== */
+
+.roadmap-pct {
+  margin-left: auto;
+  color: #54696e;
+  font-size: 0.85rem;
+}
+.roadmap-pct strong {
+  color: #14532d;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  margin-right: 0.3rem;
+  vertical-align: -0.12em;
+}
+
+.roadmap {
+  position: relative;
+  height: 82px;
+  margin-top: 2px;
+}
+
+/* --- the road --- */
+.roadmap-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 26px;
+  border-radius: 999px;
+  border: 2px solid #175c26;
+  background: linear-gradient(180deg, #ece3cb, #ddd1b0);
+  box-shadow:
+    inset 0 3px 7px rgba(96, 74, 20, 0.38),
+    inset 0 -2px 3px rgba(255, 252, 240, 0.55),
+    0 2px 0 rgba(27, 43, 49, 0.14);
+  overflow: hidden;
+}
+.roadmap-dots {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 50%;
+  border-top: 3px dotted rgba(101, 84, 44, 0.5);
+  transform: translateY(-50%);
+}
+.roadmap-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, #7ce84c 0%, #3ccb1f 52%, #1da30b 100%);
+  box-shadow:
+    inset 0 -4px 6px rgba(10, 84, 20, 0.35),
+    inset 0 2px 3px rgba(255, 255, 255, 0.5),
+    2px 0 5px rgba(20, 110, 25, 0.35);
+  animation:
+    roadmap-grow 1.15s cubic-bezier(0.22, 0.8, 0.3, 1) both,
+    roadmap-pulse 1.7s ease-in-out 1.3s infinite alternate;
+  overflow: hidden;
+}
+.roadmap-fill::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 34%;
+  left: 0;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: translateX(-160%) skewX(-14deg);
+  animation: roadmap-shine 2.9s ease-in-out 1.4s infinite;
+}
+.roadmap-ticks {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 13px,
+    rgba(18, 58, 22, 0.28) 13px 15px
+  );
+  pointer-events: none;
+}
+
+/* --- the runner --- */
+.roadmap-runner {
+  position: absolute;
+  bottom: 21px;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  z-index: 2;
+  animation: roadmap-ride 1.15s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+.roadmap-runner-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.roadmap-runner-svg .r-shadow {
+  fill: rgba(30, 40, 20, 0.22);
+  stroke: none;
+}
+.roadmap-runner-svg path,
+.roadmap-runner-svg circle,
+.roadmap-runner-svg rect {
+  stroke: #20302a;
+  stroke-width: 3.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.roadmap-runner-svg .r-face {
+  fill: #f2c894;
+}
+.roadmap-runner-svg .r-cap {
+  fill: #2fbf1a;
+}
+.roadmap-runner-svg .r-brim {
+  stroke: #1da30b;
+  stroke-width: 3.6;
+}
+.roadmap-runner-svg .r-eye {
+  fill: #20302a;
+  stroke: none;
+}
+.roadmap-runner-svg .r-shirt {
+  fill: #2fbf1a;
+}
+.roadmap-runner-svg .r-shorts {
+  fill: #20302a;
+}
+.roadmap-runner-svg .r-pack {
+  fill: #e8b64c;
+}
+.roadmap-runner-svg .r-speed path {
+  stroke: #7d9b84;
+  stroke-width: 3;
+}
+.roadmap-runner-svg .r-dust circle {
+  fill: #c9b98f;
+  stroke: none;
+}
+.roadmap-runner-svg .r-stars {
+  display: none;
+}
+.roadmap-runner-svg .r-star {
+  fill: #e8b64c;
+  stroke: #a5761f;
+  stroke-width: 1.4;
+}
+
+/* excited run cycle */
+.roadmap-runner-svg .r-bob {
+  animation: roadmap-bob 0.36s ease-in-out infinite alternate;
+}
+.roadmap-runner-svg .r-arm,
+.roadmap-runner-svg .r-leg {
+  transform-box: fill-box;
+}
+.roadmap-runner-svg .r-arm-f {
+  transform-origin: 8% 6%;
+  animation: roadmap-swing 0.36s ease-in-out infinite alternate;
+}
+.roadmap-runner-svg .r-arm-b {
+  transform-origin: 92% 6%;
+  animation: roadmap-swing 0.36s ease-in-out -0.18s infinite alternate-reverse;
+}
+.roadmap-runner-svg .r-leg-f {
+  transform-origin: 6% 4%;
+  animation: roadmap-stride 0.36s ease-in-out -0.18s infinite alternate;
+}
+.roadmap-runner-svg .r-leg-b {
+  transform-origin: 94% 4%;
+  animation: roadmap-stride 0.36s ease-in-out infinite alternate-reverse;
+}
+.roadmap-runner-svg .r-speed path {
+  stroke-dasharray: 10 14;
+  animation: roadmap-speed 0.3s linear infinite;
+}
+.roadmap-runner-svg .r-dust circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: roadmap-dust 0.54s ease-out infinite;
+}
+.roadmap-runner-svg .r-dust .r-dust-2 {
+  animation-delay: 0.18s;
+}
+.roadmap-runner-svg .r-dust .r-dust-3 {
+  animation-delay: 0.36s;
+}
+
+/* 0% — standing at the start, ready */
+.roadmap[data-state="start"] .r-bob {
+  animation: roadmap-idle 1.6s ease-in-out infinite alternate;
+}
+.roadmap[data-state="start"] .r-arm,
+.roadmap[data-state="start"] .r-leg {
+  animation: none;
+}
+.roadmap[data-state="start"] .r-speed,
+.roadmap[data-state="start"] .r-dust {
+  display: none;
+}
+
+/* 100% — at the flag, celebrating */
+.roadmap[data-state="done"] .r-bob {
+  animation: roadmap-cheer 0.52s ease-in-out infinite alternate;
+}
+.roadmap[data-state="done"] .r-arm,
+.roadmap[data-state="done"] .r-leg {
+  animation: none;
+}
+.roadmap[data-state="done"] .r-arm-f {
+  transform: rotate(-138deg);
+}
+.roadmap[data-state="done"] .r-arm-b {
+  transform: rotate(128deg);
+}
+.roadmap[data-state="done"] .r-leg-f {
+  transform: rotate(10deg);
+}
+.roadmap[data-state="done"] .r-leg-b {
+  transform: rotate(-12deg);
+}
+.roadmap[data-state="done"] .r-speed,
+.roadmap[data-state="done"] .r-dust {
+  display: none;
+}
+.roadmap[data-state="done"] .r-stars {
+  display: block;
+}
+.roadmap[data-state="done"] .r-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: roadmap-twinkle 0.8s ease-in-out infinite alternate;
+}
+.roadmap[data-state="done"] .r-star-2 {
+  animation-delay: 0.3s;
+}
+
+/* --- the finish flag --- */
+.roadmap-flag {
+  position: absolute;
+  right: 1px;
+  bottom: 21px;
+  width: 30px;
+  height: 42px;
+  z-index: 1;
+}
+.roadmap-flag-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.roadmap-flag-svg .flag-pole {
+  stroke: #20302a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+.roadmap-flag-svg .flag-ball {
+  fill: #e8b64c;
+  stroke: #a5761f;
+  stroke-width: 1.4;
+}
+.roadmap-flag-svg .flag-outline {
+  fill: #fffdf6;
+  stroke: #20302a;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.roadmap-flag-svg .flag-check {
+  fill: #20302a;
+  stroke: none;
+}
+.roadmap[data-state="done"] .flag-cloth {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: roadmap-wave 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes roadmap-grow {
+  from {
+    width: 0;
+  }
+}
+@keyframes roadmap-ride {
+  from {
+    left: 29px;
+  }
+}
+@keyframes roadmap-shine {
+  0% {
+    transform: translateX(-160%) skewX(-14deg);
+  }
+  38% {
+    transform: translateX(340%) skewX(-14deg);
+  }
+  100% {
+    transform: translateX(340%) skewX(-14deg);
+  }
+}
+@keyframes roadmap-pulse {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.13);
+  }
+}
+@keyframes roadmap-bob {
+  from {
+    transform: translateY(0.5px);
+  }
+  to {
+    transform: translateY(-3.6px);
+  }
+}
+@keyframes roadmap-idle {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1.2px);
+  }
+}
+@keyframes roadmap-cheer {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+@keyframes roadmap-swing {
+  from {
+    transform: rotate(26deg);
+  }
+  to {
+    transform: rotate(-30deg);
+  }
+}
+@keyframes roadmap-stride {
+  from {
+    transform: rotate(30deg);
+  }
+  to {
+    transform: rotate(-34deg);
+  }
+}
+@keyframes roadmap-speed {
+  from {
+    stroke-dashoffset: 24;
+    opacity: 0.95;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+}
+@keyframes roadmap-dust {
+  0% {
+    transform: scale(0.5) translateX(2px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.35) translateX(-4px);
+    opacity: 0;
+  }
+}
+@keyframes roadmap-twinkle {
+  from {
+    transform: scale(0.75) rotate(-8deg);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.15) rotate(10deg);
+    opacity: 1;
+  }
+}
+@keyframes roadmap-wave {
+  from {
+    transform: rotate(-2.5deg) skewY(-1.5deg);
+  }
+  to {
+    transform: rotate(3deg) skewY(2deg);
+  }
+}
+
+/* Reduced motion: everything rests at its true final state —
+   fill at the real %, runner standing at its position, % shown. */
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-fill,
+  .roadmap-runner,
+  .roadmap-runner-svg .r-bob,
+  .roadmap-runner-svg .r-arm,
+  .roadmap-runner-svg .r-leg,
+  .roadmap-runner-svg .r-speed path,
+  .roadmap-runner-svg .r-dust circle,
+  .roadmap-runner-svg .r-star,
+  .roadmap .flag-cloth {
+    animation: none !important;
+  }
+  .roadmap-fill::after {
+    display: none;
+  }
+  .roadmap-runner-svg .r-speed,
+  .roadmap-runner-svg .r-dust {
+    display: none;
+  }
+}

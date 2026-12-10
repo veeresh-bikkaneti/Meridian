@@ -185,19 +185,22 @@ export function passAlongReceipt(input: {
   }
 }
 
-/** The exact-match summary share text when a winner block is minted. */
+/** The exact-match summary share text when a winner block is minted.
+ * Link-free like every share-text builder (issue #590): `withShareLink`
+ * (share-action.ts) attaches the link, alone on the last line, at
+ * share/display time — the composed text is byte-identical to the form
+ * this builder used to return with the link embedded. */
 export function exactRouteTargetShareText(input: {
   senderScore: number;
   placeCount: number;
   regionName: string;
   radiusKm: number;
-  url: string;
 }): string {
   return (
     `🎯 I scored ${input.senderScore} on this ${input.regionName} route — ` +
     `${input.placeCount} places, ${input.radiusKm} km circle. Beat that! ` +
     `Same places, same circle for everyone.\n` +
-    `(Link opens in the Meridian app — newest version.)\n${input.url}`
+    `(Link opens in the Meridian app — newest version.)`
   );
 }
 

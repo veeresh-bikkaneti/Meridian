@@ -29,12 +29,24 @@ registerBrowserStorage();
 /**
  * Non-blocking "update available" toast. Appears only after the player has
  * been offered the update — tapping it activates the waiting service worker
- * and reloads once. Dismissing leaves the current game untouched; the update
- * applies on the next fresh load.
+ * and reloads once. Mid-game, the tap defers instead: the toast says the
+ * update will install as soon as the game ends, and it fires at that
+ * boundary. Dismissing leaves the current game untouched (and cancels a
+ * deferral); the update applies on the next fresh load.
  */
 function PwaUpdateToast() {
   const [handle, setHandle] = useState<PwaUpdateHandle | null>(null);
   const [dismissed, setDismissed] = useState(false);
+  const [deferred, setDeferred] = useState(false);
+
+  // Follow the handle's deferred state: it flips when the player taps
+  // "Update now" mid-game and again when the deferral fires or is
+  // cancelled.
+  useEffect(() => {
+    if (!handle) return;
+    setDeferred(handle.isUpdateDeferred());
+    return handle.subscribe(() => setDeferred(handle.isUpdateDeferred()));
+  }, [handle]);
 
   useEffect(() => {
     let active = true;
@@ -74,6 +86,9 @@ function PwaUpdateToast() {
 
   if (!handle || dismissed) return null;
   const dismiss = () => {
+    // "Later" also cancels an armed deferral: the update then applies
+    // on the next fresh load, as before.
+    handle.cancelDeferredUpdate();
     setDismissed(true);
     // The toast unmounts, which would drop a keyboard user's focus to
     // <body>. Hand focus to the main landmark instead (no-op if absent).
@@ -87,7 +102,11 @@ function PwaUpdateToast() {
   };
   return (
     <div className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4 text-sm text-fg shadow-lg">
-      <p role="status">A new version is ready to install.</p>
+      <p role="status">
+        {deferred
+          ? "This update will install as soon as this game ends."
+          : "A new version is ready to install."}
+      </p>
       <div className="flex shrink-0 items-center gap-2">
         <button
           type="button"
@@ -96,13 +115,23 @@ function PwaUpdateToast() {
         >
           Later
         </button>
-        <button
-          type="button"
-          className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-fg"
-          onClick={() => handle.applyUpdate()}
-        >
-          Update now
-        </button>
+        {deferred ? (
+          <button
+            type="button"
+            disabled
+            className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-fg opacity-60"
+          >
+            After this game
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-fg"
+            onClick={() => handle.applyUpdate()}
+          >
+            Update now
+          </button>
+        )}
       </div>
     </div>
   );

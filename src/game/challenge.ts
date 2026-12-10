@@ -335,18 +335,22 @@ export const CHALLENGE_VERSION_LINE = "(Link opens in the Meridian app — newes
 /**
  * The fresh-route creation share text (governing manifest §Q3,
  * byte-exact): hook and facts on the first line with the locked
- * fairness line, then the version line, then the link alone on the
- * last line. ONE builder for every fresh-creation surface (picker
- * preview, mid-run/reveal preview, summary secondary, completion
- * secondary) so the texts can never drift apart.
+ * fairness line, then the version line. ONE builder for every
+ * fresh-creation surface (picker preview, mid-run/reveal preview,
+ * summary secondary, completion secondary) so the texts can never
+ * drift apart.
+ *
+ * Link-free like every share-text builder (issue #590): the link is
+ * attached by `withShareLink` (share-action.ts) at share/display time,
+ * alone on the last line — the composed text is byte-identical to the
+ * form this builder used to return with the link embedded.
  */
 export function buildFreshChallengeShareText(input: {
   placeCount: number;
   regionName: string;
   radiusKm: number;
-  url: string;
 }): string {
-  return `Challenge a friend! 🎯 ${input.placeCount} places · ${input.regionName} · ${input.radiusKm} km circle. ${CHALLENGE_FAIRNESS_COPY}\n${CHALLENGE_VERSION_LINE}\n${input.url}`;
+  return `Challenge a friend! 🎯 ${input.placeCount} places · ${input.regionName} · ${input.radiusKm} km circle. ${CHALLENGE_FAIRNESS_COPY}\n${CHALLENGE_VERSION_LINE}`;
 }
 /** Welcome-card title for an mc2 receive (Package A, decision D1). */
 export const CHALLENGE_WELCOME_TITLE = "A challenge from a friend!";

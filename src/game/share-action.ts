@@ -41,6 +41,25 @@ export function nativeShareData(input: {
 }
 
 /**
+ * The one composer that owns link attachment (issue #590).
+ *
+ * Every share-text builder is link-free; this appends the link, alone on
+ * the last line, exactly once. It shares `nativeShareData`'s exact
+ * predicate — a non-empty URL the text already contains is left alone —
+ * so composing an already-composed text is a no-op and the two can never
+ * disagree. `shareScore` composes through here, and every surface that
+ * displays a share text composes through here too, so the preview a
+ * player reads is byte-identical to what the share sheet and the
+ * clipboard carry.
+ */
+export function withShareLink(text: string, url: string): string {
+  if (url.length > 0 && !text.includes(url)) {
+    return `${text}\n${url}`;
+  }
+  return text;
+}
+
+/**
  * Share a score line through the native share sheet when available,
  * falling back to the clipboard. Zero-cost: no third-party SDKs.
  *
@@ -53,9 +72,12 @@ export async function shareScore(input: {
   text: string;
   url: string;
 }): Promise<ShareOutcome> {
+  // Compose once, here: the sheet payload and the clipboard fallback
+  // carry the identical text, link last (issue #590).
+  const text = withShareLink(input.text, input.url);
   if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
     try {
-      await navigator.share(nativeShareData(input));
+      await navigator.share(nativeShareData({ title: input.title, text, url: input.url }));
       return "shared";
     } catch (err) {
       // A dismissed share sheet throws AbortError — the user changed their
@@ -70,7 +92,7 @@ export async function shareScore(input: {
     }
   }
   try {
-    await navigator.clipboard.writeText(input.text);
+    await navigator.clipboard.writeText(text);
     return "copied";
   } catch {
     return "failed";
@@ -85,13 +107,18 @@ export async function shareScore(input: {
  * approved format. Nothing per-place (no place names, no distances) can
  * leak into the shared text through this builder.
  *
- * After the approved 3-line contract (kept byte-identical for identical
- * inputs), the breakdown is appended, rendered straight from the same
- * `SessionSummary` the end-game screen shows — never recomputed:
- * one line per played difficulty mode (easy → medium → hard), then one
- * line of per-region totals in first-seen order. Region names and
- * aggregate counts are what Veeresh asked to share, so they are allowed
- * here; per-place scores and distances still never leak.
+ * After the approved contract lines, the breakdown is appended,
+ * rendered straight from the same `SessionSummary` the end-game screen
+ * shows — never recomputed: one line per played difficulty mode
+ * (easy → medium → hard), then one line of per-region totals in
+ * first-seen order. Region names and aggregate counts are what Veeresh
+ * asked to share, so they are allowed here; per-place scores and
+ * distances still never leak.
+ *
+ * This builder is link-free like every share-text builder: the link is
+ * attached by `withShareLink` at share/display time, alone on the last
+ * line — after the breakdown lines (owner ruling 2026-12-09, issue
+ * #590; the link used to ride on line 2, inside `shareText`).
  */
 export function sessionShareText(input: {
   summary: SessionSummary;
