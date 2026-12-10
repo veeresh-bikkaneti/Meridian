@@ -13,6 +13,7 @@ import { PlaceNameText } from "@/components/ui/place-name";
 import { FlagImg } from "@/components/ui/flag-img";
 import { flagEntry } from "@/lib/flag-registry";
 import { isEnabled } from "@/lib/flags";
+import { claimUpdateBlock } from "@/lib/update-gate";
 import { numberWord } from "@/lib/number-words";
 import { buildDetectiveHostProps } from "./detective/detective-host-props";
 import { GradeChip } from "@/components/ui/grade-chip";
@@ -866,6 +867,14 @@ export function LoopScreen({
   };
 
   const current = store?.current ?? null;
+  // Mid-game update block: while this case is playing, hold the gate
+  // claim so an accepted PWA update defers to the case boundary (won,
+  // lost, or the player leaves) instead of reloading mid-case.
+  const currentStatus = current?.status;
+  useEffect(() => {
+    if (currentStatus !== "playing") return;
+    return claimUpdateBlock("loop-case");
+  }, [currentStatus]);
   const caseNo = store ? caseNumber(store) : 1;
   // Pack sidecar: when the open mystery came from a pack deck, load that
   // pack's loop-meta for its briefing line and pairing blurb. The key is

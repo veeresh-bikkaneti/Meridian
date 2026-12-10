@@ -6,15 +6,31 @@
  * the page NEVER reloads on its own. The app shows a non-blocking
  * "Update available" toast; only when the player taps it do we send
  * SKIP_WAITING and reload once the new worker takes control. Active game
- * states are never interrupted by an update.
+ * states are never interrupted by an update: if a game is in flight
+ * when the player taps (update-gate.ts holds a claim), the update is
+ * deferred and fires when the game reaches a safe boundary instead.
  *
  * Registration is production-only: a service worker would fight Vite HMR
  * and the dev/preview middleware in development.
  */
 
+import { isUpdateBlocked, subscribeUpdateBlock } from "./update-gate.ts";
+
 export interface PwaUpdateHandle {
-  /** Ask the waiting worker to activate, then reload when it takes control. */
-  applyUpdate: () => void;
+  /**
+   * Ask the waiting worker to activate, then reload when it takes
+   * control. Returns true when SKIP_WAITING was posted now; returns
+   * false when the update was deferred because a game is in flight
+   * (see update-gate.ts) — it then fires on its own when the last
+   * in-flight claim is released.
+   */
+  applyUpdate: () => boolean;
+  /** Cancel a deferred update (the toast's "Later" after a deferral). */
+  cancelDeferredUpdate: () => void;
+  /** True while an update is armed to fire when the game ends. */
+  isUpdateDeferred: () => boolean;
+  /** Subscribe to deferred-state flips (toast re-render). */
+  subscribe: (listener: () => void) => () => void;
   /** Stop polling (unmount). */
   dispose: () => void;
 }
@@ -156,19 +172,58 @@ export async function registerServiceWorker(testEnv?: {
   };
   navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
 
+  // Deferred update (mid-game gate): when the player taps "Update now"
+  // while a game is in flight, applyUpdate arms `deferred` instead of
+  // posting SKIP_WAITING — a reload there would eject the player from
+  // the live case. The gate subscription below fires the update the
+  // moment the last in-flight claim is released (the game ended or
+  // the player left it), which is the safe boundary.
+  let deferred = false;
+  const deferredListeners = new Set<() => void>();
+  const setDeferred = (next: boolean) => {
+    if (deferred === next) return;
+    deferred = next;
+    for (const listener of [...deferredListeners]) listener();
+  };
+  const postSkipWaiting = () => {
+    const w = waiting;
+    if (!w) return;
+    // The player chose to update — mark it so the controllerchange that
+    // follows activation reloads this page exactly once.
+    updateRequested = true;
+    // Ask politely; the worker activates on its own terms, then
+    // controllerchange fires and we reload once.
+    w.postMessage({ type: "SKIP_WAITING" });
+  };
+  const unsubscribeGate = subscribeUpdateBlock(() => {
+    if (disposed || !deferred || isUpdateBlocked()) return;
+    setDeferred(false);
+    postSkipWaiting();
+  });
+
   const handle: PwaUpdateHandle = {
     applyUpdate: () => {
-      const w = waiting;
-      if (!w) return;
-      // The player chose to update — mark it so the controllerchange that
-      // follows activation reloads this page exactly once.
-      updateRequested = true;
-      // Ask politely; the worker activates on its own terms, then
-      // controllerchange fires and we reload once.
-      w.postMessage({ type: "SKIP_WAITING" });
+      if (!waiting) return false;
+      if (isUpdateBlocked()) {
+        setDeferred(true);
+        return false;
+      }
+      postSkipWaiting();
+      return true;
+    },
+    cancelDeferredUpdate: () => setDeferred(false),
+    isUpdateDeferred: () => deferred,
+    subscribe: (listener) => {
+      deferredListeners.add(listener);
+      return () => {
+        deferredListeners.delete(listener);
+      };
     },
     dispose: () => {
       disposed = true;
+      deferred = false;
+      deferredListeners.clear();
+      unsubscribeGate();
       window.clearInterval(pollTimer);
       document.removeEventListener("visibilitychange", onVisibility);
       navigator.serviceWorker.removeEventListener(
