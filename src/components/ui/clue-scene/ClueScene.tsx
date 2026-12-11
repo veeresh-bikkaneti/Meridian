@@ -147,6 +147,7 @@ import {
   TapeCheckScene,
   ZeroLineScene,
 } from "./clue-scene-kinds-g";
+import { SoilScene } from "./clue-scene-kinds-soil";
 import { useVoice } from "../../../platform/audio/use-voice";
 import { getReadAloudPref } from "../../../game/age-profile/read-aloud-pref";
 
@@ -747,6 +748,8 @@ function SceneArt({
       return <CableLandingScene description={description} phase={phase} stepDelay={stepDelay} />;
     case "tape-check":
       return <TapeCheckScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "soil-scene":
+      return <SoilScene description={description} phase={phase} stepDelay={stepDelay} />;
   }
 }
 

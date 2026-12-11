@@ -130,3 +130,59 @@ describe("soil scene renders", () => {
     assert.deepEqual(drawnTexts(render("soil-lab:chemistry:ten-times", "setup")), []);
   });
 });
+
+describe("soil scene dispatch", () => {
+  // The same descriptions, drawn through the production dispatcher
+  // (ClueScene/SceneArt) instead of the renderer directly. A missing
+  // "soil-scene" case leaves the art area empty, so the pin assertions
+  // below fail — the direct-render tests above cannot catch that.
+  const render = loadClueSceneRenderer();
+
+  it("reaches the soil renderer through ClueScene in both phases", () => {
+    const scene = clueSceneFor("soil-lab:texture:triangle-drag");
+    assert.ok(scene && scene.kind === "soil-scene" && scene.data.scene === "texture-triangle");
+    const setup = render("soil-lab:texture:triangle-drag", "setup");
+    const solved = render("soil-lab:texture:triangle-drag", "solved");
+    assert.ok(setup.includes('cx="160"'), "setup parks the pin in the middle");
+    assert.ok(
+      solved.includes(`cx="${scene.data.pinX}"`),
+      "solved drops the pin where the mix points",
+    );
+    assert.notEqual(setup, solved);
+  });
+});
+
+function loadClueSceneRenderer(): (itemId: string, phase: ClueScenePhase) => string {
+  const out = join(mkdtempSync(join(tmpdir(), "soil-dispatch-")), "render.cjs");
+  const result = buildSync({
+    stdin: {
+      contents: `
+        import { createElement } from "react";
+        import { renderToStaticMarkup } from "react-dom/server";
+        import { ClueScene } from "../../components/ui/clue-scene/ClueScene.tsx";
+        import { clueSceneFor } from "./scenes.ts";
+        export const render = (itemId, phase) => {
+          const description = clueSceneFor(itemId);
+          if (!description) throw new Error("no scene for " + itemId);
+          return renderToStaticMarkup(
+            createElement(ClueScene, { description, phase, reduced: true }),
+          );
+        };
+      `,
+      resolveDir: here,
+      loader: "tsx",
+    },
+    bundle: true,
+    platform: "node",
+    format: "cjs",
+    jsx: "automatic",
+    loader: { ".css": "empty", ".mp3": "empty" },
+    write: false,
+    logLevel: "silent",
+  });
+  writeFileSync(out, result.outputFiles[0].text);
+  const mod = createRequire(import.meta.url)(out) as {
+    render: (itemId: string, phase: ClueScenePhase) => string;
+  };
+  return mod.render;
+}

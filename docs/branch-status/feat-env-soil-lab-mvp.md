@@ -37,9 +37,12 @@ node_modules, per the pack's fresh-clone rule.
 
 ## Status
 
-Built, tested, and proof-checked; two BLOCKED items
-below keep the typecheck gate red and the scene
-dispatch unwired. Everything else is green.
+Built, tested, and proof-checked. Owner approved all
+three review rulings 2026-12-11: the `math/scenes.test.ts`
+edit, the dispatch wiring at 1002 lines, and the soil
+validator in `prebuild:pages`. Both BLOCKED items below
+are resolved on this branch; the branch merged current
+main (`1d6752e0`).
 
 Gates (final tree, before the proofs' restores):
 
@@ -48,10 +51,11 @@ Gates (final tree, before the proofs' restores):
 - `npm run lint:subjects` — PASS (1097 leads, soil-lab auto-discovered)
 - `npm run check:provenance` — PASS
 - `npm run typecheck` — FAIL: exactly 2 errors, both in
-  `src/subjects/math/scenes.test.ts` (BLOCKED #2)
+  `src/subjects/math/scenes.test.ts` (BLOCKED #2;
+  resolved by the approved fix below)
 - `node --experimental-strip-types src/subjects/soil-lab/validate.ts` — PASS (14 valid)
-- Soil-lab tests — 50/50 pass (records, boundary, dark,
-  texture, scenes, scenes-render, stage)
+- Soil-lab tests — 51/51 pass (records, boundary, dark,
+  texture, scenes, scenes-render, stage, dispatch)
 - Unchanged-proof tests — 63/63 pass (clue-scene,
   clue-scene-setup-render, picker-rows,
   progress-dashboard); `check-game-app-size` PASS (781, at ceiling)
@@ -66,8 +70,9 @@ Gates (final tree, before the proofs' restores):
   chunk is byte-identical raw on all three, so the gzip
   delta is hashed-chunk-name wobble only; raw +0 B. (The
   branch author's own build measured 323,258 B — same
-  wobble.) No soil code in the entry chunk; soil ships as
-  its own lazy chunk. `check:seam-bundle` PASS on both sides.
+  wobble.) Post-wiring re-measure 2026-12-11: 323,275 B,
+  raw +0 B; soil ships as its own lazy chunk.
+  `check:seam-bundle` PASS on both sides.
   A second fresh clone was started for this comparison
   but its delivery tripped an execution-risk check, so it
   was left untouched and the pristine worktree was used
@@ -76,7 +81,8 @@ Gates (final tree, before the proofs' restores):
 
 ## BLOCKED
 
-1. **ClueScene dispatch: 2-line deficit (measured).**
+1. **ClueScene dispatch: 2-line deficit (measured) —
+   RESOLVED 2026-12-11 by owner approval (permit 1002).**
    `ClueScene.tsx` is 999 lines after the net-zero
    stagger completion. Wiring the `soil-scene` dispatch
    needs +3 lines (1 import + 2 case lines) → 1002,
@@ -95,7 +101,12 @@ Gates (final tree, before the proofs' restores):
    description through `ClueScene` ships with the
    wiring (it fails while the case is missing, so it
    cannot land before the ruling).
-2. **Union growth breaks `math/scenes.test.ts`.**
+   Landed: import + case lines in `ClueScene.tsx`
+   (1002 lines), dispatch test in
+   `scenes-render.test.ts` (fails 6/7 with the case
+   removed, passes 7/7 with it).
+2. **Union growth breaks `math/scenes.test.ts` —
+   RESOLVED 2026-12-11 by owner approval (edit allowed).**
    Adding `soil-scene` to `ClueSceneDescription` leaves
    two exhaustive switches in `src/subjects/math/scenes.test.ts`
    (`givensOf`, `stepCountOf`) without a return path
@@ -105,6 +116,9 @@ Gates (final tree, before the proofs' restores):
    the matching return in `stepCountOf` — owned by
    whoever may touch that file. Until it lands,
    `npm run typecheck` stays red on this branch.
+   Landed with the owner's approval: the `soil-scene`
+   case in both switches (`stepCountOf` returns 0 —
+   soil scenes carry no summary beat map in wave 1).
 
 ## Design notes (decisions taken while building)
 
@@ -153,4 +167,5 @@ Gates (final tree, before the proofs' restores):
 - Kanban/board card for Soil Lab: the board-refresh
   lane adds it in its own PR; flag here if it is
   still missing afterwards.
-- BLOCKED #1 and #2 above (owner decisions).
+- BLOCKED #1 and #2 above: both resolved 2026-12-11
+  by owner approval (see the BLOCKED section).
