@@ -11,7 +11,7 @@ import { serveBuiltArtifact } from "./helpers";
  * case in this band:
  * - the Math card shows this band's "N of M solved" and a Resume
  *   row naming the first unsolved case; Resume lands on it;
- * - an untouched card shows "Open case" and no other controls;
+ * - an untouched card shows "Open puzzle" and no other controls;
  * - no GeoDetective "Resume your case" and no "End game" render
  *   on any subjects screen;
  * - the case header carries "Save and exit" + "Start over";
@@ -21,7 +21,7 @@ import { serveBuiltArtifact } from "./helpers";
  *   to untouched, and the other band's and the other subject's
  *   seeded progress are byte-identical afterwards;
  * - in a case, Start over (after its confirm) clears this band
- *   only and re-deals Case 1 without leaving the case.
+ *   only and re-deals Puzzle 1 without leaving the case.
  */
 
 test.setTimeout(120_000);
@@ -134,11 +134,11 @@ for (const cfg of BANDS) {
     await expect(page.getByTestId("subject-progress-math")).toHaveText(
       `1 of ${cfg.total} solved`,
     );
-    await expect(mathRow).toContainText(`Resume · Case 2 of ${cfg.total}`);
+    await expect(mathRow).toContainText(`Resume · Puzzle 2 of ${cfg.total}`);
 
-    // An untouched card shows "Open case" and nothing else.
+    // An untouched card shows "Open puzzle" and nothing else.
     const chemRow = page.getByTestId("subject-row-chemistry");
-    await expect(chemRow).toContainText("Open case");
+    await expect(chemRow).toContainText("Open puzzle");
     await expect(page.getByTestId("subject-progress-chemistry")).toHaveCount(0);
     await expect(page.getByTestId("subject-start-over-chemistry")).toHaveCount(0);
 
@@ -147,7 +147,7 @@ for (const cfg of BANDS) {
     const mathCase = page.getByTestId("math-case");
     await expect(mathCase).toBeVisible();
     await expect(mathCase).toHaveAttribute("data-item", cfg.secondId);
-    await expect(mathCase).toContainText(`Case 2 of ${cfg.total}`);
+    await expect(mathCase).toContainText(`Puzzle 2 of ${cfg.total}`);
 
     // The case header: Save and exit + Start over; no End game,
     // no detective resume.
@@ -168,7 +168,7 @@ for (const cfg of BANDS) {
       `2 of ${cfg.total} solved`,
     );
     await expect(page.getByTestId("subject-row-math")).toContainText(
-      `Resume · Case 3 of ${cfg.total}`,
+      `Resume · Puzzle 3 of ${cfg.total}`,
     );
 
     // Card Start over: confirm first, then this band is untouched —
@@ -178,7 +178,7 @@ for (const cfg of BANDS) {
     await page.getByTestId("band-start-over-confirm-clear").click();
     await expect(page.getByTestId("subject-progress-math")).toHaveCount(0);
     await expect(page.getByTestId("subject-start-over-math")).toHaveCount(0);
-    await expect(page.getByTestId("subject-row-math")).toContainText("Open case");
+    await expect(page.getByTestId("subject-row-math")).toContainText("Open puzzle");
     const progress = await readProgress(page);
     expect(progress).toEqual({
       math: [cfg.otherBandFirstId],
@@ -186,7 +186,7 @@ for (const cfg of BANDS) {
     });
   });
 
-  test(`band ${cfg.band}: in-case Start over clears this band only and re-deals Case 1`, async ({
+  test(`band ${cfg.band}: in-case Start over clears this band only and re-deals Puzzle 1`, async ({
     context,
     page,
   }) => {
@@ -208,13 +208,13 @@ for (const cfg of BANDS) {
       physics: [cfg.physicsFirstId],
     });
 
-    // Confirm: still in the case, re-dealt from Case 1, and only
+    // Confirm: still in the case, re-dealt from Puzzle 1, and only
     // this band's ids are gone.
     await page.getByTestId("case-start-over").click();
     await page.getByTestId("band-start-over-confirm-clear").click();
     await expect(mathCase).toBeVisible();
     await expect(mathCase).toHaveAttribute("data-item", cfg.firstId);
-    await expect(mathCase).toContainText(`Case 1 of ${cfg.total}`);
+    await expect(mathCase).toContainText(`Puzzle 1 of ${cfg.total}`);
     expect(await readProgress(page)).toEqual({
       math: [cfg.otherBandFirstId],
       physics: [cfg.physicsFirstId],
@@ -222,12 +222,12 @@ for (const cfg of BANDS) {
   });
 }
 
-test("390px: the Resume label shortens to Resume · Case K", async ({ context, page }) => {
+test("390px: the Resume label shortens to Resume · Puzzle K", async ({ context, page }) => {
   const cfg = BANDS[0];
   await setup(context, cfg);
   await page.setViewportSize({ width: 390, height: 844 });
   await openPicker(page);
   const visibleText = await page.getByTestId("subject-row-math").evaluate((el) => el.innerText);
   const resumeLine = visibleText.split("\n").find((line) => line.startsWith("Resume"));
-  expect(resumeLine).toBe("Resume · Case 2");
+  expect(resumeLine).toBe("Resume · Puzzle 2");
 });

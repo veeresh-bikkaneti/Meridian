@@ -135,7 +135,7 @@ async function solveForwardTo(page: Page, item: string) {
       .click();
     await dismissCelebration(page);
     await expect(page.getByTestId("math-result")).toBeVisible();
-    await page.getByRole("button", { name: /Next case/ }).click();
+    await page.getByRole("button", { name: /Next puzzle/ }).click();
     await expect(page.getByTestId("math-answer-card")).toBeVisible();
   }
   throw new Error(`never dealt ${item}`);

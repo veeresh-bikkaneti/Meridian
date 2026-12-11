@@ -730,7 +730,7 @@ export function Choose({
               <span className="hv5-badge">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15 L20.5 20.5" /></svg>
               </span>
-              <span className="hv5-label">Case file · Why it matters</span>
+              <span className="hv5-label">Puzzles · Why it matters</span>
             </div>
             <h2 id="why-learn-title">
               Why Do We Learn{" "}
@@ -740,8 +740,8 @@ export function Choose({
               </span>
             </h2>
             <p>
-              See where math, science and history show up in everyday life, then use them to crack
-              the case.
+              See where math, science and history show up in everyday life, then use them to solve
+              the puzzle.
             </p>
             <button
               type="button"

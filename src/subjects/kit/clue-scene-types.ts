@@ -1121,4 +1121,33 @@ export type ClueSceneDescription =
       labelSetup: string;
       labelSolved: string;
       summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "equal-parts";
+      /** Which quantity the question asks for; the other two
+       * are givens. For counts too large to draw one by one
+       * (a whole circle in stadia, a road network in days):
+       * the bar is drawn in proportion, never counted out. */
+      find: "total" | "part" | "parts";
+      /** The whole amount, when the question states it. */
+      total?: number;
+      /** One equal part's amount, when stated. */
+      partValue?: number;
+      /** How many equal parts, when stated. */
+      parts?: number;
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "zero-line";
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "cable-landing";
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
     };

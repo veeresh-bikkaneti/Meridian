@@ -408,10 +408,10 @@ export function SubjectCase({
       <section className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col px-5 pt-2 pb-8 why-learn-screen subject-case-screen">
         <SiteHeader onHome={onExit} back={backControl} status={null} mute={null} endGame={headerControls} />
         <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-4 text-3xl text-fg">
-          {`${title} case`}
+          {`${title} puzzle`}
         </h1>
         <p className="mt-4 text-fg">
-          No {title.toLowerCase()} case is ready for this age band yet.
+          No {title.toLowerCase()} puzzle is ready for this age band yet.
         </p>
         {/* The shared footer (footer standardization, 2026-11-18),
             here in its Stories-lead form, as on the case screen. */}
@@ -437,7 +437,7 @@ export function SubjectCase({
     if (phase === "main") recordUnitComplete(subjectId, item.id);
     if (phase === "main" && onCelebrate && !hasCelebratedFirstWin()) {
       markFirstWinCelebrated();
-      onCelebrate(celebrationSpec("mystery-solved", "first-win"));
+      onCelebrate({ ...celebrationSpec("mystery-solved", "first-win"), label: "Puzzle solved" });
     }
   };
 
@@ -575,7 +575,7 @@ export function SubjectCase({
           result sections below stays: it is the sanctioned end
           surface, not header/footer chrome. */}
       <SiteHeader onHome={onExit} back={backControl} status={null} mute={null} endGame={headerControls} />
-      <p className="name-eyebrow mt-4">Case file · Why it matters</p>
+      <p className="name-eyebrow mt-4">Puzzles · Why it matters</p>
       <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-1 text-3xl text-fg">
         {`Why Do We Learn This? — ${title}`}
       </h1>
@@ -583,7 +583,7 @@ export function SubjectCase({
         {/* Item 14 (Stream W): the case count rides the shared
             Pill — the one AA count readout — not plain small
             text. The band beside it is the shell's own line. */}
-        <Pill>{`Case ${index + 1} of ${items.length}`}</Pill>
+        <Pill>{`Puzzle ${index + 1} of ${items.length}`}</Pill>
         {` · Ages ${band}`}
       </p>
 
@@ -646,7 +646,7 @@ export function SubjectCase({
                   className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
                   onClick={nextCase}
                 >
-                  🔎 Next case
+                  🔎 Next puzzle
                 </button>
               ) : null}
               <EndOfFlowHome onHome={onExit} testId="home-button-end" variant="secondary" className="w-full rounded-xl" />
@@ -677,7 +677,7 @@ export function SubjectCase({
                   className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
                   onClick={nextCase}
                 >
-                  🔎 Next case
+                  🔎 Next puzzle
                 </button>
               ) : null}
               <EndOfFlowHome onHome={onExit} testId="home-button-end" variant="secondary" className="w-full rounded-xl" />

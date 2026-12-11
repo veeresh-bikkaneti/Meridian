@@ -113,7 +113,7 @@ for (const vp of [
         await expect(byName.and(page.getByTestId(id!)), `${tag}: card ${i + 1} name starts with ${subject}`).toHaveCount(1);
         if (await card.isEnabled()) {
           await expect(card.locator(".why-learn-chip")).toHaveText(/^\d+ cases?$/);
-          await expect(card).toContainText("Open case");
+          await expect(card).toContainText("Open puzzle");
         }
       }
 

@@ -96,7 +96,7 @@ test("dashboard shows only the current band, Resume lands on the named case, Sta
   // This band's truth only: Math 1 of 22 (the 10-18 solve does not
   // count), Physics 1 of 12, Chemistry untouched.
   await expect(page.getByTestId("dashboard-progress-math")).toHaveText("1 of 22 solved");
-  await expect(page.getByTestId("dashboard-resume-math")).toHaveText("Resume · Case 2 of 22");
+  await expect(page.getByTestId("dashboard-resume-math")).toHaveText("Resume · Puzzle 2 of 22");
   await expect(page.getByTestId("dashboard-progress-physics")).toHaveText("1 of 12 solved");
   const chemBlock = page.getByTestId("dashboard-block-chemistry");
   await expect(chemBlock).toContainText("Not started");
@@ -117,7 +117,7 @@ test("dashboard shows only the current band, Resume lands on the named case, Sta
   const mathCase = page.getByTestId("math-case");
   await expect(mathCase).toBeVisible();
   await expect(mathCase).toHaveAttribute("data-item", MATH_7_10_SECOND);
-  await expect(mathCase).toContainText("Case 2 of 22");
+  await expect(mathCase).toContainText("Puzzle 2 of 22");
 
   // Back to the picker, reopen the dashboard, and Start over Math:
   // confirm first, then only this band's Math progress is gone.
@@ -150,7 +150,7 @@ test("dashboard shows only the current band, Resume lands on the named case, Sta
   await openDashboard(page);
   await expect(page.getByTestId("progress-dashboard")).toHaveAttribute("data-band", "10-18");
   await expect(page.getByTestId("dashboard-progress-math")).toHaveText("1 of 28 solved");
-  await expect(page.getByTestId("dashboard-resume-math")).toHaveText("Resume · Case 2 of 28");
+  await expect(page.getByTestId("dashboard-resume-math")).toHaveText("Resume · Puzzle 2 of 28");
   const physicsBlock = page.getByTestId("dashboard-block-physics");
   await expect(physicsBlock).toContainText("Not started");
   await expect(page.getByTestId("dashboard-resume-physics")).toHaveCount(0);

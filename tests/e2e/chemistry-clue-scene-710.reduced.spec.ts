@@ -96,7 +96,7 @@ async function solveForwardTo(page: Page, item: string) {
       .click();
     await dismissCelebration(page);
     await expect(page.getByTestId("chemistry-result")).toBeVisible();
-    await page.getByRole("button", { name: /Next case/ }).click();
+    await page.getByRole("button", { name: /Next puzzle/ }).click();
     await expect(page.getByTestId("chemistry-answer-card")).toBeVisible();
   }
   throw new Error(`never reached ${item}`);
@@ -155,7 +155,7 @@ test("reduced motion: wave-7 kinds also stand still, summaries wait for a tap", 
   const errors = watchErrors(page);
   await openCase(page);
   await pinStill(page, "chemistry:materials:sort", "bend-test", "Whether it bends");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("chemistry-answer-card")).toBeVisible();
   await pinStill(page, "chemistry:pieces:rebuild", "rebuild", "rebuild it longer with the same pieces");
   expect(errors).toEqual([]);

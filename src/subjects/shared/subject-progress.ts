@@ -132,7 +132,7 @@ export function firstUnsolvedIndex(itemIds: readonly string[], solvedIds: readon
 }
 
 /**
- * The index "Next case" advances to from current: scanning
+ * The index "Next puzzle" advances to from current: scanning
  * forward with wrap, the first unsolved item. When every item
  * is solved the scan finds none and the plain cycle applies —
  * (current + 1) % length — so a finished deck replays in order.

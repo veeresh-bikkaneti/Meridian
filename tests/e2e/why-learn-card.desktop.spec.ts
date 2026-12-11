@@ -41,7 +41,7 @@ test("card sits right after GeoDetective", async ({ page }) => {
   const card = page.getByTestId("home-card-why-learn");
   await expect(card).toBeVisible();
   await expect(card.getByRole("heading", { name: /Why Do We Learn This\?/ })).toBeVisible();
-  await expect(card.getByText("Case file · Why it matters")).toBeVisible();
+  await expect(card.getByText("Puzzles · Why it matters")).toBeVisible();
   const cta = card.getByRole("button", { name: "Why Do We Learn This?: Start exploring" });
   await expect(cta).toBeVisible();
   await expect(cta).toBeEnabled();

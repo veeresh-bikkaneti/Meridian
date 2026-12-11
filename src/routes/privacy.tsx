@@ -48,7 +48,7 @@ function PrivacyPage() {
       <h2>The short version</h2>
       <ul>
         <li>No accounts, no sign-up, no log-in.</li>
-        <li>We never ask a player for a name, email, location, photo, or any other personal information. We do ask for an age band (7-10, 10-18, or 18+). The band is saved only in this browser, and the game uses it to pick the difficulty and the cases the player sees. It is never sent to us.</li>
+        <li>We never ask a player for a name, email, location, photo, or any other personal information. We do ask for an age band (7-10, 10-18, or 18+). The band is saved only in this browser, and the game uses it to pick the difficulty and the puzzles and cases the player sees. It is never sent to us.</li>
         <li>There is no chat, no sharing of player-made content, and no ads.</li>
         <li>No cookies or persistent identifiers are used for analytics or tracking.</li>
       </ul>

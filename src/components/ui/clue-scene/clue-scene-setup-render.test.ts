@@ -32,6 +32,8 @@ import { GENERAL_KNOWLEDGE_CLUE_SCENES } from "../../../subjects/general-knowled
 import { GENERAL_KNOWLEDGE_ANSWERS } from "../../../subjects/general-knowledge/answers.ts";
 import { SOCIAL_STUDIES_CLUE_SCENES } from "../../../subjects/social-studies/scenes.ts";
 import { SOCIAL_STUDIES_ANSWERS } from "../../../subjects/social-studies/answers.ts";
+import { JOURNALS_CLUE_SCENES } from "../../../subjects/journals/scenes.ts";
+import { journalAnswers } from "../../../subjects/journals/answers.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -160,6 +162,10 @@ const SUBJECTS: Array<[string, Record<string, ClueSceneDescription>, Record<stri
   ["chemistry", CHEMISTRY_CLUE_SCENES, CHEMISTRY_ANSWERS],
   ["general-knowledge", GENERAL_KNOWLEDGE_CLUE_SCENES, GENERAL_KNOWLEDGE_ANSWERS],
   ["social-studies", SOCIAL_STUDIES_CLUE_SCENES, SOCIAL_STUDIES_ANSWERS],
+  // Journals (issue #692 phase 2): the stored record; the two
+  // runtime-built year-gap scenes are timeline-line, the opera
+  // pattern, and are pinned in journals/scenes.test.ts.
+  ["journals", JOURNALS_CLUE_SCENES, journalAnswers(2030)],
 ];
 
 describe("clue scene setup films are answer-blind", () => {

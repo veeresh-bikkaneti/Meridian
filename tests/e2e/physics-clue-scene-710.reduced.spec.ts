@@ -155,7 +155,7 @@ test("reduced motion: wave-4 kinds also stand still, summaries wait for a tap", 
         await expect(close).toHaveCount(0);
       }
       await expect(page.getByTestId("physics-result")).toBeVisible();
-      await page.getByRole("button", { name: /Next case/ }).click();
+      await page.getByRole("button", { name: /Next puzzle/ }).click();
       await expect(page.getByTestId("physics-answer-card")).toBeVisible();
     }
     throw new Error(`never reached ${item}`);
@@ -195,7 +195,7 @@ test("reduced motion: wave-4 kinds also stand still, summaries wait for a tap", 
     "equal-pushes",
     "8 tiles in all",
   );
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("physics-answer-card")).toBeVisible();
   await pinStill(
     "physics:lever:seesaw",

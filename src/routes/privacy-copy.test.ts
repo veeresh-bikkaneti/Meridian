@@ -122,7 +122,7 @@ describe("privacy page, rendered — the age band is disclosed (item 39)", () =>
     const text = renderedText(await renderPrivacyPage());
     assert.ok(
       text.includes(
-        "We do ask for an age band (7-10, 10-18, or 18+). The band is saved only in this browser, and the game uses it to pick the difficulty and the cases the player sees. It is never sent to us.",
+        "We do ask for an age band (7-10, 10-18, or 18+). The band is saved only in this browser, and the game uses it to pick the difficulty and the puzzles and cases the player sees. It is never sent to us.",
       ),
       "the age-band disclosure renders exactly as written for sign-off",
     );

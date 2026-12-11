@@ -100,7 +100,7 @@ async function solveForwardTo(page: Page, item: string) {
       .click();
     await dismissCelebration(page);
     await expect(page.getByTestId("physics-result")).toBeVisible();
-    await page.getByRole("button", { name: /Next case/ }).click();
+    await page.getByRole("button", { name: /Next puzzle/ }).click();
     await expect(page.getByTestId("physics-answer-card")).toBeVisible();
   }
   throw new Error(`never reached ${item}`);
@@ -159,10 +159,10 @@ test("reduced motion: wave-6 kinds also stand still, summaries wait for a tap", 
   const errors = watchErrors(page);
   await openCase(page);
   await pinStill(page, "physics:ramp:slope-ratio", "slope-ratio", "Ramp B is steeper");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("physics-answer-card")).toBeVisible();
   await pinStill(page, "physics:sound:medium", "sound-medium", "the air path carries the sound");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("physics-answer-card")).toBeVisible();
   await pinStill(page, "physics:mirror:three-ways", "three-ways", "the mirror is the one that reflects");
   expect(errors).toEqual([]);

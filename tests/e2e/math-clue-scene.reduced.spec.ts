@@ -158,7 +158,7 @@ test("reduced motion: wave-1 kinds also stand still, summaries wait for a tap", 
         await expect(close).toHaveCount(0);
       }
       await expect(page.getByTestId("math-result")).toBeVisible();
-      await page.getByRole("button", { name: /Next case/ }).click();
+      await page.getByRole("button", { name: /Next puzzle/ }).click();
       await expect(page.getByTestId("math-answer-card")).toBeVisible();
     }
     throw new Error(`never reached ${item}`);
@@ -193,7 +193,7 @@ test("reduced motion: wave-1 kinds also stand still, summaries wait for a tap", 
   }
 
   await pinStill("math-number:tables:buses", "4", "buses", "24 children need 4 buses");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("math-answer-card")).toBeVisible();
   await pinStill("math-number:division:big-quotients", "156", "big-quotients", "156 books");
 

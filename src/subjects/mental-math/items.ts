@@ -61,7 +61,7 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
       code: "6.RP.A.3c",
       source: "https://www.thecorestandards.org/Math/Content/6/RP/",
     },
-    why: "A treasure counter, and the gate keeps a percent of your shells. Find the gate's share fast, before the tide comes in. Fit: the percent standard is 6.RP.A.3c (grade 6); this case is the gentle first meeting, placed in the 7-10 band by the owner's case pack.",
+    why: "A treasure counter, and the gate keeps a percent of your shells. Find the gate's share fast, before the tide comes in. Fit: the percent standard is 6.RP.A.3c (grade 6); this puzzle is the gentle first meeting, placed in the 7-10 band by the owner's puzzle pack.",
     buildsOn: [],
     useElsewhere: ["economics: a stall keeper's percent share of the day's take, worked out in your head"],
     answer: {
