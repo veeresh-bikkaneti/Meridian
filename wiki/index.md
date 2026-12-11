@@ -32,6 +32,11 @@ ingest. `[[wikilinks]]` are relative to `wiki/`.
   standards mapping, 25-misconception catalogue, Teacher/Student
   wrong-answer dialogue format, educator-review queue Q1-Q6.
   (source: raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md)
+- Revision 2026-12-11 in the same summary — Replacement speed
+  tricks: three owner-approved Mental Math puzzles refill 10-18
+  after the percent-concept move (bands 3 / 4 / 2), overlap check,
+  8-misconception catalogue, educator-review queue Q7-Q10.
+  (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md)
 
 ## Analyses
 

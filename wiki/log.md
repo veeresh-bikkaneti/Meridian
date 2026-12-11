@@ -154,3 +154,16 @@ the owner's 2026-12-08 production lose-path ruling, and
 educator-review queue Q1-Q6. Updated [[us-education-curriculum]]
 and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md)
+
+## [2026-12-11] ingest | Replacement speed tricks addendum
+
+Recorded the three owner-approved replacement speed tricks for
+Mental Math 10-18 (Split the Eleven, Halve It Ten It, Ends in
+Five; bands 3 / 4 / 2, dark, UNVERIFIED) as a dated addendum:
+first-hand overlap check against the six existing trick puzzles
+(no swap needed), round register with gestures and why-lines,
+standards posture (techniques, nearest content named),
+8-misconception catalogue with dialogue clips, and
+educator-review queue Q7-Q10. Updated [[us-education-curriculum]]
+and [[index]].
+(source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md)

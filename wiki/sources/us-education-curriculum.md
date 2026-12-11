@@ -234,3 +234,24 @@ Related concept: [[why-learn-tiers]].
   the dialogue scripts as spoken copy, the Case 1 dead wire, and
   the production voice-identity decision
   (source: raw/us-education-curriculum/REVISION-2026-12-08-math-tricks-cluster.md#5-educator-review-queue).
+
+## Revision 2026-12-11 — Replacement speed tricks (Mental Math 10-18)
+
+- Three owner-approved replacement puzzles refill Mental Math's
+  10-18 band after the percent-concept move to Math (bands
+  3 / 4 / 2), dark and `UNVERIFIED` until educator review; the
+  first-hand overlap check found no duplication with Square
+  Staircase, Ticket to Twelve, or the percent puzzles, so no
+  trick was swapped
+  (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md#1-overlap-check-first-hand-before-authoring).
+- Rounds, gestures and why-lines for Split the Eleven, Halve It
+  Ten It, and Ends in Five; every answer recomputed from the
+  trick rule by a checker on `main` (156/156, plant proof red
+  then green)
+  (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md#2-the-three-puzzles).
+- Standards posture: techniques, not standards; nearest school
+  content named (5.NBT.B.5, 8.EE.A.2), provenance `UNVERIFIED`
+  (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md#3-standards-mapping-and-record-provenance).
+- Eight named misconceptions with full + stub dialogue clips;
+  educator-review queue Q7-Q10
+  (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md#5-educator-review-queue).
