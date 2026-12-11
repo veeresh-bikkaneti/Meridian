@@ -4,18 +4,21 @@
  * cross-out and the Ticket Method, combined with Math Olympiad-style
  * practice — "tricks to do math fast").
  *
- * The 9 seed cases come from the owner's case pack (percent cross-out
- * trick and the Ticket Method, picked from two reels; every numeric
- * answer in the pack was recomputed from its rule by the pack's
- * checker). The cases: 3 per age band — percent cross-out and the
- * ticket at 7-10, the decimal walk, reverse percent and successive
- * change at 10-18, the generalised ticket, percent chains and a
- * prove-it case at 18+. They first landed as records inside the math
- * subject (Slice 1 of PR #679, behind a flag); the owner's ruling of
- * 2026-12-09 made the cluster its own subject card, so the records
- * live here now, re-namespaced `mental-math:tricks:*`, and math deals
- * its shipped 53 alone again. New trick families and olympiad sets
- * arrive as new records (new id namespaces) — growth is data, never
+ * The 6 trick puzzles come from the owner's puzzle pack (percent
+ * cross-out trick and the Ticket Method, picked from two reels;
+ * every numeric answer in the pack was recomputed from its rule by
+ * the pack's checker): percent cross-out, the ticket and the square
+ * staircase at 7-10, the decimal walk at 10-18, the generalised
+ * ticket and a prove-it puzzle at 18+. They first landed as records
+ * inside the math subject (Slice 1 of PR #679, behind a flag); the
+ * owner's ruling of 2026-12-09 made the cluster its own subject
+ * card, so the records live here, namespaced `mental-math:tricks:*`.
+ * The pack's three percent-concept puzzles (Find the Whole, Up Down
+ * Not Home, Chains and Undoings) are concept, not trick, so the
+ * owner's sort ruling of 2026-12-10 moved them to the Math subject
+ * as dark records (`released: false` there, educator review
+ * pending); Mental Math keeps the tricks. Replacement puzzles for
+ * the thinned bands arrive as new records — growth is data, never
  * new wiring.
  *
  * Each record is one SubjectItem: the UnitItem fields (contract I2)
@@ -23,27 +26,26 @@
  * read projections of these records (mentalMathUnits, answerFor);
  * they never join files by hand.
  *
- * Schema gap (named, not worked around): a trick case is a
+ * Schema gap (named, not worked around): a trick puzzle is a
  * multi-round drag sequence — the player crosses out zeros, drags
  * chips into ticket boxes, walks a decimal point — but AnswerEntry
  * expresses one question plus one follow-up, and no record field can
  * hold rounds 3+, the gesture data, or the per-misconception
- * dialogue triggers. So each record carries the case's anchor round
- * as its answer and the case's designed second round (for Case 1,
- * the two-zero round below) as its follow-up; the full round lists,
- * drag data and dialogue triggers land with the trick-stage
- * description types, as data beside these records. Nothing here
- * invents a parallel answer system.
+ * dialogue triggers. So each record carries the puzzle's anchor
+ * round as its answer and the puzzle's designed second round (for
+ * Case 1, the two-zero round below) as its follow-up; the full
+ * round lists, drag data and dialogue triggers land with the
+ * trick-stage description types, as data beside these records.
+ * Nothing here invents a parallel answer system.
  *
  * Standards posture (the registry model: a real code or the literal
- * "UNVERIFIED", never an invented one): the percent cases that teach
- * the percent standards carry them (6.RP.A.3c for percent of a
- * quantity and finding the whole; 7.RP.A.3 for successive change).
- * The Ticket Method is a technique, not a standard — no named
- * standard covers it — so its records (and the two adult extensions
- * with no fitting code) carry "UNVERIFIED", with educator review
- * running after release, the registry's stated model. Provenance is
- * "UNVERIFIED" for all 9, like the shipped math records.
+ * "UNVERIFIED", never an invented one): the percent-trick puzzles
+ * that teach the percent standard carry it (6.RP.A.3c). The Ticket
+ * Method is a technique, not a standard — no named standard covers
+ * it — so its records (and the adult extensions with no fitting
+ * code) carry "UNVERIFIED", with educator review running after
+ * release, the registry's stated model. Provenance is "UNVERIFIED"
+ * for all 6, like the shipped math records.
  */
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
 import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
@@ -171,69 +173,6 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
     leadPolicy: "answer-not-in-lead",
   },
   {
-    id: "mental-math:tricks:find-the-whole",
-    group: "10-18",
-    objective:
-      "After this, a learner can find the whole when given a part and its percent by dividing — including sale and growth problems where the percent was taken of the unknown whole — shown by 45 as 15% of a whole and a 64-coin sale price.",
-    standard: {
-      code: "6.RP.A.3c",
-      source: "https://www.thecorestandards.org/Math/Content/6/RP/",
-    },
-    why: "Percent problems read backwards. You can see the part; the whole it came from is missing.",
-    buildsOn: ["mental-math:tricks:walk-the-point"],
-    useElsewhere: ["economics: the full price behind a sale tag; the starting score behind a grown score"],
-    answer: {
-      prompt: "45 is 15% of what number?",
-      choices: ["300", "150", "675"],
-      correct: "300",
-      value: 300,
-      derivation: "Read it backwards: the whole is the part divided by the percent as a decimal: 45 ÷ 0.15 = 300.",
-      followUp: {
-        prompt: "A game costs 64 coins after a 20% sale. What was the full price?",
-        choices: ["80", "76.8", "84"],
-        correct: "80",
-        value: 80,
-        derivation:
-          "The 64 coins are 80% of the whole — the sale took 20% away — so the whole is 64 ÷ 0.8 = 80, not 64 ÷ 0.2.",
-      },
-    },
-    provenance: "UNVERIFIED",
-    media: [],
-    leadPolicy: "answer-not-in-lead",
-  },
-  {
-    id: "mental-math:tricks:up-down-not-home",
-    group: "10-18",
-    objective:
-      "After this, a learner can show that a rise of a% followed by a fall of a% never returns to the start, because the second percent acts on a different amount, shown by riding 200 up 10% and down 10%.",
-    standard: {
-      code: "7.RP.A.3",
-      source: "https://www.thecorestandards.org/Math/Content/7/RP/",
-    },
-    why: "A price elevator. Everyone says up a percent then down the same percent lands back at the start. Ride it and see.",
-    buildsOn: ["mental-math:tricks:walk-the-point"],
-    useElsewhere: ["economics: a price that rose then fell by the same percent is not the price you started with"],
-    answer: {
-      prompt: "A price of 200 goes up 10%, then the new price goes down 10%. Where does it land?",
-      choices: ["198", "200", "202"],
-      correct: "198",
-      value: 198,
-      derivation:
-        "200 × 1.1 = 220, then 220 × 0.9 = 198 — the fall is 10% of the bigger 220, so it takes away more than the rise added.",
-      followUp: {
-        prompt: "A price of 500 goes up 20%, then the new price goes down 20%. Where does it land?",
-        choices: ["480", "500", "520"],
-        correct: "480",
-        value: 480,
-        derivation:
-          "500 × 1.2 = 600, then 600 × 0.8 = 480. Up a% then down a% always loses a²/100 percent — here 4% of 500, which is 20.",
-      },
-    },
-    provenance: "UNVERIFIED",
-    media: [],
-    leadPolicy: "answer-not-in-lead",
-  },
-  {
     id: "mental-math:tricks:any-base-either-side",
     group: "18+",
     objective:
@@ -256,35 +195,6 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
         value: 1013042,
         derivation:
           "Extras +6 and +7: left box 1006 + 7 = 1013, right box 6 × 7 = 42 padded to the base's three digits as 042 — so 1,013,042.",
-      },
-    },
-    provenance: "UNVERIFIED",
-    media: [],
-    leadPolicy: "answer-not-in-lead",
-  },
-  {
-    id: "mental-math:tricks:chains-and-undoings",
-    group: "18+",
-    objective:
-      "After this, an adult can chain percent changes as multipliers and find the exact percent that undoes a given rise, shown by the 80 that comes home and the 20% that undoes a 25% rise.",
-    standard: "UNVERIFIED",
-    why: "A string and a bag of percent beads. String the changes one after another and watch the needle — the beads line up like adding, but every bead multiplies everything already on the string. Fit: no single code fits; this is an adult extension (the nearest school code is 7.RP.A.3, multistep percent problems).",
-    buildsOn: ["mental-math:tricks:up-down-not-home"],
-    useElsewhere: ["economics: undoing a rise exactly — a fee on a fee, a tax, a chain of discounts"],
-    answer: {
-      prompt: "80 goes up 25%, then the result goes down 20%. Where does it land?",
-      choices: ["80", "84", "76"],
-      correct: "80",
-      value: 80,
-      derivation:
-        "80 × 1.25 = 100, then 100 × 0.8 = 80 — home exactly, because the multipliers undo each other: 1.25 × 0.8 = 1.",
-      followUp: {
-        prompt: "What down-percent exactly undoes an up-25%?",
-        choices: ["20%", "25%", "16.7%"],
-        correct: "20%",
-        value: 20,
-        derivation:
-          "The undo multiplier is 1 ÷ 1.25 = 0.8, which is a fall of 20%. In general, up a% is undone by down 100a/(100+a)% — here 2500/125 = 20%.",
       },
     },
     provenance: "UNVERIFIED",
