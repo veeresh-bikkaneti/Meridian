@@ -199,13 +199,12 @@ export function Choose({
    * composer passes media as slots. */
   heroMountainUrl: string;
   /** The card-film media, from the composer (same layer rule as above):
-   * the three fixed films plus the per-band media resolvers. */
+   * the umbrella collage stills plus the per-band media resolvers. */
   cardMedia: {
     geodetectiveFilm: CardFilmMedia;
     grownupsFilm: CardFilmMedia;
     journalFilm: CardFilmMedia;
     coldtrailMediaForBand: (band: string | null | undefined) => CardFilmMedia;
-    reviewMediaForBand: (band: string | null | undefined) => CardFilmMedia;
     whyLearnMediaForBand: (band: string | null | undefined) => CardFilmMedia;
   };
 }) {
@@ -529,8 +528,9 @@ export function Choose({
               // pressed the biggest button on the page did not get a game.
               // It now opens a Globe expedition at the difficulty picked just
               // above it (Easy = famous places, see easy-curation.ts) — the
-              // same path as the Globe edition card, sound and all. The nav's
-              // EXPEDITIONS / CASES buttons still scroll for browsing.
+              // same path as the shelf's Globe edition card, sound and
+              // all. (Owner ruling on repointing this CTA to the shelf
+              // is pending; it stays direct-to-Globe for now.)
               onClick={onBegin}
             >
               BEGIN EXPLORING

@@ -13,14 +13,14 @@
  * the globe): the skin is drawn at runtime from Natural Earth
  * land-110m (world-atlas, ISC, credited in src/lib/credits.ts), so
  * coastlines sit at true coordinates; landmarks stand at their true
- * lat/lon (home-globe.tsx shelf variant, drawn big and labelled as
+ * lat/lon (home-globe.tsx, both variants, drawn big and labelled as
  * such in shelf copy); mountains follow true range arcs with summit
  * heights ordered by real elevation (Everest tallest); permanent ice
  * is Greenland + Antarctica + Arctic sea ice only; forests sit in
  * their real basins; ship routes stay on water (land-mask checked);
  * city dioramas stand at true city centres with buildings and road
  * spokes rejection-sampled onto land. The Great Sphinx is omitted on
- * the shelf globe: its true spot is 0.5 km from the Pyramids, and
+ * either globe: its true spot is 0.5 km from the Pyramids, and
  * both cannot be pictured at globe scale — omitted rather than moved.
  *
  * Techniques:
@@ -45,8 +45,6 @@ export interface ShelfGlobeLayer {
   group: THREE.Group;
   /** Added to the scene (orbits + atmosphere do not spin with the skin). */
   sceneGroup: THREE.Group;
-  /** Shelf rest distance: closer than the home hero so the globe fills. */
-  startDist: number;
   update: (animT: number, dist: number) => void;
 }
 
@@ -615,7 +613,8 @@ function buildAtmosphere() {
 type Ring = Array<[number, number]>;
 
 /**
- * Accuracy pass: the shelf skin is drawn from Natural Earth
+ * Accuracy pass: the globe skin (shelf AND Home hero — one skin
+ * builder, both variants) is drawn from Natural Earth
  * land-110m (world-atlas, already a lazy chunk in this repo), so
  * coastlines sit at their true coordinates. The parchment texture
  * it replaces pictured continents up to ~20 degrees from their real
@@ -624,7 +623,7 @@ type Ring = Array<[number, number]>;
  * land. The same polygons give a land mask: buildings, trees,
  * peaks and icebergs are rejection-sampled onto land/water.
  */
-async function buildAccurateSkin(): Promise<{
+export async function buildAccurateSkin(): Promise<{
   texture: THREE.Texture;
   isLand: (lat: number, lon: number) => boolean;
 }> {
@@ -720,17 +719,10 @@ async function buildAccurateSkin(): Promise<{
   return { texture, isLand };
 }
 
-export async function buildShelfGlobeLayer(fallbackTex: THREE.Texture): Promise<ShelfGlobeLayer> {
-  let texture = fallbackTex;
-  let isLand = (_lat: number, _lon: number) => true;
-  try {
-    const skin = await buildAccurateSkin();
-    texture = skin.texture;
-    isLand = skin.isLand;
-  } catch {
-    // Land data failed to load: keep the parchment skin rather than
-    // no globe. Features stay at true coordinates either way.
-  }
+export async function buildShelfGlobeLayer(): Promise<ShelfGlobeLayer> {
+  // No parchment fallback: if the land data cannot load, the caller
+  // lands on the static disc rather than picturing wrong continents.
+  const { texture, isLand } = await buildAccurateSkin();
   const group = new THREE.Group();
   const sceneGroup = new THREE.Group();
   const ocean = buildOceanShell(texture);
@@ -763,5 +755,5 @@ export async function buildShelfGlobeLayer(fallbackTex: THREE.Texture): Promise<
     }
   };
   update(0, 5.15);
-  return { texture, group, sceneGroup, startDist: 5.15, update };
+  return { texture, group, sceneGroup, update };
 }

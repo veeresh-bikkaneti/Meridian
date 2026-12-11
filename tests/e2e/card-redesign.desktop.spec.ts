@@ -146,7 +146,7 @@ async function gotoHome(page: Page, width: number) {
 }
 
 async function joinHeight(page: Page) {
-  const join = page.locator(".hv5-actions .hv5-btn-brown").first();
+  const join = page.locator("header.site-header .hv5-btn-brown").first();
   await expect(join).toBeVisible();
   const box = await join.boundingBox();
   return box?.height ?? -1;
@@ -281,6 +281,7 @@ test("B: GeoDetective split order + whole-card clicks open the game", async ({ p
 
 test("B: Cold Trail split order + whole-card clicks open the game", async ({ page, browser }) => {
   await gotoHome(page, 1280);
+  await openMapGames(page);
   const card = page.locator(".hv5-dispatch");
   await expect(card).toBeVisible();
   const firstChildClass = await card.evaluate((el) => el.firstElementChild?.className ?? "");
@@ -292,6 +293,7 @@ test("B: Cold Trail split order + whole-card clicks open the game", async ({ pag
   for (const point of ["image", "heading", "paragraph", "corner"] as const) {
     const { context, page: fresh } = await freshHome(browser, 1280);
     try {
+      await openMapGames(fresh);
       const freshCard = fresh.locator(".hv5-dispatch");
       await freshCard.scrollIntoViewIfNeeded();
       const pt = (await cardPoints(fresh, ".hv5-dispatch"))[point];
@@ -310,10 +312,10 @@ test("B: CTA focus stop per game card, ring around the whole card", async ({ pag
   // stop: the stretched CTA. The card film's pause/play toggle was
   // removed by the owner's autoloop order (2026-11-03) — the films
   // loop and render no control, so the picture adds no stop.
+  await openMapGames(page);
   expect(await focusableCount(page, '[data-testid="shelf-geodetective"]')).toBe(1);
   expect(await focusableCount(page, ".hv5-dispatch")).toBe(1);
 
-  await openMapGames(page);
   const gdHandle = await page.getByTestId("shelf-geodetective").locator("button.hv5-go").elementHandle();
   expect(await tabTo(page, gdHandle)).toBe(true);
   expect(await stretchRingColor(page, '[data-testid="shelf-geodetective"] button.hv5-go')).toBe(
@@ -354,7 +356,7 @@ test("B: seeded badge chip toggles its blurb and never opens the game; card taps
   // (a) Chip: independently tappable — tap toggles the blurb, game stays closed.
   const { context, page: badged } = await freshHome(browser, 1280, undefined, true);
   try {
-    await openMapGames(page);
+    await openMapGames(badged);
     const card = badged.getByTestId("shelf-geodetective");
     await expect(card).toBeVisible();
     const chip = badged.getByTestId("badge-chip-clean-round");
@@ -372,13 +374,13 @@ test("B: seeded badge chip toggles its blurb and never opens the game; card taps
     );
     expect(await chip.getAttribute("aria-expanded")).toBe("true");
     // Tapping the chip did NOT open the game: picker and card still here.
-    await expect(badged.getByTestId("home-heading")).toBeVisible();
+    await expect(badged.getByTestId("map-games-shelf")).toBeVisible();
     await expect(card).toBeVisible();
     // Second tap collapses the blurb, still no game.
     await chip.click();
     await expect(badged.getByTestId("badge-blurb-clean-round")).toHaveCount(0);
     expect(await chip.getAttribute("aria-expanded")).toBe("false");
-    await expect(badged.getByTestId("home-heading")).toBeVisible();
+    await expect(badged.getByTestId("map-games-shelf")).toBeVisible();
   } finally {
     await context.close();
   }
@@ -405,7 +407,7 @@ test("B: seeded badge chip toggles its blurb and never opens the game; card taps
 test("B: seeded badges — chip stop precedes the CTA stop, CTA stays one stop", async ({ browser }) => {
   const { context, page: badged } = await freshHome(browser, 1280, undefined, true);
   try {
-    await openMapGames(page);
+    await openMapGames(badged);
     const card = badged.getByTestId("shelf-geodetective");
     await expect(card.getByTestId("earned-badges")).toBeVisible();
     expect(await focusableCount(badged, '[data-testid="shelf-geodetective"]')).toBe(2);
@@ -424,7 +426,6 @@ test("B: seeded badges — chip stop precedes the CTA stop, CTA stays one stop",
     // The stop after the CTA has left the card: the CTA is one stop, not two.
     await badged.keyboard.press("Tab");
     const stillOnCard = await badged.evaluate(() => {
-      await openMapGames(page);
       const cardEl = document.querySelector('[data-testid="shelf-geodetective"]');
       return !!cardEl?.contains(document.activeElement);
     });
@@ -436,6 +437,7 @@ test("B: seeded badges — chip stop precedes the CTA stop, CTA stays one stop",
 
 test("F: CTA accessible names carry the card name; articles labelled; due outline darkened", async ({ page, browser }) => {
   await gotoHome(page, 1280);
+  await openMapGames(page);
   // F2: accessible name prefixes the card name; visible text stays a
   // substring (2.5.3 Label in Name); emoji is aria-hidden, not in name.
   const gd = page.getByRole("button", { name: "GeoDetective: Solve a mystery" });
@@ -452,16 +454,16 @@ test("F: CTA accessible names carry the card name; articles labelled; due outlin
   expect(await page.getByTestId("shelf-geodetective").getAttribute("aria-labelledby")).toBe(
     "shelf-geodetective-title",
   );
-  expect(await page.locator(".hv5-dispatch").getAttribute("aria-labelledby")).toBe("coldtrail-title");
+  expect(await page.locator(".hv5-dispatch").getAttribute("aria-labelledby")).toBe("shelf-coldtrail-title");
   // F2 (Review) + F3 (due outline #8a6d2f) on a seeded due deck.
   const { context, page: fresh } = await freshHome(browser, 1280, deckSeed(0));
   try {
+    await openMapGames(fresh);
     const review = fresh.getByRole("button", { name: "Review my misses: Start review" });
     await expect(review).toBeVisible();
     expect(await review.getAttribute("aria-label")).toBe("Review my misses: Start review");
     expect(await review.textContent()).toContain("Start review");
     const outline = await fresh.evaluate(() => {
-      await openMapGames(page);
       const section = document.querySelector('[data-testid="shelf-review"]') as HTMLElement | null;
       if (!section) return "";
       const s = getComputedStyle(section);
@@ -482,7 +484,6 @@ type RectBox = { x: number; y: number; width: number; height: number };
  *  manifest 2026-10-29). */
 async function artSnapshot(page: Page) {
   return page.evaluate(() => {
-    await openMapGames(page);
     const section = document.querySelector('[data-testid="shelf-review"]');
     const art = section?.querySelector(".hv5-art");
     const rect = (el: Element | null | undefined) => {

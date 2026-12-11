@@ -109,8 +109,15 @@ relief along true range arcs with Everest tallest, permanent ice
 only where it truly is, forests in their real basins, ships on
 water only, satellites circling, ocean waves rolling. Reduced
 motion gets the same globe as a calm still with the render loop
-parked. The Home hero globe keeps its approved canon skin and
-landmark placement.
+parked. The Home hero globe follows the same accuracy contract
+(owner, 2026-12-11): same Natural Earth skin builder, landmarks at
+true coordinates at the shelf's scale, Sphinx omitted on both,
+canon silhouettes unchanged, reduced motion a calm still there too.
+The parchment texture that pictured continents at wrong longitudes
+is retired; if the land data cannot load, the static disc shows
+rather than wrong continents. Hero BEGIN EXPLORING still starts a
+Globe expedition directly — repointing it to the shelf awaits the
+owner's ruling.
 
 ---
 

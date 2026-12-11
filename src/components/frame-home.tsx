@@ -354,7 +354,6 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         grownupsFilm: GROWNUPS_FILM,
         journalFilm: JOURNAL_FILM,
         coldtrailMediaForBand,
-        reviewMediaForBand,
         whyLearnMediaForBand,
       }}
       notice={
