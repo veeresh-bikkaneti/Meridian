@@ -507,6 +507,22 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "attribution": "Original: Andrew Carlyle Carson Vector: Fleminra — Own work based on: Colorado State Flag – 50states . 50states.com . Retrieved on 2025-04-14 .",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Colorado.svg"
   },
+  "us-ct": {
+    "land": "Connecticut",
+    "story": "A white shield with three grapevines on blue, under the motto Qui Transtulit Sustinet: He who transplanted still sustains.",
+    "altText": "Blue flag with a white shield holding three grapevines in the centre.",
+    "license": "Public domain",
+    "attribution": "Public domain — Jean-Pierre Demailly, xrmap authors, Commons users (SVG) (via Wikimedia Commons, File:Flag of Connecticut.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Connecticut.svg"
+  },
+  "us-de": {
+    "land": "Delaware",
+    "story": "A buff diamond on blue holds the state coat of arms, with the date December 7, 1787: Delaware was the first state.",
+    "altText": "Blue flag with a buff-coloured diamond holding the state coat of arms.",
+    "license": "Public domain",
+    "attribution": "Public domain — xrmap flag collection (via Wikimedia Commons, File:Flag of Delaware.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Delaware.svg"
+  },
   "us-ga": {
     "land": "Georgia",
     "story": "An arch over three pillars stands for the state constitution, with a ribbon reading Wisdom, Justice and Moderation.",
@@ -539,6 +555,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "attribution": "The Indiana state flag was designed by Paul Hadley in 1917. This SVG file was made by Zscout370 with some modifications by HoosierMan1816 . — [1] [2]",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Indiana.svg"
   },
+  "us-ks": {
+    "land": "Kansas",
+    "story": "The state seal under a sunflower crest, with the motto Ad Astra per Aspera: To the stars through difficulties.",
+    "altText": "Blue flag with the state seal in the centre under a sunflower, and KANSAS in gold below.",
+    "license": "Public domain",
+    "attribution": "Public domain — Xrmap (via Wikimedia Commons, File:Flag of Kansas.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Kansas.svg"
+  },
   "us-ky": {
     "land": "Kentucky",
     "story": "Two friends shake hands inside a wreath, under the motto United we stand, divided we fall.",
@@ -546,6 +570,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "Public domain",
     "attribution": "Public domain — Commonwealth of Kentucky (via Wikimedia Commons, File:Flag of Kentucky.svg)",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Kentucky.svg"
+  },
+  "us-la": {
+    "land": "Louisiana",
+    "story": "A mother pelican feeds her young in the nest, over a ribbon reading Union, Justice, Confidence.",
+    "altText": "Blue flag with a white pelican feeding her young, over a white ribbon.",
+    "license": "Public domain",
+    "attribution": "Public domain — Curtis Vann, Jr. (via Wikimedia Commons, File:Flag of Louisiana.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Louisiana.svg"
   },
   "us-ma": {
     "land": "Massachusetts",
@@ -562,6 +594,22 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "Public domain",
     "attribution": "Michael Wheeler — https://openclipart.org/detail/90175/usa-maryland https://sos.maryland.gov/Pages/Services/MdFlag.aspx",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Maryland.svg"
+  },
+  "us-me": {
+    "land": "Maine",
+    "story": "A farmer and a seaman stand by a pine tree with a moose resting beneath it, under the motto Dirigo: I lead.",
+    "altText": "Blue flag with the state coat of arms in the centre: a pine tree, a moose, a farmer and a seaman.",
+    "license": "Public domain",
+    "attribution": "Public domain file on Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Maine.svg"
+  },
+  "us-mi": {
+    "land": "Michigan",
+    "story": "An elk and a moose guard the state shield, under the motto Si Quaeris Peninsulam Amoenam Circumspice: If you seek a pleasant peninsula, look about you.",
+    "altText": "Blue flag with the state coat of arms in the centre, guarded by an elk and a moose.",
+    "license": "Public domain",
+    "attribution": "Public domain file on Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Michigan.svg"
   },
   "us-mn": {
     "land": "Minnesota",
@@ -586,6 +634,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "Public domain",
     "attribution": "Public domain file on Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Carolina.svg"
+  },
+  "us-nh": {
+    "land": "New Hampshire",
+    "story": "The state seal on blue shows the frigate Raleigh being built, ringed by laurel and nine stars for the ninth state.",
+    "altText": "Blue flag with the state seal in the centre: a ship, a granite boulder, laurel and nine stars.",
+    "license": "Public domain",
+    "attribution": "Public domain — Xrmap flag collection (via Wikimedia Commons, File:Flag of New Hampshire.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Hampshire.svg"
   },
   "us-nm": {
     "land": "New Mexico",
@@ -643,6 +699,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "attribution": "Public domain — Design by South Carolina General Assembly , SVG by Steve Hall (via Wikimedia Commons, File:Flag of South Carolina.svg)",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Carolina.svg"
   },
+  "us-sd": {
+    "land": "South Dakota",
+    "story": "The state seal shows a rising sun over hills, a river boat and a farmer, ringed by the motto Under God the People Rule.",
+    "altText": "Sky-blue flag with the state seal in the centre, ringed by a gold sunburst.",
+    "license": "Public domain",
+    "attribution": "Public domain — xrmap (via Wikimedia Commons, File:Flag of South Dakota.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Dakota.svg"
+  },
   "us-tn": {
     "land": "Tennessee",
     "story": "Tennessee's red flag ends in a blue bar and centres three white stars on a blue circle ringed in white.",
@@ -666,6 +730,22 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "Public domain",
     "attribution": "The State of Utah — Utah Department of Cultural & Community Engagement: https://flag.utah.gov/content/ (from the SVG in \"download graphic package\")",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Utah.svg"
+  },
+  "us-wa": {
+    "land": "Washington",
+    "story": "The only state flag with a green field carries a portrait of George Washington in its seal.",
+    "altText": "Green flag with the state seal in the centre, showing a portrait of George Washington.",
+    "license": "Public domain",
+    "attribution": "Public domain — WA Secretary of State (via Wikimedia Commons, File:Flag of Washington.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Washington.svg"
+  },
+  "us-wi": {
+    "land": "Wisconsin",
+    "story": "A sailor and a miner guard the state shield under a badger, with the motto Forward and the year 1848.",
+    "altText": "Blue flag with the state coat of arms in the centre and WISCONSIN in white above it.",
+    "license": "Public domain",
+    "attribution": "Public domain file on Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Wisconsin.svg"
   },
   "us-wy": {
     "land": "Wyoming",
