@@ -16,8 +16,9 @@
  * directions). The items pinned here as NOT covered are: the 15
  * Math 10-18 overflow items (wave 4, issue #692, gave them
  * ANIMATION-ONLY descriptions — a scene, but no summary, so
- * they stay off this path), the held survey-check item (no
- * description by design — now the only Math item with none),
+ * they stay off this path), the once-held survey-check item
+ * (wave 5, issue #692, gave it an animation-only description —
+ * a scene, but no summary, so it stays off this path too),
  * and every item of the other four subjects — their
  * wrappers pass scene / resultExtra hooks since the waves, but
  * no loseReveal hook yet, so their lose-path mirror stays a
@@ -154,16 +155,17 @@ describe("the flipped gate covers every item that has a solved summary on this b
 });
 
 describe("items without a summary system on this base stay off the path", () => {
-  it("every Math item with no scene description stays off the path — only the held survey-check has none", () => {
+  it("every Math item carries a scene description — none is left scene-less", () => {
     const noScene = BANDS.flatMap((band) =>
       mathItemsForGroup(band)
         .filter((item) => !clueSceneFor(item.id))
         .map((item) => ({ item, band })),
     );
-    // Wave 4 (issue #692) described the 15 overflow items; the
-    // held survey-check is the only Math item with no description.
-    assert.equal(noScene.length, 1, "only the held survey-check (18+) carries no description");
-    assert.equal(noScene[0]!.item.id, "math-applied:measure:survey-check");
+    // Wave 4 (issue #692) described the 15 overflow items and
+    // wave 5 the last held one (survey-check, 18+): no Math item
+    // is without a description, so none can reveal through a
+    // summary it does not carry.
+    assert.equal(noScene.length, 0, "every Math item carries a description");
     for (const { item, band } of noScene) {
       assert.equal(showsSummaryOnWrong(item.id, band), false, `${item.id} must not reveal`);
     }
@@ -180,8 +182,10 @@ describe("items without a summary system on this base stay off the path", () => 
     }
   });
 
-  it("the held survey-check item stays uncovered", () => {
-    assert.equal(clueSceneFor("math-applied:measure:survey-check"), null);
+  it("the once-held survey-check item is covered, animation-only, so it stays off the path", () => {
+    const description = clueSceneFor("math-applied:measure:survey-check");
+    assert.ok(description, "survey-check carries a scene since wave 5");
+    assert.equal(description.summary, undefined, "animation-only: no summary to reveal");
     assert.equal(showsSummaryOnWrong("math-applied:measure:survey-check", "18+"), false);
   });
 

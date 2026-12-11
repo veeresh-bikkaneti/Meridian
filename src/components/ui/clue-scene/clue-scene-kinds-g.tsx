@@ -1,6 +1,8 @@
 /**
  * clue-scene-kinds-g.tsx — the journals clue films (issue #692,
  * phase 2): "equal-parts", "zero-line" and "cable-landing",
+ * plus "tape-check" (issue #692, final slice: the math 18+
+ * survey-check item),
  * drawn live in the browser as ink line-art on paper, in the
  * same discipline as the pilot renderer (ClueScene.tsx). Each
  * component returns an SVG fragment only; the parent scene
@@ -285,6 +287,132 @@ export function CableLandingScene({
           </g>
           <ellipse className="cs-ring" cx={landX} cy={shoreY - 6} rx="20" ry="17" style={delay(stepStart(2) + 0.3)} />
           <text className="cs-tick cs-tick-final" x={landX} y={shoreY - 38} style={delay(stepStart(2) + 0.5)}>
+            ✓
+          </text>
+        </>
+      ) : null}
+    </>
+  );
+}
+
+/* ── tape-check ───────────────────────────────────────────────
+   One beam, one tape, two reports. The item states no numbers,
+   so the kind carries no givens (the zero-line pattern): setup
+   stretches a tape along the beam — smallest marks ticked —
+   and the two crews' end marks land several marks apart, the
+   disagreement the question states, with neither mark favoured
+   and no fresh reading taken. Solved in three steps: 0 the
+   tape is laid along the beam again, in brass, under the old
+   marks, 1 a fresh pin drops where the new reading ends,
+   2 a ring and the final tick. */
+
+export function TapeCheckScene({
+  description,
+  phase,
+  stepDelay,
+}: {
+  description: Extract<ClueSceneDescription, { kind: "tape-check" }>;
+  phase: ClueScenePhase;
+  stepDelay?: (step: number) => number;
+}) {
+  void description;
+  const stepStart = (s: number) => (stepDelay ? stepDelay(s) : 0.45 + s * 0.85);
+  const beamX = 36;
+  const beamEnd = 284;
+  const beamY = 100;
+  const tapeY = 88;
+  const mark = 8; // one smallest mark, in px
+  const reportA = beamEnd - 4 * mark;
+  const reportB = beamEnd - mark;
+  const ticks = Array.from({ length: (beamEnd - beamX) / mark + 1 }, (_, i) => beamX + i * mark);
+  return (
+    <>
+      <path className="cs-line cs-soft cs-draw" pathLength={1} d="M24 26 Q160 22 296 26" style={delay(0.1)} />
+      <path className="cs-line cs-draw" pathLength={1} d="M16 168 Q160 172 304 168" style={delay(0)} />
+      {/* The beam on its two supports. */}
+      <g className="cs-pop" style={delay(0.25)}>
+        <rect className="cs-bar" x={beamX} y={beamY} width={beamEnd - beamX} height="18" rx="4" />
+      </g>
+      {[64, 248].map((x) => (
+        <path
+          key={`support-${x}`}
+          className="cs-stone cs-draw"
+          pathLength={1}
+          d={`M${x} ${beamY + 18} L${x + 16} ${beamY + 18} L${x + 20} 168 L${x - 4} 168 Z`}
+          style={delay(0.35)}
+        />
+      ))}
+      {/* The tape along the beam's top, smallest marks ticked,
+          a longer tick every five marks. */}
+      <path
+        className="cs-line cs-draw"
+        pathLength={1}
+        d={`M${beamX} ${tapeY} Q160 ${tapeY - 3} ${beamEnd} ${tapeY}`}
+        style={delay(0.5)}
+      />
+      {ticks.map((x, i) => (
+        <path
+          key={`tick-${i}`}
+          className="cs-line cs-soft cs-fade"
+          d={`M${x} ${tapeY} L${x} ${tapeY - (i % 5 === 0 ? 9 : 5)}`}
+          style={delay(0.6 + i * 0.02)}
+        />
+      ))}
+      {/* The two crews' end marks, several smallest marks apart:
+          the stated disagreement, neither one favoured. */}
+      {[reportA, reportB].map((x, i) => (
+        <g key={`report-${i}`}>
+          <path
+            className="cs-line cs-draw"
+            pathLength={1}
+            d={`M${x} ${tapeY - 2} L${x - 1} ${tapeY - 26}`}
+            style={delay(1.15 + i * 0.25)}
+          />
+          <path
+            className="cs-flag cs-pop"
+            d={`M${x - 1} ${tapeY - 26} L${x + 13} ${tapeY - 21.5} L${x - 1} ${tapeY - 17} Z`}
+            style={delay(1.3 + i * 0.25)}
+          />
+        </g>
+      ))}
+      {phase === "solved" ? (
+        <>
+          {/* Step 0: the tape laid along the beam again, in brass
+              under the beam, smallest marks and all. */}
+          <path
+            className="cs-line cs-band cs-draw"
+            pathLength={1}
+            strokeWidth="2.5"
+            d={`M${beamX} ${beamY + 30} Q160 ${beamY + 33} ${beamEnd} ${beamY + 30}`}
+            style={delay(stepStart(0))}
+          />
+          {ticks.map((x, i) => (
+            <path
+              key={`fresh-tick-${i}`}
+              className="cs-line cs-band cs-fade"
+              d={`M${x} ${beamY + 30} L${x} ${beamY + 30 + (i % 5 === 0 ? 9 : 5)}`}
+              style={delay(stepStart(0) + 0.15 + i * 0.02)}
+            />
+          ))}
+          {/* Step 1: the fresh pin where the new reading ends. */}
+          <g className="cs-pop" style={delay(stepStart(1))}>
+            <circle className="cs-coin" cx={beamEnd} cy={beamY + 30} r="6" />
+            <circle className="cs-coin-inner" cx={beamEnd} cy={beamY + 30} r="2.6" />
+          </g>
+          <ellipse
+            className="cs-ring"
+            cx={beamEnd}
+            cy={beamY + 30}
+            rx="20"
+            ry="17"
+            style={delay(stepStart(2) + 0.3)}
+          />
+          <text
+            className="cs-tick cs-tick-final"
+            x={beamEnd}
+            y={beamY + 62}
+            style={delay(stepStart(2) + 0.5)}
+          >
             ✓
           </text>
         </>
