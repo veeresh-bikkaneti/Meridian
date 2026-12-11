@@ -145,6 +145,26 @@ function classifyTarget(target) {
 }
 
 /**
+ * Resolve an import specifier from an importer file to the
+ * repo-relative path of the module it actually loads, probing the
+ * tree for extensionless imports (./x -> x.ts / x.tsx / x/index.ts
+ * / x/index.tsx). Returns null for package imports and non-src
+ * targets. Shared with feature/public-entry (eslint/
+ * feature-boundary-rule.mjs) so the two rules can never disagree
+ * about what an import resolves to.
+ */
+export function resolveImportTarget(importerFile, source) {
+  const importer = relPath(importerFile);
+  const target = resolveSpecifier(importer, source.split(/[?#]/)[0]);
+  if (!target || !target.startsWith("src/")) return null;
+  if (/\.(ts|tsx|mts|cts)$/.test(target)) return target;
+  for (const cand of [`${target}.ts`, `${target}.tsx`, `${target}/index.ts`, `${target}/index.tsx`]) {
+    if (existsSync(cand)) return cand;
+  }
+  return target;
+}
+
+/**
  * The violation message for one import, or null when the import is
  * legal. Shared by the ESLint rule and the baseline staleness test,
  * so the two can never disagree about what a violation is.
