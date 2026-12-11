@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import globeTextureUrl from "@/assets/home-v5/globe-texture.webp";
 import globeFallbackUrl from "@/assets/home-v5/globe-fallback.webp";
-import { DEG, GLOBE_CONTRACT as C, LANDMARKS } from "@/lib/home-globe/globe-contract.ts";
+import { DEG, GLOBE_CONTRACT as C, LANDMARKS, landmarkSpot, landmarkSpots } from "@/lib/home-globe/globe-contract.ts";
 import {
   createGlobeControlsState,
   stepGlobeControls,
@@ -265,8 +265,6 @@ function initGlobe(
         /* parchment skin stays; landmarks still stand true */
       });
   }
-  const lmLat = (lm: (typeof LANDMARKS)[number]) => (shelfTrue ? lm.lat : lm.drawnLat);
-  const lmLon = (lm: (typeof LANDMARKS)[number]) => (shelfTrue ? lm.lon : lm.drawnLon);
 
   /* Landmarks on their drawn-at spots, each with a soft contact shadow */
   const mat = models.createMaterialFactory();
@@ -291,10 +289,9 @@ function initGlobe(
   type LandmarkSpecT = (typeof LANDMARKS)[number];
   const holders: Array<InstanceType<ThreeModule["Group"]>> = [];
   const holderById = new Map<string, { holder: InstanceType<ThreeModule["Group"]>; lm: LandmarkSpecT }>();
-  for (const lm of LANDMARKS) {
-    if (shelfTrue && lm.id === "sphinx") continue;
+  for (const { lm, lat, lon } of landmarkSpots(shelfTrue)) {
     const lmScale = shelfTrue ? lm.scale * 0.55 : lm.scale;
-    const n = models.latLonToVec3(lmLat(lm), lmLon(lm), 1).normalize();
+    const n = models.latLonToVec3(lat, lon, 1).normalize();
     const holder = new THREE.Group();
     holder.position.copy(n).multiplyScalar(R * 0.998);
     holder.quaternion.setFromUnitVectors(UP, n);
@@ -416,17 +413,18 @@ function initGlobe(
     n: InstanceType<ThreeModule["Vector3"]>;
   } | null = null;
   const startDive = (lm: LandmarkSpecT) => {
+    const spot = landmarkSpot(lm, shelfTrue);
     const face = qTilt
       .clone()
-      .multiply(new THREE.Quaternion().setFromAxisAngle(X_AXIS, lmLat(lm) * DEG))
+      .multiply(new THREE.Quaternion().setFromAxisAngle(X_AXIS, spot.lat * DEG))
       .multiply(
-        new THREE.Quaternion().setFromAxisAngle(UP, -Math.PI / 2 - lmLon(lm) * DEG),
+        new THREE.Quaternion().setFromAxisAngle(UP, -Math.PI / 2 - spot.lon * DEG),
       );
     const tilt = new THREE.Quaternion().setFromAxisAngle(X_AXIS, -C.zoom.diveTiltDeg * DEG);
     const to = tilt.clone().multiply(face);
     // The landmark's base in world space under the face-on pose; the
     // pivot offset keeps that point fixed under the tilted pose.
-    const n = models.latLonToVec3(lmLat(lm), lmLon(lm), 1).normalize();
+    const n = models.latLonToVec3(spot.lat, spot.lon, 1).normalize();
     const base = n.clone().multiplyScalar(R * 0.998).applyQuaternion(face);
     const toPos = base.clone().sub(base.clone().applyQuaternion(tilt));
     diveTarget = { id: lm.id, n };

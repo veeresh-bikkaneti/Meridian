@@ -801,6 +801,20 @@ export async function openMapGames(page: Page): Promise<void> {
   await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
 }
 
+/**
+ * True only for the lazy GeoNames Globe DATA chunks
+ * (assets/globe-<hash>.js and the globe-t<N>-<hash>.js tier
+ * chunks). The assets/globe-* glob also matches
+ * globe-fallback-<hash>.js (the hero/shelf fallback disc,
+ * requested at boot) — holding/aborting that breaks boot before
+ * any run starts, which is not what the chunk-failure specs mean
+ * to simulate.
+ */
+export function isGlobeDataChunkUrl(url: string): boolean {
+  const base = new URL(url).pathname.split("/").pop() ?? "";
+  return /^globe-(?!fallback-)[A-Za-z0-9_-]+\.js$/.test(base);
+}
+
 /** Load the built app, start a globe run, wait for the aim phase + map.
  *  `idleMs` forwards `?idle-ms=` (see session.ts). It defaults to an hour:
  *  on the slow harness the map/chunk startup alone can outlast the real

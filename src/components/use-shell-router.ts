@@ -65,7 +65,7 @@ import { SCORING_VERSION } from "@/game/scoring-version";
 import { REVIEW_DECK_REGION_ID } from "@/game/review-deck";
 import { writeLoopOpen } from "@/game/loop/store";
 import { writeColdTrailOpen } from "@/game/coldtrail";
-import { hashForScreen, screenForHash } from "@/lib/screen-hash";
+import { hashForScreen, popstateAction, screenForHash } from "@/lib/screen-hash";
 import type { PickerDifficulty } from "@/game/tier-filter";
 
 type Menu =
@@ -754,29 +754,29 @@ export function useShellRouter(deps: ShellRouterDeps) {
 
   useEffect(() => {
     const onPopState = () => {
-      const target = screenForHash(window.location.hash);
-      if (target === null) return;
-      if (target === "globe") {
-        // Forward onto a run entry whose run already ended (Back
-        // exited it, or Home was tapped over it): there is no run
-        // to show, so rewrite the entry to the screen actually
-        // showing — URL and screen never disagree. A live run
-        // already owns the screen; nothing to do.
-        if (run === null) {
-          const hash = hashForScreen(inAppScreen);
-          if (hash !== null) window.history.replaceState(null, "", hash);
-        }
+      // The decision (incl. exiting a live run on Back, and the
+      // hash-less-entry case) is pure in screen-hash.ts and
+      // unit-tested there; this listener only applies it. Exiting
+      // the run is the in-game Home way: session and saved run
+      // survive for Continue.
+      const action = popstateAction(
+        window.location.hash,
+        run !== null,
+        inAppScreen,
+      );
+      if (action.kind === "ignore") return;
+      if (action.kind === "rewrite") {
+        window.history.replaceState(null, "", action.hash);
         return;
       }
-      // Back out of a run (Expeditions / Review / challenge) pops
-      // to the screen that opened it: exit the run the way the
-      // in-game Home control does (session and saved run survive
-      // for Continue), then show the popped-to screen.
-      if (run !== null) {
+      if (action.exitRun) {
         clearDrop();
         setRun(null);
       }
-      applyHashScreen(target);
+      applyHashScreen(action.screen);
+      if (window.location.hash === "") {
+        window.history.replaceState(null, "", hashForScreen(action.screen));
+      }
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);

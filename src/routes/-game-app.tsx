@@ -271,14 +271,12 @@ export function GameApp() {
     readAloudPrefEntry,
   } = ageProfile;
 
-  // bfcache restore (TD-06.20a): the pageshow listener lives in
-  // ./-game-app/use-boot-effects.ts (useBfcacheHomeReset); the reset
-  // itself stays here because it drives this component's state. The
-  // callback is stable — clearAgeAsk is a []-deps useCallback in the
-  // host and the rest are setState/imports — so the listener
-  // registers once, like the inline effect it replaces.
+  // bfcache restore (TD-06.20a): listener in use-boot-effects.ts;
+  // the reset stays here (drives this component's state) and is
+  // stable, so the listener registers once.
   const restoreHomeOnBfcache = useCallback(() => {
-    setSubjectsOpen(false); setMapGamesOpen(false);
+    setSubjectsOpen(false);
+    setMapGamesOpen(false);
     clearAgeAsk();
     writeLoopOpen(false);
     setLoopOpen(false);
@@ -448,15 +446,18 @@ export function GameApp() {
     readMc3Run,
     clearMc2Run,
     clearMc3Run,
-    run, setRun,
+    run,
+    setRun,
     loopOpen,
     coldTrailOpen,
-    subjectsOpen, mapGamesOpen,
+    subjectsOpen,
+    mapGamesOpen,
     starting,
     menu,
     setLoopOpen,
     setColdTrailOpen,
-    setSubjectsOpen, setMapGamesOpen,
+    setSubjectsOpen,
+    setMapGamesOpen,
   });
 
   /**
@@ -684,7 +685,8 @@ export function GameApp() {
       setDifficultyChoice,
       setLoopOpen,
       setColdTrailOpen,
-      setSubjectsOpen, setMapGamesOpen,
+      setSubjectsOpen,
+      setMapGamesOpen,
       landHomeFocusRef,
       ageAskOverlay,
     },
@@ -719,7 +721,9 @@ export function GameApp() {
       askAgeFirst,
       openGeoDetective,
       setSubjectsOpen,
-      mapGamesOpen, setMapGamesOpen, peekSavedRun: readRun,
+      mapGamesOpen,
+      setMapGamesOpen,
+      peekSavedRun: readRun,
       openChallengePicker,
       handleResetHistory,
       deck: deckStatus,

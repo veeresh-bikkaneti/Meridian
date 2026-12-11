@@ -182,7 +182,7 @@ function watchResizeLoops(page: Page): string[] {
   return seen;
 }
 
-const PANEL_LABELS = ["EXPEDITIONS", "CASES", "ABOUT", "CONTACT", "WHAT’S COMING", "JOURNAL", "GET INVOLVED"];
+const PANEL_LABELS = ["MAP GAMES", "ABOUT", "CONTACT", "WHAT’S COMING", "JOURNAL", "GET INVOLVED"];
 
 /** Every label is reachable from the open menu panel (GET INVOLVED
  *  included). */
@@ -226,7 +226,7 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
         await expect(header, `${w} compact spacing on`).toHaveAttribute("data-nav-compact", "true");
       }
       await expect(inlineNav, `${w} inline nav visible`).toBeVisible();
-      await expect(inlineNav.locator(".site-header-nav-link"), `${w} seven inline links`).toHaveCount(7);
+      await expect(inlineNav.locator(".site-header-nav-link"), `${w} six inline links`).toHaveCount(6);
       await expect(menuButton, `${w} Menu button not visible`).toBeHidden();
       await expect(actions.getByRole("button", { name: /Join/i }), `${w} Join on the actions row`).toBeVisible();
 
@@ -334,8 +334,8 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
     await waitForNavSettled(page);
     await expect(header, "unfolded: data-nav-collapsed absent").not.toHaveAttribute("data-nav-collapsed");
     const links = inlineNav.locator(".site-header-nav-link");
-    await expect(links, "unfolded: seven inline links").toHaveCount(7);
-    for (let i = 0; i < 7; i++) {
+    await expect(links, "unfolded: six inline links").toHaveCount(6);
+    for (let i = 0; i < 6; i++) {
       await expect(links.nth(i), `unfolded: inline link #${i} visible`).toBeVisible();
     }
     await expect(header, "unfolded: menu closed").toHaveAttribute("data-menu-open", "false");
@@ -518,10 +518,10 @@ test("open menu paints above the first-visit sheet at 390", async ({ page }) => 
   await expect(panel).toBeVisible();
 
   // Every menu item's centre must hit-test to the panel itself —
-  // on main the sheet covers two of the seven items.
+  // on main the sheet covers two of the six items.
   const items = panel.locator("button:visible, a:visible");
   const count = await items.count();
-  expect(count, "menu items found").toBeGreaterThanOrEqual(7);
+  expect(count, "menu items found").toBeGreaterThanOrEqual(6);
   for (let i = 0; i < count; i++) {
     const box = (await items.nth(i).boundingBox())!;
     const cx = box.x + box.width / 2;

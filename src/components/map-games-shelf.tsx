@@ -40,11 +40,14 @@ import { isLoopLocked, type AgeBandId } from "@/game/age-profile";
 import { geodetectiveConfig } from "@/game/age-profile/difficulty";
 import { numberWord } from "@/lib/number-words";
 import { peekLoopProgress } from "@/game/loop/store";
-import { loadColdtrail } from "@/game/coldtrail/store";
+import { loadColdtrail } from "@/game/coldtrail";
 import { REVIEW_DECK_COPY } from "@/game/review-deck";
 import { type ResetHistoryResult } from "@/game/reset-history";
 import { withChunkTimeout } from "@/lib/chunk-timeout";
-import { preloadTerritory } from "@/game/territory-preload";
+import {
+  prefetchTerritoryData,
+  prefetchTerritoryDataOnFocus,
+} from "@/game/territory-preload";
 import "./map-games-shelf.css";
 
 // The shelf globe is the same lazy HomeGlobe component as the Home
@@ -81,21 +84,6 @@ export interface MapGamesShelfProps {
   onReview: () => void;
   onChallenge: (e: ReactMouseEvent) => void;
   onResetHistory: () => ResetHistoryResult;
-}
-
-// Territory-data intent prefetch, same contract as Home's chips
-// (choose.tsx): hover/press starts the countries data load; focus
-// is Save-Data gated. Data only — never a component chunk (Core F-4).
-function prefetchTerritoryData(): void {
-  void preloadTerritory();
-}
-function prefetchTerritoryDataOnFocus(): void {
-  try {
-    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
-  } catch {
-    /* no connection signal: prefetch as usual */
-  }
-  prefetchTerritoryData();
 }
 
 const rise = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as CSSProperties;

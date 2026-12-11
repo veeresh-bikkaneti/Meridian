@@ -47,3 +47,42 @@ export function screenForHash(hash: string): string | null {
   if (!hash.startsWith("#")) return null;
   return HASH_TO_SCREEN[hash] ?? null;
 }
+
+/** What a popstate (Back / Forward) should do, decided purely so the
+ * run-exit rule is unit-tested, not only e2e-covered. */
+export type PopstateAction =
+  | { kind: "ignore" }
+  | { kind: "rewrite"; hash: string }
+  | { kind: "show"; screen: string; exitRun: boolean };
+
+export function popstateAction(
+  hash: string,
+  hasRun: boolean,
+  currentScreen: string,
+): PopstateAction {
+  const target = screenForHash(hash);
+  if (target === null) {
+    // Back from #play onto a hash-less entry (the phantom entry the
+    // seeding usually prevents): the run must not stay mounted over
+    // a URL that names nothing — exit it and land on Home, rewriting
+    // the entry so URL and screen agree. Other unmapped fragments
+    // (#c=…, home sections) are not screens; leave them alone.
+    if (hash === "" && hasRun) {
+      return { kind: "show", screen: "home", exitRun: true };
+    }
+    return { kind: "ignore" };
+  }
+  if (target === "globe") {
+    // Forward onto a run entry whose run already ended: no run to
+    // show, so rewrite the entry to the screen actually showing. A
+    // live run already owns the screen; nothing to do.
+    if (hasRun) return { kind: "ignore" };
+    const current = hashForScreen(currentScreen);
+    return current === null
+      ? { kind: "ignore" }
+      : { kind: "rewrite", hash: current };
+  }
+  // Back out of a run pops to the screen that opened it: exit the
+  // run first, then show the popped-to screen.
+  return { kind: "show", screen: target, exitRun: hasRun };
+}

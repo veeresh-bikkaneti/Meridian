@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact, APP_NO_IDLE, openMapGames } from "./helpers";
+import { serveBuiltArtifact, APP_NO_IDLE, openMapGames, isGlobeDataChunkUrl } from "./helpers";
 
 /**
  * Crash-watchdog E2E (crash-reporter feature, WS4).
@@ -173,7 +173,9 @@ test("stale build: the app's refresh UI wins, the watchdog stands down, and a fi
   // Abort only the lazy geonames chunk (dist/client/assets/globe-<hash>.js,
   // lazy-imported by placesFor when a Globe run starts) — the main bundle
   // must boot. Registered after serveBuiltArtifact so it wins.
-  await context.route("**/assets/globe-*.js", (route) => route.abort());
+  await context.route("**/assets/globe-*.js", (route) =>
+    isGlobeDataChunkUrl(route.request().url()) ? route.abort() : route.fallback(),
+  );
   // Pretend the deploy moved on while this tab was open.
   await context.route("**/build-meta.json", async (route) => {
     return route.fulfill({

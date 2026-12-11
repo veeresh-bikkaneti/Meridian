@@ -52,7 +52,18 @@ Updated as each gate lands; see the PR body for the final numbers.
 - entry size: 318,207 B after the cure round ≤ 323,865 B cap,
   Δ −5,055 B vs base
 - unit: full suite recorded in the PR body
-- e2e: umbrella spec 12/12 after the cure round (desktop,
+- review cure (2026-12-11, [review] @ 4d8a404a): merged onto
+  main 1d6752e0; coldtrail public-entry import; stale Home specs
+  updated (6 nav links, MAP GAMES); observability D1 root cause was
+  the new globe-fallback chunk matching the spec's globe-* hold
+  glob (boot held, watchdog crash screen) — hold narrowed to the
+  data chunks in observability/chunk-recovery/crash-watchdog;
+  -game-app.tsx unpacked to 781 lines (= main ceiling, no growth);
+  one shared intent-prefetch helper; lazy-boundary + landmark-spot
+  + popstate run-exit unit tests, each plant-proven red.
+- e2e: umbrella + layout-overflow + observability 24/24 after the
+  review cure (flock, workers=1, pinned chromium-1243); umbrella
+  spec 12/12 after the earlier cure round (desktop,
   workers=1, flock; 3 new Back/Home regression specs red on the
   pre-cure build); sampled
   transformed specs pass (why-learn card, edition drilldown,
