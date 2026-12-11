@@ -141,6 +141,11 @@ import {
   StackGroupsScene,
   TriangleAreaScene,
 } from "./clue-scene-kinds-f";
+import {
+  CableLandingScene,
+  EqualPartsScene,
+  ZeroLineScene,
+} from "./clue-scene-kinds-g";
 import { useVoice } from "../../../platform/audio/use-voice";
 import { getReadAloudPref } from "../../../game/age-profile/read-aloud-pref";
 
@@ -536,6 +541,9 @@ const SUMMARY_STAGGER: Record<ClueSceneDescription["kind"], number> = {
   "coordinate-grid": 0.5,
   "box-volume": 0.7,
   "triangle-area": 0.85,
+  "equal-parts": 0.85,
+  "zero-line": 0.85,
+  "cable-landing": 0.85,
 };
 
 /** The summary clip's URL (public/audio/subjects/, manifest.json). */
@@ -734,6 +742,12 @@ function SceneArt({
       return <BoxVolumeScene description={description} phase={phase} stepDelay={stepDelay} />;
     case "triangle-area":
       return <TriangleAreaScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "equal-parts":
+      return <EqualPartsScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "zero-line":
+      return <ZeroLineScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "cable-landing":
+      return <CableLandingScene description={description} phase={phase} stepDelay={stepDelay} />;
   }
 }
 

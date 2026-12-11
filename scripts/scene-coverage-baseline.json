@@ -1,74 +1,10 @@
 {
-  "note": "Every subject item a child can be dealt carries a clue scene (issue #692). The entries below are the gaps that remain after the wave-4 math slice: the journals subject has never adopted the scene system (its scenes are a separate slice), and one math item is exempt on the owner's word. Entries are NEVER added to make a new gap pass: a new gap is fixed by adding a scene in src/subjects/<subject>/scenes.ts. When a baselined gap gains a scene, its entry fails as STALE and must be removed, so this list only shrinks.",
+  "note": "Every subject item a child can be dealt carries a clue scene (issue #692). The one entry below is the gap that remains after the journals slice completed Journals at 16/16: one math item is exempt on the owner's word. Entries are NEVER added to make a new gap pass: a new gap is fixed by adding a scene in src/subjects/<subject>/scenes.ts. When a baselined gap gains a scene, its entry fails as STALE and must be removed, so this list only shrinks.",
   "entries": [
-    {
-      "subject": "journals",
-      "item": "great-leaders:lincoln-memorial"
-    },
-    {
-      "subject": "journals",
-      "item": "great-leaders:lincoln-memorial:stretch"
-    },
-    {
-      "subject": "journals",
-      "item": "modern-world:greenwich-zero"
-    },
-    {
-      "subject": "journals",
-      "item": "modern-world:greenwich-zero:stretch"
-    },
-    {
-      "subject": "journals",
-      "item": "modern-world:hearts-content-cable"
-    },
-    {
-      "subject": "journals",
-      "item": "modern-world:hearts-content-cable:stretch"
-    },
-    {
-      "subject": "journals",
-      "item": "modern-world:liverpool-manchester"
-    },
-    {
-      "subject": "journals",
-      "item": "modern-world:liverpool-manchester:stretch"
-    },
-    {
-      "subject": "journals",
-      "item": "people-places:aconcagua-height"
-    },
-    {
-      "subject": "journals",
-      "item": "people-places:akashi-span"
-    },
-    {
-      "subject": "journals",
-      "item": "people-places:andean-roads"
-    },
-    {
-      "subject": "journals",
-      "item": "people-places:eratosthenes-earth"
-    },
-    {
-      "subject": "journals",
-      "item": "people-places:pont-du-gard"
-    },
-    {
-      "subject": "journals",
-      "item": "technology:eniac"
-    },
-    {
-      "subject": "journals",
-      "item": "technology:first-phone"
-    },
-    {
-      "subject": "journals",
-      "item": "technology:mobile-phone"
-    },
     {
       "subject": "math",
       "item": "math-applied:measure:survey-check",
-      "exemption": "Owner-held: this item stays text-only on the owner's word only — it is scene-resistant per the expansion inventory (see the header of src/subjects/math/scenes.ts)."
+      "exemption": "Owner-held: this item stays text-only on the owner's word only \u2014 it is scene-resistant per the expansion inventory (see the header of src/subjects/math/scenes.ts)."
     }
   ]
 }

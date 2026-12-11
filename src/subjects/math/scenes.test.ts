@@ -199,6 +199,13 @@ function givensOf(d: ClueSceneDescription): number[] {
         : [d.length, d.width, d.height];
     case "triangle-area":
       return [d.firstSide, d.secondSide, d.angleDeg, d.sine];
+    case "equal-parts":
+      return [d.total, d.partValue, d.parts].filter(
+        (n): n is number => n !== undefined,
+      );
+    case "zero-line":
+    case "cable-landing":
+      return [];
   }
 }
 
@@ -373,6 +380,12 @@ function stepCountOf(d: ClueSceneDescription): number {
       return d.height; // one beat per layer (or per disc)
     case "triangle-area":
       return 3; // the closing side, the height, the final tick
+    case "equal-parts":
+      return 3; // the divisions, the first part, the final tick
+    case "zero-line":
+      return 3; // the brass line, the dome, the ring and tick
+    case "cable-landing":
+      return 3; // the cable runs on, the landing pin, the ring and tick
   }
 }
 
