@@ -135,7 +135,7 @@ test("reduced motion: every 10-18 case stands still, summaries wait for a tap", 
     "about 80 drops",
     true,
   );
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("general-knowledge-answer-card")).toBeVisible();
   await pinStill(
     page,
@@ -145,7 +145,7 @@ test("reduced motion: every 10-18 case stands still, summaries wait for a tap", 
     "about 20 hours",
     false,
   );
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("general-knowledge-answer-card")).toBeVisible();
   await pinStill(
     page,
@@ -173,7 +173,7 @@ test("reduced motion: every 18+ case stands still, summaries wait for a tap", as
     "8,000 to 8,500 km",
     true,
   );
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("general-knowledge-answer-card")).toBeVisible();
   await pinStill(
     page,

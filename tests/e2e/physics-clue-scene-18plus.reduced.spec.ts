@@ -94,7 +94,7 @@ async function solveForwardTo(page: Page, item: string) {
       .click();
     await dismissCelebration(page);
     await expect(page.getByTestId("physics-result")).toBeVisible();
-    await page.getByRole("button", { name: /Next case/ }).click();
+    await page.getByRole("button", { name: /Next puzzle/ }).click();
     await expect(page.getByTestId("physics-answer-card")).toBeVisible();
   }
   throw new Error(`never reached ${item}`);
@@ -153,7 +153,7 @@ test("reduced motion: wave-6 kinds also stand still, summaries wait for a tap", 
   const errors = watchErrors(page);
   await openCase(page);
   await pinStill(page, "physics:arrive:adult-time", "adult-time", "3 hours");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("physics-answer-card")).toBeVisible();
   await pinStill(page, "physics:energy:missing", "energy-missing", "5 units");
   expect(errors).toEqual([]);

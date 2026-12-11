@@ -159,7 +159,7 @@ test("reduced motion: wave-2 kinds also stand still, summaries wait for a tap", 
         await expect(close).toHaveCount(0);
       }
       await expect(page.getByTestId("math-result")).toBeVisible();
-      await page.getByRole("button", { name: /Next case/ }).click();
+      await page.getByRole("button", { name: /Next puzzle/ }).click();
       await expect(page.getByTestId("math-answer-card")).toBeVisible();
     }
     throw new Error(`never reached ${item}`);
@@ -194,7 +194,7 @@ test("reduced motion: wave-2 kinds also stand still, summaries wait for a tap", 
   }
 
   await pinStill("math-number:fractions:percent", "56", "percent", "56 coins to pay");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("math-answer-card")).toBeVisible();
   await pinStill("math-applied:trig:bearings", "37°", "bearings", "bearing is 37 degrees");
 

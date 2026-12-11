@@ -234,8 +234,8 @@ describe("band-scoped progress (Slice 3)", () => {
 
   it("the Resume case comes from the first unsolved index, never the solved count", () => {
     // First and third solved: the solved count is 2, so a
-    // count-derived label would say Case 3 — the first unsolved
-    // case is Case 2, and that is what Resume must name.
+    // count-derived label would say Puzzle 3 — the first unsolved
+    // case is Puzzle 2, and that is what Resume must name.
     const progress = bandProgress(MATH_BAND_A, [MATH_BAND_A[0], MATH_BAND_A[2]]);
     assert.equal(progress.solvedCount, 2);
     assert.equal(progress.resumeCase, 2);
@@ -446,7 +446,7 @@ const kitTypes = read("../kit/types.ts");
     }
   });
 
-  it("SubjectCase deals progress-aware: first unsolved on mount, next unsolved on Next case", () => {
+  it("SubjectCase deals progress-aware: first unsolved on mount, next unsolved on Next puzzle", () => {
     assert.ok(
       subjectCase.includes("firstUnsolvedIndex("),
       "the mount deal skips solved items",
@@ -457,7 +457,7 @@ const kitTypes = read("../kit/types.ts");
     );
     assert.ok(
       subjectCase.includes("nextUnsolvedIndex("),
-      "Next case advances to the next unsolved item, not the blind cycle",
+      "Next puzzle advances to the next unsolved item, not the blind cycle",
     );
     assert.ok(
       !subjectCase.includes("useState(0)"),
@@ -474,7 +474,7 @@ const kitTypes = read("../kit/types.ts");
     assert.ok(picker.includes("bandProgress(bandItemIds, subjectProgress[row.id] ?? [])"), "the card derives its band slice through the shared helper");
     assert.ok(picker.includes("`${progress.solvedCount} of ${progress.total} solved`"), "the N of M solved line");
     assert.ok(
-      picker.includes("`Resume · Case ${progress.resumeCase}`"),
+      picker.includes("`Resume · Puzzle ${progress.resumeCase}`"),
       "the Resume row names the first unsolved case, from the helper — not the solved count",
     );
     assert.ok(picker.includes('className="wl-resume-of"'), "the of-M tail that drops under 560px");

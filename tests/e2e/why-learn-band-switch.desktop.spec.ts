@@ -28,19 +28,19 @@ const APP_URL = "http://127.0.0.1:4123/Meridian/?idle-ms=3600000";
 
 const EXPECTED_COUNTS: Record<string, Record<string, string>> = {
   "7-10": {
-    math: "22 cases",
-    physics: "12 cases",
-    chemistry: "5 cases",
-    "general-knowledge": "5 cases",
-    "social-studies": "4 cases",
-    journals: "8 cases",
+    math: "22 puzzles",
+    physics: "12 puzzles",
+    chemistry: "5 puzzles",
+    "general-knowledge": "5 puzzles",
+    "social-studies": "4 puzzles",
+    journals: "8 puzzles",
   },
   "18+": {
-    math: "3 cases",
-    physics: "3 cases",
-    chemistry: "3 cases",
-    "general-knowledge": "2 cases",
-    "social-studies": "3 cases",
+    math: "3 puzzles",
+    physics: "3 puzzles",
+    chemistry: "3 puzzles",
+    "general-knowledge": "2 puzzles",
+    "social-studies": "3 puzzles",
     journals: "1 case",
   },
 };

@@ -141,7 +141,7 @@ test("7-10 case: second wrong pick reveals the lose-path summary, next case's ri
   await answers.getByRole("button", { name: "10", exact: true }).click();
   await expect(page.getByTestId("math-lose-answer")).toHaveText("The answer is 8 — here's how.");
   await expect(page.getByTestId("math-result")).toHaveCount(0);
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(mathCase).toHaveAttribute("data-item", "math-number:groups:equal-groups");
   await solveCase(page, "24");
   await page.screenshot({ path: `${SHOTS}/result-7-10-desktop.png` });
@@ -320,7 +320,7 @@ test("detectivePair on (desktop, 7-10): pair mounts, wrong is silent, right cele
   await expect(page.getByTestId("math-lose-reveal")).toBeVisible();
 
   // Right pick: Holmes celebrates while win-holmes sounds.
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("math-answer-card")).toBeVisible();
   await page
     .getByTestId("math-answer-card")
@@ -366,9 +366,9 @@ test("detectivePair on (desktop, 18+): solving the last item finishes — both c
   // 18+ has 3 items, so the third is the last. Items 1 and 2 via the
   // Next-case cycle, then the last item.
   await solveCase(page, "360");
-  await page.getByRole("button", { name: "🔎 Next case" }).click();
+  await page.getByRole("button", { name: "🔎 Next puzzle" }).click();
   await solveCase(page, "13.5");
-  await page.getByRole("button", { name: "🔎 Next case" }).click();
+  await page.getByRole("button", { name: "🔎 Next puzzle" }).click();
   await page
     .getByTestId("math-answer-card")
     .getByRole("button", { name: "Measure the beam again", exact: true })
@@ -498,7 +498,7 @@ test("detectivePair on (reduced motion): pair visible, still, case still plays",
 // its own branch in parallel, and whoever merges second rebases.
 async function solveAndNext(page: Page, correct: string) {
   await solveCase(page, correct);
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("math-answer-card")).toBeVisible();
 }
 
@@ -545,7 +545,7 @@ test("wave 2: first new 10-18 item plays through to the result", async ({ page, 
 // branch in parallel, and whoever merges second rebases.
 async function solveAndNextW3(page: Page, correct: string) {
   await solveCase(page, correct);
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("math-answer-card")).toBeVisible();
 }
 

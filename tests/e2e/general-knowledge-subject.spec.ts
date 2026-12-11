@@ -104,14 +104,14 @@ test("7-10 older-landmark case (new in v2) plays through to the result", async (
   await openGkCase(page);
   const gkCase = page.getByTestId("general-knowledge-case");
   // Cases deal in order: opera-years-ago, eiffel-antennas, then the
-  // v2 newcomer older-landmark. Solve each and take "Next case".
+  // v2 newcomer older-landmark. Solve each and take "Next puzzle".
   const expectedYear = String(new Date().getFullYear() - 1973);
   await page
     .getByTestId("general-knowledge-answer-card")
     .getByRole("button", { name: expectedYear, exact: true })
     .click();
   await dismissCelebration(page);
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(gkCase).toHaveAttribute(
     "data-item",
     "general-knowledge:mixed:eiffel-antennas",
@@ -120,7 +120,7 @@ test("7-10 older-landmark case (new in v2) plays through to the result", async (
     .getByTestId("general-knowledge-answer-card")
     .getByRole("button", { name: "59 feet", exact: true })
     .click();
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(gkCase).toHaveAttribute(
     "data-item",
     "general-knowledge:mixed:older-landmark",

@@ -119,7 +119,7 @@ const CORRECT_BY_ITEM: Record<string, string> = {
 };
 
 /**
- * Answer each dealt case correctly (with "Next case") until the target
+ * Answer each dealt case correctly (with "Next puzzle") until the target
  * item is dealt, then answer it. Caps the walk so a missing target
  * fails fast instead of wrapping forever.
  */
@@ -136,7 +136,7 @@ async function playToItem(page: Page, targetId: string) {
       .click();
     await dismissCelebration(page);
     await expect(page.getByTestId("physics-result")).toBeVisible();
-    await page.getByRole("button", { name: "Next case" }).click();
+    await page.getByRole("button", { name: "Next puzzle" }).click();
     await expect(physicsCase).not.toHaveAttribute("data-item", current ?? "");
   }
   throw new Error(`target item ${targetId} was not dealt within 6 cases`);

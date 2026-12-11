@@ -12,7 +12,7 @@ import { serveBuiltArtifact } from "./helpers";
  *
  * - The owner's 6 steps are the regression: solve Q1, leave via
  *   the end-of-flow Home, re-enter — the next unsolved case is
- *   dealt ("Case 2 of 22"), not the solved one.
+ *   dealt ("Puzzle 2 of 22"), not the solved one.
  * - A store already holding the first item solved deals the
  *   second item on first entry.
  * - A fully solved band wraps to a full replay from the top.
@@ -106,7 +106,7 @@ test("owner's 6 steps: a solved Math case is not re-dealt on re-entry", async ({
   const caseEl = page.getByTestId("math-case");
   const firstItem = await caseEl.getAttribute("data-item");
   expect(firstItem).toBe(MATH_7_10_IDS[0]);
-  await expect(caseEl).toContainText("Case 1 of 22");
+  await expect(caseEl).toContainText("Puzzle 1 of 22");
 
   // Solve question 1 (the coin case: forty coins in 5s is 8 groups).
   await page
@@ -123,7 +123,7 @@ test("owner's 6 steps: a solved Math case is not re-dealt on re-entry", async ({
   const secondItem = await page.getByTestId("math-case").getAttribute("data-item");
   expect(secondItem).not.toBe(firstItem);
   expect(secondItem).toBe(MATH_7_10_IDS[1]);
-  await expect(page.getByTestId("math-case")).toContainText("Case 2 of 22");
+  await expect(page.getByTestId("math-case")).toContainText("Puzzle 2 of 22");
 });
 
 test("seeded progress: the first solved item is skipped on first entry", async ({
@@ -138,7 +138,7 @@ test("seeded progress: the first solved item is skipped on first entry", async (
     "data-item",
     MATH_7_10_IDS[1],
   );
-  await expect(page.getByTestId("math-case")).toContainText("Case 2 of 22");
+  await expect(page.getByTestId("math-case")).toContainText("Puzzle 2 of 22");
 });
 
 test("all solved: the band wraps to a full replay from the top", async ({
@@ -153,5 +153,5 @@ test("all solved: the band wraps to a full replay from the top", async ({
     "data-item",
     MATH_7_10_IDS[0],
   );
-  await expect(page.getByTestId("math-case")).toContainText("Case 1 of 22");
+  await expect(page.getByTestId("math-case")).toContainText("Puzzle 1 of 22");
 });
