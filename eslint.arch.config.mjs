@@ -8,11 +8,14 @@
  * today's violations are baselined in eslint/layer-baseline.json
  * (shrink-only) — except the re-export ban, which has no baseline.
  * The GameApp composer is wiring only (wiring/only, TD-LINT-1; see
- * eslint/wiring-only-rule.mjs).
+ * eslint/wiring-only-rule.mjs). A feature is reachable from outside
+ * only through its public entry (feature/public-entry, TD-LINT-2;
+ * see eslint/feature-boundary-rule.mjs).
  */
 import tseslint from "typescript-eslint";
 import { layerArchConfigs } from "./eslint/layer-rule.mjs";
 import { wiringOnlyConfig } from "./eslint/wiring-only-rule.mjs";
+import { featureBoundaryConfig } from "./eslint/feature-boundary-rule.mjs";
 
 export default [
   {
@@ -24,4 +27,5 @@ export default [
   },
   ...layerArchConfigs,
   ...wiringOnlyConfig,
+  ...featureBoundaryConfig,
 ];

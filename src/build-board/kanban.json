@@ -1,7 +1,7 @@
 {
  "schemaVersion": 2,
- "asOf": "2026-11-29",
- "mainSha": "0b7fddef315c1400b9d4a85525b04ddf7dc8ad49",
+ "asOf": "2026-12-11",
+ "mainSha": "6ee3c280b860acbeb9a8d497e179d2aeab5a4a21",
  "sources": [
   "handover-docs/HANDOVER.md",
   "handover-docs/plan/",
@@ -80,7 +80,7 @@
    ],
    "rollup": {
     "col": "Backlog",
-    "done": 0,
+    "done": 1,
     "total": 4
    }
   },
@@ -100,8 +100,8 @@
     "td-forms.board"
    ],
    "rollup": {
-    "col": "Backlog",
-    "done": 0,
+    "col": "Done",
+    "done": 2,
     "total": 2
    }
   },
@@ -121,7 +121,7 @@
    ],
    "rollup": {
     "col": "Backlog",
-    "done": 0,
+    "done": 1,
     "total": 2
    }
   },
@@ -141,7 +141,7 @@
    ],
    "rollup": {
     "col": "Backlog",
-    "done": 0,
+    "done": 1,
     "total": 2
    }
   },
@@ -177,7 +177,7 @@
    ],
    "rollup": {
     "col": "Backlog",
-    "done": 0,
+    "done": 1,
     "total": 2
    }
   },
@@ -239,8 +239,8 @@
     "arch-ports.last-ten"
    ],
    "rollup": {
-    "col": "In review",
-    "done": 4,
+    "col": "Backlog",
+    "done": 5,
     "total": 7
    }
   },
@@ -308,8 +308,8 @@
     "arch-split.shell-main-zero"
    ],
    "rollup": {
-    "col": "Backlog",
-    "done": 1,
+    "col": "Blocked",
+    "done": 11,
     "total": 14
    }
   },
@@ -334,8 +334,8 @@
     "arch-imports.imports-hard-zero"
    ],
    "rollup": {
-    "col": "Backlog",
-    "done": 4,
+    "col": "Blocked",
+    "done": 5,
     "total": 7
    }
   },
@@ -374,8 +374,8 @@
     "arch-pages.links"
    ],
    "rollup": {
-    "col": "Backlog",
-    "done": 0,
+    "col": "Blocked",
+    "done": 1,
     "total": 2
    }
   },
@@ -426,12 +426,38 @@
    "subtasks": [
     "prod-grow.pennant",
     "prod-grow.science-review",
-    "prod-grow.adult-band"
+    "prod-grow.adult-band",
+    "prod-grow.mental-math",
+    "prod-grow.progress-dashboard",
+    "prod-grow.journals-clue-scenes",
+    "prod-grow.soil-lab"
    ],
    "rollup": {
     "col": "Backlog",
-    "done": 0,
-    "total": 3
+    "done": 2,
+    "total": 7
+   }
+  },
+  {
+   "id": "arch-guardrails",
+   "num": "TD-17",
+   "lane": "architecture",
+   "title": "Add automatic guardrails that keep the code organised",
+   "phase": null,
+   "why": "Checks that run on every change stop the code drifting back into a tangle, without anyone having to remember the rules.",
+   "prompts": [],
+   "subtasks": [
+    "arch-guardrails.wiring-only",
+    "arch-guardrails.subjects-entry",
+    "arch-guardrails.map-entry",
+    "arch-guardrails.maths-entry",
+    "arch-guardrails.age-profile-entry",
+    "arch-guardrails.detective-loop-entry"
+   ],
+   "rollup": {
+    "col": "Backlog",
+    "done": 1,
+    "total": 6
    }
   }
  ],
@@ -478,7 +504,7 @@
    "story": "td-forms",
    "title": "Send the contact form through the shared network layer without cookies or referrer",
    "lane": "tech-debt",
-   "col": "Backlog",
+   "col": "Done",
    "phase": null,
    "prompt": "09",
    "owner": "agent (prompt 09)",
@@ -490,10 +516,16 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 605,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/605"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "src/routes/contact.tsx has no credentials or referrer setting on main.",
+   "evidence": "Merged: contact form posts through the transport port.",
    "v1": {
     "index": 1,
     "id": "contact-tsx-form-seam-port-wiring-credentials-omit-no-referrer",
@@ -507,7 +539,7 @@
    "story": "td-forms",
    "title": "Do the same for the board page's form once that page uses the shared layout",
    "lane": "tech-debt",
-   "col": "Blocked",
+   "col": "Done",
    "phase": null,
    "prompt": "03",
    "owner": "agent (prompt 03)",
@@ -519,12 +551,18 @@
    "dependsOn": [
     "arch-shell.sweep"
    ],
-   "blockedBy": "Waits for the board page's layout move (prompt 03)",
+   "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 605,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/605"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "board.tsx still holds 6 raw localStorage rows.",
+   "evidence": "Merged: board form posts through the transport port.",
    "v1": {
     "index": 2,
     "id": "board-tsx-side-of-the-form-seam",
@@ -567,7 +605,7 @@
    "story": "td-dead-code",
    "title": "Delete the network hook nothing calls",
    "lane": "tech-debt",
-   "col": "Backlog",
+   "col": "Done",
    "phase": null,
    "prompt": "09",
    "owner": "agent (prompt 09)",
@@ -584,11 +622,16 @@
      "number": 565,
      "role": "ref",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/565"
+    },
+    {
+     "number": 579,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/579"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "No callers outside src/platform on main.",
+   "evidence": "Merged: the unused network hook is deleted.",
    "v1": {
     "index": 4,
     "id": "remove-unused-use-transport-ts",
@@ -629,7 +672,7 @@
    "story": "td-tooling",
    "title": "Add the missing Storybook package so type checks pass on component stories",
    "lane": "tech-debt",
-   "col": "Blocked",
+   "col": "Done",
    "phase": null,
    "prompt": "09",
    "owner": "agent (prompt 09)",
@@ -639,18 +682,23 @@
    "ownsStatus": "known",
    "ownsNote": "npm will also rewrite package-lock.json.",
    "dependsOn": [],
-   "blockedBy": "Install approval from Veeresh (AGENTS.md §12)",
+   "blockedBy": null,
    "gate": null,
    "prs": [
     {
      "number": 552,
      "role": "ref",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/552"
+    },
+    {
+     "number": 596,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/596"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Absent; @storybook/react-vite 10.6.8 present.",
+   "evidence": "Merged: the Storybook package is declared.",
    "v1": {
     "index": 6,
     "id": "add-storybook-react-devdependency",
@@ -757,7 +805,7 @@
    "story": "td-tests",
    "title": "Fix the detective endings test that fails only in CI",
    "lane": "tech-debt",
-   "col": "Backlog",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -769,7 +817,13 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 602,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/602"
+    }
+   ],
    "issues": [
     {
      "number": 460,
@@ -777,7 +831,7 @@
     }
    ],
    "branches": [],
-   "evidence": "#460 OPEN.",
+   "evidence": "Merged: the detective endings test shows its answer request in CI.",
    "v1": {
     "index": 10,
     "id": "detective-endings-spec-ci-flake-460",
@@ -892,7 +946,7 @@
    "story": "td-pipeline",
    "title": "Stop the old site's publish job from failing on every run",
    "lane": "tech-debt",
-   "col": "Backlog",
+   "col": "Done",
    "phase": null,
    "prompt": "05",
    "owner": "agent (prompt 05)",
@@ -906,10 +960,16 @@
    ],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 577,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/577"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "pages.yml on main; last 2 runs failed (2026-11-22 9:24 and 11:27 CST).",
+   "evidence": "Merged: the failing Pages publish job was removed with the workflow.",
    "v1": {
     "index": 14,
     "id": "pages-workflow-fails-every-run",
@@ -1169,7 +1229,7 @@
    "story": "arch-ports",
    "title": "Move the main game's saved data onto the storage port",
    "lane": "architecture",
-   "col": "In review",
+   "col": "Done",
    "phase": "1",
    "prompt": "01",
    "owner": "agent (prompt 01) reviews; Veeresh merges",
@@ -1202,7 +1262,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/phase1/ports-part-b"
     }
    ],
-   "evidence": "OPEN draft, head acf8b24d, 8 files, CLEAN, 3 behind main; build, e2e, GitGuardian pass; tip noRawIo 13. Status doc still stale.",
+   "evidence": "Merged 2026-11-24: game-app onto the storage port.",
    "v1": {
     "index": 21,
     "id": "phase-1-part-b-game-app-onto-storage-port-prompt-01",
@@ -1807,7 +1867,7 @@
    "story": "arch-pages",
    "title": "Delete the old GitHub Pages publish job",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": null,
    "prompt": "05",
    "owner": "agent (prompt 05)",
@@ -1819,7 +1879,13 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 577,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/577"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -1829,7 +1895,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chore/retire-pages"
     }
    ],
-   "evidence": ".github/workflows/pages.yml still on main; chore/retire-pages not on origin.",
+   "evidence": "Merged: the broken GitHub Pages workflow is deleted.",
    "v1": {
     "index": 36,
     "id": "retire-github-pages-pr-1-prompt-05",
@@ -2245,7 +2311,7 @@
    "story": "arch-imports",
    "title": "Check for stale test fakes and lock the zero import count",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": null,
@@ -2262,7 +2328,18 @@
    ],
    "blockedBy": null,
    "gate": "imports = 0 locked",
-   "prs": [],
+   "prs": [
+    {
+     "number": 651,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/651"
+    },
+    {
+     "number": 652,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/652"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -2272,7 +2349,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/test/TD-04.4d-imports-hard-zero"
     }
    ],
-   "evidence": "Upward imports reached zero in #642 and the rulings are recorded in #600. What is left: a checker for stale test fakes.",
+   "evidence": "Merged: stale test-fake and owns-path checks lock the zero counts.",
    "v1": {
     "index": -1,
     "id": "",
@@ -2286,7 +2363,7 @@
    "story": "arch-split",
    "title": "Move the run storage out of the game screen file",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": "4",
    "prompt": null,
    "owner": null,
@@ -2298,7 +2375,13 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": "≤ 2,050 lines",
-   "prs": [],
+   "prs": [
+    {
+     "number": 647,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/647"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -2308,7 +2391,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.18a-run-storage-out"
     }
    ],
-   "evidence": "Not started.",
+   "evidence": "Merged: run storage helpers leave the game composer.",
    "v1": {
     "index": -1,
     "id": "",
@@ -2322,7 +2405,7 @@
    "story": "arch-split",
    "title": "Move the helper functions out of the game screen file",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": "4",
    "prompt": null,
    "owner": null,
@@ -2336,7 +2419,13 @@
    ],
    "blockedBy": null,
    "gate": "≤ 1,950 lines",
-   "prs": [],
+   "prs": [
+    {
+     "number": 648,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/648"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -2346,7 +2435,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.18b-composer-helpers-out"
     }
    ],
-   "evidence": "Not started.",
+   "evidence": "Merged: helper functions leave the game composer.",
    "v1": {
     "index": -1,
     "id": "",
@@ -2360,7 +2449,7 @@
    "story": "arch-split",
    "title": "Put a seam between the screens and the characters",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": "4",
    "prompt": null,
    "owner": null,
@@ -2373,7 +2462,13 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": "seam, 0 composer lines",
-   "prs": [],
+   "prs": [
+    {
+     "number": 645,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/645"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -2383,7 +2478,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/TD-06.19a-screen-character-seam"
     }
    ],
-   "evidence": "Not started.",
+   "evidence": "Merged: plug-in contracts and lazy registries for screens and characters.",
    "v1": {
     "index": -1,
     "id": "",
@@ -2397,7 +2492,7 @@
    "story": "arch-split",
    "title": "Move the shell notices out of the game screen file",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": "4",
    "prompt": null,
    "owner": null,
@@ -2411,7 +2506,13 @@
    ],
    "blockedBy": null,
    "gate": "≤ 1,720 lines",
-   "prs": [],
+   "prs": [
+    {
+     "number": 649,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/649"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -2421,7 +2522,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.19b-shell-notices-out"
     }
    ],
-   "evidence": "Not started.",
+   "evidence": "Merged: shell notices and toasts in one module.",
    "v1": {
     "index": -1,
     "id": "",
@@ -2435,7 +2536,7 @@
    "story": "arch-split",
    "title": "Give the session frames one shared registry",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": "4",
    "prompt": null,
    "owner": null,
@@ -2450,7 +2551,13 @@
    ],
    "blockedBy": null,
    "gate": "≤ 1,580 lines",
-   "prs": [],
+   "prs": [
+    {
+     "number": 653,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/653"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -2460,7 +2567,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.19c-session-frame-registry"
     }
    ],
-   "evidence": "Not started.",
+   "evidence": "Merged: session screens fill the frame from their own module.",
    "v1": {
     "index": -1,
     "id": "",
@@ -2474,7 +2581,7 @@
    "story": "arch-split",
    "title": "Move the home frame out of the game screen file",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": "4",
    "prompt": null,
    "owner": null,
@@ -2488,7 +2595,13 @@
    ],
    "blockedBy": null,
    "gate": "≤ 1,450 lines",
-   "prs": [],
+   "prs": [
+    {
+     "number": 662,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/662"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -2498,7 +2611,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.19d-home-frame-out"
     }
    ],
-   "evidence": "Not started.",
+   "evidence": "Merged: home frame fills from its own module.",
    "v1": {
     "index": -1,
     "id": "",
@@ -2512,7 +2625,7 @@
    "story": "arch-split",
    "title": "Move the boot steps into hooks",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": "4",
    "prompt": null,
    "owner": null,
@@ -2526,7 +2639,13 @@
    ],
    "blockedBy": null,
    "gate": "≤ 1,250 lines",
-   "prs": [],
+   "prs": [
+    {
+     "number": 666,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/666"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -2536,7 +2655,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.20a-boot-hooks"
     }
    ],
-   "evidence": "Not started.",
+   "evidence": "Merged: boot effects and journal prefetch in their own hooks.",
    "v1": {
     "index": -1,
     "id": "",
@@ -2550,7 +2669,7 @@
    "story": "arch-split",
    "title": "Move the run flow into a hook",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": "4",
    "prompt": null,
    "owner": null,
@@ -2564,7 +2683,13 @@
    ],
    "blockedBy": null,
    "gate": "≤ 1,050 lines",
-   "prs": [],
+   "prs": [
+    {
+     "number": 673,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/673"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -2574,7 +2699,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.20b-run-flow-hook"
     }
    ],
-   "evidence": "Not started.",
+   "evidence": "Merged: run-start state and session actions in hooks.",
    "v1": {
     "index": -1,
     "id": "",
@@ -2588,7 +2713,7 @@
    "story": "arch-split",
    "title": "Move the home actions into a hook",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": "4",
    "prompt": null,
    "owner": null,
@@ -2602,7 +2727,13 @@
    ],
    "blockedBy": null,
    "gate": "≤ 880 lines",
-   "prs": [],
+   "prs": [
+    {
+     "number": 678,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/678"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -2612,7 +2743,7 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.20c-home-actions-hook"
     }
    ],
-   "evidence": "Not started.",
+   "evidence": "Merged: home actions in their own hook.",
    "v1": {
     "index": -1,
     "id": "",
@@ -2626,7 +2757,7 @@
    "story": "arch-split",
    "title": "Leave only the shell and the entry point in the game screen file",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": "4",
    "prompt": null,
    "owner": null,
@@ -2634,15 +2765,21 @@
     "src/routes/-game-app.tsx",
     "src/components/ui/shell-main.tsx"
    ],
-   "ownsStatus": "partial",
-   "ownsNote": "shell-main.tsx is created by TD-06.20d.",
+   "ownsStatus": "known",
+   "ownsNote": null,
    "dependsOn": [
     "arch-split.home-actions-hook",
     "arch-imports.imports-hard-zero"
    ],
    "blockedBy": null,
    "gate": "≤ 800 lines, shell-ban 0",
-   "prs": [],
+   "prs": [
+    {
+     "number": 684,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/684"
+    }
+   ],
    "issues": [],
    "branches": [
     {
@@ -2652,11 +2789,338 @@
      "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/refactor/TD-06.20d-shell-main-zero"
     }
    ],
-   "evidence": "Not started.",
+   "evidence": "Merged: shell main into ShellMain; composer is shell and entry point only.",
    "v1": {
     "index": -1,
     "id": "",
     "title": "",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-guardrails.wiring-only",
+   "num": "TD-17.1",
+   "story": "arch-guardrails",
+   "title": "Keep the game screen as wiring only, checked automatically",
+   "lane": "architecture",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [
+    "eslint/wiring-only-rule.mjs"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 708,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/708"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged 2026-12-11: the wiring-only lint rule guards the game screen in CI.",
+   "v1": {
+    "index": 45,
+    "id": "wiring-only",
+    "title": "Keep the game screen as wiring only, checked automatically",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-guardrails.subjects-entry",
+   "num": "TD-17.2a",
+   "story": "arch-guardrails",
+   "title": "Let other code reach the finished subjects and Cold Trail only through their front door",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "partial",
+   "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
+   "dependsOn": [
+    "arch-guardrails.wiring-only"
+   ],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [],
+   "evidence": "Not started.",
+   "v1": {
+    "index": 46,
+    "id": "subjects-entry",
+    "title": "Let other code reach the finished subjects and Cold Trail only through their front door",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-guardrails.map-entry",
+   "num": "TD-17.2b",
+   "story": "arch-guardrails",
+   "title": "Let other code reach the map only through its front door",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "partial",
+   "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
+   "dependsOn": [
+    "arch-guardrails.wiring-only"
+   ],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [],
+   "evidence": "Not started.",
+   "v1": {
+    "index": 47,
+    "id": "map-entry",
+    "title": "Let other code reach the map only through its front door",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-guardrails.maths-entry",
+   "num": "TD-17.2c",
+   "story": "arch-guardrails",
+   "title": "Let other code reach Maths only through its front door",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "partial",
+   "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
+   "dependsOn": [
+    "arch-guardrails.wiring-only"
+   ],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [],
+   "evidence": "Not started.",
+   "v1": {
+    "index": 48,
+    "id": "maths-entry",
+    "title": "Let other code reach Maths only through its front door",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-guardrails.age-profile-entry",
+   "num": "TD-17.2d",
+   "story": "arch-guardrails",
+   "title": "Let other code reach the age profile only through its front door",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "partial",
+   "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
+   "dependsOn": [
+    "arch-guardrails.wiring-only"
+   ],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [],
+   "evidence": "Not started.",
+   "v1": {
+    "index": 49,
+    "id": "age-profile-entry",
+    "title": "Let other code reach the age profile only through its front door",
+    "dep": ""
+   }
+  },
+  {
+   "id": "arch-guardrails.detective-loop-entry",
+   "num": "TD-17.2e",
+   "story": "arch-guardrails",
+   "title": "Let other code reach the detective game loop only through its front door",
+   "lane": "architecture",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "partial",
+   "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
+   "dependsOn": [
+    "arch-guardrails.wiring-only"
+   ],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [],
+   "evidence": "Not started.",
+   "v1": {
+    "index": 50,
+    "id": "detective-loop-entry",
+    "title": "Let other code reach the detective game loop only through its front door",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.mental-math",
+   "num": "FW-10.4",
+   "story": "prod-grow",
+   "title": "Mental Math: nine number tricks to learn and practise",
+   "lane": "product",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [
+    "src/subjects/mental-math/"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 679,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/679"
+    },
+    {
+     "number": 707,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/707"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Built and merged, hidden until released: players cannot open it yet.",
+   "v1": {
+    "index": 51,
+    "id": "mental-math",
+    "title": "Mental Math: nine number tricks to learn and practise",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.progress-dashboard",
+   "num": "FW-10.5",
+   "story": "prod-grow",
+   "title": "See your progress: what you have solved in every subject",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [
+    "src/subjects/shared/progress-dashboard.ts"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 697,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/697"
+    },
+    {
+     "number": 698,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/698"
+    },
+    {
+     "number": 703,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/703"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged and live for players: resume rows, the progress dashboard and its roadmap bar.",
+   "v1": {
+    "index": 52,
+    "id": "progress-dashboard",
+    "title": "See your progress: what you have solved in every subject",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.journals-clue-scenes",
+   "num": "FW-10.6",
+   "story": "prod-grow",
+   "title": "Story journals get clue scenes for every item",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [
+    "src/subjects/journals/"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 706,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/706"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged: clue scenes for all sixteen journal items.",
+   "v1": {
+    "index": 53,
+    "id": "journals-clue-scenes",
+    "title": "Story journals get clue scenes for every item",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.soil-lab",
+   "num": "FW-10.7",
+   "story": "prod-grow",
+   "title": "Soil Lab: a hands-on soil game for the nature competition",
+   "lane": "product",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "partial",
+   "ownsNote": "No files yet: the Soil Lab game is created by this work.",
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [],
+   "evidence": "Not started; hidden until ready.",
+   "v1": {
+    "index": 54,
+    "id": "soil-lab",
+    "title": "Soil Lab: a hands-on soil game for the nature competition",
     "dep": ""
    }
   }

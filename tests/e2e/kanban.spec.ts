@@ -2,6 +2,19 @@ import { test, expect } from "playwright/test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { serveBuiltArtifact } from "./helpers";
+import {
+  boardCensus,
+  deriveBoardItems,
+  freeToClaim,
+  unledgeredCards,
+  type Snapshot,
+} from "../../src/build-board/kanban-data.ts";
+import { selectVisibleExtras } from "../../src/build-board/live-extras.ts";
+
+/** Counts come from the ledger file itself, never retyped literals. */
+const SNAPSHOT = JSON.parse(
+  readFileSync("src/build-board/kanban.json", "utf8"),
+) as Snapshot;
 
 /**
  * /kanban — the build board. GitHub is the source of truth when
@@ -53,7 +66,7 @@ test.beforeEach(async ({ context }) => {
 async function openKanban(page: import("playwright/test").Page) {
   await page.goto(KANBAN_URL);
   await expect(page.locator(".kb-story").first()).toBeVisible();
-  await expect(page.locator(".kb-story")).toHaveCount(18);
+  await expect(page.locator(".kb-story")).toHaveCount(SNAPSHOT.stories.length);
 }
 
 /** Expand every story card on the board. */
@@ -68,7 +81,7 @@ async function expandAllStories(page: import("playwright/test").Page) {
   await expect(page.locator(".kb-sub").first()).toBeVisible();
 }
 
-test("no page-level horizontal overflow and 18 story cards at five viewports", async ({
+test("no page-level horizontal overflow and every story card at five viewports", async ({
   page,
 }) => {
   for (const viewport of [
@@ -96,7 +109,9 @@ test("no page-level horizontal overflow and 18 story cards at five viewports", a
     await expect(page.getByText("TD-01", { exact: true })).toBeVisible();
     await expandAllStories(page);
     await expect(page.getByText("TD-01.1", { exact: true })).toBeVisible();
-    await expect(page.locator(".kb-num")).toHaveCount(77);
+    await expect(page.locator(".kb-num")).toHaveCount(
+      SNAPSHOT.stories.length + SNAPSHOT.subtasks.length,
+    );
     const expanded = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
       innerWidth: window.innerWidth,
@@ -191,16 +206,22 @@ test("a story that is not in the snapshot appears from the API alone, within the
   await page.goto(KANBAN_URL);
   const fresh = page.locator(".kb-story", { hasText: "FW-99.9" });
   await expect(fresh).toBeVisible();
-  await expect(fresh).toContainText("not in the ledger");
+  // humanTitle sentence-cases the raw pull title (BOARD-1).
+  await expect(fresh).toContainText("Not in the ledger");
   await expect(fresh.locator('.kb-chip-seat[data-seat-tag="C:Atlas"]')).toHaveText("C:Atlas");
-  await expect(page.locator(".kb-story", { hasText: "TD-08.4" })).toBeVisible();
+  // A branch with no pull is hidden, counted in the muted line (BOARD-1).
+  await expect(page.locator(".kb-story", { hasText: "TD-08.4" })).toHaveCount(0);
+  await expect(
+    page.locator(".kb-hidden-note"),
+  ).toContainText("1 branch without a pull request");
   await expect(page.locator(".kb-stamp")).toHaveText(/Live · fetched \d{2}:\d{2}/);
-  // Commit 4: ledger stories render in live mode, with columns
-  // derived from GitHub. TD-01 has no live evidence, so its
-  // filed Done subtask falls back to Backlog ("not verified
-  // live") and the story sits in Backlog. All 18 ledger stories
-  // plus the two GitHub-only cards (FW-99.9, TD-08.4) render.
-  await expect(page.locator(".kb-story")).toHaveCount(20);
+  // Ledger stories render in live mode, with columns derived
+  // from GitHub. TD-01 has no live evidence, so its filed Done
+  // subtask falls back to Backlog ("not verified live") and the
+  // story sits in Backlog. Every ledger story plus the one
+  // shown GitHub-only card (FW-99.9) renders; the branch-only
+  // TD-08.4 card is hidden and counted instead.
+  await expect(page.locator(".kb-story")).toHaveCount(SNAPSHOT.stories.length + 1);
   const td01Num = page.locator('section.kb-col[data-col="Backlog"] .kb-story .kb-num', {
     hasText: /^TD-01$/,
   });
@@ -221,7 +242,9 @@ test("a story that is not in the snapshot appears from the API alone, within the
   await expect(
     page.locator('section.kb-col[data-col="Backlog"] .kb-bug[data-bug-id="478"]'),
   ).toBeVisible();
-  await expect(page.locator(".kb-count-note")).toContainText("2 open bugs");
+  await expect(page.locator(".kb-count-note", { hasText: "open bugs" })).toContainText(
+    "2 open bugs",
+  );
   await expect.poll(() => githubUrls.length).toBe(4);
   expect(githubUrls.filter((url) => /\/pulls\/\d+/.test(url))).toEqual([]);
   const pages = githubUrls.flatMap((url) => /[?&]page=(\d+)/.exec(url)?.[1] ?? []);
@@ -300,30 +323,41 @@ test("backfilled numbers show live, genuine unknowns stay Unnumbered, counts are
   await expect(unknown).toHaveAttribute("data-group", "Unnumbered");
   await expect(page.locator(".kb-group", { hasText: "Unnumbered" }).first()).toBeVisible();
 
-  // The lane counts are the census (ledger + map + window):
-  // 19 stories and 61 tasks — distinct numbers, and neither is
-  // the 3-pull fixture window length. Lanes follow the ledger:
-  // Architecture is TD-01..07 and TD-09 (8/37), Tech debt is
-  // TD-10..16 plus TD-08 / TD-08.1 / TD-10.5 (8/17). The window's
-  // numbered cards sit on those lanes: TD-02.5 and TD-10.5.
-  await expect(page.getByRole("button", { name: /19 stories, 61 tasks/ })).toBeVisible();
+  // The lane counts are the census (ledger + map + shown
+  // extras), computed here from the same data the page reads.
+  const fixturePulls = new Map([
+    [571, { state: "closed" as const, draft: false, merged: true, title: "Phase 1 Part B: game-app onto the storage port", headRef: "phase1/ports-part-b", labels: [] }],
+    [614, { state: "open" as const, draft: true, merged: false, title: "chore: drop the baselined shims", headRef: "chore/td-10.1-drop-baselined-shims", labels: [] }],
+    [616, { state: "closed" as const, draft: false, merged: true, title: "test(e2e): settle the boot splash before the credits-link click", headRef: "vibe/credits-link-dup-700c6b", labels: [] }],
+  ]);
+  const shown = selectVisibleExtras(
+    unledgeredCards(deriveBoardItems(fixturePulls, new Set(), SNAPSHOT), SNAPSHOT.subtasks),
+  ).shown;
+  const census = boardCensus(SNAPSHOT, shown);
+  await expect(
+    page.getByRole("button", {
+      name: new RegExp(`${census.all.stories} stories, ${census.all.tasks} tasks`),
+    }),
+  ).toBeVisible();
 
   const tab = (label: string) =>
     page.getByRole("group", { name: "Swimlane" }).getByRole("button", { name: label });
-  await expect(tab("Tech debt · 8 stories, 17 tasks")).toBeVisible();
-  await expect(tab("Architecture · 8 stories, 37 tasks")).toBeVisible();
-  await expect(tab("Product · 3 stories, 7 tasks")).toBeVisible();
+  const laneTab = (label: string, lane: "tech-debt" | "architecture" | "product") =>
+    `${label} · ${census[lane].stories} stories, ${census[lane].tasks} tasks`;
+  await expect(tab(laneTab("Tech debt", "tech-debt"))).toBeVisible();
+  await expect(tab(laneTab("Architecture", "architecture"))).toBeVisible();
+  await expect(tab(laneTab("Product", "product"))).toBeVisible();
   const numberedCards = page.locator('.kb-story[data-group="numbered"]');
-  await tab("Tech debt · 8 stories, 17 tasks").click();
+  await tab(laneTab("Tech debt", "tech-debt")).click();
   await expect(numberedCards).toHaveCount(1);
   await expect(numberedCards.and(page.locator('[data-lane="tech-debt"]'))).toHaveCount(1);
   await expect(page.locator(".kb-story", { hasText: "TD-10.5" })).toBeVisible();
-  await tab("Architecture · 8 stories, 37 tasks").click();
+  await tab(laneTab("Architecture", "architecture")).click();
   // TD-02.5 folded into its story, so no numbered card remains
   // on this lane; the TD-02 story itself is still here.
   await expect(numberedCards).toHaveCount(0);
   await expect(page.locator(".kb-story .kb-num", { hasText: /^TD-02$/ })).toBeVisible();
-  await tab("Product · 3 stories, 7 tasks").click();
+  await tab(laneTab("Product", "product")).click();
   await expect(numberedCards).toHaveCount(0);
   await expect(
     page.getByText("Counts include the checked-in ledger plus the last 500 updated PRs"),
@@ -340,8 +374,10 @@ test("a 403 shows the offline snapshot banner", async ({ page, context }) => {
   );
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(KANBAN_URL);
-  await expect(page.locator(".kb-stamp")).toHaveText(/Offline snapshot from 2026-11-29/);
-  await expect(page.locator(".kb-story")).toHaveCount(18);
+  await expect(page.locator(".kb-stamp")).toHaveText(
+    new RegExp(`Offline snapshot from ${SNAPSHOT.asOf}`),
+  );
+  await expect(page.locator(".kb-story")).toHaveCount(SNAPSHOT.stories.length);
 });
 
 test("falls back to the snapshot, labelled, when the live check cannot complete", async ({
@@ -357,22 +393,22 @@ test("falls back to the snapshot, labelled, when the live check cannot complete"
   // The stamp never claims liveness: it names the snapshot,
   // whichever snapshot stage is showing.
   await expect(page.locator(".kb-stamp")).toHaveText(/snapshot (from|·)/);
-  await expect(page.locator(".kb-story")).toHaveCount(18);
+  await expect(page.locator(".kb-story")).toHaveCount(SNAPSHOT.stories.length);
   // The overlay DID try — fallback honesty, not absence of the feed.
   await expect.poll(() => githubCalled).toBe(true);
 });
 
-test("free to claim marks exactly the 20 free subtasks", async ({ page }) => {
+test("free to claim marks exactly the free subtasks", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await openKanban(page);
 
   await page.getByRole("button", { name: /Free to claim/ }).click();
 
   // Free-to-claim mode shows the stories that hold a free
-  // subtask, auto-expanded, each free subtask badged — 18 of
-  // them on the snapshot, and no two overlap in owns.
-  await expect(page.locator(".kb-chip-free")).toHaveCount(20);
-  await expect(page.locator(".kb-sub-free")).toHaveCount(20);
+  // subtask, auto-expanded, each free subtask badged.
+  const free = freeToClaim(SNAPSHOT.subtasks).length;
+  await expect(page.locator(".kb-chip-free")).toHaveCount(free);
+  await expect(page.locator(".kb-sub-free")).toHaveCount(free);
 });
 
 test("the board polls every 5 minutes while visible and keeps the last good state when a poll fails (TD-08.7)", async ({

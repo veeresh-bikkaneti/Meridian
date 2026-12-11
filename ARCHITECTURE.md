@@ -17,6 +17,12 @@ or `src/game` (for example `src/components/grownups`, `src/subjects/math`).
 Top-level files directly in `src/components` are one shared area,
 `components/root`, until Phase 4 splits them.
 
+A feature is also reachable from outside only through its public
+entry (`index.ts`): an importer outside the feature may not reach
+inside it. The enforced list lives in
+`eslint/feature-boundary-rule.mjs`, grows slice by slice as features
+reach zero deep imports, and never gets a baseline.
+
 ## Guardrail state: zero, no baseline
 
 As of TD-07.2 (2026-11-29) there are no upward imports and no raw-I/O

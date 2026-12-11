@@ -7,6 +7,9 @@
  * source ids, work records and hidden tasks live here and are never
  * published — publish-status.mjs emits only the sanitised file.
  * Run reconcile-v3.mjs first.
+ *
+ * BOARD-1: curation.json is hand-maintained now; this November
+ * generator must not be re-run (it would overwrite hand edits).
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";

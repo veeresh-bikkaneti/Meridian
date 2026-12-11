@@ -129,3 +129,15 @@ test("renderFlagModule: deterministic, sorted, carries the story fields", () => 
   const keys = Object.keys(registry.flags);
   assert.ok(keys.length > 0, "the shipped registry has flags");
 });
+
+test("validateVerifiedFloor: a pinned flag that disappears fails closed", async () => {
+  const { validateVerifiedFloor } = await import("./build-flags.mjs");
+  const registry = { flags: { fr: {}, de: {} } };
+  assert.deepEqual(validateVerifiedFloor(registry, { verified: ["de", "fr"] }), []);
+  const withdrawn = validateVerifiedFloor(registry, { verified: ["de", "fr", "it"] });
+  assert.ok(withdrawn.some((p) => /it/.test(p) && /silently disappear/.test(p)));
+  const unpinned = validateVerifiedFloor(registry, { verified: ["fr"] });
+  assert.ok(unpinned.some((p) => /de/.test(p) && /not pinned/.test(p)));
+  assert.ok(validateVerifiedFloor(registry, {}).length > 0);
+  assert.ok(validateVerifiedFloor(registry, { verified: [] }).length > 0);
+});
