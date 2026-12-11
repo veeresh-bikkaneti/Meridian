@@ -1,0 +1,366 @@
+/**
+ * Soil Lab records — the single validated content source for
+ * the Soil Lab subject (ENV-SOIL-1). Ships dark: the module
+ * is `released: false`, so no player can reach these items
+ * until the owner flips the release in its own change.
+ *
+ * Three topics, soil science only — no biology anywhere
+ * (owner ruling): the feel and size of sand, silt and clay
+ * and the USDA texture triangle; the O, A, E, B, C, R
+ * horizons in order; pH, drainage, runoff and the
+ * mechanical practices that slow erosion. Every fact traces
+ * to a public-domain source in SOURCES.md next to this file;
+ * no standard code is claimed, so every record carries
+ * standard "UNVERIFIED" and provenance "UNVERIFIED" — the
+ * educator sign-off is owed before the release flip, and
+ * nothing here pretends it happened.
+ *
+ * Each record is one SubjectItem: the UnitItem fields
+ * (contract I2) plus its answer, provenance, media rules
+ * and lead policy. Screens read projections of these
+ * records (soilLabUnits, answerFor); they never join files
+ * by hand. Texture-class answers are typed once here and
+ * pinned to classifyTexture in ./texture.ts by
+ * records.test.ts: the layer rule keeps this content file
+ * from importing the classifier, so the test — exempt
+ * from the rule — is what keeps the answer, the stage
+ * and the triangle in agreement.
+ *
+ * Deal order is the records order below, per band: four
+ * ages 7-10 items, seven ages 10-18 items, three ages 18+
+ * items. No record has a follow-up question; the drag item
+ * completes outright in its stage.
+ */
+import type { AgeGroup, UnitItem } from "../kit/types.ts";
+import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
+
+export { SubjectItemSchema } from "../math/items.ts";
+export type { SubjectItem, SubjectAnswer };
+
+/** The one item with a drag stage: the texture-triangle pin drop. */
+export const TEXTURE_DRAG_ITEM_ID = "soil-lab:texture:triangle-drag";
+
+export const SOIL_LAB_RECORDS: SubjectItem[] = [
+  {
+    id: "soil-lab:texture:feel",
+    group: "7-10",
+    objective:
+      "After this, a child can tell sand, silt and clay apart by feel, shown by a first-try pick of the gritty pile.",
+    standard: "UNVERIFIED",
+    why: "Three jars hold three piles of soil bits. Rub a pinch of each between your fingers.",
+    buildsOn: [],
+    useElsewhere: ["everyday: feeling soil in the garden on screen"],
+    answer: {
+      prompt:
+        "You rub three piles between your fingers. One feels gritty, one feels smooth like flour, and one feels sticky. Which pile is sand?",
+      choices: ["Sand", "Silt", "Clay"],
+      correct: "Sand",
+      derivation: "Sand feels gritty, silt feels smooth like flour, and clay feels sticky.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:profile:top",
+    group: "7-10",
+    objective:
+      "After this, a child can name the top layer of the soil, shown by a first-try pick of its letter.",
+    standard: "UNVERIFIED",
+    why: "A hole in the ground shows the soil in bands, one under the next.",
+    buildsOn: [],
+    useElsewhere: ["geography: the ground under the places on the globe"],
+    answer: {
+      prompt: "You dig down from the top of the soil. Which layer letter do you meet first?",
+      choices: ["Layer O", "Layer B", "Layer R"],
+      correct: "Layer O",
+      derivation: "O is the loose dark top layer — the first band under your feet.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:profile:bedrock",
+    group: "7-10",
+    objective:
+      "After this, a child can name the solid rock at the bottom of the soil, shown by a first-try pick of its letter.",
+    standard: "UNVERIFIED",
+    why: "At the bottom of the hole the digging stops.",
+    buildsOn: ["soil-lab:profile:top"],
+    useElsewhere: ["geography: the rock under the soil on the globe"],
+    answer: {
+      prompt: "Your shovel hits rock you cannot dig through with your hands. Which layer letter is that rock?",
+      choices: ["Layer R", "Layer A", "Layer C"],
+      correct: "Layer R",
+      derivation: "R is solid bedrock — hard rock, not soil. Digging by hand stops there.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:chemistry:acid",
+    group: "7-10",
+    objective:
+      "After this, a child can say whether a low pH reading means acid, shown by a first-try pick.",
+    standard: "UNVERIFIED",
+    why: "A strip of paper dips in the water and points to a number on a scale.",
+    buildsOn: [],
+    useElsewhere: ["chemistry: what acids and bases do"],
+    answer: {
+      prompt: "A test strip in a puddle reads pH 3. Is the puddle acid, basic, or neutral?",
+      choices: ["Acid", "Basic", "Neutral"],
+      correct: "Acid",
+      derivation:
+        "The pH scale runs 0 to 14. Below 7 is acid, 7 is neutral, and above 7 is basic — so pH 3 is acid. Farmers spread lime on acid soil to lift its pH back toward neutral.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: TEXTURE_DRAG_ITEM_ID,
+    group: "10-18",
+    objective:
+      "After this, a learner can place a soil mix on the texture triangle and name its class, shown by dropping the pin in the right region.",
+    standard: "UNVERIFIED",
+    why: "Three parts, one triangle. The mix has a name — find where it sits.",
+    buildsOn: ["soil-lab:texture:feel"],
+    useElsewhere: ["math: parts that add to a whole"],
+    answer: {
+      prompt: "A soil mix is 50% sand, 20% silt, and 30% clay. Which texture class does the triangle give it?",
+      choices: ["Clay loam", "Sandy clay loam", "Sandy clay"],
+      correct: "Sandy clay loam",
+      derivation:
+        "Follow the three parts to their sides of the triangle: they meet in sandy clay loam.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:texture:triangle-read",
+    group: "10-18",
+    objective:
+      "After this, a learner can read a mix off the texture triangle, shown by a first-try pick of its class.",
+    standard: "UNVERIFIED",
+    why: "Follow each part to its side of the triangle and see where the three lines meet.",
+    buildsOn: [TEXTURE_DRAG_ITEM_ID],
+    useElsewhere: ["math: reading a point off a chart"],
+    answer: {
+      prompt: "A mix is 30% sand, 60% silt, and 10% clay. Which texture class does the triangle give it?",
+      choices: ["Silt loam", "Loam", "Silt"],
+      correct: "Silt loam",
+      derivation:
+        "Mostly silt, little clay: the three parts meet in silt loam.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:profile:subsoil",
+    group: "10-18",
+    objective:
+      "After this, a learner can name the layer where washed-down material gathers, shown by a first-try pick of its letter.",
+    standard: "UNVERIFIED",
+    why: "Rain sinks through the ground and carries tiny bits with it.",
+    buildsOn: ["soil-lab:profile:top"],
+    useElsewhere: ["geography: the layers under a field on the globe"],
+    answer: {
+      prompt: "Rain washes tiny bits down from the top layers. In which layer do the bits gather and settle?",
+      choices: ["Layer B", "Layer O", "Layer E"],
+      correct: "Layer B",
+      derivation:
+        "B is the subsoil: material washed down from above gathers there, so it often looks browner or redder and feels denser.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:chemistry:ten-times",
+    group: "10-18",
+    objective:
+      "After this, a learner can say how much more acid a one-step lower pH reading is, shown by a first-try pick.",
+    standard: "UNVERIFIED",
+    why: "Each step on the pH scale is a bigger jump than it looks.",
+    buildsOn: ["soil-lab:chemistry:acid"],
+    useElsewhere: ["chemistry: the pH scale and what it counts", "math: ten times as much"],
+    answer: {
+      prompt: "One sample reads pH 5 and another reads pH 6. How much more acid is the pH 5 sample?",
+      choices: ["Ten times more acid", "Twice as acid", "Five times more acid"],
+      correct: "Ten times more acid",
+      derivation: "Each whole-number step on the pH scale means ten times more: pH 5 is ten times more acid than pH 6.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:chemistry:drain",
+    group: "10-18",
+    objective:
+      "After this, a learner can predict which soil lets water through faster, shown by a first-try pick before the jars pour.",
+    standard: "UNVERIFIED",
+    why: "Pour water on two soils and watch where it goes.",
+    buildsOn: ["soil-lab:texture:feel"],
+    useElsewhere: ["physics: water finding its way down"],
+    answer: {
+      prompt: "Water pours onto sandy soil and onto clay soil. Which soil lets the water through faster?",
+      choices: ["The sandy soil", "The clay soil", "Both let it through the same"],
+      correct: "The sandy soil",
+      derivation:
+        "Sand grains are big, so water finds wide paths between them and runs through fast. Clay grains are tiny and pack tight, so clay holds water back.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:stewardship:runoff",
+    group: "10-18",
+    objective:
+      "After this, a learner can say what rain does when it falls faster than the ground can take it in, shown by a first-try pick.",
+    standard: "UNVERIFIED",
+    why: "A hard rain hits the field. The ground can only take in so much at once.",
+    buildsOn: ["soil-lab:chemistry:drain"],
+    useElsewhere: ["geography: rain running downhill on the globe"],
+    answer: {
+      prompt: "Hard rain falls faster than the ground can soak it in. What happens to the extra water?",
+      choices: ["It runs off over the surface", "It soaks in all at once", "It disappears"],
+      correct: "It runs off over the surface",
+      derivation:
+        "When rain falls faster than the soil can take it in — or the soil is already soaked — the extra water flows over the ground as runoff, downhill toward streams.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:stewardship:contour",
+    group: "10-18",
+    objective:
+      "After this, a learner can say what rows across a slope do to rainwater, shown by a first-try pick.",
+    standard: "UNVERIFIED",
+    why: "Look at the rows on a hillside field. Which way do they run?",
+    buildsOn: ["soil-lab:stewardship:runoff"],
+    useElsewhere: ["geography: fields on hillsides on the globe"],
+    answer: {
+      prompt: "A farmer plants rows across the slope instead of down it. What do the rows do to rainwater?",
+      choices: ["They hold it back so it sinks in", "They rush it straight downhill", "They change nothing"],
+      correct: "They hold it back so it sinks in",
+      derivation:
+        "Rows across the slope turn runoff sideways around the hill instead of straight down, so water sinks in and soil stays put. Leaving last season's stubble and mulch on the ground helps the same way: cover takes the rain's hit.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:texture:parts-sum",
+    group: "18+",
+    objective:
+      "After this, an adult learner can work out a missing texture part from the other two, shown by typing the number.",
+    standard: "UNVERIFIED",
+    why: "Three parts, one whole. The report lists two of them.",
+    buildsOn: ["soil-lab:texture:triangle-read"],
+    useElsewhere: ["math: parts that add to a whole"],
+    answer: {
+      prompt: "A lab report lists 25% sand and 45% silt. The three parts make 100%. What percent is clay?",
+      choices: [],
+      correct: "30",
+      derivation: "The parts must add to the whole: 100 − 25 − 45 = 30. The clay part is 30%.",
+      value: 30,
+      kind: "number",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:profile:order",
+    group: "18+",
+    objective:
+      "After this, an adult learner can name the six horizons top to bottom, shown by a first-try pick of the right list.",
+    standard: "UNVERIFIED",
+    why: "Six letters name the bands in the hole. Only one list runs top to bottom.",
+    buildsOn: ["soil-lab:profile:subsoil", "soil-lab:profile:bedrock"],
+    useElsewhere: ["geography: reading the ground under a place on the globe"],
+    answer: {
+      prompt: "Which list names the layers from the top of the hole to the bottom?",
+      choices: ["O, A, E, B, C, R", "O, A, B, E, C, R", "R, C, B, E, A, O"],
+      correct: "O, A, E, B, C, R",
+      derivation:
+        "Top to bottom: O, the loose dark top layer; A, the dark topsoil; E, the pale layer where material washed out; B, the subsoil where it gathers; C, broken rock bits; R, solid bedrock. Not every soil has an E layer.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "soil-lab:stewardship:terraces",
+    group: "18+",
+    objective:
+      "After this, an adult learner can name the practice that cuts a long slope into short steps, shown by a first-try pick.",
+    standard: "UNVERIFIED",
+    why: "One long slope, one hard rain, and the soil is gone by morning. What breaks the slope into steps?",
+    buildsOn: ["soil-lab:stewardship:contour"],
+    useElsewhere: ["geography: stepped fields on hillsides on the globe"],
+    answer: {
+      prompt: "A long steep slope loses soil in every hard rain. Cutting the slope into short flat steps is called what?",
+      choices: ["Terraces", "Contour rows", "Flat fields"],
+      correct: "Terraces",
+      derivation:
+        "Terraces cut one long slope into short level steps. Water moves slowly along each step instead of racing down, so the soil stays where it belongs.",
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+];
+
+/** Projection of a record to its UnitItem (contract I2) shape. */
+export function toUnitItem(record: SubjectItem): UnitItem {
+  return {
+    id: record.id,
+    group: record.group,
+    objective: record.objective,
+    standard:
+      record.standard === "UNVERIFIED"
+        ? "UNVERIFIED"
+        : { code: record.standard.code, source: record.standard.source },
+    why: record.why,
+    buildsOn: [...record.buildsOn],
+    useElsewhere: [...record.useElsewhere],
+  };
+}
+
+/** Projection of a record's answer to the shared answer shape. */
+export function toAnswerEntry(record: SubjectItem): SubjectAnswer {
+  return projectAnswer(record.answer);
+}
+
+function projectAnswer(answer: SubjectAnswer): SubjectAnswer {
+  const out: SubjectAnswer = {
+    prompt: answer.prompt,
+    choices: [...answer.choices],
+    correct: answer.correct,
+    derivation: answer.derivation,
+  };
+  if (answer.value !== undefined) out.value = answer.value;
+  if (answer.kind !== undefined) out.kind = answer.kind;
+  if (answer.followUp !== undefined) out.followUp = projectAnswer(answer.followUp);
+  return out;
+}
+
+/** The units for the subject module (contract I1 `units`). */
+export function soilLabUnits(): UnitItem[] {
+  return SOIL_LAB_RECORDS.map(toUnitItem);
+}
+
+/** Items for one age band, in deal order. */
+export function itemsForGroup(group: AgeGroup): UnitItem[] {
+  return soilLabUnits().filter((item) => item.group === group);
+}
