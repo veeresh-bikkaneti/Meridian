@@ -59,12 +59,15 @@ Gates (final tree, before the proofs' restores):
   released-true run: PASS, gaps=0 (restored to false)
 - Proof-it-fails 1–5 — all went red as required, all
   restored (see the PR `[build]` comment for outputs)
-- Build + entry size — `build:pages` on both sides,
-  2026-12-11: main (pristine `origin/main` worktree at
-  `d650e78f`) entry JS gzip 323,267 B; branch 323,258 B
-  (9 B under main, within gzip wobble; limit 323,865 B).
-  No soil code in the entry chunk; soil ships as its own
-  lazy chunk. `check:seam-bundle` PASS on both sides.
+- Build + entry size — `build:pages` on both sides.
+  Reviewer-measured 2026-12-11: head 323,274 B gzip vs
+  merge base `d650e78f` 323,267 B (+7) and current main
+  `1d6752e0` 323,269 B (+5); limit 323,865 B. Every entry
+  chunk is byte-identical raw on all three, so the gzip
+  delta is hashed-chunk-name wobble only; raw +0 B. (The
+  branch author's own build measured 323,258 B — same
+  wobble.) No soil code in the entry chunk; soil ships as
+  its own lazy chunk. `check:seam-bundle` PASS on both sides.
   A second fresh clone was started for this comparison
   but its delivery tripped an execution-risk check, so it
   was left untouched and the pristine worktree was used
@@ -88,7 +91,10 @@ Gates (final tree, before the proofs' restores):
    wiring. The stagger entry (`"soil-scene": 0.9`)
    already landed net-zero with the dead re-export
    removed, so the flip PR needs only the import +
-   case lines.
+   case lines. A dispatch test rendering a soil
+   description through `ClueScene` ships with the
+   wiring (it fails while the case is missing, so it
+   cannot land before the ruling).
 2. **Union growth breaks `math/scenes.test.ts`.**
    Adding `soil-scene` to `ClueSceneDescription` leaves
    two exhaustive switches in `src/subjects/math/scenes.test.ts`

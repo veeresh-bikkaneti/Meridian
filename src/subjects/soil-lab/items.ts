@@ -74,7 +74,7 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
       prompt: "You dig down from the top of the soil. Which layer letter do you meet first?",
       choices: ["Layer O", "Layer B", "Layer R"],
       correct: "Layer O",
-      derivation: "O is the loose dark top layer — the first band under your feet.",
+      derivation: "O is the loose dark top layer.",
     },
     provenance: "UNVERIFIED",
     media: [],
@@ -305,7 +305,7 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     objective:
       "After this, an adult learner can name the practice that cuts a long slope into short steps, shown by a first-try pick.",
     standard: "UNVERIFIED",
-    why: "One long slope, one hard rain, and the soil is gone by morning. What breaks the slope into steps?",
+    why: "One long slope, one hard rain, and the soil washes away. What breaks the slope into steps?",
     buildsOn: ["soil-lab:stewardship:contour"],
     useElsewhere: ["geography: stepped fields on hillsides on the globe"],
     answer: {

@@ -19,7 +19,8 @@ import { soilLabUnits, SOIL_LAB_RECORDS, TEXTURE_DRAG_ITEM_ID } from "./items.ts
 import type { SubjectAnswer } from "./items.ts";
 import type { AnswerEntry } from "../kit/answer.ts";
 import { SOIL_LAB_ANSWERS } from "./answers.ts";
-import { classifyTexture } from "./texture.ts";
+import { classifyTexture, type SoilMix } from "./texture.ts";
+import { STAGE_MIX } from "./stage/soil-stage-data.ts";
 
 // Pin: the zod mirror (SubjectAnswer) must stay the same shape as the
 // shared AnswerEntry. Strict type equality is impossible by design —
@@ -140,14 +141,29 @@ it("deals fourteen items: four, seven, three per band, in deal order", () => {
   }
 });
 
-it("texture answers match the classifier for the same mix", () => {
+it("texture answers match the classifier for the mix in the prompt", () => {
+  // The prompt text is the one place the mix is stated. Parse it
+  // out and prove the stored answer, and the drag stage's mix,
+  // agree with the classifier for that same mix.
+  const parseMix = (prompt: string): SoilMix => {
+    const match = /(\d+)% sand, (\d+)% silt, and (\d+)% clay/.exec(prompt);
+    assert.ok(match, `prompt states a sand/silt/clay mix: ${prompt}`);
+    return {
+      sand: Number(match[1]),
+      silt: Number(match[2]),
+      clay: Number(match[3]),
+    };
+  };
   const drag = SOIL_LAB_ANSWERS[DRAG_ID]!;
-  assert.equal(drag.correct, classifyTexture(50, 20, 30));
+  const dragMix = parseMix(drag.prompt);
+  assert.deepEqual(dragMix, STAGE_MIX);
+  assert.equal(drag.correct, classifyTexture(dragMix.sand, dragMix.silt, dragMix.clay));
   assert.equal(drag.correct, "Sandy clay loam");
   assert.ok(drag.choices.includes(drag.correct));
   assert.equal(new Set(drag.choices).size, drag.choices.length);
   const read = SOIL_LAB_ANSWERS["soil-lab:texture:triangle-read"]!;
-  assert.equal(read.correct, classifyTexture(30, 60, 10));
+  const readMix = parseMix(read.prompt);
+  assert.equal(read.correct, classifyTexture(readMix.sand, readMix.silt, readMix.clay));
   assert.equal(read.correct, "Silt loam");
   assert.ok(read.choices.includes(read.correct));
   assert.equal(new Set(read.choices).size, read.choices.length);

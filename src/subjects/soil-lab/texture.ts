@@ -17,8 +17,12 @@
  * smaller than 2 mm): sand 2.0-0.05 mm, silt 0.05-0.002 mm,
  * clay smaller than 0.002 mm. The three parts must sum to
  * 100; anything else is rejected here, at the boundary, and
- * nowhere deeper. Item answers and the drag stage both call
- * this function — the class name is never typed twice.
+ * nowhere deeper. The drag stage and the clue scenes call
+ * this function. Item answers type the class name once
+ * instead — the layer rule keeps the content file from
+ * importing the classifier — and the records test pins
+ * each typed name to this function's output for the mix
+ * stated in the item's prompt.
  *
  * The triangle geometry helpers map a mix to a point in the
  * texture triangle (clay at the top, sand at the bottom
