@@ -1150,4 +1150,10 @@ export type ClueSceneDescription =
       labelSetup: string;
       labelSolved: string;
       summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "tape-check";
+      labelSetup: string;
+      labelSolved: string;
+      summary?: ClueSceneSummary;
     };

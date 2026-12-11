@@ -8,14 +8,21 @@
  * projection test proves the move changed nothing: the fixture was
  * captured by running the old code, so it deep-equals the old exports
  * by construction, and the new projection deep-equals it.
+ *
+ * Dark puzzles (owner sort, 2026-12-10): the three percent-concept
+ * puzzles that moved here from Mental Math carry `released: false`
+ * while educator review is pending. The negative pins come first:
+ * a dark puzzle is never dealt, never counted in the units and
+ * never answered — and the shipped 53 projection is byte-identical
+ * to the frozen fixture, so the move changed nothing a player sees.
  */
 import { it } from "node:test";
 import assert from "node:assert/strict";
 import { validateMathRecords } from "./validate.ts";
-import { mathUnits } from "./items.ts";
+import { MATH_RECORDS, itemsForGroup, mathUnits } from "./items.ts";
 import type { SubjectAnswer } from "./items.ts";
 import type { AnswerEntry } from "../kit/answer.ts";
-import { MATH_ANSWERS } from "./answers.ts";
+import { MATH_ANSWERS, answerFor } from "./answers.ts";
 import fixture from "./__fixtures__/main-7bc4d8f2.json" with { type: "json" };
 
 // Pin: the zod mirror (SubjectAnswer) must stay the same shape as the
@@ -123,4 +130,95 @@ it("projection equals the frozen main fixture for all 53 math items", () => {
     mathUnits().map((u) => u.id),
     (fixture.units as { id: string }[]).map((u) => u.id),
   );
+});
+
+const DARK_PERCENT_IDS = [
+  "math-number:fractions:find-the-whole",
+  "math-number:fractions:up-down-not-home",
+  "math-number:fractions:chains-and-undoings",
+] as const;
+
+it("dark percent puzzles are never dealt, counted or answered", () => {
+  const unitIds = new Set(mathUnits().map((u) => u.id));
+  for (const id of DARK_PERCENT_IDS) {
+    assert.ok(!unitIds.has(id), `${id} must not be in the playable units`);
+    assert.equal(answerFor(id), null, `${id} must not be answered while dark`);
+    assert.ok(!(id in MATH_ANSWERS), `${id} must not carry a playable answer`);
+  }
+  for (const band of ["7-10", "10-18", "18+"] as const) {
+    const dealt = itemsForGroup(band).map((item) => item.id);
+    for (const id of DARK_PERCENT_IDS) {
+      assert.ok(!dealt.includes(id), `${id} must not be dealt in ${band}`);
+    }
+  }
+  // Player-visible counts are the shipped counts, unchanged.
+  assert.equal(mathUnits().length, 53);
+  assert.equal(itemsForGroup("7-10").length, 22);
+  assert.equal(itemsForGroup("10-18").length, 28);
+  assert.equal(itemsForGroup("18+").length, 3);
+});
+
+it("the dark records exist, validate, and recompute from their rules", () => {
+  assert.equal(MATH_RECORDS.length, 56);
+  validateMathRecords(MATH_RECORDS);
+  const byId = new Map(MATH_RECORDS.map((record) => [record.id, record]));
+  const recordIds = new Set(byId.keys());
+  // id -> [band, main value, displayed correct, follow-up value, displayed follow-up correct]
+  const expected: Record<string, [string, number, string, number, string]> = {
+    "math-number:fractions:find-the-whole": ["10-18", (45 / 15) * 100, "300", (64 * 100) / 80, "80"],
+    "math-number:fractions:up-down-not-home": ["10-18", (200 * 11 * 9) / 100, "198", (500 * 12 * 8) / 100, "480"],
+    "math-number:fractions:chains-and-undoings": ["18+", (80 * 125 * 80) / 10000, "80", 20, "20%"],
+  };
+  for (const id of DARK_PERCENT_IDS) {
+    const record = byId.get(id);
+    assert.ok(record, `${id} record must exist in math`);
+    assert.equal(record.released, false, `${id} must ship dark`);
+    assert.equal(record.provenance, "UNVERIFIED", id);
+    const [band, value, shown, followValue, followShown] = expected[id];
+    assert.equal(record.group, band, id);
+    assert.equal(record.answer.value, value, id);
+    assert.equal(record.answer.correct, shown, id);
+    assert.ok(record.answer.choices.includes(record.answer.correct), id);
+    assert.ok(record.answer.followUp, `${id} must carry its second round`);
+    assert.equal(record.answer.followUp.value, followValue, id);
+    assert.equal(record.answer.followUp.correct, followShown, id);
+    // Every buildsOn edge lands on a math record — no pointer back
+    // into mental-math, and none at a record that does not exist.
+    for (const parent of record.buildsOn) {
+      assert.ok(recordIds.has(parent), `${id} builds on ${parent}`);
+    }
+  }
+  // Standards travel with the records: the two school percent
+  // puzzles keep their codes, the adult extension stays UNVERIFIED.
+  const codeOf = (id: string) => {
+    const standard = byId.get(id)?.standard;
+    return typeof standard === "object" ? standard.code : standard;
+  };
+  assert.equal(codeOf("math-number:fractions:find-the-whole"), "6.RP.A.3c");
+  assert.equal(codeOf("math-number:fractions:up-down-not-home"), "7.RP.A.3");
+  assert.equal(codeOf("math-number:fractions:chains-and-undoings"), "UNVERIFIED");
+});
+
+it("every dark prompt states the question in plain words first", () => {
+  const byId = new Map(MATH_RECORDS.map((record) => [record.id, record]));
+  const prompts: Record<string, [string, string]> = {
+    "math-number:fractions:find-the-whole": [
+      "45 is 15% of a number. What is the number?",
+      "A game costs 64 coins after a 20% sale. What was the full price?",
+    ],
+    "math-number:fractions:up-down-not-home": [
+      "A price is 200. It goes up 10%, then down 10%. What is the final price — 200, more, or less?",
+      "A price is 500. It goes up 20%, then down 20%. What is the final price — 500, more, or less?",
+    ],
+    "math-number:fractions:chains-and-undoings": [
+      "A price is 80. It goes up 25%, then down 20%. What is the final price — 80, more, or less?",
+      "A price goes up 25%. What percent down brings it exactly back to the start?",
+    ],
+  };
+  for (const id of DARK_PERCENT_IDS) {
+    const record = byId.get(id);
+    assert.ok(record, id);
+    assert.equal(record.answer.prompt, prompts[id][0], id);
+    assert.equal(record.answer.followUp?.prompt, prompts[id][1], id);
+  }
 });

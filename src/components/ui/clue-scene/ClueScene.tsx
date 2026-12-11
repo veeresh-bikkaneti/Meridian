@@ -144,6 +144,7 @@ import {
 import {
   CableLandingScene,
   EqualPartsScene,
+  TapeCheckScene,
   ZeroLineScene,
 } from "./clue-scene-kinds-g";
 import { useVoice } from "../../../platform/audio/use-voice";
@@ -162,11 +163,7 @@ const slideFrom = (fx: number, fy: number, s: number): CSSProperties =>
 /** The loose pile the coin scene opens with (seeded: same every load). */
 function coinPile(total: number): { x: number; y: number }[] {
   const rnd = seeded(7);
-  const pile: { x: number; y: number }[] = [];
-  for (let i = 0; i < total; i++) {
-    pile.push({ x: 52 + rnd() * 216, y: 100 + rnd() * 24 });
-  }
-  return pile;
+  return Array.from({ length: total }, () => ({ x: 52 + rnd() * 216, y: 100 + rnd() * 24 }));
 }
 
 /** Slot offsets inside one coin group (a centre coin, the rest ringed). */
@@ -544,6 +541,7 @@ const SUMMARY_STAGGER: Record<ClueSceneDescription["kind"], number> = {
   "equal-parts": 0.85,
   "zero-line": 0.85,
   "cable-landing": 0.85,
+  "tape-check": 0.85,
 };
 
 /** The summary clip's URL (public/audio/subjects/, manifest.json). */
@@ -748,6 +746,8 @@ function SceneArt({
       return <ZeroLineScene description={description} phase={phase} stepDelay={stepDelay} />;
     case "cable-landing":
       return <CableLandingScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "tape-check":
+      return <TapeCheckScene description={description} phase={phase} stepDelay={stepDelay} />;
   }
 }
 

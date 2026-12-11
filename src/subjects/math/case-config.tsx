@@ -13,9 +13,8 @@
  * scene hook. For ages 7-10, 10-18 and 18+, an item that carries a
  * scene description (scenes.ts, in data next to the answers) gets
  * a short live-drawn film above its clue card; every other item
- * and band is exactly as before (ages 18+ descriptions exist only
- * for the two covered items — the held survey-check item carries
- * none, so it stays scene-less). The hook is answer-blind —
+ * and band is exactly as before (since wave 5 every Math item in
+ * every band carries a description). The hook is answer-blind —
  * SubjectCase hands it the phase from the case's own state, never
  * the answer.
  *

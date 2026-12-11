@@ -1,13 +1,15 @@
 /**
  * Mental Math records — validation, recomputed answers, standards
  * posture, the dark module posture, and the separation from math:
- * - the 9 records validate under the subject's own validator, sit 3
- *   per band in pack order, and every numeric answer recomputes from
- *   its rule (nothing copied);
+ * - the 6 trick records validate under the subject's own validator,
+ *   sit in pack order per band, and every numeric answer recomputes
+ *   from its rule (nothing copied);
  * - the module ships dark (released: false — the flip is the owner's
- *   word) with the 9 units under the "mental-math" id;
- * - math deals its shipped 53 alone again: no trick id is dealt or
- *   answered by the math subject.
+ *   word) with the 6 units under the "mental-math" id;
+ * - the three percent-concept puzzles are gone from here (owner
+ *   sort, 2026-12-10): they live in math as dark records, and math
+ *   still deals its shipped 53 alone — no trick id and no moved id
+ *   is dealt or answered by the math subject.
  * Plain Node test runner, relative imports only (the src suite runs
  * under node --experimental-strip-types), same style as
  * math/records.test.ts.
@@ -44,22 +46,17 @@ const IDS_BY_BAND: Record<(typeof BANDS)[number], string[]> = {
     "mental-math:tricks:ticket-to-twelve",
     "mental-math:tricks:square-staircase",
   ],
-  "10-18": [
-    "mental-math:tricks:walk-the-point",
-    "mental-math:tricks:find-the-whole",
-    "mental-math:tricks:up-down-not-home",
-  ],
+  "10-18": ["mental-math:tricks:walk-the-point"],
   "18+": [
     "mental-math:tricks:any-base-either-side",
-    "mental-math:tricks:chains-and-undoings",
     "mental-math:tricks:prove-it-race-it",
   ],
 };
 
-it("the 9 records validate, with unique ids in the mental-math namespace", () => {
+it("the 6 trick records validate, with unique ids in the mental-math namespace", () => {
   validateMentalMathRecords(MENTAL_MATH_RECORDS);
-  assert.equal(MENTAL_MATH_RECORDS.length, 9);
-  assert.equal(new Set(MENTAL_MATH_IDS).size, 9);
+  assert.equal(MENTAL_MATH_RECORDS.length, 6);
+  assert.equal(new Set(MENTAL_MATH_IDS).size, 6);
   for (const record of MENTAL_MATH_RECORDS) {
     assert.ok(record.id.startsWith("mental-math:tricks:"), record.id);
     // Every buildsOn edge lands inside the set — no dangling pointer
@@ -70,7 +67,7 @@ it("the 9 records validate, with unique ids in the mental-math namespace", () =>
   }
 });
 
-it("records sit 3 per band, in pack order", () => {
+it("records sit in pack order per band (3 / 1 / 2 after the percent move)", () => {
   for (const band of BANDS) {
     assert.deepEqual(
       itemsForGroup(band).map((item) => item.id),
@@ -89,10 +86,7 @@ it("each answer recomputes from its rule (nothing copied)", () => {
     "mental-math:tricks:ticket-to-twelve": [11 * 11, "121", 13 * 14, "182"],
     "mental-math:tricks:square-staircase": [225 + 31, "256", 31, "31"],
     "mental-math:tricks:walk-the-point": [(7 * 400) / 100, "28", (3 * 152) / 100, "4.56"],
-    "mental-math:tricks:find-the-whole": [(45 / 15) * 100, "300", (64 * 100) / 80, "80"],
-    "mental-math:tricks:up-down-not-home": [(200 * 11 * 9) / 100, "198", (500 * 12 * 8) / 100, "480"],
     "mental-math:tricks:any-base-either-side": [98 * 97, "9,506", 1006 * 1007, "1,013,042"],
-    "mental-math:tricks:chains-and-undoings": [(80 * 125 * 80) / 10000, "80", 20, "20%"],
   };
   for (const [id, [value, shown, followValue, followShown]] of Object.entries(recompute)) {
     const entry = answerFor(id);
@@ -139,14 +133,11 @@ it("standards posture: percent cases carry their codes, the ticket carries none"
   };
   assert.equal(codeOf("mental-math:tricks:ten-percent-treasure"), "6.RP.A.3c");
   assert.equal(codeOf("mental-math:tricks:walk-the-point"), "6.RP.A.3c");
-  assert.equal(codeOf("mental-math:tricks:find-the-whole"), "6.RP.A.3c");
-  assert.equal(codeOf("mental-math:tricks:up-down-not-home"), "7.RP.A.3");
   // The Ticket Method is a technique, not a standard: no invented code.
   for (const id of [
     "mental-math:tricks:ticket-to-twelve",
     "mental-math:tricks:square-staircase",
     "mental-math:tricks:any-base-either-side",
-    "mental-math:tricks:chains-and-undoings",
     "mental-math:tricks:prove-it-race-it",
   ]) {
     assert.equal(codeOf(id), "UNVERIFIED", id);
@@ -156,7 +147,7 @@ it("standards posture: percent cases carry their codes, the ticket carries none"
   }
 });
 
-it("the module ships dark: released false, the 9 units under its own id", () => {
+it("the module ships dark: released false, the 6 units under its own id", () => {
   assert.equal(mentalMathModule.id, "mental-math");
   assert.equal(mentalMathModule.released, false);
   assert.deepEqual(mentalMathModule.groups, ["7-10", "10-18", "18+"]);
@@ -164,18 +155,37 @@ it("the module ships dark: released false, the 9 units under its own id", () => 
     mentalMathUnits().map((unit) => unit.id),
     MENTAL_MATH_IDS,
   );
-  assert.equal(Object.keys(MENTAL_MATH_ANSWERS).length, 9);
+  assert.equal(Object.keys(MENTAL_MATH_ANSWERS).length, 6);
 });
 
-it("math deals its shipped 53 alone: no trick id dealt or answered there", () => {
+it("math deals its shipped 53 alone: no trick or moved id dealt or answered there", () => {
+  // The percent-concept puzzles under both their old mental-math ids
+  // and their new math ids: the old ids must not exist anywhere, the
+  // new ids exist only as dark math records (pinned in
+  // math/records.test.ts) and must never be dealt or answered while
+  // dark.
+  const movedOldIds = [
+    "mental-math:tricks:find-the-whole",
+    "mental-math:tricks:up-down-not-home",
+    "mental-math:tricks:chains-and-undoings",
+  ];
+  const movedNewIds = [
+    "math-number:fractions:find-the-whole",
+    "math-number:fractions:up-down-not-home",
+    "math-number:fractions:chains-and-undoings",
+  ];
+  for (const id of movedOldIds) {
+    assert.ok(!MENTAL_MATH_IDS.includes(id), `${id} must leave mental-math`);
+    assert.equal(answerFor(id), null, `${id} must not be answered by mental-math`);
+  }
   assert.equal(mathUnits().length, 53);
   for (const band of BANDS) {
     const dealt = mathItemsForGroup(band).map((item) => item.id);
-    for (const id of MENTAL_MATH_IDS) {
+    for (const id of [...MENTAL_MATH_IDS, ...movedOldIds, ...movedNewIds]) {
       assert.ok(!dealt.includes(id), `${id} must not be dealt by math`);
     }
   }
-  for (const id of MENTAL_MATH_IDS) {
+  for (const id of [...MENTAL_MATH_IDS, ...movedOldIds, ...movedNewIds]) {
     assert.equal(mathAnswerFor(id), null, `${id} must not be answered by math`);
   }
 });
