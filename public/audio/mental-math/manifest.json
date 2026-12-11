@@ -1,0 +1,66 @@
+{
+  "v": 1,
+  "note": "Mental Math clips: Ticket to Twelve Teacher/Student wrong-answer dialogues (full + stub ladder) and the picker-card riddles. Teacher = default (avocado_v2:vdc_2561), Student = avocado_v2:MAI_01. Encoded 24 kHz mono MP3 at 64 kbps, loudness-normalised to -18 LUFS (true peak -1.5 dBFS) like the other in-app clips. Static files, 0 B bundle; playback claims the shared voice channel (claimVoice) in DialogueBubble.tsx and MentalMathRiddle.tsx. Voice identity (house voice vs Teacher/Student pair) is an open owner ruling; these clips use the pair the approved mockup used.",
+  "clips": {
+    "case2-extras-not-multiplied": {
+      "kind": "dialogue-full",
+      "slug": "extras-not-multiplied",
+      "lines": 4,
+      "file": "case2-extras-not-multiplied.mp3",
+      "duration": 12.44,
+      "lufs": -18.41
+    },
+    "case2-extras-not-multiplied-stub": {
+      "kind": "dialogue-stub",
+      "slug": "extras-not-multiplied",
+      "lines": 1,
+      "file": "case2-extras-not-multiplied-stub.mp3",
+      "duration": 4.04,
+      "lufs": -19.1
+    },
+    "case2-cross-add-own-extra": {
+      "kind": "dialogue-full",
+      "slug": "cross-add-own-extra",
+      "lines": 4,
+      "file": "case2-cross-add-own-extra.mp3",
+      "duration": 15.04,
+      "lufs": -18.23
+    },
+    "case2-cross-add-own-extra-stub": {
+      "kind": "dialogue-stub",
+      "slug": "cross-add-own-extra",
+      "lines": 1,
+      "file": "case2-cross-add-own-extra-stub.mp3",
+      "duration": 3.24,
+      "lufs": -18.44
+    },
+    "riddle-1": {
+      "kind": "riddle",
+      "text": "Why was math sad? Because it had too many problems.",
+      "file": "riddle-1.mp3",
+      "duration": 4.96,
+      "lufs": -18.33
+    },
+    "riddle-2": {
+      "kind": "riddle",
+      "text": "Why did 6 run away from 7? Because 7, 8, 9!",
+      "file": "riddle-2.mp3",
+      "duration": 5.56,
+      "lufs": -18.11
+    },
+    "riddle-3": {
+      "kind": "riddle",
+      "text": "What did the zero say to the eight? Nice belt!",
+      "file": "riddle-3.mp3",
+      "duration": 4.28,
+      "lufs": -17.85
+    },
+    "riddle-4": {
+      "kind": "riddle",
+      "text": "What do you call a number that can't sit still? A roamin' numeral.",
+      "file": "riddle-4.mp3",
+      "duration": 5.08,
+      "lufs": -18.55
+    }
+  }
+}

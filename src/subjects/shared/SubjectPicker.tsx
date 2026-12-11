@@ -102,6 +102,7 @@ import { WhyLearnHero } from "./WhyLearnHero";
 import { WhyLearnDrift } from "./WhyLearnDrift";
 import { WhyLearnWorld } from "./WhyLearnWorld";
 import { GkGlobeOverlay } from "./GkGlobeOverlay";
+import { MentalMathRiddle } from "./MentalMathRiddle";
 
 /** Entrance cascade for the cards (the approved mock's uneven
  *  stagger on the shared atlas-rise), by row index. */
@@ -519,6 +520,12 @@ export default function SubjectPicker({
                   </span>
                 </span>
               </button>
+              {/* The Mental Math card's riddle line (owner,
+                  2026-12-10): a sibling of the open button like
+                  Start over below, so the joke reads — and its
+                  tap-to-hear works — while the card is still a
+                  disabled "Coming soon" row, and after the flip. */}
+              {row.id === "mental-math" ? <MentalMathRiddle /> : null}
               {/* Per-stream Start over (Slice 3): a sibling of the
                   card's open button, never nested inside it, in an
                   in-flow action row at the card's foot — the old

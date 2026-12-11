@@ -244,9 +244,12 @@ describe("the shared safeguards hold for every newly covered item", () => {
   });
 
   it("pre-pick render names nothing of the reveal (answer-blindness)", () => {
+    // The stage slot (Mental Math drag stage) sits between the clue
+    // and the solved branch now; the pre-pick path ends where the
+    // stage/result ternary begins. Same assertion as before.
     const setup = subjectCase.slice(
       subjectCase.indexOf("{lead ? lead(item, reduced) : null}"),
-      subjectCase.indexOf("{solved ? ("),
+      subjectCase.indexOf("{stageNode ? ("),
     );
     assert.ok(!setup.includes("lose"), "the pre-pick render path names nothing of the reveal");
     for (const item of COVERED) {

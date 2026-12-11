@@ -11,7 +11,7 @@
 | Field | Value |
 |---|---|
 | Topic | Mental Math — the mental-math tricks cluster (percent cross-out, Ticket Method) as its own subject, seeded with the owner's 9-case pack |
-| Status | **DARK.** The module ships `released: false` (the house switch); the picker plan already carries the row, so the card reads "Coming soon". The flip is a one-line change on the owner's word, after the trick stage, the dialogue system and the card's own still land. |
+| Status | **DARK.** The module ships `released: false` (the house switch); the picker plan already carries the row, so the card reads "Coming soon". The flip is a one-line change on the owner's word. The Ticket to Twelve drag stage, its Teacher/Student dialogue and the card's riddle line landed dark on `feat/mental-math-drag-stage` (owner-approved mockup, 2026-12-10); the card's own still and the flip-time scene ruling are still owed. |
 | Branch | `feat/math-tricks-records-flag` (PR #679, reworked from records-inside-math to this subject shape on the owner's 2026-12-09 ruling) |
 | Contract | I1 subject module, I2 unit items (`docs/scaling/contracts.md`) |
 | Item counts | 9 seed cases, 3 per age band (7-10 / 10-18 / 18+) |
@@ -55,9 +55,11 @@
 
 ## Later slices (each its own PR)
 
-- The shared drag stage with Case 6 ("Up, Down, Not Home") as the
-  pilot; the cases then play their gestures, not just their text.
-- The dialogue system (Teacher/Student clips on the misconception
-  triggers) for Case 6, then the remaining cases as data, 2–3 per PR.
+- The drag stage infrastructure (`stage` hook in the subjects kit,
+  slotted by the shared case shell) with Ticket to Twelve as the
+  first staged puzzle, plus its Teacher/Student dialogue beat and
+  the picker card's rotating riddle line — landed dark
+  (`feat/mental-math-drag-stage`). Remaining cases get stages as
+  data + parts, 2–3 per PR.
 - The card's own still/film, then the release flip on the owner's
   word.

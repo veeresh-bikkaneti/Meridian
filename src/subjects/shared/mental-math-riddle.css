@@ -1,0 +1,21 @@
+/* The Mental Math card's riddle line, in the stage's --mm-* skin
+   tokens. Imported by MentalMathRiddle, which the lazy picker
+   chunk carries — never the entry, never global styles.css. */
+.mm-riddle{
+  --mm-ink:#20303C; --mm-yellow:#FFC93C; --mm-amber-ink:#9C5700;
+  display:flex; flex-direction:column; align-items:stretch; gap:8px;
+  margin:0 16px 16px; padding:10px 12px;
+  background:linear-gradient(180deg,#FFF7D6,#FFE9A8);
+  border:2.5px solid var(--mm-ink); border-radius:16px;
+  box-shadow:0 3px 0 var(--mm-ink); color:var(--mm-ink);
+  font-family:"Baloo 2","Comic Sans MS","Chalkboard SE","Trebuchet MS",system-ui,sans-serif;
+}
+.mm-riddle-text{margin:0; font-size:15px; font-weight:700; line-height:1.3}
+.mm-riddle-hear{
+  flex:0 0 auto; min-height:44px; min-width:44px; cursor:pointer;
+  border:2.5px solid var(--mm-ink); border-radius:999px;
+  background:linear-gradient(180deg,#FFD94D,var(--mm-yellow));
+  color:var(--mm-ink); font:inherit; font-size:14px; font-weight:800;
+  padding:6px 14px; box-shadow:0 3px 0 var(--mm-ink);
+}
+.mm-riddle-hear:active{transform:translateY(2px); box-shadow:0 1px 0 var(--mm-ink)}

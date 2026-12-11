@@ -1,0 +1,222 @@
+/* Math-adventure skin for the Mental Math drag stage (owner-approved
+   mockup, 2026-12-10). Appearance lives in the --mm-* tokens below;
+   components consume them and never hard-code per-instance geometry.
+   Imported by TicketStage, which case-config reaches through the
+   subject module's lazy load() — so this rides the lazy subjects
+   chunk, never the entry or the global styles.css. */
+.mm-stage{
+  --mm-ink:#20303C; --mm-yellow:#FFC93C; --mm-coral:#FF6B5E;
+  --mm-teal:#0FB5A3; --mm-berry:#E5488C; --mm-blue:#1D7FE0;
+  --mm-green:#2FBF71; --mm-amber-ink:#9C5700; --mm-amber-bg:#FFE9A8;
+  --mm-paper:#FFFDF4; --mm-spring:cubic-bezier(.34,1.56,.64,1);
+  position:relative; overflow:hidden; color:var(--mm-ink);
+  font-family:"Baloo 2","Comic Sans MS","Chalkboard SE","Trebuchet MS",system-ui,sans-serif;
+  background:
+    radial-gradient(rgba(255,180,60,.22) 2.2px, transparent 2.7px) 0 0/26px 26px,
+    linear-gradient(180deg,#A8E6FF 0,#CDEFFD 34%,#FFF3D6 72%,#FFF6E9 100%);
+  border:3px solid var(--mm-ink); border-radius:26px;
+  box-shadow:0 6px 0 var(--mm-ink);
+  padding:18px 14px 64px;
+}
+.mm-stage::before{ /* rainbow strip */
+  content:""; position:absolute; top:0; left:0; right:0; height:9px; z-index:3;
+  background:linear-gradient(90deg,var(--mm-coral),var(--mm-yellow),var(--mm-teal),var(--mm-berry),var(--mm-blue));
+}
+.mm-clouds{position:absolute; inset:9px 0 auto 0; height:110px; pointer-events:none; opacity:.9}
+.mm-hills{position:absolute; left:0; right:0; bottom:0; height:74px; pointer-events:none}
+/* THE QUESTION — first thing read, biggest thing on the stage */
+.mm-question{
+  position:relative; z-index:2; text-align:center;
+  background:linear-gradient(180deg,#FFF7D6,#FFE9A8);
+  border:3.5px solid var(--mm-ink); border-radius:22px;
+  box-shadow:0 5px 0 var(--mm-ink); padding:12px 14px 13px;
+}
+.mm-question-cap{font-size:14px; font-weight:800; letter-spacing:1.2px; margin:0; opacity:.8}
+.mm-question-main{font-size:clamp(34px,8vw,46px); font-weight:800; line-height:1.08; margin:2px 0}
+.mm-question-sub{font-size:clamp(16px,3.8vw,19px); font-weight:700; margin:0; line-height:1.3}
+.mm-say{
+  position:relative; z-index:2; background:#fff; border:3px solid var(--mm-ink);
+  border-radius:18px; padding:10px 14px; box-shadow:0 4px 0 var(--mm-ink);
+  font-size:clamp(17px,4vw,21px); font-weight:800; line-height:1.3; margin-top:14px;
+}
+.mm-hint{
+  position:relative; z-index:2; min-height:27px; margin:10px 2px 2px;
+  font-size:17px; font-weight:800; color:var(--mm-amber-ink);
+}
+.mm-hint.good{color:#157347}
+.mm-nums{
+  position:relative; z-index:2; display:flex; gap:10px;
+  justify-content:center; align-items:stretch; margin-top:2px;
+}
+.mm-times{align-self:center; font-size:34px; font-weight:800}
+.mm-numcard{
+  position:relative; min-width:104px; text-align:center;
+  background:linear-gradient(180deg,#fff,#F2F8FF);
+  border:3px solid var(--mm-ink); border-radius:18px;
+  box-shadow:0 4px 0 var(--mm-ink); padding:7px 12px 8px;
+  display:flex; flex-direction:column; align-items:center;
+}
+.mm-numcard-cap{font-size:12px; font-weight:800; letter-spacing:1px; opacity:.65}
+.mm-numcard-val{font-size:40px; font-weight:800; line-height:1.05}
+.mm-numcard-split{font-size:15px; font-weight:800; color:var(--mm-blue)}
+.mm-numcard-badge{
+  position:absolute; top:-14px; right:-12px; rotate:8deg;
+  background:var(--mm-berry); color:#fff; border:3px solid var(--mm-ink);
+  border-radius:999px; padding:2px 11px; font-weight:800; font-size:17px;
+  box-shadow:0 3px 0 var(--mm-ink);
+}
+/* The train ticket: two boxes, perforated between them */
+.mm-ticket{
+  position:relative; z-index:2; display:flex; gap:0; justify-content:center;
+  margin:16px auto 0; max-width:430px;
+  background:var(--mm-paper); border:3.5px solid var(--mm-ink);
+  border-radius:20px; box-shadow:0 5px 0 var(--mm-ink); overflow:hidden;
+}
+.mm-box{
+  flex:1 1 0; min-height:104px; padding:9px 8px 10px; text-align:center;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  cursor:pointer;
+}
+.mm-box-left{background:linear-gradient(180deg,#EAF6FF,#DCEBFF)}
+.mm-box-right{background:linear-gradient(180deg,#FFF3D6,#FFE9A8); flex:0 1 150px}
+.mm-perf{flex:0 0 0; border-left:3px dashed rgba(32,48,60,.45); margin:8px 0}
+.mm-box-label{font-size:13px; font-weight:800; letter-spacing:.8px; opacity:.7}
+.mm-box-val{font-size:46px; font-weight:800; line-height:1.1}
+.mm-box-chips{display:flex; gap:6px; margin-top:2px}
+.mm-mini-chip{
+  background:var(--mm-teal); color:#fff; border:2.5px solid var(--mm-ink);
+  border-radius:999px; padding:0 9px; font-weight:800; font-size:15px;
+}
+.mm-mini-chip.carry{background:var(--mm-coral)}
+.mm-carry-note{
+  position:relative; z-index:2; text-align:center; margin:12px 4px 0;
+  font-size:18px; font-weight:800; color:var(--mm-amber-ink);
+}
+.mm-tray{
+  position:relative; z-index:2; display:flex; flex-direction:column;
+  align-items:center; gap:8px; margin-top:16px;
+}
+.mm-tray-label{font-size:16px; font-weight:800; opacity:.85}
+.mm-tray-chips{display:flex; gap:14px; justify-content:center; min-height:60px}
+.mm-chip{
+  border:3.5px solid var(--mm-ink); border-radius:999px; color:#fff;
+  font:inherit; font-size:24px; font-weight:800; min-width:64px; min-height:60px;
+  padding:8px 18px; box-shadow:0 4px 0 var(--mm-ink); cursor:grab;
+  touch-action:none; user-select:none; -webkit-user-select:none; position:relative; z-index:5;
+}
+.mm-chip-extra{background:linear-gradient(180deg,#17CDB9,var(--mm-teal))}
+.mm-chip-carry{background:linear-gradient(180deg,#FF8A7D,var(--mm-coral))}
+.mm-chip-cross{background:linear-gradient(180deg,#F06CA9,var(--mm-berry))}
+.mm-chip.picked{outline:4px dashed var(--mm-ink); outline-offset:3px; scale:1.06}
+.mm-chip.dragging{cursor:grabbing; box-shadow:0 14px 20px rgba(32,48,60,.35)}
+.mm-chip.bounce{animation:mmBounce .45s var(--mm-spring)}
+@keyframes mmBounce{0%{scale:1.05}45%{scale:.92}75%{scale:1.03}100%{scale:1}}
+.mm-choices{
+  position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:12px;
+  justify-content:center; margin-top:16px; min-height:64px;
+}
+.mm-choice{
+  border:3px solid var(--mm-ink); background:linear-gradient(180deg,#F2F8FF,#DCEBFF);
+  border-radius:20px; padding:12px 24px; font:inherit;
+  font-size:clamp(24px,5vw,32px); font-weight:800; color:var(--mm-ink);
+  min-height:64px; min-width:96px; box-shadow:0 4px 0 var(--mm-ink); cursor:pointer;
+  transition:transform .14s var(--mm-spring), box-shadow .14s;
+}
+.mm-choice:hover{transform:translateY(-2px) rotate(-.6deg); box-shadow:0 6px 0 var(--mm-ink)}
+.mm-choice:active{transform:translateY(3px); box-shadow:0 1px 0 var(--mm-ink)}
+.mm-choice.wrong{background:linear-gradient(180deg,var(--mm-amber-bg),#FFD97A); color:var(--mm-amber-ink)}
+.mm-choice.shake{animation:mmShake .4s}
+@keyframes mmShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-1.4deg)}
+  40%{transform:translateX(8px) rotate(1.4deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.mm-punched{position:relative; z-index:2; text-align:center; margin-top:16px}
+.mm-answer{
+  display:inline-block; background:linear-gradient(180deg,#E9FBF0,#C9F2D8);
+  border:3px solid var(--mm-ink); border-radius:18px; box-shadow:0 4px 0 var(--mm-ink);
+  padding:10px 22px; font-size:clamp(24px,5.4vw,32px); font-weight:800; rotate:-.6deg;
+}
+.mm-next{
+  display:block; margin:14px auto 0; border:3.5px solid var(--mm-ink);
+  background:linear-gradient(180deg,#FFD94D,var(--mm-yellow)); color:var(--mm-ink);
+  border-radius:999px; font:inherit; font-size:20px; font-weight:800;
+  min-height:56px; padding:10px 28px; box-shadow:0 4px 0 var(--mm-ink); cursor:pointer;
+}
+.mm-next:active{transform:translateY(3px); box-shadow:0 1px 0 var(--mm-ink)}
+.mm-mascot{position:absolute; bottom:4px; left:8px; z-index:2; width:clamp(46px,12vw,76px); pointer-events:none}
+.mm-mascot.flip{left:auto; right:8px}
+.mm-mascot svg{width:100%; height:auto; display:block; animation:mmWobble 3.4s ease-in-out infinite}
+.mm-mascot.flip svg{animation-delay:1.2s}
+@keyframes mmWobble{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) translateY(-3px)}}
+.mm-win{
+  position:relative; z-index:2; text-align:center; margin-top:14px;
+  background:linear-gradient(180deg,#fff,#FFF9EC); border:3px solid var(--mm-ink);
+  border-radius:22px; box-shadow:0 5px 0 var(--mm-ink); padding:16px 14px 18px;
+}
+.mm-win .star{font-size:44px; color:var(--mm-yellow); text-shadow:0 2px 0 var(--mm-ink);
+  display:inline-block; animation:mmStar 1.9s ease-in-out infinite}
+@keyframes mmStar{0%,100%{transform:scale(1) rotate(-6deg)}50%{transform:scale(1.18) rotate(7deg)}}
+.mm-win h2{margin:2px 0 6px; font-size:clamp(28px,6vw,38px); font-weight:800}
+.mm-replay{
+  background:#FFF1D6; border:3px dashed rgba(32,48,60,.5); border-radius:16px;
+  padding:12px 8px; font-size:clamp(19px,4.6vw,26px); font-weight:800; transform:rotate(-.6deg);
+}
+.mm-why-cap{font-size:13px; letter-spacing:1.5px; font-weight:800; opacity:.65; margin-top:14px}
+.mm-why{font-size:clamp(19px,4.4vw,24px); font-weight:800; margin:4px 2px 2px}
+/* Teacher/Student dialogue bubble — fixed, board stays live under it */
+.mm-dlg{
+  position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:90;
+  width:min(620px,calc(100vw - 24px)); pointer-events:none;
+  font-family:"Baloo 2","Comic Sans MS","Chalkboard SE","Trebuchet MS",system-ui,sans-serif;
+  color:#20303C;
+}
+.mm-dlg-card{
+  pointer-events:auto; cursor:pointer; position:relative; text-align:left; width:100%;
+  background:linear-gradient(180deg,#fff,#FFF6E3); border:3.5px solid #20303C;
+  border-radius:28px; padding:12px 92px 12px 16px; font:inherit;
+  box-shadow:0 6px 0 #20303C,0 14px 28px rgba(32,48,60,.25);
+  animation:mmPop .3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes mmPop{from{scale:.85; opacity:0}to{scale:1; opacity:1}}
+.mm-dlg-head{display:flex; align-items:center; gap:12px}
+.mm-dlg-face{
+  width:60px; height:60px; border-radius:50% 46% 52% 48%; border:3px solid #20303C;
+  flex:0 0 auto; display:flex; align-items:center; justify-content:center; overflow:hidden;
+  background:radial-gradient(circle at 32% 28%,#FFF3C4,#FFC93C 62%,#F5A623);
+  box-shadow:0 3px 0 #20303C; animation:mmFace 1.5s ease-in-out infinite;
+}
+.mm-dlg-face.student{background:radial-gradient(circle at 32% 28%,#E3F2FF,#1D7FE0 62%,#155A9E)}
+.mm-dlg-face svg{width:46px; height:46px}
+@keyframes mmFace{0%,100%{transform:translateY(0)}35%{transform:translateY(-3px) scale(.97,1.04)}
+  65%{transform:translateY(0) scale(1.04,.95)}}
+.mm-dlg-who{font-weight:800; font-size:20px; line-height:1.1}
+.mm-dlg-stroke{display:block; width:120px; height:8px; margin-top:2px}
+.mm-dlg-stroke path{fill:none; stroke:#FF6B5E; stroke-width:3; stroke-linecap:round;
+  stroke-dasharray:140; stroke-dashoffset:140; animation:mmDraw .7s ease forwards}
+@keyframes mmDraw{to{stroke-dashoffset:0}}
+.mm-dlg-text{font-size:clamp(18px,3.8vw,22px); font-weight:800; margin:7px 2px 3px; min-height:30px}
+.mm-dlg-skip{
+  position:absolute; top:10px; right:12px; border:3px solid #20303C; background:#fff;
+  border-radius:999px; padding:5px 13px; font-size:15px; font-weight:800; min-height:44px;
+  box-shadow:0 3px 0 #20303C;
+}
+@media (max-width:480px){
+  .mm-question{padding:9px 10px 10px}
+  .mm-question-cap{font-size:12px; letter-spacing:.6px; white-space:nowrap}
+  .mm-question-main{font-size:27px; white-space:nowrap}
+  .mm-win{padding:10px 10px 12px}
+  .mm-win .star{font-size:32px}
+  .mm-win h2{font-size:28px}
+  .mm-replay{font-size:17px; padding:9px 6px}
+  .mm-why{font-size:18px}
+  .mm-question-sub{font-size:15px}
+  .mm-mascot{width:44px}
+  .mm-numcard{min-width:92px}
+  .mm-dlg-card{padding-right:84px}
+  .mm-dlg-face{width:52px; height:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mm-stage *,.mm-stage *::before,.mm-stage *::after,
+  .mm-dlg *,.mm-dlg *::before{
+    animation-duration:.01s !important; animation-iteration-count:1 !important;
+    transition-duration:.01s !important;
+  }
+}

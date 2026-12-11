@@ -196,7 +196,10 @@ describe("answer-blindness before the choice is unchanged", () => {
     // branch — the setup render path is byte-for-byte the old one.
     assert.ok(subjectCase.includes("const [loseRevealed, setLoseRevealed] = useState(false);"));
     assert.equal(subjectCase.split("setLoseRevealed(true)").length - 1, 1, "exactly one setter call site");
-    const setup = region(subjectCase, "{lead ? lead(item, reduced) : null}", "{solved ? (");
+    // The stage slot (Mental Math drag stage) sits between the clue
+    // and the solved branch now; the pre-pick path ends where the
+    // stage/result ternary begins. Same assertion as before.
+    const setup = region(subjectCase, "{lead ? lead(item, reduced) : null}", "{stageNode ? (");
     assert.ok(!setup.includes("lose"), "the pre-pick render path names nothing of the reveal");
     assert.ok(setup.includes("scene(item, scenePhase, reduced, band)"));
   });

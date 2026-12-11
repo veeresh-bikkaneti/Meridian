@@ -166,6 +166,7 @@ export function SubjectCase({
   scene,
   resultExtra,
   loseReveal,
+  stage,
   group,
   onExit,
   onCelebrate,
@@ -434,6 +435,21 @@ export function SubjectCase({
     }
   };
 
+  // A drag stage solves the whole puzzle itself — every round,
+  // including the one the record carries as its follow-up — so its
+  // correct landing completes the item outright: no follow-up
+  // question follows a stage. Progress and celebration are the
+  // shell's, exactly as on the pick path.
+  const onStageCorrect = () => {
+    setPhase("done");
+    setPicked(null);
+    recordUnitComplete(subjectId, item.id);
+    if (onCelebrate && !hasCelebratedFirstWin()) {
+      markFirstWinCelebrated();
+      onCelebrate(celebrationSpec("mystery-solved", "first-win"));
+    }
+  };
+
   // Shared wrong-answer path for picks and typed numbers: the
   // pick stands as feedback, and on the entry question of a
   // subject that passes a `loseReveal` hook the SECOND distinct
@@ -478,6 +494,23 @@ export function SubjectCase({
       onCorrect();
     }
   };
+
+  // The drag stage slot (kit/types `stage`): when the subject
+  // returns a stage for this item it replaces the clue card, the
+  // answer card and the result band (the stage carries its own
+  // win). The lose reveal still replaces the stage on the second
+  // distinct wrong landing, exactly as it replaces the answer
+  // card — the counting above never left the shell.
+  const stageNode =
+    stage && !loseRevealed
+      ? stage(item, {
+          onCorrect: onStageCorrect,
+          onWrong: (value: string) => onWrong(value, value),
+          solved,
+          reduced,
+          band,
+        })
+      : null;
 
   const nextCase = () => {
     stopSupportPlayback();
@@ -551,8 +584,19 @@ export function SubjectCase({
         </div>
         {lead ? lead(item, reduced) : null}
         {scene ? scene(item, scenePhase, reduced, band) : null}
-        <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />
-        {solved ? (
+        {stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
+        {stageNode ? (
+          solved && items.length > 1 ? (
+            <button
+              type="button"
+              className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
+              data-testid={`${subjectId}-next-puzzle`}
+              onClick={nextCase}
+            >
+              🔎 Next puzzle
+            </button>
+          ) : null
+        ) : solved ? (
           <section
             aria-label="You solved it"
             className="loop-reveal mode-surface rounded-2xl border p-4"
