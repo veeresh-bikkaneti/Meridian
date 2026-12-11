@@ -415,7 +415,7 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
     assert.doesNotMatch(read("src/routes/-game-app.tsx"), /<ScreenShell/);
     assert.match(list, /<SiteHeader onHome=\{onBack\} status=\{null\} mute=\{null\} \/>/);
     assert.match(list, /data-testid="back-button"/);
-    assert.match(src, /onHome=\{\(\) => ctx\.setMenu\(null\)\}/);
+    assert.match(src, /onHome=\{\(\) => \{ ctx\.setMenu\(null\); ctx\.setMapGamesOpen\(false\); \}\}/);
   });
 
   it("Cold Trail sits on PageShell: stars in status, mute in mute, no page-local main", () => {

@@ -21,6 +21,7 @@ const SCREEN_TO_HASH: Readonly<Record<string, string>> = {
   geodetective: "#geodetective",
   coldtrail: "#coldtrail",
   subjects: "#why-learn",
+  mapgames: "#map-games",
   "menu:countries": "#list/countries",
   "menu:states": "#list/states",
 };

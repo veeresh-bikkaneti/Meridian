@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "playwright/test";
-import { serveBuiltArtifact, APP_NO_IDLE } from "./helpers";
+import { serveBuiltArtifact, APP_NO_IDLE, openMapGames } from "./helpers";
 
 /**
  * Layout overflow + first-visit sheet fit (fix/mobile-header-overflow,
@@ -466,6 +466,7 @@ test("GeoDetective: no horizontal overflow at five viewports; End game fits 320"
   await expect(page.locator("header.site-header")).toHaveCount(1);
   await dismissFirstVisitQueue(page);
 
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByTestId("loop-screen")).toBeVisible({ timeout: 45_000 });
   await expect(page.getByTestId("end-game-button")).toBeVisible({ timeout: 45_000 });

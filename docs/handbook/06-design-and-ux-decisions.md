@@ -84,6 +84,34 @@ Chitti built a bento-grid rework on `fix/home-bento-grid` (one modular grid, map
 > - **#169 (2026-10-17):** wave-2 art — 103 drawings; all 106 notes
 >   illustrated; live is now the #169 build (`f331846`).
 
+### The Map Games umbrella (owner-approved 2026-12-11)
+
+Meridian is a general educational game now, so the four map games —
+Expeditions Map, GeoDetective, Cold Trail, Review my misses — moved
+under one umbrella card on Home, mirroring how Why Do We Learn This?
+hosts the subjects. Home order: hero → **Map Games** → Why Do We
+Learn This? → Journal → For grown-ups. The umbrella card (Style 1
+Chips) names the four games, carries direct-tap chips when that
+state is real ("Resume your case · 🔥 streak", "Review N misses"),
+and opens the lazy shelf at `#map-games`: a living-globe hero over
+the four game cards, each with its own resume truth (Expeditions
+Continue, GeoDetective streak, Cold Trail case + stars, Review due
+count). Browser Back from a child game pops to the shelf; a child's
+header Home goes straight Home. Capitals & Flags still has no card
+(owner ruling 2026-11-05) — it remains a deck inside GeoDetective
+and Cold Trail.
+
+The shelf globe is the accuracy contract applied to motion: skin
+drawn from Natural Earth land-110m at true coastlines, landmarks at
+their true coordinates (drawn big, labelled as such; the Sphinx is
+omitted rather than moved — 0.5 km from the Pyramids), mountain
+relief along true range arcs with Everest tallest, permanent ice
+only where it truly is, forests in their real basins, ships on
+water only, satellites circling, ocean waves rolling. Reduced
+motion gets the same globe as a calm still with the render loop
+parked. The Home hero globe keeps its approved canon skin and
+landmark placement.
+
 ---
 
 ## 4. Scout Map switching and the WS-4 satellite-failure fallback (D3)

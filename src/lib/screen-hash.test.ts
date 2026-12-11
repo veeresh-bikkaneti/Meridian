@@ -13,6 +13,7 @@ test("every mapped screen round-trips through its hash", () => {
     "geodetective",
     "coldtrail",
     "subjects",
+    "mapgames",
     "menu:countries",
     "menu:states",
   ]) {

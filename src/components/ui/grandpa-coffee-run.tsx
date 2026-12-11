@@ -772,19 +772,18 @@ function measureTour(): TourMeasurements | null {
     return el ? docRectOf(el) : null;
   };
   const difficulty = pick("tour-stop-difficulty");
-  const geodetective = pick("tour-stop-geodetective");
-  const editions = pick("tour-stop-editions");
-  if (!difficulty || !geodetective || !editions) return null;
+  const mapgames = pick("map-games-card");
+  const journal = pick("journal-card");
+  if (!difficulty || !mapgames || !journal) return null;
   const stops: TourStop[] = (
     [
       { key: "difficulty", rect: difficulty },
-      { key: "geodetective", rect: geodetective },
-      { key: "editions", rect: editions },
-      // Emit in top-down document order: the builders require visit order to
-      // match physical order, and #165 reordered the cards (editions now sits
-      // above geodetective). Sorting here keeps the tour robust to any future
-      // card rearrangement; checkRequiredStops (grandpa-tour.ts) enforces the
-      // same top-down visit order.
+      { key: "mapgames", rect: mapgames },
+      { key: "journal", rect: journal },
+      // Emit in top-down document order: the builders require visit
+      // order to match physical order. Sorting here keeps the tour
+      // robust to any future card rearrangement; checkRequiredStops
+      // (grandpa-tour.ts) enforces the same top-down visit order.
     ] as TourStop[]
   ).sort((a, b) => a.rect.top - b.rect.top);
   const interactives: DocRect[] = [];
@@ -819,7 +818,7 @@ function measureTour(): TourMeasurements | null {
  * Sip stops on the simplified straight trail (round 4, fresh tour only).
  * The straight fallback ships with empty stopDistances/stopSides, so the
  * walker would sip nowhere — that's why the weave's refusal (e.g. the
- * editions→geodetective gap is 22px, below MIN_GAP_PX's 32px) silently
+ * Map Games→journal gap, below MIN_GAP_PX's 32px) silently
  * killed every sip. Hang one sip stop per measured card — at each card's
  * vertical center, in document order — onto the straight vertical run.
  * The run is a vertical line at the right gutter, so each stop's path

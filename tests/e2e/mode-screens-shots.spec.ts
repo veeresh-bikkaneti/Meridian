@@ -6,6 +6,7 @@ import {
   readPhase,
   dismissTileOverlayIfPresent,
   startCountryRun,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -34,6 +35,7 @@ const VIEWPORTS = [
 /** State: home -> "Choose a state" drill-down -> Nebraska run, aim phase. */
 async function openStateRun(page: Page): Promise<void> {
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await expect(page.getByRole("heading", { name: "State" })).toBeVisible();
   await page.getByRole("button", { name: "United States" }).click();

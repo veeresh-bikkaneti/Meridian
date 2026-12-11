@@ -4,6 +4,7 @@ import {
   serveBuiltArtifact,
   readPhase,
   dismissTileOverlayIfPresent,
+  openMapGames,
 } from "./helpers";
 import type { Page } from "playwright/test";
 
@@ -105,6 +106,7 @@ test("country: 'Fairchild Air Force Base, Washington' wraps, never truncates", a
 
   await page.goto(APP);
   await seedSeenExcept(page);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Play entire United States" }).click();

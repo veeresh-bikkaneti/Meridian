@@ -1,7 +1,7 @@
 import { test, expect } from "playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Issue #337: the GeoDetective header counter in the finished state.
@@ -34,6 +34,7 @@ test.beforeEach(async ({ context }) => {
 
 async function openLoop(page: import("playwright/test").Page): Promise<void> {
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByTestId("loop-screen")).toBeVisible({ timeout: 30_000 });
 }

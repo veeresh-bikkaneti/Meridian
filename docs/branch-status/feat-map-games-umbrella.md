@@ -1,0 +1,64 @@
+# feat/map-games-umbrella — Map Games umbrella PR 1
+
+Owner-approved 2026-12-11: council verdict B, Style 1 Chips card,
+globe v3 accuracy direction. Draft PR; merge only on the owner's
+per-PR word after the full pipeline verdict on the final tip.
+
+## Scope
+
+- Home order: Hero → Map Games umbrella card (Style 1 Chips: four
+  names, Resume-case and Review-misses direct-tap chips reusing the
+  existing entry peeks, "Open Map Games →", collage of existing
+  stills, equal weight with the Why Learn card) → Why Do We Learn
+  This? → Journal → For grown-ups.
+- Lazy shelf at `#map-games` (SubjectsHost pattern): accurate globe
+  hero + Expeditions Map / GeoDetective / Cold Trail / Review my
+  misses ("Places you missed on the map"). Resume parity per card
+  (Cold Trail Resume + stars, Expeditions explicit Continue).
+  No Capitals & Flags card (owner ruling 2026-11-05 stands).
+- Hash/back: Home → `#map-games` → child hashes unchanged; Back
+  pops to the shelf; header Home always Home; `#c=` challenge links
+  never intercepted; shelf holds no PWA update claim.
+- Shelf globe: Natural Earth land-110m skin, satellites, ocean
+  waves, ships on water only, ice, peaks with Everest tallest,
+  landmarks at true coordinates (36 of 37 canon landmarks pictured;
+  the Great Sphinx is omitted on the shelf only because its true
+  spot is 0.5 km from the Pyramids — omitted rather than moved).
+  Land/water-checked placement. Reduced-motion calm still with rAF
+  parked; pause off-screen/hidden; DPR cap ≤ 1.5. No budget trims:
+  clouds, atmosphere, and three satellites all ship.
+- Home hero globe keeps its existing texture/canon untouched;
+  whether it follows the shelf accuracy pass is a later owner call.
+
+## Entry size (hard gate Δ ≤ 0)
+
+- Base `6ee3c280` (`origin/main` at branch creation): entry JS gzip
+  323,262 B (cap 323,865 B).
+- This branch: entry JS gzip 318,162 B — Δ −5,100 B. The shelf,
+  its CSS, and the shelf globe layer are lazy chunks; the static
+  globe fallback moved to its own tiny module so Home no longer
+  pulls `home-globe.tsx` into the entry graph.
+
+## Gates
+
+Updated as each gate lands; see the PR body for the final numbers.
+
+- typecheck: pass
+- lint:arch / lint:nav / lint:subjects: pass
+- entry size: 318,162 B ≤ 323,865 B cap, Δ −5,100 B vs base
+- unit: full suite recorded in the PR body
+- e2e: umbrella spec 9/9 (desktop, workers=1, flock); sampled
+  transformed specs pass (why-learn card, edition drilldown,
+  reset-history visibility, search-hidden 390)
+- plant proof: `#map-games` hash sabotaged to `#map-gamez` →
+  deep-link e2e red → restored byte-identical (sha256 verified)
+- captures: Home + shelf at 1280/390 verified first-hand
+
+## NOT done / limits
+
+- PR 2 scope (nav/hero/Home-globe accuracy) is not in this PR.
+- Real-GPU globe performance unmeasured (headless SwiftShader only).
+- Rivers are not pictured on the shelf globe; landmarks, cities,
+  and mountains are drawn enlarged, so neighbours can overlap.
+- Shelf first card may sit below the fold at 1280×800 / 390×844
+  (globe hero first, per the approved mockup).

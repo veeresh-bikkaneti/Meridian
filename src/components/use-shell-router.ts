@@ -101,6 +101,7 @@ export type ShellRouterDeps = {
   loopOpen: boolean;
   coldTrailOpen: boolean;
   subjectsOpen: boolean;
+  mapGamesOpen: boolean;
   starting: {
     edition: Edition;
     regionId: string;
@@ -111,6 +112,7 @@ export type ShellRouterDeps = {
   setLoopOpen: (value: boolean) => void;
   setColdTrailOpen: (value: boolean) => void;
   setSubjectsOpen: (value: boolean) => void;
+  setMapGamesOpen: (value: boolean) => void;
 };
 
 export function useShellRouter(deps: ShellRouterDeps) {
@@ -136,11 +138,13 @@ export function useShellRouter(deps: ShellRouterDeps) {
     loopOpen,
     coldTrailOpen,
     subjectsOpen,
+    mapGamesOpen,
     starting,
     menu,
     setLoopOpen,
     setColdTrailOpen,
     setSubjectsOpen,
+    setMapGamesOpen,
   } = deps;
 
   const [ready, setReady] = useState(false);
@@ -686,7 +690,9 @@ export function useShellRouter(deps: ShellRouterDeps) {
               ? "starting"
               : menu
                 ? `menu:${menu.kind}`
-                : "home";
+                : mapGamesOpen
+                  ? "mapgames"
+                  : "home";
   useLayoutEffect(() => {
     if (inAppScreen === "boot") return;
     window.scrollTo(0, 0);
@@ -705,9 +711,18 @@ export function useShellRouter(deps: ShellRouterDeps) {
   // fragment (deep link, home section) keeps today's push, so its
   // entry stays in the stack under the screen it opened.
   const hashSeededRef = useRef(false);
+  const deepLinkAppliedRef = useRef(false);
   useEffect(() => {
     const hash = hashForScreen(inAppScreen);
     if (hash === null || window.location.hash === hash) return;
+    // A first visit carrying a screen hash (deep link, e.g.
+    // #map-games) must not have #home pushed over it before the
+    // deep-link effect below reads it — that effect owns the
+    // first screen, and its own state change writes the hash.
+    if (!deepLinkAppliedRef.current) {
+      const target = screenForHash(window.location.hash);
+      if (target !== null && target !== inAppScreen) return;
+    }
     if (!hashSeededRef.current && window.location.hash === "") {
       window.history.replaceState(null, "", hash);
     } else {
@@ -725,6 +740,7 @@ export function useShellRouter(deps: ShellRouterDeps) {
     writeColdTrailOpen(screen === "coldtrail");
     setColdTrailOpen(screen === "coldtrail");
     setSubjectsOpen(screen === "subjects");
+    setMapGamesOpen(screen === "mapgames");
     setMenu(
       screen === "menu:countries"
         ? { kind: "countries" }
@@ -747,7 +763,6 @@ export function useShellRouter(deps: ShellRouterDeps) {
   // Deep link (INV5): a first visit carrying a screen hash opens
   // the screen it names — unless the 368 retry restore already
   // picked the first screen, or a saved run was restored over it.
-  const deepLinkAppliedRef = useRef(false);
   useEffect(() => {
     if (!ready || deepLinkAppliedRef.current) return;
     deepLinkAppliedRef.current = true;

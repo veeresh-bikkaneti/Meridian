@@ -1,6 +1,6 @@
 import { test, expect } from "playwright/test";
 import type { Browser, BrowserContext, ElementHandle, Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Card-redesign runtime-path E2E (built Pages artifact, base /Meridian/).
@@ -252,7 +252,8 @@ test("A: JOIN button is 46px at ≤1080px and untouched 46.8px at 1280px", async
 
 test("B: GeoDetective split order + whole-card clicks open the game", async ({ page, browser }) => {
   await gotoHome(page, 1280);
-  const card = page.getByTestId("tour-stop-geodetective");
+  await openMapGames(page);
+  const card = page.getByTestId("shelf-geodetective");
   await expect(card).toBeVisible();
   // Image before text in DOM order (not CSS order).
   const firstChildClass = await card.evaluate((el) => el.firstElementChild?.className ?? "");
@@ -264,9 +265,10 @@ test("B: GeoDetective split order + whole-card clicks open the game", async ({ p
   for (const point of ["image", "heading", "paragraph", "corner"] as const) {
     const { context, page: fresh } = await freshHome(browser, 1280);
     try {
-      const freshCard = fresh.getByTestId("tour-stop-geodetective");
+      await openMapGames(fresh);
+      const freshCard = fresh.getByTestId("shelf-geodetective");
       await freshCard.scrollIntoViewIfNeeded();
-      const pt = (await cardPoints(fresh, '[data-testid="tour-stop-geodetective"]'))[point];
+      const pt = (await cardPoints(fresh, '[data-testid="shelf-geodetective"]'))[point];
       await fresh.mouse.click(pt.x, pt.y);
       // Leaving the picker = the game opened.
       await expect(freshCard).toHaveCount(0, { timeout: 20_000 });
@@ -308,18 +310,19 @@ test("B: CTA focus stop per game card, ring around the whole card", async ({ pag
   // stop: the stretched CTA. The card film's pause/play toggle was
   // removed by the owner's autoloop order (2026-11-03) — the films
   // loop and render no control, so the picture adds no stop.
-  expect(await focusableCount(page, '[data-testid="tour-stop-geodetective"]')).toBe(1);
+  expect(await focusableCount(page, '[data-testid="shelf-geodetective"]')).toBe(1);
   expect(await focusableCount(page, ".hv5-dispatch")).toBe(1);
 
-  const gdHandle = await page.getByTestId("tour-stop-geodetective").locator("button.hv5-go").elementHandle();
+  await openMapGames(page);
+  const gdHandle = await page.getByTestId("shelf-geodetective").locator("button.hv5-go").elementHandle();
   expect(await tabTo(page, gdHandle)).toBe(true);
-  expect(await stretchRingColor(page, '[data-testid="tour-stop-geodetective"] button.hv5-go')).toBe(
+  expect(await stretchRingColor(page, '[data-testid="shelf-geodetective"] button.hv5-go')).toBe(
     "rgb(119, 89, 31)",
   );
   // F1, sampled WHILE focus is held: two-tone ring (brown border +
   // cream halo + brown outer band, inset so card overflow:hidden
   // cannot clip it), geometry = whole card, fallback outline present.
-  const gdRing = await ringWhileFocused(page, '[data-testid="tour-stop-geodetective"]');
+  const gdRing = await ringWhileFocused(page, '[data-testid="shelf-geodetective"]');
   expect(gdRing?.focused).toBe(true);
   expect(gdRing?.borderColor).toBe("rgb(119, 89, 31)");
   expect(gdRing?.boxShadow).toContain("rgb(253, 251, 243)");
@@ -351,7 +354,8 @@ test("B: seeded badge chip toggles its blurb and never opens the game; card taps
   // (a) Chip: independently tappable — tap toggles the blurb, game stays closed.
   const { context, page: badged } = await freshHome(browser, 1280, undefined, true);
   try {
-    const card = badged.getByTestId("tour-stop-geodetective");
+    await openMapGames(page);
+    const card = badged.getByTestId("shelf-geodetective");
     await expect(card).toBeVisible();
     const chip = badged.getByTestId("badge-chip-clean-round");
     await expect(chip).toBeVisible();
@@ -359,7 +363,7 @@ test("B: seeded badge chip toggles its blurb and never opens the game; card taps
     // With badges present the card has exactly two stops: the chip
     // and the CTA. (The film toggle that used to precede them was
     // removed by the owner's autoloop order, 2026-11-03.)
-    expect(await focusableCount(badged, '[data-testid="tour-stop-geodetective"]')).toBe(2);
+    expect(await focusableCount(badged, '[data-testid="shelf-geodetective"]')).toBe(2);
     await expect(badged.getByTestId("badge-blurb-clean-round")).toHaveCount(0);
     await chip.click();
     await expect(badged.getByTestId("badge-blurb-clean-round")).toBeVisible();
@@ -384,10 +388,11 @@ test("B: seeded badge chip toggles its blurb and never opens the game; card taps
   for (const point of ["image", "heading", "corner"] as const) {
     const { context: ctx, page: fresh } = await freshHome(browser, 1280, undefined, true);
     try {
-      const freshCard = fresh.getByTestId("tour-stop-geodetective");
+      await openMapGames(fresh);
+      const freshCard = fresh.getByTestId("shelf-geodetective");
       await expect(fresh.getByTestId("badge-chip-clean-round")).toBeVisible();
       await freshCard.scrollIntoViewIfNeeded();
-      const pt = (await cardPoints(fresh, '[data-testid="tour-stop-geodetective"]'))[point];
+      const pt = (await cardPoints(fresh, '[data-testid="shelf-geodetective"]'))[point];
       await fresh.mouse.click(pt.x, pt.y);
       await expect(freshCard).toHaveCount(0, { timeout: 20_000 });
       await expect(fresh.getByTestId("home-heading")).toHaveCount(0);
@@ -400,9 +405,10 @@ test("B: seeded badge chip toggles its blurb and never opens the game; card taps
 test("B: seeded badges — chip stop precedes the CTA stop, CTA stays one stop", async ({ browser }) => {
   const { context, page: badged } = await freshHome(browser, 1280, undefined, true);
   try {
-    const card = badged.getByTestId("tour-stop-geodetective");
+    await openMapGames(page);
+    const card = badged.getByTestId("shelf-geodetective");
     await expect(card.getByTestId("earned-badges")).toBeVisible();
-    expect(await focusableCount(badged, '[data-testid="tour-stop-geodetective"]')).toBe(2);
+    expect(await focusableCount(badged, '[data-testid="shelf-geodetective"]')).toBe(2);
 
     const chipHandle = await badged.getByTestId("badge-chip-clean-round").elementHandle();
     expect(await tabTo(badged, chipHandle)).toBe(true);
@@ -410,7 +416,7 @@ test("B: seeded badges — chip stop precedes the CTA stop, CTA stays one stop",
     await badged.keyboard.press("Tab");
     const ctaFocused = await badged.evaluate(() => {
       const btn = document.querySelector(
-        '[data-testid="tour-stop-geodetective"] button.hv5-go',
+        '[data-testid="shelf-geodetective"] button.hv5-go',
       );
       return document.activeElement === btn;
     });
@@ -418,7 +424,8 @@ test("B: seeded badges — chip stop precedes the CTA stop, CTA stays one stop",
     // The stop after the CTA has left the card: the CTA is one stop, not two.
     await badged.keyboard.press("Tab");
     const stillOnCard = await badged.evaluate(() => {
-      const cardEl = document.querySelector('[data-testid="tour-stop-geodetective"]');
+      await openMapGames(page);
+      const cardEl = document.querySelector('[data-testid="shelf-geodetective"]');
       return !!cardEl?.contains(document.activeElement);
     });
     expect(stillOnCard).toBe(false);
@@ -441,8 +448,9 @@ test("F: CTA accessible names carry the card name; articles labelled; due outlin
   expect(await ct.getAttribute("aria-label")).toBe("Cold Trail: Start the trail");
   expect(await ct.textContent()).toContain("Start the trail");
   // F4: articles reference their h2 ids again.
-  expect(await page.getByTestId("tour-stop-geodetective").getAttribute("aria-labelledby")).toBe(
-    "geodetective-title",
+  await openMapGames(page);
+  expect(await page.getByTestId("shelf-geodetective").getAttribute("aria-labelledby")).toBe(
+    "shelf-geodetective-title",
   );
   expect(await page.locator(".hv5-dispatch").getAttribute("aria-labelledby")).toBe("coldtrail-title");
   // F2 (Review) + F3 (due outline #8a6d2f) on a seeded due deck.
@@ -453,7 +461,8 @@ test("F: CTA accessible names carry the card name; articles labelled; due outlin
     expect(await review.getAttribute("aria-label")).toBe("Review my misses: Start review");
     expect(await review.textContent()).toContain("Start review");
     const outline = await fresh.evaluate(() => {
-      const section = document.querySelector('[data-testid="tour-stop-review"]') as HTMLElement | null;
+      await openMapGames(page);
+      const section = document.querySelector('[data-testid="shelf-review"]') as HTMLElement | null;
       if (!section) return "";
       const s = getComputedStyle(section);
       return `${s.outlineColor} ${s.outlineWidth} ${s.outlineStyle}`;
@@ -473,7 +482,8 @@ type RectBox = { x: number; y: number; width: number; height: number };
  *  manifest 2026-10-29). */
 async function artSnapshot(page: Page) {
   return page.evaluate(() => {
-    const section = document.querySelector('[data-testid="tour-stop-review"]');
+    await openMapGames(page);
+    const section = document.querySelector('[data-testid="shelf-review"]');
     const art = section?.querySelector(".hv5-art");
     const rect = (el: Element | null | undefined) => {
       if (!el) return null;
@@ -491,7 +501,8 @@ test("C: Review due → card body is inert, the primary button opens review, cue
   // button starts it. The REVIEW → cue is removed entirely.
   await seedDeckOn(page, deckSeed(0));
   await gotoHome(page, 1280);
-  const section = page.getByTestId("tour-stop-review");
+  await openMapGames(page);
+  const section = page.getByTestId("shelf-review");
   await expect(section).toBeVisible();
   await expect(section.locator(".hv5-review-cue")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Review my misses: Start review" })).toBeVisible();
@@ -500,12 +511,13 @@ test("C: Review due → card body is inert, the primary button opens review, cue
   // challenge entry renders). The art film adds no stop: the
   // owner's autoloop order (2026-11-03) removed the film toggle
   // this count included during the Part 2 redo round.
-  expect(await focusableCount(page, '[data-testid="tour-stop-review"]')).toBe(2);
+  expect(await focusableCount(page, '[data-testid="shelf-review"]')).toBe(2);
 
   for (const point of ["heading", "paragraph", "corner"] as const) {
     const { context, page: fresh } = await freshHome(browser, 1280, deckSeed(0));
     try {
-      const freshSection = fresh.getByTestId("tour-stop-review");
+      await openMapGames(fresh);
+      const freshSection = fresh.getByTestId("shelf-review");
       await freshSection.scrollIntoViewIfNeeded();
       const box = await freshSection.boundingBox();
       const head = await freshSection.locator("h2").boundingBox();
@@ -529,7 +541,8 @@ test("C: Review due → card body is inert, the primary button opens review, cue
   const { context, page: fresh } = await freshHome(browser, 1280, deckSeed(0));
   try {
     await fresh.getByRole("button", { name: "Review my misses: Start review" }).click();
-    await expect(fresh.getByTestId("tour-stop-review")).toHaveCount(0, { timeout: 20_000 });
+    await openMapGames(fresh);
+    await expect(fresh.getByTestId("shelf-review")).toHaveCount(0, { timeout: 20_000 });
     await expect(fresh.getByText("Lincoln", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
   } finally {
     await context.close();
@@ -547,7 +560,8 @@ test("C: Review due → cue element absent at 1280 + 1024; banner fully inside t
     const { context, page: fresh } = await freshHome(browser, width, deckSeed(0));
     try {
       await fresh.setViewportSize({ width, height });
-      const section = fresh.getByTestId("tour-stop-review");
+      await openMapGames(fresh);
+      const section = fresh.getByTestId("shelf-review");
       await expect(section).toBeVisible();
       await expect(section.locator(".hv5-review-cue")).toHaveCount(0);
       await section.scrollIntoViewIfNeeded();
@@ -578,7 +592,8 @@ test("C: Review empty → not focusable, not clickable, no cue; caught-up → on
   {
     const { context, page: fresh } = await freshHome(browser, 1280, { v: 1, entries: {} });
     try {
-      const section = fresh.getByTestId("tour-stop-review");
+      await openMapGames(fresh);
+      const section = fresh.getByTestId("shelf-review");
       await expect(section).toBeVisible();
       await expect(section).toContainText("Miss a place and it'll land here for review.");
       await expect(fresh.getByRole("button", { name: "Review my misses: Start review" })).toHaveCount(0);
@@ -586,7 +601,7 @@ test("C: Review empty → not focusable, not clickable, no cue; caught-up → on
       // No focusable remains here at all: no card control renders,
       // and the art film's pause/play toggle was removed by the
       // owner's autoloop order (2026-11-03).
-      expect(await focusableCount(fresh, '[data-testid="tour-stop-review"]')).toBe(0);
+      expect(await focusableCount(fresh, '[data-testid="shelf-review"]')).toBe(0);
       const box = await section.boundingBox();
       await fresh.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
       await expect(fresh.getByTestId("home-heading")).toBeVisible();
@@ -599,7 +614,8 @@ test("C: Review empty → not focusable, not clickable, no cue; caught-up → on
   {
     const { context, page: fresh } = await freshHome(browser, 1280, deckSeed(Date.now() + 30 * 24 * 3600 * 1000));
     try {
-      const section = fresh.getByTestId("tour-stop-review");
+      await openMapGames(fresh);
+      const section = fresh.getByTestId("shelf-review");
       await expect(section).toContainText("All caught up!");
       await expect(fresh.getByRole("button", { name: "Review my misses: Start review" })).toHaveCount(0);
       await expect(section.locator(".hv5-review-cue")).toHaveCount(0);
@@ -611,7 +627,7 @@ test("C: Review empty → not focusable, not clickable, no cue; caught-up → on
       // There is still no review CTA and no cue, and the card itself
       // is not clickable (the click assertion above is the
       // empty-deck half).
-      expect(await focusableCount(fresh, '[data-testid="tour-stop-review"]')).toBe(1);
+      expect(await focusableCount(fresh, '[data-testid="shelf-review"]')).toBe(1);
     } finally {
       await context.close();
     }

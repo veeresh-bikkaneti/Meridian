@@ -2,7 +2,7 @@ import { test, expect, type BrowserContext, type Page } from "playwright/test";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { createTelemetryLedger, handleTelemetry, watchTelemetryEscapes } from "./helpers";
+import { createTelemetryLedger, handleTelemetry, watchTelemetryEscapes, openMapGames } from "./helpers";
 
 /**
  * F5: tap preview / lock-in verification (touch, mobile viewport).
@@ -102,6 +102,7 @@ async function clearTileErrorOverlay(page: Page): Promise<void> {
 
 async function startGlobeRun(page: Page): Promise<void> {
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible();
   await expect.poll(() => readPhase(page), { timeout: 20_000 }).toBe("aim");

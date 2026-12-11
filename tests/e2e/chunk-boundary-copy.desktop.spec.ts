@@ -21,7 +21,7 @@
  * state, never a first paint.
  */
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact, APP_NO_IDLE } from "./helpers";
+import { serveBuiltArtifact, APP_NO_IDLE, openMapGames } from "./helpers";
 
 test.setTimeout(240_000);
 
@@ -35,6 +35,7 @@ async function openGeoDetective(
   page: import("playwright/test").Page,
 ) {
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

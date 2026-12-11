@@ -21,6 +21,7 @@ import {
   startGlobeRun,
   readPhase,
   APP_NO_IDLE,
+  openMapGames,
 } from "./helpers";
 import {
   spoofCapableDevice,
@@ -84,6 +85,7 @@ test("cold boot: capable device never demotes", async ({ context }) => {
   const { tileRequests } = await serveWithTileCounter(context);
   const page = await context.newPage();
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -114,6 +116,7 @@ test("crash-resume-to-menu: capable device never demotes", async ({
   await page.goto(APP_NO_IDLE);
 
   // Lands on the menu (crash-loop breaker intact), never in a run.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -132,7 +135,9 @@ test("idle-kill return: capable device never demotes", async ({ context }) => {
 
   // Short idle timeout: the session is killed and the app returns home.
   await page.goto("http://127.0.0.1:4123/Meridian/?idle-ms=4000");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -151,6 +156,7 @@ test("idle-kill return: capable device never demotes", async ({ context }) => {
   // ?idle-ms= seam (it would kill the return run 4 s in) and start a new
   // run: no record, no demotion.
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect.poll(() => readPhase(page), { timeout: 60_000 }).toBe("aim");
   await expectFullMode(page, tileRequests);

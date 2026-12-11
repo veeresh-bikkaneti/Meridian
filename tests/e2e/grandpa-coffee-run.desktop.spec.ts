@@ -68,10 +68,8 @@ function expectCleanConsole(errors: string[]): void {
 
 async function expectGrandpaNotCoveringCtas(page: Page) {
   const ctas = [
-    page.getByRole("button", { name: /solve a mystery|resume your case/i }),
-    page.getByRole("button", { name: "Choose a state" }),
-    page.getByRole("button", { name: "Choose a country" }),
-    page.getByRole("button", { name: "Play the globe" }),
+    page.getByTestId("map-games-open"),
+    page.getByRole("button", { name: /begin exploring/i }),
     page.getByTestId("sound-toggle"),
   ];
   for (const cta of ctas) {

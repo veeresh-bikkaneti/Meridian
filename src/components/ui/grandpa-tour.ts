@@ -3,7 +3,7 @@
  *
  * Builds the dotted S-trail grandpa walks on mobile (≤1023.5px): from a
  * brass compass-rose origin top-left, down the page gutters, pausing at each
- * tasting stop (difficulty → editions → GeoDetective → review when present),
+ * tasting stop (difficulty → Map Games → journal),
  * to a pour waypoint just above the park strip and finally the bench.
  *
  * Design rules enforced by the builder (fail-closed: any violation returns
@@ -27,15 +27,15 @@ export type DocRect = {
   height: number;
 };
 
-export type TourStopKey = "difficulty" | "geodetective" | "editions" | "review";
+export type TourStopKey = "difficulty" | "mapgames" | "journal";
 
 export type TourStop = { key: TourStopKey; rect: DocRect };
 
 export type TourMeasurements = {
   viewportWidth: number;
   docHeight: number;
-  /** In visit order (top-down document order): difficulty, editions,
-      geodetective, review? */
+  /** In visit order (top-down document order): difficulty, Map
+      Games, journal. */
   stops: TourStop[];
   /** Visible interactive rects inside the home <main>, doc coords. */
   interactives: DocRect[];
@@ -229,7 +229,7 @@ function pathIsClear(
  * Choose the Y for a horizontal crossing between two stops. The historic
  * rule was the gap midpoint, but a gap can contain a whole non-stop card
  * (the v5 home puts the Cold Trail card between the GeoDetective and
- * editions stops): the midpoint can land on that card's CTA even though a
+ * Map Games stop): the midpoint can land on that card's CTA even though a
  * clear band exists elsewhere in the gap. Scan the gap and take the Y
  * whose horizontal run keeps the most clearance from every interactive
  * (ties: closest to the midpoint). pathIsClear still has the final say —
@@ -269,22 +269,22 @@ function pickCrossingY(m: TourMeasurements, prevBottom: number, nextTop: number)
   return bestY;
 }
 
-const REQUIRED_STOPS: TourStopKey[] = ["difficulty", "geodetective", "editions"];
+const REQUIRED_STOPS: TourStopKey[] = ["difficulty", "mapgames", "journal"];
 
 function checkRequiredStops(stops: TourStop[]): boolean {
   const keys = new Set(stops.map((s) => s.key));
   if (!REQUIRED_STOPS.every((k) => keys.has(k))) return false;
-  // Visit order must be difficulty → editions → geodetective → review?.
-  // (#165 moved the editions card above the GeoDetective card; the tour
-  // visits in top-down document order.)
-  const order = ["difficulty", "editions", "geodetective", "review"];
+  // Visit order must be difficulty → Map Games → journal (the tour
+  // visits in top-down document order; the four map games moved
+  // behind the umbrella card, so it is the one map stop).
+  const order = ["difficulty", "mapgames", "journal"];
   const idx = stops.map((s) => order.indexOf(s.key));
   return idx.every((v, i) => i === 0 || v > idx[i - 1]);
 }
 
 /**
- * Full weave: alternating gutters (difficulty right, editions left,
- * geodetective right, review left), crossings in the inter-card gaps, pour
+ * Full weave: alternating gutters (difficulty right, Map Games left,
+ * journal right), crossings in the inter-card gaps, pour
  * waypoint above the strip, trail ending at the bench. Returns null when any
  * design rule can't be met — the caller falls back to the straight trail.
  */

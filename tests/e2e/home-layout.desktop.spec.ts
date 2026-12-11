@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 import { fulfillFlagsOn } from "./detective-u10";
 
 /**
@@ -115,14 +115,12 @@ for (const vp of VIEWPORTS) {
       const page = await context.newPage();
       await page.goto(APP_URL);
       await expect(page.getByTestId("home-card-why-learn")).toBeVisible({ timeout: 30_000 });
-      if (deck) await expect(page.getByTestId("tour-stop-review")).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 15_000 });
       const grids = await measureGrids(page);
       const lbl = `${tag} review ${deck ? "on" : "off"}`;
-      expectFullRows(`${lbl} game cards`, grids[".hv5-grid2"], 3);
-      expectFullRows(`${lbl} spot cards`, grids[".hv5-grid3"], deck ? 3 : 2);
-      if (deck) {
-        expect(grids[".hv5-grid3"].cols, `${lbl}: both rows share one column count`).toBe(grids[".hv5-grid2"].cols);
-      }
+      expectFullRows(`${lbl} game cards`, grids[".hv5-grid2"], 2);
+      expectFullRows(`${lbl} spot cards`, grids[".hv5-grid3"], 2);
+      expect(grids[".hv5-grid3"].cols, `${lbl}: both rows share one column count`).toBe(grids[".hv5-grid2"].cols);
       await context.close();
     }
   });
@@ -138,16 +136,20 @@ for (const vp of VIEWPORTS) {
     await expectHomeControl(page, `${tag} Why Learn`, "button", "Meridian home");
     await page.getByRole("button", { name: "Meridian home", exact: true }).click();
 
+    await openMapGames(page);
     await page.getByRole("button", { name: "Choose a country" }).click();
     await expect(page.getByRole("heading", { name: "Country" })).toBeVisible();
     await expectHomeControl(page, `${tag} Country list`, "button", "Meridian home");
     await page.getByRole("button", { name: "Meridian home", exact: true }).click();
 
+    await openMapGames(page);
     await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
     await expect(page.getByTestId("coldtrail-screen")).toBeVisible({ timeout: 30_000 });
     await expectHomeControl(page, `${tag} Cold Trail`);
     await page.getByRole("button", { name: "Meridian home", exact: true }).click();
 
+    await openMapGames(page);
+    await openMapGames(page);
     await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
     await expect(page.getByTestId("end-game-button")).toBeVisible({ timeout: 45_000 });
     await expectHomeControl(page, `${tag} GeoDetective`);
@@ -232,6 +234,8 @@ for (const vp of [
     await expectHomeFullyInViewport(page, `${tag} subject scrolled to the bottom`);
     await expectClickHomeLandsOnHome(page, `${tag} subject`);
 
+    await openMapGames(page);
+    await openMapGames(page);
     await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
     await expect(page.getByTestId("end-game-button")).toBeVisible({ timeout: 45_000 });
     // The case-open reading scroll (DetectiveHost, #358) is what parked

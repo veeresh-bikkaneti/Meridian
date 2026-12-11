@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact, readPhase } from "./helpers";
+import { serveBuiltArtifact, readPhase, openMapGames } from "./helpers";
 import {
   closeEntry,
   expectPlaying,
@@ -41,6 +41,7 @@ test("footer number identical before open and after close", async ({ page }) => 
   const before = await footerText(page);
 
   await page.clock.resume();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect.poll(() => readPhase(page), { timeout: 30_000 }).toBe("aim");
   await page.waitForTimeout(3_000);

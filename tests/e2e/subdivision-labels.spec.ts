@@ -6,6 +6,7 @@ import {
   dismissTileOverlayIfPresent,
   dropButton,
   resultCard,
+  openMapGames,
 } from "./helpers";
 import type { Page } from "playwright/test";
 
@@ -110,6 +111,7 @@ test("globe: curated starter shows '{Place}, {Subdivision}, {Country}'", async (
 
   await page.goto(APP);
   await seedSeenExcept(page, "globe", "globe", "globe-oia", allIds);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectAim(page);
 
@@ -148,6 +150,7 @@ test("globe: generated chunk place shows '{Place}, {Subdivision}, {Country}'", a
 
   await page.goto(APP);
   await seedSeenExcept(page, "globe", "globe", "gn-1225", allIds);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectAim(page);
 

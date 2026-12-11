@@ -41,6 +41,10 @@ const chooseSource = readFileSync(
   join(here, "../components/choose.tsx"),
   "utf8",
 );
+const shelfSource = readFileSync(
+  join(here, "../components/map-games-shelf.tsx"),
+  "utf8",
+);
 // TD-06.15b: onReplay lives in PlayLoaded now.
 const playLoadedSource = readFileSync(
   join(here, "../components/play-loaded.tsx"),
@@ -136,7 +140,7 @@ describe("F2b wiring — gameplay entry points start or await the preload", () =
       "onPointerDown={prefetchTerritoryData}",
       "onFocus={prefetchTerritoryDataOnFocus}",
     ]) {
-      assert.ok(chooseSource.includes(hook), `missing edition-card prefetch wiring: ${hook}`);
+      assert.ok(shelfSource.includes(hook), `missing edition-card prefetch wiring: ${hook}`);
     }
   });
 
@@ -152,7 +156,7 @@ describe("F2b wiring — gameplay entry points start or await the preload", () =
       "prefetchTerritoryData must start the territory load",
     );
     for (const marker of ["onClick={onLoop}", "onClick={onColdTrail}"]) {
-      const button = segment(chooseSource, marker, "</button>");
+      const button = segment(shelfSource, marker, "</button>");
       assert.ok(
         button.includes("onPointerEnter={prefetchTerritoryData}") &&
           button.includes("onPointerDown={prefetchTerritoryData}") &&
@@ -386,7 +390,7 @@ describe("#211 item 1 — the focus-triggered prefetch is Save-Data gated", () =
     const focusFn = segment(
       chooseSource,
       "function prefetchTerritoryDataOnFocus",
-      "const guessCapWord",
+      "export const CHOOSE_MAIN_CLASSNAME",
     );
     assert.ok(
       focusFn.includes("if (saveDataEnabled()) return;"),
@@ -401,7 +405,7 @@ describe("#211 item 1 — the focus-triggered prefetch is Save-Data gated", () =
       "the gate must read navigator.connection.saveData (home-globe precedent)",
     );
     assert.ok(
-      !chooseSource.includes("onFocus={prefetchTerritoryData}"),
+      !chooseSource.includes("onFocus={prefetchTerritoryData}") && !shelfSource.includes("onFocus={prefetchTerritoryData}"),
       "no card may wire focus to the UNGATED prefetch (#211 item 1)",
     );
   });

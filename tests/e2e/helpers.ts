@@ -778,6 +778,29 @@ export function telemetryGuardFor(
 /** Effectively disables the idle watchdog for tests that cover other behavior. */
 export const NO_IDLE = 3_600_000;
 
+/**
+ * Open the Map Games shelf from Home (the four map games moved
+ * behind the umbrella card, 2026-12-11). Idempotent: a no-op when
+ * the shelf is already open or Home is not showing, so specs can
+ * call it before any shelf-card tap without tracking state.
+ */
+export async function openMapGames(page: Page): Promise<void> {
+  if ((await page.getByTestId("map-games-shelf").count()) > 0) return;
+  const open = page.getByTestId("map-games-open");
+  if ((await open.count()) === 0) {
+    // Home may not have rendered yet right after goto: wait briefly
+    // for the umbrella card before deciding Home is not showing.
+    const hash = new URL(page.url()).hash;
+    if (hash === "" || hash === "#home" || hash === "#map-games") {
+      await open.waitFor({ state: "visible", timeout: 30_000 }).catch(() => {});
+    }
+    if ((await open.count()) === 0) return;
+  }
+  await open.scrollIntoViewIfNeeded();
+  await open.click();
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+}
+
 /** Load the built app, start a globe run, wait for the aim phase + map.
  *  `idleMs` forwards `?idle-ms=` (see session.ts). It defaults to an hour:
  *  on the slow harness the map/chunk startup alone can outlast the real
@@ -788,6 +811,7 @@ export async function startGlobeRun(page: Page, idleMs: number = NO_IDLE): Promi
       ? `http://127.0.0.1:4123/Meridian/?idle-ms=${idleMs}`
       : "http://127.0.0.1:4123/Meridian/";
   await page.goto(url);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible();
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
@@ -1441,6 +1465,7 @@ export async function pickBand(page: Page, band: "Easy" | "Medium" | "Hard"): Pr
 
 /** Start a country-edition run and wait for the aim phase. */
 export async function startCountryRun(page: Page, country: string): Promise<void> {
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await expect(page.getByRole("heading", { name: "Country" })).toBeVisible();
   await page.getByRole("button", { name: country }).click();

@@ -1,18 +1,12 @@
 import { distanceKm } from "@/game/geo";
 import { placesFor, storyForBand } from "@/game/generated-places";
 import { CURRENT_BUILD_ID, isNewBuildDeployed, staleRefreshRecentlyUsed } from "@/game/build-staleness";
-import {
-  handlePageHide,
-  stampCleanExitDirty,
-} from "@/game/clean-exit";
+import { handlePageHide, stampCleanExitDirty } from "@/game/clean-exit";
 import { findRegion, STATES, greaterSideKm } from "@/game/regions";
 import { shouldFireAiStory } from "@/game/story-ai";
 import { continueRun, dropPin, endRun, isResumable, resumeRun, startRun, type Run, type RunPhase } from "@/game/run";
 import { dealingPoolFor } from "@/game/easy-curation";
-import {
-  DIFFICULTY_LABELS,
-  EDITION_LABELS,
-} from "@/game/session-constants";
+import { DIFFICULTY_LABELS, EDITION_LABELS } from "@/game/session-constants";
 import { scoreRingForEdition } from "@/game/score";
 // Phase 0 shell split (slice 1): pure helpers moved verbatim to
 // src/game/shell-helpers.ts; the shell imports them back.
@@ -255,6 +249,7 @@ export function GameApp() {
   // card tap. Never persisted — a reload lands on Home, like the
   // loop's tap-in rule.
   const [subjectsOpen, setSubjectsOpen] = useState<boolean>(false);
+  const [mapGamesOpen, setMapGamesOpen] = useState<boolean>(false); // Map Games shelf
   // Age-profile state and overlays (game-app-map step 4): the host
   // hook in ./age-profile owns the profile state, the ask-first
   // hold, the settings wiring and the toast — GameApp only passes
@@ -283,7 +278,7 @@ export function GameApp() {
   // host and the rest are setState/imports — so the listener
   // registers once, like the inline effect it replaces.
   const restoreHomeOnBfcache = useCallback(() => {
-    setSubjectsOpen(false);
+    setSubjectsOpen(false); setMapGamesOpen(false);
     clearAgeAsk();
     writeLoopOpen(false);
     setLoopOpen(false);
@@ -456,12 +451,12 @@ export function GameApp() {
     run,
     loopOpen,
     coldTrailOpen,
-    subjectsOpen,
+    subjectsOpen, mapGamesOpen,
     starting,
     menu,
     setLoopOpen,
     setColdTrailOpen,
-    setSubjectsOpen,
+    setSubjectsOpen, setMapGamesOpen,
   });
 
   /**
@@ -689,7 +684,7 @@ export function GameApp() {
       setDifficultyChoice,
       setLoopOpen,
       setColdTrailOpen,
-      setSubjectsOpen,
+      setSubjectsOpen, setMapGamesOpen,
       landHomeFocusRef,
       ageAskOverlay,
     },
@@ -724,6 +719,7 @@ export function GameApp() {
       askAgeFirst,
       openGeoDetective,
       setSubjectsOpen,
+      mapGamesOpen, setMapGamesOpen, peekSavedRun: readRun,
       openChallengePicker,
       handleResetHistory,
       deck: deckStatus,

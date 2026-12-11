@@ -1,7 +1,7 @@
 import { test, expect } from "playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * REGRESSION — GeoDetective deck identity (issue #336; owner report
@@ -141,6 +141,7 @@ async function seedFinishedCaseWithCapitalsPick(
 
 async function openLoopOnReveal(page: import("playwright/test").Page): Promise<void> {
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByText("🎯 You found it!")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("pack-shelf-status")).toHaveText(
@@ -256,9 +257,11 @@ test("pick survives a fallback deal: the next deal retries the pack and deals it
   await page.reload();
   // B7: the reload lands on Home; the finished-but-unacknowledged
   // reveal re-renders on tap-in (LoopScreen never deals fresh over it).
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "GeoDetective: Solve a mystery" })).toBeVisible({
     timeout: 30_000,
   });
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByText("🎯 You found it!")).toBeVisible({ timeout: 30_000 });
   // The reveal of the fallback case still names its real source:

@@ -7,6 +7,7 @@ import {
   dismissTileOverlayIfPresent,
   spotViewportPoint,
   NO_IDLE,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -33,6 +34,7 @@ const APP = `http://127.0.0.1:4123/Meridian/?idle-ms=${NO_IDLE}`;
 
 async function gotoMenu(page: Page): Promise<void> {
   await page.goto(APP);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 30_000,
   });
@@ -118,6 +120,7 @@ test("invitation shows on first run; dismissing persists across visits", async (
   await expect(invite(page)).toBeHidden();
 
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 30_000,
   });
@@ -152,12 +155,14 @@ test("full tour: three beats, then the menu — game stays playable", async ({
   await page.getByRole("button", { name: "Start exploring" }).click();
 
   // Back on the menu; the invitation does not reappear; no tour residue.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   await expect(invite(page)).toBeHidden();
   await expect(beat3(page)).toBeHidden();
   expect(await readPhase(page)).toBeNull();
 
   // The game itself is untouched: a normal run starts and plays.
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 60_000 });
   await expect.poll(() => readPhase(page), { timeout: 30_000 }).toBe("aim");
@@ -168,6 +173,7 @@ test("full tour: three beats, then the menu — game stays playable", async ({
 test("skip tour from beat 1 returns to the menu", async ({ page }) => {
   await startTour(page);
   await page.getByRole("button", { name: "Skip tour" }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   await expect(beat1(page)).toBeHidden();
   expect(await readPhase(page)).toBeNull();
@@ -178,6 +184,7 @@ test("reload mid-tour lands on the menu (practice run never resumes)", async ({
 }) => {
   await startTour(page);
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 30_000,
   });

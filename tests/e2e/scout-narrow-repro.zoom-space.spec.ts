@@ -10,6 +10,7 @@ import {
   startCountryRun,
   spotViewportPoint,
   APP_NO_IDLE,
+  openMapGames,
 } from "./helpers";
 import { seedManualMode, readMapMode } from "./scout-helpers";
 
@@ -36,7 +37,9 @@ test.beforeEach(async ({ context }) => {
 
 async function startStateNebraska(page: Page): Promise<void> {
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Choose a state" })).toBeVisible();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await expect(page.getByRole("heading", { name: "State" })).toBeVisible();
   await page.getByRole("button", { name: "United States" }).click();

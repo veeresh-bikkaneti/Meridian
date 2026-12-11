@@ -158,7 +158,7 @@ for (const width of [1280, 390]) {
     });
     await page.goto(APP);
     await expect(
-      page.getByRole("button", { name: "Play the globe" }),
+      page.getByTestId("map-games-open"),
     ).toBeVisible({ timeout: 30_000 });
     const invite = page.getByTestId("tutorial-invite");
     await expect(invite).toBeVisible();

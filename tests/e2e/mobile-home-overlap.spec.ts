@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from "playwright/test";
-import { serveBuiltArtifact, evidencePath, APP_NO_IDLE } from "./helpers";
+import { openMapGames, serveBuiltArtifact, evidencePath, APP_NO_IDLE } from "./helpers";
 
 /**
  * Mobile home de-crowding E2E (fix/mobile-home-declutter).
@@ -13,8 +13,8 @@ import { serveBuiltArtifact, evidencePath, APP_NO_IDLE } from "./helpers";
  * This spec locks the reconciled fix at 360px and 390px, dark and light:
  *  (a) zero overlapping bounding boxes between the scene/walker, the
  *      donation cloud, the banner-zone Comet emblem, the greeting (when
- *      open), the tour invite (when present), the edition cards, the
- *      GeoDetective case-file card, and the review-deck section — plus the
+ *      open), the tour invite (when present), and the Home cards
+ *      (Map Games, Why Learn, Journal, grown-ups) — plus the
  *      walk staying inside the strip and the strip landing in-flow as the
  *      last band;
  *  (a2) the banner zone itself: the in-flow Comet emblem (64px) and its
@@ -142,10 +142,10 @@ for (const width of WIDTHS) {
         const cometWrap = page.getByTestId("comet-wrap");
         const greeting = page.getByTestId("comet-greeting");
         const invite = page.getByTestId("tutorial-invite");
-        const dossier = page.getByTestId("tour-stop-geodetective");
-        const cards = page.locator(".hv5-edition");
-        const mapCard = page.locator(".hv5-mapcard");
-        const deck = page.getByTestId("tour-stop-review");
+        const dossier = page.getByTestId("map-games-card");
+        const cards = page.locator('[data-testid="map-games-card"], [data-testid="home-card-why-learn"], [data-testid="journal-card"], [data-testid="grownups-card"]');
+        const mapCard = page.getByTestId("journal-card");
+        const deck = page.getByTestId("grownups-card");
         const main = page.locator("main.home-v5");
 
         /** True when the top element at (x, y) is `node` or its descendant. */
@@ -195,10 +195,8 @@ for (const width of WIDTHS) {
           // the greeting (or the Comet wrapper).
           const ctas = [
             page.getByTestId("sound-toggle"),
-            page.getByRole("button", { name: /solve a mystery|resume your case/i }),
-            page.getByRole("button", { name: "Choose a state" }),
-            page.getByRole("button", { name: "Choose a country" }),
-            page.getByRole("button", { name: "Play the globe" }),
+            page.getByTestId("map-games-open"),
+            page.getByTestId("begin-exploring"),
           ];
           const inviteVisible = (await invite.count()) > 0;
           if (inviteVisible) {
@@ -244,11 +242,11 @@ for (const width of WIDTHS) {
             }),
           );
           cardBoxes.forEach((cBox, j) =>
-            noOverlap("walking grandpa", wBox, `edition card ${j}`, cBox),
+            noOverlap("walking grandpa", wBox, `Home card ${j}`, cBox),
           );
           const bBox = await bubble.boundingBox();
           cardBoxes.forEach((cBox, j) =>
-            noOverlap("donation cloud (walking)", bBox, `edition card ${j}`, cBox),
+            noOverlap("donation cloud (walking)", bBox, `Home card ${j}`, cBox),
           );
         }
 
@@ -260,7 +258,7 @@ for (const width of WIDTHS) {
         expect(await scene.evaluate((el) => getComputedStyle(el).position)).toBe("relative");
         const sceneBox = await scene.boundingBox();
         const mainBox = await main.boundingBox();
-        // Right after </main>: the closing band, below the review deck.
+        // Right after </main>: the closing band.
         expect(
           Math.abs(sceneBox!.y - (mainBox!.y + mainBox!.height)),
           "strip starts where <main> ends",
@@ -287,51 +285,48 @@ for (const width of WIDTHS) {
         const deckBox = (await deck.count()) > 0 ? await deck.boundingBox() : null;
         const inviteBox = (await invite.count()) > 0 ? await invite.boundingBox() : null;
         const cardCount = await cards.count();
-        expect(cardCount, "three edition cards").toBe(3);
+        expect(cardCount, "four Home cards").toBe(4);
         const cardBoxes: Box[] = [];
         for (let i = 0; i < cardCount; i++) {
           cardBoxes.push((await cards.nth(i).boundingBox())!);
         }
 
         // The band itself never touches cards or the invite (all in-flow).
-        noOverlap("park strip", sceneBox, "GeoDetective dossier", dossierBox);
-        cardBoxes.forEach((cBox, i) => noOverlap("park strip", sceneBox, `edition card ${i}`, cBox));
-        if (deckBox) noOverlap("park strip", sceneBox, "review deck", deckBox);
+        noOverlap("park strip", sceneBox, "Map Games card", dossierBox);
+        cardBoxes.forEach((cBox, i) => noOverlap("park strip", sceneBox, `Home card ${i}`, cBox));
+        if (deckBox) noOverlap("park strip", sceneBox, "grown-ups card", deckBox);
         if (inviteBox) noOverlap("park strip", sceneBox, "tour invite", inviteBox);
 
         // The donation cloud never touches the invite or cards (in-flow).
         if (inviteBox) noOverlap("donation cloud", bubbleBox, "tour invite", inviteBox);
-        noOverlap("donation cloud", bubbleBox, "GeoDetective dossier", dossierBox);
-        cardBoxes.forEach((cBox, i) => noOverlap("donation cloud", bubbleBox, `edition card ${i}`, cBox));
-        if (deckBox) noOverlap("donation cloud", bubbleBox, "review deck", deckBox);
+        noOverlap("donation cloud", bubbleBox, "Map Games card", dossierBox);
+        cardBoxes.forEach((cBox, i) => noOverlap("donation cloud", bubbleBox, `Home card ${i}`, cBox));
+        if (deckBox) noOverlap("donation cloud", bubbleBox, "grown-ups card", deckBox);
 
         // Cards vs cards, cards vs dossier/deck: the de-crowded grid.
-        noOverlap("GeoDetective dossier", dossierBox, "edition card 0", cardBoxes[0]);
+        noOverlap("Map Games card", dossierBox, "Home card 0", cardBoxes[0]);
         for (let i = 0; i < cardCount; i++) {
           for (let j = i + 1; j < cardCount; j++) {
-            noOverlap(`edition card ${i}`, cardBoxes[i], `edition card ${j}`, cardBoxes[j]);
+            noOverlap(`Home card ${i}`, cardBoxes[i], `Home card ${j}`, cardBoxes[j]);
           }
-          if (deckBox) noOverlap(`edition card ${i}`, cardBoxes[i], "review deck", deckBox);
+          if (deckBox) noOverlap(`Home card ${i}`, cardBoxes[i], "grown-ups card", deckBox);
         }
 
         // ---- Breathing room (relative units): >=2rem between sections,
         // >=1.25rem between stacked cards. ----
-        // v5 restatement (homepage-premium-v5): the three editions are now
-        // ROWS inside one map card (design gap 9px), not separate cards in
-        // a 20px grid — so the row-to-row check asserts the design's own
-        // separation (>=8px, rounding tolerated), and the breathing-room
-        // invariant is asserted where it now lives: between CARDS, whose
-        // v5 grid rhythm is an 18px gap (>=17px, rounding tolerated).
+        // Breathing room between stacked Home cards: v5 grid rhythm is
+        // an 18px gap (>=17px, rounding tolerated); card-to-card checks
+        // below use >=8px to tolerate same-row pairs on wider phones.
         const vGap = (upper: Box, lower: Box) => lower.y - (upper.y + upper.height);
-        expect(vGap(dossierBox!, mapCardBox!), "dossier → map card gap").toBeGreaterThanOrEqual(17);
+        expect(vGap(dossierBox!, mapCardBox!), "Map Games → Journal gap").toBeGreaterThanOrEqual(17);
         for (let i = 0; i < cardCount - 1; i++) {
-          expect(vGap(cardBoxes[i], cardBoxes[i + 1]), `edition row ${i} → row ${i + 1} gap`).toBeGreaterThanOrEqual(8);
+          expect(vGap(cardBoxes[i], cardBoxes[i + 1]), `Home card ${i} → card ${i + 1} gap`).toBeGreaterThanOrEqual(8);
         }
         if (deckBox) {
-          expect(vGap(mapCardBox!, deckBox), "map card → review deck gap").toBeGreaterThanOrEqual(17);
-          expect(vGap(deckBox, sceneBox!), "review deck → park strip gap").toBeGreaterThanOrEqual(31);
+          expect(vGap(mapCardBox!, deckBox), "Journal → grown-ups gap").toBeGreaterThanOrEqual(17);
+          expect(vGap(deckBox, sceneBox!), "grown-ups → park strip gap").toBeGreaterThanOrEqual(31);
         } else {
-          expect(vGap(mapCardBox!, sceneBox!), "map card → park strip gap").toBeGreaterThanOrEqual(31);
+          expect(vGap(mapCardBox!, sceneBox!), "Journal → park strip gap").toBeGreaterThanOrEqual(31);
         }
 
         // ---- Phase 4: the banner zone is the new overlap territory.
@@ -464,14 +459,8 @@ for (const width of WIDTHS) {
         }
 
         // Primary CTAs.
-        await expectTapTarget(
-          page,
-          page.getByRole("button", { name: /solve a mystery|resume your case/i }),
-          "GeoDetective CTA",
-        );
-        for (const name of ["Choose a state", "Choose a country", "Play the globe"]) {
-          await expectTapTarget(page, page.getByRole("button", { name }), `edition CTA: ${name}`);
-        }
+        await expectTapTarget(page, page.getByTestId("map-games-open"), "Map Games CTA");
+        await expectTapTarget(page, page.getByTestId("begin-exploring"), "Begin Exploring CTA");
         const reviewCta = page.getByRole("button", { name: "Start review" });
         if ((await reviewCta.count()) > 0) {
           await expectTapTarget(page, reviewCta, "review deck CTA");
@@ -730,7 +719,8 @@ test.describe("Part 3 · review card controls (due deck, flag on, challenge entr
         { key: REVIEW_DECK_KEY, s: dueDeckSeed() },
       );
       const errors = await loadHome(page);
-      const section = page.getByTestId("tour-stop-review");
+      await openMapGames(page);
+      const section = page.getByTestId("shelf-review");
       await expect(section).toBeVisible();
       await expect(section.locator(".hv5-review-cue")).toHaveCount(0);
       // Redundancy addendum 2026-10-29: the card's challenge entry is
@@ -739,7 +729,7 @@ test.describe("Part 3 · review card controls (due deck, flag on, challenge entr
       await expect(page.getByTestId("review-challenge-a-friend")).toHaveCount(0);
       await page.waitForTimeout(1_700); // home-rise settled before geometry
       const snap = await page.evaluate(() => {
-        const card = document.querySelector('[data-testid="tour-stop-review"]')!;
+        const card = document.querySelector('[data-testid="shelf-review"]')!;
         // Scroll INSIDE the snapshot (cure round 2026-10-29): the
         // page does not stay where an out-of-band scroll leaves it
         // (scrollY measured at 602–1303 across identical runs while
@@ -767,7 +757,7 @@ test.describe("Part 3 · review card controls (due deck, flag on, challenge entr
         };
         return {
           card: rect(card),
-          art: rect(card.querySelector(".hv5-art")),
+          art: rect(card.querySelector(".hv5-pic")),
           primary: rect(primary),
           reset: rect(reset),
           primaryHit: hit(primary),

@@ -1,6 +1,6 @@
 import { test, expect } from "playwright/test";
 import { mkdir } from "node:fs/promises";
-import { loopNameIndex, openMysteryPlaceId, serveBuiltArtifact } from "./helpers";
+import { loopNameIndex, openMysteryPlaceId, serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Badge REGRESSION cell (PR #126: fix/storyteller-tap-start-and-mute).
@@ -52,6 +52,7 @@ async function seedEarnedBadge(context: import("playwright/test").BrowserContext
 /** Open the GeoDetective; `puzzle` pins the deal via the ?loop-puzzle= seam. */
 async function openLoop(page: import("playwright/test").Page, puzzle?: string) {
   await page.goto(puzzle ? `${BASE}?loop-puzzle=${puzzle}` : BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,
@@ -150,7 +151,8 @@ for (const [w, h] of [[390, 844], [1280, 800]] as const) {
 
     // Back home: the badge lives on the GeoDetective dossier card.
     await page.getByTestId("home-button-end").click();
-    const card = page.locator('[data-testid="tour-stop-geodetective"]');
+    await openMapGames(page);
+    const card = page.locator('[data-testid="shelf-geodetective"]');
     await expect(card).toBeVisible({ timeout: 15_000 });
     const row = card.getByTestId("earned-badges");
     await expect(row).toBeVisible({ timeout: 15_000 });
@@ -165,8 +167,9 @@ for (const [w, h] of [[390, 844], [1280, 800]] as const) {
     await page.setViewportSize({ width: w, height: h });
     await seedEarnedBadge(context);
     await page.goto(BASE);
+    await openMapGames(page);
 
-    const card = page.locator('[data-testid="tour-stop-geodetective"]');
+    const card = page.locator('[data-testid="shelf-geodetective"]');
     await expect(card).toBeVisible({ timeout: 30_000 });
     const row = card.getByTestId("earned-badges");
     await expect(row).toBeVisible({ timeout: 30_000 });
@@ -201,7 +204,8 @@ for (const [w, h] of [[390, 844], [1280, 800]] as const) {
 
     // And no badge row on the home card afterwards.
     await page.getByTestId("home-button-end").click();
-    const card = page.locator('[data-testid="tour-stop-geodetective"]');
+    await openMapGames(page);
+    const card = page.locator('[data-testid="shelf-geodetective"]');
     await expect(card).toBeVisible({ timeout: 15_000 });
     await expect(card.getByTestId("earned-badges")).toHaveCount(0);
   });

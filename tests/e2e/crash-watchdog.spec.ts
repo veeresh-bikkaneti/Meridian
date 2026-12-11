@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact, APP_NO_IDLE } from "./helpers";
+import { serveBuiltArtifact, APP_NO_IDLE, openMapGames } from "./helpers";
 
 /**
  * Crash-watchdog E2E (crash-reporter feature, WS4).
@@ -187,7 +187,9 @@ test("stale build: the app's refresh UI wins, the watchdog stands down, and a fi
   // APP_NO_IDLE: the 33 s watchdog wait below must not trip the app's own
   // 2-minute idle watchdog.
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
 
   // The chunk load fails -> openRun catches -> isNewBuildDeployed() sees
@@ -265,6 +267,7 @@ test("stalled chunk-recovery reload: the watchdog shows the reload card and file
   // Captured before the click: the phase-2 reload moves the origin,
   // and reading it after the click races that reload.
   const originBefore = await page.evaluate(() => performance.timeOrigin);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
 
   // Phase 2: from here on, EVERY script fails, so the auto-reload
@@ -381,6 +384,7 @@ test("no double-report: exactly one suspected_crash, watchdog stands down and ne
   expect(crash.lastMilestone).toBe("data_chunk_load_start");
 
   // The app booted fine (menu renders, readiness signalled).
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 
   // A reload emits none more (trail rotated + clean-exit re-armed).

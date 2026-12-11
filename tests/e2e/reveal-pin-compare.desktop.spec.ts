@@ -11,6 +11,7 @@ import {
   dismissTileOverlayIfPresent,
   tapHitsMap,
   readQuestion,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -60,6 +61,7 @@ test.setTimeout(240_000);
  */
 async function startGlobeRunPatient(page: Page): Promise<void> {
   await page.goto("http://127.0.0.1:4123/Meridian/?idle-ms=3600000");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 60_000 });
   await expect(page.locator(".maplibregl-canvas")).toBeVisible({ timeout: 60_000 });
@@ -255,6 +257,7 @@ test("same-state miss: 'Right state, wrong town!'", async ({ page }) => {
   // in Nebraska however the per-session shuffle deals — no seeding
   // needed for this scenario.
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await expect(page.getByRole("heading", { name: "State" })).toBeVisible();
   await page.getByRole("button", { name: "United States" }).click();

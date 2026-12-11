@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Round 2 (Review Round 2, Q1 + bug 12) — two behaviours the unit
@@ -66,6 +66,7 @@ test("Q1: first-visit prompt overlays below the header at 390 (header top ≤ 40
 
 test("bug 12a: Back from an opened game lands on #home with the game closed", async ({ page }) => {
   await openHome(page);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByTestId("loop-screen")).toBeVisible();
   await expect(page).toHaveURL(/#geodetective$/);

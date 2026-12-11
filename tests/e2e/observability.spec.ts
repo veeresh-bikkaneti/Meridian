@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Observability E2E: next-boot suspected_crash emission.
@@ -122,6 +122,7 @@ test("clean boot emits no suspected_crash", async ({ context }) => {
 
   const page = await context.newPage();
   await page.goto(APP_URL);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   await page.waitForTimeout(2_000);
   expect(ingested.filter((e) => e.type === "suspected_crash").length).toBe(0);
@@ -204,10 +205,12 @@ test("D1 real-sequence: kill during Globe chunk load (armed through the real run
   const page = await context.newPage();
   try {
     await page.goto(APP_URL);
+    await openMapGames(page);
     await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 
     // Real UI run start: click Play the globe and let openRun run. The
     // chunk request is held, so the run stays inside the load.
+    await openMapGames(page);
     await page.getByRole("button", { name: "Play the globe" }).click();
 
     // Prove the app armed the kill state through the real sequence

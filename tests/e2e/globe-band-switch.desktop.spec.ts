@@ -7,6 +7,7 @@ import {
   dismissTileOverlayIfPresent,
   commitPin,
   clickNextPlace,
+  openMapGames,
 } from "./helpers";
 import { answerMissRecorded, readDropPlaceId } from "./globe-band-helpers";
 
@@ -199,6 +200,7 @@ for (const split of [true, false]) {
 
     // 2. Easy, "Play the globe", aim.
     await pickDifficulty(page, "Easy");
+    await openMapGames(page);
     await page.getByRole("button", { name: "Play the globe" }).click();
     await expectAim(page);
 

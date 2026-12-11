@@ -25,6 +25,7 @@ import {
   startGlobeRun,
   commitMiss,
   APP_NO_IDLE,
+  openMapGames,
 } from "./helpers";
 import {
   flipMapModeToggle,
@@ -162,6 +163,7 @@ test("weak boot + in-game flip: home shows ONLY the switched notice — the auto
   // to the flip and this pin would pass vacuously (it did, in its
   // first form, against the pre-cure build). The panel's repro is
   // ONE boot: note up → into a run → flip in Play.
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(mapWrapper(page)).toBeVisible({ timeout: 30_000 });
   await expect.poll(() => readMapMode(page), { timeout: 60_000 }).toBe("scout");

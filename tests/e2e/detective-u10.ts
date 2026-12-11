@@ -1,5 +1,5 @@
 import { expect, type BrowserContext, type Page } from "playwright/test";
-import { loopNameIndex } from "./helpers";
+import { loopNameIndex, openMapGames } from "./helpers";
 
 /**
  * Shared harness for the U10 detective gates pack (stations / companion /
@@ -450,6 +450,7 @@ export async function companionMode(page: Page): Promise<string | null> {
  */
 export async function openSeamCase(page: Page, index: number): Promise<void> {
   await page.goto(`${BASE}?loop-puzzle=${index}`);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

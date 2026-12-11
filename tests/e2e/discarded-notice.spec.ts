@@ -7,6 +7,7 @@ import {
   dismissTileOverlayIfPresent,
   NO_IDLE,
   MC2_RUN_KEY,
+  openMapGames,
 } from "./helpers";
 import { SCORING_VERSION } from "../../src/game/scoring.ts";
 import { CHALLENGE_REGION_ID, encodeChallenge } from "../../src/game/challenge.ts";
@@ -120,6 +121,7 @@ async function startNebraskaRun(page: Page, url: string): Promise<void> {
 
 async function startGlobeRunClocked(page: Page, url: string): Promise<void> {
   await page.goto(url);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await waitForAim(page);
 }
@@ -176,6 +178,7 @@ async function idleKill(page: Page): Promise<void> {
   await page.clock.runFor(100_000);
   await expect(page.getByText("Still there?")).toBeVisible({ timeout: 10_000 });
   await page.clock.runFor(30_000);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 10_000,
   });
@@ -244,6 +247,7 @@ test("1C yesterday's game reopens to a new-day notice with yesterday's score", a
     }
   });
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -268,6 +272,7 @@ test("1D retired scoring version reopens to a scoring-changed notice, never reco
     sessionStorage.setItem("meridian.run", JSON.stringify(run));
   }, SCORING_VERSION + 1);
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -302,6 +307,7 @@ test("1E challenges-off deletion reopens to a challenges-off notice", async ({
     sessionStorage.setItem("meridian.run", JSON.stringify(run));
   }, CHALLENGE_REGION_ID);
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -352,7 +358,9 @@ test("1I(2) discarded notice covers the whole session, not just the last run", a
   await playAtLeast(page, 1);
   // Switch editions mid-session (no End game): the session banks both.
   await page.getByRole("button", { name: "Meridian home", exact: true }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Play entire United States" }).click();
@@ -376,7 +384,9 @@ test("1I(2)-boot reload after idle expiry shows whole-session totals, not last-r
   await playAtLeast(page, 1);
   // Switch editions mid-session (no End game): the session banks both.
   await page.getByRole("button", { name: "Meridian home", exact: true }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Play entire United States" }).click();
@@ -403,6 +413,7 @@ test("1I(2)-boot reload after idle expiry shows whole-session totals, not last-r
     sessionStorage.setItem("meridian.session", JSON.stringify(session));
   }, T0 - 180_000);
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -418,8 +429,10 @@ test("1F GUARD deliberate End game then reload shows plain home with no lost-gam
   const dialog = page.getByRole("dialog", { name: "Game summary" });
   await expect(dialog).toBeVisible();
   await page.getByRole("button", { name: "Done" }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -435,6 +448,7 @@ test("1F2 GUARD an idle-killed game shows its notice at most once across reloads
   await idleKill(page);
   await expect(notice(page)).toHaveCount(1);
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -455,6 +469,7 @@ test("1H(2) GUARD fresh player with no saved game sees no notice", async ({
   page,
 }) => {
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -473,6 +488,7 @@ test("1I(3) GUARD dismissed discarded notice stays dismissed on reload", async (
   await el.getByRole("button", { name: "Dismiss" }).click();
   await expect(notice(page)).toHaveCount(0);
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -588,6 +604,7 @@ async function seedCleanExit(context: BrowserContext): Promise<void> {
 }
 
 async function expectHome(page: Page): Promise<void> {
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });

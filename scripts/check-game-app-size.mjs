@@ -41,13 +41,15 @@
  * moved into src/components/frame-home.tsx. TD-06.20d lowers it
  * to 781: the shell <main> moved into src/components/ui/shell-main.tsx
  * and the session ctx assembly into
- * src/routes/-game-app/build-session-ctx.ts.
+ * src/routes/-game-app/build-session-ctx.ts. The Map Games umbrella
+ * lowers it to 777: shelf state + wiring landed, two import blocks
+ * folded to single lines.
  */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const GAME_APP_SIZE_CEILING = 781;
+export const GAME_APP_SIZE_CEILING = 777;
 export const GAME_APP_PATH = fileURLToPath(
   new URL("../src/routes/-game-app.tsx", import.meta.url),
 );
