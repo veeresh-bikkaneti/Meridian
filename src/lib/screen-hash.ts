@@ -7,9 +7,15 @@
  * (game-app historically only called `replaceState`, so Back exited).
  * A shared link carrying one of these hashes opens the screen it
  * names. Hashes are fragments, never sent to a server, and the map
- * below is the whole contract — screens not listed (a quiz run in
- * progress, the admin-1 drill-down, which needs a country id the
- * hash does not carry) keep today's behaviour and push nothing.
+ * below is the whole contract — screens not listed (the admin-1
+ * drill-down, which needs a country id the hash does not carry)
+ * keep today's behaviour and push nothing. A quiz run in progress
+ * is `globe` whatever its edition (Expeditions, Review, challenge):
+ * it pushes `#play`, so Back pops to the screen that opened it
+ * (the Map Games shelf, Home, a region list) instead of leaving
+ * the URL naming that screen while the run stays mounted. `#play`
+ * is not a deep link — a fresh visit carrying it has no run to
+ * show and lands on Home (use-shell-router).
  *
  * Keys are game-app's `inAppScreen` values. `#c=…` friend-challenge
  * fragments are handled at boot before this map is ever consulted,
@@ -18,6 +24,7 @@
  */
 const SCREEN_TO_HASH: Readonly<Record<string, string>> = {
   home: "#home",
+  globe: "#play",
   geodetective: "#geodetective",
   coldtrail: "#coldtrail",
   subjects: "#why-learn",

@@ -18,7 +18,11 @@ per-PR word after the full pipeline verdict on the final tip.
   No Capitals & Flags card (owner ruling 2026-11-05 stands).
 - Hash/back: Home → `#map-games` → child hashes unchanged; Back
   pops to the shelf; header Home always Home; `#c=` challenge links
-  never intercepted; shelf holds no PWA update claim.
+  never intercepted; shelf holds no PWA update claim. Cure round:
+  a run (Expeditions Globe / Review / challenge) pushes `#play`
+  and Back exits it to the screen that opened it (shelf, Home, or
+  region list); the in-game Home control goes Home, not the shelf.
+  `#play` is not a deep link (fresh visit lands Home).
 - Shelf globe: Natural Earth land-110m skin, satellites, ocean
   waves, ships on water only, ice, peaks with Everest tallest,
   landmarks at true coordinates (36 of 37 canon landmarks pictured;
@@ -45,9 +49,12 @@ Updated as each gate lands; see the PR body for the final numbers.
 
 - typecheck: pass
 - lint:arch / lint:nav / lint:subjects: pass
-- entry size: 318,162 B ≤ 323,865 B cap, Δ −5,100 B vs base
+- entry size: 318,207 B after the cure round ≤ 323,865 B cap,
+  Δ −5,055 B vs base
 - unit: full suite recorded in the PR body
-- e2e: umbrella spec 9/9 (desktop, workers=1, flock); sampled
+- e2e: umbrella spec 12/12 after the cure round (desktop,
+  workers=1, flock; 3 new Back/Home regression specs red on the
+  pre-cure build); sampled
   transformed specs pass (why-learn card, edition drilldown,
   reset-history visibility, search-hidden 390)
 - plant proof: `#map-games` hash sabotaged to `#map-gamez` →

@@ -98,6 +98,7 @@ export type ShellRouterDeps = {
   clearMc2Run: () => void;
   clearMc3Run: () => void;
   run: Run | null;
+  setRun: (value: null) => void;
   loopOpen: boolean;
   coldTrailOpen: boolean;
   subjectsOpen: boolean;
@@ -135,6 +136,7 @@ export function useShellRouter(deps: ShellRouterDeps) {
     clearMc2Run,
     clearMc3Run,
     run,
+    setRun,
     loopOpen,
     coldTrailOpen,
     subjectsOpen,
@@ -752,13 +754,33 @@ export function useShellRouter(deps: ShellRouterDeps) {
 
   useEffect(() => {
     const onPopState = () => {
-      if (run !== null) return; // a run in progress owns the screen
       const target = screenForHash(window.location.hash);
-      if (target !== null) applyHashScreen(target);
+      if (target === null) return;
+      if (target === "globe") {
+        // Forward onto a run entry whose run already ended (Back
+        // exited it, or Home was tapped over it): there is no run
+        // to show, so rewrite the entry to the screen actually
+        // showing — URL and screen never disagree. A live run
+        // already owns the screen; nothing to do.
+        if (run === null) {
+          const hash = hashForScreen(inAppScreen);
+          if (hash !== null) window.history.replaceState(null, "", hash);
+        }
+        return;
+      }
+      // Back out of a run (Expeditions / Review / challenge) pops
+      // to the screen that opened it: exit the run the way the
+      // in-game Home control does (session and saved run survive
+      // for Continue), then show the popped-to screen.
+      if (run !== null) {
+        clearDrop();
+        setRun(null);
+      }
+      applyHashScreen(target);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [run, applyHashScreen]);
+  }, [run, inAppScreen, applyHashScreen, clearDrop, setRun]);
 
   // Deep link (INV5): a first visit carrying a screen hash opens
   // the screen it names — unless the 368 retry restore already
@@ -769,6 +791,13 @@ export function useShellRouter(deps: ShellRouterDeps) {
     if (bootRetryRef.current !== null) return;
     if (run !== null) return;
     const target = screenForHash(window.location.hash);
+    // `#play` names a run, and a fresh visit has none to show (a
+    // restored saved run returned above): land on Home and rewrite
+    // the entry so the URL agrees with the screen.
+    if (target === "globe") {
+      window.history.replaceState(null, "", hashForScreen("home"));
+      return;
+    }
     if (target !== null && target !== "home") applyHashScreen(target);
   }, [ready, run, applyHashScreen]);
 

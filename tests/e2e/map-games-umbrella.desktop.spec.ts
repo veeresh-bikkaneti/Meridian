@@ -252,6 +252,100 @@ test("Reduced motion: shelf globe is a calm still", async ({ page }) => {
   expect(a.equals(b)).toBe(true);
 });
 
+test("Expeditions Globe from shelf: Back pops to shelf then Home; in-game Home goes Home", async ({ page, context }) => {
+  await seedBand(context);
+  await openHome(page);
+  await openShelf(page);
+  const shelfHistory = await page.evaluate(() => history.length);
+  await page.getByRole("button", { name: /Play the globe/ }).click();
+  await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 30_000 });
+  // The run screen pushes its own entry: URL and screen agree.
+  await expect(page).toHaveURL(/#play$/);
+  expect(await page.evaluate(() => history.length)).toBeGreaterThan(shelfHistory);
+  await page.goBack();
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#map-games$/);
+  await expect(page.locator(".satellite-map")).toHaveCount(0);
+  await page.goBack();
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#home$/);
+  // Re-enter and leave by the in-game Home control: Home, not shelf.
+  await openShelf(page);
+  await page.getByRole("button", { name: /Play the globe/ }).click();
+  await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Home", exact: true }).click();
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("map-games-shelf")).toHaveCount(0);
+  await expect(page).toHaveURL(/#home$/);
+});
+
+async function seedReviewDeck(context: BrowserContext) {
+  await context.addInitScript(() => {
+    localStorage.setItem(
+      "meridian:review-deck:v1",
+      JSON.stringify({
+        v: 1,
+        entries: {
+          "e2e-deck-lincoln": {
+            v: 1,
+            place: {
+              id: "e2e-deck-lincoln",
+              name: "Lincoln",
+              lon: -96.7,
+              lat: 40.83,
+              story: "Nebraska's capital, named for Abraham Lincoln.",
+              difficulty: 2,
+              edition: "state",
+              regionId: "nebraska",
+              regionName: "Nebraska",
+              subdivision: "Nebraska",
+              sourceLabel: "E2E",
+              sourceHref: "https://example.com",
+              mapMode: "flat",
+              regionBounds: [-104.05, 39.99, -95.31, 43.0],
+              radiusKm: 75,
+            },
+            streak: 0,
+            nextDueAt: 0,
+            lastReviewedAt: 0,
+            reviews: 0,
+          },
+        },
+      }),
+    );
+  });
+}
+
+test("Review from shelf: Back pops to shelf then Home", async ({ page, context }) => {
+  await seedBand(context);
+  await seedReviewDeck(context);
+  await openHome(page);
+  await openShelf(page);
+  await page.getByRole("button", { name: "Review my misses: Start review" }).click();
+  await expect(page.getByRole("button", { name: "Exit review" })).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#play$/);
+  await page.goBack();
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#map-games$/);
+  await expect(page.getByRole("button", { name: "Exit review" })).toHaveCount(0);
+  await page.goBack();
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#home$/);
+});
+
+test("Review from chip: Back returns Home, shelf never opened", async ({ page, context }) => {
+  await seedBand(context);
+  await seedReviewDeck(context);
+  await openHome(page);
+  await page.getByTestId("chip-review-misses").click();
+  await expect(page.getByRole("button", { name: "Exit review" })).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#play$/);
+  await page.goBack();
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("map-games-shelf")).toHaveCount(0);
+  await expect(page).toHaveURL(/#home$/);
+});
+
 test("Challenge fragment is never intercepted by the shelf route", async ({ page }) => {
   await page.goto(`${APP_URL}#c=mc1.not-a-real-challenge`);
   await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });

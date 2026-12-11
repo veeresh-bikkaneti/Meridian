@@ -10,6 +10,7 @@ import { hashForScreen, screenForHash } from "./screen-hash.ts";
 test("every mapped screen round-trips through its hash", () => {
   for (const screen of [
     "home",
+    "globe",
     "geodetective",
     "coldtrail",
     "subjects",
@@ -24,7 +25,7 @@ test("every mapped screen round-trips through its hash", () => {
 });
 
 test("unmapped screens push nothing", () => {
-  for (const screen of ["boot", "globe", "starting", "menu:admin1", "menu:challengeRegions"]) {
+  for (const screen of ["boot", "starting", "menu:admin1", "menu:challengeRegions"]) {
     assert.equal(hashForScreen(screen), null, screen);
   }
 });

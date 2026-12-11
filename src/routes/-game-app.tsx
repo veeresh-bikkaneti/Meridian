@@ -448,7 +448,7 @@ export function GameApp() {
     readMc3Run,
     clearMc2Run,
     clearMc3Run,
-    run,
+    run, setRun,
     loopOpen,
     coldTrailOpen,
     subjectsOpen, mapGamesOpen,

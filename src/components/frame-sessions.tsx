@@ -240,12 +240,15 @@ export function fillSessionFrame(
         onTutorialAdvance={ctx.setTutorial}
         onTutorialEnd={ctx.endTutorial}
         onEditions={() => {
-          // Back to the picker WITHOUT ending the game: the session (and
-          // its score) stays alive across the edition switch.
+          // The in-game Home control goes Home — never to the Map
+          // Games shelf underneath, however the run was opened —
+          // WITHOUT ending the game: the session (and its score)
+          // stays alive. Browser Back is the way back to the shelf.
           ctx.setStartError(null);
           ctx.clearDrop();
           ctx.setRun(null);
           ctx.setMenu(null);
+          ctx.setMapGamesOpen(false);
         }}
         onChallengeDone={ctx.handleChallengeDone}
         onChallengeRetry={(route) => ctx.startPendingChallenge(route)}
