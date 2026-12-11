@@ -85,6 +85,7 @@ f. Fix anything found in a-e, then push.
 | Reach another feature only through its `index.ts` | `npm run lint:arch` (CI `build`) | no |
 | Extracted hooks live in `src/hooks` | none yet | **yes** |
 | Design a story or mockup before new UI | none | **yes** |
+| The board files match the data they are built from | `npm run build` (prebuild `check-board-fresh`) | no |
 
 ## Review checklist
 
