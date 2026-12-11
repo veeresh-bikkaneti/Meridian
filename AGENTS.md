@@ -82,6 +82,7 @@ f. Fix anything found in a-e, then push.
 | Unit tests green | `npm test` | no |
 | Composer target ≤ 800 lines | today's ceiling only, not the 800 target | **yes** |
 | The page is wiring only (no new logic handlers in the page) | `npm run lint:arch` (CI `build`) | no |
+| Reach another feature only through its `index.ts` | `npm run lint:arch` (CI `build`) | no |
 | Extracted hooks live in `src/hooks` | none yet | **yes** |
 | Design a story or mockup before new UI | none | **yes** |
 

@@ -28,7 +28,7 @@
  * writers are fail-open (storage errors are swallowed there), so
  * these helpers never throw.
  */
-import { writeColdTrailOpen } from "../game/coldtrail/store.ts";
+import { writeColdTrailOpen } from "../game/coldtrail/index.ts";
 import { writeLoopOpen } from "../game/loop/store.ts";
 import { resolveSession } from "../game/storage-slot.ts";
 
