@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-11-16T22:10:58.352Z",
+  "updatedAt": "2026-12-11T16:59:43.755Z",
   "counts": {
-    "done": 24,
-    "inProgress": 4,
-    "notStarted": 9,
-    "total": 37
+    "done": 29,
+    "inProgress": 5,
+    "notStarted": 7,
+    "total": 41
   },
   "epics": [
     {
@@ -39,7 +39,7 @@
               "slug": "holmes-follow-and-home-first-landing",
               "title": "Holmes & Watson greet you on the home page",
               "status": "in-progress",
-              "line": "Checking in progress"
+              "line": "Building in progress"
             }
           ]
         },
@@ -149,7 +149,7 @@
           "promise": "Cases your child can play at their own level.",
           "anim": "sum",
           "done": 5,
-          "total": 5,
+          "total": 6,
           "bonds": 4,
           "stories": [
             {
@@ -181,6 +181,12 @@
               "title": "Holmes & Watson join the Maths cases",
               "status": "done",
               "line": "Ready to play"
+            },
+            {
+              "slug": "mental-math-tricks",
+              "title": "Mental Math tricks — clever shortcuts for sums",
+              "status": "in-progress",
+              "line": "Coming soon"
             }
           ]
         },
@@ -189,8 +195,8 @@
           "name": "Physics & Chemistry",
           "promise": "Predict first — then see what really happens.",
           "anim": "flask",
-          "done": 4,
-          "total": 7,
+          "done": 5,
+          "total": 8,
           "bonds": 0,
           "stories": [
             {
@@ -232,6 +238,12 @@
             {
               "slug": "wave-2-sign-off-and-release",
               "title": "A final check, then science opens to everyone",
+              "status": "done",
+              "line": "Ready to play"
+            },
+            {
+              "slug": "soil-lab",
+              "title": "Soil Lab — a hands-on soil game for the nature competition",
               "status": "not-started",
               "line": "Not started yet"
             }
@@ -242,7 +254,7 @@
           "name": "Rivers, Maps & People",
           "promise": "Social studies and general knowledge, out in the world.",
           "anim": "river",
-          "done": 3,
+          "done": 5,
           "total": 5,
           "bonds": 0,
           "stories": [
@@ -267,14 +279,31 @@
             {
               "slug": "social-studies-and-gk-screens",
               "title": "The people-and-places screens",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "done",
+              "line": "Ready to play"
             },
             {
               "slug": "wave-3-sign-off-and-release",
               "title": "A final check, then it opens to everyone",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "done",
+              "line": "Ready to play"
+            }
+          ]
+        },
+        {
+          "id": "progress",
+          "name": "Your Progress",
+          "promise": "See how far you have come in every subject.",
+          "anim": "star",
+          "done": 1,
+          "total": 1,
+          "bonds": 0,
+          "stories": [
+            {
+              "slug": "your-progress-dashboard",
+              "title": "Your progress dashboard — see what you have solved",
+              "status": "done",
+              "line": "Ready to play"
             }
           ]
         }
@@ -290,8 +319,8 @@
           "name": "Story Journals",
           "promise": "Short stories and films about people and places.",
           "anim": "book",
-          "done": 4,
-          "total": 4,
+          "done": 5,
+          "total": 5,
           "bonds": 0,
           "stories": [
             {
@@ -315,6 +344,12 @@
             {
               "slug": "journals-release",
               "title": "The journals open to everyone",
+              "status": "done",
+              "line": "Ready to play"
+            },
+            {
+              "slug": "journals-clue-scenes",
+              "title": "Clue scenes for every story journal item",
               "status": "done",
               "line": "Ready to play"
             }

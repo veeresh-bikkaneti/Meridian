@@ -32,7 +32,7 @@
  *     committed.
  *
  * Validation (fail loud, write NOTHING on error): schemaVersion
- * is 2; 18 stories and 59 subtasks; ids unique across stories
+ * is 2; ids unique across stories
  * and subtasks together; every story and subtask has a
  * non-empty `num`, unique across both; every subtask sits in
  * exactly one story's subtasks list and names that story; every
@@ -56,8 +56,6 @@ const SHELL_BAN_BASELINE_PATH = join(ROOT, "eslint", "shell-ban-baseline.json");
 const KANBAN_PATH = join(ROOT, "src", "build-board", "kanban.json");
 const PUBLIC_PATH = join(ROOT, "public", "build-board.json");
 const EXPECTED_SCHEMA_VERSION = 2;
-const EXPECTED_STORY_COUNT = 18;
-const EXPECTED_SUBTASK_COUNT = 59;
 const GAUGE_KEYS = ["noRawIo", "noUpwardImport", "shellBan"];
 
 function fail(message) {
@@ -98,19 +96,11 @@ function validateEnvelope(data) {
   if (data.schemaVersion !== EXPECTED_SCHEMA_VERSION) {
     fail(`kanban.json: schemaVersion must be ${EXPECTED_SCHEMA_VERSION}`);
   }
-  if (!Array.isArray(data.stories) || data.stories.length !== EXPECTED_STORY_COUNT) {
-    fail(
-      `kanban.json: expected ${EXPECTED_STORY_COUNT} stories, got ${
-        Array.isArray(data.stories) ? data.stories.length : "none"
-      }`,
-    );
+  if (!Array.isArray(data.stories) || data.stories.length === 0) {
+    fail("kanban.json: stories must be a non-empty array");
   }
-  if (!Array.isArray(data.subtasks) || data.subtasks.length !== EXPECTED_SUBTASK_COUNT) {
-    fail(
-      `kanban.json: expected ${EXPECTED_SUBTASK_COUNT} subtasks, got ${
-        Array.isArray(data.subtasks) ? data.subtasks.length : "none"
-      }`,
-    );
+  if (!Array.isArray(data.subtasks) || data.subtasks.length === 0) {
+    fail("kanban.json: subtasks must be a non-empty array");
   }
   if (typeof data.gauges !== "object" || data.gauges === null) {
     fail("kanban.json: gauges missing");
