@@ -15,7 +15,13 @@ import {
   itemsForGroup,
 } from "./items.ts";
 import { FOREST_CRUISER_ANSWERS, answerFor } from "./answers.ts";
-import { STAGE_HEIGHT_FT } from "./stage/clinometer-data.ts";
+import {
+  STAGE_DISTANCE_FT,
+  STAGE_EYE_HEIGHT_FT,
+  STAGE_HEIGHT_CHOICES,
+  STAGE_HEIGHT_FT,
+  STAGE_TARGET_ANGLE_DEG,
+} from "./stage/clinometer-data.ts";
 
 const BANDS = ["7-10", "10-18", "18+"] as const;
 const TOPICS = ["height", "dbh", "basal-area", "volume", "spacing"] as const;
@@ -80,4 +86,15 @@ it("the stage asks for the height its record stores", () => {
   const entry = answerFor("forest-cruiser:height:clinometer-sightline");
   assert.ok(entry);
   assert.equal(STAGE_HEIGHT_FT, entry.value);
+  const record = FOREST_CRUISER_RECORDS.find(
+    (r) => r.id === "forest-cruiser:height:clinometer-sightline",
+  );
+  assert.ok(record);
+  assert.ok(record.answer.prompt.includes(`${STAGE_DISTANCE_FT} feet`));
+  assert.ok(record.answer.prompt.includes(`${STAGE_TARGET_ANGLE_DEG} degrees`));
+  assert.ok(record.answer.prompt.includes(`${STAGE_EYE_HEIGHT_FT} feet`));
+  assert.deepEqual(
+    [...STAGE_HEIGHT_CHOICES],
+    record.answer.choices.map((c) => Number(c.replace(/[^0-9.]/g, ""))).sort((a, b) => a - b),
+  );
 });

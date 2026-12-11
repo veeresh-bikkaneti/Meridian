@@ -3,10 +3,11 @@
  * outcome rules, kept apart from the component so the keyboard
  * path, the wrong counting and the reveal rule are testable
  * without a screen. The givens match the clinometer-sightline
- * record in ../items.ts; records.test.ts pins the height the
- * stage asks for to the record's stored answer.
+ * record in ../items.ts; records.test.ts pins every given and
+ * the height the stage asks for to that record, and the height
+ * choices are read from the record itself, never restated.
  */
-import { heightFromAngle, roundTo } from "../answers.ts";
+import { answerFor, heightFromAngle, roundTo } from "../answers.ts";
 
 /** Baseline from the observer to the trunk, feet. */
 export const STAGE_DISTANCE_FT = 50;
@@ -28,8 +29,13 @@ export const STAGE_HEIGHT_FT = roundTo(
   0,
 );
 
-/** The height choices offered once the sight line is set. */
-export const STAGE_HEIGHT_CHOICES: readonly number[] = [45, STAGE_HEIGHT_FT, 60];
+/** The height choices offered once the sight line is set: the
+ * record's own choices, read as numbers and sorted. */
+export const STAGE_HEIGHT_CHOICES: readonly number[] = (
+  answerFor("forest-cruiser:height:clinometer-sightline")?.choices ?? []
+)
+  .map((choice) => Number(choice.replace(/[^0-9.]/g, "")))
+  .sort((a, b) => a - b);
 
 /** The answer as the shell should name it on a reveal. */
 export const STAGE_REVEAL_ANSWER = `${STAGE_HEIGHT_FT} feet`;

@@ -211,6 +211,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "attribution": "Public domain — Unknown authorUnknown author (via Wikimedia Commons, File:Flag of Greece.svg)",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg"
   },
+  "hr": {
+    "land": "Croatia",
+    "story": "Red, white and blue bands with a red-and-white checkerboard shield at the centre, topped by a crown of five smaller shields.",
+    "altText": "Horizontal red, white and blue bands with a checkerboard shield and a small crown in the centre.",
+    "license": "Public domain",
+    "attribution": "Public domain — Nightstallion, Elephantus, Neoneo13, Denelson83, Rainman, R-41, Minestrone, Lupo, Zscout370, Ma Ga (based on Decision of the Parliament ) (via Wikimedia Commons, File:Flag of Croatia.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Croatia.svg"
+  },
   "hu": {
     "land": "Hungary",
     "story": "Red-white-green has been Hungary's official flag in this exact form since 23 May 1957; its colours reach back to the Middle Ages.",
@@ -379,6 +387,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "attribution": "Public domain; SVG by AdiJapan via Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg"
   },
+  "rs": {
+    "land": "Serbia",
+    "story": "Red, blue and white bands with a crowned double-headed eagle shield toward the hoist.",
+    "altText": "Horizontal red, blue and white bands with a crowned double-headed eagle shield left of centre.",
+    "license": "Public domain",
+    "attribution": "Public domain — See File history below for details. (via Wikimedia Commons, File:Flag of Serbia.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Serbia.svg"
+  },
   "ru": {
     "land": "Russia",
     "story": "Three equal horizontal bands — white on top, blue in the middle and red at the bottom — make up Russia's tricolour.",
@@ -386,6 +402,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "Public domain",
     "attribution": "Public domain — Peter the Great (via Wikimedia Commons, File:Flag of Russia.svg)",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg"
+  },
+  "sa": {
+    "land": "Saudi Arabia",
+    "story": "A green field with white Arabic calligraphy above a horizontal sword, adopted in its present form in 1973.",
+    "altText": "Green flag with white Arabic calligraphy above a white horizontal sword.",
+    "license": "Public domain",
+    "attribution": "Public domain — The Shura Council (via Wikimedia Commons, File:Flag of Saudi Arabia.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Saudi_Arabia.svg"
   },
   "se": {
     "land": "Sweden",
@@ -467,6 +491,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "attribution": "Original: Unknown author Vector: Madden — https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/41/00851.htm",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Arizona.svg"
   },
+  "us-ca": {
+    "land": "California",
+    "story": "The Bear Flag recalls the 1846 Bear Flag Revolt: a grizzly bear, a red star and a red stripe on white.",
+    "altText": "White flag with a brown grizzly bear walking on green grass, a red star above and a red stripe below.",
+    "license": "Public domain",
+    "attribution": "Public domain — Original: Donald Graeme Kelley Vectorization: Devin Cook (via Wikimedia Commons, File:Flag of California.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_California.svg"
+  },
   "us-co": {
     "land": "Colorado",
     "story": "Adopted in 1911, Colorado's flag means: blue for sky, white for snowy peaks, gold for sunshine, red for ruddy earth.",
@@ -474,6 +506,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "Public domain",
     "attribution": "Original: Andrew Carlyle Carson Vector: Fleminra — Own work based on: Colorado State Flag – 50states . 50states.com . Retrieved on 2025-04-14 .",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Colorado.svg"
+  },
+  "us-ga": {
+    "land": "Georgia",
+    "story": "An arch over three pillars stands for the state constitution, with a ribbon reading Wisdom, Justice and Moderation.",
+    "altText": "Red and white stripes with a blue canton holding a gold arch over three pillars.",
+    "license": "Public domain",
+    "attribution": "Public domain file on Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Georgia_(U.S._state).svg"
   },
   "us-hi": {
     "land": "Hawaii",
@@ -483,6 +523,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "attribution": "Dbenbenn — This SVG flag includes elements that have been taken or adapted from this flag:",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Hawaii.svg"
   },
+  "us-ia": {
+    "land": "Iowa",
+    "story": "A bald eagle carries a ribbon with the state motto: Our liberties we prize and our rights we will maintain.",
+    "altText": "Blue, white and red vertical bands with an eagle carrying a ribbon in the white band and IOWA in red below.",
+    "license": "Public domain",
+    "attribution": "Public domain file on Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Iowa.svg"
+  },
   "us-in": {
     "land": "Indiana",
     "story": "Adopted in 1917, Indiana's flag rings a gold torch with 19 stars; the biggest, above the flame, is Indiana itself.",
@@ -490,6 +538,22 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "Public domain",
     "attribution": "The Indiana state flag was designed by Paul Hadley in 1917. This SVG file was made by Zscout370 with some modifications by HoosierMan1816 . — [1] [2]",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Indiana.svg"
+  },
+  "us-ky": {
+    "land": "Kentucky",
+    "story": "Two friends shake hands inside a wreath, under the motto United we stand, divided we fall.",
+    "altText": "Dark blue flag with a round seal of two men shaking hands inside a wreath of goldenrod.",
+    "license": "Public domain",
+    "attribution": "Public domain — Commonwealth of Kentucky (via Wikimedia Commons, File:Flag of Kentucky.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Kentucky.svg"
+  },
+  "us-ma": {
+    "land": "Massachusetts",
+    "story": "A Native American figure stands under a bent arm holding a sword, inside a blue shield on a white field.",
+    "altText": "White flag with a blue shield holding a Native American figure, with a bent arm and sword above it.",
+    "license": "Public domain",
+    "attribution": "Public domain — State of Massachusetts (via Wikimedia Commons, File:Flag of Massachusetts.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Massachusetts.svg"
   },
   "us-md": {
     "land": "Maryland",
@@ -507,6 +571,22 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "attribution": "Original: Minnesota State Emblems Redesign Commission Vector: Jamie Eilat , Undertiago — Own work based on: The New Official Flag and Great Seal — Report of the Minnesota State Emblems Redesign Commission to the Minnesota Legislature and Governor",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Minnesota.svg"
   },
+  "us-mt": {
+    "land": "Montana",
+    "story": "The state seal on a blue field, with MONTANA in gold letters above it.",
+    "altText": "Blue flag with a round state seal in the centre and MONTANA in gold above.",
+    "license": "Public domain",
+    "attribution": "Public domain file on Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Montana.svg"
+  },
+  "us-nc": {
+    "land": "North Carolina",
+    "story": "A blue union with a white star between N and C, beside red and white stripes; scrolls carry the dates 1775 and 1776.",
+    "altText": "Blue vertical band with a white star between the letters N and C, next to red and white horizontal stripes.",
+    "license": "Public domain",
+    "attribution": "Public domain file on Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Carolina.svg"
+  },
   "us-nm": {
     "land": "New Mexico",
     "story": "Adopted in 1925, New Mexico's gold flag carries the red Zia sun, a sacred symbol of the Zia people.",
@@ -514,6 +594,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "Public domain",
     "attribution": "Public domain file on Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Mexico.svg"
+  },
+  "us-nv": {
+    "land": "Nevada",
+    "story": "A silver star inside a sagebrush wreath, with the words Battle Born: Nevada joined the Union during the Civil War.",
+    "altText": "Blue flag with a silver star and sagebrush wreath in the top corner and the words Battle Born.",
+    "license": "Public domain",
+    "attribution": "Public domain — Caleb Moore (via Wikimedia Commons, File:Flag of Nevada.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Nevada.svg"
   },
   "us-oh": {
     "land": "Ohio",
@@ -523,6 +611,22 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "attribution": "John Eisenmann — Own work based on: The Ohio State Flag (design).jpg and US D34810 S.pdf and http://www.sos.state.oh.us/sos/upload/publications/agency/flag-110.pdf",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Ohio.svg"
   },
+  "us-ok": {
+    "land": "Oklahoma",
+    "story": "An Osage shield with a peace pipe and an olive branch, symbols of peace, above the word OKLAHOMA.",
+    "altText": "Sky-blue flag with a round tan shield, a peace pipe and an olive branch, and OKLAHOMA in white below.",
+    "license": "Public domain",
+    "attribution": "Public domain — xrmap (via Wikimedia Commons, File:Flag of Oklahoma.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Oklahoma.svg"
+  },
+  "us-or": {
+    "land": "Oregon",
+    "story": "The state seal in gold on navy, with 1859, the year of statehood; the back of the flag carries a beaver.",
+    "altText": "Navy flag with a gold state seal, STATE OF OREGON above and 1859 below.",
+    "license": "Public domain",
+    "attribution": "Public domain — User:Denelson83 (via Wikimedia Commons, File:Flag of Oregon.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Oregon.svg"
+  },
   "us-ri": {
     "land": "Rhode Island",
     "story": "Rhode Island's white flag rings a gold anchor - a symbol of hope - with 13 gold stars for the original Thirteen Colonies.",
@@ -530,6 +634,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "Public domain",
     "attribution": "Public domain; SVG by Xrmap flag collection 2.7 via Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Rhode_Island.svg"
+  },
+  "us-sc": {
+    "land": "South Carolina",
+    "story": "A palmetto tree and crescent on indigo blue; palmetto logs famously withstood cannon fire in 1776.",
+    "altText": "Indigo-blue flag with a white palmetto tree and a white crescent in the top corner.",
+    "license": "Public domain",
+    "attribution": "Public domain — Design by South Carolina General Assembly , SVG by Steve Hall (via Wikimedia Commons, File:Flag of South Carolina.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Carolina.svg"
   },
   "us-tn": {
     "land": "Tennessee",
@@ -554,6 +666,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "Public domain",
     "attribution": "The State of Utah — Utah Department of Cultural & Community Engagement: https://flag.utah.gov/content/ (from the SVG in \"download graphic package\")",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Utah.svg"
+  },
+  "us-wy": {
+    "land": "Wyoming",
+    "story": "A white bison silhouette carries the state seal, inside a red border on blue.",
+    "altText": "Blue flag with a red border and a white bison silhouette holding a round seal.",
+    "license": "Public domain",
+    "attribution": "Public domain — User:Dbenbenn (via Wikimedia Commons, File:Flag of Wyoming.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Wyoming.svg"
   },
   "vn": {
     "land": "Vietnam",

@@ -213,7 +213,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     objective:
       "After this, a learner can measure tree height from a percent-slope clinometer reading and a baseline, adding eye height, shown by a percent reading over a measured distance.",
     standard: "UNVERIFIED",
-    why: "The other scale on the angle tool reads in percent: how much the sight line climbs for each hundred feet it runs. It turns the same triangle into plain multiplication, no tangent table needed.",
+    why: "The other scale on the angle tool reads in percent: how much the sight line climbs as it runs. It turns the same triangle into plain multiplication, no tangent table needed.",
     buildsOn: ["forest-cruiser:height:clinometer-sightline"],
     useElsewhere: [
       "maps: road and trail grades read the same way, as climb per hundred feet of run",
@@ -268,7 +268,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
         derivation: "78.5 divided by 3.14 is 25, so the diameter is 25 inches.",
       },
     },
-    provenance: { source: DBH_SOURCE, verifiedOn: VERIFIED_ON },
+    provenance: { source: HEIGHT_SOURCE, verifiedOn: VERIFIED_ON },
     media: [],
     leadPolicy: "answer-not-in-lead",
   },
@@ -410,7 +410,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     objective:
       "After this, an adult can apply the International quarter-inch log rule section by section, with its taper allowance, to estimate board feet from small-end diameter and length.",
     standard: "UNVERIFIED",
-    why: "Boards come out of a round log with waste at every cut, so the trade settled on rules that turn diameter and length into board feet. The International quarter-inch rule builds the answer four feet at a time, widening as the log does.",
+    why: "Boards come out of a round log with waste at every cut, so the trade settled on rules that turn diameter and length into board feet. The rule this item teaches builds the answer section by section, widening as the log does.",
     buildsOn: ["forest-cruiser:volume:log-cylinder"],
     useElsewhere: [
       "economics: pricing a log by the boards it yields, the same estimate a mill makes at the gate",

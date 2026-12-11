@@ -32,10 +32,6 @@ export function answerFor(itemId: string): ForestCruiserAnswerEntry | null {
 
 // --- Constants (one home each; see SOURCES.md) ----------------------
 
-/** Height above the ground where trunk diameter is measured, feet. */
-export const DBH_HEIGHT_FT = 4.5;
-/** The same measuring height in metres. */
-export const DBH_HEIGHT_M = 1.37;
 /** Basal area in square feet per squared inch of diameter:
  * pi / (4 * 144), the circle-area factor with inches turned to feet. */
 export const BASAL_AREA_FACTOR = 0.005454;
@@ -107,7 +103,7 @@ export function heightFromPercent(
 // --- Diameter and basal area -------------------------------------------
 
 /** Diameter from a tape wrapped around the trunk: circumference / pi.
- * The tape reads at DBH_HEIGHT_FT above the ground. */
+ * The tape reads at the standard measuring height (SOURCES.md). */
 export function dbhFromCircumference(circumference: number): number {
   positive("circumference", circumference);
   return circumference / Math.PI;

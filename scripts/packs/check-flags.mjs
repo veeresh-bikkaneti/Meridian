@@ -13,6 +13,8 @@
  *      where the derived identity is verified — nowhere else.
  *   5. The Cold Trail pack file's stamps agree: capital sightings carry
  *      their land's verified flagKey, hideouts carry a country name.
+ *   6. The verified floor holds: every pinned flag key stays verified,
+ *      and every verified key is pinned (flags-verified-floor.json).
  *
  * Fail closed with every problem printed. CLI:
  *   node scripts/packs/check-flags.mjs
@@ -22,9 +24,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  FLAG_FLOOR_PATH,
   FLAG_GENERATED_PATH,
   renderFlagModule,
   validateFlagRegistry,
+  validateVerifiedFloor,
 } from "./build-flags.mjs";
 import { flagKeyForSubject } from "./schema.mjs";
 
@@ -32,7 +36,7 @@ const SCRIPTS_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(dirname(SCRIPTS_DIR));
 const PACK_DIR = join(SCRIPTS_DIR, "capitals");
 const PUBLIC_PACK_DIR = join(ROOT, "public/packs/capitals");
-const COLDTAIL_PACK = join(ROOT, "src/game/coldtrail/cases.capitals.generated.json");
+const COLDTAIL_PACK = join(ROOT, "src/game/data/coldtrail/cases.capitals.generated.json");
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -47,6 +51,12 @@ function main() {
     console.error("check-flags: FAILED");
     for (const p of problems) console.error(`  - ${p}`);
     process.exit(1);
+  }
+  // (6) Verified floor: no verified flag silently disappears.
+  if (!existsSync(FLAG_FLOOR_PATH)) {
+    problems.push("flags-verified-floor.json missing — the verified floor is not optional");
+  } else {
+    problems.push(...validateVerifiedFloor(registry, readJson(FLAG_FLOOR_PATH)));
   }
   const verified = new Set(Object.keys(registry.flags ?? {}));
   const flagless = registry.flagless ?? {};

@@ -1,5 +1,5 @@
 /**
- * Forest Cruiser records validator — build-time check, run from prebuild.
+ * Forest Cruiser records validator — build-time check, run from records.test.ts (not prebuild).
  *
  * Imports the records + schema from ./items.ts (down, Content) and zod
  * only. Checks per record: (a) schema parse, (b) answer present,
@@ -9,8 +9,10 @@
  *
  * One check is this subject's own: every computed answer equals
  * the pure math function in ./answers.ts run on the item's
- * givens (RECOMPUTED below), so a stored answer can never drift
- * from the math it teaches.
+ * givens (RECOMPUTED below), and the number in the graded
+ * `correct` string equals the stored `value`, main answer and
+ * follow-up alike, so a stored answer can never drift from the
+ * math it teaches or from the string a player is graded against.
  *
  * The giveaway and year checks mirror scripts/lint-subject-leads.mjs
  * (findGiveaway / findLiteralYear) exactly — same tokens, same stop list,
@@ -214,6 +216,17 @@ export function validateForestCruiserRecords(records: readonly unknown[]): void 
       throw new Error(
         `${id}: stored follow-up answer ${parsed.answer.followUp.value} does not equal the recomputed ${recomputed[1]}`,
       );
+    }
+    for (const [where, answer] of [
+      ["answer", parsed.answer],
+      ...(parsed.answer.followUp ? [["follow-up", parsed.answer.followUp] as const] : []),
+    ] as const) {
+      const graded = Number(answer.correct.replace(/,/g, "").match(/-?[0-9]+(?:\.[0-9]+)?/)?.[0]);
+      if (graded !== answer.value) {
+        throw new Error(
+          `${id}: graded ${where} "${answer.correct}" does not equal the stored value ${answer.value}`,
+        );
+      }
     }
   }
 }

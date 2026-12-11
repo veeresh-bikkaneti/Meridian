@@ -8,8 +8,6 @@ import { it } from "node:test";
 import assert from "node:assert/strict";
 import {
   BASAL_AREA_FACTOR,
-  DBH_HEIGHT_FT,
-  DBH_HEIGHT_M,
   SQFT_PER_ACRE,
   basalAreaPerAcre,
   basalAreaSqFt,
@@ -27,8 +25,6 @@ import {
 } from "./answers.ts";
 
 it("the named constants hold their sourced values", () => {
-  assert.equal(DBH_HEIGHT_FT, 4.5);
-  assert.equal(DBH_HEIGHT_M, 1.37);
   assert.equal(BASAL_AREA_FACTOR, 0.005454);
   assert.equal(SQFT_PER_ACRE, 43560);
   // The basal-area constant is pi / (4 * 144): circle area with

@@ -38,8 +38,24 @@ comment); the subject adds nothing to the entry.
   `records.test.ts` calls it so it runs in `npm test`.
 - Scene approximations: basal area (an area) is drawn as a
   short cylinder slice, trees-per-acre as spacing squares
-  rather than a count, and the percent-slope item as a pair of
-  slope lines. Worth a closer look before the flip.
+  rather than a count (its solved ticks count the drawn squares,
+  not the per-acre answer), the diameter items as a cylinder
+  slice instead of a tape, and the percent-slope item as a pair
+  of slope lines. Worth a closer look before the flip.
+- Register forest-cruiser in
+  `src/components/ui/clue-scene/clue-scene-setup-render.test.ts`
+  at the flip, so the answer-blind setup check covers it; the
+  scenes pass that probe today (checked by registering it
+  locally, not committed).
+- The angle-sight scene draws a tower, yet the height questions
+  are about a tree. Misleading picture, owed a tree form or a
+  kind change before the flip.
+- Stage follow-up reachability and reveal sharing: the
+  clinometer stage completes its item outright, so the record's
+  follow-up is unreachable on that path, and angle misses and
+  height misses share one wrong-values set, so two wrong angles
+  reveal the height before the height choices appear. Whether
+  that counts as the same round is the owner's to rule.
 - The records import `SubjectItemSchema` from
   `../math/items.ts`, the existing sibling pattern; that is +1
   to the future boundary-lint count for that slice.

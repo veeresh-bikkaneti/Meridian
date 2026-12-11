@@ -13,10 +13,15 @@
  *
  * Kind choices, per topic: height items use angle-sight (an
  * observer sighting up, drawn with a tower) and slope-pair for
- * the percent reading; diameter items use tape-check; basal
- * area and volume items use the cylinder form of box-volume
- * (the round trunk face swept along a length); spacing items
- * use tile-grid squares. Two pictures are approximations, named
+ * the percent reading against a level reference line; diameter,
+ * basal area and volume items use the cylinder form of
+ * box-volume (the round trunk face swept along a length); the
+ * row item traces its two given lengths (one gap against the
+ * whole row) so setup never lays out a countable row of trees,
+ * and the other spacing items use tile-grid squares. The
+ * tape-check kind is not used: its fixed tick spacing stands in
+ * whole-number marker ratios, so a setup film would draw a
+ * whole-number answer. Two pictures are approximations, named
  * in the branch-status file as owed a closer look before the
  * flip: basal area is an area, drawn as a short cylinder slice,
  * and trees-per-acre is drawn as spacing squares, not a count.
@@ -27,16 +32,21 @@ export type { ClueSceneDescription };
 
 export const FOREST_CRUISER_CLUE_SCENES: Record<string, ClueSceneDescription> = {
   "forest-cruiser:dbh:tape-around-trunk": {
-    kind: "tape-check",
+    kind: "box-volume",
+    shape: "cylinder",
+    radius: 5,
+    height: 1,
+    pi: 3.14,
     labelSetup: "A tape wraps around a round trunk, waiting to be read.",
     labelSolved: "The tape reading turns into the width straight across.",
   },
   "forest-cruiser:spacing:row-of-trees": {
-    kind: "tile-grid",
-    rows: 1,
-    cols: 5,
-    labelSetup: "A straight row waits, its planting spots marked along it.",
-    labelSolved: "The spots are counted along the row, end to end.",
+    kind: "measure-trace",
+    mode: "bars",
+    length: 10,
+    width: 40,
+    labelSetup: "One planting gap waits beside the whole straight row.",
+    labelSolved: "The gaps are traced along the row, end to end.",
   },
   "forest-cruiser:spacing:square-spaces": {
     kind: "tile-grid",
@@ -63,13 +73,17 @@ export const FOREST_CRUISER_CLUE_SCENES: Record<string, ClueSceneDescription> = 
     kind: "slope-pair",
     firstRise: 60,
     firstRun: 100,
-    secondRise: 5,
+    secondRise: 0,
     secondRun: 100,
-    labelSetup: "Two sight lines wait side by side, one steep and one shallow.",
-    labelSolved: "Each line's climb is read against its run.",
+    labelSetup: "A steep sight line waits beside a level reference line.",
+    labelSolved: "The steep line's climb is read against its run.",
   },
   "forest-cruiser:dbh:tape-reading": {
-    kind: "tape-check",
+    kind: "box-volume",
+    shape: "cylinder",
+    radius: 7.5,
+    height: 1,
+    pi: 3.14,
     labelSetup: "A tape wraps a trunk at the standard measuring height.",
     labelSolved: "The tape reading turns into the diameter straight through.",
   },
@@ -85,7 +99,7 @@ export const FOREST_CRUISER_CLUE_SCENES: Record<string, ClueSceneDescription> = 
   "forest-cruiser:basal-area:metric-trunk": {
     kind: "box-volume",
     shape: "cylinder",
-    radius: 1,
+    radius: 0.2,
     height: 1,
     pi: 3.14,
     labelSetup: "A short round slice of trunk waits, measured in metres.",
