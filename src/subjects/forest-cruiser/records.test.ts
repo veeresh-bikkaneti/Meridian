@@ -1,0 +1,83 @@
+/**
+ * Forest Cruiser records — validation (the subject's own
+ * validator runs here, so it runs in npm test even though
+ * prebuild does not list it), band shape, recomputed answers,
+ * standards posture, and the stage's height pinned to its
+ * record. Plain Node test runner, relative imports only.
+ */
+import { it } from "node:test";
+import assert from "node:assert/strict";
+import { recomputedValues, validateForestCruiserRecords } from "./validate.ts";
+import {
+  FOREST_CRUISER_IDS,
+  FOREST_CRUISER_RECORDS,
+  forestCruiserUnits,
+  itemsForGroup,
+} from "./items.ts";
+import { FOREST_CRUISER_ANSWERS, answerFor } from "./answers.ts";
+import { STAGE_HEIGHT_FT } from "./stage/clinometer-data.ts";
+
+const BANDS = ["7-10", "10-18", "18+"] as const;
+const TOPICS = ["height", "dbh", "basal-area", "volume", "spacing"] as const;
+
+it("the 14 records validate, with unique ids in the forest-cruiser namespace", () => {
+  validateForestCruiserRecords(FOREST_CRUISER_RECORDS);
+  assert.equal(FOREST_CRUISER_RECORDS.length, 14);
+  assert.equal(new Set(FOREST_CRUISER_IDS).size, 14);
+  for (const record of FOREST_CRUISER_RECORDS) {
+    const [subject, topic] = record.id.split(":");
+    assert.equal(subject, "forest-cruiser", record.id);
+    assert.ok((TOPICS as readonly string[]).includes(topic ?? ""), record.id);
+    for (const parent of record.buildsOn) {
+      assert.ok(FOREST_CRUISER_IDS.includes(parent), `${record.id} builds on ${parent}`);
+    }
+    assert.ok(record.useElsewhere.length >= 1, `${record.id} bridges elsewhere`);
+  }
+});
+
+it("bands deal 4 / 7 / 3, every band playable, 10-18 deepest", () => {
+  assert.equal(itemsForGroup("7-10").length, 4);
+  assert.equal(itemsForGroup("10-18").length, 7);
+  assert.equal(itemsForGroup("18+").length, 3);
+  assert.equal(forestCruiserUnits().length, 14);
+  for (const band of BANDS) {
+    assert.ok(itemsForGroup(band).length >= 1, band);
+  }
+});
+
+it("every stored answer equals the pure math on its givens", () => {
+  for (const record of FOREST_CRUISER_RECORDS) {
+    const recomputed = recomputedValues(record.id);
+    assert.ok(recomputed, `${record.id} has a recomputed entry`);
+    assert.equal(record.answer.value, recomputed[0], record.id);
+    assert.ok(record.answer.followUp, `${record.id} carries a follow-up`);
+    assert.equal(record.answer.followUp.value, recomputed[1], record.id);
+    const entry = answerFor(record.id);
+    assert.ok(entry, record.id);
+    assert.equal(entry.correct, record.answer.correct, record.id);
+    if (entry.kind !== "number") {
+      assert.equal(entry.choices.length, 3, record.id);
+      assert.ok(entry.choices.includes(entry.correct), record.id);
+    }
+  }
+  assert.equal(Object.keys(FOREST_CRUISER_ANSWERS).length, 14);
+});
+
+it("standards posture: no invented codes, provenance names a government source", () => {
+  for (const record of FOREST_CRUISER_RECORDS) {
+    assert.equal(record.standard, "UNVERIFIED", record.id);
+    assert.notEqual(record.provenance, "UNVERIFIED", record.id);
+    if (record.provenance !== "UNVERIFIED") {
+      assert.match(record.provenance.source, /^https:\/\/[^/]*\.gov\//, record.id);
+      assert.match(record.provenance.verifiedOn, /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/, record.id);
+    }
+    assert.deepEqual(record.media, [], record.id);
+    assert.equal(record.leadPolicy, "answer-not-in-lead", record.id);
+  }
+});
+
+it("the stage asks for the height its record stores", () => {
+  const entry = answerFor("forest-cruiser:height:clinometer-sightline");
+  assert.ok(entry);
+  assert.equal(STAGE_HEIGHT_FT, entry.value);
+});

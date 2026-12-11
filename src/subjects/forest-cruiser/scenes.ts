@@ -1,0 +1,138 @@
+/**
+ * Forest Cruiser clue scenes — one scene description per item,
+ * in data, next to the answers (the chemistry pattern). The
+ * renderer (src/components/ui/clue-scene/ClueScene.tsx) reads
+ * these; only kinds that already render there are used, and no
+ * new kind is added for this subject.
+ *
+ * Answer-blindness is structural: a description carries only the
+ * givens from the item's own question, labels carry no answer
+ * numbers, and the setup film can only set the scene. No item
+ * carries a narrated summary yet; summaries and audio are owed
+ * to the release flip.
+ *
+ * Kind choices, per topic: height items use angle-sight (an
+ * observer sighting up, drawn with a tower) and slope-pair for
+ * the percent reading; diameter items use tape-check; basal
+ * area and volume items use the cylinder form of box-volume
+ * (the round trunk face swept along a length); spacing items
+ * use tile-grid squares. Two pictures are approximations, named
+ * in the branch-status file as owed a closer look before the
+ * flip: basal area is an area, drawn as a short cylinder slice,
+ * and trees-per-acre is drawn as spacing squares, not a count.
+ */
+import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
+
+export type { ClueSceneDescription };
+
+export const FOREST_CRUISER_CLUE_SCENES: Record<string, ClueSceneDescription> = {
+  "forest-cruiser:dbh:tape-around-trunk": {
+    kind: "tape-check",
+    labelSetup: "A tape wraps around a round trunk, waiting to be read.",
+    labelSolved: "The tape reading turns into the width straight across.",
+  },
+  "forest-cruiser:spacing:row-of-trees": {
+    kind: "tile-grid",
+    rows: 1,
+    cols: 5,
+    labelSetup: "A straight row waits, its planting spots marked along it.",
+    labelSolved: "The spots are counted along the row, end to end.",
+  },
+  "forest-cruiser:spacing:square-spaces": {
+    kind: "tile-grid",
+    rows: 3,
+    cols: 4,
+    labelSetup: "An empty plot outline waits, ready to be split into squares.",
+    labelSolved: "Squares fill the plot row by row and are counted in jumps.",
+  },
+  "forest-cruiser:height:look-up-triangle": {
+    kind: "angle-sight",
+    distanceFt: 20,
+    angleDeg: 45,
+    labelSetup: "An observer waits on the ground, looking up at a tall trunk.",
+    labelSolved: "The sight line climbs to the top, and the height is bracketed.",
+  },
+  "forest-cruiser:height:clinometer-sightline": {
+    kind: "angle-sight",
+    distanceFt: 50,
+    angleDeg: 45,
+    labelSetup: "An observer waits on the ground, angle tool raised to the top.",
+    labelSolved: "The sight line climbs to the top, and the height is bracketed.",
+  },
+  "forest-cruiser:height:percent-slope": {
+    kind: "slope-pair",
+    firstRise: 60,
+    firstRun: 100,
+    secondRise: 5,
+    secondRun: 100,
+    labelSetup: "Two sight lines wait side by side, one steep and one shallow.",
+    labelSolved: "Each line's climb is read against its run.",
+  },
+  "forest-cruiser:dbh:tape-reading": {
+    kind: "tape-check",
+    labelSetup: "A tape wraps a trunk at the standard measuring height.",
+    labelSolved: "The tape reading turns into the diameter straight through.",
+  },
+  "forest-cruiser:basal-area:one-trunk": {
+    kind: "box-volume",
+    shape: "cylinder",
+    radius: 5,
+    height: 1,
+    pi: 3.14,
+    labelSetup: "A short round slice of trunk waits, its face toward you.",
+    labelSolved: "The round face is measured across and its area is counted.",
+  },
+  "forest-cruiser:basal-area:metric-trunk": {
+    kind: "box-volume",
+    shape: "cylinder",
+    radius: 1,
+    height: 1,
+    pi: 3.14,
+    labelSetup: "A short round slice of trunk waits, measured in metres.",
+    labelSolved: "The radius is found first, then the round face is counted.",
+  },
+  "forest-cruiser:spacing:trees-per-acre": {
+    kind: "tile-grid",
+    rows: 6,
+    cols: 6,
+    labelSetup: "A field of equal squares waits, one square per tree.",
+    labelSolved: "The squares are counted against the whole acre.",
+  },
+  "forest-cruiser:volume:log-cylinder": {
+    kind: "box-volume",
+    shape: "cylinder",
+    radius: 1,
+    height: 10,
+    pi: 3.14,
+    labelSetup: "A round log waits on its side, ready to be measured.",
+    labelSolved: "Round slices stack along the log until it is full.",
+  },
+  "forest-cruiser:volume:board-feet-rule": {
+    kind: "box-volume",
+    shape: "cylinder",
+    radius: 7,
+    height: 12,
+    pi: 3.14,
+    labelSetup: "A long round log waits, wider at one end than the other.",
+    labelSolved: "The log is measured section by section along its length.",
+  },
+  "forest-cruiser:spacing:plot-expansion": {
+    kind: "tile-grid",
+    rows: 2,
+    cols: 5,
+    labelSetup: "A grid of equal plots waits, one of them marked for counting.",
+    labelSolved: "The marked plot's count stretches to cover the whole grid.",
+  },
+  "forest-cruiser:basal-area:per-acre": {
+    kind: "tile-grid",
+    rows: 2,
+    cols: 5,
+    labelSetup: "A grid of equal plots waits, one of them marked for measuring.",
+    labelSolved: "The marked plot's total stretches to cover the whole grid.",
+  },
+};
+
+/** The scene description for an item, or null when it has none. */
+export function clueSceneFor(itemId: string): ClueSceneDescription | null {
+  return FOREST_CRUISER_CLUE_SCENES[itemId] ?? null;
+}
