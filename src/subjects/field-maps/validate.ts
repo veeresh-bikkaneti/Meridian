@@ -13,7 +13,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FIELD_MAPS_RECORDS, SubjectItemSchema } from "./items.ts";
 import type { SubjectItem } from "./items.ts";
-import { computedFollowUp, computedMain } from "./expected.ts";
+import { computedFollowUp, computedMain, promptGivens } from "./expected.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..", "..");
@@ -100,21 +100,60 @@ function findGiveawayIn(lead: string, answer: SubjectItem["answer"]): string | n
   return findGiveaway(lead, answer) ?? (answer.followUp ? findGiveawayIn(lead, answer.followUp) : null);
 }
 
+function textHasNumber(text: string, value: number): boolean {
+  const flat = text.replace(/(\d),(\d)/g, "$1$2");
+  const token = String(value).replace(/\./g, "\\.");
+  return new RegExp(`(?<![\\d.])${token}(?![\\d.])`).test(flat);
+}
+
+function assertGivens(parsed: SubjectItem): void {
+  const givens = promptGivens(parsed.id);
+  if (!givens) return;
+  for (const value of givens.prompt) {
+    if (!textHasNumber(parsed.answer.prompt, value)) {
+      throw new Error(`${parsed.id}: prompt is missing the given ${value}`);
+    }
+  }
+  const follow = parsed.answer.followUp;
+  for (const value of givens.followUp) {
+    if (!follow || !textHasNumber(follow.prompt, value)) {
+      throw new Error(`${parsed.id}: follow-up prompt is missing the given ${value}`);
+    }
+  }
+}
+
 function assertComputed(parsed: SubjectItem): void {
   const main = computedMain(parsed.id);
+  if (typeof parsed.answer.value === "number" && !main) {
+    throw new Error(`${parsed.id}: numeric answer has no field-math spec`);
+  }
   if (main && (parsed.answer.value !== main.rounded || parsed.answer.correct !== main.correct)) {
     throw new Error(
       `${parsed.id}: stored answer does not match field-math (expected ${main.correct}, value ${main.rounded})`,
     );
   }
-  const follow = computedFollowUp(parsed.id);
-  if (!follow) return;
-  const got = parsed.answer.followUp;
-  if (!got || got.value !== follow.rounded || got.correct !== follow.correct) {
+  if (
+    main &&
+    parsed.id === "field-maps:compass:azimuth-dial" &&
+    textHasNumber(parsed.answer.prompt, main.rounded)
+  ) {
     throw new Error(
-      `${parsed.id}: stored follow-up does not match field-math (expected ${follow.correct}, value ${follow.rounded})`,
+      `${parsed.id}: prompt states the azimuth the dial asks for (${main.rounded})`,
     );
   }
+  const follow = computedFollowUp(parsed.id);
+  const got = parsed.answer.followUp;
+  if (got && typeof got.value === "number" && !follow) {
+    throw new Error(`${parsed.id}: numeric follow-up has no field-math spec`);
+  }
+  if (follow) {
+    if (!got || got.value !== follow.rounded || got.correct !== follow.correct) {
+      throw new Error(
+        `${parsed.id}: stored follow-up does not match field-math (expected ${follow.correct}, value ${follow.rounded})`,
+      );
+    }
+  }
+  assertGivens(parsed);
 }
 
 /** Validate records. Defaults to the shipped Field Maps records. */

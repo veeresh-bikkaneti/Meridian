@@ -40,8 +40,38 @@ const HOOKS_SOURCE = [
 register("data:text/javascript," + encodeURIComponent(HOOKS_SOURCE));
 
 const { CompassDial } = await import("./CompassDial.tsx");
+const { act, create } = await import("react-test-renderer");
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 const css = readFileSync(resolvePath(dirname(fileURLToPath(import.meta.url)), "stage.css"), "utf8");
+
+type KeyNode = {
+  props: { onKeyDown?: (event: { key: string; preventDefault: () => void }) => void; onClick?: () => void };
+  parent: KeyNode | null;
+  children: Array<string | KeyNode>;
+};
+
+function nodeText(node: KeyNode): string {
+  return node.children.map((child) => (typeof child === "string" ? child : "")).join("");
+}
+
+/** Walk ancestors the way a keydown bubbles, and record preventDefault. */
+function bubbleKey(node: KeyNode, key: string): { defaultPrevented: boolean } {
+  const event = {
+    key,
+    defaultPrevented: false,
+    preventDefault() {
+      event.defaultPrevented = true;
+    },
+  };
+  let current: KeyNode | null = node;
+  while (current) {
+    current.props.onKeyDown?.(event);
+    current = current.parent;
+  }
+  return event;
+}
 
 it("keyboard path: arrows step five degrees and wrap, Enter confirms", () => {
   assert.equal(DIAL_STEP_DEG, 5);
@@ -61,6 +91,7 @@ it("keyboard path: arrows step five degrees and wrap, Enter confirms", () => {
 it("reduced motion renders a still dial with a text heading", () => {
   const html = renderToString(
     createElement(CompassDial, {
+      target: DIAL_TARGET_AZIMUTH,
       reduced: true,
       onCorrect: () => {},
       onWrong: () => {},
@@ -82,6 +113,7 @@ it("reduced motion renders a still dial with a text heading", () => {
 it("motion allowed keeps the can-move class, and the stylesheet still honors reduced motion", () => {
   const html = renderToString(
     createElement(CompassDial, {
+      target: DIAL_TARGET_AZIMUTH,
       reduced: false,
       onCorrect: () => {},
       onWrong: () => {},
@@ -92,4 +124,44 @@ it("motion allowed keeps the can-move class, and the stylesheet still honors red
   assert.match(css, /\.fm-dial\.is-still \.fm-needle/);
   assert.match(css, /min-width:\s*44px/);
   assert.match(css, /min-height:\s*44px/);
+});
+
+it("Enter on a turn button steps the needle and does not confirm", async () => {
+  const wrong: string[] = [];
+  let renderer: ReturnType<typeof create> | undefined;
+  await act(async () => {
+    renderer = create(
+      createElement(CompassDial, {
+        target: DIAL_TARGET_AZIMUTH,
+        reduced: true,
+        onCorrect: () => {},
+        onWrong: (value: string) => {
+          wrong.push(value);
+        },
+      }),
+    );
+  });
+  assert.ok(renderer);
+  const buttons = renderer.root.findAllByType("button") as unknown as KeyNode[];
+  const turnLeft = buttons.find((node) => nodeText(node) === "Turn left");
+  const turnRight = buttons.find((node) => nodeText(node) === "Turn right");
+  assert.ok(turnLeft);
+  assert.ok(turnRight);
+  await act(async () => {
+    const event = bubbleKey(turnLeft, "Enter");
+    if (!event.defaultPrevented) turnLeft.props.onClick?.();
+  });
+  assert.equal(renderer.root.findByProps({ role: "slider" }).props["aria-valuenow"], 355);
+  assert.deepEqual(wrong, []);
+  await act(async () => {
+    const event = bubbleKey(turnRight, "Enter");
+    if (!event.defaultPrevented) turnRight.props.onClick?.();
+  });
+  const slider = renderer.root.findByProps({ role: "slider" });
+  assert.equal(slider.props["aria-valuenow"], 0);
+  assert.deepEqual(wrong, []);
+  await act(async () => {
+    slider.props.onKeyDown({ key: "Enter", preventDefault() {} });
+  });
+  assert.deepEqual(wrong, ["0"]);
 });

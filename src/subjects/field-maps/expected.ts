@@ -52,10 +52,66 @@ const ROAD_MILES = 2;
 const CHAIN_COUNT = 4;
 const CHAINS_IN_A_MILE = 80;
 
+/** 100 feet, already rounded the way the follow-up prompt shows it. */
+const HUNDRED_FEET_METERS = roundField(feetToMeters(ONE_HUNDRED_FEET), FEET_METERS_PLACES);
+
 function pack(spec: Spec): FieldAnswer {
   const rounded = roundField(spec.raw, spec.places);
   return { rounded, correct: formatAnswer(rounded, spec.places, spec.suffix) };
 }
+
+/**
+ * Numbers the child reads in a computed prompt. Same constants as the
+ * answer specs (or, for the meters follow-up, the rounded result those
+ * constants already produced). The azimuth item's target is the answer
+ * the dial shows, so its prompt list is empty on purpose.
+ */
+const GIVENS: Record<string, { prompt: number[]; followUp: number[] }> = {
+  "field-maps:contour:interval-steps": {
+    prompt: [HUNDRED_FOOT_CONTOUR, NEXT_CONTOUR],
+    followUp: [],
+  },
+  "field-maps:convert:feet-meters": {
+    prompt: [ONE_HUNDRED_FEET],
+    followUp: [HUNDRED_FEET_METERS],
+  },
+  "field-maps:scale:quad-inches": {
+    prompt: [MAP_INCHES_SHORT, USGS_QUAD_SCALE],
+    followUp: [],
+  },
+  "field-maps:compass:azimuth-dial": {
+    prompt: [],
+    followUp: [],
+  },
+  "field-maps:compass:back-azimuth": {
+    prompt: [WALKED_AZIMUTH],
+    followUp: [],
+  },
+  "field-maps:contour:elevation-gain": {
+    prompt: [CLIMB_FROM_FT, CLIMB_TO_FT],
+    followUp: [CLIMB_INTERVAL_FT],
+  },
+  "field-maps:pace:known-course": {
+    prompt: [PACE_COUNT, PACE_LENGTH_FT],
+    followUp: [],
+  },
+  "field-maps:convert:acres-and-celsius": {
+    prompt: [ONE_ACRE],
+    followUp: [FIELD_FAHRENHEIT],
+  },
+  "field-maps:contour:slope-percent": {
+    prompt: [SLOPE_RISE_FT, SLOPE_RUN_FT],
+    followUp: [],
+  },
+  "field-maps:scale:ground-meters": {
+    prompt: [MAP_INCHES_LONG, USGS_QUAD_SCALE],
+    followUp: [ROAD_MILES],
+  },
+  "field-maps:pace:chains": {
+    prompt: [CHAIN_COUNT],
+    followUp: [CHAINS_IN_A_MILE],
+  },
+};
 
 const MAIN: Record<string, Spec> = {
   "field-maps:contour:interval-steps": {
@@ -117,7 +173,7 @@ const MAIN: Record<string, Spec> = {
 
 const FOLLOW: Record<string, Spec> = {
   "field-maps:convert:feet-meters": {
-    raw: metersToFeet(roundField(feetToMeters(ONE_HUNDRED_FEET), FEET_METERS_PLACES)),
+    raw: metersToFeet(HUNDRED_FEET_METERS),
     places: 0,
     suffix: "feet",
   },
@@ -151,4 +207,14 @@ export function computedMain(id: string): FieldAnswer | null {
 export function computedFollowUp(id: string): FieldAnswer | null {
   const spec = FOLLOW[id];
   return spec === undefined ? null : pack(spec);
+}
+
+/** Givens a computed prompt must show. Null when the item is not computed. */
+export function promptGivens(id: string): { prompt: number[]; followUp: number[] } | null {
+  if (MAIN[id] === undefined) return null;
+  const row = GIVENS[id];
+  if (!row) {
+    throw new Error(`${id}: computed item has no prompt givens`);
+  }
+  return row;
 }

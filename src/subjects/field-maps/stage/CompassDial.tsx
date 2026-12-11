@@ -11,19 +11,19 @@
 import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import "./stage.css";
-import { azimuthsMatch, DIAL_TARGET_AZIMUTH } from "../field-math.ts";
+import { azimuthsMatch } from "../field-math.ts";
 import { compassKey } from "./compass-logic.ts";
 
 const HIT = { minWidth: 44, minHeight: 44 };
 const REVEAL_ON_WRONG = 2;
 
 export function CompassDial({
-  target = DIAL_TARGET_AZIMUTH,
+  target,
   reduced,
   onCorrect,
   onWrong,
 }: {
-  target?: number;
+  target: number;
   reduced: boolean;
   onCorrect: () => void;
   onWrong: (value: string, revealAnswer?: string) => void;
@@ -76,7 +76,6 @@ export function CompassDial({
     <section
       className={reduced ? "fm-dial is-still" : "fm-dial can-move"}
       aria-label="Compass dial"
-      onKeyDown={onKeyDown}
     >
       <h2 className="fm-question">Turn the needle to {target} degrees.</h2>
       <p className="fm-hint">
@@ -90,6 +89,7 @@ export function CompassDial({
         aria-valuenow={azimuth}
         aria-valuetext={`${azimuth} degrees`}
         aria-label="Compass needle"
+        onKeyDown={onKeyDown}
       >
         <svg className="fm-face" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="78" fill="none" stroke="#243044" strokeWidth="3" />

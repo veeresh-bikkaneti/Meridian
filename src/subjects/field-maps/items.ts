@@ -73,7 +73,7 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     objective:
       "After this, a child can name the four cardinal directions on a compass, shown by a first-try tap.",
     standard: "UNVERIFIED",
-    why: "A compass rose names four even directions before it names the ones that sit between them.",
+    why: "A compass rose names the even directions before it names the ones that sit between them.",
     buildsOn: [],
     useElsewhere: ["geography: which way a trail leaves camp"],
     answer: {
@@ -152,7 +152,7 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: walking a heading toward a landmark you can name"],
     answer: {
       prompt:
-        "A landmark sits at azimuth 120 degrees, measured clockwise from north. Which azimuth is the landmark?",
+        "Set the needle to the landmark, measured clockwise from north. Which azimuth is that heading?",
       choices: ["120", "300", "60"],
       correct: "120",
       value: 120,
