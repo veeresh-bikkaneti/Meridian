@@ -12,13 +12,29 @@
  * Each record is one SubjectItem: the UnitItem fields (contract I2) plus its
  * answer, provenance, media rules and lead policy. Screens read projections
  * of these records (mathUnits, answerFor); they never join files by hand.
- * Provenance is UNVERIFIED for all 53 records: no verifiedOn date exists
- * for these rows. Media is empty for all 53: math carries no clip or still
+ * Provenance is UNVERIFIED for all 56 records: no verifiedOn date exists
+ * for these rows. Media is empty for all 56: math carries no clip or still
  * ids today. Lead policy is answer-not-in-lead for every record.
  *
  * Deal order: WAVE1_ITEM_IDS below — wave 1 first (up to 3 items per band),
  * then the wave-2 additions appended per band, then the wave-3 additions
  * appended per band, so the dealt first case per band is unchanged.
+ *
+ * Dark puzzles (owner sort ruling, 2026-12-10): the three
+ * percent-concept puzzles at the end of MATH_RECORDS (Find the
+ * Whole, Up Down Not Home, Chains and Undoings) moved here from
+ * Mental Math, which keeps the trick puzzles. Math is released and
+ * these three are not educator-verified yet, so each carries
+ * `released: false` — the subject switch at puzzle size. A dark
+ * record is validated like any other but held out of mathUnits()
+ * (and therefore the picker, the dashboard, progress totals and
+ * the scene-coverage walk, which all read the units) and out of
+ * the answer lookup, so no player surface can deal, count or
+ * answer it. Absent `released` means released: the shipped 53 are
+ * unchanged. The flip is deleting the three `released: false`
+ * lines on the owner's word, after educator review — and the
+ * scene-coverage gate then counts them, so their scenes are owed
+ * before that flip can land green.
  */
 import { z } from "zod";
 import numberRows from "../../../docs/scaling/math/number/items.json" with { type: "json" };
@@ -88,6 +104,13 @@ export const AnswerSchema = z
 export const SubjectItemSchema = z.object({
   id: z.string().min(1),
   group: GroupSchema,
+  // Per-puzzle dark switch, mirroring the subject module's
+  // `released` (kit/types.ts): absent or true deals the puzzle;
+  // false holds the record out of every player surface while it
+  // waits for educator review. Math's projections (mathUnits,
+  // the answer lookup) are the readers today — screens never see
+  // a dark record, and no other subject sets the field yet.
+  released: z.boolean().optional(),
   objective: z.string().min(1),
   standard: StandardSchema,
   why: z.string().min(1),
@@ -101,7 +124,10 @@ export const SubjectItemSchema = z.object({
 
 export type SubjectItem = z.infer<typeof SubjectItemSchema>;
 export type SubjectAnswer = z.infer<typeof AnswerSchema>;
-export type UnitItem = Omit<SubjectItem, "answer" | "provenance" | "media" | "leadPolicy">;
+export type UnitItem = Omit<
+  SubjectItem,
+  "answer" | "provenance" | "media" | "leadPolicy" | "released"
+>;
 export type AgeGroup = SubjectItem["group"];
 
 /**
@@ -1770,6 +1796,129 @@ export const MATH_RECORDS: SubjectItem[] = [
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead"
+  },
+  {
+    "id": "math-number:fractions:find-the-whole",
+    "group": "10-18",
+    "released": false,
+    "objective": "After this, a learner can find the whole when given a part and its percent by dividing — including sale and growth problems where the percent was taken of the unknown whole — shown by 45 as 15% of a whole and a 64-coin sale price.",
+    "standard": {
+      "code": "6.RP.A.3c",
+      "source": "https://www.thecorestandards.org/Math/Content/6/RP/"
+    },
+    "why": "Percent problems read backwards. You can see the part; the whole it came from is missing.",
+    "buildsOn": [
+      "math-number:fractions:percent"
+    ],
+    "useElsewhere": [
+      "economics: the full price behind a sale tag; the starting score behind a grown score"
+    ],
+    "answer": {
+      "prompt": "45 is 15% of a number. What is the number?",
+      "choices": [
+        "300",
+        "150",
+        "675"
+      ],
+      "correct": "300",
+      "value": 300,
+      "derivation": "Read it backwards: the whole is the part divided by the percent as a decimal: 45 ÷ 0.15 = 300.",
+      "followUp": {
+        "prompt": "A game costs 64 coins after a 20% sale. What was the full price?",
+        "choices": [
+          "80",
+          "76.8",
+          "84"
+        ],
+        "correct": "80",
+        "value": 80,
+        "derivation": "The 64 coins are 80% of the whole — the sale took 20% away — so the whole is 64 ÷ 0.8 = 80, not 64 ÷ 0.2."
+      }
+    },
+    "provenance": "UNVERIFIED",
+    "media": [],
+    "leadPolicy": "answer-not-in-lead"
+  },
+  {
+    "id": "math-number:fractions:up-down-not-home",
+    "group": "10-18",
+    "released": false,
+    "objective": "After this, a learner can show that a rise of a% followed by a fall of a% never returns to the start, because the second percent acts on a different amount, shown by riding 200 up 10% and down 10%.",
+    "standard": {
+      "code": "7.RP.A.3",
+      "source": "https://www.thecorestandards.org/Math/Content/7/RP/"
+    },
+    "why": "A price elevator. Everyone says up a percent then down the same percent lands back at the start. Ride it and see.",
+    "buildsOn": [
+      "math-number:fractions:percent"
+    ],
+    "useElsewhere": [
+      "economics: a price that rose then fell by the same percent is not the price you started with"
+    ],
+    "answer": {
+      "prompt": "A price is 200. It goes up 10%, then down 10%. What is the final price — 200, more, or less?",
+      "choices": [
+        "198",
+        "200",
+        "202"
+      ],
+      "correct": "198",
+      "value": 198,
+      "derivation": "200 × 1.1 = 220, then 220 × 0.9 = 198 — the fall is 10% of the bigger 220, so it takes away more than the rise added.",
+      "followUp": {
+        "prompt": "A price is 500. It goes up 20%, then down 20%. What is the final price — 500, more, or less?",
+        "choices": [
+          "480",
+          "500",
+          "520"
+        ],
+        "correct": "480",
+        "value": 480,
+        "derivation": "500 × 1.2 = 600, then 600 × 0.8 = 480. Up a% then down a% always loses a²/100 percent — here 4% of 500, which is 20."
+      }
+    },
+    "provenance": "UNVERIFIED",
+    "media": [],
+    "leadPolicy": "answer-not-in-lead"
+  },
+  {
+    "id": "math-number:fractions:chains-and-undoings",
+    "group": "18+",
+    "released": false,
+    "objective": "After this, an adult can chain percent changes as multipliers and find the exact percent that undoes a given rise, shown by the 80 that comes home and the 20% that undoes a 25% rise.",
+    "standard": "UNVERIFIED",
+    "why": "A string and a bag of percent beads. String the changes one after another and watch the needle — the beads line up like adding, but every bead multiplies everything already on the string. Fit: no single code fits; this is an adult extension (the nearest school code is 7.RP.A.3, multistep percent problems).",
+    "buildsOn": [
+      "math-number:fractions:up-down-not-home"
+    ],
+    "useElsewhere": [
+      "economics: undoing a rise exactly — a fee on a fee, a tax, a chain of discounts"
+    ],
+    "answer": {
+      "prompt": "A price is 80. It goes up 25%, then down 20%. What is the final price — 80, more, or less?",
+      "choices": [
+        "80",
+        "84",
+        "76"
+      ],
+      "correct": "80",
+      "value": 80,
+      "derivation": "80 × 1.25 = 100, then 100 × 0.8 = 80 — home exactly, because the multipliers undo each other: 1.25 × 0.8 = 1.",
+      "followUp": {
+        "prompt": "A price goes up 25%. What percent down brings it exactly back to the start?",
+        "choices": [
+          "20%",
+          "25%",
+          "16.7%"
+        ],
+        "correct": "20%",
+        "value": 20,
+        "derivation": "The undo multiplier is 1 ÷ 1.25 = 0.8, which is a fall of 20%. In general, up a% is undone by down 100a/(100+a)% — here 2500/125 = 20%."
+      }
+    },
+    "provenance": "UNVERIFIED",
+    "media": [],
+    "leadPolicy": "answer-not-in-lead"
   }
 ];
 
@@ -1807,9 +1956,13 @@ function projectAnswer(answer: SubjectAnswer): SubjectAnswer {
   return out;
 }
 
-/** The playable units for the subject module (contract I1 `units`). */
+/** The playable units for the subject module (contract I1 `units`).
+ * Dark records (`released: false`) are held out here, the one
+ * projection every player surface reads — picker counts, the
+ * dashboard, progress and the case deal all derive from these
+ * units, so a dark puzzle is invisible everywhere at once. */
 export function mathUnits(): UnitItem[] {
-  return MATH_RECORDS.map(toUnitItem);
+  return MATH_RECORDS.filter((record) => record.released !== false).map(toUnitItem);
 }
 
 /** Wave-1 items for one age band, in deal order. */
