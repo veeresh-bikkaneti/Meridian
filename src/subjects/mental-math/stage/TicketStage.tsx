@@ -16,8 +16,12 @@
  * one-digit box, drag the carry up into the LEFT box; drag the
  * other number's extra up onto the first number (cross-add) for the
  * left box. Wrong drops bounce back with a warm amber hint, never
- * harsh red. A wrong answer fires the Teacher/Student beat; the
- * second distinct wrong answer is the shell's lose-reveal.
+ * harsh red. Wrong counting is PER TICKET (ticketWrongOutcome):
+ * the first distinct wrong answer on a ticket fires the
+ * Teacher/Student beat, and the second distinct wrong on the
+ * SAME ticket is the shell's lose-reveal, naming that ticket's
+ * answer — a wrong on an earlier ticket never makes a later
+ * ticket's reveal stale.
  *
  * Imported only by case-config.tsx, which the registry reaches
  * through the subject module's dynamic load() — so it rides the
@@ -31,6 +35,7 @@ import {
   leftChoices,
   rightChoices,
   ticketMath,
+  ticketWrongOutcome,
 } from "./ticket-data";
 import {
   ChoiceRow,
@@ -60,7 +65,7 @@ export function TicketStage({
   onWrong,
 }: {
   onCorrect: () => void;
-  onWrong: (value: string) => void;
+  onWrong: (value: string, revealAnswer?: string) => void;
 }) {
   const [round, setRound] = useState(0);
   const [phase, setPhase] = useState<Phase>("extras");
@@ -73,6 +78,9 @@ export function TicketStage({
   const [wrongPicks, setWrongPicks] = useState<number[]>([]);
   const [shakePick, setShakePick] = useState<number | null>(null);
   const targetsRef = useRef<Partial<Record<TargetId, HTMLDivElement | null>>>({});
+  // Distinct wrong landings on the current ticket only; cleared
+  // when the next ticket is dealt (per-ticket counting).
+  const wrongKeysRef = useRef<Set<string>>(new Set());
   const dialogue = useDialogue();
 
   const problem = TICKET_PROBLEMS[round];
@@ -175,6 +183,16 @@ export function TicketStage({
     }
     setWrongPicks((w) => [...w, value]);
     setShakePick(value);
+    const key = `ticket-${a}x${b}-${phase}-${value}`;
+    if (ticketWrongOutcome(wrongKeysRef.current, key) === "reveal") {
+      // Second distinct wrong on THIS ticket: the shell reveal
+      // replaces the stage and names this ticket's answer. No
+      // dialogue beat — the reveal's supportive line owns the
+      // voice, and the bubble would unmount with the stage.
+      dialogue.stop();
+      onWrong(key, `${a} × ${b} = ${m.answer}`);
+      return;
+    }
     const addedExtras = isRight && value === m.extraA + m.extraB;
     const ownExtra = !isRight && value === a + m.extraA + m.carry && m.extraA !== m.extraB;
     if (addedExtras) {
@@ -190,12 +208,13 @@ export function TicketStage({
           : `One number plus the OTHER number's extra${m.carry ? ", plus the carry" : ""}!`,
       );
     }
-    onWrong(`ticket-${a}x${b}-${phase}-${value}`);
+    onWrong(key);
   };
 
   const nextTicket = () => {
     dialogue.stop();
     if (round + 1 < TICKET_PROBLEMS.length) {
+      wrongKeysRef.current.clear();
       setRound(round + 1);
       setPhase("extras");
       setPlaced([]);

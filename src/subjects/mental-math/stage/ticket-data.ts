@@ -48,3 +48,26 @@ export function leftChoices(p: TicketProblem): number[] {
   const slip = ownExtra === m.left ? m.left - 1 : ownExtra;
   return [slip, m.left, m.left + 10];
 }
+
+/**
+ * Per-ticket wrong counting for the lose reveal. The stage owns
+ * the rounds, so it owns this count: `seen` holds the distinct
+ * wrong landings on the CURRENT ticket only and the stage clears
+ * it when the next ticket is dealt — a wrong on an earlier ticket
+ * never brings a later ticket's reveal closer, and the reveal
+ * always names the ticket on screen. First distinct wrong = the
+ * dialogue beat; a repeat of the same wrong is feedback only
+ * (the dialogue ladder's stub); the second DISTINCT wrong on the
+ * same ticket reveals that ticket's answer (production lose
+ * path, owner ruling 2026-12-08).
+ */
+export type TicketWrongOutcome = "first" | "repeat" | "reveal";
+
+export function ticketWrongOutcome(
+  seen: Set<string>,
+  key: string,
+): TicketWrongOutcome {
+  if (seen.has(key)) return "repeat";
+  seen.add(key);
+  return seen.size >= 2 ? "reveal" : "first";
+}

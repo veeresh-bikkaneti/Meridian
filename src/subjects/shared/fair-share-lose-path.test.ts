@@ -118,8 +118,10 @@ describe("(a) a wrong pick on fair-share reveals the answer line, then the summa
     );
     assert.ok(lose.includes('data-testid={`${subjectId}-lose-answer`}'));
     assert.ok(
-      lose.includes("The answer is <strong>{answer.correct}</strong> — here's how."),
-      "the line is built from the item's own correct answer, so fair-share reads: The answer is 3 — here's how.",
+      lose.includes(
+        "The answer is <strong>{stageRevealAnswer ?? answer.correct}</strong> — here's how.",
+      ),
+      "the line is built from the item's own correct answer (a drag stage may name its current round's answer instead), so fair-share reads: The answer is 3 — here's how.",
     );
     assert.ok(
       lose.includes("resultExtra ? resultExtra(item, reduced, band) : null"),
@@ -191,11 +193,16 @@ describe("(c) a right pick on fair-share is unchanged", () => {
 
 describe("answer-blindness before the choice is unchanged", () => {
   it("nothing in the reveal renders before a pick", () => {
-    // The reveal state starts false, is set only inside onWrong,
+    // The reveal state starts false, is set only on a wrong path
+    // (the pick path's onWrong and the drag stage's onStageWrong),
     // and the reveal section exists only in the post-pick ternary
     // branch — the setup render path is byte-for-byte the old one.
     assert.ok(subjectCase.includes("const [loseRevealed, setLoseRevealed] = useState(false);"));
-    assert.equal(subjectCase.split("setLoseRevealed(true)").length - 1, 1, "exactly one setter call site");
+    assert.equal(
+      subjectCase.split("setLoseRevealed(true)").length - 1,
+      2,
+      "exactly two setter call sites: pick path and drag-stage path, both wrong-only",
+    );
     // The stage slot (Mental Math drag stage) sits between the clue
     // and the solved branch now; the pre-pick path ends where the
     // stage/result ternary begins. Same assertion as before.

@@ -13,42 +13,17 @@
  * Sound off (or a clip that fails) never hides the beat: the
  * bubble still shows and walks its lines on a timer, because the
  * words are the teaching and the voice is the enhancement.
+ *
+ * Scripts live in dialogue-data.ts and are number-free by rule:
+ * one clip set serves every ticket, so no line may name numbers
+ * that could contradict the ticket on screen.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel";
 import { createVoice } from "../../../platform/audio/browser-voice.ts";
 import type { VoiceHandle } from "../../../platform/audio/voice.ts";
 import { StudentSvg, TeacherSvg } from "./parts";
-
-export type DialogueDef = {
-  slug: string;
-  lines: [string, string][];
-  stubLines: [string, string][];
-};
-
-/** Lines verbatim from the approved prototype's dialogue scripts. */
-export const TICKET_DIALOGUES: Record<string, DialogueDef> = {
-  "extras-not-multiplied": {
-    slug: "extras-not-multiplied",
-    lines: [
-      ["Student", "Two times three? That's five — I added them!"],
-      ["Teacher", "In the right box, do the extras add — or multiply?"],
-      ["Student", "Multiply! Two times three is six."],
-      ["Student", "Your turn — multiply the extras!"],
-    ],
-    stubLines: [["Student", "Wait — extras multiply in the right box. Not add!"]],
-  },
-  "cross-add-own-extra": {
-    slug: "cross-add-own-extra",
-    lines: [
-      ["Student", "Left box: twelve plus two — I used twelve's own extra!"],
-      ["Teacher", "Whose extra rides up onto the first number — its own, or the other number's?"],
-      ["Student", "The other number's! Twelve plus three is fifteen."],
-      ["Student", "Your turn — cross-add the other extra!"],
-    ],
-    stubLines: [["Student", "Careful — cross-add the OTHER number's extra!"]],
-  },
-};
+import { TICKET_DIALOGUES } from "./dialogue-data";
 
 function clipUrl(slug: string, stub: boolean): string {
   const base = import.meta.env.BASE_URL ?? "/";

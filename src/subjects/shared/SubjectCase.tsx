@@ -199,6 +199,11 @@ export function SubjectCase({
   // explanation where one exists. Reset with the case
   // (nextCase); a correct pick never sets it.
   const [loseRevealed, setLoseRevealed] = useState(false);
+  // A drag stage's reveal names the CURRENT round's answer (the
+  // stage counts wrongs per round and hands the answer over with
+  // the revealing landing — kit/types `stage`). Null on the pick
+  // path, where the reveal names the item record's answer.
+  const [stageRevealAnswer, setStageRevealAnswer] = useState<string | null>(null);
   // The supportive line's beat: false while its clip is playing
   // (or waiting to start), true once it has ended or been
   // skipped (sound off, claim denied, clip error, or the ~4s
@@ -342,6 +347,7 @@ export function SubjectCase({
     );
     setPicked(null);
     setLoseRevealed(false);
+    setStageRevealAnswer(null);
     setSupportHeard(false);
     wrongKeysRef.current.clear();
     setPhase("main");
@@ -495,17 +501,33 @@ export function SubjectCase({
     }
   };
 
+  // The drag stage's wrong landings (kit/types `stage`): the
+  // stage counts distinct wrongs per ROUND (it owns the rounds),
+  // so a landing without a reveal answer is feedback only — the
+  // pick stands for the host, the stage's own beat teaches — and
+  // the landing carrying `revealAnswer` (second distinct wrong
+  // on the same round) fires the same shell reveal as the pick
+  // path, naming that round's answer, never an earlier round's
+  // or the item record's anchor answer.
+  const onStageWrong = (value: string, revealAnswer?: string) => {
+    setPicked(value);
+    if (revealAnswer && phase === "main" && loseReveal) {
+      setStageRevealAnswer(revealAnswer);
+      setLoseRevealed(true);
+      playSupportLine();
+    }
+  };
+
   // The drag stage slot (kit/types `stage`): when the subject
   // returns a stage for this item it replaces the clue card, the
   // answer card and the result band (the stage carries its own
-  // win). The lose reveal still replaces the stage on the second
-  // distinct wrong landing, exactly as it replaces the answer
-  // card — the counting above never left the shell.
+  // win). The lose reveal still replaces the stage, exactly as
+  // it replaces the answer card.
   const stageNode =
     stage && !loseRevealed
       ? stage(item, {
           onCorrect: onStageCorrect,
-          onWrong: (value: string) => onWrong(value, value),
+          onWrong: onStageWrong,
           solved,
           reduced,
           band,
@@ -524,6 +546,7 @@ export function SubjectCase({
     );
     setPicked(null);
     setLoseRevealed(false);
+    setStageRevealAnswer(null);
     setSupportHeard(false);
     wrongKeysRef.current.clear();
     setPhase("main");
@@ -641,7 +664,7 @@ export function SubjectCase({
               {LOSE_SUPPORT_LINE}
             </p>
             <p className="mt-2 text-fg" data-testid={`${subjectId}-lose-answer`}>
-              The answer is <strong>{answer.correct}</strong> — here's how.
+              The answer is <strong>{stageRevealAnswer ?? answer.correct}</strong> — here's how.
             </p>
             {resultExtra ? resultExtra(item, reduced, band) : null}
             <p className="mt-3 text-fg" data-testid={`${subjectId}-used-in`}>
@@ -677,7 +700,7 @@ export function SubjectCase({
             so the answer is not in the tree early, and not on the
             visible lines — those stay plain text. */}
         <p className="sr-only" role="status" data-testid={`${subjectId}-lose-announcer`}>
-          {loseRevealed ? `${LOSE_SUPPORT_LINE} The answer is ${answer.correct} — here's how.` : ""}
+          {loseRevealed ? `${LOSE_SUPPORT_LINE} The answer is ${stageRevealAnswer ?? answer.correct} — here's how.` : ""}
         </p>
       </div>
       {/* No second exit at the bottom: the case's controls live

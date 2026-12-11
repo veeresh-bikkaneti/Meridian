@@ -181,6 +181,11 @@ test("Ticket to Twelve plays end to end on the drag stage", async ({ page, conte
   const dialogue = page.getByTestId("mm-dialogue");
   await expect(dialogue).toBeVisible();
   await expect(dialogue).toHaveAttribute("data-slug", "extras-not-multiplied");
+  // Dialogue lines are number-free: one clip set serves every
+  // ticket, so the bubble must never name numbers that could
+  // contradict the ticket on screen (12 x 13 here).
+  await expect(dialogue).toContainText("I added the extras instead of multiplying them!");
+  await expect(dialogue).not.toContainText(/\b(two|three|five|six|twelve|fifteen)\b|\d/);
   await expect.poll(() => dialogueClips.length).toBeGreaterThan(0);
   await shot(page, "dialogue-390");
   await dialogue.locator("button").first().click(); // tap skips
@@ -200,6 +205,17 @@ test("Ticket to Twelve plays end to end on the drag stage", async ({ page, conte
   await expect(page.getByTestId("mm-carry-note")).toContainText("doesn't fit");
   await dragTo(page, "mm-chip-carry", "mm-box-left");
   await dragTo(page, "mm-chip-cross", "mm-num-a");
+  // Own-extra slip (13 + 3 + carry = 17) fires the cross-add
+  // dialogue — number-free like the extras beat, and a dialogue
+  // (not the reveal) even though ticket 2 already had a wrong:
+  // wrong counting is per ticket.
+  await page.getByTestId("mm-choice-17").click();
+  await expect(dialogue).toBeVisible();
+  await expect(dialogue).toHaveAttribute("data-slug", "cross-add-own-extra");
+  await expect(dialogue).toContainText("I added the number's own extra!");
+  await expect(dialogue).not.toContainText(/\b(two|three|twelve|fifteen)\b|\d/);
+  await dialogue.locator("button").first().click(); // tap skips
+  await expect(dialogue).toHaveCount(0);
   await page.getByTestId("mm-choice-18").click();
   await expect(page.getByTestId("mm-answer")).toContainText("13 × 14 = 182");
   await page.getByTestId("mm-next").click();
@@ -210,4 +226,69 @@ test("Ticket to Twelve plays end to end on the drag stage", async ({ page, conte
   await dismissCelebration(page);
   await shot(page, "win-390");
   await expect(page.getByTestId("mental-math-next-puzzle")).toBeVisible();
+});
+
+test("second distinct wrong on a later ticket reveals THAT ticket's answer", async ({
+  page,
+  context,
+}) => {
+  await setup(context);
+  await openPicker(page);
+  const row = page.getByTestId("subject-row-mental-math");
+  await row.scrollIntoViewIfNeeded();
+  test.skip(
+    !(await row.isEnabled()),
+    "Mental Math module is dark (released: false); stage play proof runs on a locally flipped build",
+  );
+  await row.click();
+  const answerCard = page.getByTestId("mental-math-answer-card");
+  await expect(answerCard).toBeVisible();
+  await answerCard.getByRole("button", { name: "8", exact: true }).click();
+  await dismissCelebration(page);
+  await answerCard.getByRole("button", { name: "20", exact: true }).click();
+  await dismissCelebration(page);
+  await page.getByRole("button", { name: "Next case" }).click();
+  await expect(page.getByTestId("mental-math-stage")).toBeVisible();
+
+  // Ticket 1 (11 x 11): one wrong, then solved. The wrong must
+  // not carry into later tickets' counting.
+  await dragTo(page, "mm-chip-extraA", "mm-box-right");
+  await dragTo(page, "mm-chip-extraB", "mm-box-right");
+  await page.getByTestId("mm-choice-2").click();
+  const dialogue = page.getByTestId("mm-dialogue");
+  await expect(dialogue).toBeVisible();
+  await dialogue.locator("button").first().click();
+  await page.getByTestId("mm-choice-1").click();
+  await dragTo(page, "mm-chip-cross", "mm-num-a");
+  await page.getByTestId("mm-choice-12").click();
+  await page.getByTestId("mm-next").click();
+
+  // Ticket 2 (12 x 13): one wrong (dialogue), then solved.
+  await dragTo(page, "mm-chip-extraA", "mm-box-right");
+  await dragTo(page, "mm-chip-extraB", "mm-box-right");
+  await page.getByTestId("mm-choice-5").click();
+  await expect(dialogue).toBeVisible();
+  await dialogue.locator("button").first().click();
+  await page.getByTestId("mm-choice-6").click();
+  await dragTo(page, "mm-chip-cross", "mm-num-a");
+  await page.getByTestId("mm-choice-15").click();
+  await page.getByTestId("mm-next").click();
+
+  // Ticket 3 (13 x 14): first distinct wrong = dialogue again
+  // (count reset per ticket), second distinct wrong = the shell
+  // reveal naming THIS ticket's answer, never 121.
+  await expect(page.getByTestId("mm-question")).toContainText("What is 13 × 14?");
+  await dragTo(page, "mm-chip-extraA", "mm-box-right");
+  await dragTo(page, "mm-chip-extraB", "mm-box-right");
+  await page.getByTestId("mm-choice-7").click();
+  await expect(dialogue).toBeVisible();
+  await expect(page.getByTestId("mental-math-lose-reveal")).toHaveCount(0);
+  await dialogue.locator("button").first().click();
+  await page.getByTestId("mm-choice-22").click();
+  const reveal = page.getByTestId("mental-math-lose-reveal");
+  await expect(reveal).toBeVisible();
+  await expect(page.getByTestId("mental-math-lose-answer")).toContainText(
+    "The answer is 13 × 14 = 182",
+  );
+  await expect(reveal).not.toContainText("121");
 });

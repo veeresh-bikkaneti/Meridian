@@ -1,14 +1,14 @@
 {
   "v": 1,
-  "note": "Mental Math clips: Ticket to Twelve Teacher/Student wrong-answer dialogues (full + stub ladder) and the picker-card riddles. Teacher = default (avocado_v2:vdc_2561), Student = avocado_v2:MAI_01. Encoded 24 kHz mono MP3 at 64 kbps, loudness-normalised to -18 LUFS (true peak -1.5 dBFS) like the other in-app clips. Static files, 0 B bundle; playback claims the shared voice channel (claimVoice) in DialogueBubble.tsx and MentalMathRiddle.tsx. Voice identity (house voice vs Teacher/Student pair) is an open owner ruling; these clips use the pair the approved mockup used.",
+  "note": "Mental Math clips: Ticket to Twelve Teacher/Student wrong-answer dialogues (full + stub ladder; lines are number-free by rule in dialogue-data.ts so one clip set serves every ticket without contradicting the board) and the picker-card riddles. Teacher = default (avocado_v2:vdc_2561), Student = avocado_v2:MAI_01. Encoded 24 kHz mono MP3 at 64 kbps, loudness-normalised to -18 LUFS (true peak -1.5 dBFS) like the other in-app clips. Static files, 0 B bundle; playback claims the shared voice channel (claimVoice) in DialogueBubble.tsx and MentalMathRiddle.tsx. Voice identity (house voice vs Teacher/Student pair) is an open owner ruling; these clips use the pair the approved mockup used.",
   "clips": {
     "case2-extras-not-multiplied": {
       "kind": "dialogue-full",
       "slug": "extras-not-multiplied",
       "lines": 4,
       "file": "case2-extras-not-multiplied.mp3",
-      "duration": 12.44,
-      "lufs": -18.41
+      "duration": 13.64,
+      "lufs": -18.27
     },
     "case2-extras-not-multiplied-stub": {
       "kind": "dialogue-stub",
@@ -23,8 +23,8 @@
       "slug": "cross-add-own-extra",
       "lines": 4,
       "file": "case2-cross-add-own-extra.mp3",
-      "duration": 15.04,
-      "lufs": -18.23
+      "duration": 12.8,
+      "lufs": -18.52
     },
     "case2-cross-add-own-extra-stub": {
       "kind": "dialogue-stub",

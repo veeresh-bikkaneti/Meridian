@@ -6,7 +6,13 @@
  */
 import { it } from "node:test";
 import assert from "node:assert/strict";
-import { TICKET_PROBLEMS, leftChoices, rightChoices, ticketMath } from "./ticket-data.ts";
+import {
+  TICKET_PROBLEMS,
+  leftChoices,
+  rightChoices,
+  ticketMath,
+  ticketWrongOutcome,
+} from "./ticket-data.ts";
 
 it("the three tickets are the approved rows, in order", () => {
   assert.deepEqual(TICKET_PROBLEMS, [
@@ -59,4 +65,22 @@ it("left choices carry the own-extra misconception, carry included", () => {
   const choices = leftChoices({ a: 11, b: 11 });
   assert.equal(new Set(choices).size, choices.length);
   assert.ok(choices.includes(12));
+});
+
+it("wrong counting is per ticket: first = dialogue, second distinct = reveal", () => {
+  const seen = new Set<string>();
+  assert.equal(ticketWrongOutcome(seen, "right-choice-5"), "first");
+  // Repeating the same wrong never reveals.
+  assert.equal(ticketWrongOutcome(seen, "right-choice-5"), "repeat");
+  assert.equal(ticketWrongOutcome(seen, "left-choice-14"), "reveal");
+});
+
+it("a fresh ticket starts the count over (no stale reveal)", () => {
+  const ticket1 = new Set<string>();
+  assert.equal(ticketWrongOutcome(ticket1, "right-choice-3"), "first");
+  // Next ticket dealt: the stage clears the set, so its first
+  // wrong is a dialogue beat again, not the reveal.
+  const ticket2 = new Set<string>();
+  assert.equal(ticketWrongOutcome(ticket2, "right-choice-5"), "first");
+  assert.equal(ticketWrongOutcome(ticket2, "left-choice-14"), "reveal");
 });

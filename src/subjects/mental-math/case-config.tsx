@@ -22,9 +22,11 @@
  * the cluster follows the production rule — the second distinct
  * wrong answer reveals). No trick item carries an act-3 summary, so
  * the hook names no summaries: a reveal shows the supportive line
- * and the answer line alone. On the stage, the first wrong landing
- * plays the Teacher/Student dialogue beat; the second distinct
- * wrong is the shell's reveal.
+ * and the answer line alone. On the stage, wrong counting is per
+ * ticket: the first distinct wrong on a ticket plays the
+ * Teacher/Student dialogue beat; the second distinct wrong on
+ * the same ticket is the shell's reveal, naming that ticket's
+ * answer.
  */
 import { createElement } from "react";
 import type { SubjectCaseConfig } from "../kit/types.ts";

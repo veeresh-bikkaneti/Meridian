@@ -38,6 +38,14 @@ stop at the owner's merge word. Owner-approved mockup 2026-12-10
 - Phones scroll-to-play as approved; shell chrome NOT slimmed in
   this PR (fold captures + slim-chrome follow-up proposal in the
   PR body).
+- Seat-review cure (APPROVE-WITH-NITS): dialogue lines are
+  number-free (dialogue-data.ts, unit-pinned) with both full
+  clips re-rendered in the same voices to house spec, so no line
+  contradicts the ticket on screen; wrong counting is per ticket
+  inside the stage (ticketWrongOutcome) and the shell reveal
+  names the current ticket's answer via the StageContext
+  revealAnswer seam — never an earlier ticket's or the record's
+  anchor answer.
 
 ## Open / not done
 
