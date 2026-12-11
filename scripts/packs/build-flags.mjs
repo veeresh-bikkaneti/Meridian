@@ -36,8 +36,12 @@ export const FLAG_FLOOR_PATH = join(
   "scripts/packs/capitals/flags/flags-verified-floor.json",
 );
 
-/** Per-file hard cap from the design budget (10 KB). */
-export const FLAG_FILE_MAX_BYTES = 10_240;
+/**
+ * Per-file hard cap from the design budget (20 KB). Raised from
+ * 10,240 by the owner on 2026-12-11 (issue #680) to rescue ten more
+ * licence-verified flags inside the unchanged total budget.
+ */
+export const FLAG_FILE_MAX_BYTES = 20_480;
 /** Whole-registry budget ceiling (design estimate ≈110–330 KB total). */
 export const FLAG_TOTAL_MAX_BYTES = 400_000;
 
