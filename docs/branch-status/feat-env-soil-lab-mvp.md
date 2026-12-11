@@ -59,8 +59,17 @@ Gates (final tree, before the proofs' restores):
   released-true run: PASS, gaps=0 (restored to false)
 - Proof-it-fails 1–5 — all went red as required, all
   restored (see the PR `[build]` comment for outputs)
-- Build + entry size — measured against a second
-  fresh main clone (see the PR `[build]` comment)
+- Build + entry size — `build:pages` on both sides,
+  2026-12-11: main (pristine `origin/main` worktree at
+  `d650e78f`) entry JS gzip 323,267 B; branch 323,258 B
+  (9 B under main, within gzip wobble; limit 323,865 B).
+  No soil code in the entry chunk; soil ships as its own
+  lazy chunk. `check:seam-bundle` PASS on both sides.
+  A second fresh clone was started for this comparison
+  but its delivery tripped an execution-risk check, so it
+  was left untouched and the pristine worktree was used
+  instead. Full `prebuild` chain (incl. soil validator)
+  exit 0 on the branch.
 
 ## BLOCKED
 
