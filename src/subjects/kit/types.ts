@@ -78,6 +78,38 @@ export type SubjectCaseConfig = {
    * summary rendering and narration self-gate on that).
    * Absent, every wrong answer behaves exactly as before. */
   loseReveal?: (item: UnitItem, band: AgeGroup) => boolean;
+  /** Optional drag stage (Mental Math's Ticket to Twelve, owner
+   * mockup 2026-12-10): an interactive board that replaces the
+   * clue card + answer card for an item whose move is a gesture,
+   * not a pick. Returning null keeps the standard flow for that
+   * item, so one puzzle can carry a stage while its neighbours
+   * stay choice form.
+   *
+   * The shell keeps owning the page, header, progress, celebration
+   * and the lose-reveal presentation; the stage only reports
+   * landings: `onCorrect` once, when the whole puzzle is solved
+   * (a stage covers every round itself, so it completes the item
+   * outright — no follow-up question follows it), and
+   * `onWrong(value, revealAnswer?)` per wrong landing. Wrong
+   * COUNTING is per round and the stage owns the rounds, so the
+   * stage counts: a landing reported without `revealAnswer` is
+   * feedback only (the stage's own beat), and the landing that
+   * should reveal — the second distinct wrong on the SAME round
+   * — carries `revealAnswer`, the current round's answer as the
+   * shell should name it. That keeps the reveal from ever naming
+   * an earlier round's answer (or the item record's anchor
+   * answer) while a later round is on screen. The stage carries
+   * its own win band; the shell adds the next-puzzle control. */
+  stage?: (item: UnitItem, ctx: StageContext) => ReactNode;
+};
+
+/** What the shell hands a subject's drag stage (see `stage`). */
+export type StageContext = {
+  onCorrect: () => void;
+  onWrong: (value: string, revealAnswer?: string) => void;
+  solved: boolean;
+  reduced: boolean;
+  band: AgeGroup;
 };
 
 export type SubjectModule = {

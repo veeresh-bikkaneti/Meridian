@@ -166,6 +166,7 @@ export function SubjectCase({
   scene,
   resultExtra,
   loseReveal,
+  stage,
   group,
   onExit,
   onCelebrate,
@@ -198,6 +199,11 @@ export function SubjectCase({
   // explanation where one exists. Reset with the case
   // (nextCase); a correct pick never sets it.
   const [loseRevealed, setLoseRevealed] = useState(false);
+  // A drag stage's reveal names the CURRENT round's answer (the
+  // stage counts wrongs per round and hands the answer over with
+  // the revealing landing — kit/types `stage`). Null on the pick
+  // path, where the reveal names the item record's answer.
+  const [stageRevealAnswer, setStageRevealAnswer] = useState<string | null>(null);
   // The supportive line's beat: false while its clip is playing
   // (or waiting to start), true once it has ended or been
   // skipped (sound off, claim denied, clip error, or the ~4s
@@ -341,6 +347,7 @@ export function SubjectCase({
     );
     setPicked(null);
     setLoseRevealed(false);
+    setStageRevealAnswer(null);
     setSupportHeard(false);
     wrongKeysRef.current.clear();
     setPhase("main");
@@ -401,10 +408,10 @@ export function SubjectCase({
       <section className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col px-5 pt-2 pb-8 why-learn-screen subject-case-screen">
         <SiteHeader onHome={onExit} back={backControl} status={null} mute={null} endGame={headerControls} />
         <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-4 text-3xl text-fg">
-          {`${title} case`}
+          {`${title} puzzle`}
         </h1>
         <p className="mt-4 text-fg">
-          No {title.toLowerCase()} case is ready for this age band yet.
+          No {title.toLowerCase()} puzzle is ready for this age band yet.
         </p>
         {/* The shared footer (footer standardization, 2026-11-18),
             here in its Stories-lead form, as on the case screen. */}
@@ -429,6 +436,21 @@ export function SubjectCase({
     // The store's set semantics make a repeat record a no-op.
     if (phase === "main") recordUnitComplete(subjectId, item.id);
     if (phase === "main" && onCelebrate && !hasCelebratedFirstWin()) {
+      markFirstWinCelebrated();
+      onCelebrate({ ...celebrationSpec("mystery-solved", "first-win"), label: "Puzzle solved" });
+    }
+  };
+
+  // A drag stage solves the whole puzzle itself — every round,
+  // including the one the record carries as its follow-up — so its
+  // correct landing completes the item outright: no follow-up
+  // question follows a stage. Progress and celebration are the
+  // shell's, exactly as on the pick path.
+  const onStageCorrect = () => {
+    setPhase("done");
+    setPicked(null);
+    recordUnitComplete(subjectId, item.id);
+    if (onCelebrate && !hasCelebratedFirstWin()) {
       markFirstWinCelebrated();
       onCelebrate(celebrationSpec("mystery-solved", "first-win"));
     }
@@ -479,6 +501,39 @@ export function SubjectCase({
     }
   };
 
+  // The drag stage's wrong landings (kit/types `stage`): the
+  // stage counts distinct wrongs per ROUND (it owns the rounds),
+  // so a landing without a reveal answer is feedback only — the
+  // pick stands for the host, the stage's own beat teaches — and
+  // the landing carrying `revealAnswer` (second distinct wrong
+  // on the same round) fires the same shell reveal as the pick
+  // path, naming that round's answer, never an earlier round's
+  // or the item record's anchor answer.
+  const onStageWrong = (value: string, revealAnswer?: string) => {
+    setPicked(value);
+    if (revealAnswer && phase === "main" && loseReveal) {
+      setStageRevealAnswer(revealAnswer);
+      setLoseRevealed(true);
+      playSupportLine();
+    }
+  };
+
+  // The drag stage slot (kit/types `stage`): when the subject
+  // returns a stage for this item it replaces the clue card, the
+  // answer card and the result band (the stage carries its own
+  // win). The lose reveal still replaces the stage, exactly as
+  // it replaces the answer card.
+  const stageNode =
+    stage && !loseRevealed
+      ? stage(item, {
+          onCorrect: onStageCorrect,
+          onWrong: onStageWrong,
+          solved,
+          reduced,
+          band,
+        })
+      : null;
+
   const nextCase = () => {
     stopSupportPlayback();
     const solvedIds = readSubjectProgress()[subjectId] ?? [];
@@ -491,6 +546,7 @@ export function SubjectCase({
     );
     setPicked(null);
     setLoseRevealed(false);
+    setStageRevealAnswer(null);
     setSupportHeard(false);
     wrongKeysRef.current.clear();
     setPhase("main");
@@ -519,7 +575,7 @@ export function SubjectCase({
           result sections below stays: it is the sanctioned end
           surface, not header/footer chrome. */}
       <SiteHeader onHome={onExit} back={backControl} status={null} mute={null} endGame={headerControls} />
-      <p className="name-eyebrow mt-4">Case file · Why it matters</p>
+      <p className="name-eyebrow mt-4">Puzzles · Why it matters</p>
       <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-1 text-3xl text-fg">
         {`Why Do We Learn This? — ${title}`}
       </h1>
@@ -527,7 +583,7 @@ export function SubjectCase({
         {/* Item 14 (Stream W): the case count rides the shared
             Pill — the one AA count readout — not plain small
             text. The band beside it is the shell's own line. */}
-        <Pill>{`Case ${index + 1} of ${items.length}`}</Pill>
+        <Pill>{`Puzzle ${index + 1} of ${items.length}`}</Pill>
         {` · Ages ${band}`}
       </p>
 
@@ -551,8 +607,19 @@ export function SubjectCase({
         </div>
         {lead ? lead(item, reduced) : null}
         {scene ? scene(item, scenePhase, reduced, band) : null}
-        <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />
-        {solved ? (
+        {stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
+        {stageNode ? (
+          solved && items.length > 1 ? (
+            <button
+              type="button"
+              className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
+              data-testid={`${subjectId}-next-puzzle`}
+              onClick={nextCase}
+            >
+              🔎 Next puzzle
+            </button>
+          ) : null
+        ) : solved ? (
           <section
             aria-label="You solved it"
             className="loop-reveal mode-surface rounded-2xl border p-4"
@@ -579,7 +646,7 @@ export function SubjectCase({
                   className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
                   onClick={nextCase}
                 >
-                  🔎 Next case
+                  🔎 Next puzzle
                 </button>
               ) : null}
               <EndOfFlowHome onHome={onExit} testId="home-button-end" variant="secondary" className="w-full rounded-xl" />
@@ -597,7 +664,7 @@ export function SubjectCase({
               {LOSE_SUPPORT_LINE}
             </p>
             <p className="mt-2 text-fg" data-testid={`${subjectId}-lose-answer`}>
-              The answer is <strong>{answer.correct}</strong> — here's how.
+              The answer is <strong>{stageRevealAnswer ?? answer.correct}</strong> — here's how.
             </p>
             {resultExtra ? resultExtra(item, reduced, band) : null}
             <p className="mt-3 text-fg" data-testid={`${subjectId}-used-in`}>
@@ -610,7 +677,7 @@ export function SubjectCase({
                   className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
                   onClick={nextCase}
                 >
-                  🔎 Next case
+                  🔎 Next puzzle
                 </button>
               ) : null}
               <EndOfFlowHome onHome={onExit} testId="home-button-end" variant="secondary" className="w-full rounded-xl" />
@@ -633,7 +700,7 @@ export function SubjectCase({
             so the answer is not in the tree early, and not on the
             visible lines — those stay plain text. */}
         <p className="sr-only" role="status" data-testid={`${subjectId}-lose-announcer`}>
-          {loseRevealed ? `${LOSE_SUPPORT_LINE} The answer is ${answer.correct} — here's how.` : ""}
+          {loseRevealed ? `${LOSE_SUPPORT_LINE} The answer is ${stageRevealAnswer ?? answer.correct} — here's how.` : ""}
         </p>
       </div>
       {/* No second exit at the bottom: the case's controls live

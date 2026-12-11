@@ -136,7 +136,7 @@ async function filmCase(
   await page.waitForTimeout(6_200);
   await scene.screenshot({ path: `${SHOTS}/${slug}-solved-${PROJECT}.png` });
   if (!isLast) {
-    await page.getByRole("button", { name: /Next case/ }).click();
+    await page.getByRole("button", { name: /Next puzzle/ }).click();
     await expect(page.getByTestId("general-knowledge-answer-card")).toBeVisible();
   }
 }

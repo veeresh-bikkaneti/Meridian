@@ -55,7 +55,11 @@ describe("TD-15.1 lose reveal is focused and announced once", () => {
       "one status region in the case, not two",
     );
     assert.equal(subjectCase.split("aria-live").length - 1, 0, "role=status is the only live channel");
-    const answerSentence = "The answer is ${answer.correct} — here's how.";
+    // A drag stage's reveal names the current round's answer
+    // (stageRevealAnswer); the pick path falls back to the item
+    // record's answer. Either way the sentence is announced once.
+    const answerSentence =
+      "The answer is ${stageRevealAnswer ?? answer.correct} — here's how.";
     assert.equal(
       subjectCase.split(answerSentence).length - 1,
       1,

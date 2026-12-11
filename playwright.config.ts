@@ -486,6 +486,15 @@ export default defineConfig({
       },
     },
     {
+      // Mental Math drag stage + riddle card. Phone width (the
+      // approved mockup's scroll-to-play layout); the riddle test
+      // runs on the dark build, the stage play test skips until
+      // the module flips (see the spec header).
+      name: "mental-math-stage",
+      testMatch: /mental-math-stage\.spec\.ts/,
+      use: { viewport: { width: 390, height: 844 } },
+    },
+    {
       name: "subject-case-navigation",
       testMatch: /subject-case-navigation\.spec\.ts/,
       use: {

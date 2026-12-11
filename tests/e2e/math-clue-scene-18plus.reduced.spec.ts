@@ -148,7 +148,7 @@ test("reduced motion: the share-bar scene also stands still, its summary waits f
         await expect(close).toHaveCount(0);
       }
       await expect(page.getByTestId("math-result")).toBeVisible();
-      await page.getByRole("button", { name: /Next case/ }).click();
+      await page.getByRole("button", { name: /Next puzzle/ }).click();
       await expect(page.getByTestId("math-answer-card")).toBeVisible();
     }
     throw new Error(`never reached ${item}`);

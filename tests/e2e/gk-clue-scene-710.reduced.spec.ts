@@ -154,7 +154,7 @@ test("reduced motion: wave-3 kinds also stand still, summaries wait for a tap", 
         await expect(close).toHaveCount(0);
       }
       await expect(page.getByTestId("general-knowledge-result")).toBeVisible();
-      await page.getByRole("button", { name: /Next case/ }).click();
+      await page.getByRole("button", { name: /Next puzzle/ }).click();
       await expect(page.getByTestId("general-knowledge-answer-card")).toBeVisible();
     }
     throw new Error(`never reached ${item}`);
@@ -194,7 +194,7 @@ test("reduced motion: wave-3 kinds also stand still, summaries wait for a tap", 
     "eiffel-antennas",
     "59 feet of new height",
   );
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("general-knowledge-answer-card")).toBeVisible();
   await pinStill(
     "general-knowledge:mixed:trip-buses",

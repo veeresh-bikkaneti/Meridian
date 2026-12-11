@@ -202,7 +202,7 @@ describe("the Why Learn path (amendment: the page asks itself)", () => {
     assert.ok(guardAt >= 0 && loadAt > guardAt, "the guard stands before the case load");
     assert.ok(open.includes("return;"), "an unset tap starts nothing");
     assert.ok(
-      open.includes("withChunkTimeout(mod.load(), `${mod.title} case screen`)"),
+      open.includes("withChunkTimeout(mod.load(), `${mod.title} puzzle screen`)"),
       "with a band set the tap still loads the tapped subject's own case",
     );
   });

@@ -27,6 +27,8 @@ export type CelebrationOverlayProps = {
   character: CharacterName;
   title: string;
   body: string;
+  /** Eyebrow override (Why Learn: "Puzzle solved"); absent = variant label. */
+  label?: string;
   onDismiss: () => void;
   /**
    * PBI-3: Scout Map disables motion (confetti, float/pop) — treated like
@@ -57,6 +59,7 @@ export function CelebrationOverlay({
   character,
   title,
   body,
+  label,
   onDismiss,
   motionOff = false,
 }: CelebrationOverlayProps): JSX.Element {
@@ -151,7 +154,7 @@ export function CelebrationOverlay({
         >
           <div className="flex items-start justify-between gap-3">
             <p className="text-[11px] tracking-wider text-[#9db3ad] uppercase celebration-child celebration-child-1">
-              {CELEBRATION_VARIANT_LABEL[variant]}
+              {label ?? CELEBRATION_VARIANT_LABEL[variant]}
             </p>
             <button
               type="button"

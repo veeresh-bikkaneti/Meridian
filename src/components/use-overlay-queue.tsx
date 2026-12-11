@@ -40,6 +40,7 @@ export function useOverlayQueue(mapMode: string) {
       character={celebration.character}
       title={celebration.title}
       body={celebration.body}
+      label={celebration.label}
       onDismiss={dismissCelebration}
       // PBI-3: Scout Map disables motion — no confetti, same calm card.
       motionOff={mapMode === "scout"}
