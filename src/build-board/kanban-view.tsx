@@ -54,6 +54,7 @@ import {
   type KanbanRefresh,
 } from "./kanban-live";
 import { Gauges } from "./gauges";
+import { humanTitle, selectVisibleExtras } from "./live-extras";
 import { beginMotion, endMotion, motionSettled } from "./motion-budget";
 import snapshotJson from "./kanban.json";
 import "./kanban.css";
@@ -274,7 +275,7 @@ function LiveCard({ item, laneLabel }: { item: DerivedCard; laneLabel: string })
             ) : (
               <span className="kb-num">Unnumbered</span>
             )}{" "}
-            {item.title}
+            {humanTitle(item.title, item.prs[0]?.number)}
           </div>
           {item.seatTags.length > 0 ? (
             <div className="kb-seat-tags">
@@ -483,7 +484,14 @@ export function KanbanView() {
    * the ledger, the PR number map and the live window, with
    * stories and tasks counted separately — never the window
    * length, which capped both at the number of derived cards. */
-  const census = useMemo(() => boardCensus(snapshot, items), [snapshot, items]);
+  /* GitHub-only cards the board shows, and the hidden counts the
+   * muted line under the columns reports (BOARD-1). The census
+   * reads the shown cards so header counts match the columns. */
+  const { shown: extras, hidden: hiddenExtras } = useMemo(
+    () => selectVisibleExtras(unledgeredCards(items, subtasks)),
+    [items, subtasks],
+  );
+  const census = useMemo(() => boardCensus(snapshot, extras), [snapshot, extras]);
   const laneCountsFor = (key: Lane | "all") => {
     if (mode === "live") {
       const c = census[key];
@@ -508,10 +516,6 @@ export function KanbanView() {
   const liveStories = snapshot.stories.filter(
     (story) => lane === "all" || story.lane === lane,
   );
-  /* Derived cards with no ledger row: a card whose id matches a
-   * ledger subtask num is folded into that subtask, not shown
-   * twice. */
-  const extras = useMemo(() => unledgeredCards(items, subtasks), [items, subtasks]);
   /* In free-to-claim mode the matching stories render
    * auto-expanded; outside it, expansion is the reader's own.
    * Live mode never auto-expands: the button is hidden there. */
@@ -680,6 +684,18 @@ export function KanbanView() {
             })
           )}
         </div>
+        {mode === "live" &&
+        hiddenExtras.branchOnly + hiddenExtras.closedUnmerged + hiddenExtras.olderDone > 0 ? (
+          <p className="kb-count-note kb-hidden-note">
+            Hidden to keep the board readable: {hiddenExtras.olderDone} older finished pull
+            request{hiddenExtras.olderDone === 1 ? "" : "s"}, {hiddenExtras.branchOnly}{" "}
+            branch{hiddenExtras.branchOnly === 1 ? "" : "es"} without a pull request and{" "}
+            {hiddenExtras.closedUnmerged} closed without merging.{" "}
+            <a href="https://github.com/veeresh-bikkaneti/Meridian/pulls">
+              See every pull request on GitHub
+            </a>
+          </p>
+        ) : null}
       </div>
     </div>
   );

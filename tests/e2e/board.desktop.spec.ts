@@ -22,16 +22,37 @@ import { serveBuiltArtifact } from "./helpers";
  * the coverage line, and the partial-coverage fallback. No test in
  * this file ever reaches the real GitHub.
  *
- * The player-visible baseline is locked (board cleanup, 2026-11-16):
- * 37 stories, 24 done / 4 in progress / 9 not started, exactly 8
- * bonds (the recorded waits). Every recorded wait is satisfied
- * today, so no story is waiting — the waiting behaviour is covered
- * below against a fulfilled file that re-opens one wait.
+ * Counts are read from the published file itself, never retyped
+ * literals (BOARD-1): the board must render exactly what
+ * public/board-status.json + public/board-links.json say.
  */
 test.setTimeout(180_000);
 
 const BOARD_URL = "http://127.0.0.1:4123/Meridian/board?idle-ms=3600000";
 const FRONTIER_SLUG = "pair-art-sheets-and-endings";
+
+interface PublishedStoryShape { slug: string; status: string; comingAfter?: string }
+interface PublishedShape {
+  counts: { done: number; inProgress: number; notStarted: number; total: number };
+  bonds: { fromSlug: string; toSlug: string }[];
+  epics: { features: { id: string; stories: PublishedStoryShape[] }[] }[];
+}
+const PUBLISHED = JSON.parse(
+  readFileSync("public/board-status.json", "utf8"),
+) as PublishedShape;
+const LINKS = JSON.parse(readFileSync("public/board-links.json", "utf8")) as {
+  stories: Record<string, { records: number[] }>;
+};
+const FEATURES = PUBLISHED.epics.flatMap((e) => e.features);
+const countsLine = (c: PublishedShape["counts"]) => [
+  `${c.done} of ${c.total} steps finished`,
+  `${c.inProgress} being built`,
+  `${c.notStarted} not started yet`,
+];
+/** Stories record 430 proves: reopening it moves each Done -> In progress. */
+const MOVED_BY_430 = Object.values(LINKS.stories).filter((entry) =>
+  entry.records.includes(430),
+).length;
 const WAITING_SLUG = "truce-pennant-port";
 const WAITING_FOR_TITLE = "Clues arrive one at a time, one voice at a time";
 
@@ -78,10 +99,10 @@ test("trail: snapshot picture, honestly labelled, when the live check cannot com
   });
   await openBoard(page);
 
-  await expect(page.getByTestId("board-counts-line")).toContainText("24 of 37 steps finished");
-  await expect(page.getByTestId("board-counts-line")).toContainText("4 being built");
-  await expect(page.getByTestId("board-counts-line")).toContainText("9 not started yet");
-  await expect(page.getByTestId("v3-story-stop")).toHaveCount(37);
+  for (const line of countsLine(PUBLISHED.counts)) {
+    await expect(page.getByTestId("board-counts-line")).toContainText(line);
+  }
+  await expect(page.getByTestId("v3-story-stop")).toHaveCount(PUBLISHED.counts.total);
 
   // The live check ran — the beforeEach aborts GitHub, so it cannot
   // complete — and the board says so plainly. The snapshot stays on
@@ -129,21 +150,46 @@ test("cleanup: life pills carry the delivered %, stories sit in their four group
   await page.setViewportSize({ width: 1280, height: 900 });
   await openBoard(page);
 
-  // One life pill per feature card (9 features), % = done ÷ total.
-  await expect(page.locator(".v3-life")).toHaveCount(9);
+  // One life pill per feature card, % = done ÷ total.
+  await expect(page.locator(".v3-life")).toHaveCount(FEATURES.length);
+  const first = FEATURES[0];
+  const firstDone = first.stories.filter((story) => story.status === "done").length;
+  const firstPct = Math.round((firstDone / first.stories.length) * 100);
   await expect(page.locator(".v3-life").first()).toHaveAttribute(
     "aria-label",
-    "33% delivered — 1 of 3 steps done",
+    `${firstPct}% delivered — ${firstDone} of ${first.stories.length} steps done`,
   );
-  await expect(page.locator(".v3-life-pct").first()).toHaveText("33%");
-  // Maths and Story Journals are finished: their pills read 100%.
-  await expect(page.locator(".v3-life[aria-label^='100% delivered']")).toHaveCount(2);
+  await expect(page.locator(".v3-life-pct").first()).toHaveText(`${firstPct}%`);
+  // A finished feature's pill reads 100%.
+  const finishedFeatures = FEATURES.filter((f) =>
+    f.stories.every((story) => story.status === "done"),
+  ).length;
+  await expect(page.locator(".v3-life[aria-label^='100% delivered']")).toHaveCount(
+    finishedFeatures,
+  );
 
   // Four named groups per feature, but a group with no stories
-  // renders no row at all (item 26): 18 of the 36 possible rows
-  // exist today. Every recorded wait is satisfied, so Blocked is
-  // one of the missing rows — no section, no "nothing here" line.
-  await expect(page.getByTestId("v3-story-group")).toHaveCount(18);
+  // renders no row at all (item 26). Every recorded wait is
+  // satisfied, so Blocked is one of the missing rows — no
+  // section, no "nothing here" line.
+  const statusBySlug = new Map(
+    FEATURES.flatMap((f) => f.stories.map((story) => [story.slug, story.status] as const)),
+  );
+  const groupRows = FEATURES.reduce((rows, feature) => {
+    const groups = new Set(
+      feature.stories.map((story) =>
+        story.status === "done"
+          ? "completed"
+          : PUBLISHED.bonds.some(
+                (b) => b.fromSlug === story.slug && statusBySlug.get(b.toSlug) !== "done",
+              )
+            ? "blocked"
+            : story.status,
+      ),
+    );
+    return rows + groups.size;
+  }, 0);
+  await expect(page.getByTestId("v3-story-group")).toHaveCount(groupRows);
   await expect(page.locator('[data-testid="v3-story-group"][data-group="blocked"]')).toHaveCount(0);
   await expect(page.locator(".board-v3")).not.toContainText("Nothing waiting right now");
   // The frontier story sits in its feature's In progress group.
@@ -216,10 +262,10 @@ test("molecular map: bonds == recorded waits, budgets from the renderer, mirror 
   await openBoard(page);
   await page.getByTestId("board-nav-map").click();
   await expect(page.getByTestId("v3-you-are-here")).toContainText("All of Meridian");
-  await expect(page.getByTestId("v3-mirror-story")).toHaveCount(37);
+  await expect(page.getByTestId("v3-mirror-story")).toHaveCount(PUBLISHED.counts.total);
 
   const stage = page.getByTestId("v3-map-stage");
-  await expect(stage).toHaveAttribute("data-bond-count", "8");
+  await expect(stage).toHaveAttribute("data-bond-count", String(PUBLISHED.bonds.length));
   const fallback = page.getByTestId("v3-webgl-fallback");
   if (await fallback.isVisible().catch(() => false)) {
     await expect(fallback).toContainText("3D needs WebGL — showing list view");
@@ -382,7 +428,7 @@ test("reduced motion: animation windows rest at their end poses", async ({ page 
 test("390px: trail renders, no sideways scroll", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openBoard(page);
-  await expect(page.getByTestId("v3-story-stop")).toHaveCount(37);
+  await expect(page.getByTestId("v3-story-stop")).toHaveCount(PUBLISHED.counts.total);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
@@ -578,9 +624,14 @@ test.describe("live feed", () => {
     expect(updatedLine).not.toContain("linked record");
     expect(updatedLine).not.toContain("Checked just now");
     await expect(page.getByTestId("board-live-note")).toHaveCount(0);
-    await expect(page.getByTestId("board-counts-line")).toContainText("22 of 37 steps finished");
-    await expect(page.getByTestId("board-counts-line")).toContainText("6 being built");
-    await expect(page.getByTestId("board-counts-line")).toContainText("9 not started yet");
+    for (const line of countsLine({
+      done: PUBLISHED.counts.done - MOVED_BY_430,
+      inProgress: PUBLISHED.counts.inProgress + MOVED_BY_430,
+      notStarted: PUBLISHED.counts.notStarted,
+      total: PUBLISHED.counts.total,
+    })) {
+      await expect(page.getByTestId("board-counts-line")).toContainText(line);
+    }
 
     const blockedStop = page.locator(
       `[data-testid="v3-story-group"][data-group="blocked"] [data-testid="v3-story-stop"][data-slug="${WAITING_SLUG}"]`,
@@ -599,7 +650,7 @@ test.describe("live feed", () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     // Page 1 covers only the first 10 wanted records; page 2 is short
-    // and adds none; issues are empty. Coverage 10 of 31 is not a
+    // and adds none; issues are empty. Partial coverage is not a
     // live check — the snapshot stays, labelled.
     const partial = new Map([...capturedStates()].slice(0, 10));
     await page.route(PULLS_GLOB, async (route) => {
@@ -618,7 +669,9 @@ test.describe("live feed", () => {
     await openBoard(page);
 
     await expect(page.getByTestId("board-live-note")).toBeVisible();
-    await expect(page.getByTestId("board-counts-line")).toContainText("24 of 37 steps finished");
+    await expect(page.getByTestId("board-counts-line")).toContainText(
+      countsLine(PUBLISHED.counts)[0],
+    );
     const updated = await page.getByTestId("board-updated-line").innerText();
     expect(updated).toMatch(/^Updated /);
     expect(updated).not.toContain("Live from GitHub");
@@ -743,8 +796,8 @@ test("v4 trail: features first, stories inside, traveller on the trail, no inter
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openBoard(page);
-  // The stops on the trail are the 9 player-facing features.
-  await expect(page.locator(".v4-panel")).toHaveCount(9);
+  // The stops on the trail are the player-facing features.
+  await expect(page.locator(".v4-panel")).toHaveCount(FEATURES.length);
   await expect(page.getByTestId("board-progress-line")).toContainText("ON THE TRAIL");
   await expect(page.locator(".v4-traveller")).toBeAttached();
   // No dev language, no internal epic anywhere on the trail.
@@ -753,10 +806,12 @@ test("v4 trail: features first, stories inside, traveller on the trail, no inter
   expect(bodyText).not.toContain("How Meridian Is Made");
   expect(bodyText).not.toContain("Subject registry");
   expect(bodyText.toLowerCase()).not.toContain("in code");
-  // Stories live inside: Maths opens to its five player-words parts.
+  // Stories live inside: Maths opens to its player-words parts.
   await page.getByTestId("board-feature-toggle-maths").click();
   const maths = page.locator("#v4-stories-maths");
   await expect(maths).toContainText("Number games — counting, ordering and patterns");
   await expect(maths).toContainText("Holmes & Watson join the Maths cases");
-  await expect(maths.locator('[data-testid="v3-story-stop"]')).toHaveCount(5);
+  await expect(maths.locator('[data-testid="v3-story-stop"]')).toHaveCount(
+    FEATURES.find((f) => f.id === "maths")!.stories.length,
+  );
 });
