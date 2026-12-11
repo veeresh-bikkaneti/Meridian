@@ -112,7 +112,8 @@ describe("the flipped gate covers every item that has a solved summary on this b
 
   it("for each covered item the answer line is built from that item's own correct answer", () => {
     // SubjectCase's reveal line (pinned in the fair-share suite) is
-    // "The answer is <strong>{answer.correct}</strong> — here's how."
+    // "The answer is <strong>{stageRevealAnswer ?? answer.correct}</strong>
+    // — here's how." (stageRevealAnswer is null off the drag stage)
     // — so for every covered item the line it will show is:
     for (const item of COVERED) {
       const answer = MATH_ANSWERS[item.id];
@@ -216,8 +217,11 @@ describe("items without a summary system on this base stay off the path", () => 
 });
 
 describe("the shared safeguards hold for every newly covered item", () => {
-  it("the reveal is set only on the wrong-answer path, on the entry question — one setter call site", () => {
-    assert.equal(subjectCase.split("setLoseRevealed(true)").length - 1, 1);
+  it("the reveal is set only on the wrong-answer path, on the entry question — two setter call sites", () => {
+    // Pick path (onWrong) and drag-stage path (onStageWrong, which
+    // counts per round and names that round's answer); no other
+    // code may set the reveal.
+    assert.equal(subjectCase.split("setLoseRevealed(true)").length - 1, 2);
     assert.ok(subjectCase.includes("const [loseRevealed, setLoseRevealed] = useState(false);"));
     const start = subjectCase.indexOf("const onWrong = (value: string, key: string) => {");
     const onWrong = subjectCase.slice(start, subjectCase.indexOf("const pick =", start));
@@ -244,9 +248,12 @@ describe("the shared safeguards hold for every newly covered item", () => {
   });
 
   it("pre-pick render names nothing of the reveal (answer-blindness)", () => {
+    // The stage slot (Mental Math drag stage) sits between the clue
+    // and the solved branch now; the pre-pick path ends where the
+    // stage/result ternary begins. Same assertion as before.
     const setup = subjectCase.slice(
       subjectCase.indexOf("{lead ? lead(item, reduced) : null}"),
-      subjectCase.indexOf("{solved ? ("),
+      subjectCase.indexOf("{stageNode ? ("),
     );
     assert.ok(!setup.includes("lose"), "the pre-pick render path names nothing of the reveal");
     for (const item of COVERED) {

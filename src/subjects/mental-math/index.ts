@@ -4,8 +4,9 @@
  * Discovered by src/subjects/kit/registry.ts from this folder. It is
  * `released: false`: the module ships dark (the house switch — the
  * flip is a one-line `released: true` change through the normal
- * pipeline, on the owner's word) while the trick stage, the dialogue
- * system and the card's own still are still to land. The picker plan
+ * pipeline, on the owner's word) while the card's own still and the flip-time scene ruling are
+ * still to land (the Ticket to Twelve drag stage, its dialogue
+ * beat and the card's riddle line landed dark, 2026-12-10). The picker plan
  * already carries the row, so the card shows as "Coming soon" until
  * the flip. The case flow is reached through the "Why Do We Learn
  * This?" Home card and the subject picker once released. three.js is
