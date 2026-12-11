@@ -163,7 +163,7 @@ export function ProgressDashboard({
     <div data-testid="progress-dashboard" data-band={band}>
       <div className="screen-hero mode-card mt-4 overflow-hidden">
         <div className="screen-hero-band px-5 pt-1 pb-5">
-          <p className="name-eyebrow mt-4">Case file · Why it matters</p>
+          <p className="name-eyebrow mt-4">Puzzles · Why it matters</p>
           <h1 ref={headingRef} tabIndex={-1} className="mode-title text-3xl text-fg mt-1">
             Your progress
           </h1>
@@ -214,10 +214,10 @@ export function ProgressDashboard({
                         variant="secondary"
                         className="min-h-11 rounded-full"
                         data-testid={`dashboard-resume-${block.id}`}
-                        aria-label={`Resume ${block.title}, Case ${block.resumeCase} of ${block.total}, Ages ${band}`}
+                        aria-label={`Resume ${block.title}, Puzzle ${block.resumeCase} of ${block.total}, Ages ${band}`}
                         onClick={() => onResume(block.module!)}
                       >
-                        {`Resume · Case ${block.resumeCase} of ${block.total}`}
+                        {`Resume · Puzzle ${block.resumeCase} of ${block.total}`}
                       </Button>
                       <BandStartOverControl
                         subjectTitle={block.title}

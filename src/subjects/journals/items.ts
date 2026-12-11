@@ -492,7 +492,7 @@ export const JOURNAL_RECORDS: SubjectItem[] = [
     "group": "18+",
     "objective": "After this, an adult can compute a practice height as ground distance times the tangent of the angle, and can say that Aconcagua's published heights do not agree, shown by the practice product and a correct post-clip tap.",
     "standard": "UNVERIFIED",
-    "why": "Surveyors can find a height from a ground distance and an angle. Published heights for this peak disagree, so this case uses a practice triangle, not the peak's height. How tall is the practice triangle?",
+    "why": "Surveyors can find a height from a ground distance and an angle. Published heights for this peak disagree, so this puzzle uses a practice triangle, not the peak's height. How tall is the practice triangle?",
     "buildsOn": [],
     "useElsewhere": [
       "Finding a height from a distance and an angle, like a ramp."
@@ -617,7 +617,7 @@ const WHY_OVERRIDE: Record<string, string> = {
   "modern-world:hearts-content-cable:stretch":
     "A length of cable was laid in 14 days. Which of the listed figures is closest to the miles per day?",
   "people-places:aconcagua-height":
-    "Surveyors can find a height from a ground distance and an angle. Published heights for this peak disagree, so this case uses a practice triangle, not the peak's height. How tall is the practice triangle?",
+    "Surveyors can find a height from a ground distance and an angle. Published heights for this peak disagree, so this puzzle uses a practice triangle, not the peak's height. How tall is the practice triangle?",
 };
 
 /** Where an item's caption file lives, relative to docs/scaling/journals. */

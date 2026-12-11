@@ -6,7 +6,7 @@
  * scoped to ONE age band — the band currently set globally. The
  * numbers come from bandProgress (subject-progress.ts), the same
  * derivation the picker cards use, so the dashboard's "N of M
- * solved" and "Resume · Case K of M" can never disagree with the
+ * solved" and "Resume · Puzzle K of M" can never disagree with the
  * card's. There is deliberately no cross-band total and no
  * subject-level aggregate here: other bands' solved ids are not
  * counted, listed, or named anywhere in a block.

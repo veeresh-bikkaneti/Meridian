@@ -140,6 +140,13 @@ export type CelebrationSpec = {
   character: CharacterName;
   title: string;
   body: string;
+  /**
+   * Eyebrow override for a surface whose units are not detective
+   * cases (Why Learn puzzles, owner ruling 2026-12-10). Absent, the
+   * overlay uses the variant's label ("Case closed" for
+   * mystery-solved) — detective surfaces unchanged.
+   */
+  label?: string;
 };
 
 /** Compose an overlay-ready spec from the copy table's moment entries. */

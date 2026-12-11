@@ -302,7 +302,7 @@ export default function SubjectPicker({
       return;
     }
     setOpenFailed(null);
-    withChunkTimeout(mod.load(), `${mod.title} case screen`)
+    withChunkTimeout(mod.load(), `${mod.title} puzzle screen`)
       .then((loaded) => {
         setOpened({ title: mod.title, config: loaded.default });
       })
@@ -367,7 +367,7 @@ export default function SubjectPicker({
       <div className="screen-hero mode-card mt-4 overflow-hidden">
         <WhyLearnHero />
         <div className="screen-hero-band px-5 pt-1 pb-5">
-          <p className="name-eyebrow mt-4">Case file · Why it matters</p>
+          <p className="name-eyebrow mt-4">Puzzles · Why it matters</p>
           <h1 ref={headingRef} tabIndex={-1} className="mode-title text-3xl text-fg mt-1">
             Why Do We Learn This?
           </h1>
@@ -472,11 +472,11 @@ export default function SubjectPicker({
                     <Icon className="size-5" />
                   </span>
                   {/* Decorative beside the badge (the eyebrow above
-                      already says "Case file"): aria-hidden so each
+                      already says "Puzzles"): aria-hidden so each
                       card's accessible name still starts with the
                       subject's own name, as it did before. */}
                   <span className="wl-card-kicker" aria-hidden="true">
-                    {row.id === "journals" && ready ? "Latest journal entry" : `Case file · ${row.title}`}
+                    {row.id === "journals" && ready ? "Latest journal entry" : `Puzzles · ${row.title}`}
                   </span>
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col [overflow-wrap:anywhere]">
@@ -486,7 +486,7 @@ export default function SubjectPicker({
                       className="why-learn-chip wl-chip-stamp"
                       style={{ "--rise-delay": riseDelay } as CSSProperties}
                     >
-                      {ready ? `${row.caseCount} ${row.caseCount === 1 ? "case" : "cases"}` : "Coming soon"}
+                      {ready ? `${row.caseCount} ${row.caseCount === 1 ? "puzzle" : "puzzles"}` : "Coming soon"}
                     </span>
                   </span>
                   <span className="mt-1 text-sm text-muted">
@@ -503,13 +503,13 @@ export default function SubjectPicker({
                     {ready ? (
                       hasBandProgress ? (
                         <>
-                          {`Resume · Case ${progress.resumeCase}`}
+                          {`Resume · Puzzle ${progress.resumeCase}`}
                           <span className="wl-resume-of">{` of ${progress.total}`}</span>
                           <ArrowRight className="size-3.5" aria-hidden="true" focusable="false" />
                         </>
                       ) : (
                         <>
-                          Open case
+                          Open puzzle
                           <ArrowRight className="size-3.5" aria-hidden="true" focusable="false" />
                         </>
                       )

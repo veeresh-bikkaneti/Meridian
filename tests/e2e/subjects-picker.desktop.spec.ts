@@ -78,16 +78,16 @@ test("picker lists Math and Journals ready for 10-18", async ({ page, context })
   await expect(math).toContainText("Math");
   // The 10-18 dealing counts every math unit for the band
   // (pickerRows over the registry units): 28 today. This pin
-  // read "3 cases" from the first playable slice and was stale
+  // read "3 puzzles" from the first playable slice and was stale
   // on main — it failed there too (measured on unmodified main,
-  // 2026-11-18: the card shows "28 cases"). Corrected to the
+  // 2026-11-18: the card shows "28 puzzles"). Corrected to the
   // app's actual dealing; the count is the assertion.
-  await expect(math).toContainText("28 cases");
+  await expect(math).toContainText("28 puzzles");
   // Journals (Stream D, PR D1) is playable: 7 cases for 10-18.
   const journals = page.getByTestId("subject-row-journals");
   await expect(journals).toBeEnabled();
   await expect(journals).toContainText("Journals");
-  await expect(journals).toContainText("7 cases");
+  await expect(journals).toContainText("7 puzzles");
   expect(errors).toEqual([]);
 });
 

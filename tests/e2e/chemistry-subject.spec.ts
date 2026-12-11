@@ -82,7 +82,7 @@ async function solve(page: Page, choice: string) {
 }
 
 async function nextCase(page: Page, itemId: string) {
-  await page.getByRole("button", { name: "Next case" }).click();
+  await page.getByRole("button", { name: "Next puzzle" }).click();
   await expect(page.getByTestId("chemistry-case")).toHaveAttribute("data-item", itemId);
 }
 

@@ -105,7 +105,7 @@ async function solveForwardTo(page: Page, item: string) {
       .click();
     await dismissCelebration(page);
     await expect(page.getByTestId("chemistry-result")).toBeVisible();
-    await page.getByRole("button", { name: /Next case/ }).click();
+    await page.getByRole("button", { name: /Next puzzle/ }).click();
     await expect(page.getByTestId("chemistry-answer-card")).toBeVisible();
   }
   throw new Error(`never reached ${item}`);
@@ -164,7 +164,7 @@ test("reduced motion: the other reactions kinds also stand still", async ({
   const errors = watchErrors(page);
   await openCase(page);
   await pinStill(page, "chemistry:reactions:new-look", "bubble-reaction", "It might be a new substance");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("chemistry-answer-card")).toBeVisible();
   await pinStill(page, "chemistry:reactions:rust", "rust-change", "turns to rust");
   expect(errors).toEqual([]);
@@ -178,10 +178,10 @@ test("reduced motion: ages 18+ kinds stand still, summaries wait for a tap", asy
   const errors = watchErrors(page);
   await openCase(page);
   await pinStill(page, "chemistry:reactions:rate", "glow-rate", "The one in warm water", true);
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("chemistry-answer-card")).toBeVisible();
   await pinStill(page, "chemistry:reactions:mass", "atom-tally", "The same count on both sides");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("chemistry-answer-card")).toBeVisible();
   await pinStill(page, "chemistry:reactions:explain", "column-cousins", "It reacts in a similar way");
   expect(errors).toEqual([]);

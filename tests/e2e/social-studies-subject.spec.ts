@@ -77,7 +77,7 @@ async function solveAndNext(page: Page, correctLabel: string) {
     .click();
   await dismissCelebration(page);
   await expect(page.getByTestId("social-studies-result")).toBeVisible();
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
 }
 
 async function dismissCelebration(page: Page) {

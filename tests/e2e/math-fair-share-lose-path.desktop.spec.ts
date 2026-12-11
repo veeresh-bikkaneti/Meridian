@@ -111,7 +111,7 @@ async function solveForwardTo(page: Page, item: string) {
       .click();
     await dismissCelebration(page);
     await expect(page.getByTestId("math-result")).toBeVisible();
-    await page.getByRole("button", { name: /Next case/ }).click();
+    await page.getByRole("button", { name: /Next puzzle/ }).click();
     await expect(page.getByTestId("math-answer-card")).toBeVisible();
   }
   throw new Error(`never dealt ${item}`);
@@ -177,7 +177,7 @@ test("second wrong pick on fair-share reveals the answer line, then the solved s
   // AMENDED by the gate flip: the very next case (unknown-factor)
   // carries a summary too, so its second distinct wrong pick now
   // reveals the same way — it is no longer a no-reveal control.
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("math-case")).toHaveAttribute(
     "data-item",
     "math-number:division:unknown-factor",

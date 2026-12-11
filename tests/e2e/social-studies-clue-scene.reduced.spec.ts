@@ -103,7 +103,7 @@ async function solveForwardTo(page: Page, item: string) {
       .click();
     await dismissCelebration(page);
     await expect(page.getByTestId("social-studies-result")).toBeVisible();
-    await page.getByRole("button", { name: /Next case/ }).click();
+    await page.getByRole("button", { name: /Next puzzle/ }).click();
     await expect(page.getByTestId("social-studies-answer-card")).toBeVisible();
   }
   throw new Error(`never reached ${item}`);
@@ -159,10 +159,10 @@ test("reduced motion: the other ages 7-10 kinds also stand still", async ({ page
   const errors = watchErrors(page);
   await openCase(page);
   await pinStill(page, "social-studies:route:count-the-steps", "route-steps", "40 km");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("social-studies-answer-card")).toBeVisible();
   await pinStill(page, "social-studies:route:trip-clock", "trip-clock", "3 hours");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("social-studies-answer-card")).toBeVisible();
   await pinStill(page, "social-studies:place:compass-clue", "compass-clue", "North-east of the fountain");
   expect(errors).toEqual([]);
@@ -173,16 +173,16 @@ test("reduced motion: ages 10-18 kinds stand still", async ({ page, context }) =
   const errors = watchErrors(page);
   await openCase(page);
   await pinStill(page, "social-studies:region:density", "town-density", "Town A", true);
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("social-studies-answer-card")).toBeVisible();
   await pinStill(page, "social-studies:route:scale-ratio", "trail-scale", "3.5 km");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("social-studies-answer-card")).toBeVisible();
   await pinStill(page, "social-studies:route:travel-time", "travel-time", "6 hours");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("social-studies-answer-card")).toBeVisible();
   await pinStill(page, "social-studies:route:fastest-or-shortest", "two-roads", "the valley road");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("social-studies-answer-card")).toBeVisible();
   await pinStill(page, "social-studies:compare:time-zones", "zone-clocks", "2 am the next day");
   expect(errors).toEqual([]);
@@ -193,10 +193,10 @@ test("reduced motion: ages 18+ kinds stand still, summaries wait for a tap", asy
   const errors = watchErrors(page);
   await openCase(page);
   await pinStill(page, "social-studies:region:flat-map-area", "flat-map", "Africa is far bigger", true);
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("social-studies-answer-card")).toBeVisible();
   await pinStill(page, "social-studies:route:great-circle", "great-circle", "shortest route on the round Earth");
-  await page.getByRole("button", { name: /Next case/ }).click();
+  await page.getByRole("button", { name: /Next puzzle/ }).click();
   await expect(page.getByTestId("social-studies-answer-card")).toBeVisible();
   await pinStill(page, "social-studies:compare:trip-cost", "trip-cost", "the free road, by $3");
   expect(errors).toEqual([]);
