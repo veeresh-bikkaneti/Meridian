@@ -205,6 +205,7 @@ function givensOf(d: ClueSceneDescription): number[] {
       );
     case "zero-line":
     case "cable-landing":
+    case "tape-check":
       return [];
   }
 }
@@ -386,6 +387,8 @@ function stepCountOf(d: ClueSceneDescription): number {
       return 3; // the brass line, the dome, the ring and tick
     case "cable-landing":
       return 3; // the cable runs on, the landing pin, the ring and tick
+    case "tape-check":
+      return 3; // the tape laid again, the fresh pin, the ring and tick
   }
 }
 
@@ -396,10 +399,10 @@ describe("clue scene descriptions", () => {
     for (const id of ALL_IDS) {
       assert.ok(clueSceneFor(id), `${id} has a scene`);
     }
-    // Ages 18+ coverage (two of the band's three items; the held
-    // survey-check item carries none) is pinned by the wave-3
-    // block below.
-    assert.equal(clueSceneFor("math-applied:measure:survey-check"), null);
+    // Ages 18+ coverage (all three of the band's items, since
+    // wave 5 animated the last held one) is pinned by the wave-3
+    // and wave-5 blocks below.
+    assert.ok(clueSceneFor("math-applied:measure:survey-check"));
   });
 
   it("never carries the answer before the pick", () => {
@@ -569,12 +572,12 @@ describe("clue scene descriptions", () => {
 
 /* ── Wave 3: Math ages 18+ ─────────────────────────────────────
    The same contract as the earlier blocks, for the band's two
-   covered items (the band deals three; the third,
-   math-applied:measure:survey-check, is held by the inventory —
-   scene-resistant, owner's word only — and must never gain a
-   description). mental-strategies reuses split-product (its 24
-   rows draw on the kind's compact many-rows branch);
-   combine-shares introduces share-bar. */
+   narrated items (the band deals three; the third,
+   math-applied:measure:survey-check, was held text-only until
+   wave 5 animated it — its animation-only contract is pinned
+   by the wave-5 block below). mental-strategies reuses
+   split-product (its 24 rows draw on the kind's compact
+   many-rows branch); combine-shares introduces share-bar. */
 
 const BAND3_DEALT = itemsForGroup("18+").map((item) => item.id);
 const BAND3_IDS = [
@@ -588,16 +591,15 @@ const BAND3_CLOSING: Record<string, string> = {
 };
 
 describe("clue scene descriptions — wave 3 (ages 18+)", () => {
-  it("covers exactly the two covered 18+ items; the held item stays scene-less", () => {
+  it("covers the two narrated 18+ items; the registry is exact", () => {
     assert.equal(BAND3_DEALT.length, 3);
     assert.ok(BAND3_DEALT.includes("math-applied:measure:survey-check"));
     for (const id of BAND3_IDS) {
       assert.ok(clueSceneFor(id), `${id} has a scene`);
     }
-    assert.equal(clueSceneFor("math-applied:measure:survey-check"), null);
     assert.deepEqual(
       Object.keys(MATH_CLUE_SCENES).sort(),
-      [...ALL_IDS, ...BAND2_IDS, ...BAND3_IDS, ...BAND4_IDS].sort(),
+      [...ALL_IDS, ...BAND2_IDS, ...BAND3_IDS, ...BAND4_IDS, ...BAND5_IDS].sort(),
     );
   });
 
@@ -816,8 +818,8 @@ describe("clue scene descriptions — wave 2 (ages 10-18)", () => {
       [...ALL_IDS, ...BAND2_IDS].every((id) => clueSceneFor(id)),
       "every 7-10 and wave-2 item has a scene",
     );
-    // The held 18+ item stays description-free.
-    assert.equal(clueSceneFor("math-applied:measure:survey-check"), null);
+    // The once-held 18+ item carries a scene since wave 5.
+    assert.ok(clueSceneFor("math-applied:measure:survey-check"));
   });
 
   it("never carries the answer before the pick", () => {
@@ -989,8 +991,8 @@ describe("clue scene descriptions — wave 4 (ages 10-18, completed)", () => {
     for (const id of roster) {
       assert.ok(clueSceneFor(id), `${id} has a scene`);
     }
-    // The held 18+ item still carries none.
-    assert.equal(clueSceneFor("math-applied:measure:survey-check"), null);
+    // The once-held 18+ item carries one too, since wave 5.
+    assert.ok(clueSceneFor("math-applied:measure:survey-check"));
   });
 
   it("the wave-4 descriptions are animation-only (no summary)", () => {
@@ -1092,6 +1094,53 @@ describe("clue scene descriptions — wave 4 (ages 10-18, completed)", () => {
           break;
         default:
           assert.fail(`${id}: unexpected kind ${d.kind}`);
+      }
+    }
+  });
+});
+
+/* ── Wave 5: the 18+ band completed (issue #692, final slice) ──
+   The last held item, math-applied:measure:survey-check, was
+   text-only on the owner's earlier word; her ruling that every
+   question carries at least an animation wins, so it carries an
+   animation-only description like wave 4's. The item states no
+   numbers, so its kind carries no givens and there is no solved
+   arithmetic to land — the blindness contract is the whole pin:
+   labels digit-free, no choice text in the setup label, and no
+   numeric givens at all. */
+
+const BAND5_IDS = ["math-applied:measure:survey-check"];
+
+describe("clue scene descriptions — wave 5 (ages 18+, completed)", () => {
+  it("covers every item on the live 18+ roster", () => {
+    const roster = itemsForGroup("18+").map((item) => item.id);
+    for (const id of BAND5_IDS) {
+      assert.ok(roster.includes(id), `${id} is on the live 18+ roster`);
+    }
+    for (const id of roster) {
+      assert.ok(clueSceneFor(id), `${id} has a scene`);
+    }
+  });
+
+  it("the wave-5 description is animation-only (no summary)", () => {
+    for (const id of BAND5_IDS) {
+      assert.equal(clueSceneFor(id)!.summary, undefined, `${id}: no summary`);
+    }
+  });
+
+  it("never carries the answer before the pick", () => {
+    for (const id of BAND5_IDS) {
+      const description = clueSceneFor(id)!;
+      const answer = MATH_ANSWERS[id]!;
+      assert.equal(description.kind, "tape-check", `${id}: the no-givens tape kind`);
+      assert.deepEqual(givensOf(description), [], `${id}: the item states no numbers`);
+      assert.ok(!/\d/.test(description.labelSetup), `${id}: setup label has no digits`);
+      assert.ok(!/\d/.test(description.labelSolved), `${id}: solved label has no digits`);
+      for (const choice of answer.choices) {
+        assert.ok(
+          !new RegExp(`\\b${choice.replace(".", "\\.")}\\b`).test(description.labelSetup),
+          `${id}: setup label must not contain the choice ${choice}`,
+        );
       }
     }
   });

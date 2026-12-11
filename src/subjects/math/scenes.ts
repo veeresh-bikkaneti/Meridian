@@ -30,10 +30,12 @@
  * 10-18 band: its remaining fifteen items carry ANIMATION-ONLY
  * descriptions — no summary, because audio is optional per the
  * owner's ruling and no narration clips were fabricated for
- * them. The one held 18+ item
- * (math-applied:measure:survey-check) carries no description —
- * it is scene-resistant per the expansion inventory and stays
- * text-only on the owner's word only.
+ * them. Wave 5 (issue #692, final slice) completes the 18+
+ * band: the last held item (math-applied:measure:survey-check)
+ * carries an animation-only description too, on the owner's
+ * ruling that every question carries at least an animation —
+ * so every Math item now has a scene and the coverage baseline
+ * stands at zero.
  */
 import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 import type { AgeGroup } from "../kit/types.ts";
@@ -914,6 +916,20 @@ export const MATH_CLUE_SCENES: Record<string, ClueSceneDescription> = {
     labelSetup: "Two edges of a roof panel meet at a corner, the panel not yet cut.",
     labelSolved: "The panel closes, its height drops to the base, and the sheet is measured.",
   },
+
+  /* ── Wave 5 (issue #692, final slice): the 18+ band completed ──
+     Animation-only, like wave 4. The item states no numbers —
+     two reports disagree by more than the tape's smallest mark —
+     so the kind carries no givens: the setup shows the beam, the
+     tape's smallest marks, and the two end marks landing apart,
+     neither favoured; the solved beat lays the tape again. */
+
+  "math-applied:measure:survey-check": {
+    kind: "tape-check",
+    labelSetup:
+      "One beam rests on its supports, a tape stretched along it, and the two crews' end marks land apart.",
+    labelSolved: "The tape is laid along the beam once more and read fresh at the end.",
+  },
 };
 
 export function clueSceneFor(itemId: string): ClueSceneDescription | null {
@@ -935,8 +951,8 @@ export function clueSceneFor(itemId: string): ClueSceneDescription | null {
  * in this file carries a summary. An item with no description, or
  * no summary on its description, returns false — its reveal
  * carries the supportive and answer lines with no summary —
- * including the held 18+ survey-check item, which carries no
- * description by design. When a later wave adds descriptions
+ * including the animation-only wave-4 and wave-5 items, whose
+ * descriptions carry no summary. When a later wave adds descriptions
  * (with summaries) for another band, those items satisfy this
  * same property in their own band with no change here. */
 export function showsSummaryOnWrong(itemId: string, band: string): boolean {

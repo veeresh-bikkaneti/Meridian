@@ -1,10 +1,4 @@
 {
-  "note": "Every subject item a child can be dealt carries a clue scene (issue #692). The one entry below is the gap that remains after the journals slice completed Journals at 16/16: one math item is exempt on the owner's word. Entries are NEVER added to make a new gap pass: a new gap is fixed by adding a scene in src/subjects/<subject>/scenes.ts. When a baselined gap gains a scene, its entry fails as STALE and must be removed, so this list only shrinks.",
-  "entries": [
-    {
-      "subject": "math",
-      "item": "math-applied:measure:survey-check",
-      "exemption": "Owner-held: this item stays text-only on the owner's word only \u2014 it is scene-resistant per the expansion inventory (see the header of src/subjects/math/scenes.ts)."
-    }
-  ]
+  "entries": [],
+  "note": "Every subject item a child can be dealt carries a clue scene (issue #692). The list stands empty: the final slice animated the last held item (math survey-check), so no gap remains. Entries are NEVER added to make a new gap pass: a new gap is fixed by adding a scene in src/subjects/<subject>/scenes.ts. When a baselined gap gains a scene, its entry fails as STALE and must be removed, so this list only shrinks."
 }
