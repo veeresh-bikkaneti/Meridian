@@ -32,6 +32,11 @@
  *
  * Known limit: the rule counts constructs, so growth inside an
  * existing effect body is still held back only by the size ceiling.
+ * It also does not catch arrow/function expressions assigned to a
+ * const (inline JSX handlers and hook callbacks are wiring), the
+ * non-iteration calls .slice()/.join()/Object.keys(), indirect
+ * access such as globalThis.Math or new RegExp(), or logic hidden
+ * in a ternary or && chain. Those stay review's job.
  */
 
 const FIX =

@@ -47,8 +47,22 @@ the three remaining effects are not extracted here.
 
 - Known limit: the rule counts constructs; growth inside an
   existing effect body is still held back only by the 781-line
-  ceiling.
+  ceiling. It also does not catch arrow/function expressions
+  assigned to a const (inline JSX handlers and hook callbacks are
+  wiring), .slice()/.join()/Object.keys(), indirect access such
+  as globalThis.Math or new RegExp(), or ternary/&& logic; those
+  stay review's job.
 - Nothing else. No ceiling, baseline or allowlist grew; no workflow
   file changed.
+
+## Review round 1
+
+Main merged in (d9508206; no file overlap with this PR's five
+files) and budgets/bans re-measured on the new base: hard bans
+still 0 hits, budgets still 3 / 1 / 7 / 2, page still 781/781.
+Test proof completed: one firing row per hard ban plus a
+try-over-budget case, so removing any single ban turns the suite
+red; the slip-through shapes above are named in the rule's
+known-limit note.
 
 Workers Builds does not run on PR heads.

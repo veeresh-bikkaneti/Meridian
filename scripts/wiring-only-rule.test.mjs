@@ -51,8 +51,19 @@ const atBudgetBody = [
 describe("wiring/only hard bans", () => {
   const cases = [
     ["a for loop", "  for (let i = 0; i < 1; i++) { console.log(i); }", /for loop/],
+    ["a for..in loop", "  for (const k in {}) { console.log(k); }", /for\.\.in loop/],
+    ["a while loop", "  while (false) { break; }", /while loop/],
+    ["a do..while loop", "  do { break; } while (false);", /do\.\.while loop/],
     ["a switch", "  switch (1) { default: break; }", /switch/],
     ["a .map( call", "  const ys = [1].map((x) => x); console.log(ys);", /\.map\(\) call/],
+    ["a regex literal", "  const re = /x/; console.log(re);", /regex literal/],
+    ["a Math.* access", "  console.log(Math.max(1, 2));", /Math\.\* access/],
+    ["a JSON.* access", "  console.log(JSON.stringify({}));", /JSON\.\* access/],
+    ["a new Date", "  console.log(new Date());", /new Date/],
+    ["an await", "  const run = async () => { await Promise.resolve(); }; console.log(run);", /this await is logic/],
+    ["an async function", "  const run = async () => {}; console.log(run);", /async function/],
+    ["a class declaration", "  class Helper {} console.log(Helper);", /this class is logic/],
+    ["a function declaration", "  function helper() {} helper();", /function declaration/],
   ];
   for (const [name, line, pattern] of cases) {
     it(`fires on ${name} inside GameApp, naming the fix`, () => {
@@ -92,6 +103,14 @@ describe("wiring/only budgets", () => {
     const found = overBudget(lint(code));
     assert.equal(found.length, 1, JSON.stringify(found));
     assert.match(found[0].message, /if statement/);
+    assert.match(found[0].message, /Do not raise WIRING_BUDGET/);
+  });
+
+  it("fires on one try statement past the budget", () => {
+    const code = page(repeat("  try {} catch {}", WIRING_BUDGET.trys + 1));
+    const found = overBudget(lint(code));
+    assert.equal(found.length, 1, JSON.stringify(found));
+    assert.match(found[0].message, /try statement/);
     assert.match(found[0].message, /Do not raise WIRING_BUDGET/);
   });
 
