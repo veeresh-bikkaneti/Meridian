@@ -40,10 +40,15 @@ async function checkHome(browser: Browser, width: number, height: number) {
     }
     await expect(page.getByRole("button", { name: /join/i }).first()).toBeVisible();
 
-    // ...and working: each nav jump lands on its section hash.
+    // ...and working: MAP GAMES opens the Map Games shelf; the
+    // other nav jumps land on their section hash.
+    await page.getByRole("button", { name: "MAP GAMES", exact: true }).click();
+    await expect.poll(() => page.url(), { timeout: 10_000 }).toContain("#map-games");
+    await expect(page.getByTestId("map-games-shelf")).toBeVisible();
+    await page.goBack();
+    await expect(page.getByRole("button", { name: "Meridian home" })).toBeVisible();
     const jumps: Array<[string, string]> = [
       ["ABOUT", "#home-about"],
-      ["MAP GAMES", "#home-map-games"],
       ["JOURNAL", "#home-journal"],
       ["GET INVOLVED", "#home-grownups"],
     ];

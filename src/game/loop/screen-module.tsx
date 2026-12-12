@@ -20,6 +20,7 @@ import type { CelebrationSpec } from "@/components/ui/celebration-copy";
  */
 type GeoDetectiveScreenProps = ScreenProps & {
   onLeave?: () => void;
+  onDone?: () => void;
   onCelebrate?: (spec: CelebrationSpec) => void;
 };
 
@@ -32,9 +33,10 @@ const geoDetectiveScreen: ScreenModule = {
   wants: (state) => state.open?.loopOpen === true,
   load: () =>
     import("./GeoDetectiveHost.tsx").then(({ GeoDetectiveHost }) => ({
-      default: ({ onLeave, onCelebrate }: GeoDetectiveScreenProps) => (
+      default: ({ onLeave, onDone, onCelebrate }: GeoDetectiveScreenProps) => (
         <GeoDetectiveHost
           onLeave={onLeave ?? (() => {})}
+          onDone={onDone ?? onLeave ?? (() => {})}
           onCelebrate={onCelebrate ?? (() => {})}
         />
       ),

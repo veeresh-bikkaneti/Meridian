@@ -137,9 +137,10 @@ export interface SessionFrameCtx {
   // Registry screens.
   setLoopOpen: (open: boolean) => void;
   setColdTrailOpen: (open: boolean) => void;
-  /** Clear the Map Games shelf flag: a child's header Home (and the
-   *  run summary's done) goes straight Home, never back to the shelf.
-   *  Browser Back still pops to the shelf through the hash stack. */
+  /** Clear the Map Games shelf flag: a child's header Home goes
+   *  straight Home, never back to the shelf. End-of-flow Done is
+   *  different: it keeps the flag, so a game opened from the shelf
+   *  returns to the shelf — the same place Browser Back pops to. */
   setMapGamesOpen: (open: boolean) => void;
   setCelebration: (spec: CelebrationSpec) => void;
   // Subjects branch.
@@ -192,6 +193,9 @@ type ScreenWithSessionCallbacks = LazyExoticComponent<
   ComponentType<
     ScreenProps & {
       onLeave?: () => void;
+      /** End-of-flow Done: release the screen flag but keep the
+       *  Map Games shelf flag (see setMapGamesOpen above). */
+      onDone?: () => void;
       onCelebrate?: (spec: CelebrationSpec) => void;
     }
   >
@@ -199,14 +203,22 @@ type ScreenWithSessionCallbacks = LazyExoticComponent<
 
 // One closer per shell flag. A module names the flag it releases;
 // adding a flag means one entry here, not a screen-id ternary.
-const releaseOpenFlag: Record<string, (ctx: SessionFrameCtx) => void> = {
-  loopOpen: (ctx) => {
+// Header Home (keepShelf false) also clears the shelf flag; Done
+// keeps it, so a shelf-opened game lands back on the shelf.
+const releaseOpenFlag: Record<
+  string,
+  (ctx: SessionFrameCtx, keepShelf: boolean) => void
+> = {
+  loopOpen: (ctx, keepShelf) => {
     ctx.setLoopOpen(false);
-    ctx.setMapGamesOpen(false);
+    if (!keepShelf) ctx.setMapGamesOpen(false);
   },
-  coldTrailOpen: (ctx) => {
+  // Cold Trail never calls onDone today, so its keepShelf branch is
+  // unreachable until a Cold Trail summary Done exists (follow-up);
+  // the uniform signature keeps one closer shape per flag.
+  coldTrailOpen: (ctx, keepShelf) => {
     ctx.setColdTrailOpen(false);
-    ctx.setMapGamesOpen(false);
+    if (!keepShelf) ctx.setMapGamesOpen(false);
   },
 };
 
@@ -253,8 +265,9 @@ export function fillSessionFrame(
         onChallengeDone={ctx.handleChallengeDone}
         onChallengeRetry={(route) => ctx.startPendingChallenge(route)}
         onSummaryDone={() => {
-          ctx.setMapGamesOpen(false);
-          // End game already ended the session; drop it and go home.
+          // End game already ended the session; drop it and return
+          // to where the run was opened from: the shelf flag is
+          // still set for a shelf-opened run, clear for hero/chips.
           // 3C focus return rides the landHomeFocusRef effect: the flag
           // below arms it, and the effect retries after every commit,
           // clearing only once the home heading actually takes focus —
@@ -386,7 +399,8 @@ export function fillSessionFrame(
         <Suspense fallback={<SessionLoadingFallback label={face.loadingLabel} />}>
           <Screen
             state={state}
-            onLeave={() => release(ctx)}
+            onLeave={() => release(ctx, false)}
+            onDone={() => release(ctx, true)}
             onCelebrate={(spec) => ctx.setCelebration(spec)}
           />
         </Suspense>

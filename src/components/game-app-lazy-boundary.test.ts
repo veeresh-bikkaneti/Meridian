@@ -400,8 +400,9 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
     );
     assert.ok(
       frameSessionsSource.includes("ctx.setColdTrailOpen(false);") &&
-        frameSessionsSource.includes("onLeave={() => release(ctx)}"),
-      "the screen's leave callback must clear the shell's open state",
+        frameSessionsSource.includes("onLeave={() => release(ctx, false)}") &&
+        frameSessionsSource.includes("onDone={() => release(ctx, true)}"),
+      "leave clears the shelf flag too; Done keeps it (shelf landing)",
     );
   });
 });

@@ -964,7 +964,7 @@ body:has(.home-v5) {
 }
 
 @media (max-width: 1080px) {
-  .home-v5 .hv5-actions .hv5-btn-brown {
+  .home-v5 header.site-header .hv5-btn-brown {
     padding: 11px 17px;
     font-size: 11px;
     /* Card-redesign A: the nav JOIN button measured 38.5px tall at

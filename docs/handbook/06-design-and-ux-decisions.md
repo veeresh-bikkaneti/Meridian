@@ -96,8 +96,10 @@ state is real ("Resume your case · 🔥 streak", "Review N misses"),
 and opens the lazy shelf at `#map-games`: a living-globe hero over
 the four game cards, each with its own resume truth (Expeditions
 Continue, GeoDetective streak, Cold Trail case + stars, Review due
-count). Browser Back from a child game pops to the shelf; a child's
-header Home goes straight Home. Capitals & Flags still has no card
+count). Browser Back from a child game pops to the shelf, and so
+does end-of-flow Done for a shelf-opened game; a child's header
+Home goes straight Home. The header MAP GAMES nav opens the shelf
+directly (JOIN THE JOURNEY still scrolls to the umbrella card). Capitals & Flags still has no card
 (owner ruling 2026-11-05) — it remains a deck inside GeoDetective
 and Cold Trail.
 
@@ -109,8 +111,15 @@ relief along true range arcs with Everest tallest, permanent ice
 only where it truly is, forests in their real basins, ships on
 water only, satellites circling, ocean waves rolling. Reduced
 motion gets the same globe as a calm still with the render loop
-parked. The Home hero globe keeps its approved canon skin and
-landmark placement.
+parked. The Home hero globe follows the same accuracy contract
+(owner, 2026-12-11): same Natural Earth skin builder, landmarks at
+true coordinates at the shelf's scale, Sphinx omitted on both,
+canon silhouettes unchanged, reduced motion a calm still there too.
+The parchment texture that pictured continents at wrong longitudes
+is retired; if the land data cannot load, the static disc shows
+rather than wrong continents. Hero BEGIN EXPLORING still starts a
+Globe expedition directly — repointing it to the shelf awaits the
+owner's ruling.
 
 ---
 

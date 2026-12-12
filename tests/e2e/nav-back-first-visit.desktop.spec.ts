@@ -13,8 +13,11 @@ import { serveBuiltArtifact, openMapGames } from "./helpers";
  * header and pushed it hundreds of pixels down — and exactly one
  * prompt is visible, sitting below the header's bottom edge.
  *
- * Bug 12: Back behaviour. (a) Open GeoDetective from Home, press
- * Back: the app lands on #home with the game closed. (b) A fresh
+ * Bug 12: Back behaviour. (a) Open GeoDetective from the Map Games
+ * shelf, press Back: the app lands back on the shelf (#map-games)
+ * with the game closed — the umbrella spec supersedes the old
+ * Back-to-#home expectation (the shelf is where the game was opened
+ * from; header Home still goes Home). (b) A fresh
  * visit to / holds exactly one history entry for the app: one Back
  * leaves cleanly (goBack finds nothing) instead of landing on a
  * phantom hash-less entry the boot used to push under #home.
@@ -30,6 +33,11 @@ test.beforeEach(async ({ context }) => {
 
 async function openHome(page: Page) {
   await page.goto(APP_URL);
+  // Wait for Home itself first: the boot splash (with its own header)
+  // coexists with the hydrated Home header for a beat, so a bare
+  // header locator strict-mode-violates on the transient pair.
+  await expect(page.getByTestId("home-heading")).toBeVisible();
+  await expect(page.locator("header.site-header")).toHaveCount(1);
   await expect(page.locator("header.site-header")).toBeVisible();
 }
 
@@ -64,7 +72,7 @@ test("Q1: first-visit prompt overlays below the header at 390 (header top ≤ 40
   await assertFirstVisitOverlay(page);
 });
 
-test("bug 12a: Back from an opened game lands on #home with the game closed", async ({ page }) => {
+test("bug 12a: Back from a shelf-opened game lands on #map-games with the game closed", async ({ page }) => {
   await openHome(page);
   await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
@@ -72,7 +80,8 @@ test("bug 12a: Back from an opened game lands on #home with the game closed", as
   await expect(page).toHaveURL(/#geodetective$/);
 
   await page.goBack();
-  await expect(page).toHaveURL(/#home$/);
+  await expect(page).toHaveURL(/#map-games$/);
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible();
   await expect(page.getByTestId("loop-screen")).toHaveCount(0);
   await expect(page.locator("header.site-header")).toBeVisible();
 });
