@@ -3223,20 +3223,26 @@
    "story": "prod-grow",
    "title": "Water and Watershed: follow how rain flows across land, for the nature competition",
    "lane": "product",
-   "col": "Backlog",
+   "col": "In progress",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
    "owns": [],
    "ownsStatus": "partial",
-   "ownsNote": "No files yet: this work creates them.",
+   "ownsNote": "No files on main yet: the subject files arrive when the open draft change merges.",
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 724,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/724"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "Not started: no pull request yet; hidden until ready.",
+   "evidence": "Open draft change; hidden until released, so players cannot open it yet.",
    "v1": {
     "index": 57,
     "id": "water-watershed",
