@@ -31,6 +31,14 @@ subject-card-media.ts. `validate.ts` is not wired into
 package.json prebuild in this PR — `validate.test.ts`
 runs it under `npm test` instead (see Open).
 
+Review round (PR #724, [review] 7658437925): also
+`src/subjects/kit/validate-helpers.ts`, the nine subject
+`validate.ts` files, `scripts/check-duplicate-helpers.mjs`
+(6 baseline rows deleted), board files (`curation.json`,
+`kanban.json`, `pr-number-map.ts` + regenerated
+board-status/board-links + fallbacks), and the
+water-watershed answers/stage nits below.
+
 Work done in a fresh clone at
 `~/workspace/build-clone-1797009622` after the owner's
 go-ahead; `npm ci` (504 packages).
@@ -54,12 +62,31 @@ skips the subject. `items.ts` never imports
 
 `scripts/check-duplicate-helpers.mjs` scans top-level
 function declarations in `src/`; the baseline is
-shrink-only and this PR must not grow it. Every
-top-level function in the new water-watershed files is
-a const arrow, which the scan does not read, so the
-baseline is untouched. React components (`WaterFilm`,
+shrink-only. Review round: the nine per-subject copies
+of the validator helpers now live in one module,
+`src/subjects/kit/validate-helpers.ts`, imported by all
+nine subject validators; the six baselined groups are
+deleted (27 -> 21 rows). React components (`WaterFilm`,
 `WaterStage`) are function declarations with unique
 names.
+
+## Review round (PR #724)
+
+Veeresh's [review] (2026-12-12, CHANGES REQUESTED, 2
+blockers, no logic bugs): (1) validator helpers extracted
+to kit (see above); (2) /kanban and /board updated in the
+same push (curation in-progress + "Coming soon", FW-10.10
+In progress with PR #724, pr-number-map row).
+Non-blocking nits fixed: STAGE_START is OUTLET_START,
+outletName derives from outletNameFor, the unequal item
+has its own UNEQUAL_NETWORK, the drainsTo cycle guard is
+removed (steps only go downhill, so a cell can never
+repeat).
+
+Brief-vs-review conflict: the ENV-WATER-1 brief forbade
+touching `src/subjects/kit/` and all board files; the
+[review] explicitly ordered edits to both, so the fixes
+were done on Veeresh's word. Noted in the [build] reply.
 
 ## Status
 
@@ -89,3 +116,5 @@ pasted in the PR `[build]` comment.)
   found for a plain-words definition.
 - The stage ships as a real tap-the-path board (not a
   choice form): one gesture item, `watershed:two-outlets`.
+- `film/WaterFilm.tsx` is a second clue-film renderer
+  beside the shared ClueScene — note it for the flip PR.
