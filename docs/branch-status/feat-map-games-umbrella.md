@@ -72,6 +72,25 @@ Updated as each gate lands; see the PR body for the final numbers.
   deep-link e2e red → restored byte-identical (sha256 verified)
 - captures: Home + shelf at 1280/390 verified first-hand
 
+- review cure round 3 + structural guards (2026-12-11, [review]
+  @ f308a5c6): seven specs tapped shelf entries straight from
+  Home (package-b in CI; discarded-notice, mc2-create,
+  mc3-verdict, motionmaxxing, scout Globe, reset-history the
+  same stale pattern off the CI list) — all open the shelf via
+  the shared helper now. Nits: .loop/goals.md dropped from the
+  branch, land-110m typed + validated at the boundary, one
+  goHome helper in frame-home. Guards, one commit per class:
+  check-e2e-nav (shelf-entry tap from Home fails CI, naming
+  openMapGames; umbrella spec's local openShelf deleted),
+  lazy-boundary registry (11 surfaces, one row each),
+  check-game-app-size rejects packed statements/properties,
+  check-duplicate-helpers ratchets same-name identical-body
+  copies (27 baselined, shrink-only). Each guard proven red on
+  the real pre-cure mistake and green on the cured tree.
+  Redundancy audit: openShelf was the only duplicate entry
+  surface and is removed; the new checks reuse npm test / CI
+  wiring, no new CI job.
+
 ## NOT done / limits
 
 - PR 2 scope (nav/hero/Home-globe accuracy) is not in this PR.
