@@ -213,6 +213,9 @@ const releaseOpenFlag: Record<
     ctx.setLoopOpen(false);
     if (!keepShelf) ctx.setMapGamesOpen(false);
   },
+  // Cold Trail never calls onDone today, so its keepShelf branch is
+  // unreachable until a Cold Trail summary Done exists (follow-up);
+  // the uniform signature keeps one closer shape per flag.
   coldTrailOpen: (ctx, keepShelf) => {
     ctx.setColdTrailOpen(false);
     if (!keepShelf) ctx.setMapGamesOpen(false);

@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { serveBuiltArtifact } from "./helpers";
 import {
   GLOBE_CONTRACT as C,
+  LANDMARK_DRAW_SCALE,
   LANDMARKS,
 } from "../../src/lib/home-globe/globe-contract.ts";
 
@@ -177,7 +178,9 @@ function projectLandmark(
   camera.updateMatrixWorld();
   const dir = latLonToVec3(lm.lat, lm.lon, 1).normalize();
   const base = dir.clone().multiplyScalar(C.radius * 0.998).applyQuaternion(q);
-  const top = base.clone().add(dir.clone().applyQuaternion(q).multiplyScalar(lm.scale * 0.55));
+  const top = base
+    .clone()
+    .add(dir.clone().applyQuaternion(q).multiplyScalar(lm.scale * LANDMARK_DRAW_SCALE));
   const toClient = (v: THREE.Vector3) => {
     const p = v.clone().project(camera);
     return {

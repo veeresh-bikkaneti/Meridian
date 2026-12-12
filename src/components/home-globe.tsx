@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import globeFallbackUrl from "@/assets/home-v5/globe-fallback.webp";
-import { DEG, GLOBE_CONTRACT as C, LANDMARKS } from "@/lib/home-globe/globe-contract.ts";
+import {
+  DEG,
+  GLOBE_CONTRACT as C,
+  LANDMARK_DRAW_SCALE,
+  PICTURED_LANDMARKS,
+} from "@/lib/home-globe/globe-contract.ts";
 import {
   createGlobeControlsState,
   stepGlobeControls,
@@ -289,12 +294,11 @@ function initGlobe(
     /** 0..1 reveal progress, eased by the shared reveal path below. */
     revealP: number;
   }> = [];
-  type LandmarkSpecT = (typeof LANDMARKS)[number];
+  type LandmarkSpecT = (typeof PICTURED_LANDMARKS)[number];
   const holders: Array<InstanceType<ThreeModule["Group"]>> = [];
   const holderById = new Map<string, { holder: InstanceType<ThreeModule["Group"]>; lm: LandmarkSpecT }>();
-  for (const lm of LANDMARKS) {
-    if (lm.id === "sphinx") continue;
-    const lmScale = lm.scale * 0.55;
+  for (const lm of PICTURED_LANDMARKS) {
+    const lmScale = lm.scale * LANDMARK_DRAW_SCALE;
     const n = models.latLonToVec3(lm.lat, lm.lon, 1).normalize();
     const holder = new THREE.Group();
     holder.position.copy(n).multiplyScalar(R * 0.998);

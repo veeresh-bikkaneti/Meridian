@@ -5,7 +5,14 @@
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { GLOBE_CONTRACT as C, LANDMARKS, PALETTE } from "./globe-contract.ts";
+import {
+  GLOBE_CONTRACT as C,
+  LANDMARK_DRAW_SCALE,
+  LANDMARKS,
+  OMITTED_LANDMARK_IDS,
+  PALETTE,
+  PICTURED_LANDMARKS,
+} from "./globe-contract.ts";
 
 describe("globe contract — scene and motion constants", () => {
   it("scene values match section 3.1 and 3.2", () => {
@@ -109,5 +116,18 @@ describe("globe contract — landmarks", () => {
       assert.ok(!("drawnLat" in lm), `${lm.id} carries no drawn-at nudge`);
       assert.ok(!("drawnLon" in lm), `${lm.id} carries no drawn-at nudge`);
     }
+  });
+
+  it("the Sphinx is omitted from the pictured landmarks, the Pyramids stay", () => {
+    // Accuracy law: the Sphinx's true spot is 0.5 km from the
+    // Pyramids, so both cannot stand at globe scale — the Sphinx is
+    // omitted rather than moved, on both globes (they picture
+    // PICTURED_LANDMARKS, never the raw canon).
+    assert.deepEqual([...OMITTED_LANDMARK_IDS], ["sphinx"]);
+    const picturedIds = PICTURED_LANDMARKS.map((lm) => lm.id);
+    assert.ok(!picturedIds.includes("sphinx"), "Sphinx is not pictured");
+    assert.ok(picturedIds.includes("pyramids"), "Pyramids stay pictured");
+    assert.equal(PICTURED_LANDMARKS.length, LANDMARKS.length - 1);
+    assert.equal(LANDMARK_DRAW_SCALE, 0.55, "pictured landmarks draw at 0.55x");
   });
 });

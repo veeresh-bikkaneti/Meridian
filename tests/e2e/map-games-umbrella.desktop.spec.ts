@@ -118,6 +118,31 @@ test("Expeditions from shelf: End game Done returns to the shelf", async ({ page
   // Done lands where Back would: the shelf the run was opened from.
   await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
   await expect(page).toHaveURL(/#map-games$/);
+  // Focus lands on the shelf heading, not body (the summary's Done
+  // button is destroyed with the dialog).
+  await expect(page.locator("#shelf-title")).toBeFocused({ timeout: 10_000 });
+});
+
+test("GeoDetective from shelf: summary Done returns to the shelf", async ({ page, context }) => {
+  await seedBand(context);
+  await openHome(page);
+  await openMapGames(page);
+  await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
+  await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#geodetective$/);
+  // End the session mid-case; the summary's Done is the end-of-flow
+  // exit that must keep the shelf flag.
+  await page.getByTestId("end-game-button").click();
+  await expect(page.getByTestId("end-game-dialog")).toBeVisible({ timeout: 15_000 });
+  await page.getByTestId("end-game-pause").click();
+  const summary = page.getByTestId("loop-session-summary");
+  await expect(summary).toBeVisible({ timeout: 15_000 });
+  await summary.getByRole("button", { name: "Done" }).click();
+  // Done lands where Back would: the shelf the case was opened from,
+  // not Home.
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#map-games$/);
+  await expect(page.locator("#shelf-title")).toBeFocused({ timeout: 10_000 });
 });
 
 test("Shelf deep link opens the shelf; header Home goes Home", async ({ page }) => {

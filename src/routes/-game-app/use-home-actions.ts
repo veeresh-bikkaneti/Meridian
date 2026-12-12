@@ -41,6 +41,7 @@ import type { RunStartError, RunStarting } from "@/components/use-run-controller
 import type { MapMode } from "@/lib/map-mode";
 import type { MapModeSource } from "@/map/capability.ts";
 import { SCOUT_COPY } from "@/components/scout-copy.ts";
+import { SHELF_TITLE_ID } from "@/components/map-games-shelf-title.ts";
 import { setReportMapMode } from "@/lib/observability";
 import { STORAGE_KEYS } from "@/platform/storage/keys.ts";
 import { removeSessionStorageItem } from "@/platform/storage/browser-storage.ts";
@@ -255,7 +256,7 @@ export function useHomeActions(deps: HomeActionsDeps): HomeActions {
       homeHeadingRef.current ??
       (typeof document === "undefined"
         ? null
-        : document.getElementById("shelf-title"));
+        : document.getElementById(SHELF_TITLE_ID));
     if (!heading) return;
     landHomeFocusRef.current = false;
     heading.focus({ preventScroll: true });

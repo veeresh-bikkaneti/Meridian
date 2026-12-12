@@ -20,4 +20,10 @@ Draft only — no merge, no ready without the owner.
       overlay left as the owner-ruled seat (z-order correct;
       reseating is a layout change needing a mockup).
 - [x] BEGIN EXPLORING left direct-to-Globe (owner ruling pending).
-- [ ] Gates + captures recorded in the PR body / build comment.
+- [x] Gates + captures recorded in the PR body / build comment.
+- [x] Review cure: Sphinx omission back under unit test via
+      PICTURED_LANDMARKS/OMITTED_LANDMARK_IDS in globe-contract.ts;
+      GeoDetective summary Done → shelf pinned by e2e; shelf-heading
+      focus pinned in both Done e2es; SHELF_TITLE_ID shared constant
+      replaces the raw "shelf-title" string; LANDMARK_DRAW_SCALE
+      names the 0.55 draw scale once.

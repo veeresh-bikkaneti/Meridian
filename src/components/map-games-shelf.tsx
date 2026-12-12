@@ -36,6 +36,7 @@ import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
 import { ResetHistoryControl } from "@/components/ui/reset-history-control";
 import { GlobeChunkFallback } from "./globe-chunk-fallback";
+import { SHELF_TITLE_ID } from "./map-games-shelf-title";
 import { isLoopLocked, type AgeBandId } from "@/game/age-profile";
 import { geodetectiveConfig } from "@/game/age-profile/difficulty";
 import { numberWord } from "@/lib/number-words";
@@ -125,11 +126,11 @@ export function MapGamesShelf({
           </Button>
         }
       />
-      <section className="mg-shelf" data-testid="map-games-shelf" aria-labelledby="shelf-title">
+      <section className="mg-shelf" data-testid="map-games-shelf" aria-labelledby={SHELF_TITLE_ID}>
         <div className="mg-shelf-hero home-rise" style={rise(60)}>
           <div className="mg-hero-copy">
             <span className="hv5-label mg-hero-eyebrow">🧭 Map Games · Field atlas</span>
-            <h1 id="shelf-title" className="mg-shelf-title" tabIndex={-1}>
+            <h1 id={SHELF_TITLE_ID} className="mg-shelf-title" tabIndex={-1}>
               Pick your map game
             </h1>
             <p className="mg-shelf-sub">

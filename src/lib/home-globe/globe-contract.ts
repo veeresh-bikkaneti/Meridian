@@ -155,5 +155,22 @@ export const LANDMARKS: readonly LandmarkSpec[] = [
   { id: "uluru", name: "Uluru", place: "Australia", lat: -25.345, lon: 131.036, scale: 0.32, color: "clay", spinDeg: -162, revealAt: 2.2 },
 ];
 
+/** Accuracy law (owner, 2026-12-11): pictured landmarks are drawn at
+ *  this fraction of their contract scale so true neighbours (Taj /
+ *  India Gate, Eiffel / Big Ben) stay separable at true coordinates. */
+export const LANDMARK_DRAW_SCALE = 0.55;
+
+/** Canon landmarks that are not pictured on either globe. The Sphinx
+ *  stays in the canon but its true spot is 0.5 km from the Pyramids,
+ *  so both cannot stand at globe scale — omitted rather than moved
+ *  (accuracy law). */
+export const OMITTED_LANDMARK_IDS: readonly string[] = ["sphinx"];
+
+/** The landmarks both globes actually picture: the canon minus the
+ *  omitted ids above. */
+export const PICTURED_LANDMARKS: readonly LandmarkSpec[] = LANDMARKS.filter(
+  (lm) => !OMITTED_LANDMARK_IDS.includes(lm.id),
+);
+
 /** Colosseum restyle (contract 3.4/3.6 item 5): dark arch inset colour. */
 export const COLOSSEUM_ARCH_COLOR = 0x4a3421;
