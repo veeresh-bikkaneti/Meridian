@@ -1,0 +1,69 @@
+/**
+ * Soil Lab case flow — the config the soil-lab subject
+ * module's load() returns (contract I1). The subject's
+ * config for the shared SubjectCase, passing Soil Lab's
+ * title, subject id, band items and answer lookup.
+ *
+ * Clue scenes: the config passes the scene hook,
+ * mirroring the chemistry config. For ages 7-10, 10-18
+ * and 18+, an item that carries a scene description
+ * (scenes.ts, in data next to the answers) gets a short
+ * live-drawn film above its clue card; every item
+ * carries one. The hook is answer-blind — SubjectCase
+ * hands it the phase from the case's own state, never
+ * the answer. No resultExtra: no scene carries a
+ * narrated summary in this wave.
+ *
+ * The texture triangle drag stage: the stage hook
+ * returns the SoilStage board for the one stage item
+ * and null for every other, which keeps the remaining
+ * items on the standard choice form. The stage rides
+ * this lazy chunk (load()), never the entry. It honours
+ * the reduced-motion flag the shell hands it, unlike
+ * the ticket stage, which ignores it.
+ *
+ * Lose path: the config passes the loseReveal hook,
+ * opting the subject into the production lose path
+ * (owner ruling, 2026-12-08: the second distinct wrong
+ * answer reveals). No soil item carries an act-3
+ * summary, so the hook names no summaries: a reveal
+ * shows the supportive line and the answer line alone.
+ * On the stage, wrong counting is per landing: the
+ * first distinct wrong region is feedback, and the
+ * second distinct wrong region is the shell's reveal,
+ * naming that round's answer.
+ */
+import { createElement } from "react";
+import type { SubjectCaseConfig } from "../kit/types.ts";
+import { ClueScene } from "@/components/ui/clue-scene/ClueScene";
+import { TEXTURE_DRAG_ITEM_ID, itemsForGroup } from "./items";
+import { answerFor } from "./answers";
+import { clueSceneFor } from "./scenes";
+import { SoilStage } from "./stage/SoilStage";
+
+const soilLabCaseConfig: SubjectCaseConfig = {
+  title: "Soil Lab",
+  subjectId: "soil-lab",
+  itemsForGroup,
+  answerFor,
+  loseReveal: () => false,
+  scene: (item, phase, reduced, band) => {
+    if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;
+    const description = clueSceneFor(item.id);
+    if (!description) return null;
+    return <ClueScene key={item.id} description={description} phase={phase} reduced={reduced} />;
+  },
+  stage: (item, ctx) =>
+    item.id === TEXTURE_DRAG_ITEM_ID
+      ? createElement(SoilStage, {
+          // Keyed by item so a re-deal (Start over) remounts a
+          // fresh board instead of keeping a solved one.
+          key: item.id,
+          onCorrect: ctx.onCorrect,
+          onWrong: ctx.onWrong,
+          reduced: ctx.reduced,
+        })
+      : null,
+};
+
+export default soilLabCaseConfig;
