@@ -5,6 +5,7 @@ import {
   readPhase,
   commitPin,
   dismissTileOverlayIfPresent,
+  openMapGames,
 } from "./helpers";
 import {
   fulfillFlagsOff,
@@ -52,6 +53,7 @@ async function playOnePlace(page: Page): Promise<void> {
 /** Start a Nebraska run in the State edition (the drilldown path). */
 async function startStateRun(page: Page): Promise<void> {
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await expect(page.getByRole("heading", { name: "Country" })).toBeVisible();
   await page.getByRole("button", { name: "United States" }).click();

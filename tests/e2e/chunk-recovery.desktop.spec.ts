@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact, APP_NO_IDLE } from "./helpers";
+import { serveBuiltArtifact, APP_NO_IDLE, openMapGames, isGlobeDataChunkUrl } from "./helpers";
 import { CHUNK_RELOAD_KEY } from "../../src/lib/chunk-recovery";
 
 /**
@@ -29,6 +29,7 @@ const REFRESH_COPY = "A new version of Meridian is available.";
 
 async function bootAndMark(page: import("playwright/test").Page): Promise<void> {
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -129,6 +130,7 @@ test("backstop: an unhandled rejection carrying the chunk signature reloads once
 
   // B1-EXT: on the reloaded page, a second rejection of the same chunk
   // is blocked by the episode latch — no second navigation.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -177,6 +179,7 @@ test("3A-E: a seeded stamp blocks the reload; removing it re-arms and the return
       // Navigation cuts the evaluate short.
     });
   await expect.poll(() => markerGone(page), { timeout: 30_000 }).toBe(true);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -410,7 +413,9 @@ test("6-E: the app's own new-version offer on screen stands recovery down — no
   // chunk and stub build-meta.json with a mismatched buildId so the
   // app's real new-version offer appears. Registered after
   // serveBuiltArtifact so these win.
-  await context.route("**/assets/globe-*.js", (route) => route.abort());
+  await context.route("**/assets/globe-*.js", (route) =>
+    isGlobeDataChunkUrl(route.request().url()) ? route.abort() : route.fallback(),
+  );
   await context.route("**/build-meta.json", async (route) => {
     return route.fulfill({
       status: 200,
@@ -421,9 +426,11 @@ test("6-E: the app's own new-version offer on screen stands recovery down — no
 
   const page = await context.newPage();
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.getByText(REFRESH_COPY, { exact: true })).toBeVisible({
     timeout: 30_000,
@@ -501,6 +508,7 @@ test("S2-E1 recovered: failure → reload → game_loaded + 30 failure-free seco
       // Navigation cuts the evaluate short.
     });
   await expect.poll(() => markerGone(page), { timeout: 30_000 }).toBe(true);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -520,6 +528,7 @@ test("S2-E1 recovered: failure → reload → game_loaded + 30 failure-free seco
     .toBe(true);
 
   // Reach the game on the recovered page (the game_loaded leg).
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect
     .poll(
@@ -567,6 +576,7 @@ test("S2-E2 repeat_failure: the failure recurs after the reload → exactly one 
       // Navigation cuts the evaluate short.
     });
   await expect.poll(() => markerGone(page), { timeout: 30_000 }).toBe(true);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -602,7 +612,9 @@ test("S2-E3 stood_down: the app's update offer on screen at the decision point �
   // The crash-watchdog stale-build recipe (as 6-E): abort the lazy
   // geonames chunk and stub build-meta.json with a mismatched buildId
   // so the app's real new-version offer appears.
-  await context.route("**/assets/globe-*.js", (route) => route.abort());
+  await context.route("**/assets/globe-*.js", (route) =>
+    isGlobeDataChunkUrl(route.request().url()) ? route.abort() : route.fallback(),
+  );
   await context.route("**/build-meta.json", async (route) => {
     return route.fulfill({
       status: 200,
@@ -613,9 +625,11 @@ test("S2-E3 stood_down: the app's update offer on screen at the decision point �
 
   const page = await context.newPage();
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.getByText(REFRESH_COPY, { exact: true })).toBeVisible({
     timeout: 30_000,
@@ -691,6 +705,7 @@ test("S2-E5 leftover claimed + clean exit → unconfirmed_closed exactly once", 
   });
   const page = await context.newPage();
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -706,6 +721,7 @@ test("S2-E5 leftover claimed + clean exit → unconfirmed_closed exactly once", 
 
   // A later boot has nothing left to resolve.
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -838,6 +854,7 @@ test("11-E: the real map error card gets the full announcement dwell before the 
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   });
 
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
 
   // 1. The full production card was present before navigation.
@@ -894,6 +911,7 @@ test("13-E: after a recovery reload the explanation notice shows exactly once", 
       // Navigation cuts the evaluate short.
     });
   await expect.poll(() => markerGone(page), { timeout: 30_000 }).toBe(true);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -952,6 +970,7 @@ test("13-E: after a recovery reload the explanation notice shows exactly once", 
 
   // Show-once across boots: a further manual reload shows no notice.
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
@@ -1000,7 +1019,9 @@ test("6-E2: the stale offer stands recovery down across the whole dwell window �
   context,
 }) => {
   await serveBuiltArtifact(context);
-  await context.route("**/assets/globe-*.js", (route) => route.abort());
+  await context.route("**/assets/globe-*.js", (route) =>
+    isGlobeDataChunkUrl(route.request().url()) ? route.abort() : route.fallback(),
+  );
   await context.route("**/build-meta.json", async (route) => {
     return route.fulfill({
       status: 200,
@@ -1011,9 +1032,11 @@ test("6-E2: the stale offer stands recovery down across the whole dwell window �
 
   const page = await context.newPage();
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 60_000,
   });
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.getByText(REFRESH_COPY, { exact: true })).toBeVisible({
     timeout: 30_000,

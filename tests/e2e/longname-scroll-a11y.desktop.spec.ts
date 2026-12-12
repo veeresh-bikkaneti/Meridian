@@ -10,6 +10,7 @@ import {
   tabUntil,
   loopNameIndex,
   openMysteryPlaceId,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -166,6 +167,7 @@ async function startCanadaRun(page: Page): Promise<void> {
     canadaCountryPoolIds(),
     CA_TARGET_ID,
   );
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "Canada" }).click();
   await expectAim(page);
@@ -173,6 +175,7 @@ async function startCanadaRun(page: Page): Promise<void> {
 
 async function openLoop(page: Page, puzzle: string): Promise<void> {
   await page.goto(`${APP.split("?")[0]}?loop-puzzle=${puzzle}&idle-ms=3600000`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,

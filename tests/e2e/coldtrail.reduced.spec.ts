@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact, sourceFeatures } from "./helpers";
+import { serveBuiltArtifact, sourceFeatures, openMapGames } from "./helpers";
 
 /**
  * Cold Trail reduced-motion gate (runs in the "reduced" project).
@@ -35,6 +35,7 @@ test("reduced motion: placement flow completes, armed border is static", async (
   expect(reduced).toBe(true);
 
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
   await expect(page.getByTestId("coldtrail-screen")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("sighting-card")).toHaveCount(3, { timeout: 30_000 });

@@ -114,6 +114,35 @@ export function preloadTerritory(timeoutMs?: number): Promise<void> {
   );
 }
 
+/**
+ * Intent prefetch for edition/case cards (Home + Map Games shelf):
+ * hover/press starts the countries data load; fire-and-forget —
+ * preloadTerritory never rejects and openRun awaits it before a run
+ * commits, so a cold prefetch changes only the wait. Data only,
+ * never a component chunk (Core F-4: a failed import() is
+ * negatively cached for the document's life). Focus is the weakest
+ * intent signal (#211), so the focus variant is Save-Data gated;
+ * pointer intent is deliberate and stays ungated.
+ */
+export function prefetchTerritoryData(): void {
+  void preloadTerritory();
+}
+
+/** The focus-triggered variant: skipped entirely under Save-Data. */
+export function prefetchTerritoryDataOnFocus(): void {
+  try {
+    if (
+      (navigator as Navigator & { connection?: { saveData?: boolean } })
+        .connection?.saveData
+    ) {
+      return;
+    }
+  } catch {
+    /* no connection signal: prefetch as usual */
+  }
+  prefetchTerritoryData();
+}
+
 /** Helper: substitute the module importer and reset the cached module
  * promise, so the failure contract (never rejects, retry eviction) is
  * exercised end-to-end by territory-preload.test.ts. Pass null to

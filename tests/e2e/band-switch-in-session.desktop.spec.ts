@@ -1,6 +1,6 @@
 import { test, expect } from "playwright/test";
 import type { Locator, Page } from "playwright/test";
-import { serveBuiltArtifact, APP_NO_IDLE } from "./helpers";
+import { serveBuiltArtifact, APP_NO_IDLE, openMapGames } from "./helpers";
 
 /**
  * In-session band switch E2E (band-cluster fix set, 2026-11-04;
@@ -158,6 +158,7 @@ test("band switches apply in-session: films swap, toasts name the group", async 
   await expectPlaying(coldtrailVideo);
 
   // Clicking the GeoDetective card opens the loop screen.
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByTestId("loop-screen")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Meridian home", exact: true }).click();

@@ -11,6 +11,7 @@ import {
   aimMarkerCenter,
   spotMarkerCenter,
   nextPlaceButton,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -44,6 +45,7 @@ const readZoom = (page: Page): Promise<number> =>
  */
 async function startGlobeRun(page: Page): Promise<void> {
   await page.goto("http://127.0.0.1:4123/Meridian/?idle-ms=3600000");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 120_000 });
   await expect(page.locator(".maplibregl-canvas")).toBeVisible({ timeout: 120_000 });
@@ -178,6 +180,7 @@ async function expectBothMarkersFramed(page: Page): Promise<void> {
 
 async function startCountryRun(page: Page): Promise<void> {
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page
@@ -188,6 +191,7 @@ async function startCountryRun(page: Page): Promise<void> {
 
 async function startStateRun(page: Page): Promise<void> {
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Nebraska" }).click();

@@ -56,6 +56,7 @@ const satelliteMapHostSource = readFileSync(
 );
 // TD-06.16: the home screen (Choose) lives in choose.tsx now.
 const chooseSource = readFileSync(join(here, "choose.tsx"), "utf8");
+const shelfSource = readFileSync(join(here, "map-games-shelf.tsx"), "utf8");
 // TD-06.14 (review finding 4 on #634): the SubjectPicker lazy
 // factory lives in src/subjects/shared/SubjectsHost.tsx now.
 const subjectsHostSource = readFileSync(
@@ -254,7 +255,7 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       "leave must use the module's release flag, not a screen-id ternary",
     );
     assert.ok(
-      frameSessionsSource.includes("loopOpen: (ctx) => ctx.setLoopOpen(false)"),
+      frameSessionsSource.includes("ctx.setLoopOpen(false);") && frameSessionsSource.includes("ctx.setMapGamesOpen(false);"),
       "the loop flag's closer must clear the shell's open state",
     );
     assert.ok(
@@ -308,7 +309,7 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       "leaving Cold Trail must release only the cold-trail flag",
     );
     assert.ok(
-      frameSessionsSource.includes("coldTrailOpen: (ctx) => ctx.setColdTrailOpen(false)"),
+      frameSessionsSource.includes("ctx.setColdTrailOpen(false);"),
       "the cold-trail flag's closer must clear the shell's open state",
     );
     assert.ok(
@@ -387,7 +388,7 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       "boot must not read the persisted Cold Trail flag for its landing (368 rule)",
     );
     assert.ok(
-      frameHomeSource.includes("writeColdTrailOpen(true); ctx.setColdTrailOpen(true);"),
+      frameHomeSource.includes("writeColdTrailOpen(true);") && frameHomeSource.includes("ctx.setColdTrailOpen(true);"),
       "opening Cold Trail must persist the flag",
     );
     // Step 14 (TD-06.10): the leave wiring is split — the host
@@ -398,7 +399,7 @@ describe("F2 lazy boundary — restore path crosses Suspense + error boundary", 
       "leaving Cold Trail must clear the persisted flag (host leave wiring)",
     );
     assert.ok(
-      frameSessionsSource.includes("coldTrailOpen: (ctx) => ctx.setColdTrailOpen(false)") &&
+      frameSessionsSource.includes("ctx.setColdTrailOpen(false);") &&
         frameSessionsSource.includes("onLeave={() => release(ctx)}"),
       "the screen's leave callback must clear the shell's open state",
     );
@@ -441,9 +442,9 @@ describe("Core F-4 — no component prefetch; territory-data prefetch kept", () 
     );
   });
 
-  it("the home case-card buttons fire the territory-data prefetch on hover, focus, and pointerdown", () => {
-    const loopButton = segment(chooseSource, "onClick={onLoop}", "</button>");
-    const trailButton = segment(chooseSource, "onClick={onColdTrail}", "</button>");
+  it("the shelf case-card buttons fire the territory-data prefetch on hover, focus, and pointerdown", () => {
+    const loopButton = segment(shelfSource, "onClick={onLoop}", "</button>");
+    const trailButton = segment(shelfSource, "onClick={onColdTrail}", "</button>");
     for (const [name, button] of [
       ["GeoDetective", loopButton],
       ["Cold Trail", trailButton],
@@ -533,10 +534,10 @@ describe("arena Phase 2 (PR #532): boundary-less hosts and notice timing", () =>
   });
 
   it("F4: GlobeChunkFallback marks itself so the recovery handler stands down", () => {
-    // TD-06.16: the fallback lives in home-globe.tsx now (choose.tsx
-    // only imports the component — a components/root file may not
-    // import @/assets/** directly).
-    const homeGlobeSource = readFileSync(join(here, "home-globe.tsx"), "utf8");
+    // The fallback lives in its own tiny module so choose.tsx can
+    // import it statically without pulling home-globe.tsx into the
+    // entry bundle (Map Games umbrella entry gate).
+    const homeGlobeSource = readFileSync(join(here, "globe-chunk-fallback.tsx"), "utf8");
     assert.ok(
       homeGlobeSource.includes('data-chunk-fallback="globe"'),
       "the globe's graceful fallback must carry data-chunk-fallback",

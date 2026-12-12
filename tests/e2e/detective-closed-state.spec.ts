@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 import {
   entryByName,
   fulfillFlagsStaging,
@@ -46,6 +46,7 @@ test.setTimeout(420_000);
  * on the bench and speech unlocks from there. */
 async function openStagingCase(page: Page, index: number): Promise<void> {
   await page.goto(`http://127.0.0.1:4123/Meridian/?loop-puzzle=${index}`);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

@@ -1,8 +1,9 @@
 /**
  * Choose.tsx — the Home screen (game-app-map step 21, TD-06.16).
  *
- * The home menu: hero, expedition picker, case cards, review deck,
- * journal, grown-ups. Moved out of src/components/game-app.tsx under
+ * The home menu: hero, the Map Games umbrella card (Style 1 Chips;
+ * the four map games live on its lazy shelf, map-games-shelf.tsx),
+ * Why Learn, journal, grown-ups. Moved out of src/components/game-app.tsx under
  * Veeresh's ruling (2026-11-27): the shared page shell owns the only
  * <main>; this screen renders a fragment and the shell wraps the
  * <Choose> call site in a <main> carrying CHOOSE_MAIN_CLASSNAME
@@ -11,18 +12,20 @@
  * from the composer (lockedLoop, mapModeControl) — never reclassified.
  * SiteFooter renders in frame-home.tsx, after the shell main (B2, TD-06.19d).
  */
-import { preloadTerritory } from "@/game/territory-preload";
+import {
+  prefetchTerritoryData,
+  prefetchTerritoryDataOnFocus,
+} from "@/game/territory-preload";
 import { type PickerDifficulty } from "@/game/tier-filter";
 import { trailDate } from "@/game/shell-helpers";
 import { CardFilm } from "@/components/ui/card-film";
 import type { CardFilmMedia } from "@/lib/card-film-media";
-import { GlobeChunkFallback } from "./home-globe";
-import { Compass, Flag, Globe2, MapPin } from "lucide-react";
+import { GlobeChunkFallback } from "./globe-chunk-fallback";
+import { Compass, Globe2 } from "lucide-react";
 import { SoundToggle } from "./ui/SoundToggle";
 import { playDifficultySelect } from "@/game/audio/sfx";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode, type RefObject } from "react";
 import { Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
 import { HighContrastToggle } from "./high-contrast-toggle";
 import { CometEmblem } from "./ui/comet-emblem";
@@ -42,14 +45,9 @@ import {
   StorytellerBannerSkeleton,
 } from "./storyteller-banner-shell";
 import { JournalBoundary } from "./journal-boundary";
-import { isLoopLocked, type AgeBandId } from "@/game/age-profile";
-import { numberWord } from "@/lib/number-words";
-import { geodetectiveConfig } from "@/game/age-profile/difficulty";
+import { type AgeBandId } from "@/game/age-profile";
 import { withChunkTimeout } from "@/lib/chunk-timeout";
 import { peekLoopProgress } from "@/game/loop/store";
-import { REVIEW_DECK_COPY } from "@/game/review-deck";
-import { type ResetHistoryResult } from "@/game/reset-history";
-import { ResetHistoryControl } from "@/components/ui/reset-history-control";
 import { AtlasBackdrop, HeroTrailOverlay, HeroTrekkerOverlay } from "./hero-overlays";
 
 const StorytellerHomeHost = lazy(() => import("./storyteller-home"));
@@ -65,71 +63,13 @@ const JournalPlayer = lazy(() =>
 // A failed globe-chunk fetch must never take the home page down with it:
 // the lazy factory catches to a static-disc component (the same fallback
 // HomeGlobe renders for reduced-motion / no-WebGL). The fallback lives in
-// home-globe.tsx (which already imports the fallback URL); choose.tsx
-// only imports the component — a components/root file may not import
-// @/assets/** directly (layer rule; the composer passes media as slots).
+// its own tiny module so importing it here does not pull home-globe.tsx
+// into the entry bundle.
 const HomeGlobe = lazy(() =>
   withChunkTimeout(import("./home-globe"), "the home globe")
     .then((m) => ({ default: m.HomeGlobe }))
     .catch(() => ({ default: GlobeChunkFallback })),
 );
-
-/**
- * F2b intent prefetch for the edition + case cards: hovering, focusing,
- * or pressing a card starts the countries-50m load (scorePlace's region
- * bonus + the reveal pin-compare read it). Fire-and-forget —
- * preloadTerritory never rejects, and openRun awaits it before any run
- * commits, so a cold prefetch never changes the outcome, only the wait.
- *
- * Deliberately NO component-chunk prefetch for Loop/Trail (Core F-4):
- * the old helpers fired the screens' dynamic import() on this same
- * intent signal, but a FAILED import() is negatively cached by the
- * browser for the life of the document (see map-error-boundary.tsx) —
- * a transient hover-time failure therefore guaranteed the click itself
- * failed into the error card. The territory DATA prefetch is safe to
- * keep by contrast: its loader evicts a failed load and retries on the
- * next call, and a miss degrades fail-closed at the readers instead of
- * surfacing an error card.
- *
- * #211 item 1: FOCUS is the weakest of the three intent signals — a
- * keyboard or screen-reader user tabs PAST these cards on the way to
- * somewhere else, and focus alone starts a ~206 KB (brotli) download.
- * On a Save-Data connection that spend is exactly what the player
- * asked the browser to avoid, so the focus-triggered prefetch is
- * gated on the Save-Data signal (the home-globe precedent in
- * home-globe.tsx reads the same `navigator.connection.saveData`).
- * Pointer intent (hover / press) is deliberate and stays ungated;
- * and nothing about play changes — a tap still awaits the load in
- * openRun before the run commits.
- */
-function prefetchTerritoryData(): void {
-  void preloadTerritory();
-}
-
-/** True when the browser reports the player's Save-Data preference. */
-function saveDataEnabled(): boolean {
-  try {
-    return Boolean(
-      (navigator as Navigator & { connection?: { saveData?: boolean } })
-        .connection?.saveData,
-    );
-  } catch {
-    return false;
-  }
-}
-
-/** The focus-triggered variant: skipped entirely under Save-Data. */
-function prefetchTerritoryDataOnFocus(): void {
-  if (saveDataEnabled()) return;
-  prefetchTerritoryData();
-}
-
-/** Item 30: the Home card spells the band's guess cap as a word,
- *  read from the same difficulty table the loop's counter uses
- *  (geodetectiveConfig) — never a hardcoded count. The word itself
- *  comes from the shared numberWord helper (Round 2, bug 10
- *  residue), the same source the loop's intro uses. */
-const guessCapWord = numberWord;
 
 /** Kid-friendly hints for each learning path, shown under the picker. */
 const DIFFICULTY_HINTS: Record<PickerDifficulty, string> = {
@@ -148,18 +88,12 @@ export const CHOOSE_MAIN_CLASSNAME =
   "atlas-home home-v5 relative mx-auto flex min-h-dvh w-full max-w-(--page-wide) flex-col px-5 pt-8 md:px-9";
 
 export function Choose({
-  onState,
-  onCountry,
-  onGlobe,
   onBegin,
+  onMapGames,
   onLoop,
-  onColdTrail,
   onReview,
-  onResetHistory,
-  challengeEnabled,
   whyLearnEnabled,
   onWhyLearn,
-  onChallenge,
   deck,
   notice,
   homeToast,
@@ -172,28 +106,17 @@ export function Choose({
   onGrownUpOpen,
   headingRef,
   mapModeControl,
-  lockedLoop,
   heroMountainUrl,
   cardMedia,
-  earnedBadgeRow,
 }: {
-  onState: (e: ReactMouseEvent) => void;
-  onCountry: (e: ReactMouseEvent) => void;
-  onGlobe: (e: ReactMouseEvent) => void;
   /** Hero "Begin exploring": start a Globe round at the picked difficulty. */
   onBegin: (e: ReactMouseEvent) => void;
-  /** Open the GeoDetective edition (unlimited mysteries). */
+  /** Open the Map Games shelf (the four map games' umbrella). */
+  onMapGames: (e: ReactMouseEvent) => void;
+  /** Resume chip: open GeoDetective straight from the umbrella card. */
   onLoop: (e: ReactMouseEvent) => void;
-  /** Open the Cold Trail vertical slice (smuggler triangulation). */
-  onColdTrail: (e: ReactMouseEvent) => void;
-  /** Start a review session over the due deck cards. */
+  /** Review chip: start a review session over the due deck cards. */
   onReview: () => void;
-  /** Run the "Start over" history reset (GameApp owns the flow). */
-  onResetHistory: () => ResetHistoryResult;
-  /** Friend challenges on (flag): show the "Challenge a friend" entry. */
-  challengeEnabled?: boolean;
-  /** Open the challenge region picker. */
-  onChallenge?: (e: ReactMouseEvent) => void;
   /** Show the "Why Do We Learn This?" card. Live for everyone since
    * the subjects launch (owner rule, Nov 13: release progressively). */
   whyLearnEnabled?: boolean;
@@ -224,9 +147,6 @@ export function Choose({
    * hero's top row (Block C cure). GameApp owns the mode state and
    * the handlers; Choose only places the control. */
   mapModeControl?: ReactNode;
-  /** The locked GeoDetective tile, built by the age-profile host —
-   * Choose places it on the edition card but never imports it. */
-  lockedLoop: ReactNode;
   /** The hero mountain art URL, from the composer — a components/root
    * file may not import @/assets/** directly (layer rule), so the
    * composer passes media as slots. */
@@ -241,13 +161,10 @@ export function Choose({
     reviewMediaForBand: (band: string | null | undefined) => CardFilmMedia;
     whyLearnMediaForBand: (band: string | null | undefined) => CardFilmMedia;
   };
-  /** The earned-badges row, built by the composer — Choose places it
-   * on the GeoDetective card but never imports the passport area. */
-  earnedBadgeRow: ReactNode;
 }) {
-  // GeoDetective progress for the edition card: the resume variant and the
-  // streak line. Read on mount (the menu remounts when the loop screen
-  // closes, so this is always fresh on return).
+  // GeoDetective progress for the umbrella card's resume chip. Read on
+  // mount (Home remounts when a game screen closes, so this is always
+  // fresh on return).
   const [loopProgress] = useState(() => peekLoopProgress());
   // Journal ("What the land remembers", docs/journal-spec.md §3/§5/§6):
   // the displayed entry index is state, driven by the auto-switch rotation
@@ -441,12 +358,8 @@ export function Choose({
         style={rise(0)}
         nav={
           <>
-            <button type="button" className="site-header-nav-link" data-nav-section="home-editions" onClick={() => scrollTo("home-editions")}>
-              EXPEDITIONS
-              <svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" fill="none" strokeWidth="1.5" /></svg>
-            </button>
-            <button type="button" className="site-header-nav-link" data-nav-section="home-cases" onClick={() => scrollTo("home-cases")}>
-              CASES
+            <button type="button" className="site-header-nav-link" data-nav-section="home-map-games" onClick={() => scrollTo("home-map-games")}>
+              MAP GAMES
               <svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" fill="none" strokeWidth="1.5" /></svg>
             </button>
             <button type="button" className="site-header-nav-link" data-nav-section="home-about" onClick={() => scrollTo("home-about")}>ABOUT</button>
@@ -462,7 +375,7 @@ export function Choose({
           <button
             type="button"
             className="hv5-btn hv5-btn-brown"
-            onClick={() => scrollTo("home-cases")}
+            onClick={() => scrollTo("home-map-games")}
           >
             <span className="site-header-join-label">JOIN THE JOURNEY</span>
             <span className="site-header-join-label-short">Join</span>
@@ -594,124 +507,82 @@ export function Choose({
             <HomeGlobe />
           </Suspense>
         </div>
-        {/* Choose Your Expedition — the design's dark anchor card hosts the
-            three real edition actions (State / Country / Globe). */}
-        <div
-          className="hv5-card hv5-mapcard home-rise"
-          style={rise(6)}
-          data-testid="tour-stop-editions"
-          id="home-editions"
-          tabIndex={-1}
-        >
-          <div className="hv5-head">
-            <span className="hv5-badge">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M15.5 8.5 L13.2 13.2 L8.5 15.5 L10.8 10.8 Z" fill="currentColor" stroke="none" /></svg>
-            </span>
-            <span className="hv5-label">Choose your expedition</span>
-          </div>
-          <h2>Expeditions Map</h2>
-          <p>Choose your expedition — a single US state, a whole country, or the entire globe.</p>
-          <div className="hv5-editions">
-            <button type="button" className="hv5-edition" onClick={onState} onPointerEnter={prefetchTerritoryData} onPointerDown={prefetchTerritoryData} onFocus={prefetchTerritoryDataOnFocus}>
-              <span className="hv5-idx">N° 01</span>
-              <MapPin className="size-5" aria-hidden="true" />
-              <span className="hv5-etitle">State</span>
-              <span className="hv5-eaction">Choose a state</span>
-            </button>
-            <button type="button" className="hv5-edition" onClick={onCountry} onPointerEnter={prefetchTerritoryData} onPointerDown={prefetchTerritoryData} onFocus={prefetchTerritoryDataOnFocus}>
-              <span className="hv5-idx">N° 02</span>
-              <Flag className="size-5" aria-hidden="true" />
-              <span className="hv5-etitle">Country</span>
-              <span className="hv5-eaction">Choose a country</span>
-            </button>
-            <button type="button" className="hv5-edition" onClick={onGlobe} onPointerEnter={prefetchTerritoryData} onPointerDown={prefetchTerritoryData} onFocus={prefetchTerritoryDataOnFocus}>
-              <span className="hv5-idx">N° 03</span>
-              <Globe2 className="size-5" aria-hidden="true" />
-              <span className="hv5-etitle">Globe</span>
-              <span className="hv5-eaction">Play the globe</span>
-            </button>
-          </div>
-          {challengeEnabled ? (
-            <Button
-              variant="secondary"
-              className="mt-3 w-full"
-              onClick={onChallenge}
-              data-testid="challenge-a-friend"
-            >
-              Challenge a friend
-            </Button>
-          ) : null}
-        </div>
-        {/* The Capitals & Flags doorway no longer renders anywhere
-            on Home: it began under this map card (issue #344), moved
-            beside the About card below (2026-11-04), became a
-            signpost (2026-11-05), and was then removed entirely on
-            the owner's word (Veeresh, 2026-11-05: "card is not
-            clickable. if its not clickable then there is no point
-            of putting it on home page."). */}
         </div>
 
-      <div className="hv5-grid2" id="home-cases" tabIndex={-1}>
-        {/* GeoDetective leads: the flagship case file, unlimited mysteries.
-            Age-profile: for bands where the loop is locked (no current group locks it), the SAME
-            footprint renders the locked variant in place. */}
-        {isLoopLocked(ageBand, "geodetective") ? (
-          lockedLoop
-        ) : (
+      <div className="hv5-grid2" id="home-map-games" tabIndex={-1}>
+        {/* Map Games umbrella (owner-approved Style 1 Chips, 2026-12-11):
+            the four map games live on the lazy shelf behind this card,
+            equal in size and weight with the Why Learn card beside it.
+            The chips are direct taps reusing the existing entry peeks —
+            resume a case or review misses without opening the shelf —
+            and render only when that state is real. Collage art is the
+            games' own stills (expedition mountain, Holmes & Watson,
+            Jolly in the snow). */}
         <article
-          className="hv5-card hv5-split hv5-stack hv5-case home-rise"
+          className="hv5-card hv5-split hv5-stack hv5-case home-rise mg-umbrella"
           style={rise(5)}
-          data-testid="tour-stop-geodetective"
-          aria-labelledby="geodetective-title"
+          data-testid="map-games-card"
+          aria-labelledby="map-games-title"
         >
-          {/* Card-redesign Variant A: picture first in DOM order (not CSS
-              order), so scanning, screen-reader, and tab order all start
-              with the image. The card action is the stretched CTA below
-              (Form S): the card itself cannot be the <button> because
-              EarnedBadgeRow renders real badge <button>s inside it. */}
-          {/* Card film (feat/home-card-films): the slot now plays the
-              GeoDetective reshoot film once, governed by CardFilm
-              (reduced-motion / Save-Data / low-memory / error all land
-              on the owner's still image). Media: card-media.ts. */}
-          <CardFilm className="hv5-pic" media={cardMedia.geodetectiveFilm} testId="card-film-geodetective" band={ageBand} />
+          <div
+            className="mg-collage"
+            role="img"
+            aria-label="Map Games collage: mountain expedition, Holmes and Watson, and Jolly in the snow"
+          >
+            <img src={heroMountainUrl} alt="" />
+            <img src={cardMedia.geodetectiveFilm.stillUrl} alt="" />
+            <img src={cardMedia.coldtrailMediaForBand(ageBand).stillUrl} alt="" />
+          </div>
           <div className="hv5-txt">
             <div className="hv5-head">
               <span className="hv5-badge">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M3 19 L9.5 7.5 L13 13 L15.5 9.5 L21 19 Z" /><circle cx="17.5" cy="5" r="1.6" fill="currentColor" stroke="none" /></svg>
+                <Globe2 className="size-5" aria-hidden="true" />
               </span>
-              <span className="hv5-label">Case file · Unlimited</span>
+              <span className="hv5-label">Four map games · One shelf</span>
             </div>
-            <h2 id="geodetective-title">
-              GeoDetective<span className="hv5-chip">Unlocked</span>
-            </h2>
-            <p>
-              {guessCapWord(geodetectiveConfig(ageBand)?.guessCap ?? 5)} guesses, one mystery place. Each guess unlocks a clue — solve as many cases as
-              you can.
-            </p>
-            {loopProgress.streak > 0 ? (
-              <p className="hv5-streak">🔥 Streak: {loopProgress.streak}</p>
+            <h2 id="map-games-title">Map Games</h2>
+            <p className="mg-names">Expeditions Map · GeoDetective · Cold Trail · Review my misses</p>
+            <p>Pin the place, crack the case, follow Jolly&rsquo;s trail — then review the places you missed.</p>
+            {loopProgress.inProgress || (deck.enabled && deck.due > 0) ? (
+              <div className="mg-chips">
+                {loopProgress.inProgress ? (
+                  <button
+                    type="button"
+                    className="mg-chip-btn"
+                    data-testid="chip-resume-case"
+                    onClick={onLoop}
+                    onPointerEnter={prefetchTerritoryData}
+                    onPointerDown={prefetchTerritoryData}
+                    onFocus={prefetchTerritoryDataOnFocus}
+                    aria-label="GeoDetective: Resume your case"
+                  >
+                    ▶️ Resume your case{loopProgress.streak > 0 ? ` · 🔥 ${loopProgress.streak}` : ""}
+                  </button>
+                ) : null}
+                {deck.enabled && deck.due > 0 ? (
+                  <button
+                    type="button"
+                    className="mg-chip-btn"
+                    data-testid="chip-review-misses"
+                    onClick={onReview}
+                    aria-label={`Review my misses: Review ${deck.due} ${deck.due === 1 ? "miss" : "misses"}`}
+                  >
+                    Review {deck.due} {deck.due === 1 ? "miss" : "misses"}
+                  </button>
+                ) : null}
+              </div>
             ) : null}
-            {/* Owner 2026-10-09: earned badges show on the home page card —
-                no separate Passport page. Clean Round is earned in this loop. */}
-            {earnedBadgeRow}
             <button
               type="button"
               className="hv5-go hv5-stretch"
-              onClick={onLoop}
-              onPointerEnter={prefetchTerritoryData}
-              onPointerDown={prefetchTerritoryData}
-              onFocus={prefetchTerritoryDataOnFocus}
-              aria-label={loopProgress.inProgress ? "GeoDetective: Resume your case" : "GeoDetective: Solve a mystery"}
+              data-testid="map-games-open"
+              onClick={onMapGames}
+              aria-label="Map Games: Open Map Games"
             >
-              {loopProgress.inProgress ? (
-                <><span aria-hidden="true">▶️</span>{" "}Resume your case</>
-              ) : (
-                <><span aria-hidden="true">🔎</span>{" "}Solve a mystery</>
-              )}
+              <span aria-hidden="true">🗺️</span>{" "}Open Map Games →
             </button>
           </div>
         </article>
-        )}
         {/* "Why Do We Learn This?" (subjects launch): the door to every
             subject case (math, science, history). Live for everyone;
             the button opens the subject picker. Same card markup as
@@ -761,123 +632,10 @@ export function Choose({
           </div>
         </article>
         ) : null}
-        {/* Cold Trail vertical slice: 3 sightings, 3 rings, one interception. */}
-        <article
-          className="hv5-card hv5-split hv5-stack hv5-dispatch home-rise"
-          style={rise(5)}
-          aria-labelledby="coldtrail-title"
-        >
-          {/* Variant A, same as GeoDetective: image first in DOM order;
-              whole-card action via the stretched CTA (Form S, shared form
-              so both game cards behave identically). */}
-          {/* Card film, same shared component as GeoDetective: Jolly
-              walks the footprint trail (character motion, not a camera
-              move — the owner's 2026-11-02 correction). Media:
-              card-media.ts. */}
-          <CardFilm className="hv5-pic" media={cardMedia.coldtrailMediaForBand(ageBand)} testId="card-film-coldtrail" band={ageBand} />
-          <div className="hv5-txt">
-            <div className="hv5-head">
-              <span className="hv5-badge">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M15.5 8.5 L13.2 13.2 L8.5 15.5 L10.8 10.8 Z" fill="currentColor" stroke="none" /></svg>
-              </span>
-              <span className="hv5-label">Case file · Triangulation</span>
-            </div>
-            <h2 id="coldtrail-title">
-              Cold Trail<span className="hv5-chip">New</span>
-            </h2>
-            <p>
-              Jolly was spotted in the snow. Three sightings, three rings — tap where
-              they cross to reach Jolly before the trail freezes.
-            </p>
-            <button
-              type="button"
-              className="hv5-go hv5-stretch"
-              onClick={onColdTrail}
-              onPointerEnter={prefetchTerritoryData}
-              onPointerDown={prefetchTerritoryData}
-              onFocus={prefetchTerritoryDataOnFocus}
-              aria-label="Cold Trail: Start the trail"
-            >
-              <span aria-hidden="true">❄️</span>{" "}Start the trail
-            </button>
-          </div>
-        </article>
       </div>
       </div>
 
       <div className="hv5-grid3">
-        {deck.enabled ? (
-          <section
-            aria-labelledby="review-title"
-            className={`hv5-card hv5-spot home-rise${deck.due > 0 ? " hv5-review-due" : " hv5-review-empty"}`}
-            style={rise(7)}
-            data-testid="tour-stop-review"
-            id="home-review"
-          >
-            <CardFilm className="hv5-art" media={cardMedia.reviewMediaForBand(ageBand)} testId="card-film-review" band={ageBand} />
-            <div className="hv5-txt">
-              <div className="hv5-head">
-                <span className="hv5-badge">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M4 5.5 C7 4 10 4 12 6 C14 4 17 4 20 5.5 V19 C17 17.6 14 17.6 12 19.4 C10 17.6 7 17.6 4 19 Z" /><path d="M12 6 V19.4" /></svg>
-                </span>
-                <span className="hv5-label">Cases</span>
-              </div>
-              <h2 id="review-title">{REVIEW_DECK_COPY.pickerTitle}</h2>
-              {deck.due > 0 ? (
-                <>
-                  <p>{REVIEW_DECK_COPY.pickerDueLine}</p>
-                  <p style={{ fontWeight: 700, color: "var(--hv5-ink)" }} data-testid="deck-due-count">
-                    {deck.due} {deck.due === 1 ? "card" : "cards"} due
-                  </p>
-                  {/* Action stack (action-model manifest 2026-10-29;
-                      redundancy addendum 2026-10-29): the card is NOT
-                      a whole-card button any more. Two explicit
-                      controls in DOM = visual = tab order: the filled
-                      primary, then Start over in the danger footer.
-                      The card's former challenge pill was REMOVED by
-                      the owner's redundancy ruling — it merely
-                      re-opened the generic picker, whose own full
-                      "Challenge a friend" button (above, in the
-                      Expeditions section) is the canonical entry;
-                      the contextual entries (summary route, mid-run,
-                      reveal, review-complete, pass-along) stay. */}
-                  <div className="hv5-review-stack">
-                    <div className="hv5-review-actions">
-                      <button type="button" className="hv5-btn hv5-btn-brown" onClick={onReview} aria-label="Review my misses: Start review">
-                        {REVIEW_DECK_COPY.startReview}
-                      </button>
-                    </div>
-                    {/* "Start over" reset entry (manifest 2026-10-28
-                        D10): renders whenever the deck holds any card
-                        (due OR caught-up). Last on the card, alone in
-                        a hairline-separated danger footer — the
-                        destructive action shares neither a row nor a
-                        look with play/share. */}
-                    <div className="hv5-review-danger">
-                      <ResetHistoryControl onReset={onResetHistory} />
-                    </div>
-                  </div>
-                </>
-              ) : deck.total > 0 ? (
-                <>
-                  <p>{REVIEW_DECK_COPY.pickerCaughtUp}</p>
-                  {/* Caught-up carries no play action; the stack is
-                      the danger footer alone (Start over, D10). The
-                      challenge pill that used to sit above it was
-                      removed with the due state's by the owner's
-                      redundancy ruling (addendum 2026-10-29). */}
-                  <div className="hv5-review-stack">
-                    <div className="hv5-review-danger">
-                      <ResetHistoryControl onReset={onResetHistory} />
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <p>{REVIEW_DECK_COPY.pickerEmpty}</p>
-              )}
-            </div>
-          </section>
-        ) : null}
         {/* Journal — the card names the currently-rotating entry and
             jumps to the field note below; the entry rotates every
             30 minutes, deferred while focus is inside this card or the journal

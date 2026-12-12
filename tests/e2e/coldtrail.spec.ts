@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact, sourceFeatures } from "./helpers";
+import { serveBuiltArtifact, sourceFeatures, openMapGames } from "./helpers";
 
 /**
  * Cold Trail vertical-slice deploy-gate E2E (WS1 "Every Place Findable").
@@ -25,6 +25,7 @@ test.beforeEach(async ({ context }) => {
 /** Open Cold Trail from the editions menu. */
 async function openColdTrail(page: import("playwright/test").Page) {
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
   await expect(page.getByTestId("coldtrail-screen")).toBeVisible({ timeout: 30_000 });
   // All three witness reports render.

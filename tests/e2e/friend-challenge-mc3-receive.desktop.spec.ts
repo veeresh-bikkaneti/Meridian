@@ -14,6 +14,7 @@ import {
   RUN_KEY,
   MC2_RUN_KEY,
   MC3_RUN_KEY,
+  openMapGames,
 } from "./helpers";
 import {
   encodeChallenge2,
@@ -315,6 +316,7 @@ test("boot: an mc3 save with partial winner fields is discarded whole — never 
   await page.reload();
 
   // Home, not a resumed challenge — and the poisoned slot is gone.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 30_000,
   });

@@ -32,6 +32,7 @@ import {
   readPhase,
   readRun,
   APP_NO_IDLE,
+  openMapGames,
 } from "./helpers";
 import {
   mapModeButton,
@@ -362,6 +363,7 @@ test("manual switch lands HOME even with a persisted GeoDetective flag under the
   ).not.toBeNull();
 
   // Enter GeoDetective: its open flag persists alongside the run.
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(
     page.getByRole("heading", { name: "GeoDetective" }),
@@ -441,6 +443,7 @@ test("a runtime tile-failure switch retires the stale switched notice (BLOCK-B)"
   // Start the next game WITHOUT navigating: a goto would reload the
   // document and wipe the in-memory notice, passing vacuously (the
   // BLOCK-1 pin's lesson). The notice stays standing, undismissed.
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(mapWrapper(page)).toBeVisible({ timeout: 30_000 });
   await expect.poll(() => readPhase(page), { timeout: 20_000 }).toBe("aim");

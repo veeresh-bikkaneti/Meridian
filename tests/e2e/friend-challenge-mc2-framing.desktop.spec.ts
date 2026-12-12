@@ -10,6 +10,7 @@ import {
   readPhase,
   MC2_RUN_KEY,
   RUN_KEY,
+  openMapGames,
 } from "./helpers";
 import {
   readMapMode,
@@ -193,6 +194,7 @@ async function startPlayState(page: Page, region: string): Promise<void> {
   await expect(
     page.getByRole("button", { name: "Choose a state" }),
   ).toBeVisible({ timeout: 30_000 });
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await expect(

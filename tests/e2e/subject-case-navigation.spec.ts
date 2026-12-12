@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Subject case navigation (fix/case-navigation, owner reports
@@ -176,6 +176,7 @@ test("Resume your case: never offered on subjects screens, even with a mystery m
 
   // Deal a mystery from Home's GeoDetective card, then leave it
   // mid-play (the loop store keeps it, status "playing").
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

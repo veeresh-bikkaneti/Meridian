@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Feature-flag E2E (built Pages artifact, base path /Meridian/).
@@ -159,6 +159,7 @@ test("consumer: flag off → no SW registration, no toast (realistic latency)", 
 
   await page.goto(APP_URL);
   // Boot is unaffected: first paint happens while flags.json is in flight.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 
   // Give the kill path time to run past the 500ms fetch, then assert
@@ -178,6 +179,7 @@ test("consumer: flag off with a live registration → unregisters, no reload", a
   // Boot 1: flag on — the SW registers and takes control.
   await fulfillFlagsJson(context, flagsBody(true));
   await page.goto(APP_URL);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   await waitForControlled(page);
   expect(await swRegistered(page)).toBe(true);
@@ -188,6 +190,7 @@ test("consumer: flag off with a live registration → unregisters, no reload", a
   await fulfillFlagsJson(context, flagsBody(false), { delayMs: 500 });
 
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 
   let unexpectedNavigations = 0;
@@ -202,6 +205,7 @@ test("consumer: flag off with a live registration → unregisters, no reload", a
 
   // Boot 3: subsequent boots are SW-free — no registration, no controller.
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   await page.waitForTimeout(2000);
   expect(await swRegistered(page)).toBe(false);
@@ -217,6 +221,7 @@ test("consumer: flag on → today's behavior (SW registers)", async ({
   await fulfillFlagsJson(context, flagsBody(true));
 
   await page.goto(APP_URL);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 
   await waitForControlled(page);
@@ -234,6 +239,7 @@ test("consumer: flags.json missing (404) → defaults → today's behavior", asy
   await fulfillFlagsJson(context, "not found", { status: 404 });
 
   await page.goto(APP_URL);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 
   await waitForControlled(page);
@@ -250,6 +256,7 @@ test("consumer: slow flags.json (past the 1.5s timeout) → defaults, boot unaff
 
   await page.goto(APP_URL);
   // Boot is unaffected: the app renders while flags.json is still in flight.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 
   // Defaults win (pwaUpdateToast: true) → the SW registers.
@@ -267,6 +274,7 @@ test("consumer: flags.json network failure → defaults, boot unaffected", async
   page.on("pageerror", (e) => errors.push(e.message));
 
   await page.goto(APP_URL);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 
   await waitForControlled(page);

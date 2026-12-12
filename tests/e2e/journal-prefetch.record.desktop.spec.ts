@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { serveBuiltArtifact, readPhase } from "./helpers";
+import { serveBuiltArtifact, readPhase, openMapGames } from "./helpers";
 import {
   closeEntry,
   expectPlaying,
@@ -66,6 +66,7 @@ test("recorded walkthrough: gameplay prefetches, tap plays instantly", async ({
   // Start the round: the clock resumes (gameplay timers need real time)
   // from the fixed instant, so the 30 min journal window cannot cross.
   await page.clock.resume();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect.poll(() => readPhase(page), { timeout: 30_000 }).toBe("aim");
   stamp("note", "round started (phase aim)");

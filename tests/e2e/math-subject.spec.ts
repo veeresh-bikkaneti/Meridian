@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Math subject screen — through the why-learn card and subject picker.
@@ -96,7 +96,7 @@ test("no flag needed: the card is live and the picker shows the map", async ({
   await setup(context, "7-10");
   const errors = watchErrors(page);
   await page.goto(APP_URL);
-  await expect(page.getByTestId("tour-stop-geodetective")).toBeVisible();
+  await expect(page.getByTestId("map-games-card")).toBeVisible();
   const card = page.getByTestId("home-card-why-learn");
   await expect(card).toBeVisible();
   await card.scrollIntoViewIfNeeded();

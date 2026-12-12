@@ -5,6 +5,7 @@ import {
   readPhase,
   dismissTileOverlayIfPresent,
   commitPin,
+  openMapGames,
 } from "./helpers";
 import type { Page } from "playwright/test";
 
@@ -115,6 +116,7 @@ function collectErrors(page: Page): string[] {
 }
 
 async function playCountryUS(page: Page): Promise<void> {
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Play entire United States" }).click();
@@ -122,6 +124,7 @@ async function playCountryUS(page: Page): Promise<void> {
 }
 
 async function playState(page: Page, stateName: string): Promise<void> {
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: stateName }).click();
@@ -129,6 +132,7 @@ async function playState(page: Page, stateName: string): Promise<void> {
 }
 
 async function playGlobe(page: Page): Promise<void> {
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectAim(page);
 }

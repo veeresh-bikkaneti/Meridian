@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { openMapGames, serveBuiltArtifact } from "./helpers";
 import { installSfxStub } from "./sfx-stub";
 
 /**
@@ -51,7 +51,7 @@ test("M0 collapse: computed transition-duration ≈ 0.01ms, animations none", as
   await page.waitForTimeout(500);
 
   const probe = await page
-    .locator('[data-testid="tour-stop-editions"]')
+    .locator('[data-testid="shelf-expeditions"]')
     .getByRole("button", { name: "Choose a state" })
     .evaluate((el) => {
       const cs = getComputedStyle(el);
@@ -71,9 +71,9 @@ test("M0 collapse: computed transition-duration ≈ 0.01ms, animations none", as
   });
   expect(riseAnim).toBe("none");
 
-  // Content is fully usable: the editions block is visible and navigable.
+  // Content is fully usable: the shelf editions block is visible and navigable.
   await expect(
-    page.locator('[data-testid="tour-stop-editions"]').getByRole("button", {
+    page.locator('[data-testid="shelf-expeditions"]').getByRole("button", {
       name: "Choose a state",
     }),
   ).toBeVisible();
@@ -87,9 +87,10 @@ test("M6: no press feedback under reduced motion, navigation still immediate", a
   const errors = await cleanConsole(page);
   await page.goto(BASE);
   await page.waitForTimeout(500);
+  await openMapGames(page);
 
   const btn = page
-    .locator('[data-testid="tour-stop-editions"]')
+    .locator('[data-testid="shelf-expeditions"]')
     .getByRole("button", { name: "Choose a state" });
   await expect(btn).toBeVisible();
   await btn.scrollIntoViewIfNeeded();

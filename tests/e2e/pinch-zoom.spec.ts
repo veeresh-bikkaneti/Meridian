@@ -36,6 +36,7 @@ import {
   handleTelemetry,
   watchTelemetryEscapes,
   type TelemetryLedger,
+  openMapGames,
 } from "./helpers";
 
 // This spec hand-rolls its serving handler (it must not install the
@@ -124,19 +125,23 @@ const readZoom = async (page) =>
 
 async function startRun(page, edition: "state" | "country" | "globe", region: string | null) {
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "Choose a state" })
     .waitFor({ state: "visible", timeout: MENU_TIMEOUT });
   if (edition === "globe") {
+    await openMapGames(page);
     await page.getByRole("button", { name: "Play the globe" }).click();
   } else if (edition === "state") {
     // State edition goes Choose → country (with states) → state.
+    await openMapGames(page);
     await page.getByRole("button", { name: "Choose a state" }).click();
     // United States is currently the only country with admin-1 pools; the
     // picker lists exactly the countries that have subdivisions.
     await page.getByRole("button", { name: "United States" }).click();
     await page.getByRole("button", { name: region! }).click();
   } else {
+    await openMapGames(page);
     await page.getByRole("button", { name: "Choose a country" }).click();
     await page.getByRole("button", { name: region! }).click();
   }

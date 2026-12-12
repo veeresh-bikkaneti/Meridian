@@ -4,6 +4,7 @@ import {
   readPhase,
   readRun,
   dismissTileOverlayIfPresent,
+  openMapGames,
 } from "./helpers";
 import type { Page } from "playwright/test";
 
@@ -27,6 +28,7 @@ test.beforeEach(async ({ context }) => {
 
 async function openCountryList(page: Page): Promise<void> {
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await expect(page.getByRole("heading", { name: "Country" })).toBeVisible();
 }
@@ -127,6 +129,7 @@ test("a country without states starts a country run immediately", async ({ page 
 
 test("globe still starts a globe run straight from Choose", async ({ page }) => {
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectRunStarted(page);
   expect(await readRunIdentity(page)).toEqual({
@@ -145,6 +148,7 @@ test("back navigation returns one level at a time", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Choose a country" }),
   ).toBeVisible();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 });
 
@@ -152,7 +156,9 @@ test("Choose screen offers a State card; State -> country -> state starts a stat
   page,
 }) => {
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Choose a state" })).toBeVisible();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await expect(page.getByRole("heading", { name: "State" })).toBeVisible();
   // Only countries with subdivisions are listed — today just the USA.
@@ -170,6 +176,7 @@ test("State path back navigation returns through the state country list", async 
   page,
 }) => {
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   // State list -> state country list (not the full country list): "Back".

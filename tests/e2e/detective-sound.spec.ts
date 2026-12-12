@@ -4,6 +4,7 @@ import {
   dismissTileOverlayIfPresent,
   readPhase,
   serveBuiltArtifact,
+  openMapGames,
 } from "./helpers";
 import {
   collectAudioRequests,
@@ -110,6 +111,7 @@ test.beforeEach(async ({ context }) => {
 
 test("(a) GeoDetective in-screen toggle flips the persisted key both ways", async ({ page }) => {
   await page.goto(`${BASE}?loop-puzzle=137`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,
@@ -133,6 +135,7 @@ test("(a) GeoDetective in-screen toggle flips the persisted key both ways", asyn
 
 test("(a) Cold Trail in-screen toggle flips the persisted key both ways", async ({ page }) => {
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
   await expect(page.getByTestId("coldtrail-screen")).toBeVisible({ timeout: 30_000 });
   const toggle = page.getByTestId("sound-toggle-trail");
@@ -444,6 +447,7 @@ test.skip("(f) tap mode: Listen, chip and Holmes-mute are pairwise separate at t
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${BASE}?loop-puzzle=137`);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();
@@ -669,6 +673,7 @@ test("(h) preset-off boot: badge at first paint, no speech; turning sound on cle
   await installDetectiveRecorder(context, 3);
   await fulfillFlagsOn(context);
   await page.goto(`${BASE}?loop-puzzle=137`);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();
@@ -737,6 +742,7 @@ test("(i) summary celebration: sound preset off — the line never starts and th
   // A one-place State run (Nebraska), ended to the summary — the
   // detective-summary.spec.ts flow on this spec's own surface.
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await expect(page.getByRole("heading", { name: "Country" })).toBeVisible();
   await page.getByRole("button", { name: "United States" }).click();
@@ -834,6 +840,7 @@ async function expectTogglePlaced(
 
 test("(j) LoopScreen toggle placement at phone, tablet and desktop widths", async ({ page }) => {
   await page.goto(`${BASE}?loop-puzzle=137`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,
@@ -847,6 +854,7 @@ test("(j) LoopScreen toggle placement at phone, tablet and desktop widths", asyn
 
 test("(j) TrailScreen toggle placement at phone, tablet and desktop widths", async ({ page }) => {
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
   await expect(page.getByTestId("coldtrail-screen")).toBeVisible({ timeout: 30_000 });
   for (const width of WIDTHS) {

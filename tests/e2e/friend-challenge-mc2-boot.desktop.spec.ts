@@ -13,6 +13,7 @@ import {
   resultCard,
   RUN_KEY,
   MC2_RUN_KEY,
+  openMapGames,
 } from "./helpers";
 import {
   encodeChallenge,
@@ -125,6 +126,7 @@ async function playOneMiss(page: Page): Promise<void> {
 async function captureSavedRun(context: BrowserContext): Promise<string> {
   const page = await context.newPage();
   await page.goto(`${APP_URL}?idle-ms=3600000`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await waitForChallengeAim(page, RUN_KEY);
   const raw = await page.evaluate((k) => sessionStorage.getItem(k), RUN_KEY);
@@ -236,6 +238,7 @@ test("flag flipped OFF with an mc2 save in storage: the save is cleared, the boo
   await context.unroute(FLAGS_PATTERN);
   await routeFlags(context, { friendChallenges: false, learningOutcomes: false });
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 30_000,
   });

@@ -12,6 +12,7 @@ import {
   readPhase,
   readQuestion,
   resultCard,
+  openMapGames,
 } from "./helpers";
 import { decodeChallenge3, decodeChallenge } from "../../src/game/challenge.ts";
 import { SCORING_VERSION } from "../../src/game/scoring.ts";
@@ -134,6 +135,7 @@ test("summary (state): primary is the sender's exact played route; secondary is 
 }) => {
   await routeFlags(context, { friendChallenges: true, learningOutcomes: true });
   await page.goto(`${APP_URL}?idle-ms=3600000`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "State" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: /Nebraska/ }).click();
@@ -201,6 +203,7 @@ test("summary (globe): the exact primary opens the sheet; its link stays mc1 wit
 }) => {
   await routeFlags(context, { friendChallenges: true, learningOutcomes: true });
   await page.goto(`${APP_URL}?idle-ms=3600000`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await waitForAim(page);
   for (let i = 0; i < 5; i++) {
@@ -235,6 +238,7 @@ test("flag OFF: no challenge entry points on Home or in the summary", async ({
 }) => {
   await routeFlags(context, { friendChallenges: false, learningOutcomes: false });
   await page.goto(`${APP_URL}?idle-ms=3600000`);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 30_000,
   });

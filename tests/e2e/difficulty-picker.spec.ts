@@ -6,6 +6,7 @@ import {
   dismissTileOverlayIfPresent,
   commitMiss,
   clickNextPlace,
+  openMapGames,
 } from "./helpers";
 import type { Page } from "playwright/test";
 
@@ -187,13 +188,14 @@ test("picker renders three options; the choice persists across reload and editio
 
   // The choice is carried onto the run.
   await pickDifficulty(page, "Easy");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectAim(page);
   expect((await readRunChoice(page)).difficultyChoice).toBe("easy");
 
   // Leaving the run for the picker (an edition switch) keeps the choice.
   await page.getByRole("button", { name: "Meridian home", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
+  await expect(page.getByTestId("map-games-open")).toBeVisible();
   await expect(difficultyGroup(page).getByRole("button", { name: "Easy" })).toHaveAttribute(
     "aria-pressed",
     "true",
@@ -201,6 +203,7 @@ test("picker renders three options; the choice persists across reload and editio
   expect(await readDifficultyChoice(page)).toBe("easy");
 
   // ...and the same choice carries onto a different edition's run.
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Play entire United States" }).click();
@@ -224,6 +227,7 @@ test("an Easy run deals only tier 1–2 places", async ({ page }) => {
   await page.goto(APP);
   await seedSeenExcept(page, "globe", "globe", keep, allIds, "easy");
   await pickDifficulty(page, "Easy");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectAim(page);
 
@@ -255,6 +259,7 @@ test("a Hard run deals tier 4–5 places", async ({ page }) => {
   await page.goto(APP);
   await seedSeenExcept(page, "globe", "globe", keep, allIds, "hard");
   await pickDifficulty(page, "Hard");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectAim(page);
 
@@ -274,6 +279,7 @@ test("switching difficulty mid-flow starts a fresh run, not a resume", async ({ 
   const errors = collectErrors(page);
   await page.goto(APP);
   await pickDifficulty(page, "Easy");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectAim(page);
 
@@ -285,8 +291,10 @@ test("switching difficulty mid-flow starts a fresh run, not a resume", async ({ 
 
   // Switch bands mid-flow: back to the picker, pick Medium, play the globe.
   await page.getByRole("button", { name: "Meridian home", exact: true }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   await pickDifficulty(page, "Medium");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectAim(page);
 
@@ -303,6 +311,7 @@ test("resume after reload keeps the chosen tier and its dealt question", async (
   const errors = collectErrors(page);
   await page.goto(APP);
   await pickDifficulty(page, "Easy");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectAim(page);
 
@@ -350,6 +359,7 @@ test("a Medium grind does not shrink the Easy pool (band-isolation check)", asyn
   );
 
   await pickDifficulty(page, "Easy");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Arkansas" }).click();

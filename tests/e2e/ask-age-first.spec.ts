@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Ask first (fix/ask-age-first, owner decision 2026-11-14):
@@ -110,6 +110,7 @@ async function tapWhyLearn(page: Page) {
 
 /** Deal a GeoDetective mystery and leave it mid-play. */
 async function dealMystery(page: Page) {
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();
@@ -210,6 +211,7 @@ test("no band: Resume your case asks first, then the same mystery resumes", asyn
   const dealt = await dealMystery(page);
   expect(await readProfileBand(page)).toBeNull();
   // The card is now the resume offer — and the resume asks first.
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Resume your case" })
     .click();
@@ -245,6 +247,7 @@ test("band set: no ask on the Why Learn path or on resume", async ({
   await page.getByRole("button", { name: "Meridian home", exact: true }).click();
   await expect(page.getByTestId("home-heading")).toBeVisible();
   const dealt = await dealMystery(page);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Resume your case" })
     .click();
@@ -265,6 +268,7 @@ test("backing out of the resume ask writes nothing and starts nothing", async ({
   // back out of the resume ask: the mystery stays mid-play, no
   // band is written, nothing resumes.
   const dealt = await dealMystery(page);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Resume your case" })
     .click();

@@ -32,23 +32,31 @@ async function checkHome(browser: Browser, width: number, height: number) {
 
     // No other home control disappeared: all present and enabled.
     await expect(page.getByRole("button", { name: "Meridian home" })).toBeEnabled();
-    for (const name of ["EXPEDITIONS", "CASES", "ABOUT", "JOURNAL", "GET INVOLVED", "JOIN THE JOURNEY"]) {
+    // Phone widths fold the nav behind the header menu button.
+    const menuButton = page.getByRole("button", { name: "Open menu" });
+    if ((await menuButton.count()) > 0) await menuButton.click();
+    for (const name of ["MAP GAMES", "ABOUT", "JOURNAL", "GET INVOLVED"]) {
       await expect(page.getByRole("button", { name, exact: true })).toBeVisible();
     }
+    await expect(page.getByRole("button", { name: /join/i }).first()).toBeVisible();
 
     // ...and working: each nav jump lands on its section hash.
     const jumps: Array<[string, string]> = [
       ["ABOUT", "#home-about"],
-      ["EXPEDITIONS", "#home-editions"],
-      ["CASES", "#home-cases"],
+      ["MAP GAMES", "#home-map-games"],
       ["JOURNAL", "#home-journal"],
       ["GET INVOLVED", "#home-grownups"],
-      ["JOIN THE JOURNEY", "#home-cases"],
     ];
     for (const [name, hash] of jumps) {
+      const menu = page.getByRole("button", { name: "Open menu" });
+      if ((await menu.count()) > 0 && !(await page.getByRole("button", { name, exact: true }).isVisible())) {
+        await menu.click();
+      }
       await page.getByRole("button", { name, exact: true }).click();
       await expect.poll(() => page.url(), { timeout: 10_000 }).toContain(hash);
     }
+    await page.getByRole("button", { name: /join/i }).first().click();
+    await expect.poll(() => page.url(), { timeout: 10_000 }).toContain("#home-map-games");
   } finally {
     await context.close();
   }

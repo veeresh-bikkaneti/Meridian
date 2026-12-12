@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 import {
   BASE,
   collectAudioRequests,
@@ -90,6 +90,7 @@ async function detectiveOnly(page: Page): Promise<string[]> {
  * clip actually plays. */
 async function openFlankSeamCase(page: Page, index: number): Promise<void> {
   await page.goto(`${BASE}?loop-puzzle=${index}`);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

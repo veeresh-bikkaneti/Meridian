@@ -403,6 +403,7 @@ const EPIC_CENTERS: Record<string, [number, number, number]> = {
   subjects: [19, 5, -4],
   journals: [-18, 7, -6],
   voices: [-10, -10, 6],
+  play: [10, -14, 2],
 };
 
 /** Deterministic layout, same construction as the owner-seen mockup. */

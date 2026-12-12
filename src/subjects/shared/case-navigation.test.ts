@@ -79,6 +79,7 @@ const frameHome = read("../../components/frame-home.tsx");
 // TD-06.16: the home surfaces (and their ResetHistoryControl renders)
 // live in Choose (choose.tsx) now.
 const choose = read("../../components/choose.tsx");
+const shelf = read("../../components/map-games-shelf.tsx");
 const ageHost = read("../../components/age-profile/use-age-profile-host.tsx");
 const resetControl = read("../../components/ui/reset-history-control.tsx");
 const subjectCase = read("./SubjectCase.tsx");
@@ -207,15 +208,16 @@ describe("reset in the Why Learn flow (defect 3)", () => {
     assert.ok(resetControl.includes("export function ResetHistoryControl("), "the control is exported");
   });
 
-  it("Choose renders the shared control and no longer defines it in place", () => {
+  it("the Map Games shelf renders the shared control and no longer defines it in place", () => {
     assert.ok(
-      choose.includes('import { ResetHistoryControl } from "@/components/ui/reset-history-control";'),
-      "Choose imports the shared control",
+      shelf.includes('import { ResetHistoryControl } from "@/components/ui/reset-history-control";'),
+      "the shelf imports the shared control",
     );
-    assert.ok(!choose.includes("function ResetHistoryControl("), "no second in-place definition");
+    assert.ok(!shelf.includes("function ResetHistoryControl("), "no second in-place definition");
+    assert.ok(!choose.includes("<ResetHistoryControl"), "Home no longer renders it — the review card moved to the shelf");
     assert.ok(
-      choose.split("<ResetHistoryControl onReset={onResetHistory} />").length - 1 >= 2,
-      "the home surfaces keep rendering it",
+      shelf.split("<ResetHistoryControl onReset={onResetHistory} />").length - 1 >= 1,
+      "the shelf review card keeps rendering it",
     );
   });
 
@@ -317,7 +319,7 @@ describe("age band picker in the Why Learn flow (defect 4)", () => {
 });
 
 describe("resume control on the Why Learn screens (defect 2, amendment; Slice 3 supersession)", () => {
-  it("one GeoDetective tap-in is shared by Home's card and the resume control", () => {
+  it("one GeoDetective tap-in is shared by the Home resume chip and the shelf card", () => {
     assert.ok(
       runFlow.includes("const openGeoDetective = useCallback((): boolean => {"),
       "the shared tap-in exists",
@@ -331,11 +333,11 @@ describe("resume control on the Why Learn screens (defect 2, amendment; Slice 3 
     assert.ok(body.includes("writeLoopOpen(true);"), "it records the open flag, as the card's tap did");
     assert.ok(body.includes("setLoopOpen(true);"), "it opens the loop, as the card's tap did");
     assert.ok(
-      frameHome.includes('onLoop={ctx.withCardTap("mystery", () => {'),
-      "Home's card routes to the shared tap-in (no second implementation)",
+      frameHome.includes('const onLoop = ctx.withCardTap("mystery", () => {'),
+      "the shared handler routes to the shared tap-in (no second implementation)",
     );
-    const loopStart = frameHome.indexOf('onLoop={ctx.withCardTap("mystery"');
-    const loopHandler = frameHome.slice(loopStart, frameHome.indexOf("})}", loopStart));
+    const loopStart = frameHome.indexOf('const onLoop = ctx.withCardTap("mystery"');
+    const loopHandler = frameHome.slice(loopStart, frameHome.indexOf("  });", loopStart));
     assert.ok(loopHandler.includes("ctx.openGeoDetective();"), "the card's tap-in is the shared one");
     assert.ok(
       loopHandler.includes("peekLoopProgress().inProgress") &&
