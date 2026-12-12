@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { openMapGames, serveBuiltArtifact } from "./helpers";
 
 /**
  * Map Games umbrella (owner-approved council verdict B + Style 1
@@ -55,12 +55,6 @@ async function openHome(page: Page) {
   await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
 }
 
-async function openShelf(page: Page) {
-  await page.getByTestId("map-games-open").click();
-  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
-  await expect(page).toHaveURL(/#map-games$/);
-}
-
 test("Home: umbrella card replaces the four map cards, order holds", async ({ page }) => {
   await openHome(page);
   const card = page.getByTestId("map-games-card");
@@ -89,7 +83,8 @@ test("Home: umbrella card replaces the four map cards, order holds", async ({ pa
 
 test("Shelf: four cards, globe hero, no Capitals card, Back to Home", async ({ page }) => {
   await openHome(page);
-  await openShelf(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
   await expect(page.getByRole("heading", { name: "Pick your map game" })).toBeVisible();
   await expect(page.getByTestId("shelf-globe")).toBeVisible();
   for (const id of ["shelf-expeditions", "shelf-geodetective", "shelf-coldtrail", "shelf-review"]) {
@@ -113,7 +108,8 @@ test("Shelf deep link opens the shelf; header Home goes Home", async ({ page }) 
 test("GeoDetective from shelf: Back pops to shelf, header Home goes Home", async ({ page, context }) => {
   await seedBand(context);
   await openHome(page);
-  await openShelf(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({ timeout: 30_000 });
   await expect(page).toHaveURL(/#geodetective$/);
@@ -130,7 +126,8 @@ test("GeoDetective from shelf: Back pops to shelf, header Home goes Home", async
 test("Cold Trail and Expeditions entries from shelf, Back pops to shelf", async ({ page, context }) => {
   await seedBand(context);
   await openHome(page);
-  await openShelf(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
   await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
   await expect(page).toHaveURL(/#coldtrail$/, { timeout: 30_000 });
   await page.goBack();
@@ -240,7 +237,8 @@ test("Resume chip opens the case directly", async ({ page, context }) => {
 test("Reduced motion: shelf globe is a calm still", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openHome(page);
-  await openShelf(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
   const canvas = page.locator('[data-testid="shelf-globe"] canvas');
   await expect(canvas).toBeVisible({ timeout: 30_000 });
   await page.waitForTimeout(1500);
@@ -255,7 +253,8 @@ test("Reduced motion: shelf globe is a calm still", async ({ page }) => {
 test("Expeditions Globe from shelf: Back pops to shelf then Home; in-game Home goes Home", async ({ page, context }) => {
   await seedBand(context);
   await openHome(page);
-  await openShelf(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
   const shelfHistory = await page.evaluate(() => history.length);
   await page.getByRole("button", { name: /Play the globe/ }).click();
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 30_000 });
@@ -270,7 +269,8 @@ test("Expeditions Globe from shelf: Back pops to shelf then Home; in-game Home g
   await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
   await expect(page).toHaveURL(/#home$/);
   // Re-enter and leave by the in-game Home control: Home, not shelf.
-  await openShelf(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
   await page.getByRole("button", { name: /Play the globe/ }).click();
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Home", exact: true }).click();
@@ -320,7 +320,8 @@ test("Review from shelf: Back pops to shelf then Home", async ({ page, context }
   await seedBand(context);
   await seedReviewDeck(context);
   await openHome(page);
-  await openShelf(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
   await page.getByRole("button", { name: "Review my misses: Start review" }).click();
   await expect(page.getByRole("button", { name: "Exit review" })).toBeVisible({ timeout: 30_000 });
   await expect(page).toHaveURL(/#play$/);

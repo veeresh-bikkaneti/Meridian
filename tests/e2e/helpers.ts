@@ -783,6 +783,12 @@ export const NO_IDLE = 3_600_000;
  * behind the umbrella card, 2026-12-11). Idempotent: a no-op when
  * the shelf is already open or Home is not showing, so specs can
  * call it before any shelf-card tap without tracking state.
+ *
+ * This is the one supported way from Home to a shelf entry
+ * (State / Country / Globe / GeoDetective / Cold Trail / Review):
+ * call it after every Home landing before tapping one.
+ * scripts/check-e2e-nav.mjs fails CI when a spec taps a shelf
+ * entry straight from Home instead.
  */
 export async function openMapGames(page: Page): Promise<void> {
   if ((await page.getByTestId("map-games-shelf").count()) > 0) return;

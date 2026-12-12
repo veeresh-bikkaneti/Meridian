@@ -86,6 +86,7 @@ f. Fix anything found in a-e, then push.
 | Extracted hooks live in `src/hooks` | none yet | **yes** |
 | Design a story or mockup before new UI | none | **yes** |
 | The board files match the data they are built from | `npm run build` (prebuild `check-board-fresh`) | no |
+| E2E specs reach a Map Games shelf entry only via `openMapGames(page)` (`tests/e2e/helpers.ts`), never straight from Home | `npm run check:e2e-nav` (via `npm test` / CI) | no |
 
 ## Review checklist
 
