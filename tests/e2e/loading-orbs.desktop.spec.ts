@@ -230,8 +230,9 @@ test("no orb on maps or in the storyteller/home story area", async ({ page, cont
   const story = page.locator(".hv5-storyteller");
   await expect(story.first()).toBeVisible({ timeout: 20_000 });
   await expect(story.locator(".hv5-globe-orb, .hv5-lazy-orb")).toHaveCount(0);
-  // Open an edition to a map screen: maps keep their pill/dialog
-  // behavior and carry no orb overlays.
+  // Open an edition to a map screen (through the Map Games shelf):
+  // maps keep their pill/dialog behavior and carry no orb overlays.
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 20_000 });
   await expect(page.locator(".satellite-map .hv5-globe-orb, .satellite-map .hv5-lazy-orb")).toHaveCount(0);
