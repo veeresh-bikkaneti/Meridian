@@ -6,6 +6,7 @@ import {
   dismissTileOverlayIfPresent,
   commitMiss,
   clickNextPlace,
+  openMapGames,
 } from "./helpers";
 import { installSfxStub, oscRecords } from "./sfx-stub";
 import { flipMapModeToggle, spoofCapableDevice } from "./scout-helpers";
@@ -127,6 +128,7 @@ async function pickDifficulty(page: Page, name: "Easy" | "Medium" | "Hard"): Pro
 }
 
 async function playState(page: Page, stateName: string): Promise<void> {
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: stateName }).click();

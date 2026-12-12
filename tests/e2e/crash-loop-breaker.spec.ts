@@ -4,6 +4,7 @@ import {
   startGlobeRun,
   readPhase,
   readRun,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -89,6 +90,7 @@ test("kill simulation: cleanExit=0 lands on the menu, clears the stale run, re-a
   await page.goto(APP_URL);
 
   // The game does NOT auto-start: the menu is the landing.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   await expect(page.locator(".satellite-map")).toHaveCount(0);
 

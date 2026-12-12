@@ -8,6 +8,7 @@ import {
   clickNextPlace,
   dismissTileOverlayIfPresent,
   NO_IDLE,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -54,9 +55,11 @@ test("edition switch keeps the accumulated score (no reset to 0)", async ({ page
   // lockup ("Meridian home") lives in the shell header on menu screens
   // only, so the mid-play clicks in this file use the pill.
   await page.getByRole("button", { name: "Home", exact: true }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 
   // Start a country run: the globe score must survive the switch.
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Play entire United States" }).click();
@@ -123,6 +126,7 @@ test("end-game summary shows the session total with per-edition breakdown", asyn
 
   // Play one place in a second edition, then end the game.
   await page.getByRole("button", { name: "Home", exact: true }).click();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Play entire United States" }).click();
@@ -146,6 +150,7 @@ test("end-game summary shows the session total with per-edition breakdown", asyn
 
   // Dismissing the summary ends the session: a new game starts at 0.
   await page.getByRole("button", { name: "Done" }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   expect(
     await page.evaluate(() => sessionStorage.getItem("meridian.session")),
@@ -157,6 +162,7 @@ test("idle timeout kills the session and returns to the home screen", async ({
 }) => {
   // ?idle-ms= shortens the 2-minute timeout for E2E (see session.ts).
   await page.goto("http://127.0.0.1:4123/Meridian/?idle-ms=4000");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   // The session starts once the region chunk loads; the kill must then
   // fire with no further input. (No aim-phase wait: chunk loading alone
@@ -167,6 +173,7 @@ test("idle timeout kills the session and returns to the home screen", async ({
       { timeout: 60_000 },
     )
     .toBe(true);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -215,6 +222,7 @@ test("idle warning appears before the kill and activity dismisses it", async ({
   // 60 s timeout: warn at 30 s, kill at 60 s. Startup is kept alive with
   // key presses; the warning window is measured from the last one.
   await page.goto("http://127.0.0.1:4123/Meridian/?idle-ms=60000");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await pollAimKeepAlive(page);
 
@@ -262,6 +270,7 @@ async function startGlobeRunWithDifficulty(
   await expect(
     group.getByRole("button", { name: difficulty }),
   ).toHaveAttribute("aria-pressed", "true");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible();
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
@@ -299,7 +308,9 @@ test("HUD placed-counter accumulates across an edition switch", async ({
 
   // Switch editions mid-session via the Editions button (no End game).
   await page.getByRole("button", { name: "Home", exact: true }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Play entire United States" }).click();
@@ -330,6 +341,7 @@ test("end-game summary shows per-difficulty and per-region breakdown", async ({
 
   // Medium country run: switch the band on the edition menu, then play.
   await page.getByRole("button", { name: "Home", exact: true }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   const group = difficultyGroup(page);
   await group.getByRole("button", { name: "Medium" }).click();
@@ -337,6 +349,7 @@ test("end-game summary shows per-difficulty and per-region breakdown", async ({
     "aria-pressed",
     "true",
   );
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Play entire United States" }).click();
@@ -540,7 +553,9 @@ test("share text contains the breakdown", async ({
 
     // Second edition, so the breakdown has region + difficulty rows.
     await page.getByRole("button", { name: "Home", exact: true }).click();
+    await openMapGames(page);
     await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
+    await openMapGames(page);
     await page.getByRole("button", { name: "Choose a country" }).click();
     await page.getByRole("button", { name: "United States" }).click();
     await page.getByRole("button", { name: "Play entire United States" }).click();

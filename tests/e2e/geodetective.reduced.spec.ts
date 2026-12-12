@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * GeoDetective reduced-motion gate: clue/reveal entrances must degrade to
@@ -20,6 +20,7 @@ test("reduced motion: clue reveal is opacity-only, no transform animation", asyn
   expect(reduced).toBe(true);
 
   await page.goto("http://127.0.0.1:4123/Meridian/?loop-puzzle=218");
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible();
   await expect(page.getByRole("article", { name: /Clue 1: Geography/ })).toBeVisible();

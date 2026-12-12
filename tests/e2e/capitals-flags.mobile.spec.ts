@@ -1,7 +1,7 @@
 import { test, expect } from "playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Capitals & Flags (issue #344): the pack relabel and the flag
@@ -91,6 +91,7 @@ test("shelf into GeoDetective deals the pack with the briefing flag", async ({ p
     clue218.placeId,
   );
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   // The finished case restores as its reveal, with the shelf above it.
   await expect(page.getByText("🎯 You found it!")).toBeVisible({ timeout: 30_000 });
@@ -137,6 +138,7 @@ test("shelf into Cold Trail deals the pack; witness flags render", async ({ page
     );
   });
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
   await expect(page.getByTestId("coldtrail-screen")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("coldtrail-reveal")).toBeVisible({ timeout: 30_000 });

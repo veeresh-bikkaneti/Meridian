@@ -6,6 +6,7 @@ import {
   dismissTileOverlayIfPresent,
   dropButton,
   resultCard,
+  openMapGames,
 } from "./helpers";
 import type { Page } from "playwright/test";
 
@@ -121,6 +122,7 @@ test("globe: bubble and result card show 'Oia, South Aegean, Greece'", async ({ 
 
   await page.goto(APP);
   await seedSeenExcept(page, "globe", "globe", "globe-oia", allIds);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectAim(page);
 
@@ -157,6 +159,7 @@ test("country: whole-US run shows 'Austin, Texas'", async ({ page }) => {
     .getByRole("group", { name: "How do you want to grow your map today?" })
     .getByRole("button", { name: "Easy" })
     .click();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Play entire United States" }).click();
@@ -181,6 +184,7 @@ test("state: Nebraska run shows the bare name 'Omaha'", async ({ page }) => {
     .getByRole("group", { name: "How do you want to grow your map today?" })
     .getByRole("button", { name: "Easy" })
     .click();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Nebraska" }).click();

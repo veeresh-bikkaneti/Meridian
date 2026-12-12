@@ -18,6 +18,7 @@ import {
   tapHitsMap,
   waitForSpotSettle,
   RUN_KEY,
+  openMapGames,
 } from "./helpers";
 import {
   encodeChallenge,
@@ -136,6 +137,7 @@ async function waitForChallengeAim(page: Page): Promise<void> {
 async function captureSavedRun(context: BrowserContext): Promise<string> {
   const page = await context.newPage();
   await page.goto(`${APP_URL}?idle-ms=3600000`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await waitForChallengeAim(page);
   const raw = await page.evaluate((k) => sessionStorage.getItem(k), RUN_KEY);
@@ -367,6 +369,7 @@ test("flag OFF: valid and corrupt #c= hashes fail closed silently, clean URL has
 
   // 1. Valid #c=mc1... hash with flag OFF -> fails closed to Home, strips hash
   await page.goto(`${APP_URL}?idle-ms=3600000${VALID_HASH}`);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -377,6 +380,7 @@ test("flag OFF: valid and corrupt #c= hashes fail closed silently, clean URL has
 
   // 2. Corrupt #c=mc1.corrupt hash with flag OFF -> fails closed to Home, strips hash
   await page.goto(`${APP_URL}?idle-ms=3600001#c=mc1.corrupt_payload!!!`);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -384,6 +388,7 @@ test("flag OFF: valid and corrupt #c= hashes fail closed silently, clean URL has
   await expect(page.getByTestId("challenge-boot-notice")).toHaveCount(0);
 
   // 3. Normal Globe run summary hides challenge share button when flag OFF
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await waitForChallengeAim(page);
   await page.getByRole("button", { name: "End game" }).click();
@@ -412,6 +417,7 @@ test("flag ON: corrupt or unknown-ID #c= hashes land on Home WITH the boot notic
   // tapped a friend's link gets the child-friendly notice, announced via
   // its role="status" live region.
   await page.goto(`${APP_URL}?idle-ms=3600000${unknownHash}`);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -424,6 +430,7 @@ test("flag ON: corrupt or unknown-ID #c= hashes land on Home WITH the boot notic
 
   // Corrupt link: same notice, same clean landing.
   await page.goto(`${APP_URL}?idle-ms=3600001#c=mc1.corrupt_payload!!!`);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -675,6 +682,7 @@ test("flag ON: corrupt #c= link over a saved run resumes the run and defers the 
     .getByRole("dialog", { name: "Game summary" })
     .getByRole("button", { name: "Done" })
     .click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });
@@ -799,6 +807,7 @@ test("flag ON: summary share-a-challenge fallback wraps within a 390px phone vie
   page.on("pageerror", (e) => errors.push(e.message));
 
   await page.goto(`${APP_URL}?idle-ms=3600000`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await waitForChallengeAim(page);
   await page.getByRole("button", { name: "End game" }).click();
@@ -828,6 +837,7 @@ test("flag ON: summary share-a-challenge falls back to selectable text when shar
   // A NORMAL Globe run's summary carries the share-a-challenge action
   // (flag on): it deals a fresh route and offers it as an mc1 link.
   await page.goto(`${APP_URL}?idle-ms=3600000`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await waitForChallengeAim(page);
   await page.getByRole("button", { name: "End game" }).click();

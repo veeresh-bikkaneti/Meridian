@@ -53,6 +53,7 @@ const film = read("ui/card-film.tsx");
 const gameApp = read("../routes/-game-app.tsx");
 // TD-06.16: the art-film slots live in Choose (choose.tsx) now.
 const choose = read("choose.tsx");
+const shelf = read("map-games-shelf.tsx");
 
 const maskRuleStart = css.indexOf(".home-v5 .hv5-card-film.hv5-pic > img,");
 const maskRule = css.slice(
@@ -173,17 +174,17 @@ describe("CSS art passes — removed in full (owner ruling, 2026-11-03)", () => 
   });
 });
 
-describe("art films — the three spot cards joined the CardFilm system", () => {
-  it("all three .hv5-art slots render CardFilm, none renders LazyHomeImage", () => {
-    for (const site of [
-      '<CardFilm className="hv5-art" media={cardMedia.reviewMediaForBand(ageBand)} testId="card-film-review" band={ageBand} />',
-      '<CardFilm className="hv5-art" media={cardMedia.journalFilm} testId="card-film-journal" band={ageBand} />',
-      '<CardFilm className="hv5-art" media={cardMedia.grownupsFilm} testId="card-film-grownups" band={ageBand} />',
-    ]) {
-      assert.ok(choose.includes(site), `art film site: ${site}`);
+describe("art films — the spot cards joined the CardFilm system", () => {
+  it("every film slot renders CardFilm, none renders LazyHomeImage", () => {
+    for (const [src, site] of [
+      [shelf, '<CardFilm className="hv5-pic" media={cardMedia.reviewMediaForBand(ageBand)} testId="card-film-review" band={ageBand} />'],
+      [choose, '<CardFilm className="hv5-art" media={cardMedia.journalFilm} testId="card-film-journal" band={ageBand} />'],
+      [choose, '<CardFilm className="hv5-art" media={cardMedia.grownupsFilm} testId="card-film-grownups" band={ageBand} />'],
+    ] as const) {
+      assert.ok(src.includes(site), `art film site: ${site}`);
     }
-    assert.equal((choose.match(/<CardFilm/g) || []).length, 6,
-      "six film slots total (five shipped + the flag-gated Why Do We Learn This? card) — one motion system for every illustrated card");
+    assert.equal((choose.match(/<CardFilm/g) || []).length + (shelf.match(/<CardFilm/g) || []).length, 6,
+      "six film slots total across Home and the Map Games shelf — one motion system for every illustrated card");
   });
 
   it("the art stills are the original illustrations, imported by card-media only", () => {

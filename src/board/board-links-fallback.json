@@ -160,7 +160,8 @@
     },
     "soil-lab": {
       "records": [],
-      "carried": "not-started"
+      "carried": "in-progress",
+      "lineOverride": "Coming soon"
     },
     "social-studies-economics-civics-spec": {
       "records": [
@@ -243,6 +244,38 @@
     "88-place-names-with-no-holmes-voice": {
       "records": [],
       "carried": "not-started"
+    },
+    "forest-cruiser": {
+      "records": [],
+      "carried": "in-progress",
+      "lineOverride": "Coming soon"
+    },
+    "field-instruments-and-maps": {
+      "records": [],
+      "carried": "in-progress",
+      "lineOverride": "Coming soon"
+    },
+    "water-and-watershed": {
+      "records": [],
+      "carried": "not-started"
+    },
+    "wildlife": {
+      "records": [],
+      "carried": "not-started"
+    },
+    "map-games-on-the-home-page": {
+      "records": [
+        718,
+        721
+      ],
+      "carried": "in-progress"
+    },
+    "more-country-flags": {
+      "records": [
+        717,
+        720
+      ],
+      "carried": "done"
     }
   }
 }

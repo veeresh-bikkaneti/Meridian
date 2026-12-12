@@ -4,6 +4,7 @@ import {
   readPhase,
   commitPin,
   dismissTileOverlayIfPresent,
+  openMapGames,
 } from "./helpers";
 import { fulfillFlagsOn, collectAudioRequests } from "./detective-u10";
 
@@ -25,6 +26,7 @@ test.beforeEach(async ({ context }) => {
 
 async function startStateRun(page: Page): Promise<void> {
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await expect(page.getByRole("heading", { name: "Country" })).toBeVisible();
   await page.getByRole("button", { name: "United States" }).click();

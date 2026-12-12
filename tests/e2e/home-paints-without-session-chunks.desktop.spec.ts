@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { APP_NO_IDLE, serveBuiltArtifact } from "./helpers";
+import { APP_NO_IDLE, serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * TD-06.19d: Home paints without the session-screen descriptor
@@ -45,6 +45,7 @@ test("GeoDetective while descriptors are stalled shows the session loading fallb
   await context.route("**/screen-module*", () => {});
   await page.goto(APP_NO_IDLE);
   await expect(page.getByTestId("home-heading")).toBeVisible({ timeout: 5_000 });
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   // The map-mode announcer is also role="status" and stays mounted,
   // so the pin is the session fallback's own status node.

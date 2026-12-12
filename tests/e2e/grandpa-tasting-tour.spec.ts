@@ -6,7 +6,7 @@ import { passGrownUpGate, serveBuiltArtifact } from "./helpers";
  *
  * Beats: compass-rose origin (~1s) → the tasting tour (grandpa walks a
  * dotted S-trail down the gutters, STOPS at each option — difficulty,
- * editions, GeoDetective (top-down page order) — turns to look, sips ~0.8s,
+ * Map Games, Journal (top-down page order) — turns to look, sips ~0.8s,
  * walks on; silent, untappable mid-walk, hard-capped at 10s) → the kettle
  * top-up at the pour waypoint above the park strip → settle (seated on the
  * bench, trail fades to ~18%, donation cloud with the Game Designer's copy,
@@ -197,8 +197,8 @@ for (const width of WIDTHS) {
       }) => {
         await seedDeck(page);
         const errors = await loadHome(page);
-        // The deck section must render before the tour measures (~1.6s).
-        await expect(page.getByTestId("tour-stop-review")).toBeVisible({
+        // The deck chip must render before the tour measures (~1.6s).
+        await expect(page.getByTestId("chip-review-misses")).toBeVisible({
           timeout: 8_000,
         });
         await waitForWalkStage(page);
@@ -239,12 +239,12 @@ test("walker stops at each option, looks, sips, walks on", async ({
 }) => {
   const errors = await loadHome(page);
   await waitForWalkStage(page);
-  // Visit order follows the page's top-down document order (#165 layout:
-  // the editions card sits above the GeoDetective card).
+  // Visit order follows the page's top-down document order (Map Games
+  // umbrella above Journal).
   const stopIds = [
     "tour-stop-difficulty",
-    "tour-stop-editions",
-    "tour-stop-geodetective",
+    "map-games-card",
+    "journal-card",
   ];
 
   // Measurement note (fix phase, 2026-10-16): the dwell samples are

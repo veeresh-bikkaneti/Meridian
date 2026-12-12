@@ -8,6 +8,7 @@ import {
   clickNextPlace,
   resultCard,
   nextPlaceButton,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -32,6 +33,7 @@ test.beforeEach(async ({ context }) => {
 
 async function startNebraskaStateRun(page) {
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await expect(page.getByRole("heading", { name: "State" })).toBeVisible();
   await page.getByRole("button", { name: "United States" }).click();

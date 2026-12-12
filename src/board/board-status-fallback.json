@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-11T16:59:43.755Z",
+  "updatedAt": "2026-12-12T14:20:47.888Z",
   "counts": {
-    "done": 29,
-    "inProgress": 5,
-    "notStarted": 7,
-    "total": 41
+    "done": 30,
+    "inProgress": 9,
+    "notStarted": 8,
+    "total": 47
   },
   "epics": [
     {
@@ -244,8 +244,8 @@
             {
               "slug": "soil-lab",
               "title": "Soil Lab — a hands-on soil game for the nature competition",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "in-progress",
+              "line": "Coming soon"
             }
           ]
         },
@@ -388,6 +388,71 @@
               "title": "Holmes learns to say 88 place names out loud",
               "status": "not-started",
               "line": "Not started yet"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "name": "More to Play",
+      "color": "#4f7a3a",
+      "features": [
+        {
+          "id": "nature",
+          "name": "Nature Competition",
+          "promise": "Hands-on games for the nature competition: soil, forests, fields, water and wildlife.",
+          "anim": "pin",
+          "done": 0,
+          "total": 4,
+          "bonds": 0,
+          "stories": [
+            {
+              "slug": "forest-cruiser",
+              "title": "Forest Cruiser — measure trees and forests for the nature competition",
+              "status": "in-progress",
+              "line": "Coming soon"
+            },
+            {
+              "slug": "field-instruments-and-maps",
+              "title": "Field Instruments and Maps — read maps and use field tools",
+              "status": "in-progress",
+              "line": "Coming soon"
+            },
+            {
+              "slug": "water-and-watershed",
+              "title": "Water and Watershed — follow how rain flows across land",
+              "status": "not-started",
+              "line": "Not started yet"
+            },
+            {
+              "slug": "wildlife",
+              "title": "Wildlife — a hands-on game about animals and where they live",
+              "status": "not-started",
+              "line": "Not started yet"
+            }
+          ]
+        },
+        {
+          "id": "map-games",
+          "name": "Map Games and Flags",
+          "promise": "One home card for every map game, and more flags to learn.",
+          "anim": "compass",
+          "done": 1,
+          "total": 2,
+          "bonds": 0,
+          "stories": [
+            {
+              "slug": "map-games-on-the-home-page",
+              "title": "Map Games on the home page — one card that opens every map game",
+              "status": "in-progress",
+              "line": "Still planning"
+            },
+            {
+              "slug": "more-country-flags",
+              "title": "Twenty-five more country flags for the flag games",
+              "status": "done",
+              "line": "Ready to play"
             }
           ]
         }

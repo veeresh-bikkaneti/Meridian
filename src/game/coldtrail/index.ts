@@ -7,4 +7,4 @@
  * the map stay reached lazily through the screen registry, so this
  * entry pulls no React or maplibre into the bundle.
  */
-export { clearColdtrailStore, writeColdTrailOpen } from "./store.ts";
+export { clearColdtrailStore, loadColdtrail, writeColdTrailOpen } from "./store.ts";

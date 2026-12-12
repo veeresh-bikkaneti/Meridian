@@ -5,6 +5,7 @@ import {
   readPhase,
   evidencePath,
   screenshotDiffRatio,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -51,6 +52,7 @@ async function startStateRun(page: Page, region: string): Promise<void> {
   await expect(
     page.getByRole("button", { name: "Choose a state" }),
   ).toBeVisible({ timeout: 20_000 });
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   // State edition drills through the country list first (F8 drill-down).
   await page.getByRole("button", { name: "United States" }).click();

@@ -1,7 +1,7 @@
 import { test, expect } from "playwright/test";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { serveBuiltArtifact } from "./helpers";
+import { openMapGames, serveBuiltArtifact } from "./helpers";
 import { installSfxStub } from "./sfx-stub";
 
 /**
@@ -68,7 +68,7 @@ test.describe("home cascade + press (1280×800)", () => {
     );
 
     // M7: the cascade completes and the stagger is the uneven retune, not
-    // the old uniform 110ms formula. rise(2) → 60ms, rise(6) → 375ms.
+    // the old uniform 110ms formula. rise(2) → 60ms, rise(5) → 290ms.
     const bannerRow = page.locator(".hv5-hero.home-rise");
     await expect(bannerRow).toBeVisible();
     await page.waitForTimeout(1500); // let the 0.8s entrances settle
@@ -79,11 +79,11 @@ test.describe("home cascade + press (1280×800)", () => {
       };
       return {
         banner: pick(".hv5-hero.home-rise"), // rise(2)
-        editions: pick('[data-testid="tour-stop-editions"]'), // rise(6)
+        mapGames: pick('[data-testid="map-games-card"]'), // rise(5)
       };
     });
     expect(delays.banner).toBe("0.06s");
-    expect(delays.editions).toBe("0.375s");
+    expect(delays.mapGames).toBe("0.29s");
     // And every home-rise element ran the frozen 0.8s softLand rise.
     const rise = await page.locator(".hv5-hero.home-rise").evaluate((el) => {
       const cs = getComputedStyle(el);
@@ -107,8 +107,9 @@ test.describe("home cascade + press (1280×800)", () => {
     await page.goto(BASE);
     await page.waitForTimeout(1500);
 
+    await openMapGames(page);
     const btn = page
-      .locator('[data-testid="tour-stop-editions"]')
+      .locator('[data-testid="shelf-expeditions"]')
       .getByRole("button", { name: "Choose a state" });
     await expect(btn).toBeVisible();
     await btn.scrollIntoViewIfNeeded();
@@ -169,8 +170,9 @@ test.describe("home cascade + press (1280×800)", () => {
     // delivered storm is 1 (State) + 10 (figure, below). The counts
     // stay at 12 + 10: the defect was the timeout arithmetic, not the
     // storm size.
+    await openMapGames(page);
     const stateBtn = page
-      .locator('[data-testid="tour-stop-editions"]')
+      .locator('[data-testid="shelf-expeditions"]')
       .getByRole("button", { name: "Choose a state" });
     await expect(stateBtn).toBeVisible();
     for (let i = 0; i < 12; i++) {
@@ -311,6 +313,7 @@ test("M2: clue stagger derives from the clue index at runtime", async ({
 }) => {
   const errors = await cleanConsole(page);
   await page.goto(`${BASE}?loop-puzzle=218`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,

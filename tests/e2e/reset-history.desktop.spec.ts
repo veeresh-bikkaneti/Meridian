@@ -9,6 +9,7 @@ import {
   clickNextPlace,
   dismissTileOverlayIfPresent,
   NO_IDLE,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -251,7 +252,8 @@ test("home: dialog copy, Esc/Keep change nothing, confirm wipes and flips the ca
 }) => {
   await seedStoresOn(page);
   await gotoHome(page);
-  const section = page.getByTestId("tour-stop-review");
+  await openMapGames(page);
+  const section = page.getByTestId("shelf-review");
   await expect(section).toBeVisible();
   await expect(page.getByTestId("deck-due-count")).toHaveText("1 card due");
   await expect(page.getByTestId("reset-history-open")).toHaveCount(1);
@@ -312,7 +314,8 @@ test("visibility: no control with an empty deck; opener renders when caught up",
       await setupContext(context);
       const fresh = await context.newPage();
       await gotoHome(fresh);
-      await expect(fresh.getByTestId("tour-stop-review")).toContainText(
+      await openMapGames(fresh);
+      await expect(fresh.getByTestId("shelf-review")).toContainText(
         "Miss a place and it'll land here for review.",
       );
       await expect(fresh.getByTestId("reset-history-open")).toHaveCount(0);
@@ -329,7 +332,8 @@ test("visibility: no control with an empty deck; opener renders when caught up",
       const fresh = await context.newPage();
       await seedStoresOn(fresh, Date.now() + 30 * 24 * 3600 * 1000);
       await gotoHome(fresh);
-      await expect(fresh.getByTestId("tour-stop-review")).toContainText("All caught up!");
+      await openMapGames(fresh);
+      await expect(fresh.getByTestId("shelf-review")).toContainText("All caught up!");
       await expect(fresh.getByTestId("reset-history-open")).toHaveCount(1);
     } finally {
       await context.close();
@@ -382,7 +386,8 @@ test("reload proof: wiped open flags do not auto-open an edition after reload", 
   // the deck is still empty.
   await page.reload();
   await expect(page.getByTestId("home-heading")).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByTestId("tour-stop-review")).toContainText(
+  await openMapGames(page);
+  await expect(page.getByTestId("shelf-review")).toContainText(
     "Miss a place and it'll land here for review.",
   );
   await expect(page.getByTestId("reset-history-open")).toHaveCount(0);
@@ -421,7 +426,8 @@ test("ReviewComplete: reset there empties the deck seen back home", async ({ pag
   // Back home: the card shows the empty state.
   await page.getByRole("button", { name: "Meridian home", exact: true }).click();
   await expect(page.getByTestId("home-heading")).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByTestId("tour-stop-review")).toContainText(
+  await openMapGames(page);
+  await expect(page.getByTestId("shelf-review")).toContainText(
     "Miss a place and it'll land here for review.",
   );
   await expectStoresCleared(page);
@@ -473,6 +479,8 @@ test("Editions-paused variant: reset discards the paused run and its banks for g
   await expect(
     page.getByRole("button", { name: "GeoDetective: Resume your case" }),
   ).toHaveCount(0);
+  // The fresh-start offer lives on the Map Games shelf, not Home.
+  await openMapGames(page);
   await expect(
     page.getByRole("button", { name: "GeoDetective: Solve a mystery" }),
   ).toBeVisible();

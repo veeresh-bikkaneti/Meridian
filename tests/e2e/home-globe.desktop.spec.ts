@@ -373,7 +373,7 @@ test.describe("landmark globe — tap to dive (real taps)", () => {
     await context.close();
   });
 
-  test("the expedition card over the canvas swallows the tap: no dive", async ({ browser }) => {
+  test("the Map Games card below the canvas does not overlap it and its tap opens the shelf, no dive", async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     await serveBuiltArtifact(context);
     const page = await context.newPage();
@@ -381,37 +381,29 @@ test.describe("landmark globe — tap to dive (real taps)", () => {
     const canvas = page.locator(".hv5-globe-mount canvas");
     await expect(canvas).toHaveCount(1, { timeout: 60_000 });
     await expect(page.locator(".hv5-globe-orb")).toHaveCount(0, { timeout: 60_000 });
-    const card = page.getByTestId("tour-stop-editions");
-    // The card overlaps the canvas's lower reaches, below the fold at
-    // this viewport: scroll it into view first, then measure both
-    // boxes in the same viewport coordinates the hit test uses.
+    const card = page.getByTestId("map-games-card");
     await card.scrollIntoViewIfNeeded();
     const cBox = (await canvas.boundingBox()) as Box;
     const eBox = (await card.boundingBox()) as Box;
-    const ix = Math.max(cBox.x, eBox.x);
-    const iy = Math.max(cBox.y, eBox.y);
-    const ix2 = Math.min(cBox.x + cBox.width, eBox.x + eBox.width);
-    const iy2 = Math.min(cBox.y + cBox.height, eBox.y + eBox.height);
-    expect(ix2 - ix).toBeGreaterThan(40);
-    expect(iy2 - iy).toBeGreaterThan(40);
-    // Tap the overlap's top-centre: over the card's head, clear of its
-    // expedition buttons, where the card — not the canvas — is on top.
-    const tap = { x: (ix + ix2) / 2, y: iy + 12 };
+    // Umbrella layout: no card is layered over the rail globe any more.
+    const overlapY = Math.min(cBox.y + cBox.height, eBox.y + eBox.height) - Math.max(cBox.y, eBox.y);
+    const overlapX = Math.min(cBox.x + cBox.width, eBox.x + eBox.width) - Math.max(cBox.x, eBox.x);
+    expect(overlapX <= 0 || overlapY <= 0, "Map Games card must not overlap the globe canvas").toBe(true);
+    const tap = { x: eBox.x + eBox.width / 2, y: eBox.y + 12 };
     const hit = await page.evaluate(
       ({ x, y }) => {
         const el = document.elementFromPoint(x, y);
         return {
           isCanvas: el instanceof HTMLCanvasElement,
-          inCard: !!el?.closest('[data-testid="tour-stop-editions"]'),
+          inCard: !!el?.closest('[data-testid="map-games-card"]'),
         };
       },
       tap,
     );
     expect(hit.isCanvas).toBe(false);
     expect(hit.inCard).toBe(true);
-    await page.mouse.click(tap.x, tap.y);
-    await page.waitForTimeout(600);
-    expect(await canvas.getAttribute("aria-label")).toBe(GLOBE_LABEL);
+    await page.getByTestId("map-games-open").click();
+    await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
     await context.close();
   });
 });

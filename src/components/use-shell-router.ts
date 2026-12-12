@@ -65,7 +65,7 @@ import { SCORING_VERSION } from "@/game/scoring-version";
 import { REVIEW_DECK_REGION_ID } from "@/game/review-deck";
 import { writeLoopOpen } from "@/game/loop/store";
 import { writeColdTrailOpen } from "@/game/coldtrail";
-import { hashForScreen, screenForHash } from "@/lib/screen-hash";
+import { hashForScreen, popstateAction, screenForHash } from "@/lib/screen-hash";
 import type { PickerDifficulty } from "@/game/tier-filter";
 
 type Menu =
@@ -98,9 +98,11 @@ export type ShellRouterDeps = {
   clearMc2Run: () => void;
   clearMc3Run: () => void;
   run: Run | null;
+  setRun: (value: null) => void;
   loopOpen: boolean;
   coldTrailOpen: boolean;
   subjectsOpen: boolean;
+  mapGamesOpen: boolean;
   starting: {
     edition: Edition;
     regionId: string;
@@ -111,6 +113,7 @@ export type ShellRouterDeps = {
   setLoopOpen: (value: boolean) => void;
   setColdTrailOpen: (value: boolean) => void;
   setSubjectsOpen: (value: boolean) => void;
+  setMapGamesOpen: (value: boolean) => void;
 };
 
 export function useShellRouter(deps: ShellRouterDeps) {
@@ -133,14 +136,17 @@ export function useShellRouter(deps: ShellRouterDeps) {
     clearMc2Run,
     clearMc3Run,
     run,
+    setRun,
     loopOpen,
     coldTrailOpen,
     subjectsOpen,
+    mapGamesOpen,
     starting,
     menu,
     setLoopOpen,
     setColdTrailOpen,
     setSubjectsOpen,
+    setMapGamesOpen,
   } = deps;
 
   const [ready, setReady] = useState(false);
@@ -686,7 +692,9 @@ export function useShellRouter(deps: ShellRouterDeps) {
               ? "starting"
               : menu
                 ? `menu:${menu.kind}`
-                : "home";
+                : mapGamesOpen
+                  ? "mapgames"
+                  : "home";
   useLayoutEffect(() => {
     if (inAppScreen === "boot") return;
     window.scrollTo(0, 0);
@@ -705,9 +713,18 @@ export function useShellRouter(deps: ShellRouterDeps) {
   // fragment (deep link, home section) keeps today's push, so its
   // entry stays in the stack under the screen it opened.
   const hashSeededRef = useRef(false);
+  const deepLinkAppliedRef = useRef(false);
   useEffect(() => {
     const hash = hashForScreen(inAppScreen);
     if (hash === null || window.location.hash === hash) return;
+    // A first visit carrying a screen hash (deep link, e.g.
+    // #map-games) must not have #home pushed over it before the
+    // deep-link effect below reads it — that effect owns the
+    // first screen, and its own state change writes the hash.
+    if (!deepLinkAppliedRef.current) {
+      const target = screenForHash(window.location.hash);
+      if (target !== null && target !== inAppScreen) return;
+    }
     if (!hashSeededRef.current && window.location.hash === "") {
       window.history.replaceState(null, "", hash);
     } else {
@@ -725,6 +742,7 @@ export function useShellRouter(deps: ShellRouterDeps) {
     writeColdTrailOpen(screen === "coldtrail");
     setColdTrailOpen(screen === "coldtrail");
     setSubjectsOpen(screen === "subjects");
+    setMapGamesOpen(screen === "mapgames");
     setMenu(
       screen === "menu:countries"
         ? { kind: "countries" }
@@ -736,24 +754,50 @@ export function useShellRouter(deps: ShellRouterDeps) {
 
   useEffect(() => {
     const onPopState = () => {
-      if (run !== null) return; // a run in progress owns the screen
-      const target = screenForHash(window.location.hash);
-      if (target !== null) applyHashScreen(target);
+      // The decision (incl. exiting a live run on Back, and the
+      // hash-less-entry case) is pure in screen-hash.ts and
+      // unit-tested there; this listener only applies it. Exiting
+      // the run is the in-game Home way: session and saved run
+      // survive for Continue.
+      const action = popstateAction(
+        window.location.hash,
+        run !== null,
+        inAppScreen,
+      );
+      if (action.kind === "ignore") return;
+      if (action.kind === "rewrite") {
+        window.history.replaceState(null, "", action.hash);
+        return;
+      }
+      if (action.exitRun) {
+        clearDrop();
+        setRun(null);
+      }
+      applyHashScreen(action.screen);
+      if (window.location.hash === "") {
+        window.history.replaceState(null, "", hashForScreen(action.screen));
+      }
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [run, applyHashScreen]);
+  }, [run, inAppScreen, applyHashScreen, clearDrop, setRun]);
 
   // Deep link (INV5): a first visit carrying a screen hash opens
   // the screen it names — unless the 368 retry restore already
   // picked the first screen, or a saved run was restored over it.
-  const deepLinkAppliedRef = useRef(false);
   useEffect(() => {
     if (!ready || deepLinkAppliedRef.current) return;
     deepLinkAppliedRef.current = true;
     if (bootRetryRef.current !== null) return;
     if (run !== null) return;
     const target = screenForHash(window.location.hash);
+    // `#play` names a run, and a fresh visit has none to show (a
+    // restored saved run returned above): land on Home and rewrite
+    // the entry so the URL agrees with the screen.
+    if (target === "globe") {
+      window.history.replaceState(null, "", hashForScreen("home"));
+      return;
+    }
     if (target !== null && target !== "home") applyHashScreen(target);
   }, [ready, run, applyHashScreen]);
 

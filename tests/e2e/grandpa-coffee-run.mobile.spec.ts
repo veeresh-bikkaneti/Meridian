@@ -5,7 +5,7 @@ import { serveBuiltArtifact } from "./helpers";
  * Grandpa's Coffee Run E2E — mobile (390px viewport, touch).
  *
  * Covers: the seated finale renders at phone width, the donation bubble is
- * visible and readable, grandpa never covers edition CTAs, and a touch tap
+ * visible and readable, grandpa never covers Home CTAs, and a touch tap
  * opens the "ask a grown-up" gate. No console errors.
  *
  * Build requirement: same as the desktop spec —
@@ -77,7 +77,7 @@ test("seated finale + donation bubble render at phone width", async ({
   expectCleanConsole(errors);
 });
 
-test("grandpa never covers edition CTAs at phone width", async ({ page }) => {
+test("grandpa never covers Home CTAs at phone width", async ({ page }) => {
   const errors = await loadHome(page);
   await expect(page.getByTestId("grandpa-scene")).toHaveAttribute(
     "data-beat",
@@ -85,10 +85,8 @@ test("grandpa never covers edition CTAs at phone width", async ({ page }) => {
     { timeout: 25_000 },
   );
   const ctas = [
-    page.getByRole("button", { name: /solve a mystery|resume your case/i }),
-    page.getByRole("button", { name: "Choose a state" }),
-    page.getByRole("button", { name: "Choose a country" }),
-    page.getByRole("button", { name: "Play the globe" }),
+    page.getByTestId("map-games-open"),
+    page.getByRole("button", { name: /begin exploring/i }),
     page.getByTestId("sound-toggle"),
   ];
   for (const cta of ctas) {

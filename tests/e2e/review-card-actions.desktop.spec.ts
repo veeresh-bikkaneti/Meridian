@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact, commitHit, clickNextPlace, readPhase } from "./helpers";
+import { serveBuiltArtifact, commitHit, clickNextPlace, readPhase, openMapGames } from "./helpers";
 
 /**
  * Review card action model (Tier-2 manifest 2026-10-29,
@@ -123,7 +123,8 @@ const CAUGHT_UP = Date.now() + 30 * 24 * 3600 * 1000;
 /** Home with the Review card settled (home-rise waited out). */
 async function gotoCard(page: Page) {
   await page.goto(`${APP_URL}?idle-ms=3600000`);
-  const section = page.getByTestId("tour-stop-review");
+  await openMapGames(page);
+  const section = page.getByTestId("shelf-review");
   await expect(section).toBeVisible({ timeout: 30_000 });
   await section.scrollIntoViewIfNeeded();
   await page.waitForTimeout(1_700); // home-rise (~1.5s) fully settled
@@ -135,7 +136,8 @@ type ControlKey = "primary" | "reset";
 /** The card's controls in DOM order, as ordered identities. */
 async function controlIdentities(page: Page): Promise<ControlKey[]> {
   return page.evaluate(() => {
-    const section = document.querySelector('[data-testid="tour-stop-review"]');
+    await openMapGames(page);
+    const section = document.querySelector('[data-testid="shelf-review"]');
     if (!section) return [];
     const keys: string[] = [];
     for (const el of section.querySelectorAll("button")) {
@@ -156,7 +158,8 @@ test("hit-test: controls own their centres; heading/paragraph/corners hit no but
   const section = await gotoCard(page);
 
   const probe = await page.evaluate(() => {
-    const sec = document.querySelector('[data-testid="tour-stop-review"]')!;
+    await openMapGames(page);
+    const sec = document.querySelector('[data-testid="shelf-review"]')!;
     const centre = (el: Element) => {
       const r = el.getBoundingClientRect();
       return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
@@ -220,7 +223,8 @@ test("stack + tab order: focus walks primary → reset (due, flag on)", async ({
 
   // Visual order = DOM order: each control sits below the previous.
   const ys = await page.evaluate(() => {
-    const sec = document.querySelector('[data-testid="tour-stop-review"]')!;
+    await openMapGames(page);
+    const sec = document.querySelector('[data-testid="shelf-review"]')!;
     const y = (sel: string) => sec.querySelector(sel)!.getBoundingClientRect().y;
     return {
       primary: y('button[aria-label="Review my misses: Start review"]'),
@@ -235,7 +239,8 @@ test("stack + tab order: focus walks primary → reset (due, flag on)", async ({
   // the text column's bottom edge (the column is height:100% of the
   // card; the only space below the footer is the card's own padding).
   const anchor = await page.evaluate(() => {
-    const sec = document.querySelector('[data-testid="tour-stop-review"]')!;
+    await openMapGames(page);
+    const sec = document.querySelector('[data-testid="shelf-review"]')!;
     const txt = sec.querySelector(".hv5-txt")!.getBoundingClientRect();
     const danger = sec.querySelector(".hv5-review-danger")!.getBoundingClientRect();
     return { txtBottom: txt.bottom, dangerBottom: danger.bottom };
@@ -404,14 +409,14 @@ test("state matrix: ordered identities + danger-footer ownership per state", asy
       expect(await controlIdentities(p), `${c.name}: ordered identities`).toEqual(c.want);
       const footers = await p.evaluate(
         () =>
-          document.querySelectorAll('[data-testid="tour-stop-review"] .hv5-review-danger').length,
+          document.querySelectorAll('[data-testid="shelf-review"] .hv5-review-danger').length,
       );
       expect(footers, `${c.name}: danger footer count`).toBe(c.footer);
       if (c.footer === 1) {
         const resetInside = await p.evaluate(
           () =>
             document.querySelector(
-              '[data-testid="tour-stop-review"] .hv5-review-danger [data-testid="reset-history-open"]',
+              '[data-testid="shelf-review"] .hv5-review-danger [data-testid="reset-history-open"]',
             ) !== null,
         );
         expect(resetInside, `${c.name}: reset opener lives inside the danger footer`).toBe(true);

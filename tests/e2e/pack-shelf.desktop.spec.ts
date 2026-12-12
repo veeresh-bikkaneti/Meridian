@@ -1,7 +1,7 @@
 import { test, expect } from "playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Pack shelf (story packs): deck chips inside the two edition entry
@@ -62,6 +62,7 @@ async function stubPackManifestMissing(
 
 async function openLoop(page: import("playwright/test").Page): Promise<void> {
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByTestId("pack-shelf")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("article", { name: /Clue 1: Geography/ })).toBeVisible({
@@ -71,6 +72,7 @@ async function openLoop(page: import("playwright/test").Page): Promise<void> {
 
 async function openColdTrail(page: import("playwright/test").Page): Promise<void> {
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
   await expect(page.getByTestId("coldtrail-screen")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("pack-shelf")).toBeVisible({ timeout: 30_000 });
@@ -172,6 +174,7 @@ test("GeoDetective shelf: tapping a chip on a finished case starts the next case
     clue218.placeId,
   );
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   // The finished case restores as its reveal, with the shelf above it.
   await expect(page.getByText("🎯 You found it!")).toBeVisible({ timeout: 30_000 });

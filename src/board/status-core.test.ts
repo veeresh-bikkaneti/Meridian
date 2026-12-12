@@ -221,7 +221,7 @@ describe("buildPublished on the real curation file (Phase 0 baseline)", () => {
     ])
       assert.ok(!slugs.includes(slug), `excluded item published: ${slug}`);
     assert.ok(!published.epics.some((e) => e.id === "behind"), "Behind the Scenes must not publish");
-    assert.equal(published.epics.length, 4);
+    assert.equal(published.epics.length, 5);
   });
   it("carries the v4 line overrides (Drawing in progress; Finished, not Ready to play)", () => {
     const bySlug = new Map(

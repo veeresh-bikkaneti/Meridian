@@ -14,6 +14,7 @@ import {
   resultCard,
   RUN_KEY,
   MC2_RUN_KEY,
+  openMapGames,
 } from "./helpers";
 import {
   decodeChallenge,
@@ -128,6 +129,7 @@ function fragmentOf(url: string): string {
 
 async function startNebraskaRun(page: Page): Promise<void> {
   await page.goto(`${APP_URL}?idle-ms=3600000`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "State" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: /Nebraska/ }).click();

@@ -5,6 +5,7 @@ import {
   dismissTileOverlayIfPresent,
   readPhase,
   commitHit,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -95,6 +96,7 @@ test("scoring v3: chip, running SCORE, transparent breakdown, summary stats", as
   expect(avg).toBeGreaterThan(0);
 
   await dialog.getByRole("button", { name: "Done" }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 10_000,
   });

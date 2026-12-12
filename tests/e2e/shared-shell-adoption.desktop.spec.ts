@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Shared shell adoption (fix/ui-shared-shell, Round 2 review A.1/A.2).
@@ -136,6 +136,7 @@ for (const vp of [
     expect(Math.abs(homeBox.y - homeHeader.y - 22), `${tag} Home: control top offset in header`).toBeLessThanOrEqual(2);
     expect(Math.abs(homeBox.x - homeHeader.contentX), `${tag} Home: control left offset in header`).toBeLessThanOrEqual(2);
 
+    await openMapGames(page);
     await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
     await expect(page.getByTestId("loop-screen")).toBeVisible({ timeout: 45_000 });
     await expect(page.getByTestId("end-game-button")).toBeVisible({ timeout: 45_000 });

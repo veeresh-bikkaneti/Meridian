@@ -17,6 +17,7 @@ import {
   waitForSpotSettle,
   RUN_KEY,
   MC2_RUN_KEY,
+  openMapGames,
 } from "./helpers";
 import {
   encodeChallenge2,
@@ -353,6 +354,7 @@ test("flag OFF: an mc2 link is invisible — no card, no notice, clean Home", as
 }) => {
   await routeFlags(context, { friendChallenges: false, learningOutcomes: false });
   await page.goto(`${APP_URL}?idle-ms=3600000${NEBRASKA_HASH}`);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 30_000,
   });
@@ -373,6 +375,7 @@ test("welcome card: Not now declines — nothing commits, no save is written", a
   await page.getByTestId("challenge-not-now").click();
   await expect(page.getByTestId("challenge-welcome")).toHaveCount(0);
   // Home is usable and no run of any kind was committed.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   expect(await page.evaluate((k) => sessionStorage.getItem(k), MC2_RUN_KEY)).toBeNull();
   expect(await page.evaluate((k) => sessionStorage.getItem(k), RUN_KEY)).toBeNull();
