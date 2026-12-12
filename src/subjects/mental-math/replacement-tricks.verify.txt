@@ -1,0 +1,157 @@
+PASS mental-math:tricks:split-the-eleven: record exists
+PASS mental-math:tricks:split-the-eleven: band 10-18
+PASS mental-math:tricks:split-the-eleven: provenance UNVERIFIED (dark)
+PASS mental-math:tricks:split-the-eleven round 1 (35 x 11): correct 385 = rule 385
+PASS mental-math:tricks:split-the-eleven round 1 (35 x 11): question in plain words first
+PASS mental-math:tricks:split-the-eleven round 1 (35 x 11): correct choice carries no misconception
+PASS mental-math:tricks:split-the-eleven round 1 (35 x 11): wrong choice 350 fits misconception ten-only
+PASS mental-math:tricks:split-the-eleven round 1 (35 x 11): wrong choice 350 is not the rule answer
+PASS mental-math:tricks:split-the-eleven round 1 (35 x 11): wrong choice 3,155 fits misconception middle-multiplied
+PASS mental-math:tricks:split-the-eleven round 1 (35 x 11): wrong choice 3,155 is not the rule answer
+PASS mental-math:tricks:split-the-eleven round 2 (68 x 11): correct 748 = rule 748
+PASS mental-math:tricks:split-the-eleven round 2 (68 x 11): question in plain words first
+PASS mental-math:tricks:split-the-eleven round 2 (68 x 11): correct choice carries no misconception
+PASS mental-math:tricks:split-the-eleven round 2 (68 x 11): wrong choice 648 fits misconception carry-dropped
+PASS mental-math:tricks:split-the-eleven round 2 (68 x 11): wrong choice 648 is not the rule answer
+PASS mental-math:tricks:split-the-eleven round 2 (68 x 11): wrong choice 680 fits misconception ten-only
+PASS mental-math:tricks:split-the-eleven round 2 (68 x 11): wrong choice 680 is not the rule answer
+PASS mental-math:tricks:split-the-eleven round 3 (247 x 11): correct 2,717 = rule 2,717
+PASS mental-math:tricks:split-the-eleven round 3 (247 x 11): question in plain words first
+PASS mental-math:tricks:split-the-eleven round 3 (247 x 11): correct choice carries no misconception
+PASS mental-math:tricks:split-the-eleven round 3 (247 x 11): wrong choice 2,470 fits misconception ten-only
+PASS mental-math:tricks:split-the-eleven round 3 (247 x 11): wrong choice 2,470 is not the rule answer
+PASS mental-math:tricks:split-the-eleven round 3 (247 x 11): wrong choice 2,617 fits misconception carry-dropped
+PASS mental-math:tricks:split-the-eleven round 3 (247 x 11): wrong choice 2,617 is not the rule answer
+PASS mental-math:tricks:split-the-eleven: record anchor = round 1
+PASS mental-math:tricks:split-the-eleven: record anchor choices = round 1 choices
+PASS mental-math:tricks:split-the-eleven: record follow-up = round 2
+PASS mental-math:tricks:split-the-eleven: record follow-up choices = round 2 choices
+PASS mental-math:tricks:split-the-eleven/ten-only: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/ten-only: dialogue line number-free (Teacher)
+PASS mental-math:tricks:split-the-eleven/ten-only: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/ten-only: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/ten-only: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/ten-only: clip file split-eleven-ten-only.mp3 exists
+PASS mental-math:tricks:split-the-eleven/ten-only: manifest entry for split-eleven-ten-only.mp3
+PASS mental-math:tricks:split-the-eleven/ten-only: clip file split-eleven-ten-only-stub.mp3 exists
+PASS mental-math:tricks:split-the-eleven/ten-only: manifest entry for split-eleven-ten-only-stub.mp3
+PASS mental-math:tricks:split-the-eleven/middle-multiplied: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/middle-multiplied: dialogue line number-free (Teacher)
+PASS mental-math:tricks:split-the-eleven/middle-multiplied: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/middle-multiplied: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/middle-multiplied: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/middle-multiplied: clip file split-eleven-middle-multiplied.mp3 exists
+PASS mental-math:tricks:split-the-eleven/middle-multiplied: manifest entry for split-eleven-middle-multiplied.mp3
+PASS mental-math:tricks:split-the-eleven/middle-multiplied: clip file split-eleven-middle-multiplied-stub.mp3 exists
+PASS mental-math:tricks:split-the-eleven/middle-multiplied: manifest entry for split-eleven-middle-multiplied-stub.mp3
+PASS mental-math:tricks:split-the-eleven/carry-dropped: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/carry-dropped: dialogue line number-free (Teacher)
+PASS mental-math:tricks:split-the-eleven/carry-dropped: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/carry-dropped: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/carry-dropped: dialogue line number-free (Student)
+PASS mental-math:tricks:split-the-eleven/carry-dropped: clip file split-eleven-carry-dropped.mp3 exists
+PASS mental-math:tricks:split-the-eleven/carry-dropped: manifest entry for split-eleven-carry-dropped.mp3
+PASS mental-math:tricks:split-the-eleven/carry-dropped: clip file split-eleven-carry-dropped-stub.mp3 exists
+PASS mental-math:tricks:split-the-eleven/carry-dropped: manifest entry for split-eleven-carry-dropped-stub.mp3
+PASS mental-math:tricks:halve-it-ten-it: record exists
+PASS mental-math:tricks:halve-it-ten-it: band 10-18
+PASS mental-math:tricks:halve-it-ten-it: provenance UNVERIFIED (dark)
+PASS mental-math:tricks:halve-it-ten-it round 1 (48 x 5): correct 240 = rule 240
+PASS mental-math:tricks:halve-it-ten-it round 1 (48 x 5): question in plain words first
+PASS mental-math:tricks:halve-it-ten-it round 1 (48 x 5): correct choice carries no misconception
+PASS mental-math:tricks:halve-it-ten-it round 1 (48 x 5): wrong choice 24 fits misconception zeros-forgotten
+PASS mental-math:tricks:halve-it-ten-it round 1 (48 x 5): wrong choice 24 is not the rule answer
+PASS mental-math:tricks:halve-it-ten-it round 1 (48 x 5): wrong choice 480 fits misconception shrink-skipped
+PASS mental-math:tricks:halve-it-ten-it round 1 (48 x 5): wrong choice 480 is not the rule answer
+PASS mental-math:tricks:halve-it-ten-it round 2 (36 x 25): correct 900 = rule 900
+PASS mental-math:tricks:halve-it-ten-it round 2 (36 x 25): question in plain words first
+PASS mental-math:tricks:halve-it-ten-it round 2 (36 x 25): correct choice carries no misconception
+PASS mental-math:tricks:halve-it-ten-it round 2 (36 x 25): wrong choice 1,800 fits misconception halved-once
+PASS mental-math:tricks:halve-it-ten-it round 2 (36 x 25): wrong choice 1,800 is not the rule answer
+PASS mental-math:tricks:halve-it-ten-it round 2 (36 x 25): wrong choice 90 fits misconception zeros-forgotten
+PASS mental-math:tricks:halve-it-ten-it round 2 (36 x 25): wrong choice 90 is not the rule answer
+PASS mental-math:tricks:halve-it-ten-it round 3 (74 x 25): correct 1,850 = rule 1,850
+PASS mental-math:tricks:halve-it-ten-it round 3 (74 x 25): question in plain words first
+PASS mental-math:tricks:halve-it-ten-it round 3 (74 x 25): correct choice carries no misconception
+PASS mental-math:tricks:halve-it-ten-it round 3 (74 x 25): wrong choice 3,700 fits misconception halved-once
+PASS mental-math:tricks:halve-it-ten-it round 3 (74 x 25): wrong choice 3,700 is not the rule answer
+PASS mental-math:tricks:halve-it-ten-it round 3 (74 x 25): wrong choice 7,400 fits misconception shrink-skipped
+PASS mental-math:tricks:halve-it-ten-it round 3 (74 x 25): wrong choice 7,400 is not the rule answer
+PASS mental-math:tricks:halve-it-ten-it: record anchor = round 1
+PASS mental-math:tricks:halve-it-ten-it: record anchor choices = round 1 choices
+PASS mental-math:tricks:halve-it-ten-it: record follow-up = round 2
+PASS mental-math:tricks:halve-it-ten-it: record follow-up choices = round 2 choices
+PASS mental-math:tricks:halve-it-ten-it/zeros-forgotten: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/zeros-forgotten: dialogue line number-free (Teacher)
+PASS mental-math:tricks:halve-it-ten-it/zeros-forgotten: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/zeros-forgotten: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/zeros-forgotten: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/zeros-forgotten: clip file halve-ten-zeros-forgotten.mp3 exists
+PASS mental-math:tricks:halve-it-ten-it/zeros-forgotten: manifest entry for halve-ten-zeros-forgotten.mp3
+PASS mental-math:tricks:halve-it-ten-it/zeros-forgotten: clip file halve-ten-zeros-forgotten-stub.mp3 exists
+PASS mental-math:tricks:halve-it-ten-it/zeros-forgotten: manifest entry for halve-ten-zeros-forgotten-stub.mp3
+PASS mental-math:tricks:halve-it-ten-it/shrink-skipped: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/shrink-skipped: dialogue line number-free (Teacher)
+PASS mental-math:tricks:halve-it-ten-it/shrink-skipped: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/shrink-skipped: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/shrink-skipped: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/shrink-skipped: clip file halve-ten-shrink-skipped.mp3 exists
+PASS mental-math:tricks:halve-it-ten-it/shrink-skipped: manifest entry for halve-ten-shrink-skipped.mp3
+PASS mental-math:tricks:halve-it-ten-it/shrink-skipped: clip file halve-ten-shrink-skipped-stub.mp3 exists
+PASS mental-math:tricks:halve-it-ten-it/shrink-skipped: manifest entry for halve-ten-shrink-skipped-stub.mp3
+PASS mental-math:tricks:halve-it-ten-it/halved-once: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/halved-once: dialogue line number-free (Teacher)
+PASS mental-math:tricks:halve-it-ten-it/halved-once: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/halved-once: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/halved-once: dialogue line number-free (Student)
+PASS mental-math:tricks:halve-it-ten-it/halved-once: clip file halve-ten-halved-once.mp3 exists
+PASS mental-math:tricks:halve-it-ten-it/halved-once: manifest entry for halve-ten-halved-once.mp3
+PASS mental-math:tricks:halve-it-ten-it/halved-once: clip file halve-ten-halved-once-stub.mp3 exists
+PASS mental-math:tricks:halve-it-ten-it/halved-once: manifest entry for halve-ten-halved-once-stub.mp3
+PASS mental-math:tricks:ends-in-five: record exists
+PASS mental-math:tricks:ends-in-five: band 10-18
+PASS mental-math:tricks:ends-in-five: provenance UNVERIFIED (dark)
+PASS mental-math:tricks:ends-in-five round 1 (65 x 65): correct 4,225 = rule 4,225
+PASS mental-math:tricks:ends-in-five round 1 (65 x 65): question in plain words first
+PASS mental-math:tricks:ends-in-five round 1 (65 x 65): correct choice carries no misconception
+PASS mental-math:tricks:ends-in-five round 1 (65 x 65): wrong choice 3,625 fits misconception same-digit
+PASS mental-math:tricks:ends-in-five round 1 (65 x 65): wrong choice 3,625 is not the rule answer
+PASS mental-math:tricks:ends-in-five round 1 (65 x 65): wrong choice 425 fits misconception tail-short
+PASS mental-math:tricks:ends-in-five round 1 (65 x 65): wrong choice 425 is not the rule answer
+PASS mental-math:tricks:ends-in-five round 2 (85 x 85): correct 7,225 = rule 7,225
+PASS mental-math:tricks:ends-in-five round 2 (85 x 85): question in plain words first
+PASS mental-math:tricks:ends-in-five round 2 (85 x 85): correct choice carries no misconception
+PASS mental-math:tricks:ends-in-five round 2 (85 x 85): wrong choice 6,425 fits misconception same-digit
+PASS mental-math:tricks:ends-in-five round 2 (85 x 85): wrong choice 6,425 is not the rule answer
+PASS mental-math:tricks:ends-in-five round 2 (85 x 85): wrong choice 725 fits misconception tail-short
+PASS mental-math:tricks:ends-in-five round 2 (85 x 85): wrong choice 725 is not the rule answer
+PASS mental-math:tricks:ends-in-five round 3 (115 x 115): correct 13,225 = rule 13,225
+PASS mental-math:tricks:ends-in-five round 3 (115 x 115): question in plain words first
+PASS mental-math:tricks:ends-in-five round 3 (115 x 115): correct choice carries no misconception
+PASS mental-math:tricks:ends-in-five round 3 (115 x 115): wrong choice 12,125 fits misconception same-digit
+PASS mental-math:tricks:ends-in-five round 3 (115 x 115): wrong choice 12,125 is not the rule answer
+PASS mental-math:tricks:ends-in-five round 3 (115 x 115): wrong choice 1,325 fits misconception tail-short
+PASS mental-math:tricks:ends-in-five round 3 (115 x 115): wrong choice 1,325 is not the rule answer
+PASS mental-math:tricks:ends-in-five: record anchor = round 1
+PASS mental-math:tricks:ends-in-five: record anchor choices = round 1 choices
+PASS mental-math:tricks:ends-in-five: record follow-up = round 2
+PASS mental-math:tricks:ends-in-five: record follow-up choices = round 2 choices
+PASS mental-math:tricks:ends-in-five/same-digit: dialogue line number-free (Student)
+PASS mental-math:tricks:ends-in-five/same-digit: dialogue line number-free (Teacher)
+PASS mental-math:tricks:ends-in-five/same-digit: dialogue line number-free (Student)
+PASS mental-math:tricks:ends-in-five/same-digit: dialogue line number-free (Student)
+PASS mental-math:tricks:ends-in-five/same-digit: dialogue line number-free (Student)
+PASS mental-math:tricks:ends-in-five/same-digit: clip file ends-in-five-same-digit.mp3 exists
+PASS mental-math:tricks:ends-in-five/same-digit: manifest entry for ends-in-five-same-digit.mp3
+PASS mental-math:tricks:ends-in-five/same-digit: clip file ends-in-five-same-digit-stub.mp3 exists
+PASS mental-math:tricks:ends-in-five/same-digit: manifest entry for ends-in-five-same-digit-stub.mp3
+PASS mental-math:tricks:ends-in-five/tail-short: dialogue line number-free (Student)
+PASS mental-math:tricks:ends-in-five/tail-short: dialogue line number-free (Teacher)
+PASS mental-math:tricks:ends-in-five/tail-short: dialogue line number-free (Student)
+PASS mental-math:tricks:ends-in-five/tail-short: dialogue line number-free (Student)
+PASS mental-math:tricks:ends-in-five/tail-short: dialogue line number-free (Student)
+PASS mental-math:tricks:ends-in-five/tail-short: clip file ends-in-five-tail-short.mp3 exists
+PASS mental-math:tricks:ends-in-five/tail-short: manifest entry for ends-in-five-tail-short.mp3
+PASS mental-math:tricks:ends-in-five/tail-short: clip file ends-in-five-tail-short-stub.mp3 exists
+PASS mental-math:tricks:ends-in-five/tail-short: manifest entry for ends-in-five-tail-short-stub.mp3
+mental math replacement tricks: 156/156 checks PASS

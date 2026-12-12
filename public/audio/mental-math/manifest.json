@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "note": "Mental Math clips: Ticket to Twelve Teacher/Student wrong-answer dialogues (full + stub ladder; lines are number-free by rule in dialogue-data.ts so one clip set serves every ticket without contradicting the board) and the picker-card riddles. Teacher = default (avocado_v2:vdc_2561), Student = avocado_v2:MAI_01. Encoded 24 kHz mono MP3 at 64 kbps, loudness-normalised to -18 LUFS (true peak -1.5 dBFS) like the other in-app clips. Static files, 0 B bundle; playback claims the shared voice channel (claimVoice) in DialogueBubble.tsx and MentalMathRiddle.tsx. Voice identity (house voice vs Teacher/Student pair) is an open owner ruling; these clips use the pair the approved mockup used.",
+  "note": "Mental Math clips: Teacher/Student wrong-answer dialogues (full + stub ladder; lines are number-free by rule in dialogue-data.ts and replacement-tricks.ts so one clip set serves every round without contradicting the board) for Ticket to Twelve and the three replacement speed tricks (Split the Eleven, Halve It Ten It, Ends in Five; dark with the module, stages are a later lane), and the picker-card riddles. Teacher = default (avocado_v2:vdc_2561), Student = avocado_v2:MAI_01. Encoded 24 kHz mono MP3 at 64 kbps, loudness-normalised to -18 LUFS (true peak -1.5 dBFS) like the other in-app clips. Static files, 0 B bundle; playback claims the shared voice channel (claimVoice) in DialogueBubble.tsx and MentalMathRiddle.tsx. Voice identity (house voice vs Teacher/Student pair) is an open owner ruling; these clips use the pair the approved mockup used.",
   "clips": {
     "case2-extras-not-multiplied": {
       "kind": "dialogue-full",
@@ -33,6 +33,134 @@
       "file": "case2-cross-add-own-extra-stub.mp3",
       "duration": 3.24,
       "lufs": -18.44
+    },
+    "ends-in-five-same-digit-stub": {
+      "kind": "dialogue-stub",
+      "slug": "ends-in-five-same-digit",
+      "lines": 1,
+      "file": "ends-in-five-same-digit-stub.mp3",
+      "duration": 2.8,
+      "lufs": -18.44
+    },
+    "ends-in-five-same-digit": {
+      "kind": "dialogue-full",
+      "slug": "ends-in-five-same-digit",
+      "lines": 4,
+      "file": "ends-in-five-same-digit.mp3",
+      "duration": 13.52,
+      "lufs": -18.38
+    },
+    "ends-in-five-tail-short-stub": {
+      "kind": "dialogue-stub",
+      "slug": "ends-in-five-tail-short",
+      "lines": 1,
+      "file": "ends-in-five-tail-short-stub.mp3",
+      "duration": 3.0,
+      "lufs": -18.45
+    },
+    "ends-in-five-tail-short": {
+      "kind": "dialogue-full",
+      "slug": "ends-in-five-tail-short",
+      "lines": 4,
+      "file": "ends-in-five-tail-short.mp3",
+      "duration": 13.04,
+      "lufs": -18.69
+    },
+    "halve-ten-halved-once-stub": {
+      "kind": "dialogue-stub",
+      "slug": "halve-ten-halved-once",
+      "lines": 1,
+      "file": "halve-ten-halved-once-stub.mp3",
+      "duration": 3.4,
+      "lufs": -18.44
+    },
+    "halve-ten-halved-once": {
+      "kind": "dialogue-full",
+      "slug": "halve-ten-halved-once",
+      "lines": 4,
+      "file": "halve-ten-halved-once.mp3",
+      "duration": 13.68,
+      "lufs": -18.3
+    },
+    "halve-ten-shrink-skipped-stub": {
+      "kind": "dialogue-stub",
+      "slug": "halve-ten-shrink-skipped",
+      "lines": 1,
+      "file": "halve-ten-shrink-skipped-stub.mp3",
+      "duration": 2.92,
+      "lufs": -18.47
+    },
+    "halve-ten-shrink-skipped": {
+      "kind": "dialogue-full",
+      "slug": "halve-ten-shrink-skipped",
+      "lines": 4,
+      "file": "halve-ten-shrink-skipped.mp3",
+      "duration": 13.36,
+      "lufs": -18.33
+    },
+    "halve-ten-zeros-forgotten-stub": {
+      "kind": "dialogue-stub",
+      "slug": "halve-ten-zeros-forgotten",
+      "lines": 1,
+      "file": "halve-ten-zeros-forgotten-stub.mp3",
+      "duration": 2.8,
+      "lufs": -18.43
+    },
+    "halve-ten-zeros-forgotten": {
+      "kind": "dialogue-full",
+      "slug": "halve-ten-zeros-forgotten",
+      "lines": 4,
+      "file": "halve-ten-zeros-forgotten.mp3",
+      "duration": 13.24,
+      "lufs": -18.63
+    },
+    "split-eleven-carry-dropped-stub": {
+      "kind": "dialogue-stub",
+      "slug": "split-eleven-carry-dropped",
+      "lines": 1,
+      "file": "split-eleven-carry-dropped-stub.mp3",
+      "duration": 3.32,
+      "lufs": -18.52
+    },
+    "split-eleven-carry-dropped": {
+      "kind": "dialogue-full",
+      "slug": "split-eleven-carry-dropped",
+      "lines": 4,
+      "file": "split-eleven-carry-dropped.mp3",
+      "duration": 13.88,
+      "lufs": -18.2
+    },
+    "split-eleven-middle-multiplied-stub": {
+      "kind": "dialogue-stub",
+      "slug": "split-eleven-middle-multiplied",
+      "lines": 1,
+      "file": "split-eleven-middle-multiplied-stub.mp3",
+      "duration": 3.32,
+      "lufs": -18.62
+    },
+    "split-eleven-middle-multiplied": {
+      "kind": "dialogue-full",
+      "slug": "split-eleven-middle-multiplied",
+      "lines": 4,
+      "file": "split-eleven-middle-multiplied.mp3",
+      "duration": 14.24,
+      "lufs": -18.7
+    },
+    "split-eleven-ten-only-stub": {
+      "kind": "dialogue-stub",
+      "slug": "split-eleven-ten-only",
+      "lines": 1,
+      "file": "split-eleven-ten-only-stub.mp3",
+      "duration": 2.92,
+      "lufs": -20.53
+    },
+    "split-eleven-ten-only": {
+      "kind": "dialogue-full",
+      "slug": "split-eleven-ten-only",
+      "lines": 4,
+      "file": "split-eleven-ten-only.mp3",
+      "duration": 15.44,
+      "lufs": -18.39
     },
     "riddle-1": {
       "kind": "riddle",
