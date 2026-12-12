@@ -36,6 +36,13 @@ stop at the owner's merge word. Owner-approved tricks 2026-12-11.
 - Negative-weighted tests in `replacement-tricks.test.ts` and
   updated `records.test.ts` (9 records, 3 / 4 / 2, recomputed
   answers, dark posture).
+- Review cure (2026-12-11): branch updated onto main keeping both
+  prebuild checkers (board-fresh and mental-math-tricks);
+  misconception labels now checked for fit — the checker and test
+  recompute the wrong answer each slip produces, so a swapped
+  label goes red (plant-proven); unused `REPLACEMENT_TRICK_IDS`
+  export removed; test `ruleAnswer` typed on `TrickKind` with an
+  explicit square branch. Content unchanged, still dark.
 
 ## Open / not done
 

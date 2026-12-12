@@ -394,8 +394,3 @@ export const REPLACEMENT_TRICKS: ReplacementTrick[] = [
       "Ends in Five: distinction from Square Staircase (odd gaps) and stretch-round fit before any verified flip.",
   },
 ];
-
-/** The replacement trick ids, in band order. */
-export const REPLACEMENT_TRICK_IDS: readonly string[] = REPLACEMENT_TRICKS.map(
-  (trick) => trick.id,
-);
