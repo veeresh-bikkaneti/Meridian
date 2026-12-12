@@ -17,9 +17,14 @@
  * Not Home, Chains and Undoings) are concept, not trick, so the
  * owner's sort ruling of 2026-12-10 moved them to the Math subject
  * as dark records (`released: false` there, educator review
- * pending); Mental Math keeps the tricks. Replacement puzzles for
- * the thinned bands arrive as new records — growth is data, never
- * new wiring.
+ * pending); Mental Math keeps the tricks. Three owner-approved
+ * replacement speed tricks (2026-12-11) refill the thinned 10-18
+ * band — split-and-add for x11, halve-and-ten / quarter-and-hundred
+ * for x5 and x25, and the square that ends in 5 — taking the bands
+ * to 3 / 4 / 2. Their full round lists, gesture specs,
+ * misconception maps and dialogue scripts live as data in
+ * ./replacement-tricks.ts; drag stages are a later lane. Growth is
+ * data, never new wiring.
  *
  * Each record is one SubjectItem: the UnitItem fields (contract I2)
  * plus its answer, provenance, media rules and lead policy. Screens
@@ -166,6 +171,88 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
         value: 4.56,
         derivation:
           "No zeros to cross: 3 × 152 = 456, then walk the point two steps left — one per zero the hundred is owed: 4.56.",
+      },
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "mental-math:tricks:split-the-eleven",
+    group: "10-18",
+    objective:
+      "After this, a learner can multiply a two-digit number by eleven by splitting its digits and adding them into the middle, carrying when the middle sum overflows, shown by 35 × 11 and the carrying 68 × 11.",
+    standard: "UNVERIFIED",
+    why: "A market sign with the price split in two, and the queue is watching. Eleven is ten plus one more copy — find where the copies overlap. Fit: no code fits; this is a place-value technique (the nearest school content is two-digit multiplication, 5.NBT.B.5).",
+    buildsOn: ["mental-math:tricks:ticket-to-twelve"],
+    useElsewhere: ["shopping: eleven of anything, priced in your head at the stall"],
+    answer: {
+      prompt: "What is 35 × 11? Split 35 apart and add its digits in the middle.",
+      choices: ["385", "350", "3,155"],
+      correct: "385",
+      value: 385,
+      derivation: "Split 3 and 5; the middle is 3 + 5 = 8, so the answer reads 385.",
+      followUp: {
+        prompt: "What is 68 × 11? Split 68 apart and add its digits in the middle.",
+        choices: ["748", "648", "680"],
+        correct: "748",
+        value: 748,
+        derivation:
+          "Split 6 and 8; the middle sum 6 + 8 = 14 overflows, so carry 1 onto the 6: 748.",
+      },
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "mental-math:tricks:halve-it-ten-it",
+    group: "10-18",
+    objective:
+      "After this, a learner can multiply by five by halving then multiplying by ten, and by twenty-five by quartering then multiplying by a hundred, shown by 48 × 5 and 36 × 25.",
+    standard: "UNVERIFIED",
+    why: "A baker counting trays with no calculator. Five is half of ten, and twenty-five is a quarter of a hundred — shrink first, then let the zeros work. Fit: no code fits; this is an equivalence technique (the nearest school content is two-digit multiplication, 5.NBT.B.5).",
+    buildsOn: ["mental-math:tricks:ten-percent-treasure"],
+    useElsewhere: ["cooking: scaling a recipe by five or twenty-five servings in your head"],
+    answer: {
+      prompt: "What is 48 × 5? Halve 48 first, then multiply by ten.",
+      choices: ["240", "24", "480"],
+      correct: "240",
+      value: 240,
+      derivation: "Halve 48 to 24, then times ten: 24 × 10 = 240.",
+      followUp: {
+        prompt: "What is 36 × 25? Quarter 36 first, then multiply by a hundred.",
+        choices: ["900", "1,800", "90"],
+        correct: "900",
+        value: 900,
+        derivation: "Quarter 36 by halving twice: 36 to 18 to 9, then times a hundred: 900.",
+      },
+    },
+    provenance: "UNVERIFIED",
+    media: [],
+    leadPolicy: "answer-not-in-lead",
+  },
+  {
+    id: "mental-math:tricks:ends-in-five",
+    group: "10-18",
+    objective:
+      "After this, a learner can square a number ending in five by multiplying its front part by the next-door neighbour and landing the tail, shown by 65 × 65 and 85 × 85.",
+    standard: "UNVERIFIED",
+    why: "A square tile that always ends the same way. Its front part has a next-door neighbour — meet them, then land the tail. Fit: no code fits; this is a pattern technique (the nearest school content is square numbers, 8.EE.A.2).",
+    buildsOn: ["mental-math:tricks:square-staircase"],
+    useElsewhere: ["building: square areas ending in five, read off before measuring"],
+    answer: {
+      prompt: "What is 65 × 65? Multiply the front digit by its next-door neighbour, then land the tail.",
+      choices: ["4,225", "3,625", "425"],
+      correct: "4,225",
+      value: 4225,
+      derivation: "The tens digit 6 meets its neighbour 7: 6 × 7 = 42, then the tail 25 gives 4,225.",
+      followUp: {
+        prompt: "What is 85 × 85? Multiply the front digit by its next-door neighbour, then land the tail.",
+        choices: ["7,225", "6,425", "725"],
+        correct: "7,225",
+        value: 7225,
+        derivation: "The tens digit 8 meets its neighbour 9: 8 × 9 = 72, then the tail 25 gives 7,225.",
       },
     },
     provenance: "UNVERIFIED",

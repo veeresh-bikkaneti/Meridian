@@ -10,12 +10,12 @@
 
 | Field | Value |
 |---|---|
-| Topic | Mental Math — the mental-math tricks cluster (percent cross-out, Ticket Method) as its own subject, seeded with the owner's puzzle pack; the 6 trick puzzles stay here |
+| Topic | Mental Math — the mental-math tricks cluster (percent cross-out, Ticket Method) as its own subject, seeded with the owner's puzzle pack; the trick puzzles stay here |
 | Status | **DARK.** The module ships `released: false` (the house switch); the picker plan already carries the row, so the card reads "Coming soon". The flip is a one-line change on the owner's word. The Ticket to Twelve drag stage, its Teacher/Student dialogue and the card's riddle line landed dark on `feat/mental-math-drag-stage` (owner-approved mockup, 2026-12-10); the card's own still and the flip-time scene ruling are still owed. |
 | Branch | `feat/math-tricks-records-flag` (PR #679, reworked from records-inside-math to this subject shape on the owner's 2026-12-09 ruling) |
 | Contract | I1 subject module, I2 unit items (`docs/scaling/contracts.md`) |
-| Item counts | 6 trick puzzles (7-10: 3, 10-18: 1, 18+: 2) after the owner's sort ruling of 2026-12-10 moved the 3 percent-concept puzzles to Math |
-| Data | `src/subjects/mental-math/items.ts` (records), `answers.ts` (projection), `validate.ts` (prebuild gate), `records.test.ts` |
+| Item counts | 9 trick puzzles (7-10: 3, 10-18: 4, 18+: 2): the owner's sort ruling of 2026-12-10 moved the 3 percent-concept puzzles to Math, and three owner-approved replacement speed tricks (2026-12-11) refilled 10-18 |
+| Data | `src/subjects/mental-math/items.ts` (records), `answers.ts` (projection), `validate.ts` (prebuild gate), `records.test.ts`, `replacement-tricks.ts` (full rounds, gesture specs, misconceptions, dialogue for the replacement tricks; checker `scripts/check-mental-math-tricks.mjs`) |
 
 ## What a beginner needs to know
 
@@ -36,8 +36,7 @@
   `released: false` lines after educator review, on the owner's
   word; the scene gate counts them from that moment, so scenes
   are owed before the flip lands. No dialogue data or clips
-  travelled with them: the only dialogue/clips in the repo are
-  Ticket to Twelve's, which stays here.
+  travelled with them.
 - **Each record carries two rounds, not the whole puzzle.** A record's
   answer is one question plus one follow-up — that is all the shared
   answer shape can hold. A trick case has more rounds, plus gesture
@@ -56,7 +55,17 @@
   7.RP.A.3, and `"UNVERIFIED"` for the adult extension). The Ticket
   Method is a technique, not a standard, so its records carry
   `"UNVERIFIED"`; educator review runs after release, as with the
-  shipped subjects. All 6 records' provenance is `"UNVERIFIED"`.
+  shipped subjects. All 9 records' provenance is `"UNVERIFIED"`.
+- **Replacement speed tricks (2026-12-11, dark).** Split the
+  Eleven (x11 split-and-add), Halve It, Ten It (x5 halve-and-ten,
+  x25 quarter-and-hundred) and Ends in Five (squares ending in 5)
+  refill 10-18 as records plus full data in
+  `replacement-tricks.ts`: three rounds each (question in plain
+  words first), gesture specs for the later drag-stage lane,
+  misconception-mapped wrong choices, and number-free
+  Teacher/Student dialogue with static clips. Techniques, not
+  standards: `"UNVERIFIED"` with educator-queue entries. Public-
+  domain arithmetic methods; no competition text copied.
 - **Growth is data.** A new puzzle is a new record in `items.ts`
   (families are id namespaces: `mental-math:<family>:<slug>`),
   checked by the subject's validator and `lint:subjects`. Counts,
