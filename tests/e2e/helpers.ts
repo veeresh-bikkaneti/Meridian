@@ -794,11 +794,21 @@ export async function openMapGames(page: Page): Promise<void> {
   if ((await page.getByTestId("map-games-shelf").count()) > 0) return;
   const open = page.getByTestId("map-games-open");
   if ((await open.count()) === 0) {
-    // Home may not have rendered yet right after goto: wait briefly
-    // for the umbrella card before deciding Home is not showing.
+    // Home may not have rendered yet right after goto or a reload:
+    // wait for the umbrella card before deciding Home is not
+    // showing. A reload from a run keeps the #play hash while boot
+    // decides between resuming the run and landing on Home (a
+    // discarded save lands on Home), so #play waits too — but a
+    // resumed run's map ends the wait as the no-op it is.
     const hash = new URL(page.url()).hash;
-    if (hash === "" || hash === "#home" || hash === "#map-games") {
-      await open.waitFor({ state: "visible", timeout: 30_000 }).catch(() => {});
+    if (hash === "" || hash === "#home" || hash === "#map-games" || hash === "#play") {
+      const deadline = Date.now() + 30_000;
+      while (Date.now() < deadline) {
+        if ((await open.count()) > 0) break;
+        if ((await page.getByTestId("map-games-shelf").count()) > 0) return;
+        if ((await page.locator(".satellite-map").count()) > 0) return;
+        await page.waitForTimeout(250);
+      }
     }
     if ((await open.count()) === 0) return;
   }
