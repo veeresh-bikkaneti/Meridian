@@ -39,11 +39,11 @@ export const BASAL_AREA_FACTOR = 0.005454;
 export const SQFT_PER_ACRE = 43560;
 /** International quarter-inch log rule multiplier for a four-foot
  * section, as printed in the United States Forest Service bulletin. */
-export const LOG_RULE_FACTOR = 0.904762;
+const LOG_RULE_FACTOR = 0.904762;
 /** Diameter growth allowed per four-foot log section, inches. */
-export const TAPER_IN_PER_SECTION = 0.5;
+const TAPER_IN_PER_SECTION = 0.5;
 /** Length of one log-rule section, feet. */
-export const LOG_SECTION_FT = 4;
+const LOG_SECTION_FT = 4;
 
 // --- Rounding ---------------------------------------------------------
 

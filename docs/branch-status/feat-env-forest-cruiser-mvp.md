@@ -62,3 +62,14 @@ comment); the subject adds nothing to the entry.
 - Angle-form height is medium confidence in SOURCES.md: the
   clinometer method is sourced, the tangent step is the
   right-triangle definition.
+
+- Dedupe round (review round 2): the 9 copied helpers are gone.
+  `toUnitItem`/`toAnswerEntry`/`projectAnswer` now come from
+  `../math/items.ts` (re-exported); the 6 validator helpers were
+  extracted from `../math/validate.ts` into
+  `src/subjects/kit/validate-helpers.ts` because feature-layer
+  validators cannot import another subject (lint:arch), and both
+  math and forest-cruiser import them from the kit. The
+  duplicate-helper baseline rows swap `math/validate.ts` for
+  `kit/validate-helpers.ts` (same group sizes, no growth); other
+  subjects still carry their baselined copies.

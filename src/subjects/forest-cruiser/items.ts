@@ -26,7 +26,8 @@
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
 import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
 
-export { SubjectItemSchema } from "../math/items.ts";
+export { SubjectItemSchema, toAnswerEntry, toUnitItem } from "../math/items.ts";
+import { toUnitItem } from "../math/items.ts";
 export type { SubjectItem, SubjectAnswer };
 
 const HEIGHT_SOURCE =
@@ -514,40 +515,6 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
 export const FOREST_CRUISER_IDS: readonly string[] = FOREST_CRUISER_RECORDS.map(
   (record) => record.id,
 );
-
-/** Projection of a record to its UnitItem shape. */
-export function toUnitItem(record: SubjectItem): UnitItem {
-  return {
-    id: record.id,
-    group: record.group,
-    objective: record.objective,
-    standard:
-      record.standard === "UNVERIFIED"
-        ? "UNVERIFIED"
-        : { code: record.standard.code, source: record.standard.source },
-    why: record.why,
-    buildsOn: [...record.buildsOn],
-    useElsewhere: [...record.useElsewhere],
-  };
-}
-
-/** Projection of a record's answer to the shared answer shape. */
-export function toAnswerEntry(record: SubjectItem): SubjectAnswer {
-  return projectAnswer(record.answer);
-}
-
-function projectAnswer(answer: SubjectAnswer): SubjectAnswer {
-  const out: SubjectAnswer = {
-    prompt: answer.prompt,
-    choices: [...answer.choices],
-    correct: answer.correct,
-    derivation: answer.derivation,
-  };
-  if (answer.value !== undefined) out.value = answer.value;
-  if (answer.kind !== undefined) out.kind = answer.kind;
-  if (answer.followUp !== undefined) out.followUp = projectAnswer(answer.followUp);
-  return out;
-}
 
 /** The playable units for the subject module (contract I1 `units`). */
 export function forestCruiserUnits(): UnitItem[] {
