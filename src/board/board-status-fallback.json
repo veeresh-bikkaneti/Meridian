@@ -1,11 +1,11 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-12T14:20:47.888Z",
+  "updatedAt": "2026-12-12T19:52:00.493Z",
   "counts": {
     "done": 30,
-    "inProgress": 9,
-    "notStarted": 8,
+    "inProgress": 10,
+    "notStarted": 7,
     "total": 47
   },
   "epics": [
@@ -422,8 +422,8 @@
             {
               "slug": "water-and-watershed",
               "title": "Water and Watershed — follow how rain flows across land",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "in-progress",
+              "line": "Coming soon"
             },
             {
               "slug": "wildlife",

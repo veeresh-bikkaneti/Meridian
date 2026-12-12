@@ -1,25 +1,48 @@
 /**
- * Shared subject-validator helpers — the single originals every
- * subject validator imports (check:duplicate-helpers rejects copies).
- * Extracted from src/subjects/math/validate.ts when Forest Cruiser
- * (PR #715) needed them: feature-layer validators cannot import
- * another subject, so shared code lives here in the kit (content
- * layer), where every subject can reach down to it.
+ * Shared subject-record validator helpers — one copy for every
+ * subject (ENV-WATER-1 review round, PR #724 blocker 1).
  *
- * The giveaway and year checks mirror scripts/lint-subject-leads.mjs
- * (findGiveaway / findLiteralYear) exactly — same tokens, same stop
- * list, same date-stamp and pinned-year exclusions — so validators
- * and lint:subjects cannot disagree about a lead.
+ * The nine per-subject copies of these helpers (one per subject
+ * validate.ts, eight of them as function declarations) are now
+ * this one module: every subject validator imports from here,
+ * and the six baselined duplicate groups are gone from
+ * scripts/check-duplicate-helpers.mjs. Do not copy these helpers
+ * back into a subject validator — import them.
  *
- * Media ids: clip ids are the keys of
- * public/videos/journal-manifest.json ("movies"); there is no still
- * registry file, so still ids are the filename stems in
- * public/images/journal (*.webp).
+ * The giveaway and year checks mirror
+ * scripts/lint-subject-leads.mjs (findGiveaway /
+ * findLiteralYear) exactly — same tokens, same stop list,
+ * same date-stamp and pinned-year exclusions — so the
+ * validator and lint:subjects cannot disagree about a lead.
+ * The module scans the same strings lint:subjects scans
+ * for a subject item: the why lead plus the answer's
+ * child-read strings (prompt, choices, correct, derivation).
+ *
+ * The answer/record shapes below are structural mirrors of
+ * the shared SubjectItem in src/subjects/math/items.ts
+ * (every subject's SubjectItem is that type). The module
+ * imports nothing from any subject, so it adds no
+ * cross-subject edge; it reads only node builtins.
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { SubjectItem } from "../math/items.ts";
+
+/** The answer shape the helpers read: prompt, choices, correct,
+ *  derivation, and one follow-up level. */
+export interface ValidateAnswer {
+  prompt: string;
+  correct: string;
+  derivation: string;
+  choices: string[];
+  followUp?: ValidateAnswer;
+}
+
+/** The record shape the helpers read: the why lead plus its answer. */
+export interface ValidateRecord {
+  why: string;
+  answer: ValidateAnswer;
+}
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..", "..");
@@ -56,7 +79,7 @@ const tokens = (text: string): string[] =>
  *  is in the correct choice but in no other choice and not in the question
  *  (so shared words like "cart" or a number the question already gives do
  *  not count), and is a number or a word of 4+ letters. */
-export function findGiveaway(lead: string, answer: SubjectItem["answer"]): string | null {
+export function findGiveaway(lead: string, answer: ValidateAnswer): string | null {
   if (!answer || typeof answer.correct !== "string") return null;
   const others = new Set(
     (answer.choices ?? []).filter((c) => c !== answer.correct).flatMap(tokens),
@@ -106,9 +129,9 @@ export function loadStillIds(): Set<string> {
 }
 
 /** Child-read strings of a record: the why lead plus the answer strings. */
-export function childStrings(record: SubjectItem): string[] {
+export function childStrings(record: ValidateRecord): string[] {
   const out: string[] = [record.why];
-  const walk = (answer: SubjectItem["answer"]): void => {
+  const walk = (answer: ValidateAnswer): void => {
     out.push(answer.prompt, answer.correct, answer.derivation, ...answer.choices);
     if (answer.followUp) walk(answer.followUp);
   };
@@ -119,7 +142,6 @@ export function childStrings(record: SubjectItem): string[] {
 /** The answer word or number a lead leaks from an answer or any of its
  *  follow-ups, or null. The lead is shown before the whole case, so a
  *  follow-up's answer counts the same as the main one. */
-export function findGiveawayIn(lead: string, answer: SubjectItem["answer"]): string | null {
+export function findGiveawayIn(lead: string, answer: ValidateAnswer): string | null {
   return findGiveaway(lead, answer) ?? (answer.followUp ? findGiveawayIn(lead, answer.followUp) : null);
 }
-
