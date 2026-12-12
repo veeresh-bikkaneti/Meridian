@@ -2,7 +2,7 @@
  * Board v4 — the trail and the shared story card.
  *
  * The trail is the owner-approved v4 sample, productionized: the
- * stops are the FEATURES (9 player-facing features under 4 epics),
+ * stops are the FEATURES (12 player-facing features under 5 epics),
  * each a panel that falls from the sky once on entry (staggered,
  * contact shadow tightening, ring-pulse and neighbour nudge on its
  * trail dot), with its stories inside behind "See what's inside".
