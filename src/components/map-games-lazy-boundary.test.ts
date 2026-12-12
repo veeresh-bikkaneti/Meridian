@@ -1,17 +1,21 @@
 /**
- * Map Games lazy boundary — the shelf and its globe layer stay out
- * of the entry bundle.
+ * Lazy-boundary registry — every surface that must stay out of the
+ * entry bundle, in one list.
  *
- * The shelf screen (map-games-shelf.tsx) loads only through
- * MapGamesHost's React.lazy dynamic import, and the accurate shelf
- * globe layer (shelf-globe.ts) only through home-globe's dynamic
- * import. Static-import mutations of either (shelf into choose.tsx,
- * shelf-globe into home-globe.tsx) previously passed every unit
- * test and the entry-size gate, so this file walks the STATIC
- * import graph from the entry roots and fails if either module
- * becomes statically reachable. Dynamic import() edges and
- * type-only imports are not followed — they do not pull code into
- * the entry chunk.
+ * Each registered surface loads only through its host's dynamic
+ * import(). A static import of any of them from an entry-reachable
+ * file pulls it (and its weight: three, maplibre, the atlas data,
+ * subject content) into first load, and that mutation previously
+ * passed every unit test and the entry-size gate. This file walks
+ * the STATIC import graph from the entry root and fails if a
+ * registered surface becomes statically reachable; dynamic
+ * import() edges and type-only imports are not followed — they do
+ * not pull code into the entry chunk.
+ *
+ * Adding a lazy surface is one registry row: name, module, host,
+ * and the dynamic specifier the host must use. The next surface
+ * gets the same guard the Map Games shelf got, instead of a new
+ * hand-written boundary test per surface.
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
@@ -69,59 +73,116 @@ function staticGraph(root: string): Set<string> {
   return seen;
 }
 
-const shelf = join(srcRoot, "components/map-games-shelf.tsx");
-const shelfGlobe = join(srcRoot, "lib/home-globe/shelf-globe.ts");
-const homeGlobe = join(srcRoot, "components/home-globe.tsx");
+interface LazySurface {
+  /** Module that must stay out of the entry graph, relative to src/. */
+  module: string;
+  /** Entry-reachable (or lazy) host that loads it, relative to src/. */
+  host: string;
+  /** The dynamic import specifier the host must use. */
+  dynamicSpecifier: string;
+}
 
-describe("Map Games lazy boundary", () => {
-  it("entry graph statically reaches neither the shelf nor its globe layer", () => {
+/**
+ * The registry. One row per lazy surface; a surface joins when it
+ * is split out of the entry, and leaves only when it is deleted.
+ */
+const LAZY_SURFACES: LazySurface[] = [
+  {
+    module: "components/map-games-shelf.tsx",
+    host: "components/map-games-host.tsx",
+    dynamicSpecifier: "./map-games-shelf",
+  },
+  {
+    module: "components/home-globe.tsx",
+    host: "components/choose.tsx",
+    dynamicSpecifier: "./home-globe",
+  },
+  {
+    module: "lib/home-globe/shelf-globe.ts",
+    host: "components/home-globe.tsx",
+    dynamicSpecifier: "@/lib/home-globe/shelf-globe",
+  },
+  {
+    module: "lib/home-globe/landmark-models.ts",
+    host: "components/home-globe.tsx",
+    dynamicSpecifier: "@/lib/home-globe/landmark-models",
+  },
+  {
+    module: "game/loop/LoopScreen.tsx",
+    host: "game/loop/GeoDetectiveHost.tsx",
+    dynamicSpecifier: "@/game/loop/LoopScreen",
+  },
+  {
+    module: "game/coldtrail/TrailScreen.tsx",
+    host: "game/coldtrail/ColdTrailHost.tsx",
+    dynamicSpecifier: "@/game/coldtrail/TrailScreen",
+  },
+  {
+    module: "map/satellite-map.tsx",
+    host: "map/satellite-map-host.tsx",
+    dynamicSpecifier: "@/map/satellite-map",
+  },
+  {
+    module: "subjects/shared/SubjectPicker.tsx",
+    host: "subjects/shared/SubjectsHost.tsx",
+    dynamicSpecifier: "./SubjectPicker",
+  },
+  {
+    module: "game/territory.ts",
+    host: "game/territory-preload.ts",
+    dynamicSpecifier: "./territory.ts",
+  },
+  {
+    module: "components/storyteller-home.tsx",
+    host: "components/choose.tsx",
+    dynamicSpecifier: "./storyteller-home",
+  },
+  {
+    module: "components/age-profile/AgeProfileSettings.tsx",
+    host: "components/age-profile/use-age-profile-host.tsx",
+    dynamicSpecifier: "./AgeProfileSettings",
+  },
+];
+
+describe("lazy-boundary registry", () => {
+  it("the entry graph statically reaches no registered lazy surface", () => {
     const graph = staticGraph(join(srcRoot, "routes/-game-app.tsx"));
-    // Sanity: the walk really covers the entry surface.
+    // Sanity: the walk really covers the entry surface, so the
+    // boundary asserts below cannot pass vacuously.
     assert.ok(
       graph.has(join(srcRoot, "components/choose.tsx")),
       "walk must reach Choose (else the boundary assert is vacuous)",
     );
     assert.ok(
       graph.has(join(srcRoot, "components/map-games-host.tsx")),
-      "walk must reach the lazy host",
+      "walk must reach the lazy shelf host",
     );
-    for (const [name, file] of [
-      ["map-games-shelf.tsx", shelf],
-      ["shelf-globe.ts", shelfGlobe],
-      ["home-globe.tsx", homeGlobe],
-    ] as const) {
+    for (const surface of LAZY_SURFACES) {
       assert.ok(
-        !graph.has(file),
-        `${name} must stay behind a dynamic import, not in the entry graph`,
+        !graph.has(join(srcRoot, surface.module)),
+        `${surface.module} must stay behind a dynamic import in ${surface.host}, not in the entry graph`,
       );
     }
   });
 
-  it("home-globe reaches shelf-globe only through dynamic import", () => {
-    const graph = staticGraph(homeGlobe);
-    assert.ok(
-      !graph.has(shelfGlobe),
-      "shelf-globe.ts must not be statically imported by home-globe.tsx",
-    );
-    const source = readFileSync(homeGlobe, "utf8");
-    assert.ok(
-      source.includes('import("@/lib/home-globe/shelf-globe")'),
-      "the shelf globe layer loads via dynamic import()",
-    );
-  });
-
-  it("the host loads the shelf through dynamic import only", () => {
-    const source = readFileSync(
-      join(srcRoot, "components/map-games-host.tsx"),
-      "utf8",
-    );
-    assert.ok(
-      source.includes('import("./map-games-shelf")'),
-      "MapGamesHost must lazy-load the shelf",
-    );
-    assert.ok(
-      !staticSpecifiers(source).some((s) => s.includes("map-games-shelf")),
-      "MapGamesHost must not statically import the shelf",
-    );
+  it("every host loads its surface through dynamic import only", () => {
+    for (const surface of LAZY_SURFACES) {
+      const hostFile = join(srcRoot, surface.host);
+      const source = readFileSync(hostFile, "utf8");
+      assert.ok(
+        source.includes(`import("${surface.dynamicSpecifier}")`),
+        `${surface.host} must lazy-load ${surface.module} via import("${surface.dynamicSpecifier}")`,
+      );
+      assert.ok(
+        !staticSpecifiers(source).includes(surface.dynamicSpecifier),
+        `${surface.host} must not statically import ${surface.module}`,
+      );
+      // The host's own static graph must not reach the surface
+      // through a neighbour either.
+      assert.ok(
+        !staticGraph(hostFile).has(join(srcRoot, surface.module)),
+        `${surface.module} must not be statically reachable from ${surface.host}`,
+      );
+    }
   });
 });
