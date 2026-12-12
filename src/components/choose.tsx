@@ -12,7 +12,10 @@
  * from the composer (lockedLoop, mapModeControl) — never reclassified.
  * SiteFooter renders in frame-home.tsx, after the shell main (B2, TD-06.19d).
  */
-import { preloadTerritory } from "@/game/territory-preload";
+import {
+  prefetchTerritoryData,
+  prefetchTerritoryDataOnFocus,
+} from "@/game/territory-preload";
 import { type PickerDifficulty } from "@/game/tier-filter";
 import { trailDate } from "@/game/shell-helpers";
 import { CardFilm } from "@/components/ui/card-film";
@@ -67,56 +70,6 @@ const HomeGlobe = lazy(() =>
     .then((m) => ({ default: m.HomeGlobe }))
     .catch(() => ({ default: GlobeChunkFallback })),
 );
-
-/**
- * F2b intent prefetch for the edition + case cards: hovering, focusing,
- * or pressing a card starts the countries-50m load (scorePlace's region
- * bonus + the reveal pin-compare read it). Fire-and-forget —
- * preloadTerritory never rejects, and openRun awaits it before any run
- * commits, so a cold prefetch never changes the outcome, only the wait.
- *
- * Deliberately NO component-chunk prefetch for Loop/Trail (Core F-4):
- * the old helpers fired the screens' dynamic import() on this same
- * intent signal, but a FAILED import() is negatively cached by the
- * browser for the life of the document (see map-error-boundary.tsx) —
- * a transient hover-time failure therefore guaranteed the click itself
- * failed into the error card. The territory DATA prefetch is safe to
- * keep by contrast: its loader evicts a failed load and retries on the
- * next call, and a miss degrades fail-closed at the readers instead of
- * surfacing an error card.
- *
- * #211 item 1: FOCUS is the weakest of the three intent signals — a
- * keyboard or screen-reader user tabs PAST these cards on the way to
- * somewhere else, and focus alone starts a ~206 KB (brotli) download.
- * On a Save-Data connection that spend is exactly what the player
- * asked the browser to avoid, so the focus-triggered prefetch is
- * gated on the Save-Data signal (the home-globe precedent in
- * home-globe.tsx reads the same `navigator.connection.saveData`).
- * Pointer intent (hover / press) is deliberate and stays ungated;
- * and nothing about play changes — a tap still awaits the load in
- * openRun before the run commits.
- */
-function prefetchTerritoryData(): void {
-  void preloadTerritory();
-}
-
-/** True when the browser reports the player's Save-Data preference. */
-function saveDataEnabled(): boolean {
-  try {
-    return Boolean(
-      (navigator as Navigator & { connection?: { saveData?: boolean } })
-        .connection?.saveData,
-    );
-  } catch {
-    return false;
-  }
-}
-
-/** The focus-triggered variant: skipped entirely under Save-Data. */
-function prefetchTerritoryDataOnFocus(): void {
-  if (saveDataEnabled()) return;
-  prefetchTerritoryData();
-}
 
 /** Kid-friendly hints for each learning path, shown under the picker. */
 const DIFFICULTY_HINTS: Record<PickerDifficulty, string> = {

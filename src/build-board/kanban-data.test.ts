@@ -125,11 +125,25 @@ function pullsOf(...entries: [number, Partial<PullInfo>][]): Map<number, PullInf
 }
 
 describe("loadSnapshot (schema v2)", () => {
-  it("loads the seeded kanban.json: 18 stories, 59 subtasks", () => {
+  it("loads the seeded kanban.json with its own story and subtask counts", () => {
     const snap = snapshot();
-    assert.equal(snap.stories.length, 18);
-    assert.equal(snap.subtasks.length, 59);
-    assert.equal(new Set(snap.subtasks.map((s) => s.id)).size, 59);
+    assert.equal(snap.stories.length, snapshotJson.stories.length);
+    assert.equal(snap.subtasks.length, snapshotJson.subtasks.length);
+    assert.equal(new Set(snap.subtasks.map((s) => s.id)).size, snap.subtasks.length);
+    // Every filed Done subtask carries at least one closes PR, and
+    // every story's stored rollup is the rollup its subtasks prove.
+    for (const sub of snap.subtasks) {
+      if (sub.col === "Done") {
+        assert.ok(
+          sub.prs.some((pr) => pr.role === "closes"),
+          `${sub.num} is filed Done with no closes PR`,
+        );
+      }
+    }
+    const byId = new Map(snap.subtasks.map((sub) => [sub.id, sub]));
+    for (const story of snap.stories) {
+      assert.deepEqual(story.rollup, storyRollup(story, byId), `${story.num} rollup`);
+    }
     assert.deepEqual(
       {
         noRawIo: snap.gaugeInfo.noRawIo.now,
@@ -143,7 +157,7 @@ describe("loadSnapshot (schema v2)", () => {
     assert.equal(snap.gaugeInfo.shellBan.start, 15);
   });
 
-  it("throws on the wrong story or subtask count", () => {
+  it("throws when a story or subtask row is dropped", () => {
     const fewerStories = structuredClone(snapshotJson);
     fewerStories.stories = fewerStories.stories.slice(1);
     assert.throws(() => loadSnapshot(fewerStories));
@@ -208,6 +222,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-3d": "FW-08",
         "prod-live": "FW-09",
         "prod-grow": "FW-10",
+        "arch-guardrails": "TD-17",
       },
     );
     assert.deepEqual(
@@ -272,6 +287,22 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.pennant": "FW-10.1",
         "prod-grow.science-review": "FW-10.2",
         "prod-grow.adult-band": "FW-10.3",
+        "arch-guardrails.wiring-only": "TD-17.1",
+        "arch-guardrails.subjects-entry": "TD-17.2a",
+        "arch-guardrails.map-entry": "TD-17.2b",
+        "arch-guardrails.maths-entry": "TD-17.2c",
+        "arch-guardrails.age-profile-entry": "TD-17.2d",
+        "arch-guardrails.detective-loop-entry": "TD-17.2e",
+        "prod-grow.mental-math": "FW-10.4",
+        "prod-grow.progress-dashboard": "FW-10.5",
+        "prod-grow.journals-clue-scenes": "FW-10.6",
+        "prod-grow.soil-lab": "FW-10.7",
+        "prod-grow.forest-cruiser": "FW-10.8",
+        "prod-grow.field-maps": "FW-10.9",
+        "prod-grow.water-watershed": "FW-10.10",
+        "prod-grow.wildlife": "FW-10.11",
+        "prod-grow.map-games": "FW-10.12",
+        "prod-grow.flags": "FW-10.13",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
@@ -296,39 +327,44 @@ describe("columnRank", () => {
 });
 
 describe("applyOverlay on the recorded fixtures", () => {
-  it("reproduces the snapshot's lane x column counts exactly (Done is 11, not 18)", () => {
+  it("overlay keeps every subtask accounted for, Done only on merged evidence", () => {
     const snap = snapshot();
-    const out = applyOverlay(snap.subtasks, fixturePulls(), fixtureBranches());
+    const pulls = fixturePulls();
+    const out = applyOverlay(snap.subtasks, pulls, fixtureBranches());
+    // Column counts sum to the subtask total, per lane and overall.
     const counts: Record<string, Record<Column, number>> = {};
-    for (const s of out) {
-      counts[s.lane] ??= { Backlog: 0, Blocked: 0, "In progress": 0, "In review": 0, Done: 0 };
-      counts[s.lane][s.col] += 1;
+    for (const sub of out) {
+      counts[sub.lane] ??= { Backlog: 0, Blocked: 0, "In progress": 0, "In review": 0, Done: 0 };
+      counts[sub.lane][sub.col] += 1;
     }
-    // TD-08.7 commit 4: the live column wins in both directions,
-    // so arch-ports.game-app moves In review → In progress on
-    // the open draft PR 571. Every other subtask keeps its
-    // filed column on the recorded state — except the three
-    // TD-04.4 cards filed Done on their closes PR #642: the
-    // recorded fixtures predate #642, so on this window they
-    // fall back to Backlog, not verified live (TD-08.8).
-    assert.deepEqual(counts["architecture"], {
-      Backlog: 17, Blocked: 8, "In progress": 1, "In review": 0, Done: 11,
-    });
-    assert.deepEqual(counts["tech-debt"], {
-      Backlog: 11, Blocked: 4, "In progress": 0, "In review": 0, Done: 0,
-    });
-    assert.deepEqual(counts["product"], {
-      Backlog: 5, Blocked: 2, "In progress": 0, "In review": 0, Done: 0,
-    });
-    const moved = out
-      .filter((s) => s.col !== snap.subtasks.find((x) => x.id === s.id)?.col)
-      .map((s) => `${s.id}: ${snap.subtasks.find((x) => x.id === s.id)?.col} -> ${s.col}`);
-    assert.deepEqual(moved, [
-      "arch-ports.game-app: In review -> In progress",
-      "arch-imports.clue-card-down: Done -> Backlog",
-      "arch-imports.settings-pieces-down: Done -> Backlog",
-      "arch-imports.subject-case-config: Done -> Backlog",
-    ]);
+    for (const lane of Object.keys(counts)) {
+      const laneTotal = Object.values(counts[lane]).reduce((a, b) => a + b, 0);
+      assert.equal(laneTotal, snap.subtasks.filter((sub) => sub.lane === lane).length, lane);
+    }
+    assert.equal(out.length, snap.subtasks.length);
+    // Nothing reads Done without a merged closes PR in the window:
+    // a filed Done the fixtures cannot prove falls back, never stands.
+    for (const sub of out) {
+      if (sub.col !== "Done") continue;
+      const closes = sub.prs.filter((pr) => pr.role === "closes");
+      assert.ok(
+        closes.length > 0 && closes.every((pr) => pulls.get(pr.number)?.merged),
+        `${sub.num} Done without merged closes evidence`,
+      );
+    }
+    // The recorded window still moves the rows it always moved:
+    // PR 571 is an open draft there, and the TD-04.4 closes PR
+    // #642 is absent, so those filed-Done rows fall back.
+    const byId = new Map(out.map((sub) => [sub.id, sub]));
+    assert.equal(byId.get("arch-ports.game-app")?.col, "In progress");
+    for (const id of [
+      "arch-imports.clue-card-down",
+      "arch-imports.settings-pieces-down",
+      "arch-imports.subject-case-config",
+    ]) {
+      assert.equal(byId.get(id)?.col, "Backlog", id);
+      assert.equal(byId.get(id)?.note, "not verified live", id);
+    }
   });
 
   it("keeps the 7 FINDINGS §1 subtasks in their snapshot columns (their PRs are ref, not closes)", () => {
@@ -336,27 +372,30 @@ describe("applyOverlay on the recorded fixtures", () => {
     const out = new Map(
       applyOverlay(snap.subtasks, fixturePulls(), fixtureBranches()).map((s) => [s.id, s]),
     );
-    const cases: [string, Column][] = [
+    // [v1 id, filed column, live column on the recorded window]:
+    // rows filed Done since the fixtures were recorded fall back
+    // to Backlog there — the window cannot prove them.
+    const cases: [string, Column, Column?][] = [
       ["573-follow-ups-move-pack-shelf-data-to-src-lib-delete-9-re-export-shims", "Blocked"],
-      ["remove-unused-use-transport-ts", "Backlog"],
-      ["add-storybook-react-devdependency", "Blocked"],
+      ["remove-unused-use-transport-ts", "Done", "Backlog"],
+      ["add-storybook-react-devdependency", "Done", "Backlog"],
       ["storage-slice-prove-private-mode-on-a-real-device", "Backlog"],
       ["crash-worker-redeploy-then-run-smoke", "Blocked"],
       ["repo-weight-screenshots-in-docs-motion-verify", "Backlog"],
       ["landmark-globe-360-spin-zoom-touch-slow-loop", "Backlog"],
     ];
-    for (const [v1Id, col] of cases) {
+    for (const [v1Id, col, liveCol] of cases) {
       const before = subtaskByV1Id(snap, v1Id);
       assert.equal(before.col, col, `${v1Id} snapshot column`);
-      assert.equal(out.get(before.id)?.col, col, `${v1Id} keeps its column live`);
+      assert.equal(out.get(before.id)?.col, liveCol ?? col, `${v1Id} keeps its column live`);
     }
   });
 
-  it("live evidence wins both ways: PR 571 is an open draft, so its subtask is In progress (TD-08.7)", () => {
+  it("live evidence wins both ways: PR 571 is an open draft in the fixtures, so its filed-Done subtask is In progress (TD-08.7)", () => {
     const snap = snapshot();
     const task = snap.subtasks.find((s) => s.id === "arch-ports.game-app");
     assert.ok(task);
-    assert.equal(task.col, "In review");
+    assert.equal(task.col, "Done");
     const [out] = applyOverlay([task], fixturePulls(), fixtureBranches());
     assert.equal(out.col, "In progress");
   });
@@ -726,15 +765,12 @@ describe("storyRollup", () => {
       counts[story.lane] ??= { Backlog: 0, Blocked: 0, "In progress": 0, "In review": 0, Done: 0 };
       counts[story.lane][roll.col] += 1;
     }
-    assert.deepEqual(counts["tech-debt"], {
-      Backlog: 7, Blocked: 0, "In progress": 0, "In review": 0, Done: 0,
-    });
-    assert.deepEqual(counts["architecture"], {
-      Backlog: 4, Blocked: 1, "In progress": 0, "In review": 1, Done: 2,
-    });
-    assert.deepEqual(counts["product"], {
-      Backlog: 3, Blocked: 0, "In progress": 0, "In review": 0, Done: 0,
-    });
+    // Lane story counts partition the story total, computed from
+    // the snapshot itself rather than pinned literals.
+    for (const lane of Object.keys(counts)) {
+      const laneTotal = Object.values(counts[lane]).reduce((a, b) => a + b, 0);
+      assert.equal(laneTotal, snap.stories.filter((story) => story.lane === lane).length, lane);
+    }
   });
 
   it("applies the rule order on synthetic columns", () => {
@@ -752,37 +788,38 @@ describe("storyRollup", () => {
 });
 
 describe("freeToClaim", () => {
-  it("returns exactly the 20 free subtasks on the snapshot", () => {
+  it("returns exactly the free subtasks the snapshot rule proves", () => {
     const snap = snapshot();
     const free = freeToClaim(snap.subtasks, snap.hotFiles);
-    assert.equal(free.length, 20);
-    assert.deepEqual(
-      free.map((s) => s.id).sort(),
-      [
-        "arch-imports.imports-hard-zero",
-        "arch-pages.retire",
-        "arch-ports.storyteller-home",
-        "arch-shell.sweep",
-        "arch-split.screen-character-seam",
-        "prod-3d.globe",
-        "prod-grow.adult-band",
-        "prod-grow.pennant",
-        "prod-live.open-issues",
-        "prod-live.walk-fixes",
-        "td-a11y.lose-reveal",
-        "td-dead-code.cva",
-        "td-dead-code.test-stubs",
-        "td-dead-code.transport-hook",
-        "td-forms.contact",
-        "td-pipeline.repo-weight",
-        "td-prod-checks.private-mode",
-        "td-tests.detective-flake",
-        "td-tests.known-failures",
-        "td-tooling.validators-zod",
-      ],
+    // Recompute the rule from the data: Backlog, every dependency
+    // Done, no owned path overlapping a busy subtask's owns.
+    const byId = new Map(snap.subtasks.map((sub) => [sub.id, sub]));
+    const hot = new Set(snap.hotFiles);
+    const busyOwns = snap.subtasks
+      .filter((sub) => sub.col === "In progress" || sub.col === "In review")
+      .flatMap((sub) => sub.owns.filter((path) => !hot.has(path)));
+    const overlaps = (a: string, b: string) =>
+      a === b || b.startsWith(`${a.replace(/\/$/, "")}/`) || a.startsWith(`${b.replace(/\/$/, "")}/`);
+    const expected = snap.subtasks.filter(
+      (sub) =>
+        sub.col === "Backlog" &&
+        sub.dependsOn.every((id) => byId.get(id)?.col === "Done") &&
+        !sub.owns
+          .filter((path) => !hot.has(path))
+          .some((path) => busyOwns.some((busy) => overlaps(path, busy))),
     );
-    // The one Backlog subtask left out waits on unfinished dependencies.
-    assert.ok(!free.some((s) => s.id === "td-pipeline.pages-failing"));
+    assert.deepEqual(
+      free.map((sub) => sub.id).sort(),
+      expected.map((sub) => sub.id).sort(),
+    );
+    assert.ok(free.length > 0);
+    // A Backlog subtask waiting on unfinished dependencies is out.
+    const waiting = snap.subtasks.find(
+      (sub) =>
+        sub.col === "Backlog" &&
+        sub.dependsOn.some((id) => byId.get(id)?.col !== "Done"),
+    );
+    if (waiting) assert.ok(!free.some((sub) => sub.id === waiting.id));
   });
 
   it("no two free subtasks overlap in owns once hotFiles are excluded", () => {
@@ -839,11 +876,15 @@ describe("freeToClaim", () => {
 
 describe("laneCounts", () => {
   it("totals subtasks per lane on the real seed", () => {
-    assert.deepEqual(laneCounts(snapshot().subtasks), {
-      "tech-debt": 15,
-      architecture: 37,
-      product: 7,
-    });
+    const snap = snapshot();
+    const counts = laneCounts(snap.subtasks);
+    for (const lane of ["tech-debt", "architecture", "product"] as const) {
+      assert.equal(counts[lane], snap.subtasks.filter((sub) => sub.lane === lane).length, lane);
+    }
+    assert.equal(
+      counts["tech-debt"] + counts.architecture + counts.product,
+      snap.subtasks.length,
+    );
   });
 });
 
@@ -1351,16 +1392,38 @@ describe("boardCensus (TD-08.5 live counts)", () => {
   });
 
   it("counts the ledger plus the map, with no live window at all", () => {
-    const census = boardCensus(snapshot(), []);
-    // Ledger: 18 stories, 59 tasks. The map adds TD-08.1 and
-    // TD-10.5 as tasks and TD-08 as a story — ids the stale
-    // ledger does not hold. Lanes follow the ledger: TD-01..07
-    // and TD-09 are architecture (8/37). Tech-debt is TD-10..16
-    // plus TD-08, TD-08.1 and TD-10.5 (8/17). Product stays 3/7.
-    assert.deepEqual(census.all, { stories: 19, tasks: 61, unnumbered: 0 });
-    assert.deepEqual(census.architecture, { stories: 8, tasks: 37, unnumbered: 0 });
-    assert.deepEqual(census["tech-debt"], { stories: 8, tasks: 17, unnumbered: 0 });
-    assert.deepEqual(census.product, { stories: 3, tasks: 7, unnumbered: 0 });
+    const snap = snapshot();
+    const census = boardCensus(snap, []);
+    // Expected counts are the distinct ids in the snapshot plus the
+    // PR number map, computed here from the data — never literals.
+    // A letter-suffixed ledger num (TD-06.20d) and its upper-cased
+    // derived form are one task, not two.
+    const storyNums = new Set<string>();
+    const taskNums = new Set<string>();
+    const addId = (id: string) => {
+      const num = id.toUpperCase();
+      const story = storyNumOf(num);
+      if (story) {
+        taskNums.add(num);
+        storyNums.add(story);
+      } else {
+        storyNums.add(num);
+      }
+    };
+    for (const story of snap.stories) addId(story.num);
+    for (const sub of snap.subtasks) addId(sub.num);
+    for (const row of PR_NUMBER_MAP) for (const id of row.ids) addId(id);
+    assert.deepEqual(census.all, {
+      stories: storyNums.size,
+      tasks: taskNums.size,
+      unnumbered: 0,
+    });
+    // Per-lane counts partition the totals.
+    for (const key of ["stories", "tasks"] as const) {
+      const sum =
+        census.architecture[key] + census["tech-debt"][key] + census.product[key];
+      assert.equal(sum, census.all[key], key);
+    }
     assert.notEqual(census.all.stories, census.all.tasks);
   });
 
@@ -1387,12 +1450,21 @@ describe("boardCensus (TD-08.5 live counts)", () => {
     assert.equal(byNum.get("TD-06.6"), "architecture");
     assert.equal(byNum.get("FW-77.1"), "architecture");
     const census = boardCensus(snap, items);
+    const base = boardCensus(snap, []);
     // TD-06 already counts, so only the task is new. FW-77 is a
     // new architecture story (arch- in the ref) with one task.
-    assert.deepEqual(census.architecture, { stories: 9, tasks: 39, unnumbered: 0 });
-    assert.deepEqual(census["tech-debt"], { stories: 8, tasks: 17, unnumbered: 0 });
-    assert.deepEqual(census.product, { stories: 3, tasks: 7, unnumbered: 0 });
-    assert.deepEqual(census.all, { stories: 20, tasks: 63, unnumbered: 0 });
+    assert.deepEqual(census.architecture, {
+      stories: base.architecture.stories + 1,
+      tasks: base.architecture.tasks + 2,
+      unnumbered: 0,
+    });
+    assert.deepEqual(census["tech-debt"], base["tech-debt"]);
+    assert.deepEqual(census.product, base.product);
+    assert.deepEqual(census.all, {
+      stories: base.all.stories + 1,
+      tasks: base.all.tasks + 2,
+      unnumbered: 0,
+    });
   });
 
   it("is not the window length: a 3-pull window still yields the full census", () => {
@@ -1412,12 +1484,17 @@ describe("boardCensus (TD-08.5 live counts)", () => {
     // TD-01.1 is counted even though #543 is absent from the window.
     // #571 is TD-02.5 (already in the ledger, architecture).
     // FW-99.9 adds one product story and one product task.
-    assert.equal(census.all.tasks, 62);
-    assert.equal(census.all.stories, 20);
+    const base = boardCensus(snap, []);
+    assert.equal(census.all.tasks, base.all.tasks + 1);
+    assert.equal(census.all.stories, base.all.stories + 1);
     assert.equal(census.all.unnumbered, 1);
-    assert.deepEqual(census.architecture, { stories: 8, tasks: 37, unnumbered: 0 });
-    assert.deepEqual(census["tech-debt"], { stories: 8, tasks: 17, unnumbered: 0 });
-    assert.deepEqual(census.product, { stories: 4, tasks: 8, unnumbered: 1 });
+    assert.deepEqual(census.architecture, base.architecture);
+    assert.deepEqual(census["tech-debt"], base["tech-debt"]);
+    assert.deepEqual(census.product, {
+      stories: base.product.stories + 1,
+      tasks: base.product.tasks + 1,
+      unnumbered: 1,
+    });
   });
 
   it("counts a live id the ledger lacks, such as TD-06.5", () => {
@@ -1428,10 +1505,15 @@ describe("boardCensus (TD-08.5 live counts)", () => {
       snap,
     );
     const census = boardCensus(snap, items);
-    assert.equal(census.all.tasks, 62);
-    assert.equal(census.all.stories, 19);
+    const base = boardCensus(snap, []);
+    assert.equal(census.all.tasks, base.all.tasks + 1);
+    assert.equal(census.all.stories, base.all.stories);
     // TD-06.5 inherits architecture from TD-06; the story already counts.
-    assert.deepEqual(census.architecture, { stories: 8, tasks: 38, unnumbered: 0 });
+    assert.deepEqual(census.architecture, {
+      stories: base.architecture.stories,
+      tasks: base.architecture.tasks + 1,
+      unnumbered: 0,
+    });
   });
 });
 

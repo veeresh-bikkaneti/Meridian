@@ -268,8 +268,6 @@ function initGlobe(
         if (!shelfDisposed) onFail();
       });
   }
-  const lmLat = (lm: (typeof LANDMARKS)[number]) => lm.lat;
-  const lmLon = (lm: (typeof LANDMARKS)[number]) => lm.lon;
 
   /* Landmarks on their true spots, each with a soft contact shadow */
   const mat = models.createMaterialFactory();
@@ -297,7 +295,7 @@ function initGlobe(
   for (const lm of LANDMARKS) {
     if (lm.id === "sphinx") continue;
     const lmScale = lm.scale * 0.55;
-    const n = models.latLonToVec3(lmLat(lm), lmLon(lm), 1).normalize();
+    const n = models.latLonToVec3(lm.lat, lm.lon, 1).normalize();
     const holder = new THREE.Group();
     holder.position.copy(n).multiplyScalar(R * 0.998);
     holder.quaternion.setFromUnitVectors(UP, n);
@@ -421,15 +419,15 @@ function initGlobe(
   const startDive = (lm: LandmarkSpecT) => {
     const face = qTilt
       .clone()
-      .multiply(new THREE.Quaternion().setFromAxisAngle(X_AXIS, lmLat(lm) * DEG))
+      .multiply(new THREE.Quaternion().setFromAxisAngle(X_AXIS, lm.lat * DEG))
       .multiply(
-        new THREE.Quaternion().setFromAxisAngle(UP, -Math.PI / 2 - lmLon(lm) * DEG),
+        new THREE.Quaternion().setFromAxisAngle(UP, -Math.PI / 2 - lm.lon * DEG),
       );
     const tilt = new THREE.Quaternion().setFromAxisAngle(X_AXIS, -C.zoom.diveTiltDeg * DEG);
     const to = tilt.clone().multiply(face);
     // The landmark's base in world space under the face-on pose; the
     // pivot offset keeps that point fixed under the tilted pose.
-    const n = models.latLonToVec3(lmLat(lm), lmLon(lm), 1).normalize();
+    const n = models.latLonToVec3(lm.lat, lm.lon, 1).normalize();
     const base = n.clone().multiplyScalar(R * 0.998).applyQuaternion(face);
     const toPos = base.clone().sub(base.clone().applyQuaternion(tilt));
     diveTarget = { id: lm.id, n };

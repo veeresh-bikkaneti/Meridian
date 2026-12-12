@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, openMapGames, isGlobeDataChunkUrl } from "./helpers";
 
 /**
  * Observability E2E: next-boot suspected_crash emission.
@@ -197,6 +197,9 @@ test("D1 real-sequence: kill during Globe chunk load (armed through the real run
   });
   let globeRequests = 0;
   await context.route("**/assets/globe-*.js", async (route) => {
+    // Only the data chunks are held: globe-fallback-*.js is
+    // requested at boot and must load, or boot never completes.
+    if (!isGlobeDataChunkUrl(route.request().url())) return route.fallback();
     globeRequests += 1;
     await globeGate;
     await route.abort().catch(() => {});
@@ -266,7 +269,8 @@ test("D1 real-sequence: kill during Globe chunk load (armed through the real run
     expect(crash.lastMilestone).toBe("data_chunk_load_start");
 
     // Breaker intact: the next boot lands on the menu, and no second
-    // suspected_crash fires.
+    // suspected_crash fires. Play the globe lives on the shelf now.
+    await openMapGames(popup);
     await expect(popup.getByRole("button", { name: "Play the globe" })).toBeVisible();
     await popup.waitForTimeout(2_000);
     expect(ingested.filter((e) => e.type === "suspected_crash").length).toBe(1);

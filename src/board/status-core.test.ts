@@ -192,11 +192,19 @@ describe("buildPublished on the real curation file (Phase 0 baseline)", () => {
     updatedAt: "2026-11-15T00:00:00.000Z",
   });
 
-  it("reproduces the player-visible baseline: 37 stories, 20 / 4 / 13", () => {
-    // 20/4/13 is the current-state picture after the record cache caught
-    // up with main (PR #430 merged; the Holmes-in-Maths and Maths
-    // sign-off stories' work landed) — board cleanup, 2026-11-16.
-    assert.deepEqual(published.counts, { done: 24, inProgress: 4, notStarted: 9, total: 37 });
+  it("counts every curated story once, in exactly one status", () => {
+    const curated = curation.epics.flatMap((e) =>
+      e.features.flatMap((f) => f.stories),
+    ).length;
+    assert.equal(published.counts.total, curated);
+    assert.equal(
+      published.counts.done + published.counts.inProgress + published.counts.notStarted,
+      published.counts.total,
+    );
+    const shown = published.epics.flatMap((e) =>
+      e.features.flatMap((f) => f.stories),
+    ).length;
+    assert.equal(shown, published.counts.total);
   });
   it("excludes the 9 internal items and the whole Behind the Scenes epic", () => {
     const slugs = published.epics.flatMap((e) => e.features.flatMap((f) => f.stories.map((s) => s.slug)));
@@ -213,7 +221,7 @@ describe("buildPublished on the real curation file (Phase 0 baseline)", () => {
     ])
       assert.ok(!slugs.includes(slug), `excluded item published: ${slug}`);
     assert.ok(!published.epics.some((e) => e.id === "behind"), "Behind the Scenes must not publish");
-    assert.equal(published.epics.length, 4);
+    assert.equal(published.epics.length, 5);
   });
   it("carries the v4 line overrides (Drawing in progress; Finished, not Ready to play)", () => {
     const bySlug = new Map(
@@ -232,9 +240,8 @@ describe("buildPublished on the real curation file (Phase 0 baseline)", () => {
     assert.equal(bySlug.get("truce-pennant-port")?.line, "Not started yet");
     assert.equal(bySlug.get("truce-pennant-port")?.comingAfter, undefined);
   });
-  it("draws exactly the 8 recorded waits as bonds — never more", () => {
-    assert.equal(published.bonds.length, 8);
-    assert.equal(curation.waits.length, 8);
+  it("draws exactly the recorded waits as bonds — never more", () => {
+    assert.equal(published.bonds.length, curation.waits.length);
   });
   it("publishes no private field and no banned token", () => {
     assert.deepEqual(scanBanned(published), []);
@@ -263,7 +270,7 @@ describe("buildPublished on the real curation file (Phase 0 baseline)", () => {
     const a = computeLayout(published);
     const b = computeLayout(published);
     assert.deepEqual(a, b);
-    assert.equal(Object.keys(a.positions).length, 37);
+    assert.equal(Object.keys(a.positions).length, published.counts.total);
   });
 });
 

@@ -74,7 +74,7 @@ f. Fix anything found in a-e, then push.
 | A share sheet shows a link once: share only via `nativeShareData(...)` | `npm run lint:nav` (CI `build`) and `src/game/share-action.test.ts` | no |
 | Imports point down; raw fetch, storage and audio only in `src/platform` | `npm run lint:arch` (CI `build`) | no |
 | One shared shell; no hand-made header, footer or nav; one home label; one voice | `npm run lint:nav` (CI `build`) | no |
-| `src/routes/-game-app.tsx` must not grow past the current ceiling | `node scripts/check-game-app-size.mjs` (via `npm test` / CI) | no |
+| `src/routes/-game-app.tsx` must not grow past the current ceiling, and never by packing two statements/properties on one line | `node scripts/check-game-app-size.mjs` (via `npm test` / CI) | no |
 | Extracted hooks must not import the page back | `src/routes/-game-app/no-composer-import.test.ts` | no |
 | Test seams stay out of the shipped bundle | `npm run check:seam-bundle` | no |
 | Entry gzip stays under the cap | `npm run check:entry-size` | no |
@@ -82,8 +82,13 @@ f. Fix anything found in a-e, then push.
 | Unit tests green | `npm test` | no |
 | Composer target ≤ 800 lines | today's ceiling only, not the 800 target | **yes** |
 | The page is wiring only (no new logic handlers in the page) | `npm run lint:arch` (CI `build`) | no |
+| Reach another feature only through its `index.ts` | `npm run lint:arch` (CI `build`) | no |
 | Extracted hooks live in `src/hooks` | none yet | **yes** |
 | Design a story or mockup before new UI | none | **yes** |
+| The board files match the data they are built from | `npm run build` (prebuild `check-board-fresh`) | no |
+| E2E specs reach a Map Games shelf entry only via `openMapGames(page)` (`tests/e2e/helpers.ts`), never straight from Home | `npm run check:e2e-nav` (via `npm test` / CI) | no |
+| A lazy surface stays out of the entry graph; splitting one out adds one registry row | `src/components/map-games-lazy-boundary.test.ts` (via `npm test` / CI) | no |
+| No new copy-pasted helper (same name + identical body in 2+ modules); extract one shared helper | `npm run check:duplicate-helpers` (via `npm test` / CI; baseline shrink-only) | no |
 
 ## Review checklist
 

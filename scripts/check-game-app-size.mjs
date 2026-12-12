@@ -42,14 +42,27 @@
  * to 781: the shell <main> moved into src/components/ui/shell-main.tsx
  * and the session ctx assembly into
  * src/routes/-game-app/build-session-ctx.ts. The Map Games umbrella
- * lowers it to 777: shelf state + wiring landed, two import blocks
- * folded to single lines.
+ * stays at 781: shelf state + wiring landed with one statement per
+ * line (review cure — no line-cramming to beat the ceiling).
+ *
+ * The ceiling alone invited that cramming (two statements, or two
+ * object properties, packed on one line to stay under it), so the
+ * check also rejects packed lines in this file: two statements
+ * starting on one line, or two properties on one line inside an
+ * object literal that otherwise runs one property per line
+ * (spanning 4+ lines). Small single-line objects stay idiomatic.
+ * The pre-cure file (packed setter pair and ctx properties)
+ * fails; the cured file passes.
  */
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const GAME_APP_SIZE_CEILING = 777;
+const require = createRequire(fileURLToPath(import.meta.url));
+const ts = require("typescript");
+
+export const GAME_APP_SIZE_CEILING = 781;
 export const GAME_APP_PATH = fileURLToPath(
   new URL("../src/routes/-game-app.tsx", import.meta.url),
 );
@@ -85,13 +98,74 @@ export function checkGameAppSize(lineCount, ceiling = GAME_APP_SIZE_CEILING) {
   };
 }
 
+/**
+ * Packed lines in one source text, as { line, kind } rows: a
+ * second statement starting on a line that already holds one, or
+ * a second property on a line inside a multi-line object literal
+ * (4+ lines — the one-property-per-line lists cramming hides in).
+ * Parsed with the TypeScript AST, so semicolons inside strings,
+ * for-loop headers, and comments never count.
+ */
+export function findPackedLines(source, fileName = "-game-app.tsx") {
+  const sf = ts.createSourceFile(
+    fileName,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  const lineOf = (node) =>
+    sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
+  const packed = [];
+  const visit = (node) => {
+    if (ts.isBlock(node) || ts.isSourceFile(node) || ts.isCaseBlock(node)) {
+      const statements = node.statements ?? [];
+      for (let i = 1; i < statements.length; i++) {
+        if (lineOf(statements[i]) === lineOf(statements[i - 1])) {
+          packed.push({ line: lineOf(statements[i]), kind: "statement" });
+        }
+      }
+    }
+    if (ts.isObjectLiteralExpression(node)) {
+      const span =
+        sf.getLineAndCharacterOfPosition(node.getEnd()).line -
+        sf.getLineAndCharacterOfPosition(node.getStart(sf)).line +
+        1;
+      if (span >= 4) {
+        for (let i = 1; i < node.properties.length; i++) {
+          if (lineOf(node.properties[i]) === lineOf(node.properties[i - 1])) {
+            packed.push({ line: lineOf(node.properties[i]), kind: "property" });
+          }
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return packed;
+}
+
 /** Read a file and check it against the ceiling. */
 export function checkGameAppFile(
   filePath = GAME_APP_PATH,
   ceiling = GAME_APP_SIZE_CEILING,
 ) {
   const lineCount = countLines(filePath);
-  return { ...checkGameAppSize(lineCount, ceiling), lineCount };
+  const size = checkGameAppSize(lineCount, ceiling);
+  if (!size.ok) return { ...size, lineCount, packed: [] };
+  const packed = findPackedLines(readFileSync(filePath, "utf8"), filePath);
+  if (packed.length > 0) {
+    const where = packed
+      .map((p) => `line ${p.line} packs two ${p.kind}s`)
+      .join(", ");
+    return {
+      ok: false,
+      message: `${where} — one statement/property per line; move code out instead of cramming lines to beat the ${ceiling.toLocaleString("en-US")} ceiling`,
+      lineCount,
+      packed,
+    };
+  }
+  return { ...size, lineCount, packed };
 }
 
 function main() {

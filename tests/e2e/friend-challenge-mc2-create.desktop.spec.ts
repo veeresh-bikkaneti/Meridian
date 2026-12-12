@@ -135,6 +135,7 @@ test("summary (state): primary is the sender's exact played route; secondary is 
 }) => {
   await routeFlags(context, { friendChallenges: true, learningOutcomes: true });
   await page.goto(`${APP_URL}?idle-ms=3600000`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "State" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: /Nebraska/ }).click();

@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact, APP_NO_IDLE, openMapGames } from "./helpers";
+import { serveBuiltArtifact, APP_NO_IDLE, openMapGames, isGlobeDataChunkUrl } from "./helpers";
 import { CHUNK_RELOAD_KEY } from "../../src/lib/chunk-recovery";
 
 /**
@@ -413,7 +413,9 @@ test("6-E: the app's own new-version offer on screen stands recovery down â€” no
   // chunk and stub build-meta.json with a mismatched buildId so the
   // app's real new-version offer appears. Registered after
   // serveBuiltArtifact so these win.
-  await context.route("**/assets/globe-*.js", (route) => route.abort());
+  await context.route("**/assets/globe-*.js", (route) =>
+    isGlobeDataChunkUrl(route.request().url()) ? route.abort() : route.fallback(),
+  );
   await context.route("**/build-meta.json", async (route) => {
     return route.fulfill({
       status: 200,
@@ -610,7 +612,9 @@ test("S2-E3 stood_down: the app's update offer on screen at the decision point â
   // The crash-watchdog stale-build recipe (as 6-E): abort the lazy
   // geonames chunk and stub build-meta.json with a mismatched buildId
   // so the app's real new-version offer appears.
-  await context.route("**/assets/globe-*.js", (route) => route.abort());
+  await context.route("**/assets/globe-*.js", (route) =>
+    isGlobeDataChunkUrl(route.request().url()) ? route.abort() : route.fallback(),
+  );
   await context.route("**/build-meta.json", async (route) => {
     return route.fulfill({
       status: 200,
@@ -1015,7 +1019,9 @@ test("6-E2: the stale offer stands recovery down across the whole dwell window â
   context,
 }) => {
   await serveBuiltArtifact(context);
-  await context.route("**/assets/globe-*.js", (route) => route.abort());
+  await context.route("**/assets/globe-*.js", (route) =>
+    isGlobeDataChunkUrl(route.request().url()) ? route.abort() : route.fallback(),
+  );
   await context.route("**/build-meta.json", async (route) => {
     return route.fulfill({
       status: 200,

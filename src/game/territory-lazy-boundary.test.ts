@@ -115,11 +115,21 @@ describe("F2b lazy boundary — territory.ts holds no static atlas import", () =
 });
 
 describe("F2b wiring — gameplay entry points start or await the preload", () => {
-  it("Choose imports preloadTerritory", () => {
-    assert.ok(
-      chooseSource.includes('import { preloadTerritory } from "@/game/territory-preload"'),
-      "Choose must import the territory preload (via the entry-graph starter, TD-06.17b)",
-    );
+  it("Choose and the shelf import the shared intent prefetch", () => {
+    // One shared helper (territory-preload.ts), used by both card
+    // surfaces — no per-screen copies to drift apart.
+    for (const [name, src] of [["Choose", chooseSource], ["shelf", shelfSource]] as const) {
+      assert.ok(
+        src.includes("prefetchTerritoryData,") &&
+          src.includes("prefetchTerritoryDataOnFocus,") &&
+          src.includes('from "@/game/territory-preload"'),
+        `${name} must import the shared intent prefetch (via the entry-graph starter, TD-06.17b)`,
+      );
+      assert.ok(
+        !src.includes("function prefetchTerritoryData"),
+        `${name} must not carry its own prefetch copy`,
+      );
+    }
   });
 
   it("openRun awaits the preload alongside the places load", () => {
@@ -150,9 +160,11 @@ describe("F2b wiring — gameplay entry points start or await the preload", () =
     // game-app-lazy-boundary.test.ts), but their intent handlers still
     // fire prefetchTerritoryData, whose body is the territory preload.
     assert.ok(
-      segment(chooseSource, "function prefetchTerritoryData", "function saveDataEnabled").includes(
-        "void preloadTerritory();",
-      ),
+      segment(
+        territoryPreloadSource,
+        "export function prefetchTerritoryData",
+        "export function prefetchTerritoryDataOnFocus",
+      ).includes("void preloadTerritory();"),
       "prefetchTerritoryData must start the territory load",
     );
     for (const marker of ["onClick={onLoop}", "onClick={onColdTrail}"]) {
@@ -218,11 +230,18 @@ describe("TD-06.17b — the shell reaches the loader only through the starter", 
     for (const [name, src] of [
       ["use-shell-router", routerSource],
       ["use-run-controller", runControllerSource],
-      ["Choose", chooseSource],
     ] as const) {
       assert.ok(
         src.includes('import { preloadTerritory } from "@/game/territory-preload"'),
         `${name} must import preloadTerritory from the starter`,
+      );
+    }
+    // Choose reaches the starter through the shared intent-prefetch
+    // helpers; the never-territory.ts rule below still binds it.
+    for (const [name, src] of [["Choose", chooseSource]] as const) {
+      assert.ok(
+        src.includes('from "@/game/territory-preload"'),
+        `${name} must import from the starter`,
       );
       assert.ok(
         !src.includes('from "@/game/territory"'),
@@ -388,12 +407,12 @@ describe("Core F-3 — GeoDetective tap names are re-resolved at pick time", () 
 describe("#211 item 1 — the focus-triggered prefetch is Save-Data gated", () => {
   it("the focus variant exists, checks Save-Data first, and every card focus uses it", () => {
     const focusFn = segment(
-      chooseSource,
-      "function prefetchTerritoryDataOnFocus",
-      "export const CHOOSE_MAIN_CLASSNAME",
+      territoryPreloadSource,
+      "export function prefetchTerritoryDataOnFocus",
+      "/** Helper: substitute the module importer",
     );
     assert.ok(
-      focusFn.includes("if (saveDataEnabled()) return;"),
+      focusFn.includes("connection?.saveData"),
       "the focus prefetch must return early under Save-Data (#211 item 1)",
     );
     assert.ok(
@@ -401,7 +420,7 @@ describe("#211 item 1 — the focus-triggered prefetch is Save-Data gated", () =
       "without Save-Data the focus prefetch still warms the territory data",
     );
     assert.ok(
-      chooseSource.includes("connection?.saveData"),
+      territoryPreloadSource.includes("connection?.saveData"),
       "the gate must read navigator.connection.saveData (home-globe precedent)",
     );
     assert.ok(

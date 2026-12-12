@@ -29,36 +29,15 @@
       ]
     },
     "pair-art-sheets-and-endings": {
-      "records": [
-        366
-      ],
+      "records": [],
       "carried": "in-progress",
       "phase": "Drawing in progress",
-      "lineOverride": "Drawing in progress",
-      "tasks": [
-        {
-          "phase": "Checking",
-          "record": 366
-        }
-      ]
+      "lineOverride": "Drawing in progress"
     },
     "holmes-follow-and-home-first-landing": {
-      "records": [
-        364,
-        368
-      ],
+      "records": [],
       "carried": "in-progress",
-      "phase": "Building in progress",
-      "tasks": [
-        {
-          "phase": "Checking",
-          "record": 364
-        },
-        {
-          "phase": "Checking",
-          "record": 368
-        }
-      ]
+      "phase": "Building in progress"
     },
     "held-finger-jitter-fix-on-the-clue-berth": {
       "records": [
@@ -101,9 +80,7 @@
       "carried": "done"
     },
     "3d-film-source-files": {
-      "records": [
-        432
-      ],
+      "records": [],
       "carried": "in-progress",
       "phase": "Animation in progress"
     },
@@ -141,6 +118,11 @@
       "records": [],
       "carried": "done"
     },
+    "mental-math-tricks": {
+      "records": [],
+      "carried": "in-progress",
+      "lineOverride": "Coming soon"
+    },
     "physics-spec": {
       "records": [
         398
@@ -160,9 +142,7 @@
       "carried": "done"
     },
     "science-expansion-spec": {
-      "records": [
-        429
-      ],
+      "records": [],
       "carried": "in-progress",
       "phase": "Polishing in progress"
     },
@@ -176,7 +156,12 @@
     },
     "wave-2-sign-off-and-release": {
       "records": [],
-      "carried": "not-started"
+      "carried": "done"
+    },
+    "soil-lab": {
+      "records": [],
+      "carried": "in-progress",
+      "lineOverride": "Coming soon"
     },
     "social-studies-economics-civics-spec": {
       "records": [
@@ -198,11 +183,19 @@
     },
     "social-studies-and-gk-screens": {
       "records": [],
-      "carried": "not-started"
+      "carried": "done"
     },
     "wave-3-sign-off-and-release": {
       "records": [],
-      "carried": "not-started"
+      "carried": "done"
+    },
+    "your-progress-dashboard": {
+      "records": [
+        697,
+        698,
+        703
+      ],
+      "carried": "done"
     },
     "7-journal-specs-people-and-places-technology-ww2-monuments-world-wars-modern-world-great-leaders-freedom-fighters": {
       "records": [
@@ -231,6 +224,12 @@
       "records": [],
       "carried": "done"
     },
+    "journals-clue-scenes": {
+      "records": [
+        706
+      ],
+      "carried": "done"
+    },
     "shared-voice-channel-one-speaker-at-a-time": {
       "records": [
         430
@@ -245,6 +244,38 @@
     "88-place-names-with-no-holmes-voice": {
       "records": [],
       "carried": "not-started"
+    },
+    "forest-cruiser": {
+      "records": [],
+      "carried": "in-progress",
+      "lineOverride": "Coming soon"
+    },
+    "field-instruments-and-maps": {
+      "records": [],
+      "carried": "in-progress",
+      "lineOverride": "Coming soon"
+    },
+    "water-and-watershed": {
+      "records": [],
+      "carried": "not-started"
+    },
+    "wildlife": {
+      "records": [],
+      "carried": "not-started"
+    },
+    "map-games-on-the-home-page": {
+      "records": [
+        718,
+        721
+      ],
+      "carried": "in-progress"
+    },
+    "more-country-flags": {
+      "records": [
+        717,
+        720
+      ],
+      "carried": "done"
     }
   }
 }

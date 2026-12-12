@@ -173,7 +173,7 @@ const RESOLVES: Record<string, string> = {
   "@/platform/storage/keys.ts": "keys",
   "@/platform/storage/browser-storage.ts": "browserStorage",
   "@/game/loop/store": "loopStore",
-  "@/game/coldtrail/store": "coldtrailStore",
+  "@/game/coldtrail": "coldtrailStore",
   "@/game/reset-history": "resetHistory",
   "@/game/tutorial": "tutorial",
 };

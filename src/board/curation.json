@@ -49,42 +49,18 @@
               "sourceId": "detective-core/pair-art-sheets-and-endings",
               "slug": "pair-art-sheets-and-endings",
               "title": "New drawings of Holmes & Watson, and how each case ends",
-              "records": [
-                366
-              ],
+              "records": [],
               "carriedStatus": "in-progress",
               "phase": "Drawing in progress",
-              "lineOverride": "Drawing in progress",
-              "tasks": [
-                {
-                  "title": "Pull request 366",
-                  "phase": "Checking",
-                  "record": 366
-                }
-              ]
+              "lineOverride": "Drawing in progress"
             },
             {
               "sourceId": "detective-core/holmes-follow-and-home-first-landing",
               "slug": "holmes-follow-and-home-first-landing",
               "title": "Holmes & Watson greet you on the home page",
-              "records": [
-                364,
-                368
-              ],
+              "records": [],
               "carriedStatus": "in-progress",
-              "phase": "Building in progress",
-              "tasks": [
-                {
-                  "title": "Pull request 364",
-                  "phase": "Checking",
-                  "record": 364
-                },
-                {
-                  "title": "Pull request 368",
-                  "phase": "Checking",
-                  "record": 368
-                }
-              ]
+              "phase": "Building in progress"
             }
           ]
         },
@@ -182,9 +158,7 @@
               "sourceId": "why-do-we-learn-this-card/3d-film-source-files-branch",
               "slug": "3d-film-source-files",
               "title": "Making the films in 3D",
-              "records": [
-                432
-              ],
+              "records": [],
               "carriedStatus": "in-progress",
               "phase": "Animation in progress"
             },
@@ -250,6 +224,14 @@
               "title": "Holmes & Watson join the Maths cases",
               "records": [],
               "carriedStatus": "done"
+            },
+            {
+              "sourceId": "math/mental-math-tricks",
+              "slug": "mental-math-tricks",
+              "title": "Mental Math tricks — clever shortcuts for sums",
+              "records": [],
+              "carriedStatus": "in-progress",
+              "lineOverride": "Coming soon"
             }
           ]
         },
@@ -290,9 +272,7 @@
               "sourceId": "physics-and-chemistry/science-expansion-spec",
               "slug": "science-expansion-spec",
               "title": "More science cases",
-              "records": [
-                429
-              ],
+              "records": [],
               "carriedStatus": "in-progress",
               "phase": "Polishing in progress"
             },
@@ -315,7 +295,15 @@
               "slug": "wave-2-sign-off-and-release",
               "title": "A final check, then science opens to everyone",
               "records": [],
-              "carriedStatus": "not-started"
+              "carriedStatus": "done"
+            },
+            {
+              "sourceId": "physics-and-chemistry/soil-lab",
+              "slug": "soil-lab",
+              "title": "Soil Lab — a hands-on soil game for the nature competition",
+              "records": [],
+              "carriedStatus": "in-progress",
+              "lineOverride": "Coming soon"
             }
           ]
         },
@@ -357,14 +345,33 @@
               "slug": "social-studies-and-gk-screens",
               "title": "The people-and-places screens",
               "records": [],
-              "carriedStatus": "not-started"
+              "carriedStatus": "done"
             },
             {
               "sourceId": "social-studies-and-gk/wave-3-sign-off-and-release",
               "slug": "wave-3-sign-off-and-release",
               "title": "A final check, then it opens to everyone",
               "records": [],
-              "carriedStatus": "not-started"
+              "carriedStatus": "done"
+            }
+          ]
+        },
+        {
+          "id": "progress",
+          "name": "Your Progress",
+          "promise": "See how far you have come in every subject.",
+          "anim": "star",
+          "stories": [
+            {
+              "sourceId": "progress/your-progress-dashboard",
+              "slug": "your-progress-dashboard",
+              "title": "Your progress dashboard — see what you have solved",
+              "records": [
+                697,
+                698,
+                703
+              ],
+              "carriedStatus": "done"
             }
           ]
         }
@@ -419,6 +426,15 @@
               "title": "The journals open to everyone",
               "records": [],
               "carriedStatus": "done"
+            },
+            {
+              "sourceId": "journals/clue-scenes",
+              "slug": "journals-clue-scenes",
+              "title": "Clue scenes for every story journal item",
+              "records": [
+                706
+              ],
+              "carriedStatus": "done"
             }
           ]
         }
@@ -458,6 +474,79 @@
               "title": "Holmes learns to say 88 place names out loud",
               "records": [],
               "carriedStatus": "not-started"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "play",
+      "name": "More to Play",
+      "color": "#4f7a3a",
+      "features": [
+        {
+          "id": "nature",
+          "name": "Nature Competition",
+          "promise": "Hands-on games for the nature competition: soil, forests, fields, water and wildlife.",
+          "anim": "pin",
+          "stories": [
+            {
+              "sourceId": "nature-competition/forest-cruiser",
+              "slug": "forest-cruiser",
+              "title": "Forest Cruiser — measure trees and forests for the nature competition",
+              "records": [],
+              "carriedStatus": "in-progress",
+              "lineOverride": "Coming soon"
+            },
+            {
+              "sourceId": "nature-competition/field-instruments-and-maps",
+              "slug": "field-instruments-and-maps",
+              "title": "Field Instruments and Maps — read maps and use field tools",
+              "records": [],
+              "carriedStatus": "in-progress",
+              "lineOverride": "Coming soon"
+            },
+            {
+              "sourceId": "nature-competition/water-and-watershed",
+              "slug": "water-and-watershed",
+              "title": "Water and Watershed — follow how rain flows across land",
+              "records": [],
+              "carriedStatus": "not-started"
+            },
+            {
+              "sourceId": "nature-competition/wildlife",
+              "slug": "wildlife",
+              "title": "Wildlife — a hands-on game about animals and where they live",
+              "records": [],
+              "carriedStatus": "not-started"
+            }
+          ]
+        },
+        {
+          "id": "map-games",
+          "name": "Map Games and Flags",
+          "promise": "One home card for every map game, and more flags to learn.",
+          "anim": "compass",
+          "stories": [
+            {
+              "sourceId": "home/map-games-card",
+              "slug": "map-games-on-the-home-page",
+              "title": "Map Games on the home page — one card that opens every map game",
+              "records": [
+                718,
+                721
+              ],
+              "carriedStatus": "in-progress"
+            },
+            {
+              "sourceId": "packs/more-country-flags",
+              "slug": "more-country-flags",
+              "title": "Twenty-five more country flags for the flag games",
+              "records": [
+                717,
+                720
+              ],
+              "carriedStatus": "done"
             }
           ]
         }

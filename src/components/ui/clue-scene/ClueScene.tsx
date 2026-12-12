@@ -147,10 +147,9 @@ import {
   TapeCheckScene,
   ZeroLineScene,
 } from "./clue-scene-kinds-g";
+import { SoilScene } from "./clue-scene-kinds-soil";
 import { useVoice } from "../../../platform/audio/use-voice";
 import { getReadAloudPref } from "../../../game/age-profile/read-aloud-pref";
-
-export type { ClueScenePhase };
 
 const delay = (s: number): CSSProperties => ({ animationDelay: `${s.toFixed(2)}s` });
 const slideFrom = (fx: number, fy: number, s: number): CSSProperties =>
@@ -542,6 +541,7 @@ const SUMMARY_STAGGER: Record<ClueSceneDescription["kind"], number> = {
   "zero-line": 0.85,
   "cable-landing": 0.85,
   "tape-check": 0.85,
+  "soil-scene": 0.9, // No summaries in wave 1; the record must cover every kind.
 };
 
 /** The summary clip's URL (public/audio/subjects/, manifest.json). */
@@ -748,6 +748,8 @@ function SceneArt({
       return <CableLandingScene description={description} phase={phase} stepDelay={stepDelay} />;
     case "tape-check":
       return <TapeCheckScene description={description} phase={phase} stepDelay={stepDelay} />;
+    case "soil-scene":
+      return <SoilScene description={description} phase={phase} stepDelay={stepDelay} />;
   }
 }
 

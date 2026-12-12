@@ -7,7 +7,7 @@ import {
 } from "react";
 import { playCardTap } from "@/game/audio/sfx";
 import { peekLoopProgress } from "@/game/loop/store";
-import { writeColdTrailOpen } from "@/game/coldtrail/store";
+import { writeColdTrailOpen } from "@/game/coldtrail";
 import { ADMIN1_BY_COUNTRY, COUNTRIES } from "@/game/regions";
 import { poolSizeFor } from "@/game/generated-places";
 import type { Edition } from "@/game/run";
@@ -135,11 +135,17 @@ export interface HomeFrameCtx {
  * Home. The session filler has already returned false.
  */
 export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
+  // Back/Home from a menu or region list lands on Home proper:
+  // the menu closes and the shelf does not reopen behind it.
+  const goHome = () => {
+    ctx.setMenu(null);
+    ctx.setMapGamesOpen(false);
+  };
   if (ctx.menu?.kind === "challengeRegions") {
     frame.screen = "challengeRegions";
     frame.content = (
       <>
-        <EndOfFlowHome onHome={() => { ctx.setMenu(null); ctx.setMapGamesOpen(false); }} variant="secondary" />
+        <EndOfFlowHome onHome={goHome} variant="secondary" />
         <ChallengeMenu
           notice={ctx.challengeBootNoticeEl}
           pickError={ctx.challengePickError}
@@ -167,7 +173,7 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         regions={regions}
         notice={<>{ctx.challengeBootNoticeEl}{ctx.loadNotice}</>}
         kind="home"
-        onBack={() => { ctx.setMenu(null); ctx.setMapGamesOpen(false); }}
+        onBack={goHome}
         onChoose={(region) => {
           const subdivisions = ADMIN1_BY_COUNTRY[region.id] ?? [];
           if (subdivisions.length > 0) {
@@ -200,7 +206,7 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         subtitle="Choose a country, then one of its states."
         regions={regions}
         kind="home"
-        onBack={() => { ctx.setMenu(null); ctx.setMapGamesOpen(false); }}
+        onBack={goHome}
         onChoose={(region) =>
           ctx.setMenu({ kind: "admin1", countryId: region.id, countryName: region.name, from: "states" })
         }
@@ -226,7 +232,7 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         }}
         kind="back"
         onBack={() => ctx.setMenu({ kind: menu.from })}
-        onHome={() => { ctx.setMenu(null); ctx.setMapGamesOpen(false); }}
+        onHome={goHome}
         onChoose={(region) => ctx.openRun("state", region.id, region.name, ctx.difficultyChoice)}
       />
     );
@@ -306,87 +312,87 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
       </MapErrorBoundary>
     );
   } else {
-  frame.screen = "home";
-  frame.before = ctx.challengeWelcomeEl;
-  frame.content = (
-    <Choose
-      key={ctx.historyResetEpoch}
-      onBegin={ctx.withCardTap("Globe", () => ctx.openRun("globe", "globe", "Globe", ctx.difficultyChoice))}
-      onMapGames={ctx.withCardTap("map-games", () => ctx.setMapGamesOpen(true))}
-      onLoop={onLoop}
-      onReview={ctx.startReview}
-      whyLearnEnabled
-      onWhyLearn={ctx.withCardTap("why-learn", () => {
-        // Ask-first (owner decision, 2026-11-14), contained in the
-        // Why Learn workflow (Radhae, voice call 2026-11-15): the
-        // picker opens directly — its page carries the band ask
-        // itself (AgeBandControl's pills while no band is set),
-        // and no case can start from that page until a band is
-        // picked. The modal ask above still guards the paths that
-        // bypass the page ("Resume your case").
-        ctx.setSubjectsOpen(true);
-      })}
-      deck={ctx.deck}
-      difficultyChoice={ctx.difficultyChoice}
-      onDifficultyChoice={ctx.setDifficultyChoice}
-      tutorialInvite={
-        ctx.firstVisitPrompts.length > 0 ? (
-          // Round 2 (Q1, owner-ruled): prompts overlay below the
-          // header instead of rendering in-flow above it, where
-          // they pushed the header down the page. placement="flow"
-          // restores the old in-flow render in one line.
-          <FirstVisitQueue prompts={ctx.firstVisitPrompts} seenKey={FIRST_VISIT_QUEUE_KEY} placement="overlay" onModalChange={ctx.setFirstVisitModalOpen} />
-        ) : null
-      }
-      tutorialInviteVisible={ctx.firstVisitPrompts.length > 0}
-      suppressGreeting={!ctx.bootQualified}
-      ageBand={ctx.ageBand}
-      onGrownUpOpen={ctx.openAgeSettings}
-      headingRef={ctx.homeHeadingRef}
-      mapModeControl={
-        // Block C: the map-mode control lives on Home as a single unified
-        // pill button showing both the Layers icon and current mode label.
-        <MapModeToggle context="home" mapMode={ctx.mapMode} onSelect={ctx.handleHomeMapMode} />
-      }
-      heroMountainUrl={heroMountainUrl}
-      cardMedia={{
-        geodetectiveFilm: GEODETECTIVE_FILM,
-        grownupsFilm: GROWNUPS_FILM,
-        journalFilm: JOURNAL_FILM,
-        coldtrailMediaForBand,
-        whyLearnMediaForBand,
-      }}
-      notice={
-        <>
-          {ctx.challengeBootNoticeEl}
-          {ctx.mapSwitchedNotice}
-          {ctx.discardedNoticeAnnouncer}
-          {ctx.discardedNoticeEl}
-          {ctx.idleNotice}
-          {ctx.loadNotice}
-        </>
-      }
-      homeToast={
-        ctx.chunkReloadNotice && !ctx.ageToast ? (
-          <div
-            role="status"
-            data-testid="chunk-reload-notice"
-            className="relative z-10 mt-3 mx-auto flex w-full max-w-md items-center justify-between gap-3 rounded-xl border border-line bg-surface pl-4 pr-1 py-1 text-sm text-fg shadow-xl"
-          >
-            <span>{"Meridian had to reload. You're back! Keep playing!"}</span>
-            <button
-              type="button"
-              aria-label="Close"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-fg"
-              onClick={ctx.dismissChunkReloadNotice}
+    frame.screen = "home";
+    frame.before = ctx.challengeWelcomeEl;
+    frame.content = (
+      <Choose
+        key={ctx.historyResetEpoch}
+        onBegin={ctx.withCardTap("Globe", () => ctx.openRun("globe", "globe", "Globe", ctx.difficultyChoice))}
+        onMapGames={ctx.withCardTap("map-games", () => ctx.setMapGamesOpen(true))}
+        onLoop={onLoop}
+        onReview={ctx.startReview}
+        whyLearnEnabled
+        onWhyLearn={ctx.withCardTap("why-learn", () => {
+          // Ask-first (owner decision, 2026-11-14), contained in the
+          // Why Learn workflow (Radhae, voice call 2026-11-15): the
+          // picker opens directly — its page carries the band ask
+          // itself (AgeBandControl's pills while no band is set),
+          // and no case can start from that page until a band is
+          // picked. The modal ask above still guards the paths that
+          // bypass the page ("Resume your case").
+          ctx.setSubjectsOpen(true);
+        })}
+        deck={ctx.deck}
+        difficultyChoice={ctx.difficultyChoice}
+        onDifficultyChoice={ctx.setDifficultyChoice}
+        tutorialInvite={
+          ctx.firstVisitPrompts.length > 0 ? (
+            // Round 2 (Q1, owner-ruled): prompts overlay below the
+            // header instead of rendering in-flow above it, where
+            // they pushed the header down the page. placement="flow"
+            // restores the old in-flow render in one line.
+            <FirstVisitQueue prompts={ctx.firstVisitPrompts} seenKey={FIRST_VISIT_QUEUE_KEY} placement="overlay" onModalChange={ctx.setFirstVisitModalOpen} />
+          ) : null
+        }
+        tutorialInviteVisible={ctx.firstVisitPrompts.length > 0}
+        suppressGreeting={!ctx.bootQualified}
+        ageBand={ctx.ageBand}
+        onGrownUpOpen={ctx.openAgeSettings}
+        headingRef={ctx.homeHeadingRef}
+        mapModeControl={
+          // Block C: the map-mode control lives on Home as a single unified
+          // pill button showing both the Layers icon and current mode label.
+          <MapModeToggle context="home" mapMode={ctx.mapMode} onSelect={ctx.handleHomeMapMode} />
+        }
+        heroMountainUrl={heroMountainUrl}
+        cardMedia={{
+          geodetectiveFilm: GEODETECTIVE_FILM,
+          grownupsFilm: GROWNUPS_FILM,
+          journalFilm: JOURNAL_FILM,
+          coldtrailMediaForBand,
+          whyLearnMediaForBand,
+        }}
+        notice={
+          <>
+            {ctx.challengeBootNoticeEl}
+            {ctx.mapSwitchedNotice}
+            {ctx.discardedNoticeAnnouncer}
+            {ctx.discardedNoticeEl}
+            {ctx.idleNotice}
+            {ctx.loadNotice}
+          </>
+        }
+        homeToast={
+          ctx.chunkReloadNotice && !ctx.ageToast ? (
+            <div
+              role="status"
+              data-testid="chunk-reload-notice"
+              className="relative z-10 mt-3 mx-auto flex w-full max-w-md items-center justify-between gap-3 rounded-xl border border-line bg-surface pl-4 pr-1 py-1 text-sm text-fg shadow-xl"
             >
-              ✕
-            </button>
-          </div>
-        ) : null
-      }
-    />
-  );
+              <span>{"Meridian had to reload. You're back! Keep playing!"}</span>
+              <button
+                type="button"
+                aria-label="Close"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:text-fg focus-visible:outline focus-visible:outline-2 focus-visible:outline-fg"
+                onClick={ctx.dismissChunkReloadNotice}
+              >
+                ✕
+              </button>
+            </div>
+          ) : null
+        }
+      />
+    );
   }
   frame.footerAfterMain = (
     // B2 (TD-06.16): SiteFooter sits after `</main>` again, like on

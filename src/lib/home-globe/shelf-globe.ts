@@ -612,6 +612,55 @@ function buildAtmosphere() {
 
 type Ring = Array<[number, number]>;
 
+/** One polygon ring: an array of [lon, lat] number pairs. */
+function isRing(value: unknown): value is Ring {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      (point) =>
+        Array.isArray(point) &&
+        typeof point[0] === "number" &&
+        typeof point[1] === "number",
+    )
+  );
+}
+
+/**
+ * Narrow the untyped TopoJSON conversion result to land polygons.
+ * The atlas JSON and topojson-client carry no usable types (see
+ * src/types/geo-modules.d.ts), so the shape is checked here, at
+ * the boundary, instead of cast through.
+ */
+type LandGeometry = { type?: unknown; coordinates?: unknown };
+
+function geometryOf(value: unknown): LandGeometry | undefined {
+  if (typeof value !== "object" || value === null) return undefined;
+  const geom = (value as { geometry?: unknown }).geometry;
+  if (typeof geom !== "object" || geom === null) return undefined;
+  return geom;
+}
+
+function landPolygons(converted: unknown): Ring[][] {
+  const features =
+    typeof converted === "object" && converted !== null
+      ? (converted as { features?: unknown }).features
+      : undefined;
+  const geom =
+    geometryOf(converted) ??
+    (Array.isArray(features) ? geometryOf(features[0]) : undefined);
+  const coords = geom?.coordinates;
+  if (geom?.type === "MultiPolygon" && Array.isArray(coords)) {
+    const polys = coords.filter(
+      (poly): poly is Ring[] => Array.isArray(poly) && poly.every(isRing),
+    );
+    if (polys.length > 0) return polys;
+  }
+  if (geom?.type === "Polygon" && Array.isArray(coords) && coords.every(isRing)) {
+    return [coords];
+  }
+  throw new Error("land-110m: no geometry");
+}
+
 /**
  * Accuracy pass: the globe skin (shelf AND Home hero — one skin
  * builder, both variants) is drawn from Natural Earth
@@ -631,17 +680,8 @@ export async function buildAccurateSkin(): Promise<{
     import("topojson-client"),
     import("world-atlas/land-110m.json", { with: { type: "json" } }),
   ]);
-  const topo = topoMod.default as unknown as { objects: { land: unknown } };
-  const land = feature(topo as never, topo.objects.land as never) as unknown as {
-    geometry?: { type: string; coordinates: unknown };
-    features?: Array<{ geometry: { type: string; coordinates: unknown } }>;
-  };
-  const geom = land.geometry ?? land.features?.[0]?.geometry;
-  if (!geom) throw new Error("land-110m: no geometry");
-  const polys: Ring[][] =
-    geom.type === "MultiPolygon"
-      ? (geom.coordinates as Ring[][])
-      : [geom.coordinates as Ring[]];
+  const topo = topoMod.default;
+  const polys = landPolygons(feature(topo, topo.objects.land));
 
   const W = 2048;
   const H = 1024;

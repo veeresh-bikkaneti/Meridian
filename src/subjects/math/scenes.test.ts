@@ -206,6 +206,7 @@ function givensOf(d: ClueSceneDescription): number[] {
     case "zero-line":
     case "cable-landing":
     case "tape-check":
+    case "soil-scene":
       return [];
   }
 }
@@ -389,6 +390,8 @@ function stepCountOf(d: ClueSceneDescription): number {
       return 3; // the cable runs on, the landing pin, the ring and tick
     case "tape-check":
       return 3; // the tape laid again, the fresh pin, the ring and tick
+    case "soil-scene":
+      return 0; // no summary beat map: soil scenes carry no summaries in wave 1
   }
 }
 
