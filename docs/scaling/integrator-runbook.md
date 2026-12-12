@@ -42,7 +42,8 @@ before the code that uses them:
 - [ ] **Mission:** every unit opens with a real problem that needs the skill
       and has a "use it elsewhere" round (standard §0).
 - [ ] **Content rule §7a and no biology:** nothing on religion, sexuality or
-      gender identity, or contested politics; no life science.
+      gender identity, or contested politics; no life science (except the
+      NCF-Envirothon Wildlife subject, owner ruling 2026-12-12).
 - [ ] **Groups:** only 7-10 / 10-18 / 18+; no algebra or trigonometry in 7-10.
 - [ ] **Teacher gate:** builds only after a real educator signs the rubric.
 - [ ] **No invented numbers;** counts stay PROPOSED or TO CONFIRM.

@@ -9,7 +9,7 @@
 **Date:** 2026-11-10 · **Branch:** reviewed on `claude/k12-plan-review`, merged to `main` on the owner's word
 **Status:** PROPOSED for owner review. Docs only; no feature code. Nothing here
 reverses an owner decision (religion, pilgrimage and mythology removed;
-no biology anywhere (reconfirmed by the owner 2026-11-10); scientist seat = disclosed Spatial Data Scientist; educator gate on
+no biology anywhere except NCF-Envirothon Wildlife (reconfirmed 2026-11-10; lifted for Wildlife by the owner 2026-12-12); scientist seat = disclosed Spatial Data Scientist; educator gate on
 every spec; only math definition work and the Phase 0 split approved to build).
 
 Companion files:
@@ -110,7 +110,7 @@ the spec already flags this, and it still needs a decision before build.
 | ~~D2 (original options)~~ | What "no politics" means | (a) no historical political figures at all; (b) historical figures allowed with neutral, sourced facts only, no present-day parties, elections or living politicians' views | **(b)** — otherwise four journal specs cannot exist. |
 | **D3** | Host wrap-up format | (a) produced video clip every question (current rule); (b) real-time animated host scene by default, produced clips for journal stories only | **(b)** — same "short cartoon" feel, a fraction of the cost and size, works offline and on Flat tier. |
 | **D4** | Educator route | Find one volunteer teacher per subject group (math; science; humanities) to use the rubric | Start with math, since it is already approved to build. |
-| **D8 — RULED 2026-11-10** | Biology | Owner, final: "just remove bilogy all together ... no bilogy." No biology anywhere; the chain is math → physics → chemistry. | — |
+| **D8 — RULED 2026-11-10; LIFTED for Wildlife 2026-12-12** | Biology | Owner, 2026-11-10: "just remove bilogy all together ... no bilogy." The chain is math → physics → chemistry. Owner, 2026-12-12: the no-biology restriction is lifted so NCF-Envirothon Wildlife (and its wildlife and biology content) can be built like the other four Envirothon subjects. Other subjects keep their own content screens. | — |
 | ~~D8 (original)~~ | Biology in the chain | The owner's tracker says no biology anywhere; his 2026-11-10 message names biology in the math → physics → chemistry → biology chain | Slot left empty in the map until the owner confirms. |
 | **D9** | Earth science | Its own units, or only as the environment link inside physics and chemistry | Environment link first (no new spec needed). |
 | **D7 — RULED 2026-11-10** | Live game's `5-7` and `8-10` bands | Replaced by the `7-10` group under D1; `11-13` becomes `10-18`; `18+` is added. Code change is work item 6. | — |

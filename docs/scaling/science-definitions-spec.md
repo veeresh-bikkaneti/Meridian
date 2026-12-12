@@ -48,6 +48,9 @@ Sources for these briefs (read first, cited in each brief):
   where an environment link uses them, and only the non-living clause.
   No life-science (LS) codes and no biology content, including inside a PS
   code whose text is about living things (standard §2; owner, 2026-11-10).
+  Lifted for the NCF-Envirothon Wildlife subject only (owner, 2026-12-12):
+  Wildlife may use life-science content. This spec's own topic maps stay
+  physical-science.
 - The disclosed scientist seat (see §10). It is not an educator signature.
 - The I4 type contract in `src/scenes/predict-see/types.ts`, copied from
   `docs/scaling/contracts.md` so physics and chemistry can import one shape.
@@ -80,9 +83,11 @@ Sources for these briefs (read first, cited in each brief):
    OPEN / UNVERIFIED and does not guess.
 5. **No settling owner questions.** Open questions are recorded with their
    decider named; the briefs do not decide them.
-6. **No biology, no religion or mythology, no sexuality or gender identity,
-   no current or contested politics** (standard §7a). When in doubt, leave
-   it out. Cut items are logged, not softened.
+6. **No religion or mythology, no sexuality or gender identity, no current or
+   contested politics** (standard §7a). **No biology** in this spec's maps;
+   the no-biology restriction is lifted for NCF-Envirothon Wildlife only
+   (owner, 2026-12-12). When in doubt, leave it out. Cut items are logged,
+   not softened.
 
 ## 4. What counts as done
 
