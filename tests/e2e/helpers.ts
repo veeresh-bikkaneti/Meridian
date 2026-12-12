@@ -778,6 +778,59 @@ export function telemetryGuardFor(
 /** Effectively disables the idle watchdog for tests that cover other behavior. */
 export const NO_IDLE = 3_600_000;
 
+/**
+ * Open the Map Games shelf from Home (the four map games moved
+ * behind the umbrella card, 2026-12-11). Idempotent: a no-op when
+ * the shelf is already open or Home is not showing, so specs can
+ * call it before any shelf-card tap without tracking state.
+ *
+ * This is the one supported way from Home to a shelf entry
+ * (State / Country / Globe / GeoDetective / Cold Trail / Review):
+ * call it after every Home landing before tapping one.
+ * scripts/check-e2e-nav.mjs fails CI when a spec taps a shelf
+ * entry straight from Home instead.
+ */
+export async function openMapGames(page: Page): Promise<void> {
+  if ((await page.getByTestId("map-games-shelf").count()) > 0) return;
+  const open = page.getByTestId("map-games-open");
+  if ((await open.count()) === 0) {
+    // Home may not have rendered yet right after goto or a reload:
+    // wait for the umbrella card before deciding Home is not
+    // showing. A reload from a run keeps the #play hash while boot
+    // decides between resuming the run and landing on Home (a
+    // discarded save lands on Home), so #play waits too — but a
+    // resumed run's map ends the wait as the no-op it is.
+    const hash = new URL(page.url()).hash;
+    if (hash === "" || hash === "#home" || hash === "#map-games" || hash === "#play") {
+      const deadline = Date.now() + 30_000;
+      while (Date.now() < deadline) {
+        if ((await open.count()) > 0) break;
+        if ((await page.getByTestId("map-games-shelf").count()) > 0) return;
+        if ((await page.locator(".satellite-map").count()) > 0) return;
+        await page.waitForTimeout(250);
+      }
+    }
+    if ((await open.count()) === 0) return;
+  }
+  await open.scrollIntoViewIfNeeded();
+  await open.click();
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+}
+
+/**
+ * True only for the lazy GeoNames Globe DATA chunks
+ * (assets/globe-<hash>.js and the globe-t<N>-<hash>.js tier
+ * chunks). The assets/globe-* glob also matches
+ * globe-fallback-<hash>.js (the hero/shelf fallback disc,
+ * requested at boot) — holding/aborting that breaks boot before
+ * any run starts, which is not what the chunk-failure specs mean
+ * to simulate.
+ */
+export function isGlobeDataChunkUrl(url: string): boolean {
+  const base = new URL(url).pathname.split("/").pop() ?? "";
+  return /^globe-(?!fallback-)[A-Za-z0-9_-]+\.js$/.test(base);
+}
+
 /** Load the built app, start a globe run, wait for the aim phase + map.
  *  `idleMs` forwards `?idle-ms=` (see session.ts). It defaults to an hour:
  *  on the slow harness the map/chunk startup alone can outlast the real
@@ -788,6 +841,7 @@ export async function startGlobeRun(page: Page, idleMs: number = NO_IDLE): Promi
       ? `http://127.0.0.1:4123/Meridian/?idle-ms=${idleMs}`
       : "http://127.0.0.1:4123/Meridian/";
   await page.goto(url);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible();
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
@@ -1441,6 +1495,7 @@ export async function pickBand(page: Page, band: "Easy" | "Medium" | "Hard"): Pr
 
 /** Start a country-edition run and wait for the aim phase. */
 export async function startCountryRun(page: Page, country: string): Promise<void> {
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await expect(page.getByRole("heading", { name: "Country" })).toBeVisible();
   await page.getByRole("button", { name: country }).click();

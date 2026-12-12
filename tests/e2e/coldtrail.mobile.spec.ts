@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Cold Trail placement mode on the acceptance device: 390×844, touch.
@@ -17,6 +17,7 @@ test.beforeEach(async ({ context }) => {
 
 async function openColdTrail(page: import("playwright/test").Page) {
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
   await expect(page.getByTestId("coldtrail-screen")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("sighting-card")).toHaveCount(3, { timeout: 30_000 });

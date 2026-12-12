@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Detective reduced-motion gate (U9, BUILD-SCOPE §2.5 / council Q2
@@ -71,6 +71,7 @@ test("reduced motion: pair present, berth by cut, audio still fires", async ({
   expect(reduced).toBe(true);
 
   await page.goto(APP);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 import {
   ACK_POOL,
   ackFiles,
@@ -65,6 +65,7 @@ function countIn(list: string[], needle: string): number {
  * stage (CASE_OPEN) is still on screen (the staging pattern). */
 async function openCaseOnBench(page: Page, index: number) {
   await page.goto(`http://127.0.0.1:4123/Meridian/?loop-puzzle=${index}`);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

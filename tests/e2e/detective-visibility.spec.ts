@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 import {
   currentPhase,
   fulfillFlagsOn,
@@ -293,6 +293,7 @@ for (const w of WIDTHS) {
         clue218.placeId,
       );
       await page.goto("http://127.0.0.1:4123/Meridian/");
+      await openMapGames(page);
       await page
         .getByRole("button", { name: "GeoDetective: Solve a mystery" })
         .click();

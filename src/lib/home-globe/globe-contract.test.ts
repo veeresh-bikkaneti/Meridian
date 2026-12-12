@@ -5,7 +5,7 @@
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { GLOBE_CONTRACT as C, LANDMARKS, PALETTE } from "./globe-contract.ts";
+import { GLOBE_CONTRACT as C, LANDMARKS, PALETTE, landmarkSpots } from "./globe-contract.ts";
 
 describe("globe contract — scene and motion constants", () => {
   it("scene values match section 3.1 and 3.2", () => {
@@ -124,5 +124,37 @@ describe("globe contract — landmarks", () => {
       assert.equal(lm.drawnLat, lm.lat, `${lm.id} drawn at its real latitude`);
       assert.equal(lm.drawnLon, lm.lon, `${lm.id} drawn at its real longitude`);
     }
+  });
+});
+
+describe("shelf globe landmark spots (accuracy contract)", () => {
+  it("shelf stands every pictured landmark at its true coordinates", () => {
+    const spots = landmarkSpots(true);
+    for (const { lm, lat, lon } of spots) {
+      assert.equal(lat, lm.lat, `${lm.id} at true latitude`);
+      assert.equal(lon, lm.lon, `${lm.id} at true longitude`);
+    }
+    // The nudged canon spots must NOT leak onto the shelf: Niagara's
+    // drawn spot is in the Atlantic, the Acropolis's in the Aegean.
+    const byId = new Map(spots.map((s) => [s.lm.id, s]));
+    assert.deepEqual(
+      [byId.get("niagara")?.lat, byId.get("niagara")?.lon],
+      [43.08, -79.075],
+    );
+    assert.deepEqual(
+      [byId.get("acropolis")?.lat, byId.get("acropolis")?.lon],
+      [37.972, 23.727],
+    );
+  });
+
+  it("shelf omits the Sphinx; Home keeps the full canon at drawn spots", () => {
+    const shelf = landmarkSpots(true);
+    assert.equal(shelf.some((s) => s.lm.id === "sphinx"), false);
+    assert.equal(shelf.length, LANDMARKS.length - 1);
+    assert.equal(shelf.some((s) => s.lm.id === "pyramids"), true);
+    const home = landmarkSpots(false);
+    assert.equal(home.length, LANDMARKS.length);
+    const sphinx = home.find((s) => s.lm.id === "sphinx");
+    assert.deepEqual([sphinx?.lat, sphinx?.lon], [27.0, 36.5]);
   });
 });

@@ -9,6 +9,7 @@ import {
   tapHitsMap,
   loopNameIndex,
   openMysteryPlaceId,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -197,6 +198,7 @@ async function missPointOnNamedPlace(
 
 async function openLoop(page: Page, puzzle: string): Promise<void> {
   await page.goto(`${APP.split("?")[0]}?loop-puzzle=${puzzle}&idle-ms=3600000`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,
@@ -294,6 +296,7 @@ for (const vp of VIEWPORTS) {
             canadaCountryPoolIds(),
             CA_TARGET_ID,
           );
+          await openMapGames(page);
           await page.getByRole("button", { name: "Choose a country" }).click();
           await page.getByRole("button", { name: "Canada" }).click();
           await expectAim(page);
@@ -368,6 +371,7 @@ for (const vp of VIEWPORTS) {
             nebraskaStatePoolIds(),
             NE_TARGET_ID,
           );
+          await openMapGames(page);
           await page.getByRole("button", { name: "Choose a country" }).click();
           await page.getByRole("button", { name: "United States" }).click();
           await page.getByRole("button", { name: "Nebraska" }).click();
@@ -414,6 +418,7 @@ for (const vp of VIEWPORTS) {
             canadaCountryPoolIds(),
             CA_TARGET_ID,
           );
+          await openMapGames(page);
           await page.getByRole("button", { name: "Choose a country" }).click();
           await page.getByRole("button", { name: "Canada" }).click();
           await expectAim(page);

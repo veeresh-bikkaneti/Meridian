@@ -59,10 +59,12 @@ describe("Why Learn puzzle copy (owner ruling 2026-12-10)", () => {
     assert.ok(choose.includes("Puzzles · Why it matters"), "Why Learn card eyebrow");
     assert.ok(!choose.includes("Case file · Why it matters"), "old Why Learn eyebrow is gone");
     assert.ok(!choose.includes("crack\n              the case"), "Why Learn blurb no longer cracks a case");
-    // Detective vocabulary is untouched on its own card.
-    assert.ok(choose.includes("Case file · Unlimited"), "GeoDetective eyebrow stays");
+    // Detective vocabulary is untouched on its own card — now on the
+    // Map Games shelf, with the resume chip still on Home.
+    const shelf = read("../../components/map-games-shelf.tsx");
+    assert.ok(shelf.includes("Case file · Unlimited"), "GeoDetective eyebrow stays");
     assert.ok(choose.includes("Resume your case"), "GeoDetective resume stays");
-    assert.ok(choose.includes("Case file · Triangulation"), "Cold Trail eyebrow stays");
+    assert.ok(shelf.includes("Case file · Triangulation"), "Cold Trail eyebrow stays");
   });
 
   it("picker, dashboard and puzzle screen use the puzzle wording", () => {

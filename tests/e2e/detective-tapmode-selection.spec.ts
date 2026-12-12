@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 import {
   ACK_POOL,
   BASE,
@@ -94,6 +94,7 @@ async function openTapCase(page: Page, index: number): Promise<void> {
     obs.observe(document.documentElement, { childList: true, subtree: true });
   });
   await page.goto(`${BASE}?loop-puzzle=${index}`);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

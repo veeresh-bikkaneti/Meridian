@@ -9,6 +9,7 @@ import {
   loopNameIndex,
   openMysteryPlaceId,
   startCountryRun,
+  openMapGames,
 } from "./helpers";
 import {
   installSfxStub,
@@ -47,6 +48,7 @@ type SfxCallT = SfxCall;
 
 async function startGlobeAim(page: import("playwright/test").Page): Promise<void> {
   await page.goto(NO_IDLE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 30_000 });
   await expect(page.locator(".maplibregl-canvas")).toBeVisible({ timeout: 30_000 });
@@ -311,6 +313,7 @@ test("globe spin: NO loop texture (disabled per Veeresh 2026-10-06)", async ({
 }) => {
   await page.goto(NO_IDLE);
   // The edition-card tap creates the AudioContext (autoplay gate).
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 30_000 });
   // Wait for the map to settle (spin would have started by now if enabled).

@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Home-page badges + read-aloud settings surface (#113 follow-ups).
@@ -53,14 +53,15 @@ function readPref(page: import("playwright/test").Page): Promise<string | null> 
   );
 }
 
-test("earned badge shows on the GeoDetective home card", async ({ page }) => {
+test("earned badge shows on the GeoDetective shelf card", async ({ page }) => {
   await seedBadges(page.context());
   await page.goto(BASE);
+  await openMapGames(page);
   const row = page.getByTestId("earned-badges");
   await expect(row).toBeVisible({ timeout: 30_000 });
   await expect(row).toContainText("Clean Round");
   // It lives on the GeoDetective dossier card.
-  const card = page.locator('[data-testid="tour-stop-geodetective"]');
+  const card = page.locator('[data-testid="shelf-geodetective"]');
   await expect(card.getByTestId("earned-badges")).toBeVisible();
 });
 
@@ -128,7 +129,8 @@ for (const [w, h] of [[360, 740], [390, 844]] as const) {
     await seedBadges(page.context());
     await page.setViewportSize({ width: w, height: h });
     await page.goto(BASE);
-    const card = page.locator('[data-testid="tour-stop-geodetective"]');
+    await openMapGames(page);
+    const card = page.locator('[data-testid="shelf-geodetective"]');
     await expect(card.getByTestId("earned-badges")).toBeVisible({ timeout: 30_000 });
     // The row must not cover the card's choose button (not the badge chip
     // button — the chip is inside the row by design).
@@ -141,7 +143,7 @@ for (const [w, h] of [[360, 740], [390, 844]] as const) {
     // geometry probe-verified clear with 8px clearance). The assertion is
     // unchanged: the overlap area must be exactly 0.
     const overlap = await page.evaluate(() => {
-      const cardEl = document.querySelector('[data-testid="tour-stop-geodetective"]');
+      const cardEl = document.querySelector('[data-testid="shelf-geodetective"]');
       const row = cardEl?.querySelector('[data-testid="earned-badges"]');
       const cta = cardEl?.querySelector("button.hv5-go");
       if (!row || !cta) return null;

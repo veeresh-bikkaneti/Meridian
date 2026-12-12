@@ -1,0 +1,354 @@
+import { test, expect, type BrowserContext, type Page } from "playwright/test";
+import { openMapGames, serveBuiltArtifact } from "./helpers";
+
+/**
+ * Map Games umbrella (owner-approved council verdict B + Style 1
+ * Chips + accurate shelf globe, 2026-12-11).
+ *
+ * Home order: hero → Map Games umbrella card → Why Do We Learn
+ * This? → Journal → For grown-ups. The four map games live on the
+ * lazy shelf at #map-games; Back from a child pops to the shelf,
+ * a child's header Home goes straight Home, and the chips on the
+ * umbrella card deep-link a resumed case / due review without
+ * opening the shelf. No Capitals & Flags card anywhere.
+ */
+
+test.setTimeout(240_000);
+
+const APP_URL = "http://127.0.0.1:4123/Meridian/?idle-ms=3600000";
+const PROFILE_KEY = "meridian.ageProfile.v1";
+
+test.beforeEach(async ({ context }) => {
+  await serveBuiltArtifact(context);
+  await context.route("**/flags.json", async (route) => {
+    await route.fulfill({
+      status: 200,
+      body: JSON.stringify({
+        version: 1,
+        flags: { learningOutcomes: true, friendChallenges: true },
+      }),
+      contentType: "application/json; charset=utf-8",
+    });
+  });
+});
+
+async function seedBand(context: BrowserContext) {
+  await context.addInitScript(
+    ({ key }) => {
+      window.localStorage.setItem(
+        key,
+        JSON.stringify({
+          status: "active",
+          band: "10-18",
+          updatedAt: new Date().toISOString(),
+          changeCount: 0,
+          schemaVersion: 2,
+        }),
+      );
+    },
+    { key: PROFILE_KEY },
+  );
+}
+
+async function openHome(page: Page) {
+  await page.goto(APP_URL);
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+}
+
+test("Home: umbrella card replaces the four map cards, order holds", async ({ page }) => {
+  await openHome(page);
+  const card = page.getByTestId("map-games-card");
+  await expect(card).toContainText("Expeditions Map · GeoDetective · Cold Trail · Review my misses");
+  await expect(page.getByTestId("home-card-why-learn")).toBeVisible();
+  await expect(page.getByTestId("journal-card")).toBeVisible();
+  await expect(page.getByTestId("grownups-card")).toBeVisible();
+  // The four games no longer sit on Home, and Capitals has no door.
+  await expect(page.getByRole("button", { name: "GeoDetective: Solve a mystery" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Cold Trail: Start the trail" })).toHaveCount(0);
+  await expect(page.getByText("Capitals & Flags")).toHaveCount(0);
+  // DOM order: Map Games before Why Learn before Journal before grown-ups.
+  const order = await page.evaluate(() => {
+    const ids = ["map-games-card", "home-card-why-learn", "journal-card", "grownups-card"];
+    return ids.map((id) =>
+      document.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect().top +
+      window.scrollY,
+    );
+  });
+  expect(order).toEqual([...order].sort((a, b) => a - b));
+  // Equal size with the Why Learn card at desktop width.
+  const mapBox = await card.boundingBox();
+  const whyBox = await page.getByTestId("home-card-why-learn").boundingBox();
+  expect(Math.abs(mapBox!.width - whyBox!.width)).toBeLessThanOrEqual(1);
+});
+
+test("Shelf: four cards, globe hero, no Capitals card, Back to Home", async ({ page }) => {
+  await openHome(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
+  await expect(page.getByRole("heading", { name: "Pick your map game" })).toBeVisible();
+  await expect(page.getByTestId("shelf-globe")).toBeVisible();
+  for (const id of ["shelf-expeditions", "shelf-geodetective", "shelf-coldtrail", "shelf-review"]) {
+    await expect(page.getByTestId(id)).toBeVisible();
+  }
+  await expect(page.getByTestId("shelf-review")).toContainText("Places you missed on the map");
+  await expect(page.getByText("Capitals & Flags")).toHaveCount(0);
+  await expect(page.getByTestId("challenge-a-friend")).toBeVisible();
+  await page.getByTestId("shelf-back").click();
+  await expect(page.getByTestId("map-games-card")).toBeVisible();
+  await expect(page).toHaveURL(/#home$/);
+});
+
+test("Shelf deep link opens the shelf; header Home goes Home", async ({ page }) => {
+  await page.goto(`${APP_URL}#map-games`);
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Meridian home" }).click();
+  await expect(page.getByTestId("map-games-card")).toBeVisible();
+});
+
+test("GeoDetective from shelf: Back pops to shelf, header Home goes Home", async ({ page, context }) => {
+  await seedBand(context);
+  await openHome(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
+  await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
+  await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#geodetective$/);
+  await page.goBack();
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#map-games$/);
+  await page.getByRole("button", { name: "GeoDetective: Resume your case" }).click();
+  await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Meridian home" }).first().click();
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("map-games-shelf")).toHaveCount(0);
+});
+
+test("Cold Trail and Expeditions entries from shelf, Back pops to shelf", async ({ page, context }) => {
+  await seedBand(context);
+  await openHome(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
+  await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
+  await expect(page).toHaveURL(/#coldtrail$/, { timeout: 30_000 });
+  await page.goBack();
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: /Choose a state/ }).click();
+  await expect(page).toHaveURL(/#list\/states$/, { timeout: 30_000 });
+  await page.goBack();
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+});
+
+test("Chips deep-link resume and review without opening the shelf", async ({ page, context }) => {
+  await seedBand(context);
+  await context.addInitScript(() => {
+    localStorage.setItem(
+      "meridian.loop.v2",
+      JSON.stringify({
+        deck: { deck: [100, 101], cycle: 1, cycleCompleted: 0 },
+        current: {
+          index: 100,
+          cycle: 1,
+          guesses: [],
+          status: "playing",
+          cluesRevealed: 1,
+          completedAt: null,
+          streakEndedAt: null,
+          completedCycle: false,
+        },
+        streak: 4,
+        bestStreak: 4,
+        totals: { solved: 4, lost: 0 },
+      }),
+    );
+    localStorage.setItem(
+      "meridian:review-deck:v1",
+      JSON.stringify({
+        v: 1,
+        entries: {
+          "e2e-deck-lincoln": {
+            v: 1,
+            place: {
+              id: "e2e-deck-lincoln",
+              name: "Lincoln",
+              lon: -96.7,
+              lat: 40.83,
+              story: "Nebraska's capital, named for Abraham Lincoln.",
+              difficulty: 2,
+              edition: "state",
+              regionId: "nebraska",
+              regionName: "Nebraska",
+              subdivision: "Nebraska",
+              sourceLabel: "E2E",
+              sourceHref: "https://example.com",
+              mapMode: "flat",
+              regionBounds: [-104.05, 39.99, -95.31, 43.0],
+              radiusKm: 75,
+            },
+            streak: 0,
+            nextDueAt: 0,
+            lastReviewedAt: 0,
+            reviews: 0,
+          },
+        },
+      }),
+    );
+  });
+  await openHome(page);
+  await expect(page.getByTestId("chip-resume-case")).toContainText("Resume your case · 🔥 4");
+  await expect(page.getByTestId("chip-review-misses")).toContainText("Review 1 miss");
+  await page.getByTestId("chip-review-misses").click();
+  // Review session is a run: the map screen, not the shelf.
+  await expect(page.getByTestId("map-games-shelf")).toHaveCount(0);
+  await expect(page.getByText(/Lincoln|Review/).first()).toBeVisible({ timeout: 30_000 });
+});
+
+test("Resume chip opens the case directly", async ({ page, context }) => {
+  await seedBand(context);
+  await context.addInitScript(() => {
+    localStorage.setItem(
+      "meridian.loop.v2",
+      JSON.stringify({
+        deck: { deck: [100, 101], cycle: 1, cycleCompleted: 0 },
+        current: {
+          index: 100,
+          cycle: 1,
+          guesses: [],
+          status: "playing",
+          cluesRevealed: 1,
+          completedAt: null,
+          streakEndedAt: null,
+          completedCycle: false,
+        },
+        streak: 2,
+        bestStreak: 2,
+        totals: { solved: 2, lost: 0 },
+      }),
+    );
+  });
+  await openHome(page);
+  await page.getByTestId("chip-resume-case").click();
+  await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#geodetective$/);
+  // Back from a chip entry returns Home (the shelf was never opened).
+  await page.goBack();
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+});
+
+test("Reduced motion: shelf globe is a calm still", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openHome(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
+  const canvas = page.locator('[data-testid="shelf-globe"] canvas');
+  await expect(canvas).toBeVisible({ timeout: 30_000 });
+  await page.waitForTimeout(1500);
+  const shot = async () =>
+    page.locator('[data-testid="shelf-globe"]').screenshot();
+  const a = await shot();
+  await page.waitForTimeout(1200);
+  const b = await shot();
+  expect(a.equals(b)).toBe(true);
+});
+
+test("Expeditions Globe from shelf: Back pops to shelf then Home; in-game Home goes Home", async ({ page, context }) => {
+  await seedBand(context);
+  await openHome(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
+  const shelfHistory = await page.evaluate(() => history.length);
+  await page.getByRole("button", { name: /Play the globe/ }).click();
+  await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 30_000 });
+  // The run screen pushes its own entry: URL and screen agree.
+  await expect(page).toHaveURL(/#play$/);
+  expect(await page.evaluate(() => history.length)).toBeGreaterThan(shelfHistory);
+  await page.goBack();
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#map-games$/);
+  await expect(page.locator(".satellite-map")).toHaveCount(0);
+  await page.goBack();
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#home$/);
+  // Re-enter and leave by the in-game Home control: Home, not shelf.
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
+  await page.getByRole("button", { name: /Play the globe/ }).click();
+  await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Home", exact: true }).click();
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("map-games-shelf")).toHaveCount(0);
+  await expect(page).toHaveURL(/#home$/);
+});
+
+async function seedReviewDeck(context: BrowserContext) {
+  await context.addInitScript(() => {
+    localStorage.setItem(
+      "meridian:review-deck:v1",
+      JSON.stringify({
+        v: 1,
+        entries: {
+          "e2e-deck-lincoln": {
+            v: 1,
+            place: {
+              id: "e2e-deck-lincoln",
+              name: "Lincoln",
+              lon: -96.7,
+              lat: 40.83,
+              story: "Nebraska's capital, named for Abraham Lincoln.",
+              difficulty: 2,
+              edition: "state",
+              regionId: "nebraska",
+              regionName: "Nebraska",
+              subdivision: "Nebraska",
+              sourceLabel: "E2E",
+              sourceHref: "https://example.com",
+              mapMode: "flat",
+              regionBounds: [-104.05, 39.99, -95.31, 43.0],
+              radiusKm: 75,
+            },
+            streak: 0,
+            nextDueAt: 0,
+            lastReviewedAt: 0,
+            reviews: 0,
+          },
+        },
+      }),
+    );
+  });
+}
+
+test("Review from shelf: Back pops to shelf then Home", async ({ page, context }) => {
+  await seedBand(context);
+  await seedReviewDeck(context);
+  await openHome(page);
+  await openMapGames(page);
+  await expect(page).toHaveURL(/#map-games$/);
+  await page.getByRole("button", { name: "Review my misses: Start review" }).click();
+  await expect(page.getByRole("button", { name: "Exit review" })).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#play$/);
+  await page.goBack();
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#map-games$/);
+  await expect(page.getByRole("button", { name: "Exit review" })).toHaveCount(0);
+  await page.goBack();
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#home$/);
+});
+
+test("Review from chip: Back returns Home, shelf never opened", async ({ page, context }) => {
+  await seedBand(context);
+  await seedReviewDeck(context);
+  await openHome(page);
+  await page.getByTestId("chip-review-misses").click();
+  await expect(page.getByRole("button", { name: "Exit review" })).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#play$/);
+  await page.goBack();
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("map-games-shelf")).toHaveCount(0);
+  await expect(page).toHaveURL(/#home$/);
+});
+
+test("Challenge fragment is never intercepted by the shelf route", async ({ page }) => {
+  await page.goto(`${APP_URL}#c=mc1.not-a-real-challenge`);
+  await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("map-games-shelf")).toHaveCount(0);
+});

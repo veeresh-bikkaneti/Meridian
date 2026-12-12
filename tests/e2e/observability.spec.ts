@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames, isGlobeDataChunkUrl } from "./helpers";
 
 /**
  * Observability E2E: next-boot suspected_crash emission.
@@ -122,6 +122,7 @@ test("clean boot emits no suspected_crash", async ({ context }) => {
 
   const page = await context.newPage();
   await page.goto(APP_URL);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
   await page.waitForTimeout(2_000);
   expect(ingested.filter((e) => e.type === "suspected_crash").length).toBe(0);
@@ -196,6 +197,9 @@ test("D1 real-sequence: kill during Globe chunk load (armed through the real run
   });
   let globeRequests = 0;
   await context.route("**/assets/globe-*.js", async (route) => {
+    // Only the data chunks are held: globe-fallback-*.js is
+    // requested at boot and must load, or boot never completes.
+    if (!isGlobeDataChunkUrl(route.request().url())) return route.fallback();
     globeRequests += 1;
     await globeGate;
     await route.abort().catch(() => {});
@@ -204,10 +208,12 @@ test("D1 real-sequence: kill during Globe chunk load (armed through the real run
   const page = await context.newPage();
   try {
     await page.goto(APP_URL);
+    await openMapGames(page);
     await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 
     // Real UI run start: click Play the globe and let openRun run. The
     // chunk request is held, so the run stays inside the load.
+    await openMapGames(page);
     await page.getByRole("button", { name: "Play the globe" }).click();
 
     // Prove the app armed the kill state through the real sequence
@@ -263,7 +269,8 @@ test("D1 real-sequence: kill during Globe chunk load (armed through the real run
     expect(crash.lastMilestone).toBe("data_chunk_load_start");
 
     // Breaker intact: the next boot lands on the menu, and no second
-    // suspected_crash fires.
+    // suspected_crash fires. Play the globe lives on the shelf now.
+    await openMapGames(popup);
     await expect(popup.getByRole("button", { name: "Play the globe" })).toBeVisible();
     await popup.waitForTimeout(2_000);
     expect(ingested.filter((e) => e.type === "suspected_crash").length).toBe(1);

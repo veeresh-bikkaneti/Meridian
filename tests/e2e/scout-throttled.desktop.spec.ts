@@ -20,6 +20,7 @@ import {
   clickNextPlace,
   readPhase,
   APP_NO_IDLE,
+  openMapGames,
 } from "./helpers";
 import { readMapMode, readStoredMapMode } from "./scout-helpers";
 
@@ -53,6 +54,7 @@ test("SwiftShader + 6x CPU throttle: scout auto-switches silently and the game c
   expect(renderer).toMatch(/swiftshader/i);
 
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 90_000,
   });
@@ -64,6 +66,7 @@ test("SwiftShader + 6x CPU throttle: scout auto-switches silently and the game c
   expect(stored).toMatchObject({ mode: "scout", source: "probe" });
   expect((stored as unknown as Record<string, unknown>)?.accepted).toBeUndefined();
 
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
 
   // The session is in scout from the first mount.

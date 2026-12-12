@@ -1,0 +1,175 @@
+/* Map Games shelf (lazy with map-games-shelf.tsx): the living-globe
+   hero and the four-card grid. Tokens come from home-v5.css under
+   .home-v5 — this file adds only shelf geometry, no new palette. */
+.home-v5 .mg-shelf {
+  margin-top: 18px;
+}
+.home-v5 .mg-shelf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 30px;
+  border-radius: 28px;
+  border: 1px solid var(--hv5-line-warm);
+  overflow: hidden;
+  background:
+    radial-gradient(2px 2px at 82% 18%, rgba(138, 109, 47, 0.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 92% 34%, rgba(138, 109, 47, 0.45) 50%, transparent 51%),
+    radial-gradient(2px 2px at 74% 72%, rgba(138, 109, 47, 0.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 84%, rgba(138, 109, 47, 0.5) 50%, transparent 51%),
+    radial-gradient(46% 62% at 84% 50%, rgba(63, 125, 116, 0.2) 0%, transparent 70%),
+    radial-gradient(120% 160% at 88% 0%, #f1ead3 0%, transparent 55%),
+    linear-gradient(160deg, var(--hv5-card), var(--hv5-parchment));
+  box-shadow: var(--hv5-shadow-card), inset 0 0 0 6px rgba(216, 203, 174, 0.28);
+}
+.home-v5 .mg-hero-eyebrow {
+  display: block;
+  color: var(--hv5-brown-deep);
+}
+.home-v5 .mg-shelf-title {
+  font-family: var(--hv5-display);
+  font-size: 38px;
+  font-weight: 600;
+  margin: 6px 0 4px;
+}
+.home-v5 .mg-shelf-sub {
+  color: var(--hv5-ink-soft);
+  font-size: 15px;
+  font-weight: 700;
+}
+.home-v5 .mg-hero-note {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--hv5-ink-soft);
+  max-width: 460px;
+}
+.home-v5 .mg-hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.home-v5 .mg-hero-tags span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px dashed var(--hv5-brass);
+  background: rgba(246, 241, 227, 0.75);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--hv5-brown-deep);
+}
+.home-v5 .mg-globe-zone {
+  position: relative;
+  width: 452px;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+}
+.home-v5 .mg-globe-zone .hv5-globe-mount,
+.home-v5 .mg-globe-zone .hv5-globe-fallback {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.home-v5 .mg-compass {
+  position: absolute;
+  inset: -7%;
+  width: 114%;
+  height: 114%;
+  opacity: 0.16;
+  pointer-events: none;
+  animation: mg-compass-turn 120s linear infinite;
+}
+@keyframes mg-compass-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-v5 .mg-compass {
+    animation: none;
+  }
+}
+.home-v5 .mg-shelf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 22px;
+  align-items: stretch;
+}
+.home-v5 .mg-shelf-grid .hv5-stack .hv5-pic {
+  aspect-ratio: 21 / 10;
+}
+.home-v5 .mg-shelf-grid .hv5-editions {
+  gap: 10px;
+  margin-top: 12px;
+}
+.home-v5 .mg-shelf-grid .hv5-edition {
+  min-height: 52px;
+}
+.home-v5 .mg-continue {
+  margin-top: 12px;
+}
+@media (max-width: 1080px) {
+  .home-v5 .mg-globe-zone {
+    width: 380px;
+  }
+}
+@media (max-width: 860px) {
+  .home-v5 .mg-shelf-hero {
+    grid-template-columns: minmax(0, 1fr) 308px;
+    gap: 10px;
+    padding: 20px 20px 20px 24px;
+  }
+  .home-v5 .mg-globe-zone {
+    width: 308px;
+  }
+  .home-v5 .mg-hero-tags {
+    display: none;
+  }
+  .home-v5 .mg-shelf-title {
+    font-size: 30px;
+  }
+}
+@media (max-width: 680px) {
+  .home-v5 .mg-shelf-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-v5 .mg-shelf-grid .hv5-stack .hv5-pic {
+    aspect-ratio: 21 / 9;
+  }
+  .home-v5 .mg-shelf-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 16px 16px 10px;
+    border-radius: 22px;
+  }
+  .home-v5 .mg-globe-zone {
+    width: min(276px, 84vw);
+    margin: 2px auto 0;
+  }
+  .home-v5 .mg-shelf-title {
+    font-size: 27px;
+  }
+  .home-v5 .mg-shelf-sub {
+    font-size: 12.5px;
+  }
+  .home-v5 .mg-hero-note,
+  .home-v5 .mg-hero-tags {
+    display: none;
+  }
+  .home-v5 .mg-hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+}
+@media (max-width: 360px) {
+  .home-v5 .mg-globe-zone {
+    width: min(236px, 84vw);
+  }
+  .home-v5 .mg-shelf-title {
+    font-size: 24px;
+  }
+}

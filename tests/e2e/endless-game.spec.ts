@@ -6,6 +6,7 @@ import {
   readRun,
   dropButton,
   dismissTileOverlayIfPresent,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -82,6 +83,7 @@ test("endless: plays multiple places without auto-ending, ends via End game with
 
   // Dismissing the summary resets the game (back to menu).
   await dialog.getByRole("button", { name: "Done" }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 10_000,
   });

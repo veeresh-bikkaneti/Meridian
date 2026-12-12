@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * GeoDetective hint UI E2E (follow-up Item B, owner 2026-10-09).
@@ -48,6 +48,7 @@ async function seedProfile(
 /** Open GeoDetective on the pinned Ankara mystery. */
 async function openLoop(page: import("playwright/test").Page) {
   await page.goto(`${BASE}?loop-puzzle=218`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,
@@ -101,6 +102,7 @@ test("10-18: hint stays used after a mid-mystery reload (#185, B7)", async ({
   await expect(
     page.getByRole("button", { name: "GeoDetective: Resume your case" }),
   ).toBeVisible({ timeout: 30_000 });
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Resume your case" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,
@@ -131,6 +133,7 @@ test("10-18: a reload BEFORE any hint keeps the button enabled (#185 negative co
   await expect(
     page.getByRole("button", { name: "GeoDetective: Resume your case" }),
   ).toBeVisible({ timeout: 30_000 });
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Resume your case" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,

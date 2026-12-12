@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact, sourceFeatures } from "./helpers";
+import { serveBuiltArtifact, sourceFeatures, openMapGames } from "./helpers";
 
 /**
  * GeoDetective unlabeled-tap E2E (owner directive 2026-10-12).
@@ -27,6 +27,7 @@ test.beforeEach(async ({ context }) => {
 /** Open the GeoDetective with the puzzle pinned via the ?loop-puzzle= seam. */
 async function openLoop(page: import("playwright/test").Page) {
   await page.goto(`${BASE}?loop-puzzle=218`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("article", { name: /Clue 1: Geography/ })).toBeVisible({ timeout: 30_000 });

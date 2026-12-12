@@ -13,21 +13,21 @@ function rect(left: number, top: number, right: number, bottom: number): DocRect
 }
 
 /** Nominal 390px home layout: 3 stops, buttons inset ≥20px in the cards.
- *  Card order is the top-down document order on the #165 layout: the
- *  editions card sits above the GeoDetective card. */
+ *  Card order is the top-down document order: difficulty, the Map
+ *  Games umbrella card, the journal card. */
 function nominalMeasurements(): TourMeasurements {
   return {
     viewportWidth: 390,
     docHeight: 1400,
     stops: [
       { key: "difficulty", rect: rect(20, 200, 370, 300) },
-      { key: "editions", rect: rect(20, 332, 370, 520) },
-      { key: "geodetective", rect: rect(20, 560, 370, 800) },
+      { key: "mapgames", rect: rect(20, 332, 370, 520) },
+      { key: "journal", rect: rect(20, 560, 370, 800) },
     ],
     interactives: [
       rect(24, 222, 300, 266), // difficulty seg buttons
-      rect(40, 460, 330, 504), // edition CTA (right edge W-60)
-      rect(40, 680, 220, 724), // geodetective CTA
+      rect(40, 460, 330, 504), // Map Games CTA (right edge W-60)
+      rect(40, 680, 220, 724), // journal CTA
     ],
     originY: 60,
     stripTop: 1000,
@@ -50,39 +50,22 @@ test("buildTourPath weaves alternating gutters with a stop per card", () => {
   assert.match(g.d, /^M /);
 });
 
-test("buildTourPath fits the pour when the review hugs the strip", () => {
+test("buildTourPath fits the pour when the journal hugs the strip", () => {
   const m = nominalMeasurements();
-  m.stops = [
-    ...m.stops,
-    { key: "review", rect: rect(20, 832, 370, 960) },
-  ];
-  // Only 32px between the review card and the strip — the pour waypoint
-  // (16px above the strip) must still fit below the card.
+  m.stops[2] = { key: "journal", rect: rect(20, 720, 370, 960) };
+  // Only 48px between the journal card and the strip — the pour
+  // waypoint (16px above the strip) must still fit below the card.
   m.stripTop = 1008;
   m.bench = { x: 186, y: 1180 };
   const g = buildTourPath(m);
   assert.ok(g, "expected a geometry");
-  assert.equal(g.stopDistances.length, 4);
-  assert.ok(g.pourDistance > g.stopDistances[3]);
-});
-
-test("buildTourPath includes the review stop when present", () => {
-  const m = nominalMeasurements();
-  m.stops = [
-    ...m.stops,
-    { key: "review", rect: rect(20, 832, 370, 960) },
-  ];
-  m.stripTop = 1040;
-  m.bench = { x: 186, y: 1210 };
-  const g = buildTourPath(m);
-  assert.ok(g, "expected a geometry");
-  assert.deepEqual(g.stopSides, ["right", "left", "right", "left"]);
-  assert.equal(g.stopDistances.length, 4);
+  assert.equal(g.stopDistances.length, 3);
+  assert.ok(g.pourDistance > g.stopDistances[2]);
 });
 
 test("buildTourPath rejects a missing required stop", () => {
   const m = nominalMeasurements();
-  m.stops = m.stops.filter((s) => s.key !== "editions");
+  m.stops = m.stops.filter((s) => s.key !== "mapgames");
   assert.equal(buildTourPath(m), null);
 });
 
@@ -94,14 +77,14 @@ test("buildTourPath rejects out-of-order stops", () => {
 
 test("buildTourPath rejects a gap too small for a crossing", () => {
   const m = nominalMeasurements();
-  // 20px gap between editions and geodetective (< 32px minimum).
-  m.stops[2] = { key: "geodetective", rect: rect(20, 540, 370, 800) };
+  // 20px gap between Map Games and journal (< 32px minimum).
+  m.stops[2] = { key: "journal", rect: rect(20, 540, 370, 800) };
   assert.equal(buildTourPath(m), null);
 });
 
 test("buildTourPath rejects when an interactive crowds the gutter", () => {
   const m = nominalMeasurements();
-  // A button hugging the left edge beside the editions stop: the left
+  // A button hugging the left edge beside the Map Games stop: the left
   // gutter run would pass within 16px of it.
   m.interactives = [
     ...m.interactives,

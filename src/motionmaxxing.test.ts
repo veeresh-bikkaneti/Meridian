@@ -277,8 +277,8 @@ describe("M6 — edition-card press feedback", () => {
     assert.ok(tap, "withCardTap missing");
     assert.match(tap![0], /playCardTap\(\);\s*open\(\);/s, "tap sound then immediate open()");
     assert.ok(!/setTimeout|requestAnimationFrame/.test(tap![0]), "no timer in the click path");
-    // TD-06.16: the v5 edition rows live in Choose (choose.tsx) now.
-    const choose = read("src/components/choose.tsx");
+    // The v5 edition rows live on the Map Games shelf now.
+    const choose = read("src/components/map-games-shelf.tsx");
     assert.ok(choose.includes('onClick={onState}'), "v5 edition rows wire onClick directly (State)");
     assert.ok(choose.includes('onClick={onCountry}'), "v5 edition rows wire onClick directly (Country)");
     assert.ok(choose.includes('onClick={onGlobe}'), "v5 edition rows wire onClick directly (Globe)");

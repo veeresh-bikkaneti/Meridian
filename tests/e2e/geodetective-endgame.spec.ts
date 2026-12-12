@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * GeoDetective End game E2E (owner ruling, 2026-11-07).
@@ -35,6 +35,7 @@ test.beforeEach(async ({ context }) => {
 /** Open the GeoDetective; `puzzle` pins the deal via the ?loop-puzzle= seam. */
 async function openLoop(page: import("playwright/test").Page, puzzle?: string) {
   await page.goto(puzzle ? `${BASE}?loop-puzzle=${puzzle}` : BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("article", { name: /Clue 1: Geography/ })).toBeVisible({ timeout: 30_000 });
@@ -140,6 +141,7 @@ for (const viewport of [
 
     // Done leaves to Home, which offers resume for the preserved case.
     await summary.getByRole("button", { name: "Done" }).click();
+    await openMapGames(page);
     await page.getByRole("button", { name: "GeoDetective: Resume your case" }).click();
     await expect(page.getByRole("article", { name: /Clue 1: Geography/ })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("loop-map")).toBeVisible({ timeout: 30_000 });
@@ -184,6 +186,7 @@ for (const viewport of [
     // Done → Home: NO resume variant — the case cannot come back.
     await summary.getByRole("button", { name: "Done" }).click();
     await expect(page.getByRole("button", { name: "GeoDetective: Resume your case" })).toHaveCount(0);
+    await openMapGames(page);
     await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
     await expect(page.getByRole("article", { name: /Clue 1: Geography/ })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText("Guess 1 of 5")).toBeVisible();
@@ -226,6 +229,7 @@ test("a case closed after a pause-end counts once, and ending from a reveal coun
   // Done → Home → reopen: the finished case's reveal is still there;
   // Next mystery deals a new case from the deck.
   await summary.getByRole("button", { name: "Done" }).click();
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByText("🎯 You found it!")).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "🔎 Next mystery" }).click();
@@ -261,6 +265,7 @@ test("a case closed after a pause-end counts once, and ending from a reveal coun
   // Done → resume the preserved case and lose it with Open Water
   // taps (one guess already made; four distinct ocean spots remain).
   await summary.getByRole("button", { name: "Done" }).click();
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Resume your case" }).click();
   await expect(page.getByText("Guess 2 of 5")).toBeVisible({ timeout: 30_000 });
   for (const [lon, lat] of [

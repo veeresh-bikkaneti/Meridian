@@ -137,6 +137,10 @@ export interface SessionFrameCtx {
   // Registry screens.
   setLoopOpen: (open: boolean) => void;
   setColdTrailOpen: (open: boolean) => void;
+  /** Clear the Map Games shelf flag: a child's header Home (and the
+   *  run summary's done) goes straight Home, never back to the shelf.
+   *  Browser Back still pops to the shelf through the hash stack. */
+  setMapGamesOpen: (open: boolean) => void;
   setCelebration: (spec: CelebrationSpec) => void;
   // Subjects branch.
   getAgeGroup: typeof AgeProfile.getAgeGroup;
@@ -196,8 +200,14 @@ type ScreenWithSessionCallbacks = LazyExoticComponent<
 // One closer per shell flag. A module names the flag it releases;
 // adding a flag means one entry here, not a screen-id ternary.
 const releaseOpenFlag: Record<string, (ctx: SessionFrameCtx) => void> = {
-  loopOpen: (ctx) => ctx.setLoopOpen(false),
-  coldTrailOpen: (ctx) => ctx.setColdTrailOpen(false),
+  loopOpen: (ctx) => {
+    ctx.setLoopOpen(false);
+    ctx.setMapGamesOpen(false);
+  },
+  coldTrailOpen: (ctx) => {
+    ctx.setColdTrailOpen(false);
+    ctx.setMapGamesOpen(false);
+  },
 };
 
 /**
@@ -230,16 +240,20 @@ export function fillSessionFrame(
         onTutorialAdvance={ctx.setTutorial}
         onTutorialEnd={ctx.endTutorial}
         onEditions={() => {
-          // Back to the picker WITHOUT ending the game: the session (and
-          // its score) stays alive across the edition switch.
+          // The in-game Home control goes Home — never to the Map
+          // Games shelf underneath, however the run was opened —
+          // WITHOUT ending the game: the session (and its score)
+          // stays alive. Browser Back is the way back to the shelf.
           ctx.setStartError(null);
           ctx.clearDrop();
           ctx.setRun(null);
           ctx.setMenu(null);
+          ctx.setMapGamesOpen(false);
         }}
         onChallengeDone={ctx.handleChallengeDone}
         onChallengeRetry={(route) => ctx.startPendingChallenge(route)}
         onSummaryDone={() => {
+          ctx.setMapGamesOpen(false);
           // End game already ended the session; drop it and go home.
           // 3C focus return rides the landHomeFocusRef effect: the flag
           // below arms it, and the effect retries after every commit,

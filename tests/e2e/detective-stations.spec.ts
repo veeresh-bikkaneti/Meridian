@@ -1,7 +1,7 @@
 import { test, expect } from "playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 import {
   ACK_POOL,
   assertSubsequence,
@@ -93,6 +93,7 @@ test("Capitals case via the shelf: duet → clue 1 → ack → decode, Watson at
   );
 
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

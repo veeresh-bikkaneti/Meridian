@@ -7,6 +7,7 @@ import {
   readPhase,
   readQuestion,
   dismissTileOverlayIfPresent,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -83,6 +84,7 @@ function gateOpener(): { gate: Promise<void>; open: () => void } {
 async function startEasyGlobeRun(page: Page, openFlags?: () => void): Promise<void> {
   await page.goto(APP_NO_IDLE);
   await pickBand(page, "Easy");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   openFlags?.();
   await expect(page.locator(".satellite-map")).toBeVisible();

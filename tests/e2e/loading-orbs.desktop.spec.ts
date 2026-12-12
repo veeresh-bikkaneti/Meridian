@@ -1,6 +1,6 @@
 import { test, expect } from "playwright/test";
 import type { Browser, BrowserContext, Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Loading-orbs runtime-path E2E (built Pages artifact, base /Meridian/).
@@ -130,7 +130,8 @@ test("reduced motion: static disc with no orb; GeoDetective film card shows its 
     // Film card path: the still renders directly — no video element,
     // no loading orb (the film component has no orb), and the still
     // actually decodes.
-    const card = page.getByTestId("tour-stop-geodetective");
+    await openMapGames(page);
+    const card = page.getByTestId("shelf-geodetective");
     await card.scrollIntoViewIfNeeded();
     await expect(card.locator("video")).toHaveCount(0);
     await expect(card.locator(".hv5-lazy-orb")).toHaveCount(0);
@@ -205,6 +206,7 @@ test("film error lands Cold Trail on its still and no fallback UI appears", asyn
     },
   );
   await gotoHome(page, 1280);
+  await openMapGames(page);
   const card = page.locator(".hv5-dispatch");
   await card.scrollIntoViewIfNeeded();
   // The film gives up and the still takes the slot.

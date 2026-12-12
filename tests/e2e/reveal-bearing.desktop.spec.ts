@@ -11,6 +11,7 @@ import {
   dismissTileOverlayIfPresent,
   spotViewportPoint,
   tapHitsMap,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -96,6 +97,7 @@ async function settledSpot(page: Page): Promise<{ x: number; y: number }> {
 
 async function startCountryRun(page: Page, country: string): Promise<void> {
   await page.goto(APP);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await expect(page.getByRole("heading", { name: "Country" })).toBeVisible();
   await page.getByRole("button", { name: country }).click();
@@ -197,6 +199,7 @@ test("state edition: miss carries the bearing; hit carries none", async ({
 }) => {
   // Nebraska drill-down (same path as the pin-compare state test).
   await page.goto("http://127.0.0.1:4123/Meridian/");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await expect(page.getByRole("heading", { name: "State" })).toBeVisible();
   await page.getByRole("button", { name: "United States" }).click();
@@ -266,6 +269,7 @@ test("globe edition: miss headline carries the bearing, PR #58 line intact", asy
   page,
 }) => {
   await page.goto(APP);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await dismissTileOverlayIfPresent(page);
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 60_000 });

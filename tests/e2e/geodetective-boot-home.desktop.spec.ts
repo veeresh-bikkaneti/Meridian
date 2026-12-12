@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 import {
   fixedInstant,
   loadHome,
@@ -116,6 +116,7 @@ test("(B7) tapping in after a flagged boot resumes the saved loop without re-dea
 
   const before = await loopStore(page);
 
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Resume your case" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,
