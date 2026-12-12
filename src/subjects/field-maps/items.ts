@@ -13,7 +13,8 @@
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
 import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
 
-export { SubjectItemSchema } from "../math/items.ts";
+export { SubjectItemSchema, toAnswerEntry, toUnitItem } from "../math/items.ts";
+import { toUnitItem } from "../math/items.ts";
 export type { SubjectItem, SubjectAnswer };
 
 export const FIELD_MAPS_RECORDS: SubjectItem[] = [
@@ -366,38 +367,6 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     leadPolicy: "answer-not-in-lead",
   },
 ];
-
-export function toUnitItem(record: SubjectItem): UnitItem {
-  return {
-    id: record.id,
-    group: record.group,
-    objective: record.objective,
-    standard:
-      record.standard === "UNVERIFIED"
-        ? "UNVERIFIED"
-        : { code: record.standard.code, source: record.standard.source },
-    why: record.why,
-    buildsOn: [...record.buildsOn],
-    useElsewhere: [...record.useElsewhere],
-  };
-}
-
-export function toAnswerEntry(record: SubjectItem): SubjectAnswer {
-  return projectAnswer(record.answer);
-}
-
-function projectAnswer(answer: SubjectAnswer): SubjectAnswer {
-  const out: SubjectAnswer = {
-    prompt: answer.prompt,
-    choices: [...answer.choices],
-    correct: answer.correct,
-    derivation: answer.derivation,
-  };
-  if (answer.value !== undefined) out.value = answer.value;
-  if (answer.kind !== undefined) out.kind = answer.kind;
-  if (answer.followUp !== undefined) out.followUp = projectAnswer(answer.followUp);
-  return out;
-}
 
 export function fieldMapsUnits(): UnitItem[] {
   return FIELD_MAPS_RECORDS.map(toUnitItem);

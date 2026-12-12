@@ -27,3 +27,13 @@ Dark. `released` is false. Scene coverage skips the subject. The validator runs 
 - Closed contour loops as hilltops are not an item. The USGS pages checked for this pass do not state that rule.
 - Choice items have no map picture yet. The dial is the only drawn graphic. Pictures for the other items can land with the clue scenes.
 - The board refresh is what adds a Field Maps card. This branch does not touch the board.
+
+- Dedupe round: merged main 23ce9dcc in (no rebase) and deleted
+  the 8 copied helpers the duplicate-helper guard flagged.
+  `toUnitItem`/`toAnswerEntry`/`projectAnswer` come from
+  `../math/items.ts` (re-exported); the 5 validator helpers are
+  imported from `src/subjects/kit/validate-helpers.ts`, the
+  shared kit extraction landed with the #715 dedupe (identical
+  file, so the two branches converge cleanly). Baseline rows
+  swap `math/validate.ts` for `kit/validate-helpers.ts` at the
+  same group sizes.

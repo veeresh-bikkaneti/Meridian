@@ -6,99 +6,21 @@
  * current year, unique ids, known media ids, and — for every computed
  * item — the stored answer equals field-math.ts (via expected.ts).
  *
- * Giveaway and year checks mirror scripts/lint-subject-leads.mjs.
+ * Giveaway, year, media-registry and child-string helpers are
+ * imported from ../kit/validate-helpers.ts, the shared originals.
  */
-import { readFileSync, readdirSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FIELD_MAPS_RECORDS, SubjectItemSchema } from "./items.ts";
 import type { SubjectItem } from "./items.ts";
 import { computedFollowUp, computedMain, promptGivens } from "./expected.ts";
-
-const HERE = dirname(fileURLToPath(import.meta.url));
-const REPO = join(HERE, "..", "..", "..");
-
-const PIN_YEAR = 2091;
-
-function findLiteralYear(text: string): string | null {
-  const undated = String(text ?? "").replace(/\b\d{4}-\d{2}-\d{2}\b/g, " ");
-  for (const m of undated.matchAll(/(?<![\d.,])20[2-9]\d(?![\d,])/g)) {
-    if (Number(m[0]) !== PIN_YEAR) return m[0];
-  }
-  return null;
-}
-
-const STOP = new Set([
-  "the", "a", "an", "of", "and", "or", "in", "on", "at", "to", "it", "is",
-  "they", "them", "this", "that", "with", "for", "from", "by", "one", "same",
-  "does", "not", "now",
-]);
-
-const tokens = (text: string): string[] =>
-  String(text ?? "")
-    .toLowerCase()
-    .replace(/[’']/g, "")
-    .replace(/(\d),(\d)/g, "$1$2")
-    .match(/[a-z]+|\d+(?:\.\d+)?/g) ?? [];
-
-function findGiveaway(lead: string, answer: SubjectItem["answer"]): string | null {
-  if (!answer || typeof answer.correct !== "string") return null;
-  const others = new Set(
-    (answer.choices ?? []).filter((c) => c !== answer.correct).flatMap(tokens),
-  );
-  const asked = new Set(tokens(answer.prompt));
-  const leadTokens = new Set(tokens(lead));
-  const mine = new Set(tokens(answer.correct));
-  const posesOptions = (answer.choices ?? [])
-    .filter((c) => c !== answer.correct)
-    .flatMap(tokens)
-    .some((t) => !STOP.has(t) && !mine.has(t) && !asked.has(t) && t.length >= 4 && leadTokens.has(t));
-  if (posesOptions) return null;
-  for (const t of tokens(answer.correct)) {
-    if (STOP.has(t) || others.has(t) || asked.has(t)) continue;
-    if (!/^\d/.test(t) && t.length < 4) continue;
-    if (leadTokens.has(t)) return t;
-  }
-  return null;
-}
-
-let clipIds: Set<string> | null = null;
-let stillIds: Set<string> | null = null;
-
-function loadClipIds(): Set<string> {
-  if (!clipIds) {
-    const manifest = JSON.parse(
-      readFileSync(join(REPO, "public", "videos", "journal-manifest.json"), "utf8"),
-    ) as { movies?: Record<string, unknown> };
-    clipIds = new Set(Object.keys(manifest.movies ?? {}));
-  }
-  return clipIds;
-}
-
-function loadStillIds(): Set<string> {
-  if (!stillIds) {
-    stillIds = new Set(
-      readdirSync(join(REPO, "public", "images", "journal"))
-        .filter((name) => name.endsWith(".webp"))
-        .map((name) => name.slice(0, -".webp".length)),
-    );
-  }
-  return stillIds;
-}
-
-function childStrings(record: SubjectItem): string[] {
-  const out: string[] = [record.why];
-  const walk = (answer: SubjectItem["answer"]): void => {
-    out.push(answer.prompt, answer.correct, answer.derivation, ...answer.choices);
-    if (answer.followUp) walk(answer.followUp);
-  };
-  walk(record.answer);
-  return out;
-}
-
-function findGiveawayIn(lead: string, answer: SubjectItem["answer"]): string | null {
-  return findGiveaway(lead, answer) ?? (answer.followUp ? findGiveawayIn(lead, answer.followUp) : null);
-}
+import {
+  childStrings,
+  findGiveawayIn,
+  findLiteralYear,
+  loadClipIds,
+  loadStillIds,
+} from "../kit/validate-helpers.ts";
 
 function textHasNumber(text: string, value: number): boolean {
   const flat = text.replace(/(\d),(\d)/g, "$1$2");
