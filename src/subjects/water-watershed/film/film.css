@@ -1,0 +1,32 @@
+/* WaterFilm — one slow water-flow keyframe, CSS only. The
+   flow runs only in the solved phase and never under
+   reduced motion, so nothing moves before the child has
+   answered, and nothing moves at all for reduced motion.
+   One dash cycle takes well over a second: nothing here
+   flashes anywhere near three times a second. */
+
+.ww-film {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ww-film .ww-flow {
+  stroke-dasharray: 10 8;
+}
+
+.ww-film.ww-solved:not(.ww-reduced) .ww-flow {
+  animation: ww-flow-drift 2.4s linear infinite;
+}
+
+@keyframes ww-flow-drift {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ww-film .ww-flow {
+    animation: none;
+  }
+}

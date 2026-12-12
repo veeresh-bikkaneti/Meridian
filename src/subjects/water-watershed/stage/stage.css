@@ -1,0 +1,112 @@
+/* Water flow trace — the height-grid board. Every cell is a
+   fingertip target (44px minimum, both directions) with dark
+   ink text on a pale cell, so the contrast floor holds in
+   every state. The board never moves a cell by itself: there
+   is no animated travel, and the reduced marker below pins
+   that stillness the way the soil stage pins it. */
+
+.ww-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.ww-question {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #14232e;
+}
+
+.ww-keys {
+  margin: 0;
+  font-size: 14px;
+  color: #3d4f5e;
+}
+
+.ww-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(44px, 1fr));
+  gap: 8px;
+  max-width: 340px;
+}
+
+.ww-cell {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 2px;
+  font-size: 16px;
+  color: #14232e;
+  background: #f4f8fb;
+  border: 2px solid #22303c;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ww-cell:focus-visible {
+  outline: 3px solid #14532d;
+  outline-offset: 2px;
+}
+
+.ww-cell.ww-path {
+  background: #dbeafe;
+}
+
+.ww-cell.ww-current {
+  background: #14532d;
+  color: #ffffff;
+}
+
+.ww-cell.ww-outlet {
+  border-style: dashed;
+}
+
+.ww-height {
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ww-tag {
+  font-size: 11px;
+  line-height: 1.1;
+}
+
+.ww-hint {
+  margin: 0;
+  min-height: 20px;
+  font-size: 15px;
+  color: #14232e;
+  background: #fef3c7;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.ww-hint:empty {
+  background: transparent;
+  padding: 4px 8px;
+}
+
+.ww-win {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #14532d;
+}
+
+.ww-note {
+  margin: 0;
+  font-size: 14px;
+  color: #3d4f5e;
+}
+
+.ww-stage[data-reduced="true"] .ww-cell,
+.ww-stage[data-reduced="true"] .ww-height,
+.ww-stage[data-reduced="true"] .ww-tag {
+  transition: none;
+}
