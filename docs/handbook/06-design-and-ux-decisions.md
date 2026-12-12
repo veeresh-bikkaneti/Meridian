@@ -96,8 +96,10 @@ state is real ("Resume your case · 🔥 streak", "Review N misses"),
 and opens the lazy shelf at `#map-games`: a living-globe hero over
 the four game cards, each with its own resume truth (Expeditions
 Continue, GeoDetective streak, Cold Trail case + stars, Review due
-count). Browser Back from a child game pops to the shelf; a child's
-header Home goes straight Home. Capitals & Flags still has no card
+count). Browser Back from a child game pops to the shelf, and so
+does end-of-flow Done for a shelf-opened game; a child's header
+Home goes straight Home. The header MAP GAMES nav opens the shelf
+directly (JOIN THE JOURNEY still scrolls to the umbrella card). Capitals & Flags still has no card
 (owner ruling 2026-11-05) — it remains a deck inside GeoDetective
 and Cold Trail.
 

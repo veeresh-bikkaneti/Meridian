@@ -98,6 +98,28 @@ test("Shelf: four cards, globe hero, no Capitals card, Back to Home", async ({ p
   await expect(page).toHaveURL(/#home$/);
 });
 
+test("Header MAP GAMES nav opens the shelf, not a scroll to the card", async ({ page }) => {
+  await openHome(page);
+  await page.getByRole("button", { name: "MAP GAMES", exact: true }).click();
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#map-games$/);
+});
+
+test("Expeditions from shelf: End game Done returns to the shelf", async ({ page, context }) => {
+  await seedBand(context);
+  await openHome(page);
+  await openMapGames(page);
+  await page.getByRole("button", { name: /Play the globe/ }).click();
+  await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "End game" }).click();
+  const dialog = page.getByRole("dialog", { name: "Game summary" });
+  await expect(dialog).toBeVisible({ timeout: 30_000 });
+  await dialog.getByRole("button", { name: "Done" }).click();
+  // Done lands where Back would: the shelf the run was opened from.
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#map-games$/);
+});
+
 test("Shelf deep link opens the shelf; header Home goes Home", async ({ page }) => {
   await page.goto(`${APP_URL}#map-games`);
   await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });

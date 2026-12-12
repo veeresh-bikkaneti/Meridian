@@ -357,9 +357,8 @@ export function Choose({
         style={rise(0)}
         nav={
           <>
-            <button type="button" className="site-header-nav-link" data-nav-section="home-map-games" onClick={() => scrollTo("home-map-games")}>
+            <button type="button" className="site-header-nav-link" onClick={onMapGames}>
               MAP GAMES
-              <svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" fill="none" strokeWidth="1.5" /></svg>
             </button>
             <button type="button" className="site-header-nav-link" data-nav-section="home-about" onClick={() => scrollTo("home-about")}>ABOUT</button>
             <Link to="/contact" className="site-header-nav-link" data-testid="nav-contact-link">CONTACT</Link>

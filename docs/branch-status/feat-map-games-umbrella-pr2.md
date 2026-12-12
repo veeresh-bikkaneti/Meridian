@@ -1,7 +1,8 @@
 # feat/map-games-umbrella-pr2
 
-Stacked on feat/map-games-umbrella (PR #718); retarget to main after
-#718 merges. Draft only — no merge, no ready without the owner.
+Updated onto main after #718 merged (squash d191a84e): merge commit
+keeps #718's cure/guards and this branch's hero accuracy work.
+Draft only — no merge, no ready without the owner.
 
 - [x] Home hero globe accuracy: shared Natural Earth land-110m skin
       builder, landmarks at true coordinates (0.55x), Sphinx omitted
@@ -12,5 +13,11 @@ Stacked on feat/map-games-umbrella (PR #718); retarget to main after
       reviewMediaForBand prop, dead shelf startDist, dead
       .hv5-actions tap-target selector repointed to the header JOIN
       button; drawnLat/drawnLon nudges deleted from the contract.
+- [x] Seat nits: End game Done returns to the shelf for a
+      shelf-opened game (Expeditions + GeoDetective; header Home
+      still goes straight Home); header MAP GAMES nav opens the
+      shelf instead of scrolling to the card. First-visit banner
+      overlay left as the owner-ruled seat (z-order correct;
+      reseating is a layout change needing a mockup).
 - [x] BEGIN EXPLORING left direct-to-Globe (owner ruling pending).
-- [ ] Gates + captures recorded in the PR body.
+- [ ] Gates + captures recorded in the PR body / build comment.

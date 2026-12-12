@@ -42,12 +42,16 @@ type GeoDetectiveHostProps = ComponentProps<
   (typeof import("@/game/loop/LoopScreen"))["LoopScreen"]
 >;
 
-export function GeoDetectiveHost({ onLeave, onCelebrate }: GeoDetectiveHostProps): JSX.Element {
+export function GeoDetectiveHost({ onLeave, onDone, onCelebrate }: GeoDetectiveHostProps): JSX.Element {
   return (
     <LoopScreen
       onLeave={() => {
         writeLoopOpen(false);
         onLeave();
+      }}
+      onDone={() => {
+        writeLoopOpen(false);
+        onDone();
       }}
       onCelebrate={onCelebrate}
     />
