@@ -2,8 +2,8 @@
 
 **Status:** PROPOSED (merged to main by the owner, 2026-11-10). Owner approval is
 the per-PR merge word. Nothing here reverses an owner decision already made:
-religion, pilgrimage and mythology stay out; no biology anywhere (reconfirmed
-by the owner 2026-11-10); the scientist
+religion, pilgrimage and mythology stay out; no biology anywhere except NCF-Envirothon Wildlife (reconfirmed
+by the owner 2026-11-10; lifted for Wildlife by the owner 2026-12-12); the scientist
 seat stays with the disclosed Spatial Data Scientist persona; every spec stays
 GATED on educator sign-off; only the math definition work and the Phase 0 split
 are approved to build.
@@ -123,7 +123,8 @@ Every item that a child plays or watches carries one objective in this form:
     math definition spec).
   - Physics and chemistry: NGSS performance expectations, physical science only
     (and earth-science codes where an environment link uses them). No
-    life-science codes: no biology anywhere (owner, 2026-11-10).
+    life-science codes: no biology in these subjects (owner, 2026-11-10; lifted for
+    NCF-Envirothon Wildlife only, owner, 2026-12-12).
   - Geography, history, social studies, journal stories: the C3 Framework
     (Geography and History dimensions) and, for geography, the National
     Geography Standards.
