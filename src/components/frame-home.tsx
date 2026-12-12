@@ -135,11 +135,17 @@ export interface HomeFrameCtx {
  * Home. The session filler has already returned false.
  */
 export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
+  // Back/Home from a menu or region list lands on Home proper:
+  // the menu closes and the shelf does not reopen behind it.
+  const goHome = () => {
+    ctx.setMenu(null);
+    ctx.setMapGamesOpen(false);
+  };
   if (ctx.menu?.kind === "challengeRegions") {
     frame.screen = "challengeRegions";
     frame.content = (
       <>
-        <EndOfFlowHome onHome={() => { ctx.setMenu(null); ctx.setMapGamesOpen(false); }} variant="secondary" />
+        <EndOfFlowHome onHome={goHome} variant="secondary" />
         <ChallengeMenu
           notice={ctx.challengeBootNoticeEl}
           pickError={ctx.challengePickError}
@@ -167,7 +173,7 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         regions={regions}
         notice={<>{ctx.challengeBootNoticeEl}{ctx.loadNotice}</>}
         kind="home"
-        onBack={() => { ctx.setMenu(null); ctx.setMapGamesOpen(false); }}
+        onBack={goHome}
         onChoose={(region) => {
           const subdivisions = ADMIN1_BY_COUNTRY[region.id] ?? [];
           if (subdivisions.length > 0) {
@@ -200,7 +206,7 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         subtitle="Choose a country, then one of its states."
         regions={regions}
         kind="home"
-        onBack={() => { ctx.setMenu(null); ctx.setMapGamesOpen(false); }}
+        onBack={goHome}
         onChoose={(region) =>
           ctx.setMenu({ kind: "admin1", countryId: region.id, countryName: region.name, from: "states" })
         }
@@ -226,7 +232,7 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         }}
         kind="back"
         onBack={() => ctx.setMenu({ kind: menu.from })}
-        onHome={() => { ctx.setMenu(null); ctx.setMapGamesOpen(false); }}
+        onHome={goHome}
         onChoose={(region) => ctx.openRun("state", region.id, region.name, ctx.difficultyChoice)}
       />
     );
