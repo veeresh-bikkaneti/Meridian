@@ -1,7 +1,7 @@
 import { test, expect, type BrowserContext, type CDPSession, type Page, type Route } from "playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { serveBuiltArtifact, readPhase } from "./helpers";
+import { serveBuiltArtifact, readPhase, openMapGames } from "./helpers";
 import {
   closeEntry,
   expectPlaying,
@@ -41,6 +41,7 @@ async function startRound(page: Page): Promise<void> {
   // zoom settle) need real time, so resume from the fixed instant —
   // the 30 min journal window still cannot cross during the test.
   await page.clock.resume();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect.poll(() => readPhase(page), { timeout: 30_000 }).toBe("aim");
 }
@@ -537,6 +538,7 @@ test("(xi) entering GeoDetective triggers prefetch for the current entry", async
   expect(media).toEqual([]);
   expect(manifest).toEqual([]);
 
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,

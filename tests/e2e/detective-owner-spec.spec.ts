@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 import {
   ACK_POOL,
   BASE,
@@ -46,6 +46,7 @@ async function seedBand(context: BrowserContext, band: "8-10" | "11-13") {
 
 async function openCase(page: Page, index: number) {
   await page.goto(`${BASE}?loop-puzzle=${index}`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({
     timeout: 30_000,

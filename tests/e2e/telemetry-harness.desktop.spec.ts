@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { collectTelemetry, serveBuiltArtifact, type TelemetryLedger } from "./helpers";
+import { collectTelemetry, serveBuiltArtifact, type TelemetryLedger, openMapGames } from "./helpers";
 
 /**
  * Harness self-test (G1): positive proof the telemetry ledger records.
@@ -23,6 +23,7 @@ test.beforeEach(async ({ context }) => {
  *  for the home UI first — the handlers are installed by the app's boot
  *  effect, and a throw before that is legitimately never captured. */
 async function forceJsError(page: import("playwright/test").Page): Promise<void> {
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 30_000,
   });
@@ -50,6 +51,7 @@ test("A: forced js_error is recorded by the stub, and nothing escapes", async ({
 
 test("B: a plain boot produces no escapes", async ({ page }) => {
   await page.goto(APP_URL);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 30_000,
   });

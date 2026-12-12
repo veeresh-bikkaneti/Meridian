@@ -9,6 +9,7 @@ import {
   clickNextPlace,
   nextPlaceButton,
   resultCard,
+  openMapGames,
 } from "./helpers";
 import { answerMissRecorded, readDropPlaceId } from "./globe-band-helpers";
 
@@ -199,6 +200,7 @@ async function reachEasyCelebration(page: Page): Promise<void> {
     [EASY_KEY, easyBandIds.filter((id) => id !== keep.id)] as [string, string[]],
   );
   await pickDifficulty(page, "Easy");
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expectAim(page);
   expect((await readRunFull(page)).poolIds).toEqual([keep.id]);
@@ -284,6 +286,7 @@ test.describe("globe Medium promotion while offline (globeTierSplit on)", () => 
     );
 
     // "Play the globe" now lands on a Medium question.
+    await openMapGames(page);
     await page.getByRole("button", { name: "Play the globe" }).click();
     await expectAim(page);
     await expect(failBox).toBeHidden();

@@ -160,3 +160,29 @@ export const LANDMARKS: readonly LandmarkSpec[] = [
 
 /** Colosseum restyle (contract 3.4/3.6 item 5): dark arch inset colour. */
 export const COLOSSEUM_ARCH_COLOR = 0x4a3421;
+
+/**
+ * Which landmarks a globe variant pictures, and where. The shelf
+ * globe (accuracy contract) stands every landmark at its TRUE
+ * lat/lon — the home canon's drawn-at nudges put Niagara in the
+ * Atlantic and the Acropolis in the Aegean. The Sphinx sits 0.5 km
+ * from the Pyramids: both cannot be pictured at globe scale, so
+ * the shelf omits it rather than moving it. The Home hero keeps
+ * the drawn-at spots and the full canon.
+ */
+export function landmarkSpot(
+  lm: LandmarkSpec,
+  shelfTrue: boolean,
+): { lat: number; lon: number } {
+  return shelfTrue
+    ? { lat: lm.lat, lon: lm.lon }
+    : { lat: lm.drawnLat, lon: lm.drawnLon };
+}
+
+export function landmarkSpots(
+  shelfTrue: boolean,
+): Array<{ lm: LandmarkSpec; lat: number; lon: number }> {
+  return LANDMARKS.filter((lm) => !(shelfTrue && lm.id === "sphinx")).map(
+    (lm) => ({ lm, ...landmarkSpot(lm, shelfTrue) }),
+  );
+}

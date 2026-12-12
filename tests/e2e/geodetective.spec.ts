@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { loopNameIndex, openMysteryPlaceId, serveBuiltArtifact } from "./helpers";
+import { loopNameIndex, openMysteryPlaceId, serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * GeoDetective unlimited-mode deploy-gate E2E.
@@ -39,6 +39,7 @@ test.beforeEach(async ({ context }) => {
 /** Open the GeoDetective; `puzzle` pins the deal via the ?loop-puzzle= seam. */
 async function openLoop(page: import("playwright/test").Page, puzzle?: string) {
   await page.goto(puzzle ? `${BASE}?loop-puzzle=${puzzle}` : BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({ timeout: 30_000 });
   // The first clue card is visible once the clue file loads.
@@ -384,12 +385,14 @@ test("reload mid-game lands on Home; tapping in resumes the open mystery without
   await page.reload();
   // B7 (owner ruling, 2026-11-09): the reload lands on Home — the
   // persisted loop-open flag no longer auto-opens GeoDetective.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "GeoDetective: Resume your case" })).toBeVisible({
     timeout: 30_000,
   });
   await expect(page.getByTestId("loop-map")).toHaveCount(0);
 
   // Tapping in resumes the in-progress mystery, not a reset.
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Resume your case" }).click();
   await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible();
   await expect(page.getByRole("article", { name: /Clue 1: Geography/ })).toBeVisible();
@@ -418,6 +421,7 @@ test("reload on a finished reveal lands on Home; tapping in re-renders the revea
 
   await page.reload();
   // B7: the reload lands on Home, not on the reveal.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "GeoDetective: Solve a mystery" })).toBeVisible({
     timeout: 30_000,
   });
@@ -425,6 +429,7 @@ test("reload on a finished reveal lands on Home; tapping in re-renders the revea
 
   // Tapping in re-renders the finished-but-unacknowledged reveal:
   // same mystery acknowledged, streak intact.
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByText("🎯 You found it!")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("Solved in 1 of 5 guesses.")).toBeVisible();
@@ -452,9 +457,11 @@ test("bestStreak persists across a reload: win raises the best, the best survive
 
   await page.reload();
   // B7: the reload lands on Home; the reveal re-renders on tap-in.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "GeoDetective: Solve a mystery" })).toBeVisible({
     timeout: 30_000,
   });
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByText("🎯 You found it!")).toBeVisible({ timeout: 30_000 });
   const afterReload = await loopStore(page);
@@ -472,8 +479,10 @@ test("leave and return: menu shows the resume variant; reload doesn't hijack", a
 
   // Leave explicitly: the menu offers to resume the case.
   await page.getByRole("button", { name: "Meridian home", exact: true }).click();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "GeoDetective: Resume your case" })).toBeVisible();
   await page.reload();
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "GeoDetective: Resume your case" })).toBeVisible({
     timeout: 30_000,
   });
@@ -482,6 +491,7 @@ test("leave and return: menu shows the resume variant; reload doesn't hijack", a
   await expect(page.getByRole("combobox", { name: "Search the map" })).toHaveCount(0);
 
   // Resuming restores the in-progress mystery.
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Resume your case" }).click();
   await expect(page.getByRole("article", { name: /Clue 1: Geography/ })).toBeVisible({
     timeout: 30_000,

@@ -5,6 +5,7 @@ import {
   dismissTileOverlayIfPresent,
   dropButton,
   tapHitsMap,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -86,6 +87,7 @@ test("starting a run lazy-loads the map chunk; pin drop + reveal work", async ({
   ).toBeVisible();
   expect(mapChunkRequested(seen)).toBe(false);
 
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   // The map chunk is fetched only now, on run start.
   await expect
@@ -133,6 +135,7 @@ test("chunk-load failure shows the retry card; Try again reloads and the map mou
     page.getByRole("button", { name: "Play the globe" }),
   ).toBeVisible();
 
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   const alert = page.getByRole("alert");
   // (Regex sidesteps the typographic apostrophe in "Couldn't".)

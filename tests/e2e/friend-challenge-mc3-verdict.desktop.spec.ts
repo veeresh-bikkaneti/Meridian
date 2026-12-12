@@ -17,6 +17,7 @@ import {
   tapHitsMap,
   MC3_RUN_KEY,
   RUN_KEY,
+  openMapGames,
 } from "./helpers";
 import {
   encodeChallenge3,
@@ -771,6 +772,7 @@ test.fixme("summary mint: a scored normal run's exact share carries a winner blo
 }) => {
   await routeFlags(context, { friendChallenges: true, learningOutcomes: true });
   await page.goto(`${APP_URL}?idle-ms=3600000`);
+  await openMapGames(page);
   await page.getByRole("button", { name: "State" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: /Nebraska/ }).click();

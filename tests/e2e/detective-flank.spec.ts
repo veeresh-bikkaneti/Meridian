@@ -26,7 +26,7 @@
  * Screenshots land in the test's own output folder (test-results/).
  */
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 import {
   AuditTrail,
   detectivePlays,
@@ -51,6 +51,7 @@ test.beforeEach(async ({ context }) => {
  * stage (CASE_OPEN, before the questions load) is still on screen. */
 async function openCaseOnBench(page: Page, index: number) {
   await page.goto(`${BASE}?loop-puzzle=${index}`);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();
@@ -330,6 +331,7 @@ test.skip("Listen first tap plays the held clue sequence (tap mode, 390)", async
   // heading unlock taps, no other clicks — the "Solve a mystery"
   // click lands before the host (and its player) mounts.
   await page.goto(`${BASE}?loop-puzzle=137`);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

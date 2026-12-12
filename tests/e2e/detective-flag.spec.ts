@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Detective flag wiring (U9): the Holmes & Watson pair sits behind
@@ -48,6 +48,7 @@ async function fulfillFlags(
 
 async function openCase(page: import("playwright/test").Page) {
   await page.goto(APP);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

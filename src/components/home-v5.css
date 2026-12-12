@@ -1837,3 +1837,83 @@ body:has(.home-v5) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Map Games umbrella card (Style 1 Chips): collage of the games' own
+   stills in the card-picture slot, the four names, and direct-tap
+   resume/review chips. Chips sit above the stretched CTA layer so
+   they stay tappable; the rest of the card opens the shelf. */
+.home-v5 .mg-collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
+  width: calc(100% + 56px);
+  max-width: none;
+  aspect-ratio: 21 / 10;
+  margin: -26px -28px 18px;
+  overflow: hidden;
+}
+.home-v5 .mg-collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.home-v5 .mg-collage img:nth-child(1) { object-position: 50% 15%; }
+.home-v5 .mg-collage img:nth-child(2) { object-position: 50% 28%; }
+.home-v5 .mg-collage img:nth-child(3) { object-position: 72% 32%; }
+.home-v5 .hv5-grid2 .hv5-stack .hv5-pic {
+  aspect-ratio: 21 / 10;
+}
+.home-v5 .mg-names {
+  font-weight: 700;
+  color: var(--hv5-ink) !important;
+}
+.home-v5 .mg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  position: relative;
+  z-index: 1;
+}
+.home-v5 .mg-chip-btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--hv5-line-warm);
+  background: #f1ead3;
+  color: var(--hv5-ink);
+  font-family: var(--hv5-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.home-v5 .mg-chip-btn:hover {
+  background: #efe3bc;
+}
+.home-v5 .mg-chip-btn:focus-visible {
+  outline: 3px solid var(--hv5-brown-deep);
+  outline-offset: 2px;
+}
+@media (max-width: 680px) {
+  .home-v5 .hv5-grid2 .hv5-stack .hv5-pic,
+  .home-v5 .mg-collage {
+    aspect-ratio: 21 / 9;
+  }
+  .home-v5 .mg-chip-btn {
+    font-size: 12.5px;
+    padding: 8px 13px;
+  }
+  .home-v5 .mg-names {
+    font-size: 13px;
+  }
+  .home-v5 .mg-chips {
+    margin-top: 10px;
+    gap: 8px;
+  }
+}
+/* The rail now holds the globe alone (Expeditions moved to the
+   shelf): no overlap bleed under it. */
+.home-v5 .hv5-rail .hv5-globe-zone {
+  margin-bottom: 0;
+}

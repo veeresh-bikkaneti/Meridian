@@ -20,6 +20,7 @@ import {
   readQuestion,
   waitForSpotSettle,
   waitForAdmin1Chunk,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -368,6 +369,7 @@ test("state (Nebraska): regression — 'Right state, wrong town!' unchanged", as
   // center tap always lands in Nebraska. The state edition must keep the
   // classic byte-identical line.
   await freshBoot(page);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a state" }).click();
   await expect(page.getByRole("heading", { name: "State" })).toBeVisible();
   await page.getByRole("button", { name: "United States" }).click();

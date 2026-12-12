@@ -17,6 +17,7 @@ import {
   startGlobeRun,
   readPhase,
   APP_NO_IDLE,
+  openMapGames,
 } from "./helpers";
 import {
   flipMapModeToggle,
@@ -55,6 +56,7 @@ test("End game → summary → Done retires the switched notice (#188)", async (
   // from Home WITHOUT reloading (a reload would drop the in-memory
   // notice on its own and make this pin vacuous), then end this
   // session through the summary.
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   // Wait on the aim phase + the End game control itself (what this leg
   // actually uses) — not the map element, whose chunk mount is the

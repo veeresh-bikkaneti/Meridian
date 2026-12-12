@@ -279,8 +279,8 @@ describe("Resume your case", () => {
     assert.ok(!branch.includes("openGeoDetective"), "the subjects branch never runs the detective tap-in");
   });
 
-  it("Home's card asks first only in its resume mode; a fresh deal is not gated", () => {
-    const handler = region(frameHome, 'onLoop={ctx.withCardTap("mystery", () => {', "})}");
+  it("the shared GeoDetective tap-in (Home chip + shelf card) asks first only in its resume mode; a fresh deal is not gated", () => {
+    const handler = region(frameHome, 'const onLoop = ctx.withCardTap("mystery", () => {', "\n  });\n  const onColdTrail");
     assert.ok(
       handler.includes("if (peekLoopProgress().inProgress) {"),
       "the gate keys on a mystery actually being mid-play",

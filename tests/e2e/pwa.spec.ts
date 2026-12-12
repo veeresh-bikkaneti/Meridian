@@ -8,6 +8,7 @@ import {
   commitHit,
   clickNextPlace,
   dismissTileOverlayIfPresent,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -142,6 +143,7 @@ test("PWA: service worker registers, manifest linked, clean console, no bounce",
   });
 
   await page.goto(APP_URL);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible();
 
   // Manifest + icon links point at the static PWA assets (never /__grok/).
@@ -370,6 +372,7 @@ test("PWA: a GeoDetective case in flight defers the update until the case is lef
   test.setTimeout(240_000);
   await page.goto(`${APP_URL}?loop-puzzle=218&idle-ms=3600000`);
   await waitForControlled(page);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();

@@ -10,6 +10,7 @@ import {
   spotViewportPoint,
   tapHitsMap,
   clickNextPlace,
+  openMapGames,
 } from "./helpers";
 import type { Page } from "playwright/test";
 
@@ -211,6 +212,7 @@ async function startTargetedRun(page: Page, target: Target): Promise<void> {
       .click();
   }
   if (target.edition === "state") {
+    await openMapGames(page);
     await page.getByRole("button", { name: "Choose a state" }).click();
     await expect(page.getByRole("heading", { name: "State" })).toBeVisible();
     await page.getByRole("button", { name: "United States" }).click();
@@ -219,6 +221,7 @@ async function startTargetedRun(page: Page, target: Target): Promise<void> {
     ).toBeVisible();
     await page.getByRole("button", { name: target.stateName ?? target.placeName }).click();
   } else {
+    await openMapGames(page);
     await page.getByRole("button", { name: "Choose a country" }).click();
     await expect(page.getByRole("heading", { name: "Country" })).toBeVisible();
     await page.getByRole("button", { name: "United States" }).click();

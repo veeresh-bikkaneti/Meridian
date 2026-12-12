@@ -58,6 +58,7 @@ export interface SessionCtxOwn {
   setLoopOpen: SessionFrameCtx["setLoopOpen"];
   setColdTrailOpen: SessionFrameCtx["setColdTrailOpen"];
   setSubjectsOpen: SessionFrameCtx["setSubjectsOpen"];
+  setMapGamesOpen: SessionFrameCtx["setMapGamesOpen"];
   landHomeFocusRef: SessionFrameCtx["landHomeFocusRef"];
   ageAskOverlay: ReactNode;
 }
@@ -151,6 +152,7 @@ export function buildSessionCtx(parts: {
     setCelebration: overlayQueue.setCelebration,
     getAgeGroup,
     setSubjectsOpen: own.setSubjectsOpen,
+    setMapGamesOpen: own.setMapGamesOpen,
     peekLoopProgress,
     isLoopLocked,
     askAgeFirst: ageProfile.askAgeFirst,

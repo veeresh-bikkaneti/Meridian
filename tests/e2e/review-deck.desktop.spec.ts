@@ -5,6 +5,7 @@ import {
   commitHit,
   readPhase,
   resultCard,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -159,6 +160,7 @@ test("flag off: no deck entry at all", async ({ page, context }) => {
   await seedDeck(page);
   await page.goto(APP_URL);
   // The edition picker loads; the deck section never renders with the flag off.
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Play the globe" })).toBeVisible({
     timeout: 20_000,
   });

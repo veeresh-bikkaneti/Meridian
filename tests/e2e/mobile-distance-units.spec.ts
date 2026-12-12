@@ -10,6 +10,7 @@ import {
   dismissTileOverlayIfPresent,
   spotViewportPoint,
   tapHitsMap,
+  openMapGames,
 } from "./helpers";
 
 /**
@@ -43,6 +44,7 @@ async function expectRunStarted(page: Page): Promise<void> {
 
 async function startNebraska(page: Page): Promise<void> {
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: "Nebraska" }).click();
@@ -51,6 +53,7 @@ async function startNebraska(page: Page): Promise<void> {
 
 async function startFrance(page: Page): Promise<void> {
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "France" }).click();
   await expectRunStarted(page);
@@ -198,6 +201,7 @@ test("Red-team — mixed USA+France session summary reads kilometers", async ({
 
   // Switch editions mid-session (no End game) and play France.
   await page.getByRole("button", { name: "Meridian home", exact: true }).click();
+  await openMapGames(page);
   await page.getByRole("button", { name: "Choose a country" }).click();
   await page.getByRole("button", { name: "France" }).click();
   await expect.poll(() => readPhase(page), { timeout: 20_000 }).toBe("aim");

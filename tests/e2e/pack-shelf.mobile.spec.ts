@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 
 /**
  * Pack shelf at 320px (docs/story-packs.md section 7): the chip row
@@ -43,6 +43,7 @@ test("pack shelf at 320px: the late pack chip shifts the clue card by at most 1p
     });
   });
   await page.goto(BASE);
+  await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
   await expect(page.getByTestId("pack-shelf")).toBeVisible({ timeout: 30_000 });
   const clue = page.getByRole("article", { name: /Clue 1: Geography/ });

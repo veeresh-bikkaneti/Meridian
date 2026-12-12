@@ -6,7 +6,7 @@ import { serveBuiltArtifact } from "./helpers";
  *
  * The card used to ship dark behind the scalePlay flag; since the
  * subjects launch (owner rule, Nov 13: release progressively) it
- * renders for every player in #home-cases right after GeoDetective,
+ * renders for every player in #home-map-games right after Map Games,
  * with its band film slot and its CTA, with or without `?scale=1`.
  * flags.json is pinned so a live remote value can't change behaviour
  * mid-test.
@@ -28,7 +28,7 @@ test.beforeEach(async ({ context }) => {
 
 test("card is present without ?scale=1", async ({ page }) => {
   await page.goto(APP_URL);
-  await expect(page.getByTestId("tour-stop-geodetective")).toBeVisible();
+  await expect(page.getByTestId("map-games-card")).toBeVisible();
   const card = page.getByTestId("home-card-why-learn");
   await expect(card).toBeVisible();
   await expect(card.getByTestId("card-film-why-learn")).toHaveCount(1);
@@ -36,7 +36,7 @@ test("card is present without ?scale=1", async ({ page }) => {
   await expect(cta).toBeEnabled();
 });
 
-test("card sits right after GeoDetective", async ({ page }) => {
+test("card sits right after Map Games", async ({ page }) => {
   await page.goto(APP_URL);
   const card = page.getByTestId("home-card-why-learn");
   await expect(card).toBeVisible();
@@ -48,11 +48,11 @@ test("card sits right after GeoDetective", async ({ page }) => {
   await expect(cta).toHaveText(/Start exploring/);
   await expect(card.getByTestId("card-film-why-learn")).toHaveCount(1);
   const order = await page
-    .locator("#home-cases > article")
+    .locator("#home-map-games > article")
     .evaluateAll((els) =>
       els.map((el) => el.getAttribute("data-testid") ?? el.getAttribute("aria-labelledby")),
     );
-  const geo = order.indexOf("tour-stop-geodetective");
+  const geo = order.indexOf("map-games-card");
   expect(geo).toBeGreaterThanOrEqual(0);
   expect(order[geo + 1]).toBe("home-card-why-learn");
 });
@@ -74,7 +74,7 @@ function overlaps(a: Box, b: Box): boolean {
 }
 
 async function caseBoxes(page: import("playwright/test").Page) {
-  return page.locator("#home-cases > article").evaluateAll((els) =>
+  return page.locator("#home-map-games > article").evaluateAll((els) =>
     els.map((el) => {
       const r = el.getBoundingClientRect();
       return {
@@ -89,7 +89,7 @@ for (const vp of [
   { name: "desktop", width: 1440, height: 900 },
   { name: "390", width: 390, height: 844 },
 ]) {
-  test(`layout at ${vp.name}: in line with GeoDetective, no overlap, film frame`, async ({
+  test(`layout at ${vp.name}: in line with Map Games, no overlap, film frame`, async ({
     page,
   }) => {
     await page.setViewportSize({ width: vp.width, height: vp.height });
@@ -106,9 +106,9 @@ for (const vp of [
       .toBe(true);
 
     const boxes = await caseBoxes(page);
-    const geo = boxes.find((b) => b.id === "tour-stop-geodetective")!;
+    const geo = boxes.find((b) => b.id === "map-games-card")!;
     const why = boxes.find((b) => b.id === "home-card-why-learn")!;
-    expect(geo, "GeoDetective card").toBeTruthy();
+    expect(geo, "Map Games card").toBeTruthy();
     expect(why, "Why card").toBeTruthy();
     for (let i = 0; i < boxes.length; i++) {
       for (let j = i + 1; j < boxes.length; j++) {
@@ -118,12 +118,12 @@ for (const vp of [
       }
     }
     if (vp.width >= 1000) {
-      // Two-column grid: same row as GeoDetective, same top and height.
+      // Two-column grid: same row as Map Games, same top and height.
       expect(Math.abs(why.box.y - geo.box.y), "same row top").toBeLessThanOrEqual(2);
       expect(Math.abs(why.box.height - geo.box.height), "same row height").toBeLessThanOrEqual(2);
       expect(why.box.x).toBeGreaterThan(geo.box.x);
     } else {
-      // One column: directly under GeoDetective, same width.
+      // One column: directly under Map Games, same width.
       expect(why.box.y).toBeGreaterThanOrEqual(geo.box.y + geo.box.height - 1);
       expect(Math.abs(why.box.width - geo.box.width), "same width").toBeLessThanOrEqual(2);
     }
@@ -150,8 +150,8 @@ for (const vp of [
     await page.screenshot({ path: `${SHOTS}/home-scale-${vp.name}-viewport.png` });
     await card.screenshot({ path: `${SHOTS}/card-${vp.name}-film-frame.png` });
     await page
-      .locator("#home-cases")
-      .screenshot({ path: `${SHOTS}/home-cases-${vp.name}-film-frame.png` });
+      .locator("#home-map-games")
+      .screenshot({ path: `${SHOTS}/home-map-games-${vp.name}-film-frame.png` });
   });
 
   test(`still frame at ${vp.name} (reduced motion)`, async ({ page }) => {

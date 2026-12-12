@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import globeTextureUrl from "@/assets/home-v5/globe-texture.webp";
 import globeFallbackUrl from "@/assets/home-v5/globe-fallback.webp";
-import { DEG, GLOBE_CONTRACT as C, LANDMARKS } from "@/lib/home-globe/globe-contract.ts";
+import { DEG, GLOBE_CONTRACT as C, LANDMARKS, landmarkSpot, landmarkSpots } from "@/lib/home-globe/globe-contract.ts";
 import {
   createGlobeControlsState,
   stepGlobeControls,
@@ -30,27 +30,7 @@ import {
    aria-hidden. The static fallback image stays aria-hidden since it is
    purely decorative (alt="").
  */
-/**
- * Chunk-failure fallback for the home globe: when the home-globe chunk
- * itself fails to load (TD-06.16, the lazy factory in choose.tsx), the
- * home page shows this static disc instead of taking the page down —
- * the same fallback HomeGlobe renders for reduced-motion / no-WebGL.
- */
-export function GlobeChunkFallback() {
-  return (
-    <img
-      data-chunk-fallback="globe"
-      className="hv5-globe-fallback"
-      src={globeFallbackUrl}
-      alt=""
-      aria-hidden="true"
-      width={800}
-      height={800}
-    />
-  );
-}
-
-export function HomeGlobe() {
+export function HomeGlobe({ variant = "home" }: { variant?: "home" | "shelf" } = {}) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   // Loading-orb state: false until the globe texture uploads. The orb
   // overlay renders inside the mount while the texture is pending, then
@@ -67,7 +47,10 @@ export function HomeGlobe() {
     const saveData = Boolean(
       (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData,
     );
-    return reduced || saveData;
+    // Shelf variant: reduced motion gets the calm still globe (the
+    // accurate skin + landmarks, rAF parked), not the static disc —
+    // the shelf globe is the screen's hero. Save-Data still discs.
+    return saveData || (reduced && variant !== "shelf");
   });
 
   // If the OS reduced-motion setting flips on after load, swap to the
@@ -75,11 +58,11 @@ export function HomeGlobe() {
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const onChange = () => {
-      if (mq.matches) setFallback(true);
+      if (mq.matches && variant !== "shelf") setFallback(true);
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
-  }, []);
+  }, [variant]);
 
   useEffect(() => {
     if (fallback) return;
@@ -94,8 +77,16 @@ export function HomeGlobe() {
     let cleanup: (() => void) | null = null;
 
     const start = () => {
-      Promise.all([import("three"), import("@/lib/home-globe/landmark-models")])
-        .then(([THREE, models]) => {
+      Promise.all([
+        import("three"),
+        import("@/lib/home-globe/landmark-models"),
+        // Shelf layer (satellites / waves / ships / zoom diorama)
+        // rides the same lazy path: entry bundle never sees it.
+        variant === "shelf"
+          ? import("@/lib/home-globe/shelf-globe")
+          : Promise.resolve(null),
+      ])
+        .then(([THREE, models, shelfMod]) => {
           if (disposed) return;
           try {
             cleanup = initGlobe(
@@ -108,6 +99,7 @@ export function HomeGlobe() {
                 if (!disposed) setTextured(true);
               },
               models,
+              shelfMod,
             );
           } catch {
             if (!disposed) setFallback(true);
@@ -133,7 +125,7 @@ export function HomeGlobe() {
       io.disconnect();
       cleanup?.();
     };
-  }, [fallback]);
+  }, [fallback, variant]);
 
   if (fallback) {
     return (
@@ -165,6 +157,7 @@ export function HomeGlobe() {
 
 type ThreeModule = typeof import("three");
 type LandmarkModels = typeof import("@/lib/home-globe/landmark-models");
+type ShelfGlobeModule = typeof import("@/lib/home-globe/shelf-globe");
 
 /** The canvas label at rest; a dive swaps in the landmark's name and
  *  cancelling the dive restores this (see startDive / cancelDive). */
@@ -176,7 +169,9 @@ function initGlobe(
   onFail: () => void,
   onTextured: () => void,
   models: LandmarkModels,
+  shelfMod: ShelfGlobeModule | null,
 ): () => void {
+  let animT = 0; // shelf-layer animation clock; frozen under reduced motion
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   if (!renderer.getContext()) {
     renderer.dispose();
@@ -226,6 +221,7 @@ function initGlobe(
       // off-screen, and without this the canvas keeps the black
       // pre-texture frame until the loop next runs (a full-page
       // capture at 768px caught exactly that stale frame).
+      shelfLayer?.update(animT, controls.dist);
       renderer.render(scene, camera);
       onTextured();
     },
@@ -239,6 +235,36 @@ function initGlobe(
   );
   group.add(globe);
   scene.add(models.buildHalo());
+  // Shelf variant (accuracy contract): landmarks stand at their TRUE
+  // coordinates — the home canon's drawn-at nudges put Niagara in the
+  // Atlantic and the Acropolis in the Aegean — drawn smaller so true
+  // neighbours stay separable. The Sphinx sits 0.5 km from the
+  // Pyramids: both cannot be pictured at globe scale, so the shelf
+  // globe omits it rather than moving it. The shelf layer builds
+  // async (Natural Earth land data) and swaps in the accurate skin
+  // when ready; until then the parchment skin shows.
+  const shelfTrue = shelfMod !== null;
+  let shelfLayer: Awaited<ReturnType<ShelfGlobeModule["buildShelfGlobeLayer"]>> | null = null;
+  let shelfDisposed = false;
+  if (shelfMod) {
+    shelfMod
+      .buildShelfGlobeLayer(tex)
+      .then((built) => {
+        if (shelfDisposed) return;
+        shelfLayer = built;
+        const globeMat = globe.material as InstanceType<ThreeModule["MeshStandardMaterial"]>;
+        globeMat.map = built.texture;
+        globeMat.needsUpdate = true;
+        group.add(built.group);
+        scene.add(built.sceneGroup);
+        built.update(animT, controls.dist);
+        renderer.render(scene, camera);
+        onTextured();
+      })
+      .catch(() => {
+        /* parchment skin stays; landmarks still stand true */
+      });
+  }
 
   /* Landmarks on their drawn-at spots, each with a soft contact shadow */
   const mat = models.createMaterialFactory();
@@ -263,8 +289,9 @@ function initGlobe(
   type LandmarkSpecT = (typeof LANDMARKS)[number];
   const holders: Array<InstanceType<ThreeModule["Group"]>> = [];
   const holderById = new Map<string, { holder: InstanceType<ThreeModule["Group"]>; lm: LandmarkSpecT }>();
-  for (const lm of LANDMARKS) {
-    const n = models.latLonToVec3(lm.drawnLat, lm.drawnLon, 1).normalize();
+  for (const { lm, lat, lon } of landmarkSpots(shelfTrue)) {
+    const lmScale = shelfTrue ? lm.scale * 0.55 : lm.scale;
+    const n = models.latLonToVec3(lat, lon, 1).normalize();
     const holder = new THREE.Group();
     holder.position.copy(n).multiplyScalar(R * 0.998);
     holder.quaternion.setFromUnitVectors(UP, n);
@@ -279,13 +306,13 @@ function initGlobe(
     holders.push(holder);
     holderById.set(lm.id, { holder, lm });
     const model = models.buildLandmark(mat, lm);
-    model.scale.setScalar(lm.scale);
+    model.scale.setScalar(lmScale);
     holder.add(model);
-    const shadow = new THREE.Mesh(new THREE.CircleGeometry(lm.scale * 0.75, 20), shadowMat);
+    const shadow = new THREE.Mesh(new THREE.CircleGeometry(lmScale * 0.75, 20), shadowMat);
     shadow.rotation.x = -Math.PI / 2;
     shadow.position.y = 0.004;
     holder.add(shadow);
-    rise.push({ holder, model, n: n.clone(), base: lm.scale, lm, revealP: 0 });
+    rise.push({ holder, model, n: n.clone(), base: lmScale, lm, revealP: 0 });
     group.add(holder);
   }
 
@@ -322,6 +349,10 @@ function initGlobe(
 
   const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let controls: GlobeControlsState = createGlobeControlsState();
+  if (shelfTrue) {
+    // Closer rest distance so the shelf globe fills its hero zone.
+    controls = { ...controls, dist: 5.15, targetDist: 5.15 };
+  }
   const step = (input: Parameters<typeof stepGlobeControls>[1]): GlobeControlsEffects => {
     const result = stepGlobeControls(controls, input);
     controls = result.state;
@@ -382,17 +413,18 @@ function initGlobe(
     n: InstanceType<ThreeModule["Vector3"]>;
   } | null = null;
   const startDive = (lm: LandmarkSpecT) => {
+    const spot = landmarkSpot(lm, shelfTrue);
     const face = qTilt
       .clone()
-      .multiply(new THREE.Quaternion().setFromAxisAngle(X_AXIS, lm.drawnLat * DEG))
+      .multiply(new THREE.Quaternion().setFromAxisAngle(X_AXIS, spot.lat * DEG))
       .multiply(
-        new THREE.Quaternion().setFromAxisAngle(UP, -Math.PI / 2 - lm.drawnLon * DEG),
+        new THREE.Quaternion().setFromAxisAngle(UP, -Math.PI / 2 - spot.lon * DEG),
       );
     const tilt = new THREE.Quaternion().setFromAxisAngle(X_AXIS, -C.zoom.diveTiltDeg * DEG);
     const to = tilt.clone().multiply(face);
     // The landmark's base in world space under the face-on pose; the
     // pivot offset keeps that point fixed under the tilted pose.
-    const n = models.latLonToVec3(lm.drawnLat, lm.drawnLon, 1).normalize();
+    const n = models.latLonToVec3(spot.lat, spot.lon, 1).normalize();
     const base = n.clone().multiplyScalar(R * 0.998).applyQuaternion(face);
     const toPos = base.clone().sub(base.clone().applyQuaternion(tilt));
     diveTarget = { id: lm.id, n };
@@ -446,6 +478,7 @@ function initGlobe(
   let lastMoveT = 0;
 
   const onDown = (e: PointerEvent) => {
+    kick();
     try {
       canvas.setPointerCapture(e.pointerId);
     } catch {
@@ -556,6 +589,7 @@ function initGlobe(
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   const onWheel = (e: WheelEvent) => {
+    kick();
     cancelDive();
     const r = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -568,6 +602,7 @@ function initGlobe(
   const HANDLED_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "+", "=", "-", "_", "0"];
   const onKey = (e: KeyboardEvent) => {
     if (!HANDLED_KEYS.includes(e.key)) return;
+    kick();
     cancelDive();
     const effects = step({ type: "key", key: e.key });
     if (effects.resetPose) group.quaternion.copy(startPose());
@@ -629,6 +664,7 @@ function initGlobe(
     const dt = Math.min(clock.getDelta(), 0.05);
     elapsed += dt;
     const rm = reducedMotion();
+    if (!rm) animT += dt;
 
     const effects = step({ type: "tick", dt, reducedMotion: rm });
     applyRotation(effects);
@@ -728,12 +764,21 @@ function initGlobe(
     plane.position.set(Math.cos(planeAngle) * pr, Math.sin(planeAngle) * pr, 0);
     plane.rotation.set(0, 0, planeAngle + Math.PI / 2);
 
+    shelfLayer?.update(animT, controls.dist);
     renderer.render(scene, camera);
+    // Reduced motion: one calm still frame, then park the rAF loop
+    // entirely (input handlers kick it awake for a drag/zoom frame).
+    if (rm && !diveAnim && !posReturn && Math.abs(controls.dist - controls.targetDist) < 1e-4) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
   };
 
   loop();
 
   return () => {
+    shelfDisposed = true;
+    shelfLayer?.texture.dispose();
     cancelAnimationFrame(raf);
     visIo.disconnect();
     resizeObserver?.disconnect();

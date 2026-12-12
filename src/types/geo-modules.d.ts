@@ -12,6 +12,11 @@ declare module "world-atlas/countries-110m.json" {
   export default value;
 }
 
+declare module "world-atlas/land-110m.json" {
+  const value: { objects: { land: unknown } };
+  export default value;
+}
+
 declare module "world-atlas/countries-50m.json" {
   const value: { objects: Record<string, unknown> };
   export default value;

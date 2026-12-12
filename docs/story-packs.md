@@ -284,7 +284,7 @@ edition — and adds a flag layer under one rule:
   loaded only when a case names them. `src/lib/flag-registry.ts` is
   the one resolver; `FlagImg` is the one component.
 - **The Flagstaff gate.** `npm run check:flags` (in `prebuild`) pins
-  every file's SHA-256, bytes (≤10,240/file hard cap), licence class,
+  every file's SHA-256, bytes (≤20,480/file hard cap), licence class,
   SVG sanity and aspect against the curation record, checks registry
   ⇔ subjects both ways, the sidecar, and the Cold Trail stamps.
   `docs/flags-curation.md` is the human-readable record.

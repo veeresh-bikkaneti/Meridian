@@ -36,6 +36,9 @@ const frameHome = readFileSync(join(here, "../../components/frame-home.tsx"), "u
 // TD-06.16: the CardFilm slots live in Choose (choose.tsx) now; the
 // composer passes the selectors through as a cardMedia prop.
 const choose = readFileSync(join(here, "../../components/choose.tsx"), "utf8");
+// Map Games umbrella: the GeoDetective / Cold Trail / Review film
+// slots live on the lazy shelf now.
+const shelf = readFileSync(join(here, "../../components/map-games-shelf.tsx"), "utf8");
 
 type MediaRecord = { videoUrl: string; posterUrl: string; stillUrl: string };
 type CardMediaModule = {
@@ -195,20 +198,20 @@ describe("band variants — byte caps on the real files", () => {
   });
 });
 
-describe("Choose wiring — the selectors are the only band→media path", () => {
+describe("Shelf wiring — the selectors are the only band→media path", () => {
   it("Cold Trail and Review pass through their selectors with the in-scope ageBand", () => {
     assert.ok(
-      choose.includes('<CardFilm className="hv5-pic" media={cardMedia.coldtrailMediaForBand(ageBand)} testId="card-film-coldtrail" band={ageBand} />'),
+      shelf.includes('<CardFilm className="hv5-pic" media={cardMedia.coldtrailMediaForBand(ageBand)} testId="card-film-coldtrail" band={ageBand} />'),
       "Cold Trail slot goes through coldtrailMediaForBand(ageBand)",
     );
     assert.ok(
-      choose.includes('<CardFilm className="hv5-art" media={cardMedia.reviewMediaForBand(ageBand)} testId="card-film-review" band={ageBand} />'),
+      shelf.includes('<CardFilm className="hv5-pic" media={cardMedia.reviewMediaForBand(ageBand)} testId="card-film-review" band={ageBand} />'),
       "Review slot goes through reviewMediaForBand(ageBand)",
     );
   });
 
   it("neither file names a variant record directly", () => {
-    for (const [name, src] of [["game-app", gameApp], ["Choose", choose], ["frame-home", frameHome]] as const) {
+    for (const [name, src] of [["game-app", gameApp], ["Choose", choose], ["frame-home", frameHome], ["shelf", shelf]] as const) {
       assert.ok(!src.includes("COLDTRAIL_FILM_LITTLE_EXPLORER"), `LE record only reachable via its selector (${name})`);
       assert.ok(!src.includes("REVIEW_FILM_TRAIL_SCOUT"), `TS record only reachable via its selector (${name})`);
       assert.ok(!src.includes("media={COLDTRAIL_FILM}"), `standard Cold Trail record no longer wired directly (${name})`);
@@ -217,10 +220,11 @@ describe("Choose wiring — the selectors are the only band→media path", () =>
   });
 
   it("the other three cards keep their plain records", () => {
-    assert.ok(choose.includes('<CardFilm className="hv5-pic" media={cardMedia.geodetectiveFilm} testId="card-film-geodetective" band={ageBand} />'));
+    assert.ok(shelf.includes('<CardFilm className="hv5-pic" media={cardMedia.geodetectiveFilm} testId="card-film-geodetective" band={ageBand} />'));
     assert.ok(choose.includes('<CardFilm className="hv5-art" media={cardMedia.journalFilm} testId="card-film-journal" band={ageBand} />'));
     assert.ok(choose.includes('<CardFilm className="hv5-art" media={cardMedia.grownupsFilm} testId="card-film-grownups" band={ageBand} />'));
-    assert.equal((choose.match(/<CardFilm/g) || []).length, 6, "five shipped film slots + the flag-gated Why Do We Learn This? card");
+    assert.equal((choose.match(/<CardFilm/g) || []).length, 3, "Why Learn + Journal + grown-ups film slots on Home");
+    assert.equal((shelf.match(/<CardFilm/g) || []).length, 3, "GeoDetective + Cold Trail + Review film slots on the shelf");
   });
 
   it("card-media exports the two variant records and both selectors", () => {

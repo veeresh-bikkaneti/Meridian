@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, openMapGames } from "./helpers";
 import {
   AuditTrail,
   collectAuditWindow,
@@ -45,6 +45,7 @@ test.setTimeout(300_000);
  * stage (CASE_OPEN, before the questions load) is still on screen. */
 async function openCaseOnBench(page: Page, index: number) {
   await page.goto(`http://127.0.0.1:4123/Meridian/?loop-puzzle=${index}`);
+  await openMapGames(page);
   await page
     .getByRole("button", { name: "GeoDetective: Solve a mystery" })
     .click();
