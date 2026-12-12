@@ -479,6 +479,8 @@ test("Editions-paused variant: reset discards the paused run and its banks for g
   await expect(
     page.getByRole("button", { name: "GeoDetective: Resume your case" }),
   ).toHaveCount(0);
+  // The fresh-start offer lives on the Map Games shelf, not Home.
+  await openMapGames(page);
   await expect(
     page.getByRole("button", { name: "GeoDetective: Solve a mystery" }),
   ).toBeVisible();

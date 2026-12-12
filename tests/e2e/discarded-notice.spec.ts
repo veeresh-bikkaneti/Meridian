@@ -113,6 +113,7 @@ async function waitForAim(page: Page): Promise<void> {
 
 async function startNebraskaRun(page: Page, url: string): Promise<void> {
   await page.goto(url);
+  await openMapGames(page);
   await page.getByRole("button", { name: "State" }).click();
   await page.getByRole("button", { name: "United States" }).click();
   await page.getByRole("button", { name: /Nebraska/ }).click();

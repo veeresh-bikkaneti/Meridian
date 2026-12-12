@@ -136,6 +136,7 @@ test("scout mode: globe reveal framing never exceeds the globe cap", async ({
   await freshBoot(page);
   await pickBand(page, "Easy");
   await page.goto(APP_NO_IDLE);
+  await openMapGames(page);
   await expect(page.getByRole("button", { name: "Globe" })).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 60_000 });
