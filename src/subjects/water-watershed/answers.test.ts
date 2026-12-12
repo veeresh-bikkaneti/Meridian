@@ -13,6 +13,7 @@ import {
   traceSource,
   correctNextCells,
   THREE_LEVEL_NETWORK,
+  UNEQUAL_NETWORK,
   OUTLET_GRID,
   OUTLET_START,
   EAST_OUTLET,
@@ -36,10 +37,9 @@ describe("strahlerOrder", () => {
   });
 
   it("keeps the higher order on unequal joins (3+1→3)", () => {
-    // THREE_LEVEL_NETWORK ends with the order-3 stream meeting
-    // headwater E: the outlet stays 3.
-    const order = strahlerOrder(THREE_LEVEL_NETWORK);
-    assert.equal(order, 3);
+    // UNEQUAL_NETWORK is the unequal item's own network: an order-3
+    // stream meets a headwater, and the joined stream keeps order 3.
+    assert.equal(strahlerOrder(UNEQUAL_NETWORK), 3);
     const unequal: StreamNetwork = {
       links: { a: [], b: [], c: ["a", "b"], d: [], e: ["c", "d"] },
       outlet: "e",

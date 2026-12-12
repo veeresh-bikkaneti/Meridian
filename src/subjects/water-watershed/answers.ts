@@ -181,7 +181,8 @@ export const drainsTo = (grid: ElevationGrid, cell: GridCell): GridCell => {
   checkGrid(grid);
   checkCell(grid, cell);
   let current = { ...cell };
-  const seen = new Set<string>([cellKey(current)]);
+  // No cycle guard: every step moves to a strictly lower cell, so a
+  // cell can never repeat — heights strictly decrease along the path.
   for (;;) {
     const height = grid.rows[current.row][current.col];
     let lowest: GridCell | null = null;
@@ -194,11 +195,6 @@ export const drainsTo = (grid: ElevationGrid, cell: GridCell): GridCell => {
       }
     }
     if (lowest === null) return current;
-    const key = cellKey(lowest);
-    if (seen.has(key)) {
-      throw new RangeError(`drainsTo: cycle at cell ${key}`);
-    }
-    seen.add(key);
     current = lowest;
   }
 };
@@ -326,8 +322,9 @@ export const traceSource = (caseData: CreekCase): string | null => {
 
 // --- Per-item inputs (typed once, here) ---
 
-/** The three-level network the stream-order items share:
- *  A+B join, C+D join, the two pairs join, then E joins. */
+/** The three-level network the stream-order:three-level item
+ *  checks against: A+B join, C+D join, the two pairs join,
+ *  then E joins. */
 export const THREE_LEVEL_NETWORK: StreamNetwork = {
   links: {
     a: [],
@@ -339,6 +336,26 @@ export const THREE_LEVEL_NETWORK: StreamNetwork = {
     g: ["c", "f"],
     h: [],
     outlet: ["g", "h"],
+  },
+  outlet: "outlet",
+};
+
+/** The unequal-join network the stream-order:unequal item
+ *  checks against: two pairs join into an order-3 stream,
+ *  then a headwater joins it — the joined stream keeps
+ *  order 3. Its own network, not the three-level one: the
+ *  item asks about one join, so it is checked against one. */
+export const UNEQUAL_NETWORK: StreamNetwork = {
+  links: {
+    p: [],
+    q: [],
+    r: ["p", "q"],
+    s: [],
+    t: [],
+    u: ["s", "t"],
+    v: ["r", "u"],
+    w: [],
+    outlet: ["v", "w"],
   },
   outlet: "outlet",
 };
@@ -419,7 +436,7 @@ export const COMPUTED_INPUTS: Record<string, ComputedInput> = {
   },
   "water-watershed:stream-order:unequal": {
     kind: "strahler",
-    network: THREE_LEVEL_NETWORK,
+    network: UNEQUAL_NETWORK,
   },
   "water-watershed:stream-order:three-level": {
     kind: "strahler",

@@ -13,8 +13,9 @@
  */
 import {
   OUTLET_GRID,
+  OUTLET_START,
   EAST_OUTLET,
-  WEST_OUTLET,
+  outletNameFor,
   neighboursOf,
   type ElevationGrid,
   type GridCell,
@@ -22,7 +23,7 @@ import {
 
 /** The board's grid, start and target, shared with the tests. */
 export const STAGE_GRID: ElevationGrid = OUTLET_GRID;
-export const STAGE_START: GridCell = { row: 0, col: 1 };
+export const STAGE_START: GridCell = OUTLET_START;
 export const STAGE_TARGET: GridCell = EAST_OUTLET;
 
 /** What one landing means for the shell. */
@@ -92,9 +93,11 @@ export const inGrid = (grid: ElevationGrid, cell: GridCell): boolean =>
   cell.col >= 0 &&
   cell.col < grid.rows[0].length;
 
-/** The outlet a cell drains to, named for the board. */
+/** The outlet a cell drains to, named for the board — derived from
+ *  the answers' outletNameFor, with the sentence's "The " dropped
+ *  and the first letter capitalised, so the two namings cannot drift. */
 export const outletName = (cell: GridCell): string | null => {
-  if (cell.row === EAST_OUTLET.row && cell.col === EAST_OUTLET.col) return "East outlet";
-  if (cell.row === WEST_OUTLET.row && cell.col === WEST_OUTLET.col) return "West outlet";
-  return null;
+  const name = outletNameFor(cell);
+  if (name === null) return null;
+  return name.replace(/^The /, "").replace(/^\w/, (c) => c.toUpperCase());
 };
