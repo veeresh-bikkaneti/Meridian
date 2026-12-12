@@ -88,6 +88,7 @@ f. Fix anything found in a-e, then push.
 | The board files match the data they are built from | `npm run build` (prebuild `check-board-fresh`) | no |
 | E2E specs reach a Map Games shelf entry only via `openMapGames(page)` (`tests/e2e/helpers.ts`), never straight from Home | `npm run check:e2e-nav` (via `npm test` / CI) | no |
 | A lazy surface stays out of the entry graph; splitting one out adds one registry row | `src/components/map-games-lazy-boundary.test.ts` (via `npm test` / CI) | no |
+| No new copy-pasted helper (same name + identical body in 2+ modules); extract one shared helper | `npm run check:duplicate-helpers` (via `npm test` / CI; baseline shrink-only) | no |
 
 ## Review checklist
 
