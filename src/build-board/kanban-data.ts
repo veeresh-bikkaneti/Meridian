@@ -2,7 +2,7 @@
  * Build-board data, schema v2: stories with subtasks.
  *
  * A STORY is the card on the board; a SUBTASK is one work item
- * inside it (the 59 handover items). Subtasks never render as
+ * inside it (the handover items). Subtasks never render as
  * top-level cards. This module owns the snapshot shape and its
  * validation, the live-overlay rule, the story rollup and the
  * free-to-claim view — all pure, no fetching: kanban-live feeds
@@ -25,12 +25,8 @@
  * The view renders ledger stories with these columns, plus
  * extra cards for GitHub-only items.
  *
- * TD-08.5 adds the PR number backfill: a checked-in map
- * (pr-number-map.ts) pins older PRs to the planning ids their
- * titles and branches never carried. The map wins over the
- * derived key, a multi-id PR chips onto each of its cards, and
- * an empty mapping keeps a PR Unnumbered even when its title
- * names another PR's id (the #612 / TD-06.3 clash).
+ * TD-08.5 adds the PR number backfill (pr-number-map.ts): the map
+ * wins over the derived key; an empty mapping keeps a PR Unnumbered.
  */
 import { PR_NUMBER_MAP, mappedIdsFor } from "./pr-number-map.ts";
 import gameAppLinesGaugeJson from "./game-app-lines-gauge.json" with { type: "json" };
@@ -197,6 +193,9 @@ export interface PullInfo {
   labels?: string[];
 }
 
+/** Ledger nums keep their filed case (TD-06.20d); compare via this. */
+export const normNum = (num: string): string => num.toUpperCase();
+
 /**
  * Subtask ids inside free text, normalized to uppercase and
  * de-duplicated. The boundary is strict: `TD-01.1` is not a hit
@@ -322,10 +321,9 @@ export function laneForItem(
 
 /** The snapshot lane for this exact num, if the ledger has that row. */
 function exactLane(snapshot: Snapshot, num: string): Lane | undefined {
-  return (
-    snapshot.stories.find((story) => story.num === num)?.lane ??
-    snapshot.subtasks.find((sub) => sub.num === num)?.lane
-  );
+  const key = normNum(num);
+  const row = [...snapshot.stories, ...snapshot.subtasks].find((r) => normNum(r.num) === key);
+  return row?.lane;
 }
 
 /** One card derived from pulls and branches. GitHub is the only source. */
@@ -875,8 +873,8 @@ export function unledgeredCards(
   items: readonly DerivedCard[],
   subtasks: readonly Subtask[],
 ): DerivedCard[] {
-  const nums = new Set(subtasks.map((s) => s.num));
-  return items.filter((item) => item.num === null || !nums.has(item.num));
+  const nums = new Set(subtasks.map((s) => normNum(s.num)));
+  return items.filter((item) => item.num === null || !nums.has(normNum(item.num)));
 }
 
 /**
@@ -999,7 +997,8 @@ export function boardCensus(
 ): Record<Lane | "all", LaneCensus> {
   const storyLane = new Map<string, Lane>();
   const taskLane = new Map<string, Lane>();
-  const add = (num: string, lane: Lane) => {
+  const add = (rawNum: string, lane: Lane) => {
+    const num = normNum(rawNum);
     const story = storyNumOf(num);
     if (!story) {
       if (!storyLane.has(num)) storyLane.set(num, lane);

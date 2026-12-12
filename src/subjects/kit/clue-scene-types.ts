@@ -20,6 +20,8 @@
  * it plays after the solve, the script may state the answer and
  * the method's numbers; the closing line names the method.
  */
+import type { SoilSceneData } from "./clue-scene-soil-types.ts";
+
 export type ClueScenePhase = "setup" | "solved";
 
 /**
@@ -1155,5 +1157,14 @@ export type ClueSceneDescription =
       kind: "tape-check";
       labelSetup: string;
       labelSolved: string;
+      summary?: ClueSceneSummary;
+    }
+  | {
+      kind: "soil-scene";
+      /** Which soil drawing, and the givens-as-layout it spends only in the solved phase. */
+      data: SoilSceneData;
+      labelSetup: string;
+      labelSolved: string;
+      /** Narrated solved summary (act 3); solved phase only. Soil Lab ships none in its first wave. */
       summary?: ClueSceneSummary;
     };

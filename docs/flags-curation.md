@@ -17,14 +17,24 @@ Policies recorded at curation:
   standard Public Domain Mark URL
   (https://creativecommons.org/publicdomain/mark/1.0/) in the machine
   record (`scripts/packs/capitals/flags/registry.json`).
-- **Size cap:** the design's hard cap is 10,240 bytes per file
-  (DESIGN.md §8.4). Detailed state seals and coats of arms run
-  100–644 KB of genuine path data on Commons, and no faithful
-  simplified rendition is published for them (Flagpedia serves the
-  Commons vectors as-is; flag-icons covers countries only). Those
-  flags are licence-verified but held out until an SVG optimisation
-  step is approved — see table 2. Two country flags (Egypt, Portugal)
-  ship as flag-icons renditions (MIT, notice in
+- **Size cap:** the design's hard cap is 20,480 bytes per file
+  (DESIGN.md §8.4; raised from 10,240 by the owner on 2026-12-11,
+  issue #680, inside the unchanged 400,000-byte total budget).
+  Detailed state seals and coats of arms run 100–644 KB of genuine
+  path data on Commons, and no faithful simplified rendition is
+  published for them (Flagpedia serves the Commons vectors as-is;
+  flag-icons covers countries only). The owner approved an SVG
+  optimisation step on 2026-12-11 (issue #680): the verified PD
+  sources were flattened, vertex-simplified within a bounded
+  tolerance (at most 1% of flag height, render-diff checked against
+  the source) and minified — every charge, emblem and colour kept,
+  nothing redrawn. Fifteen flags came under the original cap; the
+  cap raise rescued ten more (Connecticut, Delaware, Kansas,
+  Louisiana, Maine, Michigan, New Hampshire, South Dakota,
+  Washington, Wisconsin) at a tolerance of at most 0.5% of flag
+  height. The rest stay flagless with their smallest faithful
+  optimised size recorded (table 2). Two country flags (Egypt,
+  Portugal) ship as flag-icons renditions (MIT, notice in
   `src/assets/flags/NOTICE.md`) of the same PD designs.
 - **Mississippi:** the current (2021 "New Magnolia") flag's Commons
   file is licensed "Copyrighted free use", which is not on the
@@ -44,7 +54,7 @@ Policies recorded at curation:
   Ecuador's verified flag is 279,145 bytes (coat of arms), so
   Ecuador is flagless on size (table 2).
 
-## 1. Shipped flags (69, 80552 bytes total)
+## 1. Shipped flags (94, 398822 bytes total)
 
 | flagKey | Land | Commons file | Licence | Bytes |
 |---|---|---|---|---|
@@ -72,6 +82,7 @@ Policies recorded at curation:
 | `gb` | United Kingdom | [File:Flag of the United Kingdom (3-5).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(3-5).svg) | Public domain | 477 |
 | `gh` | Ghana | [File:Flag of Ghana.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ghana.svg) | Public domain | 255 |
 | `gr` | Greece | [File:Flag of Greece.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg) | Public domain | 284 |
+| `hr` | Croatia | [File:Flag of Croatia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Croatia.svg) | Public domain | 7160 |
 | `hu` | Hungary | [File:Flag of Hungary.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hungary.svg) | Public domain | 197 |
 | `id` | Indonesia | [File:Flag of Indonesia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Indonesia.svg) | Public domain | 148 |
 | `ie` | Ireland | [File:Flag of Ireland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg) | Public domain | 282 |
@@ -93,7 +104,9 @@ Policies recorded at curation:
 | `pl` | Poland | [File:Flag of Poland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg) | Public domain | 199 |
 | `pt` | Portugal | [flags/pt.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal.svg) | MIT (lipis/flag-icons rendition) | 8001 |
 | `ro` | Romania | [File:Flag of Romania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg) | Public domain | 297 |
+| `rs` | Serbia | [File:Flag of Serbia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Serbia.svg) | Public domain | 10220 |
 | `ru` | Russia | [File:Flag of Russia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg) | Public domain | 200 |
+| `sa` | Saudi Arabia | [File:Flag of Saudi Arabia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saudi_Arabia.svg) | Public domain | 8259 |
 | `se` | Sweden | [File:Flag of Sweden.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg) | Public domain | 193 |
 | `sg` | Singapore | [File:Flag of Singapore.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Singapore.svg) | Public domain | 591 |
 | `th` | Thailand | [File:Flag of Thailand.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg) | Public domain | 259 |
@@ -104,72 +117,72 @@ Policies recorded at curation:
 | `us-al` | Alabama | [File:Flag of Alabama.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Alabama.svg) | Public domain | 181 |
 | `us-ar` | Arkansas | [File:Flag of Arkansas.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Arkansas.svg) | Public domain | 6549 |
 | `us-az` | Arizona | [File:Flag of Arizona.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Arizona.svg) | Public domain | 443 |
+| `us-ca` | California | [File:Flag of California.svg](https://commons.wikimedia.org/wiki/File:Flag_of_California.svg) | Public domain | 10202 |
 | `us-co` | Colorado | [File:Flag of Colorado.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Colorado.svg) | Public domain | 344 |
+| `us-ct` | Connecticut | [File:Flag of Connecticut.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Connecticut.svg) | Public domain | 18789 |
+| `us-de` | Delaware | [File:Flag of Delaware.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Delaware.svg) | Public domain | 18435 |
+| `us-ga` | Georgia | [File:Flag of Georgia (U.S. state).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Georgia_(U.S._state).svg) | Public domain | 10175 |
 | `us-hi` | Hawaii | [File:Flag of Hawaii.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hawaii.svg) | Public domain | 701 |
+| `us-ia` | Iowa | [File:Flag of Iowa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Iowa.svg) | Public domain | 10085 |
 | `us-in` | Indiana | [File:Flag of Indiana.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Indiana.svg) | Public domain | 6764 |
+| `us-ks` | Kansas | [File:Flag of Kansas.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kansas.svg) | Public domain | 20147 |
+| `us-ky` | Kentucky | [File:Flag of Kentucky.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kentucky.svg) | Public domain | 9954 |
+| `us-la` | Louisiana | [File:Flag of Louisiana.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Louisiana.svg) | Public domain | 14473 |
+| `us-ma` | Massachusetts | [File:Flag of Massachusetts.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Massachusetts.svg) | Public domain | 10237 |
 | `us-md` | Maryland | [File:Flag of Maryland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Maryland.svg) | Public domain | 880 |
+| `us-me` | Maine | [File:Flag of Maine.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Maine.svg) | Public domain | 18386 |
+| `us-mi` | Michigan | [File:Flag of Michigan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Michigan.svg) | Public domain | 18875 |
 | `us-mn` | Minnesota | [File:Flag of Minnesota.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Minnesota.svg) | Public domain | 539 |
+| `us-mt` | Montana | [File:Flag of Montana.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Montana.svg) | Public domain | 7629 |
+| `us-nc` | North Carolina | [File:Flag of North Carolina.svg](https://commons.wikimedia.org/wiki/File:Flag_of_North_Carolina.svg) | Public domain | 5237 |
+| `us-nh` | New Hampshire | [File:Flag of New Hampshire.svg](https://commons.wikimedia.org/wiki/File:Flag_of_New_Hampshire.svg) | Public domain | 16158 |
 | `us-nm` | New Mexico | [File:Flag of New Mexico.svg](https://commons.wikimedia.org/wiki/File:Flag_of_New_Mexico.svg) | Public domain | 441 |
+| `us-nv` | Nevada | [File:Flag of Nevada.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Nevada.svg) | Public domain | 9690 |
 | `us-oh` | Ohio | [File:Flag of Ohio.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ohio.svg) | Public domain | 1715 |
+| `us-ok` | Oklahoma | [File:Flag of Oklahoma.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Oklahoma.svg) | Public domain | 10220 |
+| `us-or` | Oregon | [File:Flag of Oregon.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Oregon.svg) | Public domain | 10215 |
 | `us-ri` | Rhode Island | [File:Flag of Rhode Island.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Rhode_Island.svg) | Public domain | 6031 |
+| `us-sc` | South Carolina | [File:Flag of South Carolina.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Carolina.svg) | Public domain | 7731 |
+| `us-sd` | South Dakota | [File:Flag of South Dakota.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Dakota.svg) | Public domain | 18664 |
 | `us-tn` | Tennessee | [File:Flag of Tennessee.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tennessee.svg) | Public domain | 871 |
 | `us-tx` | Texas | [File:Flag of Texas.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Texas.svg) | Public domain | 594 |
 | `us-ut` | Utah | [File:Flag of Utah.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Utah.svg) | Public domain | 2118 |
+| `us-wa` | Washington | [File:Flag of Washington.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Washington.svg) | Public domain | 18825 |
+| `us-wi` | Wisconsin | [File:Flag of Wisconsin.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Wisconsin.svg) | Public domain | 18444 |
+| `us-wy` | Wyoming | [File:Flag of Wyoming.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Wyoming.svg) | Public domain | 10060 |
 | `vn` | Vietnam | [File:Flag of Vietnam.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg) | Public domain | 283 |
 | `za` | South Africa | [File:Flag of South Africa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg) | Public domain | 630 |
 
-## 2. Flagless lands (41) — recorded, never silent
+## 2. Flagless lands (16) — recorded, never silent
 
 | flagKey | Reason |
 |---|---|
-| `ec` | Licence-verified on Wikimedia Commons (Public domain): verified Public domain flag is 279145 bytes, over the pack's 10 KB/file cap (DESIGN §8.4); would-be source: https://commons.wikimedia.org/wiki/File:Flag_of_Ecuador.svg (File:Flag of Ecuador.svg). No optimisation, simplification or redraw attempted. |
-| `es` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 155900 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `hr` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 68547 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `mx` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 117180 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `rs` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 37943 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `sa` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 28593 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-ca` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 165633 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-ct` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 82193 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-de` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 107207 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-fl` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 215729 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-ga` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 46749 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-ia` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 131634 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-id` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 635725 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-il` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 103521 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-ks` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 246258 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-ky` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 135074 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-la` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 644360 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-ma` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 127961 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-me` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 235299 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-mi` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 249626 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-mo` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 181345 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
+| `ec` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Ecuador.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 36456 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `es` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Spain.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 34340 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `mx` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Mexico.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 22658 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `us-fl` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Florida.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 29023 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `us-id` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Idaho.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 27699 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `us-il` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Illinois.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 21072 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `us-mo` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Missouri.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 36277 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
 | `us-ms` | No licence-verified flag: the current flag's Commons file is licensed 'Copyrighted free use', which is not on the Flagstaff allowlist (Public domain / CC0 / CC-BY / CC-BY-SA), and the only allowlist-licensed alternative depicts a detail, not the flag. Identity and currency were verified (the 2021 'New Magnolia' design); an owner decision accepting that licence would make it shippable. |
-| `us-mt` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 100982 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-nc` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 15524 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-nd` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 226892 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-ne` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 337407 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-nh` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 105444 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-nj` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 207219 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-nv` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 131649 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-ny` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 602215 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-ok` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 98310 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-or` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 169678 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-pa` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 480411 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-sc` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 30844 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-sd` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 210716 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-va` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 396007 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-vt` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 366151 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-wa` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 265320 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-wi` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 205787 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-wv` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 581809 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
-| `us-wy` | Licence-verified on Wikimedia Commons (Public domain), but the smallest faithful file is 187330 bytes — over the 10 KB/flag design cap (detailed seal/arms path data; no faithful simplified rendition published). Ships when an SVG optimisation step is approved. |
+| `us-nd` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of North Dakota.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 25460 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `us-ne` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Nebraska.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 94519 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `us-nj` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of New Jersey.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 31245 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `us-ny` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of New York.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 155171 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `us-pa` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Pennsylvania.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 27541 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `us-va` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Virginia.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 29855 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `us-vt` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Vermont.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 46993 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
+| `us-wv` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of West Virginia.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 42808 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
 
 ## 3. Verification
 
 - `npm run check:flags` re-pins every shipped file's SHA-256, byte
-  count, licence class, SVG sanity and aspect against this record, and
+  count, licence class, SVG sanity and aspect against this record,
   checks the registry against the pack's subjects both ways (no
-  orphans, no unrecorded gaps). It runs in `prebuild`.
+  orphans, no unrecorded gaps), and enforces the verified floor
+  (`scripts/packs/capitals/flags/flags-verified-floor.json`): every
+  pinned flag key must stay licence-verified, so a verified flag can
+  never silently disappear. It runs in `prebuild`.
 - The contact-sheet eye gate (checker ≠ builder) passed on the shipped
   set at build time; the sheet is regenerated from
   `src/assets/flags/` whenever the set changes.

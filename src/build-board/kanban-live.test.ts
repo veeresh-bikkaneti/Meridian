@@ -820,8 +820,8 @@ describe("loadPublicSnapshot", () => {
       const snap = await loadPublicSnapshot();
       assert.ok(snap);
       assert.equal(snap.schemaVersion, 2);
-      assert.equal(snap.stories.length, 18);
-      assert.equal(snap.subtasks.length, 59);
+      assert.equal(snap.stories.length, snapshotJson.stories.length);
+      assert.equal(snap.subtasks.length, snapshotJson.subtasks.length);
       assert.equal(stub.calls.length, 1);
       assert.equal(stub.calls[0]?.url, buildBoardUrl());
     } finally {

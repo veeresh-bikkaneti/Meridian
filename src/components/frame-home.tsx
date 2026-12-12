@@ -7,7 +7,7 @@ import {
 } from "react";
 import { playCardTap } from "@/game/audio/sfx";
 import { peekLoopProgress } from "@/game/loop/store";
-import { writeColdTrailOpen } from "@/game/coldtrail/store";
+import { writeColdTrailOpen } from "@/game/coldtrail";
 import { ADMIN1_BY_COUNTRY, COUNTRIES } from "@/game/regions";
 import { poolSizeFor } from "@/game/generated-places";
 import type { Edition } from "@/game/run";

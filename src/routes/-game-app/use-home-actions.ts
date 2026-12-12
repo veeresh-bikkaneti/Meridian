@@ -45,7 +45,7 @@ import { setReportMapMode } from "@/lib/observability";
 import { STORAGE_KEYS } from "@/platform/storage/keys.ts";
 import { removeSessionStorageItem } from "@/platform/storage/browser-storage.ts";
 import { writeLoopOpen } from "@/game/loop/store";
-import { writeColdTrailOpen } from "@/game/coldtrail/store";
+import { writeColdTrailOpen } from "@/game/coldtrail";
 import { resetHistory, type ResetHistoryResult } from "@/game/reset-history";
 import {
   TUTORIAL_EDITION,

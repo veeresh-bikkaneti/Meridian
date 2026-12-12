@@ -266,7 +266,17 @@ describe("applyLiveBoard — the publisher's rule, fed live states", () => {
     const live = new Map(capturedStates);
     live.set(430, { merged: false, open: true });
     const board = applyLiveBoard(published, links, live);
-    assert.deepEqual(board.counts, { done: 22, inProgress: 6, notStarted: 9, total: 37 });
+    // Every story record 430 proves moves Done -> In progress.
+    const moved = Object.values(links.stories).filter((entry) =>
+      entry.records.includes(430),
+    ).length;
+    assert.ok(moved > 0);
+    assert.deepEqual(board.counts, {
+      done: published.counts.done - moved,
+      inProgress: published.counts.inProgress + moved,
+      notStarted: published.counts.notStarted,
+      total: published.counts.total,
+    });
     const stories = new Map(
       board.epics.flatMap((e) =>
         e.features.flatMap((f) => f.stories.map((s) => [s.slug, s] as const)),

@@ -31,9 +31,17 @@ export const FLAG_REGISTRY_PATH = join(
 );
 export const FLAG_ASSETS_DIR = join(ROOT, "src/assets/flags");
 export const FLAG_GENERATED_PATH = join(ROOT, "src/lib/flags/registry.generated.ts");
+export const FLAG_FLOOR_PATH = join(
+  ROOT,
+  "scripts/packs/capitals/flags/flags-verified-floor.json",
+);
 
-/** Per-file hard cap from the design budget (10 KB). */
-export const FLAG_FILE_MAX_BYTES = 10_240;
+/**
+ * Per-file hard cap from the design budget (20 KB). Raised from
+ * 10,240 by the owner on 2026-12-11 (issue #680) to rescue ten more
+ * licence-verified flags inside the unchanged total budget.
+ */
+export const FLAG_FILE_MAX_BYTES = 20_480;
 /** Whole-registry budget ceiling (design estimate ≈110–330 KB total). */
 export const FLAG_TOTAL_MAX_BYTES = 400_000;
 
@@ -145,6 +153,38 @@ export function validateFlagRegistry({
     problems.push(`total flag bytes ${totalBytes} exceeds the ${FLAG_TOTAL_MAX_BYTES}-byte budget`);
   }
   return { ok: problems.length === 0, problems, totalBytes, registry };
+}
+
+/**
+ * Verified-floor guard: the pinned list of licence-verified flag keys
+ * (flags-verified-floor.json) must stay verified in the registry, so a
+ * verified flag can never silently disappear or be withdrawn. Adding a
+ * flag means adding its key to the floor in the same change; removing
+ * a floor key is a deliberate, owner-visible act.
+ * @returns {string[]} problems, empty when the floor holds
+ */
+export function validateVerifiedFloor(registry, floor) {
+  const problems = [];
+  const verified = new Set(Object.keys(registry?.flags ?? {}));
+  const floorKeys = floor?.verified;
+  if (!Array.isArray(floorKeys) || floorKeys.length === 0) {
+    return ["flags-verified-floor.json: missing or empty verified list"];
+  }
+  for (const key of floorKeys) {
+    if (!verified.has(key)) {
+      problems.push(
+        `verified floor: ${key} is pinned as licence-verified but is no longer in the registry — a verified flag must not silently disappear`,
+      );
+    }
+  }
+  for (const key of verified) {
+    if (!floorKeys.includes(key)) {
+      problems.push(
+        `verified floor: ${key} is licence-verified but not pinned in flags-verified-floor.json — add it in the same change that ships the flag`,
+      );
+    }
+  }
+  return problems;
 }
 
 /** The generated runtime metadata module's text (deterministic). */

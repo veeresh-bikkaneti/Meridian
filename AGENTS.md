@@ -81,9 +81,11 @@ f. Fix anything found in a-e, then push.
 | Types and syntax clean | `npm run typecheck`, `npm run check:syntax` | no |
 | Unit tests green | `npm test` | no |
 | Composer target ≤ 800 lines | today's ceiling only, not the 800 target | **yes** |
-| The page is wiring only (no new logic handlers in the page) | none yet (planned after TD-06.20d) | **yes** |
+| The page is wiring only (no new logic handlers in the page) | `npm run lint:arch` (CI `build`) | no |
+| Reach another feature only through its `index.ts` | `npm run lint:arch` (CI `build`) | no |
 | Extracted hooks live in `src/hooks` | none yet | **yes** |
 | Design a story or mockup before new UI | none | **yes** |
+| The board files match the data they are built from | `npm run build` (prebuild `check-board-fresh`) | no |
 
 ## Review checklist
 
