@@ -43,6 +43,12 @@ stop at the owner's merge word. Owner-approved tricks 2026-12-11.
   label goes red (plant-proven); unused `REPLACEMENT_TRICK_IDS`
   export removed; test `ruleAnswer` typed on `TrickKind` with an
   explicit square branch. Content unchanged, still dark.
+- Main merge `d6d3c7b4` (2026-12-12): merged main `23ce9dcc` in
+  (no rebase); round-2 review then required one shared oracle —
+  `ruleAnswer`, `misconceptionAnswer` and `NUMBER_WORDS` now live
+  only in `replacement-trick-rules.ts`, imported by the checker,
+  the replacement-tricks test and the stage dialogue test;
+  record derivations pinned to round derivations in the test.
 
 ## Open / not done
 
