@@ -73,3 +73,15 @@ comment); the subject adds nothing to the entry.
   duplicate-helper baseline rows swap `math/validate.ts` for
   `kit/validate-helpers.ts` (same group sizes, no growth); other
   subjects still carry their baselined copies.
+
+- Round 3 (test coverage): negative validator cases in
+  `records.test.ts` (leaked lead main + follow-up, missing
+  answer, duplicate id, unknown still/clip, stored year, wrong
+  value main + follow-up, wrong graded string main + follow-up)
+  and `src/subjects/kit/validate-helpers.test.ts` pinning the
+  shared helpers directly. Every new test was mutation-checked:
+  breaking its rule turns it red. Main was merged in after #724
+  landed the shared kit on main, so this branch now uses main's
+  `kit/validate-helpers.ts` (structural types, no math import)
+  instead of carrying its own copy; the dedupe-round baseline
+  swap above is superseded by main's shrunk baseline.

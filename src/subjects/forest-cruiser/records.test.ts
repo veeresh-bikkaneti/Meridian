@@ -98,3 +98,99 @@ it("the stage asks for the height its record stores", () => {
     record.answer.choices.map((c) => Number(c.replace(/[^0-9.]/g, ""))).sort((a, b) => a - b),
   );
 });
+
+// --- Negative cases: every validator rule must reject, not just
+// accept. Each case breaks exactly one rule on a clone of a live
+// record, so switching that rule off turns the case green (the
+// round-3 review mutation-checked these by hand).
+
+const GOOD_ID = "forest-cruiser:dbh:tape-around-trunk";
+
+function goodRecord() {
+  const record = FOREST_CRUISER_RECORDS.find((r) => r.id === GOOD_ID);
+  assert.ok(record, GOOD_ID);
+  return structuredClone(record);
+}
+
+function rejects(records: readonly unknown[], rule: string) {
+  assert.throws(
+    () => validateForestCruiserRecords(records),
+    (error: unknown) =>
+      error instanceof Error &&
+      error.message.includes(GOOD_ID) &&
+      error.message.includes(rule),
+  );
+}
+
+it("validator rejects a lead that contains the correct answer", () => {
+  const leaked = goodRecord();
+  leaked.why = `${leaked.why} It is 10 inches across.`;
+  rejects([leaked], "lead contains the answer");
+});
+
+it("validator rejects a lead that contains the follow-up answer", () => {
+  const leaked = goodRecord();
+  // 20 is only the follow-up's answer; the main answer stays clean,
+  // so only the follow-up giveaway check can fire.
+  leaked.why = `${leaked.why} The next one measures 20 across.`;
+  rejects([leaked], "lead contains the answer");
+});
+
+it("validator rejects a record with no answer", () => {
+  const { answer: _removed, ...noAnswer } = goodRecord();
+  rejects([noAnswer], "missing answer");
+});
+
+it("validator rejects two records sharing an id", () => {
+  rejects([goodRecord(), goodRecord()], "duplicate id");
+});
+
+it("validator rejects an unknown still media id", () => {
+  const bad = goodRecord();
+  bad.media = [{ id: "no-such-still", kind: "still", revealsAnswer: false }];
+  rejects([bad], 'unknown still media id "no-such-still"');
+});
+
+it("validator rejects an unknown clip media id", () => {
+  const bad = goodRecord();
+  bad.media = [{ id: "no-such-clip", kind: "clip", revealsAnswer: false }];
+  rejects([bad], 'unknown clip media id "no-such-clip"');
+});
+
+it("validator rejects a stored year in child-read text", () => {
+  const bad = goodRecord();
+  bad.answer.derivation = `${bad.answer.derivation} Measured in 2026.`;
+  rejects([bad], "stored year 2026");
+});
+
+it("validator rejects a stored value that disagrees with the recomputed math", () => {
+  const bad = goodRecord();
+  bad.answer.value = 11;
+  bad.answer.correct = "11 inches";
+  bad.answer.choices = ["11 inches", "15.7 inches", "31.4 inches"];
+  rejects([bad], "does not equal the recomputed 10");
+});
+
+it("validator rejects a wrong follow-up value", () => {
+  const bad = goodRecord();
+  assert.ok(bad.answer.followUp);
+  bad.answer.followUp.value = 21;
+  bad.answer.followUp.correct = "21 inches";
+  bad.answer.followUp.choices = ["20 inches", "21 inches", "62.8 inches"];
+  rejects([bad], "stored follow-up answer 21 does not equal the recomputed 20");
+});
+
+it("validator rejects a graded correct string that disagrees with the stored value", () => {
+  const bad = goodRecord();
+  // Another real choice, so the schema stays happy and only the
+  // graded-string pin can fire.
+  bad.answer.correct = "15.7 inches";
+  rejects([bad], 'graded answer "15.7 inches" does not equal the stored value 10');
+});
+
+it("validator rejects a graded follow-up string that disagrees with its stored value", () => {
+  const bad = goodRecord();
+  assert.ok(bad.answer.followUp);
+  bad.answer.followUp.correct = "12 inches";
+  rejects([bad], 'graded follow-up "12 inches" does not equal the stored value 20');
+});

@@ -14,10 +14,11 @@
  * follow-up alike, so a stored answer can never drift from the
  * math it teaches or from the string a player is graded against.
  *
- * The giveaway, year, media-registry and child-string helpers are
- * imported from ../kit/validate-helpers.ts, the shared originals (they mirror
- * scripts/lint-subject-leads.mjs exactly) — not copied here. The validator scans the
- * same strings lint:subjects scans for a subject item: the why lead plus
+ * The giveaway, year, media-registry and child-string helpers
+ * are imported from ../kit/validate-helpers.ts, the shared
+ * originals (they mirror scripts/lint-subject-leads.mjs
+ * exactly) — not copied here. The validator scans the same
+ * strings lint:subjects scans for a subject item: the why lead plus
  * the answer's child-read strings (prompt, choices, correct, derivation).
  *
  * Media ids: clip ids are the keys of public/videos/journal-manifest.json
