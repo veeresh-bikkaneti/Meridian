@@ -1,7 +1,7 @@
 {
  "schemaVersion": 2,
- "asOf": "2026-12-11",
- "mainSha": "6ee3c280b860acbeb9a8d497e179d2aeab5a4a21",
+ "asOf": "2026-12-12",
+ "mainSha": "d191a84efc0133c545f23f662b8cc04c60d0861b",
  "sources": [
   "handover-docs/HANDOVER.md",
   "handover-docs/plan/",
@@ -430,12 +430,18 @@
     "prod-grow.mental-math",
     "prod-grow.progress-dashboard",
     "prod-grow.journals-clue-scenes",
-    "prod-grow.soil-lab"
+    "prod-grow.soil-lab",
+    "prod-grow.forest-cruiser",
+    "prod-grow.field-maps",
+    "prod-grow.water-watershed",
+    "prod-grow.wildlife",
+    "prod-grow.map-games",
+    "prod-grow.flags"
    ],
    "rollup": {
-    "col": "Backlog",
-    "done": 2,
-    "total": 7
+    "col": "In progress",
+    "done": 3,
+    "total": 13
    }
   },
   {
@@ -456,7 +462,7 @@
    ],
    "rollup": {
     "col": "Backlog",
-    "done": 1,
+    "done": 2,
     "total": 6
    }
   }
@@ -2838,22 +2844,30 @@
    "story": "arch-guardrails",
    "title": "Let other code reach the finished subjects and Cold Trail only through their front door",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
-   "owns": [],
-   "ownsStatus": "partial",
-   "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
+   "owns": [
+    "eslint/feature-boundary-rule.mjs"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
    "dependsOn": [
     "arch-guardrails.wiring-only"
    ],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 713,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/713"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "Not started.",
+   "evidence": "Merged 2026-12-11: the feature-boundary lint guards the finished subjects and Cold Trail in CI.",
    "v1": {
     "index": 46,
     "id": "subjects-entry",
@@ -2983,7 +2997,7 @@
    "story": "prod-grow",
    "title": "Mental Math: nine number tricks to learn and practise",
    "lane": "product",
-   "col": "Backlog",
+   "col": "In progress",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3005,11 +3019,16 @@
      "number": 707,
      "role": "ref",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/707"
+    },
+    {
+     "number": 712,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/712"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Built and merged, hidden until released: players cannot open it yet.",
+   "evidence": "Built and merged, hidden until released: players cannot open it yet. Three replacement tricks for ages 10 to 18 are in an open draft change.",
    "v1": {
     "index": 51,
     "id": "mental-math",
@@ -3107,20 +3126,232 @@
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
+   "owns": [
+    "src/subjects/soil-lab/"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 719,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/719"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Built and merged 2026-12-12, hidden until released: players cannot open it yet.",
+   "v1": {
+    "index": 54,
+    "id": "soil-lab",
+    "title": "Soil Lab: a hands-on soil game for the nature competition",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.forest-cruiser",
+   "num": "FW-10.8",
+   "story": "prod-grow",
+   "title": "Forest Cruiser: measure trees and forests for the nature competition",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
    "owns": [],
    "ownsStatus": "partial",
-   "ownsNote": "No files yet: the Soil Lab game is created by this work.",
+   "ownsNote": "No files on main yet: the subject files arrive when the open draft change merges.",
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 715,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/715"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Open draft change; hidden until released, so players cannot open it yet.",
+   "v1": {
+    "index": 55,
+    "id": "forest-cruiser",
+    "title": "Forest Cruiser: measure trees and forests for the nature competition",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.field-maps",
+   "num": "FW-10.9",
+   "story": "prod-grow",
+   "title": "Field Instruments and Maps: read maps and use field tools for the nature competition",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "partial",
+   "ownsNote": "No files on main yet: the subject files arrive when the open draft change merges.",
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 716,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/716"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Open draft change; hidden until released, so players cannot open it yet.",
+   "v1": {
+    "index": 56,
+    "id": "field-maps",
+    "title": "Field Instruments and Maps: read maps and use field tools for the nature competition",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.water-watershed",
+   "num": "FW-10.10",
+   "story": "prod-grow",
+   "title": "Water and Watershed: follow how rain flows across land, for the nature competition",
+   "lane": "product",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "partial",
+   "ownsNote": "No files yet: this work creates them.",
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
    "prs": [],
    "issues": [],
    "branches": [],
-   "evidence": "Not started; hidden until ready.",
+   "evidence": "Not started: no pull request yet; hidden until ready.",
    "v1": {
-    "index": 54,
-    "id": "soil-lab",
-    "title": "Soil Lab: a hands-on soil game for the nature competition",
+    "index": 57,
+    "id": "water-watershed",
+    "title": "Water and Watershed: follow how rain flows across land, for the nature competition",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.wildlife",
+   "num": "FW-10.11",
+   "story": "prod-grow",
+   "title": "Wildlife: a hands-on wildlife game for the nature competition",
+   "lane": "product",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "partial",
+   "ownsNote": "No files yet: this work creates them.",
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 722,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/722"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Not started: the rule that held this subject back is being lifted in an open docs change.",
+   "v1": {
+    "index": 58,
+    "id": "wildlife",
+    "title": "Wildlife: a hands-on wildlife game for the nature competition",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.map-games",
+   "num": "FW-10.12",
+   "story": "prod-grow",
+   "title": "Map Games on the home page: one card that opens every map game, with an accurate globe",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "partial",
+   "ownsNote": "No files yet: this work creates them.",
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 718,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/718"
+    },
+    {
+     "number": 721,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/721"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "First part merged and live 2026-12-12 (home card, lazy shelf, accurate globe); the globe and navigation clean-up is in an open draft change.",
+   "v1": {
+    "index": 59,
+    "id": "map-games",
+    "title": "Map Games on the home page: one card that opens every map game, with an accurate globe",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.flags",
+   "num": "FW-10.13",
+   "story": "prod-grow",
+   "title": "Twenty-five more country flags for the flag games",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [
+    "src/assets/flags/"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 717,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/717"
+    },
+    {
+     "number": 720,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/720"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged 2026-12-11: 15 flags rescued first, then 10 more after the per-file size cap rose to 20 KB.",
+   "v1": {
+    "index": 60,
+    "id": "flags",
+    "title": "Twenty-five more country flags for the flag games",
     "dep": ""
    }
   }
