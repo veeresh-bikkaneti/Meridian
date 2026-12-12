@@ -4,6 +4,7 @@
  * values so a tuning change has to update the contract on purpose.
  */
 import { describe, it } from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import {
   GLOBE_CONTRACT as C,
@@ -129,5 +130,26 @@ describe("globe contract — landmarks", () => {
     assert.ok(picturedIds.includes("pyramids"), "Pyramids stay pictured");
     assert.equal(PICTURED_LANDMARKS.length, LANDMARKS.length - 1);
     assert.equal(LANDMARK_DRAW_SCALE, 0.55, "pictured landmarks draw at 0.55x");
+  });
+
+  it("home-globe pictures PICTURED_LANDMARKS at LANDMARK_DRAW_SCALE", () => {
+    // Source pin (round-2 nit): the list test above cannot see the
+    // component looping the raw canon or dropping the draw scale.
+    const globe = readFileSync(
+      new URL("../../components/home-globe.tsx", import.meta.url),
+      "utf8",
+    );
+    assert.ok(
+      globe.includes("for (const lm of PICTURED_LANDMARKS)"),
+      "home-globe loops the pictured list",
+    );
+    assert.ok(
+      !globe.includes("for (const lm of LANDMARKS)"),
+      "home-globe never loops the raw canon",
+    );
+    assert.ok(
+      globe.includes("lm.scale * LANDMARK_DRAW_SCALE"),
+      "home-globe applies the draw scale",
+    );
   });
 });

@@ -400,7 +400,14 @@ export function fillSessionFrame(
           <Screen
             state={state}
             onLeave={() => release(ctx, false)}
-            onDone={() => release(ctx, true)}
+            onDone={() => {
+              // Summary Done arms the same focus landing as the
+              // Expeditions onSummaryDone path: without the flag a
+              // keyboard user returning to the shelf (or Home) loses
+              // their place when the Done button unmounts.
+              ctx.landHomeFocusRef.current = true;
+              release(ctx, true);
+            }}
             onCelebrate={(spec) => ctx.setCelebration(spec)}
           />
         </Suspense>

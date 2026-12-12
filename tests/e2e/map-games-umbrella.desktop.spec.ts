@@ -1,5 +1,6 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
 import { openMapGames, serveBuiltArtifact } from "./helpers";
+import { SHELF_TITLE_ID } from "../../src/components/map-games-shelf-title";
 
 /**
  * Map Games umbrella (owner-approved council verdict B + Style 1
@@ -120,7 +121,7 @@ test("Expeditions from shelf: End game Done returns to the shelf", async ({ page
   await expect(page).toHaveURL(/#map-games$/);
   // Focus lands on the shelf heading, not body (the summary's Done
   // button is destroyed with the dialog).
-  await expect(page.locator("#shelf-title")).toBeFocused({ timeout: 10_000 });
+  await expect(page.locator(`#${SHELF_TITLE_ID}`)).toBeFocused({ timeout: 10_000 });
 });
 
 test("GeoDetective from shelf: summary Done returns to the shelf", async ({ page, context }) => {
@@ -142,7 +143,7 @@ test("GeoDetective from shelf: summary Done returns to the shelf", async ({ page
   // not Home.
   await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
   await expect(page).toHaveURL(/#map-games$/);
-  await expect(page.locator("#shelf-title")).toBeFocused({ timeout: 10_000 });
+  await expect(page.locator(`#${SHELF_TITLE_ID}`)).toBeFocused({ timeout: 10_000 });
 });
 
 test("Shelf deep link opens the shelf; header Home goes Home", async ({ page }) => {
