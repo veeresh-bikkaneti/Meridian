@@ -174,7 +174,7 @@ Ranked by what unblocks the most learning per unit of cost. Items marked
 
 - Tiny-model use (P9), any content for under-7s (owner ruling D1), earth science and
   astronomy until the owner scopes it. Religion, mythology, pilgrimage and
-  biology stay out.
+  biology stay out, except NCF-Envirothon Wildlife (owner, 2026-12-12).
 
 ## 6. Spec gap table — what each spec must add
 
