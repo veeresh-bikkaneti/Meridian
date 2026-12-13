@@ -415,6 +415,17 @@ const boardSeenClosed: StorageKeyDef<string | null> = {
   encoding: "raw",
 };
 
+/**
+ * Pick-the-flag card state (issue #680 Phase-2): the surface's own
+ * tiny store, outside session score and challenges. Validation
+ * stays in the domain reader (parsePickFlagState).
+ */
+const pickFlagStore: StorageKeyDef<unknown> = {
+  key: "meridian.pick-flag.v1",
+  schema: z.unknown(),
+  fallback: null,
+};
+
 /** Every registered storage key, by the name stores know it by. */
 export const STORAGE_KEYS = {
   subjectProgress,
@@ -462,6 +473,7 @@ export const STORAGE_KEYS = {
   boardCalm,
   boardTheme,
   boardSeenClosed,
+  pickFlagStore,
 };
 
 /**

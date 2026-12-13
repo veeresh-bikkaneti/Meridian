@@ -1,0 +1,99 @@
+import { strict as assert } from "node:assert";
+import { readFileSync } from "node:fs";
+import { test } from "node:test";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  PICK_FLAG_OPTION_COUNT,
+  dealPickFlagRound,
+  flagCardEntries,
+  freshPickFlagState,
+  nextPickFlagState,
+  parsePickFlagState,
+} from "./pick-flag.ts";
+
+const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "public");
+
+/** Deterministic rng so dealing assertions never flake. */
+function seeded(seed: number): () => number {
+  let s = seed;
+  return () => {
+    s = (s * 1103515245 + 12345) % 2147483648;
+    return s / 2147483648;
+  };
+}
+
+test("entries are exactly the pack's licence-verified flags", () => {
+  const meta = JSON.parse(
+    readFileSync(join(PUBLIC_DIR, "packs/capitals/loop-meta.json"), "utf8"),
+  ) as Record<string, { flagKey?: string; subject: { name: string } }>;
+  const packKeys = Object.values(meta)
+    .map((e) => e.flagKey)
+    .filter((k): k is string => typeof k === "string")
+    .sort();
+  const entries = flagCardEntries();
+  assert.deepEqual(
+    entries.map((e) => e.flagKey).sort(),
+    packKeys,
+    "card set must match the pack sidecar's verified flagKeys",
+  );
+  // Flagless lands (size-held and the licence-held one) never deal.
+  for (const key of ["es", "mx", "ec", "us-ms", "us-ny", "us-ne"]) {
+    assert.ok(!entries.some((e) => e.flagKey === key), `${key} is flagless and must not be a card`);
+  }
+  assert.ok(entries.every((e) => e.land.length > 0));
+});
+
+test("a round holds the target once plus same-kind distractors", () => {
+  const entries = flagCardEntries();
+  for (const targetKey of ["fr", "us-tx", "us"]) {
+    const round = dealPickFlagRound(entries, targetKey, seeded(7));
+    assert.equal(round.optionKeys.length, PICK_FLAG_OPTION_COUNT);
+    assert.equal(new Set(round.optionKeys).size, PICK_FLAG_OPTION_COUNT);
+    assert.equal(round.optionKeys.filter((k) => k === targetKey).length, 1);
+    const target = entries.find((e) => e.flagKey === targetKey)!;
+    for (const key of round.optionKeys) {
+      assert.equal(
+        entries.find((e) => e.flagKey === key)!.kind,
+        target.kind,
+        `${key} must share ${targetKey}'s kind`,
+      );
+    }
+    assert.equal(round.pickedKey, null);
+  }
+});
+
+test("a fresh cycle deals every flag once before reshuffling", () => {
+  const entries = flagCardEntries();
+  let state = freshPickFlagState(entries, seeded(11));
+  const dealt: string[] = [];
+  for (let i = 0; i < entries.length; i++) {
+    dealt.push(state.round!.targetKey);
+    state = nextPickFlagState(entries, state, seeded(100 + i));
+  }
+  assert.equal(new Set(dealt).size, entries.length);
+  assert.equal(state.finished, 0, "a new cycle resets the position");
+  assert.ok(
+    state.round!.targetKey !== dealt[dealt.length - 1],
+    "the new cycle does not repeat the last target first",
+  );
+});
+
+test("stored state round-trips and corrupt state reads as null", () => {
+  const entries = flagCardEntries();
+  const state = freshPickFlagState(entries, seeded(3));
+  state.round!.pickedKey = state.round!.optionKeys[0]!;
+  assert.deepEqual(parsePickFlagState(JSON.parse(JSON.stringify(state)), entries), state);
+  assert.equal(parsePickFlagState(null, entries), null);
+  assert.equal(parsePickFlagState({ queue: [] }, entries), null);
+  const flagless = JSON.parse(JSON.stringify(state)) as typeof state;
+  flagless.queue[0] = "us-ms";
+  assert.equal(
+    parsePickFlagState(flagless, entries),
+    null,
+    "a stored flagless target must never resume",
+  );
+  const leaked = JSON.parse(JSON.stringify(state)) as typeof state;
+  leaked.round!.optionKeys = leaked.round!.optionKeys.slice(1);
+  assert.equal(parsePickFlagState(leaked, entries), null);
+});
