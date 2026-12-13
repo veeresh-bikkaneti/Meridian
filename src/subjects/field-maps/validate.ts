@@ -13,7 +13,12 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FIELD_MAPS_RECORDS, SubjectItemSchema } from "./items.ts";
 import type { SubjectItem } from "./items.ts";
-import { computedFollowUp, computedMain, promptGivens } from "./expected.ts";
+import {
+  AZIMUTH_DIAL_ID,
+  computedFollowUp,
+  computedMain,
+  promptGivens,
+} from "./expected.ts";
 import {
   childStrings,
   findGiveawayIn,
@@ -51,12 +56,12 @@ function assertComputed(parsed: SubjectItem): void {
   }
   if (main && (parsed.answer.value !== main.rounded || parsed.answer.correct !== main.correct)) {
     throw new Error(
-      `${parsed.id}: stored answer does not match field-math (expected ${main.correct}, value ${main.rounded})`,
+      `${parsed.id}: stored answer does not match field-math (stored ${parsed.answer.correct}, value ${parsed.answer.value}; expected ${main.correct}, value ${main.rounded})`,
     );
   }
   if (
     main &&
-    parsed.id === "field-maps:compass:azimuth-dial" &&
+    parsed.id === AZIMUTH_DIAL_ID &&
     textHasNumber(parsed.answer.prompt, main.rounded)
   ) {
     throw new Error(
@@ -71,7 +76,7 @@ function assertComputed(parsed: SubjectItem): void {
   if (follow) {
     if (!got || got.value !== follow.rounded || got.correct !== follow.correct) {
       throw new Error(
-        `${parsed.id}: stored follow-up does not match field-math (expected ${follow.correct}, value ${follow.rounded})`,
+        `${parsed.id}: stored follow-up does not match field-math (stored ${got?.correct}, value ${got?.value}; expected ${follow.correct}, value ${follow.rounded})`,
       );
     }
   }

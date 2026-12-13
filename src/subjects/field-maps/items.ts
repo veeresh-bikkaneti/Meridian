@@ -122,7 +122,7 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     id: "field-maps:scale:quad-inches",
     group: "10-18",
     objective:
-      "After this, a learner can turn inches on a 1:24,000 map into feet on the ground, shown by 3 inches.",
+      "After this, a learner can turn inches on a 1:24,000 map into feet on the ground, shown by a 3-inch map measurement.",
     standard: {
       code: "7.G.A.1",
       source: "https://www.thecorestandards.org/Math/Content/7/G/",
@@ -344,7 +344,7 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     objective:
       "After this, an adult can turn a count of surveyor's chains into feet, including the 80 chains in a mile.",
     standard: "UNVERIFIED",
-    why: "Surveyors still count land in chains. A chain is one fixed length, so a count of them is a distance.",
+    why: "A surveyor's chain is one fixed length, so a count of them is a distance.",
     buildsOn: ["field-maps:pace:known-course"],
     useElsewhere: ["math: a land unit that converts to feet by a fixed factor"],
     answer: {

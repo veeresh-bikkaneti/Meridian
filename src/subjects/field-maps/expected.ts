@@ -24,6 +24,9 @@ import {
   USGS_QUAD_SCALE,
 } from "./field-math.ts";
 
+/** Record id of the azimuth-dial item; the one spelling consumers use. */
+export const AZIMUTH_DIAL_ID = "field-maps:compass:azimuth-dial";
+
 export type FieldAnswer = { rounded: number; correct: string };
 
 type Spec = { raw: number; places: number; suffix: string };
@@ -79,7 +82,7 @@ const GIVENS: Record<string, { prompt: number[]; followUp: number[] }> = {
     prompt: [MAP_INCHES_SHORT, USGS_QUAD_SCALE],
     followUp: [],
   },
-  "field-maps:compass:azimuth-dial": {
+  [AZIMUTH_DIAL_ID]: {
     prompt: [],
     followUp: [],
   },
@@ -129,7 +132,7 @@ const MAIN: Record<string, Spec> = {
     places: 0,
     suffix: "feet",
   },
-  "field-maps:compass:azimuth-dial": {
+  [AZIMUTH_DIAL_ID]: {
     raw: DIAL_TARGET_AZIMUTH,
     places: 0,
     suffix: "",

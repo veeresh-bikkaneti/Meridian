@@ -10,8 +10,7 @@ import { itemsForGroup } from "./items";
 import { answerFor } from "./answers";
 import { CompassDial } from "./stage/CompassDial";
 import { DIAL_TARGET_AZIMUTH } from "./field-math";
-
-const AZIMUTH_DIAL = "field-maps:compass:azimuth-dial";
+import { AZIMUTH_DIAL_ID } from "./expected";
 
 const fieldMapsCaseConfig: SubjectCaseConfig = {
   title: "Field Maps",
@@ -20,7 +19,7 @@ const fieldMapsCaseConfig: SubjectCaseConfig = {
   answerFor,
   loseReveal: () => false,
   stage: (item, ctx) =>
-    item.id === AZIMUTH_DIAL
+    item.id === AZIMUTH_DIAL_ID
       ? createElement(CompassDial, {
           key: item.id,
           target: DIAL_TARGET_AZIMUTH,

@@ -1,6 +1,6 @@
 # Field Maps, shipped dark
 
-Story: ENV-FIELD-1. Branch `feat/env-field-maps-mvp`, based on main `d650e78`.
+Story: ENV-FIELD-1. Branch `feat/env-field-maps-mvp`, updated onto main `7530eb3d` (merge, no rebase).
 
 ## Task
 
@@ -28,12 +28,18 @@ Dark. `released` is false. Scene coverage skips the subject. The validator runs 
 - Choice items have no map picture yet. The dial is the only drawn graphic. Pictures for the other items can land with the clue scenes.
 - The board refresh is what adds a Field Maps card. This branch does not touch the board.
 
-- Dedupe round: merged main 23ce9dcc in (no rebase) and deleted
-  the 8 copied helpers the duplicate-helper guard flagged.
-  `toUnitItem`/`toAnswerEntry`/`projectAnswer` come from
-  `../math/items.ts` (re-exported); the 5 validator helpers are
-  imported from `src/subjects/kit/validate-helpers.ts`, the
-  shared kit extraction landed with the #715 dedupe (identical
-  file, so the two branches converge cleanly). Baseline rows
-  swap `math/validate.ts` for `kit/validate-helpers.ts` at the
-  same group sizes.
+- Dedupe round: deleted the 8 copied helpers the
+  duplicate-helper guard flagged. `toUnitItem`/`toAnswerEntry`/
+  `projectAnswer` come from `../math/items.ts` (re-exported);
+  the 5 validator helpers are imported from
+  `src/subjects/kit/validate-helpers.ts`, which landed on main
+  with PR #724. After merging current main in (no rebase), this
+  branch's diff is new files only, under
+  `src/subjects/field-maps/` and this status note — no existing
+  file is edited, and the kit, math validator, and
+  duplicate-helper baseline are main's files, untouched here.
+- Review round: the azimuth-dial record id is one exported
+  constant (`AZIMUTH_DIAL_ID` in `expected.ts`) used by the
+  expected specs, validator, and case config.
+  Validator rejections are pinned by negative cases in
+  `validate.test.ts`.
