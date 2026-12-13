@@ -356,9 +356,14 @@ function rollbackDeal(
 
 export function LoopScreen({
   onLeave,
+  onDone,
   onCelebrate,
 }: {
   onLeave: () => void;
+  /** End-of-flow Done (summary): returns to the opening screen —
+   *  the Map Games shelf for a shelf-opened session. Header Home
+   *  stays onLeave and goes straight Home. */
+  onDone: () => void;
   /**
    * Celebration overlay trigger (owned by GameApp): the 387-cycle
    * Legendary overlay and the first-ever-win Parade overlay.
@@ -1058,7 +1063,7 @@ export function LoopScreen({
         <LoopSessionSummaryPanel
           summary={endedSummary.summary}
           fate={endedSummary.fate}
-          onDone={onLeave}
+          onDone={onDone}
         />
       ) : null}
 

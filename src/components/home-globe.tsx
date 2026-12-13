@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import globeTextureUrl from "@/assets/home-v5/globe-texture.webp";
 import globeFallbackUrl from "@/assets/home-v5/globe-fallback.webp";
-import { DEG, GLOBE_CONTRACT as C, LANDMARKS, landmarkSpot, landmarkSpots } from "@/lib/home-globe/globe-contract.ts";
+import {
+  DEG,
+  GLOBE_CONTRACT as C,
+  LANDMARK_DRAW_SCALE,
+  PICTURED_LANDMARKS,
+} from "@/lib/home-globe/globe-contract.ts";
 import {
   createGlobeControlsState,
   stepGlobeControls,
@@ -10,8 +14,16 @@ import {
 } from "@/lib/home-globe/globe-controls.ts";
 
 /**
- * Landmark globe for the v5 home hero: the textured sphere from the
- * original globe, now carrying the thirty-seven contract landmarks
+ * Landmark globe for the v5 home hero and the Map Games shelf: one
+ * component, two variants. Both wear the accurate Natural Earth
+ * land-110m skin (shelf-globe.ts buildAccurateSkin — the parchment
+ * texture pictured continents up to ~20 degrees from true and is
+ * retired) and stand the contract landmarks at their true lat/lon at
+ * 0.55x scale; the shelf variant adds the live layer (satellites,
+ * ships, zoom diorama) and a closer rest distance. The Great Sphinx
+ * is omitted on both: its true spot is 0.5 km from the Pyramids and
+ * both cannot be pictured at globe scale — omitted rather than moved.
+ * Canon silhouettes are unchanged.
  * (docs/mockups/landmark-globe-contract.md), ported from the approved
  * mock. Perf contract:
  * - three is dynamically imported ONLY when the hero nears the viewport
@@ -19,9 +31,9 @@ import {
  *   beyond this lazy component, and never blocks first paint.
  * - DPR capped at 1.5; merged-geometry landmarks; MeshStandardMaterial;
  *   NO post-processing, no bloom.
- * - prefers-reduced-motion, Save-Data, WebGL failure, or import failure
- *   all land on the static texture disc — the design is the default,
- *   the live globe is only an enhancement.
+ * - prefers-reduced-motion gets the calm still globe (accurate skin,
+ *   rAF parked, input still spins it); Save-Data, low memory, WebGL
+ *   failure, or import/skin failure land on the static disc.
  * - Rendering pauses while the hero is off-screen or the tab is hidden.
  * - Motion and input run through the pure step function in
  *   home-globe/globe-controls.ts, driven only by the render clock.
@@ -36,33 +48,24 @@ export function HomeGlobe({ variant = "home" }: { variant?: "home" | "shelf" } =
   // overlay renders inside the mount while the texture is pending, then
   // fades out (opacity transition, unmounted on transition end); it is
   // NOT a Suspense fallback — the fallback cannot cover this post-mount
-  // waterfall. Reduced-motion / Save-Data / low-memory / WebGL-failure /
-  // import-failure / texture-error paths all land on the static disc
-  // below, where no orb ever appears.
+  // waterfall. Save-Data / low-memory / WebGL-failure / import- or
+  // skin-failure paths land on the static disc below, where no orb
+  // ever appears; reduced motion keeps the calm still globe.
   const [textured, setTextured] = useState(false);
   const [orbGone, setOrbGone] = useState(false);
   const [fallback, setFallback] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = Boolean(
       (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData,
     );
-    // Shelf variant: reduced motion gets the calm still globe (the
-    // accurate skin + landmarks, rAF parked), not the static disc —
-    // the shelf globe is the screen's hero. Save-Data still discs.
-    return saveData || (reduced && variant !== "shelf");
+    // Reduced motion gets the calm still globe on both variants
+    // (accurate skin + landmarks, rAF parked), not the static disc.
+    // Save-Data still discs.
+    return saveData;
   });
 
-  // If the OS reduced-motion setting flips on after load, swap to the
-  // static disc — the mount-time check alone would miss it.
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => {
-      if (mq.matches && variant !== "shelf") setFallback(true);
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [variant]);
+  // A mid-session reduced-motion flip needs no swap: the render loop
+  // reads the preference every frame and parks itself (calm still).
 
   useEffect(() => {
     if (fallback) return;
@@ -80,11 +83,9 @@ export function HomeGlobe({ variant = "home" }: { variant?: "home" | "shelf" } =
       Promise.all([
         import("three"),
         import("@/lib/home-globe/landmark-models"),
-        // Shelf layer (satellites / waves / ships / zoom diorama)
-        // rides the same lazy path: entry bundle never sees it.
-        variant === "shelf"
-          ? import("@/lib/home-globe/shelf-globe")
-          : Promise.resolve(null),
+        // The accurate skin (and, on the shelf, its live layer) rides
+        // the same lazy path: entry bundle never sees it.
+        import("@/lib/home-globe/shelf-globe"),
       ])
         .then(([THREE, models, shelfMod]) => {
           if (disposed) return;
@@ -100,6 +101,7 @@ export function HomeGlobe({ variant = "home" }: { variant?: "home" | "shelf" } =
               },
               models,
               shelfMod,
+              variant === "shelf",
             );
           } catch {
             if (!disposed) setFallback(true);
@@ -169,7 +171,8 @@ function initGlobe(
   onFail: () => void,
   onTextured: () => void,
   models: LandmarkModels,
-  shelfMod: ShelfGlobeModule | null,
+  shelfMod: ShelfGlobeModule,
+  shelfVariant: boolean,
 ): () => void {
   let animT = 0; // shelf-layer animation clock; frozen under reduced motion
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -212,61 +215,66 @@ function initGlobe(
   const group = new THREE.Group();
   scene.add(group);
   const R = C.radius;
-  const tex = new THREE.TextureLoader().load(
-    globeTextureUrl,
-    (t) => {
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = 4;
-      // Paint one frame now: the loop parks while the hero is
-      // off-screen, and without this the canvas keeps the black
-      // pre-texture frame until the loop next runs (a full-page
-      // capture at 768px caught exactly that stale frame).
-      shelfLayer?.update(animT, controls.dist);
-      renderer.render(scene, camera);
-      onTextured();
-    },
-    undefined,
-    () => onFail(),
-  );
   const seg = small ? C.segments.small : C.segments.full;
+  // Plain sage until the accurate skin lands (the orb covers the
+  // wait); never the retired parchment texture, which pictured
+  // continents at wrong longitudes.
   const globe = new THREE.Mesh(
     new THREE.SphereGeometry(R, seg[0], seg[1]),
-    new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92, metalness: 0 }),
+    new THREE.MeshStandardMaterial({ color: 0x7fa393, roughness: 0.92, metalness: 0 }),
   );
   group.add(globe);
   scene.add(models.buildHalo());
-  // Shelf variant (accuracy contract): landmarks stand at their TRUE
-  // coordinates — the home canon's drawn-at nudges put Niagara in the
-  // Atlantic and the Acropolis in the Aegean — drawn smaller so true
-  // neighbours stay separable. The Sphinx sits 0.5 km from the
-  // Pyramids: both cannot be pictured at globe scale, so the shelf
-  // globe omits it rather than moving it. The shelf layer builds
-  // async (Natural Earth land data) and swaps in the accurate skin
-  // when ready; until then the parchment skin shows.
-  const shelfTrue = shelfMod !== null;
+  // Accuracy contract (owner, 2026-12-11): landmarks stand at their
+  // TRUE coordinates on both globes — the old drawn-at nudges put
+  // Niagara in the Atlantic and the Acropolis in the Aegean — at
+  // 0.55x scale so true neighbours stay separable. The Sphinx sits
+  // 0.5 km from the Pyramids: both cannot be pictured at globe
+  // scale, so it is omitted rather than moved. The skin (and shelf
+  // layer) builds async from Natural Earth land data; failure lands
+  // on the static disc, never on wrong continents.
   let shelfLayer: Awaited<ReturnType<ShelfGlobeModule["buildShelfGlobeLayer"]>> | null = null;
+  let skinTexture: InstanceType<ThreeModule["Texture"]> | null = null;
   let shelfDisposed = false;
-  if (shelfMod) {
+  const applySkin = (texture: InstanceType<ThreeModule["Texture"]>) => {
+    skinTexture = texture;
+    const globeMat = globe.material as InstanceType<ThreeModule["MeshStandardMaterial"]>;
+    globeMat.map = texture;
+    globeMat.color.set(0xffffff);
+    globeMat.needsUpdate = true;
+    // Paint one frame now: the loop parks while off-screen / under
+    // reduced motion, and without this the canvas keeps the plain
+    // pre-skin frame until the loop next runs.
+    shelfLayer?.update(animT, controls.dist);
+    renderer.render(scene, camera);
+    onTextured();
+  };
+  if (shelfVariant) {
     shelfMod
-      .buildShelfGlobeLayer(tex)
+      .buildShelfGlobeLayer()
       .then((built) => {
         if (shelfDisposed) return;
         shelfLayer = built;
-        const globeMat = globe.material as InstanceType<ThreeModule["MeshStandardMaterial"]>;
-        globeMat.map = built.texture;
-        globeMat.needsUpdate = true;
         group.add(built.group);
         scene.add(built.sceneGroup);
-        built.update(animT, controls.dist);
-        renderer.render(scene, camera);
-        onTextured();
+        applySkin(built.texture);
       })
       .catch(() => {
-        /* parchment skin stays; landmarks still stand true */
+        if (!shelfDisposed) onFail();
+      });
+  } else {
+    shelfMod
+      .buildAccurateSkin()
+      .then((skin) => {
+        if (shelfDisposed) return;
+        applySkin(skin.texture);
+      })
+      .catch(() => {
+        if (!shelfDisposed) onFail();
       });
   }
 
-  /* Landmarks on their drawn-at spots, each with a soft contact shadow */
+  /* Landmarks on their true spots, each with a soft contact shadow */
   const mat = models.createMaterialFactory();
   const shadowTex = models.createShadowTexture();
   const shadowMat = new THREE.MeshBasicMaterial({
@@ -286,12 +294,12 @@ function initGlobe(
     /** 0..1 reveal progress, eased by the shared reveal path below. */
     revealP: number;
   }> = [];
-  type LandmarkSpecT = (typeof LANDMARKS)[number];
+  type LandmarkSpecT = (typeof PICTURED_LANDMARKS)[number];
   const holders: Array<InstanceType<ThreeModule["Group"]>> = [];
   const holderById = new Map<string, { holder: InstanceType<ThreeModule["Group"]>; lm: LandmarkSpecT }>();
-  for (const { lm, lat, lon } of landmarkSpots(shelfTrue)) {
-    const lmScale = shelfTrue ? lm.scale * 0.55 : lm.scale;
-    const n = models.latLonToVec3(lat, lon, 1).normalize();
+  for (const lm of PICTURED_LANDMARKS) {
+    const lmScale = lm.scale * LANDMARK_DRAW_SCALE;
+    const n = models.latLonToVec3(lm.lat, lm.lon, 1).normalize();
     const holder = new THREE.Group();
     holder.position.copy(n).multiplyScalar(R * 0.998);
     holder.quaternion.setFromUnitVectors(UP, n);
@@ -349,7 +357,7 @@ function initGlobe(
 
   const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let controls: GlobeControlsState = createGlobeControlsState();
-  if (shelfTrue) {
+  if (shelfVariant) {
     // Closer rest distance so the shelf globe fills its hero zone.
     controls = { ...controls, dist: 5.15, targetDist: 5.15 };
   }
@@ -413,18 +421,17 @@ function initGlobe(
     n: InstanceType<ThreeModule["Vector3"]>;
   } | null = null;
   const startDive = (lm: LandmarkSpecT) => {
-    const spot = landmarkSpot(lm, shelfTrue);
     const face = qTilt
       .clone()
-      .multiply(new THREE.Quaternion().setFromAxisAngle(X_AXIS, spot.lat * DEG))
+      .multiply(new THREE.Quaternion().setFromAxisAngle(X_AXIS, lm.lat * DEG))
       .multiply(
-        new THREE.Quaternion().setFromAxisAngle(UP, -Math.PI / 2 - spot.lon * DEG),
+        new THREE.Quaternion().setFromAxisAngle(UP, -Math.PI / 2 - lm.lon * DEG),
       );
     const tilt = new THREE.Quaternion().setFromAxisAngle(X_AXIS, -C.zoom.diveTiltDeg * DEG);
     const to = tilt.clone().multiply(face);
     // The landmark's base in world space under the face-on pose; the
     // pivot offset keeps that point fixed under the tilted pose.
-    const n = models.latLonToVec3(spot.lat, spot.lon, 1).normalize();
+    const n = models.latLonToVec3(lm.lat, lm.lon, 1).normalize();
     const base = n.clone().multiplyScalar(R * 0.998).applyQuaternion(face);
     const toPos = base.clone().sub(base.clone().applyQuaternion(tilt));
     diveTarget = { id: lm.id, n };
@@ -799,7 +806,7 @@ function initGlobe(
       if (Array.isArray(material)) material.forEach((mm) => mm.dispose());
       else if (material) material.dispose();
     });
-    tex.dispose();
+    skinTexture?.dispose();
     shadowTex.dispose();
     renderer.dispose();
     renderer.forceContextLoss();

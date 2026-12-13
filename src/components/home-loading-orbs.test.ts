@@ -154,10 +154,15 @@ describe("HomeGlobe — textured-state orb", () => {
     );
   });
 
-  it("TextureLoader onLoad keeps its colorSpace/anisotropy work and fires onTextured", () => {
-    assert.ok(globe.includes("t.colorSpace = THREE.SRGBColorSpace"), "colorSpace kept");
-    assert.ok(globe.includes("t.anisotropy = 4"), "anisotropy kept");
-    assert.ok(globe.includes("onTextured()"), "onLoad must fire onTextured");
+  it("accurate skin keeps its colorSpace/anisotropy work and fires onTextured", () => {
+    // The skin is drawn in shelf-globe.ts (shared by both globes);
+    // home-globe applies it and fires onTextured so the orb lifts.
+    const shelf = readFileSync(new URL("../lib/home-globe/shelf-globe.ts", import.meta.url), "utf8");
+    assert.ok(shelf.includes("texture.colorSpace = THREE.SRGBColorSpace"), "colorSpace kept");
+    assert.ok(shelf.includes("texture.anisotropy = 4"), "anisotropy kept");
+    assert.ok(globe.includes("buildAccurateSkin()"), "hero uses the shared accurate skin");
+    assert.ok(!globe.includes("globe-texture"), "parchment texture retired");
+    assert.ok(globe.includes("onTextured()"), "skin apply must fire onTextured");
     assert.ok(
       /function initGlobe\([\s\S]*?onTextured: \(\) => void/.test(globe),
       "initGlobe must accept the onTextured callback",

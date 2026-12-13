@@ -187,7 +187,10 @@ td code { font-family: var(--mono); font-size: 12px; color: var(--hv5-forest-dee
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
-const TEXTURE_URL = "../../src/assets/home-v5/globe-texture.webp";
+// Retired 2026-12-11: globe-texture.webp was deleted (accuracy law);
+// prod globes wear the Natural Earth land-110m skin. This mockup no
+// longer loads a texture and is kept as the design record only.
+const TEXTURE_URL = "";
 
 /* ===== Design and motion contract (single source of truth) ===== */
 const DEG = Math.PI / 180;
@@ -844,7 +847,7 @@ mq.addEventListener("change", () => { toggle.checked = mq.matches; refresh(); })
 /* contract table, drawn from the same constants */
 const hex = (n) => "#" + n.toString(16).padStart(6, "0");
 const rows = [
-  ["Globe texture", "the existing <code>globe-texture.webp</code> (1600 x 800, equirectangular), unchanged"],
+  ["Globe texture", "retired 2026-12-11 — prod wears the Natural Earth land-110m skin"],
   ["Camera", `fov <code>${C.fov}</code>, start distance <code>${C.zoom.start}</code>, globe radius <code>${C.radius}</code>, DPR cap <code>${C.dprCap}</code>`],
   ["Zoom", `min <code>${C.zoom.min}</code>, max <code>${C.zoom.max}</code>, key step x<code>${C.zoom.keyStep}</code>, wheel <code>exp(deltaY x ${C.zoom.wheelK})</code>, ease <code>${C.zoom.ease}</code>/s`],
   ["Wheel rule", "zooms only when the pointer is over the sphere and the zoom is not at its limit; otherwise the page scrolls"],

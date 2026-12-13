@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { serveBuiltArtifact } from "./helpers";
 import {
   GLOBE_CONTRACT as C,
+  LANDMARK_DRAW_SCALE,
   LANDMARKS,
 } from "../../src/lib/home-globe/globe-contract.ts";
 
@@ -28,6 +29,10 @@ const VIEWPORTS = [
 ];
 
 async function expectGlobePainted(page: Page) {
+  // The globe mounts behind an IntersectionObserver (200px margin);
+  // at 320x568 the hero pushes it below that margin, so scroll it
+  // into view the way a player would before expecting the canvas.
+  await page.locator(".hv5-globe-zone").scrollIntoViewIfNeeded();
   const canvas = page.locator(".hv5-globe-mount canvas");
   await expect(canvas).toHaveCount(1, { timeout: 60_000 });
   // The loading orb is opaque and covers the mount until the texture
@@ -39,7 +44,7 @@ async function expectGlobePainted(page: Page) {
   // Byte size alone cannot prove the texture painted (an untextured
   // black sphere with landmarks exceeds any size floor — Wave 1
   // re-vote, UX designer). Sample the disc interior's colours from
-  // the composited screenshot instead: the parchment texture is
+  // the composited screenshot instead: the accurate skin is
   // mid-luminance and many-coloured; a black or blank disc is not.
   const stats = await page.evaluate(async (b64) => {
     const img = new Image();
@@ -96,13 +101,13 @@ test.describe("landmark globe cold load", () => {
     });
   }
 
-  test("texture failure lands on the static disc, never an endless spinner", async ({
+  test("accurate-skin failure lands on the static disc, never an endless spinner", async ({
     browser,
   }) => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     await serveBuiltArtifact(context);
     // Registered after serveBuiltArtifact, so this route wins dispatch.
-    await context.route(/globe-texture[^/]*\.webp/, (route) => route.abort());
+    await context.route(/land-110m[^/]*\.js/, (route) => route.abort());
     const page = await context.newPage();
     await page.goto(APP_URL);
     await expect(page.locator(".hv5-globe-fallback")).toHaveCount(1, { timeout: 60_000 });
@@ -171,9 +176,11 @@ function projectLandmark(
   const camera = new THREE.PerspectiveCamera(C.fov, box.width / box.height, 0.1, 100);
   camera.position.set(0, 0, C.zoom.start);
   camera.updateMatrixWorld();
-  const dir = latLonToVec3(lm.drawnLat, lm.drawnLon, 1).normalize();
+  const dir = latLonToVec3(lm.lat, lm.lon, 1).normalize();
   const base = dir.clone().multiplyScalar(C.radius * 0.998).applyQuaternion(q);
-  const top = base.clone().add(dir.clone().applyQuaternion(q).multiplyScalar(lm.scale));
+  const top = base
+    .clone()
+    .add(dir.clone().applyQuaternion(q).multiplyScalar(lm.scale * LANDMARK_DRAW_SCALE));
   const toClient = (v: THREE.Vector3) => {
     const p = v.clone().project(camera);
     return {
