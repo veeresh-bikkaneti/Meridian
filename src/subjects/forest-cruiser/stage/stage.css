@@ -1,0 +1,128 @@
+/* Clinometer stage styles. Dark subject: nothing here is
+   reachable until the release flip. Touch targets are at least
+   44 by 44 pixels; text colours hold 4.5 to 1 contrast or
+   better on their backgrounds; only transform and opacity
+   animate, and reduced motion stills the sight line. */
+
+.fc-stage {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: #fdfbf3;
+  color: #33302a;
+}
+
+.fc-question {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.fc-drawing {
+  width: 100%;
+  height: auto;
+  background: #f6f1e3;
+  border-radius: 0.75rem;
+}
+
+.fc-ground {
+  stroke: #33503f;
+  stroke-width: 3;
+}
+
+.fc-trunk {
+  fill: #6b4a2b;
+}
+
+.fc-canopy {
+  fill: #33503f;
+}
+
+.fc-observer {
+  fill: #33302a;
+  stroke: #33302a;
+  stroke-width: 3;
+}
+
+.fc-sightline {
+  transition: transform 240ms ease-out;
+}
+
+.fc-still {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-sightline {
+    transition: none;
+  }
+}
+
+.fc-sight {
+  stroke: #8a6d2f;
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+}
+
+.fc-baseline {
+  stroke: #33302a;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  opacity: 0.65;
+}
+
+.fc-readout {
+  margin: 0;
+  font-weight: 600;
+}
+
+.fc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fc-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 2px solid #33503f;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1e3328;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fc-button:focus-visible,
+.fc-slider:focus-visible {
+  outline: 3px solid #8a6d2f;
+  outline-offset: 2px;
+}
+
+.fc-confirm,
+.fc-choice {
+  background: #33503f;
+  color: #ffffff;
+}
+
+.fc-slider-label {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1 1 12rem;
+  font-weight: 600;
+}
+
+.fc-slider {
+  width: 100%;
+  min-height: 44px;
+  accent-color: #33503f;
+}
+
+.fc-hint {
+  margin: 0;
+  color: #1e3328;
+}
