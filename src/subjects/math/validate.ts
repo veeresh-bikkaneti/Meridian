@@ -7,24 +7,28 @@
  * any follow-up answer, (d) every media id exists, (e) no stored
  * current year in child-read text, (f) no two records share an id.
  *
- * The validator scans the
+ * The giveaway and year checks mirror scripts/lint-subject-leads.mjs
+ * (findGiveaway / findLiteralYear) exactly — same tokens, same stop list,
+ * same date-stamp and pinned-year exclusions — so the validator and
+ * lint:subjects cannot disagree about a lead. The validator scans the
  * same strings lint:subjects scans for a subject item: the why lead plus
  * the answer's child-read strings (prompt, choices, correct, derivation).
  *
- * The giveaway, year, media-registry and child-string helpers are
- * imported from ../kit/validate-helpers.ts, the shared originals.
+ * Media ids: clip ids are the keys of public/videos/journal-manifest.json
+ * ("movies"); there is no still registry file, so still ids are the
+ * filename stems in public/images/journal (*.webp). A still id that is
+ * not a stem there fails, and that is documented, not worked around.
  */
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { childStrings, findGiveawayIn, findLiteralYear, loadClipIds, loadStillIds } from "../kit/validate-helpers.ts";
 import { MATH_RECORDS, SubjectItemSchema } from "./items.ts";
 import type { SubjectItem } from "./items.ts";
-import {
-  childStrings,
-  findGiveawayIn,
-  findLiteralYear,
-  loadClipIds,
-  loadStillIds,
-} from "../kit/validate-helpers.ts";
+
+
+// The giveaway, year, media-registry and child-string checks live
+// in ../kit/validate-helpers.ts (one shared copy) and mirror
+// scripts/lint-subject-leads.mjs exactly — see that module.
 
 /**
  * Validate records, throwing an Error naming the record id and the rule
