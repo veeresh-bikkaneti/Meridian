@@ -39,7 +39,7 @@ import { clearDrop } from "@/routes/-game-app/run-storage";
 import type { Menu } from "@/routes/-game-app/menu";
 import type { RunStartError, RunStarting } from "@/components/use-run-controller";
 import type { MapMode } from "@/lib/map-mode";
-import type { MapModeSource } from "@/map/capability.ts";
+import type { MapModeSource } from "@/map";
 import { SCOUT_COPY } from "@/components/scout-copy.ts";
 import { SHELF_TITLE_ID } from "@/components/map-games-shelf-title.ts";
 import { setReportMapMode } from "@/lib/observability";

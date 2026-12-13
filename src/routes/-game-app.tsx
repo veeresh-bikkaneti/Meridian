@@ -109,7 +109,7 @@ import {
   wasMapAttributedCrash,
 } from "@/lib/observability";
 import type { MapMark, MapVariation, ScoutRestoreView } from "@/lib/map-view-types";
-import { useMapMode } from "@/map/use-map-mode";
+import { useMapMode } from "@/map";
 import { TILE_FALLBACK_COPY } from "@/lib/tile-fallback-copy.ts";
 import { writeLoopOpen } from "@/game/loop/store";
 // F2 bundle split: GeoDetective (Loop) and Cold Trail are play-intent

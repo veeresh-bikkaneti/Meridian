@@ -461,7 +461,7 @@
     "arch-guardrails.detective-loop-entry"
    ],
    "rollup": {
-    "col": "Backlog",
+    "col": "In progress",
     "done": 2,
     "total": 6
    }
@@ -2881,11 +2881,13 @@
    "story": "arch-guardrails",
    "title": "Let other code reach the map only through its front door",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "In progress",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
-   "owns": [],
+   "owns": [
+    "src/map/index.ts"
+   ],
    "ownsStatus": "partial",
    "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
    "dependsOn": [
@@ -2893,10 +2895,16 @@
    ],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 727,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/727"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "Not started.",
+   "evidence": "Draft PR open: the map now has one front door (src/map/index.ts), every outside import uses it, and the lint also checks typeof import(...) type queries.",
    "v1": {
     "index": 47,
     "id": "map-entry",
