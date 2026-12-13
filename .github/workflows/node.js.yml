@@ -125,6 +125,8 @@ jobs:
         tests/e2e/endgame-share.spec.ts
         tests/e2e/round-loop-a11y.spec.ts
         tests/e2e/layout-overflow.desktop.spec.ts
+        tests/e2e/map-games-umbrella.desktop.spec.ts
+        tests/e2e/nav-back-first-visit.desktop.spec.ts
         --workers=1 --reporter=line
     - name: Upload the Playwright report on failure
       if: failure()

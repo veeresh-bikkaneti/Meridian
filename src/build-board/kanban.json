@@ -1,7 +1,7 @@
 {
  "schemaVersion": 2,
- "asOf": "2026-12-12",
- "mainSha": "d191a84efc0133c545f23f662b8cc04c60d0861b",
+ "asOf": "2026-12-13",
+ "mainSha": "67490a94ec631b480b844b9e1b439aa4376de441",
  "sources": [
   "handover-docs/HANDOVER.md",
   "handover-docs/plan/",
@@ -440,7 +440,7 @@
    ],
    "rollup": {
     "col": "In progress",
-    "done": 3,
+    "done": 4,
     "total": 13
    }
   },
@@ -3028,7 +3028,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Built and merged, hidden until released: players cannot open it yet. Three replacement tricks for ages 10 to 18 are in an open draft change.",
+   "evidence": "Built and merged, hidden until released: players cannot open it yet. Three replacement tricks for ages 10 to 18 merged 2026-12-12, also hidden.",
    "v1": {
     "index": 51,
     "id": "mental-math",
@@ -3161,22 +3161,24 @@
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
-   "owns": [],
-   "ownsStatus": "partial",
-   "ownsNote": "No files on main yet: the subject files arrive when the open draft change merges.",
+   "owns": [
+    "src/subjects/forest-cruiser/"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
    "prs": [
     {
      "number": 715,
-     "role": "closes",
+     "role": "ref",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/715"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Open draft change; hidden until released, so players cannot open it yet.",
+   "evidence": "Built and merged 2026-12-13, hidden until released: players cannot open it yet.",
    "v1": {
     "index": 55,
     "id": "forest-cruiser",
@@ -3209,7 +3211,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Open draft change; hidden until released, so players cannot open it yet.",
+   "evidence": "Open draft change, waiting on fixes from review; hidden until released, so players cannot open it yet.",
    "v1": {
     "index": 56,
     "id": "field-maps",
@@ -3227,22 +3229,24 @@
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
-   "owns": [],
-   "ownsStatus": "partial",
-   "ownsNote": "No files on main yet: the subject files arrive when the open draft change merges.",
+   "owns": [
+    "src/subjects/water-watershed/"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
    "prs": [
     {
      "number": 724,
-     "role": "closes",
+     "role": "ref",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/724"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Open draft change; hidden until released, so players cannot open it yet.",
+   "evidence": "Built and merged 2026-12-12, hidden until released: players cannot open it yet.",
    "v1": {
     "index": 57,
     "id": "water-watershed",
@@ -3275,7 +3279,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Not started: the rule that held this subject back is being lifted in an open docs change.",
+   "evidence": "Not started, but no longer blocked: the rule that held this subject back was lifted 2026-12-12, so it is ready to build.",
    "v1": {
     "index": 58,
     "id": "wildlife",
@@ -3289,13 +3293,16 @@
    "story": "prod-grow",
    "title": "Map Games on the home page: one card that opens every map game, with an accurate globe",
    "lane": "product",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
-   "owns": [],
-   "ownsStatus": "partial",
-   "ownsNote": "No files yet: this work creates them.",
+   "owns": [
+    "src/components/map-games-shelf.tsx",
+    "src/components/map-games-host.tsx"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
@@ -3313,7 +3320,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "First part merged and live 2026-12-12 (home card, lazy shelf, accurate globe); the globe and navigation clean-up is in an open draft change.",
+   "evidence": "Merged and live 2026-12-13: one Open Map Games card on Home, a shelf that opens each map game, Done and Back return to the shelf, and the Home globe now matches the shelf.",
    "v1": {
     "index": 59,
     "id": "map-games",
