@@ -77,7 +77,7 @@ screened with it.
 | H21 | GK trivia: school general knowledge per group | KEEP-LIMITS | 7-10, 10-18, 18+ | per question | After this, a learner can answer a school-level question on a screened topic (7-10: pick the exact answer from three, on weather, our planet and famous landmarks; 18+: an adult general-knowledge question), shown by an exact answer. | Topic map per group is not set (owner question Q16). Every question is screened with this list; any biology, religion, mythology or current-affairs question is cut. A suggested 7-10 topic of animals and plants was left out because it is biology (2026-11-11 review). |
 | H23 | GK Detective cases (P12), cross-subject | KEEP-LIMITS | 10-18, 18+ | per case | After this, a learner can use three clues to reach the one answer they point to, shown by a correct guess within the cap. | Cases are built only from KEEP topics above. A case with an uncited fact is UNVERIFIED and dropped. |
 | H24 | Elections, parties, ideologies, living leaders' views | **CUT** | n/a | D2.Civ | n/a | Named in §7a. Dropped. |
-| H25 | Biology inside GK or detective cases (animals, plants, the body) | **CUT** | n/a | n/a | n/a | No biology anywhere (owner, 2026-11-10). |
+| H25 | Biology inside GK or detective cases (animals, plants, the body) | **CUT** | n/a | n/a | n/a | No biology in GK or detective cases (owner, 2026-11-10). Lifted for NCF-Envirothon Wildlife only (owner, 2026-12-12); this row stays CUT. |
 
 ## Totals (PROPOSED)
 

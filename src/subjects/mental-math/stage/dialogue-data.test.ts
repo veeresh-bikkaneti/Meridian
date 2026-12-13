@@ -7,9 +7,8 @@
 import { it } from "node:test";
 import assert from "node:assert/strict";
 import { TICKET_DIALOGUES } from "./dialogue-data.ts";
+import { NUMBER_WORDS } from "../replacement-trick-rules.ts";
 
-const NUMBER_WORDS =
-  /\b(zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|hundred|thousand|first|second|third)\b/i;
 
 it("both misconception dialogues are wired, full and stub", () => {
   assert.deepEqual(Object.keys(TICKET_DIALOGUES).sort(), [

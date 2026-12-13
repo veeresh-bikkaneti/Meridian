@@ -1,0 +1,107 @@
+/**
+ * Replacement-trick checker — recomputes every round's answer from
+ * the trick rule itself, never from a copied constant, and pins
+ * the records to the round data.
+ *
+ * Run: node --experimental-strip-types scripts/check-mental-math-tricks.mjs
+ * (wired into prebuild and prebuild:pages beside validate.ts).
+ * Committed verify output: src/subjects/mental-math/replacement-tricks.verify.txt
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { REPLACEMENT_TRICKS } from "../src/subjects/mental-math/replacement-tricks.ts";
+import { MENTAL_MATH_RECORDS } from "../src/subjects/mental-math/items.ts";
+import {
+  NUMBER_WORDS,
+  misconceptionAnswer,
+  ruleAnswer,
+} from "../src/subjects/mental-math/replacement-trick-rules.ts";
+
+const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+const lines = [];
+const check = (ok, label) => {
+  lines.push(`${ok ? "PASS" : "FAIL"} ${label}`);
+  if (!ok) failures.push(label);
+};
+
+const shown = (n) => n.toLocaleString("en-US");
+const manifest = JSON.parse(
+  readFileSync(join(REPO, "public/audio/mental-math/manifest.json"), "utf8"),
+);
+
+for (const trick of REPLACEMENT_TRICKS) {
+  const record = MENTAL_MATH_RECORDS.find((r) => r.id === trick.id);
+  check(Boolean(record), `${trick.id}: record exists`);
+  check(record?.group === "10-18", `${trick.id}: band 10-18`);
+  check(record?.provenance === "UNVERIFIED", `${trick.id}: provenance UNVERIFIED (dark)`);
+  const slugs = new Set(trick.misconceptions.map((m) => m.slug));
+  trick.rounds.forEach((round, i) => {
+    const truth = ruleAnswer(trick.kind, round.operands);
+    const label = `${trick.id} round ${i + 1} (${round.operands.a} x ${round.operands.b})`;
+    check(round.correct === shown(truth), `${label}: correct ${round.correct} = rule ${shown(truth)}`);
+    check(
+      round.question.startsWith("What is"),
+      `${label}: question in plain words first`,
+    );
+    for (const choice of round.choices) {
+      if (choice.value === round.correct) {
+        check(!choice.misconception, `${label}: correct choice carries no misconception`);
+      } else {
+        check(
+          Boolean(
+            choice.misconception &&
+              slugs.has(choice.misconception) &&
+              choice.value ===
+                shown(misconceptionAnswer(trick.kind, choice.misconception, round.operands)),
+          ),
+          `${label}: wrong choice ${choice.value} fits misconception ${choice.misconception}`,
+        );
+        check(choice.value !== shown(truth), `${label}: wrong choice ${choice.value} is not the rule answer`);
+      }
+    }
+  });
+  // Records carry rounds 1-2 as anchor + follow-up, choice for choice.
+  if (record) {
+    const [r1, r2] = trick.rounds;
+    check(record.answer.correct === r1.correct, `${trick.id}: record anchor = round 1`);
+    check(
+      JSON.stringify(record.answer.choices) ===
+        JSON.stringify(r1.choices.map((c) => c.value)),
+      `${trick.id}: record anchor choices = round 1 choices`,
+    );
+    check(record.answer.followUp?.correct === r2.correct, `${trick.id}: record follow-up = round 2`);
+    check(
+      JSON.stringify(record.answer.followUp?.choices) ===
+        JSON.stringify(r2.choices.map((c) => c.value)),
+      `${trick.id}: record follow-up choices = round 2 choices`,
+    );
+  }
+  for (const m of trick.misconceptions) {
+    for (const [who, line] of [...m.lines, ...m.stubLines]) {
+      check(
+        (who === "Teacher" || who === "Student") && !/\d/.test(line) && !NUMBER_WORDS.test(line),
+        `${trick.id}/${m.slug}: dialogue line number-free (${who})`,
+      );
+    }
+    for (const clip of [m.clip, m.stubClip]) {
+      check(
+        existsSync(join(REPO, "public/audio/mental-math", clip)),
+        `${trick.id}/${m.slug}: clip file ${clip} exists`,
+      );
+      check(
+        Object.values(manifest.clips).some((c) => c.file === clip),
+        `${trick.id}/${m.slug}: manifest entry for ${clip}`,
+      );
+    }
+  }
+}
+
+console.log(lines.join("\n"));
+console.log(
+  failures.length === 0
+    ? `mental math replacement tricks: ${lines.length}/${lines.length} checks PASS`
+    : `mental math replacement tricks: ${failures.length} FAILURES`,
+);
+if (failures.length > 0) process.exitCode = 1;
