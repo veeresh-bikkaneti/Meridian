@@ -297,6 +297,12 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.progress-dashboard": "FW-10.5",
         "prod-grow.journals-clue-scenes": "FW-10.6",
         "prod-grow.soil-lab": "FW-10.7",
+        "prod-grow.forest-cruiser": "FW-10.8",
+        "prod-grow.field-maps": "FW-10.9",
+        "prod-grow.water-watershed": "FW-10.10",
+        "prod-grow.wildlife": "FW-10.11",
+        "prod-grow.map-games": "FW-10.12",
+        "prod-grow.flags": "FW-10.13",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
