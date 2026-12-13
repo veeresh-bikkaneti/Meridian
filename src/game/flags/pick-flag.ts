@@ -136,15 +136,16 @@ export function parsePickFlagState(
 ): PickFlagState | null {
   if (!value || typeof value !== "object") return null;
   const s = value as Record<string, unknown>;
-  const known = new Set(entries.map((e) => e.flagKey));
+  const kindByKey = new Map(entries.map((e) => [e.flagKey, e.kind]));
   if (
     !Array.isArray(s.queue) ||
     s.queue.length === 0 ||
-    !s.queue.every((k) => typeof k === "string" && known.has(k)) ||
+    !s.queue.every((k) => typeof k === "string" && kindByKey.has(k)) ||
     new Set(s.queue).size !== s.queue.length ||
     typeof s.finished !== "number" ||
     !Number.isInteger(s.finished) ||
-    s.finished < 0
+    s.finished < 0 ||
+    s.finished + s.queue.length > entries.length
   ) {
     return null;
   }
@@ -155,7 +156,9 @@ export function parsePickFlagState(
     round.targetKey !== queue[0] ||
     !Array.isArray(round.optionKeys) ||
     round.optionKeys.length !== PICK_FLAG_OPTION_COUNT ||
-    !round.optionKeys.every((k) => typeof k === "string" && known.has(k)) ||
+    !round.optionKeys.every(
+      (k) => typeof k === "string" && kindByKey.get(k) === kindByKey.get(queue[0]!),
+    ) ||
     new Set(round.optionKeys).size !== PICK_FLAG_OPTION_COUNT ||
     !round.optionKeys.includes(round.targetKey) ||
     (round.pickedKey !== null &&

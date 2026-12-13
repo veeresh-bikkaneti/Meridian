@@ -57,11 +57,16 @@ export function PickFlagScreen({
   }, [persist, state]);
 
   const round = state.round;
+  const solved = round !== null && round.pickedKey === round.targetKey;
+
+  useEffect(() => {
+    if (solved) nextRef.current?.focus();
+  }, [solved]);
+
   if (!round) return null;
   const target = byKey.get(round.targetKey);
   if (!target) return null;
   const picked = round.pickedKey ? byKey.get(round.pickedKey) : null;
-  const solved = round.pickedKey === round.targetKey;
   const story = solved ? flagEntry(round.targetKey)?.story : null;
 
   const pick = (flagKey: string) => {
@@ -72,10 +77,6 @@ export function PickFlagScreen({
   const next = () => {
     setState((s) => nextPickFlagState(entries, s));
   };
-
-  useEffect(() => {
-    if (solved) nextRef.current?.focus();
-  }, [solved]);
 
   return (
     <section aria-labelledby="pick-flag-title" data-testid="pick-flag">
@@ -109,7 +110,6 @@ export function PickFlagScreen({
                   ? `${entry.land}${isTarget ? " — correct" : " — not this one"}`
                   : `Flag option ${i + 1}`
               }
-              aria-pressed={isPicked}
               disabled={solved}
               onClick={() => pick(flagKey)}
               className={`flex min-h-[132px] flex-col items-center justify-center gap-3 rounded-3xl border-2 bg-surface px-4 py-5 transition-transform duration-150 motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 ${

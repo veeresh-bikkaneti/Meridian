@@ -96,4 +96,23 @@ test("stored state round-trips and corrupt state reads as null", () => {
   const leaked = JSON.parse(JSON.stringify(state)) as typeof state;
   leaked.round!.optionKeys = leaked.round!.optionKeys.slice(1);
   assert.equal(parsePickFlagState(leaked, entries), null);
+  const overrun = JSON.parse(JSON.stringify(state)) as typeof state;
+  overrun.finished = entries.length;
+  assert.equal(
+    parsePickFlagState(overrun, entries),
+    null,
+    "a finished count beyond the set size must never resume",
+  );
+  const mixed = JSON.parse(JSON.stringify(state)) as typeof state;
+  const target = entries.find((e) => e.flagKey === mixed.round!.targetKey)!;
+  const otherKind = entries.find(
+    (e) => e.kind !== target.kind && !mixed.round!.optionKeys.includes(e.flagKey),
+  )!;
+  const firstDistractor = mixed.round!.optionKeys.findIndex((k) => k !== target.flagKey);
+  mixed.round!.optionKeys[firstDistractor] = otherKind.flagKey;
+  assert.equal(
+    parsePickFlagState(mixed, entries),
+    null,
+    "stored options mixing country and state flags must never resume",
+  );
 });

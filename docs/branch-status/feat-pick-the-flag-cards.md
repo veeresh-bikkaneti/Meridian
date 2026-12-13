@@ -20,10 +20,24 @@ merge is the owner's per-PR word.
 - Domain dealing + validation (`src/game/flags/pick-flag.ts`) with
   unit tests pinned to the pack sidecar's verified flagKeys.
 - Screen, route, shelf link, storage key, story, docs (§8).
+- Draft PR #725 opened; independent review REQUIRED FIXES on head
+  `4eecd530`, all addressed in the fix commit: `/flags` added to
+  `public/sitemap.xml`; focus effect moved above the early returns;
+  stored-state parse rejects a finished count beyond the set size
+  and mixed-kind stored options (plant red→green); `aria-pressed`
+  removed from the non-toggle cards; PR body gate record corrected.
+- Gates (fix seat, first-hand): `npm test` both suites exit 0
+  (1386 pass / 0 fail / 9 skipped of 1395; 4002 pass / 0 fail);
+  typecheck, lint:arch, lint:nav clean; entry 318,334/323,865 B;
+  build + build:pages green; narrow e2e pick-flag + capitals-flags
+  mobile + pack-shelf mobile 4 passed on the built artifact.
+  Pack-shelf desktop failures are pre-existing stale specs on main,
+  not this diff. The pick-flag spec is not in the CI e2e allowlist;
+  adding it is the owner's call.
 
 ## Pending
 
-- Gates, screenshots, independent review, owner merge word.
+- CI green on the fix head, re-review, owner merge word.
 
 ## Open questions
 
