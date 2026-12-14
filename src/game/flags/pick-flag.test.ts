@@ -38,7 +38,7 @@ test("entries are exactly the pack's licence-verified flags", () => {
     "card set must match the pack sidecar's verified flagKeys",
   );
   // Flagless lands (size-held and the licence-held one) never deal.
-  for (const key of ["es", "mx", "ec", "us-ms", "us-ny", "us-ne"]) {
+  for (const key of ["us-ms", "us-ny", "us-ne"]) {
     assert.ok(!entries.some((e) => e.flagKey === key), `${key} is flagless and must not be a card`);
   }
   assert.ok(entries.every((e) => e.land.length > 0));

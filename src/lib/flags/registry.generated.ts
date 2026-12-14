@@ -147,6 +147,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "attribution": "Public domain — Original: National Liberation Front of Algeria Vector: SKopp (via Wikimedia Commons, File:Flag of Algeria.svg)",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Algeria.svg"
   },
+  "ec": {
+    "land": "Ecuador",
+    "story": "Yellow, blue and red bands with the coat of arms at the centre: a condor spreads its wings over an oval showing Mount Chimborazo and a river.",
+    "altText": "Horizontal yellow, blue and red bands with a coat of arms topped by a condor in the centre.",
+    "license": "Public domain",
+    "attribution": "Public domain — President of the Republic of Ecuador, first uploaded by Denelson83, modifications by Husunqu, Zscout370 (via Wikimedia Commons, File:Flag of Ecuador.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Ecuador.svg"
+  },
   "ee": {
     "land": "Estonia",
     "story": "Estonia's blue-black-white flag became the national flag in 1918, was banned under Soviet rule, and flew freely again from 1988.",
@@ -162,6 +170,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "MIT (lipis/flag-icons rendition)",
     "attribution": "Public domain — See File history below for details. (via Wikimedia Commons, File:Flag of Egypt.svg)",
     "sourceUrl": "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/eg.svg"
+  },
+  "es": {
+    "land": "Spain",
+    "story": "Red and gold bands with the coat of arms toward the hoist: a crowned shield between the two Pillars of Hercules.",
+    "altText": "Horizontal red, gold and red bands with a crowned shield between two pillars toward the hoist.",
+    "license": "Public domain",
+    "attribution": "Public domain — RelShot 263, Echando una mano; earlier version Pedro A. Gracia Fajardo (via Wikimedia Commons, File:Flag of Spain.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg"
   },
   "et": {
     "land": "Ethiopia",
@@ -306,6 +322,14 @@ export const FLAG_ENTRIES: Record<string, FlagEntry> = {
     "license": "Public domain",
     "attribution": "Public domain; SVG by Denelson83 , Zscout370 via Wikimedia Commons",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg"
+  },
+  "mx": {
+    "land": "Mexico",
+    "story": "Green, white and red bands with the coat of arms at the centre: a golden eagle perched on a prickly pear cactus, holding a snake.",
+    "altText": "Vertical green, white and red bands with an eagle on a cactus holding a snake in the centre.",
+    "license": "Public domain",
+    "attribution": "Public domain — Omar Alejandro Covarrubias Neri, based on the 1968 arms by Francisco Eppens Helguera and Juan Manuel Gabino Villascán (via Wikimedia Commons, File:Flag of Mexico.svg)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg"
   },
   "ng": {
     "land": "Nigeria",

@@ -48,7 +48,7 @@ test("pick the flag: wrong pick teaches, right pick reveals, next deals", async 
   await page.goto(FLAGS_URL);
 
   await expect(page.getByRole("heading", { name: "Which flag belongs to France?" })).toBeVisible();
-  await expect(page.getByText("Flag 1 of 94 in this set")).toBeVisible();
+  await expect(page.getByText("Flag 1 of 97 in this set")).toBeVisible();
 
   // Before any pick, accessible names carry no land names.
   for (let i = 0; i < 4; i++) {
@@ -75,7 +75,7 @@ test("pick the flag: wrong pick teaches, right pick reveals, next deals", async 
 
   await page.getByTestId("pick-flag-next").click();
   await expect(page.getByRole("heading", { name: "Which flag belongs to Germany?" })).toBeVisible();
-  await expect(page.getByText("Flag 2 of 94 in this set")).toBeVisible();
+  await expect(page.getByText("Flag 2 of 97 in this set")).toBeVisible();
 
   // Desktop width keeps the same surface readable.
   await page.setViewportSize({ width: 1440, height: 900 });
