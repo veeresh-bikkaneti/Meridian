@@ -6,8 +6,9 @@ Story PT-2, kanban card FW-09.4. Base: main `19f99419`.
 
 - One shared `SectionBackLink` ("← <Section>") in the header back slot:
   GeoDetective and Cold Trail and `/flags` link to Map Games; the
-  subject picker links back to Home; puzzle screens link to All
-  subjects. Hash links work from a direct link and inside the shell.
+  subject picker and puzzle screens link to All subjects. Hash
+  links are built from the build base, so they stay inside the
+  Pages subpath, and work from a direct link and inside the shell.
 - Cold Trail gains an End game button in its header, with the same
   confirm dialog mechanics as GeoDetective (end outright, pause, or
   keep playing; a revealed case confirms and leaves).
@@ -39,6 +40,5 @@ Story PT-2, kanban card FW-09.4. Base: main `19f99419`.
   Games", "Back to subjects", "Pick your age first", "Then
   <subject> starts right away.", "Not now", and the Cold Trail
   end-game dialog lines adapted from GeoDetective's.
-- The picker header back link is labelled "Home" because the picker
-  is the Why Do We Learn This? section itself; the progress dashboard
-  sub-screen keeps its in-content back control and got no header link.
+- The progress dashboard sub-screen keeps its in-content back
+  control and got no header link.

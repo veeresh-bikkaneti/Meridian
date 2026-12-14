@@ -7,10 +7,12 @@
  *
  * Two kinds from one data shape, like SiteHeader's nav items:
  * - `hash`: a real link to the section's screen hash
- *   (src/lib/screen-hash.ts). From another route (/flags) the
- *   anchor navigates to "/" carrying the hash and the shell
- *   router's deep-link open shows the section. Already inside
- *   the game shell (pathname "/"), the click instead pushes the
+ *   (src/lib/screen-hash.ts), under the build's BASE_URL so the
+ *   Pages subpath (`/Meridian/`) stays inside the site. From
+ *   another route (/flags) the anchor navigates to the shell
+ *   root carrying the hash and the shell router's deep-link
+ *   open shows the section. Already inside the game shell
+ *   (pathname at the base path), the click instead pushes the
  *   hash and fires popstate — the exact path the browser Back
  *   button takes — so the shell router shows the section
  *   without a reload. Either way it works from a direct link,
@@ -26,9 +28,28 @@
 import type { MouseEvent } from "react";
 import { ArrowLeft } from "lucide-react";
 
-/** The href a section hash link carries ("/#map-games"). */
-export function sectionHref(hash: string): string {
-  return `/${hash}`;
+function viteBaseUrl(): string {
+  const env = (import.meta as unknown as { env?: { BASE_URL?: string } }).env;
+  return env?.BASE_URL ?? "/";
+}
+
+function baseWithSlash(base: string): string {
+  if (!base) return "/";
+  return base.endsWith("/") ? base : `${base}/`;
+}
+
+/** The href a section hash link carries, under the build base. */
+export function sectionHref(hash: string, base: string = viteBaseUrl()): string {
+  return `${baseWithSlash(base)}${hash}`;
+}
+
+/** True when pathname is the game shell root for this build base. */
+export function isSectionShellPath(
+  pathname: string,
+  base: string = viteBaseUrl(),
+): boolean {
+  const root = baseWithSlash(base);
+  return pathname === root || pathname === root.replace(/\/$/, "");
 }
 
 /**
@@ -46,17 +67,18 @@ export function openSection(hash: string): void {
 
 /**
  * Anchor click for a section hash link: inside the game shell
- * (pathname "/") the navigation is in-app (openSection); from
- * any other route the anchor's own navigation carries the
- * hash to the shell's deep-link open. Modified clicks (new
- * tab, new window) always keep the browser's behaviour — the
- * href alone opens the section there too.
+ * (pathname at the build base) the navigation is in-app
+ * (openSection); from any other route the anchor's own
+ * navigation carries the hash to the shell's deep-link open.
+ * Modified clicks (new tab, new window) always keep the
+ * browser's behaviour — the href alone opens the section
+ * there too.
  */
 export function sectionLinkClick(hash: string) {
   return (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.defaultPrevented || event.button !== 0) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (window.location.pathname !== "/") return;
+    if (!isSectionShellPath(window.location.pathname)) return;
     event.preventDefault();
     openSection(hash);
   };

@@ -27,6 +27,9 @@ type Renderers = {
   backClick: () => string;
   endHash: () => string;
   endClick: () => string;
+  sectionHref: (hash: string, base?: string) => string;
+  isSectionShellPath: (pathname: string, base?: string) => boolean;
+  sectionLinkClick: (hash: string) => (event: Record<string, unknown>) => void;
 };
 
 function loadRenderers(): Renderers {
@@ -36,8 +39,14 @@ function loadRenderers(): Renderers {
       contents: `
         import { createElement } from "react";
         import { renderToStaticMarkup } from "react-dom/server";
-        import { SectionBackLink } from "./section-back-link.tsx";
+        import {
+          SectionBackLink,
+          isSectionShellPath,
+          sectionHref,
+          sectionLinkClick,
+        } from "./section-back-link.tsx";
         import { SetEndScreen } from "./set-end-screen.tsx";
+        export { isSectionShellPath, sectionHref, sectionLinkClick };
         export const backHash = () =>
           renderToStaticMarkup(createElement(SectionBackLink, {
             label: "Map Games", hash: "#map-games", testId: "back-x",
@@ -65,6 +74,9 @@ function loadRenderers(): Renderers {
     bundle: true,
     platform: "node",
     format: "cjs",
+    define: {
+      "import.meta.env": JSON.stringify({ BASE_URL: "/Meridian/" }),
+    },
     write: false,
     outfile: out,
     logLevel: "silent",
@@ -79,7 +91,10 @@ const render = loadRenderers();
 describe("SectionBackLink render", () => {
   it("hash mode is a real link to the section hash, labelled with the section", () => {
     const html = render.backHash();
-    assert.ok(html.includes('href="/#map-games"'), "href carries the section hash");
+    assert.ok(
+      html.includes('href="/Meridian/#map-games"'),
+      "href carries the section hash under the Pages base",
+    );
     assert.ok(html.includes("Map Games"), "the label names the section");
     assert.ok(html.includes('data-testid="back-x"'), "the test id rides the link");
     assert.ok(html.includes("site-header-nav-link"), "the shared header-link face");
@@ -94,13 +109,79 @@ describe("SectionBackLink render", () => {
   });
 });
 
+describe("section hash links stay under the build base", () => {
+  it("builds hrefs from BASE_URL instead of the domain root", () => {
+    assert.equal(render.sectionHref("#map-games", "/Meridian/"), "/Meridian/#map-games");
+    assert.equal(render.sectionHref("#map-games", "/Meridian"), "/Meridian/#map-games");
+    assert.equal(render.sectionHref("#map-games", "/"), "/#map-games");
+  });
+
+  it("recognises only the shell root for the build base", () => {
+    assert.equal(render.isSectionShellPath("/Meridian/", "/Meridian/"), true);
+    assert.equal(render.isSectionShellPath("/Meridian", "/Meridian/"), true);
+    assert.equal(render.isSectionShellPath("/", "/Meridian/"), false);
+    assert.equal(render.isSectionShellPath("/Meridian/flags", "/Meridian/"), false);
+    assert.equal(render.isSectionShellPath("/", "/"), true);
+  });
+
+  it("intercepts clicks at the Pages shell root, not at the domain root", () => {
+    const pushed: string[] = [];
+    const dispatched: string[] = [];
+    const g = globalThis as Record<string, unknown>;
+    const oldWindow = g.window;
+    const oldPopStateEvent = g.PopStateEvent;
+    class FakePopStateEvent {
+      type: string;
+      constructor(type: string) {
+        this.type = type;
+      }
+    }
+    g.PopStateEvent = FakePopStateEvent;
+    const clickAt = (pathname: string) => {
+      let prevented = false;
+      g.window = {
+        location: { pathname },
+        history: {
+          pushState: (_state: unknown, _title: string, url: string) => pushed.push(url),
+        },
+        dispatchEvent: (event: { type: string }) => dispatched.push(event.type),
+      };
+      render.sectionLinkClick("#map-games")({
+        defaultPrevented: false,
+        button: 0,
+        metaKey: false,
+        ctrlKey: false,
+        shiftKey: false,
+        altKey: false,
+        preventDefault: () => {
+          prevented = true;
+        },
+      });
+      return prevented;
+    };
+    try {
+      assert.equal(clickAt("/Meridian/"), true, "Pages shell root navigates in-app");
+      assert.deepEqual(pushed, ["#map-games"]);
+      assert.deepEqual(dispatched, ["popstate"]);
+      assert.equal(clickAt("/"), false, "domain root is not this build's shell");
+      assert.deepEqual(pushed, ["#map-games"], "no second in-app navigation");
+    } finally {
+      g.window = oldWindow;
+      g.PopStateEvent = oldPopStateEvent;
+    }
+  });
+});
+
 describe("SetEndScreen render", () => {
   it("hash back: result line, Play again, and a Back to Map Games link", () => {
     const html = render.endHash();
     assert.ok(html.includes("You finished the set!"), "the finish headline");
     assert.ok(html.includes("All 4 flags found."), "the result line");
     assert.ok(html.includes("Play again"), "the play-again choice");
-    assert.ok(html.includes('href="/#map-games"'), "back carries the section hash");
+    assert.ok(
+      html.includes('href="/Meridian/#map-games"'),
+      "back carries the section hash under the Pages base",
+    );
     assert.ok(html.includes("Back to Map Games"), "the back choice names the section");
   });
 
@@ -141,12 +222,16 @@ describe("every game screen carries the shared back link in its header (AC-1)", 
     assert.ok(!flags.includes('hash="#home"'), "the back target is the section, not Home");
   });
 
-  it("subject picker: header back link rides the back slot", () => {
+  it("subject picker: header back link names All subjects and targets the section hash", () => {
     const picker = read("../../subjects/shared/SubjectPicker.tsx");
     assert.ok(
-      picker.includes("back={<SectionBackLink"),
-      "the picker header carries the shared back link",
+      picker.includes(
+        'back={<SectionBackLink label="All subjects" hash="#why-learn" testId="picker-back-to-subjects" />}',
+      ),
+      "the picker header carries the shared section back link",
     );
+    assert.ok(!picker.includes('label="Home"'), "the picker back link is not a second Home control");
+    assert.ok(!picker.includes("picker-back-to-home"), "the old Home back target is gone");
   });
 
   it("puzzle screen: the back control is the shared component, labelled All subjects", () => {

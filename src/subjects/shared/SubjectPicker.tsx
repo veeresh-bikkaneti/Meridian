@@ -383,8 +383,9 @@ export default function SubjectPicker({
       {/* The shared shell (PR 3 Step 3.3): SiteHeader carries the one
           Home control — the legacy ScreenShell's BrandHomeButton
           lockup goes — plus the labelled way back beside it
-          (PT-2: the picker is the section, so its back link
-          names Home, where the child came from). No other
+          (PT-2: the picker is the Why Do We Learn This? section,
+          so its back link names All subjects and carries the
+          section hash, never a second Home control). No other
           control rides this header (Slice 3: the GeoDetective
           resume offer is gone from subjects screens, Q3). The
           hero card is this screen's own content: the film and
@@ -397,7 +398,7 @@ export default function SubjectPicker({
           measured places. */}
       <SiteHeader
         onHome={onExit}
-        back={<SectionBackLink label="Home" testId="picker-back-to-home" onClick={onExit} />}
+        back={<SectionBackLink label="All subjects" hash="#why-learn" testId="picker-back-to-subjects" />}
         status={null}
         mute={null}
       />
