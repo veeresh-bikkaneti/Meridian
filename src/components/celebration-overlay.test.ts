@@ -22,12 +22,13 @@ const MOMENTS: CelebrationMomentKey[] = [
   "streak-50",
   "deck-complete",
   "first-win",
+  "first-puzzle-win",
   "region-explored",
   "bullseye",
 ];
 
-describe("CELEBRATION_COPY — all 8 celebration moments (spec §5)", () => {
-  it("has exactly the 8 moments, each fully populated", () => {
+describe("CELEBRATION_COPY — all 9 celebration moments (spec §5)", () => {
+  it("has exactly the 9 moments, each fully populated", () => {
     assert.deepEqual(Object.keys(CELEBRATION_COPY).sort(), [...MOMENTS].sort());
     for (const key of MOMENTS) {
       const m = CELEBRATION_COPY[key];

@@ -89,7 +89,7 @@ describe("buildDeckList", () => {
       decks.map((d) => d.id),
       [CORE_DECK_ID],
     );
-    assert.equal(decks[0]!.label, "All cases");
+    assert.equal(decks[0]!.label, "Every case");
   });
 
   it("adds the Capitals & Flags chip in GeoDetective when loop indexes exist", () => {
@@ -138,7 +138,7 @@ describe("buildDeckList", () => {
 
   it("item 32: one count source — a subset never exceeds its total", () => {
     // Cold Trail's real bundled decks: 60 core + 85 capitals (disjoint
-    // files). "All cases" must read 145, above both deck counts.
+    // files). "Every case" must read 145, above both deck counts.
     const trail = buildDeckList({
       ...base,
       edition: "coldtrail",
@@ -461,8 +461,8 @@ describe("fetchPackManifest shared UI load (shelf dedupe)", () => {
 
 describe("deckLabelForId (the open case's deck name, issue #336)", () => {
   it("names the core deck in shelf vocabulary, in either id vocabulary", () => {
-    assert.equal(deckLabelForId("core"), "All cases");
-    assert.equal(deckLabelForId(CORE_DECK_ID), "All cases");
+    assert.equal(deckLabelForId("core"), "Every case");
+    assert.equal(deckLabelForId(CORE_DECK_ID), "Every case");
   });
 
   it("names a pack deck with the chip's label", () => {

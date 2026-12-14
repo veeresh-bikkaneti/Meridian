@@ -63,8 +63,16 @@ describe("PackShelf tap contract", () => {
 
   it("explains a mid-play pick instead of changing the open case", () => {
     assert.ok(
-      shelf.includes("Your next case comes from"),
-      "status line names the deck the next case comes from",
+      shelf.includes("This case is from ${deckLabelForId(activeDeckId)}. Your next case comes from"),
+      "one status line names the current deck and the next deck (PT-3 AC-3)",
+    );
+    assert.ok(
+      !shelf.includes("pack-shelf-pick-flag"),
+      "the Pick the flag text link is gone from the deck area (PT-3 AC-1)",
+    );
+    assert.ok(
+      shelf.includes("pack-shelf-counts-note"),
+      "deck counts are explained on screen (PT-3 AC-4)",
     );
     assert.ok(
       shelf.includes("Tap a deck chip to start your next case."),
@@ -104,13 +112,14 @@ describe("one deck signal on the GeoDetective case screen (#336 owner cure)", ()
       "healthy pack case: the sentence names the player's pack deck",
     );
     assert.ok(
-      loopScreen.includes('"This case is from All cases."'),
-      "healthy core case: the sentence names All cases",
+      loopScreen.includes("`This case is from ${deckLabelForId(LOOP_CORE_DECK_ID)}.`"),
+      "healthy core case: the sentence names the core deck from its one label source",
     );
     assert.ok(
-      loopScreen.includes("couldn’t load just now — this case is from All cases instead."),
+      loopScreen.includes("this case is from ${deckLabelForId(LOOP_CORE_DECK_ID)} instead."),
       "fallback case: the same spot carries the fallback notice instead",
     );
+    assert.ok(!loopScreen.includes("All cases"), "the old core deck name is gone");
     assert.ok(!loopScreen.includes("Deck: {"), "the old Deck: header label is gone");
     assert.ok(
       loopScreen.includes('data-testid="case-source-line"'),

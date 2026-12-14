@@ -40,17 +40,12 @@ import {
   loadJournalNotes,
   nextEntryCountdown,
 } from "./home-journal";
-import {
-  StorytellerBannerBoundary,
-  StorytellerBannerSkeleton,
-} from "./storyteller-banner-shell";
 import { JournalBoundary } from "./journal-boundary";
 import { type AgeBandId } from "@/game/age-profile";
 import { withChunkTimeout } from "@/lib/chunk-timeout";
 import { peekLoopProgress } from "@/game/loop/store";
 import { AtlasBackdrop, HeroTrailOverlay, HeroTrekkerOverlay } from "./hero-overlays";
 
-const StorytellerHomeHost = lazy(() => import("./storyteller-home"));
 // Journal movie player: React.lazy like the hosts above — the player and
 // its movie/transcript code stay out of the entry bundle and load with the
 // journal section, instead of taxing every first load (bundle budget).
@@ -100,8 +95,6 @@ export function Choose({
   difficultyChoice,
   onDifficultyChoice,
   tutorialInvite,
-  tutorialInviteVisible,
-  suppressGreeting,
   ageBand,
   onGrownUpOpen,
   headingRef,
@@ -404,19 +397,8 @@ export function Choose({
             <SoundToggle testId="sound-toggle" className="atlas-sound-toggle" />
             <HighContrastToggle testId="high-contrast-toggle" className="atlas-sound-toggle" />
             {mapModeControl}
-            {/* Storyteller banner host (owner directive 2026-10-09): the
-                figure sits in the hero beside the branding — always visible,
-                mobile and desktop. The greeting rides in a popover below. */}
-            <span className="hv5-storyteller">
-              <StorytellerBannerBoundary>
-                <Suspense fallback={<StorytellerBannerSkeleton />}>
-                  <StorytellerHomeHost
-                    tutorialInviteVisible={tutorialInviteVisible}
-                    suppressGreeting={suppressGreeting}
-                  />
-                </Suspense>
-              </StorytellerBannerBoundary>
-            </span>
+            {/* PT-3: the storyteller lives on the Map Games shelf now;
+                its greetings talk about the map, so Home stays subject-neutral. */}
           </div>
           {/* The home h1 is a focus landing (tabIndex={-1}): a manual
               Scout Map switch destroys the switch that had focus when

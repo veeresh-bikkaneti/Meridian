@@ -1,7 +1,7 @@
 import { useEffect, useState, type JSX } from "react";
-import { Link } from "@tanstack/react-router";
 import {
   CORE_DECK_ID,
+  deckLabelForId,
   FIRST_PACK_ID,
   buildDeckList,
   deckProgressLine,
@@ -135,7 +135,7 @@ export function PackShelf({
   } else if (caseFinished) {
     statusLine = "Tap a deck chip to start your next case.";
   } else if (shownSelected !== activeDeckId && selectedDeck) {
-    statusLine = `Your next case comes from ${selectedDeck.label}.`;
+    statusLine = `This case is from ${deckLabelForId(activeDeckId)}. Your next case comes from ${selectedDeck.label}.`;
   }
 
   return (
@@ -183,14 +183,10 @@ export function PackShelf({
         {statusLine}
       </p>
       {manifest ? (
-        <p className="mt-1 text-sm">
-          <Link
-            to="/flags"
-            data-testid="pack-shelf-pick-flag"
-            className="inline-flex min-h-[44px] items-center font-semibold text-fg underline underline-offset-4"
-          >
-            Pick the flag — the Capitals &amp; Flags card game
-          </Link>
+        <p className="mt-1 text-sm text-muted" data-testid="pack-shelf-counts-note">
+          {edition === "geodetective"
+            ? "Capitals & Flags cases are part of Every case here, so the counts overlap."
+            : "Cold Trail keeps two separate decks, so Every case adds both counts together."}
         </p>
       ) : null}
     </section>
