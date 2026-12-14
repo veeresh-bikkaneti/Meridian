@@ -49,9 +49,9 @@ const REAL_PACK_MANIFEST = readFileSync(
   "utf8",
 );
 const FALLBACK_NOTICE =
-  "Capitals & Flags couldn’t load just now — this case is from All cases instead. Your next case will try Capitals & Flags again.";
+  "Capitals & Flags couldn’t load just now — this case is from Every case instead. Your next case will try Capitals & Flags again.";
 const PACK_SOURCE_LINE = "This case is from your Capitals & Flags deck.";
-const CORE_SOURCE_LINE = "This case is from All cases.";
+const CORE_SOURCE_LINE = "This case is from Every case.";
 
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);

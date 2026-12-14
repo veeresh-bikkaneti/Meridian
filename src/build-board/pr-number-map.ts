@@ -144,8 +144,8 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 721, ids: ["FW-10.12"], evidence: "kanban.json closes FW-10.12; it finishes the Map Games umbrella that #718 started" },
   { pr: 724, ids: ["FW-10.10"], evidence: "kanban.json lists it on FW-10.10 (ref, hidden until released); the title carries ENV-WATER-1, which the id pattern cannot see" },
   { pr: 725, ids: ["FW-10.14"], evidence: "kanban.json closes FW-10.14; the title carries issue 680, which the id pattern cannot see" },
-  { pr: 732, ids: ["FW-09.5"], evidence: "kanban.json lists it on FW-09.5 (ref); PT-3 geography under Map Games" },
   { pr: 727, ids: ["TD-17.2b"], evidence: "kanban.json closes TD-17.2b; the title carries TD-LINT-2b, which the id pattern cannot see" },
+  { pr: 732, ids: ["FW-09.5"], evidence: "kanban.json lists it on FW-09.5 (ref); PT-3 geography under Map Games" },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(

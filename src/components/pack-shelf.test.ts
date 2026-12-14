@@ -63,7 +63,8 @@ describe("PackShelf tap contract", () => {
 
   it("explains a mid-play pick instead of changing the open case", () => {
     assert.ok(
-      shelf.includes("This case is from ${deckLabelForId(activeDeckId)}. Your next case comes from"),
+      shelf.includes("This case is from ${deckLabelForId(activeDeckId)}. Your next case comes from") &&
+        shelf.includes('edition === "geodetective"'),
       "one status line names the current deck and the next deck (PT-3 AC-3)",
     );
     assert.ok(

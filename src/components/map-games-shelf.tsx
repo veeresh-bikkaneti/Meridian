@@ -146,6 +146,8 @@ export function MapGamesShelf({
     } else {
       // No store yet: a fresh store needs the real pool size, so the
       // deck it shuffles is the deck the screen deals from.
+      // Fetch failure (offline): open without the preselect rather
+      // than block the tap; the deck chips inside still work.
       const size = await fetchLoopDeckSize();
       if (size !== null) {
         writeLoopStoreV2(setActiveDeck(freshLoopUnlimitedStore(size), FIRST_PACK_ID));

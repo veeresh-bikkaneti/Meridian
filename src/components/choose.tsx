@@ -123,12 +123,6 @@ export function Choose({
   difficultyChoice: PickerDifficulty;
   onDifficultyChoice: (choice: PickerDifficulty) => void;
   tutorialInvite?: ReactNode;
-  /** True while the first-run tutorial invite is on screen — Comet's
-      auto-greeting stays quiet until it's dismissed (no competing popups). */
-  tutorialInviteVisible?: boolean;
-  /** True while a blocking boot dialog is open or boot qualification hasn't
-      settled — the storyteller greeting waits (UX review 2026-10-12). */
-  suppressGreeting?: boolean;
   /** Effective age band (parent-set; "10-18" when unset). */
   ageBand: AgeBandId;
   /** Open the grown-up gate (footer link + locked-tile link). */

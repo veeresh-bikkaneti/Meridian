@@ -82,17 +82,18 @@ test("Home: umbrella card replaces the four map cards, order holds", async ({ pa
   expect(Math.abs(mapBox!.width - whyBox!.width)).toBeLessThanOrEqual(1);
 });
 
-test("Shelf: four cards, globe hero, no Capitals card, Back to Home", async ({ page }) => {
+test("Shelf: geography cards, globe hero, Capitals and Pick the flag cards, Back to Home", async ({ page }) => {
   await openHome(page);
   await openMapGames(page);
   await expect(page).toHaveURL(/#map-games$/);
   await expect(page.getByRole("heading", { name: "Pick your map game" })).toBeVisible();
   await expect(page.getByTestId("shelf-globe")).toBeVisible();
-  for (const id of ["shelf-expeditions", "shelf-geodetective", "shelf-coldtrail", "shelf-review"]) {
+  for (const id of ["shelf-expeditions", "shelf-geodetective", "shelf-coldtrail", "shelf-capitals", "shelf-pick-flag", "shelf-review"]) {
     await expect(page.getByTestId(id)).toBeVisible();
   }
   await expect(page.getByTestId("shelf-review")).toContainText("Places you missed on the map");
-  await expect(page.getByText("Capitals & Flags")).toHaveCount(0);
+  await expect(page.getByTestId("shelf-capitals")).toContainText("Capitals & Flags");
+  await expect(page.getByTestId("shelf-pick-flag")).toContainText("Pick the flag");
   await expect(page.getByTestId("challenge-a-friend")).toBeVisible();
   await page.getByTestId("shelf-back").click();
   await expect(page.getByTestId("map-games-card")).toBeVisible();
