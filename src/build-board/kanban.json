@@ -414,7 +414,7 @@
     "prod-live.overlay-rule"
    ],
    "rollup": {
-    "col": "Backlog",
+    "col": "In progress",
     "done": 0,
     "total": 6
    }
