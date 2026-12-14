@@ -414,7 +414,7 @@
     "prod-live.overlay-rule"
    ],
    "rollup": {
-    "col": "Backlog",
+    "col": "In progress",
     "done": 0,
     "total": 6
    }
@@ -467,7 +467,7 @@
    ],
    "rollup": {
     "col": "Backlog",
-    "done": 2,
+    "done": 3,
     "total": 6
    }
   }
@@ -2886,11 +2886,13 @@
    "story": "arch-guardrails",
    "title": "Let other code reach the map only through its front door",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
-   "owns": [],
+   "owns": [
+    "src/map/index.ts"
+   ],
    "ownsStatus": "partial",
    "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
    "dependsOn": [
@@ -2898,10 +2900,16 @@
    ],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 727,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/727"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "Not started.",
+   "evidence": "Done: #727 merged. The map now has one front door (src/map/index.ts), every outside import uses it, and the lint also checks typeof import(...) type queries.",
    "v1": {
     "index": 47,
     "id": "map-entry",
@@ -3379,7 +3387,7 @@
    "story": "prod-live",
    "title": "Fix GeoDetective pointing: the direction word and arrow, the pin landing where you tap, the page jump after a guess, and Holmes catching taps on the map",
    "lane": "product",
-   "col": "Backlog",
+   "col": "In progress",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3389,10 +3397,16 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 731,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/731"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "Backlog, not started. From the Dec 14 play-test of the live site (priority 1): the direction word and arrow can disagree with the flat map, the pin can jump to a nearby named place without a cue, the page jumps after a guess is confirmed, and Holmes stands on the map and catches taps. Planned first.",
+   "evidence": "In progress in draft PR #731: the direction word and arrow use the flat-map bearing, the pin stays where you tap with a near-place label, confirming a guess no longer scrolls the page, and taps where Holmes stands place a guess.",
    "v1": {
     "index": 62,
     "id": "geodetective-pointing",

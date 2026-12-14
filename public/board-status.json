@@ -1,11 +1,11 @@
 {
   "version": 3,
   "source": "generated",
-  "updatedAt": "2026-12-14T15:32:43.759Z",
+  "updatedAt": "2026-12-14T18:37:01.310Z",
   "counts": {
     "done": 32,
-    "inProgress": 9,
-    "notStarted": 11,
+    "inProgress": 10,
+    "notStarted": 10,
     "total": 52
   },
   "epics": [
@@ -463,8 +463,8 @@
             {
               "slug": "geodetective-pointing-fix",
               "title": "GeoDetective pointing fix — the pin lands where you tap and the direction matches the flat map",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "in-progress",
+              "line": "Still planning"
             },
             {
               "slug": "back-to-section-and-end-screens",
