@@ -560,8 +560,10 @@ test("staging samples: Holmes-alone berth separation + FORCED anchor-null fallba
      * is unreachable from the machine's view table: every station
      * phase pairs Holmes with Watson or shows neither — verified in
      * detective-state.ts viewForState. The berth is the honest
-     * sample.) Assert his full-width alias, Watson's replay box and
-     * the pair chip are pairwise disjoint. */
+     * sample.) PT-1 removed the invisible mute alias over Holmes
+     * on the map (it swallowed guess taps), so no alias box rides
+     * the berth; Watson's replay box and the pair chip stay
+     * disjoint from where he stands. */
     const berthPoint = {
       x: mapBox!.x + mapBox!.width * 0.72,
       y: mapBox!.y + mapBox!.height * 0.3,
@@ -591,9 +593,18 @@ test("staging samples: Holmes-alone berth separation + FORCED anchor-null fallba
       const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
       return ox > 0 && oy > 0 ? ox * oy : 0;
     };
-    expect(boxes.mute).not.toBeNull();
-    expect(boxes.mute!.right - boxes.mute!.left).toBeGreaterThanOrEqual(68);
-    expect(overlap(boxes.mute, boxes.replay)).toBe(0);
+    // PT-1: no tap-Holmes alias on the map — a tap where he stands
+    // places a guess. Any mute alias still in the DOM is the
+    // station/flank one, never over the map berth.
+    if (boxes.mute && mapBox) {
+      const muteOnMap =
+        boxes.mute.left >= mapBox.x &&
+        boxes.mute.right <= mapBox.x + mapBox.width &&
+        boxes.mute.top >= mapBox.y &&
+        boxes.mute.bottom <= mapBox.y + mapBox.height;
+      expect(muteOnMap, "no Holmes mute alias over the map").toBe(false);
+    }
+    if (boxes.mute) expect(overlap(boxes.mute, boxes.replay)).toBe(0);
     // The pair's sound chip is retired (owner, 2026-11-10).
     expect(boxes.chip).toBeNull();
 
