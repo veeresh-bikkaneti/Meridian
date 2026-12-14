@@ -5,7 +5,7 @@ import { PickFlagScreen } from "./pick-flag-screen.tsx";
 /**
  * The Phase-2 mockup of record (issue #680): the real screen over a
  * small fixture set, so the card anatomy can be reviewed without
- * dealing the full 94-flag cycle. Persistence is off in the story.
+ * dealing the full 97-flag cycle. Persistence is off in the story.
  */
 const meta = {
   title: "Flags/Pick the flag",
