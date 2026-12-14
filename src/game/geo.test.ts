@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { initialBearing, octantOf, windName8 } from "./geo.ts";
+import { flatMapBearing, initialBearing, octantOf, windName8 } from "./geo.ts";
 
 const NYC: [number, number] = [-74.006, 40.7128];
 const LONDON: [number, number] = [-0.1278, 51.5074];
@@ -162,4 +162,39 @@ test("initialBearing + windName8 compose for real miss vectors", () => {
   const b2 = initialBearing([-96.7, 40.8], [-80.0, 32.0]);
   assert.ok(b2 !== null);
   assert.equal(windName8(b2), "southeast");
+});
+
+// ---------------------------------------------------------------------------
+// flatMapBearing (PT-1: direction feedback matches the flat map)
+// ---------------------------------------------------------------------------
+
+test("flatMapBearing: Azores to Philippines reads east, not north-east", () => {
+  // On the flat map Manila sits east and slightly south of the Azores.
+  // The great-circle initial bearing (34.9°) says north-east because the
+  // shortest path arcs over the pole; the straight line a child sees
+  // on the Mercator map heads just south of east (100.3°).
+  const azores: [number, number] = [-28.0, 38.5];
+  const manila: [number, number] = [121.0, 14.6];
+  const flat = flatMapBearing(azores, manila);
+  assert.ok(flat !== null && flat > 95 && flat < 106, `expected ~100, got ${flat}`);
+  assert.equal(octantOf(flat), "east");
+  const great = initialBearing(azores, manila);
+  assert.ok(great !== null && octantOf(great) === "north-east");
+});
+
+test("flatMapBearing: the four cardinals from the equator", () => {
+  assert.equal(flatMapBearing([0, 0], [0, 10]), 0);
+  assert.equal(flatMapBearing([0, 0], [10, 0]), 90);
+  assert.equal(flatMapBearing([0, 0], [0, -10]), 180);
+  assert.equal(flatMapBearing([0, 0], [-10, 0]), 270);
+});
+
+test("flatMapBearing: longitude wraps the short way across the antimeridian", () => {
+  // 170E to 170W is 20 degrees eastward on the map, not 340 westward.
+  assert.equal(flatMapBearing([170, 0], [-170, 0]), 90);
+  assert.equal(flatMapBearing([-170, 0], [170, 0]), 270);
+});
+
+test("flatMapBearing: coincident points have no bearing", () => {
+  assert.equal(flatMapBearing([5, 5], [5, 5]), null);
 });
