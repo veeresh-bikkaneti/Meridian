@@ -283,6 +283,22 @@
         725
       ],
       "carried": "done"
+    },
+    "geodetective-pointing-fix": {
+      "records": [],
+      "carried": "not-started"
+    },
+    "back-to-section-and-end-screens": {
+      "records": [],
+      "carried": "not-started"
+    },
+    "geography-under-map-games": {
+      "records": [],
+      "carried": "not-started"
+    },
+    "one-prompt-at-a-time": {
+      "records": [],
+      "carried": "not-started"
     }
   }
 }

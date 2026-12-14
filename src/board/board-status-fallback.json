@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-14T01:25:13.309Z",
+  "updatedAt": "2026-12-14T15:32:43.759Z",
   "counts": {
     "done": 32,
     "inProgress": 9,
-    "notStarted": 7,
-    "total": 48
+    "notStarted": 11,
+    "total": 52
   },
   "epics": [
     {
@@ -439,7 +439,7 @@
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
           "done": 3,
-          "total": 3,
+          "total": 7,
           "bonds": 0,
           "stories": [
             {
@@ -459,6 +459,30 @@
               "title": "Pick the flag — the Capitals & Flags card game",
               "status": "done",
               "line": "Ready to play"
+            },
+            {
+              "slug": "geodetective-pointing-fix",
+              "title": "GeoDetective pointing fix — the pin lands where you tap and the direction matches the flat map",
+              "status": "not-started",
+              "line": "Not started yet"
+            },
+            {
+              "slug": "back-to-section-and-end-screens",
+              "title": "A way back to the section and a clear end screen in every game",
+              "status": "not-started",
+              "line": "Not started yet"
+            },
+            {
+              "slug": "geography-under-map-games",
+              "title": "All geography under Map Games — Pick the flag and Capitals & Flags as their own cards",
+              "status": "not-started",
+              "line": "Not started yet"
+            },
+            {
+              "slug": "one-prompt-at-a-time",
+              "title": "One welcome prompt at a time, and pop-ups that never cover headings or controls",
+              "status": "not-started",
+              "line": "Not started yet"
             }
           ]
         }
