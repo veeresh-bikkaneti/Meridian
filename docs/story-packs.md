@@ -296,6 +296,16 @@ edition — and adds a flag layer under one rule:
   open mystery and the cycle count untouched. Cold Trail generation
   stays composition-stable the same way: new cases append after the
   shipped ones, and flag stamps are additive metadata only.
+- **Phase-2 card surface (issue #680).** The owner's Q2 carve-out
+  ships as `/flags` ("Pick the flag"): a no-map card game fed only
+  by the verified flag keys — the prompt names a land, four flag
+  cards answer it, distractors share the land's kind (country or
+  state). It is the one surface where a flag is the question; the
+  map engines keep the one flag rule untouched. Flagless lands
+  never deal. The surface keeps its own tiny store
+  (`meridian.pick-flag.v1`), stays out of session score and
+  challenges (Q8), and is entered from the pack shelf inside each
+  mode — still no Home surface.
 - **The doorway — removed from Home.** The pack has no home-page
   surface at all: its only entry point is the deck shelf inside
   each mode, where the player picks the Capitals deck on the

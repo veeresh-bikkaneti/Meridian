@@ -1,4 +1,5 @@
 import { useEffect, useState, type JSX } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   CORE_DECK_ID,
   FIRST_PACK_ID,
@@ -181,6 +182,17 @@ export function PackShelf({
       <p role="status" className="mt-2 min-h-[20px] text-sm text-muted" data-testid="pack-shelf-status">
         {statusLine}
       </p>
+      {manifest ? (
+        <p className="mt-1 text-sm">
+          <Link
+            to="/flags"
+            data-testid="pack-shelf-pick-flag"
+            className="inline-flex min-h-[44px] items-center font-semibold text-fg underline underline-offset-4"
+          >
+            Pick the flag — the Capitals &amp; Flags card game
+          </Link>
+        </p>
+      ) : null}
     </section>
   );
 }
