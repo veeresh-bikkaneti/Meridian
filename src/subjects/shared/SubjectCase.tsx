@@ -100,7 +100,6 @@
  * records the solve (see onCorrect).
  */
 import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft } from "lucide-react";
 import type { AgeGroup, SubjectCaseConfig, SubjectProps, UnitItem } from "../kit/types.ts";
 import { getAgeGroup } from "@/game/age-profile";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
@@ -118,6 +117,8 @@ import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
 import { Pill } from "@/components/ui/pill";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
+import { SectionBackLink } from "@/components/ui/section-back-link";
+import { SetEndScreen } from "@/components/ui/set-end-screen";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { ReadAloudPrefSettings } from "@/components/ui/ReadAloudPrefSettings";
 import { advanceCasePhase, type AnswerFor, type CasePhase } from "../kit/answer";
@@ -224,6 +225,16 @@ export function SubjectCase({
   // shows the result with both answers.
   const [phase, setPhase] = useState<CasePhase>("main");
   const solved = phase === "done";
+  // PT-2 end screen: true once the set's last puzzle is solved
+  // and the child moves on — the shared end screen replaces the
+  // case instead of wrapping back to puzzle 1. A band already
+  // complete at deal time is a replay, never an ending: solving
+  // a replayed puzzle advances the replay as before.
+  const [showEnd, setShowEnd] = useState(false);
+  const [replay, setReplay] = useState(() => {
+    const solvedIds = readSubjectProgress()[subjectId] ?? [];
+    return items.length > 0 && items.every((entry) => solvedIds.includes(entry.id));
+  });
   // The scene's phase: the lose reveal performs the same solved
   // beat as a win — the case itself is not done, so nothing else
   // in this flow keys off this; it feeds the scene hook only.
@@ -326,6 +337,15 @@ export function SubjectCase({
 
   const item = items[index] ?? null;
   const answer = item ? answerFor(item.id) : null;
+  // PT-2: the whole band solved (this solve finished the set,
+  // unless the set was already complete at deal time — replay).
+  // Read from the store at render, the same source nextCase
+  // decides from, so the Next affordance and the end screen
+  // can never disagree.
+  const bandComplete =
+    items.length > 0 &&
+    items.every((entry) => (readSubjectProgress()[subjectId] ?? []).includes(entry.id));
+  const setFinished = bandComplete && !replay;
 
   // In-case Start over (Slice 3, D5): the confirm has already
   // happened in BandStartOverControl — clear ONLY this band's
@@ -349,6 +369,8 @@ export function SubjectCase({
     setLoseRevealed(false);
     setStageRevealAnswer(null);
     setSupportHeard(false);
+    setShowEnd(false);
+    setReplay(false);
     wrongKeysRef.current.clear();
     setPhase("main");
   };
@@ -376,17 +398,7 @@ export function SubjectCase({
     </Button>
   ) : null;
   const backControl = onSaveAndExit ? (
-    <button
-      type="button"
-      className="site-header-nav-link"
-      data-testid="case-back-to-subjects"
-      onClick={onSaveAndExit}
-    >
-      <span className="site-header-nav-icon" aria-hidden="true">
-        <ArrowLeft className="size-4" />
-      </span>
-      All subjects
-    </button>
+    <SectionBackLink label="All subjects" testId="case-back-to-subjects" onClick={onSaveAndExit} />
   ) : undefined;
   const headerControls =
     saveAndExitButton || items.length > 0 ? (
@@ -537,6 +549,13 @@ export function SubjectCase({
   const nextCase = () => {
     stopSupportPlayback();
     const solvedIds = readSubjectProgress()[subjectId] ?? [];
+    // PT-2: solving the set's last puzzle ends on the shared
+    // end screen instead of wrapping back to puzzle 1. A replay
+    // (band already complete at deal time) advances as before.
+    if (!replay && items.length > 0 && items.every((entry) => solvedIds.includes(entry.id))) {
+      setShowEnd(true);
+      return;
+    }
     setIndex((i) =>
       nextUnsolvedIndex(
         items.map((entry) => entry.id),
@@ -587,6 +606,24 @@ export function SubjectCase({
         {` · Ages ${band}`}
       </p>
 
+      {showEnd ? (
+        /* PT-2: the set is finished — the shared end screen with
+           the result and two choices, Play again (the band's
+           progress cleared, re-dealt from Case 1, the Start over
+           path) and Back to subjects. Never a wrap to puzzle 1. */
+        <SetEndScreen
+          title="You finished the set!"
+          resultLine={
+            items.length === 1
+              ? `You solved the ${title} puzzle!`
+              : `You solved all ${items.length} ${title} puzzles!`
+          }
+          onPlayAgain={startOver}
+          backLabel={onSaveAndExit ? "Back to subjects" : "Back"}
+          onBack={onSaveAndExit ?? onExit}
+          testId={`${subjectId}-end`}
+        />
+      ) : (
       <div className="mt-6 grid gap-4">
         {/* Holmes & Watson (flag-gated inside the host, default off =
             not rendered at all). Props come from the answer-blind
@@ -609,7 +646,7 @@ export function SubjectCase({
         {scene ? scene(item, scenePhase, reduced, band) : null}
         {stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
         {stageNode ? (
-          solved && items.length > 1 ? (
+          solved && (items.length > 1 || setFinished) ? (
             <button
               type="button"
               className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
@@ -640,7 +677,7 @@ export function SubjectCase({
               {usedInLine(item.useElsewhere)}
             </p>
             <div className="mt-4 grid gap-2">
-              {items.length > 1 ? (
+              {items.length > 1 || setFinished ? (
                 <button
                   type="button"
                   className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
@@ -703,6 +740,7 @@ export function SubjectCase({
           {loseRevealed ? `${LOSE_SUPPORT_LINE} The answer is ${stageRevealAnswer ?? answer.correct} — here's how.` : ""}
         </p>
       </div>
+      )}
       {/* No second exit at the bottom: the case's controls live
           in the header (Slice 3) — Save and exit and the
           band-scoped Start over — and the footer below is the

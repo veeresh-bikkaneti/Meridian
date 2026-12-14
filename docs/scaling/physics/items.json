@@ -342,7 +342,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute which crane boom is steeper from a given rise and run, using a trigonometric ratio, shown by entering the ratio before that boom is marked.",
     "standard": "UNVERIFIED",
-    "why": "A crane drawing gives two booms. Boom A rises 3 for a run of 6. Boom B rises 4 for a run of 6. The longer boom is not the question. Which boom is steeper? Fit: this adult round extends HSG.SRT.C.8, and no single code covers it.",
+    "why": "A crane drawing gives two booms. Boom A rises 3 for a run of 6. Boom B rises 4 for a run of 6. The longer boom is not the question. Which boom is steeper?",
     "buildsOn": [
       "physics:ramp:slope-ratio"
     ],
@@ -355,7 +355,7 @@
     "group": "18+",
     "objective": "After this, an adult can rearrange the card's rule distance = speed × time to compute the missing time, shown by entering that time before the cart is shown at the mark.",
     "standard": "UNVERIFIED",
-    "why": "A supply cart's card states distance = speed × time. The distance is 12 kilometres and the speed is 4 kilometres per hour. The time is missing. How long is the trip? Fit: this adult round extends HSA.CED.A.4, and no single code covers it.",
+    "why": "A supply cart's card states distance = speed × time. The distance is 12 kilometres and the speed is 4 kilometres per hour. The time is missing. How long is the trip?",
     "buildsOn": [
       "math-applied:rates:rearrange",
       "physics:arrive:unit-rate"
@@ -369,7 +369,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute the missing energy input from the rule the log states, shown by entering that amount before the scene marks it.",
     "standard": "UNVERIFIED",
-    "why": "A home battery log says: change in stored energy = energy in − energy out. The stored energy rose by 3 units and the house drew 2 units. How many units did the solar panels put in? Fit: this adult round extends HS-PS3-1, and no single code covers it.",
+    "why": "A home battery log says: change in stored energy = energy in − energy out. The stored energy rose by 3 units and the house drew 2 units. How many units did the solar panels put in?",
     "buildsOn": [
       "physics:energy:transfer",
       "math-applied:rates:rearrange"
@@ -383,7 +383,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute each sling's share of a total force, shown by entering each sling's force before the load is lowered.",
     "standard": "UNVERIFIED",
-    "why": "A load weighs 500 newtons. In an ideal case, two identical slings share it evenly. How many newtons does each sling carry? Fit: no code fits; this is 18+ enrichment past MS-PS2-2.",
+    "why": "A load weighs 500 newtons. In an ideal case, two identical slings share it evenly. How many newtons does each sling carry?",
     "buildsOn": [
       "physics:push:table"
     ],
@@ -396,7 +396,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute the useful fraction of an energy input, shown by entering the fraction before the motor's log is checked.",
     "standard": "UNVERIFIED",
-    "why": "A pump motor takes in 500 joules of energy. It delivers 300 joules of useful work. What fraction of the energy is useful? Fit: this adult round extends HS-PS3-1, and no single code covers it.",
+    "why": "A pump motor takes in 500 joules of energy. It delivers 300 joules of useful work. What fraction of the energy is useful?",
     "buildsOn": [
       "physics:energy:transfer"
     ],
@@ -409,7 +409,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute a distance from speed and a round-trip time, shown by entering the distance to the wall before the echo is played.",
     "standard": "UNVERIFIED",
-    "why": "A card says sound travels 340 metres each second in air. A shout returns as an echo 2 seconds after it is made, having travelled to the wall and back. How far away is the wall? Fit: no exact code; MS-PS1-4 is the nearest.",
+    "why": "A card says sound travels 340 metres each second in air. A shout returns as an echo 2 seconds after it is made, having travelled to the wall and back. How far away is the wall?",
     "buildsOn": [
       "physics:sound:medium"
     ],
@@ -422,7 +422,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute the work done by a force over a distance, shown by entering the joules before the crane's log is closed.",
     "standard": "UNVERIFIED",
-    "why": "A crate weighing 400 newtons is lifted 1.5 metres straight up. The work done is force times distance. How many joules of work are done? Fit: this adult round extends HS-PS3-1, and no single code covers it.",
+    "why": "A crate weighing 400 newtons is lifted 1.5 metres straight up. The work done is force times distance. How many joules of work are done?",
     "buildsOn": [
       "physics:ramp:higher-stored"
     ],
@@ -435,7 +435,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute the total time of a two-leg trip, shown by entering the total hours before the route is confirmed.",
     "standard": "UNVERIFIED",
-    "why": "A delivery van drives 12 kilometres at 6 kilometres per hour, then 9 kilometres at 3 kilometres per hour. How many hours is the whole trip? Fit: no code fits; this is 18+ enrichment past 8.EE.A.4.",
+    "why": "A delivery van drives 12 kilometres at 6 kilometres per hour, then 9 kilometres at 3 kilometres per hour. How many hours is the whole trip?",
     "buildsOn": [
       "physics:arrive:unit-rate"
     ],
@@ -448,7 +448,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute the speed of a cart after a steady speed-up, shown by entering the speed before the cart's timer is started.",
     "standard": "UNVERIFIED",
-    "why": "A cart starts from rest and speeds up by 2 metres per second every second. How fast is it moving after 5 seconds? Fit: this adult round extends HS-PS3-1, and no single code covers it.",
+    "why": "A cart starts from rest and speeds up by 2 metres per second every second. How fast is it moving after 5 seconds?",
     "buildsOn": [
       "physics:push:mass"
     ],

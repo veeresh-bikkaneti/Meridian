@@ -21,12 +21,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { FlagImg } from "@/components/ui/flag-img";
 import { Button } from "@/components/ui/button";
+import { SetEndScreen } from "@/components/ui/set-end-screen";
 import { flagEntry } from "@/lib/flag-registry";
 import {
   flagCardEntries,
   freshPickFlagState,
   nextPickFlagState,
   parsePickFlagState,
+  playAgainPickFlagState,
   type FlagCardEntry,
   type PickFlagState,
 } from "@/game/flags/pick-flag";
@@ -63,7 +65,31 @@ export function PickFlagScreen({
     if (solved) nextRef.current?.focus();
   }, [solved]);
 
-  if (!round) return null;
+  if (!round) {
+    // The finished set (PT-2): the shared end screen with the
+    // result and two choices, never a silent restart at flag 1.
+    // A stored finished set resumes here too; Play again is the
+    // only way into a new set.
+    if (state.finished === 0) return null;
+    return (
+      <section aria-labelledby="pick-flag-title" data-testid="pick-flag">
+        <p className="text-sm font-semibold tracking-wide text-muted uppercase">
+          Capitals &amp; Flags · card game
+        </p>
+        <h1 id="pick-flag-title" className="mode-title mt-1 text-4xl text-fg">
+          Pick the flag
+        </h1>
+        <SetEndScreen
+          title="You finished the set!"
+          resultLine={`You found all ${entries.length} flags in this set.`}
+          onPlayAgain={() => setState((s) => playAgainPickFlagState(entries, s))}
+          backLabel="Back to Map Games"
+          backHash="#map-games"
+          testId="pick-flag-end"
+        />
+      </section>
+    );
+  }
   const target = byKey.get(round.targetKey);
   if (!target) return null;
   const picked = round.pickedKey ? byKey.get(round.pickedKey) : null;

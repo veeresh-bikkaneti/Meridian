@@ -189,21 +189,33 @@ describe("the Why Learn path (amendment: the page asks itself)", () => {
     );
   });
 
-  it("a subject card's tap with no band set goes to the pills, never to a case", () => {
+  it("a subject card's tap with no band set opens the age prompt, never a case (PT-2)", () => {
+    // PT-2 amendment: the old scroll-to-the-hero-pills could land
+    // off-screen on a phone, so the tap looked dead. The tap now
+    // opens a visible age prompt hosting the band control, and
+    // the pick continues into the tapped subject. Ask-first is
+    // unchanged: no case starts while unset.
     const open = region(subjectPicker, "const openSubject = (mod: SubjectModule) => {", "\n  };\n");
     assert.ok(
       open.includes('loadProfile().status === "unset"'),
       "the guard reads the profile's own status at tap time",
     );
-    assert.ok(open.includes("bandBarRef"), "the tap takes the player to the band bar");
-    assert.ok(open.includes('data-testid^="band-pill-"'), "and lands focus on the first pill");
+    assert.ok(open.includes("setPendingSubject(mod);"), "the tap queues the subject behind the prompt");
     const guardAt = open.indexOf('loadProfile().status === "unset"');
-    const loadAt = open.indexOf("withChunkTimeout(mod.load()");
+    const loadAt = open.indexOf("loadAndOpen(mod);");
     assert.ok(guardAt >= 0 && loadAt > guardAt, "the guard stands before the case load");
-    assert.ok(open.includes("return;"), "an unset tap starts nothing");
+    assert.ok(open.includes("return;"), "an unset tap starts no case");
     assert.ok(
-      open.includes("withChunkTimeout(mod.load(), `${mod.title} puzzle screen`)"),
-      "with a band set the tap still loads the tapped subject's own case",
+      subjectPicker.includes('data-testid="age-prompt"'),
+      "the prompt is a visible dialog the child can answer right there",
+    );
+    assert.ok(
+      subjectPicker.includes('data-testid="age-prompt-cancel"'),
+      "the prompt can be dismissed without writing a band",
+    );
+    assert.ok(
+      subjectPicker.includes("if (!pendingSubject || profileStatus === \"unset\") return;"),
+      "the pick continues into the pending subject once a band is set",
     );
   });
 });
@@ -262,11 +274,11 @@ describe("the picker page's band control (amendment)", () => {
       "the sub line claims a band only when one is set",
     );
     assert.ok(
-      subjectPicker.includes('<div ref={bandBarRef} className="mt-3 flex flex-wrap items-start gap-3">'),
+      subjectPicker.includes('<div className="mt-3 flex flex-wrap items-start gap-3">'),
       "the band bar sits in the title block under the sub line (D1 adjustment), sharing its row with the global Start over pill (Slice 3, D6)",
     );
     assert.ok(
-      !subjectPicker.includes('<div ref={bandBarRef} className="mt-5">'),
+      !subjectPicker.includes('bandBarRef'),
       "the retired below-hero band bar is gone — one control, one place",
     );
   });

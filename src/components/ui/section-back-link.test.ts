@@ -1,0 +1,179 @@
+/**
+ * SectionBackLink + SetEndScreen (PT-2): the shared "← <Section>"
+ * way back and the shared end-of-set screen, rendered through
+ * the esbuild + react-dom/server harness (no DOM infra in this
+ * repo), plus the per-screen wiring pins — there is no DOM test
+ * infra, so, the case-navigation precedent, the screens' header
+ * contracts are pinned in their sources and the Playwright
+ * screenshots prove the behaviour against the built artifact.
+ *
+ * Removing the back link from any screen below, or pointing one
+ * at Home instead of its section, fails its pin here.
+ */
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { buildSync } from "esbuild";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const read = (rel: string) => readFileSync(join(here, rel), "utf8");
+
+type Renderers = {
+  backHash: () => string;
+  backClick: () => string;
+  endHash: () => string;
+  endClick: () => string;
+};
+
+function loadRenderers(): Renderers {
+  const out = join(mkdtempSync(join(tmpdir(), "pt2-shell-")), "render.cjs");
+  const result = buildSync({
+    stdin: {
+      contents: `
+        import { createElement } from "react";
+        import { renderToStaticMarkup } from "react-dom/server";
+        import { SectionBackLink } from "./section-back-link.tsx";
+        import { SetEndScreen } from "./set-end-screen.tsx";
+        export const backHash = () =>
+          renderToStaticMarkup(createElement(SectionBackLink, {
+            label: "Map Games", hash: "#map-games", testId: "back-x",
+          }));
+        export const backClick = () =>
+          renderToStaticMarkup(createElement(SectionBackLink, {
+            label: "All subjects", testId: "back-y", onClick: () => {},
+          }));
+        export const endHash = () =>
+          renderToStaticMarkup(createElement(SetEndScreen, {
+            title: "You finished the set!", resultLine: "All 4 flags found.",
+            onPlayAgain: () => {}, backLabel: "Back to Map Games",
+            backHash: "#map-games", testId: "end-x",
+          }));
+        export const endClick = () =>
+          renderToStaticMarkup(createElement(SetEndScreen, {
+            title: "You finished the set!", resultLine: "All 4 puzzles solved.",
+            onPlayAgain: () => {}, backLabel: "Back to subjects",
+            onBack: () => {}, testId: "end-y",
+          }));
+      `,
+      resolveDir: here,
+      loader: "tsx",
+    },
+    bundle: true,
+    platform: "node",
+    format: "cjs",
+    write: false,
+    outfile: out,
+    logLevel: "silent",
+  });
+  assert.equal(result.errors.length, 0);
+  writeFileSync(out, result.outputFiles[0]!.contents);
+  return createRequire(import.meta.url)(out) as Renderers;
+}
+
+const render = loadRenderers();
+
+describe("SectionBackLink render", () => {
+  it("hash mode is a real link to the section hash, labelled with the section", () => {
+    const html = render.backHash();
+    assert.ok(html.includes('href="/#map-games"'), "href carries the section hash");
+    assert.ok(html.includes("Map Games"), "the label names the section");
+    assert.ok(html.includes('data-testid="back-x"'), "the test id rides the link");
+    assert.ok(html.includes("site-header-nav-link"), "the shared header-link face");
+  });
+
+  it("onClick mode is a button with the same face, no href", () => {
+    const html = render.backClick();
+    assert.ok(html.includes("<button"), "a button, not a link");
+    assert.ok(!html.includes("href="), "no href to follow");
+    assert.ok(html.includes("All subjects"), "the label names the section");
+    assert.ok(html.includes('data-testid="back-y"'), "the test id rides the button");
+  });
+});
+
+describe("SetEndScreen render", () => {
+  it("hash back: result line, Play again, and a Back to Map Games link", () => {
+    const html = render.endHash();
+    assert.ok(html.includes("You finished the set!"), "the finish headline");
+    assert.ok(html.includes("All 4 flags found."), "the result line");
+    assert.ok(html.includes("Play again"), "the play-again choice");
+    assert.ok(html.includes('href="/#map-games"'), "back carries the section hash");
+    assert.ok(html.includes("Back to Map Games"), "the back choice names the section");
+  });
+
+  it("callback back: Play again and a Back to subjects button", () => {
+    const html = render.endClick();
+    assert.ok(html.includes("Play again"), "the play-again choice");
+    assert.ok(html.includes("Back to subjects"), "the back choice names the section");
+    assert.ok(!html.includes("href="), "the callback back is a button, not a link");
+  });
+});
+
+describe("every game screen carries the shared back link in its header (AC-1)", () => {
+  it("GeoDetective: back slot links to Map Games, inside the header block only", () => {
+    const loop = read("../../game/loop/LoopScreen.tsx");
+    assert.ok(
+      loop.includes('back: <SectionBackLink label="Map Games" hash="#map-games"'),
+      "the header block carries the Map Games back link",
+    );
+  });
+
+  it("Cold Trail: back slot links to Map Games and the end-game slot carries End game (AC-2)", () => {
+    const trail = read("../../game/coldtrail/TrailScreen.tsx");
+    assert.ok(
+      trail.includes('<SectionBackLink label="Map Games" hash="#map-games"'),
+      "the header carries the Map Games back link",
+    );
+    assert.ok(trail.includes("endGame:"), "the end-game slot is filled");
+    assert.ok(trail.includes('data-testid="coldtrail-end-game-button"'), "the End game button");
+    assert.ok(trail.includes("End game"), "labelled like GeoDetective's");
+  });
+
+  it("/flags: header back links to Map Games, never Home", () => {
+    const flags = read("../../routes/flags.tsx");
+    assert.ok(
+      flags.includes('<SectionBackLink label="Map Games" hash="#map-games"'),
+      "the header carries the Map Games back link",
+    );
+    assert.ok(!flags.includes('hash="#home"'), "the back target is the section, not Home");
+  });
+
+  it("subject picker: header back link rides the back slot", () => {
+    const picker = read("../../subjects/shared/SubjectPicker.tsx");
+    assert.ok(
+      picker.includes("back={<SectionBackLink"),
+      "the picker header carries the shared back link",
+    );
+  });
+
+  it("puzzle screen: the back control is the shared component, labelled All subjects", () => {
+    const subjectCase = read("../../subjects/shared/SubjectCase.tsx");
+    assert.ok(
+      subjectCase.includes('<SectionBackLink label="All subjects"'),
+      "the shared component, not a one-off button",
+    );
+    assert.equal(
+      subjectCase.split("back={backControl}").length - 1,
+      2,
+      "both case shells take the back slot",
+    );
+  });
+});
+
+describe("the end screen is shared by /flags and the puzzles (AC-3, AC-4)", () => {
+  it("/flags renders SetEndScreen with Play again and Back to Map Games", () => {
+    const screen = read("../flags/pick-flag-screen.tsx");
+    assert.ok(screen.includes("<SetEndScreen"), "the shared end screen");
+    assert.ok(screen.includes('backLabel="Back to Map Games"'), "back names the section");
+    assert.ok(screen.includes('backHash="#map-games"'), "back carries the section hash");
+  });
+
+  it("the puzzle screen renders SetEndScreen with Play again and Back to subjects", () => {
+    const subjectCase = read("../../subjects/shared/SubjectCase.tsx");
+    assert.ok(subjectCase.includes("<SetEndScreen"), "the shared end screen");
+    assert.ok(subjectCase.includes('"Back to subjects"'), "back names the section");
+  });
+});

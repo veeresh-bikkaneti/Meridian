@@ -95,6 +95,7 @@ import { dashboardBlocks } from "./progress-dashboard";
 import { ProgressDashboard } from "./ProgressDashboard";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
+import { SectionBackLink } from "@/components/ui/section-back-link";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { Pill } from "@/components/ui/pill";
 import { ArrowRight, Atom, BookOpen, Calculator, FlaskConical, Globe2, Users, Zap, type LucideIcon } from "lucide-react";
@@ -210,7 +211,12 @@ export default function SubjectPicker({
     return claimUpdateBlock("subject-case");
   }, [opened]);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
-  const bandBarRef = useRef<HTMLDivElement | null>(null);
+  // PT-2 first-visit age prompt: a subject tapped with no band
+  // set waits here while the age prompt (below) asks; the pick
+  // continues straight into that subject. Null when no prompt
+  // is owed.
+  const [pendingSubject, setPendingSubject] = useState<SubjectModule | null>(null);
+  const agePromptRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -273,6 +279,43 @@ export default function SubjectPicker({
     return () => clearInterval(id);
   }, [reducedMotion, released, band, opened]);
 
+  const loadAndOpen = (mod: SubjectModule) => {
+    setOpenFailed(null);
+    withChunkTimeout(mod.load(), `${mod.title} puzzle screen`)
+      .then((loaded) => {
+        setOpened({ title: mod.title, config: loaded.default });
+      })
+      .catch(() => {
+        setOpenFailed(mod.title);
+      });
+  };
+
+  // The age prompt's continuation (PT-2): once a band is picked
+  // (the profile status flips off unset through the change-event
+  // subscription above), the pending subject opens at the picked
+  // band. Cancelling the prompt clears the pending subject and
+  // writes nothing.
+  useEffect(() => {
+    if (!pendingSubject || profileStatus === "unset") return;
+    const mod = pendingSubject;
+    setPendingSubject(null);
+    loadAndOpen(mod);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingSubject, profileStatus]);
+
+  // Age prompt focus + Escape, the end-game dialog mechanics:
+  // focus moves into the prompt when it opens; Escape cancels
+  // with no write.
+  useEffect(() => {
+    if (!pendingSubject) return;
+    agePromptRef.current?.focus({ preventScroll: true });
+    const onDocumentKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPendingSubject(null);
+    };
+    document.addEventListener("keydown", onDocumentKeyDown);
+    return () => document.removeEventListener("keydown", onDocumentKeyDown);
+  }, [pendingSubject]);
+
   if (opened) {
     return (
       <SubjectCase
@@ -288,28 +331,19 @@ export default function SubjectPicker({
 
   const openSubject = (mod: SubjectModule) => {
     // Ask-first, contained on this page (see the header note):
-    // with no band set a case never starts — the tap takes the
-    // player to the band pills at the top of the page instead of
-    // opening the case under the store's silently defaulted band.
-    // The pick there is one tap; the next tap on the subject
-    // opens its case at the picked band. The status is read at
-    // tap time, never from state that could be a render behind.
+    // with no band set a case never starts under the store's
+    // silently defaulted band. PT-2: the tap opens the age
+    // prompt right where the child stands — the old scroll to
+    // the hero pills could land off-screen on a phone, so the
+    // tap looked dead — and the pick continues straight into
+    // the tapped subject (the continuation effect above). The
+    // status is read at tap time, never from state that could
+    // be a render behind.
     if (loadProfile().status === "unset") {
-      const bar = bandBarRef.current;
-      if (bar) {
-        bar.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-        bar.querySelector<HTMLButtonElement>('[data-testid^="band-pill-"]')?.focus({ preventScroll: true });
-      }
+      setPendingSubject(mod);
       return;
     }
-    setOpenFailed(null);
-    withChunkTimeout(mod.load(), `${mod.title} puzzle screen`)
-      .then((loaded) => {
-        setOpened({ title: mod.title, config: loaded.default });
-      })
-      .catch(() => {
-        setOpenFailed(mod.title);
-      });
+    loadAndOpen(mod);
   };
 
   const rows = released ? pickerRows(released, band) : [];
@@ -348,9 +382,12 @@ export default function SubjectPicker({
     >
       {/* The shared shell (PR 3 Step 3.3): SiteHeader carries the one
           Home control — the legacy ScreenShell's BrandHomeButton
-          lockup goes. No other control rides this header (Slice 3:
-          the GeoDetective resume offer is gone from subjects
-          screens, Q3). The hero card is this screen's own content: the film and
+          lockup goes — plus the labelled way back beside it
+          (PT-2: the picker is the section, so its back link
+          names Home, where the child came from). No other
+          control rides this header (Slice 3: the GeoDetective
+          resume offer is gone from subjects screens, Q3). The
+          hero card is this screen's own content: the film and
           its titles band keep the classes the picker hero rules in
           styles.css key on (.screen-hero / .screen-hero-band).
           The page's top padding is 8px, not the old frame's 32px:
@@ -358,7 +395,12 @@ export default function SubjectPicker({
           and is ~24px taller than the old home bar — the page
           gives that height back here so the page keeps its
           measured places. */}
-      <SiteHeader onHome={onExit} status={null} mute={null} />
+      <SiteHeader
+        onHome={onExit}
+        back={<SectionBackLink label="Home" testId="picker-back-to-home" onClick={onExit} />}
+        status={null}
+        mute={null}
+      />
       {/* D1 hero (owner-approved, 2026-11-18): the world band is
           its own section in normal flow, directly under the
           header — the picker-scoped rules in styles.css seat it
@@ -386,8 +428,14 @@ export default function SubjectPicker({
               wipe behind its own confirm dialog, relocated here
               from the block above the footer — one control, one
               place. */}
-          <div ref={bandBarRef} className="mt-3 flex flex-wrap items-start gap-3">
-            <AgeBandControl runInProgress={bandChangeRunInProgress} />
+          <div className="mt-3 flex flex-wrap items-start gap-3">
+            {/* One band control at a time: while the PT-2 age
+                prompt is open it hosts the control, so the hero
+                copy stands down (no duplicate pills behind the
+                dialog). */}
+            {pendingSubject ? null : (
+              <AgeBandControl runInProgress={bandChangeRunInProgress} />
+            )}
             {onResetHistory ? <ResetHistoryControl pill onReset={onResetHistory} /> : null}
             {/* The dashboard's entry (Slice 4): a pill in the same
                 hero row, beside the age-picker cluster, where the
@@ -563,6 +611,47 @@ export default function SubjectPicker({
         <p className="mt-3 text-sm text-fg" role="status">
           {resetNotice}
         </p>
+      ) : null}
+      {/* PT-2 first-visit age prompt: a subject tapped with no
+          band set asks right here, in a dialog the child cannot
+          miss, instead of scrolling to the hero pills. The
+          band control inside writes through the store's own
+          unset path (AgeBandControl owns the write); the pick
+          continues into the tapped subject (the continuation
+          effect above). Cancel and Escape write nothing. */}
+      {pendingSubject && profileStatus === "unset" ? (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="age-prompt-title"
+            data-testid="age-prompt"
+            tabIndex={-1}
+            ref={agePromptRef}
+            className="mode-card w-full max-w-md p-5"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setPendingSubject(null);
+            }}
+          >
+            <h2 id="age-prompt-title" className="text-2xl text-fg">
+              Pick your age first
+            </h2>
+            <p className="mt-2 text-fg">
+              Then {pendingSubject.title} starts right away.
+            </p>
+            <div className="mt-4">
+              <AgeBandControl runInProgress={bandChangeRunInProgress} />
+            </div>
+            <Button
+              variant="ghost"
+              data-testid="age-prompt-cancel"
+              className="mt-3 min-h-[44px]"
+              onClick={() => setPendingSubject(null)}
+            >
+              Not now
+            </Button>
+          </div>
+        </div>
       ) : null}
       {/* Age-profile footer entry — the shared SiteFooter (PR 3
           Step 3.3) carrying the same grown-ups link (same label,

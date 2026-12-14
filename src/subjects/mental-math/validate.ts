@@ -65,6 +65,11 @@ export function validateMentalMathRecords(records: readonly unknown[]): void {
       const detail = error instanceof Error ? error.message : String(error);
       throw new Error(`${id}: invalid record — ${detail}`);
     }
+    // PT-2: an internal reviewer note never reaches a child —
+    // a "Fit:" standards note in the player-visible lead fails.
+    if (parsed.why.includes("Fit:")) {
+      throw new Error(`${id}: lead carries an internal "Fit:" reviewer note`);
+    }
     const leaked = findGiveawayIn(parsed.why, parsed.answer);
     if (leaked) {
       throw new Error(
