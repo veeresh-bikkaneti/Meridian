@@ -1,24 +1,27 @@
 /**
- * Feature-boundary lint, slice 2a (TD-LINT-2; `npm run lint:arch`).
+ * Feature-boundary lint, slices 2a-2b (TD-LINT-2; `npm run lint:arch`).
  *
  * A feature area is reachable from outside only through its public
  * entry file (`index.ts`), so each area can change inside without
  * breaking its neighbours (bounded contexts). ENFORCED_FEATURES is
  * the one list of areas the rule covers: it starts with the nine
  * slice-2a areas (the eight with zero deep imports on main plus
- * src/game/coldtrail) and may only GROW as later slices land — a
- * feature joins only when it has zero violations, so CI stays green
- * with nothing tolerated. There is no baseline and no allowlist.
+ * src/game/coldtrail), slice 2b added src/map, and the list may
+ * only GROW as later slices land — a feature joins only when it has
+ * zero violations, so CI stays green with nothing tolerated. There
+ * is no baseline and no allowlist.
  *
  * Test files (*.test.ts, *.test.tsx) are exempt, like the layer
  * rules. OWNER RULING (Dec 10, 2026): the test-file exemption is
  * ACKED; do not ask again.
  *
- * Slices still to land (owner-ruled order, Dec 10, 2026): 2b map,
- * 2c math, 2d age-profile (moves to the shared layer with one
- * public entry, since it is shared vocabulary, rather than forcing
- * 26 deep imports through a feature index), 2e game loop last (the
- * hub; may need splitting).
+ * Type queries (`typeof import("...")`) are checked like imports.
+ *
+ * Slices still to land (owner-ruled order, Dec 10, 2026): 2c math,
+ * 2d age-profile (moves to the shared layer with one public entry,
+ * since it is shared vocabulary, rather than forcing 26 deep imports
+ * through a feature index), 2e game loop last (the hub; may need
+ * splitting).
  */
 
 import { relPath, resolveImportTarget } from "./layer-rule.mjs";
@@ -33,6 +36,7 @@ export const ENFORCED_FEATURES = [
   "src/game/characters/holmes",
   "src/game/characters/watson",
   "src/game/coldtrail",
+  "src/map",
   "src/subjects/chemistry",
   "src/subjects/general-knowledge",
   "src/subjects/journals",
@@ -70,7 +74,8 @@ const featureBoundaryPlugin = {
         const file = relPath(context.filename);
         if (isTest(file)) return {};
         // One code path for every dependency edge — static imports,
-        // re-exports and dynamic import() all resolve the same way.
+        // re-exports, dynamic import() and type queries all resolve
+        // the same way.
         const check = (node, specifier) => {
           const message = publicEntryViolation(context.filename, specifier);
           if (message) context.report({ node, message });
@@ -82,6 +87,7 @@ const featureBoundaryPlugin = {
           ImportDeclaration: fromSource,
           ExportAllDeclaration: fromSource,
           ExportNamedDeclaration: fromSource,
+          TSImportType: fromSource,
           ImportExpression(node) {
             if (node.source.type === "Literal" && typeof node.source.value === "string") {
               check(node, node.source.value);

@@ -161,7 +161,7 @@ export function Play({
 }: {
   /** The lazy satellite-map host, supplied by the composer as a slot. */
   mapHost: ComponentType<
-    ComponentProps<(typeof import("@/map/satellite-map-host"))["SatelliteMapHost"]>
+    ComponentProps<(typeof import("@/map"))["SatelliteMapHost"]>
   >;
   /** Drop the persisted drop (composer-owned). */
   clearDrop: () => void;
@@ -259,7 +259,7 @@ export function Play({
    * map-mode hook so PlayLoaded's upgrade re-check reads the record
    * without the composer importing the capability module. */
   readStoredMapMode: ReturnType<
-    (typeof import("@/map/use-map-mode"))["useMapMode"]
+    (typeof import("@/map"))["useMapMode"]
   >["readStoredMapMode"];
   /** B1: report the loaded places (keyed) to the composer, so the
    * composer's single `<main>` can carry the active Play branch's
