@@ -76,7 +76,8 @@
     "lon": -100.18778,
     "lat": 25.62944,
     "difficulty": 2,
-    "countryName": "Mexico"
+    "countryName": "Mexico",
+    "flagKey": "mx"
    },
    "sightings": [
     {
@@ -227,7 +228,8 @@
       "continent": "Europe",
       "country": "Spain",
       "subdivision": null
-     }
+     },
+     "flagKey": "es"
     },
     {
      "id": "s2",
@@ -561,7 +563,8 @@
       "continent": "Europe",
       "country": "Spain",
       "subdivision": null
-     }
+     },
+     "flagKey": "es"
     },
     {
      "id": "s2",
@@ -810,7 +813,8 @@
     "lon": -3.56129,
     "lat": 40.42378,
     "difficulty": 2,
-    "countryName": "Spain"
+    "countryName": "Spain",
+    "flagKey": "es"
    },
    "sightings": [
     {
@@ -961,7 +965,8 @@
       "continent": "North America",
       "country": "Mexico",
       "subdivision": null
-     }
+     },
+     "flagKey": "mx"
     },
     {
      "id": "s2",
@@ -1292,7 +1297,8 @@
       "continent": "North America",
       "country": "Mexico",
       "subdivision": null
-     }
+     },
+     "flagKey": "mx"
     },
     {
      "id": "s2",
@@ -1508,7 +1514,8 @@
       "continent": "North America",
       "country": "Mexico",
       "subdivision": null
-     }
+     },
+     "flagKey": "mx"
     },
     {
      "id": "s3",
@@ -1539,7 +1546,8 @@
     "lon": -2.81456,
     "lat": 36.77629,
     "difficulty": 2,
-    "countryName": "Spain"
+    "countryName": "Spain",
+    "flagKey": "es"
    },
    "sightings": [
     {
@@ -1791,7 +1799,8 @@
       "continent": "North America",
       "country": "Mexico",
       "subdivision": null
-     }
+     },
+     "flagKey": "mx"
     }
    ],
    "packId": "capitals"
@@ -1890,7 +1899,8 @@
       "continent": "Europe",
       "country": "Spain",
       "subdivision": null
-     }
+     },
+     "flagKey": "es"
     },
     {
      "id": "s2",
@@ -2271,7 +2281,8 @@
     "lon": -93.37559,
     "lat": 18.00135,
     "difficulty": 2,
-    "countryName": "Mexico"
+    "countryName": "Mexico",
+    "flagKey": "mx"
    },
    "sightings": [
     {
@@ -2605,7 +2616,8 @@
     "lon": -6.34292,
     "lat": 38.91802,
     "difficulty": 2,
-    "countryName": "Spain"
+    "countryName": "Spain",
+    "flagKey": "es"
    },
    "sightings": [
     {
@@ -3672,7 +3684,8 @@
     "lon": -6.59619,
     "lat": 42.54664,
     "difficulty": 2,
-    "countryName": "Spain"
+    "countryName": "Spain",
+    "flagKey": "es"
    },
    "sightings": [
     {
@@ -3723,7 +3736,8 @@
       "continent": "Europe",
       "country": "Spain",
       "subdivision": null
-     }
+     },
+     "flagKey": "es"
     }
    ],
    "packId": "capitals"
@@ -4005,7 +4019,8 @@
     "lon": -3.87371,
     "lat": 40.49292,
     "difficulty": 2,
-    "countryName": "Spain"
+    "countryName": "Spain",
+    "flagKey": "es"
    },
    "sightings": [
     {
@@ -4456,7 +4471,8 @@
       "continent": "North America",
       "country": "Mexico",
       "subdivision": null
-     }
+     },
+     "flagKey": "mx"
     }
    ],
    "packId": "capitals"
@@ -4488,7 +4504,8 @@
       "continent": "North America",
       "country": "Mexico",
       "subdivision": null
-     }
+     },
+     "flagKey": "mx"
     },
     {
      "id": "s2",
@@ -4553,7 +4570,8 @@
       "continent": "Europe",
       "country": "Spain",
       "subdivision": null
-     }
+     },
+     "flagKey": "es"
     },
     {
      "id": "s2",
@@ -5421,7 +5439,8 @@
       "continent": "Europe",
       "country": "Spain",
       "subdivision": null
-     }
+     },
+     "flagKey": "es"
     },
     {
      "id": "s2",
@@ -5621,7 +5640,8 @@
       "continent": "South America",
       "country": "Ecuador",
       "subdivision": null
-     }
+     },
+     "flagKey": "ec"
     },
     {
      "id": "s2",

@@ -241,6 +241,21 @@
       "altText": "Green and white vertical halves with a red crescent and a red star in the centre.",
       "aspect": 1.5
     },
+    "ec": {
+      "land": "Ecuador",
+      "file": "File:Flag of Ecuador.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Flag_of_Ecuador.svg",
+      "filePath": "https://commons.wikimedia.org/wiki/File:Flag_of_Ecuador.svg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Public domain — President of the Republic of Ecuador, first uploaded by Denelson83, modifications by Husunqu, Zscout370 (via Wikimedia Commons, File:Flag of Ecuador.svg)",
+      "bytes": 33407,
+      "sha256": "ec1383a126cae7ac83add25dda1f835e56261562ed1b3c34d4f52e2b8695009f",
+      "story": "Yellow, blue and red bands with the coat of arms at the centre: a condor spreads its wings over an oval showing Mount Chimborazo and a river.",
+      "storySource": "https://en.wikipedia.org/wiki/Flag_of_Ecuador",
+      "altText": "Horizontal yellow, blue and red bands with a coat of arms topped by a condor in the centre.",
+      "aspect": 1.5
+    },
     "ee": {
       "land": "Estonia",
       "file": "File:Flag of Estonia.svg",
@@ -272,6 +287,21 @@
       "aspect": 1.3333,
       "underlyingLicense": "Public domain",
       "underlyingFilePath": "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg"
+    },
+    "es": {
+      "land": "Spain",
+      "file": "File:Flag of Spain.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg",
+      "filePath": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Public domain — RelShot 263, Echando una mano; earlier version Pedro A. Gracia Fajardo (via Wikimedia Commons, File:Flag of Spain.svg)",
+      "bytes": 30858,
+      "sha256": "66f65a1eeb1675a5bbfaae74be1f25a5d4be54f3fba69b7fdfca7467f283521d",
+      "story": "Red and gold bands with the coat of arms toward the hoist: a crowned shield between the two Pillars of Hercules.",
+      "storySource": "https://en.wikipedia.org/wiki/Flag_of_Spain",
+      "altText": "Horizontal red, gold and red bands with a crowned shield between two pillars toward the hoist.",
+      "aspect": 1.5
     },
     "et": {
       "land": "Ethiopia",
@@ -542,6 +572,21 @@
       "storySource": "https://en.wikipedia.org/wiki/Flag_of_Morocco",
       "altText": "Plain red flag with a green five-pointed star outline in the centre.",
       "aspect": 1.5
+    },
+    "mx": {
+      "land": "Mexico",
+      "file": "File:Flag of Mexico.svg",
+      "sourcePage": "https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg",
+      "filePath": "https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "attribution": "Public domain — Omar Alejandro Covarrubias Neri, based on the 1968 arms by Francisco Eppens Helguera and Juan Manuel Gabino Villascán (via Wikimedia Commons, File:Flag of Mexico.svg)",
+      "bytes": 26419,
+      "sha256": "1a7ba14b6bce0e5826692991bd3d69b035e9060f17d2d22bc140baa4cf7f1390",
+      "story": "Green, white and red bands with the coat of arms at the centre: a golden eagle perched on a prickly pear cactus, holding a snake.",
+      "storySource": "https://en.wikipedia.org/wiki/Flag_of_Mexico",
+      "altText": "Vertical green, white and red bands with an eagle on a cactus holding a snake in the centre.",
+      "aspect": 1.75
     },
     "ng": {
       "land": "Nigeria",
@@ -1417,9 +1462,6 @@
     }
   },
   "flagless": {
-    "ec": "Licence-verified on Wikimedia Commons (Public domain; File:Flag of Ecuador.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 36456 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget.",
-    "es": "Licence-verified on Wikimedia Commons (Public domain; File:Flag of Spain.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 34340 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget.",
-    "mx": "Licence-verified on Wikimedia Commons (Public domain; File:Flag of Mexico.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 22658 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget.",
     "us-fl": "Licence-verified on Wikimedia Commons (Public domain; File:Flag of Florida.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 29023 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget.",
     "us-id": "Licence-verified on Wikimedia Commons (Public domain; File:Flag of Idaho.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 27699 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget.",
     "us-il": "Licence-verified on Wikimedia Commons (Public domain; File:Flag of Illinois.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 21072 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget.",

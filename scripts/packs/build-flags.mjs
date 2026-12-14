@@ -37,13 +37,14 @@ export const FLAG_FLOOR_PATH = join(
 );
 
 /**
- * Per-file hard cap from the design budget (20 KB). Raised from
- * 10,240 by the owner on 2026-12-11 (issue #680) to rescue ten more
- * licence-verified flags inside the unchanged total budget.
+ * Per-file hard cap from the design budget. Raised from 10,240 to
+ * 20,480 by the owner on 2026-12-11 (issue #680), then to 36,456 on
+ * 2026-12-14 to ship the three remaining country flags (Mexico,
+ * Spain, Ecuador) inside a 492,276-byte total budget.
  */
-export const FLAG_FILE_MAX_BYTES = 20_480;
-/** Whole-registry budget ceiling (design estimate ≈110–330 KB total). */
-export const FLAG_TOTAL_MAX_BYTES = 400_000;
+export const FLAG_FILE_MAX_BYTES = 36_456;
+/** Whole-registry budget ceiling (owner ruling 2026-12-14, #680). */
+export const FLAG_TOTAL_MAX_BYTES = 492_276;
 
 const ACCEPTED_LICENCES = [
   /^public domain/i,
