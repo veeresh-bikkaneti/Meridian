@@ -204,9 +204,12 @@ describe("every game screen carries the shared back link in its header (AC-1)", 
 
   it("Cold Trail: back slot links to Map Games and the end-game slot carries End game (AC-2)", () => {
     const trail = read("../../game/coldtrail/TrailScreen.tsx");
-    assert.ok(
-      trail.includes('<SectionBackLink label="Map Games" hash="#map-games"'),
-      "the header carries the Map Games back link",
+    assert.equal(
+      trail.split(
+        '<SectionBackLink label="Map Games" hash="#map-games" testId="coldtrail-back-to-map-games" />',
+      ).length - 1,
+      2,
+      "both the fail-closed and main Cold Trail headers carry the Map Games back link",
     );
     assert.ok(trail.includes("endGame:"), "the end-game slot is filled");
     assert.ok(trail.includes('data-testid="coldtrail-end-game-button"'), "the End game button");
@@ -254,11 +257,20 @@ describe("the end screen is shared by /flags and the puzzles (AC-3, AC-4)", () =
     assert.ok(screen.includes("<SetEndScreen"), "the shared end screen");
     assert.ok(screen.includes('backLabel="Back to Map Games"'), "back names the section");
     assert.ok(screen.includes('backHash="#map-games"'), "back carries the section hash");
+    assert.ok(
+      screen.includes("onPlayAgain={() => setState((s) => playAgainPickFlagState(entries, s))}"),
+      "Play again deals a fresh set through the state helper",
+    );
   });
 
   it("the puzzle screen renders SetEndScreen with Play again and Back to subjects", () => {
     const subjectCase = read("../../subjects/shared/SubjectCase.tsx");
     assert.ok(subjectCase.includes("<SetEndScreen"), "the shared end screen");
     assert.ok(subjectCase.includes('"Back to subjects"'), "back names the section");
+    assert.ok(subjectCase.includes("onPlayAgain={playAgain}"), "Play again replays the band");
+    assert.ok(
+      !subjectCase.includes("onPlayAgain={startOver}"),
+      "Play again never clears saved progress without the Start over confirm",
+    );
   });
 });

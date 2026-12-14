@@ -375,6 +375,23 @@ export function SubjectCase({
     setPhase("main");
   };
 
+  // End-screen Play again (PT-2): replay the finished band from
+  // Case 1 WITHOUT clearing saved progress. Clearing stays behind
+  // the Start over confirm above; a replay solve advances the
+  // replay instead of showing the end screen again.
+  const playAgain = () => {
+    stopSupportPlayback();
+    setIndex(0);
+    setPicked(null);
+    setLoseRevealed(false);
+    setStageRevealAnswer(null);
+    setSupportHeard(false);
+    setShowEnd(false);
+    setReplay(true);
+    wrongKeysRef.current.clear();
+    setPhase("main");
+  };
+
   // The header controls for the shell's bar (Slice 3, plus the
   // spec-canvas ruling 2026-12-09): three controls. "← All
   // subjects" rides SiteHeader's back slot — the labelled way back
@@ -608,9 +625,9 @@ export function SubjectCase({
 
       {showEnd ? (
         /* PT-2: the set is finished — the shared end screen with
-           the result and two choices, Play again (the band's
-           progress cleared, re-dealt from Case 1, the Start over
-           path) and Back to subjects. Never a wrap to puzzle 1. */
+           the result and two choices, Play again (a replay from
+           Case 1 that keeps saved progress) and Back to subjects.
+           Never a silent wrap to puzzle 1. */
         <SetEndScreen
           title="You finished the set!"
           resultLine={
@@ -618,7 +635,7 @@ export function SubjectCase({
               ? `You solved the ${title} puzzle!`
               : `You solved all ${items.length} ${title} puzzles!`
           }
-          onPlayAgain={startOver}
+          onPlayAgain={playAgain}
           backLabel={onSaveAndExit ? "Back to subjects" : "Back"}
           onBack={onSaveAndExit ?? onExit}
           testId={`${subjectId}-end`}

@@ -81,3 +81,36 @@ test("pick the flag: wrong pick teaches, right pick reveals, next deals", async 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.screenshot({ path: "test-results/pick-flag-desktop.png" });
 });
+
+test("finished set: end screen shows, Play again deals a fresh set (PT-2 AC-3)", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "meridian.pick-flag.v1",
+      JSON.stringify({
+        queue: [],
+        finished: 97,
+        round: null,
+        lastTargetKey: "fr",
+      }),
+    );
+  });
+  await page.goto(FLAGS_URL);
+
+  const end = page.getByTestId("pick-flag-end");
+  await expect(end).toBeVisible();
+  await expect(end).toContainText("You finished the set!");
+  await expect(end).toContainText("You found all 97 flags in this set.");
+  await expect(page.getByTestId("set-end-back")).toHaveAttribute(
+    "href",
+    "/Meridian/#map-games",
+  );
+  await expect(page.getByTestId("pick-flag-option-0")).toHaveCount(0);
+
+  await page.getByTestId("set-end-play-again").click();
+  await expect(page.getByText("Flag 1 of 97 in this set")).toBeVisible();
+  await expect(page.getByTestId("flag-img")).toHaveCount(4);
+  // The finished set's last target is never dealt first again.
+  await expect(
+    page.getByRole("heading", { name: "Which flag belongs to France?" }),
+  ).toHaveCount(0);
+});

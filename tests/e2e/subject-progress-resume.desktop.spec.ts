@@ -16,7 +16,8 @@ import { serveBuiltArtifact } from "./helpers";
  * - A store already holding the first item solved deals the
  *   second item on first entry.
  * - Solving the band's last unsolved item ends on the shared
- *   end screen (PT-2 AC-4), never wrapping to puzzle 1.
+ *   end screen (PT-2 AC-4), never wrapping to puzzle 1; Play
+ *   again replays from puzzle 1 and keeps the saved progress.
  * - A fully solved band wraps to a full replay from the top.
  */
 
@@ -172,6 +173,17 @@ test("last unsolved puzzle: solving it ends on the end screen, never puzzle 1 (P
   await expect(page.getByTestId("set-end-play-again")).toBeVisible();
   await expect(page.getByTestId("set-end-back")).toHaveText(/Back to subjects/);
   await expect(caseEl).not.toContainText("Puzzle 1 of");
+
+  // Play again is a replay, not Start over: puzzle 1 returns and
+  // every solved id is still in the progress store.
+  await page.getByTestId("set-end-play-again").click();
+  await expect(caseEl).toHaveAttribute("data-item", MATH_7_10_IDS[0]);
+  await expect(caseEl).toContainText(`Puzzle 1 of ${MATH_7_10_IDS.length}`);
+  const saved = await page.evaluate((key) => {
+    const raw = window.localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as { math?: string[] }).math : null;
+  }, PROGRESS_KEY);
+  expect(saved).toEqual(MATH_7_10_IDS);
 });
 
 test("all solved: the band wraps to a full replay from the top", async ({
