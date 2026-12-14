@@ -531,7 +531,16 @@ export default function DetectiveHost(
       if (target !== null) prevStationCentreRef.current = target;
       return false;
     }
-    const startCentre = prevStationCentreRef.current;
+    /* The walk's start is the PREVIOUS clue card's centre, measured
+     * now in the same viewport frame as the target. The remembered
+     * station centre is in the viewport coords of whenever it was
+     * stored — the case-open reading scroll moves the page after
+     * that, so reusing it put the clue-2 walk's start hundreds of
+     * px off-screen below the fold (PT-1: with no post-guess scroll
+     * left to mask it, Watson walked entirely off-screen). */
+    const startCentre =
+      measureClueCentre(clueRef.clueIndex - 1) ??
+      prevStationCentreRef.current;
     const fromBench = isCaseOpenWalk || startCentre === null;
     const offsetY = fromBench
       ? -CASE_OPEN_WALK_START_OFFSET_PX
@@ -573,11 +582,20 @@ export default function DetectiveHost(
         id: ANNOUNCEMENT_FIXED_ID,
       });
     }
+    /* Two frames, not one: the start offset above must PAINT before
+     * the transition to 0 is armed, or the browser batches both
+     * style writes into one commit and no transition runs — Watson
+     * stands at the destination for the whole walk (a teleport the
+     * walk gate caught at tablet width). The first frame runs
+     * before that paint; the second runs after it. */
     walkRafRef.current = requestAnimationFrame(() => {
-      walkRafRef.current = null;
       if (walkGenRef.current !== gen) return;
-      setWatsonWalkMs(durationMs);
-      setWatsonWalkOffsetY(0);
+      walkRafRef.current = requestAnimationFrame(() => {
+        walkRafRef.current = null;
+        if (walkGenRef.current !== gen) return;
+        setWatsonWalkMs(durationMs);
+        setWatsonWalkOffsetY(0);
+      });
     });
     watsonWalkTimerRef.current = setTimeout(
       () => arriveWatsonRef.current(gen),
