@@ -1,7 +1,7 @@
 {
  "schemaVersion": 2,
- "asOf": "2026-12-13",
- "mainSha": "67490a94ec631b480b844b9e1b439aa4376de441",
+ "asOf": "2026-12-14",
+ "mainSha": "45d39930f30789201eee7afe883eca502dc7d8eb",
  "sources": [
   "handover-docs/HANDOVER.md",
   "handover-docs/plan/",
@@ -407,12 +407,16 @@
    "prompts": [],
    "subtasks": [
     "prod-live.walk-fixes",
-    "prod-live.open-issues"
+    "prod-live.open-issues",
+    "prod-live.geodetective-pointing",
+    "prod-live.section-back-and-end",
+    "prod-live.geography-under-map-games",
+    "prod-live.overlay-rule"
    ],
    "rollup": {
     "col": "Backlog",
     "done": 0,
-    "total": 2
+    "total": 6
    }
   },
   {
@@ -436,12 +440,13 @@
     "prod-grow.water-watershed",
     "prod-grow.wildlife",
     "prod-grow.map-games",
-    "prod-grow.flags"
+    "prod-grow.flags",
+    "prod-grow.pick-flag"
    ],
    "rollup": {
     "col": "In progress",
-    "done": 4,
-    "total": 13
+    "done": 5,
+    "total": 14
    }
   },
   {
@@ -461,8 +466,8 @@
     "arch-guardrails.detective-loop-entry"
    ],
    "rollup": {
-    "col": "In progress",
-    "done": 2,
+    "col": "Backlog",
+    "done": 3,
     "total": 6
    }
   }
@@ -2881,7 +2886,7 @@
    "story": "arch-guardrails",
    "title": "Let other code reach the map only through its front door",
    "lane": "architecture",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -2898,13 +2903,13 @@
    "prs": [
     {
      "number": 727,
-     "role": "ref",
+     "role": "closes",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/727"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Draft PR open: the map now has one front door (src/map/index.ts), every outside import uses it, and the lint also checks typeof import(...) type queries.",
+   "evidence": "Done: #727 merged. The map now has one front door (src/map/index.ts), every outside import uses it, and the lint also checks typeof import(...) type queries.",
    "v1": {
     "index": 47,
     "id": "map-entry",
@@ -3373,6 +3378,151 @@
     "index": 60,
     "id": "flags",
     "title": "Twenty-five more country flags for the flag games",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.geodetective-pointing",
+   "num": "FW-09.3",
+   "story": "prod-live",
+   "title": "Fix GeoDetective pointing: the direction word and arrow, the pin landing where you tap, the page jump after a guess, and Holmes catching taps on the map",
+   "lane": "product",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [],
+   "evidence": "Backlog, not started. From the Dec 14 play-test of the live site (priority 1): the direction word and arrow can disagree with the flat map, the pin can jump to a nearby named place without a cue, the page jumps after a guess is confirmed, and Holmes stands on the map and catches taps. Planned first.",
+   "v1": {
+    "index": 62,
+    "id": "geodetective-pointing",
+    "title": "Fix GeoDetective pointing: the direction word and arrow, the pin landing where you tap, the page jump after a guess, and Holmes catching taps on the map",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.section-back-and-end",
+   "num": "FW-09.4",
+   "story": "prod-live",
+   "title": "Give every game a way back to its section and a clear end screen, and fix the two Why Do We Learn This? first-visit problems",
+   "lane": "product",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [],
+   "evidence": "Backlog, not started. From the Dec 14 play-test (priority 1 and 2): GeoDetective, Cold Trail, Pick the flag and Why Do We Learn This? have no back-to-section button; Pick the flag and the subject puzzles restart silently at the end; Cold Trail has no End game; on a first visit tapping a subject does nothing until an age is picked; Chemistry puzzle 1 shows children an internal reviewer note.",
+   "v1": {
+    "index": 63,
+    "id": "section-back-and-end",
+    "title": "Give every game a way back to its section and a clear end screen, and fix the two Why Do We Learn This? first-visit problems",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.geography-under-map-games",
+   "num": "FW-09.5",
+   "story": "prod-live",
+   "title": "Put all geography under Map Games: Pick the flag and Capitals and Flags as their own cards, clear deck wording, and greetings that fit every subject",
+   "lane": "product",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [],
+   "evidence": "Backlog, not started. From the Dec 14 play-test (priority 2): Pick the flag is a text link inside GeoDetective and Cold Trail; the deck lines can contradict each other and the deck counts differ between games; the storyteller on Home greets only about the map; some puzzle and tour lines still talk only about the map.",
+   "v1": {
+    "index": 64,
+    "id": "geography-under-map-games",
+    "title": "Put all geography under Map Games: Pick the flag and Capitals and Flags as their own cards, clear deck wording, and greetings that fit every subject",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.overlay-rule",
+   "num": "FW-09.6",
+   "story": "prod-live",
+   "title": "Show one welcome prompt at a time, keep pop-ups and figures off headings and controls, and open the grown-ups age panel as a dialog",
+   "lane": "product",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [],
+   "evidence": "Backlog, not started. From the Dec 14 play-test (priority 2): the Scout Map notice, the tour invite and the read-aloud question can stack; the storyteller bubble covers the heading on phones; the celebration figure covers the puzzle title; the grown-ups 'Who plays most?' panel opens below the footer with no way back.",
+   "v1": {
+    "index": 65,
+    "id": "overlay-rule",
+    "title": "Show one welcome prompt at a time, keep pop-ups and figures off headings and controls, and open the grown-ups age panel as a dialog",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.pick-flag",
+   "num": "FW-10.14",
+   "story": "prod-grow",
+   "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [
+    "src/game/flags/",
+    "src/components/flags/",
+    "src/routes/flags.tsx"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 725,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/725"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged and live 2026-12-13 at /flags: a country or state is named, and the player picks its flag from four cards. Players open it from the \"Pick the flag — the Capitals & Flags card game\" link on the pack shelf inside GeoDetective and Cold Trail, not from Home.",
+   "v1": {
+    "index": 61,
+    "id": "pick-flag",
+    "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
     "dep": ""
    }
   }

@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-13T15:28:02.082Z",
+  "updatedAt": "2026-12-14T15:48:38.925Z",
   "counts": {
-    "done": 31,
+    "done": 32,
     "inProgress": 9,
-    "notStarted": 7,
-    "total": 47
+    "notStarted": 11,
+    "total": 52
   },
   "epics": [
     {
@@ -438,8 +438,8 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 2,
-          "total": 2,
+          "done": 3,
+          "total": 7,
           "bonds": 0,
           "stories": [
             {
@@ -453,6 +453,36 @@
               "title": "Twenty-five more country flags for the flag games",
               "status": "done",
               "line": "Ready to play"
+            },
+            {
+              "slug": "pick-the-flag-cards",
+              "title": "Pick the flag — the Capitals & Flags card game",
+              "status": "done",
+              "line": "Ready to play"
+            },
+            {
+              "slug": "geodetective-pointing-fix",
+              "title": "GeoDetective pointing fix — the pin lands where you tap and the direction matches the flat map",
+              "status": "not-started",
+              "line": "Not started yet"
+            },
+            {
+              "slug": "back-to-section-and-end-screens",
+              "title": "A way back to the section and a clear end screen in every game",
+              "status": "not-started",
+              "line": "Not started yet"
+            },
+            {
+              "slug": "geography-under-map-games",
+              "title": "All geography under Map Games — Pick the flag and Capitals & Flags as their own cards",
+              "status": "not-started",
+              "line": "Not started yet"
+            },
+            {
+              "slug": "one-prompt-at-a-time",
+              "title": "One welcome prompt at a time, and pop-ups that never cover headings or controls",
+              "status": "not-started",
+              "line": "Not started yet"
             }
           ]
         }

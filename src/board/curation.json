@@ -548,6 +548,43 @@
                 720
               ],
               "carriedStatus": "done"
+            },
+            {
+              "sourceId": "packs/pick-the-flag",
+              "slug": "pick-the-flag-cards",
+              "title": "Pick the flag — the Capitals & Flags card game",
+              "records": [
+                725
+              ],
+              "carriedStatus": "done"
+            },
+            {
+              "sourceId": "play-test/geodetective-pointing",
+              "slug": "geodetective-pointing-fix",
+              "title": "GeoDetective pointing fix — the pin lands where you tap and the direction matches the flat map",
+              "records": [],
+              "carriedStatus": "not-started"
+            },
+            {
+              "sourceId": "play-test/section-back-and-end",
+              "slug": "back-to-section-and-end-screens",
+              "title": "A way back to the section and a clear end screen in every game",
+              "records": [],
+              "carriedStatus": "not-started"
+            },
+            {
+              "sourceId": "play-test/geography-under-map-games",
+              "slug": "geography-under-map-games",
+              "title": "All geography under Map Games — Pick the flag and Capitals & Flags as their own cards",
+              "records": [],
+              "carriedStatus": "not-started"
+            },
+            {
+              "sourceId": "play-test/overlay-rule",
+              "slug": "one-prompt-at-a-time",
+              "title": "One welcome prompt at a time, and pop-ups that never cover headings or controls",
+              "records": [],
+              "carriedStatus": "not-started"
             }
           ]
         }
