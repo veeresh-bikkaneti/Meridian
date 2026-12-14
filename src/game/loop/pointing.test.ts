@@ -39,19 +39,16 @@ test("AC-2: word and arrow share the one flat-map bearing", () => {
 
 test("AC-3: confirming a guess cannot scroll the page to the new clue", () => {
   const host = source("./detective/DetectiveHost.tsx");
-  // The reading scroll runs on case open only. A READING phase entered
-  // after a guess (next clue unlocked) must not move the page.
+  // The reading scroll runs only before the first guess (case open
+  // and the first read). After a guess, lastGuessPlaceId is set and
+  // confirming must never move the page.
   assert.ok(
-    host.includes('if (phase !== "CASE_OPEN") return;'),
-    "reading scroll must be gated to CASE_OPEN",
+    host.includes("if (lastGuessPlaceId !== null) return;"),
+    "reading scroll must stop once guessing starts",
   );
-  assert.ok(
-    !host.includes('phase !== "CASE_OPEN" && phase !== "READING"'),
-    "READING must not re-enter the reading scroll",
-  );
-  // Once per case: a per-clue key re-arms on every guess while the
-  // phase is still CASE_OPEN, scrolling after each confirm.
-  assert.ok(host.includes("const key = `${caseIndex}`;"));
+  // Once per case and phase: a per-clue key re-arms on every guess
+  // while the phase is still CASE_OPEN, scrolling after each confirm.
+  assert.ok(host.includes("const key = `${caseIndex}:${phase}`;"));
   assert.ok(!host.includes("${caseIndex}:${cluesRevealed}"));
 });
 

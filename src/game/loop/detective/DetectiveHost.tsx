@@ -1037,13 +1037,17 @@ export default function DetectiveHost(
    * and pushed the map under the sticky header (play-test, PT-1).
    * That fired twice over — the READING phase re-entered here, and
    * the old per-clue key re-armed while the phase was still
-   * CASE_OPEN. So: CASE_OPEN only, once per case. The map is the
-   * player's own ground once they are guessing; the new clue waits
-   * below for their own scroll. */
+   * CASE_OPEN. So the scroll runs only before the first guess
+   * (case open and the first read, once each): the first read still
+   * needs it, because the tap that unlocks speech can itself scroll
+   * the page up to wherever it landed. Once guessing starts the map
+   * is the player's own ground; new clues wait below for their own
+   * scroll. */
   const readingScrollKeyRef = useRef<string | null>(null);
   useEffect(() => {
-    if (phase !== "CASE_OPEN") return;
-    const key = `${caseIndex}`;
+    if (phase !== "CASE_OPEN" && phase !== "READING") return;
+    if (lastGuessPlaceId !== null) return;
+    const key = `${caseIndex}:${phase}`;
     if (readingScrollKeyRef.current === key) return;
     readingScrollKeyRef.current = key;
     const card = document.querySelector(
@@ -1073,7 +1077,7 @@ export default function DetectiveHost(
       "scrollBehavior" in document.documentElement.style;
     if (smooth) window.scrollBy({ top: dy, behavior: "smooth" });
     else window.scrollBy(0, dy);
-  }, [phase, cluesRevealed, anchorClue, caseIndex]);
+  }, [phase, cluesRevealed, anchorClue, caseIndex, lastGuessPlaceId]);
 
   /* -- waypoint companion (U6) -----------------------------------------
    * Performance shape (council Q2 §10): ONE passive listener set on
