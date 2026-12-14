@@ -1,11 +1,11 @@
 {
   "version": 3,
   "source": "generated",
-  "updatedAt": "2026-12-14T15:48:38.925Z",
+  "updatedAt": "2026-12-14T20:30:23.163Z",
   "counts": {
     "done": 32,
-    "inProgress": 9,
-    "notStarted": 11,
+    "inProgress": 10,
+    "notStarted": 10,
     "total": 52
   },
   "epics": [
@@ -475,8 +475,8 @@
             {
               "slug": "geography-under-map-games",
               "title": "All geography under Map Games — Pick the flag and Capitals & Flags as their own cards",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "in-progress",
+              "line": "Still planning"
             },
             {
               "slug": "one-prompt-at-a-time",

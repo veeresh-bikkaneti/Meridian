@@ -3441,7 +3441,7 @@
    "story": "prod-live",
    "title": "Put all geography under Map Games: Pick the flag and Capitals and Flags as their own cards, clear deck wording, and greetings that fit every subject",
    "lane": "product",
-   "col": "Backlog",
+   "col": "In progress",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3451,10 +3451,16 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 732,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/732"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "Backlog, not started. From the Dec 14 play-test (priority 2): Pick the flag is a text link inside GeoDetective and Cold Trail; the deck lines can contradict each other and the deck counts differ between games; the storyteller on Home greets only about the map; some puzzle and tour lines still talk only about the map.",
+   "evidence": "In progress in draft PR #732: Pick the flag and Capitals & Flags cards on the Map Games shelf, one clear deck line, storyteller moved to the shelf, puzzle and tour lines no longer map-only.",
    "v1": {
     "index": 64,
     "id": "geography-under-map-games",

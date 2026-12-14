@@ -293,7 +293,9 @@
       "carried": "not-started"
     },
     "geography-under-map-games": {
-      "records": [],
+      "records": [
+        732
+      ],
       "carried": "not-started"
     },
     "one-prompt-at-a-time": {
