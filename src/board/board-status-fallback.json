@@ -1,11 +1,11 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-14T15:48:38.925Z",
+  "updatedAt": "2026-12-14T22:14:32.701Z",
   "counts": {
     "done": 32,
-    "inProgress": 9,
-    "notStarted": 11,
+    "inProgress": 10,
+    "notStarted": 10,
     "total": 52
   },
   "epics": [
@@ -469,8 +469,8 @@
             {
               "slug": "back-to-section-and-end-screens",
               "title": "A way back to the section and a clear end screen in every game",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "in-progress",
+              "line": "Still planning"
             },
             {
               "slug": "geography-under-map-games",

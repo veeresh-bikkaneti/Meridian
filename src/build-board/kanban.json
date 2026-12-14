@@ -414,7 +414,7 @@
     "prod-live.overlay-rule"
    ],
    "rollup": {
-    "col": "Backlog",
+    "col": "In progress",
     "done": 0,
     "total": 6
    }
@@ -3414,7 +3414,7 @@
    "story": "prod-live",
    "title": "Give every game a way back to its section and a clear end screen, and fix the two Why Do We Learn This? first-visit problems",
    "lane": "product",
-   "col": "Backlog",
+   "col": "In progress",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3424,10 +3424,16 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 733,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/733"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "Backlog, not started. From the Dec 14 play-test (priority 1 and 2): GeoDetective, Cold Trail, Pick the flag and Why Do We Learn This? have no back-to-section button; Pick the flag and the subject puzzles restart silently at the end; Cold Trail has no End game; on a first visit tapping a subject does nothing until an age is picked; Chemistry puzzle 1 shows children an internal reviewer note.",
+   "evidence": "In progress in draft PR #733 (PT-2): one shared section back link on every game screen, Cold Trail End game, one shared end screen for the flag set and subject puzzles, a first-visit age prompt that continues into the tapped subject, and internal Fit: reviewer notes removed from player-visible leads (frozen-fixture update still owed by the owner). From the Dec 14 play-test (priority 1 and 2): GeoDetective, Cold Trail, Pick the flag and Why Do We Learn This? have no back-to-section button; Pick the flag and the subject puzzles restart silently at the end; Cold Trail has no End game; on a first visit tapping a subject does nothing until an age is picked; Chemistry puzzle 1 shows children an internal reviewer note.",
    "v1": {
     "index": 63,
     "id": "section-back-and-end",
