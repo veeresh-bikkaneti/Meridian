@@ -548,6 +548,15 @@
                 720
               ],
               "carriedStatus": "done"
+            },
+            {
+              "sourceId": "packs/pick-the-flag",
+              "slug": "pick-the-flag-cards",
+              "title": "Pick the flag — the Capitals & Flags card game",
+              "records": [
+                725
+              ],
+              "carriedStatus": "done"
             }
           ]
         }
