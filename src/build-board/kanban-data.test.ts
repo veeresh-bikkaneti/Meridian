@@ -307,6 +307,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.wildlife": "FW-10.11",
         "prod-grow.map-games": "FW-10.12",
         "prod-grow.flags": "FW-10.13",
+        "prod-grow.pick-flag": "FW-10.14",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);

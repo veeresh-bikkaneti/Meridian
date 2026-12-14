@@ -143,6 +143,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 720, ids: ["FW-10.13"], evidence: "kanban.json closes FW-10.13" },
   { pr: 721, ids: ["FW-10.12"], evidence: "kanban.json closes FW-10.12; it finishes the Map Games umbrella that #718 started" },
   { pr: 724, ids: ["FW-10.10"], evidence: "kanban.json lists it on FW-10.10 (ref, hidden until released); the title carries ENV-WATER-1, which the id pattern cannot see" },
+  { pr: 725, ids: ["FW-10.14"], evidence: "kanban.json closes FW-10.14; the title carries issue 680, which the id pattern cannot see" },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(

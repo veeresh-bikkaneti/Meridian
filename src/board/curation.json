@@ -550,6 +550,15 @@
               "carriedStatus": "done"
             },
             {
+              "sourceId": "packs/pick-the-flag",
+              "slug": "pick-the-flag-cards",
+              "title": "Pick the flag — the Capitals & Flags card game",
+              "records": [
+                725
+              ],
+              "carriedStatus": "done"
+            },
+            {
               "sourceId": "play-test/geodetective-pointing",
               "slug": "geodetective-pointing-fix",
               "title": "GeoDetective pointing fix — the pin lands where you tap and the direction matches the flat map",

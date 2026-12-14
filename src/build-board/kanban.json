@@ -440,12 +440,13 @@
     "prod-grow.water-watershed",
     "prod-grow.wildlife",
     "prod-grow.map-games",
-    "prod-grow.flags"
+    "prod-grow.flags",
+    "prod-grow.pick-flag"
    ],
    "rollup": {
     "col": "In progress",
-    "done": 4,
-    "total": 13
+    "done": 5,
+    "total": 14
    }
   },
   {
@@ -3477,6 +3478,43 @@
     "index": 65,
     "id": "overlay-rule",
     "title": "Show one welcome prompt at a time, keep pop-ups and figures off headings and controls, and open the grown-ups age panel as a dialog",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.pick-flag",
+   "num": "FW-10.14",
+   "story": "prod-grow",
+   "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [
+    "src/game/flags/",
+    "src/components/flags/",
+    "src/routes/flags.tsx"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 725,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/725"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged and live 2026-12-13 at /flags: a country or state is named, and the player picks its flag from four cards. Players open it from the \"Pick the flag — the Capitals & Flags card game\" link on the pack shelf inside GeoDetective and Cold Trail, not from Home.",
+   "v1": {
+    "index": 61,
+    "id": "pick-flag",
+    "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
     "dep": ""
    }
   }
