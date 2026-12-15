@@ -161,6 +161,30 @@ export function initialBearing(from: LonLat, to: LonLat): number | null {
   return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
 }
 
+/**
+ * Bearing of the straight line from `from` to `to` on the flat Web
+ * Mercator map the player sees (the rhumb-line bearing: the constant
+ * compass direction of that line), degrees clockwise from north, or
+ * null when the two points coincide. GeoDetective feedback uses this,
+ * not the great-circle initialBearing: on a long east-west trip the
+ * great-circle direction points up and over the pole, which does not
+ * match the line a child draws on the flat map. Longitude difference
+ * wraps to [-180, 180] so the line takes the short way across the
+ * antimeridian, the way the map shows it.
+ */
+export function flatMapBearing(from: LonLat, to: LonLat): number | null {
+  const dLon = normalizeLon(to[0] - from[0]);
+  const dLat = to[1] - from[1];
+  if (dLon === 0 && dLat === 0) return null;
+  const mercatorY = (lat: number): number => {
+    const phi = (clampLat(lat) * Math.PI) / 180;
+    return Math.log(Math.tan(Math.PI / 4 + phi / 2));
+  };
+  const dY = mercatorY(to[1]) - mercatorY(from[1]);
+  const dX = (dLon * Math.PI) / 180;
+  return ((Math.atan2(dX, dY) * 180) / Math.PI + 360) % 360;
+}
+
 /** The eight compass winds, as lowercase words a kid can read on a card. */
 export type WindName8 =
   | "north"

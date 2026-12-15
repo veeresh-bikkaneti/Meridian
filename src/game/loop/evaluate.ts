@@ -1,4 +1,4 @@
-import { distanceKm, initialBearing, octantOf } from "../geo.ts";
+import { distanceKm, flatMapBearing, octantOf } from "../geo.ts";
 import { resolvePin } from "../reverse-geocode.ts";
 import type { LoopGuess, LoopNameEntry } from "./types.ts";
 import { normalizeLoopName } from "./normalize.ts";
@@ -51,6 +51,22 @@ export function unlabeledSpotEntry(lon: number, lat: number): LoopNameEntry {
     r: region,
     p: 0,
   };
+}
+
+/**
+ * Guess entry for a map tap near a labeled place. The guess IS the tap
+ * point (the pin, ring and distance all sit where the finger landed);
+ * the nearby place only lends its name ("near <place>") and its id, so
+ * tapping the target place still wins and a repeat tap is still a
+ * duplicate. Snapping the guess itself to the place moved the pin off
+ * the tap, which read as the game guessing somewhere else.
+ */
+export function nearPlaceEntry(
+  place: LoopNameEntry,
+  lon: number,
+  lat: number,
+): LoopNameEntry {
+  return { ...place, n: `near ${place.n}`, lon, lat };
 }
 
 // ---------------------------------------------------------------------------
@@ -214,7 +230,7 @@ export function evaluateGuess(
   const guessLonLat: [number, number] = [entry.lon, entry.lat];
   const targetLonLat: [number, number] = [target.lon, target.lat];
   const distKm = distanceKm(guessLonLat, targetLonLat);
-  const bearing = initialBearing(guessLonLat, targetLonLat);
+  const bearing = flatMapBearing(guessLonLat, targetLonLat);
   return {
     placeId: entry.id,
     distKm,
