@@ -3387,7 +3387,7 @@
    "story": "prod-live",
    "title": "Fix GeoDetective pointing: the direction word and arrow, the pin landing where you tap, the page jump after a guess, and Holmes catching taps on the map",
    "lane": "product",
-   "col": "Backlog",
+   "col": "In progress",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3397,10 +3397,16 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 731,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/731"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "Backlog, not started. From the Dec 14 play-test of the live site (priority 1): the direction word and arrow can disagree with the flat map, the pin can jump to a nearby named place without a cue, the page jumps after a guess is confirmed, and Holmes stands on the map and catches taps. Planned first.",
+   "evidence": "In progress in draft PR #731: the direction word and arrow use the flat-map bearing, the pin stays where you tap with a near-place label, confirming a guess no longer scrolls the page, and taps where Holmes stands place a guess.",
    "v1": {
     "index": 62,
     "id": "geodetective-pointing",

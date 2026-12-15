@@ -531,7 +531,16 @@ export default function DetectiveHost(
       if (target !== null) prevStationCentreRef.current = target;
       return false;
     }
-    const startCentre = prevStationCentreRef.current;
+    /* The walk's start is the PREVIOUS clue card's centre, measured
+     * now in the same viewport frame as the target. The remembered
+     * station centre is in the viewport coords of whenever it was
+     * stored — the case-open reading scroll moves the page after
+     * that, so reusing it put the clue-2 walk's start hundreds of
+     * px off-screen below the fold (PT-1: with no post-guess scroll
+     * left to mask it, Watson walked entirely off-screen). */
+    const startCentre =
+      measureClueCentre(clueRef.clueIndex - 1) ??
+      prevStationCentreRef.current;
     const fromBench = isCaseOpenWalk || startCentre === null;
     const offsetY = fromBench
       ? -CASE_OPEN_WALK_START_OFFSET_PX
@@ -573,11 +582,20 @@ export default function DetectiveHost(
         id: ANNOUNCEMENT_FIXED_ID,
       });
     }
+    /* Two frames, not one: the start offset above must PAINT before
+     * the transition to 0 is armed, or the browser batches both
+     * style writes into one commit and no transition runs — Watson
+     * stands at the destination for the whole walk (a teleport the
+     * walk gate caught at tablet width). The first frame runs
+     * before that paint; the second runs after it. */
     walkRafRef.current = requestAnimationFrame(() => {
-      walkRafRef.current = null;
       if (walkGenRef.current !== gen) return;
-      setWatsonWalkMs(durationMs);
-      setWatsonWalkOffsetY(0);
+      walkRafRef.current = requestAnimationFrame(() => {
+        walkRafRef.current = null;
+        if (walkGenRef.current !== gen) return;
+        setWatsonWalkMs(durationMs);
+        setWatsonWalkOffsetY(0);
+      });
     });
     watsonWalkTimerRef.current = setTimeout(
       () => arriveWatsonRef.current(gen),
@@ -1027,17 +1045,27 @@ export default function DetectiveHost(
    * On the shipped layout the clue cards render BELOW the map, past a
    * tall header: at phone and desktop widths alike, the station (and
    * the dock) start below the viewport fold, so the case-open duet
-   * and every clue read played off-screen — the pair read as "not in
-   * prod" until the player happened to scroll. On entering a clue
-   * phase (case open, and each clue's read) bring the ACTIVE card
+   * played off-screen — the pair read as "not in prod" until the
+   * player happened to scroll. On case open, bring the ACTIVE card
    * into view once: the station is glued above it, so the pair comes
-   * on screen together with the words being read. One scroll per
-   * phase entry (keyed, so re-renders never repeat it); search
-   * phases never scroll — the map is the player's own ground there. */
+   * on screen together with the words being read.
+   *
+   * After a guess this must NOT scroll again: confirming unlocks the
+   * next clue, and scrolling to its card yanked the page down 140+ px
+   * and pushed the map under the sticky header (play-test, PT-1).
+   * That fired twice over — the READING phase re-entered here, and
+   * the old per-clue key re-armed while the phase was still
+   * CASE_OPEN. So the scroll runs only before the first guess
+   * (case open and the first read, once each): the first read still
+   * needs it, because the tap that unlocks speech can itself scroll
+   * the page up to wherever it landed. Once guessing starts the map
+   * is the player's own ground; new clues wait below for their own
+   * scroll. */
   const readingScrollKeyRef = useRef<string | null>(null);
   useEffect(() => {
     if (phase !== "CASE_OPEN" && phase !== "READING") return;
-    const key = `${caseIndex}:${cluesRevealed}:${phase}`;
+    if (lastGuessPlaceId !== null) return;
+    const key = `${caseIndex}:${phase}`;
     if (readingScrollKeyRef.current === key) return;
     readingScrollKeyRef.current = key;
     const card = document.querySelector(
@@ -1067,7 +1095,7 @@ export default function DetectiveHost(
       "scrollBehavior" in document.documentElement.style;
     if (smooth) window.scrollBy({ top: dy, behavior: "smooth" });
     else window.scrollBy(0, dy);
-  }, [phase, cluesRevealed, anchorClue, caseIndex]);
+  }, [phase, cluesRevealed, anchorClue, caseIndex, lastGuessPlaceId]);
 
   /* -- waypoint companion (U6) -----------------------------------------
    * Performance shape (council Q2 §10): ONE passive listener set on
@@ -2204,23 +2232,12 @@ export default function DetectiveHost(
         {mutedBadge}
       </div>
     ) : null;
-  const mapHolmesMuteEl =
-    holmesOnMap && !berthHidden ? (
-      <button
-        type="button"
-        className="detective-holmes-mute detective-holmes-mute-map"
-        data-testid="detective-holmes-mute"
-        aria-label="Ask Holmes to repeat this clue"
-        onClick={toggleSoundFromHolmes}
-        style={{
-          transform: `translate3d(${holmesXY.x}px, ${holmesXY.y}px, 0)`,
-          transition:
-            holmesTransition.durationMs > 0
-              ? `transform ${holmesTransition.durationMs}ms ${holmesTransition.easing}`
-              : "none",
-        }}
-      />
-    ) : null;
+  /* No tap-Holmes alias on the map (PT-1): the invisible 70x104
+   * button over his figure swallowed map taps meant as guesses.
+   * Holmes's figure is pointer-events: none, so a tap where he
+   * stands now places a guess like anywhere else on the map. The
+   * sound chip above stays the tappable mute on the map; Watson's
+   * replay and the station/flank Holmes aliases are unchanged. */
 
   /* Flank row (STAGE): Holmes at the left of the clue card,
    * vertically centred on it like Watson's station — the same
@@ -2538,11 +2555,10 @@ export default function DetectiveHost(
                   but OUTSIDE the aria-hidden map root, over Watson's
                   dock figure (see the station element above). */}
               {watsonReplayDockEl}
-              {/* PR C: the pair's sound chip + tap-Holmes alias ride
-                  the same portal, likewise OUTSIDE the aria-hidden
-                  map root — real buttons must stay reachable. */}
+              {/* PR C: the pair's sound chip rides the same portal,
+                  likewise OUTSIDE the aria-hidden map root — real
+                  buttons must stay reachable. */}
               {mapSoundEl}
-              {mapHolmesMuteEl}
             </>,
             mapEl,
           )

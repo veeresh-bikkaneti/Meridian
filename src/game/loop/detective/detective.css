@@ -634,13 +634,6 @@
   cursor: pointer;
 }
 
-.detective-holmes-mute-map {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 6;
-}
-
 /* Dock alias (PR C, restored PR A): PR C narrowed this alias to a
    44 px strip because the staging of the day painted Holmes's 70 px
    box OVER the left of Watson's 100 px replay box — two full-size

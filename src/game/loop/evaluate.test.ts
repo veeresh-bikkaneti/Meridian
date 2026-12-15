@@ -8,6 +8,7 @@ import {
   fetchLoopIndex,
   isDuplicateGuess,
   loopNamesUrl,
+  nearPlaceEntry,
   normalizeLoopName,
   rankLoopSuggestions,
   unlabeledSpotEntry,
@@ -188,7 +189,7 @@ test("evaluateGuess: warmer compares against the previous distance", () => {
   assert.equal(near.warmer, true);
   const far = evaluateGuess(entry(), { lon: 139.69, lat: 35.68 }, 1000);
   assert.equal(far.warmer, false);
-  assert.equal(far.octant, "north-west"); // Springfield IL -> Tokyo: over the pole-ish, westward
+  assert.equal(far.octant, "west"); // Springfield IL -> Tokyo: westward on the flat map (PT-1; great-circle said north-west)
   const tie = evaluateGuess(entry(), { lon: -89.6, lat: 39.8 }, near.distKm);
   assert.equal(tie.warmer, false); // equal distance is not warmer
 });
@@ -288,6 +289,29 @@ test("unlabeledSpotEntry: feeds the normal guess pipeline", () => {
   const played = submitGuess(freshLoopPuzzleState(0, 1), g, "geonames:123456");
   assert.equal(played.status, "playing");
   assert.equal(played.guesses.length, 1);
+});
+
+test("nearPlaceEntry: the guess sits at the tap point, the place lends name and id", () => {
+  const place = entry({ id: "geonames:1", n: "al bardiyah", r: "Libya", lon: 21.9, lat: 31.8 });
+  const tapped = nearPlaceEntry(place, 21.4, 31.5);
+  // Pin/ring/distance use the tap coordinates, never the place's.
+  assert.equal(tapped.lon, 21.4);
+  assert.equal(tapped.lat, 31.5);
+  // The label names the nearby place; the id is the place's, so tapping
+  // the target still wins and a repeat tap is still a duplicate.
+  assert.equal(displayLoopName(tapped), "Near Al Bardiyah, Libya");
+  assert.equal(tapped.id, place.id);
+});
+
+test("evaluateGuess: Azores guess for a Philippines target reads east (flat map)", () => {
+  const result = evaluateGuess(
+    { id: "geonames:azores", lon: -28.0, lat: 38.5 },
+    { lon: 121.0, lat: 14.6 },
+    null,
+  );
+  assert.equal(result.octant, "east");
+  // Distance is the unchanged great-circle distance (AC-5).
+  assert.ok(Math.abs(result.distKm - 13286.5) < 1, `distKm ${result.distKm}`);
 });
 
 test("unlabeledSpotEntry: the name gets finer once admin-1 loads, the id never changes", async () => {

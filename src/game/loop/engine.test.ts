@@ -27,6 +27,10 @@ test("octantFor: cardinal bearings from the guess toward the target", () => {
   assert.equal(octantFor(0, 0, -10, -10), "south-west");
 });
 
+test("octantFor: Azores toward the Philippines is east on the flat map", () => {
+  assert.equal(octantFor(-28.0, 38.5, 121.0, 14.6), "east");
+});
+
 test("buildLoopGuess: distance, octant, and first-guess warmer=null", () => {
   const g = buildLoopGuess(
     { name: "Paris", placeId: "geonames:2988507", lon: 2.35, lat: 48.85 },

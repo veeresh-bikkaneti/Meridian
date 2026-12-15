@@ -562,7 +562,7 @@
               "sourceId": "play-test/geodetective-pointing",
               "slug": "geodetective-pointing-fix",
               "title": "GeoDetective pointing fix — the pin lands where you tap and the direction matches the flat map",
-              "records": [],
+              "records": [731],
               "carriedStatus": "not-started"
             },
             {
