@@ -9,3 +9,5 @@
 - The storyteller moves from Home to the Map Games shelf (lazy).
 - Subject puzzles get their own first-win line without map words;
   the tour prompt no longer calls the map move the only move.
+- The shelf greeting reserves its height, so the bubble arriving
+  or leaving never shifts the shelf grid under a tap.

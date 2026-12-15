@@ -182,6 +182,16 @@
 .home-v5 .mg-shelf .hv5-storyteller {
   display: block;
   margin: 12px 0 0;
+  /* Reserve figure (56px) + bubble so the lazy greeting chunk
+     arriving, and the bubble later leaving, never shift the shelf
+     grid under a tap already on its way down. */
+  min-height: 132px;
+}
+@media (max-width: 680px) {
+  .home-v5 .mg-shelf .hv5-storyteller {
+    /* Narrow copy column wraps the greeting to three lines. */
+    min-height: 152px;
+  }
 }
 .home-v5 .mg-shelf .storyteller-banner-popover,
 .home-v5 .mg-shelf .storyteller-banner-replay {

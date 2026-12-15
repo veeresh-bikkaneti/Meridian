@@ -436,3 +436,26 @@ test("Shelf greeting bubble covers no tags, globe, or shelf card", async ({ page
     await page.goto(APP_URL);
   }
 });
+
+test("Shelf greeting coming and going never moves the State button at 390px", async ({
+  page,
+  context,
+}) => {
+  await seedBand(context);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openHome(page);
+  await openMapGames(page);
+  const bubble = page.getByTestId("storyteller-home-bubble");
+  await expect(bubble).toBeVisible({ timeout: 30_000 });
+  const stateY = () =>
+    page.evaluate(() => {
+      const btn = [...document.querySelectorAll("button")].find((b) =>
+        b.textContent?.includes("Choose a state"),
+      )!;
+      return btn.getBoundingClientRect().y + window.scrollY;
+    });
+  const withBubble = await stateY();
+  await page.getByRole("button", { name: "Dismiss the storyteller's greeting" }).click();
+  await expect(bubble).toHaveCount(0);
+  expect(await stateY()).toBe(withBubble);
+});
