@@ -411,7 +411,7 @@ test("Shelf greeting bubble covers no tags, globe, or shelf card", async ({ page
     await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
     const bubble = page.getByTestId("storyteller-home-bubble");
     if ((await bubble.count()) === 0) {
-      await page.getByRole("button", { name: "The storyteller" }).click();
+      await page.getByRole("button", { name: "The storyteller", exact: true }).click();
     }
     await expect(bubble).toBeVisible({ timeout: 30_000 });
     const overlaps = await page.evaluate(() => {
@@ -437,25 +437,33 @@ test("Shelf greeting bubble covers no tags, globe, or shelf card", async ({ page
   }
 });
 
-test("Shelf greeting coming and going never moves the State button at 390px", async ({
+test("Shelf greeting coming and going never moves the State button", async ({
   page,
   context,
 }) => {
   await seedBand(context);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await openHome(page);
-  await openMapGames(page);
-  const bubble = page.getByTestId("storyteller-home-bubble");
-  await expect(bubble).toBeVisible({ timeout: 30_000 });
-  const stateY = () =>
-    page.evaluate(() => {
-      const btn = [...document.querySelectorAll("button")].find((b) =>
-        b.textContent?.includes("Choose a state"),
-      )!;
-      return btn.getBoundingClientRect().y + window.scrollY;
-    });
-  const withBubble = await stateY();
-  await page.getByRole("button", { name: "Dismiss the storyteller's greeting" }).click();
-  await expect(bubble).toHaveCount(0);
-  expect(await stateY()).toBe(withBubble);
+  // Jan 6 deals the longest greeting in the rotation (day 6 % 6 = 0),
+  // so the reserve is pinned at its worst case every run.
+  await page.clock.setFixedTime(new Date("2026-01-06T12:00:00"));
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await openHome(page);
+    await openMapGames(page);
+    const bubble = page.getByTestId("storyteller-home-bubble");
+    await expect(bubble).toBeVisible({ timeout: 30_000 });
+    const stateY = () =>
+      page.evaluate(() => {
+        const btn = [...document.querySelectorAll("button")].find((b) =>
+          b.textContent?.includes("Choose a state"),
+        )!;
+        return btn.getBoundingClientRect().y + window.scrollY;
+      });
+    const withBubble = await stateY();
+    await page
+      .getByRole("button", { name: "Dismiss the storyteller's greeting" })
+      .click();
+    await expect(bubble).toHaveCount(0);
+    expect(await stateY(), `State button moved at ${width}px`).toBe(withBubble);
+    await page.goto(APP_URL);
+  }
 });

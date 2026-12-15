@@ -184,13 +184,15 @@
   margin: 12px 0 0;
   /* Reserve figure (56px) + bubble so the lazy greeting chunk
      arriving, and the bubble later leaving, never shift the shelf
-     grid under a tap already on its way down. */
+     grid under a tap already on its way down. Sized for the
+     longest greeting in the rotation, not today's. */
   min-height: 132px;
 }
-@media (max-width: 680px) {
+@media (max-width: 1080px) {
   .home-v5 .mg-shelf .hv5-storyteller {
-    /* Narrow copy column wraps the greeting to three lines. */
-    min-height: 152px;
+    /* Narrower copy column wraps the longest greeting to four
+       lines (173px measured at 320px). */
+    min-height: 176px;
   }
 }
 .home-v5 .mg-shelf .storyteller-banner-popover,
