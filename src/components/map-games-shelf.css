@@ -173,3 +173,21 @@
     font-size: 24px;
   }
 }
+
+/* Storyteller greeting on the shelf: in flow, never an overlay.
+   The shared popover is absolute (it hangs over the Home hero);
+   here that covered the region tags and the globe, so on the
+   shelf the bubble and its Hear-again button sit in the copy
+   column and push the tags down instead of covering anything. */
+.home-v5 .mg-shelf .hv5-storyteller {
+  display: block;
+  margin: 12px 0 0;
+}
+.home-v5 .mg-shelf .storyteller-banner-popover,
+.home-v5 .mg-shelf .storyteller-banner-replay {
+  position: relative;
+  top: auto;
+  right: auto;
+  margin-top: 8px;
+  max-width: 100%;
+}

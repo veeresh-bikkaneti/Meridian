@@ -21,6 +21,8 @@ import { trailDate } from "@/game/shell-helpers";
 import { CardFilm } from "@/components/ui/card-film";
 import type { CardFilmMedia } from "@/lib/card-film-media";
 import { GlobeChunkFallback } from "./globe-chunk-fallback";
+import { MAP_GAME_NAMES, MAP_GAMES_LINE } from "./map-games-shelf-title";
+import { numberWord } from "@/lib/number-words";
 import { Compass, Globe2 } from "lucide-react";
 import { SoundToggle } from "./ui/SoundToggle";
 import { playDifficultySelect } from "@/game/audio/sfx";
@@ -486,7 +488,7 @@ export function Choose({
 
       <div className="hv5-grid2" id="home-map-games" tabIndex={-1}>
         {/* Map Games umbrella (owner-approved Style 1 Chips, 2026-12-11):
-            the four map games live on the lazy shelf behind this card,
+            the map games live on the lazy shelf behind this card,
             equal in size and weight with the Why Learn card beside it.
             The chips are direct taps reusing the existing entry peeks —
             resume a case or review misses without opening the shelf —
@@ -513,10 +515,10 @@ export function Choose({
               <span className="hv5-badge">
                 <Globe2 className="size-5" aria-hidden="true" />
               </span>
-              <span className="hv5-label">Four map games · One shelf</span>
+              <span className="hv5-label">{numberWord(MAP_GAME_NAMES.length)} map games · One shelf</span>
             </div>
             <h2 id="map-games-title">Map Games</h2>
-            <p className="mg-names">Expeditions Map · GeoDetective · Cold Trail · Review my misses</p>
+            <p className="mg-names">{MAP_GAMES_LINE}</p>
             <p>Pin the place, crack the case, follow Jolly&rsquo;s trail — then review the places you missed.</p>
             {loopProgress.inProgress || (deck.enabled && deck.due > 0) ? (
               <div className="mg-chips">

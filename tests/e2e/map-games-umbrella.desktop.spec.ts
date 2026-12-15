@@ -59,14 +59,14 @@ async function openHome(page: Page) {
 test("Home: umbrella card replaces the four map cards, order holds", async ({ page }) => {
   await openHome(page);
   const card = page.getByTestId("map-games-card");
-  await expect(card).toContainText("Expeditions Map · GeoDetective · Cold Trail · Review my misses");
+  await expect(card).toContainText("Expeditions Map · GeoDetective · Cold Trail · Capitals & Flags · Pick the flag · Review my misses");
+  await expect(card).toContainText("Six map games");
   await expect(page.getByTestId("home-card-why-learn")).toBeVisible();
   await expect(page.getByTestId("journal-card")).toBeVisible();
   await expect(page.getByTestId("grownups-card")).toBeVisible();
-  // The four games no longer sit on Home, and Capitals has no door.
+  // The games no longer sit on Home as their own cards.
   await expect(page.getByRole("button", { name: "GeoDetective: Solve a mystery" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Cold Trail: Start the trail" })).toHaveCount(0);
-  await expect(page.getByText("Capitals & Flags")).toHaveCount(0);
   // DOM order: Map Games before Why Learn before Journal before grown-ups.
   const order = await page.evaluate(() => {
     const ids = ["map-games-card", "home-card-why-learn", "journal-card", "grownups-card"];
@@ -400,4 +400,39 @@ test("Challenge fragment is never intercepted by the shelf route", async ({ page
   await page.goto(`${APP_URL}#c=mc1.not-a-real-challenge`);
   await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("map-games-shelf")).toHaveCount(0);
+});
+
+test("Shelf greeting bubble covers no tags, globe, or shelf card", async ({ page, context }) => {
+  await seedBand(context);
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await openHome(page);
+    await openMapGames(page);
+    await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+    const bubble = page.getByTestId("storyteller-home-bubble");
+    if ((await bubble.count()) === 0) {
+      await page.getByRole("button", { name: "The storyteller" }).click();
+    }
+    await expect(bubble).toBeVisible({ timeout: 30_000 });
+    const overlaps = await page.evaluate(() => {
+      const b = document
+        .querySelector('[data-testid="storyteller-home-bubble"]')!
+        .getBoundingClientRect();
+      const hit = (r: DOMRect) =>
+        b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom;
+      const named: [string, Element | null][] = [
+        ["region tags", document.querySelector(".mg-hero-tags")],
+        ["globe", document.querySelector('[data-testid="shelf-globe"]')],
+      ];
+      const out = named
+        .filter(([, el]) => el && hit(el.getBoundingClientRect()))
+        .map(([name]) => name);
+      document.querySelectorAll(".mg-shelf-grid .hv5-card").forEach((el, i) => {
+        if (hit(el.getBoundingClientRect())) out.push(`shelf card ${i}`);
+      });
+      return out;
+    });
+    expect(overlaps, `bubble overlap at ${width}px`).toEqual([]);
+    await page.goto(APP_URL);
+  }
 });

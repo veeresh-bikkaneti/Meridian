@@ -14,6 +14,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { celebrationSpec } from "./ui/celebration-copy.ts";
+import { MAP_GAME_NAMES, MAP_GAMES_LINE } from "./map-games-shelf-title.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (rel: string) => readFileSync(join(here, rel), "utf8");
@@ -61,5 +62,23 @@ describe("PT-3 shelf cards", () => {
       "subject puzzles no longer use the map first-win moment",
     );
     assert.ok(!tutorial.includes("only move in the game"), "tour prompt drops the map-only claim");
+  });
+
+  it("Home card and shelf share one games list (no drift)", () => {
+    assert.equal(MAP_GAME_NAMES.length, 6, "six map games");
+    assert.ok(MAP_GAMES_LINE.includes("Pick the flag"), "Pick the flag listed");
+    assert.ok(MAP_GAMES_LINE.includes("Capitals & Flags"), "Capitals & Flags listed");
+    for (const [name, src] of [["Home", choose], ["shelf", shelf]] as const) {
+      assert.ok(src.includes("MAP_GAMES_LINE"), `${name} renders the shared line`);
+      assert.ok(
+        !src.includes("Expeditions Map · GeoDetective"),
+        `${name} keeps no second hard-coded list`,
+      );
+    }
+    assert.ok(
+      choose.includes("numberWord(MAP_GAME_NAMES.length)"),
+      "Home count derives from the shared list",
+    );
+    assert.ok(!choose.includes("Four map games"), "stale four-games label gone");
   });
 });

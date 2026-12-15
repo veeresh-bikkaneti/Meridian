@@ -39,7 +39,7 @@ import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
 import { ResetHistoryControl } from "@/components/ui/reset-history-control";
 import { GlobeChunkFallback } from "./globe-chunk-fallback";
-import { SHELF_TITLE_ID } from "./map-games-shelf-title";
+import { MAP_GAMES_LINE, SHELF_TITLE_ID } from "./map-games-shelf-title";
 import { isLoopLocked, type AgeBandId } from "@/game/age-profile";
 import { geodetectiveConfig } from "@/game/age-profile/difficulty";
 import { numberWord } from "@/lib/number-words";
@@ -175,9 +175,7 @@ export function MapGamesShelf({
             <h1 id={SHELF_TITLE_ID} className="mg-shelf-title" tabIndex={-1}>
               Pick your map game
             </h1>
-            <p className="mg-shelf-sub">
-              Expeditions Map · GeoDetective · Cold Trail · Capitals &amp; Flags · Pick the flag · Review my misses
-            </p>
+            <p className="mg-shelf-sub">{MAP_GAMES_LINE}</p>
             <p className="mg-hero-note">
               A living globe — satellites circle, ships sail the oceans, waves roll. Drag to
               spin, pinch or scroll to zoom in for roads, forests and the Himalayas, or tap a
