@@ -95,7 +95,8 @@ import { dashboardBlocks } from "./progress-dashboard";
 import { ProgressDashboard } from "./ProgressDashboard";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
-import { SectionBackLink } from "@/components/ui/section-back-link";
+import { SUBJECTS_HASH, SectionBackLink } from "@/components/ui/section-back-link";
+import { alertDialogKeyDown } from "@/components/ui/alert-dialog-keys";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { Pill } from "@/components/ui/pill";
 import { ArrowRight, Atom, BookOpen, Calculator, FlaskConical, Globe2, Users, Zap, type LucideIcon } from "lucide-react";
@@ -398,7 +399,7 @@ export default function SubjectPicker({
           measured places. */}
       <SiteHeader
         onHome={onExit}
-        back={<SectionBackLink label="All subjects" hash="#why-learn" testId="picker-back-to-subjects" />}
+        back={<SectionBackLink label="All subjects" hash={SUBJECTS_HASH} testId="picker-back-to-subjects" />}
         status={null}
         mute={null}
       />
@@ -630,9 +631,11 @@ export default function SubjectPicker({
             tabIndex={-1}
             ref={agePromptRef}
             className="mode-card w-full max-w-md p-5"
-            onKeyDown={(e) => {
-              if (e.key === "Escape") setPendingSubject(null);
-            }}
+            onKeyDown={(e) =>
+              alertDialogKeyDown(e, agePromptRef.current, document.activeElement, () =>
+                setPendingSubject(null),
+              )
+            }
           >
             <h2 id="age-prompt-title" className="text-2xl text-fg">
               Pick your age first

@@ -8,7 +8,8 @@ import { unitForLoopTarget } from "@/game/territory";
 import { preloadTerritory } from "@/game/territory-preload";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/ui/page-shell";
-import { SectionBackLink, openSection } from "@/components/ui/section-back-link";
+import { MAP_GAMES_HASH, SectionBackLink, openSection } from "@/components/ui/section-back-link";
+import { alertDialogKeyDown } from "@/components/ui/alert-dialog-keys";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { FlagImg } from "@/components/ui/flag-img";
 import { flagEntry } from "@/lib/flag-registry";
@@ -240,7 +241,7 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
       commit({ ...store, caseIndex: store.caseIndex + 1, current: freshProgress() });
     }
     setEndChoiceOpen(false);
-    openSection("#map-games");
+    openSection(MAP_GAMES_HASH);
   };
 
   // One-time notice after a v1 save migrates (auto-placed rings are gone).
@@ -276,7 +277,7 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
         <PageShell
           header={{
             onHome: onLeave,
-            back: <SectionBackLink label="Map Games" hash="#map-games" testId="coldtrail-back-to-map-games" />,
+            back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="coldtrail-back-to-map-games" />,
             status: null,
             mute: null,
           }}
@@ -588,7 +589,7 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
       <PageShell
         header={{
           onHome: onLeave,
-          back: <SectionBackLink label="Map Games" hash="#map-games" testId="coldtrail-back-to-map-games" />,
+          back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="coldtrail-back-to-map-games" />,
           status: (
             <p data-testid="coldtrail-stars" className="text-sm text-fg" aria-label={`${store.stars} stars`}>
               ⭐ {store.stars}
@@ -599,11 +600,13 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
             <Button
               variant="secondary"
               data-testid="coldtrail-end-game-button"
-              className="min-h-[44px]"
+              aria-label="End game"
+              className="min-h-[44px] min-w-[44px]"
               onClick={() => setEndChoiceOpen(true)}
               ref={endGameOpenerRef}
             >
-              End game
+              <span className="max-[359.5px]:hidden">End game</span>
+              <span className="hidden max-[359.5px]:inline">End</span>
             </Button>
           ),
         }}
@@ -840,9 +843,9 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
             tabIndex={-1}
             ref={endGameDialogRef}
             className="mode-card w-full max-w-md p-5"
-            onKeyDown={(e) => {
-              if (e.key === "Escape") closeEndChoice();
-            }}
+            onKeyDown={(e) =>
+              alertDialogKeyDown(e, endGameDialogRef.current, document.activeElement, closeEndChoice)
+            }
           >
             <h2 id="coldtrail-end-game-title" className="text-2xl text-fg">
               End the game?

@@ -23,10 +23,20 @@
  * The face is the case screen's back control: the shared
  * .site-header-nav-link geometry with the arrow icon, tightened
  * on phone widths so lockup + back + status + mute + End game
- * fit one row without clipping the exit pill.
+ * fit one row without clipping the exit pill. Under 360px the
+ * label hides and the arrow alone carries the link (the
+ * accessible name stays the section's name): at 320px the full
+ * cluster measured 349px on GeoDetective, and the word is the
+ * only part that can give without shrinking a 44px target.
  */
 import type { MouseEvent } from "react";
 import { ArrowLeft } from "lucide-react";
+import { hashForScreen } from "@/lib/screen-hash";
+
+/** The Map Games section hash, from the one map in screen-hash.ts. */
+export const MAP_GAMES_HASH = hashForScreen("mapgames") ?? "#map-games";
+/** The Why Do We Learn This? section hash, same map. */
+export const SUBJECTS_HASH = hashForScreen("subjects") ?? "#why-learn";
 
 function viteBaseUrl(): string {
   const env = (import.meta as unknown as { env?: { BASE_URL?: string } }).env;
@@ -96,14 +106,17 @@ export function SectionBackLink({ label, testId, hash, onClick }: SectionBackLin
       <span className="site-header-nav-icon" aria-hidden="true">
         <ArrowLeft className="size-4" />
       </span>
-      <span className="max-[639.5px]:text-left max-[639.5px]:text-[11px] max-[639.5px]:leading-tight max-[639.5px]:tracking-[0.02em] max-[639.5px]:whitespace-normal">{label}</span>
+      <span className="max-[359.5px]:hidden max-[639.5px]:text-left max-[639.5px]:text-[11px] max-[639.5px]:leading-tight max-[639.5px]:tracking-[0.02em] max-[639.5px]:whitespace-normal">{label}</span>
     </>
   );
+  const face =
+    "site-header-nav-link max-[639.5px]:max-w-[64px] min-[360px]:max-[639.5px]:justify-start max-[359.5px]:min-w-[44px] max-[359.5px]:justify-center";
   if (hash) {
     return (
       <a
         href={sectionHref(hash)}
-        className="site-header-nav-link max-[639.5px]:max-w-[64px] max-[639.5px]:justify-start"
+        className={face}
+        aria-label={label}
         data-testid={testId}
         onClick={sectionLinkClick(hash)}
       >
@@ -112,7 +125,7 @@ export function SectionBackLink({ label, testId, hash, onClick }: SectionBackLin
     );
   }
   return (
-    <button type="button" className="site-header-nav-link max-[639.5px]:max-w-[64px] max-[639.5px]:justify-start" data-testid={testId} onClick={onClick}>
+    <button type="button" className={face} aria-label={label} data-testid={testId} onClick={onClick}>
       {inner}
     </button>
   );

@@ -22,6 +22,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { FlagImg } from "@/components/ui/flag-img";
 import { Button } from "@/components/ui/button";
 import { SetEndScreen } from "@/components/ui/set-end-screen";
+import { MAP_GAMES_HASH } from "@/components/ui/section-back-link";
 import { flagEntry } from "@/lib/flag-registry";
 import {
   flagCardEntries,
@@ -84,7 +85,7 @@ export function PickFlagScreen({
           resultLine={`You found all ${entries.length} flags in this set.`}
           onPlayAgain={() => setState((s) => playAgainPickFlagState(entries, s))}
           backLabel="Back to Map Games"
-          backHash="#map-games"
+          backHash={MAP_GAMES_HASH}
           testId="pick-flag-end"
         />
       </section>

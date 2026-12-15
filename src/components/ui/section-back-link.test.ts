@@ -30,6 +30,8 @@ type Renderers = {
   sectionHref: (hash: string, base?: string) => string;
   isSectionShellPath: (pathname: string, base?: string) => boolean;
   sectionLinkClick: (hash: string) => (event: Record<string, unknown>) => void;
+  MAP_GAMES_HASH: string;
+  SUBJECTS_HASH: string;
 };
 
 function loadRenderers(): Renderers {
@@ -40,13 +42,15 @@ function loadRenderers(): Renderers {
         import { createElement } from "react";
         import { renderToStaticMarkup } from "react-dom/server";
         import {
+          MAP_GAMES_HASH,
+          SUBJECTS_HASH,
           SectionBackLink,
           isSectionShellPath,
           sectionHref,
           sectionLinkClick,
         } from "./section-back-link.tsx";
         import { SetEndScreen } from "./set-end-screen.tsx";
-        export { isSectionShellPath, sectionHref, sectionLinkClick };
+        export { MAP_GAMES_HASH, SUBJECTS_HASH, isSectionShellPath, sectionHref, sectionLinkClick };
         export const backHash = () =>
           renderToStaticMarkup(createElement(SectionBackLink, {
             label: "Map Games", hash: "#map-games", testId: "back-x",
@@ -96,8 +100,17 @@ describe("SectionBackLink render", () => {
       "href carries the section hash under the Pages base",
     );
     assert.ok(html.includes("Map Games"), "the label names the section");
+    assert.ok(
+      html.includes('aria-label="Map Games"'),
+      "the accessible name stays the section's when the label hides under 360px",
+    );
     assert.ok(html.includes('data-testid="back-x"'), "the test id rides the link");
     assert.ok(html.includes("site-header-nav-link"), "the shared header-link face");
+  });
+
+  it("section hashes come from the screen-hash map, not literals", () => {
+    assert.equal(render.MAP_GAMES_HASH, "#map-games");
+    assert.equal(render.SUBJECTS_HASH, "#why-learn");
   });
 
   it("onClick mode is a button with the same face, no href", () => {
@@ -197,7 +210,7 @@ describe("every game screen carries the shared back link in its header (AC-1)", 
   it("GeoDetective: back slot links to Map Games, inside the header block only", () => {
     const loop = read("../../game/loop/LoopScreen.tsx");
     assert.ok(
-      loop.includes('back: <SectionBackLink label="Map Games" hash="#map-games"'),
+      loop.includes('back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH}'),
       "the header block carries the Map Games back link",
     );
   });
@@ -206,7 +219,7 @@ describe("every game screen carries the shared back link in its header (AC-1)", 
     const trail = read("../../game/coldtrail/TrailScreen.tsx");
     assert.equal(
       trail.split(
-        '<SectionBackLink label="Map Games" hash="#map-games" testId="coldtrail-back-to-map-games" />',
+        '<SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="coldtrail-back-to-map-games" />',
       ).length - 1,
       2,
       "both the fail-closed and main Cold Trail headers carry the Map Games back link",
@@ -219,7 +232,7 @@ describe("every game screen carries the shared back link in its header (AC-1)", 
   it("/flags: header back links to Map Games, never Home", () => {
     const flags = read("../../routes/flags.tsx");
     assert.ok(
-      flags.includes('<SectionBackLink label="Map Games" hash="#map-games"'),
+      flags.includes('<SectionBackLink label="Map Games" hash={MAP_GAMES_HASH}'),
       "the header carries the Map Games back link",
     );
     assert.ok(!flags.includes('hash="#home"'), "the back target is the section, not Home");
@@ -229,7 +242,7 @@ describe("every game screen carries the shared back link in its header (AC-1)", 
     const picker = read("../../subjects/shared/SubjectPicker.tsx");
     assert.ok(
       picker.includes(
-        'back={<SectionBackLink label="All subjects" hash="#why-learn" testId="picker-back-to-subjects" />}',
+        'back={<SectionBackLink label="All subjects" hash={SUBJECTS_HASH} testId="picker-back-to-subjects" />}',
       ),
       "the picker header carries the shared section back link",
     );
@@ -256,7 +269,7 @@ describe("the end screen is shared by /flags and the puzzles (AC-3, AC-4)", () =
     const screen = read("../flags/pick-flag-screen.tsx");
     assert.ok(screen.includes("<SetEndScreen"), "the shared end screen");
     assert.ok(screen.includes('backLabel="Back to Map Games"'), "back names the section");
-    assert.ok(screen.includes('backHash="#map-games"'), "back carries the section hash");
+    assert.ok(screen.includes('backHash={MAP_GAMES_HASH}'), "back carries the section hash");
     assert.ok(
       screen.includes("onPlayAgain={() => setState((s) => playAgainPickFlagState(entries, s))}"),
       "Play again deals a fresh set through the state helper",

@@ -28,6 +28,13 @@ import { serveBuiltArtifact, APP_NO_IDLE, openMapGames } from "./helpers";
  * sheet also pins the --header-height/--sheet-offset split: hung
  * from the real 84px header, the sheet's whole content fits 320x568
  * with no inner scroll.
+ *
+ * Extended (PT-2): the section back link joins both game headers,
+ * which pushed GeoDetective back to 349px at 320 and clipped Cold
+ * Trail's End game at ~331. Under 360px the back link is icon-only
+ * and End game carries the short "End" label (accessible names
+ * unchanged, 44px targets kept); Cold Trail joins the contract,
+ * and header tap targets must not intersect at 360/390.
  */
 
 test.beforeEach(async ({ context }) => {
@@ -459,6 +466,33 @@ async function expectNoOverflow(page: Page, label: string, w: number) {
   }
 }
 
+/** Header tap targets never overlap each other and keep the 44px
+ *  floor (PT-2): component QA is blind to composition bugs, so the
+ *  boxes themselves are asserted, pairwise. */
+async function expectHeaderTargets(page: Page, label: string) {
+  const controls = page.locator("header.site-header button:visible, header.site-header a:visible");
+  const count = await controls.count();
+  const boxes = [];
+  for (let i = 0; i < count; i++) {
+    const box = (await controls.nth(i).boundingBox())!;
+    expect(box.width, `${label} control #${i} tap width`).toBeGreaterThanOrEqual(44);
+    expect(box.height, `${label} control #${i} tap height`).toBeGreaterThanOrEqual(44);
+    boxes.push(box);
+  }
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i];
+      const b = boxes[j];
+      const overlapX = Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x);
+      const overlapY = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
+      expect(
+        overlapX <= 0.5 || overlapY <= 0.5,
+        `${label} controls #${i} and #${j} must not intersect`,
+      ).toBe(true);
+    }
+  }
+}
+
 test("GeoDetective: no horizontal overflow at five viewports; End game fits 320", async ({ page }) => {
   test.setTimeout(240_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -480,8 +514,53 @@ test("GeoDetective: no horizontal overflow at five viewports; End game fits 320"
       const end = (await page.getByTestId("end-game-button").boundingBox())!;
       expect(end.x + end.width, "End game right edge at 320").toBeLessThanOrEqual(320.5);
       expect(end.height, "End game hit height at 320").toBeGreaterThanOrEqual(44);
+      // PT-2: the back link is icon-only here; its name and the
+      // End game name survive, and both targets keep 44px.
+      await expect(page.getByRole("link", { name: "Map Games" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "End game", exact: true })).toBeVisible();
+      await expectHeaderTargets(page, "GeoDetective 320");
     }
+    if (w === 390) await expectHeaderTargets(page, "GeoDetective 390");
   }
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await waitForHeaderSettled(page);
+  await expectNoOverflow(page, "GeoDetective 360x640", 360);
+  await expectHeaderTargets(page, "GeoDetective 360");
+});
+
+test("Cold Trail: no horizontal overflow at five viewports; End game fits 320", async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(APP_NO_IDLE);
+  await expect(page.locator("header.site-header")).toHaveCount(1);
+  await dismissFirstVisitQueue(page);
+
+  await openMapGames(page);
+  await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
+  await expect(page.getByTestId("coldtrail-screen")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("coldtrail-end-game-button")).toBeVisible({ timeout: 30_000 });
+
+  for (const [w, h] of VIEWPORTS) {
+    await page.setViewportSize({ width: w, height: h });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await waitForHeaderSettled(page);
+    await expectNoOverflow(page, `Cold Trail ${w}x${h}`, w);
+    if (w === 320) {
+      const end = (await page.getByTestId("coldtrail-end-game-button").boundingBox())!;
+      expect(end.x + end.width, "Cold Trail End game right edge at 320").toBeLessThanOrEqual(320.5);
+      expect(end.height, "Cold Trail End game hit height at 320").toBeGreaterThanOrEqual(44);
+      await expect(page.getByRole("link", { name: "Map Games" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "End game", exact: true })).toBeVisible();
+      await expectHeaderTargets(page, "Cold Trail 320");
+    }
+    if (w === 390) await expectHeaderTargets(page, "Cold Trail 390");
+  }
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await waitForHeaderSettled(page);
+  await expectNoOverflow(page, "Cold Trail 360x640", 360);
+  await expectHeaderTargets(page, "Cold Trail 360");
 });
 
 test("Why Learn picker: no horizontal overflow at five viewports", async ({ page }) => {
