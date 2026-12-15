@@ -285,7 +285,9 @@
       "carried": "done"
     },
     "geodetective-pointing-fix": {
-      "records": [],
+      "records": [
+        731
+      ],
       "carried": "not-started"
     },
     "back-to-section-and-end-screens": {

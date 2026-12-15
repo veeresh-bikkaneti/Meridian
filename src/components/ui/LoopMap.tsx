@@ -1,7 +1,7 @@
 import { useEffect, useRef, type JSX } from "react";
 import { Map as MLMap, Marker as MLMarker, type GeoJSONSource } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { clampLat, initialBearing, normalizeLon } from "@/game/geo";
+import { clampLat, flatMapBearing, normalizeLon } from "@/game/geo";
 import { formatLength, type LengthUnit } from "@/game/units";
 import { playCelebrationSound } from "@/game/audio/play-guards";
 import { IMAGERY_TILES } from "@/lib/imagery";
@@ -9,7 +9,7 @@ import { isWebgl2Unavailable } from "@/lib/webgl2-unavailable";
 import { LOOP_LABELS_ATTRIBUTION, LOOP_LABELS_TILES } from "../../game/loop/map-labels";
 import { buildPlaceGrid, nearestPlace, type PlaceGrid } from "../../game/loop/place-resolve";
 import { destination, guessArrow, ringPolygon } from "../../game/loop/rings";
-import { displayLoopName, fetchLoopIndex, unlabeledSpotEntry } from "../../game/loop/evaluate";
+import { fetchLoopIndex, nearPlaceEntry, unlabeledSpotEntry } from "../../game/loop/evaluate";
 import type { LoopGuess, LoopNameEntry } from "../../game/loop/types";
 import type { TrailEvidenceMark, TrailEvidenceRing } from "../../game/loop/trail-evidence.ts";
 
@@ -354,8 +354,13 @@ export function LoopMap({
       if (hit) {
         // Accepted: the bottom sheet opens for the confirm (which burns the
         // guess and plays its own sound — this stamp is only the placement).
+        // The guess stays at the tap point; the nearby place lends only
+        // its name ("near <place>") and id — snapping the guess to the
+        // place moved the pin off the player's finger.
         playCelebrationSound("pinDropPass");
-        onSelectPlace(hit);
+        onSelectPlace(
+          nearPlaceEntry(hit, normalizeLon(e.lngLat.lng), clampLat(e.lngLat.lat)),
+        );
       } else {
         // No labeled place within tolerance: the tap is STILL a guess
         // (owner directive 2026-10-12 — a wrong or unlabeled spot is a
@@ -727,7 +732,7 @@ export function LoopMap({
         properties: { kind: "ring-label", label: formatLength(g.distKm, unit) },
         geometry: { type: "Point", coordinates: destination(g.lon, g.lat, 0, g.distKm) },
       });
-      const bearing = initialBearing([g.lon, g.lat], [target.lon, target.lat]);
+      const bearing = flatMapBearing([g.lon, g.lat], [target.lon, target.lat]);
       if (bearing !== null) {
         const arrow = guessArrow(g.lon, g.lat, bearing, g.distKm);
         arrowFeatures.push(

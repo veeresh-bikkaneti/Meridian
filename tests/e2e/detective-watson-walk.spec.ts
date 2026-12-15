@@ -330,6 +330,15 @@ for (const w of WIDTHS) {
       // guessing); his replay control is the station form and
       // replays the held clue-2 chain at once. What PR B adds is
       // that a replay never starts a walk.
+      /* PT-1: confirming a guess no longer scrolls the page, so at
+       * tablet/desktop widths the clue-2 station (and its replay
+       * control, fixed beside the card) sits below the fold until
+       * the player scrolls to the new clue — the anchor re-measures
+       * on scroll and the control comes into view. Scroll as the
+       * player would; the replay assertions below are unchanged. */
+      await page
+        .getByRole("article", { name: /Clue 2:/ })
+        .scrollIntoViewIfNeeded();
       await startWalkTrace(page);
       const acksBefore = countIn(await detectiveOnly(page), "fixed/ack-");
       await page.getByTestId("detective-watson-replay").click();
