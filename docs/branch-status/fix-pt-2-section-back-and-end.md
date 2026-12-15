@@ -1,6 +1,7 @@
 # fix/pt-2-section-back-and-end — PT-2 section back button and end screens
 
-Story PT-2, kanban card FW-09.4. Base: main `19f99419`.
+Story PT-2, kanban card FW-09.4. Base: main `19f99419`, merged
+main `a27271e9` (PT-1 #731) in the extra fix round.
 
 ## What changed
 
@@ -9,9 +10,15 @@ Story PT-2, kanban card FW-09.4. Base: main `19f99419`.
   subject picker and puzzle screens link to All subjects. Hash
   links are built from the build base, so they stay inside the
   Pages subpath, and work from a direct link and inside the shell.
+  The section hashes come from `hashForScreen()` in
+  `src/lib/screen-hash.ts` (exported as `MAP_GAMES_HASH` /
+  `SUBJECTS_HASH`), never literals at call sites.
 - Cold Trail gains an End game button in its header, with the same
   confirm dialog mechanics as GeoDetective (end outright, pause, or
-  keep playing; a revealed case confirms and leaves).
+  keep playing; a revealed case confirms and leaves). Both new
+  alertdialogs (Cold Trail end game, picker age prompt) trap Tab
+  inside the dialog, matching `aria-modal`
+  (`src/components/ui/alert-dialog-keys.ts`).
 - One shared `SetEndScreen`: finishing the `/flags` set or the last
   puzzle of a subject band shows the result with Play again and a
   back choice, instead of silently wrapping to the first item. A
@@ -24,16 +31,19 @@ Story PT-2, kanban card FW-09.4. Base: main `19f99419`.
 - Internal "Fit:" reviewer notes removed from every player-visible
   lead (19 records across chemistry, physics, math, mental-math,
   general-knowledge, plus the scaling source JSON), and each subject
-  validator now rejects a lead carrying one.
+  validator now rejects a lead carrying one. The four frozen
+  projection fixtures were regenerated under the owner's Dec 15
+  decision; each diff is only the removed `Fit:` text (12 notes).
+- Game headers fit 320px: under 360px the back link is icon-only
+  and End game shortens to "End" (the Join pill's pattern;
+  accessible names unchanged, 44px targets kept). Before this,
+  GeoDetective measured 349px scrollWidth at 320 and Cold Trail's
+  End game clipped at ~331. The layout-overflow spec covers both
+  screens at 320 and asserts header tap targets never intersect
+  at 320/360/390.
 
 ## Open
 
-- AC-6 needs a frozen-fixture update by the owner: the four
-  projection tests compare against frozen main fixtures that still
-  carry the removed notes (chemistry `main-189c021b.json`, physics
-  `main-64071587.json`, math `main-7bc4d8f2.json`,
-  general-knowledge `main-7c04e3a7.json`). The fixture and its test
-  were not edited or loosened here.
 - New kid-facing copy proposed, awaiting the owner's word: "You
   finished the set!", "You found all N flags in this set.", "You
   solved all N <subject> puzzles!", "Play again", "Back to Map
@@ -42,3 +52,8 @@ Story PT-2, kanban card FW-09.4. Base: main `19f99419`.
   end-game dialog lines adapted from GeoDetective's.
 - The progress dashboard sub-screen keeps its in-content back
   control and got no header link.
+- TrailScreen size and the source-pin test approach are left for a
+  follow-up story (owner review, Dec 15).
+- The layout-overflow spec's Home nav ladder test A fails in this
+  VM's font environment on main and branch alike (CI green on
+  main); the touched screens' tests pass locally.
