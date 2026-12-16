@@ -346,7 +346,7 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
             // never cover the heading or hero controls. The header
             // itself does not move. The read-aloud arrival modal
             // still portals over the page until answered.
-            <FirstVisitQueue prompts={ctx.firstVisitPrompts} seenKey={FIRST_VISIT_QUEUE_KEY} placement="flow" className="relative z-10 mx-auto w-full max-w-xl" onModalChange={ctx.setFirstVisitModalOpen} />
+            <FirstVisitQueue prompts={ctx.firstVisitPrompts} seenKey={FIRST_VISIT_QUEUE_KEY} placement="flow" className="relative z-10 mx-auto mt-3 w-full max-w-xl" onModalChange={ctx.setFirstVisitModalOpen} />
           ) : null
         }
         ageBand={ctx.ageBand}
