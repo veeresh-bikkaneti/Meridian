@@ -1,11 +1,11 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-15T14:08:41.018Z",
+  "updatedAt": "2026-12-16T01:42:59.178Z",
   "counts": {
     "done": 33,
-    "inProgress": 10,
-    "notStarted": 9,
+    "inProgress": 11,
+    "notStarted": 8,
     "total": 52
   },
   "epics": [
@@ -481,8 +481,8 @@
             {
               "slug": "one-prompt-at-a-time",
               "title": "One welcome prompt at a time, and pop-ups that never cover headings or controls",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "in-progress",
+              "line": "Still planning"
             }
           ]
         }
