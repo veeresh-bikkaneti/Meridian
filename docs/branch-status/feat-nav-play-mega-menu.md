@@ -21,3 +21,4 @@ and the two are separate PRs, not folded into board PR #736.
   items; the panel opens in flow under the header.
 - Board: FW-09.9 card In progress in this PR (also in unmerged
   draft #736; FW-09.8 precedent from #738). Never Done before merge.
+- Conflict cure 2026-12-16: merged origin/main (#716/#737/#740); board-status generated files conflicted, regenerated (54 stories 36/10/8). No code change in cure; FW-09.9 stays In progress.
