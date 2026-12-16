@@ -589,20 +589,13 @@
               "sourceId": "play-test/overlay-rule",
               "slug": "one-prompt-at-a-time",
               "title": "One welcome prompt at a time, and pop-ups that never cover headings or controls",
-              "records": [],
-              "carriedStatus": "not-started"
+              "records": [734],
+              "carriedStatus": "done"
             },
             {
               "sourceId": "play-test/pt2-tidy-up",
               "slug": "shared-fit-check-and-behaviour-tests",
               "title": "Tidy up — one shared Fit-note check and behaviour tests for the section back link",
-              "records": [],
-              "carriedStatus": "not-started"
-            },
-            {
-              "sourceId": "play-test/bench-cups",
-              "slug": "bench-cups-left-on-the-bench",
-              "title": "The bench cups stay on the bench — Holmes never looks like he is carrying two mugs",
               "records": [],
               "carriedStatus": "not-started"
             },

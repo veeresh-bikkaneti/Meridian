@@ -413,13 +413,12 @@
     "prod-live.geography-under-map-games",
     "prod-live.overlay-rule",
     "prod-live.pt2-tidy-up",
-    "prod-live.bench-cups",
     "prod-live.nav-mega-menu"
    ],
    "rollup": {
     "col": "Backlog",
-    "done": 3,
-    "total": 9
+    "done": 4,
+    "total": 8
    }
   },
   {
@@ -3214,7 +3213,7 @@
    "owner": "unassigned",
    "owns": [],
    "ownsStatus": "partial",
-   "ownsNote": "No files on main yet: the subject files arrive when the open draft change merges.",
+   "ownsNote": "The hidden field-maps MVP (records, field math, compass stage and validator) is on main via PR #716, merged 2026-12-16.",
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
@@ -3227,7 +3226,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Open draft change, waiting on fixes from review; hidden until released, so players cannot open it yet.",
+   "evidence": "Hidden field-maps MVP merged in PR #716 (2026-12-16), hidden until released: players cannot open it yet.",
    "v1": {
     "index": 56,
     "id": "field-maps",
@@ -3489,7 +3488,7 @@
    "story": "prod-live",
    "title": "Show one welcome prompt at a time, keep pop-ups and figures off headings and controls, and open the grown-ups age panel as a dialog",
    "lane": "product",
-   "col": "Backlog",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3499,10 +3498,16 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 734,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/734"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "Backlog, not started. From the Dec 14 play-test (priority 2): the Scout Map notice, the tour invite and the read-aloud question can stack; the storyteller bubble covers the heading on phones; the celebration figure covers the puzzle title; the grown-ups 'Who plays most?' panel opens below the footer with no way back.",
+   "evidence": "Merged and live in PR #734 (2026-12-16): one welcome prompt at a time (the shelf greeting waits behind the first-visit queue), prompts sit below the header instead of covering headings and controls, the celebration figure sits inside its card above the title, and 'Who plays most?' opens as a centred dialog with a close control; Escape and the Tab trap keep working after a backdrop click.",
    "v1": {
     "index": 65,
     "id": "overlay-rule",
@@ -3546,35 +3551,6 @@
    }
   },
   {
-   "id": "prod-live.bench-cups",
-   "num": "FW-09.8",
-   "story": "prod-live",
-   "title": "Bench cups stay on the bench: standing Holmes must not read as holding two mugs",
-   "lane": "product",
-   "col": "Backlog",
-   "phase": null,
-   "prompt": null,
-   "owner": "unassigned",
-   "owns": [],
-   "ownsStatus": "unknown",
-   "ownsNote": null,
-   "dependsOn": [
-    "prod-live.overlay-rule"
-   ],
-   "blockedBy": null,
-   "gate": null,
-   "prs": [],
-   "issues": [],
-   "branches": [],
-   "evidence": "Backlog, not started. Owner-reported with a screenshot on 2026-12-16: when the pair rise from the bench, Watson goes to his station and Holmes stands alone centred in the bench slot, exactly between the pair's two left-behind coffee cups (fixed offsets either side of centre in detective.css), so the cups land in his two hands and he reads as a waiter holding two mugs. Fix: move the left-behind cups to the bench board ends, clear of the standing figure, or hide them once he stands. Queued after PR #734 (FW-09.6) merges.",
-   "v1": {
-    "index": 67,
-    "id": "bench-cups",
-    "title": "Bench cups stay on the bench: standing Holmes must not read as holding two mugs",
-    "dep": ""
-   }
-  },
-  {
    "id": "prod-live.nav-mega-menu",
    "num": "FW-09.9",
    "story": "prod-live",
@@ -3587,15 +3563,13 @@
    "owns": [],
    "ownsStatus": "unknown",
    "ownsNote": null,
-   "dependsOn": [
-    "prod-live.bench-cups"
-   ],
+   "dependsOn": [],
    "blockedBy": null,
    "gate": null,
    "prs": [],
    "issues": [],
    "branches": [],
-   "evidence": "Backlog, not started. Owner-reported 2026-12-16: the header nav has a MAP GAMES entry but no entry for the Why Learn puzzles, and it mixes play, home-section scroll jumps and grown-up routes in one flat row. Owner-approved mockup (2026-12-16, all five viewports): PLAY opens a tap-open panel (never hover) with a Map Games column (Expeditions, GeoDetective, Cold Trail, Capitals & Flags, Review my misses) and a Puzzles / Why Learn column (subjects; Mental Math joins at its flip); JOURNAL and ABOUT stay flat; GROWN-UPS opens What's coming, Contact and Get involved. Mockup-before-code is satisfied; build queued after the bench-cups fix (FW-09.8).",
+   "evidence": "Backlog, not started. Owner-reported 2026-12-16: the header nav has a MAP GAMES entry but no entry for the Why Learn puzzles, and it mixes play, home-section scroll jumps and grown-up routes in one flat row. Owner-approved mockup (2026-12-16, all five viewports): PLAY opens a tap-open panel (never hover) with a Map Games column (Expeditions, GeoDetective, Cold Trail, Capitals & Flags, Review my misses) and a Puzzles / Why Learn column (subjects; Mental Math joins at its flip); JOURNAL and ABOUT stay flat; GROWN-UPS opens What's coming, Contact and Get involved. Mockup-before-code is satisfied; build runs in PR #739, parallel to the bench-cups fix (FW-09.8 in PR #738).",
    "v1": {
     "index": 68,
     "id": "nav-mega-menu",

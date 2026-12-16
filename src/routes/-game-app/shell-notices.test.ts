@@ -314,6 +314,24 @@ test("first-visit queue: scout, tour, read-aloud order; each prompt gated by its
   assert.equal((on.firstVisitPrompts[1]!.node as ReactElement).type, TutorialInvite);
   assert.equal(on.firstVisitPrompts[2]!.node, sheetNode);
 
+  // PT-4: a friend-challenge welcome card goes first — the queue
+  // waits behind it instead of stacking under its overlay.
+  const route = { places: [], regionName: "France" } as unknown as NonNullable<ShellInput["pendingChallenge"]>["route"];
+  const behindWelcome = buildShellNotices(
+    baseInput({
+      autoScoutNote: true,
+      inviteDismissed: false,
+      pendingChallenge: { route, hasSavedRun: false },
+      readAloudPrefEntry: () => ({ id: "read-aloud-sheet", node: sheetNode }),
+    }),
+  );
+  assert.deepEqual(
+    behindWelcome.firstVisitPrompts.map((p) => p.id),
+    ["scout-notice", "tour-invite", "read-aloud-sheet"],
+    "queue stays pending behind the challenge welcome (greeting hold reads it)",
+  );
+  assert.ok(behindWelcome.challengeWelcomeEl !== null, "the welcome card itself still shows");
+
   const dismissed = buildShellNotices(baseInput({ inviteDismissed: true }));
   assert.deepEqual(dismissed.firstVisitPrompts, [], "dismissed invite and no other prompt: empty queue");
 

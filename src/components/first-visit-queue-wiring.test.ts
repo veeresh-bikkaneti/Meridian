@@ -117,7 +117,14 @@ describe("FirstVisitQueue wiring (item 9)", () => {
     // (TD-06.6); the notices module pushes it third, after scout and tour.
     const sheet = notices.indexOf("firstVisitPrompts.push(readAloudEntry)");
     assert.ok(scout >= 0 && tour > scout && sheet > tour, "queue order: scout → tour → read-aloud");
-    assert.match(home, /<FirstVisitQueue prompts=\{ctx\.firstVisitPrompts\} seenKey=\{FIRST_VISIT_QUEUE_KEY\} placement="overlay" onModalChange=\{ctx\.setFirstVisitModalOpen\} \/>/);
+    // PT-4: non-modal prompts reserve flow space below the header
+    // instead of overlaying the heading/hero controls.
+    assert.match(home, /<FirstVisitQueue prompts=\{ctx\.firstVisitPrompts\} seenKey=\{FIRST_VISIT_QUEUE_KEY\} placement="flow"/);
+    const choose = read("src/components/choose.tsx");
+    assert.ok(
+      choose.indexOf("{tutorialInvite}") > choose.indexOf("<SiteHeader"),
+      "prompt slot sits below the header, in flow",
+    );
     // Arrival modal (2026-11-20): the read-aloud sheet — and only the
     // sheet — is flagged modal, and the Home page goes inert while
     // the queue reports a modal prompt up.
@@ -127,10 +134,19 @@ describe("FirstVisitQueue wiring (item 9)", () => {
     // still renders the one inert wrapper.
     assert.match(home, /frame\.inert = ctx\.ageSettingsOpen \|\| ctx\.ageAsk !== null \|\| ctx\.firstVisitModalOpen \|\| undefined;/);
     assert.match(app, /<div inert=\{frame\.inert\}>/);
-    // PT-3: the storyteller lives on the Map Games shelf, so Home
-    // passes no greeting-quiet props any more.
+    // PT-3: the storyteller lives on the Map Games shelf. PT-4:
+    // Home holds its greeting while the queue still has a prompt,
+    // so opening the shelf first cannot jump the queue.
     assert.doesNotMatch(home, /tutorialInviteVisible=/);
-    assert.doesNotMatch(home, /suppressGreeting=/);
+    assert.match(home, /storytellerGreetingHeld=\{ctx\.firstVisitPrompts\.length > 0\}/);
+    const shelf = read("src/components/map-games-shelf.tsx");
+    assert.match(shelf, /<StorytellerHost greetingHeld=\{storytellerGreetingHeld\} \/>/);
+    // Behind a challenge welcome the queue is not rendered, but the
+    // pending list still holds the greeting (PT-4 review fix).
+    assert.match(home, /ctx\.firstVisitPrompts\.length > 0 && !ctx\.challengeWelcomeEl/);
+    const storyteller = read("src/components/storyteller-home.tsx");
+    assert.match(storyteller, /useState\(!tutorialInviteVisible && !greetingHeld\)/);
+    assert.match(storyteller, /if \(greetingHeld && !startedRef\.current\) return;/);
     // The Scout notice no longer renders outside the queue.
     assert.doesNotMatch(app, /\{autoScoutNotice\}/);
     assert.doesNotMatch(home, /\{ctx\.autoScoutNotice\}/);

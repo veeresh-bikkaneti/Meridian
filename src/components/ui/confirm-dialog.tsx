@@ -16,7 +16,7 @@
  * with a description paragraph passes its id as descriptionId.
  */
 import { useEffect, useRef, type ReactNode } from "react";
-import { alertDialogKeyDown } from "./alert-dialog-keys";
+import { useAlertDialogDocumentKeys } from "./alert-dialog-keys";
 
 type ConfirmDialogProps = {
   /** Heading text; also the dialog's accessible name. */
@@ -44,13 +44,7 @@ export function ConfirmDialog({
     dialogRef.current?.focus({ preventScroll: true });
   }, []);
 
-  useEffect(() => {
-    const onDocumentKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onDocumentKeyDown);
-    return () => document.removeEventListener("keydown", onDocumentKeyDown);
-  }, [onClose]);
+  useAlertDialogDocumentKeys(dialogRef, onClose);
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
@@ -63,9 +57,6 @@ export function ConfirmDialog({
         tabIndex={-1}
         ref={dialogRef}
         className="mode-card w-full max-w-md p-5"
-        onKeyDown={(e) =>
-          alertDialogKeyDown(e, dialogRef.current, document.activeElement, onClose)
-        }
       >
         <h2 id={titleId} className="text-2xl text-fg">
           {title}

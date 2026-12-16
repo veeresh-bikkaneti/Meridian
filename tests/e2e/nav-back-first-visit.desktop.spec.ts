@@ -6,8 +6,10 @@ import { serveBuiltArtifact, openMapGames } from "./helpers";
  * suite cannot see, asserted on geometry and history, never on
  * constants:
  *
- * Q1: on a first visit with prompts pending, the first-visit queue
- * renders as an OVERLAY below the header. The header's bounding-box
+ * Q1 (superseded by PT-4): on a first visit with prompts pending,
+ * the first-visit queue renders in FLOW below the header, reserving
+ * its own space so it never covers the heading or hero controls.
+ * The header's bounding-box
  * top stays at its natural position (≤40px) at phone and desktop
  * widths — before the fix the queue rendered in-flow above the
  * header and pushed it hundreds of pixels down — and exactly one
@@ -44,9 +46,10 @@ async function openHome(page: Page) {
 async function assertFirstVisitOverlay(page: Page) {
   const queue = page.getByTestId("first-visit-queue");
   await expect(queue).toBeVisible();
-  // Exactly one prompt at a time (INV4), overlaid, not in flow.
+  // Exactly one prompt at a time (INV4), in flow below the header
+  // (PT-4: it reserves space instead of covering controls).
   await expect(queue).toHaveCount(1);
-  await expect(queue).toHaveAttribute("data-placement", "overlay");
+  await expect(queue).toHaveAttribute("data-placement", "flow");
 
   const header = page.locator("header.site-header");
   const headerBox = await header.boundingBox();
@@ -56,17 +59,17 @@ async function assertFirstVisitOverlay(page: Page) {
   // The header never moves for a prompt: its top stays at the
   // page's natural header position.
   expect(headerBox!.y).toBeLessThanOrEqual(40);
-  // The overlay sits below the header, not on top of it.
+  // The prompt sits below the header, not on top of it.
   expect(queueBox!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height - 1);
 }
 
-test("Q1: first-visit prompt overlays below the header at 1280 (header top ≤ 40)", async ({ page }) => {
+test("Q1: first-visit prompt sits in flow below the header at 1280 (header top ≤ 40)", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await openHome(page);
   await assertFirstVisitOverlay(page);
 });
 
-test("Q1: first-visit prompt overlays below the header at 390 (header top ≤ 40)", async ({ page }) => {
+test("Q1: first-visit prompt sits in flow below the header at 390 (header top ≤ 40)", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openHome(page);
   await assertFirstVisitOverlay(page);

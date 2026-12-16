@@ -888,6 +888,10 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
     );
     // Band pre-selected, as the math specs seed it: the why-learn card
     // goes straight to "Start exploring" instead of the band picker.
+    // PT-4: the shelf greeting is held until the first-visit queue
+    // drains, so the tour invite is seeded seen — the figure tap no
+    // longer dismisses it to start the greeting.
+    localStorage.setItem("meridian.tutorialSeen", "1");
     localStorage.setItem(
       "meridian.ageProfile.v1",
       JSON.stringify({
@@ -905,11 +909,8 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
   });
   // PT-3: the storyteller lives on the Map Games shelf, not Home.
   await openMapGames(page);
-  // Do NOT dismiss the first-run tutorial invite here: its dismissal
-  // click is the first gesture and consumes the greeting one-shot
-  // while the stray trail clip holds the channel, so the greeting never
-  // sounds and the figure tap only pokes. The figure tap below dismisses
-  // the invite itself and starts the greeting in one gesture.
+  // The tutorial invite is seeded seen above (PT-4 greeting hold):
+  // the figure tap below starts the greeting in one gesture.
   // The first-gesture listener arms only once the asset manifest resolves
   // (greetAudio non-null): the bubble can appear before that, and a
   // gesture landing unarmed starts nothing. Wait for the manifest fetch

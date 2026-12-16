@@ -303,14 +303,12 @@
       "carried": "done"
     },
     "one-prompt-at-a-time": {
-      "records": [],
-      "carried": "not-started"
+      "records": [
+        734
+      ],
+      "carried": "done"
     },
     "shared-fit-check-and-behaviour-tests": {
-      "records": [],
-      "carried": "not-started"
-    },
-    "bench-cups-left-on-the-bench": {
       "records": [],
       "carried": "not-started"
     },
