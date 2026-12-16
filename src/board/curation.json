@@ -583,8 +583,8 @@
               "sourceId": "play-test/overlay-rule",
               "slug": "one-prompt-at-a-time",
               "title": "One welcome prompt at a time, and pop-ups that never cover headings or controls",
-              "records": [],
-              "carriedStatus": "not-started"
+              "records": [734],
+              "carriedStatus": "in-progress"
             },
             {
               "sourceId": "play-test/pt2-tidy-up",

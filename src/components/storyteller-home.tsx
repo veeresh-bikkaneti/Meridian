@@ -252,6 +252,10 @@ export interface StorytellerHomeHostProps {
       until the offer resolves so narration never plays under a modal
       (UX review 2026-10-12, BLOCK 2). */
   suppressGreeting?: boolean;
+  /** PT-4: true while the first-visit queue still has a prompt
+      waiting on Home — the greeting must not jump that queue when
+      the shelf is opened first. A figure tap does not release it. */
+  greetingHeld?: boolean;
 }
 
 /**
@@ -260,6 +264,7 @@ export interface StorytellerHomeHostProps {
 export default function StorytellerHomeHost({
   tutorialInviteVisible = false,
   suppressGreeting = false,
+  greetingHeld = false,
 }: StorytellerHomeHostProps) {
   const tourActive = useTourActive();
   const celebrationActive = useCelebrationActive();
@@ -270,7 +275,7 @@ export default function StorytellerHomeHost({
   const [mode, setMode] = useState<"greeting" | "tour-return">(() =>
     takeTourReturnLine(localDayKey()) ? "tour-return" : "greeting",
   );
-  const [started, setStarted] = useState(!tutorialInviteVisible);
+  const [started, setStarted] = useState(!tutorialInviteVisible && !greetingHeld);
   const [phase, setPhase] = useState<BannerPhase>("entering");
   const [bubble, setBubble] = useState<string | null>(null);
   const [audioFailed, setAudioFailed] = useState(false);
@@ -760,7 +765,7 @@ export default function StorytellerHomeHost({
   // The dismiss tap counts as the first gesture (owner 2026-10-09) — begin
   // narration now instead of waiting for another tap.
   useEffect(() => {
-    if (!tutorialInviteVisible && !suppressGreeting && !startedRef.current) {
+    if (!tutorialInviteVisible && !suppressGreeting && !greetingHeld && !startedRef.current) {
       startedRef.current = true;
       setStarted(true);
       // If a tour owns the stage, don't narrate under it — the post-tour
@@ -779,7 +784,7 @@ export default function StorytellerHomeHost({
         beginGreetingAudio();
       }
     }
-  }, [tutorialInviteVisible, suppressGreeting, greetingText, showBubble, beginGreetingAudio, yielded, mode]);
+  }, [tutorialInviteVisible, suppressGreeting, greetingHeld, greetingText, showBubble, beginGreetingAudio, yielded, mode]);
 
   // Tab hidden cancels the audio window (G1).
   useEffect(() => {
@@ -932,6 +937,9 @@ export default function StorytellerHomeHost({
 
   // ---- Poke (tap the figure → rotating lines, copy §2) ---------------------
   const handleFigureTap = useCallback(() => {
+    // PT-4: while the first-visit queue is still waiting, a figure
+    // tap must not start the greeting ahead of it.
+    if (greetingHeld && !startedRef.current) return;
     const audio = audioRef.current;
     if (audio && phase === "greeting_audio") {
       // Tapping the figure mid-greeting pauses/resumes (card contract) —
@@ -1112,7 +1120,7 @@ export default function StorytellerHomeHost({
       }
     }
     pokeVisual();
-  }, [mode, phase, greetingText, yielded, showBubble, pokeVisual, beginGreetingAudio, failGreetingAudio, greetFromFigureTap, tutorialInviteVisible]);
+  }, [mode, phase, greetingText, yielded, showBubble, pokeVisual, beginGreetingAudio, failGreetingAudio, greetFromFigureTap, tutorialInviteVisible, greetingHeld]);
 
   // ---- Loop send-off (copy G3) ----------------------------------------------
   useEffect(() => {

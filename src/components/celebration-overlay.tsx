@@ -38,12 +38,13 @@ export type CelebrationOverlayProps = {
 };
 
 /**
- * Celebration overlay (spec §7.2): dismissible card + confetti + a floating
- * Chart Room Crew character.
+ * Celebration overlay (spec §7.2): dismissible card + confetti + a
+ * Chart Room Crew character inside the card (PT-4: the figure used
+ * to float at the top of the screen, where it covered puzzle titles).
  *
- * Layering: the root is the positioning context; the atmosphere layer
- * (confetti + floating character) is pointer-events-none so map gestures
- * pass through; only the card is pointer-events-auto. Dismissal is always
+ * Layering: the root is fixed to the viewport; the atmosphere layer
+ * (confetti) is pointer-events-none so map gestures pass through;
+ * only the card is pointer-events-auto. Dismissal is always
  * user-driven (visible Close button / Escape) — there is no auto-timer.
  *
  * Sound: the mount effect plays the variant's mapped SFX. The anti-annoyance
@@ -126,23 +127,16 @@ export function CelebrationOverlay({
 
   return (
     <div
-      className="celebration-overlay pointer-events-none absolute inset-0 z-50 flex items-center justify-center p-4"
+      className="celebration-overlay pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4"
       role="status"
       aria-live="polite"
       data-celebration="active"
       data-reduced-motion={reducedMotion ? "true" : undefined}
       data-testid="celebration-overlay"
     >
-      {/* Atmosphere — confetti + floating character; never intercepts input. */}
+      {/* Atmosphere — confetti only; never intercepts input. */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {reducedMotion ? null : <ConfettiCanvas density="auto" />}
-        <div
-          className={`absolute top-[10%] left-1/2 -translate-x-1/2 ${
-            reducedMotion ? "" : "celebration-float"
-          }`}
-        >
-          <Character name={character} size={120} />
-        </div>
       </div>
 
       {/* The card is the only interactive layer. */}
@@ -152,6 +146,16 @@ export function CelebrationOverlay({
             reducedMotion ? "" : "celebration-pop"
           }`}
         >
+          {/* PT-4: the figure lives in the card's flow, above the
+              title — it can never float over the puzzle title or
+              any other heading behind the overlay. */}
+          <div
+            data-testid="celebration-figure"
+            aria-hidden="true"
+            className={`flex justify-center ${reducedMotion ? "" : "celebration-float"}`}
+          >
+            <Character name={character} size={96} />
+          </div>
           <div className="flex items-start justify-between gap-3">
             <p className="text-[11px] tracking-wider text-[#9db3ad] uppercase celebration-child celebration-child-1">
               {label ?? CELEBRATION_VARIANT_LABEL[variant]}

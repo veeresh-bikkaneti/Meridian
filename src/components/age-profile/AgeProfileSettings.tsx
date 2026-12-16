@@ -12,7 +12,7 @@
  * never a mid-run re-render).
  */
 
-import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { AgeBandId, AgeProfile } from "@/game/age-profile";
 import { AGE_BANDS, getBand, loadProfile } from "@/game/age-profile";
 import {
@@ -20,6 +20,7 @@ import {
   saveBand,
   resetProfile,
 } from "@/game/age-profile/store.ts";
+import { useAlertDialogDocumentKeys } from "../ui/alert-dialog-keys";
 
 const GrownUpGate = lazy(() =>
   import("../ui/GrownUpGate.tsx").then((m) => ({ default: m.GrownUpGate })),
@@ -51,6 +52,19 @@ export default function AgeProfileSettings({
   const [profile, setProfile] = useState<AgeProfile>(() => loadProfile());
   const [selected, setSelected] = useState<AgeBandId | null>(() => profile.band);
   const [confirmTarget, setConfirmTarget] = useState<AgeBandId | null>(null);
+
+  // PT-4: the opener is captured once for the whole flow and focus
+  // returns to it on every close path (picker cancel, confirm save,
+  // confirm clear, confirm back to picker then close).
+  useEffect(() => {
+    const opener =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    return () => {
+      if (opener && document.contains(opener)) {
+        opener.focus({ preventScroll: true });
+      }
+    };
+  }, []);
 
   const save = () => {
     if (selected === null) return;
@@ -94,19 +108,21 @@ export default function AgeProfileSettings({
     onClose();
   };
 
-  /** Esc backs out of either confirm dialog to the picker (no change). */
-  const dismissToPicker = (e: ReactKeyboardEvent) => {
-    if (e.key === "Escape") setStep("picker");
-  };
-
-  // Focus moves into the confirm dialog when it opens (correct modal
-  // pattern) — this is also what lets the dialog's Esc handler fire.
+  // Confirm dialogs share the alert-dialog seat (PT-4): focus
+  // starts on the panel itself, Tab cycles inside, and Escape
+  // backs out to the picker with no change.
   const confirmRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (step === "confirm-change" || step === "confirm-reset") {
       confirmRef.current?.focus({ preventScroll: true });
     }
   }, [step]);
+  const backToPicker = useCallback(() => setStep("picker"), []);
+  useAlertDialogDocumentKeys(
+    confirmRef,
+    backToPicker,
+    step === "confirm-change" || step === "confirm-reset",
+  );
 
   if (step === "gate") {
     return (
@@ -124,7 +140,9 @@ export default function AgeProfileSettings({
     const from = profile.band !== null ? getBand(profile.band).label : "the full game";
     const to = getBand(confirmTarget).label;
     return (
-      <div role="alertdialog" aria-modal="true" aria-labelledby="agep-confirm-title" className="agep-screen" data-testid="agep-confirm-change" ref={confirmRef} tabIndex={-1} onKeyDown={dismissToPicker}>
+      <div className="agep-dialog-backdrop">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="agep-confirm-title" className="agep-screen agep-dialog-panel" data-testid="agep-confirm-change" ref={confirmRef} tabIndex={-1}>
+        <button type="button" className="agep-dialog-close" onClick={() => setStep("picker")} aria-label="Close and go back">×</button>
         <h1 id="agep-confirm-title" className="agep-h1">
           Switch from {from} to {to}?
         </h1>
@@ -144,12 +162,15 @@ export default function AgeProfileSettings({
           </button>
         </div>
       </div>
+      </div>
     );
   }
 
   if (step === "confirm-reset") {
     return (
-      <div role="alertdialog" aria-modal="true" aria-labelledby="agep-reset-title" className="agep-screen" data-testid="agep-confirm-reset" ref={confirmRef} tabIndex={-1} onKeyDown={dismissToPicker}>
+      <div className="agep-dialog-backdrop">
+      <div role="alertdialog" aria-modal="true" aria-labelledby="agep-reset-title" className="agep-screen agep-dialog-panel" data-testid="agep-confirm-reset" ref={confirmRef} tabIndex={-1}>
+        <button type="button" className="agep-dialog-close" onClick={() => setStep("picker")} aria-label="Close and go back">×</button>
         <h1 id="agep-reset-title" className="agep-h1">
           Clear the choice?
         </h1>
@@ -163,6 +184,7 @@ export default function AgeProfileSettings({
           </button>
         </div>
       </div>
+      </div>
     );
   }
 
@@ -175,6 +197,7 @@ export default function AgeProfileSettings({
         onSave={save}
         onCancel={onClose}
         onClear={() => setStep("confirm-reset")}
+        restoreFocusOnUnmount={false}
       />
     </Suspense>
   );

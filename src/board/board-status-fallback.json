@@ -1,11 +1,11 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-16T14:16:41.330Z",
+  "updatedAt": "2026-12-16T14:54:18.124Z",
   "counts": {
     "done": 35,
-    "inProgress": 9,
-    "notStarted": 9,
+    "inProgress": 10,
+    "notStarted": 8,
     "total": 53
   },
   "epics": [
@@ -481,8 +481,8 @@
             {
               "slug": "one-prompt-at-a-time",
               "title": "One welcome prompt at a time, and pop-ups that never cover headings or controls",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "in-progress",
+              "line": "Still planning"
             },
             {
               "slug": "shared-fit-check-and-behaviour-tests",

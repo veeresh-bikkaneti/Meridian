@@ -65,6 +65,25 @@ describe("alertDialogKeyDown", () => {
     assert.deepEqual(focused, ["first"]);
   });
 
+  it("Tab with focus outside the dialog is pulled back inside", () => {
+    const { dialog, focused } = fakeDialog();
+    (dialog as unknown as { contains: () => boolean }).contains = () => false;
+    const body = { focus: () => {} } as unknown as Element;
+    alertDialogKeyDown(
+      { key: "Tab", preventDefault: () => {} },
+      dialog,
+      body,
+      () => {},
+    );
+    alertDialogKeyDown(
+      { key: "Tab", shiftKey: true, preventDefault: () => {} },
+      dialog,
+      body,
+      () => {},
+    );
+    assert.deepEqual(focused, ["first", "last"]);
+  });
+
   it("Escape closes", () => {
     const { dialog } = fakeDialog();
     let closed = 0;

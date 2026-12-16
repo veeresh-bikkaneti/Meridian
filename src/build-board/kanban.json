@@ -415,7 +415,7 @@
     "prod-live.pt2-tidy-up"
    ],
    "rollup": {
-    "col": "Backlog",
+    "col": "In progress",
     "done": 3,
     "total": 7
    }
@@ -3487,7 +3487,7 @@
    "story": "prod-live",
    "title": "Show one welcome prompt at a time, keep pop-ups and figures off headings and controls, and open the grown-ups age panel as a dialog",
    "lane": "product",
-   "col": "Backlog",
+   "col": "In progress",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3497,10 +3497,16 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 734,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/734"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "Backlog, not started. From the Dec 14 play-test (priority 2): the Scout Map notice, the tour invite and the read-aloud question can stack; the storyteller bubble covers the heading on phones; the celebration figure covers the puzzle title; the grown-ups 'Who plays most?' panel opens below the footer with no way back.",
+   "evidence": "In progress in draft PR #734: one welcome prompt at a time (the shelf greeting waits behind the first-visit queue), prompts reserve space below the header instead of covering controls, the celebration figure sits inside its card, and 'Who plays most?' opens as a centred dialog with a close control. Escape and the Tab trap are wired at the document through the shared alert-dialog keys, so both still work after a backdrop click drops focus outside the panel; behaviour tests prove Escape, the Tab cycle and pull-back, and focus return.",
    "v1": {
     "index": 65,
     "id": "overlay-rule",

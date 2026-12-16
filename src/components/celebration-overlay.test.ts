@@ -1,4 +1,10 @@
 import { describe, it } from "node:test";
+import { buildSync } from "esbuild";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import {
   CELEBRATION_CHROME,
@@ -127,5 +133,56 @@ describe("celebration chrome", () => {
     }
     assert.ok(CELEBRATION_CHROME.dismissLabel.length > 0);
     assert.ok(CELEBRATION_CHROME.headingId.length > 0);
+  });
+});
+
+describe("PT-4 celebration figure placement", () => {
+  it("renders the figure in the card's flow above the title, never floating over it", () => {
+    const here = dirname(fileURLToPath(import.meta.url));
+    const out = join(mkdtempSync(join(tmpdir(), "pt4-celebration-")), "render.cjs");
+    const result = buildSync({
+      stdin: {
+        contents: `
+          import { createElement } from "react";
+          import { renderToStaticMarkup } from "react-dom/server";
+          import { CelebrationOverlay } from "./celebration-overlay.tsx";
+          export const render = () =>
+            renderToStaticMarkup(createElement(CelebrationOverlay, {
+              variant: "mystery-solved", character: "nova",
+              title: "Puzzle solved", body: "Well done.",
+              label: "Puzzle solved", motionOff: true,
+              onDismiss: () => {},
+            }));
+        `,
+        resolveDir: here,
+        loader: "tsx",
+      },
+      bundle: true,
+      platform: "node",
+      format: "cjs",
+      write: false,
+      outfile: out,
+      alias: { "@": join(here, "..") },
+      loader: { ".css": "empty", ".mp3": "empty", ".webp": "empty", ".png": "empty", ".svg": "empty" },
+      logLevel: "silent",
+    });
+    assert.equal(result.errors.length, 0);
+    writeFileSync(out, result.outputFiles[0]!.contents);
+    const html = (createRequire(import.meta.url)(out) as { render: () => string }).render();
+
+    const figure = html.match(/<div[^>]*data-testid="celebration-figure"[^>]*>/);
+    assert.ok(figure, "figure renders");
+    assert.doesNotMatch(
+      figure[0],
+      /\babsolute\b|\btop-/,
+      "figure is in flow, not absolutely positioned over the title",
+    );
+    const cardAt = html.indexOf("pointer-events-auto relative");
+    const figureAt = html.indexOf('data-testid="celebration-figure"');
+    const titleAt = html.indexOf(`id="${CELEBRATION_CHROME.headingId}"`);
+    assert.ok(cardAt >= 0 && figureAt > cardAt, "figure renders inside the card");
+    assert.ok(titleAt > figureAt, "figure sits above the card title, in flow");
+    assert.match(html, /fixed inset-0/, "overlay centres in the viewport");
+    assert.ok(html.includes("Puzzle solved"), "title renders");
   });
 });
