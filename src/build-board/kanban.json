@@ -417,7 +417,7 @@
    ],
    "rollup": {
     "col": "In progress",
-    "done": 3,
+    "done": 4,
     "total": 8
    }
   },
@@ -3488,7 +3488,7 @@
    "story": "prod-live",
    "title": "Show one welcome prompt at a time, keep pop-ups and figures off headings and controls, and open the grown-ups age panel as a dialog",
    "lane": "product",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3501,13 +3501,13 @@
    "prs": [
     {
      "number": 734,
-     "role": "ref",
+     "role": "closes",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/734"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "In progress in draft PR #734: one welcome prompt at a time (the shelf greeting waits behind the first-visit queue), prompts reserve space below the header instead of covering controls, the celebration figure sits inside its card, and 'Who plays most?' opens as a centred dialog with a close control. Escape and the Tab trap are wired at the document through the shared alert-dialog keys, so both still work after a backdrop click drops focus outside the panel; behaviour tests prove Escape, the Tab cycle and pull-back, and focus return.",
+   "evidence": "Merged and live in PR #734 (2026-12-16): one welcome prompt at a time (the shelf greeting waits behind the first-visit queue), prompts sit below the header instead of covering headings and controls, the celebration figure sits inside its card above the title, and 'Who plays most?' opens as a centred dialog with a close control; Escape and the Tab trap keep working after a backdrop click.",
    "v1": {
     "index": 65,
     "id": "overlay-rule",
