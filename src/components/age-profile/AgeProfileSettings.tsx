@@ -20,6 +20,7 @@ import {
   saveBand,
   resetProfile,
 } from "@/game/age-profile/store.ts";
+import { alertDialogKeyDown } from "../ui/alert-dialog-keys";
 
 const GrownUpGate = lazy(() =>
   import("../ui/GrownUpGate.tsx").then((m) => ({ default: m.GrownUpGate })),
@@ -107,41 +108,19 @@ export default function AgeProfileSettings({
     onClose();
   };
 
-  /** Esc backs out of either confirm dialog to the picker (no
-      change); Tab stays inside the dialog (PT-4). */
-  const dismissToPicker = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "Escape") {
-      setStep("picker");
-      return;
-    }
-    if (e.key !== "Tab") return;
-    const items = [
-      ...e.currentTarget.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
-      ),
-    ].filter((el) => el.getClientRects().length > 0);
-    if (items.length === 0) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  };
-
-  // Focus moves to the confirm dialog's first control when it opens
-  // (PT-4: starting on the container let Shift+Tab leave the trap).
+  // Confirm dialogs share the alert-dialog seat (PT-4): focus
+  // starts on the panel itself, Tab cycles inside, and Escape
+  // backs out to the picker with no change.
   const confirmRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (step === "confirm-change" || step === "confirm-reset") {
-      confirmRef.current
-        ?.querySelector<HTMLElement>("button:not([disabled])")
-        ?.focus({ preventScroll: true });
+      confirmRef.current?.focus({ preventScroll: true });
     }
   }, [step]);
+  const dismissToPicker = (e: ReactKeyboardEvent<HTMLDivElement>) =>
+    alertDialogKeyDown(e, confirmRef.current, document.activeElement, () =>
+      setStep("picker"),
+    );
 
   if (step === "gate") {
     return (

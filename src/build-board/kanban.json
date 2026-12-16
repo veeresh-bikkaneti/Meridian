@@ -3506,7 +3506,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "In progress in draft PR #734: one welcome prompt at a time (the shelf greeting waits behind the first-visit queue), prompts reserve space below the header instead of covering controls, the celebration figure sits inside its card, and 'Who plays most?' opens as a centred dialog with a close control and Escape.",
+   "evidence": "In progress in draft PR #734: one welcome prompt at a time (the shelf greeting waits behind the first-visit queue), prompts reserve space below the header instead of covering controls, the celebration figure sits inside its card, and 'Who plays most?' opens as a centred dialog with a close control and Escape. Last round: main merged in, the dialog reuses the shared alert-dialog key handling, and behaviour tests prove Escape, the Tab cycle, focus return and the figure placement.",
    "v1": {
     "index": 65,
     "id": "overlay-rule",

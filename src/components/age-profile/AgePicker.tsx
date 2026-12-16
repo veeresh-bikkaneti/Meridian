@@ -18,6 +18,7 @@
 
 import { useEffect, useRef } from "react";
 import { AGE_BANDS, AGE_BAND_IDS } from "@/game/age-profile";
+import { alertDialogKeyDown } from "../ui/alert-dialog-keys";
 import type { AgeBandId, AgeProfile } from "@/game/age-profile";
 
 export interface AgePickerProps {
@@ -38,72 +39,27 @@ export interface AgePickerProps {
   restoreFocusOnUnmount?: boolean;
 }
 
-const FOCUSABLE =
-  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-
 export function AgePicker({ profile, selected, onSelect, onSave, onCancel, onClear, restoreFocusOnUnmount = true }: AgePickerProps) {
   const isFirstSet = profile.status === "unset";
   const saveDisabled = selected === null || (!isFirstSet && selected === profile.band);
   const saveLabel = "Save change";
   const panelRef = useRef<HTMLDivElement | null>(null);
-  const closeRef = useRef<HTMLButtonElement | null>(null);
-  const onCancelRef = useRef(onCancel);
-  onCancelRef.current = onCancel;
 
-  // Dialog behaviour (PT-4): focus starts on the close control,
-  // Tab stays inside the panel, Escape closes, and focus returns
-  // to whatever opened the picker when it unmounts.
+  // Dialog behaviour (PT-4): focus starts on the panel itself
+  // (the shared alert-dialog seat, so no control is pre-armed),
+  // Tab cycles inside and Escape closes through
+  // alertDialogKeyDown, and focus returns to whatever opened
+  // the picker when it unmounts.
   useEffect(() => {
     const previouslyFocused =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    closeRef.current?.focus({ preventScroll: true });
-
-    const focusables = () =>
-      [...(panelRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])].filter(
-        (el) => el.getClientRects().length > 0,
-      );
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        e.stopPropagation();
-        onCancelRef.current();
-        return;
-      }
-      if (e.key !== "Tab") return;
-      const items = focusables();
-      if (items.length === 0) {
-        e.preventDefault();
-        return;
-      }
-      const first = items[0];
-      const last = items[items.length - 1];
-      const inside = panelRef.current?.contains(document.activeElement) ?? false;
-      if (e.shiftKey && (document.activeElement === first || !inside)) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    const onFocusIn = (e: FocusEvent) => {
-      const panel = panelRef.current;
-      if (panel && e.target instanceof Node && !panel.contains(e.target)) {
-        focusables()[0]?.focus({ preventScroll: true });
-      }
-    };
-    document.addEventListener("keydown", onKeyDown, true);
-    document.addEventListener("focusin", onFocusIn, true);
+    panelRef.current?.focus({ preventScroll: true });
     return () => {
-      document.removeEventListener("keydown", onKeyDown, true);
-      document.removeEventListener("focusin", onFocusIn, true);
       if (restoreFocusOnUnmount && previouslyFocused && document.contains(previouslyFocused)) {
         previouslyFocused.focus({ preventScroll: true });
       }
     };
-    // Mount-only: the opener is captured once per mount.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [restoreFocusOnUnmount]);
 
   return (
     <div className="agep-dialog-backdrop" data-testid="age-picker-backdrop">
@@ -114,10 +70,13 @@ export function AgePicker({ profile, selected, onSelect, onSave, onCancel, onCle
         aria-labelledby="agep-picker-title"
         className="agep-screen agep-dialog-panel"
         data-testid="age-picker"
+        tabIndex={-1}
+        onKeyDown={(e) =>
+          alertDialogKeyDown(e, panelRef.current, document.activeElement, onCancel)
+        }
       >
         <button
           type="button"
-          ref={closeRef}
           className="agep-dialog-close"
           onClick={onCancel}
           aria-label="Close and go back"

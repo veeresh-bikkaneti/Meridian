@@ -423,7 +423,7 @@ test("Challenge fragment is never intercepted by the shelf route", async ({ page
   await expect(page.getByTestId("map-games-shelf")).toHaveCount(0);
 });
 
-test("Shelf greeting bubble covers no tags, globe, or shelf card", async ({ page, context }) => {
+test("Shelf greeting bubble covers no heading, tags, globe, or shelf card", async ({ page, context }) => {
   await seedBand(context);
   await seedFirstVisitDone(context);
   for (const width of [320, 390, 768, 1280]) {
@@ -443,12 +443,13 @@ test("Shelf greeting bubble covers no tags, globe, or shelf card", async ({ page
       const hit = (r: DOMRect) =>
         b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom;
       const named: [string, Element | null][] = [
+        ["shelf heading", document.querySelector(".mg-shelf-title")],
         ["region tags", document.querySelector(".mg-hero-tags")],
         ["globe", document.querySelector('[data-testid="shelf-globe"]')],
       ];
       const out = named
-        .filter(([, el]) => el && hit(el.getBoundingClientRect()))
-        .map(([name]) => name);
+        .filter(([, el]) => !el || hit(el.getBoundingClientRect()))
+        .map(([name, el]) => (el ? name : `${name} missing`));
       document.querySelectorAll(".mg-shelf-grid .hv5-card").forEach((el, i) => {
         if (hit(el.getBoundingClientRect())) out.push(`shelf card ${i}`);
       });
