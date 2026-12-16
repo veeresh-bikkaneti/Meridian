@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-16T01:29:31.865Z",
+  "updatedAt": "2026-12-16T14:43:08.026Z",
   "counts": {
     "done": 34,
     "inProgress": 10,
-    "notStarted": 8,
-    "total": 52
+    "notStarted": 10,
+    "total": 54
   },
   "epics": [
     {
@@ -439,7 +439,7 @@
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
           "done": 5,
-          "total": 7,
+          "total": 9,
           "bonds": 0,
           "stories": [
             {
@@ -481,6 +481,18 @@
             {
               "slug": "one-prompt-at-a-time",
               "title": "One welcome prompt at a time, and pop-ups that never cover headings or controls",
+              "status": "not-started",
+              "line": "Not started yet"
+            },
+            {
+              "slug": "bench-cups-left-on-the-bench",
+              "title": "The bench cups stay on the bench — Holmes never looks like he is carrying two mugs",
+              "status": "not-started",
+              "line": "Not started yet"
+            },
+            {
+              "slug": "every-game-under-one-play-menu",
+              "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
               "status": "not-started",
               "line": "Not started yet"
             }

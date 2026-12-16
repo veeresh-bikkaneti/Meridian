@@ -305,6 +305,14 @@
     "one-prompt-at-a-time": {
       "records": [],
       "carried": "not-started"
+    },
+    "bench-cups-left-on-the-bench": {
+      "records": [],
+      "carried": "not-started"
+    },
+    "every-game-under-one-play-menu": {
+      "records": [],
+      "carried": "not-started"
     }
   }
 }

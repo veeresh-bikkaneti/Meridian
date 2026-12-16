@@ -1,0 +1,20 @@
+# chore/board-cups-nav-cards
+
+Board cards for two owner-approved queued fixes (owner order 2026-12-16:
+"you need to add a story/task on board as you complete the work").
+
+- /kanban: new Backlog cards FW-09.8 "Bench cups stay on the bench:
+  standing Holmes must not read as holding two mugs" (depends on
+  FW-09.6 / PR #734) and FW-09.9 "Header nav mega menu: every game
+  and puzzle under one PLAY menu, grown-up links under GROWN-UPS"
+  (depends on FW-09.8; mockup approved 2026-12-16). FW-09.7 is left
+  for the PT-2 tidy-up card in PR #735, so the numbers do not collide
+  whichever board PR merges first. FW-09 rolls up 0 of 8 done.
+- /board: matching stories under Map Games and Flags, both Not
+  started yet: "bench-cups-left-on-the-bench" and
+  "every-game-under-one-play-menu". Totals: 54 stories, 34 done /
+  10 in progress / 10 not started.
+- The pinned planning-number list in the kanban data test gains
+  FW-09.8 and FW-09.9.
+- Board files regenerated (status + links); check-board-fresh OK.
+  No game code touched.
