@@ -28,6 +28,7 @@ export type CelebrationMomentKey =
   | "streak-50"
   | "deck-complete"
   | "first-win"
+  | "first-puzzle-win"
   | "region-explored"
   | "bullseye";
 
@@ -85,6 +86,12 @@ export const CELEBRATION_COPY: Record<CelebrationMomentKey, CelebrationMoment> =
   "first-win": {
     headline: "Your first discovery!",
     line: "You found it! That's your very first pin on the great map — and it won't be the last.",
+    character: "comet",
+    greeting: "Zoom-zoom, way to go! First of many, little explorer!",
+  },
+  "first-puzzle-win": {
+    headline: "Your first puzzle solved!",
+    line: "You solved it! That's your very first puzzle — and it won't be the last.",
     character: "comet",
     greeting: "Zoom-zoom, way to go! First of many, little explorer!",
   },
@@ -225,12 +232,16 @@ export const FIRST_WIN_KEY = "meridian.firstWinCelebrated";
  * (not derived from session/loop totals): sessions reset daily and the
  * loop store only counts GeoDetective.
  */
+// Session mirror: when storage is blocked the persisted mark is
+// dropped, and without this the first-win line would repeat on
+// every win in the session (PT-3).
+let firstWinMarkedThisSession = false;
+
 export function hasCelebratedFirstWin(): boolean {
-  return getStorageItem(STORAGE_KEYS.firstWinCelebrated) === "1";
+  return firstWinMarkedThisSession || getStorageItem(STORAGE_KEYS.firstWinCelebrated) === "1";
 }
 
 export function markFirstWinCelebrated(): void {
-  // Storage blocked — the port drops the write silently, and the
-  // overlay simply may fire again next win.
+  firstWinMarkedThisSession = true;
   setStorageItem(STORAGE_KEYS.firstWinCelebrated, "1");
 }

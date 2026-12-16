@@ -344,8 +344,6 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
             <FirstVisitQueue prompts={ctx.firstVisitPrompts} seenKey={FIRST_VISIT_QUEUE_KEY} placement="overlay" onModalChange={ctx.setFirstVisitModalOpen} />
           ) : null
         }
-        tutorialInviteVisible={ctx.firstVisitPrompts.length > 0}
-        suppressGreeting={!ctx.bootQualified}
         ageBand={ctx.ageBand}
         onGrownUpOpen={ctx.openAgeSettings}
         headingRef={ctx.homeHeadingRef}

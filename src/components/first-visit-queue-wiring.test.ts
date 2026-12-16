@@ -127,8 +127,10 @@ describe("FirstVisitQueue wiring (item 9)", () => {
     // still renders the one inert wrapper.
     assert.match(home, /frame\.inert = ctx\.ageSettingsOpen \|\| ctx\.ageAsk !== null \|\| ctx\.firstVisitModalOpen \|\| undefined;/);
     assert.match(app, /<div inert=\{frame\.inert\}>/);
-    // The bubble (fourth prompt) waits for the whole queue, not just the invite.
-    assert.match(home, /tutorialInviteVisible=\{ctx\.firstVisitPrompts\.length > 0\}/);
+    // PT-3: the storyteller lives on the Map Games shelf, so Home
+    // passes no greeting-quiet props any more.
+    assert.doesNotMatch(home, /tutorialInviteVisible=/);
+    assert.doesNotMatch(home, /suppressGreeting=/);
     // The Scout notice no longer renders outside the queue.
     assert.doesNotMatch(app, /\{autoScoutNotice\}/);
     assert.doesNotMatch(home, /\{ctx\.autoScoutNotice\}/);

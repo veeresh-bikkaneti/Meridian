@@ -134,7 +134,7 @@ const LAZY_SURFACES: LazySurface[] = [
   },
   {
     module: "components/storyteller-home.tsx",
-    host: "components/choose.tsx",
+    host: "components/map-games-shelf.tsx",
     dynamicSpecifier: "./storyteller-home",
   },
   {

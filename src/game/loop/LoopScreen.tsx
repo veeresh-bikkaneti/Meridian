@@ -313,7 +313,7 @@ function dealActiveDeck(
  */
 function deckFallbackNoticeText(pickedDeckId: string): string {
   const packLabel = deckLabelForId(pickedDeckId);
-  return `${packLabel} couldn’t load just now — this case is from All cases instead. Your next case will try ${packLabel} again.`;
+  return `${packLabel} couldn’t load just now — this case is from ${deckLabelForId(LOOP_CORE_DECK_ID)} instead. Your next case will try ${packLabel} again.`;
 }
 
 /**
@@ -328,7 +328,8 @@ function deckFallbackNoticeText(pickedDeckId: string): string {
  * from the player's pick, which steers the NEXT deal.
  */
 function caseSourceText(openCaseDeckId: string): string {
-  if (openCaseDeckId === LOOP_CORE_DECK_ID) return "This case is from All cases.";
+  if (openCaseDeckId === LOOP_CORE_DECK_ID)
+    return `This case is from ${deckLabelForId(LOOP_CORE_DECK_ID)}.`;
   return `This case is from your ${deckLabelForId(openCaseDeckId)} deck.`;
 }
 
