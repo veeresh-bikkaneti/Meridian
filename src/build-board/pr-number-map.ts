@@ -146,6 +146,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 725, ids: ["FW-10.14"], evidence: "kanban.json closes FW-10.14; the title carries issue 680, which the id pattern cannot see" },
   { pr: 727, ids: ["TD-17.2b"], evidence: "kanban.json closes TD-17.2b; the title carries TD-LINT-2b, which the id pattern cannot see" },
   { pr: 731, ids: ["FW-09.3"], evidence: "kanban.json lists it on FW-09.3 (ref, in progress); the title carries PT-1, which the id pattern cannot see" },
+  { pr: 732, ids: ["FW-09.5"], evidence: "kanban.json lists it on FW-09.5 (ref); PT-3 geography under Map Games" },
   { pr: 733, ids: ["FW-09.4"], evidence: "kanban.json lists it on FW-09.4 (ref, in progress); the title carries PT-2, which the id pattern cannot see" },
 ];
 

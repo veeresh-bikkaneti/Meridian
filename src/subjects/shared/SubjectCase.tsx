@@ -466,7 +466,7 @@ export function SubjectCase({
     if (phase === "main") recordUnitComplete(subjectId, item.id);
     if (phase === "main" && onCelebrate && !hasCelebratedFirstWin()) {
       markFirstWinCelebrated();
-      onCelebrate({ ...celebrationSpec("mystery-solved", "first-win"), label: "Puzzle solved" });
+      onCelebrate({ ...celebrationSpec("mystery-solved", "first-puzzle-win"), label: "Puzzle solved" });
     }
   };
 
@@ -481,7 +481,7 @@ export function SubjectCase({
     recordUnitComplete(subjectId, item.id);
     if (onCelebrate && !hasCelebratedFirstWin()) {
       markFirstWinCelebrated();
-      onCelebrate(celebrationSpec("mystery-solved", "first-win"));
+      onCelebrate({ ...celebrationSpec("mystery-solved", "first-puzzle-win"), label: "Puzzle solved" });
     }
   };
 
