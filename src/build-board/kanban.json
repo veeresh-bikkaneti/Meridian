@@ -411,12 +411,13 @@
     "prod-live.geodetective-pointing",
     "prod-live.section-back-and-end",
     "prod-live.geography-under-map-games",
-    "prod-live.overlay-rule"
+    "prod-live.overlay-rule",
+    "prod-live.pt2-tidy-up"
    ],
    "rollup": {
-    "col": "In progress",
-    "done": 0,
-    "total": 6
+    "col": "Backlog",
+    "done": 3,
+    "total": 7
    }
   },
   {
@@ -3387,7 +3388,7 @@
    "story": "prod-live",
    "title": "Fix GeoDetective pointing: the direction word and arrow, the pin landing where you tap, the page jump after a guess, and Holmes catching taps on the map",
    "lane": "product",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3400,13 +3401,13 @@
    "prs": [
     {
      "number": 731,
-     "role": "ref",
+     "role": "closes",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/731"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "In progress in draft PR #731: the direction word and arrow use the flat-map bearing, the pin stays where you tap with a near-place label, confirming a guess no longer scrolls the page, and taps where Holmes stands place a guess.",
+   "evidence": "Merged and live in PR #731 (2026-12-15): the GeoDetective direction word and arrow match the flat map, the pin lands where you tap, confirming a guess no longer scrolls the page, and taps where Holmes stands place a guess.",
    "v1": {
     "index": 62,
     "id": "geodetective-pointing",
@@ -3420,7 +3421,7 @@
    "story": "prod-live",
    "title": "Give every game a way back to its section and a clear end screen, and fix the two Why Do We Learn This? first-visit problems",
    "lane": "product",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3433,13 +3434,13 @@
    "prs": [
     {
      "number": 733,
-     "role": "ref",
+     "role": "closes",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/733"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "In progress in draft PR #733 (PT-2): one shared section back link on every game screen, Cold Trail End game, one shared end screen for the flag set and subject puzzles, a first-visit age prompt that continues into the tapped subject, and internal Fit: reviewer notes removed from player-visible leads (frozen fixtures regenerated under the owner's Dec 15 decision, diffs are the removed notes only); game headers fit 320px (icon-only back link and short End label under 360px). From the Dec 14 play-test (priority 1 and 2): GeoDetective, Cold Trail, Pick the flag and Why Do We Learn This? have no back-to-section button; Pick the flag and the subject puzzles restart silently at the end; Cold Trail has no End game; on a first visit tapping a subject does nothing until an age is picked; Chemistry puzzle 1 shows children an internal reviewer note.",
+   "evidence": "Merged and live in PR #733 (2026-12-16): one shared section back link on every game screen, Cold Trail End game, one shared end screen for the flag set and subject puzzles instead of a silent restart, a first-visit age prompt that continues into the tapped subject, internal Fit: reviewer notes removed from player-visible leads, and game headers that fit 320px. Leftover tidy-up is tracked on FW-09.7.",
    "v1": {
     "index": 63,
     "id": "section-back-and-end",
@@ -3453,7 +3454,7 @@
    "story": "prod-live",
    "title": "Put all geography under Map Games: Pick the flag and Capitals and Flags as their own cards, clear deck wording, and greetings that fit every subject",
    "lane": "product",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3466,13 +3467,13 @@
    "prs": [
     {
      "number": 732,
-     "role": "ref",
+     "role": "closes",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/732"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "In progress in draft PR #732: Pick the flag and Capitals & Flags cards on the Map Games shelf, one clear deck line, storyteller moved to the shelf, puzzle and tour lines no longer map-only.",
+   "evidence": "Merged and live in PR #732 (2026-12-15): Pick the flag and Capitals & Flags are their own cards on the Map Games shelf, one clear deck line, the storyteller moved to the shelf, and puzzle and tour lines that greet every subject.",
    "v1": {
     "index": 64,
     "id": "geography-under-map-games",
@@ -3504,6 +3505,41 @@
     "index": 65,
     "id": "overlay-rule",
     "title": "Show one welcome prompt at a time, keep pop-ups and figures off headings and controls, and open the grown-ups age panel as a dialog",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.pt2-tidy-up",
+   "num": "FW-09.7",
+   "story": "prod-live",
+   "title": "Tidy up: one shared Fit-note check and behaviour tests for the section back link",
+   "lane": "product",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [
+    "prod-live.section-back-and-end"
+   ],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 733,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/733"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Backlog, not started. Follow-up from the PR #733 review (2026-12-16): (a) the Fit: reviewer-note check is copy-pasted in the five subject validators (chemistry, physics, math, mental-math, general-knowledge) and should live once in src/subjects/kit/validate-helpers.ts; (b) the section back link tests in src/**/section-back-link.test.ts pin source text and should test behaviour instead; (c) a unit test should prove SubjectCase shows the end screen after the last case, which today only the e2e tests catch; (d) optionally fix the stale branch-status note that names a27271e9.",
+   "v1": {
+    "index": 66,
+    "id": "pt2-tidy-up",
+    "title": "Tidy up: one shared Fit-note check and behaviour tests for the section back link",
     "dep": ""
    }
   },
