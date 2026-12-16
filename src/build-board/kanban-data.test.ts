@@ -288,6 +288,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.section-back-and-end": "FW-09.4",
         "prod-live.geography-under-map-games": "FW-09.5",
         "prod-live.overlay-rule": "FW-09.6",
+        "prod-live.pt2-tidy-up": "FW-09.7",
         "prod-grow.pennant": "FW-10.1",
         "prod-grow.science-review": "FW-10.2",
         "prod-grow.adult-band": "FW-10.3",
