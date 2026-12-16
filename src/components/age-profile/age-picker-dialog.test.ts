@@ -3,8 +3,8 @@
  * Escape closes it, Tab stays inside, focus starts on the panel
  * and returns to the opener. Behaviour test: the real AgePicker
  * is mounted with react-test-renderer (the grandpa pattern) over
- * fake DOM nodes, and real key events are driven through its
- * onKeyDown. Geometry (centred over the page) is the browser
+ * fake DOM nodes, and real key events are driven through the
+ * document listener the picker registers. Geometry (centred over the page) is the browser
  * pass; the CSS seat is pinned by the last test.
  */
 import { describe, it } from "node:test";
@@ -95,7 +95,17 @@ function mountPicker() {
   const nodes = new Map<string, FakeEl>();
   const g = globalThis as Record<string, unknown>;
   g.HTMLElement = FakeEl;
-  g.document = { activeElement: opener, contains: () => true };
+  const docListeners = new Map<string, ((e: Record<string, unknown>) => void)[]>();
+  g.document = {
+    activeElement: opener,
+    contains: () => true,
+    addEventListener: (type: string, fn: (e: Record<string, unknown>) => void) => {
+      docListeners.set(type, [...(docListeners.get(type) ?? []), fn]);
+    },
+    removeEventListener: (type: string, fn: (e: Record<string, unknown>) => void) => {
+      docListeners.set(type, (docListeners.get(type) ?? []).filter((f) => f !== fn));
+    },
+  };
   g.IS_REACT_ACT_ENVIRONMENT = true;
   let cancelled = 0;
   let renderer!: Mounted;
@@ -130,10 +140,14 @@ function mountPicker() {
   const notNow = new FakeEl("not-now");
   panel.focusables = [close, save, notNow];
   const doc = g.document as { activeElement: unknown };
-  const keyDown = renderer.root.findByProps({ "data-testid": "age-picker" }).props
-    .onKeyDown as (e: Record<string, unknown>) => void;
-  const press = (key: string, shiftKey = false) =>
-    keyDown({ key, shiftKey, preventDefault: () => {}, stopPropagation: () => {} });
+  // Keys are wired at the document, so they still land after a
+  // backdrop click drops focus to the page body, outside the
+  // panel. press and pressDocument are the same real path.
+  const pressDocument = (key: string, shiftKey = false) => {
+    for (const fn of docListeners.get("keydown") ?? []) {
+      fn({ key, shiftKey, preventDefault: () => {}, stopPropagation: () => {} });
+    }
+  };
   return {
     renderer,
     opener,
@@ -141,7 +155,8 @@ function mountPicker() {
     close,
     notNow,
     doc,
-    press,
+    press: pressDocument,
+    pressDocument,
     cancelled: () => cancelled,
   };
 }
@@ -179,6 +194,26 @@ describe("PT-4 age picker dialog behaviour", () => {
     assert.equal(cancelled(), 1, "Escape calls onCancel");
     mod.act(() => renderer.unmount());
     assert.equal(doc.activeElement, opener, "focus returns to the opener");
+  });
+
+  it("Escape still closes after a backdrop click drops focus outside the panel", () => {
+    const { doc, pressDocument, cancelled } = mountPicker();
+    doc.activeElement = new FakeEl("body");
+    pressDocument("Escape");
+    assert.equal(cancelled(), 1, "document Escape calls onCancel");
+  });
+
+  it("Tab from outside the panel is pulled back inside, wrapping at both ends", () => {
+    const { close, notNow, doc, pressDocument } = mountPicker();
+    doc.activeElement = new FakeEl("body");
+    pressDocument("Tab");
+    assert.equal(doc.activeElement, close, "Tab from outside lands on first control");
+    doc.activeElement = notNow;
+    pressDocument("Tab");
+    assert.equal(doc.activeElement, close, "Tab on last control wraps to first");
+    doc.activeElement = new FakeEl("body");
+    pressDocument("Tab", true);
+    assert.equal(doc.activeElement, notNow, "Shift+Tab from outside lands on last control");
   });
 
   it("CSS centres the panel over the page and keeps the close target ≥44px", () => {

@@ -18,7 +18,7 @@
 
 import { useEffect, useRef } from "react";
 import { AGE_BANDS, AGE_BAND_IDS } from "@/game/age-profile";
-import { alertDialogKeyDown } from "../ui/alert-dialog-keys";
+import { useAlertDialogDocumentKeys } from "../ui/alert-dialog-keys";
 import type { AgeBandId, AgeProfile } from "@/game/age-profile";
 
 export interface AgePickerProps {
@@ -47,9 +47,11 @@ export function AgePicker({ profile, selected, onSelect, onSave, onCancel, onCle
 
   // Dialog behaviour (PT-4): focus starts on the panel itself
   // (the shared alert-dialog seat, so no control is pre-armed),
-  // Tab cycles inside and Escape closes through
-  // alertDialogKeyDown, and focus returns to whatever opened
-  // the picker when it unmounts.
+  // Tab cycles inside and Escape closes through the shared
+  // document-level keys (so both survive a backdrop click
+  // dropping focus outside the panel), and focus returns to
+  // whatever opened the picker when it unmounts.
+  useAlertDialogDocumentKeys(panelRef, onCancel);
   useEffect(() => {
     const previouslyFocused =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -71,9 +73,6 @@ export function AgePicker({ profile, selected, onSelect, onSave, onCancel, onCle
         className="agep-screen agep-dialog-panel"
         data-testid="age-picker"
         tabIndex={-1}
-        onKeyDown={(e) =>
-          alertDialogKeyDown(e, panelRef.current, document.activeElement, onCancel)
-        }
       >
         <button
           type="button"

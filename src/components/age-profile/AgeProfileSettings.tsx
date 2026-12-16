@@ -12,7 +12,7 @@
  * never a mid-run re-render).
  */
 
-import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { AgeBandId, AgeProfile } from "@/game/age-profile";
 import { AGE_BANDS, getBand, loadProfile } from "@/game/age-profile";
 import {
@@ -20,7 +20,7 @@ import {
   saveBand,
   resetProfile,
 } from "@/game/age-profile/store.ts";
-import { alertDialogKeyDown } from "../ui/alert-dialog-keys";
+import { useAlertDialogDocumentKeys } from "../ui/alert-dialog-keys";
 
 const GrownUpGate = lazy(() =>
   import("../ui/GrownUpGate.tsx").then((m) => ({ default: m.GrownUpGate })),
@@ -117,10 +117,12 @@ export default function AgeProfileSettings({
       confirmRef.current?.focus({ preventScroll: true });
     }
   }, [step]);
-  const dismissToPicker = (e: ReactKeyboardEvent<HTMLDivElement>) =>
-    alertDialogKeyDown(e, confirmRef.current, document.activeElement, () =>
-      setStep("picker"),
-    );
+  const backToPicker = useCallback(() => setStep("picker"), []);
+  useAlertDialogDocumentKeys(
+    confirmRef,
+    backToPicker,
+    step === "confirm-change" || step === "confirm-reset",
+  );
 
   if (step === "gate") {
     return (
@@ -139,7 +141,7 @@ export default function AgeProfileSettings({
     const to = getBand(confirmTarget).label;
     return (
       <div className="agep-dialog-backdrop">
-      <div role="alertdialog" aria-modal="true" aria-labelledby="agep-confirm-title" className="agep-screen agep-dialog-panel" data-testid="agep-confirm-change" ref={confirmRef} tabIndex={-1} onKeyDown={dismissToPicker}>
+      <div role="alertdialog" aria-modal="true" aria-labelledby="agep-confirm-title" className="agep-screen agep-dialog-panel" data-testid="agep-confirm-change" ref={confirmRef} tabIndex={-1}>
         <button type="button" className="agep-dialog-close" onClick={() => setStep("picker")} aria-label="Close and go back">×</button>
         <h1 id="agep-confirm-title" className="agep-h1">
           Switch from {from} to {to}?
@@ -167,7 +169,7 @@ export default function AgeProfileSettings({
   if (step === "confirm-reset") {
     return (
       <div className="agep-dialog-backdrop">
-      <div role="alertdialog" aria-modal="true" aria-labelledby="agep-reset-title" className="agep-screen agep-dialog-panel" data-testid="agep-confirm-reset" ref={confirmRef} tabIndex={-1} onKeyDown={dismissToPicker}>
+      <div role="alertdialog" aria-modal="true" aria-labelledby="agep-reset-title" className="agep-screen agep-dialog-panel" data-testid="agep-confirm-reset" ref={confirmRef} tabIndex={-1}>
         <button type="button" className="agep-dialog-close" onClick={() => setStep("picker")} aria-label="Close and go back">×</button>
         <h1 id="agep-reset-title" className="agep-h1">
           Clear the choice?
