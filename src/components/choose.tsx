@@ -328,7 +328,6 @@ export function Choose({
         </g>
       </svg>
       {notice}
-      {tutorialInvite}
       {/* The shared shell header (fix/ui-shared-shell, Round 2
           adoption): SiteHeader owns the home control (the brand
           lockup, "Meridian home", top-left) and the row; the five
@@ -370,6 +369,10 @@ export function Choose({
           </button>
         }
       />
+      {/* PT-4: first-visit prompt slot sits below the header in
+          flow. It reserves its own height, so the hero heading and
+          controls move down instead of being covered. */}
+      {tutorialInvite}
       {homeToast}
 
       <div className="hv5-bento">

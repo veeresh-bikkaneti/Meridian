@@ -101,6 +101,8 @@ export interface MapGamesShelfProps {
   onLoop: (e: ReactMouseEvent) => void;
   onColdTrail: (e: ReactMouseEvent) => void;
   onReview: () => void;
+  /** PT-4: true while a first-visit prompt is still waiting on Home. */
+  storytellerGreetingHeld?: boolean;
   onChallenge: (e: ReactMouseEvent) => void;
   onResetHistory: () => ResetHistoryResult;
 }
@@ -122,6 +124,7 @@ export function MapGamesShelf({
   onLoop,
   onColdTrail,
   onReview,
+  storytellerGreetingHeld = false,
   onChallenge,
   onResetHistory,
 }: MapGamesShelfProps) {
@@ -185,7 +188,7 @@ export function MapGamesShelf({
             <span className="hv5-storyteller">
               <StorytellerBannerBoundary>
                 <Suspense fallback={<StorytellerBannerSkeleton />}>
-                  <StorytellerHost />
+                  <StorytellerHost greetingHeld={storytellerGreetingHeld} />
                 </Suspense>
               </StorytellerBannerBoundary>
             </span>

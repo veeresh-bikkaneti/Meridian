@@ -45,7 +45,7 @@ describe("PT-3 shelf cards", () => {
       shelf.includes('lazy(() => import("./storyteller-home"))'),
       "storyteller host is lazy on the shelf",
     );
-    assert.ok(shelf.includes("<StorytellerHost />"), "storyteller mounts on the shelf");
+    assert.ok(shelf.includes("<StorytellerHost greetingHeld={storytellerGreetingHeld} />"), "storyteller mounts on the shelf, greeting held behind the first-visit queue (PT-4)");
     assert.ok(!choose.includes("StorytellerHomeHost"), "Home no longer mounts the storyteller");
     assert.ok(!choose.includes("storyteller-home"), "Home no longer imports the storyteller");
   });

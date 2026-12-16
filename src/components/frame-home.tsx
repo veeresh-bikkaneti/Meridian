@@ -305,6 +305,7 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
             onLoop={onLoop}
             onColdTrail={onColdTrail}
             onReview={ctx.startReview}
+            storytellerGreetingHeld={ctx.firstVisitPrompts.length > 0}
             onChallenge={ctx.withCardTap("challenge", ctx.openChallengePicker)}
             onResetHistory={ctx.handleResetHistory}
           />
@@ -337,11 +338,12 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         onDifficultyChoice={ctx.setDifficultyChoice}
         tutorialInvite={
           ctx.firstVisitPrompts.length > 0 ? (
-            // Round 2 (Q1, owner-ruled): prompts overlay below the
-            // header instead of rendering in-flow above it, where
-            // they pushed the header down the page. placement="flow"
-            // restores the old in-flow render in one line.
-            <FirstVisitQueue prompts={ctx.firstVisitPrompts} seenKey={FIRST_VISIT_QUEUE_KEY} placement="overlay" onModalChange={ctx.setFirstVisitModalOpen} />
+            // PT-4: the non-modal prompt reserves flow space below
+            // the header (Choose places this slot there), so it can
+            // never cover the heading or hero controls. The header
+            // itself does not move. The read-aloud arrival modal
+            // still portals over the page until answered.
+            <FirstVisitQueue prompts={ctx.firstVisitPrompts} seenKey={FIRST_VISIT_QUEUE_KEY} placement="flow" className="relative z-10 mx-auto w-full max-w-xl" onModalChange={ctx.setFirstVisitModalOpen} />
           ) : null
         }
         ageBand={ctx.ageBand}

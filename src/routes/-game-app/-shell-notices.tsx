@@ -370,10 +370,25 @@ export function buildShellNotices(input: ShellNoticesInput): ShellNotices {
   // at any moment. Each prompt keeps its own seen-store and dismiss
   // path; the queue only sequences visibility: this list holds the
   // prompts that currently want to show, in queue order, and
-  // FirstVisitQueue renders the first of them. The fourth prompt, the
-  // storyteller greeting bubble, keeps its own slot in the hero and is
-  // held by tutorialInviteVisible below until this queue drains.
+  // FirstVisitQueue renders the first of them. PT-4: the storyteller
+  // greeting on the Map Games shelf is held while this list is
+  // non-empty, and a friend-challenge welcome card goes first — the
+  // queue waits behind it instead of stacking under its overlay.
   const firstVisitPrompts: FirstVisitPrompt[] = [];
+  if (pendingChallenge) {
+    return {
+      runStartNotice,
+      loadNotice,
+      discardedNoticeEl,
+      discardedNoticeAnnouncer,
+      idleNotice,
+      mapSwitchedNotice,
+      autoScoutNotice,
+      challengeBootNoticeEl,
+      challengeWelcomeEl,
+      firstVisitPrompts,
+    };
+  }
   if (autoScoutNotice) firstVisitPrompts.push({ id: "scout-notice", node: autoScoutNotice });
   if (showTutorialInvite) {
     firstVisitPrompts.push({

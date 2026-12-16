@@ -31,6 +31,51 @@
   animation: agep-fade 0.3s ease;
 }
 
+/* PT-4: the picker (and its confirm steps) open as a dialog on top
+   of the current page — backdrop, centred panel, visible close.
+   The panel reuses .agep-screen's column layout but is boxed and
+   scrolls inside itself on short viewports. */
+.agep-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--scrim, rgba(16, 34, 42, 0.55));
+}
+
+.agep-screen.agep-dialog-panel {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  width: min(1024px, 100%);
+  min-height: 0;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(16, 34, 42, 0.35);
+}
+
+.agep-dialog-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.agep-dialog-close:hover { color: var(--fg); }
+
 @keyframes agep-fade {
   from { opacity: 0; }
   to { opacity: 1; }

@@ -1,4 +1,7 @@
 import { describe, it } from "node:test";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import {
   CELEBRATION_CHROME,
@@ -127,5 +130,21 @@ describe("celebration chrome", () => {
     }
     assert.ok(CELEBRATION_CHROME.dismissLabel.length > 0);
     assert.ok(CELEBRATION_CHROME.headingId.length > 0);
+  });
+});
+
+describe("PT-4 celebration figure placement", () => {
+  it("the figure lives inside the card, never floating over the page title", () => {
+    const src = readFileSync(
+      join(dirname(fileURLToPath(import.meta.url)), "celebration-overlay.tsx"),
+      "utf8",
+    );
+    assert.doesNotMatch(src, /top-\[10%\]/, "no floating figure at the top of the screen");
+    const cardAt = src.indexOf("pointer-events-auto relative");
+    const figureAt = src.indexOf('data-testid="celebration-figure"');
+    const titleAt = src.indexOf("CELEBRATION_CHROME.headingId");
+    assert.ok(cardAt >= 0 && figureAt > cardAt, "figure renders inside the card");
+    assert.ok(titleAt > figureAt, "figure sits above the card title, in flow");
+    assert.match(src, /fixed inset-0/, "overlay centres in the viewport");
   });
 });
