@@ -2346,9 +2346,10 @@ export default function DetectiveHost(
    * the host — directly under the map. Seated stage: both figures
    * behind the bench board (it paints over their legs), a coffee
    * cup in each hand, Holmes's watch glance running (CSS). Standing
-   * stage: the board has faded, the cups rest ON the bench (they
-   * stay behind — never in play), Watson is at his station, Holmes
-   * stands in the slot. Entering: the slot collapses to zero height
+   * stage: the board has faded, the cups rest at the bench
+   * board's two ends, clear of standing Holmes (they stay behind
+   * — never in play, and never in his hands), Watson is at his
+   * station, Holmes stands in the slot. Entering: the slot collapses to zero height
    * behind his step onto the map; then this element unmounts. */
   const cupSvg = (cls: string, testId: string) => (
     <svg className={cls} data-testid={testId} viewBox="0 0 24 24" aria-hidden="true">

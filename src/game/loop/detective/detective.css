@@ -829,7 +829,15 @@
 
 /* Cups left behind: when the pair rise, the in-hand cups are gone
    and two cups rest ON the bench board — they stay with the bench
-   when the slot collapses and never enter play. */
+   when the slot collapses and never enter play. They sit at the
+   board's two ENDS, not beside the centre: standing Holmes is
+   centred in the slot, and cups near the centre landed exactly in
+   his two hands, so he read as a waiter carrying two mugs. The
+   offsets mirror the board's own width (min(340px, 92%) above, so
+   half the board is min(170px, 46%)) with a 12px inset from each
+   end — the cups track the board at every width and stay well
+   clear of the standing figure. The seated cups and their sip
+   cycle above are a separate scene and do not move. */
 .detective-bench-cup-left {
   position: absolute;
   bottom: 52px;
@@ -839,11 +847,11 @@
 }
 
 .detective-bench-cup-left-holmes {
-  left: calc(50% + 10px);
+  left: calc(50% + min(170px, 46%) - 34px);
 }
 
 .detective-bench-cup-left-watson {
-  left: calc(50% - 34px);
+  left: calc(50% - min(170px, 46%) + 12px);
 }
 
 /* The gutter station (staging only): Watson stands IN the reserved

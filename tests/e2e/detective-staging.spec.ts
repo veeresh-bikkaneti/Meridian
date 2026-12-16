@@ -291,6 +291,38 @@ for (const w of WIDTHS) {
       await expect(
         page.getByTestId("detective-coffee-left-watson"),
       ).toBeVisible();
+      // The left-behind cups rest at the bench board's ends, clear
+      // of standing Holmes: a cup inside his figure box reads as a
+      // mug in his hand (the waiter defect). Each cup must sit
+      // wholly outside his box and wholly over the board.
+      const cupGeom = await page.evaluate(() => {
+        const box = (sel: string) => {
+          const el = document.querySelector(sel);
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { left: r.left, right: r.right };
+        };
+        return {
+          holmes: box('.detective-bench-figure[data-bench="holmes"] svg'),
+          board: box('[data-testid="detective-bench-board"]'),
+          cups: [
+            box('[data-testid="detective-coffee-left-watson"]'),
+            box('[data-testid="detective-coffee-left-holmes"]'),
+          ],
+        };
+      });
+      expect(cupGeom.holmes, "standing Holmes box").not.toBeNull();
+      expect(cupGeom.board, "bench board box").not.toBeNull();
+      for (const cup of cupGeom.cups) {
+        expect(cup, "left-behind cup box").not.toBeNull();
+        expect(
+          cup!.right <= cupGeom.holmes!.left ||
+            cup!.left >= cupGeom.holmes!.right,
+          "left-behind cup must not overlap standing Holmes",
+        ).toBe(true);
+        expect(cup!.left).toBeGreaterThanOrEqual(cupGeom.board!.left);
+        expect(cup!.right).toBeLessThanOrEqual(cupGeom.board!.right);
+      }
       // The board fades over 0.45 s by design (detective.css); poll
       // until the fade completes rather than sampling mid-transition.
       // Cure C8: the fade lands on a 0.22 GHOST, not 0 — the ghost
