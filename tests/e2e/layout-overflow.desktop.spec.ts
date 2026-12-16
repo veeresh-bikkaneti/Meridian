@@ -189,10 +189,10 @@ function watchResizeLoops(page: Page): string[] {
   return seen;
 }
 
-const PANEL_LABELS = ["MAP GAMES", "ABOUT", "CONTACT", "WHAT’S COMING", "JOURNAL", "GET INVOLVED"];
+const PANEL_LABELS = ["PLAY", "JOURNAL", "ABOUT", "GROWN-UPS"];
 
-/** Every label is reachable from the open menu panel (GET INVOLVED
- *  included). */
+/** Every label is reachable from the open menu panel (FW-09.9:
+ *  PLAY and GROWN-UPS are tap-open disclosures). */
 async function expectPanelLabels(page: Page, tag: string) {
   const panel = page.locator(".site-header-panel");
   await expect(panel, `${tag} menu panel`).toBeVisible();

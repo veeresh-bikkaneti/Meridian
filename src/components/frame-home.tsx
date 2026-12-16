@@ -321,6 +321,7 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         onBegin={ctx.withCardTap("Globe", () => ctx.openRun("globe", "globe", "Globe", ctx.difficultyChoice))}
         onMapGames={ctx.withCardTap("map-games", () => ctx.setMapGamesOpen(true))}
         onLoop={onLoop}
+        onColdTrail={onColdTrail}
         onReview={ctx.startReview}
         whyLearnEnabled
         onWhyLearn={ctx.withCardTap("why-learn", () => {

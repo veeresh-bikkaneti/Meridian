@@ -216,11 +216,11 @@ test("skip link: first Tab focuses it and shows it; Enter jumps focus to the jou
     .toBe("home-journal");
 });
 
-test("nav at 1280px: single row, GET INVOLVED inside the viewport, no strip scroll", async ({
+test("nav at 1280px: single row, GROWN-UPS inside the viewport, no strip scroll", async ({
   page,
 }) => {
   const nav = page.locator("header.site-header nav");
-  const button = page.getByRole("button", { name: "GET INVOLVED" });
+  const button = page.getByRole("button", { name: "GROWN-UPS" });
   await expect(button).toBeVisible();
   const navRect = await rectOf(nav);
   expect(navRect.height).toBeLessThan(70);

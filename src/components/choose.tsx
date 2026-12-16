@@ -29,6 +29,7 @@ import { playDifficultySelect } from "@/game/audio/sfx";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode, type RefObject } from "react";
 import { Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/ui/site-header";
+import { HomeNavPanel, HomeNavToggle, useHomeNavMenu } from "./home-nav";
 import { HighContrastToggle } from "./high-contrast-toggle";
 import { CometEmblem } from "./ui/comet-emblem";
 import {
@@ -88,6 +89,7 @@ export function Choose({
   onBegin,
   onMapGames,
   onLoop,
+  onColdTrail,
   onReview,
   whyLearnEnabled,
   onWhyLearn,
@@ -110,6 +112,8 @@ export function Choose({
   onMapGames: (e: ReactMouseEvent) => void;
   /** Resume chip: open GeoDetective straight from the umbrella card. */
   onLoop: (e: ReactMouseEvent) => void;
+  /** Cold Trail entry, shared with the shelf card (PLAY menu tile). */
+  onColdTrail: (e: ReactMouseEvent) => void;
   /** Review chip: start a review session over the due deck cards. */
   onReview: () => void;
   /** Show the "Why Do We Learn This?" card. Live for everyone since
@@ -277,6 +281,7 @@ export function Choose({
     const next = `#${id}`;
     if (window.location.hash !== next) history.replaceState(null, "", next);
   };
+  const { openMenu, toggleMenu, closeMenu, pickAndClose } = useHomeNavMenu();
   const scrollTop = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
@@ -345,14 +350,10 @@ export function Choose({
         style={rise(0)}
         nav={
           <>
-            <button type="button" className="site-header-nav-link" onClick={onMapGames}>
-              MAP GAMES
-            </button>
-            <button type="button" className="site-header-nav-link" data-nav-section="home-about" onClick={() => scrollTo("home-about")}>ABOUT</button>
-            <Link to="/contact" className="site-header-nav-link" data-testid="nav-contact-link">CONTACT</Link>
-            <Link to="/board" className="site-header-nav-link" data-testid="nav-board-link">WHAT&rsquo;S COMING</Link>
+            <HomeNavToggle id="play" label="PLAY" openMenu={openMenu} onToggle={toggleMenu} />
             <button type="button" className="site-header-nav-link" data-nav-section="home-journal" onClick={() => scrollTo("home-journal")}>JOURNAL</button>
-            <button type="button" className="site-header-nav-link" data-nav-section="home-grownups" onClick={() => scrollTo("home-grownups")}>GET INVOLVED</button>
+            <button type="button" className="site-header-nav-link" data-nav-section="home-about" onClick={() => scrollTo("home-about")}>ABOUT</button>
+            <HomeNavToggle id="grownups" label="GROWN-UPS" openMenu={openMenu} onToggle={toggleMenu} />
           </>
         }
         status={null}
@@ -368,6 +369,16 @@ export function Choose({
             <svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M1 5.5h12M9 1l4.5 4.5L9 10" stroke="currentColor" fill="none" strokeWidth="1.7" /></svg>
           </button>
         }
+      />
+      {/* FW-09.9: the PLAY / GROWN-UPS panel sits in flow below the
+          header, pushing content down — never covering the heading
+          or JOIN. Opening it is a user action; the first-visit
+          prompt queue below is unchanged. */}
+      <HomeNavPanel
+        openMenu={openMenu}
+        handlers={{ onMapGames, onLoop, onColdTrail, onReview, onWhyLearn, scrollTo }}
+        onClose={closeMenu}
+        pickAndClose={pickAndClose}
       />
       {/* PT-4: first-visit prompt slot sits below the header in
           flow. It reserves its own height, so the hero heading and

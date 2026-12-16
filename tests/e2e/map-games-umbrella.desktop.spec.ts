@@ -121,9 +121,10 @@ test("Shelf: geography cards, globe hero, Capitals and Pick the flag cards, Back
   await expect(page).toHaveURL(/#home$/);
 });
 
-test("Header MAP GAMES nav opens the shelf, not a scroll to the card", async ({ page }) => {
+test("Header PLAY menu Expeditions tile opens the shelf, not a scroll to the card", async ({ page }) => {
   await openHome(page);
-  await page.getByRole("button", { name: "MAP GAMES", exact: true }).click();
+  await page.getByTestId("nav-play-button").filter({ visible: true }).click();
+  await page.getByTestId("nav-tile-expeditions").click();
   await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
   await expect(page).toHaveURL(/#map-games$/);
 });

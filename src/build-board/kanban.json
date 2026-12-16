@@ -412,12 +412,13 @@
     "prod-live.section-back-and-end",
     "prod-live.geography-under-map-games",
     "prod-live.overlay-rule",
-    "prod-live.pt2-tidy-up"
+    "prod-live.pt2-tidy-up",
+    "prod-live.nav-mega-menu"
    ],
    "rollup": {
-    "col": "Backlog",
+    "col": "In progress",
     "done": 4,
-    "total": 7
+    "total": 8
    }
   },
   {
@@ -3549,6 +3550,35 @@
     "dep": ""
    }
   },
+ {
+  "id": "prod-live.nav-mega-menu",
+  "num": "FW-09.9",
+  "story": "prod-live",
+  "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+  "lane": "product",
+  "col": "In progress",
+  "phase": null,
+  "prompt": null,
+  "owner": "unassigned",
+  "owns": [],
+  "ownsStatus": "unknown",
+  "ownsNote": null,
+  "dependsOn": [],
+  "blockedBy": null,
+  "gate": null,
+  "prs": [],
+  "issues": [],
+  "branches": [
+   "feat/nav-play-mega-menu"
+  ],
+  "evidence": "In progress (2026-12-16): owner-approved mockup \u2014 PLAY tap-open panel (Map Games column + Puzzles/Why Learn released subjects), GROWN-UPS panel (What's coming, Contact, Get involved), JOURNAL and ABOUT flat. Card also sits in unmerged draft PR #736; this PR carries it In progress, following the FW-09.8 precedent in PR #738. Not dependent on the bench-cups fix; separate PR by owner order.",
+  "v1": {
+   "index": 67,
+   "id": "nav-mega-menu",
+   "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+   "dep": ""
+  }
+ },
   {
    "id": "prod-grow.pick-flag",
    "num": "FW-10.14",

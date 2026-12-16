@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-16T16:55:44.844Z",
+  "updatedAt": "2026-12-16T18:39:21.396Z",
   "counts": {
     "done": 36,
-    "inProgress": 9,
+    "inProgress": 10,
     "notStarted": 8,
-    "total": 53
+    "total": 54
   },
   "epics": [
     {
@@ -439,7 +439,7 @@
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
           "done": 7,
-          "total": 8,
+          "total": 9,
           "bonds": 0,
           "stories": [
             {
@@ -489,6 +489,12 @@
               "title": "Tidy up — one shared Fit-note check and behaviour tests for the section back link",
               "status": "not-started",
               "line": "Not started yet"
+            },
+            {
+              "slug": "every-game-under-one-play-menu",
+              "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+              "status": "in-progress",
+              "line": "Still planning"
             }
           ]
         }
