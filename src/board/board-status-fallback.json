@@ -1,10 +1,10 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-16T02:33:06.708Z",
+  "updatedAt": "2026-12-16T03:13:16.099Z",
   "counts": {
-    "done": 33,
-    "inProgress": 11,
+    "done": 34,
+    "inProgress": 10,
     "notStarted": 8,
     "total": 52
   },
@@ -438,7 +438,7 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 4,
+          "done": 5,
           "total": 7,
           "bonds": 0,
           "stories": [
@@ -475,8 +475,8 @@
             {
               "slug": "geography-under-map-games",
               "title": "All geography under Map Games — Pick the flag and Capitals & Flags as their own cards",
-              "status": "in-progress",
-              "line": "Still planning"
+              "status": "done",
+              "line": "Ready to play"
             },
             {
               "slug": "one-prompt-at-a-time",
