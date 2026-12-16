@@ -412,12 +412,13 @@
     "prod-live.section-back-and-end",
     "prod-live.geography-under-map-games",
     "prod-live.overlay-rule",
-    "prod-live.pt2-tidy-up"
+    "prod-live.pt2-tidy-up",
+    "prod-live.bench-cups"
    ],
    "rollup": {
     "col": "In progress",
     "done": 3,
-    "total": 7
+    "total": 8
    }
   },
   {
@@ -3546,6 +3547,41 @@
     "index": 66,
     "id": "pt2-tidy-up",
     "title": "Tidy up: one shared Fit-note check and behaviour tests for the section back link",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.bench-cups",
+   "num": "FW-09.8",
+   "story": "prod-live",
+   "title": "Bench cups stay on the bench: standing Holmes must not read as holding two mugs",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [
+    "prod-live.overlay-rule"
+   ],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 738,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/738"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "In progress in draft PR #738. Owner-reported with a screenshot on 2026-12-16: when the pair rise from the bench, Watson goes to his station and Holmes stands alone centred in the bench slot, exactly between the pair's two left-behind coffee cups, so the cups land in his two hands and he reads as a waiter holding two mugs. The fix rests the left-behind cups at the bench board's two ends, clear of the standing figure; the seated cups and sip cycle are unchanged. The card previously existed only in draft PR #736 (unmerged), so it is added here.",
+   "v1": {
+    "index": 67,
+    "id": "bench-cups",
+    "title": "Bench cups stay on the bench: standing Holmes must not read as holding two mugs",
     "dep": ""
    }
   },
