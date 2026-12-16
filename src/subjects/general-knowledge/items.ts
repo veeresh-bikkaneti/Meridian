@@ -319,7 +319,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
     "group": "18+",
     "objective": "After this, an adult can estimate the distance between two places on the globe from their latitude and longitude with the haversine formula, shown by choosing the right band (8,000 to 8,500 km) for Mount Everest to Victoria Falls.",
     "standard": "UNVERIFIED",
-    "why": "A straight line on a flat map is not the shortest route over a round Earth. How far is it from Everest to Victoria Falls, really? The pins give latitude and longitude; spherical trigonometry turns them into kilometres. Fit: no code fits; this is 18+ enrichment, past HSG.SRT.C.8.",
+    "why": "A straight line on a flat map is not the shortest route over a round Earth. How far is it from Everest to Victoria Falls, really? The pins give latitude and longitude; spherical trigonometry turns them into kilometres.",
     "buildsOn": [
       "general-knowledge:mixed:tower-angle",
       "geography:globe:everest",
@@ -347,7 +347,7 @@ export const GENERAL_KNOWLEDGE_RECORDS: SubjectItem[] = [
     "group": "18+",
     "objective": "After this, an adult can convert a flow of up to 500 million litres per minute into litres per day in scientific notation, shown by choosing 7.2 × 10^11.",
     "standard": "UNVERIFIED",
-    "why": "At its highest flood, up to about 500 million litres of water a minute can go over Victoria Falls. How much is that in a day? The number is too big to picture, so powers of ten keep it readable. Fit: an adult extension of 8.EE.A.4 that no single school code covers.",
+    "why": "At its highest flood, up to about 500 million litres of water a minute can go over Victoria Falls. How much is that in a day? The number is too big to picture, so powers of ten keep it readable.",
     "buildsOn": [
       "math-number:place:scientific",
       "geography:globe:victoria-falls"

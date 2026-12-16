@@ -66,6 +66,16 @@ function goodRecord() {
   };
 }
 
+it("validator rejects a record whose lead carries an internal Fit: note (PT-2)", () => {
+  const good = goodRecord();
+  const noted = { ...good, why: `${good.why} Fit: no exact code; the nearest is a reviewer note.` };
+  assert.throws(
+    () => validateGeneralKnowledgeRecords([noted]),
+    (error: unknown) =>
+      error instanceof Error && error.message.includes('internal "Fit:" reviewer note'),
+  );
+});
+
 it("validator rejects a record whose lead contains its correct answer", () => {
   const good = goodRecord();
   // The appended sentence is the record's own correct choice, built

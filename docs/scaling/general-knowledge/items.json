@@ -160,7 +160,7 @@
     "group": "18+",
     "objective": "After this, an adult can estimate the distance between two places on the globe from their latitude and longitude with the haversine formula, shown by choosing the right band (8,000 to 8,500 km) for Mount Everest to Victoria Falls.",
     "standard": "UNVERIFIED",
-    "why": "A straight line on a flat map is not the shortest route over a round Earth. How far is it from Everest to Victoria Falls, really? The pins give latitude and longitude; spherical trigonometry turns them into kilometres. Fit: no code fits; this is 18+ enrichment, past HSG.SRT.C.8.",
+    "why": "A straight line on a flat map is not the shortest route over a round Earth. How far is it from Everest to Victoria Falls, really? The pins give latitude and longitude; spherical trigonometry turns them into kilometres.",
     "buildsOn": [
       "general-knowledge:mixed:tower-angle",
       "geography:globe:everest",
@@ -175,7 +175,7 @@
     "group": "18+",
     "objective": "After this, an adult can convert a flow of up to 500 million litres per minute into litres per day in scientific notation, shown by choosing 7.2 × 10^11.",
     "standard": "UNVERIFIED",
-    "why": "At its highest flood, up to about 500 million litres of water a minute can go over Victoria Falls. How much is that in a day? The number is too big to picture, so powers of ten keep it readable. Fit: an adult extension of 8.EE.A.4 that no single school code covers.",
+    "why": "At its highest flood, up to about 500 million litres of water a minute can go over Victoria Falls. How much is that in a day? The number is too big to picture, so powers of ten keep it readable.",
     "buildsOn": [
       "math-number:place:scientific",
       "geography:globe:victoria-falls"
@@ -189,7 +189,7 @@
     "group": "18+",
     "objective": "After this, an adult can convert a map distance to a real distance, shown by entering the kilometres before the route is drawn.",
     "standard": "UNVERIFIED",
-    "why": "A road map's scale says 1 centimetre equals 5 kilometres. Two towns are 7.2 centimetres apart on the map. How far apart are they in real life? Fit: no school code; adult map arithmetic.",
+    "why": "A road map's scale says 1 centimetre equals 5 kilometres. Two towns are 7.2 centimetres apart on the map. How far apart are they in real life?",
     "buildsOn": [
       "general-knowledge:mixed:paris-sydney-flight",
       "geography:globe:eiffel-tower"
@@ -203,7 +203,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute an outing's total time from walking and rest, shown by entering the hours before the trail sign is read.",
     "standard": "UNVERIFIED",
-    "why": "A hiking trail is 14 kilometres long. A walker covers 4 kilometres in each hour of walking and stops for a 1 hour rest at the end. How long is the whole outing? Fit: no school code; adult trail arithmetic.",
+    "why": "A hiking trail is 14 kilometres long. A walker covers 4 kilometres in each hour of walking and stops for a 1 hour rest at the end. How long is the whole outing?",
     "buildsOn": [
       "general-knowledge:mixed:everest-vs-falls",
       "physics:arrive:unit-rate"
@@ -217,7 +217,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute a bridge's total length from equal spans, shown by entering the length before the plan is signed.",
     "standard": "UNVERIFIED",
-    "why": "A river bridge is built from 6 equal spans, each 45 metres long. How long is the bridge from end to end? Fit: no school code; adult length arithmetic.",
+    "why": "A river bridge is built from 6 equal spans, each 45 metres long. How long is the bridge from end to end?",
     "buildsOn": [
       "general-knowledge:mixed:tower-angle",
       "math-number:place:hundreds-tens-ones"
@@ -231,7 +231,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute a landing clock time across midnight, shown by entering the landing time before the board is checked.",
     "standard": "UNVERIFIED",
-    "why": "A flight leaves at 22:00 by the clock and lasts 9 hours and 40 minutes. Ignoring time zones, what time is it when the plane lands? Fit: no school code; adult clock arithmetic.",
+    "why": "A flight leaves at 22:00 by the clock and lasts 9 hours and 40 minutes. Ignoring time zones, what time is it when the plane lands?",
     "buildsOn": [
       "general-knowledge:mixed:paris-sydney-flight",
       "geography:globe:sydney-opera-house"
@@ -245,7 +245,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute a rectangle's area from its two sides, shown by entering the square metres before the field is marked out.",
     "standard": "UNVERIFIED",
-    "why": "A rectangular sports field is 200 metres long and 150 metres wide. What is its area in square metres? Fit: no school code; adult area arithmetic.",
+    "why": "A rectangular sports field is 200 metres long and 150 metres wide. What is its area in square metres?",
     "buildsOn": [
       "general-knowledge:mixed:tower-angle",
       "geography:globe:angkor"
@@ -259,7 +259,7 @@
     "group": "18+",
     "objective": "After this, an adult can compute a bill with two kinds of item, shown by entering the total coins before the ticket is printed.",
     "standard": "UNVERIFIED",
-    "why": "A ferry ticket costs 12 coins for each adult. Each bicycle costs an extra 3 coins. What does a trip for 4 adults with 2 bicycles cost? Fit: no school code; neutral adult cost arithmetic.",
+    "why": "A ferry ticket costs 12 coins for each adult. Each bicycle costs an extra 3 coins. What does a trip for 4 adults with 2 bicycles cost?",
     "buildsOn": [
       "general-knowledge:mixed:everest-vs-falls",
       "math-number:place:compare"

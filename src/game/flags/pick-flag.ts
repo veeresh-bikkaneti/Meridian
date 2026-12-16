@@ -31,11 +31,15 @@ export interface PickFlagRound {
 }
 
 export interface PickFlagState {
-  /** Flag keys still to deal in this cycle, target first. */
+  /** Flag keys still to deal in this set, target first. Empty
+   *  exactly when the set is finished (the end screen). */
   queue: string[];
   round: PickFlagRound | null;
-  /** Rounds finished in this cycle (position, never a score). */
+  /** Rounds finished in this set (position, never a score). */
   finished: number;
+  /** The set's last target, carried only by the finished state
+   *  so Play again never deals it first again. */
+  lastTargetKey?: string;
 }
 
 /**
@@ -83,7 +87,7 @@ export function dealPickFlagRound(
   };
 }
 
-/** A fresh cycle: every verified flag once, shuffled, first round dealt. */
+/** A fresh set: every verified flag once, shuffled, first round dealt. */
 export function freshPickFlagState(
   entries: readonly FlagCardEntry[],
   rng: () => number = Math.random,
@@ -100,9 +104,10 @@ export function freshPickFlagState(
 }
 
 /**
- * Advance after a finished round. An empty queue starts a new cycle
- * (reshuffled, never repeating the just-finished target first when
- * the set allows it).
+ * Advance after a finished round. Advancing past the last flag
+ * finishes the set — queue empty, no round — so the screen
+ * shows the end screen (PT-2) instead of silently starting
+ * again at flag 1. Play again is the only way into a new set.
  */
 export function nextPickFlagState(
   entries: readonly FlagCardEntry[],
@@ -117,8 +122,26 @@ export function nextPickFlagState(
       finished: state.finished + 1,
     };
   }
+  return {
+    queue: [],
+    round: null,
+    finished: state.finished + 1,
+    lastTargetKey: state.round?.targetKey,
+  };
+}
+
+/**
+ * Play again from the end screen: a fresh set, reshuffled,
+ * never repeating the finished set's last target first when
+ * the set allows it.
+ */
+export function playAgainPickFlagState(
+  entries: readonly FlagCardEntry[],
+  state: PickFlagState,
+  rng: () => number = Math.random,
+): PickFlagState {
   const fresh = freshPickFlagState(entries, rng);
-  if (fresh.queue.length > 1 && fresh.queue[0] === state.round?.targetKey) {
+  if (fresh.queue.length > 1 && fresh.queue[0] === state.lastTargetKey) {
     [fresh.queue[0], fresh.queue[1]] = [fresh.queue[1]!, fresh.queue[0]!];
     fresh.round = dealPickFlagRound(entries, fresh.queue[0]!, rng);
   }
@@ -137,6 +160,24 @@ export function parsePickFlagState(
   if (!value || typeof value !== "object") return null;
   const s = value as Record<string, unknown>;
   const kindByKey = new Map(entries.map((e) => [e.flagKey, e.kind]));
+  // The finished set (the end screen): no queue, no round, every
+  // flag finished. Anything emptier or partial reads as corrupt.
+  if (Array.isArray(s.queue) && s.queue.length === 0) {
+    if (
+      s.round !== null ||
+      s.finished !== entries.length ||
+      (s.lastTargetKey !== undefined &&
+        (typeof s.lastTargetKey !== "string" || !kindByKey.has(s.lastTargetKey)))
+    ) {
+      return null;
+    }
+    return {
+      queue: [],
+      round: null,
+      finished: entries.length,
+      lastTargetKey: s.lastTargetKey as string | undefined,
+    };
+  }
   if (
     !Array.isArray(s.queue) ||
     s.queue.length === 0 ||

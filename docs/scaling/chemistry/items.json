@@ -113,7 +113,7 @@
     "group": "10-18",
     "objective": "After this, a learner can predict that salt on ice makes the ice melt at a temperature where plain ice would stay frozen, shown by a first-try tap before the road scene plays.",
     "standard": "UNVERIFIED",
-    "why": "The road is icy. Crews spread salt. Why does the ice change? Fit: no exact code; MS-PS1-4 is the nearest.",
+    "why": "The road is icy. Crews spread salt. Why does the ice change?",
     "buildsOn": [
       "chemistry:states:melt-freeze",
       "chemistry:mixtures:dissolve"
@@ -243,7 +243,7 @@
     "group": "18+",
     "objective": "After this, an adult learner can revise a prediction for a simple main-group reaction drawn as a tally, using the periodic pattern, shown by a first-try revision. Iron rust is not the example: the page limits assessment to main-group elements and combustion.",
     "standard": "UNVERIFIED",
-    "why": "The tally on the screen does not match the first guess. Which column pattern explains it? Fit: adult extension of HS-PS1-2; no code covers beyond grade 12.",
+    "why": "The tally on the screen does not match the first guess. Which column pattern explains it?",
     "buildsOn": [
       "chemistry:elements:detective"
     ],
@@ -256,7 +256,7 @@
     "group": "18+",
     "objective": "After this, an adult learner can show that the count of atoms, and so the mass, matches on both sides of a simple on-screen reaction, shown by a balanced tally.",
     "standard": "UNVERIFIED",
-    "why": "A simple reaction on the screen changes the look. Count the pieces on each side. Did any piece vanish? Fit: adult extension of HS-PS1-7; no code covers beyond grade 12.",
+    "why": "A simple reaction on the screen changes the look. Count the pieces on each side. Did any piece vanish?",
     "buildsOn": [
       "chemistry:reactions:weight",
       "chemistry:states:particles"
@@ -270,7 +270,7 @@
     "group": "18+",
     "objective": "After this, an adult learner can predict that a warmer mix, or a more crowded one, changes how fast a reaction runs, shown by a first-try choice of which glow stick fades first.",
     "standard": "UNVERIFIED",
-    "why": "Two glow sticks are the same, but one sits in warm water and one in ice water. Which one fades first, and why? Fit: adult extension of HS-PS1-5; no code covers beyond grade 12.",
+    "why": "Two glow sticks are the same, but one sits in warm water and one in ice water. Which one fades first, and why?",
     "buildsOn": [
       "chemistry:reactions:new-look",
       "chemistry:states:particles"
@@ -284,7 +284,7 @@
     "group": "18+",
     "objective": "After this, an adult can scale a concentrate's share of a mix from one volume to another, shown by entering the millilitres before the bottle is checked.",
     "standard": "UNVERIFIED",
-    "why": "A cleaning concentrate comes in a 250 millilitre bottle that holds 10 millilitres of concentrate, with water making up the rest. How many millilitres of concentrate are in 1 litre of the same mix? Fit: adult extension of HS-PS1-7; no code covers beyond grade 12.",
+    "why": "A cleaning concentrate comes in a 250 millilitre bottle that holds 10 millilitres of concentrate, with water making up the rest. How many millilitres of concentrate are in 1 litre of the same mix?",
     "buildsOn": [
       "chemistry:mixtures:dissolve"
     ],
@@ -297,7 +297,7 @@
     "group": "18+",
     "objective": "After this, an adult can find which ingredient limits a reaction and count the full batches, shown by entering the pack count before the bin is sealed.",
     "standard": "UNVERIFIED",
-    "why": "A reaction kit makes one full pack from 1 scoop of substance A and 2 scoops of substance B. A bin holds 10 scoops of A and 14 scoops of B. How many full packs can be made? Fit: adult extension of HS-PS1-2; no code covers beyond grade 12.",
+    "why": "A reaction kit makes one full pack from 1 scoop of substance A and 2 scoops of substance B. A bin holds 10 scoops of A and 14 scoops of B. How many full packs can be made?",
     "buildsOn": [
       "chemistry:reactions:weight"
     ],
@@ -310,7 +310,7 @@
     "group": "18+",
     "objective": "After this, an adult can count the atoms of each kind in a set of identical units, shown by entering the hydrogen count before the model is taken apart.",
     "standard": "UNVERIFIED",
-    "why": "A classroom model unit is built from 2 hydrogen balls and 1 oxygen ball. A teacher builds 50 units. How many hydrogen balls are used? Fit: adult extension of HS-PS1-7; no code covers beyond grade 12.",
+    "why": "A classroom model unit is built from 2 hydrogen balls and 1 oxygen ball. A teacher builds 50 units. How many hydrogen balls are used?",
     "buildsOn": [
       "chemistry:elements:detective"
     ],
@@ -323,7 +323,7 @@
     "group": "18+",
     "objective": "After this, an adult can find a part of a load from its percent share, shown by entering the aluminium mass before the load is sorted.",
     "standard": "UNVERIFIED",
-    "why": "A recycling plant receives 1,200 kilograms of mixed metal cans. Of that load, 25 percent is aluminium. How many kilograms of aluminium are there? Fit: adult extension of HS-PS1-2; no code covers beyond grade 12.",
+    "why": "A recycling plant receives 1,200 kilograms of mixed metal cans. Of that load, 25 percent is aluminium. How many kilograms of aluminium are there?",
     "buildsOn": [
       "chemistry:materials:identify"
     ],
@@ -336,7 +336,7 @@
     "group": "18+",
     "objective": "After this, an adult can multiply two dilution steps into one overall ratio, shown by entering the part count before the stock is labelled.",
     "standard": "UNVERIFIED",
-    "why": "A stock is diluted 1 part stock to 9 parts water, and then that mix is diluted again 1 part to 4 parts water. What is the total stock share, written as 1 part in how many parts? Fit: adult extension of HS-PS1-7; no code covers beyond grade 12.",
+    "why": "A stock is diluted 1 part stock to 9 parts water, and then that mix is diluted again 1 part to 4 parts water. What is the total stock share, written as 1 part in how many parts?",
     "buildsOn": [
       "chemistry:mixtures:dissolve"
     ],
@@ -349,7 +349,7 @@
     "group": "18+",
     "objective": "After this, an adult can use a stated mass per volume to find a sample's mass, shown by entering the grams before the balance reading is compared.",
     "standard": "UNVERIFIED",
-    "why": "A label says a liquid has a mass of 0.8 grams for each millilitre. A 100 millilitre sample is weighed in the lab. What should its mass be, using the label? Fit: adult extension of HS-PS1-7; no code covers beyond grade 12.",
+    "why": "A label says a liquid has a mass of 0.8 grams for each millilitre. A 100 millilitre sample is weighed in the lab. What should its mass be, using the label?",
     "buildsOn": [
       "chemistry:materials:identify"
     ],

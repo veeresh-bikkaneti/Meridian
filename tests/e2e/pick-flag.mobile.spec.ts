@@ -1,6 +1,7 @@
 import { test, expect } from "playwright/test";
 import { readFileSync } from "node:fs";
 import { serveBuiltArtifact } from "./helpers";
+import { flagCardEntries } from "../../src/game/flags/pick-flag";
 
 /**
  * Pick the flag (issue #680 Phase-2): the /flags card surface on the
@@ -12,6 +13,10 @@ import { serveBuiltArtifact } from "./helpers";
  */
 
 const FLAGS_URL = "http://127.0.0.1:4123/Meridian/flags";
+
+// The set size comes from the flag data itself, never a hardcoded
+// count that drifts when the registry grows.
+const FLAG_COUNT = flagCardEntries().length;
 
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);
@@ -48,7 +53,7 @@ test("pick the flag: wrong pick teaches, right pick reveals, next deals", async 
   await page.goto(FLAGS_URL);
 
   await expect(page.getByRole("heading", { name: "Which flag belongs to France?" })).toBeVisible();
-  await expect(page.getByText("Flag 1 of 97 in this set")).toBeVisible();
+  await expect(page.getByText(`Flag 1 of ${FLAG_COUNT} in this set`)).toBeVisible();
 
   // Before any pick, accessible names carry no land names.
   for (let i = 0; i < 4; i++) {
@@ -75,9 +80,42 @@ test("pick the flag: wrong pick teaches, right pick reveals, next deals", async 
 
   await page.getByTestId("pick-flag-next").click();
   await expect(page.getByRole("heading", { name: "Which flag belongs to Germany?" })).toBeVisible();
-  await expect(page.getByText("Flag 2 of 97 in this set")).toBeVisible();
+  await expect(page.getByText(`Flag 2 of ${FLAG_COUNT} in this set`)).toBeVisible();
 
   // Desktop width keeps the same surface readable.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.screenshot({ path: "test-results/pick-flag-desktop.png" });
+});
+
+test("finished set: end screen shows, Play again deals a fresh set (PT-2 AC-3)", async ({ page }) => {
+  await page.addInitScript((flagCount) => {
+    localStorage.setItem(
+      "meridian.pick-flag.v1",
+      JSON.stringify({
+        queue: [],
+        finished: flagCount,
+        round: null,
+        lastTargetKey: "fr",
+      }),
+    );
+  }, FLAG_COUNT);
+  await page.goto(FLAGS_URL);
+
+  const end = page.getByTestId("pick-flag-end");
+  await expect(end).toBeVisible();
+  await expect(end).toContainText("You finished the set!");
+  await expect(end).toContainText(`You found all ${FLAG_COUNT} flags in this set.`);
+  await expect(page.getByTestId("set-end-back")).toHaveAttribute(
+    "href",
+    "/Meridian/#map-games",
+  );
+  await expect(page.getByTestId("pick-flag-option-0")).toHaveCount(0);
+
+  await page.getByTestId("set-end-play-again").click();
+  await expect(page.getByText(`Flag 1 of ${FLAG_COUNT} in this set`)).toBeVisible();
+  await expect(page.getByTestId("flag-img")).toHaveCount(4);
+  // The finished set's last target is never dealt first again.
+  await expect(
+    page.getByRole("heading", { name: "Which flag belongs to France?" }),
+  ).toHaveCount(0);
 });

@@ -10,6 +10,7 @@ import {
   freshPickFlagState,
   nextPickFlagState,
   parsePickFlagState,
+  playAgainPickFlagState,
 } from "./pick-flag.ts";
 
 const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "public");
@@ -63,7 +64,7 @@ test("a round holds the target once plus same-kind distractors", () => {
   }
 });
 
-test("a fresh cycle deals every flag once before reshuffling", () => {
+test("the set deals every flag once, then finishes instead of restarting (PT-2)", () => {
   const entries = flagCardEntries();
   let state = freshPickFlagState(entries, seeded(11));
   const dealt: string[] = [];
@@ -72,10 +73,38 @@ test("a fresh cycle deals every flag once before reshuffling", () => {
     state = nextPickFlagState(entries, state, seeded(100 + i));
   }
   assert.equal(new Set(dealt).size, entries.length);
-  assert.equal(state.finished, 0, "a new cycle resets the position");
-  assert.ok(
-    state.round!.targetKey !== dealt[dealt.length - 1],
-    "the new cycle does not repeat the last target first",
+  // Past the last flag the set is finished — the end screen's
+  // state — never a silent restart at flag 1.
+  assert.deepEqual(state.queue, []);
+  assert.equal(state.round, null);
+  assert.equal(state.finished, entries.length);
+  assert.equal(state.lastTargetKey, dealt[dealt.length - 1]);
+  // Play again deals a fresh set that does not repeat the last
+  // target first.
+  const again = playAgainPickFlagState(entries, state, seeded(7));
+  assert.equal(again.finished, 0);
+  assert.equal(again.queue.length, entries.length);
+  assert.ok(again.round!.targetKey !== dealt[dealt.length - 1]);
+});
+
+test("a stored finished set resumes on the end screen; partial empties do not", () => {
+  const entries = flagCardEntries();
+  const done = {
+    queue: [],
+    round: null,
+    finished: entries.length,
+    lastTargetKey: entries[0]!.flagKey,
+  };
+  assert.deepEqual(parsePickFlagState(JSON.parse(JSON.stringify(done)), entries), done);
+  assert.equal(
+    parsePickFlagState({ queue: [], round: null, finished: entries.length - 1 }, entries),
+    null,
+    "an empty queue short of the full set is corrupt, not finished",
+  );
+  assert.equal(
+    parsePickFlagState({ ...done, lastTargetKey: "us-ms" }, entries),
+    null,
+    "a finished set naming a flagless last target must never resume",
   );
 });
 
