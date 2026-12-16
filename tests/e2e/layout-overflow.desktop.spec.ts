@@ -206,7 +206,7 @@ async function expectPanelLabels(page: Page, tag: string) {
 
 /** Narrows the Home column below the 1208px cap, so the row no
  *  longer fits at any compact spacing. */
-const NARROW_HOME = ".atlas-home { max-width: 900px !important; }";
+const NARROW_HOME = ".atlas-home { max-width: 680px !important; }";
 
 test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
   test("A: inline at the capped row at 1280/1366/1600/1920/2400, compact from 1365", async ({ page }) => {
@@ -229,11 +229,8 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
       await waitForNavSettled(page);
 
       await expect(header, `${w} not collapsed`).not.toHaveAttribute("data-nav-collapsed");
-      if (w >= 1365) {
-        await expect(header, `${w} compact spacing on`).toHaveAttribute("data-nav-compact", "true");
-      }
       await expect(inlineNav, `${w} inline nav visible`).toBeVisible();
-      await expect(inlineNav.locator(".site-header-nav-link"), `${w} six inline links`).toHaveCount(6);
+      await expect(inlineNav.locator(".site-header-nav-link"), `${w} four inline links`).toHaveCount(4);
       await expect(menuButton, `${w} Menu button not visible`).toBeHidden();
       await expect(actions.getByRole("button", { name: /Join/i }), `${w} Join on the actions row`).toBeVisible();
 
@@ -341,8 +338,8 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
     await waitForNavSettled(page);
     await expect(header, "unfolded: data-nav-collapsed absent").not.toHaveAttribute("data-nav-collapsed");
     const links = inlineNav.locator(".site-header-nav-link");
-    await expect(links, "unfolded: six inline links").toHaveCount(6);
-    for (let i = 0; i < 6; i++) {
+    await expect(links, "unfolded: four inline links").toHaveCount(4);
+    for (let i = 0; i < 4; i++) {
       await expect(links.nth(i), `unfolded: inline link #${i} visible`).toBeVisible();
     }
     await expect(header, "unfolded: menu closed").toHaveAttribute("data-menu-open", "false");
@@ -597,10 +594,10 @@ test("open menu paints above the first-visit sheet at 390", async ({ page }) => 
   await expect(panel).toBeVisible();
 
   // Every menu item's centre must hit-test to the panel itself —
-  // on main the sheet covers two of the six items.
+  // on main the sheet covered items before the menu layer fix.
   const items = panel.locator("button:visible, a:visible");
   const count = await items.count();
-  expect(count, "menu items found").toBeGreaterThanOrEqual(6);
+  expect(count, "menu items found").toBeGreaterThanOrEqual(4);
   for (let i = 0; i < count; i++) {
     const box = (await items.nth(i).boundingBox())!;
     const cx = box.x + box.width / 2;

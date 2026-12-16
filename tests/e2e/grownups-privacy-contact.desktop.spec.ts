@@ -644,10 +644,10 @@ test("home UX polish across 6 viewports: unified map-mode pill, whole-card journ
     expect(cBox.width).toBeGreaterThanOrEqual(44);
     expect(cBox.height).toBeGreaterThanOrEqual(44);
     await page.keyboard.press("Escape");
-    if (menuOpened) {
-      await page.locator(".site-header-menu-button").click();
-      await expect(page.locator(".site-header-panel")).toHaveCount(0);
-    }
+    // The drawer closed when the GROWN-UPS toggle was picked inside
+    // it; Escape closed the grown-ups panel. Nothing left open.
+    void menuOpened;
+    await expect(page.locator(".site-header-panel")).toHaveCount(0);
 
     // Map-mode popover opens directly below map-mode-button and scrolls WITH the button
     const mapBtnVp = page.getByTestId("map-mode-button");
