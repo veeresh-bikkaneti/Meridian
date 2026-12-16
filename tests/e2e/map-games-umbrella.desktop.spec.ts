@@ -51,6 +51,27 @@ async function seedBand(context: BrowserContext) {
   );
 }
 
+/** PT-4: the shelf greeting waits behind the first-visit queue, so
+ * greeting tests seed the queue as answered (tour seen, read-aloud
+ * picked, full map so no Scout notice). */
+async function seedFirstVisitDone(context: BrowserContext) {
+  await context.addInitScript(() => {
+    window.localStorage.setItem("meridian.tutorialSeen", "1");
+    window.localStorage.setItem(
+      "meridian.readAloudPref.v1",
+      JSON.stringify({
+        schemaVersion: 1,
+        value: "sometimes",
+        updatedAt: new Date().toISOString(),
+      }),
+    );
+    window.localStorage.setItem(
+      "meridian:map-mode",
+      JSON.stringify({ mode: "full", source: "user", setAt: Date.now() }),
+    );
+  });
+}
+
 async function openHome(page: Page) {
   await page.goto(APP_URL);
   await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
@@ -404,6 +425,7 @@ test("Challenge fragment is never intercepted by the shelf route", async ({ page
 
 test("Shelf greeting bubble covers no tags, globe, or shelf card", async ({ page, context }) => {
   await seedBand(context);
+  await seedFirstVisitDone(context);
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await openHome(page);
@@ -442,6 +464,7 @@ test("Shelf greeting coming and going never moves the State button", async ({
   context,
 }) => {
   await seedBand(context);
+  await seedFirstVisitDone(context);
   // Jan 6 deals the longest greeting in the rotation (day 6 % 6 = 0),
   // so the reserve is pinned at its worst case every run.
   await page.clock.setFixedTime(new Date("2026-01-06T12:00:00"));

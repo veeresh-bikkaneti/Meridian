@@ -141,6 +141,9 @@ describe("FirstVisitQueue wiring (item 9)", () => {
     assert.match(home, /storytellerGreetingHeld=\{ctx\.firstVisitPrompts\.length > 0\}/);
     const shelf = read("src/components/map-games-shelf.tsx");
     assert.match(shelf, /<StorytellerHost greetingHeld=\{storytellerGreetingHeld\} \/>/);
+    // Behind a challenge welcome the queue is not rendered, but the
+    // pending list still holds the greeting (PT-4 review fix).
+    assert.match(home, /ctx\.firstVisitPrompts\.length > 0 && !ctx\.challengeWelcomeEl/);
     const storyteller = read("src/components/storyteller-home.tsx");
     assert.match(storyteller, /useState\(!tutorialInviteVisible && !greetingHeld\)/);
     assert.match(storyteller, /if \(greetingHeld && !startedRef\.current\) return;/);

@@ -52,6 +52,19 @@ export default function AgeProfileSettings({
   const [selected, setSelected] = useState<AgeBandId | null>(() => profile.band);
   const [confirmTarget, setConfirmTarget] = useState<AgeBandId | null>(null);
 
+  // PT-4: the opener is captured once for the whole flow and focus
+  // returns to it on every close path (picker cancel, confirm save,
+  // confirm clear, confirm back to picker then close).
+  useEffect(() => {
+    const opener =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    return () => {
+      if (opener && document.contains(opener)) {
+        opener.focus({ preventScroll: true });
+      }
+    };
+  }, []);
+
   const save = () => {
     if (selected === null) return;
     if (profile.status === "unset") {
@@ -119,12 +132,14 @@ export default function AgeProfileSettings({
     }
   };
 
-  // Focus moves into the confirm dialog when it opens (correct modal
-  // pattern) — this is also what lets the dialog's Esc handler fire.
+  // Focus moves to the confirm dialog's first control when it opens
+  // (PT-4: starting on the container let Shift+Tab leave the trap).
   const confirmRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (step === "confirm-change" || step === "confirm-reset") {
-      confirmRef.current?.focus({ preventScroll: true });
+      confirmRef.current
+        ?.querySelector<HTMLElement>("button:not([disabled])")
+        ?.focus({ preventScroll: true });
     }
   }, [step]);
 
@@ -201,6 +216,7 @@ export default function AgeProfileSettings({
         onSave={save}
         onCancel={onClose}
         onClear={() => setStep("confirm-reset")}
+        restoreFocusOnUnmount={false}
       />
     </Suspense>
   );

@@ -325,7 +325,11 @@ test("first-visit queue: scout, tour, read-aloud order; each prompt gated by its
       readAloudPrefEntry: () => ({ id: "read-aloud-sheet", node: sheetNode }),
     }),
   );
-  assert.deepEqual(behindWelcome.firstVisitPrompts, [], "queue waits behind the challenge welcome");
+  assert.deepEqual(
+    behindWelcome.firstVisitPrompts.map((p) => p.id),
+    ["scout-notice", "tour-invite", "read-aloud-sheet"],
+    "queue stays pending behind the challenge welcome (greeting hold reads it)",
+  );
   assert.ok(behindWelcome.challengeWelcomeEl !== null, "the welcome card itself still shows");
 
   const dismissed = buildShellNotices(baseInput({ inviteDismissed: true }));

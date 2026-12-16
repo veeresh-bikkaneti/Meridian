@@ -36,6 +36,15 @@ describe("PT-4 age picker dialog", () => {
     assert.match(picker, /closeRef\.current\?\.focus\(\{ preventScroll: true \}\)/);
   });
 
+  it("focus return is captured once for the whole settings flow", () => {
+    assert.match(settings, /const opener =/);
+    assert.match(settings, /opener\.focus\(\{ preventScroll: true \}\)/);
+    assert.match(settings, /restoreFocusOnUnmount=\{false\}/);
+    assert.match(picker, /restoreFocusOnUnmount && previouslyFocused/);
+    // Confirm steps start focus on their first control, inside the trap.
+    assert.match(settings, /querySelector<HTMLElement>\("button:not\(\[disabled\]\)"\)/);
+  });
+
   it("the confirm steps share the same dialog seat", () => {
     assert.equal(settings.split('className="agep-dialog-backdrop"').length - 1, 2);
     assert.equal(settings.split('aria-label="Close and go back"').length - 1, 2);

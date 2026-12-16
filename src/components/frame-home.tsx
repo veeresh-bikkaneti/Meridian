@@ -337,7 +337,10 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         difficultyChoice={ctx.difficultyChoice}
         onDifficultyChoice={ctx.setDifficultyChoice}
         tutorialInvite={
-          ctx.firstVisitPrompts.length > 0 ? (
+          // PT-4: behind a friend-challenge welcome card the queue
+          // waits — not rendered, but still pending, so the shelf
+          // greeting hold above stays on until it drains.
+          ctx.firstVisitPrompts.length > 0 && !ctx.challengeWelcomeEl ? (
             // PT-4: the non-modal prompt reserves flow space below
             // the header (Choose places this slot there), so it can
             // never cover the heading or hero controls. The header

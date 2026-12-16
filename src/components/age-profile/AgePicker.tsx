@@ -32,12 +32,16 @@ export interface AgePickerProps {
   onCancel: () => void;
   /** Reset flow (active profiles only). */
   onClear: () => void;
+  /** The settings host captures the opener once for the whole flow
+      (picker → confirm → close) and restores it itself; the
+      ask-first gate leaves this on so the picker restores. */
+  restoreFocusOnUnmount?: boolean;
 }
 
 const FOCUSABLE =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export function AgePicker({ profile, selected, onSelect, onSave, onCancel, onClear }: AgePickerProps) {
+export function AgePicker({ profile, selected, onSelect, onSave, onCancel, onClear, restoreFocusOnUnmount = true }: AgePickerProps) {
   const isFirstSet = profile.status === "unset";
   const saveDisabled = selected === null || (!isFirstSet && selected === profile.band);
   const saveLabel = "Save change";
@@ -93,10 +97,12 @@ export function AgePicker({ profile, selected, onSelect, onSave, onCancel, onCle
     return () => {
       document.removeEventListener("keydown", onKeyDown, true);
       document.removeEventListener("focusin", onFocusIn, true);
-      if (previouslyFocused && document.contains(previouslyFocused)) {
+      if (restoreFocusOnUnmount && previouslyFocused && document.contains(previouslyFocused)) {
         previouslyFocused.focus({ preventScroll: true });
       }
     };
+    // Mount-only: the opener is captured once per mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
