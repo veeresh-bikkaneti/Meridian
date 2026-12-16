@@ -288,21 +288,25 @@
       "records": [
         731
       ],
-      "carried": "not-started"
+      "carried": "done"
     },
     "back-to-section-and-end-screens": {
       "records": [
         733
       ],
-      "carried": "not-started"
+      "carried": "done"
     },
     "geography-under-map-games": {
       "records": [
         732
       ],
-      "carried": "not-started"
+      "carried": "done"
     },
     "one-prompt-at-a-time": {
+      "records": [],
+      "carried": "not-started"
+    },
+    "shared-fit-check-and-behaviour-tests": {
       "records": [],
       "carried": "not-started"
     },

@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-16T14:43:08.026Z",
+  "updatedAt": "2026-12-16T14:53:24.282Z",
   "counts": {
-    "done": 34,
-    "inProgress": 10,
-    "notStarted": 10,
-    "total": 54
+    "done": 35,
+    "inProgress": 9,
+    "notStarted": 11,
+    "total": 55
   },
   "epics": [
     {
@@ -438,8 +438,8 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 5,
-          "total": 9,
+          "done": 6,
+          "total": 10,
           "bonds": 0,
           "stories": [
             {
@@ -469,8 +469,8 @@
             {
               "slug": "back-to-section-and-end-screens",
               "title": "A way back to the section and a clear end screen in every game",
-              "status": "in-progress",
-              "line": "Still planning"
+              "status": "done",
+              "line": "Ready to play"
             },
             {
               "slug": "geography-under-map-games",
@@ -481,6 +481,12 @@
             {
               "slug": "one-prompt-at-a-time",
               "title": "One welcome prompt at a time, and pop-ups that never cover headings or controls",
+              "status": "not-started",
+              "line": "Not started yet"
+            },
+            {
+              "slug": "shared-fit-check-and-behaviour-tests",
+              "title": "Tidy up — one shared Fit-note check and behaviour tests for the section back link",
               "status": "not-started",
               "line": "Not started yet"
             },

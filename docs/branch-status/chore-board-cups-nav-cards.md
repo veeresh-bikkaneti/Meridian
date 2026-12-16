@@ -18,3 +18,5 @@ Board cards for two owner-approved queued fixes (owner order 2026-12-16:
   FW-09.8 and FW-09.9.
 - Board files regenerated (status + links); check-board-fresh OK.
   No game code touched.
+
+- Conflict cure 2026-12-16: merged origin/main (2571f824, #735) in, no rebase. Board files conflicted; kanban/curation/test keep FW-09.7 (tidy-up) AND FW-09.8/FW-09.9; generated board files regenerated (record-states 38, status 55 stories 35/9/11); check-board-fresh OK, kanban-data 85/85, provenance PASSED. Still draft, merge on owner word.
