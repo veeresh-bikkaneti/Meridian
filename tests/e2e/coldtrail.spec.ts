@@ -342,3 +342,53 @@ test("desktop layout (1280x900): sightings column beside the map at scroll 0 (B-
   expect(firstCard!.y).toBeLessThan(900);
   expect(firstCard!.y + firstCard!.height).toBeGreaterThan(0);
 });
+
+test("End game dialog: keep playing, pause keeps the case, outright discards it (PT-2 AC-1/AC-2)", async ({
+  page,
+}) => {
+  await openColdTrail(page);
+
+  const back = page.getByTestId("coldtrail-back-to-map-games");
+  await expect(back).toBeVisible();
+  await expect(back).toHaveAttribute("href", "/Meridian/#map-games");
+
+  const caseIndex = () =>
+    page.evaluate(() => {
+      const raw = window.localStorage.getItem("meridian.coldtrail.v2");
+      return raw ? (JSON.parse(raw) as { caseIndex?: number }).caseIndex : null;
+    });
+  const before = await caseIndex();
+
+  // Keep playing closes the dialog and changes nothing.
+  await page.getByTestId("coldtrail-end-game-button").click();
+  await expect(page.getByTestId("coldtrail-end-game-dialog")).toBeVisible();
+  await page.getByTestId("coldtrail-end-game-keep-playing").click();
+  await expect(page.getByTestId("coldtrail-end-game-dialog")).toHaveCount(0);
+  await expect(page.getByTestId("coldtrail-screen")).toBeVisible();
+  expect(await caseIndex()).toBe(before);
+
+  // Pause lands on Map Games and keeps the in-flight case.
+  await page.getByTestId("coldtrail-end-game-button").click();
+  await page.getByTestId("coldtrail-end-game-pause").click();
+  await expect
+    .poll(() => page.evaluate(() => window.location.hash))
+    .toBe("#map-games");
+  await expect(
+    page.getByRole("button", { name: "Cold Trail: Start the trail" }),
+  ).toBeVisible({ timeout: 30_000 });
+  expect(await caseIndex()).toBe(before);
+
+  // Reopen the same case, then end outright: the case is discarded
+  // (next case dealt) and the landing is Map Games again.
+  await page.getByRole("button", { name: "Cold Trail: Start the trail" }).click();
+  await expect(page.getByTestId("coldtrail-screen")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("sighting-card")).toHaveCount(3, { timeout: 30_000 });
+  await page.getByTestId("coldtrail-end-game-button").click();
+  await page.getByTestId("coldtrail-end-game-outright").click();
+  await expect
+    .poll(() => page.evaluate(() => window.location.hash))
+    .toBe("#map-games");
+  await expect
+    .poll(caseIndex)
+    .toBe((before ?? 0) + 1);
+});

@@ -29,6 +29,7 @@ import { calendarDate } from "@/game/daily";
 import { Button } from "@/components/ui/button";
 import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
 import { PageShell } from "@/components/ui/page-shell";
+import { MAP_GAMES_HASH, SectionBackLink } from "@/components/ui/section-back-link";
 import { ErrorScreen } from "@/components/ui/error-screen";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { ShareButton } from "@/components/ui/share-button";
@@ -933,16 +934,13 @@ export function LoopScreen({
 
   return (
     <div className="mode-screen loop-screen">
-      {/* The shared page shell: Home in the header, then the fixed
-          slots — the case readout, the one mute, End game. The
-          shell's sticky prop keeps the bar pinned over the case.
-          The mute is the same master toggle as everywhere: one
-          persisted key (meridian.sound), one implementation
-          (SoundToggle.tsx). The pair has no speaker of its own.
-          End-of-flow still uses HomeButton, not the header lockup. */}
+      {/* The shared page shell: Home, the Map Games back link, then
+          the fixed slots — case readout, mute, End game ("End"
+          under 360px, the Join pattern; name stays "End game"). */}
       <PageShell
         header={{
           onHome: onLeave,
+          back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="loop-back-to-map-games" />,
           sticky: true,
           status: <p className="text-sm text-fg">Case #{caseNo}</p>,
           mute: <SoundToggle testId="sound-toggle-loop" className="atlas-sound-toggle" />,
@@ -951,11 +949,13 @@ export function LoopScreen({
               <Button
                 variant="secondary"
                 data-testid="end-game-button"
-                className="min-h-[44px]"
+                aria-label="End game"
+                className="min-h-[44px] min-w-[44px]"
                 onClick={() => setEndChoiceOpen(true)}
                 ref={endGameOpenerRef}
               >
-                End game
+                <span className="max-[359.5px]:hidden">End game</span>
+                <span className="hidden max-[359.5px]:inline">End</span>
               </Button>
             ) : undefined,
         }}

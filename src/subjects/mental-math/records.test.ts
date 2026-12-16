@@ -72,6 +72,19 @@ it("the 9 trick records validate, with unique ids in the mental-math namespace",
   }
 });
 
+it("validator rejects a record whose lead carries an internal Fit: note (PT-2)", () => {
+  const [first] = MENTAL_MATH_RECORDS;
+  const noted = {
+    ...first,
+    why: `${first.why} Fit: no code fits; a reviewer note.`,
+  };
+  assert.throws(
+    () => validateMentalMathRecords([noted]),
+    (error: unknown) =>
+      error instanceof Error && error.message.includes('internal "Fit:" reviewer note'),
+  );
+});
+
 it("records sit in pack order per band (3 / 4 / 2 after the replacement tricks)", () => {
   for (const band of BANDS) {
     assert.deepEqual(

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Suspense, lazy } from "react";
 
 import { PageShell } from "@/components/ui/page-shell";
+import { MAP_GAMES_HASH, SectionBackLink } from "@/components/ui/section-back-link";
 
 /**
  * /flags — Pick the flag, the Phase-2 card surface (issue #680).
@@ -32,7 +33,15 @@ export const Route = createFileRoute("/flags")({
 
 function FlagsPage() {
   return (
-    <PageShell header={{ to: "/", status: null, mute: null }} width="narrow">
+    <PageShell
+      header={{
+        to: "/",
+        back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="flags-back-to-map-games" />,
+        status: null,
+        mute: null,
+      }}
+      width="narrow"
+    >
       <div className="pb-10">
         <Suspense
           fallback={

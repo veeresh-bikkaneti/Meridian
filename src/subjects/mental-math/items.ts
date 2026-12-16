@@ -68,7 +68,7 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
       code: "6.RP.A.3c",
       source: "https://www.thecorestandards.org/Math/Content/6/RP/",
     },
-    why: "A treasure counter, and the gate keeps a percent of your shells. Find the gate's share fast, before the tide comes in. Fit: the percent standard is 6.RP.A.3c (grade 6); this puzzle is the gentle first meeting, placed in the 7-10 band by the owner's puzzle pack.",
+    why: "A treasure counter, and the gate keeps a percent of your shells. Find the gate's share fast, before the tide comes in.",
     buildsOn: [],
     useElsewhere: ["economics: a stall keeper's percent share of the day's take, worked out in your head"],
     answer: {
@@ -183,7 +183,7 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
     objective:
       "After this, a learner can multiply a two-digit number by eleven by splitting its digits and adding them into the middle, carrying when the middle sum overflows, shown by 35 × 11 and the carrying 68 × 11.",
     standard: "UNVERIFIED",
-    why: "A market sign with the price split in two, and the queue is watching. Eleven is ten plus one more copy — find where the copies overlap. Fit: no code fits; this is a place-value technique (the nearest school content is two-digit multiplication, 5.NBT.B.5).",
+    why: "A market sign with the price split in two, and the queue is watching. Eleven is ten plus one more copy — find where the copies overlap.",
     buildsOn: ["mental-math:tricks:ticket-to-twelve"],
     useElsewhere: ["shopping: eleven of anything, priced in your head at the stall"],
     answer: {
@@ -211,7 +211,7 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
     objective:
       "After this, a learner can multiply by five by halving then multiplying by ten, and by twenty-five by quartering then multiplying by a hundred, shown by 48 × 5 and 36 × 25.",
     standard: "UNVERIFIED",
-    why: "A baker counting trays with no calculator. Five is half of ten, and twenty-five is a quarter of a hundred — shrink first, then let the zeros work. Fit: no code fits; this is an equivalence technique (the nearest school content is two-digit multiplication, 5.NBT.B.5).",
+    why: "A baker counting trays with no calculator. Five is half of ten, and twenty-five is a quarter of a hundred — shrink first, then let the zeros work.",
     buildsOn: ["mental-math:tricks:ten-percent-treasure"],
     useElsewhere: ["cooking: scaling a recipe by five or twenty-five servings in your head"],
     answer: {
@@ -238,7 +238,7 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
     objective:
       "After this, a learner can square a number ending in five by multiplying its front part by the next-door neighbour and landing the tail, shown by 65 × 65 and 85 × 85.",
     standard: "UNVERIFIED",
-    why: "A square tile that always ends the same way. Its front part has a next-door neighbour — meet them, then land the tail. Fit: no code fits; this is a pattern technique (the nearest school content is square numbers, 8.EE.A.2).",
+    why: "A square tile that always ends the same way. Its front part has a next-door neighbour — meet them, then land the tail.",
     buildsOn: ["mental-math:tricks:square-staircase"],
     useElsewhere: ["building: square areas ending in five, read off before measuring"],
     answer: {
@@ -265,7 +265,7 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
     objective:
       "After this, an adult can run the ticket method at any base and on either side of it — padding the right box to the base's zeros and settling a negative right box by borrowing one base — shown by 98 × 97 and 1006 × 1007.",
     standard: "UNVERIFIED",
-    why: "The ticket machine, unlocked: any base, either side of it. Below the base the extras go negative — and the boxes still have to line up. Fit: no code fits; this is an adult extension of the ticket method (the nearest school content is two-digit multiplication, 5.NBT.B.5).",
+    why: "The ticket machine, unlocked: any base, either side of it. Below the base the extras go negative — and the boxes still have to line up.",
     buildsOn: ["mental-math:tricks:ticket-to-twelve"],
     useElsewhere: ["economics: comparing two quotes near a round hundred, in your head"],
     answer: {
@@ -294,7 +294,7 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
     objective:
       "After this, an adult can prove both tricks — expanding (10 + a)(10 + b) to expose the two ticket boxes, and showing a crossed-out zero pair is the division by 100 inside p% of n — and estimate a percent by rounding first, shown by the expansion and the 19% of 812 race.",
     standard: "UNVERIFIED",
-    why: "The workshop behind the tricks. You have used both of them; now earn them — then race them. Fit: no code fits; this is adult olympiad-style justification and estimation.",
+    why: "The workshop behind the tricks. You have used both of them; now earn them — then race them.",
     buildsOn: ["mental-math:tricks:any-base-either-side", "mental-math:tricks:walk-the-point"],
     useElsewhere: ["teaching: a trick you can prove is a tool you can trust in a contest"],
     answer: {

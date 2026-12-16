@@ -45,3 +45,5 @@ controls, and the grown-ups age panel as a dialog.
 - `src/components/celebration-overlay.test.ts` — figure inside card.
 - Browser screenshots per acceptance criterion at 375px and 1280px
   are attached to the PR build comment.
+
+- Conflict cure 2026-12-16: merged origin/main (2571f824, #735; includes #733) in, no rebase. Board files conflicted; curation keeps PT-4 record 734 in-progress AND FW-09.7 tidy-up story; pr-number-map keeps rows 733+734; FW-09 stored rollup corrected Backlog→In progress (FW-09.6 in progress, 3 of 7 done); generated board files regenerated (record-states 39, status 53 stories 35/10/8); check-board-fresh OK, kanban-data tests pass, provenance PASSED. Still draft, merge on owner word.

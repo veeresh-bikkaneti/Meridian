@@ -178,7 +178,7 @@ describe("case screen game controls (defect 2)", () => {
       2,
       "the case shell and the empty-band shell both take the back slot",
     );
-    assert.ok(subjectCase.includes('data-testid="case-back-to-subjects"'), "the back control's test id");
+    assert.ok(subjectCase.includes('testId="case-back-to-subjects"'), "the back control's test id (PT-2: the shared SectionBackLink carries it)");
     assert.ok(subjectCase.includes("All subjects"), "the back control's label names the cards");
     assert.ok(
       subjectCase.split("onClick={onSaveAndExit}").length - 1 >= 2,
@@ -292,8 +292,8 @@ describe("age band picker in the Why Learn flow (defect 4)", () => {
 
   it("the picker header is the shared SiteHeader (PR 3 Step 3.3)", () => {
     assert.ok(
-      subjectPicker.includes("<SiteHeader onHome={onExit} status={null} mute={null} />"),
-      "SiteHeader carries Home alone — no resume control rides the back slot (Slice 3, Q3)",
+      subjectPicker.includes("back={<SectionBackLink"),
+      "SiteHeader carries the labelled way back in its back slot (PT-2); no resume control rides it (Slice 3, Q3)",
     );
     assert.ok(!subjectPicker.includes("<ScreenShell"), "the legacy ScreenShell is gone from the picker");
     assert.ok(!subjectPicker.includes('from "@/components/ui/screen-shell"'), "no ScreenShell import");

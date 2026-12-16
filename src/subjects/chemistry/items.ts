@@ -224,7 +224,7 @@ export const CHEMISTRY_RECORDS: SubjectItem[] = [
     "group": "10-18",
     "objective": "After this, a learner can predict that salt on ice makes the ice melt at a temperature where plain ice would stay frozen, shown by a first-try tap before the road scene plays.",
     "standard": "UNVERIFIED",
-    "why": "The road is icy. Crews spread salt. Why does the ice change? Fit: no exact code; MS-PS1-4 is the nearest.",
+    "why": "The road is icy. Crews spread salt. Why does the ice change?",
     "buildsOn": [
       "chemistry:states:melt-freeze",
       "chemistry:mixtures:dissolve"
@@ -457,7 +457,7 @@ export const CHEMISTRY_RECORDS: SubjectItem[] = [
     "group": "18+",
     "objective": "After this, an adult learner can predict that a warmer mix, or a more crowded one, changes how fast a reaction runs, shown by a first-try choice of which glow stick fades first.",
     "standard": "UNVERIFIED",
-    "why": "Two glow sticks are the same, but one sits in warm water and one in ice water. Which one fades first, and why? Fit: adult extension of HS-PS1-5; no code covers beyond grade 12.",
+    "why": "Two glow sticks are the same, but one sits in warm water and one in ice water. Which one fades first, and why?",
     "buildsOn": [
       "chemistry:reactions:new-look",
       "chemistry:states:particles"
@@ -484,7 +484,7 @@ export const CHEMISTRY_RECORDS: SubjectItem[] = [
     "group": "18+",
     "objective": "After this, an adult learner can show that the count of atoms, and so the mass, matches on both sides of a simple on-screen reaction, shown by a balanced tally.",
     "standard": "UNVERIFIED",
-    "why": "A simple reaction on the screen changes the look. Count the pieces on each side. Did any piece vanish? Fit: adult extension of HS-PS1-7; no code covers beyond grade 12.",
+    "why": "A simple reaction on the screen changes the look. Count the pieces on each side. Did any piece vanish?",
     "buildsOn": [
       "chemistry:reactions:weight",
       "chemistry:states:particles"
@@ -511,7 +511,7 @@ export const CHEMISTRY_RECORDS: SubjectItem[] = [
     "group": "18+",
     "objective": "After this, an adult learner can revise a prediction for a simple main-group reaction drawn as a tally, using the periodic pattern, shown by a first-try revision. Iron rust is not the example: the page limits assessment to main-group elements and combustion.",
     "standard": "UNVERIFIED",
-    "why": "The tally on the screen does not match the first guess. Which column pattern explains it? Fit: adult extension of HS-PS1-2; no code covers beyond grade 12.",
+    "why": "The tally on the screen does not match the first guess. Which column pattern explains it?",
     "buildsOn": [
       "chemistry:elements:detective"
     ],
