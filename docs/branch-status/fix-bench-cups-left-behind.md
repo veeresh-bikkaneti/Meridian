@@ -24,3 +24,5 @@ Holmes's hands, so he read as a waiter carrying two mugs.
   makes the zero-cup assertion fail (checked, not committed).
 - Board: FW-09.8 In progress with this pull linked; board files
   regenerated, check-board-fresh OK. Not Done.
+
+- Conflict cure 2026-12-16: merged origin/main (#740 FW-10.9 note); board-status generated files conflicted, regenerated (54 stories 36/10/8). No code change; FW-09.8 stays In progress.

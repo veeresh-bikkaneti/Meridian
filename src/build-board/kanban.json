@@ -3213,7 +3213,7 @@
    "owner": "unassigned",
    "owns": [],
    "ownsStatus": "partial",
-   "ownsNote": "No files on main yet: the subject files arrive when the open draft change merges.",
+   "ownsNote": "The hidden field-maps MVP (records, field math, compass stage and validator) is on main via PR #716, merged 2026-12-16.",
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
@@ -3226,7 +3226,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Open draft change, waiting on fixes from review; hidden until released, so players cannot open it yet.",
+   "evidence": "Hidden field-maps MVP merged in PR #716 (2026-12-16), hidden until released: players cannot open it yet.",
    "v1": {
     "index": 56,
     "id": "field-maps",
