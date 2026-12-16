@@ -24,8 +24,8 @@
  * is the pre-A rig, so hostsStaging:false restores the rigs
  * exactly as PR #355–#358 shipped them (cure C5).
  * The bench scene's coffee cups live in the host's bench
- * markup (detective.css), not in these rigs: the cups stay on the
- * bench and never enter play.
+ * markup (detective.css), not in these rigs: one mug in each
+ * seated figure's hand, and no cups at all once the pair rise.
  *
  * Expressions are part of every pose (brow + eye + mouth variants), so
  * each pose reads solo at game scale. Watson's moustache stays shrunk

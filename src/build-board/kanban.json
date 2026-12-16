@@ -412,12 +412,13 @@
     "prod-live.section-back-and-end",
     "prod-live.geography-under-map-games",
     "prod-live.overlay-rule",
-    "prod-live.pt2-tidy-up"
+    "prod-live.pt2-tidy-up",
+    "prod-live.bench-cups"
    ],
    "rollup": {
-    "col": "Backlog",
+    "col": "In progress",
     "done": 4,
-    "total": 7
+    "total": 8
    }
   },
   {
@@ -3546,6 +3547,41 @@
     "index": 66,
     "id": "pt2-tidy-up",
     "title": "Tidy up: one shared Fit-note check and behaviour tests for the section back link",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.bench-cups",
+   "num": "FW-09.8",
+   "story": "prod-live",
+   "title": "Bench cups leave with the seated scene: no mugs on the bench, none in standing Holmes's hands",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [
+    "prod-live.overlay-rule"
+   ],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 738,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/738"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "In progress in draft PR #738. Owner-reported with a screenshot on 2026-12-16: when the pair rise from the bench, Watson goes to his station and Holmes stands alone centred in the bench slot, exactly between the pair's two coffee cups left on the bench, so the cups land in his two hands and he reads as a waiter holding two mugs. Owner ruling 2026-12-16: the seated scene keeps sip-and-talk with one mug for Holmes and one for Watson; the bench cups are removed entirely, so no cups rest on the bench and none appear in standing Holmes's hands. The card previously existed only in draft PR #736 (unmerged), so it is added here.",
+   "v1": {
+    "index": 67,
+    "id": "bench-cups",
+    "title": "Bench cups leave with the seated scene: no mugs on the bench, none in standing Holmes's hands",
     "dep": ""
    }
   },

@@ -311,6 +311,12 @@
     "shared-fit-check-and-behaviour-tests": {
       "records": [],
       "carried": "not-started"
+    },
+    "bench-cups-left-on-the-bench": {
+      "records": [
+        738
+      ],
+      "carried": "in-progress"
     }
   }
 }

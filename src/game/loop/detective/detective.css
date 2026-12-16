@@ -728,10 +728,9 @@
 }
 
 /* Cure C8: the board does not fade to nothing — it fades to a
-   ghost (0.22) that stays under the left-behind cups for the whole
-   standing stage, so the cups rest ON a visible bench instead of
-   floating over empty page. The ghost is gone with the slot when
-   Holmes enters (the slot itself collapses and unmounts). */
+   ghost (0.22) for the whole standing stage, so the bench the pair
+   rose from stays faintly visible. The ghost is gone with the slot
+   when Holmes enters (the slot itself collapses and unmounts). */
 .detective-bench-board-faded {
   opacity: 0.22;
 }
@@ -825,25 +824,6 @@
   74% {
     transform: translateY(-15px);
   }
-}
-
-/* Cups left behind: when the pair rise, the in-hand cups are gone
-   and two cups rest ON the bench board — they stay with the bench
-   when the slot collapses and never enter play. */
-.detective-bench-cup-left {
-  position: absolute;
-  bottom: 52px;
-  width: 22px;
-  height: 22px;
-  pointer-events: none;
-}
-
-.detective-bench-cup-left-holmes {
-  left: calc(50% + 10px);
-}
-
-.detective-bench-cup-left-watson {
-  left: calc(50% - 34px);
 }
 
 /* The gutter station (staging only): Watson stands IN the reserved
