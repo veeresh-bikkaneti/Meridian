@@ -75,3 +75,14 @@ test("GROWN-UPS panel: What's coming, Contact, Get involved", async ({ page }) =
   await page.getByTestId("nav-contact-link").click();
   await expect(page).toHaveURL(/\/contact$/);
 });
+
+test("mobile: Menu -> PLAY -> Escape returns focus to the Menu button", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openHome(page);
+  await page.locator(".site-header-menu-button").click();
+  await page.getByTestId("nav-play-button").filter({ visible: true }).click();
+  await expect(page.getByTestId("home-nav-panel-play")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("home-nav-panel-play")).toHaveCount(0);
+  await expect(page.locator(".site-header-menu-button")).toBeFocused();
+});

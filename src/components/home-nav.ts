@@ -114,7 +114,15 @@ export function useHomeNavMenu() {
   );
   const closeMenu = useCallback(() => {
     setOpenMenu(null);
-    openerRef.current?.focus();
+    const opener = openerRef.current;
+    // Mobile: the opener was the drawer toggle, hidden once the
+    // drawer closed on the pick — focus would fall to <body>.
+    // Land on the Menu button, the visible way back into the nav.
+    if (opener && opener.getClientRects().length > 0) {
+      opener.focus();
+    } else {
+      document.querySelector<HTMLElement>(".site-header-menu-button")?.focus();
+    }
   }, []);
   const pickAndClose = useCallback(
     (pick: (e: ReactMouseEvent) => void) => (event: ReactMouseEvent) => {
