@@ -9,7 +9,7 @@ import { preloadTerritory } from "@/game/territory-preload";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/ui/page-shell";
 import { MAP_GAMES_HASH, SectionBackLink, openSection } from "@/components/ui/section-back-link";
-import { alertDialogKeyDown } from "@/components/ui/alert-dialog-keys";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { FlagImg } from "@/components/ui/flag-img";
 import { flagEntry } from "@/lib/flag-registry";
@@ -142,7 +142,6 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
   // ResetHistory alertdialog pattern LoopScreen uses.
   const [endChoiceOpen, setEndChoiceOpen] = useState(false);
   const endGameOpenerRef = useRef<HTMLButtonElement | null>(null);
-  const endGameDialogRef = useRef<HTMLDivElement | null>(null);
   const prevRevealedRef = useRef(false);
   const prevCaseIndexRef = useRef<number | null>(null);
   const prevDeckRef = useRef<string | null>(null);
@@ -204,23 +203,8 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
     if (el && typeof el.focus === "function") el.focus();
   }, []);
 
-  // End game dialog focus: into the dialog when it opens (also
-  // what lets its Esc handler fire), back to the opener on a
-  // no-change close. Document-level Escape too — focus may sit
-  // outside the dialog div, where its own onKeyDown never fires.
-  useEffect(() => {
-    if (endChoiceOpen) endGameDialogRef.current?.focus({ preventScroll: true });
-  }, [endChoiceOpen]);
-  useEffect(() => {
-    if (!endChoiceOpen) return;
-    const onDocumentKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeEndChoice();
-    };
-    document.addEventListener("keydown", onDocumentKeyDown);
-    return () => document.removeEventListener("keydown", onDocumentKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [endChoiceOpen]);
-
+  // No-change close returns focus to the End game opener; the
+  // dialog shell itself owns focus-in, the Tab trap and Escape.
   const closeEndChoice = () => {
     setEndChoiceOpen(false);
     const opener = endGameOpenerRef.current;
@@ -833,84 +817,73 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
           single confirm ends the game. Either way the landing
           is the Map Games section. */}
       {endChoiceOpen ? (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
-          <div
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="coldtrail-end-game-title"
-            aria-describedby="coldtrail-end-game-desc"
-            data-testid="coldtrail-end-game-dialog"
-            tabIndex={-1}
-            ref={endGameDialogRef}
-            className="mode-card w-full max-w-md p-5"
-            onKeyDown={(e) =>
-              alertDialogKeyDown(e, endGameDialogRef.current, document.activeElement, closeEndChoice)
-            }
+        <ConfirmDialog
+          title="End the game?"
+          titleId="coldtrail-end-game-title"
+          descriptionId="coldtrail-end-game-desc"
+          testId="coldtrail-end-game-dialog"
+          onClose={closeEndChoice}
+        >
+          {!revealed ? (
+            <>
+              <p id="coldtrail-end-game-desc" className="mt-2 text-fg">
+                What about the case you're solving right now?
+              </p>
+              <div className="mt-4 flex flex-col gap-2">
+                <Button
+                  variant="secondary"
+                  data-testid="coldtrail-end-game-outright"
+                  className="min-h-[48px] w-full"
+                  onClick={() => finishEndGame(true)}
+                >
+                  <span className="flex flex-col items-center">
+                    <span>End this case too</span>
+                    <span className="block text-sm opacity-80">
+                      This case is over. It won't count as solved, and you can't resume it.
+                    </span>
+                  </span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  data-testid="coldtrail-end-game-pause"
+                  className="min-h-[48px] w-full"
+                  onClick={() => finishEndGame(false)}
+                >
+                  <span className="flex flex-col items-center">
+                    <span>Pause this case</span>
+                    <span className="block text-sm opacity-80">
+                      This case waits for you, just as it is. You can resume it from Map Games.
+                    </span>
+                  </span>
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p id="coldtrail-end-game-desc" className="mt-2 text-fg">
+                You'll head back to Map Games.
+              </p>
+              <div className="mt-4">
+                <Button
+                  variant="secondary"
+                  data-testid="coldtrail-end-game-confirm"
+                  className="min-h-[48px] w-full"
+                  onClick={() => finishEndGame(false)}
+                >
+                  End game
+                </Button>
+              </div>
+            </>
+          )}
+          <Button
+            variant="ghost"
+            data-testid="coldtrail-end-game-keep-playing"
+            className="mt-3 min-h-[44px]"
+            onClick={closeEndChoice}
           >
-            <h2 id="coldtrail-end-game-title" className="text-2xl text-fg">
-              End the game?
-            </h2>
-            {!revealed ? (
-              <>
-                <p id="coldtrail-end-game-desc" className="mt-2 text-fg">
-                  What about the case you're solving right now?
-                </p>
-                <div className="mt-4 flex flex-col gap-2">
-                  <Button
-                    variant="secondary"
-                    data-testid="coldtrail-end-game-outright"
-                    className="min-h-[48px] w-full"
-                    onClick={() => finishEndGame(true)}
-                  >
-                    <span className="flex flex-col items-center">
-                      <span>End this case too</span>
-                      <span className="block text-sm opacity-80">
-                        This case is over. It won't count as solved, and you can't resume it.
-                      </span>
-                    </span>
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    data-testid="coldtrail-end-game-pause"
-                    className="min-h-[48px] w-full"
-                    onClick={() => finishEndGame(false)}
-                  >
-                    <span className="flex flex-col items-center">
-                      <span>Pause this case</span>
-                      <span className="block text-sm opacity-80">
-                        This case waits for you, just as it is. You can resume it from Map Games.
-                      </span>
-                    </span>
-                  </Button>
-                </div>
-              </>
-            ) : (
-              <>
-                <p id="coldtrail-end-game-desc" className="mt-2 text-fg">
-                  You'll head back to Map Games.
-                </p>
-                <div className="mt-4">
-                  <Button
-                    variant="secondary"
-                    data-testid="coldtrail-end-game-confirm"
-                    className="min-h-[48px] w-full"
-                    onClick={() => finishEndGame(false)}
-                  >
-                    End game
-                  </Button>
-                </div>
-              </>
-            )}
-            <Button
-              variant="ghost"
-              data-testid="coldtrail-end-game-keep-playing"
-              className="mt-3 min-h-[44px]"
-              onClick={closeEndChoice}
-            >
-              Keep playing
-            </Button>
-          </div>
-        </div>
+            Keep playing
+          </Button>
+        </ConfirmDialog>
       ) : null}
       {/* The shared footer rides in the page shell, in page flow
           below the play surface — never over the map or the cards. */}

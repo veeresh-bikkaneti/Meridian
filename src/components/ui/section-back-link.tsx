@@ -33,14 +33,27 @@ import type { MouseEvent } from "react";
 import { ArrowLeft } from "lucide-react";
 import { hashForScreen } from "@/lib/screen-hash";
 
-/** The Map Games section hash, from the one map in screen-hash.ts. */
-export const MAP_GAMES_HASH = hashForScreen("mapgames") ?? "#map-games";
-/** The Why Do We Learn This? section hash, same map. */
-export const SUBJECTS_HASH = hashForScreen("subjects") ?? "#why-learn";
+/**
+ * A section screen's hash, from the one map in screen-hash.ts.
+ * Both sections are in that map; a missing entry is a build-time
+ * wiring error, so fail loudly instead of repeating the map's
+ * values as fallbacks here.
+ */
+function sectionHash(screen: string): string {
+  const hash = hashForScreen(screen);
+  if (!hash) throw new Error(`screen-hash has no hash for screen "${screen}"`);
+  return hash;
+}
+
+/** The Map Games section hash. */
+export const MAP_GAMES_HASH = sectionHash("mapgames");
+/** The Why Do We Learn This? section hash. */
+export const SUBJECTS_HASH = sectionHash("subjects");
 
 function viteBaseUrl(): string {
-  const env = (import.meta as unknown as { env?: { BASE_URL?: string } }).env;
-  return env?.BASE_URL ?? "/";
+  // import.meta.env exists under Vite; under the node test runner
+  // it is undefined and the base is the site root.
+  return import.meta.env?.BASE_URL ?? "/";
 }
 
 function baseWithSlash(base: string): string {

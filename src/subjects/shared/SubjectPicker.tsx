@@ -67,7 +67,7 @@
  * settings re-deals this list under the store's full-access read);
  * the pills are simply there, and the tap guard holds.
  */
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import type { AgeGroup, SubjectCaseConfig, SubjectModule, SubjectProps } from "../kit/types.ts";
 import { SubjectCase } from "./SubjectCase";
 import { listReleasedSubjects } from "../kit/registry";
@@ -96,7 +96,7 @@ import { ProgressDashboard } from "./ProgressDashboard";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/ui/site-header";
 import { SUBJECTS_HASH, SectionBackLink } from "@/components/ui/section-back-link";
-import { alertDialogKeyDown } from "@/components/ui/alert-dialog-keys";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { Pill } from "@/components/ui/pill";
 import { ArrowRight, Atom, BookOpen, Calculator, FlaskConical, Globe2, Users, Zap, type LucideIcon } from "lucide-react";
@@ -217,7 +217,6 @@ export default function SubjectPicker({
   // continues straight into that subject. Null when no prompt
   // is owed.
   const [pendingSubject, setPendingSubject] = useState<SubjectModule | null>(null);
-  const agePromptRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let live = true;
@@ -280,7 +279,7 @@ export default function SubjectPicker({
     return () => clearInterval(id);
   }, [reducedMotion, released, band, opened]);
 
-  const loadAndOpen = (mod: SubjectModule) => {
+  const loadAndOpen = useCallback((mod: SubjectModule) => {
     setOpenFailed(null);
     withChunkTimeout(mod.load(), `${mod.title} puzzle screen`)
       .then((loaded) => {
@@ -289,7 +288,7 @@ export default function SubjectPicker({
       .catch(() => {
         setOpenFailed(mod.title);
       });
-  };
+  }, []);
 
   // The age prompt's continuation (PT-2): once a band is picked
   // (the profile status flips off unset through the change-event
@@ -301,21 +300,7 @@ export default function SubjectPicker({
     const mod = pendingSubject;
     setPendingSubject(null);
     loadAndOpen(mod);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pendingSubject, profileStatus]);
-
-  // Age prompt focus + Escape, the end-game dialog mechanics:
-  // focus moves into the prompt when it opens; Escape cancels
-  // with no write.
-  useEffect(() => {
-    if (!pendingSubject) return;
-    agePromptRef.current?.focus({ preventScroll: true });
-    const onDocumentKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPendingSubject(null);
-    };
-    document.addEventListener("keydown", onDocumentKeyDown);
-    return () => document.removeEventListener("keydown", onDocumentKeyDown);
-  }, [pendingSubject]);
+  }, [pendingSubject, profileStatus, loadAndOpen]);
 
   if (opened) {
     return (
@@ -622,40 +607,27 @@ export default function SubjectPicker({
           continues into the tapped subject (the continuation
           effect above). Cancel and Escape write nothing. */}
       {pendingSubject && profileStatus === "unset" ? (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
-          <div
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="age-prompt-title"
-            data-testid="age-prompt"
-            tabIndex={-1}
-            ref={agePromptRef}
-            className="mode-card w-full max-w-md p-5"
-            onKeyDown={(e) =>
-              alertDialogKeyDown(e, agePromptRef.current, document.activeElement, () =>
-                setPendingSubject(null),
-              )
-            }
-          >
-            <h2 id="age-prompt-title" className="text-2xl text-fg">
-              Pick your age first
-            </h2>
-            <p className="mt-2 text-fg">
-              Then {pendingSubject.title} starts right away.
-            </p>
-            <div className="mt-4">
-              <AgeBandControl runInProgress={bandChangeRunInProgress} />
-            </div>
-            <Button
-              variant="ghost"
-              data-testid="age-prompt-cancel"
-              className="mt-3 min-h-[44px]"
-              onClick={() => setPendingSubject(null)}
-            >
-              Not now
-            </Button>
+        <ConfirmDialog
+          title="Pick your age first"
+          titleId="age-prompt-title"
+          testId="age-prompt"
+          onClose={() => setPendingSubject(null)}
+        >
+          <p className="mt-2 text-fg">
+            Then {pendingSubject.title} starts right away.
+          </p>
+          <div className="mt-4">
+            <AgeBandControl runInProgress={bandChangeRunInProgress} />
           </div>
-        </div>
+          <Button
+            variant="ghost"
+            data-testid="age-prompt-cancel"
+            className="mt-3 min-h-[44px]"
+            onClick={() => setPendingSubject(null)}
+          >
+            Not now
+          </Button>
+        </ConfirmDialog>
       ) : null}
       {/* Age-profile footer entry — the shared SiteFooter (PR 3
           Step 3.3) carrying the same grown-ups link (same label,

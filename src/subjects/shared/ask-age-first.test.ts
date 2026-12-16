@@ -206,7 +206,7 @@ describe("the Why Learn path (amendment: the page asks itself)", () => {
     assert.ok(guardAt >= 0 && loadAt > guardAt, "the guard stands before the case load");
     assert.ok(open.includes("return;"), "an unset tap starts no case");
     assert.ok(
-      subjectPicker.includes('data-testid="age-prompt"'),
+      subjectPicker.includes('testId="age-prompt"'),
       "the prompt is a visible dialog the child can answer right there",
     );
     assert.ok(

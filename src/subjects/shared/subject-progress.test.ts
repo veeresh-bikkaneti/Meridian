@@ -456,8 +456,12 @@ const kitTypes = read("../kit/types.ts");
       "the deal reads this subject's solved ids from the store",
     );
     assert.ok(
-      subjectCase.includes("nextUnsolvedIndex("),
-      "Next puzzle advances to the next unsolved item, not the blind cycle",
+      subjectCase.includes("nextCaseOutcome("),
+      "Next puzzle goes through the shared next-case decision",
+    );
+    assert.ok(
+      read("./next-case.ts").includes("nextUnsolvedIndex("),
+      "the decision advances to the next unsolved item, not the blind cycle",
     );
     assert.ok(
       !subjectCase.includes("useState(0)"),

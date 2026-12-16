@@ -52,8 +52,18 @@ main `a27271e9` (PT-1 #731) in the extra fix round.
   end-game dialog lines adapted from GeoDetective's.
 - The progress dashboard sub-screen keeps its in-content back
   control and got no header link.
-- TrailScreen size and the source-pin test approach are left for a
-  follow-up story (owner review, Dec 15).
+- Tech-debt fix round (owner review, Dec 15): main merged in;
+  one shared ConfirmDialog (src/components/ui/confirm-dialog.tsx)
+  behind Cold Trail End game and the age prompt; the two
+  exhaustive-deps disables and the import.meta.env cast removed;
+  section hashes read from screen-hash.ts with no repeated
+  fallbacks; the subject no-wrap rule is a pure helper
+  (src/subjects/shared/next-case.ts) with a unit test that fails
+  if the end branch is removed; the flags e2e reads its set size
+  from the flag data. Still open: the duplicated Fit: validator
+  check across the five subject validators — its one clean home
+  is src/subjects/kit/validate-helpers.ts, outside this branch's
+  file fence, so it needs a fence exception or a follow-up.
 - The layout-overflow spec's Home nav ladder test A fails in this
   VM's font environment on main and branch alike (CI green on
   main); the touched screens' tests pass locally.

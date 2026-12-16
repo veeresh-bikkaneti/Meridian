@@ -126,10 +126,10 @@ import { recordDistinctWrong, typedWrongKey } from "./lose-reveal";
 import {
   clearBandSubjectProgress,
   firstUnsolvedIndex,
-  nextUnsolvedIndex,
   readSubjectProgress,
   recordUnitComplete,
 } from "./subject-progress";
+import { isBandComplete, nextCaseOutcome } from "./next-case";
 import { BandStartOverControl } from "./BandStartOverControl";
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel";
 import { createVoice } from "../../platform/audio/browser-voice.ts";
@@ -342,9 +342,10 @@ export function SubjectCase({
   // Read from the store at render, the same source nextCase
   // decides from, so the Next affordance and the end screen
   // can never disagree.
-  const bandComplete =
-    items.length > 0 &&
-    items.every((entry) => (readSubjectProgress()[subjectId] ?? []).includes(entry.id));
+  const bandComplete = isBandComplete(
+    items.map((entry) => entry.id),
+    readSubjectProgress()[subjectId] ?? [],
+  );
   const setFinished = bandComplete && !replay;
 
   // In-case Start over (Slice 3, D5): the confirm has already
@@ -567,19 +568,19 @@ export function SubjectCase({
     stopSupportPlayback();
     const solvedIds = readSubjectProgress()[subjectId] ?? [];
     // PT-2: solving the set's last puzzle ends on the shared
-    // end screen instead of wrapping back to puzzle 1. A replay
-    // (band already complete at deal time) advances as before.
-    if (!replay && items.length > 0 && items.every((entry) => solvedIds.includes(entry.id))) {
+    // end screen instead of wrapping back to puzzle 1 (the
+    // decision, replay included, is next-case.ts).
+    const outcome = nextCaseOutcome(
+      items.map((entry) => entry.id),
+      solvedIds,
+      index,
+      replay,
+    );
+    if (outcome.kind === "end") {
       setShowEnd(true);
       return;
     }
-    setIndex((i) =>
-      nextUnsolvedIndex(
-        items.map((entry) => entry.id),
-        solvedIds,
-        i,
-      ),
-    );
+    setIndex(outcome.index);
     setPicked(null);
     setLoseRevealed(false);
     setStageRevealAnswer(null);
