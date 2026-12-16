@@ -137,12 +137,18 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 703, ids: ["FW-10.5"], evidence: "kanban.json closes FW-10.5" },
   { pr: 706, ids: ["FW-10.6"], evidence: "kanban.json closes FW-10.6" },
   { pr: 713, ids: ["TD-17.2a"], evidence: "kanban.json closes TD-17.2a; the title carries TD-LINT-2, which the id pattern cannot see" },
-  { pr: 715, ids: ["FW-10.8"], evidence: "kanban.json closes FW-10.8" },
+  { pr: 715, ids: ["FW-10.8"], evidence: "kanban.json lists it on FW-10.8 (ref, hidden until released); the title carries ENV-FOREST-1, which the id pattern cannot see" },
   { pr: 716, ids: ["FW-10.9"], evidence: "kanban.json closes FW-10.9" },
   { pr: 717, ids: ["FW-10.13"], evidence: "kanban.json closes FW-10.13" },
   { pr: 720, ids: ["FW-10.13"], evidence: "kanban.json closes FW-10.13" },
   { pr: 721, ids: ["FW-10.12"], evidence: "kanban.json closes FW-10.12; it finishes the Map Games umbrella that #718 started" },
-  { pr: 724, ids: ["FW-10.10"], evidence: "kanban.json closes FW-10.10" },
+  { pr: 724, ids: ["FW-10.10"], evidence: "kanban.json lists it on FW-10.10 (ref, hidden until released); the title carries ENV-WATER-1, which the id pattern cannot see" },
+  { pr: 725, ids: ["FW-10.14"], evidence: "kanban.json closes FW-10.14; the title carries issue 680, which the id pattern cannot see" },
+  { pr: 727, ids: ["TD-17.2b"], evidence: "kanban.json closes TD-17.2b; the title carries TD-LINT-2b, which the id pattern cannot see" },
+  { pr: 731, ids: ["FW-09.3"], evidence: "kanban.json lists it on FW-09.3 (ref, in progress); the title carries PT-1, which the id pattern cannot see" },
+  { pr: 732, ids: ["FW-09.5"], evidence: "kanban.json lists it on FW-09.5 (ref); PT-3 geography under Map Games" },
+  { pr: 733, ids: ["FW-09.4"], evidence: "kanban.json lists it on FW-09.4 (ref, in progress); the title carries PT-2, which the id pattern cannot see" },
+  { pr: 734, ids: ["FW-09.6"], evidence: "kanban.json lists it on FW-09.6 (ref, in progress); PT-4 overlay rule" },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(

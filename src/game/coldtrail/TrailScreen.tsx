@@ -8,6 +8,8 @@ import { unitForLoopTarget } from "@/game/territory";
 import { preloadTerritory } from "@/game/territory-preload";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/ui/page-shell";
+import { MAP_GAMES_HASH, SectionBackLink, openSection } from "@/components/ui/section-back-link";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { FlagImg } from "@/components/ui/flag-img";
 import { flagEntry } from "@/lib/flag-registry";
@@ -133,6 +135,13 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
   };
   const caseHeadingRef = useRef<HTMLHeadingElement>(null);
   const resultHeadingRef = useRef<HTMLHeadingElement>(null);
+  // End game (PT-2, the GeoDetective control): the header button
+  // opens a choice dialog; mid-case the player picks the
+  // in-flight case's fate, neither a stray-tap default. The
+  // opener ref returns focus on a no-change close, the
+  // ResetHistory alertdialog pattern LoopScreen uses.
+  const [endChoiceOpen, setEndChoiceOpen] = useState(false);
+  const endGameOpenerRef = useRef<HTMLButtonElement | null>(null);
   const prevRevealedRef = useRef(false);
   const prevCaseIndexRef = useRef<number | null>(null);
   const prevDeckRef = useRef<string | null>(null);
@@ -194,6 +203,31 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
     if (el && typeof el.focus === "function") el.focus();
   }, []);
 
+  // No-change close returns focus to the End game opener; the
+  // dialog shell itself owns focus-in, the Tab trap and Escape.
+  const closeEndChoice = () => {
+    setEndChoiceOpen(false);
+    const opener = endGameOpenerRef.current;
+    if (opener && document.contains(opener)) {
+      requestAnimationFrame(() => {
+        if (document.contains(opener)) opener.focus({ preventScroll: true });
+      });
+    }
+  };
+
+  // End game lands on the Map Games section (PT-2): pausing
+  // leaves the case exactly as it stands — its progress is
+  // already in the deck store, and mount resume reopens it.
+  // Ending the case too discards it first (next case dealt,
+  // nothing recorded), the GeoDetective outright fate.
+  const finishEndGame = (discardCase: boolean) => {
+    if (discardCase) {
+      commit({ ...store, caseIndex: store.caseIndex + 1, current: freshProgress() });
+    }
+    setEndChoiceOpen(false);
+    openSection(MAP_GAMES_HASH);
+  };
+
   // One-time notice after a v1 save migrates (auto-placed rings are gone).
   useEffect(() => {
     if (takeLegacyMigrationNotice()) {
@@ -224,7 +258,15 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
         {/* The shared page shell: even the fail-closed branch carries
             the one Home control, top-left, where every other screen
             puts it. */}
-        <PageShell header={{ onHome: onLeave, status: null, mute: null }} width="narrow">
+        <PageShell
+          header={{
+            onHome: onLeave,
+            back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="coldtrail-back-to-map-games" />,
+            status: null,
+            mute: null,
+          }}
+          width="narrow"
+        >
           <h1 ref={caseHeadingRef} tabIndex={-1} className="mode-title mt-4 text-3xl text-fg">❄️ Cold Trail</h1>
           <p className="mt-4 text-fg" role="alert">
             The case files didn&rsquo;t load. No case to play right now.
@@ -531,12 +573,26 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
       <PageShell
         header={{
           onHome: onLeave,
+          back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="coldtrail-back-to-map-games" />,
           status: (
             <p data-testid="coldtrail-stars" className="text-sm text-fg" aria-label={`${store.stars} stars`}>
               ⭐ {store.stars}
             </p>
           ),
           mute: <SoundToggle testId="sound-toggle-trail" className="atlas-sound-toggle" />,
+          endGame: (
+            <Button
+              variant="secondary"
+              data-testid="coldtrail-end-game-button"
+              aria-label="End game"
+              className="min-h-[44px] min-w-[44px]"
+              onClick={() => setEndChoiceOpen(true)}
+              ref={endGameOpenerRef}
+            >
+              <span className="max-[359.5px]:hidden">End game</span>
+              <span className="hidden max-[359.5px]:inline">End</span>
+            </Button>
+          ),
         }}
         width="narrow"
       >
@@ -752,6 +808,82 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
             {theme.reveal.nextButton}
           </Button>
         </section>
+      ) : null}
+      {/* End game choice dialog (PT-2): the GeoDetective
+          alertdialog mechanics — focus moves into the dialog on
+          open, Esc means "no change", and focus returns to the
+          opener on a no-change close. Mid-case the player picks
+          the in-flight case's fate; with the case revealed a
+          single confirm ends the game. Either way the landing
+          is the Map Games section. */}
+      {endChoiceOpen ? (
+        <ConfirmDialog
+          title="End the game?"
+          titleId="coldtrail-end-game-title"
+          descriptionId="coldtrail-end-game-desc"
+          testId="coldtrail-end-game-dialog"
+          onClose={closeEndChoice}
+        >
+          {!revealed ? (
+            <>
+              <p id="coldtrail-end-game-desc" className="mt-2 text-fg">
+                What about the case you're solving right now?
+              </p>
+              <div className="mt-4 flex flex-col gap-2">
+                <Button
+                  variant="secondary"
+                  data-testid="coldtrail-end-game-outright"
+                  className="min-h-[48px] w-full"
+                  onClick={() => finishEndGame(true)}
+                >
+                  <span className="flex flex-col items-center">
+                    <span>End this case too</span>
+                    <span className="block text-sm opacity-80">
+                      This case is over. It won't count as solved, and you can't resume it.
+                    </span>
+                  </span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  data-testid="coldtrail-end-game-pause"
+                  className="min-h-[48px] w-full"
+                  onClick={() => finishEndGame(false)}
+                >
+                  <span className="flex flex-col items-center">
+                    <span>Pause this case</span>
+                    <span className="block text-sm opacity-80">
+                      This case waits for you, just as it is. You can resume it from Map Games.
+                    </span>
+                  </span>
+                </Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p id="coldtrail-end-game-desc" className="mt-2 text-fg">
+                You'll head back to Map Games.
+              </p>
+              <div className="mt-4">
+                <Button
+                  variant="secondary"
+                  data-testid="coldtrail-end-game-confirm"
+                  className="min-h-[48px] w-full"
+                  onClick={() => finishEndGame(false)}
+                >
+                  End game
+                </Button>
+              </div>
+            </>
+          )}
+          <Button
+            variant="ghost"
+            data-testid="coldtrail-end-game-keep-playing"
+            className="mt-3 min-h-[44px]"
+            onClick={closeEndChoice}
+          >
+            Keep playing
+          </Button>
+        </ConfirmDialog>
       ) : null}
       {/* The shared footer rides in the page shell, in page flow
           below the play surface — never over the map or the cards. */}

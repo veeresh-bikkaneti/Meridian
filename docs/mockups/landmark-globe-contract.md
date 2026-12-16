@@ -6,7 +6,7 @@ Values are the final constants in `docs/mockups/landmark-globe.html` after the S
 
 | Setting | Value |
 | --- | --- |
-| Globe texture | `src/assets/home-v5/globe-texture.webp` (1600 x 800, equirectangular), unchanged |
+| Globe texture | Retired 2026-12-11 (accuracy law): the parchment `globe-texture.webp` pictured continents at wrong longitudes and was deleted; both globes now wear the Natural Earth land-110m skin (`src/lib/home-globe/shelf-globe.ts`) |
 | Globe radius | 1 |
 | Sphere segments | full 64 x 48; small 32 x 24 |
 | Small globe below | 280 px mount width |

@@ -132,7 +132,27 @@
     "open": false
   },
   "721": {
-    "merged": false,
-    "open": true
+    "merged": true,
+    "open": false
+  },
+  "725": {
+    "merged": true,
+    "open": false
+  },
+  "731": {
+    "merged": true,
+    "open": false
+  },
+  "732": {
+    "merged": true,
+    "open": false
+  },
+  "733": {
+    "merged": true,
+    "open": false
+  },
+  "734": {
+    "merged": true,
+    "open": false
   }
 }

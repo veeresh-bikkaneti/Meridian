@@ -1,7 +1,7 @@
 {
  "schemaVersion": 2,
- "asOf": "2026-12-12",
- "mainSha": "d191a84efc0133c545f23f662b8cc04c60d0861b",
+ "asOf": "2026-12-14",
+ "mainSha": "45d39930f30789201eee7afe883eca502dc7d8eb",
  "sources": [
   "handover-docs/HANDOVER.md",
   "handover-docs/plan/",
@@ -407,12 +407,17 @@
    "prompts": [],
    "subtasks": [
     "prod-live.walk-fixes",
-    "prod-live.open-issues"
+    "prod-live.open-issues",
+    "prod-live.geodetective-pointing",
+    "prod-live.section-back-and-end",
+    "prod-live.geography-under-map-games",
+    "prod-live.overlay-rule",
+    "prod-live.pt2-tidy-up"
    ],
    "rollup": {
     "col": "Backlog",
-    "done": 0,
-    "total": 2
+    "done": 4,
+    "total": 7
    }
   },
   {
@@ -436,12 +441,13 @@
     "prod-grow.water-watershed",
     "prod-grow.wildlife",
     "prod-grow.map-games",
-    "prod-grow.flags"
+    "prod-grow.flags",
+    "prod-grow.pick-flag"
    ],
    "rollup": {
     "col": "In progress",
-    "done": 3,
-    "total": 13
+    "done": 5,
+    "total": 14
    }
   },
   {
@@ -462,7 +468,7 @@
    ],
    "rollup": {
     "col": "Backlog",
-    "done": 2,
+    "done": 3,
     "total": 6
    }
   }
@@ -2881,11 +2887,13 @@
    "story": "arch-guardrails",
    "title": "Let other code reach the map only through its front door",
    "lane": "architecture",
-   "col": "Backlog",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
-   "owns": [],
+   "owns": [
+    "src/map/index.ts"
+   ],
    "ownsStatus": "partial",
    "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
    "dependsOn": [
@@ -2893,10 +2901,16 @@
    ],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 727,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/727"
+    }
+   ],
    "issues": [],
    "branches": [],
-   "evidence": "Not started.",
+   "evidence": "Done: #727 merged. The map now has one front door (src/map/index.ts), every outside import uses it, and the lint also checks typeof import(...) type queries.",
    "v1": {
     "index": 47,
     "id": "map-entry",
@@ -3028,7 +3042,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Built and merged, hidden until released: players cannot open it yet. Three replacement tricks for ages 10 to 18 are in an open draft change.",
+   "evidence": "Built and merged, hidden until released: players cannot open it yet. Three replacement tricks for ages 10 to 18 merged 2026-12-12, also hidden.",
    "v1": {
     "index": 51,
     "id": "mental-math",
@@ -3161,22 +3175,24 @@
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
-   "owns": [],
-   "ownsStatus": "partial",
-   "ownsNote": "No files on main yet: the subject files arrive when the open draft change merges.",
+   "owns": [
+    "src/subjects/forest-cruiser/"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
    "prs": [
     {
      "number": 715,
-     "role": "closes",
+     "role": "ref",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/715"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Open draft change; hidden until released, so players cannot open it yet.",
+   "evidence": "Built and merged 2026-12-13, hidden until released: players cannot open it yet.",
    "v1": {
     "index": 55,
     "id": "forest-cruiser",
@@ -3209,7 +3225,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Open draft change; hidden until released, so players cannot open it yet.",
+   "evidence": "Open draft change, waiting on fixes from review; hidden until released, so players cannot open it yet.",
    "v1": {
     "index": 56,
     "id": "field-maps",
@@ -3227,22 +3243,24 @@
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
-   "owns": [],
-   "ownsStatus": "partial",
-   "ownsNote": "No files on main yet: the subject files arrive when the open draft change merges.",
+   "owns": [
+    "src/subjects/water-watershed/"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
    "prs": [
     {
      "number": 724,
-     "role": "closes",
+     "role": "ref",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/724"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Open draft change; hidden until released, so players cannot open it yet.",
+   "evidence": "Built and merged 2026-12-12, hidden until released: players cannot open it yet.",
    "v1": {
     "index": 57,
     "id": "water-watershed",
@@ -3275,7 +3293,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Not started: the rule that held this subject back is being lifted in an open docs change.",
+   "evidence": "Not started, but no longer blocked: the rule that held this subject back was lifted 2026-12-12, so it is ready to build.",
    "v1": {
     "index": 58,
     "id": "wildlife",
@@ -3289,13 +3307,16 @@
    "story": "prod-grow",
    "title": "Map Games on the home page: one card that opens every map game, with an accurate globe",
    "lane": "product",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
-   "owns": [],
-   "ownsStatus": "partial",
-   "ownsNote": "No files yet: this work creates them.",
+   "owns": [
+    "src/components/map-games-shelf.tsx",
+    "src/components/map-games-host.tsx"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
@@ -3313,7 +3334,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "First part merged and live 2026-12-12 (home card, lazy shelf, accurate globe); the globe and navigation clean-up is in an open draft change.",
+   "evidence": "Merged and live 2026-12-13: one Open Map Games card on Home, a shelf that opens each map game, Done and Back return to the shelf, and the Home globe now matches the shelf.",
    "v1": {
     "index": 59,
     "id": "map-games",
@@ -3358,6 +3379,210 @@
     "index": 60,
     "id": "flags",
     "title": "Twenty-five more country flags for the flag games",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.geodetective-pointing",
+   "num": "FW-09.3",
+   "story": "prod-live",
+   "title": "Fix GeoDetective pointing: the direction word and arrow, the pin landing where you tap, the page jump after a guess, and Holmes catching taps on the map",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 731,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/731"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged and live in PR #731 (2026-12-15): the GeoDetective direction word and arrow match the flat map, the pin lands where you tap, confirming a guess no longer scrolls the page, and taps where Holmes stands place a guess.",
+   "v1": {
+    "index": 62,
+    "id": "geodetective-pointing",
+    "title": "Fix GeoDetective pointing: the direction word and arrow, the pin landing where you tap, the page jump after a guess, and Holmes catching taps on the map",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.section-back-and-end",
+   "num": "FW-09.4",
+   "story": "prod-live",
+   "title": "Give every game a way back to its section and a clear end screen, and fix the two Why Do We Learn This? first-visit problems",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 733,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/733"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged and live in PR #733 (2026-12-16): one shared section back link on every game screen, Cold Trail End game, one shared end screen for the flag set and subject puzzles instead of a silent restart, a first-visit age prompt that continues into the tapped subject, internal Fit: reviewer notes removed from player-visible leads, and game headers that fit 320px. Leftover tidy-up is tracked on FW-09.7.",
+   "v1": {
+    "index": 63,
+    "id": "section-back-and-end",
+    "title": "Give every game a way back to its section and a clear end screen, and fix the two Why Do We Learn This? first-visit problems",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.geography-under-map-games",
+   "num": "FW-09.5",
+   "story": "prod-live",
+   "title": "Put all geography under Map Games: Pick the flag and Capitals and Flags as their own cards, clear deck wording, and greetings that fit every subject",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 732,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/732"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged and live in PR #732 (2026-12-15): Pick the flag and Capitals & Flags are their own cards on the Map Games shelf, one clear deck line, the storyteller moved to the shelf, and puzzle and tour lines that greet every subject.",
+   "v1": {
+    "index": 64,
+    "id": "geography-under-map-games",
+    "title": "Put all geography under Map Games: Pick the flag and Capitals and Flags as their own cards, clear deck wording, and greetings that fit every subject",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.overlay-rule",
+   "num": "FW-09.6",
+   "story": "prod-live",
+   "title": "Show one welcome prompt at a time, keep pop-ups and figures off headings and controls, and open the grown-ups age panel as a dialog",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 734,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/734"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged and live in PR #734 (2026-12-16): one welcome prompt at a time (the shelf greeting waits behind the first-visit queue), prompts sit below the header instead of covering headings and controls, the celebration figure sits inside its card above the title, and 'Who plays most?' opens as a centred dialog with a close control; Escape and the Tab trap keep working after a backdrop click.",
+   "v1": {
+    "index": 65,
+    "id": "overlay-rule",
+    "title": "Show one welcome prompt at a time, keep pop-ups and figures off headings and controls, and open the grown-ups age panel as a dialog",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.pt2-tidy-up",
+   "num": "FW-09.7",
+   "story": "prod-live",
+   "title": "Tidy up: one shared Fit-note check and behaviour tests for the section back link",
+   "lane": "product",
+   "col": "Backlog",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [
+    "prod-live.section-back-and-end"
+   ],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 733,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/733"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Backlog, not started. Follow-up from the PR #733 review (2026-12-16): (a) the Fit: reviewer-note check is copy-pasted in the five subject validators (chemistry, physics, math, mental-math, general-knowledge) and should live once in src/subjects/kit/validate-helpers.ts; (b) the section back link tests in src/**/section-back-link.test.ts pin source text and should test behaviour instead; (c) a unit test should prove SubjectCase shows the end screen after the last case, which today only the e2e tests catch; (d) optionally fix the stale branch-status note that names a27271e9.",
+   "v1": {
+    "index": 66,
+    "id": "pt2-tidy-up",
+    "title": "Tidy up: one shared Fit-note check and behaviour tests for the section back link",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-grow.pick-flag",
+   "num": "FW-10.14",
+   "story": "prod-grow",
+   "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [
+    "src/game/flags/",
+    "src/components/flags/",
+    "src/routes/flags.tsx"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 725,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/725"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged and live 2026-12-13 at /flags: a country or state is named, and the player picks its flag from four cards. Players open it from the \"Pick the flag — the Capitals & Flags card game\" link on the pack shelf inside GeoDetective and Cold Trail, not from Home.",
+   "v1": {
+    "index": 61,
+    "id": "pick-flag",
+    "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
     "dep": ""
    }
   }

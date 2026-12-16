@@ -1,5 +1,6 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
 import { openMapGames, serveBuiltArtifact } from "./helpers";
+import { SHELF_TITLE_ID } from "../../src/components/map-games-shelf-title";
 
 /**
  * Map Games umbrella (owner-approved council verdict B + Style 1
@@ -50,6 +51,27 @@ async function seedBand(context: BrowserContext) {
   );
 }
 
+/** PT-4: the shelf greeting waits behind the first-visit queue, so
+ * greeting tests seed the queue as answered (tour seen, read-aloud
+ * picked, full map so no Scout notice). */
+async function seedFirstVisitDone(context: BrowserContext) {
+  await context.addInitScript(() => {
+    window.localStorage.setItem("meridian.tutorialSeen", "1");
+    window.localStorage.setItem(
+      "meridian.readAloudPref.v1",
+      JSON.stringify({
+        schemaVersion: 1,
+        value: "sometimes",
+        updatedAt: new Date().toISOString(),
+      }),
+    );
+    window.localStorage.setItem(
+      "meridian:map-mode",
+      JSON.stringify({ mode: "full", source: "user", setAt: Date.now() }),
+    );
+  });
+}
+
 async function openHome(page: Page) {
   await page.goto(APP_URL);
   await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
@@ -58,14 +80,14 @@ async function openHome(page: Page) {
 test("Home: umbrella card replaces the four map cards, order holds", async ({ page }) => {
   await openHome(page);
   const card = page.getByTestId("map-games-card");
-  await expect(card).toContainText("Expeditions Map · GeoDetective · Cold Trail · Review my misses");
+  await expect(card).toContainText("Expeditions Map · GeoDetective · Cold Trail · Capitals & Flags · Pick the flag · Review my misses");
+  await expect(card).toContainText("Six map games");
   await expect(page.getByTestId("home-card-why-learn")).toBeVisible();
   await expect(page.getByTestId("journal-card")).toBeVisible();
   await expect(page.getByTestId("grownups-card")).toBeVisible();
-  // The four games no longer sit on Home, and Capitals has no door.
+  // The games no longer sit on Home as their own cards.
   await expect(page.getByRole("button", { name: "GeoDetective: Solve a mystery" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Cold Trail: Start the trail" })).toHaveCount(0);
-  await expect(page.getByText("Capitals & Flags")).toHaveCount(0);
   // DOM order: Map Games before Why Learn before Journal before grown-ups.
   const order = await page.evaluate(() => {
     const ids = ["map-games-card", "home-card-why-learn", "journal-card", "grownups-card"];
@@ -81,21 +103,69 @@ test("Home: umbrella card replaces the four map cards, order holds", async ({ pa
   expect(Math.abs(mapBox!.width - whyBox!.width)).toBeLessThanOrEqual(1);
 });
 
-test("Shelf: four cards, globe hero, no Capitals card, Back to Home", async ({ page }) => {
+test("Shelf: geography cards, globe hero, Capitals and Pick the flag cards, Back to Home", async ({ page }) => {
   await openHome(page);
   await openMapGames(page);
   await expect(page).toHaveURL(/#map-games$/);
   await expect(page.getByRole("heading", { name: "Pick your map game" })).toBeVisible();
   await expect(page.getByTestId("shelf-globe")).toBeVisible();
-  for (const id of ["shelf-expeditions", "shelf-geodetective", "shelf-coldtrail", "shelf-review"]) {
+  for (const id of ["shelf-expeditions", "shelf-geodetective", "shelf-coldtrail", "shelf-capitals", "shelf-pick-flag", "shelf-review"]) {
     await expect(page.getByTestId(id)).toBeVisible();
   }
   await expect(page.getByTestId("shelf-review")).toContainText("Places you missed on the map");
-  await expect(page.getByText("Capitals & Flags")).toHaveCount(0);
+  await expect(page.getByTestId("shelf-capitals")).toContainText("Capitals & Flags");
+  await expect(page.getByTestId("shelf-pick-flag")).toContainText("Pick the flag");
   await expect(page.getByTestId("challenge-a-friend")).toBeVisible();
   await page.getByTestId("shelf-back").click();
   await expect(page.getByTestId("map-games-card")).toBeVisible();
   await expect(page).toHaveURL(/#home$/);
+});
+
+test("Header MAP GAMES nav opens the shelf, not a scroll to the card", async ({ page }) => {
+  await openHome(page);
+  await page.getByRole("button", { name: "MAP GAMES", exact: true }).click();
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#map-games$/);
+});
+
+test("Expeditions from shelf: End game Done returns to the shelf", async ({ page, context }) => {
+  await seedBand(context);
+  await openHome(page);
+  await openMapGames(page);
+  await page.getByRole("button", { name: /Play the globe/ }).click();
+  await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "End game" }).click();
+  const dialog = page.getByRole("dialog", { name: "Game summary" });
+  await expect(dialog).toBeVisible({ timeout: 30_000 });
+  await dialog.getByRole("button", { name: "Done" }).click();
+  // Done lands where Back would: the shelf the run was opened from.
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#map-games$/);
+  // Focus lands on the shelf heading, not body (the summary's Done
+  // button is destroyed with the dialog).
+  await expect(page.locator(`#${SHELF_TITLE_ID}`)).toBeFocused({ timeout: 10_000 });
+});
+
+test("GeoDetective from shelf: summary Done returns to the shelf", async ({ page, context }) => {
+  await seedBand(context);
+  await openHome(page);
+  await openMapGames(page);
+  await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
+  await expect(page.getByRole("heading", { name: "GeoDetective" })).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#geodetective$/);
+  // End the session mid-case; the summary's Done is the end-of-flow
+  // exit that must keep the shelf flag.
+  await page.getByTestId("end-game-button").click();
+  await expect(page.getByTestId("end-game-dialog")).toBeVisible({ timeout: 15_000 });
+  await page.getByTestId("end-game-pause").click();
+  const summary = page.getByTestId("loop-session-summary");
+  await expect(summary).toBeVisible({ timeout: 15_000 });
+  await summary.getByRole("button", { name: "Done" }).click();
+  // Done lands where Back would: the shelf the case was opened from,
+  // not Home.
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page).toHaveURL(/#map-games$/);
+  await expect(page.locator(`#${SHELF_TITLE_ID}`)).toBeFocused({ timeout: 10_000 });
 });
 
 test("Shelf deep link opens the shelf; header Home goes Home", async ({ page }) => {
@@ -351,4 +421,73 @@ test("Challenge fragment is never intercepted by the shelf route", async ({ page
   await page.goto(`${APP_URL}#c=mc1.not-a-real-challenge`);
   await expect(page.getByTestId("map-games-card")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("map-games-shelf")).toHaveCount(0);
+});
+
+test("Shelf greeting bubble covers no heading, tags, globe, or shelf card", async ({ page, context }) => {
+  await seedBand(context);
+  await seedFirstVisitDone(context);
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await openHome(page);
+    await openMapGames(page);
+    await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+    const bubble = page.getByTestId("storyteller-home-bubble");
+    if ((await bubble.count()) === 0) {
+      await page.getByRole("button", { name: "The storyteller", exact: true }).click();
+    }
+    await expect(bubble).toBeVisible({ timeout: 30_000 });
+    const overlaps = await page.evaluate(() => {
+      const b = document
+        .querySelector('[data-testid="storyteller-home-bubble"]')!
+        .getBoundingClientRect();
+      const hit = (r: DOMRect) =>
+        b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom;
+      const named: [string, Element | null][] = [
+        ["shelf heading", document.querySelector(".mg-shelf-title")],
+        ["region tags", document.querySelector(".mg-hero-tags")],
+        ["globe", document.querySelector('[data-testid="shelf-globe"]')],
+      ];
+      const out = named
+        .filter(([, el]) => !el || hit(el.getBoundingClientRect()))
+        .map(([name, el]) => (el ? name : `${name} missing`));
+      document.querySelectorAll(".mg-shelf-grid .hv5-card").forEach((el, i) => {
+        if (hit(el.getBoundingClientRect())) out.push(`shelf card ${i}`);
+      });
+      return out;
+    });
+    expect(overlaps, `bubble overlap at ${width}px`).toEqual([]);
+    await page.goto(APP_URL);
+  }
+});
+
+test("Shelf greeting coming and going never moves the State button", async ({
+  page,
+  context,
+}) => {
+  await seedBand(context);
+  await seedFirstVisitDone(context);
+  // Jan 6 deals the longest greeting in the rotation (day 6 % 6 = 0),
+  // so the reserve is pinned at its worst case every run.
+  await page.clock.setFixedTime(new Date("2026-01-06T12:00:00"));
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await openHome(page);
+    await openMapGames(page);
+    const bubble = page.getByTestId("storyteller-home-bubble");
+    await expect(bubble).toBeVisible({ timeout: 30_000 });
+    const stateY = () =>
+      page.evaluate(() => {
+        const btn = [...document.querySelectorAll("button")].find((b) =>
+          b.textContent?.includes("Choose a state"),
+        )!;
+        return btn.getBoundingClientRect().y + window.scrollY;
+      });
+    const withBubble = await stateY();
+    await page
+      .getByRole("button", { name: "Dismiss the storyteller's greeting" })
+      .click();
+    await expect(bubble).toHaveCount(0);
+    expect(await stateY(), `State button moved at ${width}px`).toBe(withBubble);
+    await page.goto(APP_URL);
+  }
 });

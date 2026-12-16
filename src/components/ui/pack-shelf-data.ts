@@ -56,6 +56,14 @@ export type PackEditionId = "geodetective" | "coldtrail";
 /** The core deck's id in selection and chip test ids. */
 export const CORE_DECK_ID = "all";
 
+/**
+ * The core deck's player-facing name, one source for every surface
+ * (PT-3): "Every case" is accurate in both editions — GeoDetective's
+ * core deck contains the pack cases, Cold Trail's core chip totals
+ * its two separate deck files.
+ */
+export const CORE_DECK_LABEL = "Every case";
+
 /** The one pack that ships in v1 (docs/story-packs.md section 0, ruling 4). */
 export const FIRST_PACK_ID = "capitals";
 
@@ -147,14 +155,14 @@ function categoryLabel(category: string, packId: string): { label: string; glyph
 /**
  * The shelf-vocabulary label for one deck, by deck id. Accepts either
  * vocabulary: the loop store's core id ("core") and the shelf's
- * ("all") both read "All cases"; a pack id reads through the same
+ * ("all") both read CORE_DECK_LABEL; a pack id reads through the same
  * category-label logic the chips use, so a deck is called the same
  * thing wherever it is named. The case screen uses this to name the
  * OPEN case's deck (issue #336): the caller derives the id from the
  * open case itself, never from the player's pick.
  */
 export function deckLabelForId(deckId: string): string {
-  if (deckId === CORE_DECK_ID || deckId === LOOP_CORE_DECK_ID) return "All cases";
+  if (deckId === CORE_DECK_ID || deckId === LOOP_CORE_DECK_ID) return CORE_DECK_LABEL;
   return categoryLabel(deckId, deckId).label;
 }
 
@@ -164,8 +172,8 @@ export function deckLabelForId(deckId: string): string {
  * total — by construction, not by the callers agreeing:
  * - GeoDetective's pack deals a subset of the core deck (manifest loop
  *   indexes into it), so its total is clamped to the core total and
- *   "All cases" IS the core total.
- * - Cold Trail's two decks are disjoint files, so "All cases" is their
+ *   the core chip IS the core total.
+ * - Cold Trail's two decks are disjoint files, so the core chip is their
  *   sum and each deck's own count sits under it.
  */
 export function resolveDeckCounts(input: {
@@ -217,7 +225,7 @@ export function buildDeckList(input: {
   const decks: PackDeckView[] = [
     {
       id: CORE_DECK_ID,
-      label: "All cases",
+      label: CORE_DECK_LABEL,
       glyph: "📁",
       star: false,
       closed:

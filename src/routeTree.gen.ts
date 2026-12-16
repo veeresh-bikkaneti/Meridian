@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BoardRouteImport } from './routes/board'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CreditsRouteImport } from './routes/credits'
+import { Route as FlagsRouteImport } from './routes/flags'
 import { Route as KanbanRouteImport } from './routes/kanban'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
@@ -36,6 +37,11 @@ const ContactRoute = ContactRouteImport.update({
 const CreditsRoute = CreditsRouteImport.update({
   id: '/credits',
   path: '/credits',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FlagsRoute = FlagsRouteImport.update({
+  id: '/flags',
+  path: '/flags',
   getParentRoute: () => rootRouteImport,
 } as any)
 const KanbanRoute = KanbanRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/board': typeof BoardRoute
   '/contact': typeof ContactRoute
   '/credits': typeof CreditsRoute
+  '/flags': typeof FlagsRoute
   '/kanban': typeof KanbanRoute
   '/privacy': typeof PrivacyRoute
   '/api/contact': typeof ApiContactRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/board': typeof BoardRoute
   '/contact': typeof ContactRoute
   '/credits': typeof CreditsRoute
+  '/flags': typeof FlagsRoute
   '/kanban': typeof KanbanRoute
   '/privacy': typeof PrivacyRoute
   '/api/contact': typeof ApiContactRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/board': typeof BoardRoute
   '/contact': typeof ContactRoute
   '/credits': typeof CreditsRoute
+  '/flags': typeof FlagsRoute
   '/kanban': typeof KanbanRoute
   '/privacy': typeof PrivacyRoute
   '/api/contact': typeof ApiContactRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/board'
     | '/contact'
     | '/credits'
+    | '/flags'
     | '/kanban'
     | '/privacy'
     | '/api/contact'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/board'
     | '/contact'
     | '/credits'
+    | '/flags'
     | '/kanban'
     | '/privacy'
     | '/api/contact'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/board'
     | '/contact'
     | '/credits'
+    | '/flags'
     | '/kanban'
     | '/privacy'
     | '/api/contact'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   BoardRoute: typeof BoardRoute
   ContactRoute: typeof ContactRoute
   CreditsRoute: typeof CreditsRoute
+  FlagsRoute: typeof FlagsRoute
   KanbanRoute: typeof KanbanRoute
   PrivacyRoute: typeof PrivacyRoute
   ApiContactRoute: typeof ApiContactRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/credits'
       fullPath: '/credits'
       preLoaderRoute: typeof CreditsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/flags': {
+      id: '/flags'
+      path: '/flags'
+      fullPath: '/flags'
+      preLoaderRoute: typeof FlagsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/kanban': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   BoardRoute: BoardRoute,
   ContactRoute: ContactRoute,
   CreditsRoute: CreditsRoute,
+  FlagsRoute: FlagsRoute,
   KanbanRoute: KanbanRoute,
   PrivacyRoute: PrivacyRoute,
   ApiContactRoute: ApiContactRoute,

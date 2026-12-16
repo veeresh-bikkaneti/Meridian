@@ -17,9 +17,14 @@ Policies recorded at curation:
   standard Public Domain Mark URL
   (https://creativecommons.org/publicdomain/mark/1.0/) in the machine
   record (`scripts/packs/capitals/flags/registry.json`).
-- **Size cap:** the design's hard cap is 20,480 bytes per file
-  (DESIGN.md §8.4; raised from 10,240 by the owner on 2026-12-11,
-  issue #680, inside the unchanged 400,000-byte total budget).
+- **Size cap:** the design's hard cap is 36,456 bytes per file
+  (DESIGN.md §8.4; raised from 10,240 to 20,480 by the owner on
+  2026-12-11, issue #680, inside the then-unchanged 400,000-byte
+  total budget; raised again on 2026-12-14 with the total budget
+  to 492,276 bytes to ship the three remaining country flags —
+  Mexico, Spain and Ecuador — so every country flag is present.
+  The 12 remaining size-held US state flags and licence-held
+  Mississippi stay flagless, table 2).
   Detailed state seals and coats of arms run 100–644 KB of genuine
   path data on Commons, and no faithful simplified rendition is
   published for them (Flagpedia serves the Commons vectors as-is;
@@ -51,10 +56,10 @@ Policies recorded at curation:
   round for the same reason — and the four replacements that
   shipped are Dhaka, Algiers, Quito and Tunis, Tunis taking Kuala
   Lumpur's slot, so all 16 country cases are accounted for.
-  Ecuador's verified flag is 279,145 bytes (coat of arms), so
-  Ecuador is flagless on size (table 2).
+  Ecuador's verified flag source is 279,145 bytes (coat of arms);
+  it shipped on 2026-12-14 under the raised cap above.
 
-## 1. Shipped flags (94, 398822 bytes total)
+## 1. Shipped flags (97, 489506 bytes total)
 
 | flagKey | Land | Commons file | Licence | Bytes |
 |---|---|---|---|---|
@@ -74,8 +79,10 @@ Policies recorded at curation:
 | `de` | Germany | [File:Flag of Germany.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg) | Public domain | 502 |
 | `dk` | Denmark | [File:Flag of Denmark.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Denmark.svg) | Public domain | 186 |
 | `dz` | Algeria | [File:Flag of Algeria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Algeria.svg) | Public domain | 311 |
+| `ec` | Ecuador | [File:Flag of Ecuador.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ecuador.svg) | Public domain | 33407 |
 | `ee` | Estonia | [File:Flag of Estonia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Estonia.svg) | Public domain | 183 |
 | `eg` | Egypt | [flags/eg.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg) | MIT (lipis/flag-icons rendition) | 8717 |
+| `es` | Spain | [File:Flag of Spain.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg) | Public domain | 30858 |
 | `et` | Ethiopia | [File:Flag of Ethiopia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ethiopia.svg) | Public domain | 864 |
 | `fi` | Finland | [File:Flag of Finland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Finland.svg) | Public domain | 241 |
 | `fr` | France | [File:Flag of France.svg](https://commons.wikimedia.org/wiki/File:Flag_of_France.svg) | Public domain | 193 |
@@ -94,6 +101,7 @@ Policies recorded at curation:
 | `jp` | Japan | [File:Flag of Japan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Japan.svg) | Public domain | 209 |
 | `kr` | South Korea | [File:Flag of South Korea.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg) | Public domain | 589 |
 | `ma` | Morocco | [File:Flag of Morocco.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg) | Public domain | 264 |
+| `mx` | Mexico | [File:Flag of Mexico.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg) | Public domain | 26419 |
 | `ng` | Nigeria | [File:Flag of Nigeria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg) | Public domain | 201 |
 | `nl` | Netherlands | [File:Flag of the Netherlands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg) | Public domain | 223 |
 | `no` | Norway | [File:Flag of Norway.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg) | Public domain | 319 |
@@ -153,13 +161,10 @@ Policies recorded at curation:
 | `vn` | Vietnam | [File:Flag of Vietnam.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg) | Public domain | 283 |
 | `za` | South Africa | [File:Flag of South Africa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg) | Public domain | 630 |
 
-## 2. Flagless lands (16) — recorded, never silent
+## 2. Flagless lands (13) — recorded, never silent
 
 | flagKey | Reason |
 |---|---|
-| `ec` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Ecuador.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 36456 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
-| `es` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Spain.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 34340 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
-| `mx` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Mexico.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 22658 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
 | `us-fl` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Florida.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 29023 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
 | `us-id` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Idaho.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 27699 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |
 | `us-il` | Licence-verified on Wikimedia Commons (Public domain; File:Flag of Illinois.svg). SVG optimisation rescue attempted 2026-12-11: the smallest faithful optimised file is 21072 bytes, still over the 20 KB/flag design cap (20,480 bytes, raised by the owner on 2026-12-11; detailed seal/arms path data). Stays flagless until the owner revisits the cap or the total budget. |

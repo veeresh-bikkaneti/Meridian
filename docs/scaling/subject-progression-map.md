@@ -40,6 +40,12 @@ chain ends at chemistry. Environment links stay on earth, water, weather,
 energy, materials and maps; no living-things content (plants, animals,
 ecosystems, the body) slips in through them.
 
+**Lifted for Wildlife (owner, 2026-12-12).** The no-biology restriction no
+longer blocks the NCF-Envirothon Wildlife subject. Wildlife and its required
+wildlife and biology content are built like the other four Envirothon
+subjects. The math → physics → chemistry chain and every other subject keep
+their own content screens.
+
 ## Every unit carries four fields
 
 | Field | What it says |

@@ -29,6 +29,7 @@ import { calendarDate } from "@/game/daily";
 import { Button } from "@/components/ui/button";
 import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
 import { PageShell } from "@/components/ui/page-shell";
+import { MAP_GAMES_HASH, SectionBackLink } from "@/components/ui/section-back-link";
 import { ErrorScreen } from "@/components/ui/error-screen";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { ShareButton } from "@/components/ui/share-button";
@@ -313,7 +314,7 @@ function dealActiveDeck(
  */
 function deckFallbackNoticeText(pickedDeckId: string): string {
   const packLabel = deckLabelForId(pickedDeckId);
-  return `${packLabel} couldn’t load just now — this case is from All cases instead. Your next case will try ${packLabel} again.`;
+  return `${packLabel} couldn’t load just now — this case is from ${deckLabelForId(LOOP_CORE_DECK_ID)} instead. Your next case will try ${packLabel} again.`;
 }
 
 /**
@@ -328,7 +329,8 @@ function deckFallbackNoticeText(pickedDeckId: string): string {
  * from the player's pick, which steers the NEXT deal.
  */
 function caseSourceText(openCaseDeckId: string): string {
-  if (openCaseDeckId === LOOP_CORE_DECK_ID) return "This case is from All cases.";
+  if (openCaseDeckId === LOOP_CORE_DECK_ID)
+    return `This case is from ${deckLabelForId(LOOP_CORE_DECK_ID)}.`;
   return `This case is from your ${deckLabelForId(openCaseDeckId)} deck.`;
 }
 
@@ -356,9 +358,14 @@ function rollbackDeal(
 
 export function LoopScreen({
   onLeave,
+  onDone,
   onCelebrate,
 }: {
   onLeave: () => void;
+  /** End-of-flow Done (summary): returns to the opening screen —
+   *  the Map Games shelf for a shelf-opened session. Header Home
+   *  stays onLeave and goes straight Home. */
+  onDone: () => void;
   /**
    * Celebration overlay trigger (owned by GameApp): the 387-cycle
    * Legendary overlay and the first-ever-win Parade overlay.
@@ -927,16 +934,13 @@ export function LoopScreen({
 
   return (
     <div className="mode-screen loop-screen">
-      {/* The shared page shell: Home in the header, then the fixed
-          slots — the case readout, the one mute, End game. The
-          shell's sticky prop keeps the bar pinned over the case.
-          The mute is the same master toggle as everywhere: one
-          persisted key (meridian.sound), one implementation
-          (SoundToggle.tsx). The pair has no speaker of its own.
-          End-of-flow still uses HomeButton, not the header lockup. */}
+      {/* The shared page shell: Home, the Map Games back link, then
+          the fixed slots — case readout, mute, End game ("End"
+          under 360px, the Join pattern; name stays "End game"). */}
       <PageShell
         header={{
           onHome: onLeave,
+          back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="loop-back-to-map-games" />,
           sticky: true,
           status: <p className="text-sm text-fg">Case #{caseNo}</p>,
           mute: <SoundToggle testId="sound-toggle-loop" className="atlas-sound-toggle" />,
@@ -945,11 +949,13 @@ export function LoopScreen({
               <Button
                 variant="secondary"
                 data-testid="end-game-button"
-                className="min-h-[44px]"
+                aria-label="End game"
+                className="min-h-[44px] min-w-[44px]"
                 onClick={() => setEndChoiceOpen(true)}
                 ref={endGameOpenerRef}
               >
-                End game
+                <span className="max-[359.5px]:hidden">End game</span>
+                <span className="hidden max-[359.5px]:inline">End</span>
               </Button>
             ) : undefined,
         }}
@@ -1058,7 +1064,7 @@ export function LoopScreen({
         <LoopSessionSummaryPanel
           summary={endedSummary.summary}
           fate={endedSummary.fate}
-          onDone={onLeave}
+          onDone={onDone}
         />
       ) : null}
 

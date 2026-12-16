@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-12T19:52:00.493Z",
+  "updatedAt": "2026-12-16T16:55:44.844Z",
   "counts": {
-    "done": 30,
-    "inProgress": 10,
-    "notStarted": 7,
-    "total": 47
+    "done": 36,
+    "inProgress": 9,
+    "notStarted": 8,
+    "total": 53
   },
   "epics": [
     {
@@ -438,21 +438,57 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 1,
-          "total": 2,
+          "done": 7,
+          "total": 8,
           "bonds": 0,
           "stories": [
             {
               "slug": "map-games-on-the-home-page",
               "title": "Map Games on the home page — one card that opens every map game",
-              "status": "in-progress",
-              "line": "Still planning"
+              "status": "done",
+              "line": "Ready to play"
             },
             {
               "slug": "more-country-flags",
               "title": "Twenty-five more country flags for the flag games",
               "status": "done",
               "line": "Ready to play"
+            },
+            {
+              "slug": "pick-the-flag-cards",
+              "title": "Pick the flag — the Capitals & Flags card game",
+              "status": "done",
+              "line": "Ready to play"
+            },
+            {
+              "slug": "geodetective-pointing-fix",
+              "title": "GeoDetective pointing fix — the pin lands where you tap and the direction matches the flat map",
+              "status": "done",
+              "line": "Ready to play"
+            },
+            {
+              "slug": "back-to-section-and-end-screens",
+              "title": "A way back to the section and a clear end screen in every game",
+              "status": "done",
+              "line": "Ready to play"
+            },
+            {
+              "slug": "geography-under-map-games",
+              "title": "All geography under Map Games — Pick the flag and Capitals & Flags as their own cards",
+              "status": "done",
+              "line": "Ready to play"
+            },
+            {
+              "slug": "one-prompt-at-a-time",
+              "title": "One welcome prompt at a time, and pop-ups that never cover headings or controls",
+              "status": "done",
+              "line": "Ready to play"
+            },
+            {
+              "slug": "shared-fit-check-and-behaviour-tests",
+              "title": "Tidy up — one shared Fit-note check and behaviour tests for the section back link",
+              "status": "not-started",
+              "line": "Not started yet"
             }
           ]
         }

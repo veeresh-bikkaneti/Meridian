@@ -1,4 +1,4 @@
-import { distanceKm, initialBearing, octantOf } from "../geo.ts";
+import { flatMapBearing, octantOf } from "../geo.ts";
 import { evaluateGuess } from "./evaluate.ts";
 import {
   LOOP_MAX_GUESSES,
@@ -33,7 +33,7 @@ export const OCTANT_ARROWS: Record<Octant, string> = {
  * exactly one bearing/octant implementation.
  */
 export function octantFor(lon1: number, lat1: number, lon2: number, lat2: number): Octant {
-  const bearing = initialBearing([lon1, lat1], [lon2, lat2]);
+  const bearing = flatMapBearing([lon1, lat1], [lon2, lat2]);
   // Coincident points have no bearing — "north" is the arbitrary but stable
   // placeholder (same convention as evaluateGuess).
   return bearing === null ? "north" : octantOf(bearing);

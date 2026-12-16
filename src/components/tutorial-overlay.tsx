@@ -37,7 +37,7 @@ export function TutorialInvite(props: {
         </p>
         <p className="mt-1 text-sm text-muted">
           Take a <strong className="text-fg">30-second tour</strong> — learn
-          the only move in the game.
+          how to play.
         </p>
       </div>
       <div className="flex shrink-0 gap-2">

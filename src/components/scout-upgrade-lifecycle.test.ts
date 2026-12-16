@@ -161,7 +161,7 @@ describe("#330 cure: a manual choice after trial boot disarms the upgrade", () =
     const home = segment(
       homeActionsSource,
       "const handleHomeMapMode = useCallback(",
-      "// Block A: land focus on the home heading",
+      "// Block A: land focus on the landing screen",
     );
     assert.ok(
       home.includes("setScoutUpgradeEligible(false);"),

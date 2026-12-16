@@ -385,7 +385,7 @@ export const MATH_RECORDS: SubjectItem[] = [
     "group": "18+",
     "objective": "After this, an adult can multiply two-digit numbers in their head by splitting, doubling and halving, shown by giving the exact answer and naming the strategy used.",
     "standard": "UNVERIFIED",
-    "why": "Splitting a bill or comparing two quotes at a counter, where there is no calculator in hand, goes faster with a clean mental method. Fit: no code fits; this is an adult extension (the nearest school code is 5.NBT.B.5).",
+    "why": "Splitting a bill or comparing two quotes at a counter, where there is no calculator in hand, goes faster with a clean mental method.",
     "buildsOn": [
       "math-number:tables:multi-digit"
     ],
@@ -412,7 +412,7 @@ export const MATH_RECORDS: SubjectItem[] = [
     "group": "18+",
     "objective": "After this, an adult can combine fractions, percents and a division in one multi-step situation, shown by entering the final amount and the order of steps used.",
     "standard": "UNVERIFIED",
-    "why": "Four friends split a 120-coin bill: one pays 1/2, one pays 1/4, and the last two split the rest equally. One of those two equal shares gets 10% off. Who pays how much? Fit: no code fits; this is an adult extension.",
+    "why": "Four friends split a 120-coin bill: one pays 1/2, one pays 1/4, and the last two split the rest equally. One of those two equal shares gets 10% off. Who pays how much?",
     "buildsOn": [
       "math-number:fractions:percent",
       "math-number:fractions:divide"
@@ -440,7 +440,7 @@ export const MATH_RECORDS: SubjectItem[] = [
     "group": "18+",
     "objective": "After this, an adult can compare two beam measurements with the tape's smallest mark, shown by choosing a remeasure when they disagree by more than that mark.",
     "standard": "UNVERIFIED",
-    "why": "Two crews measure one beam and disagree by more than the tape's smallest mark. Which report can a buyer use? Fit: reviewers split. One says no code fits; one says HSN.Q.A.3, which measure:accuracy already uses for how many digits to report. The human signer picks.",
+    "why": "Two crews measure one beam and disagree by more than the tape's smallest mark. Which report can a buyer use?",
     "buildsOn": [
       "math-applied:measure:accuracy"
     ],
@@ -1887,7 +1887,7 @@ export const MATH_RECORDS: SubjectItem[] = [
     "released": false,
     "objective": "After this, an adult can chain percent changes as multipliers and find the exact percent that undoes a given rise, shown by the 80 that comes home and the 20% that undoes a 25% rise.",
     "standard": "UNVERIFIED",
-    "why": "A string and a bag of percent beads. String the changes one after another and watch the needle — the beads line up like adding, but every bead multiplies everything already on the string. Fit: no single code fits; this is an adult extension (the nearest school code is 7.RP.A.3, multistep percent problems).",
+    "why": "A string and a bag of percent beads. String the changes one after another and watch the needle — the beads line up like adding, but every bead multiplies everything already on the string.",
     "buildsOn": [
       "math-number:fractions:up-down-not-home"
     ],

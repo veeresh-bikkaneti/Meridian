@@ -343,7 +343,7 @@
       "group": "18+",
       "objective": "After this, an adult can compute which crane boom is steeper from a given rise and run, using a trigonometric ratio, shown by entering the ratio before that boom is marked.",
       "standard": "UNVERIFIED",
-      "why": "A crane drawing gives two booms. Boom A rises 3 for a run of 6. Boom B rises 4 for a run of 6. The longer boom is not the question. Which boom is steeper? Fit: this adult round extends HSG.SRT.C.8, and no single code covers it.",
+      "why": "A crane drawing gives two booms. Boom A rises 3 for a run of 6. Boom B rises 4 for a run of 6. The longer boom is not the question. Which boom is steeper?",
       "buildsOn": [
         "physics:ramp:slope-ratio"
       ],
@@ -356,7 +356,7 @@
       "group": "18+",
       "objective": "After this, an adult can rearrange the card's rule distance = speed × time to compute the missing time, shown by entering that time before the cart is shown at the mark.",
       "standard": "UNVERIFIED",
-      "why": "A supply cart's card states distance = speed × time. The distance is 12 kilometres and the speed is 4 kilometres per hour. The time is missing. How long is the trip? Fit: this adult round extends HSA.CED.A.4, and no single code covers it.",
+      "why": "A supply cart's card states distance = speed × time. The distance is 12 kilometres and the speed is 4 kilometres per hour. The time is missing. How long is the trip?",
       "buildsOn": [
         "math-applied:rates:rearrange",
         "physics:arrive:unit-rate"
@@ -370,7 +370,7 @@
       "group": "18+",
       "objective": "After this, an adult can compute the missing energy input from the rule the log states, shown by entering that amount before the scene marks it.",
       "standard": "UNVERIFIED",
-      "why": "A home battery log says: change in stored energy = energy in − energy out. The stored energy rose by 3 units and the house drew 2 units. How many units did the solar panels put in? Fit: this adult round extends HS-PS3-1, and no single code covers it.",
+      "why": "A home battery log says: change in stored energy = energy in − energy out. The stored energy rose by 3 units and the house drew 2 units. How many units did the solar panels put in?",
       "buildsOn": [
         "physics:energy:transfer",
         "math-applied:rates:rearrange"

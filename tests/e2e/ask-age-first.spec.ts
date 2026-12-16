@@ -139,28 +139,17 @@ test("no band: the picker page asks with its pills, then the case lands at the p
   await expect(page.getByTestId("band-pill-10-18")).toBeVisible();
   await expect(page.getByTestId("band-pill-18+")).toBeVisible();
   await expect(page.getByTestId("band-selected-pill")).toHaveCount(0);
-  // A subject tap with no band set starts no case: it takes the
-  // player to the pills (the first pill takes focus).
+  // A subject tap with no band set starts no case (PT-2): a
+  // visible age prompt opens right there, hosting the pills.
   await page.getByTestId("subject-row-math").click();
   await expect(page.getByTestId("math-case")).toHaveCount(0);
-  await expect(page.getByTestId("subject-picker")).toBeVisible();
-  await expect(page.getByTestId("band-pill-7-10")).toBeFocused();
+  await expect(page.getByTestId("age-prompt")).toBeVisible();
   expect(await readProfileBand(page)).toBeNull();
-  // The pick writes the band, the pills collapse to the one
-  // selected-band pill naming the pick, and the list re-deals
-  // at the picked band.
-  await page.getByTestId("band-pill-7-10").click();
+  // The pick writes the band and continues straight into the
+  // tapped subject at the picked band.
+  await page.getByTestId("age-prompt").getByTestId("band-pill-7-10").click();
   expect(await readProfileBand(page)).toBe("7-10");
-  await expect(page.getByTestId("band-pills")).toHaveCount(0);
-  await expect(page.getByTestId("band-selected-pill")).toBeVisible();
-  await expect(page.getByTestId("band-selected-pill")).toHaveText("Ages 7-10");
-  await expect(page.getByTestId("band-selected-pill")).toHaveAttribute(
-    "aria-label",
-    "Age band: Ages 7-10. Tap to change band.",
-  );
-  await expect(page.getByTestId("subject-picker")).toContainText("Ages 7-10");
-  // …and now the subject card lands on its case, at 7-10.
-  await page.getByTestId("subject-row-math").click();
+  await expect(page.getByTestId("age-prompt")).toHaveCount(0);
   await expect(page.getByTestId("math-case")).toBeVisible();
   await expect(page.getByTestId("math-answer-card")).toBeVisible();
   await expect(page.getByText("Ages 7-10").first()).toBeVisible();

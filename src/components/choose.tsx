@@ -21,6 +21,8 @@ import { trailDate } from "@/game/shell-helpers";
 import { CardFilm } from "@/components/ui/card-film";
 import type { CardFilmMedia } from "@/lib/card-film-media";
 import { GlobeChunkFallback } from "./globe-chunk-fallback";
+import { MAP_GAME_NAMES, MAP_GAMES_LINE } from "./map-games-shelf-title";
+import { numberWord } from "@/lib/number-words";
 import { Compass, Globe2 } from "lucide-react";
 import { SoundToggle } from "./ui/SoundToggle";
 import { playDifficultySelect } from "@/game/audio/sfx";
@@ -40,17 +42,12 @@ import {
   loadJournalNotes,
   nextEntryCountdown,
 } from "./home-journal";
-import {
-  StorytellerBannerBoundary,
-  StorytellerBannerSkeleton,
-} from "./storyteller-banner-shell";
 import { JournalBoundary } from "./journal-boundary";
 import { type AgeBandId } from "@/game/age-profile";
 import { withChunkTimeout } from "@/lib/chunk-timeout";
 import { peekLoopProgress } from "@/game/loop/store";
 import { AtlasBackdrop, HeroTrailOverlay, HeroTrekkerOverlay } from "./hero-overlays";
 
-const StorytellerHomeHost = lazy(() => import("./storyteller-home"));
 // Journal movie player: React.lazy like the hosts above — the player and
 // its movie/transcript code stay out of the entry bundle and load with the
 // journal section, instead of taxing every first load (bundle budget).
@@ -100,8 +97,6 @@ export function Choose({
   difficultyChoice,
   onDifficultyChoice,
   tutorialInvite,
-  tutorialInviteVisible,
-  suppressGreeting,
   ageBand,
   onGrownUpOpen,
   headingRef,
@@ -130,12 +125,6 @@ export function Choose({
   difficultyChoice: PickerDifficulty;
   onDifficultyChoice: (choice: PickerDifficulty) => void;
   tutorialInvite?: ReactNode;
-  /** True while the first-run tutorial invite is on screen — Comet's
-      auto-greeting stays quiet until it's dismissed (no competing popups). */
-  tutorialInviteVisible?: boolean;
-  /** True while a blocking boot dialog is open or boot qualification hasn't
-      settled — the storyteller greeting waits (UX review 2026-10-12). */
-  suppressGreeting?: boolean;
   /** Effective age band (parent-set; "10-18" when unset). */
   ageBand: AgeBandId;
   /** Open the grown-up gate (footer link + locked-tile link). */
@@ -152,13 +141,12 @@ export function Choose({
    * composer passes media as slots. */
   heroMountainUrl: string;
   /** The card-film media, from the composer (same layer rule as above):
-   * the three fixed films plus the per-band media resolvers. */
+   * the umbrella collage stills plus the per-band media resolvers. */
   cardMedia: {
     geodetectiveFilm: CardFilmMedia;
     grownupsFilm: CardFilmMedia;
     journalFilm: CardFilmMedia;
     coldtrailMediaForBand: (band: string | null | undefined) => CardFilmMedia;
-    reviewMediaForBand: (band: string | null | undefined) => CardFilmMedia;
     whyLearnMediaForBand: (band: string | null | undefined) => CardFilmMedia;
   };
 }) {
@@ -340,7 +328,6 @@ export function Choose({
         </g>
       </svg>
       {notice}
-      {tutorialInvite}
       {/* The shared shell header (fix/ui-shared-shell, Round 2
           adoption): SiteHeader owns the home control (the brand
           lockup, "Meridian home", top-left) and the row; the five
@@ -358,9 +345,8 @@ export function Choose({
         style={rise(0)}
         nav={
           <>
-            <button type="button" className="site-header-nav-link" data-nav-section="home-map-games" onClick={() => scrollTo("home-map-games")}>
+            <button type="button" className="site-header-nav-link" onClick={onMapGames}>
               MAP GAMES
-              <svg width="9" height="6" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" stroke="currentColor" fill="none" strokeWidth="1.5" /></svg>
             </button>
             <button type="button" className="site-header-nav-link" data-nav-section="home-about" onClick={() => scrollTo("home-about")}>ABOUT</button>
             <Link to="/contact" className="site-header-nav-link" data-testid="nav-contact-link">CONTACT</Link>
@@ -383,6 +369,10 @@ export function Choose({
           </button>
         }
       />
+      {/* PT-4: first-visit prompt slot sits below the header in
+          flow. It reserves its own height, so the hero heading and
+          controls move down instead of being covered. */}
+      {tutorialInvite}
       {homeToast}
 
       <div className="hv5-bento">
@@ -406,19 +396,8 @@ export function Choose({
             <SoundToggle testId="sound-toggle" className="atlas-sound-toggle" />
             <HighContrastToggle testId="high-contrast-toggle" className="atlas-sound-toggle" />
             {mapModeControl}
-            {/* Storyteller banner host (owner directive 2026-10-09): the
-                figure sits in the hero beside the branding — always visible,
-                mobile and desktop. The greeting rides in a popover below. */}
-            <span className="hv5-storyteller">
-              <StorytellerBannerBoundary>
-                <Suspense fallback={<StorytellerBannerSkeleton />}>
-                  <StorytellerHomeHost
-                    tutorialInviteVisible={tutorialInviteVisible}
-                    suppressGreeting={suppressGreeting}
-                  />
-                </Suspense>
-              </StorytellerBannerBoundary>
-            </span>
+            {/* PT-3: the storyteller lives on the Map Games shelf now;
+                its greetings talk about the map, so Home stays subject-neutral. */}
           </div>
           {/* The home h1 is a focus landing (tabIndex={-1}): a manual
               Scout Map switch destroys the switch that had focus when
@@ -482,8 +461,9 @@ export function Choose({
               // pressed the biggest button on the page did not get a game.
               // It now opens a Globe expedition at the difficulty picked just
               // above it (Easy = famous places, see easy-curation.ts) — the
-              // same path as the Globe edition card, sound and all. The nav's
-              // EXPEDITIONS / CASES buttons still scroll for browsing.
+              // same path as the shelf's Globe edition card, sound and
+              // all. (Owner ruling on repointing this CTA to the shelf
+              // is pending; it stays direct-to-Globe for now.)
               onClick={onBegin}
             >
               BEGIN EXPLORING
@@ -511,7 +491,7 @@ export function Choose({
 
       <div className="hv5-grid2" id="home-map-games" tabIndex={-1}>
         {/* Map Games umbrella (owner-approved Style 1 Chips, 2026-12-11):
-            the four map games live on the lazy shelf behind this card,
+            the map games live on the lazy shelf behind this card,
             equal in size and weight with the Why Learn card beside it.
             The chips are direct taps reusing the existing entry peeks —
             resume a case or review misses without opening the shelf —
@@ -538,10 +518,10 @@ export function Choose({
               <span className="hv5-badge">
                 <Globe2 className="size-5" aria-hidden="true" />
               </span>
-              <span className="hv5-label">Four map games · One shelf</span>
+              <span className="hv5-label">{numberWord(MAP_GAME_NAMES.length)} map games · One shelf</span>
             </div>
             <h2 id="map-games-title">Map Games</h2>
-            <p className="mg-names">Expeditions Map · GeoDetective · Cold Trail · Review my misses</p>
+            <p className="mg-names">{MAP_GAMES_LINE}</p>
             <p>Pin the place, crack the case, follow Jolly&rsquo;s trail — then review the places you missed.</p>
             {loopProgress.inProgress || (deck.enabled && deck.due > 0) ? (
               <div className="mg-chips">

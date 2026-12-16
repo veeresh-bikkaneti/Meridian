@@ -333,8 +333,10 @@ test("3C Game summary dialog traps focus, closes on Escape, returns focus", asyn
   }
   // Sub-assertion 3: Escape closes it and focus returns to a VISIBLE,
   // usable control (not body, not hidden). Closing the summary lands
-  // home (the End-game opener unmounts with the game), so the landing
-  // is the home heading / a home control — never body.
+  // where the run was opened from — Home, or the Map Games shelf for
+  // a shelf-opened run (the End-game opener unmounts with the game) —
+  // so the landing is that screen's heading / a visible control,
+  // never body.
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0, { timeout: 10_000 });
   const afterEscape = await activeElementInfo(page);

@@ -79,15 +79,15 @@ async function globeZone(page: Page) {
 test("globe orb shows then crossfades on textured ready (1280)", async ({ page, context }) => {
   const gate = makeGate();
   await setupContext(context);
-  await delayRoute(context, (url) => url.href.includes("globe-texture") && url.pathname.endsWith(".webp"), gate);
+  await delayRoute(context, (url) => url.href.includes("land-110m") && url.pathname.endsWith(".js"), gate);
   await gotoHome(page, 1280);
   const zone = await globeZone(page);
   const mount = zone.locator(".hv5-globe-mount");
   await expect(mount).toBeVisible();
-  // Texture held: the orb must be present over the mount.
+  // Skin data held: the orb must be present over the mount.
   await expect(mount.locator(".hv5-globe-orb")).toBeVisible();
   gate.release();
-  // Texture lands: the orb crossfades out (transitionend unmounts it).
+  // Skin lands: the orb crossfades out (transitionend unmounts it).
   await expect(mount.locator(".hv5-globe-orb")).toHaveCount(0, { timeout: 20_000 });
   await expect(mount.locator("canvas")).toBeVisible();
 });
@@ -98,7 +98,7 @@ test("globe orb shows then crossfades on textured ready (390, scrolled into view
 }) => {
   const gate = makeGate();
   await setupContext(context);
-  await delayRoute(context, (url) => url.href.includes("globe-texture") && url.pathname.endsWith(".webp"), gate);
+  await delayRoute(context, (url) => url.href.includes("land-110m") && url.pathname.endsWith(".js"), gate);
   await gotoHome(page, 390);
   // Below the fold behind the IntersectionObserver gate: scroll first.
   const zone = await globeZone(page);
@@ -110,7 +110,7 @@ test("globe orb shows then crossfades on textured ready (390, scrolled into view
   await expect(mount.locator("canvas")).toBeVisible();
 });
 
-test("reduced motion: static disc with no orb; GeoDetective film card shows its still, no video fetch", async ({
+test("reduced motion: calm still globe, orb settles; GeoDetective film card shows its still, no video fetch", async ({
   browser,
 }: {
   browser: Browser;
@@ -124,9 +124,11 @@ test("reduced motion: static disc with no orb; GeoDetective film card shows its 
     });
     const page = await context.newPage();
     await gotoHome(page, 1280);
-    // Globe path: static disc, never an orb.
-    await expect(page.locator(".hv5-globe-fallback")).toBeVisible({ timeout: 20_000 });
-    await expect(page.locator(".hv5-globe-orb")).toHaveCount(0);
+    // Globe path: the calm still accurate globe (canvas, no disc),
+    // orb gone once the skin lands.
+    await expect(page.locator(".hv5-globe-mount canvas")).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator(".hv5-globe-fallback")).toHaveCount(0);
+    await expect(page.locator(".hv5-globe-orb")).toHaveCount(0, { timeout: 20_000 });
     // Film card path: the still renders directly — no video element,
     // no loading orb (the film component has no orb), and the still
     // actually decodes.
@@ -228,8 +230,9 @@ test("no orb on maps or in the storyteller/home story area", async ({ page, cont
   const story = page.locator(".hv5-storyteller");
   await expect(story.first()).toBeVisible({ timeout: 20_000 });
   await expect(story.locator(".hv5-globe-orb, .hv5-lazy-orb")).toHaveCount(0);
-  // Open an edition to a map screen: maps keep their pill/dialog
-  // behavior and carry no orb overlays.
+  // Open an edition to a map screen (through the Map Games shelf):
+  // maps keep their pill/dialog behavior and carry no orb overlays.
+  await openMapGames(page);
   await page.getByRole("button", { name: "Play the globe" }).click();
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 20_000 });
   await expect(page.locator(".satellite-map .hv5-globe-orb, .satellite-map .hv5-lazy-orb")).toHaveCount(0);

@@ -358,7 +358,7 @@ export function PlayLoaded({
 }: {
   /** The lazy satellite-map host, supplied by the composer as a slot. */
   mapHost: ComponentType<
-    ComponentProps<(typeof import("@/map/satellite-map-host"))["SatelliteMapHost"]>
+    ComponentProps<(typeof import("@/map"))["SatelliteMapHost"]>
   >;
   /** Rewrite a place story for the reveal (composer-owned). */
   revealStory: (placeId: string, authored: string) => Promise<string>;
@@ -461,7 +461,7 @@ export function PlayLoaded({
    * map-mode hook so PlayLoaded's upgrade re-check reads the record
    * without the composer importing the capability module. */
   readStoredMapMode: ReturnType<
-    (typeof import("@/map/use-map-mode"))["useMapMode"]
+    (typeof import("@/map"))["useMapMode"]
   >["readStoredMapMode"];
   /** Verdict settle flags, owned by the composer (B1) — passed through
    * to ChallengeCompleteShell, whose `<main>` the composer renders. */

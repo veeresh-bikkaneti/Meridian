@@ -106,7 +106,7 @@ test("GeoDetective shelf: core progress shows, no pack chip before the pack ship
   await openLoop(page);
   const core = page.getByTestId("pack-chip-all");
   await expect(core).toBeVisible();
-  await expect(core).toContainText("All cases");
+  await expect(core).toContainText("Every case");
   await expect(core).toContainText("3 of 387 cases closed");
   await expect(core).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByTestId("pack-chip-capitals")).toHaveCount(0);

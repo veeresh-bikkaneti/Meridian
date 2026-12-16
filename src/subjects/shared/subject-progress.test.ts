@@ -456,8 +456,12 @@ const kitTypes = read("../kit/types.ts");
       "the deal reads this subject's solved ids from the store",
     );
     assert.ok(
-      subjectCase.includes("nextUnsolvedIndex("),
-      "Next puzzle advances to the next unsolved item, not the blind cycle",
+      subjectCase.includes("nextCaseOutcome("),
+      "Next puzzle goes through the shared next-case decision",
+    );
+    assert.ok(
+      read("./next-case.ts").includes("nextUnsolvedIndex("),
+      "the decision advances to the next unsolved item, not the blind cycle",
     );
     assert.ok(
       !subjectCase.includes("useState(0)"),
@@ -493,8 +497,12 @@ const kitTypes = read("../kit/types.ts");
     );
     assert.equal(
       picker.split("<AgeBandControl runInProgress={bandChangeRunInProgress} />").length - 1,
-      1,
-      "exactly one band control render stays on the page",
+      2,
+      "two band control renders (hero + PT-2 age prompt), one mounted at a time",
+    );
+    assert.ok(
+      picker.includes("{pendingSubject ? null : ("),
+      "the hero control stands down while the age prompt hosts it",
     );
   });
 
@@ -517,7 +525,7 @@ const kitTypes = read("../kit/types.ts");
     assert.ok(!subjectCase.includes("resume-case-button"), "the case header carries no detective resume");
     assert.ok(!subjectCase.includes("end-game-button"), "the case header carries no End game");
     assert.ok(subjectCase.includes('data-testid="save-and-exit-button"'), "the case header's exit is Save and exit");
-    assert.ok(subjectCase.includes('data-testid="case-back-to-subjects"'), "the case header carries the labelled way back to the cards");
+    assert.ok(subjectCase.includes('testId="case-back-to-subjects"'), "the case header carries the labelled way back to the cards (PT-2 shared link)");
     assert.ok(subjectCase.includes('openerTestId="case-start-over"'), "the case header carries its band-scoped Start over");
     assert.ok(
       subjectCase.includes("clearBandSubjectProgress("),
