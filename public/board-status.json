@@ -1,7 +1,7 @@
 {
   "version": 3,
   "source": "generated",
-  "updatedAt": "2026-12-16T17:00:18.114Z",
+  "updatedAt": "2026-12-16T18:00:52.775Z",
   "counts": {
     "done": 35,
     "inProgress": 11,
@@ -492,7 +492,7 @@
             },
             {
               "slug": "bench-cups-left-on-the-bench",
-              "title": "The bench cups stay on the bench — Holmes never looks like he is carrying two mugs",
+              "title": "One mug each while seated, no cups left on the bench — Holmes never looks like he is carrying two mugs",
               "status": "in-progress",
               "line": "Still planning"
             }

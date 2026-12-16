@@ -241,6 +241,10 @@ for (const w of WIDTHS) {
       expect(benchBox!.height).toBeLessThan(175);
       await expect(page.getByTestId("detective-coffee-holmes")).toBeVisible();
       await expect(page.getByTestId("detective-coffee-watson")).toBeVisible();
+      // Exactly two cups seated: one mug for Holmes, one for Watson.
+      await expect(
+        page.locator('[data-testid^="detective-coffee"]'),
+      ).toHaveCount(2);
       await expect(page.getByTestId("detective-bench-board")).toBeVisible();
       // Sip cycles: present, animated, and NOT synchronized.
       const sips = await page.evaluate(() => {
@@ -279,55 +283,22 @@ for (const w of WIDTHS) {
       }
       await trail.collect(page, `bench @ ${w.name}`);
 
-      /* -- RISE: questions load, board fades, cups stay behind --- */
+      /* -- RISE: questions load, board fades, cups are gone ----- */
       await unlockSpeech(page);
       await expect(bench).toHaveAttribute("data-staging-stage", "standing", {
         timeout: 60_000,
       });
-      await expect(page.getByTestId("detective-coffee-holmes")).toHaveCount(0);
+      // Owner ruling 2026-12-16: no cups left on the bench and none
+      // in standing Holmes's hands — zero cup elements once the
+      // pair rise. (The seated scene above keeps one mug each.)
       await expect(
-        page.getByTestId("detective-coffee-left-holmes"),
-      ).toBeVisible();
-      await expect(
-        page.getByTestId("detective-coffee-left-watson"),
-      ).toBeVisible();
-      // The left-behind cups rest at the bench board's ends, clear
-      // of standing Holmes: a cup inside his figure box reads as a
-      // mug in his hand (the waiter defect). Each cup must sit
-      // wholly outside his box and wholly over the board.
-      const cupGeom = await page.evaluate(() => {
-        const box = (sel: string) => {
-          const el = document.querySelector(sel);
-          if (!el) return null;
-          const r = el.getBoundingClientRect();
-          return { left: r.left, right: r.right };
-        };
-        return {
-          holmes: box('.detective-bench-figure[data-bench="holmes"] svg'),
-          board: box('[data-testid="detective-bench-board"]'),
-          cups: [
-            box('[data-testid="detective-coffee-left-watson"]'),
-            box('[data-testid="detective-coffee-left-holmes"]'),
-          ],
-        };
-      });
-      expect(cupGeom.holmes, "standing Holmes box").not.toBeNull();
-      expect(cupGeom.board, "bench board box").not.toBeNull();
-      for (const cup of cupGeom.cups) {
-        expect(cup, "left-behind cup box").not.toBeNull();
-        expect(
-          cup!.right <= cupGeom.holmes!.left ||
-            cup!.left >= cupGeom.holmes!.right,
-          "left-behind cup must not overlap standing Holmes",
-        ).toBe(true);
-        expect(cup!.left).toBeGreaterThanOrEqual(cupGeom.board!.left);
-        expect(cup!.right).toBeLessThanOrEqual(cupGeom.board!.right);
-      }
+        page.locator('[data-testid^="detective-coffee"]'),
+      ).toHaveCount(0);
       // The board fades over 0.45 s by design (detective.css); poll
       // until the fade completes rather than sampling mid-transition.
-      // Cure C8: the fade lands on a 0.22 GHOST, not 0 — the ghost
-      // stays under the left-behind cups so they rest on a visible
-      // bench instead of floating over a fully faded board.
+      // Cure C8: the fade lands on a 0.22 GHOST, not 0 — the bench
+      // the pair rose from stays faintly visible while Holmes
+      // stands in the slot.
       await expect
         .poll(
           () =>

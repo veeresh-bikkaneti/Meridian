@@ -2345,10 +2345,11 @@ export default function DetectiveHost(
   /* The bench (staging): in-flow, rendered where LoopScreen mounts
    * the host — directly under the map. Seated stage: both figures
    * behind the bench board (it paints over their legs), a coffee
-   * cup in each hand, Holmes's watch glance running (CSS). Standing
-   * stage: the board has faded, the cups rest at the bench
-   * board's two ends, clear of standing Holmes (they stay behind
-   * — never in play, and never in his hands), Watson is at his
+   * cup in each hand — one mug for Holmes, one for Watson, sip
+   * and talk — Holmes's watch glance running (CSS). Standing
+   * stage: the board has faded and the cups are GONE with the
+   * seated scene (owner ruling 2026-12-16: no cups left on the
+   * bench, none in standing Holmes's hands), Watson is at his
    * station, Holmes stands in the slot. Entering: the slot collapses to zero height
    * behind his step onto the map; then this element unmounts. */
   const cupSvg = (cls: string, testId: string) => (
@@ -2362,7 +2363,7 @@ export default function DetectiveHost(
   /* Close-berth cure (2026-11-07, defect 1): the bench exists only
    * while the case is PLAYING. The gate as shipped keyed off the
    * staging stage alone, so any non-"gone" stage re-rendered the
-   * furniture (board + both left-behind cups + standing Holmes) over
+   * furniture (board + standing Holmes) over
    * the already-closed state for as long as the selection read took
    * to drain — indefinitely if that speech stalled. With `status`
    * in the gate the closed state is structurally bench-free from
@@ -2421,17 +2422,17 @@ export default function DetectiveHost(
               (staging E2E entry window measured the overlap). The
               zero-overlap law outranks the bench-exit fade. */}
         </div>
+        {/* Cups exist ONLY in the seated scene: one mug in each
+            figure's hand while they sip and talk. When the pair
+            rise the cups leave with that scene — none rest on the
+            bench and none appear in standing Holmes's hands
+            (owner ruling 2026-12-16). */}
         {stagingStage === "bench" ? (
           <>
             {cupSvg("detective-bench-cup detective-bench-cup-watson", "detective-coffee-watson")}
             {cupSvg("detective-bench-cup detective-bench-cup-holmes", "detective-coffee-holmes")}
           </>
-        ) : (
-          <>
-            {cupSvg("detective-bench-cup-left detective-bench-cup-left-watson", "detective-coffee-left-watson")}
-            {cupSvg("detective-bench-cup-left detective-bench-cup-left-holmes", "detective-coffee-left-holmes")}
-          </>
-        )}
+        ) : null}
         <svg
           className={
             stagingStage === "bench"
