@@ -413,12 +413,13 @@
     "prod-live.geography-under-map-games",
     "prod-live.overlay-rule",
     "prod-live.pt2-tidy-up",
-    "prod-live.bench-cups"
+    "prod-live.bench-cups",
+    "prod-live.pair-drawings-and-endings"
    ],
    "rollup": {
     "col": "In progress",
     "done": 4,
-    "total": 8
+    "total": 9
    }
   },
   {
@@ -3619,6 +3620,39 @@
     "index": 61,
     "id": "pick-flag",
     "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.pair-drawings-and-endings",
+   "num": "FW-09.10",
+   "story": "prod-live",
+   "title": "Draw new Holmes & Watson pictures and the poses for how each case ends",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 741,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "In progress in draft PR #741: art sheet, contact sheet, animated preview and the eight ending drawings are posted, waiting for the owner's drawing approval. Nothing is wired into the game yet.",
+   "v1": {
+    "index": 68,
+    "id": "pair-drawings-and-endings",
+    "title": "Draw new Holmes & Watson pictures and the poses for how each case ends",
     "dep": ""
    }
   }

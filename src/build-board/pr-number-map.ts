@@ -149,6 +149,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 732, ids: ["FW-09.5"], evidence: "kanban.json lists it on FW-09.5 (ref); PT-3 geography under Map Games" },
   { pr: 733, ids: ["FW-09.4"], evidence: "kanban.json lists it on FW-09.4 (ref, in progress); the title carries PT-2, which the id pattern cannot see" },
   { pr: 734, ids: ["FW-09.6"], evidence: "kanban.json lists it on FW-09.6 (ref, in progress); PT-4 overlay rule" },
+  { pr: 741, ids: ["FW-09.10"], evidence: "kanban.json lists it on FW-09.10 (ref, in progress); pair drawings and endings" },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(
