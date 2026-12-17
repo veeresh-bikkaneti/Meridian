@@ -474,6 +474,28 @@
     "done": 3,
     "total": 6
    }
+  },
+  {
+   "id": "opera-reviews",
+   "num": "TD-18",
+   "lane": "tech-debt",
+   "title": "opera reviews: who reviewed what, on the board",
+   "phase": null,
+   "why": "Scrum transparency (Radhae, 2026-12-17): building tasks carry the opera prefix, reviewing gets its own board task linked to the PR under review, so ownership is visible on /kanban and /board.",
+   "prompts": [],
+   "subtasks": [
+    "opera-reviews.review-742",
+    "opera-reviews.review-744",
+    "opera-reviews.review-745",
+    "opera-reviews.review-746",
+    "opera-reviews.review-747",
+    "opera-reviews.review-748"
+   ],
+   "rollup": {
+    "col": "Done",
+    "done": 6,
+    "total": 6
+   }
   }
  ],
  "subtasks": [
@@ -3552,41 +3574,41 @@
     "dep": ""
    }
   },
- {
-  "id": "prod-live.nav-mega-menu",
-  "num": "FW-09.9",
-  "story": "prod-live",
-  "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
-  "lane": "product",
-  "col": "In progress",
-  "phase": null,
-  "prompt": null,
-  "owner": "unassigned",
-  "owns": [],
-  "ownsStatus": "unknown",
-  "ownsNote": null,
-  "dependsOn": [],
-  "blockedBy": null,
-  "gate": null,
-  "prs": [
+  {
+   "id": "prod-live.nav-mega-menu",
+   "num": "FW-09.9",
+   "story": "prod-live",
+   "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
     {
      "number": 739,
      "role": "ref",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/739"
     }
    ],
-  "issues": [],
-  "branches": [
-   "feat/nav-play-mega-menu"
-  ],
-  "evidence": "In progress (2026-12-16): owner-approved mockup \u2014 PLAY tap-open panel (Map Games column + Puzzles/Why Learn released subjects), GROWN-UPS panel (What's coming, Contact, Get involved), JOURNAL and ABOUT flat. Card also sits in unmerged draft PR #736; this PR carries it In progress, following the FW-09.8 precedent in PR #738. Not dependent on the bench-cups fix; separate PR by owner order.",
-  "v1": {
-   "index": 68,
-   "id": "nav-mega-menu",
-   "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
-   "dep": ""
-  }
- },
+   "issues": [],
+   "branches": [
+    "feat/nav-play-mega-menu"
+   ],
+   "evidence": "In progress (2026-12-16): owner-approved mockup \u2014 PLAY tap-open panel (Map Games column + Puzzles/Why Learn released subjects), GROWN-UPS panel (What's coming, Contact, Get involved), JOURNAL and ABOUT flat. Card also sits in unmerged draft PR #736; this PR carries it In progress, following the FW-09.8 precedent in PR #738. Not dependent on the bench-cups fix; separate PR by owner order.",
+   "v1": {
+    "index": 68,
+    "id": "nav-mega-menu",
+    "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+    "dep": ""
+   }
+  },
   {
    "id": "prod-live.bench-cups",
    "num": "FW-09.8",
@@ -3689,6 +3711,234 @@
     "index": 61,
     "id": "pick-flag",
     "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
+    "dep": ""
+   }
+  },
+  {
+   "id": "opera-reviews.review-742",
+   "num": "TD-18.1",
+   "story": "opera-reviews",
+   "title": "opera: review #742 vite dependency bump",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 742,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/742"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #742 head d8b0f85f: REQUEST CHANGES — update branch onto current main + CI re-run with entry-size evidence. Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 69,
+    "id": "opera-review-742",
+    "title": "opera: review #742 vite dependency bump",
+    "dep": ""
+   }
+  },
+  {
+   "id": "opera-reviews.review-744",
+   "num": "TD-18.2",
+   "story": "opera-reviews",
+   "title": "opera: review #744 board FW-09.9 nav mega menu done",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 744,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/744"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #744 head 62f4b502: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 70,
+    "id": "opera-review-744",
+    "title": "opera: review #744 board FW-09.9 nav mega menu done",
+    "dep": ""
+   }
+  },
+  {
+   "id": "opera-reviews.review-745",
+   "num": "TD-18.3",
+   "story": "opera-reviews",
+   "title": "opera: review #745 FW-09.12 detective live-play fixes",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 745,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/745"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #745 head 85d291a6: APPROVE — no required fixes; detective CI was still running at review, landed green after. Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 71,
+    "id": "opera-review-745",
+    "title": "opera: review #745 FW-09.12 detective live-play fixes",
+    "dep": ""
+   }
+  },
+  {
+   "id": "opera-reviews.review-746",
+   "num": "TD-18.4",
+   "story": "opera-reviews",
+   "title": "opera: review #746 FW-09.7 shared Fit-note check",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 746,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/746"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #746 head 8bb6139c: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 72,
+    "id": "opera-review-746",
+    "title": "opera: review #746 FW-09.7 shared Fit-note check",
+    "dep": ""
+   }
+  },
+  {
+   "id": "opera-reviews.review-747",
+   "num": "TD-18.5",
+   "story": "opera-reviews",
+   "title": "opera: review #747 FW-09.13 shell blackbox fixes",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 747,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/747"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #747 head d79577a4: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 73,
+    "id": "opera-review-747",
+    "title": "opera: review #747 FW-09.13 shell blackbox fixes",
+    "dep": ""
+   }
+  },
+  {
+   "id": "opera-reviews.review-748",
+   "num": "TD-18.6",
+   "story": "opera-reviews",
+   "title": "opera: review #748 FW-09.14 nav on every choosing screen",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 748,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/748"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #748 head dd76d090: REQUEST CHANGES — restore gutted BRANCH_STATUS.md; complete board link/regen. Head has since moved (fix round). Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 74,
+    "id": "opera-review-748",
+    "title": "opera: review #748 FW-09.14 nav on every choosing screen",
     "dep": ""
    }
   }

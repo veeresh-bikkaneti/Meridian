@@ -223,6 +223,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live": "FW-09",
         "prod-grow": "FW-10",
         "arch-guardrails": "TD-17",
+        "opera-reviews": "TD-18",
       },
     );
     assert.deepEqual(
@@ -312,6 +313,12 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.map-games": "FW-10.12",
         "prod-grow.flags": "FW-10.13",
         "prod-grow.pick-flag": "FW-10.14",
+        "opera-reviews.review-742": "TD-18.1",
+        "opera-reviews.review-744": "TD-18.2",
+        "opera-reviews.review-745": "TD-18.3",
+        "opera-reviews.review-746": "TD-18.4",
+        "opera-reviews.review-747": "TD-18.5",
+        "opera-reviews.review-748": "TD-18.6",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
