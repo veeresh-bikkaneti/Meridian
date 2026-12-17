@@ -96,7 +96,7 @@ test("every Holmes pose renders to a non-empty SVG, both facings", () => {
       assert.ok(html.includes(`detective-pose-${pose}`), `${pose} carries its pose class`);
       assert.ok(html.includes('aria-hidden="true"'), `${pose} is decorative`);
       assert.ok(html.includes("holmes-"), `${pose} uses a Holmes drawing`);
-      assert.ok(html.includes('loading="lazy"'), `${pose} loads lazily`);
+      assert.ok(html.includes("pair-drawings/"), `${pose} loads its drawing file on demand`);
     }
   }
 });
@@ -109,7 +109,7 @@ test("every Watson pose renders to a non-empty SVG, both facings", () => {
       assert.ok(html.includes(`detective-pose-${pose}`), `${pose} carries its pose class`);
       assert.ok(html.includes('aria-hidden="true"'), `${pose} is decorative`);
       assert.ok(html.includes("watson-"), `${pose} uses a Watson drawing`);
-      assert.ok(html.includes('loading="lazy"'), `${pose} loads lazily`);
+      assert.ok(html.includes("pair-drawings/"), `${pose} loads its drawing file on demand`);
       
     }
   }

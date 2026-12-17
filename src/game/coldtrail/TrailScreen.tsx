@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type JSX } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type JSX } from "react";
 import { clampLat, normalizeLon } from "@/game/geo";
 import { formatLength } from "@/game/units";
 // Split imports are deliberate (TD-06.17b): the unit reader lives in
@@ -12,7 +12,9 @@ import { MAP_GAMES_HASH, SectionBackLink, openSection } from "@/components/ui/se
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { FlagImg } from "@/components/ui/flag-img";
-import { PairHost } from "@/components/ui/pair-host";
+const PairHost = lazy(() =>
+  import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })),
+);
 import { flagEntry } from "@/lib/flag-registry";
 import { claimUpdateBlock } from "@/lib/update-gate";
 import { PackShelf } from "@/components/ui/pack-shelf";
@@ -360,6 +362,7 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
 
   // Commit the draft: atomic — ringCenters[i] and ringsPlaced[i] in one
   // withProgress transaction (I5). Re-lock after Move works the same way.
+  const [pairAction, setPairAction] = useState<"correct" | "wrong" | null>(null);
   const onLockRing = () => {
     if (revealed || placing === null || draft === null) return;
     const i = placing;
@@ -372,6 +375,7 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
     // The lock moment gets a chime (walkthrough F7) — the reward schedule
     // of the place→adjust→lock loop is thin without it.
     playCelebrationSound("toastChime");
+    setPairAction("correct");
     setPlacing(null);
     setDraft(null);
     const locked = ringsPlacedCount + (wasPlaced ? 0 : 1);
@@ -409,6 +413,7 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
   // "Try again": discard the draft, re-arm the crosshair (back to placing(i)).
   const onTryAgain = () => {
     if (revealed || placing === null) return;
+    setPairAction("wrong");
     setDraft(null);
     setHint("Tap where you think the ring goes");
     focusMap();
@@ -604,12 +609,14 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
       <p className="mt-2 text-fg">
         {theme.intro}
       </p>
-      <PairHost
-        surface="cold-trail"
-        moment={revealed ? (verdict?.caught ? "finished" : "unsolved") : "question"}
-        questionText={theme.intro}
-        speakKey={`cold-trail-${store.caseIndex}-${revealed}`}
-      />
+      <Suspense fallback={null}>
+        <PairHost
+          surface="cold-trail"
+          moment={revealed ? (verdict?.caught ? "finished" : "unsolved") : (pairAction ?? "question")}
+          questionText={theme.intro}
+          speakKey={`cold-trail-${store.caseIndex}-${revealed}-${pairAction ?? ""}-${ringsPlacedCount}`}
+        />
+      </Suspense>
 
       {/* Pack shelf (story packs): deck chips under the header. A pick
           is stored through onPickDeck before onStartNext runs, and

@@ -2280,7 +2280,7 @@ export function PlayLoaded({
         />
       ) : null}
       {place && !tutorial && (run.phase === "aim" || ((run.phase === "story" || run.phase === "done") && revealDone)) ? (
-        <div className="pointer-events-none fixed bottom-3 left-3 z-40 max-w-[min(340px,calc(100vw-24px))] rounded-2xl bg-[rgba(10,12,16,0.78)] px-3 pb-3 text-white backdrop-blur-[14px] [&_.pair-host-hear]:pointer-events-auto">
+        <div className="pointer-events-none fixed bottom-3 left-3 z-40 max-w-[min(320px,calc(100vw-24px))] rounded-2xl bg-[rgba(10,12,16,0.78)] px-3 pb-3 text-white backdrop-blur-[14px] [&_.pair-host]:mt-2 [&_.pair-host-caption]:text-sm [&_.pair-host-hear]:pointer-events-auto [&_.pair-drawing]:h-[84px] [&_.detective-watson]:h-[63px]">
           <Suspense fallback={null}>
             <PairHost
               surface={review ? "review-misses" : "expedition"}
@@ -2299,6 +2299,17 @@ export function PlayLoaded({
         </div>
       ) : null}
       {run.phase === "summary" && summary ? (
+        <>
+        <div className="pointer-events-none fixed bottom-3 left-3 z-40 max-w-[min(340px,calc(100vw-24px))] rounded-2xl bg-[rgba(10,12,16,0.78)] px-3 pb-3 text-white backdrop-blur-[14px] [&_.pair-host]:mt-2 [&_.pair-host-hear]:pointer-events-auto">
+          <Suspense fallback={null}>
+            <PairHost
+              surface={review ? "review-misses" : "expedition"}
+              moment={summary.hits > 0 ? "finished" : "unsolved"}
+              greet={false}
+              speakKey={`${review ? "review" : "expedition"}-summary-${summary.hits}-${summary.placesPlayed}`}
+            />
+          </Suspense>
+        </div>
         <RunSummaryCard
           summary={summary}
           regionName={run.regionName}
@@ -2317,6 +2328,7 @@ export function PlayLoaded({
           challengeSecondary={summaryChallengeOffers.secondary}
           onChallengePrimaryPreview={() => setSummaryPreviewOpen(true)}
         />
+        </>
       ) : null}
       {summaryPreviewEl}
     </>

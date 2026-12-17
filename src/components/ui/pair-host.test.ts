@@ -24,3 +24,22 @@ describe("pair host", () => {
     assert.notEqual(pairVoiceParams("holmes").pitch, pairVoiceParams("watson").pitch);
   });
 });
+
+import { pairDisplayMoment, pairMomentMotion } from "./pair-host-line.ts";
+describe("pair host motion + greeting", () => {
+  it("greets open on mount, then shows the real moment", () => {
+    assert.equal(pairDisplayMoment(false, "question"), "open");
+    assert.equal(pairDisplayMoment(true, "question"), "question");
+    assert.equal(pairDisplayMoment(false, "open"), "open");
+  });
+  it("maps moments to articulated motion, never a still", () => {
+    assert.equal(pairMomentMotion("open"), "walk");
+    assert.equal(pairMomentMotion("question"), "talk");
+    assert.equal(pairMomentMotion("correct"), "jump");
+    assert.equal(pairMomentMotion("finished"), "high-five");
+    assert.equal(pairMomentMotion("wrong"), "cheer");
+    assert.equal(pairMomentMotion("unsolved"), "cheer");
+    assert.equal(pairMomentPoses("open").holmes, "walk");
+    assert.equal(pairMomentPoses("correct").watson, "clap");
+  });
+});

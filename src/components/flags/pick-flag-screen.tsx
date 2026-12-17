@@ -17,10 +17,12 @@
  * so the answer is never read out early. After a pick the card
  * names its land, and the live region says what happened.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 import { FlagImg } from "@/components/ui/flag-img";
-import { PairHost } from "@/components/ui/pair-host";
+const PairHost = lazy(() =>
+  import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })),
+);
 import { Button } from "@/components/ui/button";
 import { SetEndScreen } from "@/components/ui/set-end-screen";
 import { MAP_GAMES_HASH } from "@/components/ui/section-back-link";
@@ -81,7 +83,7 @@ export function PickFlagScreen({
         <h1 id="pick-flag-title" className="mode-title mt-1 text-4xl text-fg">
           Pick the flag
         </h1>
-        <PairHost surface="flags" moment="finished" speakKey={`flags-finished-${state.finished}`} />
+        <Suspense fallback={null}><PairHost surface="flags" moment="finished" greet={false} speakKey={`flags-finished-${state.finished}`} /></Suspense>
         <SetEndScreen
           title="You finished the set!"
           resultLine={`You found all ${entries.length} flags in this set.`}
@@ -98,12 +100,15 @@ export function PickFlagScreen({
   const picked = round.pickedKey ? byKey.get(round.pickedKey) : null;
   const story = solved ? flagEntry(round.targetKey)?.story : null;
 
+  const [misses, setMisses] = useState(0);
   const pick = (flagKey: string) => {
     if (solved) return;
+    if (flagKey !== round.targetKey) setMisses((m) => m + 1);
     setState((s) => (s.round ? { ...s, round: { ...s.round, pickedKey: flagKey } } : s));
   };
 
   const next = () => {
+    setMisses(0);
     setState((s) => nextPickFlagState(entries, s));
   };
 
@@ -171,12 +176,14 @@ export function PickFlagScreen({
         ) : null}
       </div>
 
-      <PairHost
-        surface="flags"
-        moment={solved ? "correct" : picked ? "wrong" : "question"}
-        questionText={`Which flag belongs to ${target.land}?`}
-        speakKey={`flags-${state.finished}-${solved}-${picked?.land ?? ""}`}
-      />
+      <Suspense fallback={null}>
+        <PairHost
+          surface="flags"
+          moment={solved ? "correct" : misses >= 3 ? "unsolved" : picked ? "wrong" : "question"}
+          questionText={`Which flag belongs to ${target.land}?`}
+          speakKey={`flags-${state.finished}-${solved}-${misses}-${picked?.land ?? ""}`}
+        />
+      </Suspense>
       {solved ? (
         <Button ref={nextRef} size="lg" data-testid="pick-flag-next" onClick={next}>
           Next flag

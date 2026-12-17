@@ -25,7 +25,7 @@ import {
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel.ts";
 import { isSoundEnabled } from "@/game/audio/sfx.ts";
 import { CELEBRATE_LAYOUT, HolmesRig, WatsonRig } from "./DetectivePair.tsx";
-import { pairMomentPoses, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
+import { pairDisplayMoment, pairMomentMotion, pairMomentPoses, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
 import "@/game/loop/detective/detective.css";
 
 /** Holmes drawing width in flow at rig height (104 * 120/178). */
@@ -42,12 +42,23 @@ export interface PairHostProps {
   /** Auto-speak on mount/moment change (default true). Expedition
    * questions pass false: tap-to-hear, no voice spam per place. */
   autoSpeak?: boolean;
+  /** Open with the moment=open "Hey kids" walk-in greeting on mount
+   * (default true). End-only mounts pass false. */
+  greet?: boolean;
 }
 
-export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = true }: PairHostProps): ReactElement {
-  const line = PAIR_SCRIPTS[surface][moment];
-  const poses = pairMomentPoses(moment);
-  const spoken = pairSpokenText(surface, moment, questionText);
+export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement {
+  const [greeted, setGreeted] = useState(!greet);
+  useEffect(() => {
+    if (greeted) return;
+    const t = setTimeout(() => setGreeted(true), 2600);
+    return () => clearTimeout(t);
+  }, [greeted]);
+  const displayMoment = pairDisplayMoment(greeted, moment);
+  const line = PAIR_SCRIPTS[surface][displayMoment];
+  const poses = pairMomentPoses(displayMoment);
+  const motion = pairMomentMotion(displayMoment);
+  const spoken = pairSpokenText(surface, displayMoment, questionText);
   const [speaking, setSpeaking] = useState(false);
   const [mouthPulse, setMouthPulse] = useState(0);
   const claimRef = useRef<VoiceClaim | null>(null);
@@ -101,15 +112,15 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     if (autoSpeak) speak(false);
     return stop;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [speakKey, surface, moment]);
+  }, [speakKey, surface, displayMoment]);
 
-  const finished = moment === "finished";
+  const finished = displayMoment === "finished";
   return (
     <div
-      className={`pair-host pair-host-${moment}`}
+      className={`pair-host pair-host-${displayMoment}`}
       data-testid="pair-host"
       data-surface={surface}
-      data-moment={moment}
+      data-moment={displayMoment}
       data-speaking={speaking ? line.who : ""}
     >
       <div className="pair-host-figures" aria-hidden="true">
@@ -118,6 +129,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
           facing={finished ? "left" : "right"}
           speaking={speaking && line.who === "holmes"}
           mouthPulse={mouthPulse}
+          motion={motion}
         />
         <span
           style={
@@ -134,6 +146,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
             facing="left"
             speaking={speaking && line.who === "watson"}
             mouthPulse={mouthPulse}
+            motion={motion}
           />
         </span>
       </div>

@@ -5,15 +5,33 @@ import {
   type PairSurface,
 } from "../../game/loop/detective/pair-scripts.ts";
 
+/** Articulated motion per moment (detective.css pair-motion-*):
+ * walk-in greeting, talking question, jump+clap celebrate,
+ * high-five/handshake-pump finish, cheer-up nod+wave. */
+export type PairMotion = "walk" | "talk" | "jump" | "high-five" | "cheer";
+export function pairMomentMotion(moment: PairMoment): PairMotion {
+  if (moment === "open") return "walk";
+  if (moment === "question") return "talk";
+  if (moment === "correct") return "jump";
+  if (moment === "finished") return "high-five";
+  return "cheer";
+}
+
+/** Mount greeting: every host opens with moment=open ("Hey kids"
+ * walk-in), then hands over to the surface's real moment. */
+export function pairDisplayMoment(greeted: boolean, moment: PairMoment): PairMoment {
+  return greeted ? moment : "open";
+}
+
 /** Poses per moment: celebrate correct/finished, cheer up
- * wrong/unsolved; open/question reuse the cheer-up drawings with
- * distinct motion (walk-in / lean) — no separate non-ending art
- * exists yet, named honestly in the PR. */
+ * wrong/unsolved; open walks in on the ack/station drawings with
+ * the full walk cycle (legs/knees/arms), question talks. */
 export function pairMomentPoses(moment: PairMoment): {
-  holmes: "celebrate-jump" | "high-five" | "ack";
-  watson: "celebrate-jump" | "high-five" | "station-idle";
+  holmes: "walk" | "celebrate-jump" | "high-five" | "ack";
+  watson: "walk" | "celebrate-jump" | "clap" | "high-five" | "station-idle";
 } {
-  if (moment === "correct") return { holmes: "celebrate-jump", watson: "celebrate-jump" };
+  if (moment === "open") return { holmes: "walk", watson: "walk" };
+  if (moment === "correct") return { holmes: "celebrate-jump", watson: "clap" };
   if (moment === "finished") return { holmes: "high-five", watson: "high-five" };
   return { holmes: "ack", watson: "station-idle" };
 }
