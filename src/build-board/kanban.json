@@ -3695,7 +3695,7 @@
  },
  {
   "id": "prod-live.blackbox-nav-shell",
-  "num": "FW-09.12",
+  "num": "FW-09.13",
   "story": "prod-live",
   "title": "Live-check fixes: age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
   "lane": "product",
@@ -3720,7 +3720,7 @@
   "branches": [
    "fix/blackbox-nav-shell"
   ],
-  "evidence": "In progress (2026-12-17): the five live findings reported on PR #739 after the nav merge, fixed in draft PR #747 by owner order \u2014 unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane and FW-09.11 pity clues, so this card is FW-09.12. Never Done before merge.",
+  "evidence": "In progress (2026-12-17): the five live findings reported on PR #739 after the nav merge, fixed in draft PR #747 by owner order \u2014 unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane, FW-09.11 pity clues and FW-09.12 the detective live-play fixes (PR #745), so this card is FW-09.13 (renumbered 2026-12-17 to cure the FW-09.12 collision with PR #745). Never Done before merge.",
   "v1": {
    "index": 69,
    "id": "blackbox-nav-shell",
