@@ -3754,7 +3754,7 @@
    "story": "chrome-reviews",
    "title": "chrome: review #751 seat swimlanes",
    "lane": "tech-debt",
-   "col": "Done",
+   "col": "In progress",
    "phase": null,
    "prompt": null,
    "owner": "chrome",
@@ -3780,7 +3780,7 @@
    "branches": [
     "chore/chrome-review-751"
    ],
-   "evidence": "Done (2026-12-17): re-review round 3 - council of 5 re-seated on builder-seat cured head acb9cc4c (round-2 items + Azure-gap MUSTs + dashboard widgets); units 170/170, captures 390/768/1280; chrome [review] REQUEST CHANGES round 3 posted https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7818809307 - verdict reporter, seat folding/no-lane cards, stale+own verdict, widget filter scope, 390 first-screen, spill, targets/focus, merged-today dates, story duplicate, stale PR body. Snapshot Done = review task complete; overlay In progress until #753 merges.",
+   "evidence": "In progress (2026-12-17): re-review round 4 - owner ordered chrome re-review of grok cured head 3294637d on #751; council of 5 re-seated verifying the 10 round-3 required items. Verdict pending on exact head 3294637d.",
    "v1": {
     "index": 70,
     "id": "chrome-review-751",
