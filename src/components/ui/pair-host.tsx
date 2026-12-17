@@ -1,6 +1,6 @@
 /**
  * PairHost — Holmes & Watson on surfaces without a detective host
- * (FW-09.10): flags, cold trail, expeditions, review-misses.
+ * (FW-09.10): home, flags, expeditions, review-misses.
  * Speaks the contextual catalogue (pair-scripts.ts) plus, on the
  * question moment, the question text exactly as shown — never the
  * answer (answer-blind: the host only ever receives shown text).
@@ -47,6 +47,8 @@ export interface PairHostProps {
   greet?: boolean;
 }
 
+let pairMutedThisSession = false;
+
 export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement | null {
   // Single moment state (fix round 3): greeting is the only local
   // state; the surface owns the real moment. A result moment
@@ -63,13 +65,12 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     loadFlags().then(() => { if (active) setPairOn(isEnabled("detectivePair")); });
     return () => { active = false; };
   }, []);
-  // Muted start honoured across mounts/surfaces (review cure).
-  const [muted, setMutedState] = useState(
-    () => typeof window !== "undefined" && window.localStorage?.getItem("meridian.pairMuted.v1") === "1",
-  );
+  // Muted start honoured across mounts/surfaces this session
+  // (review cure; global sound toggle persists separately).
+  const [muted, setMutedState] = useState(pairMutedThisSession);
   const setMuted = (next: boolean) => {
+    pairMutedThisSession = next;
     setMutedState(next);
-    try { window.localStorage?.setItem("meridian.pairMuted.v1", next ? "1" : "0"); } catch { /* private mode */ }
   };
   const autoBeatsRef = useRef(0);
   useEffect(() => {
