@@ -3754,7 +3754,7 @@
    "story": "chrome-reviews",
    "title": "chrome: review #751 seat swimlanes",
    "lane": "tech-debt",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "chrome",
@@ -3780,7 +3780,7 @@
    "branches": [
     "chore/chrome-review-751"
    ],
-   "evidence": "In progress (2026-12-17): re-review round \u2014 grok claimed #751 ([grok] title, C:Grok), cured head efa24b6c; chrome council of 5 re-seated verifying the 11 required fixes from REQUEST CHANGES on fefee3f9 (comment 7815213721). Verdict pending on exact head efa24b6c.",
+   "evidence": "Done (2026-12-17): re-review round \u2014 council of 5 re-seated on grok cured head efa24b6c; 8/11 fixes PASS measured, chrome [review] REQUEST CHANGES round 2 posted https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7817302807 \u2014 trusted-author seat claim + author surfacing, parser scan cap + homoglyph seat folding, .kb-sub-ref overflow, h3 seat label/board tab stop/chip targets, parser swallow case, grok ledger card after #753. Units 166/166, sabotage 3 red restored, CI green, captures 390/768/1280. Snapshot Done = review task complete; overlay In progress until #753 merges.",
    "v1": {
     "index": 70,
     "id": "chrome-review-751",
