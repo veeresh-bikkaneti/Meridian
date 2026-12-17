@@ -50,6 +50,7 @@ import { nextWatchdogCount, shouldArmClueWatchdog } from "./clue-watchdog";
 import { LoopSessionSummaryPanel } from "./LoopSessionSummary.tsx";
 import { displayLoopName, fetchLoopIndex, isDuplicateGuess, unlabeledSpotEntry } from "./evaluate";
 import { LoopMap, ringAnnouncement, type LoopMapHandle } from "../../components/ui/LoopMap";
+import { farRingWords } from "./rings";
 import { LoopMapBoundary, LoopMapOffLine } from "../../components/ui/loop-map-boundary";
 import { ClueCard, Rise } from "@/components/ui/clue-card";
 import {
@@ -1648,6 +1649,12 @@ function LoopGame({
             <p className="text-xs text-muted" aria-hidden="true">
               ✕&thinsp;=&thinsp;searched&ensp;·&ensp;<span className="text-[#f2c14e]">gold ring</span>&thinsp;=&thinsp;exact distance from that guess
             </p>
+            {puzzle.guesses.length > 0 &&
+            farRingWords(puzzle.guesses[puzzle.guesses.length - 1]!.distKm) ? (
+              <p className="text-sm text-fg" data-testid="far-ring-words">
+                {farRingWords(puzzle.guesses[puzzle.guesses.length - 1]!.distKm)}
+              </p>
+            ) : null}
             {emptyTapHint === "loading" ? (
               <p role="status" className="text-sm text-fg">
                 Still loading place names — one moment…
