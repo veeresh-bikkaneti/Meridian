@@ -79,6 +79,17 @@ test("bug 12a: Back from a shelf-opened game lands on #map-games with the game c
   await openHome(page);
   await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
+  // FW-09.13: a fresh deal asks age first too — this first-visit
+  // profile has no band set, so the picker answers before the
+  // case deals. Pick 10-18 (card order 7-10 / 10-18 / 18+),
+  // save, and the tap-in continues into the game; Back below
+  // still lands on the shelf.
+  const agePicker = page.getByTestId("age-picker");
+  await expect(agePicker).toBeVisible();
+  await expect(page.getByTestId("loop-screen")).toHaveCount(0);
+  await agePicker.locator(".agep-card").nth(1).click();
+  await page.getByTestId("agep-save").click();
+  await expect(agePicker).toHaveCount(0);
   await expect(page.getByTestId("loop-screen")).toBeVisible();
   await expect(page).toHaveURL(/#geodetective$/);
 
