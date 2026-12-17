@@ -599,6 +599,13 @@
               "title": "One mug each while seated, no cups left on the bench — Holmes never looks like he is carrying two mugs",
               "records": [738],
               "carriedStatus": "in-progress"
+            },
+            {
+              "sourceId": "play-test/extra-clue-after-hard-cases",
+              "slug": "extra-clue-after-hard-cases",
+              "title": "Pity Clues — Watson offers an extra clue card after two lost cases, never auto-solve",
+              "records": [743],
+              "carriedStatus": "in-progress"
             }
           ]
         }

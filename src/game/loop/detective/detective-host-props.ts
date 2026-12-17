@@ -29,6 +29,13 @@
  *                     forced to null while playing or lost, whatever
  *                     the caller passes. Pre-solve, the pair cannot
  *                     hold the answer's id — structurally.
+ * - pitySpeech:       (FW-09.11) a request to speak one pity line on
+ *                     the pair's queue: a fixed-line id from a two-id
+ *                     allowlist (the builder drops anything else), a
+ *                     nonce so repeats re-fire, and whether the kid
+ *                     tapped the bubble (gesture speech in tap mode).
+ *                     No place, clue, or outcome crosses — the line
+ *                     itself is fixed text the pair already owns.
  * - selectedPlaceId:  (PR 2a cure) the player's CURRENT pick — the id
  *                     their guess will record under (LoopScreen
  *                     re-derives tap entries exactly as the sheet and
@@ -44,6 +51,14 @@
 
 import type { LoopStatus } from "../types.ts";
 
+export type PitySpeechId = "pity-offer-watson" | "pity-open-holmes";
+
+export interface PitySpeechRequest {
+  id: PitySpeechId;
+  nonce: number;
+  gesture: boolean;
+}
+
 export interface DetectiveHostProps {
   caseIndex: number;
   cluesRevealed: number;
@@ -53,6 +68,7 @@ export interface DetectiveHostProps {
   freshDeal: boolean;
   answerPlaceId: string | null;
   selectedPlaceId: string | null;
+  pitySpeech: PitySpeechRequest | null;
 }
 
 /** The exact key set, in construction order — pinned by the props test. */
@@ -65,6 +81,7 @@ export const DETECTIVE_HOST_PROP_KEYS = [
   "freshDeal",
   "answerPlaceId",
   "selectedPlaceId",
+  "pitySpeech",
 ] as const;
 
 /**
@@ -88,5 +105,18 @@ export function buildDetectiveHostProps(input: DetectiveHostProps): DetectiveHos
     // The player's own current pick — passes through as-is (null when
     // nothing is picked); the id carries no evaluation.
     selectedPlaceId: input.selectedPlaceId,
+    // Allowlist, not pass-through: only the two pity fixed lines may
+    // cross, with a finite nonce; anything else becomes null.
+    pitySpeech:
+      input.pitySpeech &&
+      (input.pitySpeech.id === "pity-offer-watson" ||
+        input.pitySpeech.id === "pity-open-holmes") &&
+      Number.isInteger(input.pitySpeech.nonce)
+        ? {
+            id: input.pitySpeech.id,
+            nonce: input.pitySpeech.nonce,
+            gesture: input.pitySpeech.gesture === true,
+          }
+        : null,
   };
 }
