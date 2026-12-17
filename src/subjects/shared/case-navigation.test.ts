@@ -284,8 +284,8 @@ describe("age band picker in the Why Learn flow (defect 4)", () => {
     // Home's footer carries (same testid, same accessible label —
     // pinned in shared-shell.test.ts against site-footer.tsx).
     assert.ok(
-      subjectPicker.includes("<SiteFooter lead={<Pill>Ages {band}</Pill>} onGrownUps={onOpenAgeSettings}"),
-      "the shared footer, wired to GameApp's hosted settings, with the picker's tailored Ages pill in the lead slot (footer standardization, 2026-11-18)",
+      subjectPicker.includes('<SiteFooter lead={<Pill>{profileStatus === "unset" ? "Pick your age" : `Ages ${band}`}</Pill>} onGrownUps={onOpenAgeSettings}'),
+      "the shared footer, wired to GameApp's hosted settings, with the picker's tailored age pill in the lead slot — 'Pick your age' while unset, never a band nobody picked (footer standardization, 2026-11-18; unset guard 2026-12-17)",
     );
     assert.ok(!subjectPicker.includes('className="agep-footer"'), "no hand-built footer row");
   });
@@ -340,9 +340,9 @@ describe("resume control on the Why Learn screens (defect 2, amendment; Slice 3 
     const loopHandler = frameHome.slice(loopStart, frameHome.indexOf("  });", loopStart));
     assert.ok(loopHandler.includes("ctx.openGeoDetective();"), "the card's tap-in is the shared one");
     assert.ok(
-      loopHandler.includes("peekLoopProgress().inProgress") &&
-        loopHandler.includes("ctx.askAgeFirst(() => {"),
-      "ask-first amendment: the card's resume offer asks first when no band is set",
+      loopHandler.includes("ctx.askAgeFirst(() => {") &&
+        !loopHandler.includes("peekLoopProgress"),
+      "ask-first: every case start asks first when no band is set, fresh deals included",
     );
   });
 

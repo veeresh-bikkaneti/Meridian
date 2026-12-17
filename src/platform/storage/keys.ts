@@ -387,6 +387,14 @@ const difficultyByModule: StorageKeyDef<Record<string, string>> = {
   fallback: {},
 };
 
+/** Update-banner "Later" dismissal: session-scoped bare "1". */
+const pwaUpdateDismissed: StorageKeyDef<string> = {
+  key: "meridian.pwaUpdateDismissed",
+  schema: z.string(),
+  fallback: "",
+  encoding: "raw",
+};
+
 /** Board calm toggle: the bare "1"/"0" bytes predate the port. */
 const boardCalm: StorageKeyDef<string> = {
   key: "meridian-board-v3-calm",
@@ -470,6 +478,7 @@ export const STORAGE_KEYS = {
   palettePreference,
   difficulty,
   difficultyByModule,
+  pwaUpdateDismissed,
   boardCalm,
   boardTheme,
   boardSeenClosed,
