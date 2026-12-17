@@ -11,6 +11,7 @@ import {
   nearPlaceEntry,
   normalizeLoopName,
   rankLoopSuggestions,
+  shouldShowNoMatch,
   unlabeledSpotEntry,
 } from "./evaluate.ts";
 import type { FetchLike } from "./evaluate.ts";
@@ -333,4 +334,15 @@ test("unlabeledSpotEntry: the name gets finer once admin-1 loads, the id never c
   assert.equal(after.id, before.id);
   assert.equal(after.lon, before.lon);
   assert.equal(after.lat, before.lat);
+});
+
+test("no-match never flashes for a query the ranking has not run yet", () => {
+  // Typing "Paris": the debounced ranking still holds the previous
+  // (empty) query, so its empty result is stale, not a miss.
+  assert.equal(shouldShowNoMatch({ query: "Paris", rankQuery: "", suggestionCount: 0 }), false);
+  assert.equal(shouldShowNoMatch({ query: "Paris", rankQuery: "Par", suggestionCount: 0 }), false);
+  assert.equal(shouldShowNoMatch({ query: "Paris", rankQuery: "Paris", suggestionCount: 3 }), false);
+  assert.equal(shouldShowNoMatch({ query: "  ", rankQuery: "  ", suggestionCount: 0 }), false);
+  // Only a settled query with truly no matches may say so.
+  assert.equal(shouldShowNoMatch({ query: "Zzzville", rankQuery: "Zzzville", suggestionCount: 0 }), true);
 });

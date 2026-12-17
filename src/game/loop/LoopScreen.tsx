@@ -936,6 +936,10 @@ export function LoopScreen({
     return claimUpdateBlock("loop-case");
   }, [currentStatus]);
   const caseNo = store ? caseNumber(store) : 1;
+  // Totals advance when a case finishes, so caseNo already names the
+  // NEXT case on the reveal; the header names the case on screen.
+  const headerCaseNo =
+    current && current.status !== "playing" ? Math.max(1, caseNo - 1) : caseNo;
   // Pack sidecar: when the open mystery came from a pack deck, load that
   // pack's loop-meta for its briefing line and pairing blurb. The key is
   // the mystery's own deck, not the active deck — a mystery dealt from a
@@ -995,7 +999,7 @@ export function LoopScreen({
           onHome: onLeave,
           back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="loop-back-to-map-games" />,
           sticky: true,
-          status: <p className="text-sm text-fg">Case #{caseNo}</p>,
+          status: <p className="text-sm text-fg">{`Case #${headerCaseNo}`}</p>,
           mute: <SoundToggle testId="sound-toggle-loop" className="atlas-sound-toggle" />,
           endGame:
             store && load.phase === "ready" && !endedSummary ? (
@@ -1017,8 +1021,7 @@ export function LoopScreen({
       <div className="mt-4">
         <h1 ref={headingRef} tabIndex={-1} className="mode-title text-4xl text-fg sm:text-5xl">GeoDetective</h1>
         <p className="mt-3 max-w-md text-lg text-fg">
-          {numberWord(activeDealConfig.guessCap)} guesses, one mystery place. Each guess unlocks another clue — and tells you how
-          far off you were, and in which direction.
+          {`${numberWord(activeDealConfig.guessCap)} guesses, one mystery place. You start with ${numberWord(activeDealConfig.startingClues).toLowerCase()} ${activeDealConfig.startingClues === 1 ? "clue" : "clues"}, and each guess unlocks another — and tells you how far off you were, and in which direction.`}
         </p>
       </div>
 
@@ -1607,7 +1610,7 @@ function LoopGame({
           {/* #337: while playing, the number is the next guess
               (guesses made + 1). Once the case is finished there is
               no next guess, so count the guesses actually made. */}
-          Guess {finished ? puzzle.guesses.length : puzzle.guesses.length + 1} of {dealConfig.guessCap}
+          {`Guess ${finished ? puzzle.guesses.length : puzzle.guesses.length + 1} of ${dealConfig.guessCap}`}
           {guessesLeft <= 2 && !finished ? ` — ${guessesLeft} left` : ""}
         </p>
         {/* Hint UI (follow-up Item B): 10-18 and no-profile runs get one
@@ -2287,7 +2290,7 @@ function LoopReveal({
           >
             🔎 Next mystery
           </Button>
-          <p className="text-center text-sm text-muted">Case #{caseNo} is on your desk.</p>
+          <p className="text-center text-sm text-muted">{`Case #${caseNo} is on your desk.`}</p>
           <EndOfFlowHome onHome={onLeave} testId="home-button-end" className="min-h-[48px]" />
         </div>
         <p role="status" aria-live="polite" className="sr-only">
