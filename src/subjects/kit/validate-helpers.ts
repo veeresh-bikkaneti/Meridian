@@ -145,3 +145,11 @@ export function childStrings(record: ValidateRecord): string[] {
 export function findGiveawayIn(lead: string, answer: ValidateAnswer): string | null {
   return findGiveaway(lead, answer) ?? (answer.followUp ? findGiveawayIn(lead, answer.followUp) : null);
 }
+
+/** An internal reviewer note never reaches a child: a "Fit:"
+ *  standards note in the player-visible lead fails validation. */
+export function assertNoFitNote(id: string, lead: string): void {
+  if (lead.includes("Fit:")) {
+    throw new Error(`${id}: lead carries an internal "Fit:" reviewer note`);
+  }
+}
