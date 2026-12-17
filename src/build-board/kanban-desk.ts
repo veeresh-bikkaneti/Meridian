@@ -3,7 +3,7 @@
  * same cards the lanes render. GitHub stays the source of truth.
  */
 import type { Column, PullInfo } from "./kanban-data.ts";
-import { commentIsTrusted, foldSeatName } from "./kanban-status.ts";
+import { commentIsTrusted, seatKeyOf, seatLabelOf } from "./kanban-status.ts";
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 export const WEEK_MS = 7 * DAY_MS;
@@ -18,6 +18,8 @@ export interface ReviewVerdict {
   kind: "APPROVE" | "REQUEST CHANGES";
   head: string;
   seat: string;
+  /** GitHub login on the comment. The claimed seat is not the author. */
+  reporter: string;
   updated: string;
   commentId: number;
 }
@@ -46,6 +48,7 @@ export interface DeskCard {
   seatLabel: string;
   seatKey: string;
   col: Column;
+  prs: readonly number[];
 }
 
 export interface CardFace {
@@ -97,12 +100,13 @@ export function parseReviewVerdicts(comments: readonly VerdictComment[]): Review
     const kind = line[1].toUpperCase() === "APPROVE" ? "APPROVE" : "REQUEST CHANGES";
     const head = /\bhead\s+([0-9a-f]{7,40})\b/i.exec(comment.body)?.[1] ?? "";
     const seatRaw = /\b([A-Za-z][A-Za-z0-9_-]{0,39})\s+seat\b/.exec(comment.body)?.[1] ?? "";
-    const seat = foldSeatName(seatRaw).trim() || "unnamed";
+    const seat = seatKeyOf(seatRaw) ? seatLabelOf(seatRaw) : "unnamed";
     out.push({
       pr: comment.issueNumber,
       kind,
       head,
       seat,
+      reporter: comment.login.trim() || "unknown",
       updated: comment.updatedAt,
       commentId: comment.id,
     });
@@ -174,11 +178,70 @@ export function verdictIsStale(verdict: ReviewVerdict, info: PullInfo | undefine
   return !shaMatches(verdict.head, info.headSha);
 }
 
+/** Seat that built the pull: `C:<Seat>` label, else a `[seat]` title prefix. */
+export function builderSeatKey(info: PullInfo | undefined): string {
+  if (!info) return "";
+  for (const label of info.labels ?? []) {
+    if (!label.startsWith("C:")) continue;
+    const key = seatKeyOf(label.slice(2));
+    if (key) return key;
+  }
+  const titled = /^\s*\[([^\]]{1,40})\]/.exec(info.title ?? "");
+  return titled ? seatKeyOf(titled[1]) : "";
+}
+
+/**
+ * A verdict discharges reviewer-owed only when it matches the
+ * current head and the seat is not the builder. Stale, headless,
+ * and own-seat verdicts leave the pull owed.
+ */
+export function verdictCounts(verdict: ReviewVerdict, info: PullInfo | undefined): boolean {
+  if (verdictIsStale(verdict, info)) return false;
+  const builder = builderSeatKey(info);
+  const seat = seatKeyOf(verdict.seat);
+  if (builder && seat && seat === builder) return false;
+  return true;
+}
+
+export type MainHealth = "red" | "green" | "running" | "unknown" | "unavailable";
+
+export function mainHealth(runs: readonly WorkflowRun[], unavailable: boolean): MainHealth {
+  if (unavailable) return "unavailable";
+  const mainRuns = runs.filter((run) => run.branch === "main");
+  if (mainRuns.length === 0) return "unknown";
+  const latest = [...mainRuns].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))[0];
+  if (RUNNING.has(latest.status)) return "running";
+  if (latest.conclusion === "failure" || latest.conclusion === "timed_out") return "red";
+  if (latest.conclusion !== null && GREEN.has(latest.conclusion)) return "green";
+  return "unknown";
+}
+
+/** Calendar day in `timeZone` (`YYYY-MM-DD`), or null when `ms` is not a time. */
+export function localDayKey(ms: number, timeZone: string): string | null {
+  if (!Number.isFinite(ms)) return null;
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date(ms));
+    const year = parts.find((part) => part.type === "year")?.value;
+    const month = parts.find((part) => part.type === "month")?.value;
+    const day = parts.find((part) => part.type === "day")?.value;
+    if (!year || !month || !day) return null;
+    return `${year}-${month}-${day}`;
+  } catch {
+    return null;
+  }
+}
+
 export interface MainAlert {
   workflow: string;
   url: string;
   sha: string;
   updatedSince: { number: number; title: string }[];
+  updatedSinceMore: number;
 }
 
 export function mainAlert(
@@ -203,6 +266,7 @@ export function mainAlert(
     url: latest.htmlUrl,
     sha: latest.sha.slice(0, 7),
     updatedSince: updatedSince.slice(0, DESK_LIST_CAP).map(({ number, title }) => ({ number, title })),
+    updatedSinceMore: Math.max(0, updatedSince.length - DESK_LIST_CAP),
   };
 }
 
@@ -221,7 +285,8 @@ export function nudgeDraftColumns<
     if (open.length === 0 || open.some((info) => !info.draft)) return item;
     const reviewed = item.prs.some((pr) => {
       const info = pulls.get(pr.number);
-      return Boolean(info && info.state === "open" && info.draft && verdicts.has(pr.number));
+      const verdict = verdicts.get(pr.number);
+      return Boolean(info && info.state === "open" && info.draft && verdict && verdictCounts(verdict, info));
     });
     if (!reviewed) return item;
     return { ...item, col: "In review" as Column };
@@ -259,7 +324,9 @@ export function cardFace(
     .map((pr) => live.pulls.get(pr.number))
     .filter((info): info is PullInfo => Boolean(info));
   const open = infos.filter((info) => info.state === "open");
-  const verdict = input.prs.map((pr) => live.verdicts.get(pr.number)).find((row) => Boolean(row));
+  const verdict = input.prs
+    .map((pr) => ({ info: live.pulls.get(pr.number), row: live.verdicts.get(pr.number) }))
+    .find((row) => row.info?.state === "open" && row.row && verdictCounts(row.row, row.info));
   const ci = worstCi(open.map((info) => ciForSha(live.runs, info.headSha)));
   const times = open.map((info) => info.updatedAt).filter((value): value is string => Boolean(value));
   const updated = latestIso(times);
@@ -273,7 +340,7 @@ export function cardFace(
   return {
     owner,
     reporter: input.reporter ?? null,
-    reviewer: open.length === 0 ? null : verdict?.seat || "nobody yet",
+    reviewer: open.length === 0 ? null : verdict?.row ? `${verdict.row.seat} · ${verdict.row.reporter}` : "nobody yet",
     draft: open.some((info) => info.draft),
     ci,
     updatedLabel: updated ? updated.slice(0, 10) : null,
@@ -303,17 +370,24 @@ export interface SeatCount {
   queued: number;
 }
 
-export function seatCounts(cards: readonly Pick<DeskCard, "seatLabel" | "col">[]): SeatCount[] {
+export function seatCounts(cards: readonly Pick<DeskCard, "seatKey" | "seatLabel" | "col">[]): SeatCount[] {
   const rows = new Map<string, SeatCount>();
   for (const card of cards) {
-    const seat = card.seatLabel || "Default";
-    const row = rows.get(seat) ?? { seat, building: 0, reviewing: 0, blocked: 0, done: 0, queued: 0 };
+    const key = card.seatKey || "";
+    const row = rows.get(key) ?? {
+      seat: key ? card.seatLabel : "Default",
+      building: 0,
+      reviewing: 0,
+      blocked: 0,
+      done: 0,
+      queued: 0,
+    };
     if (card.col === "In progress") row.building += 1;
     else if (card.col === "In review") row.reviewing += 1;
     else if (card.col === "Blocked") row.blocked += 1;
     else if (card.col === "Done") row.done += 1;
     else row.queued += 1;
-    rows.set(seat, row);
+    rows.set(key, row);
   }
   return [...rows.values()].sort((a, b) => {
     if (a.seat === "Default") return -1;
@@ -344,20 +418,28 @@ export interface VerdictRow {
   kind: ReviewVerdict["kind"];
   head: string;
   seat: string;
+  reporter: string;
   stale: boolean;
+  /** True only when this verdict discharges reviewer-owed. */
+  current: boolean;
 }
 
 export interface DeskModel {
   alert: MainAlert | null;
+  health: MainHealth;
   seats: SeatCount[];
   reviewerOwed: { number: number; title: string }[];
+  reviewerOwedMore: number;
   verdicts: VerdictRow[];
+  verdictsMore: number;
   blocked: { number: number; reason: string }[];
+  blockedMore: number;
   doneToday: number;
   doneWeek: number;
   storyDone: number;
   storyTotal: number;
   stale: { number: number; title: string }[];
+  staleMore: number;
   runsUnavailable: boolean;
   stateCounts: Record<DeskFilter, number>;
 }
@@ -371,55 +453,75 @@ export function buildDesk(input: {
   storyDone: number;
   storyTotal: number;
   runsUnavailable: boolean;
+  /** IANA zone for "merged today". Defaults to the runtime local zone. */
+  timeZone?: string;
 }): DeskModel {
+  const zone = input.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  const scope = new Set<number>();
+  for (const card of input.cards) for (const number of card.prs) scope.add(number);
   const owed: { number: number; title: string; at: number }[] = [];
   const blocked: { number: number; reason: string }[] = [];
   const stale: { number: number; title: string; at: number }[] = [];
   let doneToday = 0;
   let doneWeek = 0;
-  const today = new Date(input.now).toISOString().slice(0, 10);
+  const todayKey = localDayKey(input.now, zone);
   const weekStart = input.now - WEEK_MS;
   for (const [number, info] of input.pulls) {
+    if (!scope.has(number)) continue;
     if (info.merged && info.mergedAt) {
       const at = Date.parse(info.mergedAt);
-      if (Number.isFinite(at) && at >= weekStart && at <= input.now) doneWeek += 1;
-      if (info.mergedAt.slice(0, 10) === today) doneToday += 1;
+      if (Number.isFinite(at) && at <= input.now) {
+        if (at >= weekStart) doneWeek += 1;
+        if (todayKey && localDayKey(at, zone) === todayKey) doneToday += 1;
+      }
     }
     if (info.state !== "open") continue;
     const title = info.title ?? `#${number}`;
-    if (!input.verdicts.has(number)) {
+    const verdict = input.verdicts.get(number);
+    if (!verdict || !verdictCounts(verdict, info)) {
       owed.push({ number, title, at: Date.parse(info.updatedAt ?? "") || 0 });
     }
     const ci = ciForSha(input.runs, info.headSha);
     const reason = openBlocker(info, ci);
     if (reason) blocked.push({ number, reason });
-    if (info.updatedAt && input.now - Date.parse(info.updatedAt) > STALE_AFTER_MS) {
-      stale.push({ number, title, at: Date.parse(info.updatedAt) });
+    const updated = Date.parse(info.updatedAt ?? "");
+    if (Number.isFinite(updated) && updated <= input.now && input.now - updated > STALE_AFTER_MS) {
+      stale.push({ number, title, at: updated });
     }
   }
   owed.sort((a, b) => a.at - b.at);
   stale.sort((a, b) => a.at - b.at);
-  const verdicts: VerdictRow[] = [...input.verdicts.values()]
-    .sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated))
-    .slice(0, DESK_LIST_CAP)
-    .map((verdict) => ({
-      pr: verdict.pr,
-      kind: verdict.kind,
-      head: verdict.head || "unknown head",
-      seat: verdict.seat,
-      stale: verdictIsStale(verdict, input.pulls.get(verdict.pr)),
-    }));
+  const verdictRows = [...input.verdicts.values()]
+    .filter((verdict) => scope.has(verdict.pr))
+    .sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated));
+  const alert = mainAlert(input.runs, input.pulls);
   return {
-    alert: mainAlert(input.runs, input.pulls),
+    alert,
+    health: mainHealth(input.runs, input.runsUnavailable),
     seats: seatCounts(input.cards),
     reviewerOwed: owed.slice(0, DESK_LIST_CAP).map(({ number, title }) => ({ number, title })),
-    verdicts,
+    reviewerOwedMore: Math.max(0, owed.length - DESK_LIST_CAP),
+    verdicts: verdictRows.slice(0, DESK_LIST_CAP).map((verdict) => {
+      const info = input.pulls.get(verdict.pr);
+      return {
+        pr: verdict.pr,
+        kind: verdict.kind,
+        head: verdict.head || "unknown head",
+        seat: verdict.seat,
+        reporter: verdict.reporter,
+        stale: verdictIsStale(verdict, info),
+        current: verdictCounts(verdict, info),
+      };
+    }),
+    verdictsMore: Math.max(0, verdictRows.length - DESK_LIST_CAP),
     blocked: blocked.slice(0, DESK_LIST_CAP),
+    blockedMore: Math.max(0, blocked.length - DESK_LIST_CAP),
     doneToday,
     doneWeek,
     storyDone: input.storyDone,
     storyTotal: input.storyTotal,
     stale: stale.slice(0, DESK_LIST_CAP).map(({ number, title }) => ({ number, title })),
+    staleMore: Math.max(0, stale.length - DESK_LIST_CAP),
     runsUnavailable: input.runsUnavailable,
     stateCounts: countStates(input.cards),
   };
@@ -447,47 +549,52 @@ export function visibleCards(
 export function assembleDeskCards(input: {
   live: boolean;
   stories: readonly { id: string; col: Column }[];
-  subs: readonly { id: string; seat?: string; col: Column }[];
-  extras: readonly { id: string; seat?: string; col: Column; lane: string }[];
+  subs: readonly { id: string; seat?: string; col: Column; prs?: readonly { number: number }[] }[];
+  extras: readonly { id: string; seat?: string; col: Column; lane: string; prs?: readonly { number: number }[] }[];
   lane: string;
   only: readonly { num: string; seat: string; col: Column }[];
   bugs: readonly { id: string; col: Column; lane: string }[];
 }): DeskCard[] {
   if (!input.live) return [];
   const cards: DeskCard[] = [];
+  const prNums = (prs?: readonly { number: number }[]) => (prs ?? []).map((pr) => pr.number);
   for (const story of input.stories) {
-    cards.push({ id: story.id, seatLabel: "Default", seatKey: "", col: story.col });
+    cards.push({ id: story.id, seatLabel: "Default", seatKey: "", col: story.col, prs: [] });
   }
   for (const sub of input.subs) {
-    const seat = sub.seat?.trim() || "";
+    const key = seatKeyOf(sub.seat);
     cards.push({
       id: sub.id,
-      seatLabel: seat || "Default",
-      seatKey: seat.toLowerCase(),
+      seatLabel: key ? seatLabelOf(sub.seat) : "Default",
+      seatKey: key,
       col: sub.col,
+      prs: prNums(sub.prs),
     });
   }
   for (const item of input.extras) {
     if (input.lane !== "all" && item.lane !== input.lane) continue;
-    const seat = item.seat?.trim() || "";
+    const key = seatKeyOf(item.seat);
     cards.push({
       id: item.id,
-      seatLabel: seat || "Default",
-      seatKey: seat.toLowerCase(),
+      seatLabel: key ? seatLabelOf(item.seat) : "Default",
+      seatKey: key,
       col: item.col,
+      prs: prNums(item.prs),
     });
   }
   for (const card of input.only) {
+    const key = seatKeyOf(card.seat);
     cards.push({
       id: card.num,
-      seatLabel: card.seat,
-      seatKey: card.seat.trim().toLowerCase(),
+      seatLabel: key ? seatLabelOf(card.seat) : "Default",
+      seatKey: key,
       col: card.col,
+      prs: [],
     });
   }
   for (const bug of input.bugs) {
     if (input.lane !== "all" && bug.lane !== input.lane) continue;
-    cards.push({ id: bug.id, seatLabel: "Default", seatKey: "", col: bug.col });
+    cards.push({ id: bug.id, seatLabel: "Default", seatKey: "", col: bug.col, prs: [] });
   }
   return cards;
 }

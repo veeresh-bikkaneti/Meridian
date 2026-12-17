@@ -56,6 +56,7 @@ export {
   parseStatusReports,
   scanJsonObject,
   seatKeyOf,
+  seatLabelOf,
   seatLanes,
   settledAtOf,
   STATUS_LOGIN_ALLOWLIST,
@@ -1017,6 +1018,9 @@ export function statusOnlyCards(
   const taken = new Set(subtasks.map((sub) => normNum(sub.num)));
   for (const item of derived) {
     if (item.num) taken.add(normNum(item.num));
+  }
+  if (snapshot) {
+    for (const story of snapshot.stories) taken.add(normNum(story.num));
   }
   const cards: StatusCard[] = [];
   for (const status of statuses.values()) {

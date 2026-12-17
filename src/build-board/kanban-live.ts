@@ -281,7 +281,7 @@ export function parseGithubBranches(payload: unknown): Set<string> {
 /* Session cache (sessionStorage, 5 minutes)                           */
 /* ------------------------------------------------------------------ */
 
-export const KANBAN_LIVE_CACHE_KEY = "meridian-kanban-live:v9";
+export const KANBAN_LIVE_CACHE_KEY = "meridian-kanban-live:v10";
 export const KANBAN_LIVE_CACHE_TTL_MS = 5 * 60_000;
 
 /* ------------------------------------------------------------------ */
@@ -433,6 +433,7 @@ function isReviewVerdict(value: unknown): value is ReviewVerdict {
   if (typeof row.pr !== "number" || typeof row.head !== "string" || typeof row.seat !== "string") return false;
   if (row.kind !== "APPROVE" && row.kind !== "REQUEST CHANGES") return false;
   if (typeof row.updated !== "string" || typeof row.commentId !== "number") return false;
+  if (typeof row.reporter !== "string" || row.reporter.length === 0) return false;
   return true;
 }
 

@@ -153,12 +153,14 @@ describe("parseStatusReports", () => {
   it("folds look-alike seats into one lane and stops a marker flood", () => {
     const cyr = "\u0441hrome";
     const wide = "\uFF43\uFF48\uFF52\uFF4F\uFF4D\uFF45";
+    const greek = "chr\u03bfme";
+    const small = "\u1D04\u029C\u0280\u1D0F\u1D0D\u1D07";
+    const invisible = "chrome\u034F\uFE0E";
     const reports = owned(
-      `STATUS: {"num":"TD-08.1","seat":"${cyr}","status":"done"}\nSTATUS: {"num":"TD-08.2","seat":"${wide}","status":"review"}`,
+      `STATUS: {"num":"TD-08.1","seat":"${cyr}","status":"done"}\nSTATUS: {"num":"TD-08.2","seat":"${wide}","status":"review"}\nSTATUS: {"num":"TD-08.3","seat":"${greek}","status":"blocked"}\nSTATUS: {"num":"TD-08.4","seat":"${small}","status":"in-progress"}\nSTATUS: {"num":"TD-08.5","seat":"${invisible}","status":"done"}`,
     );
-    assert.equal(reports.length, 2);
-    assert.equal(reports[0].seatKey, "chrome");
-    assert.equal(reports[1].seatKey, "chrome");
+    assert.equal(reports.length, 5);
+    assert.equal(reports.every((row) => row.seatKey === "chrome"), true);
     assert.equal(reports[0].author, "veeresh-bikkaneti");
     const started = Date.now();
     const flood = owned(`STATUS:{`.repeat(8000));
@@ -386,5 +388,12 @@ describe("seat lanes and status-only cards", () => {
     assert.equal(cards[0].seat, "Game Tester");
     assert.equal(cards[0].lane, "product");
     assert.equal(cards[0].title, "save bug");
+    const story = statusOnlyCards(
+      statusMap('STATUS: {"num":"TD-01","seat":"Educator","status":"done","updated":"2026-12-17T15:00:00Z"}'),
+      [],
+      [],
+      { stories: [{ num: "TD-01" }] } as never,
+    );
+    assert.equal(story.length, 0);
   });
 });

@@ -39,6 +39,7 @@ import {
   loadSnapshot,
   newestStatusByNum,
   seatKeyOf,
+  seatLabelOf,
   seatLanes,
   statusOnlyCards,
   storyRollup,
@@ -125,9 +126,9 @@ function SubtaskRow({ sub, free }: { sub: Subtask; free: boolean }) {
           <span className="kb-chip kb-chip-blocked">Blocked: {sub.blockedBy}</span>
         ) : null}
         {sub.note ? <span className="kb-chip kb-chip-note">{sub.note}</span> : null}
-        {sub.seat ? (
-          <span className="kb-chip kb-chip-seat" data-seat={sub.seat.trim().toLowerCase()}>
-            {sub.seat}
+        {seatKeyOf(sub.seat) ? (
+          <span className="kb-chip kb-chip-seat" data-seat={seatKeyOf(sub.seat)}>
+            {seatLabelOf(sub.seat)}
           </span>
         ) : null}
         {sub.ownsStatus === "unknown" ? (
@@ -269,7 +270,7 @@ function StoryCard({
           {subtasks.map((sub) =>
             crossRef && sub.seat ? (
               <li key={sub.id} className="kb-sub-ref">
-                <span className="kb-num">{sub.num}</span> is in the {sub.seat} lane
+                <span className="kb-num">{sub.num}</span> is in the {seatLabelOf(sub.seat)} lane
               </li>
             ) : (
               <SubtaskRow key={sub.id} sub={sub} free={freeIds.has(sub.id)} />
@@ -314,7 +315,7 @@ function LiveCard({ item, laneLabel }: { item: DerivedCard; laneLabel: string })
             </div>
           ) : null}
           {item.note ? <span className="kb-chip kb-chip-note">{item.note}</span> : null}
-          <Provenance from={item.columnFrom} seated={Boolean(item.seat)} />
+          <Provenance from={item.columnFrom} />
           <DeskFacts
             num={item.num}
             col={item.col}
@@ -384,7 +385,7 @@ function SeatSubtaskCard({ sub }: { sub: Subtask }) {
         <span className="kb-num">{sub.num}</span> {sub.title}
       </div>
       {sub.note ? <span className="kb-chip kb-chip-note">{sub.note}</span> : null}
-      <Provenance from={sub.columnFrom} seated={Boolean(sub.seat)} />
+      <Provenance from={sub.columnFrom} />
       <DeskFacts
         num={sub.num}
         col={sub.col}
@@ -399,15 +400,8 @@ function SeatSubtaskCard({ sub }: { sub: Subtask }) {
   );
 }
 
-function Provenance({
-  from,
-  seated = false,
-}: {
-  from: "github" | "seat" | undefined;
-  seated?: boolean;
-}) {
+function Provenance({ from }: { from: "github" | "seat" | undefined }) {
   if (from === "seat") return <span className="kb-chip kb-chip-note">seat-reported</span>;
-  if (from === "github" && seated) return <span className="kb-chip">GitHub-verified</span>;
   return null;
 }
 
@@ -426,7 +420,7 @@ function StatusOnlyCard({ card, laneLabel }: { card: StatusCard; laneLabel: stri
       <div className="kb-card-title">
         <span className="kb-num">{card.num}</span> {card.title}
       </div>
-      <Provenance from="seat" seated />
+      <Provenance from="seat" />
       <DeskFacts
         num={card.num}
         col={card.col}
@@ -742,11 +736,6 @@ export function KanbanView() {
     <div className={`build-board${calm ? " kb-calm" : ""}`}>
       <div className="kb-main">
         <h1>Build board</h1>
-        <p className="kb-sub">
-          The handover work, as plain-English stories with their subtasks — what is
-          queued, blocked, being built, in review and done — for the people and agents
-          building Meridian.
-        </p>
         <span className={`kb-stamp${mode === "offline" ? " kb-offline" : ""}`} role="status">
           {mode === "offline"
             ? `Offline snapshot from ${snapshot.asOf}`
@@ -754,6 +743,32 @@ export function KanbanView() {
               ? "Checking GitHub…"
               : stampText(stamp, snapshot.asOf)}
         </span>
+        <DeskLiveProvider value={deskLive}>
+        {mode === "live" ? (
+          <>
+            <DeskStrip
+              model={desk}
+              filtered={seatFilter !== "all" || stateFilter !== "all"}
+              onReset={() => {
+                setSeatFilter("all");
+                setStateFilter("all");
+              }}
+            />
+            <DeskFilters
+              stateFilter={stateFilter}
+              seatFilter={seatFilter}
+              seats={swimlanes}
+              counts={stateCounts}
+              onState={setStateFilter}
+              onSeat={setSeatFilter}
+            />
+          </>
+        ) : null}
+        <p className="kb-sub">
+          The handover work, as plain-English stories with their subtasks — what is
+          queued, blocked, being built, in review and done — for the people and agents
+          building Meridian.
+        </p>
         <Gauges gaugeInfo={snapshot.gaugeInfo} calm={calm} />
         <div className="kb-controls">
           <div className="kb-seg" role="group" aria-label="Swimlane">
@@ -803,20 +818,6 @@ export function KanbanView() {
                 : ""}
             {statusesUnavailable ? " · seat reports unavailable" : ""}
           </p>
-        ) : null}
-        <DeskLiveProvider value={deskLive}>
-        {mode === "live" ? (
-          <>
-            <DeskStrip model={desk} />
-            <DeskFilters
-              stateFilter={stateFilter}
-              seatFilter={seatFilter}
-              seats={swimlanes}
-              counts={stateCounts}
-              onState={setStateFilter}
-              onSeat={setSeatFilter}
-            />
-          </>
         ) : null}
         <div
           className="kb-board"
@@ -898,8 +899,10 @@ export function KanbanView() {
                     data-col={col}
                   >
                     <h3>
-                      {seatLane.label} — {col}
-                      <span>{total}</span>
+                      <span className="kb-col-name">
+                        {seatLane.label} — {col}
+                      </span>
+                      <span className="kb-col-count">{total}</span>
                     </h3>
                     {colStories.map((story) => (
                       <StoryCard
@@ -950,7 +953,7 @@ export function KanbanView() {
                     {seatLane.label}
                     <span>{laneTotal}</span>
                   </h2>
-                  <div className="kb-swimlane-scroll" tabIndex={0} aria-label={`${seatLane.label} columns`}>
+                  <div className="kb-swimlane-scroll">
                     <div className="kb-swimlane-cols">{columns}</div>
                   </div>
                 </section>

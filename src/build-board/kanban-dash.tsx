@@ -122,94 +122,160 @@ export function DeskFilters({
   );
 }
 
-export function DeskStrip({ model }: { model: DeskModel }) {
+function healthText(model: DeskModel): string {
+  if (model.health === "unavailable") return "Workflow status unavailable.";
+  if (model.health === "red" && model.alert) {
+    return `Main CI red: ${model.alert.workflow} at ${model.alert.sha}.`;
+  }
+  if (model.health === "green") return "Main CI green.";
+  if (model.health === "running") return "Main CI running.";
+  return "Main CI unknown.";
+}
+
+function moreLine(extra: number) {
+  if (extra <= 0) return null;
+  return (
+    <li>
+      +{extra} more
+    </li>
+  );
+}
+
+export function DeskStrip({
+  model,
+  filtered = false,
+  onReset,
+}: {
+  model: DeskModel;
+  filtered?: boolean;
+  onReset?: () => void;
+}) {
+  const owed = model.reviewerOwed.length + model.reviewerOwedMore;
+  const blocked = model.blocked.length + model.blockedMore;
+  const stale = model.stale.length + model.staleMore;
   return (
     <div className="kb-desk">
-      {model.runsUnavailable ? <p className="kb-count-note">Workflow status unavailable.</p> : null}
-      {model.alert ? (
-        <section className="kb-alert" aria-label="Main CI" role="status">
-          <p>
-            Main CI red: {model.alert.workflow} at {model.alert.sha}.
-            {model.alert.url ? (
-              <>
-                {" "}
-                <a href={model.alert.url}>Open the run</a>
-              </>
-            ) : null}
-          </p>
+      <section className="kb-summary" aria-label="Board health">
+        <p className="kb-health" data-health={model.health}>
+          {healthText(model)}
+          {model.alert?.url ? (
+            <>
+              {" "}
+              <a href={model.alert.url}>Open the run</a>
+            </>
+          ) : null}
+        </p>
+        {model.alert ? (
           <p>
             {model.alert.updatedSince.length === 0
               ? "No open pull has been updated since that failure."
               : `Updated since that failure: ${model.alert.updatedSince.map((row) => `#${row.number}`).join(", ")}.`}
+            {model.alert.updatedSinceMore > 0 ? ` +${model.alert.updatedSinceMore} more.` : ""}
           </p>
-        </section>
-      ) : null}
-      <div className="kb-desk-row">
-        <section className="kb-widget" aria-label="Seats">
-          <h2>Seats</h2>
-          {model.seats.length === 0 ? <p>No cards in this filter.</p> : null}
-          <ul>
+        ) : null}
+        {model.seats.length === 0 ? (
+          <p>
+            {filtered ? "No cards match this filter." : "No cards on the board."}
+            {filtered && onReset ? (
+              <>
+                {" "}
+                <button type="button" onClick={onReset}>
+                  Reset filters
+                </button>
+              </>
+            ) : null}
+          </p>
+        ) : (
+          <ul className="kb-summary-seats">
             {model.seats.map((seat) => (
               <li key={seat.seat}>
                 {seat.seat}: building {seat.building}, reviewing {seat.reviewing}, blocked {seat.blocked}, done{" "}
-                {seat.done}, queued {seat.queued}
+                {seat.done}
               </li>
             ))}
           </ul>
-        </section>
-        <section className="kb-widget" aria-label="Reviewer owed">
-          <h2>Reviewer owed</h2>
-          {model.reviewerOwed.length === 0 ? <p>No open pull is waiting on a reviewer.</p> : null}
-          <ul>
-            {model.reviewerOwed.map((row) => (
-              <li key={row.number}>
-                <a href={`https://github.com/veeresh-bikkaneti/Meridian/pull/${row.number}`}>#{row.number}</a> {row.title}
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="kb-widget" aria-label="Verdicts">
-          <h2>Verdicts</h2>
-          {model.verdicts.length === 0 ? <p>No review verdict in the latest comments.</p> : null}
-          <ul>
-            {model.verdicts.map((row) => (
-              <li key={row.pr}>
-                #{row.pr} {row.kind} by {row.seat} on {row.head}
-                {row.stale ? " · stale" : " · on this head"}
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="kb-widget" aria-label="Blocked pulls">
-          <h2>Blocked pulls</h2>
-          {model.blocked.length === 0 ? <p>No open pull is conflicting, behind, or CI-red.</p> : null}
-          <ul>
-            {model.blocked.map((row) => (
-              <li key={row.number}>
-                #{row.number}: {row.reason}
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="kb-widget" aria-label="Done">
-          <h2>Done</h2>
-          <p>
-            Merged today {model.doneToday}. Merged in the last 7 days {model.doneWeek}. Stories {model.storyDone}/
-            {model.storyTotal} done.
-          </p>
-        </section>
-        <section className="kb-widget" aria-label="Stale">
-          <h2>Stale</h2>
-          {model.stale.length === 0 ? <p>No open pull has sat still for 24 hours.</p> : null}
-          <ul>
-            {model.stale.map((row) => (
-              <li key={row.number}>
-                #{row.number} {row.title}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+        )}
+        <p>
+          Reviewer owed {owed}. Blocked {blocked}. Done today {model.doneToday}. Done this week {model.doneWeek}.
+          Stale {stale}. Stories {model.storyDone}/{model.storyTotal} done.
+        </p>
+        <p className="kb-scope">Lists match the cards on screen. Main CI is the whole repo.</p>
+      </section>
+      {model.runsUnavailable ? <p className="kb-count-note">Workflow status unavailable.</p> : null}
+      <details className="kb-desk-more">
+        <summary>Widget details</summary>
+        <div className="kb-desk-row">
+          <section className="kb-widget" aria-label="Seats">
+            <h2>Seats</h2>
+            {model.seats.length === 0 ? <p>No cards in this filter.</p> : null}
+            <ul>
+              {model.seats.map((seat) => (
+                <li key={seat.seat}>
+                  {seat.seat}: building {seat.building}, reviewing {seat.reviewing}, blocked {seat.blocked}, done{" "}
+                  {seat.done}, queued {seat.queued}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="kb-widget" aria-label="Reviewer owed">
+            <h2>Reviewer owed</h2>
+            {owed === 0 ? <p>No open pull on screen is waiting on a reviewer.</p> : null}
+            <ul>
+              {model.reviewerOwed.map((row) => (
+                <li key={row.number}>
+                  <a href={`https://github.com/veeresh-bikkaneti/Meridian/pull/${row.number}`}>#{row.number}</a>{" "}
+                  {row.title}
+                </li>
+              ))}
+              {moreLine(model.reviewerOwedMore)}
+            </ul>
+          </section>
+          <section className="kb-widget" aria-label="Verdicts">
+            <h2>Verdicts</h2>
+            {model.verdicts.length === 0 ? <p>No review verdict on the cards on screen.</p> : null}
+            <ul>
+              {model.verdicts.map((row) => (
+                <li key={row.pr}>
+                  #{row.pr} {row.kind} by {row.reporter} ({row.seat}) on {row.head}
+                  {row.current ? " · on this head" : " · not current"}
+                </li>
+              ))}
+              {moreLine(model.verdictsMore)}
+            </ul>
+          </section>
+          <section className="kb-widget" aria-label="Blocked pulls">
+            <h2>Blocked pulls</h2>
+            {blocked === 0 ? <p>No open pull on screen is conflicting, behind, or CI-red.</p> : null}
+            <ul>
+              {model.blocked.map((row) => (
+                <li key={row.number}>
+                  #{row.number}: {row.reason}
+                </li>
+              ))}
+              {moreLine(model.blockedMore)}
+            </ul>
+          </section>
+          <section className="kb-widget" aria-label="Done">
+            <h2>Done</h2>
+            <p>
+              Merged today {model.doneToday}. Merged in the last 7 days {model.doneWeek}. Stories {model.storyDone}/
+              {model.storyTotal} done.
+            </p>
+          </section>
+          <section className="kb-widget" aria-label="Stale">
+            <h2>Stale</h2>
+            {stale === 0 ? <p>No open pull on screen has sat still for 24 hours.</p> : null}
+            <ul>
+              {model.stale.map((row) => (
+                <li key={row.number}>
+                  #{row.number} {row.title}
+                </li>
+              ))}
+              {moreLine(model.staleMore)}
+            </ul>
+          </section>
+        </div>
+      </details>
     </div>
   );
 }

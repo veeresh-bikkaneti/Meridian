@@ -377,7 +377,7 @@ describe("fetchKanbanLive — fast tier", () => {
     }
   });
 
-  it("writes and reads the v9 cache, including title, headRef, issues and statuses", async () => {
+  it("writes and reads the v10 cache, including title, headRef, issues and statuses", async () => {
     const storage = memoryStorage();
     const stub = stubGlobalFetch((url) => {
       if (url.includes("/branches")) return { status: 200, body: branchesBody };
@@ -411,7 +411,7 @@ describe("fetchKanbanLive — fast tier", () => {
       assert.equal(state.issuesUnavailable, false);
       assert.equal(stub.calls.length, 5);
       const raw = storage.map.get(KANBAN_LIVE_CACHE_KEY);
-      assert.equal(KANBAN_LIVE_CACHE_KEY, "meridian-kanban-live:v9");
+      assert.equal(KANBAN_LIVE_CACHE_KEY, "meridian-kanban-live:v10");
       assert.ok(raw);
       assert.equal(raw.includes("phase1/ports-part-b"), true);
       assert.equal(storage.map.has("meridian-kanban-live:v5"), false);

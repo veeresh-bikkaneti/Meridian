@@ -59,8 +59,8 @@ export const DEFAULT_SEAT_LABEL = "Default";
 
 const STATUS_NUM = /^[A-Za-z][A-Za-z0-9]*-\d{2}(?:\.\d+[a-z]?)?$/;
 const SEAT_STRIP =
-  /[\u0000-\u001F\u007F-\u009F\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
-const TAG_CHARS = /\uDB40[\uDC00-\uDC7F]/g;
+  /[\u0000-\u001F\u007F-\u009F\u00AD\u0300-\u036F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180E\u200B-\u200F\u2028-\u202E\u2060-\u206F\u3164\uFE00-\uFE0F\uFEFF\uFFA0]/g;
+const TAG_CHARS = /\uDB40[\uDC00-\uDFFF]/g;
 /** Letters that look like Latin and would otherwise split one seat into many lanes. */
 const SEAT_FOLD: Record<string, string> = {
   "\u0430": "a",
@@ -91,6 +91,57 @@ const SEAT_FOLD: Record<string, string> = {
   "\u0412": "B",
   "\u0455": "s",
   "\u0405": "S",
+  "\u0391": "A",
+  "\u03B1": "a",
+  "\u0392": "B",
+  "\u03B2": "b",
+  "\u0395": "E",
+  "\u03B5": "e",
+  "\u0396": "Z",
+  "\u03B6": "z",
+  "\u0397": "H",
+  "\u03B7": "h",
+  "\u0399": "I",
+  "\u03B9": "i",
+  "\u039A": "K",
+  "\u03BA": "k",
+  "\u039C": "M",
+  "\u03BC": "m",
+  "\u039D": "N",
+  "\u03BD": "n",
+  "\u039F": "O",
+  "\u03BF": "o",
+  "\u03A1": "P",
+  "\u03C1": "p",
+  "\u03A4": "T",
+  "\u03C4": "t",
+  "\u03A5": "Y",
+  "\u03C5": "y",
+  "\u03A7": "X",
+  "\u03C7": "x",
+  "\u1D00": "a",
+  "\u0299": "b",
+  "\u1D04": "c",
+  "\u1D05": "d",
+  "\u1D07": "e",
+  "\uA730": "f",
+  "\u0262": "g",
+  "\u029C": "h",
+  "\u026A": "i",
+  "\u1D0A": "j",
+  "\u1D0B": "k",
+  "\u029F": "l",
+  "\u1D0D": "m",
+  "\u0274": "n",
+  "\u1D0F": "o",
+  "\u1D18": "p",
+  "\u0280": "r",
+  "\u1D1B": "t",
+  "\u1D1C": "u",
+  "\u1D20": "v",
+  "\u1D21": "w",
+  "\u028F": "y",
+  "\u1D22": "z",
 };
 
 const normNum = (num: string): string => num.toUpperCase();
@@ -117,7 +168,16 @@ export function columnForAgentStatus(status: AgentStatusKind): Column {
 }
 
 export function seatKeyOf(seat: string | undefined | null): string {
-  return (seat ?? "").trim().toLowerCase();
+  const folded = foldSeatName(seat ?? "").replace(/\s+/g, " ").trim();
+  if (folded.length < 1 || folded.length > 40) return "";
+  if (folded.toLowerCase() === "default") return "";
+  return folded.toLowerCase();
+}
+
+/** Display label after the same fold as `seatKeyOf`. Empty and Default become "Default". */
+export function seatLabelOf(seat: string | undefined | null): string {
+  if (!seatKeyOf(seat)) return DEFAULT_SEAT_LABEL;
+  return foldSeatName(seat ?? "").replace(/\s+/g, " ").trim().slice(0, 40);
 }
 
 export function commentIsTrusted(comment: Pick<StatusComment, "login" | "association">): boolean {
@@ -130,11 +190,9 @@ export function commentIsTrusted(comment: Pick<StatusComment, "login" | "associa
 export function seatLanes(labels: readonly string[]): { key: string; label: string }[] {
   const seen = new Map<string, string>();
   for (const raw of labels) {
-    const label = cleanSeat(raw);
-    if (!label) continue;
-    const key = label.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.set(key, label);
+    const key = seatKeyOf(raw);
+    if (!key || seen.has(key)) continue;
+    seen.set(key, seatLabelOf(raw));
     if (seen.size >= MAX_SEAT_LANES) break;
   }
   const rows = [...seen.entries()].sort((a, b) => a[0].localeCompare(b[0]));
@@ -142,10 +200,8 @@ export function seatLanes(labels: readonly string[]): { key: string; label: stri
 }
 
 function cleanSeat(raw: string): string | null {
-  const seat = foldSeatName(raw).trim();
-  if (seat.length < 1 || seat.length > 40) return null;
-  if (seat.toLowerCase() === "default") return null;
-  return seat;
+  if (!seatKeyOf(raw)) return null;
+  return seatLabelOf(raw);
 }
 
 function isAgentStatus(value: unknown): value is AgentStatusKind {
@@ -264,7 +320,7 @@ function statusReportFromJson(json: string, comment: StatusComment): StatusRepor
   const report: StatusReport = {
     num: normNum(row.num.trim()),
     seat,
-    seatKey: seat.toLowerCase(),
+    seatKey: seatKeyOf(seat),
     status: row.status,
     updated: comment.updatedAt,
     commentId: comment.id,
