@@ -3725,7 +3725,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "[firefox] building in draft PR #741 (fix round 3): hooks-order crash fixed flags+cold-trail, single moment derivation, expedition/review pair in reserved strip, whole-limb rig rebuild, handshake/clap palms meet, mouth inside face, one voice answer-blind. Draft only, not merged.",
+   "evidence": "[firefox] building in draft PR #741 (fix round 4): celebrate contact layout fixed, spoken expedition greeting, summary strip reachable, rendered contact/walk proof, sabotage 11/11. Draft only, ready for review, not merge-ready.",
    "v1": {
     "index": 68,
     "id": "pair-drawings-and-endings",
@@ -3737,17 +3737,15 @@
    "id": "prod-live.pair-drawings-review",
    "num": "FW-09.12",
    "story": "prod-live",
-   "title": "[firefox] reviewing FW-09.10 Holmes & Watson pair (PR #741)",
+   "title": "Review owed by a different seat / Veeresh: FW-09.10 Holmes & Watson pair (PR #741)",
    "lane": "product",
    "col": "In review",
    "phase": null,
    "prompt": null,
-   "owner": "firefox",
-   "owns": [
-    "firefox"
-   ],
-   "ownsStatus": "owned",
-   "ownsNote": "[firefox] reviewing (scrum pick/own, Liz board transparency)",
+   "owner": "Veeresh or a different seat (not firefox)",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": "Third-party review owed; firefox self-check only, never reviews own build",
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
@@ -3760,11 +3758,11 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "[firefox] reviewing draft PR #741 fix round 4 against council verdict: crash+state, rig rebuild, proof harness with sabotage controls. Builder does not self-certify.",
+   "evidence": "Review owed by a different seat / Veeresh for draft PR #741 fix round 4. Firefox self-check only; ready for review is not merge-ready. Blackbox owed after third-party review.",
    "v1": {
     "index": 69,
     "id": "pair-drawings-review",
-    "title": "[firefox] reviewing FW-09.10 Holmes & Watson pair (PR #741)",
+    "title": "Review owed by a different seat / Veeresh: FW-09.10 Holmes & Watson pair (PR #741)",
     "dep": ""
    }
  },
