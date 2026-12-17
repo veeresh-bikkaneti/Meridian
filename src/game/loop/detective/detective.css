@@ -979,3 +979,21 @@
   height: 100%;
   pointer-events: none;
 }
+
+/* --- new pair drawings (FW-09.10): body motion in sync with voice --- */
+.pair-drawing { position: relative; display: inline-block; height: 104px; }
+.pair-drawing img { height: 100%; width: auto; display: block; }
+.pair-drawing-mouth {
+  position: absolute; left: 46%; top: 21%; width: 9%; height: 4%;
+  border-radius: 50%; background: #7a2e22; transform-origin: 50% 20%;
+  animation: detective-mouth-flap 0.26s ease-in-out infinite alternate;
+}
+.detective-watson .pair-drawing-mouth { left: 44%; top: 26%; }
+.pair-drawing.detective-speaking img { animation: detective-speak-bob 0.3s ease-in-out infinite; }
+.pair-drawing.detective-pose-walk img { animation: detective-walk-bob 0.36s ease-in-out infinite; }
+.pair-drawing.detective-pose-clap img { animation: detective-walk-bob 0.15s ease-in-out infinite; }
+.pair-drawing.detective-pose-ack img,
+.pair-drawing.detective-pose-station-idle img { animation: detective-breath 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .pair-drawing img, .pair-drawing-mouth { animation: none !important; }
+}
