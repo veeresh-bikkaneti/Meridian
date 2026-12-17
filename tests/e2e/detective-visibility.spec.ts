@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand, openMapGames } from "./helpers";
 import {
   currentPhase,
   fulfillFlagsOn,
@@ -191,6 +191,7 @@ for (const w of WIDTHS) {
     });
     try {
       await serveBuiltArtifact(context);
+      await seedAgeBand(context);
       await installDetectiveRecorder(context, 3);
       const page = await context.newPage();
       await fulfillFlagsOn(context);
@@ -245,6 +246,7 @@ for (const w of WIDTHS) {
     });
     try {
       await serveBuiltArtifact(context);
+      await seedAgeBand(context);
       await installDetectiveRecorder(context, 3);
       const page = await context.newPage();
       await fulfillFlagsOn(context);

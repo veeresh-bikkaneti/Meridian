@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand } from "./helpers";
 import {
   fulfillFlagsOn,
   installDetectiveRecorder,
@@ -30,6 +30,7 @@ const CASE = 5; // Beersheba, Israel — core deck seam case.
 
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);
+  await seedAgeBand(context);
 });
 
 test("far guess: label beside its X, far words shown, world never duplicates", async ({
