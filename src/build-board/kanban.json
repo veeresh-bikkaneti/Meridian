@@ -415,12 +415,13 @@
     "prod-live.pt2-tidy-up",
     "prod-live.bench-cups",
     "prod-live.nav-mega-menu",
-    "prod-live.extra-clue-after-hard-cases"
+    "prod-live.extra-clue-after-hard-cases",
+    "prod-live.blackbox-nav-shell"
    ],
    "rollup": {
     "col": "In progress",
     "done": 6,
-    "total": 10
+    "total": 11
    }
   },
   {
@@ -3691,6 +3692,41 @@
     "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
     "dep": ""
    }
+ },
+ {
+  "id": "prod-live.blackbox-nav-shell",
+  "num": "FW-09.12",
+  "story": "prod-live",
+  "title": "Live-check fixes: age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+  "lane": "product",
+  "col": "In progress",
+  "phase": null,
+  "prompt": null,
+  "owner": "unassigned",
+  "owns": [],
+  "ownsStatus": "unknown",
+  "ownsNote": null,
+  "dependsOn": [],
+  "blockedBy": null,
+  "gate": null,
+  "prs": [
+   {
+    "number": 747,
+    "role": "ref",
+    "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/747"
+   }
+  ],
+  "issues": [],
+  "branches": [
+   "fix/blackbox-nav-shell"
+  ],
+  "evidence": "In progress (2026-12-17): the five live findings reported on PR #739 after the nav merge, fixed in draft PR #747 by owner order \u2014 unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane and FW-09.11 pity clues, so this card is FW-09.12. Never Done before merge.",
+  "v1": {
+   "index": 69,
+   "id": "blackbox-nav-shell",
+   "title": "Live-check fixes: age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+   "dep": ""
   }
+ }
  ]
 }

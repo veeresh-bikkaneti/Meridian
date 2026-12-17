@@ -613,6 +613,13 @@
               "title": "Pity Clues — Watson offers an extra clue card after two lost cases, never auto-solve",
               "records": [743],
               "carriedStatus": "in-progress"
+            },
+            {
+              "sourceId": "play-test/blackbox-nav-shell",
+              "slug": "live-check-fixes-age-start-over-banner",
+              "title": "Live-check fixes — age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+              "records": [747],
+              "carriedStatus": "in-progress"
             }
           ]
         }
