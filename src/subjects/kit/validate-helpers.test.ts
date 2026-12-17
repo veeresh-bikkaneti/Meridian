@@ -8,6 +8,7 @@
 import { it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  assertNoFitNote,
   childStrings,
   findGiveaway,
   findGiveawayIn,
@@ -81,4 +82,12 @@ it("findGiveawayIn also flags a lead leaking only the follow-up answer", () => {
   assert.equal(findGiveaway("The next one measures 20 across.", ANSWER), null);
   assert.equal(findGiveawayIn("The next one measures 20 across.", ANSWER), "20");
   assert.equal(findGiveawayIn("Use the circle number.", ANSWER), null);
+});
+
+it("assertNoFitNote rejects a lead carrying an internal Fit: note, spares a clean lead", () => {
+  assert.throws(
+    () => assertNoFitNote("case-1", "A lead. Fit: 7-10 band standard."),
+    { message: 'case-1: lead carries an internal "Fit:" reviewer note' },
+  );
+  assert.doesNotThrow(() => assertNoFitNote("case-1", "A lead about fitting shapes together."));
 });
