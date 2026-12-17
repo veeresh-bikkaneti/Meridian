@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand } from "./helpers";
 import {
   assertSubsequence,
   collectAudioRequests,
@@ -52,6 +52,7 @@ async function detectiveOnly(page: import("playwright/test").Page): Promise<stri
 
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);
+  await seedAgeBand(context);
 });
 
 test("(a) core case: all five clue clips are fetched (HTTP 200) and play, in order", async ({

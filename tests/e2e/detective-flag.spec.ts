@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext } from "playwright/test";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand, openMapGames } from "./helpers";
 
 /**
  * Detective flag wiring (U9): the Holmes & Watson pair sits behind
@@ -62,6 +62,7 @@ async function openCase(page: import("playwright/test").Page) {
 
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);
+  await seedAgeBand(context);
 });
 
 test("flag off (intercepted flags.json): no detective host in the DOM", async ({

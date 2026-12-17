@@ -1,7 +1,7 @@
 import { test, expect } from "playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand } from "./helpers";
 import {
   companionMode,
   fulfillFlagsOn,
@@ -208,6 +208,7 @@ async function runCase(
     viewport: { width: 800, height: 700 },
   });
   await serveBuiltArtifact(context);
+  await seedAgeBand(context);
   await installDetectiveRecorder(context, 4);
   await fulfillFlagsOn(context);
   const page = await context.newPage();
