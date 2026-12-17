@@ -19,6 +19,10 @@ export const MAX_SEAT_LANES = 12;
 export const MAX_STATUS_ONLY = 20;
 /** Clock skew allowed before a server timestamp is "future". */
 export const STATUS_FUTURE_SKEW_MS = 2 * 60_000;
+/** Unclosed `STATUS:{` markers walked before the scanner stops. */
+export const MAX_STATUS_SCAN_ATTEMPTS = 32;
+/** Bytes one object scan may walk. A flood cannot rescan the whole comment. */
+export const MAX_STATUS_OBJECT_BYTES = 4_000;
 
 export const TRUSTED_ASSOCIATIONS = ["OWNER", "MEMBER", "COLLABORATOR"] as const;
 export const STATUS_LOGIN_ALLOWLIST = ["veeresh-bikkaneti"] as const;
@@ -54,10 +58,50 @@ export interface StatusComment {
 export const DEFAULT_SEAT_LABEL = "Default";
 
 const STATUS_NUM = /^[A-Za-z][A-Za-z0-9]*-\d{2}(?:\.\d+[a-z]?)?$/;
-const SEAT_HIDDEN =
-  /[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
+const SEAT_STRIP =
+  /[\u0000-\u001F\u007F-\u009F\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
+const TAG_CHARS = /\uDB40[\uDC00-\uDC7F]/g;
+/** Letters that look like Latin and would otherwise split one seat into many lanes. */
+const SEAT_FOLD: Record<string, string> = {
+  "\u0430": "a",
+  "\u0410": "A",
+  "\u0435": "e",
+  "\u0415": "E",
+  "\u043E": "o",
+  "\u041E": "O",
+  "\u0440": "p",
+  "\u0420": "P",
+  "\u0441": "c",
+  "\u0421": "C",
+  "\u0445": "x",
+  "\u0425": "X",
+  "\u0443": "y",
+  "\u0423": "Y",
+  "\u0456": "i",
+  "\u0406": "I",
+  "\u043C": "m",
+  "\u041C": "M",
+  "\u043A": "k",
+  "\u041A": "K",
+  "\u0442": "t",
+  "\u0422": "T",
+  "\u043D": "h",
+  "\u041D": "H",
+  "\u0432": "b",
+  "\u0412": "B",
+  "\u0455": "s",
+  "\u0405": "S",
+};
 
 const normNum = (num: string): string => num.toUpperCase();
+
+/** NFKC, strip hidden characters, fold look-alike letters. Display and lane key both use this. */
+export function foldSeatName(raw: string): string {
+  const stripped = raw.normalize("NFKC").replace(SEAT_STRIP, "").replace(TAG_CHARS, "");
+  let out = "";
+  for (const ch of stripped) out += SEAT_FOLD[ch] ?? ch;
+  return out;
+}
 
 export function columnForAgentStatus(status: AgentStatusKind): Column {
   switch (status) {
@@ -98,7 +142,7 @@ export function seatLanes(labels: readonly string[]): { key: string; label: stri
 }
 
 function cleanSeat(raw: string): string | null {
-  const seat = raw.replace(SEAT_HIDDEN, "").trim();
+  const seat = foldSeatName(raw).trim();
   if (seat.length < 1 || seat.length > 40) return null;
   if (seat.toLowerCase() === "default") return null;
   return seat;
@@ -119,12 +163,17 @@ function serverTimeOk(updatedAt: string, now: number): boolean {
  * or null when the object never closes. Strings and escapes
  * are not structural.
  */
-export function scanJsonObject(body: string, start: number): number | null {
+export function scanJsonObject(
+  body: string,
+  start: number,
+  maxBytes = MAX_STATUS_OBJECT_BYTES,
+): number | null {
   if (body[start] !== "{") return null;
   let depth = 0;
   let inString = false;
   let escape = false;
-  for (let k = start; k < body.length; k += 1) {
+  const limit = Math.min(body.length, start + maxBytes);
+  for (let k = start; k < limit; k += 1) {
     const ch = body[k];
     if (inString) {
       if (escape) {
@@ -162,9 +211,15 @@ export function parseStatusReports(comment: StatusComment, now = Date.now()): St
   const body = comment.body;
   const out: StatusReport[] = [];
   let cursor = 0;
-  while (cursor < body.length && out.length < MAX_STATUS_PER_COMMENT) {
+  let attempts = 0;
+  while (
+    cursor < body.length &&
+    out.length < MAX_STATUS_PER_COMMENT &&
+    attempts < MAX_STATUS_SCAN_ATTEMPTS
+  ) {
     const at = body.indexOf("STATUS:", cursor);
     if (at < 0) break;
+    attempts += 1;
     let j = at + "STATUS:".length;
     while (j < body.length && (body[j] === " " || body[j] === "\t" || body[j] === "\n" || body[j] === "\r")) {
       j += 1;
@@ -175,12 +230,17 @@ export function parseStatusReports(comment: StatusComment, now = Date.now()): St
     }
     const end = scanJsonObject(body, j);
     if (end === null) {
-      cursor = at + "STATUS:".length;
+      cursor = j + 1;
       continue;
     }
     const parsed = statusReportFromJson(body.slice(j, end), comment);
-    if (parsed) out.push(parsed);
-    cursor = end;
+    if (parsed) {
+      out.push(parsed);
+      cursor = end;
+      continue;
+    }
+    /* A stray `}` can close an unclosed block around a later valid one. Rescan inside the slice. */
+    cursor = j + 1;
   }
   return out;
 }

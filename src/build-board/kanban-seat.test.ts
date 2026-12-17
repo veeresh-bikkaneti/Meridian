@@ -143,6 +143,27 @@ describe("parseStatusReports", () => {
     );
     assert.equal(later.length, 1);
     assert.equal(later[0].num, "FW-09.12");
+    const swallowed = owned(
+      'STATUS: {"num":"TD-08.1","seat":"chrome","status":"done"\nSTATUS: {"num":"TD-08.2","seat":"chrome","status":"in-progress"}\n}',
+    );
+    assert.equal(swallowed.length, 1);
+    assert.equal(swallowed[0].num, "TD-08.2");
+  });
+
+  it("folds look-alike seats into one lane and stops a marker flood", () => {
+    const cyr = "\u0441hrome";
+    const wide = "\uFF43\uFF48\uFF52\uFF4F\uFF4D\uFF45";
+    const reports = owned(
+      `STATUS: {"num":"TD-08.1","seat":"${cyr}","status":"done"}\nSTATUS: {"num":"TD-08.2","seat":"${wide}","status":"review"}`,
+    );
+    assert.equal(reports.length, 2);
+    assert.equal(reports[0].seatKey, "chrome");
+    assert.equal(reports[1].seatKey, "chrome");
+    assert.equal(reports[0].author, "veeresh-bikkaneti");
+    const started = Date.now();
+    const flood = owned(`STATUS:{`.repeat(8000));
+    assert.equal(flood.length, 0);
+    assert.ok(Date.now() - started < 200);
   });
 
   it("drops an untrusted author, a Default seat, and a future server time", () => {

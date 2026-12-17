@@ -233,6 +233,12 @@ export interface PullInfo {
   headRef?: string;
   /** Label names, when the live check recorded them. */
   labels?: string[];
+  /** Head commit SHA, when the live check recorded one. */
+  headSha?: string;
+  /** GitHub `updated_at`, when the live check recorded one. */
+  updatedAt?: string;
+  /** GitHub `mergeable_state`, when the live check recorded one. */
+  mergeableState?: string;
 }
 
 /** Ledger nums keep their filed case (TD-06.20d); compare via this. */

@@ -47,6 +47,7 @@ import {
   type Column,
   type DerivedCard,
   type Lane,
+  type PullInfo,
   type Snapshot,
   type StatusCard,
   type StatusReport,
@@ -61,6 +62,8 @@ import {
   type KanbanRefresh,
 } from "./kanban-live";
 import { Gauges } from "./gauges";
+import { DeskFacts, DeskFilters, DeskLiveProvider, DeskStrip, useBuildDesk } from "./kanban-dash";
+import { acceptSeat, columnMatchesState, latestVerdictByPr, nudgeDraftColumns, type DeskFilter, type ReviewVerdict, type WorkflowRun } from "./kanban-desk";
 import { humanTitle, selectVisibleExtras } from "./live-extras";
 import { beginMotion, endMotion, motionSettled } from "./motion-budget";
 import snapshotJson from "./kanban.json";
@@ -312,6 +315,14 @@ function LiveCard({ item, laneLabel }: { item: DerivedCard; laneLabel: string })
           ) : null}
           {item.note ? <span className="kb-chip kb-chip-note">{item.note}</span> : null}
           <Provenance from={item.columnFrom} seated={Boolean(item.seat)} />
+          <DeskFacts
+            num={item.num}
+            col={item.col}
+            columnFrom={item.columnFrom}
+            seat={item.seat}
+            note={item.note}
+            prs={item.prs}
+          />
           {item.prs.length > 0 ? (
             <div className="kb-card-links">
               {item.prs.map((pr) => (
@@ -347,6 +358,12 @@ function BugCard({ bug, laneLabel }: { bug: BugCardData; laneLabel: string }) {
               Issue #{bug.issue.number}
             </a>
           </div>
+          <DeskFacts
+            num={null}
+            col={bug.col}
+            owner="unassigned"
+            prs={bug.linkedPrs.map((number) => ({ number }))}
+          />
         </div>
       </div>
     </article>
@@ -368,7 +385,16 @@ function SeatSubtaskCard({ sub }: { sub: Subtask }) {
       </div>
       {sub.note ? <span className="kb-chip kb-chip-note">{sub.note}</span> : null}
       <Provenance from={sub.columnFrom} seated={Boolean(sub.seat)} />
-      {sub.seat ? <span className="kb-chip kb-chip-seat">{sub.seat}</span> : null}
+      <DeskFacts
+        num={sub.num}
+        col={sub.col}
+        columnFrom={sub.columnFrom}
+        seat={sub.seat}
+        owner={sub.owner}
+        note={sub.note}
+        blockedBy={sub.blockedBy}
+        prs={sub.prs}
+      />
     </article>
   );
 }
@@ -401,7 +427,14 @@ function StatusOnlyCard({ card, laneLabel }: { card: StatusCard; laneLabel: stri
         <span className="kb-num">{card.num}</span> {card.title}
       </div>
       <Provenance from="seat" seated />
-      <span className="kb-chip kb-chip-seat">{card.seat}</span>
+      <DeskFacts
+        num={card.num}
+        col={card.col}
+        columnFrom="seat"
+        seat={card.seat}
+        note={card.note}
+        prs={[]}
+      />
     </article>
   );
 }
@@ -418,6 +451,12 @@ export function KanbanView() {
   const [bugsUnavailable, setBugsUnavailable] = useState(false);
   const [statusesUnavailable, setStatusesUnavailable] = useState(false);
   const [statusReports, setStatusReports] = useState<StatusReport[]>([]);
+  const [pulls, setPulls] = useState<ReadonlyMap<number, PullInfo>>(new Map());
+  const [verdicts, setVerdicts] = useState<ReviewVerdict[]>([]);
+  const [runs, setRuns] = useState<WorkflowRun[]>([]);
+  const [runsUnavailable, setRunsUnavailable] = useState(false);
+  const [stateFilter, setStateFilter] = useState<DeskFilter>("all");
+  const [seatFilter, setSeatFilter] = useState("all");
   const [mode, setMode] = useState<"pending" | "live" | "offline">("pending");
   const [stamp, setStamp] = useState<Stamp>({ kind: "bundled" });
   const [lane, setLane] = useState<Lane | "all">("all");
@@ -470,6 +509,10 @@ export function KanbanView() {
           setSubtasks(board.subtasks);
           setStatusReports([]);
           setStatusesUnavailable(false);
+          setPulls(new Map());
+          setVerdicts([]);
+          setRuns([]);
+          setRunsUnavailable(false);
           setMode("offline");
         }
         return result;
@@ -480,18 +523,33 @@ export function KanbanView() {
         .forEach((el) => rects.set(el.dataset.storyId as string, el.getBoundingClientRect()));
       firstRects.current = rects;
       const statusMap = newestStatusByNum(result.state.statuses);
-      setSubtasks(applyOverlay(board.subtasks, result.state.pulls, result.state.branches, statusMap));
-      setItems(
-        applyStatusToDerived(
-          deriveBoardItems(result.state.pulls, result.state.branches, board),
+      const verdictMap = latestVerdictByPr(result.state.verdicts ?? []);
+      setSubtasks(
+        nudgeDraftColumns(
+          applyOverlay(board.subtasks, result.state.pulls, result.state.branches, statusMap),
           result.state.pulls,
-          statusMap,
+          verdictMap,
+        ),
+      );
+      setItems(
+        nudgeDraftColumns(
+          applyStatusToDerived(
+            deriveBoardItems(result.state.pulls, result.state.branches, board),
+            result.state.pulls,
+            statusMap,
+          ),
+          result.state.pulls,
+          verdictMap,
         ),
       );
       setBugs(deriveBugCards(result.state.issues, result.state.pulls));
       setBugsUnavailable(result.state.issuesUnavailable);
       setStatusesUnavailable(result.state.statusesUnavailable);
       setStatusReports(result.state.statuses);
+      setPulls(result.state.pulls);
+      setVerdicts(result.state.verdicts ?? []);
+      setRuns(result.state.runs ?? []);
+      setRunsUnavailable(result.state.runsUnavailable ?? false);
       setStamp({ kind: "live", at: result.state.fetchedAt });
       setMode("live");
       hadLive = true;
@@ -637,6 +695,31 @@ export function KanbanView() {
       ...onlyCards.map((card) => card.seat),
     ]);
   }, [mode, seatedSubs, seatedExtras, onlyCards]);
+  let storyDone = 0;
+  let storyTotal = 0;
+  for (const roll of rollups.values()) {
+    storyDone += roll.done;
+    storyTotal += roll.total;
+  }
+  const { desk, deskLive, stateCounts } = useBuildDesk({
+    live: mode === "live",
+    stories: liveStories.map((story) => ({ id: story.id, col: rollups.get(story.id)?.col ?? story.rollup.col })),
+    subs: seatedSubs,
+    extras,
+    lane,
+    only: onlyCards,
+    bugs: bugs.map((bug) => ({ id: `bug-${bug.issue.number}`, col: bug.col, lane: bug.lane })),
+    seatFilter,
+    stateFilter,
+    pulls,
+    verdicts,
+    runs,
+    statuses: statusMap,
+    now: stamp.kind === "live" ? stamp.at : 0,
+    storyDone,
+    storyTotal,
+    runsUnavailable,
+  });
   /* In free-to-claim mode the matching stories render
    * auto-expanded; outside it, expansion is the reader's own.
    * Live mode never auto-expands: the button is hidden there. */
@@ -721,11 +804,24 @@ export function KanbanView() {
             {statusesUnavailable ? " · seat reports unavailable" : ""}
           </p>
         ) : null}
+        <DeskLiveProvider value={deskLive}>
+        {mode === "live" ? (
+          <>
+            <DeskStrip model={desk} />
+            <DeskFilters
+              stateFilter={stateFilter}
+              seatFilter={seatFilter}
+              seats={swimlanes}
+              counts={stateCounts}
+              onState={setStateFilter}
+              onSeat={setSeatFilter}
+            />
+          </>
+        ) : null}
         <div
           className="kb-board"
           ref={boardRef}
           data-swimlanes="seats"
-          tabIndex={0}
           aria-label="Build board seat lanes"
         >
           {mode === "pending" ? (
@@ -743,20 +839,30 @@ export function KanbanView() {
             </>
           ) : (
             swimlanes.map((seatLane) => {
+              if (!acceptSeat(seatLane.key, seatFilter)) return null;
               const isDefault = seatLane.key === "";
               let laneTotal = 0;
               const columns = snapshot.columns.map((col) => {
+                const showCol = columnMatchesState(col, stateFilter);
                 const colStories = (
-                  mode === "live" ? (isDefault ? liveStories : []) : isDefault ? visibleStories : []
+                  showCol
+                    ? mode === "live"
+                      ? isDefault
+                        ? liveStories
+                        : []
+                      : isDefault
+                        ? visibleStories
+                        : []
+                    : []
                 ).filter((story) => rollups.get(story.id)?.col === col);
                 const colSubs =
-                  mode === "live"
+                  mode === "live" && showCol
                     ? seatedSubs.filter(
                         (sub) => seatKeyOf(sub.seat) === seatLane.key && sub.col === col,
                       )
                     : [];
                 const colExtras =
-                  mode === "live"
+                  mode === "live" && showCol
                     ? extras.filter(
                         (item) =>
                           item.col === col &&
@@ -767,13 +873,13 @@ export function KanbanView() {
                 const extraNumbered = colExtras.filter((item) => !item.unnumbered);
                 const extraUnnumbered = colExtras.filter((item) => item.unnumbered);
                 const colBugs =
-                  mode === "live" && isDefault
+                  mode === "live" && isDefault && showCol
                     ? bugs.filter(
                         (bug) => bug.col === col && (lane === "all" || bug.lane === lane),
                       )
                     : [];
                 const colStatus =
-                  mode === "live"
+                  mode === "live" && showCol
                     ? onlyCards.filter(
                         (card) => seatKeyOf(card.seat) === seatLane.key && card.col === col,
                       )
@@ -790,10 +896,9 @@ export function KanbanView() {
                     key={col}
                     className={`kb-col${total === 0 && !isDefault ? " kb-col-quiet" : ""}`}
                     data-col={col}
-                    aria-label={`${seatLane.label} — ${col}`}
                   >
                     <h3>
-                      {col}
+                      {seatLane.label} — {col}
                       <span>{total}</span>
                     </h3>
                     {colStories.map((story) => (
@@ -827,10 +932,13 @@ export function KanbanView() {
                     {colBugs.map((bug) => (
                       <BugCard key={bug.issue.number} bug={bug} laneLabel={laneLabel(bug.lane)} />
                     ))}
-                    {total === 0 && isDefault ? <div className="kb-empty">Nothing here yet</div> : null}
+                    {total === 0 && isDefault && stateFilter === "all" ? (
+                      <div className="kb-empty">Nothing here yet</div>
+                    ) : null}
                   </section>
                 );
               });
+              if (laneTotal === 0 && (stateFilter !== "all" || seatFilter !== "all")) return null;
               return (
                 <section
                   key={seatLane.key || "default"}
@@ -850,6 +958,7 @@ export function KanbanView() {
             })
           )}
         </div>
+        </DeskLiveProvider>
         {mode === "live" &&
         hiddenExtras.branchOnly + hiddenExtras.closedUnmerged + hiddenExtras.olderDone > 0 ? (
           <p className="kb-count-note kb-hidden-note">
