@@ -341,7 +341,7 @@ export default function SubjectPicker({
         data-testid="subject-picker"
         data-band={band}
       >
-        <SiteHeader onHome={onExit} status={null} mute={null} />
+        <SiteHeader onHome={onExit} nav="default" status={null} mute={null} />
         <ProgressDashboard
           band={band}
           blocks={dashboardBlocks(rows, subjectProgress, band)}
@@ -384,6 +384,7 @@ export default function SubjectPicker({
           measured places. */}
       <SiteHeader
         onHome={onExit}
+        nav="default"
         back={<SectionBackLink label="All subjects" hash={SUBJECTS_HASH} testId="picker-back-to-subjects" />}
         status={null}
         mute={null}

@@ -55,7 +55,7 @@ export function ReviewComplete({
           end surface. No failure branch exists on this screen —
           the total === 0 state is an empty deck, not an error —
           so there is nothing to route to ErrorScreen. */}
-      <SiteHeader onHome={onDone} status={null} mute={null} />
+      <SiteHeader onHome={onDone} nav="default" status={null} mute={null} />
       <div className="flex flex-1 flex-col justify-center">
       <p className="text-sm tracking-wide text-muted uppercase">
         {REVIEW_DECK_COPY.pickerTitle}

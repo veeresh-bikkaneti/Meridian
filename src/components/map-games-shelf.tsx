@@ -8,7 +8,7 @@
  * shelf globe layer, or the card copy lands in the entry bundle.
  * The screen renders a fragment inside the shell's one main element
  * (CHOOSE_MAIN_CLASSNAME, so the home-v5 tokens apply) and adopts
- * the shared SiteHeader: brand = Home, back slot = Back to Home.
+ * the shared SiteHeader: brand = Home, full default nav (FW-09.14).
  * Browser Back from a child game pops to this shelf (hash stack);
  * a child's header Home goes straight Home (the shell clears the
  * shelf flag on leave — see frame-sessions).
@@ -161,16 +161,7 @@ export function MapGamesShelf({
 
   return (
     <>
-      <SiteHeader
-        onHome={onBack}
-        status={null}
-        mute={null}
-        back={
-          <Button variant="ghost" className="-ml-3 px-3" onClick={onBack} data-testid="shelf-back">
-            Back
-          </Button>
-        }
-      />
+      <SiteHeader onHome={onBack} nav="default" status={null} mute={null} />
       <section className="mg-shelf" data-testid="map-games-shelf" aria-labelledby={SHELF_TITLE_ID}>
         <div className="mg-shelf-hero home-rise" style={rise(60)}>
           <div className="mg-hero-copy">

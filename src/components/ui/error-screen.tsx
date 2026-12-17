@@ -93,7 +93,7 @@ export function ErrorScreen({
 
   return (
     <PageColumn width="narrow">
-      {onHome ? <SiteHeader onHome={onHome} status={null} mute={null} /> : null}
+      {onHome ? <SiteHeader onHome={onHome} nav="default" status={null} mute={null} /> : null}
       {panel}
     </PageColumn>
   );

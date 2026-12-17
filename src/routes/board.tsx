@@ -366,7 +366,7 @@ function BoardPage() {
             the one Home control; the board's dark-capable theme rides
             the shell's map variant (a prop, not a fork). The board's
             own title block below is content, not a second header. */}
-        <SiteHeader to="/" variant="map" status={null} mute={null} />
+        <SiteHeader to="/" variant="map" nav="default" status={null} mute={null} />
         <div className="v3-head">
           <p className="v3-eyebrow">For grown-ups</p>
           <h1 className="v3-title">What&rsquo;s coming</h1>

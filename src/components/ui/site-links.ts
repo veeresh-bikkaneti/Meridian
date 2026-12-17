@@ -59,3 +59,19 @@ export const GROWNUP_DOORS: readonly { to: string; label: string; search?: { vie
   { to: ROUTES.credits.to, label: ROUTES.credits.doorsLabel },
   { to: ROUTES.privacy.to, label: ROUTES.privacy.doorsLabel },
 ];
+
+/** Default header nav (FW-09.14): the full nav every choosing/reading
+ * surface carries when it passes nav="default" to SiteHeader. PLAY /
+ * JOURNAL / ABOUT land on Home sections by hash; GROWN-UPS is the
+ * board route. Home keeps its bespoke scroll nav via the slot. */
+export const DEFAULT_NAV_ITEMS: readonly {
+  label: string;
+  testId: string;
+  hash?: string;
+  to?: string;
+}[] = [
+  { label: "PLAY", testId: "nav-default-play", hash: "#map-games" },
+  { label: "JOURNAL", testId: "nav-default-journal", hash: "#home-journal" },
+  { label: "ABOUT", testId: "nav-default-about", hash: "#home-about" },
+  { label: "GROWN-UPS", testId: "nav-default-grownups", hash: "board" },
+];

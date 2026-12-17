@@ -56,7 +56,7 @@ function KanbanPage() {
 
   if (!on) {
     return (
-      <PageShell header={{ to: "/", status: null, mute: null }} width="wide">
+      <PageShell header={{ to: "/", nav: "default", status: null, mute: null }} width="wide">
         <h1>Build board</h1>
         <p>This page is not available.</p>
       </PageShell>
@@ -64,7 +64,7 @@ function KanbanPage() {
   }
 
   return (
-    <PageShell header={{ to: "/", status: null, mute: null }} width="wide">
+    <PageShell header={{ to: "/", nav: "default", status: null, mute: null }} width="wide">
       <Suspense fallback={null}>
         <KanbanView />
       </Suspense>

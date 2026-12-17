@@ -37,7 +37,8 @@ export function BootSplash() {
   return (
     <div className="boot-splash">
       <PageColumn width="narrow">
-        <SiteHeader to="/" status={null} mute={null} />
+        {/* nav null: transient splash, no choosing here */}
+        <SiteHeader to="/" nav={null} status={null} mute={null} />
         <div className="boot-splash-mark">
           <p className="text-sm tracking-wide text-muted uppercase">Geography, math and science</p>
           <h1 className="mt-2 font-display text-5xl text-fg">{BRAND.name}</h1>

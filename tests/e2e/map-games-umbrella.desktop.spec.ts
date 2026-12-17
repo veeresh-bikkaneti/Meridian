@@ -116,7 +116,7 @@ test("Shelf: geography cards, globe hero, Capitals and Pick the flag cards, Back
   await expect(page.getByTestId("shelf-capitals")).toContainText("Capitals & Flags");
   await expect(page.getByTestId("shelf-pick-flag")).toContainText("Pick the flag");
   await expect(page.getByTestId("challenge-a-friend")).toBeVisible();
-  await page.getByTestId("shelf-back").click();
+  await page.getByRole("button", { name: "Meridian home" }).click();
   await expect(page.getByTestId("map-games-card")).toBeVisible();
   await expect(page).toHaveURL(/#home$/);
 });

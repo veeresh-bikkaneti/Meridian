@@ -415,12 +415,13 @@
     "prod-live.pt2-tidy-up",
     "prod-live.bench-cups",
     "prod-live.nav-mega-menu",
-    "prod-live.extra-clue-after-hard-cases"
+    "prod-live.extra-clue-after-hard-cases",
+    "prod-live.nav-every-screen"
    ],
    "rollup": {
     "col": "In progress",
     "done": 6,
-    "total": 10
+    "total": 11
    }
   },
   {
@@ -3652,6 +3653,33 @@
     "index": 68,
     "id": "extra-clue-after-hard-cases",
     "title": "Pity Clues: extra clue card offered after 2 lost cases, never auto-solve",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.nav-every-screen",
+   "num": "FW-09.14",
+   "story": "prod-live",
+   "title": "Nav on every choosing/reading screen, grown-ups panel anchored to its trigger, current pill unsqueezed",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [],
+   "evidence": "Owner screenshots 2026-12-17: grown-ups panel detached under JOIN, ABOUT pill clipped, board and Map Games shelf headers missing nav entirely. Fix: nav required-but-nullable (default full nav from site-links, slim null mid-case only), panel anchored to trigger, pill padding-inline 16px, shelf duplicate Back deleted, inventory + geometry gates.",
+   "v1": {
+    "index": 69,
+    "id": "nav-every-screen",
+    "title": "Nav on every choosing/reading screen, grown-ups panel anchored to its trigger, current pill unsqueezed",
     "dep": ""
    }
   },

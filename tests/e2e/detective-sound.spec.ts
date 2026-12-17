@@ -1022,7 +1022,7 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
     .toBe(true);
   // Back Home for the subject card; the greeting session above is
   // what #478 is about (narrator spoke on the way in).
-  await page.getByTestId("shelf-back").click();
+  await page.getByRole("button", { name: "Meridian home" }).click();
   await expect(page.getByTestId("home-heading")).toBeVisible({
     timeout: 30_000,
   });
