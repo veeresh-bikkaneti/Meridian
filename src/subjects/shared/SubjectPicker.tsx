@@ -355,7 +355,7 @@ export default function SubjectPicker({
             setSubjectProgress(readSubjectProgress());
           }}
         />
-        <SiteFooter lead={<Pill>Ages {band}</Pill>} onGrownUps={onOpenAgeSettings} />
+        <SiteFooter lead={<Pill>{profileStatus === "unset" ? "Pick your age" : `Ages ${band}`}</Pill>} onGrownUps={onOpenAgeSettings} />
       </section>
     );
   }
@@ -639,7 +639,7 @@ export default function SubjectPicker({
           its tailored lead is the current band's pill, which
           follows the band state, and Grandpa's band rides under
           the links like on every other page. */}
-      <SiteFooter lead={<Pill>Ages {band}</Pill>} onGrownUps={onOpenAgeSettings} />
+      <SiteFooter lead={<Pill>{profileStatus === "unset" ? "Pick your age" : `Ages ${band}`}</Pill>} onGrownUps={onOpenAgeSettings} />
     </section>
   );
 }

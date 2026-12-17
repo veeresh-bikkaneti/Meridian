@@ -729,7 +729,18 @@ export function KanbanView() {
           aria-label="Build board seat lanes"
         >
           {mode === "pending" ? (
-            <div className="kb-empty">Checking GitHub…</div>
+            <>
+              <span className="kb-sr-only" role="status">
+                Checking GitHub…
+              </span>
+              {snapshot.columns.map((col) => (
+                <section key={col} className="kb-col" data-col={col} aria-hidden="true">
+                  <h2>{col}</h2>
+                  <div className="kb-skeleton-card" />
+                  <div className="kb-skeleton-card kb-skeleton-card--short" />
+                </section>
+              ))}
+            </>
           ) : (
             swimlanes.map((seatLane) => {
               const isDefault = seatLane.key === "";
