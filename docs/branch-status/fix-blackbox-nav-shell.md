@@ -16,3 +16,8 @@ the owner's word.
 - Polish: popover heading no longer duplicates the Scout Map
   pill; calm-switch knob fits its pill; contrast pill edge
   padding; answer line spacing ("8. 40 coins", never "8.40").
+
+- Conflict cure ([opera] build, 2026-12-17): merged main
+  a7ef4501 (#746) in; board union only — FW-09.7 Done/closes
+  #746, FW-09.9 Done, FW-09.13 In progress linked #747.
+  No product change beyond the merge.
