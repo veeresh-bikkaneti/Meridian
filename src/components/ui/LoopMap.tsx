@@ -265,8 +265,12 @@ export function LoopMap({
           },
         },
         layers: [
-          { id: SAT_SOURCE, type: "raster", source: SAT_SOURCE },
-          { id: LABEL_SOURCE, type: "raster", source: LABEL_SOURCE },
+          // Unloaded tiles read as deep water, never blank page beige.
+          { id: "loop-background", type: "background", paint: { "background-color": "#102a43" } },
+          // No raster crossfade: a loaded tile replaces its parent at
+          // once instead of blending two zooms into patchwork seams.
+          { id: SAT_SOURCE, type: "raster", source: SAT_SOURCE, paint: { "raster-fade-duration": 0 } },
+          { id: LABEL_SOURCE, type: "raster", source: LABEL_SOURCE, paint: { "raster-fade-duration": 0 } },
         ],
       },
       center: [8, 28],
@@ -283,6 +287,9 @@ export function LoopMap({
         [180, 85.0511],
       ],
       zoom: Math.max(1.6, worldFillZoom(container.clientWidth, container.clientHeight)),
+      // Both tile sources end at 19; past it MapLibre stretches the
+      // last tiles into giant labels and blurred/black rectangles.
+      maxZoom: 19,
       attributionControl: { compact: true },
       // Detective's gestures: pan + zoom only. No rotation (keeps the
       // evidence board north-up), no box zoom, double-click zoom stays.

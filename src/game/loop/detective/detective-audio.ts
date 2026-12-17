@@ -988,7 +988,15 @@ export function createDetectiveSpeech(
       // them for real (the confirm tap is the kid's gesture). The
       // mark is inert in the other modes (see armGuessRead).
       if (guessReadArmed) guessItems.add(ref);
-      if (guessReadArmed) queue.splice(cutWatsonForPick(), 0, ref);
+      if (guessReadArmed) {
+        // A spent guess supersedes the clue chain still queued behind
+        // the read it interrupted: its ack/decode must never play as
+        // a backlog after the guess reaction.
+        queue = queue.filter(
+          (q) => !isClueSequenceRef(q) || selectionItems.has(q) || guessItems.has(q),
+        );
+        queue.splice(cutWatsonForPick(), 0, ref);
+      }
       else queue.push(ref);
       kick();
     },
@@ -997,7 +1005,16 @@ export function createDetectiveSpeech(
       const item: SpeakRef = { ...ref };
       asideItems.add(item);
       if (gesture) gestureAsideItems.add(item);
-      queue.push(item);
+      if (gesture) {
+        // A tapped line is the kid asking now: it goes ahead of queued
+        // ambient lines, still behind pick/guess reads already waiting.
+        const firstAmbient = queue.findIndex(
+          (q) => !selectionItems.has(q) && !guessItems.has(q),
+        );
+        queue.splice(firstAmbient === -1 ? queue.length : firstAmbient, 0, item);
+      } else {
+        queue.push(item);
+      }
       kick();
     },
     armGuessRead(): void {

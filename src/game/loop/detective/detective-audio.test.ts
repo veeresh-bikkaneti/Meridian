@@ -1397,3 +1397,60 @@ test("loadDetectiveManifest: a split index supplies fixed lines and skips the mo
     __resetDetectiveManifestCache();
   }
 });
+
+test("backlog: a spent guess drops the queued clue chain — its ack never plays late", async () => {
+  const played: string[] = [];
+  let releaseFirst: (() => void) | null = null;
+  const { player } = harness({
+    playClip: (clip) => {
+      played.push(clip.url);
+      if (played.length === 1) {
+        return new Promise<void>((r) => {
+          releaseFirst = r;
+        });
+      }
+      return Promise.resolve();
+    },
+  });
+  player.enqueue({ kind: "clue", clueIndex: 1 });
+  player.enqueue({ kind: "fixed", id: "ack-1" });
+  await tick();
+  player.armGuessRead();
+  player.enqueue({ kind: "fixed", id: "suspicion" });
+  player.disarmGuessRead();
+  releaseFirst!();
+  await tick();
+  assert.deepEqual(played, [
+    "/audio/detective/case-387/clue-1.mp3",
+    "/audio/detective/fixed/suspicion.mp3",
+  ]);
+  player.dispose();
+});
+
+test("backlog: a tapped aside never waits behind queued ambient lines", async () => {
+  const played: string[] = [];
+  let releaseFirst: (() => void) | null = null;
+  const { player } = harness({
+    playClip: (clip) => {
+      played.push(clip.url);
+      if (played.length === 1) {
+        return new Promise<void>((r) => {
+          releaseFirst = r;
+        });
+      }
+      return Promise.resolve();
+    },
+  });
+  player.enqueue({ kind: "clue", clueIndex: 1 });
+  player.enqueue({ kind: "fixed", id: "ack-1" });
+  await tick();
+  player.enqueueAside({ kind: "fixed", id: "suspicion" }, true);
+  releaseFirst!();
+  await tick();
+  assert.deepEqual(played, [
+    "/audio/detective/case-387/clue-1.mp3",
+    "/audio/detective/fixed/suspicion.mp3",
+    "/audio/detective/fixed/ack-1.mp3",
+  ]);
+  player.dispose();
+});
