@@ -70,7 +70,7 @@ const clipNames = async (page: Page) =>
     .map((u) => u.split("/audio/detective/")[1]!);
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
   await installDetectiveRecorder(context, 3);
   await fulfillFlagsWalk(context);
 });

@@ -62,7 +62,7 @@ function countIn(list: string[], needle: string): number {
 }
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
 });
 
 test("(a) tap on Watson replays the current clue sequence in auto mode", async ({

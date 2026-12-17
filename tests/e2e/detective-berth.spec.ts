@@ -193,7 +193,7 @@ test("real berth: mouse pause lands Holmes at the pause point (desktop 1280)", a
     viewport: { width: 1280, height: 950 },
   });
   try {
-    await serveBuiltArtifact(context);
+    await serveBuiltArtifact(context, { ageBand: "10-18" });
     await installDetectiveRecorder(context, 3);
     await fulfillFlagsStaging(context);
     const page = await context.newPage();
@@ -227,7 +227,7 @@ test("real berth: touch pause lands Holmes at the pause point (phone 390)", asyn
     isMobile: true,
   });
   try {
-    await serveBuiltArtifact(context);
+    await serveBuiltArtifact(context, { ageBand: "10-18" });
     await installDetectiveRecorder(context, 3);
     await fulfillFlagsStaging(context);
     const page = await context.newPage();
@@ -312,7 +312,7 @@ test("real berth: post-throttle recovery — kill latches, re-qualifies, berths 
   });
   const logs: string[] = [];
   try {
-    await serveBuiltArtifact(context);
+    await serveBuiltArtifact(context, { ageBand: "10-18" });
     await installDetectiveRecorder(context, 3);
     await fulfillFlagsStaging(context);
     const page = await context.newPage();

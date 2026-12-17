@@ -106,7 +106,7 @@ async function soundKey(page: import("playwright/test").Page): Promise<string | 
 }
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
 });
 
 test("(a) GeoDetective in-screen toggle flips the persisted key both ways", async ({ page }) => {

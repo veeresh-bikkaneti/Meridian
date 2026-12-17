@@ -559,7 +559,7 @@ export async function answerFirstVisitQueue(page: Page): Promise<void> {
 
 export async function serveBuiltArtifact(
   context: BrowserContext,
-  opts: { spoofCapableDevice?: boolean } = {},
+  opts: { spoofCapableDevice?: boolean; ageBand?: "7-10" | "10-18" | "18+" } = {},
 ): Promise<TelemetryLedger> {
   // Idempotent per context (G3) for the SAME effective opts: a second
   // call returns the existing ledger and registers nothing twice. A
@@ -580,6 +580,28 @@ export async function serveBuiltArtifact(
   ledgersByContext.set(context, ledger);
   serveOptsByContext.set(context, effectiveSpoof);
   await context.addInitScript(installBrowserSeams);
+  if (opts.ageBand) {
+    // FW-09.13 age-band truth: a fresh deal asks age first, so a spec
+    // that opens a case on an unset profile lands on the picker, not
+    // the game. Specs whose subject is not the age ask seed the band
+    // they ran at when unset silently resolved to it (10-18, the
+    // full-access default) — seed-if-absent, so in-test band changes
+    // and resets still persist across reloads.
+    await context.addInitScript((band) => {
+      if (!window.localStorage.getItem("meridian.ageProfile.v1")) {
+        window.localStorage.setItem(
+          "meridian.ageProfile.v1",
+          JSON.stringify({
+            status: "active",
+            band,
+            updatedAt: new Date().toISOString(),
+            changeCount: 0,
+            schemaVersion: 2,
+          }),
+        );
+      }
+    }, opts.ageBand);
+  }
   if (effectiveSpoof) {
     await spoofCapableDevice(context);
   }

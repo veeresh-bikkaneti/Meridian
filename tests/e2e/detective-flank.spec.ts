@@ -44,7 +44,7 @@ test.setTimeout(240_000);
 const BASE = "http://127.0.0.1:4123/Meridian/";
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
 });
 
 /** Open the seam case WITHOUT the speech-unlock taps, so the bench

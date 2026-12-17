@@ -49,7 +49,7 @@ test.setTimeout(420_000);
 test.use({ serviceWorkers: "block" });
 
 test.beforeEach(async ({ context, page }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
   await installDetectiveRecorder(context, 4);
   const session = await context.newCDPSession(page);
   await session.send("Network.enable");

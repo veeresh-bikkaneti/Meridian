@@ -51,7 +51,7 @@ async function detectiveOnly(page: import("playwright/test").Page): Promise<stri
 }
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
 });
 
 test("(a) core case: all five clue clips are fetched (HTTP 200) and play, in order", async ({

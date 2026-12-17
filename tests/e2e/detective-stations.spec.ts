@@ -43,7 +43,7 @@ const SINGLE_CASE_MANIFEST = {
 };
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
   await installDetectiveRecorder(context, 3);
 });
 

@@ -21,7 +21,7 @@ import { fulfillFlagsOn, collectAudioRequests } from "./detective-u10";
 test.setTimeout(240_000);
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
 });
 
 async function startStateRun(page: Page): Promise<void> {

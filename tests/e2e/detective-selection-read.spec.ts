@@ -134,7 +134,7 @@ async function pickOnly(page: Page, entryId: string, query: string) {
 }
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
 });
 
 test("(a) a pick is named aloud before the guess is spent; confirming it speaks suspicion only", async ({

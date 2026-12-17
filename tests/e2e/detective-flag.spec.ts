@@ -61,7 +61,7 @@ async function openCase(page: import("playwright/test").Page) {
 }
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
 });
 
 test("flag off (intercepted flags.json): no detective host in the DOM", async ({

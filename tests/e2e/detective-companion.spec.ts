@@ -373,7 +373,7 @@ async function openCompanionContext(
     hasTouch: touch,
     isMobile: touch,
   });
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
   await installDetectiveRecorder(context, 4);
   await fulfillFlagsOn(context);
   const page = await context.newPage();
@@ -436,7 +436,7 @@ test("K2 clearance — mouse grid at 768×1024", async ({ browser }) => {
 });
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
   await installDetectiveRecorder(context, 4);
 });
 

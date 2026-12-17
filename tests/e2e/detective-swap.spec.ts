@@ -207,7 +207,7 @@ async function runCase(
   const context = await browser.newContext({
     viewport: { width: 800, height: 700 },
   });
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
   await installDetectiveRecorder(context, 4);
   await fulfillFlagsOn(context);
   const page = await context.newPage();

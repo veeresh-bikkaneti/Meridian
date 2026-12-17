@@ -177,7 +177,7 @@ async function expectReactionAndContinuation(
 }
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
 });
 
 test("(during) tap mode: a guess confirmed while the pick's name is still playing keeps its spoken reaction", async ({

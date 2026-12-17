@@ -213,7 +213,7 @@ for (const w of WIDTHS) {
       viewport: { width: w.width, height: w.height },
     });
     try {
-      await serveBuiltArtifact(context);
+      await serveBuiltArtifact(context, { ageBand: "10-18" });
       await installDetectiveRecorder(context, 4);
       await fulfillFlagsStaging(context);
       const page = await context.newPage();
@@ -246,7 +246,7 @@ for (const w of WIDTHS) {
       viewport: { width: w.width, height: w.height },
     });
     try {
-      await serveBuiltArtifact(context);
+      await serveBuiltArtifact(context, { ageBand: "10-18" });
       await installDetectiveRecorder(context, 4);
       await fulfillFlagsStaging(context);
       const page = await context.newPage();

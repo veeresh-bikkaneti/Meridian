@@ -37,7 +37,7 @@ import {
 test.setTimeout(240_000);
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context);
+  await serveBuiltArtifact(context, { ageBand: "10-18" });
 });
 
 /** Play one place by map click (the shared commitPin pattern: it
