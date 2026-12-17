@@ -488,8 +488,8 @@
     "chrome-reviews.review-751"
    ],
    "rollup": {
-    "col": "In progress",
-    "done": 0,
+    "col": "Done",
+    "done": 1,
     "total": 1
    }
   }
@@ -3754,7 +3754,7 @@
    "story": "chrome-reviews",
    "title": "chrome: review #751 seat swimlanes",
    "lane": "tech-debt",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "chrome",
@@ -3780,7 +3780,7 @@
    "branches": [
     "chore/chrome-review-751"
    ],
-   "evidence": "In progress (2026-12-17): owner ordered chrome to take over review of #751 (seat swimlanes from STATUS comments, head fefee3f9) and ensure a proper council is reviewing and testing. Chrome did not build #751 (no seat prefix/label, 0 comments at pickup). Council: UI/UX critique, Silo QA negative-first + sabotage, architect, adversarial, accessibility; player seat not needed (build board, not game). Verdict will be posted on #751; never Done before verdict.",
+   "evidence": "Done (2026-12-17): council of 5 clean-context seats (UI/UX critique, Silo QA negative-first + sabotage, architect, adversarial, accessibility; player seat not needed, build board not game) reviewed #751 head fefee3f9; chrome [review] REQUEST CHANGES posted https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7815213721 — authenticate STATUS author, server-time precedence, caps, duplicate seated subtask, sticky seat label, a11y hierarchy, empty-cell wall, parser robustness, dead statusesUnavailable, kanban-data size, conflict cure vs main b6a109a0 owed by builder lane. Tests 163/163 reproduced, sabotage 3 breaks 1 red each restored, entry delta 0. Chrome did not build #751. Snapshot Done = review task complete; live overlay reads In progress until #753 merges.",
    "v1": {
     "index": 70,
     "id": "chrome-review-751",
