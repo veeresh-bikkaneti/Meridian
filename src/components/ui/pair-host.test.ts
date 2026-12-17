@@ -25,7 +25,7 @@ describe("pair host", () => {
   });
 });
 
-import { pairDisplayMoment, pairMomentMotion, pairShouldAutoSpeak } from "./pair-host-line.ts";
+import { pairDisplayMoment, pairMomentMotion, pairShouldAutoSpeak, pairSpeechWatchdogMs } from "./pair-host-line.ts";
 describe("pair host motion + greeting", () => {
   it("greets open on mount, then shows the real moment", () => {
     assert.equal(pairDisplayMoment(false, "question"), "open");
@@ -47,5 +47,9 @@ describe("pair host motion + greeting", () => {
     assert.equal(pairShouldAutoSpeak(false, "question"), false);
     assert.equal(pairShouldAutoSpeak(false, "finished"), false);
     assert.equal(pairShouldAutoSpeak(true, "correct"), true);
+  });
+  it("speech watchdog always releases the voice claim", () => {
+    assert.ok(pairSpeechWatchdogMs("Hey kids!") >= 4000);
+    assert.ok(pairSpeechWatchdogMs("x".repeat(500)) <= 20000);
   });
 });

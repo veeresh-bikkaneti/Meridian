@@ -25,7 +25,7 @@ import {
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel.ts";
 import { isSoundEnabled } from "@/game/audio/sfx.ts";
 import { HANDSHAKE_LAYOUT, HolmesRig, WatsonRig } from "./DetectivePair.tsx";
-import { pairDisplayMoment, pairMomentMotion, pairMomentPoses, pairShouldAutoSpeak, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
+import { pairDisplayMoment, pairMomentMotion, pairMomentPoses, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
 import "@/game/loop/detective/detective.css";
 
 
@@ -94,8 +94,10 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       const params = pairVoiceParams(line.who);
       utter.pitch = params.pitch;
       utter.rate = params.rate;
+      const watchdog = setTimeout(() => end(), pairSpeechWatchdogMs(spoken));
       const end = () => {
         if (tokenRef.current !== token) return; // stale utterance
+        clearTimeout(watchdog);
         claim.release();
         if (claimRef.current === claim) claimRef.current = null;
         setSpeaking(false);

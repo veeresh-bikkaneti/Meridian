@@ -60,3 +60,11 @@ export function pairVoiceParams(who: "holmes" | "watson"): { pitch: number; rate
 export function pairShouldAutoSpeak(autoSpeak: boolean, moment: PairMoment): boolean {
   return autoSpeak || moment === "open";
 }
+
+/** Watchdog for device speech: some headless/voiceless engines
+ * never fire utterance end, which would hold the one-voice claim
+ * forever and block every later line. Release after a generous
+ * estimate of the spoken duration. */
+export function pairSpeechWatchdogMs(text: string): number {
+  return Math.min(20000, Math.max(4000, text.length * 110));
+}

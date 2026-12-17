@@ -1814,10 +1814,10 @@ export function PlayLoaded({
   // Pair strip (fix round 3): expedition/review pair lives in a
   // reserved bottom strip — the map area shrinks by the strip
   // height, so the pair never overlays map, clue, or targets.
-  const pairStripVisible =
-    !tutorial &&
-    ((!!place && (run.phase === "aim" || ((run.phase === "story" || run.phase === "done") && revealDone))) ||
-      run.phase === "summary");
+  // Strip stays mounted for the whole run: toggling it resized the
+  // map (and reloaded tiles) every round. Before the reveal lands
+  // the pair simply stays on the question moment.
+  const pairStripVisible = !tutorial && (!!place || run.phase === "summary");
   return (
     <>
       <div className={`absolute inset-x-0 top-0 ${pairStripVisible ? "bottom-[176px] sm:bottom-[136px]" : "bottom-0"}`}>
@@ -2292,11 +2292,11 @@ export function PlayLoaded({
           <Suspense fallback={null}>
             <PairHost
               surface={review ? "review-misses" : "expedition"}
-              moment={expeditionPairMoment(run.phase, run.results[run.results.length - 1]?.hit, run.results.filter((r) => r.hit).length)}
+              moment={expeditionPairMoment(run.phase === "story" && !revealDone ? "aim" : run.phase, run.results[run.results.length - 1]?.hit, run.results.filter((r) => r.hit).length)}
               questionText={`Find ${questionLabel}.`}
-              autoSpeak={run.phase === "story" || run.phase === "done"}
+              autoSpeak={(run.phase === "story" || run.phase === "done") && revealDone}
               greet={run.phase !== "summary"}
-              speakKey={`${review ? "review" : "expedition"}-${place?.id ?? "summary"}-${run.phase}-${run.results.length}`}
+              speakKey={`${review ? "review" : "expedition"}-${place?.id ?? "summary"}-${run.phase}-${run.results.length}-${revealDone}`}
             />
           </Suspense>
         </div>
