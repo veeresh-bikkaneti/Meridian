@@ -89,6 +89,7 @@ const PairHost = lazy(() =>
   import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })),
 );
 import { RunSummaryCard } from "./run-summary";
+import { expeditionPairMoment } from "@/game/loop/detective/pair-scripts";
 import { ShareButton } from "./ui/share-button";
 import { ReviewComplete } from "./review-complete";
 import { ClearedCelebrationDialog, type ClearedInfo } from "./cleared-celebration";
@@ -1810,9 +1811,15 @@ export function PlayLoaded({
     );
   }
 
+  // Pair strip (fix round 3): expedition/review pair lives in a
+  // reserved bottom strip — the map area shrinks by the strip
+  // height, so the pair never overlays map, clue, or targets.
+  const pairStripVisible =
+    !!place && !tutorial &&
+    (run.phase === "aim" || ((run.phase === "story" || run.phase === "done") && revealDone));
   return (
     <>
-      <div className="absolute inset-0">
+      <div className={`absolute inset-x-0 top-0 ${pairStripVisible ? "bottom-[176px] sm:bottom-[136px]" : "bottom-0"}`}>
         <MapErrorBoundary>
             <MapHost
               key={`${mapKeyForCard}:${mapRemountNonce}`}
@@ -2098,7 +2105,7 @@ export function PlayLoaded({
           (onEndGame) is untouched. */}
       {run.phase === "aim" ? (
         <div
-          className="pointer-events-none absolute right-3 bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))] z-30 flex w-[min(300px,calc(100vw-24px))] flex-col items-end gap-2"
+          className={`pointer-events-none absolute right-3 z-30 flex w-[min(300px,calc(100vw-24px))] flex-col items-end gap-2 ${pairStripVisible ? "bottom-[max(12.5rem,calc(env(safe-area-inset-bottom)+11.5rem))]" : "bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]"}`}
           data-testid="aim-dock"
         >
           {place ? (
@@ -2279,37 +2286,21 @@ export function PlayLoaded({
           onFinish={onTutorialEnd}
         />
       ) : null}
-      {place && !tutorial && (run.phase === "aim" || ((run.phase === "story" || run.phase === "done") && revealDone)) ? (
-        <div className="pointer-events-none fixed bottom-3 left-3 z-40 max-w-[min(320px,calc(100vw-24px))] rounded-2xl bg-[rgba(10,12,16,0.78)] px-3 pb-3 text-white backdrop-blur-[14px] [&_.pair-host]:mt-2 [&_.pair-host-caption]:text-sm [&_.pair-host-hear]:pointer-events-auto [&_.pair-drawing]:h-[84px] [&_.detective-watson]:h-[63px]">
+      {pairStripVisible ? (
+        <div data-testid="pair-strip" className="fixed inset-x-0 bottom-0 z-40 h-[176px] bg-[rgba(10,12,16,0.92)] px-3 text-white sm:h-[136px] [&_.pair-host]:mt-1 [&_.pair-host-caption]:text-sm [&_.pair-drawing]:h-[72px] [&_.pair-host-caption]:text-[13px] [&_.pair-host-caption]:leading-snug [&_.pair-host]:flex-nowrap [&_.pair-host-caption]:min-w-0 [&_.pair-host-hear]:shrink-0 [&_.pair-host-hear]:px-2 [&_.pair-host-hear]:text-sm">
           <Suspense fallback={null}>
             <PairHost
               surface={review ? "review-misses" : "expedition"}
-              moment={
-                run.phase === "aim"
-                  ? "question"
-                  : run.results[run.results.length - 1]?.hit
-                    ? "correct"
-                    : "wrong"
-              }
+              moment={expeditionPairMoment(run.phase, run.results[run.results.length - 1]?.hit)}
               questionText={`Find ${questionLabel}.`}
               autoSpeak={run.phase !== "aim"}
-              speakKey={`${review ? "review" : "expedition"}-${place.id}-${run.phase}-${run.results.length}`}
+              speakKey={`${review ? "review" : "expedition"}-${place!.id}-${run.phase}-${run.results.length}`}
             />
           </Suspense>
         </div>
       ) : null}
       {run.phase === "summary" && summary ? (
         <>
-        <div className="pointer-events-none fixed bottom-3 left-3 z-40 max-w-[min(340px,calc(100vw-24px))] rounded-2xl bg-[rgba(10,12,16,0.78)] px-3 pb-3 text-white backdrop-blur-[14px] [&_.pair-host]:mt-2 [&_.pair-host-hear]:pointer-events-auto">
-          <Suspense fallback={null}>
-            <PairHost
-              surface={review ? "review-misses" : "expedition"}
-              moment={summary.hits > 0 ? "finished" : "unsolved"}
-              greet={false}
-              speakKey={`${review ? "review" : "expedition"}-summary-${summary.hits}-${summary.placesPlayed}`}
-            />
-          </Suspense>
-        </div>
         <RunSummaryCard
           summary={summary}
           regionName={run.regionName}

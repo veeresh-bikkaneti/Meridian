@@ -24,12 +24,10 @@ import {
 } from "@/game/loop/detective/pair-scripts.ts";
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel.ts";
 import { isSoundEnabled } from "@/game/audio/sfx.ts";
-import { CELEBRATE_LAYOUT, HolmesRig, WatsonRig } from "./DetectivePair.tsx";
+import { HANDSHAKE_LAYOUT, HolmesRig, WatsonRig } from "./DetectivePair.tsx";
 import { pairDisplayMoment, pairMomentMotion, pairMomentPoses, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
 import "@/game/loop/detective/detective.css";
 
-/** Holmes drawing width in flow at rig height (104 * 120/178). */
-const HOLMES_FLOW_WIDTH_PX = 70;
 
 export interface PairHostProps {
   surface: PairSurface;
@@ -48,7 +46,15 @@ export interface PairHostProps {
 }
 
 export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement {
+  // Single moment state (fix round 3): greeting is the only local
+  // state; the surface owns the real moment. A result moment
+  // (correct/wrong/finished/unsolved) interrupts the greeting at
+  // once — celebrate/cheer-up never waits behind "Hey kids", and
+  // no stale greeting carries into the next round.
   const [greeted, setGreeted] = useState(!greet);
+  useEffect(() => {
+    if (moment !== "question" && moment !== "open") setGreeted(true);
+  }, [moment]);
   useEffect(() => {
     if (greeted) return;
     const t = setTimeout(() => setGreeted(true), 2600);
@@ -126,7 +132,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       <div className="pair-host-figures" aria-hidden="true">
         <HolmesRig
           pose={poses.holmes}
-          facing={finished ? "left" : "right"}
+          facing={finished ? "right" : "right"}
           speaking={speaking && line.who === "holmes"}
           mouthPulse={mouthPulse}
           motion={motion}
@@ -136,7 +142,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
             finished
               ? {
                   display: "inline-block",
-                  transform: `translate(${CELEBRATE_LAYOUT.watsonOffsetPx.x - HOLMES_FLOW_WIDTH_PX}px, ${CELEBRATE_LAYOUT.watsonOffsetPx.y}px)`,
+                  transform: `translate(${HANDSHAKE_LAYOUT.watsonOffsetPx.x}px, ${HANDSHAKE_LAYOUT.watsonOffsetPx.y}px)`,
                 }
               : undefined
           }

@@ -69,3 +69,27 @@ export const PAIR_SCRIPTS: Record<PairSurface, Record<PairMoment, PairLine>> = {
     unsolved: L("watson", "We'll meet these again. You tried, and that helps.", "nod"),
   },
 };
+
+/** Single moment derivation per surface (fix round 3): one pure
+ * function owns the moment, so no stale action state can carry a
+ * celebrate/cheer-up into the next round. Cold trail: locking a
+ * ring or discarding a draft is neither correct nor wrong — only
+ * the interception verdict celebrates or cheers up. */
+export function coldTrailPairMoment(revealed: boolean, caught: boolean): PairMoment {
+  if (!revealed) return "question";
+  return caught ? "finished" : "unsolved";
+}
+export function flagsPairMoment(solved: boolean, misses: number, picked: boolean): PairMoment {
+  if (solved) return "correct";
+  if (misses >= 3) return "unsolved";
+  return picked ? "wrong" : "question";
+}
+export function expeditionPairMoment(
+  phase: "aim" | "story" | "done" | "summary",
+  lastHit: boolean | undefined,
+  summaryHits?: number,
+): PairMoment {
+  if (phase === "aim") return "question";
+  if (phase === "summary") return (summaryHits ?? 0) > 0 ? "finished" : "unsolved";
+  return lastHit ? "correct" : "wrong";
+}

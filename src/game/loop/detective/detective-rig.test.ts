@@ -46,7 +46,7 @@ const HOOKS_SOURCE = [
 
 register("data:text/javascript," + encodeURIComponent(HOOKS_SOURCE));
 
-const { HolmesRig, WatsonRig, HIGH_FIVE_CONTACT, CELEBRATE_LAYOUT } =
+const { HolmesRig, WatsonRig, HIGH_FIVE_CONTACT, CELEBRATE_LAYOUT, HANDSHAKE_LAYOUT, RIG_GEOMETRY } =
   (await import("../../../components/ui/DetectivePair.tsx")) as typeof import("../../../components/ui/DetectivePair.tsx");
 const { HOLMES_POSES, WATSON_POSES } =
   (await import("./detective-poses.ts")) as typeof import("./detective-poses.ts");
@@ -95,8 +95,11 @@ test("every Holmes pose renders to a non-empty SVG, both facings", () => {
       assert.ok(html.includes("pair-drawing"), `${pose}/${facing} renders a new drawing`);
       assert.ok(html.includes(`detective-pose-${pose}`), `${pose} carries its pose class`);
       assert.ok(html.includes('aria-hidden="true"'), `${pose} is decorative`);
-      assert.ok(html.includes("holmes-"), `${pose} uses a Holmes drawing`);
-      assert.ok(html.includes("pair-drawings/"), `${pose} loads its drawing file on demand`);
+      assert.ok(html.includes('data-pair-rig="holmes"'), `${pose} is the whole-limb rig`);
+      for (const part of ["leg-front","shin-front","foot-front","arm-front","fore-front","hand-front","head"]) {
+        assert.ok(html.includes(`data-part="${part}"`), `${pose} has whole part ${part}`);
+      }
+      assert.ok(!html.includes("<image") && !html.includes("clipPath"), `${pose} has no sliced drawing`);
     }
   }
 });
@@ -108,9 +111,9 @@ test("every Watson pose renders to a non-empty SVG, both facings", () => {
       assert.ok(html.includes("pair-drawing"), `${pose}/${facing} renders a new drawing`);
       assert.ok(html.includes(`detective-pose-${pose}`), `${pose} carries its pose class`);
       assert.ok(html.includes('aria-hidden="true"'), `${pose} is decorative`);
-      assert.ok(html.includes("watson-"), `${pose} uses a Watson drawing`);
-      assert.ok(html.includes("pair-drawings/"), `${pose} loads its drawing file on demand`);
-      
+      assert.ok(html.includes('data-pair-rig="watson"'), `${pose} is the whole-limb rig`);
+      assert.ok(!html.includes("<image") && !html.includes("clipPath"), `${pose} has no sliced drawing`);
+
     }
   }
 });
@@ -156,11 +159,34 @@ test("U8 celebrate layout: CELEBRATE_LAYOUT offset makes the two contact anchors
   };
   assert.ok(Math.abs(placedWatson.x - holmesContactPx.x) < 1e-9, "anchors coincide on x");
   assert.ok(Math.abs(placedWatson.y - holmesContactPx.y) < 1e-9, "anchors coincide on y");
-  // Hand-computed from the new drawings: Holmes flipped palm
-  // 106×104/178 ≈ 61.9, 12×104/178 ≈ 7.0; Watson palm 28×104/140
-  // ≈ 20.8, 26×104/140 ≈ 19.3 (Watson rig height 104 in layout).
-  assert.ok(Math.abs(holmesContactPx.x - 61.93) < 0.05);
-  assert.ok(Math.abs(holmesContactPx.y - 7.01) < 0.05);
-  assert.ok(Math.abs(watsonOffsetPx.x - 41.13) < 0.05);
-  assert.ok(Math.abs(watsonOffsetPx.y - -12.3) < 0.05);
+  // FK-solved rig palms: Holmes flipped (120-108),44 and Watson
+  // 16,53, both ×104/178.
+  assert.ok(Math.abs(holmesContactPx.x - 7.01) < 0.05);
+  assert.ok(Math.abs(holmesContactPx.y - 25.71) < 0.05);
+  assert.ok(Math.abs(watsonOffsetPx.x - -2.34) < 0.05);
+  assert.ok(Math.abs(watsonOffsetPx.y - -5.26) < 0.05);
+  assert.equal(HIGH_FIVE_CONTACT.holmes, RIG_GEOMETRY.holmes.highFivePalm);
+});
+
+test("handshake layout + mouth inside face + closed at rest", () => {
+  const s = 104 / 178;
+  // Watson in flow after Holmes (120 units wide): palms coincide.
+  const watsonPalmX = 120 * s + HANDSHAKE_LAYOUT.watsonOffsetPx.x + RIG_GEOMETRY.watson.handshakePalm.x * s;
+  assert.ok(Math.abs(watsonPalmX - RIG_GEOMETRY.holmes.handshakePalm.x * s) < 1e-9);
+  assert.ok(Math.abs(HANDSHAKE_LAYOUT.watsonOffsetPx.y + RIG_GEOMETRY.watson.handshakePalm.y * s
+    - RIG_GEOMETRY.holmes.handshakePalm.y * s) < 1e-9);
+  for (const who of ["holmes", "watson"] as const) {
+    const { mouth, face } = RIG_GEOMETRY[who];
+    const d = ((mouth.x - face.cx) / face.rx) ** 2 + ((mouth.y - face.cy) / face.ry) ** 2;
+    assert.ok(d < 1, `${who} mouth inside face ellipse (${d})`);
+  }
+  assert.ok(renderHolmes("ack", "right", false).includes('data-mouth="closed"'));
+  assert.ok(renderHolmes("ack", "right", true).includes('data-mouth="open"'));
+});
+
+test("palm anchors pinned to FK-solved pose landings (sabotage guard)", () => {
+  assert.deepEqual(RIG_GEOMETRY.holmes.handshakePalm, { x: 110, y: 106 });
+  assert.deepEqual(RIG_GEOMETRY.watson.handshakePalm, { x: 6, y: 110 });
+  assert.deepEqual(RIG_GEOMETRY.holmes.highFivePalm, { x: 108, y: 44 });
+  assert.deepEqual(RIG_GEOMETRY.watson.highFivePalm, { x: 16, y: 53 });
 });

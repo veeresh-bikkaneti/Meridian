@@ -271,7 +271,7 @@ describe("the end screen is shared by /flags and the puzzles (AC-3, AC-4)", () =
     assert.ok(screen.includes('backLabel="Back to Map Games"'), "back names the section");
     assert.ok(screen.includes('backHash={MAP_GAMES_HASH}'), "back carries the section hash");
     assert.ok(
-      screen.includes("onPlayAgain={() => setState((s) => playAgainPickFlagState(entries, s))}"),
+      screen.includes("playAgainPickFlagState(entries, s)") && screen.includes("setMisses(0)"),
       "Play again deals a fresh set through the state helper",
     );
   });

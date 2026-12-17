@@ -8,12 +8,12 @@ import {
 /** Articulated motion per moment (detective.css pair-motion-*):
  * walk-in greeting, talking question, jump+clap celebrate,
  * high-five/handshake-pump finish, cheer-up nod+wave. */
-export type PairMotion = "walk" | "talk" | "jump" | "high-five" | "cheer";
+export type PairMotion = "walk" | "talk" | "jump" | "high-five" | "cheer" | "handshake";
 export function pairMomentMotion(moment: PairMoment): PairMotion {
   if (moment === "open") return "walk";
   if (moment === "question") return "talk";
   if (moment === "correct") return "jump";
-  if (moment === "finished") return "high-five";
+  if (moment === "finished") return "handshake";
   return "cheer";
 }
 
@@ -27,12 +27,15 @@ export function pairDisplayMoment(greeted: boolean, moment: PairMoment): PairMom
  * wrong/unsolved; open walks in on the ack/station drawings with
  * the full walk cycle (legs/knees/arms), question talks. */
 export function pairMomentPoses(moment: PairMoment): {
-  holmes: "walk" | "celebrate-jump" | "high-five" | "ack";
-  watson: "walk" | "celebrate-jump" | "clap" | "high-five" | "station-idle";
+  holmes: "walk" | "celebrate-jump" | "high-five" | "ack" | "handshake";
+  watson: "walk" | "celebrate-jump" | "clap" | "high-five" | "station-idle" | "handshake";
 } {
   if (moment === "open") return { holmes: "walk", watson: "walk" };
   if (moment === "correct") return { holmes: "celebrate-jump", watson: "clap" };
-  if (moment === "finished") return { holmes: "high-five", watson: "high-five" };
+  // Finished = handshake: both reach toward each other, palms meet
+  // and pump (rig pose "handshake"); high-five stays the summary
+  // celebration pose.
+  if (moment === "finished") return { holmes: "handshake", watson: "handshake" };
   return { holmes: "ack", watson: "station-idle" };
 }
 

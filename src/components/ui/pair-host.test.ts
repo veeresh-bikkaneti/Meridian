@@ -6,7 +6,7 @@ import { PAIR_SCRIPTS } from "../../game/loop/detective/pair-scripts.ts";
 describe("pair host", () => {
   it("celebrates correct/finished and cheers up wrong/unsolved", () => {
     assert.equal(pairMomentPoses("correct").holmes, "celebrate-jump");
-    assert.equal(pairMomentPoses("finished").watson, "high-five");
+    assert.equal(pairMomentPoses("finished").watson, "handshake");
     assert.equal(pairMomentPoses("wrong").holmes, "ack");
     assert.equal(pairMomentPoses("unsolved").watson, "station-idle");
   });
@@ -36,7 +36,7 @@ describe("pair host motion + greeting", () => {
     assert.equal(pairMomentMotion("open"), "walk");
     assert.equal(pairMomentMotion("question"), "talk");
     assert.equal(pairMomentMotion("correct"), "jump");
-    assert.equal(pairMomentMotion("finished"), "high-five");
+    assert.equal(pairMomentMotion("finished"), "handshake");
     assert.equal(pairMomentMotion("wrong"), "cheer");
     assert.equal(pairMomentMotion("unsolved"), "cheer");
     assert.equal(pairMomentPoses("open").holmes, "walk");

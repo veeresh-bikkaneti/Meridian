@@ -416,12 +416,13 @@
     "prod-live.bench-cups",
     "prod-live.pair-drawings-and-endings",
     "prod-live.nav-mega-menu",
-    "prod-live.extra-clue-after-hard-cases"
+    "prod-live.extra-clue-after-hard-cases",
+    "prod-live.pair-drawings-review"
    ],
    "rollup": {
-    "col": "In progress",
+    "col": "In review",
     "done": 6,
-    "total": 11
+    "total": 12
    }
   },
   {
@@ -3697,15 +3698,17 @@
    "id": "prod-live.pair-drawings-and-endings",
    "num": "FW-09.10",
    "story": "prod-live",
-   "title": "Draw new Holmes & Watson pictures and the poses for how each case ends",
+   "title": "[firefox] Draw new Holmes & Watson pictures and the poses for how each case ends",
    "lane": "product",
    "col": "In progress",
    "phase": null,
    "prompt": null,
-   "owner": "unassigned",
-   "owns": [],
-   "ownsStatus": "unknown",
-   "ownsNote": null,
+   "owner": "firefox",
+   "owns": [
+    "firefox"
+   ],
+   "ownsStatus": "owned",
+   "ownsNote": "[firefox] building (scrum pick/own, Liz board transparency)",
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
@@ -3718,13 +3721,49 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "In progress in draft PR #741: new drawings on every detective surface (old rig retired); celebrate correct/finished, cheer up wrong/unsolved. PairHost speaks the contextual catalogue plus the shown question on flags, cold trail, expeditions and review-misses (device speechSynthesis generated on-device, not fixed clips; captions shown; one voice via shared channel); GeoDetective/subject/capitals keep recorded-clip voice. Captures docs/pair-drawings/pair-host-flags/finished 390+1280. Draft only, not merged.",
+   "evidence": "[firefox] building in draft PR #741 (fix round 3): hooks-order crash fixed flags+cold-trail, single moment derivation, expedition/review pair in reserved strip, whole-limb rig rebuild, handshake/clap palms meet, mouth inside face, one voice answer-blind. Draft only, not merged.",
    "v1": {
     "index": 68,
     "id": "pair-drawings-and-endings",
     "title": "Draw new Holmes & Watson pictures and the poses for how each case ends",
     "dep": ""
    }
+  },
+  {
+   "id": "prod-live.pair-drawings-review",
+   "num": "FW-09.12",
+   "story": "prod-live",
+   "title": "[firefox] reviewing FW-09.10 Holmes & Watson pair (PR #741)",
+   "lane": "product",
+   "col": "In review",
+   "phase": null,
+   "prompt": null,
+   "owner": "firefox",
+   "owns": [
+    "firefox"
+   ],
+   "ownsStatus": "owned",
+   "ownsNote": "[firefox] reviewing (scrum pick/own, Liz board transparency)",
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 741,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "[firefox] reviewing draft PR #741 fix round 3 against council verdict: crash+state, rig rebuild, proof harness with sabotage controls. Builder does not self-certify.",
+   "v1": {
+    "index": 69,
+    "id": "pair-drawings-review",
+    "title": "[firefox] reviewing FW-09.10 Holmes & Watson pair (PR #741)",
+    "dep": ""
+   }
   }
+
  ]
 }

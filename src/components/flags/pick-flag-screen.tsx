@@ -38,6 +38,7 @@ import {
 } from "@/game/flags/pick-flag";
 import { getStorageItem, setStorageItem } from "@/platform/storage/browser-storage";
 import { STORAGE_KEYS } from "@/platform/storage/keys";
+import { flagsPairMoment } from "@/game/loop/detective/pair-scripts";
 
 export function PickFlagScreen({
   entries: givenEntries,
@@ -57,6 +58,10 @@ export function PickFlagScreen({
     return freshPickFlagState(entries);
   });
   const nextRef = useRef<HTMLButtonElement>(null);
+  // Hooks before every early return (FW-09.10 fix round 3): misses
+  // used to be declared after the finished/target returns, so
+  // finishing a set changed the hook count and crashed React.
+  const [misses, setMisses] = useState(0);
 
   useEffect(() => {
     if (persist) setStorageItem(STORAGE_KEYS.pickFlagStore, state);
@@ -87,7 +92,7 @@ export function PickFlagScreen({
         <SetEndScreen
           title="You finished the set!"
           resultLine={`You found all ${entries.length} flags in this set.`}
-          onPlayAgain={() => setState((s) => playAgainPickFlagState(entries, s))}
+          onPlayAgain={() => { setMisses(0); setState((s) => playAgainPickFlagState(entries, s)); }}
           backLabel="Back to Map Games"
           backHash={MAP_GAMES_HASH}
           testId="pick-flag-end"
@@ -100,7 +105,6 @@ export function PickFlagScreen({
   const picked = round.pickedKey ? byKey.get(round.pickedKey) : null;
   const story = solved ? flagEntry(round.targetKey)?.story : null;
 
-  const [misses, setMisses] = useState(0);
   const pick = (flagKey: string) => {
     if (solved) return;
     if (flagKey !== round.targetKey) setMisses((m) => m + 1);
@@ -179,7 +183,7 @@ export function PickFlagScreen({
       <Suspense fallback={null}>
         <PairHost
           surface="flags"
-          moment={solved ? "correct" : misses >= 3 ? "unsolved" : picked ? "wrong" : "question"}
+          moment={flagsPairMoment(solved, misses, picked !== null)}
           questionText={`Which flag belongs to ${target.land}?`}
           speakKey={`flags-${state.finished}-${solved}-${misses}-${picked?.land ?? ""}`}
         />

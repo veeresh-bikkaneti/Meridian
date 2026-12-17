@@ -77,16 +77,17 @@ test("mountFigure takes the rig and update() resolves poses against it", () => {
 
 /* FW-09.10: the 3D layer is retired from wired surfaces. HolmesRig
  * and WatsonRig keep accepting the rig prop (hosts pass it) but
- * render the new drawings as articulated painted parts — head,
- * torso, arms, legs with knee-jointed shins — never the 3D canvas. */
+ * render the whole-limb rig (fix round 3) — head, torso, whole
+ * arms/legs with knee/elbow joints and feet/hands — never the
+ * 3D canvas and never sliced drawings. */
 const PAIR_SRC = readFileSync(new URL("../../../components/ui/DetectivePair.tsx", import.meta.url), "utf8");
 
 test("HolmesRig and WatsonRig accept a rig prop and render articulated drawings", () => {
   assert.match(PAIR_SRC, /export interface HolmesRigProps \{[^}]*rig\?: CharacterRig/s);
   assert.match(PAIR_SRC, /export interface WatsonRigProps \{[^}]*rig\?: CharacterRig/s);
   assert.doesNotMatch(PAIR_SRC, /withRig3D|Rig3DCanvas|mountFigure/);
-  for (const part of ["head", "bob", "arm-front", "arm-swing", "leg-a", "leg-b", "shin-a", "shin-b"]) {
-    assert.ok(PAIR_SRC.includes(`"${part}"`), `part ${part}`);
+  for (const part of ["head", "bob", "arm-front", "arm-back", "leg-front", "leg-back", "shin-front", "shin-back", "foot-", "hand-"]) {
+    assert.ok(PAIR_SRC.includes(part), `part ${part}`);
   }
   assert.match(PAIR_SRC, /data-pose=\{pose\}/);
   assert.match(PAIR_SRC, /pair-motion-/);
@@ -94,7 +95,7 @@ test("HolmesRig and WatsonRig accept a rig prop and render articulated drawings"
 
 test("the articulated parts move in detective.css and stop for reduced motion", () => {
   const css = readFileSync(new URL("./detective.css", import.meta.url), "utf8");
-  for (const motion of ["walk", "talk", "jump", "high-five", "cheer"]) {
+  for (const motion of ["walk", "talk", "jump", "high-five", "cheer", "handshake"]) {
     assert.ok(css.includes(`.pair-motion-${motion}`), `motion ${motion}`);
   }
   assert.match(css, /prefers-reduced-motion: reduce\) \{[^}]*\.pair-drawing[^}]*animation: none !important/s);

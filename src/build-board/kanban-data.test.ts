@@ -293,6 +293,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.pair-drawings-and-endings": "FW-09.10",
         "prod-live.nav-mega-menu": "FW-09.9",
         "prod-live.extra-clue-after-hard-cases": "FW-09.11",
+        "prod-live.pair-drawings-review": "FW-09.12",
         "prod-grow.pennant": "FW-10.1",
         "prod-grow.science-review": "FW-10.2",
         "prod-grow.adult-band": "FW-10.3",
