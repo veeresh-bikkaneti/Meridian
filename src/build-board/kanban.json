@@ -475,6 +475,23 @@
     "done": 3,
     "total": 6
    }
+  },
+  {
+   "id": "chrome-reviews",
+   "num": "TD-19",
+   "lane": "tech-debt",
+   "title": "chrome reviews: who reviewed what, on the board",
+   "phase": null,
+   "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the chrome prefix, reviewing gets its own board task linked to the PR under review, so ownership is visible on /kanban and /board.",
+   "prompts": [],
+   "subtasks": [
+    "chrome-reviews.review-741"
+   ],
+   "rollup": {
+    "col": "In progress",
+    "done": 0,
+    "total": 1
+   }
   }
  ],
  "subtasks": [
@@ -3730,6 +3747,41 @@
    "title": "Live-check fixes: age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
    "dep": ""
   }
- }
+ },
+  {
+   "id": "chrome-reviews.review-741",
+   "num": "TD-19.3",
+   "story": "chrome-reviews",
+   "title": "chrome: review #741 pair",
+   "lane": "tech-debt",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "chrome",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 741,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+    }
+   ],
+   "issues": [],
+   "branches": [
+    "chore/chrome-review-741"
+   ],
+   "evidence": "In progress (2026-12-17): owner ordered review of #741 pair head 80bd1381; chrome council seated (player, UI/UX, Silo QA, architect, accessibility, adversarial), verdict pending. Chrome did not build #741.",
+   "v1": {
+    "index": 70,
+    "id": "chrome-review-741",
+    "title": "chrome: review #741 pair",
+    "dep": ""
+   }
+  }
  ]
 }
