@@ -479,8 +479,8 @@
   },
   {
    "id": "duckduck-reviews",
-   "num": "RV-DUCKDUCK",
-   "lane": "product",
+   "num": "TD-18",
+   "lane": "tech-debt",
    "title": "duckduck reviews",
    "phase": null,
    "why": "Reviews claimed by duckduck, shown on the board so who is reviewing what is visible.",
@@ -3784,10 +3784,10 @@
  },
  {
   "id": "duckduck-reviews.review-741",
-  "num": "RV-DUCKDUCK.741",
+  "num": "TD-18.1",
   "story": "duckduck-reviews",
   "title": "duckduck: review #741 FW-09.10 Holmes & Watson pair",
-  "lane": "product",
+  "lane": "tech-debt",
   "col": "In review",
   "phase": null,
   "prompt": null,
@@ -3803,6 +3803,11 @@
     "number": 741,
     "role": "ref",
     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+   },
+   {
+    "number": 755,
+    "role": "closes",
+    "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/755"
    }
   ],
   "issues": [],

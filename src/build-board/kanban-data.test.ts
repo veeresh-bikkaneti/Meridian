@@ -223,7 +223,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live": "FW-09",
         "prod-grow": "FW-10",
         "arch-guardrails": "TD-17",
-        "duckduck-reviews": "RV-DUCKDUCK",
+        "duckduck-reviews": "TD-18",
       },
     );
     assert.deepEqual(
@@ -315,7 +315,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.map-games": "FW-10.12",
         "prod-grow.flags": "FW-10.13",
         "prod-grow.pick-flag": "FW-10.14",
-        "duckduck-reviews.review-741": "RV-DUCKDUCK.741",
+        "duckduck-reviews.review-741": "TD-18.1",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
