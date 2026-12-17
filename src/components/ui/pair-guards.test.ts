@@ -25,15 +25,26 @@ describe("pair guards", () => {
   it("mouth closes in pause keyframes", () => {
     assert.ok(css.includes("scaleY(0.12)"));
   });
-  it("expedition strip is reserved space, summary included", () => {
+  it("expedition strip gated, reserved, tap-through, one summary pair", () => {
     const play = read("../play-loaded.tsx");
     assert.ok(play.includes('data-testid="pair-strip"'));
-    assert.ok(play.includes('run.phase === "summary"'), "summary strip reachable");
-    assert.ok(play.includes("bottom-[176px]"), "map/dialog reserve strip height");
+    assert.ok(play.includes("detectivePairEnabled && !tutorial"), "kill-switch gates strip");
+    assert.ok(play.includes('run.phase !== "summary"'), "summary has one pair");
+    assert.ok(play.includes("bottom-[176px]"), "map reserves strip height");
+    assert.ok(css.includes('[data-testid="pair-strip"] { pointer-events: none; }'), "strip never swallows taps");
   });
-  it("one voice via claimVoice, greeting spoken", () => {
+  it("one voice via claimVoice, pref-gated auto-speech, self-gate", () => {
     const host = read("./pair-host.tsx");
     assert.ok(host.includes("claimVoice"));
-    assert.ok(host.includes("pairShouldAutoSpeak(autoSpeak, displayMoment)"));
+    assert.ok(host.includes('isEnabled("detectivePair")'), "PairHost self-gates");
+    assert.ok(host.includes("shouldAutoPlayReadAloud"), "read-aloud pref honoured");
+    assert.ok(host.includes("if (!claimRef.current) return;"), "cleanup only stops held claim");
+    assert.ok(host.includes("Mute Holmes and Watson") && host.includes("Hear Watson say it again"));
+  });
+  it("cold trail wiring removed, home greeting mounted", () => {
+    const trail = read("../../game/coldtrail/TrailScreen.tsx");
+    assert.ok(!trail.includes("PairHost"), "no Cold Trail pair v1");
+    const home = read("../frame-home.tsx");
+    assert.ok(home.includes('surface="home"'), "home greeting beat");
   });
 });

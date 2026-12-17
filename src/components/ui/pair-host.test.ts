@@ -15,7 +15,7 @@ describe("pair host", () => {
     assert.equal(spoken, `${PAIR_SCRIPTS.flags.question.text} Which flag belongs to Japan?`);
     // Non-question moments never append question/answer text.
     assert.equal(pairSpokenText("flags", "correct", "Japan"), PAIR_SCRIPTS.flags.correct.text);
-    assert.equal(pairSpokenText("cold-trail", "wrong"), PAIR_SCRIPTS["cold-trail"].wrong.text);
+    assert.equal(pairSpokenText("flags", "wrong"), PAIR_SCRIPTS.flags.wrong.text);
   });
   it("open lines greet kids and voices differ per speaker", () => {
     for (const surface of Object.keys(PAIR_SCRIPTS) as Array<keyof typeof PAIR_SCRIPTS>) {
@@ -51,5 +51,30 @@ describe("pair host motion + greeting", () => {
   it("speech watchdog always releases the voice claim", () => {
     assert.ok(pairSpeechWatchdogMs("Hey kids!") >= 4000);
     assert.ok(pairSpeechWatchdogMs("x".repeat(500)) <= 20000);
+  });
+});
+
+import { pairClaimAutoLine, pairConnectionAllowsAuto, pairResetAutoLinesForTest } from "./pair-host-line.ts";
+describe("pair host review cure gates", () => {
+  it("sometimes/never pref, mute, save-data and beat cap block auto-speech", () => {
+    const base = { prefAllowsAuto: true, soundOn: true, muted: false, connectionAllowsAuto: true, autoBeatsUsed: 0 };
+    assert.equal(pairShouldAutoSpeak(true, "open", base), true);
+    assert.equal(pairShouldAutoSpeak(true, "open", { ...base, prefAllowsAuto: false }), false);
+    assert.equal(pairShouldAutoSpeak(true, "correct", { ...base, muted: true }), false);
+    assert.equal(pairShouldAutoSpeak(true, "correct", { ...base, soundOn: false }), false);
+    assert.equal(pairShouldAutoSpeak(true, "correct", { ...base, connectionAllowsAuto: false }), false);
+    assert.equal(pairShouldAutoSpeak(true, "correct", { ...base, autoBeatsUsed: 2 }), false);
+  });
+  it("save-data and slow-2g block auto, absent API fails open", () => {
+    assert.equal(pairConnectionAllowsAuto({ saveData: true }), false);
+    assert.equal(pairConnectionAllowsAuto({ effectiveType: "slow-2g" }), false);
+    assert.equal(pairConnectionAllowsAuto({ effectiveType: "2g" }), false);
+    assert.equal(pairConnectionAllowsAuto({ effectiveType: "4g" }), true);
+    assert.equal(pairConnectionAllowsAuto(undefined), true);
+  });
+  it("auto line dedup: ending speaks once", () => {
+    pairResetAutoLinesForTest();
+    assert.equal(pairClaimAutoLine("flags:finished:x"), true);
+    assert.equal(pairClaimAutoLine("flags:finished:x"), false);
   });
 });

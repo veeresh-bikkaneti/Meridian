@@ -24,8 +24,10 @@ import {
 } from "@/game/loop/detective/pair-scripts.ts";
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel.ts";
 import { isSoundEnabled } from "@/game/audio/sfx.ts";
+import { isEnabled, loadFlags } from "@/lib/flags.ts";
+import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile/read-aloud-pref.ts";
 import { HANDSHAKE_LAYOUT, HolmesRig, WatsonRig } from "./DetectivePair.tsx";
-import { pairDisplayMoment, pairMomentMotion, pairMomentPoses, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
+import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, pairMomentMotion, pairMomentPoses, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
 import "@/game/loop/detective/detective.css";
 
 
@@ -45,13 +47,31 @@ export interface PairHostProps {
   greet?: boolean;
 }
 
-export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement {
+export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement | null {
   // Single moment state (fix round 3): greeting is the only local
   // state; the surface owns the real moment. A result moment
   // (correct/wrong/finished/unsolved) interrupts the greeting at
   // once — celebrate/cheer-up never waits behind "Hey kids", and
   // no stale greeting carries into the next round.
   const [greeted, setGreeted] = useState(!greet || (moment !== "question" && moment !== "open"));
+  // Dark kill-switch (P0 cure): detectivePair off = PairHost never
+  // mounts on any surface, zero behaviour change. Boot value after
+  // the shared flags load, same pattern as SubjectDetectiveHost.
+  const [pairOn, setPairOn] = useState(false);
+  useEffect(() => {
+    let active = true;
+    loadFlags().then(() => { if (active) setPairOn(isEnabled("detectivePair")); });
+    return () => { active = false; };
+  }, []);
+  // Muted start honoured across mounts/surfaces (review cure).
+  const [muted, setMutedState] = useState(
+    () => typeof window !== "undefined" && window.localStorage?.getItem("meridian.pairMuted.v1") === "1",
+  );
+  const setMuted = (next: boolean) => {
+    setMutedState(next);
+    try { window.localStorage?.setItem("meridian.pairMuted.v1", next ? "1" : "0"); } catch { /* private mode */ }
+  };
+  const autoBeatsRef = useRef(0);
   useEffect(() => {
     if (moment !== "question" && moment !== "open") setGreeted(true);
   }, [moment]);
@@ -71,11 +91,14 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const tokenRef = useRef(0);
 
   const stop = useCallback(() => {
+    // One-voice cure: only cancel speech we actually hold a claim
+    // for — cleanup must never kill legitimate read-aloud.
+    if (!claimRef.current) return;
     tokenRef.current += 1; // settle synchronously before cancel()
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
-    claimRef.current?.release();
+    claimRef.current.release();
     claimRef.current = null;
     setSpeaking(false);
   }, []);
@@ -117,15 +140,33 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   );
 
   useEffect(() => {
-    // Greeting is always spoken (expedition questions are tap-to-hear,
-    // but "Hey kids" must not be caption-only); later moments obey
-    // autoSpeak.
-    if (pairShouldAutoSpeak(autoSpeak, displayMoment)) speak(false);
+    if (!pairOn) return;
+    const connection = typeof navigator !== "undefined"
+      ? (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+      : undefined;
+    const gate = {
+      prefAllowsAuto: shouldAutoPlayReadAloud(getReadAloudPref(), true, isSoundEnabled()),
+      soundOn: isSoundEnabled(),
+      muted,
+      connectionAllowsAuto: pairConnectionAllowsAuto(connection),
+      autoBeatsUsed: autoBeatsRef.current,
+    };
+    // Ending dedup ignores speakKey: reveal/results flips re-key the
+    // same ending line and must not speak it twice.
+    const dedupKey = displayMoment === "finished" || displayMoment === "unsolved"
+      ? `${surface}:${displayMoment}:${spoken}`
+      : `${surface}:${displayMoment}:${speakKey}:${spoken}`;
+    if (pairShouldAutoSpeak(autoSpeak, displayMoment, gate)
+      && pairClaimAutoLine(dedupKey)) {
+      autoBeatsRef.current += 1;
+      speak(false);
+    }
     return stop;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [speakKey, surface, displayMoment]);
+  }, [speakKey, surface, displayMoment, pairOn, muted]);
 
   const finished = displayMoment === "finished";
+  if (!pairOn) return null;
   return (
     <div
       className={`pair-host pair-host-${displayMoment}`}
@@ -134,7 +175,8 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       data-moment={displayMoment}
       data-speaking={speaking ? line.who : ""}
     >
-      <div className="pair-host-figures" aria-hidden="true">
+      <div className="pair-host-figures">
+        <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} onClick={() => { if (!muted) stop(); setMuted(!muted); }}>
         <HolmesRig
           pose={poses.holmes}
           facing={finished ? "right" : "right"}
@@ -142,6 +184,8 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
           mouthPulse={mouthPulse}
           motion={motion}
         />
+        </button>
+        <button type="button" className="pair-host-figure-btn" aria-label="Hear Watson say it again" onClick={() => { setMuted(false); speak(true); }}>
         <span
           style={
             finished
@@ -160,8 +204,11 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
             motion={motion}
           />
         </span>
+        </button>
       </div>
-      <p className="pair-host-caption" role="status" aria-live="polite">
+      {/* Caption is visible text only: the surface announcer is the ONE
+          live region (review cure — no double announcement). */}
+      <p className="pair-host-caption">
         <strong>{line.who === "holmes" ? "Holmes" : "Watson"}:</strong> {spoken}
       </p>
       <button
@@ -169,7 +216,6 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
         className="pair-host-hear"
         onClick={() => (speaking ? stop() : speak(true))}
         aria-label={speaking ? "Stop Holmes and Watson" : "Hear Holmes and Watson"}
-        aria-pressed={speaking}
       >
         {speaking ? "⏸ Stop" : "🔊 Hear it"}
       </button>

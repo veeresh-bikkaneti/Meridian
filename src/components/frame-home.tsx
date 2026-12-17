@@ -1,4 +1,5 @@
 import {
+  lazy,
   Suspense,
   type ComponentProps,
   type MouseEvent as ReactMouseEvent,
@@ -53,6 +54,9 @@ import {
  */
 
 type ChooseProps = ComponentProps<typeof Choose>;
+// Home greeting beat (review cure): lazy + detectivePair-gated inside
+// PairHost, so flag-off Home is byte-identical and entry stays lean.
+const PairHost = lazy(() => import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })));
 type ChallengeMenuProps = ComponentProps<typeof ChallengeMenu>;
 
 /** Same union as the shell's Menu. Restated so this file stays below the shell. */
@@ -334,7 +338,13 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         difficultyChoice={ctx.difficultyChoice}
         onDifficultyChoice={ctx.setDifficultyChoice}
         tutorialInvite={
-          // PT-4: behind a friend-challenge welcome card the queue
+          <>
+          {/* Home greeting beat (review cure): below header, in flow,
+              detectivePair-gated inside PairHost (flag-off = null). */}
+          <Suspense fallback={null}>
+            <PairHost surface="home" moment="open" speakKey="home-greeting" />
+          </Suspense>
+          {// PT-4: behind a friend-challenge welcome card the queue
           // waits — not rendered, but still pending, so the shelf
           // greeting hold above stays on until it drains.
           ctx.firstVisitPrompts.length > 0 && !ctx.challengeWelcomeEl ? (
@@ -344,7 +354,8 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
             // itself does not move. The read-aloud arrival modal
             // still portals over the page until answered.
             <FirstVisitQueue prompts={ctx.firstVisitPrompts} seenKey={FIRST_VISIT_QUEUE_KEY} placement="flow" className="relative z-10 mx-auto mt-3 w-full max-w-xl" onModalChange={ctx.setFirstVisitModalOpen} />
-          ) : null
+          ) : null}
+          </>
         }
         ageBand={ctx.ageBand}
         onGrownUpOpen={ctx.openAgeSettings}

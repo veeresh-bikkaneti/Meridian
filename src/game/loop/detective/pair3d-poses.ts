@@ -1,5 +1,5 @@
 /**
- * Pose table for the 3D Holmes & Watson (pair3d.ts).
+ * Pose table for Holmes & Watson (renderer removed, review cure).
  *
  * Each pose is a set of joint rotations in degrees, in the GLB's own
  * frame (three.js: +X to the viewer's right, +Y up, +Z toward the

@@ -55,11 +55,45 @@ export function pairVoiceParams(who: "holmes" | "watson"): { pitch: number; rate
 }
 
 
-/** Greeting always speaks; other moments obey the surface's
- * autoSpeak (expedition question + summary are tap-to-hear). */
-export function pairShouldAutoSpeak(autoSpeak: boolean, moment: PairMoment): boolean {
-  return autoSpeak || moment === "open";
+/** Auto-speech gate (review cure): surface autoSpeak AND the kid's
+ * read-aloud pref (sometimes/never = tap only, never auto), sound on,
+ * not muted by tapping Holmes, not Save-Data/slow-2g, and under the
+ * 1-2 beat cap per mount. Greeting no longer overrides the pref. */
+export interface PairAutoGate {
+  prefAllowsAuto: boolean;
+  soundOn: boolean;
+  muted: boolean;
+  connectionAllowsAuto: boolean;
+  autoBeatsUsed: number;
 }
+export const PAIR_AUTO_BEAT_CAP = 2;
+export function pairShouldAutoSpeak(autoSpeak: boolean, moment: PairMoment, gate?: PairAutoGate): boolean {
+  if (!autoSpeak && moment !== "open") return false;
+  if (!gate) return true;
+  return gate.prefAllowsAuto && gate.soundOn && !gate.muted
+    && gate.connectionAllowsAuto && gate.autoBeatsUsed < PAIR_AUTO_BEAT_CAP;
+}
+
+/** Save-Data / slow-2g: no auto-speech (caption + tap stay). Pure. */
+export function pairConnectionAllowsAuto(
+  connection?: { saveData?: boolean; effectiveType?: string } | null,
+): boolean {
+  try {
+    if (!connection) return true;
+    if (connection.saveData === true) return false;
+    return connection.effectiveType !== "slow-2g" && connection.effectiveType !== "2g";
+  } catch { return true; }
+}
+
+/** Dedup: same surface+moment+words auto-speaks once per session
+ * (ending lines x2 cure). Tap replay bypasses via userInitiated. */
+const autoSpoken = new Set<string>();
+export function pairClaimAutoLine(key: string): boolean {
+  if (autoSpoken.has(key)) return false;
+  autoSpoken.add(key);
+  return true;
+}
+export function pairResetAutoLinesForTest(): void { autoSpoken.clear(); }
 
 /** Watchdog for device speech: some headless/voiceless engines
  * never fire utterance end, which would hold the one-voice claim

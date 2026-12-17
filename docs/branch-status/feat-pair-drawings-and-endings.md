@@ -1,26 +1,28 @@
 # feat/pair-drawings-and-endings
 
-[firefox] FW-09.10 building; FW-09.12 [firefox] reviewing.
-Draft PR #741 only — never merge/mark ready without Liz + Veeresh.
+[firefox] FW-09.10 building, owner firefox; review owed chrome
+(FW-09.12, chrome: review #741). Draft PR #741 only — ready for
+review, never merge/mark ready without owner word. No self-approval.
 
-Fix round 3 (council: crash+state, rig rebuild, proof):
-- Hooks before early returns (flags misses, cold-trail placement
-  effects) — finishing/leaving/re-entering no longer crashes.
-- Single moment derivation per surface (pair-scripts.ts): cold-trail
-  ring lock/try-again are neither correct nor wrong; only the
-  interception verdict celebrates/cheers. No stale carryover.
-- Expedition/review pair in a reserved bottom strip; map shrinks,
-  never overlays map/clue/targets. Summary duplicate overlay removed
-  (one voice; in-card celebration remains).
-- Rig REBUILT whole pivoted limbs (thigh/shin/shoe, upper/forearm/
-  hand), no sliced drawings; walk knee/foot-plant/arm counter-swing
-  with body translation; handshake/clap/high-five palms meet by
-  FK-solved angles; mouth inside face, closed at rest/pauses.
-- One voice (claimVoice), answer-blind, "Hey kids" greeting
-  interrupted by result moments. Device speechSynthesis, not clips.
-- Evidence: docs/pair-drawings/{expedition-390,expedition-1280,
-  strip-walk-talk,strip-moments}.png, pair-film-flags.mp4
-  (generated syllable-tone track — headless TTS silent, disclosed;
-  not intelligible speech). Sabotage controls all caught.
-- Honest gap: authored flat rig is not Pixar/movie quality; traced
-  drawings remain reference art in public/assets. Veeresh/Liz call.
+Review cure (chrome REQUEST CHANGES 7819046781 + owner pushback
+7819140536 + correction 7819193818):
+- detectivePair dark kill-switch gates every PairHost mount and the
+  expedition strip; flag-off zero behaviour change, sabotage-pinned.
+- Cold Trail / maps-start pair wiring removed (v1 ruling, no owner
+  waiver on record). Conflict recorded: Liz earlier said all
+  detective cases; newest owner/review ruling wins.
+- Home greeting beat mounted (lazy, gated).
+- Bench: Holmes left / Watson right, cups at hands, no bench figure
+  mid-case; win-dock celebrate order Holmes left.
+- Strip tap-through (pointer-events none, buttons auto) — swallowed
+  Next/reveal/Zoom taps cured; flag-off strip gone (e2e timeout root).
+- Verdict leak masked done&&!revealDone.
+- Read-aloud pref sometimes/never honoured, muted start, dedup,
+  2-beat auto cap, Save-Data/slow-2g no auto-speech.
+- One-voice cleanup stops only a held claim. Tap Holmes mute,
+  Watson replay. Summary one pair.
+- Dead payload removed: traced SVGs to docs reference + NOTICE,
+  GLBs + pair3d renderer deleted.
+- Art: NOT Pixar-close. Side-by-side fidelity evidence +
+  FIDELITY-CEILING.md for owner keep/tweak/scrap/reassign call.
+  Mockup approval gate before any art ready-for-review claim.

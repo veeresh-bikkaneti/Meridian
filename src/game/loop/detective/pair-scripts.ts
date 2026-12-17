@@ -6,8 +6,8 @@
  * Question lines are templates: the host speaks the question text
  * itself (read aloud), the pair only frames it. */
 export type PairSurface =
-  | "geo" | "subject" | "cold-trail" | "flags" | "capitals"
-  | "expedition" | "review-misses";
+  | "geo" | "subject" | "flags" | "capitals"
+  | "expedition" | "review-misses" | "home";
 export type PairMoment = "open" | "question" | "correct" | "wrong" | "finished" | "unsolved";
 export interface PairLine { who: "holmes" | "watson"; text: string; gesture: string }
 const L = (who: PairLine["who"], text: string, gesture: string): PairLine => ({ who, text, gesture });
@@ -27,14 +27,6 @@ export const PAIR_SCRIPTS: Record<PairSurface, Record<PairMoment, PairLine>> = {
     wrong: L("holmes", "Nearly! Have another look — I believe in you.", "thumbs-up"),
     finished: L("watson", "Finished! What a fine piece of work!", "high-five"),
     unsolved: L("holmes", "A tough case today. We'll crack the next one together.", "nod"),
-  },
-  "cold-trail": {
-    open: L("holmes", "Hey kids, the trail is cold, but we're on it. Let's go!", "walk-in"),
-    question: L("watson", "Hear the witness out, then pick your next step.", "notebook"),
-    correct: L("holmes", "The trail is warm again — well spotted!", "jump"),
-    wrong: L("watson", "No harm done. Detectives follow lots of trails. Try again!", "thumbs-up"),
-    finished: L("holmes", "Trail followed to the end. Case closed!", "clap"),
-    unsolved: L("watson", "Some trails take time. You did your best, and it counts.", "nod"),
   },
   flags: {
     open: L("watson", "Hey kids, flags up! Can you spot the right one?", "walk-in"),
@@ -60,6 +52,14 @@ export const PAIR_SCRIPTS: Record<PairSurface, Record<PairMoment, PairLine>> = {
     finished: L("watson", "Expedition complete. What an adventure!", "clap"),
     unsolved: L("holmes", "We didn't reach the end today, but what a journey.", "nod"),
   },
+  home: {
+    open: L("holmes", "Hey kids, welcome home! Pick a case and we'll investigate together.", "walk-in"),
+    question: L("watson", "Choose a game to begin.", "notebook"),
+    correct: L("holmes", "Splendid choice!", "jump"),
+    wrong: L("watson", "No rush — try any case you like.", "thumbs-up"),
+    finished: L("holmes", "Case closed!", "high-five"),
+    unsolved: L("watson", "We'll try again together.", "nod"),
+  },
   "review-misses": {
     open: L("holmes", "Hey kids, let's revisit a few clues together. No rush.", "walk-in"),
     question: L("watson", "Read it once more, slowly. You've seen this before.", "notebook"),
@@ -72,13 +72,7 @@ export const PAIR_SCRIPTS: Record<PairSurface, Record<PairMoment, PairLine>> = {
 
 /** Single moment derivation per surface (fix round 3): one pure
  * function owns the moment, so no stale action state can carry a
- * celebrate/cheer-up into the next round. Cold trail: locking a
- * ring or discarding a draft is neither correct nor wrong — only
- * the interception verdict celebrates or cheers up. */
-export function coldTrailPairMoment(revealed: boolean, caught: boolean): PairMoment {
-  if (!revealed) return "question";
-  return caught ? "finished" : "unsolved";
-}
+ * celebrate/cheer-up into the next round. Cold Trail is not wired in v1 (review ruling). */
 export function flagsPairMoment(solved: boolean, misses: number, picked: boolean): PairMoment {
   if (solved) return "correct";
   if (misses >= 3) return "unsolved";

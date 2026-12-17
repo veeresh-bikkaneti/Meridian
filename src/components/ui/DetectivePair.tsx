@@ -9,7 +9,7 @@
  * ghost, or detach. Head/torso are whole shapes too; the
  * mouth sits inside the face and only opens while speaking.
  * Palette/proportions follow the approved drawings
- * (public/assets/detective/pair-drawings, kept as reference
+ * (docs/pair-drawings/svg-reference, kept as reference
  * art); motion cycles live in detective.css pair-motion-*.
  * Answer-blind: only pose / facing / speaking / motion.
  * No pipe, ever.
@@ -321,9 +321,9 @@ function head(
   );
 }
 
-function Drawing({ who, pose, facing, speaking, mouthPulse = 0, motion }: {
+function Drawing({ who, pose, facing, speaking, mouthPulse = 0, motion, halo }: {
   who: "holmes" | "watson"; pose: string; facing: DetectiveFacing;
-  speaking: boolean; mouthPulse?: number; motion?: PairMotion;
+  speaking: boolean; mouthPulse?: number; motion?: PairMotion; halo?: boolean;
 }): ReactElement {
   const flip = (who === "holmes" && facing === "left") || (who === "watson" && facing === "right");
   const c = who === "holmes" ? HOLMES : WATSON;
@@ -338,6 +338,7 @@ function Drawing({ who, pose, facing, speaking, mouthPulse = 0, motion }: {
       aria-hidden="true"
       style={flip ? { transform: "scaleX(-1)" } : undefined}
     >
+      {halo ? <ellipse data-halo="true" cx={60} cy={92} rx={52} ry={84} fill="#ffd76a" opacity={0.28} /> : null}
       {leg(c, "back", angles)}
       {arm(c, "back", angles)}
       <g data-part="bob" style={{ transformOrigin: "60px 130px" }}>
@@ -349,9 +350,9 @@ function Drawing({ who, pose, facing, speaking, mouthPulse = 0, motion }: {
     </svg>
   );
 }
-export function HolmesRig({ pose, facing = "right", speaking = false, mouthPulse, motion }: HolmesRigProps): ReactElement {
-  return <Drawing who="holmes" pose={pose} facing={facing} speaking={speaking} mouthPulse={mouthPulse} motion={motion} />;
+export function HolmesRig({ pose, facing = "right", speaking = false, mouthPulse, motion, halo }: HolmesRigProps): ReactElement {
+  return <Drawing who="holmes" pose={pose} facing={facing} speaking={speaking} mouthPulse={mouthPulse} motion={motion} halo={halo} />;
 }
-export function WatsonRig({ pose, facing = "right", speaking = false, mouthPulse, motion }: WatsonRigProps): ReactElement {
-  return <Drawing who="watson" pose={pose} facing={facing} speaking={speaking} mouthPulse={mouthPulse} motion={motion} />;
+export function WatsonRig({ pose, facing = "right", speaking = false, mouthPulse, motion, halo }: WatsonRigProps): ReactElement {
+  return <Drawing who="watson" pose={pose} facing={facing} speaking={speaking} mouthPulse={mouthPulse} motion={motion} halo={halo} />;
 }

@@ -283,36 +283,14 @@ for (const w of WIDTHS) {
       }
       await trail.collect(page, `bench @ ${w.name}`);
 
-      /* -- RISE: questions load, board fades, cups are gone ----- */
+      /* -- RISE: questions load, bench gone, cups gone ----- */
       await unlockSpeech(page);
-      await expect(bench).toHaveAttribute("data-staging-stage", "standing", {
-        timeout: 60_000,
-      });
-      // Owner ruling 2026-12-16: no cups left on the bench and none
-      // in standing Holmes's hands — zero cup elements once the
-      // pair rise. (The seated scene above keeps one mug each.)
+      // Review cure: no bench figure mid-case — bench unmounts
+      // when the case opens, cups with it.
+      await expect(bench).toHaveCount(0, { timeout: 60_000 });
       await expect(
         page.locator('[data-testid^="detective-coffee"]'),
       ).toHaveCount(0);
-      // The board fades over 0.45 s by design (detective.css); poll
-      // until the fade completes rather than sampling mid-transition.
-      // Cure C8: the fade lands on a 0.22 GHOST, not 0 — the bench
-      // the pair rose from stays faintly visible while Holmes
-      // stands in the slot.
-      await expect
-        .poll(
-          () =>
-            page.evaluate(() => {
-              const el = document.querySelector(
-                '[data-testid="detective-bench-board"]',
-              );
-              return el
-                ? Math.round(Number(getComputedStyle(el).opacity) * 100) / 100
-                : -1;
-            }),
-          { timeout: 10_000 },
-        )
-        .toBe(0.22);
       // Watson alone at the gutter station, beside (never over) the card.
       const gutter = await page.evaluate(() => {
         const card = document.querySelector('article[aria-label^="Clue 1:"]');
@@ -389,7 +367,7 @@ for (const w of WIDTHS) {
        * BERTH_REMOTE_DISTANCE (320 px) of the dock centre, or the
        * solver lawfully answers "remote" and no berth can ever
        * land. Dock centre, map-relative, is (155, mapH-64)
-       * (HOLMES_DOCK_X 120 + the 70x104 wrapper box). The old
+       * (HOLMES_DOCK_X 12 + the 70x104 wrapper box). The old
        * shared point (0.72w, 0.30h) measures, on QA's probed map
        * boxes: 261.6 px at 390 (map 350x439 — legal, kept),
        * 480.7 px at 768 (map 728x532) and 464.4 px at 1280 (map
@@ -771,13 +749,13 @@ test("staging cure C12: remote-first-entry lands Holmes AT the dock (desktop 128
     await showMap(page);
     const mapBox = await page.getByTestId("loop-map").boundingBox();
     expect(mapBox).not.toBeNull();
-    // Dock top-left is map-relative (120, height-116); its centre is
+    // Dock top-left is map-relative (12, height-132); its centre is
     // +(35, 52). The hover point sits >320 px from that centre, so
     // the berth solver answers "remote" — and as the FIRST map
     // interaction it is also Holmes's entry. Pre-cure, the remote
     // branch cleared the entry walk and stranded him at the entry
     // offset dock+(90,34); the cure lets the entry walk complete.
-    const dockRel = { x: 120, y: Math.round(mapBox!.height) - 116 };
+    const dockRel = { x: 12, y: Math.round(mapBox!.height) - 132 };
     const dockCentre = { x: dockRel.x + 35, y: dockRel.y + 52 };
     const point = {
       x: Math.round(mapBox!.x + mapBox!.width * 0.85),
@@ -808,7 +786,7 @@ test("staging cure C12: remote-first-entry lands Holmes AT the dock (desktop 128
     });
     /* Settle tolerance: the wrapper's rendered top-left can sit
      * 1 px off its style position (sub-pixel rounding) — observed
-     * (121,379) vs the dock (120,378) on a run where Holmes WAS at
+     * (13,363) vs the dock (12,362) on a run where Holmes WAS at
      * the dock. The invariant is "at the dock, not stranded at
      * dock+(90,34)": a <=2 px tolerance keeps 45x margin against
      * the 91 px defect while ignoring rounding. */

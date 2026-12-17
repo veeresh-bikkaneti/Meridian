@@ -12,9 +12,6 @@ import { MAP_GAMES_HASH, SectionBackLink, openSection } from "@/components/ui/se
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { FlagImg } from "@/components/ui/flag-img";
-const PairHost = lazy(() =>
-  import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })),
-);
 import { flagEntry } from "@/lib/flag-registry";
 import { claimUpdateBlock } from "@/lib/update-gate";
 import { PackShelf } from "@/components/ui/pack-shelf";
@@ -43,7 +40,6 @@ import {
   SOLVE_REWARD,
 } from "./engine";
 import { themeForBand, verdictForTheme } from "./themes";
-import { coldTrailPairMoment } from "@/game/loop/detective/pair-scripts";
 import {
   buildEvidenceOverlays,
   nudgeDirection,
@@ -614,14 +610,7 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
       <p className="mt-2 text-fg">
         {theme.intro}
       </p>
-      <Suspense fallback={null}>
-        <PairHost
-          surface="cold-trail"
-          moment={coldTrailPairMoment(revealed, verdict?.caught ?? false)}
-          questionText={theme.intro}
-          speakKey={`cold-trail-${store.caseIndex}-${revealed}-${verdict?.caught ?? false}`}
-        />
-      </Suspense>
+      {/* Cold Trail pair wiring removed: v1 ruling, no owner waiver on record (review 7819046781). */}
 
       {/* Pack shelf (story packs): deck chips under the header. A pick
           is stored through onPickDeck before onStartNext runs, and

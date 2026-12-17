@@ -238,7 +238,7 @@ test("real berth: touch pause lands Holmes at the pause point (phone 390)", asyn
     expect(mapBox).not.toBeNull();
     // The touch pause is the FIRST map interaction, as in production
     // and in the diagnosis trace: entry + berth chain from it. The
-    // dock reference is the dock's own geometry (HOLMES_DOCK_X 120,
+    // dock reference is the dock's own geometry (HOLMES_DOCK_X 12,
     // DOCK_INSET 12, HOLMES_BOX 104 map-relative). The wrapper's
     // first dock sighting in the loop below is logged against it for
     // comparison (a few px of scroll settling sit between the map

@@ -3737,12 +3737,12 @@
    "id": "prod-live.pair-drawings-review",
    "num": "FW-09.12",
    "story": "prod-live",
-   "title": "Review owed by a different seat / Veeresh: FW-09.10 Holmes & Watson pair (PR #741)",
+   "title": "chrome: review #741 [firefox] FW-09.10 Holmes & Watson pair",
    "lane": "product",
    "col": "In review",
    "phase": null,
    "prompt": null,
-   "owner": "Veeresh or a different seat (not firefox)",
+   "owner": "chrome",
    "owns": [],
    "ownsStatus": "unknown",
    "ownsNote": "Third-party review owed; firefox self-check only, never reviews own build",
@@ -3762,7 +3762,7 @@
    "v1": {
     "index": 69,
     "id": "pair-drawings-review",
-    "title": "Review owed by a different seat / Veeresh: FW-09.10 Holmes & Watson pair (PR #741)",
+    "title": "chrome: review #741 [firefox] FW-09.10 Holmes & Watson pair",
     "dep": ""
    }
  },

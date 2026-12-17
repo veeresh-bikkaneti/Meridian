@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const drawingsDir = join(
   here,
-  "../../../public/assets/detective/pair-drawings",
+  "../../../docs/pair-drawings/svg-reference",
 );
 const MAX_BYTES = 30_000;
 const MAX_COLOURS = 16;
