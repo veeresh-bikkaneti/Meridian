@@ -319,8 +319,9 @@ for (const w of WIDTHS) {
       // long SEARCH-phase wait feeds the FPS auto-kill tracker on
       // a loaded VM before the berth step needs the companion.
       await showMap(page);
-      const heightBefore = (await bench.boundingBox())?.height ?? 0;
-      expect(heightBefore).toBeGreaterThan(100);
+      // Bench already unmounted at rise (review cure); its seated
+      // height was proven at the bench stage above.
+      expect(benchBox!.height).toBeGreaterThan(100);
       const mapBox = await page.getByTestId("loop-map").boundingBox();
       expect(mapBox).not.toBeNull();
       // Sample the entry IN PAGE while it runs (audit window and
@@ -381,14 +382,15 @@ for (const w of WIDTHS) {
        * prove. (An interim desktop-only point (0.45w, 0.35h)
        * measured 309.7 px — legal but ~10 px of margin; replaced
        * by this unified point.) */
+      // Dock centre moved with Holmes-left dock order: (47, mapH-80).
       const berthPoint =
         w.width === 390
           ? {
-              x: mapBox!.x + mapBox!.width * 0.72,
-              y: mapBox!.y + mapBox!.height * 0.3,
+              x: mapBox!.x + mapBox!.width * 0.62,
+              y: mapBox!.y + mapBox!.height * 0.35,
             }
           : {
-              x: mapBox!.x + mapBox!.width * 0.48,
+              x: mapBox!.x + mapBox!.width * 0.38,
               y: mapBox!.y + mapBox!.height * 0.5,
             };
       await berthAt(page, berthPoint, dockPos!);
