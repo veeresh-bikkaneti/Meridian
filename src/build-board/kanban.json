@@ -488,8 +488,8 @@
     "chrome-reviews.review-741"
    ],
    "rollup": {
-    "col": "In progress",
-    "done": 0,
+    "col": "Done",
+    "done": 1,
     "total": 1
    }
   }
@@ -3754,7 +3754,7 @@
    "story": "chrome-reviews",
    "title": "chrome: review #741 pair",
    "lane": "tech-debt",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "chrome",
@@ -3780,7 +3780,7 @@
    "branches": [
     "chore/chrome-review-741"
    ],
-   "evidence": "In progress (2026-12-17): owner ordered review of #741 pair head 80bd1381; chrome council seated (player, UI/UX, Silo QA, architect, accessibility, adversarial), verdict pending. Chrome did not build #741.",
+   "evidence": "Done (2026-12-17): council of 5 clean-context seats on exact head 80bd1381, all FAIL, chrome [review] REQUEST CHANGES posted https://github.com/veeresh-bikkaneti/Meridian/pull/741#issuecomment-7819046781 — no dark kill-switch (ungated PairHost mounts), Cold Trail/maps-start wired vs v1, mockup approval never granted, Home greeting missing, bench figure mid-case, Watson/Holmes order reversed, flat SVG not Pixar, strip swallows Next/reveal/Zoom taps (e2e 20m timeout = deterministic regression), verdict leak pre-reveal, auto-speech ignores read-aloud pref, provenance/dead payload 626,569 B. Holds: entry 321,980/323,865, voice claim, reduced-motion, contrast. Snapshot Done = review task complete; overlay In progress until #754 merges; builder cures, chrome re-reviews new head.",
    "v1": {
     "index": 70,
     "id": "chrome-review-741",
