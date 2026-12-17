@@ -3672,7 +3672,13 @@
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
-   "prs": [],
+   "prs": [
+    {
+     "number": 745,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/745"
+    }
+   ],
    "issues": [],
    "branches": [
     "fix/blackbox-743-detective"

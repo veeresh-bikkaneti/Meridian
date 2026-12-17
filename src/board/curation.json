@@ -618,7 +618,7 @@
               "sourceId": "play-test/detective-live-e2e-fixes",
               "slug": "detective-live-e2e-fixes",
               "title": "GeoDetective live-play fixes — honest clue copy, steadier map tiles, a visible Listen cue, no false search miss, no speech backlog",
-              "records": [],
+              "records": [745],
               "carriedStatus": "in-progress"
             }
           ]

@@ -331,7 +331,9 @@
       "carried": "in-progress"
     },
     "detective-live-e2e-fixes": {
-      "records": [],
+      "records": [
+        745
+      ],
       "carried": "in-progress"
     }
   }

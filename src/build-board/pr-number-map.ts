@@ -151,6 +151,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 734, ids: ["FW-09.6"], evidence: "kanban.json lists it on FW-09.6 (ref, in progress); PT-4 overlay rule" },
   { pr: 738, ids: ["FW-09.8"], evidence: "kanban.json lists it on FW-09.8 (closes, done); bench cups leave with the seated scene" },
   { pr: 743, ids: ["FW-09.11"], evidence: "kanban.json lists it on FW-09.11 (closes, done); pity clues extra clue card after two lost cases" },
+  { pr: 745, ids: ["FW-09.12"], evidence: "kanban.json lists it on FW-09.12 (ref, in progress); GeoDetective live-play fixes from the report on #743" },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(
