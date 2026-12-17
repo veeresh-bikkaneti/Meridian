@@ -3817,7 +3817,7 @@
    "branches": [],
    "evidence": "Fresh-context [review] posted 2026-12-17 on #742 head d8b0f85f: REQUEST CHANGES — update branch onto current main + CI re-run with entry-size evidence. Review task only; the reviewed PR's own card state is unchanged.",
    "v1": {
-    "index": 69,
+    "index": 71,
     "id": "opera-review-742",
     "title": "opera: review #742 vite dependency bump",
     "dep": ""
@@ -3855,7 +3855,7 @@
    "branches": [],
    "evidence": "Fresh-context [review] posted 2026-12-17 on #744 head 62f4b502: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
    "v1": {
-    "index": 70,
+    "index": 72,
     "id": "opera-review-744",
     "title": "opera: review #744 board FW-09.9 nav mega menu done",
     "dep": ""
@@ -3893,7 +3893,7 @@
    "branches": [],
    "evidence": "Fresh-context [review] posted 2026-12-17 on #745 head 85d291a6: APPROVE — no required fixes; detective CI was still running at review, landed green after. Review task only; the reviewed PR's own card state is unchanged.",
    "v1": {
-    "index": 71,
+    "index": 73,
     "id": "opera-review-745",
     "title": "opera: review #745 FW-09.12 detective live-play fixes",
     "dep": ""
@@ -3931,7 +3931,7 @@
    "branches": [],
    "evidence": "Fresh-context [review] posted 2026-12-17 on #746 head 8bb6139c: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
    "v1": {
-    "index": 72,
+    "index": 74,
     "id": "opera-review-746",
     "title": "opera: review #746 FW-09.7 shared Fit-note check",
     "dep": ""
@@ -3969,7 +3969,7 @@
    "branches": [],
    "evidence": "Fresh-context [review] posted 2026-12-17 on #747 head d79577a4: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
    "v1": {
-    "index": 73,
+    "index": 75,
     "id": "opera-review-747",
     "title": "opera: review #747 FW-09.13 shell blackbox fixes",
     "dep": ""
@@ -4007,7 +4007,7 @@
    "branches": [],
    "evidence": "Fresh-context [review] posted 2026-12-17 on #748 head dd76d090: REQUEST CHANGES — restore gutted BRANCH_STATUS.md; complete board link/regen. Head has since moved (fix round). Review task only; the reviewed PR's own card state is unchanged.",
    "v1": {
-    "index": 74,
+    "index": 76,
     "id": "opera-review-748",
     "title": "opera: review #748 FW-09.14 nav on every choosing screen",
     "dep": ""
