@@ -85,6 +85,9 @@ import { HighContrastToggle } from "./high-contrast-toggle";
 import { directionalHint } from "./ui/hint-logic";
 import { canUseHint } from "@/game/age-profile/run-config.ts";
 import { ResultCard } from "./result-card";
+const PairHost = lazy(() =>
+  import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })),
+);
 import { RunSummaryCard } from "./run-summary";
 import { ShareButton } from "./ui/share-button";
 import { ReviewComplete } from "./review-complete";
@@ -2275,6 +2278,25 @@ export function PlayLoaded({
           onGotIt={() => onTutorialAdvance(3)}
           onFinish={onTutorialEnd}
         />
+      ) : null}
+      {place && !tutorial && (run.phase === "aim" || ((run.phase === "story" || run.phase === "done") && revealDone)) ? (
+        <div className="pointer-events-none fixed bottom-3 left-3 z-40 max-w-[min(340px,calc(100vw-24px))] rounded-2xl bg-[rgba(10,12,16,0.78)] px-3 pb-3 text-white backdrop-blur-[14px] [&_.pair-host-hear]:pointer-events-auto">
+          <Suspense fallback={null}>
+            <PairHost
+              surface={review ? "review-misses" : "expedition"}
+              moment={
+                run.phase === "aim"
+                  ? "question"
+                  : run.results[run.results.length - 1]?.hit
+                    ? "correct"
+                    : "wrong"
+              }
+              questionText={`Find ${questionLabel}.`}
+              autoSpeak={run.phase !== "aim"}
+              speakKey={`${review ? "review" : "expedition"}-${place.id}-${run.phase}-${run.results.length}`}
+            />
+          </Suspense>
+        </div>
       ) : null}
       {run.phase === "summary" && summary ? (
         <RunSummaryCard

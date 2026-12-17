@@ -12,6 +12,7 @@ import { MAP_GAMES_HASH, SectionBackLink, openSection } from "@/components/ui/se
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { SoundToggle } from "@/components/ui/SoundToggle";
 import { FlagImg } from "@/components/ui/flag-img";
+import { PairHost } from "@/components/ui/pair-host";
 import { flagEntry } from "@/lib/flag-registry";
 import { claimUpdateBlock } from "@/lib/update-gate";
 import { PackShelf } from "@/components/ui/pack-shelf";
@@ -603,6 +604,12 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
       <p className="mt-2 text-fg">
         {theme.intro}
       </p>
+      <PairHost
+        surface="cold-trail"
+        moment={revealed ? (verdict?.caught ? "finished" : "unsolved") : "question"}
+        questionText={theme.intro}
+        speakKey={`cold-trail-${store.caseIndex}-${revealed}`}
+      />
 
       {/* Pack shelf (story packs): deck chips under the header. A pick
           is stored through onPickDeck before onStartNext runs, and

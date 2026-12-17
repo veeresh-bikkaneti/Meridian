@@ -173,7 +173,7 @@ export default function LoopSummaryCelebration(props: {
       >
         <div className="detective-celebrate-holmes">
           <div className="detective-host-figure" data-detective="holmes">
-            <HolmesRig pose={poses.holmes} facing="right" speaking={speaking} halo={isEnabled("hostsStaging")} />
+            <HolmesRig pose={poses.holmes} facing={step === "high-five" ? "left" : "right"} speaking={speaking} halo={isEnabled("hostsStaging")} />
           </div>
         </div>
         <div

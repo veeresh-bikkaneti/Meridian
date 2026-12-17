@@ -29,7 +29,7 @@ export const PAIR_SCRIPTS: Record<PairSurface, Record<PairMoment, PairLine>> = {
     unsolved: L("holmes", "A tough case today. We'll crack the next one together.", "nod"),
   },
   "cold-trail": {
-    open: L("holmes", "The trail is cold, but we're on it. Hey kids, let's go!", "walk-in"),
+    open: L("holmes", "Hey kids, the trail is cold, but we're on it. Let's go!", "walk-in"),
     question: L("watson", "Hear the witness out, then pick your next step.", "notebook"),
     correct: L("holmes", "The trail is warm again — well spotted!", "jump"),
     wrong: L("watson", "No harm done. Detectives follow lots of trails. Try again!", "thumbs-up"),

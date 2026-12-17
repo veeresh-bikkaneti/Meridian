@@ -985,11 +985,11 @@
 .pair-drawing.detective-watson { height: 78px; }
 .pair-drawing img { height: 100%; width: auto; display: block; }
 .pair-drawing-mouth {
-  position: absolute; left: 46%; top: 21%; width: 9%; height: 4%;
+  position: absolute; left: 52%; top: 20%; width: 8%; height: 4%;
   border-radius: 50%; background: #7a2e22; transform-origin: 50% 20%;
   animation: detective-mouth-flap 0.26s ease-in-out infinite alternate;
 }
-.detective-watson .pair-drawing-mouth { left: 44%; top: 26%; }
+.detective-watson .pair-drawing-mouth { left: 50%; top: 30%; }
 .pair-drawing.detective-speaking img { animation: detective-speak-bob 0.3s ease-in-out infinite; }
 .pair-drawing.detective-pose-walk img { animation: detective-walk-bob 0.36s ease-in-out infinite; }
 .pair-drawing.detective-pose-clap img { animation: detective-walk-bob 0.15s ease-in-out infinite; }
@@ -997,4 +997,18 @@
 .pair-drawing.detective-pose-station-idle img { animation: detective-breath 2.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .pair-drawing img, .pair-drawing-mouth { animation: none !important; }
+}
+
+/* --- PairHost (FW-09.10): in-flow, never over clue/question text --- */
+.pair-host { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; margin-top: 16px; }
+.pair-host-figures { display: flex; align-items: flex-end; }
+.pair-host-caption { flex: 1 1 220px; margin: 0; font-size: 15px; line-height: 1.45; }
+.pair-host-hear { min-width: 44px; min-height: 44px; padding: 8px 14px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+.pair-host-open .pair-host-figures { animation: pair-host-walk-in 0.9s ease-out; }
+.pair-host-question .pair-host-figures { animation: pair-host-lean 2.4s ease-in-out infinite; }
+.pair-host-correct .pair-host-figures, .pair-host-finished .pair-host-figures { animation: detective-walk-bob 0.36s ease-in-out 6; }
+@keyframes pair-host-walk-in { from { transform: translateX(-36px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pair-host-lean { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-1.6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .pair-host .pair-host-figures { animation: none !important; }
 }

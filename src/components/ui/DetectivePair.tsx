@@ -17,6 +17,7 @@ export interface HolmesRigProps {
   pose: HolmesPose;
   facing?: DetectiveFacing;
   speaking?: boolean;
+  mouthPulse?: number;
   halo?: boolean;
   rig?: CharacterRig;
 }
@@ -24,12 +25,16 @@ export interface WatsonRigProps {
   pose: WatsonPose;
   facing?: DetectiveFacing;
   speaking?: boolean;
+  mouthPulse?: number;
   halo?: boolean;
   rig?: CharacterRig;
 }
+/* Measured on the new drawings (FW-09.10): Holmes flipped
+ * (facing="left") puts his raised palm at x106/120, y12/178;
+ * Watson natural (facing="left") palm at x20/134, y18/140. */
 export const HIGH_FIVE_CONTACT = {
-  holmes: { x: 99, y: 25 },
-  watson: { x: 15, y: 21 },
+  holmes: { x: 106, y: 12 },
+  watson: { x: 28, y: 26 },
 } as const;
 export const DETECTIVE_RIG_HEIGHT_PX = 104;
 const holmesScale = DETECTIVE_RIG_HEIGHT_PX / 178;
@@ -44,8 +49,8 @@ export const CELEBRATE_LAYOUT = {
   },
 } as const;
 
-function Drawing({ who, pose, facing, speaking }: {
-  who: "holmes" | "watson"; pose: string; facing: DetectiveFacing; speaking: boolean;
+function Drawing({ who, pose, facing, speaking, mouthPulse = 0 }: {
+  who: "holmes" | "watson"; pose: string; facing: DetectiveFacing; speaking: boolean; mouthPulse?: number;
 }): ReactElement {
   const flip = (who === "holmes" && facing === "left") || (who === "watson" && facing === "right");
   return (
@@ -56,13 +61,13 @@ function Drawing({ who, pose, facing, speaking }: {
       style={flip ? { transform: "scaleX(-1)" } : undefined}
     >
       <img src={pairDrawing(who, pose)} alt="" aria-hidden="true" loading="lazy" draggable={false} />
-      {speaking ? <span className="pair-drawing-mouth" aria-hidden="true" /> : null}
+      {speaking ? <span key={mouthPulse} className="pair-drawing-mouth" aria-hidden="true" /> : null}
     </span>
   );
 }
-export function HolmesRig({ pose, facing = "right", speaking = false }: HolmesRigProps): ReactElement {
-  return <Drawing who="holmes" pose={pose} facing={facing} speaking={speaking} />;
+export function HolmesRig({ pose, facing = "right", speaking = false, mouthPulse }: HolmesRigProps): ReactElement {
+  return <Drawing who="holmes" pose={pose} facing={facing} speaking={speaking} mouthPulse={mouthPulse} />;
 }
-export function WatsonRig({ pose, facing = "right", speaking = false }: WatsonRigProps): ReactElement {
-  return <Drawing who="watson" pose={pose} facing={facing} speaking={speaking} />;
+export function WatsonRig({ pose, facing = "right", speaking = false, mouthPulse }: WatsonRigProps): ReactElement {
+  return <Drawing who="watson" pose={pose} facing={facing} speaking={speaking} mouthPulse={mouthPulse} />;
 }

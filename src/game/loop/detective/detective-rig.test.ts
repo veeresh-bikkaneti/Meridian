@@ -156,10 +156,11 @@ test("U8 celebrate layout: CELEBRATE_LAYOUT offset makes the two contact anchors
   };
   assert.ok(Math.abs(placedWatson.x - holmesContactPx.x) < 1e-9, "anchors coincide on x");
   assert.ok(Math.abs(placedWatson.y - holmesContactPx.y) < 1e-9, "anchors coincide on y");
-  // And the rendered numbers are the hand-computed ones (104 px rigs):
-  // Holmes 99×104/178 ≈ 57.8, 25×104/178 ≈ 14.6; Watson 15×104/140 ≈ 11.1, 21×104/140 = 15.6.
-  assert.ok(Math.abs(holmesContactPx.x - 57.84) < 0.05);
-  assert.ok(Math.abs(holmesContactPx.y - 14.61) < 0.05);
-  assert.ok(Math.abs(watsonOffsetPx.x - 46.7) < 0.05);
-  assert.ok(Math.abs(watsonOffsetPx.y - -0.99) < 0.05);
+  // Hand-computed from the new drawings: Holmes flipped palm
+  // 106×104/178 ≈ 61.9, 12×104/178 ≈ 7.0; Watson palm 28×104/140
+  // ≈ 20.8, 26×104/140 ≈ 19.3 (Watson rig height 104 in layout).
+  assert.ok(Math.abs(holmesContactPx.x - 61.93) < 0.05);
+  assert.ok(Math.abs(holmesContactPx.y - 7.01) < 0.05);
+  assert.ok(Math.abs(watsonOffsetPx.x - 41.13) < 0.05);
+  assert.ok(Math.abs(watsonOffsetPx.y - -12.3) < 0.05);
 });

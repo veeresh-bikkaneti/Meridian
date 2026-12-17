@@ -20,6 +20,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { FlagImg } from "@/components/ui/flag-img";
+import { PairHost } from "@/components/ui/pair-host";
 import { Button } from "@/components/ui/button";
 import { SetEndScreen } from "@/components/ui/set-end-screen";
 import { MAP_GAMES_HASH } from "@/components/ui/section-back-link";
@@ -80,6 +81,7 @@ export function PickFlagScreen({
         <h1 id="pick-flag-title" className="mode-title mt-1 text-4xl text-fg">
           Pick the flag
         </h1>
+        <PairHost surface="flags" moment="finished" speakKey={`flags-finished-${state.finished}`} />
         <SetEndScreen
           title="You finished the set!"
           resultLine={`You found all ${entries.length} flags in this set.`}
@@ -169,6 +171,12 @@ export function PickFlagScreen({
         ) : null}
       </div>
 
+      <PairHost
+        surface="flags"
+        moment={solved ? "correct" : picked ? "wrong" : "question"}
+        questionText={`Which flag belongs to ${target.land}?`}
+        speakKey={`flags-${state.finished}-${solved}-${picked?.land ?? ""}`}
+      />
       {solved ? (
         <Button ref={nextRef} size="lg" data-testid="pick-flag-next" onClick={next}>
           Next flag

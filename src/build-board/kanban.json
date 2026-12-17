@@ -3718,7 +3718,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "In progress in draft PR #741: art sheet, contact sheet, the eight ending drawings and two 15-second preview films are posted, owner directed wiring: the new drawings now render on every detective surface (old rig retired), celebrate on correct/finished and cheer up on wrong/unsolved, with fresh contextual scripts per surface. Draft only, not merged.",
+   "evidence": "In progress in draft PR #741: new drawings on every detective surface (old rig retired); celebrate correct/finished, cheer up wrong/unsolved. PairHost speaks the contextual catalogue plus the shown question on flags, cold trail, expeditions and review-misses (device speechSynthesis generated on-device, not fixed clips; captions shown; one voice via shared channel); GeoDetective/subject/capitals keep recorded-clip voice. Captures docs/pair-drawings/pair-host-flags/finished 390+1280. Draft only, not merged.",
    "v1": {
     "index": 68,
     "id": "pair-drawings-and-endings",
