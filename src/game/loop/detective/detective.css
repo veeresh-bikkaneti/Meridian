@@ -982,6 +982,7 @@
 
 /* --- new pair drawings (FW-09.10): body motion in sync with voice --- */
 .pair-drawing { position: relative; display: inline-block; height: 104px; }
+.pair-drawing.detective-watson { height: 78px; }
 .pair-drawing img { height: 100%; width: auto; display: block; }
 .pair-drawing-mouth {
   position: absolute; left: 46%; top: 21%; width: 9%; height: 4%;
