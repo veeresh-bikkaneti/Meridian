@@ -27,8 +27,8 @@ export const PITY_OFFER_LINE =
 export const PITY_OPEN_LINE =
   "One more card on the table, as promised. The rest is your detective work.";
 
-/** Fixed-line ids for the speech queue; clips render later, and a
- * missing clip is a silent skip (the pair's fallback law). */
+/** Fixed-line ids for the speech queue; both clips are rendered fixed
+ * lines (scripts/detective/render-plan.mjs), so tap-to-hear resolves. */
 export const PITY_OFFER_FIXED_ID = "pity-offer-watson" as const;
 export const PITY_OPEN_FIXED_ID = "pity-open-holmes" as const;
 

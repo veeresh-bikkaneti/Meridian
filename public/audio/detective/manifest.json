@@ -1332,6 +1332,31 @@
    "measuredWpm": 104,
    "durationSec": 1.73,
    "status": "ok"
+  },
+  "pity-open-holmes": {
+   "text": "One more card on the table, as promised. The rest is your detective work.",
+   "textHash": "455a563f0a3edcecf4b7d6bdf459c97f0781ca68234bfbc24a55058a8975ccb4",
+   "voice": "avocado_v2:atlas",
+   "speed": 100,
+   "gainDb": 0,
+   "file": "fixed/pity-open-holmes.mp3",
+   "measuredHz": 137.9,
+   "measuredWpm": 153,
+   "durationSec": 5.48,
+   "status": "ok"
+  },
+  "pity-offer-watson": {
+   "text": "That one slipped past us, detective. Every great detective has hard cases. Shall Holmes and I bring an extra clue card to the next case?",
+   "textHash": "e7d667bde75a379aadd31cfeafab7a5169bbbfb5ec1ff2f93b8032fca371c5b8",
+   "voice": "avocado_v2:pb1_music_02",
+   "speed": 94,
+   "gainDb": 0,
+   "file": "fixed/pity-offer-watson.mp3",
+   "measuredHz": 148.1,
+   "measuredWpm": 134,
+   "durationSec": 11.2,
+   "status": "flagged",
+   "note": "pitch 148.1 Hz outside target 82-100 Hz — OUTSIDE the family band 78-127 Hz too; human ear check required; pitch retry ladder moved speed 100 -> 94"
   }
  },
  "cases": {

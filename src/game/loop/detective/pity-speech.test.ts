@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import test from "node:test";
+import { PITY_OFFER_LINE, PITY_OPEN_LINE } from "../pity-clues.ts";
 import {
   createDetectiveSpeech,
   type DetectiveManifest,
@@ -89,4 +91,32 @@ test("asides are never held for Listen replay", async () => {
   player.enqueueAside({ kind: "fixed", id: "pity-offer-watson" }, true);
   await tick();
   assert.deepEqual(player.heldRefs(), []);
+});
+
+test("resolution: both pity ids resolve in the shipped manifest to real clips", () => {
+  // Negative control for the silent tap-to-hear defect: the fake
+  // manifest above can never prove the shipped ids resolve. Read the
+  // real monolith + runtime split index and the clip files on disk.
+  const root = new URL("../../../../", import.meta.url);
+  const manifest = JSON.parse(
+    readFileSync(new URL("public/audio/detective/manifest.json", root), "utf8"),
+  );
+  const split = JSON.parse(
+    readFileSync(new URL("public/audio/detective/split/index.json", root), "utf8"),
+  );
+  const expected = [
+    ["pity-offer-watson", PITY_OFFER_LINE, manifest.voices.watson],
+    ["pity-open-holmes", PITY_OPEN_LINE, manifest.voices.holmes],
+  ] as const;
+  for (const [id, line, voice] of expected) {
+    const entry = manifest.fixed[id];
+    assert.ok(entry, `${id} must be in manifest.fixed`);
+    assert.equal(entry.text, line, `${id} clip must speak the on-screen line verbatim`);
+    assert.equal(entry.voice, voice, `${id} must use the pinned voice`);
+    assert.equal(entry.file, `fixed/${id}.mp3`);
+    assert.ok(split.fixed[id], `${id} must be in the runtime split index`);
+    const clip = new URL(`public/audio/detective/${entry.file}`, root);
+    assert.ok(existsSync(clip), `${entry.file} must exist on disk`);
+    assert.ok(statSync(clip).size > 10_000, `${entry.file} must hold real audio`);
+  }
 });
