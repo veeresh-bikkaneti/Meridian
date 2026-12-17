@@ -487,8 +487,8 @@
     "chrome-reviews.review-749"
    ],
    "rollup": {
-    "col": "In progress",
-    "done": 0,
+    "col": "Done",
+    "done": 1,
     "total": 1
    }
   }
@@ -3715,7 +3715,7 @@
    "story": "chrome-reviews",
    "title": "chrome: review #749 opera review tasks board",
    "lane": "tech-debt",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "chrome",
@@ -3739,7 +3739,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Chrome picked this review 2026-12-17 because nobody was reviewing #749 (owner order: review #749 as chrome, card first). Verdict pending — card created before the review starts; review task only, the reviewed PR's own card state is unchanged.",
+   "evidence": "Fresh-context [review] APPROVE posted 2026-12-17 on #749 head cfec6138: no required fixes, nits only (no C:Opera label on #749, pr-number-map row order). E2e checks still pending at posting; merge gate waits for them. Review task only; the reviewed PR's own card state is unchanged.",
    "v1": {
     "index": 69,
     "id": "chrome-review-749",
