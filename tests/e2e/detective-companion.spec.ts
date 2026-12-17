@@ -1,5 +1,5 @@
 import { test, expect, type Browser, type Page } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand } from "./helpers";
 import {
   companionMode,
   currentPhase,
@@ -374,6 +374,7 @@ async function openCompanionContext(
     isMobile: touch,
   });
   await serveBuiltArtifact(context);
+  await seedAgeBand(context);
   await installDetectiveRecorder(context, 4);
   await fulfillFlagsOn(context);
   const page = await context.newPage();
@@ -437,6 +438,7 @@ test("K2 clearance — mouse grid at 768×1024", async ({ browser }) => {
 
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);
+  await seedAgeBand(context);
   await installDetectiveRecorder(context, 4);
 });
 

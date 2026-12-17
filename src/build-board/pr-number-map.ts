@@ -150,8 +150,12 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 733, ids: ["FW-09.4"], evidence: "kanban.json lists it on FW-09.4 (ref, in progress); the title carries PT-2, which the id pattern cannot see" },
   { pr: 734, ids: ["FW-09.6"], evidence: "kanban.json lists it on FW-09.6 (ref, in progress); PT-4 overlay rule" },
   { pr: 738, ids: ["FW-09.8"], evidence: "kanban.json lists it on FW-09.8 (closes, done); bench cups leave with the seated scene" },
-  { pr: 749, ids: ["TD-18.1", "TD-18.2", "TD-18.3", "TD-18.4", "TD-18.5", "TD-18.6"], evidence: "kanban.json closes TD-18.1-TD-18.6 (opera review tasks); reviewed PRs are ref links only" },
+  { pr: 739, ids: ["FW-09.9"], evidence: "kanban.json lists it on FW-09.9 (closes, done); PLAY mega menu and GROWN-UPS nav panel" },
   { pr: 743, ids: ["FW-09.11"], evidence: "kanban.json lists it on FW-09.11 (closes, done); pity clues extra clue card after two lost cases" },
+  { pr: 745, ids: ["FW-09.12"], evidence: "kanban.json lists it on FW-09.12 (closes, done); GeoDetective live-play fixes from the report on #743, merged in PR #745" },
+  { pr: 746, ids: ["FW-09.7"], evidence: "kanban.json lists it on FW-09.7 (closes, done); the FW-09.7 tidy-up after PT-2, merged in PR #746" },
+  { pr: 747, ids: ["FW-09.13"], evidence: "kanban.json lists it on FW-09.13 (closes, done); live-check fixes after the nav merge, merged in PR #747, renumbered from FW-09.12 which PR #745 keeps" },
+  { pr: 749, ids: ["TD-18.1", "TD-18.2", "TD-18.3", "TD-18.4", "TD-18.5", "TD-18.6"], evidence: "kanban.json closes TD-18.1-TD-18.6 (opera review tasks); reviewed PRs are ref links only" },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(

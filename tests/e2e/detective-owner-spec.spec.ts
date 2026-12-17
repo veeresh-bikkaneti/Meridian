@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand, openMapGames } from "./helpers";
 import {
   ACK_POOL,
   BASE,
@@ -71,6 +71,7 @@ const clipNames = async (page: Page) =>
 
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);
+  await seedAgeBand(context);
   await installDetectiveRecorder(context, 3);
   await fulfillFlagsWalk(context);
 });

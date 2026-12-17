@@ -7,3 +7,6 @@ and #748, per Radhae's opera board-transparency rule (building =
 reviewing). Each task links the reviewed PR as `ref`; this PR is
 the `closes` PR, so the tasks read Done only once this lands.
 Feature cards are untouched.
+Cure 2026-12-17: merged main 90f01b95 (#745) in via API board
+union — TD-18 tasks kept, FW-09.12 Done (closes #745, squash
+90f01b95), generated board files from main.

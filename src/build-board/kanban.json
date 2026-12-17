@@ -415,12 +415,14 @@
     "prod-live.pt2-tidy-up",
     "prod-live.bench-cups",
     "prod-live.nav-mega-menu",
-    "prod-live.extra-clue-after-hard-cases"
+    "prod-live.extra-clue-after-hard-cases",
+    "prod-live.detective-live-e2e-fixes",
+    "prod-live.blackbox-nav-shell"
    ],
    "rollup": {
     "col": "In progress",
-    "done": 6,
-    "total": 10
+    "done": 10,
+    "total": 12
    }
   },
   {
@@ -3545,7 +3547,7 @@
    "story": "prod-live",
    "title": "Tidy up: one shared Fit-note check and behaviour tests for the section back link",
    "lane": "product",
-   "col": "Backlog",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3562,11 +3564,16 @@
      "number": 733,
      "role": "ref",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/733"
+    },
+    {
+     "number": 746,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/746"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Backlog, not started. Follow-up from the PR #733 review (2026-12-16): (a) the Fit: reviewer-note check is copy-pasted in the five subject validators (chemistry, physics, math, mental-math, general-knowledge) and should live once in src/subjects/kit/validate-helpers.ts; (b) the section back link tests in src/**/section-back-link.test.ts pin source text and should test behaviour instead; (c) a unit test should prove SubjectCase shows the end screen after the last case, which today only the e2e tests catch; (d) optionally fix the stale branch-status note that names a27271e9.",
+   "evidence": "Merged in PR #746 (2026-12-17, squash a7ef4501; FW-09.7 tidy-up after PT-2 #733): one shared Fit-note check in src/subjects/kit/validate-helpers.ts called by the five subject validators, rendered behaviour tests for the section back link on every game screen, and a unit test that plays SubjectCase to the shared end screen. No player-visible change.",
    "v1": {
     "index": 66,
     "id": "pt2-tidy-up",
@@ -3574,41 +3581,39 @@
     "dep": ""
    }
   },
-  {
-   "id": "prod-live.nav-mega-menu",
-   "num": "FW-09.9",
-   "story": "prod-live",
-   "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
-   "lane": "product",
-   "col": "In progress",
-   "phase": null,
-   "prompt": null,
-   "owner": "unassigned",
-   "owns": [],
-   "ownsStatus": "unknown",
-   "ownsNote": null,
-   "dependsOn": [],
-   "blockedBy": null,
-   "gate": null,
-   "prs": [
+ {
+  "id": "prod-live.nav-mega-menu",
+  "num": "FW-09.9",
+  "story": "prod-live",
+  "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+  "lane": "product",
+  "col": "Done",
+  "phase": null,
+  "prompt": null,
+  "owner": "unassigned",
+  "owns": [],
+  "ownsStatus": "unknown",
+  "ownsNote": null,
+  "dependsOn": [],
+  "blockedBy": null,
+  "gate": null,
+  "prs": [
     {
      "number": 739,
-     "role": "ref",
+     "role": "closes",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/739"
     }
    ],
-   "issues": [],
-   "branches": [
-    "feat/nav-play-mega-menu"
-   ],
-   "evidence": "In progress (2026-12-16): owner-approved mockup \u2014 PLAY tap-open panel (Map Games column + Puzzles/Why Learn released subjects), GROWN-UPS panel (What's coming, Contact, Get involved), JOURNAL and ABOUT flat. Card also sits in unmerged draft PR #736; this PR carries it In progress, following the FW-09.8 precedent in PR #738. Not dependent on the bench-cups fix; separate PR by owner order.",
-   "v1": {
-    "index": 68,
-    "id": "nav-mega-menu",
-    "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
-    "dep": ""
-   }
-  },
+  "issues": [],
+  "branches": [],
+  "evidence": "Merged in PR #739 (2026-12-16). Owner-reported header nav bug: only Map Games had a tile and the Why Learn subjects had no nav entry, while home-section scroll jumps and grown-up routes sat in the same flat row. Owner-approved mockup built as PLAY tap-open panel (Map Games column + Puzzles/Why Learn released subjects; Water and Mental Math dark, no tiles), GROWN-UPS panel (What's coming, Contact, Get involved), JOURNAL and ABOUT flat; hover never opens, Escape closes with focus return, Menu drawer carries the same structure on mobile. Clean-context review APPROVE; merged squash 5d0c9647.",
+  "v1": {
+   "index": 68,
+   "id": "nav-mega-menu",
+   "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+   "dep": ""
+  }
+ },
   {
    "id": "prod-live.bench-cups",
    "num": "FW-09.8",
@@ -3678,6 +3683,39 @@
    }
   },
   {
+   "id": "prod-live.detective-live-e2e-fixes",
+   "num": "FW-09.12",
+   "story": "prod-live",
+   "title": "GeoDetective live-play fixes: clue copy, map tiles, Listen affordance, search flash, speech backlog, case header",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 745,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/745"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Merged in PR #745 (2026-12-17, squash 90f01b95). Owner order 2026-12-17 from the live play report on merged PR #743: clue copy must state the starting deal, map tiles must not stretch past their last zoom or crossfade into patchwork, the pity line needs a visible Listen affordance, place search must never flash a false no-match, a spent guess must drop the queued clue chain, and the reveal header must name the finished case. Declining pity then losing once more correctly raises no offer (two fresh losses re-arm, FW-09.11 spec).",
+   "v1": {
+    "index": 69,
+    "id": "detective-live-e2e-fixes",
+    "title": "GeoDetective live-play fixes: clue copy, map tiles, Listen affordance, search flash, speech backlog, case header",
+    "dep": ""
+   }
+  },
+  {
    "id": "prod-grow.pick-flag",
    "num": "FW-10.14",
    "story": "prod-grow",
@@ -3713,7 +3751,40 @@
     "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
     "dep": ""
    }
-  },
+ },
+ {
+  "id": "prod-live.blackbox-nav-shell",
+  "num": "FW-09.13",
+  "story": "prod-live",
+  "title": "Live-check fixes: age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+  "lane": "product",
+  "col": "Done",
+  "phase": null,
+  "prompt": null,
+  "owner": "unassigned",
+  "owns": [],
+  "ownsStatus": "unknown",
+  "ownsNote": null,
+  "dependsOn": [],
+  "blockedBy": null,
+  "gate": null,
+  "prs": [
+   {
+    "number": 747,
+    "role": "closes",
+    "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/747"
+   }
+  ],
+  "issues": [],
+  "branches": [],
+  "evidence": "Merged in PR #747 (2026-12-17, squash b6a109a0): the five live findings reported on PR #739 after the nav merge, fixed by owner order \u2014 unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane, FW-09.11 pity clues and FW-09.12 the detective live-play fixes (PR #745), so this card is FW-09.13 (renumbered 2026-12-17 to cure the FW-09.12 collision with PR #745).",
+  "v1": {
+   "index": 70,
+   "id": "blackbox-nav-shell",
+   "title": "Live-check fixes: age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+   "dep": ""
+  }
+ },
   {
    "id": "opera-reviews.review-742",
    "num": "TD-18.1",

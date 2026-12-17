@@ -33,6 +33,9 @@ function PityLine({
         className="mt-1 block min-h-[52px] w-full text-left text-[17px] text-fg"
       >
         {line}
+        <span aria-hidden="true" className="mt-2 block text-sm font-semibold text-muted">
+          🔊 Listen
+        </span>
       </button>
     </>
   );
