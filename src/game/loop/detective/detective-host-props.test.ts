@@ -21,6 +21,7 @@ const BENIGN = {
   freshDeal: false,
   answerPlaceId: null,
   selectedPlaceId: null,
+  pitySpeech: null,
 };
 
 test("builder returns exactly the whitelisted keys, in order", () => {
@@ -57,6 +58,7 @@ test("values pass through untouched (status, pick id, sheet flag)", () => {
     freshDeal: true,
     answerPlaceId: "geonames:323786",
     selectedPlaceId: null,
+    pitySpeech: null,
   });
   assert.equal(props.caseIndex, 42);
   assert.equal(props.cluesRevealed, 5);
@@ -103,6 +105,7 @@ test("U8 whitelist: answerPlaceId crosses ONLY on the post-solve reveal — null
     "freshDeal",
     "answerPlaceId",
     "selectedPlaceId",
+    "pitySpeech",
   ]);
 });
 
@@ -127,5 +130,19 @@ test("selection-read cure: selectedPlaceId carries the player's CURRENT pick, nu
     "freshDeal",
     "answerPlaceId",
     "selectedPlaceId",
+    "pitySpeech",
   ]);
+});
+
+test("pity speech: only the two allowlisted fixed lines cross, anything else is null", () => {
+  const ok = buildDetectiveHostProps({
+    ...BENIGN,
+    pitySpeech: { id: "pity-offer-watson", nonce: 3, gesture: true },
+  });
+  assert.deepEqual(ok.pitySpeech, { id: "pity-offer-watson", nonce: 3, gesture: true });
+  const smuggled = buildDetectiveHostProps({
+    ...BENIGN,
+    pitySpeech: { id: "answer", nonce: 3, gesture: true },
+  } as unknown as typeof BENIGN);
+  assert.equal(smuggled.pitySpeech, null);
 });

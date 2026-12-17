@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-17T02:05:34.611Z",
+  "updatedAt": "2026-12-17T03:31:00.720Z",
   "counts": {
-    "done": 37,
+    "done": 38,
     "inProgress": 10,
     "notStarted": 8,
-    "total": 55
+    "total": 56
   },
   "epics": [
     {
@@ -438,8 +438,8 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 8,
-          "total": 10,
+          "done": 9,
+          "total": 11,
           "bonds": 0,
           "stories": [
             {
@@ -501,6 +501,12 @@
               "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
               "status": "in-progress",
               "line": "Still planning"
+            },
+            {
+              "slug": "extra-clue-after-hard-cases",
+              "title": "Pity Clues — Watson offers an extra clue card after two lost cases, never auto-solve",
+              "status": "done",
+              "line": "Ready to play"
             }
           ]
         }

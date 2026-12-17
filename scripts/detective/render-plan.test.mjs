@@ -121,7 +121,7 @@ test("fixed lines: the case-open announcement is Watson (PR B)", () => {
   assert.equal(line.file, "fixed/lets-find-clues.mp3");
   // Was the 20th line when PR B added it; the 2026-11-09 ack-pool
   // extension (ack-5…ack-10) inserted six lines before it.
-  assert.equal(FIXED_LINES.length, 26);
+  assert.equal(FIXED_LINES.length, 28);
 });
 
 test("selection name plan: bare display name, Holmes at speed 100", () => {
@@ -131,4 +131,15 @@ test("selection name plan: bare display name, Holmes at speed 100", () => {
   assert.equal(spec.speed, 100);
   assert.equal(spec.file, "names/5505411.mp3");
   assert.equal(spec.geonameId, "5505411");
+});
+
+test("fixed lines: pity offer is Watson, pity open is Holmes (FW-09.11)", () => {
+  const offer = fixedLine("pity-offer-watson");
+  assert.equal(offer.text, "That one slipped past us, detective. Every great detective has hard cases. Shall Holmes and I bring an extra clue card to the next case?");
+  assert.equal(offer.voice, VOICES.watson);
+  assert.equal(offer.file, "fixed/pity-offer-watson.mp3");
+  const open = fixedLine("pity-open-holmes");
+  assert.equal(open.text, "One more card on the table, as promised. The rest is your detective work.");
+  assert.equal(open.voice, VOICES.holmes);
+  assert.equal(open.file, "fixed/pity-open-holmes.mp3");
 });

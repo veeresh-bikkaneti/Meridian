@@ -606,6 +606,13 @@
               "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
               "records": [739],
               "carriedStatus": "in-progress"
+            },
+            {
+              "sourceId": "play-test/extra-clue-after-hard-cases",
+              "slug": "extra-clue-after-hard-cases",
+              "title": "Pity Clues — Watson offers an extra clue card after two lost cases, never auto-solve",
+              "records": [743],
+              "carriedStatus": "in-progress"
             }
           ]
         }

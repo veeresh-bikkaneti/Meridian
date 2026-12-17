@@ -323,6 +323,12 @@
         739
       ],
       "carried": "in-progress"
+    },
+    "extra-clue-after-hard-cases": {
+      "records": [
+        743
+      ],
+      "carried": "in-progress"
     }
   }
 }
