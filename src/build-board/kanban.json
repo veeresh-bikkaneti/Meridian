@@ -3754,7 +3754,7 @@
    "story": "chrome-reviews",
    "title": "chrome: review #751 seat swimlanes",
    "lane": "tech-debt",
-   "col": "Done",
+   "col": "In progress",
    "phase": null,
    "prompt": null,
    "owner": "chrome",
@@ -3780,7 +3780,7 @@
    "branches": [
     "chore/chrome-review-751"
    ],
-   "evidence": "Done (2026-12-17): council of 5 clean-context seats (UI/UX critique, Silo QA negative-first + sabotage, architect, adversarial, accessibility; player seat not needed, build board not game) reviewed #751 head fefee3f9; chrome [review] REQUEST CHANGES posted https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7815213721 — authenticate STATUS author, server-time precedence, caps, duplicate seated subtask, sticky seat label, a11y hierarchy, empty-cell wall, parser robustness, dead statusesUnavailable, kanban-data size, conflict cure vs main b6a109a0 owed by builder lane. Tests 163/163 reproduced, sabotage 3 breaks 1 red each restored, entry delta 0. Chrome did not build #751. Snapshot Done = review task complete; live overlay reads In progress until #753 merges.",
+   "evidence": "In progress (2026-12-17): re-review round \u2014 grok claimed #751 ([grok] title, C:Grok), cured head efa24b6c; chrome council of 5 re-seated verifying the 11 required fixes from REQUEST CHANGES on fefee3f9 (comment 7815213721). Verdict pending on exact head efa24b6c.",
    "v1": {
     "index": 70,
     "id": "chrome-review-751",
