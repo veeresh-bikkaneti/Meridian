@@ -18,11 +18,17 @@
  * player inherited the last player's band and was never asked.
  * Now a reset returns the app to first-run state: no band set
  * (the picker's pills show again), no saved or resumable game,
- * no history. Badges and the device preferences (sound, palette,
- * difficulty, map mode) still stay — they are not the player's
- * progress, saved game, band or history. The confirm copy is
- * locked text (manifest 2026-10-28 §4) and is NOT reworded here;
- * the label/copy question is flagged for the owner in the PR.
+ * no history. (Player preferences joined the wipe on
+ * 2026-12-17 — see that amendment below.)
+ *
+ * Amendment (2026-12-17, fully fresh for the next player): the
+ * player preferences join the wipe as the "preferences" step —
+ * difficulty (both keys), sound and the read-aloud answer return
+ * to first-run defaults, so a shared device does not hand the
+ * next player the last player's choices. Two device settings
+ * deliberately stay, and the confirm copy says so: high contrast
+ * (an accessibility need, not a player choice to undo) and the
+ * map mode (picked for the device's capability). Badges stay.
  *
  * Amendment (2026-11-18): the per-subject progress store (the
  * Why Learn picker's solved-unit records, owned by
@@ -80,6 +86,34 @@ export const RUN_KEY = "meridian.run";
 export const RUN_MC2_KEY = "meridian.run.mc2";
 export const RUN_MC3_KEY = "meridian.run.mc3";
 export const DROP_KEY = "meridian.drop";
+
+/**
+ * Player-preference keys the "preferences" step removes (pinned by
+ * the storage key registry). No single owner module clears them
+ * together, so — like the paused-run keys — they are named here.
+ * High contrast (`meridian.palette`) and map mode are NOT in this
+ * list: accessibility and device capability persist by design.
+ */
+export const PREFERENCE_KEYS = [
+  "meridian.difficulty",
+  "meridian.difficulty.byModule",
+  "meridian.sound",
+  "meridian.readAloudPref.v1",
+] as const;
+
+function clearPreferences(local: ResetStorage | undefined): boolean {
+  if (!local) return true; // No storage = nothing was ever persisted.
+  let ok = true;
+  for (const key of PREFERENCE_KEYS) {
+    try {
+      local.removeItem(key);
+      if (local.getItem(key) !== null) ok = false;
+    } catch {
+      ok = false;
+    }
+  }
+  return ok;
+}
 
 function resolveLocal(explicit?: ResetStorage): ResetStorage | undefined {
   if (explicit) return explicit;
@@ -160,6 +194,11 @@ export function resetHistory(
     // records) joins the wipe through its owner module's
     // clear-all, in this composition's injected-storage pattern.
     ["subject-progress", () => clearAllSubjectProgress(local)],
+    // Fully fresh (2026-12-17, see the header note): difficulty,
+    // sound and read-aloud return to first-run defaults. The
+    // in-memory half (difficulty state, sound listeners) is the
+    // host's, via the history-reset event it already dispatches.
+    ["preferences", () => clearPreferences(local)],
   ];
   const cleared: string[] = [];
   const failed: { store: string }[] = [];
