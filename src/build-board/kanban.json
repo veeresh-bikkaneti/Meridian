@@ -418,7 +418,7 @@
     "prod-live.extra-clue-after-hard-cases"
    ],
    "rollup": {
-    "col": "Backlog",
+    "col": "In progress",
     "done": 7,
     "total": 10
    }
@@ -3540,7 +3540,7 @@
    "story": "prod-live",
    "title": "Tidy up: one shared Fit-note check and behaviour tests for the section back link",
    "lane": "product",
-   "col": "Backlog",
+   "col": "In progress",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3557,11 +3557,16 @@
      "number": 733,
      "role": "ref",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/733"
+    },
+    {
+     "number": 746,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/746"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Backlog, not started. Follow-up from the PR #733 review (2026-12-16): (a) the Fit: reviewer-note check is copy-pasted in the five subject validators (chemistry, physics, math, mental-math, general-knowledge) and should live once in src/subjects/kit/validate-helpers.ts; (b) the section back link tests in src/**/section-back-link.test.ts pin source text and should test behaviour instead; (c) a unit test should prove SubjectCase shows the end screen after the last case, which today only the e2e tests catch; (d) optionally fix the stale branch-status note that names a27271e9.",
+   "evidence": "In progress in draft PR #746 (FW-09.7 tidy-up after PT-2 #733): one shared Fit-note check in src/subjects/kit/validate-helpers.ts called by the five subject validators, rendered behaviour tests for the section back link on every game screen, and a unit test that plays SubjectCase to the shared end screen. No player-visible change.",
    "v1": {
     "index": 66,
     "id": "pt2-tidy-up",

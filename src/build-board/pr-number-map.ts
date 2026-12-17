@@ -152,6 +152,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 738, ids: ["FW-09.8"], evidence: "kanban.json lists it on FW-09.8 (closes, done); bench cups leave with the seated scene" },
   { pr: 739, ids: ["FW-09.9"], evidence: "kanban.json lists it on FW-09.9 (closes, done); PLAY mega menu and GROWN-UPS nav panel" },
   { pr: 743, ids: ["FW-09.11"], evidence: "kanban.json lists it on FW-09.11 (closes, done); pity clues extra clue card after two lost cases" },
+  { pr: 746, ids: ["FW-09.7"], evidence: "kanban.json lists it on FW-09.7 (ref, in progress); the FW-09.7 tidy-up after PT-2" },
   { pr: 750, ids: ["TD-19.1"], evidence: "kanban.json closes TD-19.1; chrome review task for #749, card first, verdict pending" },
 ];
 
