@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { PullInfo } from "./kanban-data.ts";
+import { storySeatTags, type PullInfo } from "./kanban-data.ts";
 import {
   assembleDeskCards,
   buildDesk,
@@ -8,6 +8,7 @@ import {
   ciForSha,
   latestVerdictByPr,
   localDayKey,
+  mainHealth,
   nudgeDraftColumns,
   parseReviewVerdicts,
   seatCounts,
@@ -113,8 +114,10 @@ describe("desk", () => {
   it("reconciles seat counts with the cards and names a blocker", () => {
     const cards = assembleDeskCards({
       live: true,
-      stories: [{ id: "s", col: "In review" }],
-      subs: [{ id: "a", seat: "chrome", col: "In progress", prs: [{ number: 751 }] }],
+      subs: [
+        { id: "a", seat: "chrome", col: "In progress", prs: [{ number: 751 }] },
+        { id: "b", col: "In review" },
+      ],
       extras: [],
       lane: "all",
       only: [],
@@ -193,7 +196,6 @@ describe("desk", () => {
     assert.equal(desk.seats.reduce((n, row) => n + row.building + row.reviewing + row.blocked + row.done + row.queued, 0), cards.length);
     const folded = assembleDeskCards({
       live: true,
-      stories: [],
       subs: [
         { id: "c1", seat: "Chrome", col: "In progress", prs: [{ number: 1 }] },
         { id: "c2", seat: "CHROME", col: "Blocked", prs: [{ number: 751 }] },
@@ -273,5 +275,117 @@ describe("desk", () => {
     });
     assert.equal(healthy.health, "green");
     assert.equal(healthy.alert, null);
+  });
+
+  it("fails closed on unnamed, unknown-builder, and look-alike verdicts", () => {
+    const verdict = (seat: string): ReviewVerdict => ({
+      pr: 751,
+      kind: "APPROVE",
+      head: "efa24b6",
+      seat,
+      reporter: "veeresh-bikkaneti",
+      updated: "2026-12-17T18:00:00.000Z",
+      commentId: 7,
+    });
+    const deskFor = (info: PullInfo, seat: string) =>
+      buildDesk({
+        cards: [{ id: "x", seatLabel: "Default", seatKey: "", col: "In progress", prs: [751] }],
+        pulls: new Map([[751, info]]),
+        verdicts: new Map([[751, verdict(seat)]]),
+        runs: [],
+        now: NOW,
+        storyDone: 0,
+        storyTotal: 0,
+        runsUnavailable: false,
+      });
+    const base = { draft: true, headSha: "efa24b6ccc" };
+    // Unnamed reviewer never discharges, even with a known builder.
+    assert.equal(deskFor(pull({ ...base, labels: ["C:Opera"] }), "unnamed").reviewerOwed.length, 1);
+    // Unknown builder never discharges, even with a named reviewer.
+    assert.equal(deskFor(pull({ ...base, title: "desk work" }), "chrome").reviewerOwed.length, 1);
+    // A state label is not the builder; the seat label after it is.
+    assert.equal(
+      deskFor(pull({ ...base, labels: ["C:blocked", "C:Opera"] }), "chrome").reviewerOwed.length,
+      0,
+    );
+    // Label case does not hide the builder from the own-seat check.
+    assert.equal(deskFor(pull({ ...base, labels: ["c:chrome"] }), "chrome").reviewerOwed.length, 1);
+    // A verdict tag before the seat tag still names the builder.
+    assert.equal(deskFor(pull({ ...base, title: "[review] [opera] desk" }), "chrome").reviewerOwed.length, 0);
+    assert.equal(deskFor(pull({ ...base, title: "[review] [chrome] desk" }), "chrome").reviewerOwed.length, 1);
+    // Prose and look-alike seat claims parse to unnamed / the folded seat.
+    const parsed = parseReviewVerdicts([
+      {
+        id: 1,
+        body: "[review] APPROVE — head efa24b6, this seat checked it",
+        updatedAt: "2026-12-17T18:00:00.000Z",
+        login: "veeresh-bikkaneti",
+        association: "OWNER",
+        issueNumber: 751,
+      },
+      {
+        id: 2,
+        body: "[review] APPROVE — head efa24b6, chr\u03bfme seat",
+        updatedAt: "2026-12-17T18:00:00.000Z",
+        login: "veeresh-bikkaneti",
+        association: "OWNER",
+        issueNumber: 751,
+      },
+    ]);
+    assert.equal(parsed[0].seat, "unnamed");
+    assert.equal(parsed[1].seat, "chrome");
+    // Seat tags fold to one chip across case, look-alikes, and hidden suffixes.
+    assert.deepEqual(
+      storySeatTags([
+        { seatTags: ["C:Chrome", "C:CHROME", "C:Chr\u03bfme", "c:chrome\u200b", "C:blocked"] },
+      ]),
+      ["C:Chrome"],
+    );
+  });
+
+  it("caps owed lists with a +n count and aggregates main health per workflow", () => {
+    const numbers = Array.from({ length: 11 }, (_, i) => 100 + i);
+    const desk = buildDesk({
+      cards: numbers.map((n) => ({
+        id: String(n),
+        seatLabel: "Default",
+        seatKey: "",
+        col: "In progress" as const,
+        prs: [n],
+      })),
+      pulls: new Map(numbers.map((n) => [n, pull({ title: `pull ${n}` })])),
+      verdicts: new Map(),
+      runs: [],
+      now: NOW,
+      storyDone: 0,
+      storyTotal: 0,
+      runsUnavailable: false,
+    });
+    assert.equal(desk.reviewerOwed.length, 8);
+    assert.equal(desk.reviewerOwedMore, 3);
+    const run = (name: string, conclusion: string, at: string): WorkflowRun => ({
+      name,
+      branch: "main",
+      sha: "abc",
+      status: "completed",
+      conclusion,
+      htmlUrl: "https://example.test/run",
+      updatedAt: at,
+    });
+    // A newer green run of one workflow does not hide another workflow's red.
+    assert.equal(
+      mainHealth(
+        [run("build", "failure", "2026-12-17T10:00:00.000Z"), run("e2e", "success", "2026-12-17T12:00:00.000Z")],
+        false,
+      ),
+      "red",
+    );
+    assert.equal(
+      mainHealth(
+        [run("build", "failure", "2026-12-17T10:00:00.000Z"), run("build", "success", "2026-12-17T12:00:00.000Z")],
+        false,
+      ),
+      "green",
+    );
   });
 });

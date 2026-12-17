@@ -697,8 +697,7 @@ export function KanbanView() {
   }
   const { desk, deskLive, stateCounts } = useBuildDesk({
     live: mode === "live",
-    stories: liveStories.map((story) => ({ id: story.id, col: rollups.get(story.id)?.col ?? story.rollup.col })),
-    subs: seatedSubs,
+    subs: subtasks.filter((sub) => lane === "all" || sub.lane === lane),
     extras,
     lane,
     only: onlyCards,
@@ -902,7 +901,7 @@ export function KanbanView() {
                       <span className="kb-col-name">
                         {seatLane.label} — {col}
                       </span>
-                      <span className="kb-col-count">{total}</span>
+                      <span className="kb-col-count"> · {total}</span>
                     </h3>
                     {colStories.map((story) => (
                       <StoryCard

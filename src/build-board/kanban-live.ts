@@ -22,7 +22,7 @@
  * list marked unavailable. A failed deep page keeps the
  * previous cached deep pages and does not fail the check.
  * Overlapping callers share one in-flight sequence. A
- * 5-minute session cache (key v6) makes a repeat free; it
+ * 5-minute session cache (key v10) makes a repeat free; it
  * answers only while younger than the TTL minus the 5 s tick
  * slack, the same window the refetch decision uses. The
  * board polls every 5 minutes while it is visible (paused

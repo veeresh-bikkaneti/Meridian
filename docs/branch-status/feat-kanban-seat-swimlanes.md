@@ -2,7 +2,7 @@
 
 Seat swimlanes from trusted STATUS comments, plus a read-only desk.
 
-- Round-3 cure: verdicts name the GitHub login. A stale, headless, or own-seat verdict does not clear reviewer-owed and does not move a draft. Seat fold is one function (`seatKeyOf`): Greek, small-caps, and invisible suffixes share a lane with the desk.
-- Desk lists follow the cards on screen. Main CI is the whole repo and says green when main is green. "Merged today" is the local calendar day. Capped lists say "+n more". A story number does not mint a second card.
-- Cache key is `meridian-kanban-live:v10`. Kanban units 170 pass. `kanban.json` is untouched; the ledger card stays a separate board PR.
-- Title stays `[grok project]` because the owner asked for that prefix.
+- Round-4 cure: verdict discharge fails closed (unnamed reviewer, unknown builder, state label, label case, look-alike seat claims). Seat tags fold to one chip per seat. Summary shows verdict count and latest; blocked pulls and Blocked-column cards are labelled as two counts. Alert list follows the cards on screen; main health aggregates the latest run per workflow; the story rollup is labelled whole-board. Desk counts work items (subtasks plus extra, status-only, and bug cards), never story containers. STATUS precedence routes through one helper.
+- Desk lists follow the cards on screen. "Merged today" is the local calendar day. Capped lists say "+n more" and a test guards the count. A story number does not mint a second card.
+- Cache key is `meridian-kanban-live:v10`. Kanban units 172 pass, desk tests wired into the regression wave. The ledger file is untouched; the ledger card stays a separate board PR.
+- Title prefix stays as the owner asked.

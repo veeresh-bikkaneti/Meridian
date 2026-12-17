@@ -74,6 +74,21 @@ export interface FaceInput {
   prs: readonly { number: number }[];
 }
 
+/** Words that name a role or pronoun, never a seat. */
+const RESERVED_SEAT_WORDS = new Set([
+  "this",
+  "that",
+  "the",
+  "a",
+  "an",
+  "review",
+  "build",
+  "blackbox",
+  "owner",
+  "blocked",
+  "unnamed",
+]);
+
 const RUNNING = new Set(["queued", "in_progress", "waiting", "pending", "requested"]);
 const RED = new Set(["failure", "timed_out", "cancelled"]);
 const GREEN = new Set(["success", "skipped", "neutral"]);
@@ -99,8 +114,11 @@ export function parseReviewVerdicts(comments: readonly VerdictComment[]): Review
     if (!line) continue;
     const kind = line[1].toUpperCase() === "APPROVE" ? "APPROVE" : "REQUEST CHANGES";
     const head = /\bhead\s+([0-9a-f]{7,40})\b/i.exec(comment.body)?.[1] ?? "";
-    const seatRaw = /\b([A-Za-z][A-Za-z0-9_-]{0,39})\s+seat\b/.exec(comment.body)?.[1] ?? "";
-    const seat = seatKeyOf(seatRaw) ? seatLabelOf(seatRaw) : "unnamed";
+    const seatRaw = /([\p{L}][\p{L}\p{N}_-]{0,39})\s+seat\b/u.exec(comment.body)?.[1] ?? "";
+    const seat =
+      seatKeyOf(seatRaw) && !RESERVED_SEAT_WORDS.has(seatKeyOf(seatRaw))
+        ? seatLabelOf(seatRaw)
+        : "unnamed";
     out.push({
       pr: comment.issueNumber,
       kind,
@@ -182,37 +200,54 @@ export function verdictIsStale(verdict: ReviewVerdict, info: PullInfo | undefine
 export function builderSeatKey(info: PullInfo | undefined): string {
   if (!info) return "";
   for (const label of info.labels ?? []) {
-    if (!label.startsWith("C:")) continue;
+    if (!/^c:/i.test(label)) continue;
     const key = seatKeyOf(label.slice(2));
-    if (key) return key;
+    if (key && !RESERVED_SEAT_WORDS.has(key)) return key;
   }
-  const titled = /^\s*\[([^\]]{1,40})\]/.exec(info.title ?? "");
-  return titled ? seatKeyOf(titled[1]) : "";
+  const head = /^\s*(?:\[[^\]]{1,40}\]\s*)+/.exec(info.title ?? "")?.[0] ?? "";
+  for (const match of head.matchAll(/\[([^\]]{1,40})\]/g)) {
+    const key = seatKeyOf(match[1].trim().split(/\s+/)[0]);
+    if (key && !RESERVED_SEAT_WORDS.has(key)) return key;
+  }
+  return "";
 }
 
 /**
  * A verdict discharges reviewer-owed only when it matches the
- * current head and the seat is not the builder. Stale, headless,
- * and own-seat verdicts leave the pull owed.
+ * current head, names a seat, the builder is known, and the two
+ * differ. Stale, headless, unnamed, unknown-builder, and
+ * own-seat verdicts leave the pull owed.
  */
 export function verdictCounts(verdict: ReviewVerdict, info: PullInfo | undefined): boolean {
   if (verdictIsStale(verdict, info)) return false;
   const builder = builderSeatKey(info);
   const seat = seatKeyOf(verdict.seat);
-  if (builder && seat && seat === builder) return false;
-  return true;
+  // Fail closed: an unnamed reviewer or an unknown builder can
+  // never prove the verdict came from a different seat.
+  if (!builder || !seat || RESERVED_SEAT_WORDS.has(seat)) return false;
+  return seat !== builder;
 }
 
 export type MainHealth = "red" | "green" | "running" | "unknown" | "unavailable";
 
+/** Latest run per workflow on main; health is the worst of those. */
+function latestMainRuns(runs: readonly WorkflowRun[]): WorkflowRun[] {
+  const byName = new Map<string, WorkflowRun>();
+  for (const run of runs) {
+    if (run.branch !== "main") continue;
+    const prev = byName.get(run.name);
+    if (!prev || Date.parse(run.updatedAt) > Date.parse(prev.updatedAt)) byName.set(run.name, run);
+  }
+  return [...byName.values()];
+}
+
 export function mainHealth(runs: readonly WorkflowRun[], unavailable: boolean): MainHealth {
   if (unavailable) return "unavailable";
-  const mainRuns = runs.filter((run) => run.branch === "main");
-  if (mainRuns.length === 0) return "unknown";
-  const latest = [...mainRuns].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))[0];
-  if (RUNNING.has(latest.status)) return "running";
-  if (latest.conclusion === "failure" || latest.conclusion === "timed_out") return "red";
-  if (latest.conclusion !== null && GREEN.has(latest.conclusion)) return "green";
+  const latest = latestMainRuns(runs);
+  if (latest.length === 0) return "unknown";
+  if (latest.some((run) => run.conclusion === "failure" || run.conclusion === "timed_out")) return "red";
+  if (latest.some((run) => RUNNING.has(run.status))) return "running";
+  if (latest.every((run) => run.conclusion !== null && GREEN.has(run.conclusion))) return "green";
   return "unknown";
 }
 
@@ -247,14 +282,17 @@ export interface MainAlert {
 export function mainAlert(
   runs: readonly WorkflowRun[],
   pulls: ReadonlyMap<number, PullInfo>,
+  scope?: ReadonlySet<number>,
 ): MainAlert | null {
-  const mainRuns = runs.filter((run) => run.branch === "main");
-  if (mainRuns.length === 0) return null;
-  const latest = [...mainRuns].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))[0];
-  if (latest.conclusion !== "failure" && latest.conclusion !== "timed_out") return null;
+  const failing = latestMainRuns(runs)
+    .filter((run) => run.conclusion === "failure" || run.conclusion === "timed_out")
+    .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
+  const latest = failing[0];
+  if (!latest) return null;
   const at = Date.parse(latest.updatedAt);
   const updatedSince: { number: number; title: string; at: number }[] = [];
   for (const [number, info] of pulls) {
+    if (scope && !scope.has(number)) continue;
     if (info.state !== "open" || !info.updatedAt) continue;
     const updated = Date.parse(info.updatedAt);
     if (!Number.isFinite(updated) || updated <= at) continue;
@@ -494,7 +532,7 @@ export function buildDesk(input: {
   const verdictRows = [...input.verdicts.values()]
     .filter((verdict) => scope.has(verdict.pr))
     .sort((a, b) => Date.parse(b.updated) - Date.parse(a.updated));
-  const alert = mainAlert(input.runs, input.pulls);
+  const alert = mainAlert(input.runs, input.pulls, scope);
   return {
     alert,
     health: mainHealth(input.runs, input.runsUnavailable),
@@ -546,9 +584,13 @@ export function visibleCards(
   );
 }
 
+/**
+ * Desk counting unit is the work item: every subtask in scope,
+ * plus extra, status-only, and bug cards. Stories are containers
+ * and never counted here; the story rollup is labelled separately.
+ */
 export function assembleDeskCards(input: {
   live: boolean;
-  stories: readonly { id: string; col: Column }[];
   subs: readonly { id: string; seat?: string; col: Column; prs?: readonly { number: number }[] }[];
   extras: readonly { id: string; seat?: string; col: Column; lane: string; prs?: readonly { number: number }[] }[];
   lane: string;
@@ -558,9 +600,6 @@ export function assembleDeskCards(input: {
   if (!input.live) return [];
   const cards: DeskCard[] = [];
   const prNums = (prs?: readonly { number: number }[]) => (prs ?? []).map((pr) => pr.number);
-  for (const story of input.stories) {
-    cards.push({ id: story.id, seatLabel: "Default", seatKey: "", col: story.col, prs: [] });
-  }
   for (const sub of input.subs) {
     const key = seatKeyOf(sub.seat);
     cards.push({

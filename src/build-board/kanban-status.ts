@@ -429,12 +429,13 @@ export function applyStatusToDerived(
     if (!status) return item;
     const infos = item.prs.map((pr) => pulls.get(pr.number)).filter((info): info is PullInfo => Boolean(info));
     const open = infos.some((info) => info.state === "open");
-    if (open || item.prs.length === 0) {
-      return { ...item, seat: status.seat, columnFrom: "github" as const };
-    }
-    const settledAt = settledAtOf(infos);
-    const at = Date.parse(status.updated);
-    if (settledAt === null || !Number.isFinite(at) || at <= settledAt) {
+    const beats = statusBeatsSettled(status, {
+      col: item.col,
+      openPull: open,
+      branch: false,
+      settledAt: settledAtOf(infos),
+    });
+    if (!beats) {
       return { ...item, seat: status.seat, columnFrom: "github" as const };
     }
     return {

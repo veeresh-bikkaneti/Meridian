@@ -37,6 +37,8 @@ import {
   applyStatusToDerived,
   columnForAgentStatus,
   MAX_STATUS_ONLY,
+  seatKeyOf,
+  seatLabelOf,
   settledAtOf,
   statusBeatsSettled,
   type StatusReport,
@@ -469,8 +471,9 @@ interface DerivedAcc {
 }
 
 function takeSeatTags(acc: DerivedAcc, labels: string[] | undefined): void {
+  const have = new Set(acc.seatTags.map((tag) => seatKeyOf(tag.slice(2))));
   for (const tag of storySeatTags([{ seatTags: labels ?? [] }])) {
-    if (!acc.seatTags.includes(tag)) acc.seatTags.push(tag);
+    if (!have.has(seatKeyOf(tag.slice(2)))) acc.seatTags.push(tag);
   }
 }
 
@@ -858,6 +861,14 @@ function enrichPrs(sub: Subtask, matched: readonly [number, PullInfo][]): PrLink
   return extra.length === 0 ? sub.prs : [...sub.prs, ...extra];
 }
 
+/** One canonical `C:<Seat>` chip per folded seat key; case and look-alikes collapse. */
+function canonicalSeatTag(label: string): string | null {
+  if (!/^c:/i.test(label)) return null;
+  const key = seatKeyOf(label.slice(2));
+  if (!key || key === "blocked") return null;
+  return `C:${seatLabelOf(label.slice(2))}`;
+}
+
 function seatTagsFor(
   sub: Subtask,
   pulls: ReadonlyMap<number, PullInfo>,
@@ -867,9 +878,10 @@ function seatTagsFor(
   const out: string[] = [];
   const take = (info: PullInfo | undefined) => {
     for (const label of info?.labels ?? []) {
-      if (!label.startsWith("C:") || seen.has(label)) continue;
-      seen.add(label);
-      out.push(label);
+      const tag = canonicalSeatTag(label);
+      if (!tag || seen.has(seatKeyOf(tag.slice(2)))) continue;
+      seen.add(seatKeyOf(tag.slice(2)));
+      out.push(tag);
     }
   };
   for (const pr of sub.prs) {
@@ -982,14 +994,15 @@ export function storyRollup(
   return { col, done, total: cols.length };
 }
 
-/** Distinct `C:` seat tags across a story's subtasks, first-seen order. */
+/** Distinct `C:` seat tags across a story's subtasks, first-seen order, folded by seat key. */
 export function storySeatTags(subtasks: readonly Pick<Subtask, "seatTags">[]): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
   for (const sub of subtasks) {
-    for (const tag of sub.seatTags ?? []) {
-      if (!tag.startsWith("C:") || seen.has(tag)) continue;
-      seen.add(tag);
+    for (const raw of sub.seatTags ?? []) {
+      const tag = canonicalSeatTag(raw);
+      if (!tag || seen.has(seatKeyOf(tag.slice(2)))) continue;
+      seen.add(seatKeyOf(tag.slice(2)));
       out.push(tag);
     }
   }

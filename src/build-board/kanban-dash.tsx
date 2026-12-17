@@ -196,10 +196,17 @@ export function DeskStrip({
           </ul>
         )}
         <p>
-          Reviewer owed {owed}. Blocked {blocked}. Done today {model.doneToday}. Done this week {model.doneWeek}.
-          Stale {stale}. Stories {model.storyDone}/{model.storyTotal} done.
+          Reviewer owed {owed}. Verdicts {model.verdicts.length + model.verdictsMore}
+          {model.verdicts[0]
+            ? `, latest ${model.verdicts[0].kind} on #${model.verdicts[0].pr} by ${model.verdicts[0].reporter} (${model.verdicts[0].seat})`
+            : ""}
+          . Blocked pulls {blocked}; cards in the Blocked column {model.stateCounts.blocked}. Done today{" "}
+          {model.doneToday}. Done this week {model.doneWeek}. Stale {stale}. Stories (whole board){" "}
+          {model.storyDone}/{model.storyTotal} done.
         </p>
-        <p className="kb-scope">Lists match the cards on screen. Main CI is the whole repo.</p>
+        <p className="kb-scope">
+          Lists match the cards on screen. Main CI and the story rollup are the whole repo.
+        </p>
       </section>
       {model.runsUnavailable ? <p className="kb-count-note">Workflow status unavailable.</p> : null}
       <details className="kb-desk-more">
@@ -258,8 +265,8 @@ export function DeskStrip({
           <section className="kb-widget" aria-label="Done">
             <h2>Done</h2>
             <p>
-              Merged today {model.doneToday}. Merged in the last 7 days {model.doneWeek}. Stories {model.storyDone}/
-              {model.storyTotal} done.
+              Merged today {model.doneToday}. Merged in the last 7 days {model.doneWeek}. Stories (whole board){" "}
+              {model.storyDone}/{model.storyTotal} done.
             </p>
           </section>
           <section className="kb-widget" aria-label="Stale">
@@ -282,7 +289,6 @@ export function DeskStrip({
 
 export function useBuildDesk(input: {
   live: boolean;
-  stories: readonly { id: string; col: Column }[];
   subs: readonly { id: string; seat?: string; col: Column }[];
   extras: readonly { id: string; seat?: string; col: Column; lane: string }[];
   lane: string;
@@ -307,7 +313,6 @@ export function useBuildDesk(input: {
     const verdictMap = latestVerdictByPr(verdicts);
     const cards = assembleDeskCards({
       live: input.live,
-      stories: input.stories,
       subs: input.subs,
       extras: input.extras,
       lane: input.lane,
@@ -332,7 +337,6 @@ export function useBuildDesk(input: {
     };
   }, [
     input.live,
-    input.stories,
     input.subs,
     input.extras,
     input.lane,
