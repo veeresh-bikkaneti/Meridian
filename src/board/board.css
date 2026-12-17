@@ -1810,11 +1810,11 @@
 .board-v3 .v3-calm-toggle { display: inline-flex; align-items: center; gap: 10px; }
 .board-v3 .v3-switch-track {
   display: inline-flex; align-items: center; justify-content: flex-start;
-  width: 44px; height: 24px; padding: 0 2px; border-radius: 999px;
+  width: 44px; height: 24px; padding: 0 3px; box-sizing: border-box; border-radius: 999px;
   background: var(--hv5-card); border: 2px solid var(--hv5-forest);
 }
 .board-v3 .v3-calm-toggle[aria-checked="true"] .v3-switch-track { background: var(--hv5-forest); justify-content: flex-end; }
-.board-v3 .v3-switch-knob { width: 20px; height: 20px; border-radius: 999px; background: var(--hv5-forest); }
+.board-v3 .v3-switch-knob { width: 18px; height: 18px; flex: none; border-radius: 999px; background: var(--hv5-forest); }
 .board-v3 .v3-calm-toggle[aria-checked="true"] .v3-switch-knob { background: var(--hv5-parchment); }
 .board-v3 .v3-nav-cluster { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .board-v3 .v3-nav-panel button {
@@ -1851,7 +1851,30 @@
   padding: 12px 16px; box-shadow: var(--hv5-shadow-card);
 }
 .board-v3 .v3-toast button { background: none; border: 0; cursor: pointer; font: inherit; }
-.board-v3 .v3-loading { color: var(--hv5-ink-soft); padding: 32px 0; }
+.board-v3 .v3-loading { color: var(--hv5-ink-soft); padding: 32px 0 16px; }
+/* Loading skeleton: card-shaped placeholders while the published
+ * board file loads, in the trail cards' shape. */
+.board-v3 .v3-skeleton-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px; padding-bottom: 32px;
+}
+.board-v3 .v3-skeleton-card {
+  border: 1px solid var(--hv5-line); border-radius: 16px;
+  background: var(--hv5-card); padding: 16px; min-height: 120px;
+  animation: v3-skeleton-pulse 1.2s ease-in-out infinite alternate;
+}
+.board-v3 .v3-skeleton-line {
+  height: 14px; border-radius: 999px; background: var(--hv5-line); margin-bottom: 10px;
+}
+.board-v3 .v3-skeleton-line--title { height: 20px; width: 70%; }
+.board-v3 .v3-skeleton-line--short { width: 45%; }
+@keyframes v3-skeleton-pulse {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board-v3 .v3-skeleton-card { animation: none; }
+}
 
 /* ---- trail ---- */
 .board-v3 .v3-epic { margin-top: 40px; }
