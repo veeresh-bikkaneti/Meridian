@@ -601,7 +601,18 @@ export function KanbanView() {
         ) : null}
         <div className="kb-board" ref={boardRef}>
           {mode === "pending" ? (
-            <div className="kb-empty">Checking GitHub…</div>
+            <>
+              <span className="kb-sr-only" role="status">
+                Checking GitHub…
+              </span>
+              {snapshot.columns.map((col) => (
+                <section key={col} className="kb-col" data-col={col} aria-hidden="true">
+                  <h2>{col}</h2>
+                  <div className="kb-skeleton-card" />
+                  <div className="kb-skeleton-card kb-skeleton-card--short" />
+                </section>
+              ))}
+            </>
           ) : mode === "live" ? (
             snapshot.columns.map((col) => {
               const colStories = liveStories.filter(

@@ -675,6 +675,8 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
+  padding-inline: 12px;
+  gap: 6px;
   border: 1px solid var(--atlas-card-line);
   border-radius: 999px;
   color: var(--atlas-brass);

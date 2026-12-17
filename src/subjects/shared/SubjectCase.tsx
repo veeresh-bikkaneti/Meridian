@@ -683,7 +683,7 @@ export function SubjectCase({
           >
             <p className="verdict-headline loop-verdict-headline">🎯 You got it!</p>
             <p className="mt-2 text-fg">
-              The answer is <strong>{answer.correct}</strong>. {answer.derivation}
+              The answer is <strong>{answer.correct}</strong>.{" "}{answer.derivation}
             </p>
             {answer.followUp ? (
               <p className="mt-2 text-fg">

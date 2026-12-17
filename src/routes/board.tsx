@@ -520,7 +520,20 @@ function BoardPage() {
         ) : null}
 
         {!loaded ? (
-          <p className="v3-loading">Loading what&rsquo;s coming…</p>
+          <div data-testid="board-skeleton" aria-busy="true">
+            <p className="v3-loading" role="status">
+              Loading what&rsquo;s coming…
+            </p>
+            <div className="v3-skeleton-grid" aria-hidden="true">
+              {[0, 1, 2, 3, 4, 5].map((card) => (
+                <div key={card} className="v3-skeleton-card">
+                  <div className="v3-skeleton-line v3-skeleton-line--title" />
+                  <div className="v3-skeleton-line" />
+                  <div className="v3-skeleton-line v3-skeleton-line--short" />
+                </div>
+              ))}
+            </div>
+          </div>
         ) : view === "trail" ? (
           <TrailView
             board={board}
