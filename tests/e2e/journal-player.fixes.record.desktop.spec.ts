@@ -15,7 +15,7 @@ import {
  * desktop 1280px, in one continuous take (video: "on"). The recording
  * is copied to ~/workspace/journal-player-fixes-play/fixes-desktop.webm.
  *
- * Order: nav (GET INVOLVED visible) → skip link (Tab, hold, Enter) →
+ * Order: nav (GROWN-UPS visible) → skip link (Tab, hold, Enter) →
  * retry (manifest 500 → error → Try again → playing) → mute on/off →
  * tap-to-pause + flash → resume → Escape closes with focus back on
  * play → keyboard reopen → Tab through the controls → Close by Enter.
@@ -45,8 +45,8 @@ test("recorded walkthrough: all six fixes on desktop", async ({ page }) => {
     }
   });
 
-  // 1. Nav: GET INVOLVED visible in the single row.
-  await expect(page.getByRole("button", { name: "GET INVOLVED" })).toBeVisible();
+  // 1. Nav: GROWN-UPS visible in the single row.
+  await expect(page.getByRole("button", { name: "GROWN-UPS" })).toBeVisible();
   await page.waitForTimeout(1_500);
 
   // 2. Skip link: first Tab focuses it (visible pill), Enter jumps to the journal.

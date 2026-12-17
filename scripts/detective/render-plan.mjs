@@ -163,6 +163,12 @@ export const FIXED_LINES = Object.freeze([
   // pinned voice; speed 106 is the pace-ladder target the mockup
   // take of record was measured at (93.8 Hz median / 132 wpm).
   spec({ id: "lets-find-clues", kind: "announcement", text: "Let's find some clues.", voice: VOICES.watson, speed: 106, file: "fixed/lets-find-clues.mp3" }),
+  // Pity clues (FW-09.11): Watson's extra-card offer after two lost
+  // cases, then Holmes's line when that card is on the table. Verbatim
+  // from the approved mockup (PITY_OFFER_LINE / PITY_OPEN_LINE in
+  // src/game/loop/pity-clues.ts — the resolution test keeps them equal).
+  spec({ id: "pity-offer-watson", kind: "pity", text: "That one slipped past us, detective. Every great detective has hard cases. Shall Holmes and I bring an extra clue card to the next case?", voice: VOICES.watson, speed: 100, file: "fixed/pity-offer-watson.mp3" }),
+  spec({ id: "pity-open-holmes", kind: "pity", text: "One more card on the table, as promised. The rest is your detective work.", voice: VOICES.holmes, speed: 100, file: "fixed/pity-open-holmes.mp3" }),
 ]);
 
 

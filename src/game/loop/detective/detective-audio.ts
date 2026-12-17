@@ -431,6 +431,15 @@ export interface DetectiveSpeechOptions {
 
 export interface DetectiveSpeechPlayer {
   enqueue(ref: SpeakRef): void;
+  /** FW-09.11 pity lines: ride the SAME sequential queue (never over a
+   * guess read) but are not the machine's speech — their drain never
+   * fires speechEnded, they are never held for Listen replay, and in
+   * tap mode only a gesture aside (the kid tapped the bubble) plays;
+   * a non-gesture aside is skipped like ambient speech. In auto mode
+   * the read-aloud autoplay gate applies to non-gesture asides; a
+   * tapped bubble is the kid choosing to listen, so it bypasses that
+   * veto (the sound gate still applies). */
+  enqueueAside(ref: SpeakRef, gesture: boolean): void;
   stopAll(): void;
   dispose(): void;
   setCaseIndex(caseIndex: number): void;
@@ -546,6 +555,11 @@ export function createDetectiveSpeech(
    * guess-read arm stands (armGuessRead), which brackets exactly
    * the machine's guess-read burst. */
   const guessItems = new WeakSet<SpeakRef>();
+  /* FW-09.11 asides (see enqueueAside): marked so the queue can tell
+   * machine speech from pity lines for drain accounting, tap-mode
+   * skipping, and the held-sequence hold. */
+  const asideItems = new WeakSet<SpeakRef>();
+  const gestureAsideItems = new WeakSet<SpeakRef>();
   let guessReadArmed = false;
   /* -- U9 speech mode + clue-sequence hold (Unit A: auto too) ------- */
   let speechMode: SpeechMode = opts.speechMode ?? "auto";
@@ -802,14 +816,14 @@ export function createDetectiveSpeech(
   async function processQueue(gen: number): Promise<void> {
     if (processing) return;
     processing = true;
-    let hadItems = false;
+    let hadMachineItems = false;
     let playedAny = false;
     let skippedUnreadClue = false;
     try {
       while (queue.length > 0) {
         if (gen !== generation || disposed) return;
-        hadItems = true;
         const ref = queue.shift()!;
+        if (!asideItems.has(ref)) hadMachineItems = true;
         // U9 speech modes: in "tap" mode the item resolves as skipped
         // (the ladder advances silently, exactly like a dropped item);
         // in "off" mode it resolves skipped and nothing is held. The
@@ -817,10 +831,13 @@ export function createDetectiveSpeech(
         // enqueue below) — recordHeld here is the idempotent backstop
         // for a mode that flipped to "tap" mid-burst.
         const isGesture =
-          selectionItems.has(ref) || guessItems.has(ref) || isEndingRef(ref);
+          selectionItems.has(ref) ||
+          guessItems.has(ref) ||
+          gestureAsideItems.has(ref) ||
+          isEndingRef(ref);
         if (speechMode === "off") continue;
         if (speechMode === "tap" && !isGesture) {
-          recordHeld(ref);
+          if (!asideItems.has(ref)) recordHeld(ref);
           // A skipped clue question must not drain. Draining here
           // opened every starting card before Watson read any of them
           // (7-10 tap mode, a 3-clue deal). The ladder stays on this
@@ -835,7 +852,7 @@ export function createDetectiveSpeech(
         // read, or the held replay) is the kid's own tap at work:
         // the sound gate applies, the autoplay veto does not.
         if (!isSoundOn()) continue;
-        if (speechMode === "auto" && !canAutoPlay()) continue;
+        if (speechMode === "auto" && !gestureAsideItems.has(ref) && !canAutoPlay()) continue;
         const manifest = await loadManifest(ref, caseIndex);
         if (gen !== generation || disposed) return;
         const clip = resolveDetectiveClip(manifest, ref, caseIndex);
@@ -858,7 +875,7 @@ export function createDetectiveSpeech(
       // ladder must advance silently rather than stall — the visual
       // game is identical with or without audio (fallback law).
       // stopAll bumps the generation, so a stopped queue never drains.
-      if (gen === generation && !disposed && hadItems && !(skippedUnreadClue && !playedAny)) {
+      if (gen === generation && !disposed && hadMachineItems && !(skippedUnreadClue && !playedAny)) {
         onSpeakingChange(null);
       }
       // Items enqueued while this loop was finishing (e.g. a drain
@@ -973,6 +990,14 @@ export function createDetectiveSpeech(
       if (guessReadArmed) guessItems.add(ref);
       if (guessReadArmed) queue.splice(cutWatsonForPick(), 0, ref);
       else queue.push(ref);
+      kick();
+    },
+    enqueueAside(ref: SpeakRef, gesture: boolean): void {
+      if (disposed || speechMode === "off") return;
+      const item: SpeakRef = { ...ref };
+      asideItems.add(item);
+      if (gesture) gestureAsideItems.add(item);
+      queue.push(item);
       kick();
     },
     armGuessRead(): void {

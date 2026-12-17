@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-17T03:18:20.865Z",
+  "updatedAt": "2026-12-17T13:15:27.315Z",
   "counts": {
-    "done": 37,
+    "done": 39,
     "inProgress": 9,
     "notStarted": 8,
-    "total": 54
+    "total": 56
   },
   "epics": [
     {
@@ -438,8 +438,8 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 8,
-          "total": 9,
+          "done": 10,
+          "total": 11,
           "bonds": 0,
           "stories": [
             {
@@ -493,6 +493,18 @@
             {
               "slug": "bench-cups-left-on-the-bench",
               "title": "One mug each while seated, no cups left on the bench — Holmes never looks like he is carrying two mugs",
+              "status": "done",
+              "line": "Ready to play"
+            },
+            {
+              "slug": "every-game-under-one-play-menu",
+              "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+              "status": "done",
+              "line": "Ready to play"
+            },
+            {
+              "slug": "extra-clue-after-hard-cases",
+              "title": "Pity Clues — Watson offers an extra clue card after two lost cases, never auto-solve",
               "status": "done",
               "line": "Ready to play"
             }

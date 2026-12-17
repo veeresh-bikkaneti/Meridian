@@ -189,7 +189,7 @@ export interface DetectiveHostCallbacks {
 export default function DetectiveHost(
   props: DetectiveHostProps & DetectiveHostCallbacks,
 ): ReactElement | null {
-  const { caseIndex, cluesRevealed, status, sheetOpen, lastGuessPlaceId, freshDeal, answerPlaceId, selectedPlaceId } = props;
+  const { caseIndex, cluesRevealed, status, sheetOpen, lastGuessPlaceId, freshDeal, answerPlaceId, selectedPlaceId, pitySpeech } = props;
   const onCluePresentedRef = useRef(props.onCluePresented);
   onCluePresentedRef.current = props.onCluePresented;
   const onReadHeldChangeRef = useRef(props.onReadHeldChange);
@@ -804,6 +804,21 @@ export default function DetectiveHost(
     if (status === "won") dispatch({ type: "caseSolved", answerPlaceId });
     else if (status === "lost") dispatch({ type: "caseFailed" });
   }, [status, dispatch, answerPlaceId]);
+
+  // Pity lines (FW-09.11): enqueue as queue asides — same sequential
+  // queue as every pair line (never over a guess read), but no machine
+  // drain, so FAIL_READ / the clue ladder never advance on a pity line.
+  // Declared after the case-open and status effects so an offer queues
+  // behind the loss read and Holmes's open line behind the clue chain.
+  const seenPityNonceRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (!pitySpeech || pitySpeech.nonce === seenPityNonceRef.current) return;
+    seenPityNonceRef.current = pitySpeech.nonce;
+    playerRef.current?.enqueueAside(
+      { kind: "fixed", id: pitySpeech.id },
+      pitySpeech.gesture,
+    );
+  }, [pitySpeech]);
 
   // Bottom sheet overlay flag.
   const seenSheetRef = useRef(sheetOpen);

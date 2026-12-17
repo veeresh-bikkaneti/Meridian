@@ -15,7 +15,7 @@ import {
  * one continuous take (video: "on"). The recording is copied to
  * ~/workspace/journal-player-fixes-play/fixes-mobile.webm.
  *
- * Order: nav (wrapped row, GET INVOLVED inside the viewport) → retry
+ * Order: nav (wrapped row, GROWN-UPS inside the viewport) → retry
  * (manifest 500 → error → Try again → playing) → mute on/off by tap →
  * tap-to-pause + flash → resume → Close by tap. Media bytes are the
  * REAL 10 s Old Faithful clip, fulfilled locally.
@@ -44,8 +44,8 @@ test("recorded walkthrough: fixes on mobile", async ({ page }) => {
     }
   });
 
-  // 1. Nav: wrapped, GET INVOLVED inside the 390px viewport.
-  await expect(page.getByRole("button", { name: "GET INVOLVED" })).toBeVisible();
+  // 1. Nav: wrapped, GROWN-UPS inside the 390px viewport.
+  await expect(page.getByRole("button", { name: "GROWN-UPS" })).toBeVisible();
   await page.waitForTimeout(1_500);
 
   // 2. Retry: tap the first entry → error state → Try again → playing.

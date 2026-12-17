@@ -2519,6 +2519,112 @@ body:has(> header.site-header) {
   background: var(--hv5-card);
   border-color: var(--hv5-line);
 }
+/* Home nav mega menu (FW-09.9, owner-approved mockup 2026-12-16):
+ * PLAY / GROWN-UPS tap-open panels render in flow below the header,
+ * pushing the hero down — never covering the heading or JOIN.
+ * Tiles are big tap targets (>=52px); the open toggle carries the
+ * brass underline from the mockup. */
+.home-nav-toggle[data-open="true"] {
+  color: var(--hv5-brown, var(--atlas-brass-text));
+  box-shadow: inset 0 -3px 0 var(--hv5-brown, var(--atlas-brass-text));
+}
+.home-nav-chevron {
+  font-size: 10px;
+  line-height: 1;
+}
+.home-nav-panel {
+  background: var(--hv5-card, var(--atlas-card));
+  border: 1px solid var(--hv5-line, var(--atlas-card-line));
+  border-top: none;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 18px 40px rgba(90, 65, 30, 0.14);
+  padding: 22px 26px;
+  margin-bottom: 18px;
+  animation: home-nav-panel-in 160ms ease-out;
+}
+@keyframes home-nav-panel-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-nav-panel { animation: none; }
+}
+.home-nav-panel-grownups {
+  max-width: 420px;
+  margin-left: auto;
+}
+.home-nav-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.home-nav-panel-heading {
+  font-family: var(--font-atlas-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.27em;
+  color: var(--hv5-brown, var(--atlas-brass-text));
+  margin: 0 0 12px;
+}
+.home-nav-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--hv5-line, var(--atlas-card-line));
+  border-radius: 14px;
+  background: var(--hv5-parchment, var(--atlas-card));
+  color: var(--hv5-ink, var(--fg));
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.home-nav-tile:hover {
+  border-color: var(--hv5-brown, var(--atlas-brass-text));
+}
+.home-nav-tile:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.home-nav-tile-icon {
+  font-size: 24px;
+  line-height: 1;
+  flex: none;
+}
+.home-nav-tile-text {
+  display: flex;
+  flex-direction: column;
+}
+.home-nav-tile-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+.home-nav-tile-sub {
+  font-family: var(--font-atlas-body);
+  font-size: 12px;
+  color: var(--hv5-ink-soft, var(--fg));
+}
+.home-nav-subjects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.home-nav-subjects .home-nav-tile {
+  margin-bottom: 0;
+  min-height: 52px;
+}
+@media (max-width: 819.5px) {
+  .home-nav-cols { grid-template-columns: 1fr; }
+  .home-nav-panel { padding: 18px 16px; }
+  .home-nav-panel-grownups { max-width: none; }
+}
+@media (max-width: 430px) {
+  .home-nav-subjects { grid-template-columns: 1fr; }
+}
 /* The Menu button shows below 820px (TD-06.16), and at any width where
  * the container-fit collapse sets data-nav-collapsed="true" (see the
  * block below). From 820px the nav is inline (full, compact, or first

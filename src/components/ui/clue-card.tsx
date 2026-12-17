@@ -59,12 +59,17 @@ export function ClueCard({
   text,
   revealed,
   reduced,
+  extra = false,
 }: {
   tier: string;
   index: number;
   text: string;
   revealed: boolean;
   reduced: boolean;
+  /** The pity extra card (FW-09.11): dashed brass border and a
+   * "★ Extra clue" eyebrow so the gift is visible as a gift. The
+   * card is still the case's own next ladder card. */
+  extra?: boolean;
 }) {
   const body = revealed ? (
     <Rise key={`revealed-${index}`} reduced={reduced} index={index}>
@@ -77,11 +82,21 @@ export function ClueCard({
   );
   return (
     <article
-      aria-label={`Clue ${index + 1}: ${tier}${revealed ? "" : " (locked)"}`}
+      aria-label={
+        extra
+          ? `Extra clue from Holmes and Watson: ${tier}`
+          : `Clue ${index + 1}: ${tier}${revealed ? "" : " (locked)"}`
+      }
+      data-testid={extra ? "pity-extra-clue" : undefined}
       className="mode-card p-4"
+      // Inline, not a utility class: the unlayered .mode-card border
+      // in styles.css beats Tailwind's layered utilities, so a
+      // border-dashed utility never paints (measured in the FW-09.11
+      // capture — the extra card rendered solid).
+      style={extra ? { border: "2px dashed var(--atlas-brass-rule)" } : undefined}
     >
       <p className="name-eyebrow">
-        Clue {index + 1} · {tier}
+        {extra ? "★ Extra clue · from Holmes & Watson" : `Clue ${index + 1} · ${tier}`}
       </p>
       {body}
     </article>
