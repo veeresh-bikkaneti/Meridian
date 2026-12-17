@@ -2110,7 +2110,7 @@ export function PlayLoaded({
           (onEndGame) is untouched. */}
       {run.phase === "aim" ? (
         <div
-          className={`pointer-events-none absolute right-3 z-30 flex w-[min(300px,calc(100vw-24px))] flex-col items-end gap-2 ${pairStripVisible ? "bottom-[max(12.5rem,calc(env(safe-area-inset-bottom)+11.5rem))]" : "bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]"}`}
+          className={`pointer-events-none absolute right-3 z-30 flex w-[min(300px,calc(100vw-24px))] flex-col items-end gap-2 ${pairStripVisible ? "bottom-[max(17.75rem,calc(env(safe-area-inset-bottom)+16.75rem))] sm:bottom-[max(16.25rem,calc(env(safe-area-inset-bottom)+15.25rem))]" : "bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]"}`}
           data-testid="aim-dock"
         >
           {place ? (
