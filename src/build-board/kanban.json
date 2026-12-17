@@ -421,7 +421,7 @@
    ],
    "rollup": {
     "col": "In review",
-    "done": 6,
+    "done": 7,
     "total": 12
    }
   },
@@ -3560,7 +3560,7 @@
   "story": "prod-live",
   "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
   "lane": "product",
-  "col": "In progress",
+  "col": "Done",
   "phase": null,
   "prompt": null,
   "owner": "unassigned",
@@ -3573,15 +3573,13 @@
   "prs": [
     {
      "number": 739,
-     "role": "ref",
+     "role": "closes",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/739"
     }
    ],
   "issues": [],
-  "branches": [
-   "feat/nav-play-mega-menu"
-  ],
-  "evidence": "In progress (2026-12-16): owner-approved mockup \u2014 PLAY tap-open panel (Map Games column + Puzzles/Why Learn released subjects), GROWN-UPS panel (What's coming, Contact, Get involved), JOURNAL and ABOUT flat. Card also sits in unmerged draft PR #736; this PR carries it In progress, following the FW-09.8 precedent in PR #738. Not dependent on the bench-cups fix; separate PR by owner order.",
+  "branches": [],
+  "evidence": "Merged in PR #739 (2026-12-16). Owner-reported header nav bug: only Map Games had a tile and the Why Learn subjects had no nav entry, while home-section scroll jumps and grown-up routes sat in the same flat row. Owner-approved mockup built as PLAY tap-open panel (Map Games column + Puzzles/Why Learn released subjects; Water and Mental Math dark, no tiles), GROWN-UPS panel (What's coming, Contact, Get involved), JOURNAL and ABOUT flat; hover never opens, Escape closes with focus return, Menu drawer carries the same structure on mobile. Clean-context review APPROVE; merged squash 5d0c9647.",
   "v1": {
    "index": 68,
    "id": "nav-mega-menu",
