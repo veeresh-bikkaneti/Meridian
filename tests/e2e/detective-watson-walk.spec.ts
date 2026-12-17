@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand, openMapGames } from "./helpers";
 import {
   ACK_POOL,
   ackFiles,
@@ -228,7 +228,8 @@ for (const w of WIDTHS) {
       viewport: { width: w.width, height: w.height },
     });
     try {
-      await serveBuiltArtifact(context, { ageBand: "10-18" });
+      await serveBuiltArtifact(context);
+      await seedAgeBand(context);
       await installDetectiveRecorder(context, 3);
       const trail = new AuditTrail();
       const page = await context.newPage();
@@ -367,7 +368,8 @@ for (const w of WIDTHS) {
       reducedMotion: "reduce",
     });
     try {
-      await serveBuiltArtifact(context, { ageBand: "10-18" });
+      await serveBuiltArtifact(context);
+      await seedAgeBand(context);
       await installDetectiveRecorder(context, 3);
       const trail = new AuditTrail();
       const page = await context.newPage();
@@ -400,7 +402,8 @@ test("watson walk: tap on Watson MID-WALK is ignored — one figure, walk arrive
     viewport: { width: 390, height: 844 },
   });
   try {
-    await serveBuiltArtifact(context, { ageBand: "10-18" });
+    await serveBuiltArtifact(context);
+    await seedAgeBand(context);
     await installDetectiveRecorder(context, 3);
     const page = await context.newPage();
     await fulfillFlagsWalk(context);
@@ -539,7 +542,8 @@ test("watson walk: sheet opens mid-walk — walk cancels, held read never fires 
     viewport: { width: 390, height: 844 },
   });
   try {
-    await serveBuiltArtifact(context, { ageBand: "10-18" });
+    await serveBuiltArtifact(context);
+    await seedAgeBand(context);
     await installDetectiveRecorder(context, 3);
     const page = await context.newPage();
     await fulfillFlagsWalk(context);
@@ -633,7 +637,8 @@ test("watson walk kill-switch: watsonWalk off = teleport + read at reveal, no an
     viewport: { width: 390, height: 844 },
   });
   try {
-    await serveBuiltArtifact(context, { ageBand: "10-18" });
+    await serveBuiltArtifact(context);
+    await seedAgeBand(context);
     await installDetectiveRecorder(context, 3);
     const page = await context.newPage();
     await fulfillFlagsStaging(context);

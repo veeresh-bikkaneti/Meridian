@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand, openMapGames } from "./helpers";
 import {
   BASE,
   collectAudioRequests,
@@ -134,7 +134,8 @@ async function pickOnly(page: Page, entryId: string, query: string) {
 }
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context, { ageBand: "10-18" });
+  await serveBuiltArtifact(context);
+  await seedAgeBand(context);
 });
 
 test("(a) a pick is named aloud before the guess is spent; confirming it speaks suspicion only", async ({

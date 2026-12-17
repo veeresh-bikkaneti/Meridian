@@ -6,6 +6,7 @@ import {
   commitPin,
   dismissTileOverlayIfPresent,
   openMapGames,
+  seedAgeBand,
 } from "./helpers";
 import {
   fulfillFlagsOff,
@@ -37,7 +38,8 @@ import {
 test.setTimeout(240_000);
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context, { ageBand: "10-18" });
+  await serveBuiltArtifact(context);
+  await seedAgeBand(context);
 });
 
 /** Play one place by map click (the shared commitPin pattern: it

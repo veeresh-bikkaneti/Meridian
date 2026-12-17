@@ -26,7 +26,7 @@
  * Screenshots land in the test's own output folder (test-results/).
  */
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand, openMapGames } from "./helpers";
 import {
   AuditTrail,
   detectivePlays,
@@ -44,7 +44,8 @@ test.setTimeout(240_000);
 const BASE = "http://127.0.0.1:4123/Meridian/";
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context, { ageBand: "10-18" });
+  await serveBuiltArtifact(context);
+  await seedAgeBand(context);
 });
 
 /** Open the seam case WITHOUT the speech-unlock taps, so the bench

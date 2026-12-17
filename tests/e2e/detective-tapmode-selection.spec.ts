@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand, openMapGames } from "./helpers";
 import {
   ACK_POOL,
   BASE,
@@ -177,7 +177,8 @@ async function expectReactionAndContinuation(
 }
 
 test.beforeEach(async ({ context }) => {
-  await serveBuiltArtifact(context, { ageBand: "10-18" });
+  await serveBuiltArtifact(context);
+  await seedAgeBand(context);
 });
 
 test("(during) tap mode: a guess confirmed while the pick's name is still playing keeps its spoken reaction", async ({

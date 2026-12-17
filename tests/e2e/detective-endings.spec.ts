@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand } from "./helpers";
 import {
   AuditTrail,
   type AuditStats,
@@ -49,7 +49,8 @@ test.setTimeout(420_000);
 test.use({ serviceWorkers: "block" });
 
 test.beforeEach(async ({ context, page }) => {
-  await serveBuiltArtifact(context, { ageBand: "10-18" });
+  await serveBuiltArtifact(context);
+  await seedAgeBand(context);
   await installDetectiveRecorder(context, 4);
   const session = await context.newCDPSession(page);
   await session.send("Network.enable");
