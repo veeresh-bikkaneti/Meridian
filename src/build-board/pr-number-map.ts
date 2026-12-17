@@ -154,6 +154,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 743, ids: ["FW-09.11"], evidence: "kanban.json lists it on FW-09.11 (closes, done); pity clues extra clue card after two lost cases" },
   { pr: 746, ids: ["FW-09.7"], evidence: "kanban.json lists it on FW-09.7 (closes, done); the FW-09.7 tidy-up after PT-2, merged in PR #746" },
   { pr: 747, ids: ["FW-09.13"], evidence: "kanban.json lists it on FW-09.13 (ref, in progress); live-check fixes after the nav merge, renumbered from FW-09.12 which PR #745 keeps" },
+  { pr: 753, ids: ["TD-19.2"], evidence: "kanban.json closes TD-19.2; chrome review task for #751, card first, council verdict pending" },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(

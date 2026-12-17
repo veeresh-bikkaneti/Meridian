@@ -223,6 +223,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live": "FW-09",
         "prod-grow": "FW-10",
         "arch-guardrails": "TD-17",
+        "chrome-reviews": "TD-19",
       },
     );
     assert.deepEqual(
@@ -312,6 +313,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.wildlife": "FW-10.11",
         "prod-grow.map-games": "FW-10.12",
         "prod-grow.flags": "FW-10.13",
+        "chrome-reviews.review-751": "TD-19.2",
         "prod-grow.pick-flag": "FW-10.14",
       },
     );
