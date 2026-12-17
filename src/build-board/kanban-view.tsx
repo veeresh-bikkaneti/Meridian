@@ -196,6 +196,7 @@ function StoryCard({
   open,
   onToggle,
   freeIds,
+  crossRef = false,
 }: {
   story: Story;
   laneLabel: string;
@@ -204,6 +205,7 @@ function StoryCard({
   open: boolean;
   onToggle: () => void;
   freeIds: ReadonlySet<string>;
+  crossRef?: boolean;
 }) {
   const listId = `kb-subs-${story.id}`;
   const seatTags = storySeatTags(subtasks);
@@ -261,9 +263,15 @@ function StoryCard({
       </div>
       {open ? (
         <ul className="kb-subs" id={listId}>
-          {subtasks.map((sub) => (
-            <SubtaskRow key={sub.id} sub={sub} free={freeIds.has(sub.id)} />
-          ))}
+          {subtasks.map((sub) =>
+            crossRef && sub.seat ? (
+              <li key={sub.id} className="kb-sub-ref">
+                <span className="kb-num">{sub.num}</span> is in the {sub.seat} lane
+              </li>
+            ) : (
+              <SubtaskRow key={sub.id} sub={sub} free={freeIds.has(sub.id)} />
+            ),
+          )}
         </ul>
       ) : null}
     </article>
@@ -279,6 +287,7 @@ function LiveCard({ item, laneLabel }: { item: DerivedCard; laneLabel: string })
       data-num={item.num ?? undefined}
       data-col={item.col}
       data-seat={item.seat ? seatKeyOf(item.seat) : undefined}
+      data-column-from={item.columnFrom}
       data-group={item.unnumbered ? "Unnumbered" : "numbered"}
     >
       <div className="kb-story-top">
@@ -302,6 +311,7 @@ function LiveCard({ item, laneLabel }: { item: DerivedCard; laneLabel: string })
             </div>
           ) : null}
           {item.note ? <span className="kb-chip kb-chip-note">{item.note}</span> : null}
+          <Provenance from={item.columnFrom} seated={Boolean(item.seat)} />
           {item.prs.length > 0 ? (
             <div className="kb-card-links">
               {item.prs.map((pr) => (
@@ -351,14 +361,28 @@ function SeatSubtaskCard({ sub }: { sub: Subtask }) {
       data-seat={seatKeyOf(sub.seat)}
       data-col={sub.col}
       data-lane={sub.lane}
+      data-column-from={sub.columnFrom}
     >
       <div className="kb-card-title">
         <span className="kb-num">{sub.num}</span> {sub.title}
       </div>
       {sub.note ? <span className="kb-chip kb-chip-note">{sub.note}</span> : null}
+      <Provenance from={sub.columnFrom} seated={Boolean(sub.seat)} />
       {sub.seat ? <span className="kb-chip kb-chip-seat">{sub.seat}</span> : null}
     </article>
   );
+}
+
+function Provenance({
+  from,
+  seated = false,
+}: {
+  from: "github" | "seat" | undefined;
+  seated?: boolean;
+}) {
+  if (from === "seat") return <span className="kb-chip kb-chip-note">seat-reported</span>;
+  if (from === "github" && seated) return <span className="kb-chip">GitHub-verified</span>;
+  return null;
 }
 
 function StatusOnlyCard({ card, laneLabel }: { card: StatusCard; laneLabel: string }) {
@@ -370,11 +394,13 @@ function StatusOnlyCard({ card, laneLabel }: { card: StatusCard; laneLabel: stri
       data-col={card.col}
       data-lane={card.lane}
       data-status-card="true"
+      data-column-from="seat"
     >
       <div className="kb-card-lane">{laneLabel}</div>
       <div className="kb-card-title">
         <span className="kb-num">{card.num}</span> {card.title}
       </div>
+      <Provenance from="seat" seated />
       <span className="kb-chip kb-chip-seat">{card.seat}</span>
     </article>
   );
@@ -390,6 +416,7 @@ export function KanbanView() {
   const [items, setItems] = useState<DerivedCard[]>([]);
   const [bugs, setBugs] = useState<BugCardData[]>([]);
   const [bugsUnavailable, setBugsUnavailable] = useState(false);
+  const [statusesUnavailable, setStatusesUnavailable] = useState(false);
   const [statusReports, setStatusReports] = useState<StatusReport[]>([]);
   const [mode, setMode] = useState<"pending" | "live" | "offline">("pending");
   const [stamp, setStamp] = useState<Stamp>({ kind: "bundled" });
@@ -442,6 +469,7 @@ export function KanbanView() {
         } else {
           setSubtasks(board.subtasks);
           setStatusReports([]);
+          setStatusesUnavailable(false);
           setMode("offline");
         }
         return result;
@@ -462,6 +490,7 @@ export function KanbanView() {
       );
       setBugs(deriveBugCards(result.state.issues, result.state.pulls));
       setBugsUnavailable(result.state.issuesUnavailable);
+      setStatusesUnavailable(result.state.statusesUnavailable);
       setStatusReports(result.state.statuses);
       setStamp({ kind: "live", at: result.state.fetchedAt });
       setMode("live");
@@ -593,14 +622,21 @@ export function KanbanView() {
       ),
     [statusMap, subtasks, items, snapshot, lane],
   );
+  const seatedExtras = useMemo(
+    () =>
+      extras.filter(
+        (item) => Boolean(item.seat) && (lane === "all" || item.lane === lane),
+      ),
+    [extras, lane],
+  );
   const swimlanes = useMemo(() => {
     if (mode !== "live") return [{ key: "", label: "Default" }];
     return seatLanes([
       ...seatedSubs.map((sub) => sub.seat ?? ""),
-      ...extras.filter((item) => item.seat).map((item) => item.seat ?? ""),
+      ...seatedExtras.map((item) => item.seat ?? ""),
       ...onlyCards.map((card) => card.seat),
     ]);
-  }, [mode, seatedSubs, extras, onlyCards]);
+  }, [mode, seatedSubs, seatedExtras, onlyCards]);
   /* In free-to-claim mode the matching stories render
    * auto-expanded; outside it, expansion is the reader's own.
    * Live mode never auto-expands: the button is hidden there. */
@@ -682,9 +718,16 @@ export function KanbanView() {
               : bugs.length > 0
                 ? ` · ${bugs.length} open bug${bugs.length === 1 ? "" : "s"}`
                 : ""}
+            {statusesUnavailable ? " · seat reports unavailable" : ""}
           </p>
         ) : null}
-        <div className="kb-board" ref={boardRef} data-swimlanes="seats">
+        <div
+          className="kb-board"
+          ref={boardRef}
+          data-swimlanes="seats"
+          tabIndex={0}
+          aria-label="Build board seat lanes"
+        >
           {mode === "pending" ? (
             <div className="kb-empty">Checking GitHub…</div>
           ) : (
@@ -732,11 +775,16 @@ export function KanbanView() {
                   colStatus.length;
                 laneTotal += total;
                 return (
-                  <section key={col} className="kb-col" data-col={col} aria-label={col}>
-                    <h2>
+                  <section
+                    key={col}
+                    className={`kb-col${total === 0 && !isDefault ? " kb-col-quiet" : ""}`}
+                    data-col={col}
+                    aria-label={`${seatLane.label} — ${col}`}
+                  >
+                    <h3>
                       {col}
                       <span>{total}</span>
-                    </h2>
+                    </h3>
                     {colStories.map((story) => (
                       <StoryCard
                         key={story.id}
@@ -749,6 +797,7 @@ export function KanbanView() {
                         open={openStories.has(story.id)}
                         onToggle={() => toggleStory(story.id)}
                         freeIds={freeIds}
+                        crossRef={mode === "live"}
                       />
                     ))}
                     {colSubs.map((sub) => (
@@ -767,7 +816,7 @@ export function KanbanView() {
                     {colBugs.map((bug) => (
                       <BugCard key={bug.issue.number} bug={bug} laneLabel={laneLabel(bug.lane)} />
                     ))}
-                    {total === 0 ? <div className="kb-empty">Nothing here yet</div> : null}
+                    {total === 0 && isDefault ? <div className="kb-empty">Nothing here yet</div> : null}
                   </section>
                 );
               });
@@ -782,7 +831,9 @@ export function KanbanView() {
                     {seatLane.label}
                     <span>{laneTotal}</span>
                   </h2>
-                  <div className="kb-swimlane-cols">{columns}</div>
+                  <div className="kb-swimlane-scroll" tabIndex={0} aria-label={`${seatLane.label} columns`}>
+                    <div className="kb-swimlane-cols">{columns}</div>
+                  </div>
                 </section>
               );
             })

@@ -1,0 +1,332 @@
+/**
+ * STATUS comments → seat + column.
+ *
+ * A report is accepted only from a GitHub OWNER, MEMBER, or
+ * COLLABORATOR (or an allowlisted login). Ordering uses the
+ * comment's server `updated_at`, never the JSON `updated`
+ * field. A future server time is dropped. Seat "Default" is
+ * reserved for the unseated lane.
+ */
+import type { Column, DerivedCard, PullInfo } from "./kanban-data.ts";
+
+export const AGENT_STATUS_KINDS = ["in-progress", "blocked", "review", "done"] as const;
+export type AgentStatusKind = (typeof AGENT_STATUS_KINDS)[number];
+
+export const STATUS_VERSION = 1;
+export const MAX_STATUS_PER_COMMENT = 8;
+export const MAX_STATUS_REPORTS = 40;
+export const MAX_SEAT_LANES = 12;
+export const MAX_STATUS_ONLY = 20;
+/** Clock skew allowed before a server timestamp is "future". */
+export const STATUS_FUTURE_SKEW_MS = 2 * 60_000;
+
+export const TRUSTED_ASSOCIATIONS = ["OWNER", "MEMBER", "COLLABORATOR"] as const;
+export const STATUS_LOGIN_ALLOWLIST = ["veeresh-bikkaneti"] as const;
+
+export interface StatusReport {
+  /** Normalized num (`TD-08.1`). */
+  num: string;
+  /** Display seat, trimmed, from the winning comment. */
+  seat: string;
+  /** Swimlane key: seat trimmed and lowercased. */
+  seatKey: string;
+  status: AgentStatusKind;
+  note?: string;
+  /** GitHub comment `updated_at`. The JSON `updated` field is ignored. */
+  updated: string;
+  /** GitHub comment id. 0 when the report was parsed without one. */
+  commentId: number;
+  /** Login that GitHub recorded on the comment. */
+  author: string;
+  /** Always true: untrusted comments never become reports. */
+  verified: true;
+}
+
+export interface StatusComment {
+  id: number;
+  body: string;
+  /** GitHub `updated_at`. Required. */
+  updatedAt: string;
+  login: string;
+  association: string;
+}
+
+export const DEFAULT_SEAT_LABEL = "Default";
+
+const STATUS_NUM = /^[A-Za-z][A-Za-z0-9]*-\d{2}(?:\.\d+[a-z]?)?$/;
+const SEAT_HIDDEN =
+  /[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
+
+const normNum = (num: string): string => num.toUpperCase();
+
+export function columnForAgentStatus(status: AgentStatusKind): Column {
+  switch (status) {
+    case "in-progress":
+      return "In progress";
+    case "blocked":
+      return "Blocked";
+    case "review":
+      return "In review";
+    case "done":
+      return "Done";
+  }
+}
+
+export function seatKeyOf(seat: string | undefined | null): string {
+  return (seat ?? "").trim().toLowerCase();
+}
+
+export function commentIsTrusted(comment: Pick<StatusComment, "login" | "association">): boolean {
+  if ((TRUSTED_ASSOCIATIONS as readonly string[]).includes(comment.association)) return true;
+  const login = comment.login.trim().toLowerCase();
+  return (STATUS_LOGIN_ALLOWLIST as readonly string[]).some((name) => name.toLowerCase() === login);
+}
+
+/** Default lane first, then other seats by key. First display label wins. */
+export function seatLanes(labels: readonly string[]): { key: string; label: string }[] {
+  const seen = new Map<string, string>();
+  for (const raw of labels) {
+    const label = cleanSeat(raw);
+    if (!label) continue;
+    const key = label.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.set(key, label);
+    if (seen.size >= MAX_SEAT_LANES) break;
+  }
+  const rows = [...seen.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  return [{ key: "", label: DEFAULT_SEAT_LABEL }, ...rows.map(([key, label]) => ({ key, label }))];
+}
+
+function cleanSeat(raw: string): string | null {
+  const seat = raw.replace(SEAT_HIDDEN, "").trim();
+  if (seat.length < 1 || seat.length > 40) return null;
+  if (seat.toLowerCase() === "default") return null;
+  return seat;
+}
+
+function isAgentStatus(value: unknown): value is AgentStatusKind {
+  return typeof value === "string" && (AGENT_STATUS_KINDS as readonly string[]).includes(value);
+}
+
+function serverTimeOk(updatedAt: string, now: number): boolean {
+  const ms = Date.parse(updatedAt);
+  if (!Number.isFinite(ms)) return false;
+  return ms <= now + STATUS_FUTURE_SKEW_MS;
+}
+
+/**
+ * End index (exclusive) of the JSON object starting at `{`,
+ * or null when the object never closes. Strings and escapes
+ * are not structural.
+ */
+export function scanJsonObject(body: string, start: number): number | null {
+  if (body[start] !== "{") return null;
+  let depth = 0;
+  let inString = false;
+  let escape = false;
+  for (let k = start; k < body.length; k += 1) {
+    const ch = body[k];
+    if (inString) {
+      if (escape) {
+        escape = false;
+        continue;
+      }
+      if (ch === "\\") {
+        escape = true;
+        continue;
+      }
+      if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+      continue;
+    }
+    if (ch === "{") depth += 1;
+    else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) return k + 1;
+    }
+  }
+  return null;
+}
+
+/**
+ * Pull valid STATUS objects out of one trusted comment.
+ * An unclosed block does not swallow later blocks.
+ * At most MAX_STATUS_PER_COMMENT reports are kept.
+ */
+export function parseStatusReports(comment: StatusComment, now = Date.now()): StatusReport[] {
+  if (!commentIsTrusted(comment)) return [];
+  if (!serverTimeOk(comment.updatedAt, now)) return [];
+  const body = comment.body;
+  const out: StatusReport[] = [];
+  let cursor = 0;
+  while (cursor < body.length && out.length < MAX_STATUS_PER_COMMENT) {
+    const at = body.indexOf("STATUS:", cursor);
+    if (at < 0) break;
+    let j = at + "STATUS:".length;
+    while (j < body.length && (body[j] === " " || body[j] === "\t" || body[j] === "\n" || body[j] === "\r")) {
+      j += 1;
+    }
+    if (body[j] !== "{") {
+      cursor = at + "STATUS:".length;
+      continue;
+    }
+    const end = scanJsonObject(body, j);
+    if (end === null) {
+      cursor = at + "STATUS:".length;
+      continue;
+    }
+    const parsed = statusReportFromJson(body.slice(j, end), comment);
+    if (parsed) out.push(parsed);
+    cursor = end;
+  }
+  return out;
+}
+
+function statusReportFromJson(json: string, comment: StatusComment): StatusReport | null {
+  let value: unknown;
+  try {
+    value = JSON.parse(json);
+  } catch {
+    return null;
+  }
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const row = value as Record<string, unknown>;
+  if (row.v !== STATUS_VERSION) return null;
+  if (typeof row.num !== "string" || !STATUS_NUM.test(row.num.trim())) return null;
+  if (typeof row.seat !== "string") return null;
+  const seat = cleanSeat(row.seat);
+  if (!seat) return null;
+  if (!isAgentStatus(row.status)) return null;
+  if (row.note !== undefined && typeof row.note !== "string") return null;
+  const report: StatusReport = {
+    num: normNum(row.num.trim()),
+    seat,
+    seatKey: seat.toLowerCase(),
+    status: row.status,
+    updated: comment.updatedAt,
+    commentId: comment.id,
+    author: comment.login,
+    verified: true,
+  };
+  if (typeof row.note === "string" && row.note.trim()) {
+    report.note = row.note.trim().slice(0, 240);
+  }
+  return report;
+}
+
+/** Newest report per num. Later block in the same comment wins a full tie. */
+export function newestStatusByNum(reports: readonly StatusReport[]): Map<string, StatusReport> {
+  const out = new Map<string, StatusReport>();
+  for (const report of reports) {
+    const prev = out.get(report.num);
+    if (!prev || statusIsNewer(report, prev)) out.set(report.num, report);
+  }
+  return out;
+}
+
+function statusIsNewer(next: StatusReport, prev: StatusReport): boolean {
+  const nextMs = Date.parse(next.updated);
+  const prevMs = Date.parse(prev.updated);
+  if (nextMs !== prevMs) return nextMs > prevMs;
+  if (next.commentId !== prev.commentId) return next.commentId > prev.commentId;
+  return true;
+}
+
+/**
+ * Trusted comments only. Caps total reports and distinct seats
+ * so a comment flood cannot mint thousands of lanes.
+ */
+export function statusReportsFromComments(
+  comments: readonly StatusComment[],
+  now = Date.now(),
+): StatusReport[] {
+  const reports: StatusReport[] = [];
+  for (const comment of comments) reports.push(...parseStatusReports(comment, now));
+  const ranked = [...newestStatusByNum(reports).values()].sort((a, b) => {
+    const delta = Date.parse(b.updated) - Date.parse(a.updated);
+    if (delta !== 0) return delta;
+    return b.commentId - a.commentId;
+  });
+  const kept: StatusReport[] = [];
+  const seats = new Set<string>();
+  for (const report of ranked) {
+    if (kept.length >= MAX_STATUS_REPORTS) break;
+    if (!seats.has(report.seatKey) && seats.size >= MAX_SEAT_LANES) continue;
+    seats.add(report.seatKey);
+    kept.push(report);
+  }
+  return kept;
+}
+
+/**
+ * Open pull or a live work branch keeps the GitHub column.
+ * A settled pull keeps its column unless the comment's server
+ * time is strictly after that pull's merged_at / closed_at.
+ * Missing settle time fails closed: GitHub stands.
+ */
+export function statusBeatsSettled(
+  status: StatusReport | undefined,
+  live: { col: Column | null; openPull: boolean; branch: boolean; settledAt: number | null },
+): boolean {
+  if (!status) return false;
+  if (live.openPull || live.branch) return false;
+  if (live.col === null) return true;
+  if (live.settledAt === null) return false;
+  const at = Date.parse(status.updated);
+  return Number.isFinite(at) && at > live.settledAt;
+}
+
+/** Latest close/merge time, or null when any settled pull has no time. */
+export function settledAtOf(infos: readonly PullInfo[]): number | null {
+  let max = -Infinity;
+  let saw = false;
+  for (const info of infos) {
+    if (info.state === "open") continue;
+    const raw = info.merged ? info.mergedAt : info.closedAt;
+    if (!raw) return null;
+    const ms = Date.parse(raw);
+    if (!Number.isFinite(ms)) return null;
+    saw = true;
+    if (ms > max) max = ms;
+  }
+  return saw ? max : null;
+}
+
+/**
+ * Derived cards named by a STATUS comment. An open pull keeps
+ * the GitHub column. A card with no pulls keeps its column too.
+ * A merged pull keeps its column unless the comment is newer
+ * than merged_at. The seat is applied in every accepted case.
+ */
+export function applyStatusToDerived(
+  items: readonly DerivedCard[],
+  pulls: ReadonlyMap<number, PullInfo>,
+  statuses: ReadonlyMap<string, StatusReport>,
+): DerivedCard[] {
+  if (statuses.size === 0) return [...items];
+  return items.map((item) => {
+    if (!item.num) return item;
+    const status = statuses.get(normNum(item.num));
+    if (!status) return item;
+    const infos = item.prs.map((pr) => pulls.get(pr.number)).filter((info): info is PullInfo => Boolean(info));
+    const open = infos.some((info) => info.state === "open");
+    if (open || item.prs.length === 0) {
+      return { ...item, seat: status.seat, columnFrom: "github" as const };
+    }
+    const settledAt = settledAtOf(infos);
+    const at = Date.parse(status.updated);
+    if (settledAt === null || !Number.isFinite(at) || at <= settledAt) {
+      return { ...item, seat: status.seat, columnFrom: "github" as const };
+    }
+    return {
+      ...item,
+      col: columnForAgentStatus(status.status),
+      note: status.note,
+      seat: status.seat,
+      columnFrom: "seat" as const,
+    };
+  });
+}

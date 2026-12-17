@@ -134,6 +134,8 @@ export function parseGithubPull(
     draft: o.draft === true,
     merged: typeof o.merged_at === "string" && o.merged_at.length > 0,
   };
+  if (typeof o.merged_at === "string" && o.merged_at.length > 0) info.mergedAt = o.merged_at;
+  if (typeof o.closed_at === "string" && o.closed_at.length > 0) info.closedAt = o.closed_at;
   if (typeof o.title === "string") info.title = o.title;
   if (headRef !== undefined) info.headRef = headRef;
   const labels = parseLabelNames(o.labels);
@@ -200,10 +202,13 @@ export function parseGithubIssues(payload: unknown): Map<number, IssueInfo> {
   return out;
 }
 
-/** One issue-comment row the STATUS parser can read. Rows without a body are skipped. */
+/** One issue-comment row the STATUS parser can read. Rows without a body or server time are skipped. */
 export interface IssueCommentRow {
   id: number;
   body: string;
+  updatedAt: string;
+  login: string;
+  association: string;
 }
 
 export function parseIssueComments(payload: unknown): IssueCommentRow[] {
@@ -213,7 +218,14 @@ export function parseIssueComments(payload: unknown): IssueCommentRow[] {
     if (!row || typeof row !== "object") continue;
     const o = row as Record<string, unknown>;
     if (typeof o.id !== "number" || typeof o.body !== "string" || o.body.length === 0) continue;
-    out.push({ id: o.id, body: o.body });
+    if (typeof o.updated_at !== "string" || o.updated_at.length === 0) continue;
+    const user = o.user;
+    const login =
+      typeof user === "object" && user !== null && typeof (user as { login?: unknown }).login === "string"
+        ? (user as { login: string }).login
+        : "";
+    const association = typeof o.author_association === "string" ? o.author_association : "";
+    out.push({ id: o.id, body: o.body, updatedAt: o.updated_at, login, association });
   }
   return out;
 }
@@ -236,7 +248,7 @@ export function parseGithubBranches(payload: unknown): Set<string> {
 /* Session cache (sessionStorage, 5 minutes)                           */
 /* ------------------------------------------------------------------ */
 
-export const KANBAN_LIVE_CACHE_KEY = "meridian-kanban-live:v7";
+export const KANBAN_LIVE_CACHE_KEY = "meridian-kanban-live:v8";
 export const KANBAN_LIVE_CACHE_TTL_MS = 5 * 60_000;
 
 /* ------------------------------------------------------------------ */
@@ -368,6 +380,7 @@ function isStatusReport(value: unknown): value is StatusReport {
     return false;
   }
   if (typeof p.updated !== "string" || typeof p.commentId !== "number") return false;
+  if (typeof p.author !== "string" || p.verified !== true) return false;
   if (p.note !== undefined && typeof p.note !== "string") return false;
   return true;
 }
@@ -386,6 +399,8 @@ function isPullInfo(value: unknown): value is PullInfo {
   }
   if (p.title !== undefined && typeof p.title !== "string") return false;
   if (p.headRef !== undefined && typeof p.headRef !== "string") return false;
+  if (p.mergedAt !== undefined && typeof p.mergedAt !== "string") return false;
+  if (p.closedAt !== undefined && typeof p.closedAt !== "string") return false;
   if (
     p.labels !== undefined &&
     !(Array.isArray(p.labels) && p.labels.every((label) => typeof label === "string"))
@@ -698,11 +713,15 @@ async function fetchIssues(
  */
 async function fetchStatusComments(
   options: FetchKanbanLiveOptions,
+  now: number,
 ): Promise<{ statuses: StatusReport[]; unavailable: boolean }> {
   try {
     const payload = await fetchViaPort(options.commentsUrl ?? GITHUB_ISSUE_COMMENTS_URL);
     if (!Array.isArray(payload)) return { statuses: [], unavailable: true };
-    return { statuses: statusReportsFromComments(parseIssueComments(payload)), unavailable: false };
+    return {
+      statuses: statusReportsFromComments(parseIssueComments(payload), now),
+      unavailable: false,
+    };
   } catch {
     return { statuses: [], unavailable: true };
   }
@@ -737,7 +756,7 @@ async function fetchKanbanLiveOutcome(
       if (!Array.isArray(branchesPayload)) return { kind: "failed" };
 
       const { issues, unavailable: issuesUnavailable } = await fetchIssues(options);
-      const { statuses, unavailable: statusesUnavailable } = await fetchStatusComments(options);
+      const { statuses, unavailable: statusesUnavailable } = await fetchStatusComments(options, now);
 
       let pulls = fastPulls;
       if (recentPayload.length >= 100) {

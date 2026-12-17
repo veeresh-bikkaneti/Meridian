@@ -5,15 +5,37 @@ import {
   applyStatusToDerived,
   columnForAgentStatus,
   newestStatusByNum,
-  parseStatusReports,
+  parseStatusReports as parseStatus,
   seatLanes,
   statusOnlyCards,
   storyRollup,
   type DerivedCard,
   type PullInfo,
+  type StatusComment,
   type StatusReport,
   type Subtask,
 } from "./kanban-data.ts";
+
+const NOW = Date.parse("2026-12-31T00:00:00.000Z");
+
+function owned(
+  body: string,
+  commentId = 1,
+  updatedAt = "2026-12-17T16:00:00.000Z",
+  association = "OWNER",
+  login = "veeresh-bikkaneti",
+): StatusReport[] {
+  return parseStatus(
+    {
+      id: commentId,
+      body: body.replaceAll("STATUS: {", 'STATUS: {"v":1,'),
+      updatedAt,
+      login,
+      association,
+    } satisfies StatusComment,
+    NOW,
+  );
+}
 
 function makeSubtask(overrides: Partial<Subtask> = {}): Subtask {
   return {
@@ -50,8 +72,8 @@ function pullsOf(...entries: [number, Partial<PullInfo>][]): Map<number, PullInf
   );
 }
 
-function statusMap(body: string, commentId = 1): Map<string, StatusReport> {
-  return newestStatusByNum(parseStatusReports(body, commentId));
+function statusMap(body: string, commentId = 1, updatedAt = "2026-12-17T16:00:00.000Z"): Map<string, StatusReport> {
+  return newestStatusByNum(owned(body, commentId, updatedAt));
 }
 
 const PROBE =
@@ -59,7 +81,7 @@ const PROBE =
 
 describe("parseStatusReports", () => {
   it("reads the contract example and maps the column", () => {
-    const [report] = parseStatusReports(
+    const [report] = owned(
       'note before\nSTATUS: {"num":"FW-09.12","seat":"Educator","status":"in-progress","note":"content accurate","updated":"2026-12-17T15:04:00.000Z"}',
       4,
     );
@@ -75,7 +97,7 @@ describe("parseStatusReports", () => {
   });
 
   it("skips malformed blocks and keeps a later valid one", () => {
-    const reports = parseStatusReports(
+    const reports = owned(
       'STATUS: {"num":"nope","seat":"X","status":"nope","updated":"nope"}\nSTATUS: not-json\nSTATUS: {"num":"td-08.1","seat":" blackbox ","status":"review","updated":"2026-12-17T16:00:00Z"}',
     );
     assert.equal(reports.length, 1);
@@ -85,11 +107,11 @@ describe("parseStatusReports", () => {
   });
 
   it("newest updated wins, then the higher comment id", () => {
-    const older = parseStatusReports(
+    const older = owned(
       'STATUS: {"num":"FW-09.12","seat":"Educator","status":"in-progress","updated":"2026-12-01T00:00:00Z"}',
       1,
     );
-    const newer = parseStatusReports(
+    const newer = owned(
       'STATUS: {"num":"fw-09.12","seat":"educator","status":"done","note":"checked","updated":"2026-12-17T00:00:00Z"}',
       2,
     );
@@ -98,15 +120,38 @@ describe("parseStatusReports", () => {
     assert.equal(map.get("FW-09.12")?.status, "done");
     assert.equal(map.get("FW-09.12")?.seat, "educator");
 
-    const tieA = parseStatusReports(
+    const tieA = owned(
       'STATUS: {"num":"TD-02.2","seat":"Backend","status":"blocked","updated":"2026-12-17T00:00:00Z"}',
       5,
     );
-    const tieB = parseStatusReports(
+    const tieB = owned(
       'STATUS: {"num":"TD-02.2","seat":"Game Tester","status":"review","updated":"2026-12-17T00:00:00Z"}',
       9,
     );
     assert.equal(newestStatusByNum([...tieA, ...tieB]).get("TD-02.2")?.seat, "Game Tester");
+  });
+
+  it("keeps a brace inside a note and a later block after an unclosed one", () => {
+    const reports = owned(
+      'STATUS: {"num":"TD-08.1","seat":"Blackbox","status":"in-progress","note":"fixed } brace"}\nSTATUS: {"num":"TD-01.1","seat":"Backend","status":"blocked"}',
+    );
+    assert.equal(reports.length, 2);
+    assert.equal(reports[0].note, "fixed } brace");
+    assert.equal(reports[1].num, "TD-01.1");
+    const later = owned(
+      'STATUS: {"num":"TD-02.2","seat":"Backend","status":"done"\nSTATUS: {"num":"FW-09.12","seat":"Educator","status":"in-progress"}',
+    );
+    assert.equal(later.length, 1);
+    assert.equal(later[0].num, "FW-09.12");
+  });
+
+  it("drops an untrusted author, a Default seat, and a future server time", () => {
+    assert.equal(owned(PROBE, 1, "2026-12-17T16:00:00.000Z", "NONE", "stranger").length, 0);
+    assert.equal(
+      owned('STATUS: {"num":"TD-08.1","seat":"Default","status":"done"}').length,
+      0,
+    );
+    assert.equal(owned(PROBE, 1, "9999-01-01T00:00:00.000Z").length, 0);
   });
 });
 
@@ -179,22 +224,54 @@ describe("applyOverlay STATUS comments", () => {
           ],
         }),
       ],
-      pullsOf([574, { state: "closed", merged: true, draft: false }]),
+      pullsOf([574, { state: "closed", merged: true, draft: false, mergedAt: "2026-12-01T00:00:00.000Z" }]),
       new Set(),
       statusMap(PROBE),
     );
     assert.equal(out.col, "In progress");
     assert.equal(out.seat, "Blackbox");
     assert.equal(out.note, "validation probe");
+    assert.equal(out.columnFrom, "seat");
+  });
+
+  it("a stale or undated STATUS does not beat a merged pull", () => {
+    const sub = makeSubtask({
+      num: "TD-08.1",
+      col: "Done",
+      prs: [
+        {
+          number: 574,
+          role: "closes",
+          href: "https://github.com/veeresh-bikkaneti/Meridian/pull/574",
+        },
+      ],
+    });
+    const [stale] = applyOverlay(
+      [sub],
+      pullsOf([574, { state: "closed", merged: true, draft: false, mergedAt: "2026-12-20T00:00:00.000Z" }]),
+      new Set(),
+      statusMap(PROBE, 1, "2026-12-17T16:00:00.000Z"),
+    );
+    assert.equal(stale.col, "Done");
+    assert.equal(stale.columnFrom, "github");
+    assert.equal(stale.seat, "Blackbox");
+    const [undated] = applyOverlay(
+      [sub],
+      pullsOf([574, { state: "closed", merged: true, draft: false }]),
+      new Set(),
+      statusMap(PROBE),
+    );
+    assert.equal(undated.col, "Done");
+    assert.equal(undated.columnFrom, "github");
   });
 
   it("rolls a story up from seats that report on their own", () => {
     const statuses = newestStatusByNum([
-      ...parseStatusReports(
+      ...owned(
         'STATUS: {"num":"FW-09.1","seat":"Educator","status":"done","note":"checked","updated":"2026-12-17T15:00:00Z"}',
         1,
       ),
-      ...parseStatusReports(
+      ...owned(
         'STATUS: {"num":"FW-09.2","seat":"Frontend","status":"in-progress","note":"building","updated":"2026-12-17T15:01:00Z"}',
         2,
       ),
@@ -253,17 +330,17 @@ describe("seat lanes and status-only cards", () => {
       unnumbered: false,
     };
     const statuses = newestStatusByNum([
-      ...parseStatusReports(
+      ...owned(
         'STATUS: {"num":"TD-01.1","seat":"Backend","status":"blocked","updated":"2026-12-17T15:00:00Z"}',
         1,
       ),
-      ...parseStatusReports(PROBE, 2),
+      ...owned(PROBE, 2),
     ]);
     const [kept, moved] = applyStatusToDerived(
       [open, merged],
       pullsOf(
         [10, { state: "open", draft: false, merged: false }],
-        [574, { state: "closed", merged: true, draft: false }],
+        [574, { state: "closed", merged: true, draft: false, mergedAt: "2026-12-01T00:00:00.000Z" }],
       ),
       statuses,
     );

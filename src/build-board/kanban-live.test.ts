@@ -372,7 +372,7 @@ describe("fetchKanbanLive — fast tier", () => {
     }
   });
 
-  it("writes and reads the v7 cache, including title, headRef, issues and statuses", async () => {
+  it("writes and reads the v8 cache, including title, headRef, issues and statuses", async () => {
     const storage = memoryStorage();
     const stub = stubGlobalFetch((url) => {
       if (url.includes("/branches")) return { status: 200, body: branchesBody };
@@ -406,7 +406,7 @@ describe("fetchKanbanLive — fast tier", () => {
       assert.equal(state.issuesUnavailable, false);
       assert.equal(stub.calls.length, 4);
       const raw = storage.map.get(KANBAN_LIVE_CACHE_KEY);
-      assert.equal(KANBAN_LIVE_CACHE_KEY, "meridian-kanban-live:v7");
+      assert.equal(KANBAN_LIVE_CACHE_KEY, "meridian-kanban-live:v8");
       assert.ok(raw);
       assert.equal(raw.includes("phase1/ports-part-b"), true);
       assert.equal(storage.map.has("meridian-kanban-live:v5"), false);
@@ -1197,12 +1197,27 @@ describe("startKanbanPolling (TD-08.7)", () => {
 describe("parseIssueComments", () => {
   it("keeps rows with an id and a body, and drops the rest", () => {
     const rows = parseIssueComments([
-      { id: 1, body: "STATUS: {}" },
+      {
+        id: 1,
+        body: "STATUS: {}",
+        updated_at: "2026-12-17T16:00:00Z",
+        user: { login: "veeresh-bikkaneti" },
+        author_association: "OWNER",
+      },
       { id: 2, body: "" },
       { body: "no id" },
+      { id: 3, body: "no time" },
       null,
     ]);
-    assert.deepEqual(rows, [{ id: 1, body: "STATUS: {}" }]);
+    assert.deepEqual(rows, [
+      {
+        id: 1,
+        body: "STATUS: {}",
+        updatedAt: "2026-12-17T16:00:00Z",
+        login: "veeresh-bikkaneti",
+        association: "OWNER",
+      },
+    ]);
     assert.deepEqual(parseIssueComments({ message: "nope" }), []);
   });
 });
@@ -1216,7 +1231,10 @@ describe("fetchKanbanLive — STATUS comments", () => {
           body: [
             {
               id: 42,
-              body: 'STATUS: {"num":"TD-08.1","seat":"Blackbox","status":"in-progress","note":"validation probe","updated":"2026-12-17T16:00:00.000Z"}',
+              body: 'STATUS: {"v":1,"num":"TD-08.1","seat":"Blackbox","status":"in-progress","note":"validation probe","updated":"2020-01-01T00:00:00.000Z"}',
+              updated_at: "1970-01-01T00:00:05.000Z",
+              user: { login: "veeresh-bikkaneti" },
+              author_association: "OWNER",
             },
           ],
         };

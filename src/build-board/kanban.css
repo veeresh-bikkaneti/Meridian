@@ -220,9 +220,10 @@
 }
 
 /* Board + seat swimlanes. Five columns of min 200 px need about
- * 1,050 px, so at every narrower width the board scrolls
- * horizontally INSIDE .kb-board (the page itself never does).
- * Each seat is a horizontal row; Default is always first. */
+ * 1,050 px, so at every narrower width each seat row scrolls
+ * horizontally inside .kb-swimlane-scroll. The seat label stays
+ * outside that scroller, so it does not slide off at 390 px.
+ * Default is always first. */
 
 .build-board .kb-board {
   display: flex;
@@ -230,14 +231,24 @@
   gap: 14px;
   align-items: stretch;
   max-width: 100%;
+  padding-bottom: 10px;
+}
+
+.build-board .kb-board:focus {
+  outline: 2px solid var(--hv5-line-warm);
+  outline-offset: 2px;
+}
+
+.build-board .kb-swimlane-scroll {
+  max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  padding-bottom: 10px;
   scrollbar-width: thin;
   scrollbar-color: var(--hv5-line-warm) transparent;
 }
 
-.build-board .kb-board::-webkit-scrollbar {
+.build-board .kb-board::-webkit-scrollbar,
+.build-board .kb-swimlane-scroll::-webkit-scrollbar {
   height: 8px;
 }
 
@@ -260,6 +271,10 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--hv5-paper, transparent);
 }
 
 .build-board .kb-swimlane-label span {
@@ -290,7 +305,14 @@
   scroll-snap-align: start;
 }
 
-.build-board .kb-col h2 {
+.build-board .kb-col-quiet {
+  min-height: 0;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.build-board .kb-col h2,
+.build-board .kb-col h3 {
   font-family: var(--hv5-display);
   font-weight: 600;
   font-size: 15px;
@@ -301,7 +323,8 @@
   align-items: center;
 }
 
-.build-board .kb-col h2 span {
+.build-board .kb-col h2 span,
+.build-board .kb-col h3 span {
   font-family: var(--hv5-body);
   font-weight: 600;
   font-size: 12px;
@@ -668,7 +691,7 @@
     height: 48px;
   }
 
-  .build-board .kb-board,
+  .build-board .kb-swimlane-scroll,
   .build-board .kb-swimlane-cols {
     scroll-snap-type: x mandatory;
   }
