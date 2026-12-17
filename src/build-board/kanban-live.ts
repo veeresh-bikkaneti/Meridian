@@ -40,9 +40,11 @@ import {
 import {
   issueHtmlUrl,
   loadSnapshot,
+  statusReportsFromComments,
   type IssueInfo,
   type PullInfo,
   type Snapshot,
+  type StatusReport,
 } from "./kanban-data.ts";
 
 /* ------------------------------------------------------------------ */
@@ -95,6 +97,9 @@ export const GITHUB_RECENT_PULLS_URL =
   `${GITHUB_REPO_API}/pulls?state=all&sort=updated&direction=desc&per_page=100`;
 export const GITHUB_ISSUES_URL =
   `${GITHUB_REPO_API}/issues?labels=bug&state=open&per_page=100`;
+/** Recent issue comments, newest first. STATUS reports are parsed from these. */
+export const GITHUB_ISSUE_COMMENTS_URL =
+  `${GITHUB_REPO_API}/issues/comments?per_page=100&sort=updated&direction=desc`;
 
 /** The pulls list URL for one deep-tier page (pages 2..5). */
 export function githubPullsPageUrl(page: number): string {
@@ -195,6 +200,24 @@ export function parseGithubIssues(payload: unknown): Map<number, IssueInfo> {
   return out;
 }
 
+/** One issue-comment row the STATUS parser can read. Rows without a body are skipped. */
+export interface IssueCommentRow {
+  id: number;
+  body: string;
+}
+
+export function parseIssueComments(payload: unknown): IssueCommentRow[] {
+  if (!Array.isArray(payload)) return [];
+  const out: IssueCommentRow[] = [];
+  for (const row of payload) {
+    if (!row || typeof row !== "object") continue;
+    const o = row as Record<string, unknown>;
+    if (typeof o.id !== "number" || typeof o.body !== "string" || o.body.length === 0) continue;
+    out.push({ id: o.id, body: o.body });
+  }
+  return out;
+}
+
 /** Parse the GitHub branches payload into the set of branch names. */
 export function parseGithubBranches(payload: unknown): Set<string> {
   const out = new Set<string>();
@@ -213,7 +236,7 @@ export function parseGithubBranches(payload: unknown): Set<string> {
 /* Session cache (sessionStorage, 5 minutes)                           */
 /* ------------------------------------------------------------------ */
 
-export const KANBAN_LIVE_CACHE_KEY = "meridian-kanban-live:v6";
+export const KANBAN_LIVE_CACHE_KEY = "meridian-kanban-live:v7";
 export const KANBAN_LIVE_CACHE_TTL_MS = 5 * 60_000;
 
 /* ------------------------------------------------------------------ */
@@ -298,6 +321,10 @@ export interface KanbanLiveState {
   issues: ReadonlyMap<number, IssueInfo>;
   /** The issues call failed: the board is live, the bug list is not. */
   issuesUnavailable: boolean;
+  /** Newest STATUS report per num. Empty when the comment fetch failed or none parsed. */
+  statuses: StatusReport[];
+  /** The comment call failed: the board is live, seat reports are not. */
+  statusesUnavailable: boolean;
   fetchedAt: number;
 }
 
@@ -307,6 +334,8 @@ interface LiveCache {
   branches: string[];
   issues: [number, IssueInfo][];
   issuesUnavailable: boolean;
+  statuses: StatusReport[];
+  statusesUnavailable: boolean;
 }
 
 function isIssueInfo(value: unknown): value is IssueInfo {
@@ -321,6 +350,25 @@ function isIssueInfo(value: unknown): value is IssueInfo {
   ) {
     return false;
   }
+  return true;
+}
+
+function isStatusReport(value: unknown): value is StatusReport {
+  if (!value || typeof value !== "object") return false;
+  const p = value as StatusReport;
+  if (typeof p.num !== "string" || typeof p.seat !== "string" || typeof p.seatKey !== "string") {
+    return false;
+  }
+  if (
+    p.status !== "in-progress" &&
+    p.status !== "blocked" &&
+    p.status !== "review" &&
+    p.status !== "done"
+  ) {
+    return false;
+  }
+  if (typeof p.updated !== "string" || typeof p.commentId !== "number") return false;
+  if (p.note !== undefined && typeof p.note !== "string") return false;
   return true;
 }
 
@@ -381,11 +429,15 @@ function readLiveCache(
       }
     }
     if (typeof parsed.issuesUnavailable !== "boolean") return null;
+    if (!Array.isArray(parsed.statuses) || !parsed.statuses.every(isStatusReport)) return null;
+    if (typeof parsed.statusesUnavailable !== "boolean") return null;
     return {
       pulls: new Map(parsed.pulls),
       branches: new Set(parsed.branches),
       issues: new Map(parsed.issues),
       issuesUnavailable: parsed.issuesUnavailable,
+      statuses: parsed.statuses,
+      statusesUnavailable: parsed.statusesUnavailable,
       fetchedAt: parsed.fetchedAt,
     };
   } catch {
@@ -403,6 +455,8 @@ function writeLiveCache(storage: KeyValueStorage | null | undefined, state: Kanb
       branches: [...state.branches],
       issues: [...state.issues.entries()],
       issuesUnavailable: state.issuesUnavailable,
+      statuses: state.statuses,
+      statusesUnavailable: state.statusesUnavailable,
     };
     store.setItem(KANBAN_LIVE_CACHE_KEY, JSON.stringify(cache));
   } catch {
@@ -527,6 +581,8 @@ export interface FetchKanbanLiveOptions {
   recentPullsUrl?: string;
   branchesUrl?: string;
   issuesUrl?: string;
+  /** Recent issue comments. Defaults to GITHUB_ISSUE_COMMENTS_URL. */
+  commentsUrl?: string;
 }
 
 /** The detailed outcome of one fetch sequence, for the rate-limit signal. */
@@ -636,6 +692,23 @@ async function fetchIssues(
 }
 
 /**
+ * Newest STATUS reports from the recent comment page. A failure
+ * never fails the live check: the board renders and seat
+ * reports stay empty until the next poll.
+ */
+async function fetchStatusComments(
+  options: FetchKanbanLiveOptions,
+): Promise<{ statuses: StatusReport[]; unavailable: boolean }> {
+  try {
+    const payload = await fetchViaPort(options.commentsUrl ?? GITHUB_ISSUE_COMMENTS_URL);
+    if (!Array.isArray(payload)) return { statuses: [], unavailable: true };
+    return { statuses: statusReportsFromComments(parseIssueComments(payload)), unavailable: false };
+  } catch {
+    return { statuses: [], unavailable: true };
+  }
+}
+
+/**
  * The live check, in two tiers: the fast tier (the newest pulls
  * page, the branches page, and the open `bug` issues page) must
  * succeed on pulls and branches or the whole check fails; the
@@ -664,6 +737,7 @@ async function fetchKanbanLiveOutcome(
       if (!Array.isArray(branchesPayload)) return { kind: "failed" };
 
       const { issues, unavailable: issuesUnavailable } = await fetchIssues(options);
+      const { statuses, unavailable: statusesUnavailable } = await fetchStatusComments(options);
 
       let pulls = fastPulls;
       if (recentPayload.length >= 100) {
@@ -677,6 +751,8 @@ async function fetchKanbanLiveOutcome(
         branches: parseGithubBranches(branchesPayload),
         issues,
         issuesUnavailable,
+        statuses,
+        statusesUnavailable,
         fetchedAt: now,
       };
       writeLiveCache(options.storage, state);

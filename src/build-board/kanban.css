@@ -219,21 +219,19 @@
   color: var(--hv5-card);
 }
 
-/* Board + columns. Fix 4: five columns of min 200 px need about
+/* Board + seat swimlanes. Five columns of min 200 px need about
  * 1,050 px, so at every narrower width the board scrolls
- * horizontally INSIDE this container (snap + a styled, always
- * visible scrollbar as the affordance) and the page itself
- * never scrolls sideways. */
+ * horizontally INSIDE .kb-board (the page itself never does).
+ * Each seat is a horizontal row; Default is always first. */
 
 .build-board .kb-board {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(200px, 1fr));
-  gap: 12px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
   padding-bottom: 10px;
   scrollbar-width: thin;
   scrollbar-color: var(--hv5-line-warm) transparent;
@@ -250,6 +248,36 @@
 
 .build-board .kb-board::-webkit-scrollbar-track {
   background: transparent;
+}
+
+.build-board .kb-swimlane-label {
+  font-family: var(--hv5-display);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
+  margin: 2px 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.build-board .kb-swimlane-label span {
+  font-family: var(--hv5-body);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  background: var(--hv5-line);
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+
+.build-board .kb-swimlane-cols {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(200px, 1fr));
+  gap: 12px;
+  align-items: start;
+  min-width: 1050px;
 }
 
 .build-board .kb-col {
@@ -640,7 +668,8 @@
     height: 48px;
   }
 
-  .build-board .kb-board {
+  .build-board .kb-board,
+  .build-board .kb-swimlane-cols {
     scroll-snap-type: x mandatory;
   }
 

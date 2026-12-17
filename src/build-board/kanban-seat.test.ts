@@ -1,0 +1,292 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import {
+  applyOverlay,
+  applyStatusToDerived,
+  columnForAgentStatus,
+  newestStatusByNum,
+  parseStatusReports,
+  seatLanes,
+  statusOnlyCards,
+  storyRollup,
+  type DerivedCard,
+  type PullInfo,
+  type StatusReport,
+  type Subtask,
+} from "./kanban-data.ts";
+
+function makeSubtask(overrides: Partial<Subtask> = {}): Subtask {
+  return {
+    id: "story.task",
+    story: "story",
+    lane: "architecture",
+    title: "Task",
+    col: "Backlog",
+    phase: null,
+    prompt: null,
+    owner: "unassigned",
+    owns: [],
+    ownsStatus: "known",
+    ownsNote: null,
+    dependsOn: [],
+    blockedBy: null,
+    gate: null,
+    prs: [],
+    issues: [],
+    branches: [],
+    evidence: "",
+    v1: { index: 0, id: "task", title: "Task", dep: "" },
+    num: "TD-01.1",
+    ...overrides,
+  };
+}
+
+function pullsOf(...entries: [number, Partial<PullInfo>][]): Map<number, PullInfo> {
+  return new Map(
+    entries.map(([number, info]) => [
+      number,
+      { state: "open", draft: false, merged: false, ...info } as PullInfo,
+    ]),
+  );
+}
+
+function statusMap(body: string, commentId = 1): Map<string, StatusReport> {
+  return newestStatusByNum(parseStatusReports(body, commentId));
+}
+
+const PROBE =
+  'STATUS: {"num":"TD-08.1","seat":"Blackbox","status":"in-progress","note":"validation probe","updated":"2026-12-17T16:00:00.000Z"}';
+
+describe("parseStatusReports", () => {
+  it("reads the contract example and maps the column", () => {
+    const [report] = parseStatusReports(
+      'note before\nSTATUS: {"num":"FW-09.12","seat":"Educator","status":"in-progress","note":"content accurate","updated":"2026-12-17T15:04:00.000Z"}',
+      4,
+    );
+    assert.equal(report.num, "FW-09.12");
+    assert.equal(report.seat, "Educator");
+    assert.equal(report.seatKey, "educator");
+    assert.equal(report.note, "content accurate");
+    assert.equal(report.commentId, 4);
+    assert.equal(columnForAgentStatus(report.status), "In progress");
+    assert.equal(columnForAgentStatus("blocked"), "Blocked");
+    assert.equal(columnForAgentStatus("review"), "In review");
+    assert.equal(columnForAgentStatus("done"), "Done");
+  });
+
+  it("skips malformed blocks and keeps a later valid one", () => {
+    const reports = parseStatusReports(
+      'STATUS: {"num":"nope","seat":"X","status":"nope","updated":"nope"}\nSTATUS: not-json\nSTATUS: {"num":"td-08.1","seat":" blackbox ","status":"review","updated":"2026-12-17T16:00:00Z"}',
+    );
+    assert.equal(reports.length, 1);
+    assert.equal(reports[0].num, "TD-08.1");
+    assert.equal(reports[0].seat, "blackbox");
+    assert.equal(reports[0].status, "review");
+  });
+
+  it("newest updated wins, then the higher comment id", () => {
+    const older = parseStatusReports(
+      'STATUS: {"num":"FW-09.12","seat":"Educator","status":"in-progress","updated":"2026-12-01T00:00:00Z"}',
+      1,
+    );
+    const newer = parseStatusReports(
+      'STATUS: {"num":"fw-09.12","seat":"educator","status":"done","note":"checked","updated":"2026-12-17T00:00:00Z"}',
+      2,
+    );
+    const map = newestStatusByNum([...older, ...newer]);
+    assert.equal(map.size, 1);
+    assert.equal(map.get("FW-09.12")?.status, "done");
+    assert.equal(map.get("FW-09.12")?.seat, "educator");
+
+    const tieA = parseStatusReports(
+      'STATUS: {"num":"TD-02.2","seat":"Backend","status":"blocked","updated":"2026-12-17T00:00:00Z"}',
+      5,
+    );
+    const tieB = parseStatusReports(
+      'STATUS: {"num":"TD-02.2","seat":"Game Tester","status":"review","updated":"2026-12-17T00:00:00Z"}',
+      9,
+    );
+    assert.equal(newestStatusByNum([...tieA, ...tieB]).get("TD-02.2")?.seat, "Game Tester");
+  });
+});
+
+describe("applyOverlay STATUS comments", () => {
+  it("moves a subtask with no PR and no branch", () => {
+    const [out] = applyOverlay(
+      [makeSubtask({ num: "FW-09.12", col: "Backlog" })],
+      new Map(),
+      new Set(),
+      statusMap(
+        'STATUS: {"num":"FW-09.12","seat":"Educator","status":"in-progress","note":"content accurate","updated":"2026-12-17T15:04:00.000Z"}',
+      ),
+    );
+    assert.equal(out.col, "In progress");
+    assert.equal(out.seat, "Educator");
+    assert.equal(out.note, "content accurate");
+  });
+
+  it("an open pull keeps the GitHub column and still records the seat", () => {
+    const [out] = applyOverlay(
+      [
+        makeSubtask({
+          num: "TD-01.1",
+          col: "Backlog",
+          prs: [{ number: 10, role: "closes", href: "https://example.test/10" }],
+        }),
+      ],
+      pullsOf([10, { state: "open", draft: false, merged: false }]),
+      new Set(),
+      statusMap(
+        'STATUS: {"num":"TD-01.1","seat":"Backend","status":"blocked","note":"waiting","updated":"2026-12-17T15:00:00Z"}',
+      ),
+    );
+    assert.equal(out.col, "In review");
+    assert.equal(out.seat, "Backend");
+    assert.notEqual(out.note, "waiting");
+  });
+
+  it("a live work branch beats the status column", () => {
+    const [out] = applyOverlay(
+      [
+        makeSubtask({
+          num: "TD-02.1",
+          col: "Backlog",
+          branches: [{ name: "feat/td-02.1", role: "work", match: "exact", href: null }],
+        }),
+      ],
+      new Map(),
+      new Set(["feat/td-02.1"]),
+      statusMap(
+        'STATUS: {"num":"TD-02.1","seat":"Code Review","status":"done","updated":"2026-12-17T15:00:00Z"}',
+      ),
+    );
+    assert.equal(out.col, "In progress");
+    assert.equal(out.seat, "Code Review");
+  });
+
+  it("a merged pull does not beat a newer STATUS", () => {
+    const [out] = applyOverlay(
+      [
+        makeSubtask({
+          num: "TD-08.1",
+          col: "Done",
+          prs: [
+            {
+              number: 574,
+              role: "closes",
+              href: "https://github.com/veeresh-bikkaneti/Meridian/pull/574",
+            },
+          ],
+        }),
+      ],
+      pullsOf([574, { state: "closed", merged: true, draft: false }]),
+      new Set(),
+      statusMap(PROBE),
+    );
+    assert.equal(out.col, "In progress");
+    assert.equal(out.seat, "Blackbox");
+    assert.equal(out.note, "validation probe");
+  });
+
+  it("rolls a story up from seats that report on their own", () => {
+    const statuses = newestStatusByNum([
+      ...parseStatusReports(
+        'STATUS: {"num":"FW-09.1","seat":"Educator","status":"done","note":"checked","updated":"2026-12-17T15:00:00Z"}',
+        1,
+      ),
+      ...parseStatusReports(
+        'STATUS: {"num":"FW-09.2","seat":"Frontend","status":"in-progress","note":"building","updated":"2026-12-17T15:01:00Z"}',
+        2,
+      ),
+    ]);
+    const out = applyOverlay(
+      [
+        makeSubtask({ id: "a", num: "FW-09.1", story: "fw-09", col: "Backlog" }),
+        makeSubtask({ id: "b", num: "FW-09.2", story: "fw-09", col: "Backlog" }),
+      ],
+      new Map(),
+      new Set(),
+      statuses,
+    );
+    const byId = new Map(out.map((sub) => [sub.id, sub]));
+    const rollup = storyRollup({ subtasks: ["a", "b"] }, byId);
+    assert.equal(byId.get("a")?.col, "Done");
+    assert.equal(byId.get("a")?.seat, "Educator");
+    assert.equal(byId.get("b")?.col, "In progress");
+    assert.equal(byId.get("b")?.seat, "Frontend");
+    assert.equal(rollup.col, "In progress");
+    assert.equal(rollup.done, 1);
+    assert.equal(rollup.total, 2);
+  });
+});
+
+describe("seat lanes and status-only cards", () => {
+  it("puts Default first and folds seat case", () => {
+    const lanes = seatLanes(["Frontend", "educator", "Educator"]);
+    assert.deepEqual(
+      lanes.map((lane) => lane.key),
+      ["", "educator", "frontend"],
+    );
+    assert.equal(lanes[0].label, "Default");
+    assert.equal(lanes[1].label, "educator");
+  });
+
+  it("keeps an open derived card's column and moves a merged one", () => {
+    const open: DerivedCard = {
+      id: "TD-01.1",
+      num: "TD-01.1",
+      title: "Open work",
+      lane: "tech-debt",
+      col: "In review",
+      prs: [{ number: 10, role: "closes", href: "https://example.test/10" }],
+      seatTags: [],
+      unnumbered: false,
+    };
+    const merged: DerivedCard = {
+      id: "TD-08.1",
+      num: "TD-08.1",
+      title: "Live build kanban",
+      lane: "product",
+      col: "Done",
+      prs: [{ number: 574, role: "closes", href: "https://example.test/574" }],
+      seatTags: [],
+      unnumbered: false,
+    };
+    const statuses = newestStatusByNum([
+      ...parseStatusReports(
+        'STATUS: {"num":"TD-01.1","seat":"Backend","status":"blocked","updated":"2026-12-17T15:00:00Z"}',
+        1,
+      ),
+      ...parseStatusReports(PROBE, 2),
+    ]);
+    const [kept, moved] = applyStatusToDerived(
+      [open, merged],
+      pullsOf(
+        [10, { state: "open", draft: false, merged: false }],
+        [574, { state: "closed", merged: true, draft: false }],
+      ),
+      statuses,
+    );
+    assert.equal(kept.col, "In review");
+    assert.equal(kept.seat, "Backend");
+    assert.equal(moved.col, "In progress");
+    assert.equal(moved.seat, "Blackbox");
+  });
+
+  it("builds a card when the num is not on the ledger or a pull", () => {
+    const cards = statusOnlyCards(
+      statusMap(
+        'STATUS: {"num":"FW-11.4","seat":"Game Tester","status":"blocked","note":"save bug","updated":"2026-12-17T15:00:00Z"}',
+      ),
+      [makeSubtask()],
+      [],
+      null,
+    );
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0].num, "FW-11.4");
+    assert.equal(cards[0].col, "Blocked");
+    assert.equal(cards[0].seat, "Game Tester");
+    assert.equal(cards[0].lane, "product");
+    assert.equal(cards[0].title, "save bug");
+  });
+});

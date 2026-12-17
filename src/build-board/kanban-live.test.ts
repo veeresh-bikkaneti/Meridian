@@ -20,6 +20,7 @@ import {
   parseGithubIssues,
   parseGithubPull,
   parseGithubPulls,
+  parseIssueComments,
   parseLabelNames,
   refreshKanbanLive,
   shouldRefetchKanbanLive,
@@ -254,7 +255,7 @@ describe("fetchKanbanLive — fast tier", () => {
       assert.equal(state.pulls.get(571)?.headRef, "phase1/ports-part-b");
       assert.ok(state.branches.has("phase1/ports-part-b"));
       assert.equal(state.fetchedAt, 1_000_000);
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
       assert.ok(
         stub.calls.some((c) =>
           c.url.includes("pulls?state=all&sort=updated&direction=desc&per_page=100"),
@@ -262,6 +263,7 @@ describe("fetchKanbanLive — fast tier", () => {
       );
       assert.ok(stub.calls.some((c) => c.url.includes("/branches?per_page=100")));
       assert.ok(stub.calls.some((c) => c.url.includes("/issues?labels=bug&state=open")));
+      assert.ok(stub.calls.some((c) => c.url.includes("/issues/comments?")));
       assert.equal(stub.calls.filter((c) => /\/pulls\/\d+/.test(c.url)).length, 0);
       const headers = stub.calls[0]?.init?.headers as Record<string, string> | undefined;
       assert.equal(headers?.["accept"], "application/vnd.github+json");
@@ -280,7 +282,7 @@ describe("fetchKanbanLive — fast tier", () => {
       const state = await fetchKanbanLive({ storage: null });
       assert.ok(state);
       assert.equal(state.pulls.has(571), false);
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
       assert.equal(stub.calls.filter((c) => /\/pulls\/\d+/.test(c.url)).length, 0);
       assert.equal(stub.calls.filter((c) => /[?&]page=/.test(c.url)).length, 0);
     } finally {
@@ -311,7 +313,7 @@ describe("fetchKanbanLive — fast tier", () => {
   it("retries a network error exactly once, then succeeds", async () => {
     let recentCalls = 0;
     const stub = stubGlobalFetch((url) => {
-      if (url.includes("sort=updated")) {
+      if (url.includes("sort=updated") && !url.includes("/issues/comments")) {
         recentCalls += 1;
         if (recentCalls === 1) return "throw";
         return { status: 200, body: Object.values(pullsFixture.pulls) };
@@ -370,7 +372,7 @@ describe("fetchKanbanLive — fast tier", () => {
     }
   });
 
-  it("writes and reads the v6 cache, including title, headRef and issues", async () => {
+  it("writes and reads the v7 cache, including title, headRef, issues and statuses", async () => {
     const storage = memoryStorage();
     const stub = stubGlobalFetch((url) => {
       if (url.includes("/branches")) return { status: 200, body: branchesBody };
@@ -402,9 +404,9 @@ describe("fetchKanbanLive — fast tier", () => {
       assert.equal(state.issues.size, 2);
       assert.equal(state.issues.get(590)?.title, "Example open bug 590");
       assert.equal(state.issuesUnavailable, false);
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
       const raw = storage.map.get(KANBAN_LIVE_CACHE_KEY);
-      assert.equal(KANBAN_LIVE_CACHE_KEY, "meridian-kanban-live:v6");
+      assert.equal(KANBAN_LIVE_CACHE_KEY, "meridian-kanban-live:v7");
       assert.ok(raw);
       assert.equal(raw.includes("phase1/ports-part-b"), true);
       assert.equal(storage.map.has("meridian-kanban-live:v5"), false);
@@ -414,7 +416,7 @@ describe("fetchKanbanLive — fast tier", () => {
       assert.equal(again?.issues.size, 2);
       assert.equal(again?.issues.get(478)?.title, "Example open bug 478");
       assert.equal(again?.issuesUnavailable, false);
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
     } finally {
       stub.restore();
     }
@@ -429,19 +431,19 @@ describe("fetchKanbanLive — fast tier", () => {
         now: 1_000_000,
       });
       assert.ok(first);
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
       const second = await fetchKanbanLive({
         storage,
         now: 1_000_000 + 4 * 60_000,
       });
       assert.ok(second);
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
       const third = await fetchKanbanLive({
         storage,
         now: 1_000_000 + 6 * 60_000,
       });
       assert.ok(third);
-      assert.equal(stub.calls.length, 6);
+      assert.equal(stub.calls.length, 8);
     } finally {
       stub.restore();
     }
@@ -484,7 +486,7 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
       assert.ok(state.pulls.has(125));
       assert.equal(state.pulls.get(125)?.merged, true);
       assert.equal(stub.calls.filter((c) => c.url.includes("page=3")).length, 0);
-      assert.equal(stub.calls.length, 4);
+      assert.equal(stub.calls.length, 5);
     } finally {
       stub.restore();
     }
@@ -521,7 +523,7 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
       assert.equal(state.pulls.size, 500);
       assert.equal(stub.calls.filter((c) => c.url.includes("page=6")).length, 0);
       assert.equal(stub.calls.filter((c) => /[?&]page=/.test(c.url)).length, 4);
-      assert.equal(stub.calls.length, 7);
+      assert.equal(stub.calls.length, 8);
       assert.ok(githubPullsPageUrl(3).endsWith("&page=3"));
     } finally {
       stub.restore();
@@ -578,15 +580,15 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
     try {
       const first = await fetchKanbanLive({ storage, deepStorage, now: 1_000_000 });
       assert.ok(first);
-      assert.equal(stub.calls.length, 4);
+      assert.equal(stub.calls.length, 5);
       const cached = await fetchKanbanLive({
         storage,
         deepStorage,
         now: 1_000_000 + 4 * 60_000,
       });
       assert.ok(cached);
-      assert.equal(stub.calls.length, 4);
-      // Session expired, deep fresh: exactly the fast tier, 3 calls.
+      assert.equal(stub.calls.length, 5);
+      // Session expired, deep fresh: exactly the fast tier, 4 calls.
       const steady = await fetchKanbanLive({
         storage,
         deepStorage,
@@ -594,7 +596,7 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
       });
       assert.ok(steady);
       assert.equal(steady.pulls.size, 110);
-      assert.equal(stub.calls.length, 7);
+      assert.equal(stub.calls.length, 9);
       assert.equal(stub.calls.filter((c) => /[?&]page=/.test(c.url)).length, 1);
       // Deep stale: the deep tier runs again.
       const later = await fetchKanbanLive({
@@ -603,7 +605,7 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
         now: 1_000_000 + 61 * 60_000,
       });
       assert.ok(later);
-      assert.equal(stub.calls.length, 11);
+      assert.equal(stub.calls.length, 14);
       assert.equal(stub.calls.filter((c) => /[?&]page=/.test(c.url)).length, 2);
       assert.equal(
         deepStorage.map.has(KANBAN_DEEP_CACHE_KEY),
@@ -643,7 +645,7 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
       assert.ok(state);
       assert.equal(state.pulls.size, 101);
       assert.equal(state.pulls.get(999)?.merged, true);
-      assert.equal(stub.calls.length, 4);
+      assert.equal(stub.calls.length, 5);
     } finally {
       stub.restore();
     }
@@ -680,7 +682,7 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
       const t0 = 1_000_000;
       const mount = await refreshKanbanLive({ event: "mount", storage, deepStorage, now: t0 });
       assert.equal(mount.action, "live");
-      assert.equal(stub.calls.length, 4);
+      assert.equal(stub.calls.length, 5);
       for (let i = 1; i <= 11; i++) {
         const tick = await refreshKanbanLive({
           event: "tick",
@@ -690,8 +692,8 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
         });
         assert.equal(tick.action, "live");
       }
-      // 4 + 11 fast tiers of 3, and the deep page was called once.
-      assert.equal(stub.calls.length, 37);
+      // 5 + 11 fast tiers of 4, and the deep page was called once.
+      assert.equal(stub.calls.length, 49);
       assert.equal(stub.calls.filter((c) => /[?&]page=/.test(c.url)).length, 1);
     } finally {
       stub.restore();
@@ -773,7 +775,7 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
     }
   });
 
-  it("an hour of 5-minute ticks with page 5 always failing stays within 40 calls", async () => {
+  it("an hour of 5-minute ticks with page 5 always failing stays at 52 calls", async () => {
     const storage = memoryStorage();
     const deepStorage = memoryStorage();
     const stub = stubGlobalFetch((url) => {
@@ -789,7 +791,7 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
       const t0 = 1_000_000;
       const mount = await refreshKanbanLive({ event: "mount", storage, deepStorage, now: t0 });
       assert.equal(mount.action, "live");
-      assert.equal(stub.calls.length, 7);
+      assert.equal(stub.calls.length, 8);
       for (let i = 1; i <= 11; i++) {
         const tick = await refreshKanbanLive({
           event: "tick",
@@ -799,9 +801,10 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
         });
         assert.equal(tick.action, "live");
       }
-      // 7 on the first refresh, 3 fast-tier calls on each of the
-      // 11 ticks, no deep retry inside the hour: 40 of 60.
-      assert.ok(stub.calls.length <= 40, `expected <= 40 calls, got ${stub.calls.length}`);
+      // 8 on the first refresh (fast tier plus four deep pages),
+      // 4 fast-tier calls on each of the 11 ticks, no deep retry
+      // inside the hour: 52.
+      assert.equal(stub.calls.length, 52);
       assert.equal(stub.calls.filter((c) => /[?&]page=/.test(c.url)).length, 4);
     } finally {
       stub.restore();
@@ -861,7 +864,7 @@ describe("loadKanbanLive", () => {
       ]);
       assert.ok(a);
       assert.equal(a, b);
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
     } finally {
       stub.restore();
     }
@@ -875,7 +878,7 @@ describe("refresh on focus and visibility", () => {
     try {
       const first = await refreshKanbanLive({ event: "mount", storage, now: 1_000 });
       assert.equal(first.action, "live");
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
       const focus = await refreshKanbanLive({ event: "focus", storage, now: 1_000 + 60_000 });
       assert.equal(focus.action, "skip");
       const visible = await refreshKanbanLive({
@@ -890,7 +893,7 @@ describe("refresh on focus and visibility", () => {
         now: 1_000 + 10 * 60_000,
       });
       assert.equal(hidden.action, "skip");
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
     } finally {
       stub.restore();
     }
@@ -901,21 +904,21 @@ describe("refresh on focus and visibility", () => {
     const stub = stubGlobalFetch(fixtureHandler);
     try {
       await refreshKanbanLive({ event: "mount", storage, now: 1_000 });
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
       const focus = await refreshKanbanLive({
         event: "focus",
         storage,
         now: 1_000 + 5 * 60_000,
       });
       assert.equal(focus.action, "live");
-      assert.equal(stub.calls.length, 6);
+      assert.equal(stub.calls.length, 8);
       const visible = await refreshKanbanLive({
         event: "visible",
         storage,
         now: 1_000 + 10 * 60_000,
       });
       assert.equal(visible.action, "live");
-      assert.equal(stub.calls.length, 9);
+      assert.equal(stub.calls.length, 12);
     } finally {
       stub.restore();
     }
@@ -963,7 +966,7 @@ describe("refresh on focus and visibility", () => {
 });
 
 describe("tick slack end to end (TD-08.7 fix)", () => {
-  it("a tick at t0+299 s makes exactly 3 calls through a full refresh", async () => {
+  it("a tick at t0+299 s makes exactly 4 calls through a full refresh", async () => {
     const storage = memoryStorage();
     const deepStorage = memoryStorage();
     const stub = stubGlobalFetch(fixtureHandler);
@@ -975,7 +978,7 @@ describe("tick slack end to end (TD-08.7 fix)", () => {
         now: 1_000,
       });
       assert.equal(mount.action, "live");
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
       const tick = await refreshKanbanLive({
         event: "tick",
         storage,
@@ -983,7 +986,7 @@ describe("tick slack end to end (TD-08.7 fix)", () => {
         now: 1_000 + 299_000,
       });
       assert.equal(tick.action, "live");
-      assert.equal(stub.calls.length, 6);
+      assert.equal(stub.calls.length, 8);
     } finally {
       stub.restore();
     }
@@ -1001,7 +1004,7 @@ describe("tick slack end to end (TD-08.7 fix)", () => {
         now: 1_000,
       });
       assert.equal(mount.action, "live");
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
       const tick = await refreshKanbanLive({
         event: "tick",
         storage,
@@ -1009,7 +1012,7 @@ describe("tick slack end to end (TD-08.7 fix)", () => {
         now: 1_000 + 120_000,
       });
       assert.equal(tick.action, "skip");
-      assert.equal(stub.calls.length, 3);
+      assert.equal(stub.calls.length, 4);
     } finally {
       stub.restore();
     }
@@ -1022,6 +1025,8 @@ describe("startKanbanPolling (TD-08.7)", () => {
     branches: new Set<string>(),
     issues: new Map(),
     issuesUnavailable: false,
+    statuses: [],
+    statusesUnavailable: false,
     fetchedAt: 0,
   };
   const liveResult: KanbanRefresh = { action: "live", state: liveState };
@@ -1188,3 +1193,70 @@ describe("startKanbanPolling (TD-08.7)", () => {
     assert.equal(applies, 2);
   });
 });
+
+describe("parseIssueComments", () => {
+  it("keeps rows with an id and a body, and drops the rest", () => {
+    const rows = parseIssueComments([
+      { id: 1, body: "STATUS: {}" },
+      { id: 2, body: "" },
+      { body: "no id" },
+      null,
+    ]);
+    assert.deepEqual(rows, [{ id: 1, body: "STATUS: {}" }]);
+    assert.deepEqual(parseIssueComments({ message: "nope" }), []);
+  });
+});
+
+describe("fetchKanbanLive — STATUS comments", () => {
+  it("parses a STATUS comment without failing the live check", async () => {
+    const stub = stubGlobalFetch((url) => {
+      if (url.includes("/issues/comments")) {
+        return {
+          status: 200,
+          body: [
+            {
+              id: 42,
+              body: 'STATUS: {"num":"TD-08.1","seat":"Blackbox","status":"in-progress","note":"validation probe","updated":"2026-12-17T16:00:00.000Z"}',
+            },
+          ],
+        };
+      }
+      if (url.includes("/branches")) return { status: 200, body: [] };
+      if (url.includes("/issues")) return { status: 200, body: [] };
+      if (url.includes("sort=updated")) return { status: 200, body: [] };
+      return { status: 404, body: { message: "unexpected" } };
+    });
+    try {
+      const state = await fetchKanbanLive({ storage: null, deepStorage: null, now: 9_000 });
+      assert.ok(state);
+      assert.equal(state.statusesUnavailable, false);
+      assert.equal(state.statuses.length, 1);
+      assert.equal(state.statuses[0].num, "TD-08.1");
+      assert.equal(state.statuses[0].seat, "Blackbox");
+      assert.equal(state.statuses[0].status, "in-progress");
+      assert.equal(stub.calls.length, 4);
+    } finally {
+      stub.restore();
+    }
+  });
+
+  it("a failed comment call leaves the board live with no seat reports", async () => {
+    const stub = stubGlobalFetch((url) => {
+      if (url.includes("/issues/comments")) return { status: 500, body: { message: "comments down" } };
+      if (url.includes("/branches")) return { status: 200, body: [] };
+      if (url.includes("/issues")) return { status: 200, body: [] };
+      if (url.includes("sort=updated")) return { status: 200, body: [] };
+      return { status: 404, body: { message: "unexpected" } };
+    });
+    try {
+      const state = await fetchKanbanLive({ storage: null, deepStorage: null, now: 9_100 });
+      assert.ok(state);
+      assert.equal(state.statusesUnavailable, true);
+      assert.deepEqual(state.statuses, []);
+      assert.equal(state.issuesUnavailable, false);
+    } finally {
+      stub.restore();
+    }
+  });
+});
+
