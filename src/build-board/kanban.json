@@ -413,12 +413,13 @@
     "prod-live.geography-under-map-games",
     "prod-live.overlay-rule",
     "prod-live.pt2-tidy-up",
-    "prod-live.bench-cups"
+    "prod-live.bench-cups",
+    "prod-live.extra-clue-after-hard-cases"
    ],
    "rollup": {
     "col": "In progress",
     "done": 4,
-    "total": 8
+    "total": 9
    }
   },
   {
@@ -3582,6 +3583,39 @@
     "index": 67,
     "id": "bench-cups",
     "title": "Bench cups leave with the seated scene: no mugs on the bench, none in standing Holmes's hands",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.extra-clue-after-hard-cases",
+   "num": "FW-09.11",
+   "story": "prod-live",
+   "title": "Pity Clues: extra clue card offered after 2 lost cases, never auto-solve",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 743,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/743"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "In progress in draft PR #743. Themed mockup approved 2026-12-16: after two consecutive lost GeoDetective cases Watson offers an extra clue card for the next case, never forced; accepting opens the next case with one more of its own ladder cards (dashed gold), guesses and streak untouched, Cold Trail excluded. FW-09.9 is the nav build and FW-09.10 is claimed by the pair lane, so this card is FW-09.11.",
+   "v1": {
+    "index": 68,
+    "id": "extra-clue-after-hard-cases",
+    "title": "Pity Clues: extra clue card offered after 2 lost cases, never auto-solve",
     "dep": ""
    }
   },
