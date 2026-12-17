@@ -4,7 +4,7 @@
  * storage port under STORAGE_KEYS.difficulty; the hook holds the
  * in-memory state and writes every change through the port.
  */
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   getModuleDifficulty,
   type ModuleId,
@@ -43,6 +43,14 @@ export function useDifficultyChoice(): [
 ] {
   const [difficultyChoice, setDifficultyChoiceState] =
     useState<PickerDifficulty>(readDifficultyChoice);
+  // Start over wipes the stored choice (reset-history's
+  // preferences step); the in-memory choice follows it back to
+  // the first-run default without re-writing the key.
+  useEffect(() => {
+    const onReset = () => setDifficultyChoiceState("medium");
+    window.addEventListener("meridian:history-reset", onReset);
+    return () => window.removeEventListener("meridian:history-reset", onReset);
+  }, []);
   const setDifficultyChoice = useCallback((choice: PickerDifficulty) => {
     setDifficultyChoiceState(choice);
     writeDifficultyChoice(choice);
@@ -114,6 +122,13 @@ export function useModuleDifficulty(moduleId: ModuleId): [
   const [choice, setChoiceState] = useState<PickerDifficulty>(() =>
     readModuleDifficulty(moduleId),
   );
+  // Start over wipes the stored map; follow it to the default.
+  useEffect(() => {
+    const onReset = () =>
+      setChoiceState(getModuleDifficulty(moduleId).defaultChoice);
+    window.addEventListener("meridian:history-reset", onReset);
+    return () => window.removeEventListener("meridian:history-reset", onReset);
+  }, [moduleId]);
   const setChoice = useCallback(
     (next: PickerDifficulty) => {
       setChoiceState(next);

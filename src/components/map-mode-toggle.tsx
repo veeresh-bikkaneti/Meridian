@@ -207,7 +207,7 @@ export function MapModeToggle(props: {
           style={atHome ? { left: homeLeftOffset } : undefined}
           className="pointer-events-auto absolute top-full left-0 z-40 mt-2 w-64 rounded-2xl border border-white/10 bg-[rgba(10,12,16,0.92)] p-4 text-white shadow-xl backdrop-blur-[14px]"
         >
-          <p className="text-sm font-semibold">{SCOUT_COPY.toggle.label}</p>
+          <p className="text-sm font-semibold">Map mode</p>
           <p className="mt-1 text-xs leading-relaxed text-white/70">
             {atHome ? SCOUT_COPY.toggle.homeExplainer : SCOUT_COPY.toggle.explainer}
           </p>

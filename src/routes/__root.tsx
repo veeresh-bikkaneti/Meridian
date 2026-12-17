@@ -2,6 +2,8 @@ import { BRAND } from "@/game/brand";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { registerBrowserStorage } from "@/platform/storage/register";
+import { getSessionStorageItem, setSessionStorageItem } from "@/platform/storage/browser-storage";
+import { STORAGE_KEYS } from "@/platform/storage/keys";
 import { registerServiceWorker, unregisterServiceWorker, type PwaUpdateHandle } from "@/lib/pwa";
 import { isEnabled, loadFlags } from "@/lib/flags";
 import { SHARE_DESCRIPTION, SHARE_TITLE, shareMetaTags, shareOrigin } from "@/lib/og/share-meta";
@@ -27,16 +29,25 @@ void loadFlags();
 registerBrowserStorage();
 
 /**
- * Non-blocking "update available" toast. Appears only after the player has
+ * Non-blocking "update available" banner, in normal flow above the
+ * page so it never overlaps hero text or cards. Appears only after the player has
  * been offered the update — tapping it activates the waiting service worker
  * and reloads once. Mid-game, the tap defers instead: the toast says the
  * update will install as soon as the game ends, and it fires at that
  * boundary. Dismissing leaves the current game untouched (and cancels a
  * deferral); the update applies on the next fresh load.
  */
+function readUpdateDismissed(): boolean {
+  return getSessionStorageItem(STORAGE_KEYS.pwaUpdateDismissed) === "1";
+}
+
 function PwaUpdateToast() {
   const [handle, setHandle] = useState<PwaUpdateHandle | null>(null);
-  const [dismissed, setDismissed] = useState(false);
+  // "Later" lasts the whole session: the dismissal is kept in
+  // session storage, so route changes and full reloads to other
+  // pages (/kanban, /board) do not bring the banner back. A new
+  // session may offer the update again.
+  const [dismissed, setDismissed] = useState(readUpdateDismissed);
   const [deferred, setDeferred] = useState(false);
 
   // Follow the handle's deferred state: it flips when the player taps
@@ -89,6 +100,7 @@ function PwaUpdateToast() {
     // "Later" also cancels an armed deferral: the update then applies
     // on the next fresh load, as before.
     handle.cancelDeferredUpdate();
+    setSessionStorageItem(STORAGE_KEYS.pwaUpdateDismissed, "1");
     setDismissed(true);
     // The toast unmounts, which would drop a keyboard user's focus to
     // <body>. Hand focus to the main landmark instead (no-op if absent).
@@ -101,7 +113,7 @@ function PwaUpdateToast() {
     });
   };
   return (
-    <div className="fixed inset-x-4 bottom-4 z-50 mx-auto flex max-w-md items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4 text-sm text-fg shadow-lg">
+    <div className="mx-4 mt-4 flex max-w-md items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4 text-sm text-fg shadow-lg sm:mx-auto" data-testid="pwa-update-banner">
       <p role="status">
         {deferred
           ? "This update will install as soon as this game ends."
@@ -110,7 +122,7 @@ function PwaUpdateToast() {
       <div className="flex shrink-0 items-center gap-2">
         <button
           type="button"
-          className="rounded-full px-3 py-1.5 text-sm text-muted hover:text-fg"
+          className="min-h-11 rounded-full px-3 py-1.5 text-sm text-muted hover:text-fg"
           onClick={dismiss}
         >
           Later
@@ -119,14 +131,14 @@ function PwaUpdateToast() {
           <button
             type="button"
             disabled
-            className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-fg opacity-60"
+            className="min-h-11 rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-fg opacity-60"
           >
             After this game
           </button>
         ) : (
           <button
             type="button"
-            className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-fg"
+            className="min-h-11 rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-accent-fg"
             onClick={() => handle.applyUpdate()}
           >
             Update now

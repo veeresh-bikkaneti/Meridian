@@ -153,6 +153,8 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 738, ids: ["FW-09.8"], evidence: "kanban.json lists it on FW-09.8 (closes, done); bench cups leave with the seated scene" },
   { pr: 739, ids: ["FW-09.9"], evidence: "kanban.json lists it on FW-09.9 (closes, done); PLAY mega menu and GROWN-UPS nav panel" },
   { pr: 743, ids: ["FW-09.11"], evidence: "kanban.json lists it on FW-09.11 (closes, done); pity clues extra clue card after two lost cases" },
+  { pr: 746, ids: ["FW-09.7"], evidence: "kanban.json lists it on FW-09.7 (closes, done); the FW-09.7 tidy-up after PT-2, merged in PR #746" },
+  { pr: 747, ids: ["FW-09.13"], evidence: "kanban.json lists it on FW-09.13 (ref, in progress); live-check fixes after the nav merge, renumbered from FW-09.12 which PR #745 keeps" },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(

@@ -1,7 +1,7 @@
 # fix/pt-2-section-back-and-end — PT-2 section back button and end screens
 
 Story PT-2, kanban card FW-09.4. Base: main `19f99419`, merged
-main `a27271e9` (PT-1 #731) in the extra fix round.
+main `a27271e9` (PT-1 #731) in the extra fix round; merged to main as #733 (`79a499c5`).
 
 ## What changed
 

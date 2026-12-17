@@ -291,17 +291,16 @@ describe("Resume your case", () => {
     assert.ok(!branch.includes("openGeoDetective"), "the subjects branch never runs the detective tap-in");
   });
 
-  it("the shared GeoDetective tap-in (Home chip + shelf card) asks first only in its resume mode; a fresh deal is not gated", () => {
+  it("the shared GeoDetective tap-in (Home chip + shelf card) asks first for resume and fresh deal alike", () => {
     const handler = region(frameHome, 'const onLoop = ctx.withCardTap("mystery", () => {', "\n  });\n  const onColdTrail");
     assert.ok(
-      handler.includes("if (peekLoopProgress().inProgress) {"),
-      "the gate keys on a mystery actually being mid-play",
+      !handler.includes("peekLoopProgress"),
+      "no resume-only carve-out: a fresh deal never runs at the silent default band",
     );
     const gatedAt = handler.indexOf("ctx.askAgeFirst(() => {");
     const directAt = handler.indexOf("ctx.openGeoDetective();", gatedAt);
-    const elseAt = handler.indexOf("} else {");
-    assert.ok(gatedAt >= 0 && directAt > gatedAt, "resume mode: ask, then tap in");
-    assert.ok(elseAt > directAt && handler.indexOf("ctx.openGeoDetective();", elseAt) > elseAt, "fresh deal: the tap-in runs directly");
+    assert.ok(gatedAt >= 0 && directAt > gatedAt, "ask, then tap in");
+    assert.equal(handler.split("ctx.openGeoDetective();").length - 1, 1, "one tap-in, inside the gate");
   });
 });
 

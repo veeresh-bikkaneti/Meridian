@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "generated",
-  "updatedAt": "2026-12-17T16:47:54.903Z",
+  "updatedAt": "2026-12-17T17:46:28.796Z",
   "counts": {
-    "done": 39,
-    "inProgress": 9,
-    "notStarted": 8,
-    "total": 56
+    "done": 40,
+    "inProgress": 10,
+    "notStarted": 7,
+    "total": 57
   },
   "epics": [
     {
@@ -438,8 +438,8 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 10,
-          "total": 11,
+          "done": 11,
+          "total": 12,
           "bonds": 0,
           "stories": [
             {
@@ -487,8 +487,8 @@
             {
               "slug": "shared-fit-check-and-behaviour-tests",
               "title": "Tidy up — one shared Fit-note check and behaviour tests for the section back link",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "done",
+              "line": "Ready to play"
             },
             {
               "slug": "bench-cups-left-on-the-bench",
@@ -507,6 +507,12 @@
               "title": "Pity Clues — Watson offers an extra clue card after two lost cases, never auto-solve",
               "status": "done",
               "line": "Ready to play"
+            },
+            {
+              "slug": "live-check-fixes-age-start-over-banner",
+              "title": "Live-check fixes — age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+              "status": "in-progress",
+              "line": "Still planning"
             }
           ]
         }

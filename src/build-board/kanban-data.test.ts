@@ -294,6 +294,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.nav-mega-menu": "FW-09.9",
         "prod-live.extra-clue-after-hard-cases": "FW-09.11",
         "prod-live.pair-drawings-review": "FW-09.12",
+        "prod-live.blackbox-nav-shell": "FW-09.13",
         "prod-grow.pennant": "FW-10.1",
         "prod-grow.science-review": "FW-10.2",
         "prod-grow.adult-band": "FW-10.3",
