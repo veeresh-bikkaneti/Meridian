@@ -3754,7 +3754,7 @@
    "story": "chrome-reviews",
    "title": "chrome: review #751 seat swimlanes",
    "lane": "tech-debt",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "chrome",
@@ -3780,7 +3780,7 @@
    "branches": [
     "chore/chrome-review-751"
    ],
-   "evidence": "In progress (2026-12-17): re-review round 4 - owner ordered chrome re-review of grok cured head 3294637d on #751; council of 5 re-seated verifying the 10 round-3 required items. Verdict pending on exact head 3294637d.",
+   "evidence": "Done (2026-12-17): re-review round 4 - council of 5 re-seated on grok cured head 3294637d (10 round-3 required items); units 170/170, probe 119/119, sabotage bites, captures 390/768/1280; chrome [review] REQUEST CHANGES round 4 posted https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7820166187 - verdict discharge fail-open unnamed/unknown, seatTags fold, verdicts absent from summary, Blocked count definition, scope leaks, ledger card pre-merge, CI build red cause owed. QA + accessibility seats APPROVE. Snapshot Done = review task complete; overlay In progress until #753 merges.",
    "v1": {
     "index": 70,
     "id": "chrome-review-751",
