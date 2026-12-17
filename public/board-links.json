@@ -312,8 +312,16 @@
       "records": [],
       "carried": "not-started"
     },
+    "bench-cups-left-on-the-bench": {
+      "records": [
+        738
+      ],
+      "carried": "done"
+    },
     "every-game-under-one-play-menu": {
-      "records": [],
+      "records": [
+        739
+      ],
       "carried": "in-progress"
     }
   }

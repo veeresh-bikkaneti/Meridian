@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-16T19:19:04.412Z",
+  "updatedAt": "2026-12-17T02:05:34.611Z",
   "counts": {
-    "done": 36,
+    "done": 37,
     "inProgress": 10,
     "notStarted": 8,
-    "total": 54
+    "total": 55
   },
   "epics": [
     {
@@ -438,8 +438,8 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 7,
-          "total": 9,
+          "done": 8,
+          "total": 10,
           "bonds": 0,
           "stories": [
             {
@@ -489,6 +489,12 @@
               "title": "Tidy up — one shared Fit-note check and behaviour tests for the section back link",
               "status": "not-started",
               "line": "Not started yet"
+            },
+            {
+              "slug": "bench-cups-left-on-the-bench",
+              "title": "One mug each while seated, no cups left on the bench — Holmes never looks like he is carrying two mugs",
+              "status": "done",
+              "line": "Ready to play"
             },
             {
               "slug": "every-game-under-one-play-menu",

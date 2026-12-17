@@ -18,7 +18,7 @@ import {
  * but never the window between LoopScreen first rendering
  * "Case closed" and the machine reaching CELEBRATE / FAIL_READ —
  * the SELECTION_READ window, in which the production defect stood
- * the bench (board + both left-behind cups + standing Holmes) back
+ * the bench (board + standing Holmes) back
  * up over the closed case at every width, on both endings
  * (DIAGNOSIS-bench-at-close.md, defect 1).
  *
@@ -102,11 +102,7 @@ async function startClosedSampler(page: Page): Promise<void> {
         phase: root?.getAttribute("data-phase") ?? null,
         bench: count('[data-testid="detective-bench"]'),
         board: count('[data-testid="detective-bench-board"]'),
-        coffee:
-          count('[data-testid="detective-coffee-holmes"]') +
-          count('[data-testid="detective-coffee-watson"]') +
-          count('[data-testid="detective-coffee-left-holmes"]') +
-          count('[data-testid="detective-coffee-left-watson"]'),
+        coffee: count('[data-testid^="detective-coffee"]'),
         holmes: count('[data-detective="holmes"]'),
         watson: count('[data-detective="watson"]'),
         benchStage:
