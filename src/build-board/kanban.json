@@ -419,7 +419,7 @@
     "prod-live.ring-label-world-clamp"
    ],
    "rollup": {
-    "col": "Backlog",
+    "col": "In progress",
     "done": 7,
     "total": 11
    }
