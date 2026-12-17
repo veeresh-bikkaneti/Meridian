@@ -7,6 +7,7 @@ import {
   fetchLoopIndex,
   LOOP_SUGGESTION_LIMIT,
   rankLoopSuggestions,
+  shouldShowNoMatch,
 } from "./evaluate.ts";
 
 /**
@@ -87,7 +88,9 @@ export function GuessInput({
   const queryIsBlank = query.trim().length === 0;
   const showListbox = open && !queryIsBlank && loadState === "ready";
   const showSuggestions = showListbox && suggestions.length > 0;
-  const showNoMatch = showListbox && suggestions.length === 0;
+  const showNoMatch =
+    showListbox &&
+    shouldShowNoMatch({ query, rankQuery, suggestionCount: suggestions.length });
   const showOverflow = showSuggestions && total > LOOP_SUGGESTION_LIMIT;
 
   function loadIndex(): void {

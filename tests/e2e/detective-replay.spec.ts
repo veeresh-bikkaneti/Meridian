@@ -1,5 +1,5 @@
 import { test, expect } from "playwright/test";
-import { serveBuiltArtifact } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand } from "./helpers";
 import {
   ACK_POOL,
   collectAudioRequests,
@@ -63,6 +63,7 @@ function countIn(list: string[], needle: string): number {
 
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);
+  await seedAgeBand(context);
 });
 
 test("(a) tap on Watson replays the current clue sequence in auto mode", async ({

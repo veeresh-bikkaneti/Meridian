@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-17T17:26:46.000Z",
+  "updatedAt": "2026-12-17T17:45:18.000Z",
   "counts": {
-    "done": 39,
+    "done": 40,
     "inProgress": 11,
     "notStarted": 7,
-    "total": 57
+    "total": 58
   },
   "epics": [
     {
@@ -438,8 +438,8 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 10,
-          "total": 12,
+          "done": 11,
+          "total": 13,
           "bonds": 0,
           "stories": [
             {
@@ -509,10 +509,16 @@
               "line": "Ready to play"
             },
             {
-              "slug": "live-check-fixes-age-start-over-banner",
-              "title": "Live-check fixes — age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+              "slug": "detective-live-e2e-fixes",
+              "title": "GeoDetective live-play fixes — honest clue copy, steadier map tiles, a visible Listen cue, no false search miss, no speech backlog",
               "status": "in-progress",
               "line": "Still planning"
+            },
+            {
+              "slug": "live-check-fixes-age-start-over-banner",
+              "title": "Live-check fixes — age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+              "status": "done",
+              "line": "Ready to play"
             }
           ]
         }
