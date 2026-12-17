@@ -416,12 +416,13 @@
     "prod-live.bench-cups",
     "prod-live.nav-mega-menu",
     "prod-live.extra-clue-after-hard-cases",
-    "prod-live.detective-live-e2e-fixes"
+    "prod-live.detective-live-e2e-fixes",
+    "prod-live.blackbox-nav-shell"
    ],
    "rollup": {
     "col": "In progress",
-    "done": 7,
-    "total": 11
+    "done": 9,
+    "total": 12
    }
   },
   {
@@ -3524,7 +3525,7 @@
    "story": "prod-live",
    "title": "Tidy up: one shared Fit-note check and behaviour tests for the section back link",
    "lane": "product",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3544,13 +3545,13 @@
     },
     {
      "number": 746,
-     "role": "ref",
+     "role": "closes",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/746"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "In progress in draft PR #746 (FW-09.7 tidy-up after PT-2 #733): one shared Fit-note check in src/subjects/kit/validate-helpers.ts called by the five subject validators, rendered behaviour tests for the section back link on every game screen, and a unit test that plays SubjectCase to the shared end screen. No player-visible change.",
+   "evidence": "Merged in PR #746 (2026-12-17, squash a7ef4501; FW-09.7 tidy-up after PT-2 #733): one shared Fit-note check in src/subjects/kit/validate-helpers.ts called by the five subject validators, rendered behaviour tests for the section back link on every game screen, and a unit test that plays SubjectCase to the shared end screen. No player-visible change.",
    "v1": {
     "index": 66,
     "id": "pt2-tidy-up",
@@ -3730,6 +3731,39 @@
     "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
     "dep": ""
    }
+ },
+ {
+  "id": "prod-live.blackbox-nav-shell",
+  "num": "FW-09.13",
+  "story": "prod-live",
+  "title": "Live-check fixes: age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+  "lane": "product",
+  "col": "Done",
+  "phase": null,
+  "prompt": null,
+  "owner": "unassigned",
+  "owns": [],
+  "ownsStatus": "unknown",
+  "ownsNote": null,
+  "dependsOn": [],
+  "blockedBy": null,
+  "gate": null,
+  "prs": [
+   {
+    "number": 747,
+    "role": "closes",
+    "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/747"
+   }
+  ],
+  "issues": [],
+  "branches": [],
+  "evidence": "Merged in PR #747 (2026-12-17, squash b6a109a0): the five live findings reported on PR #739 after the nav merge, fixed by owner order \u2014 unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane, FW-09.11 pity clues and FW-09.12 the detective live-play fixes (PR #745), so this card is FW-09.13 (renumbered 2026-12-17 to cure the FW-09.12 collision with PR #745).",
+  "v1": {
+   "index": 70,
+   "id": "blackbox-nav-shell",
+   "title": "Live-check fixes: age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+   "dep": ""
   }
+ }
  ]
 }

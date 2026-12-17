@@ -136,6 +136,11 @@ const CLEARED_LOCAL: Record<string, string> = {
   // Per-subject progress (2026-11-18): the picker's solved-unit
   // records are progress, so a full reset clears them too.
   "meridian.subject-progress.v1": '{"math":["fair-share"],"physics":["pendulum"]}',
+  // Fully fresh (2026-12-17): player preferences are cleared too.
+  "meridian.sound": "off",
+  "meridian.difficulty": "hard",
+  "meridian.difficulty.byModule": '{"globe":"hard"}',
+  "meridian.readAloudPref.v1": '{"answer":"always","schemaVersion":1}',
 };
 
 /** Every KEPT localStorage key from manifest §2 plus near-miss foreign keys. */
@@ -143,10 +148,9 @@ const KEPT_LOCAL: Record<string, string> = {
   "meridian.passport.badges.v1": '[{"id":"clean-round","earnedAt":"2026-10-09T12:00:00.000Z","schemaVersion":1}]',
   "meridian.firstWinCelebrated": "1",
   "meridian.loop.v1": '{"archive":true}',
+  // Accessibility + device capability persist by design.
   "meridian.palette": "high-contrast",
-  "meridian.sound": "off",
   "meridian:map-mode": "scout",
-  "meridian.difficulty": "hard",
   // Near-miss foreign keys: same family, wrong version — never ours.
   "meridian:seen:v3:globe:globe:medium": '["x"]',
   "meridian:cleared:v2:globe:globe:medium": "1",
@@ -215,7 +219,7 @@ test("U-R1 master sentinel: every cleared key gone, every kept key byte-identica
     // wipes the preserved shadow from the injected local storage;
     // see the "discarded-shadow" step) and "challenge-attempts"
     // (§Q2-B3: reset clears the attempts store).
-    ["age-profile", "challenge-attempts", "coldtrail", "discarded-shadow", "geodetective", "learning", "paused-run", "review-deck", "session", "subject-progress", "trail"],
+    ["age-profile", "challenge-attempts", "coldtrail", "discarded-shadow", "geodetective", "learning", "paused-run", "preferences", "review-deck", "session", "subject-progress", "trail"],
   );
   assertCleared(local, session);
   assertKept(local, session);

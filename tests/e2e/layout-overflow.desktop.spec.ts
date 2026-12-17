@@ -499,6 +499,17 @@ test("GeoDetective: no horizontal overflow at five viewports; End game fits 320"
 
   await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
+  // FW-09.13: a fresh deal asks age first too — no band is set on
+  // this profile, so the picker answers before any case deals
+  // (never silently at the default band). Pick 10-18 (card order
+  // 7-10 / 10-18 / 18+, the ask-age-first spec's pattern), save,
+  // and the tap-in continues into the game.
+  const agePicker = page.getByTestId("age-picker");
+  await expect(agePicker).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByTestId("loop-screen")).toHaveCount(0);
+  await agePicker.locator(".agep-card").nth(1).click();
+  await page.getByTestId("agep-save").click();
+  await expect(agePicker).toHaveCount(0);
   await expect(page.getByTestId("loop-screen")).toBeVisible({ timeout: 45_000 });
   await expect(page.getByTestId("end-game-button")).toBeVisible({ timeout: 45_000 });
 
