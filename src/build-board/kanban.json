@@ -474,6 +474,23 @@
     "done": 3,
     "total": 6
    }
+  },
+  {
+   "id": "chrome-reviews",
+   "num": "TD-19",
+   "lane": "tech-debt",
+   "title": "chrome reviews: who reviewed what, on the board",
+   "phase": null,
+   "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the chrome prefix, reviewing gets its own board task linked to the PR under review, so ownership is visible on /kanban and /board.",
+   "prompts": [],
+   "subtasks": [
+    "chrome-reviews.review-749"
+   ],
+   "rollup": {
+    "col": "In progress",
+    "done": 0,
+    "total": 1
+   }
   }
  ],
  "subtasks": [
@@ -3552,41 +3569,41 @@
     "dep": ""
    }
   },
- {
-  "id": "prod-live.nav-mega-menu",
-  "num": "FW-09.9",
-  "story": "prod-live",
-  "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
-  "lane": "product",
-  "col": "In progress",
-  "phase": null,
-  "prompt": null,
-  "owner": "unassigned",
-  "owns": [],
-  "ownsStatus": "unknown",
-  "ownsNote": null,
-  "dependsOn": [],
-  "blockedBy": null,
-  "gate": null,
-  "prs": [
+  {
+   "id": "prod-live.nav-mega-menu",
+   "num": "FW-09.9",
+   "story": "prod-live",
+   "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
     {
      "number": 739,
      "role": "ref",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/739"
     }
    ],
-  "issues": [],
-  "branches": [
-   "feat/nav-play-mega-menu"
-  ],
-  "evidence": "In progress (2026-12-16): owner-approved mockup \u2014 PLAY tap-open panel (Map Games column + Puzzles/Why Learn released subjects), GROWN-UPS panel (What's coming, Contact, Get involved), JOURNAL and ABOUT flat. Card also sits in unmerged draft PR #736; this PR carries it In progress, following the FW-09.8 precedent in PR #738. Not dependent on the bench-cups fix; separate PR by owner order.",
-  "v1": {
-   "index": 68,
-   "id": "nav-mega-menu",
-   "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
-   "dep": ""
-  }
- },
+   "issues": [],
+   "branches": [
+    "feat/nav-play-mega-menu"
+   ],
+   "evidence": "In progress (2026-12-16): owner-approved mockup — PLAY tap-open panel (Map Games column + Puzzles/Why Learn released subjects), GROWN-UPS panel (What's coming, Contact, Get involved), JOURNAL and ABOUT flat. Card also sits in unmerged draft PR #736; this PR carries it In progress, following the FW-09.8 precedent in PR #738. Not dependent on the bench-cups fix; separate PR by owner order.",
+   "v1": {
+    "index": 68,
+    "id": "nav-mega-menu",
+    "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+    "dep": ""
+   }
+  },
   {
    "id": "prod-live.bench-cups",
    "num": "FW-09.8",
@@ -3689,6 +3706,44 @@
     "index": 61,
     "id": "pick-flag",
     "title": "Pick the flag: a four-card flag game opened from the pack shelf in GeoDetective and Cold Trail",
+    "dep": ""
+   }
+  },
+  {
+   "id": "chrome-reviews.review-749",
+   "num": "TD-19.1",
+   "story": "chrome-reviews",
+   "title": "chrome: review #749 opera review tasks board",
+   "lane": "tech-debt",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "chrome",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 750,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/750"
+    },
+    {
+     "number": 749,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Chrome picked this review 2026-12-17 because nobody was reviewing #749 (owner order: review #749 as chrome, card first). Verdict pending — card created before the review starts; review task only, the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 69,
+    "id": "chrome-review-749",
+    "title": "chrome: review #749 opera review tasks board",
     "dep": ""
    }
   }
