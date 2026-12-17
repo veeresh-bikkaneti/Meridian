@@ -488,7 +488,12 @@ test("Shelf greeting coming and going never moves the State button", async ({
       .getByRole("button", { name: "Dismiss the storyteller's greeting" })
       .click();
     await expect(bubble).toHaveCount(0);
-    expect(await stateY(), `State button moved at ${width}px`).toBe(withBubble);
+    // Sub-pixel rounding (measured 0.0018px drift in CI) is not a move;
+    // a real layout shift from the greeting leaving would be many pixels.
+    expect(
+      Math.abs((await stateY()) - withBubble),
+      `State button moved at ${width}px`,
+    ).toBeLessThanOrEqual(1);
     await page.goto(APP_URL);
   }
 });
