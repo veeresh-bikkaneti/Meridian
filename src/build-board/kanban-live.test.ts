@@ -126,7 +126,12 @@ describe("parseGithubPulls", () => {
       { number: 573, state: "closed", draft: false, merged_at: null },
     ]);
     assert.deepEqual(pulls.get(571), { state: "open", draft: true, merged: false });
-    assert.deepEqual(pulls.get(565), { state: "closed", draft: false, merged: true });
+    assert.deepEqual(pulls.get(565), {
+      state: "closed",
+      draft: false,
+      merged: true,
+      mergedAt: "2026-11-21T17:42:00Z",
+    });
     assert.deepEqual(pulls.get(573), { state: "closed", draft: false, merged: false });
   });
 
