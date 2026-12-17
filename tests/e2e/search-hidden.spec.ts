@@ -35,14 +35,15 @@ async function checkHome(browser: Browser, width: number, height: number) {
     // Phone widths fold the nav behind the header menu button.
     const menuButton = page.getByRole("button", { name: "Open menu" });
     if ((await menuButton.count()) > 0) await menuButton.click();
-    for (const name of ["MAP GAMES", "ABOUT", "JOURNAL", "GET INVOLVED"]) {
+    for (const name of ["PLAY", "JOURNAL", "ABOUT", "GROWN-UPS"]) {
       await expect(page.getByRole("button", { name, exact: true })).toBeVisible();
     }
     await expect(page.getByRole("button", { name: /join/i }).first()).toBeVisible();
 
-    // ...and working: MAP GAMES opens the Map Games shelf; the
-    // other nav jumps land on their section hash.
-    await page.getByRole("button", { name: "MAP GAMES", exact: true }).click();
+    // ...and working: PLAY -> Expeditions opens the Map Games
+    // shelf; the other nav jumps land on their section hash.
+    await page.getByTestId("nav-play-button").filter({ visible: true }).click();
+    await page.getByTestId("nav-tile-expeditions").click();
     await expect.poll(() => page.url(), { timeout: 10_000 }).toContain("#map-games");
     await expect(page.getByTestId("map-games-shelf")).toBeVisible();
     await page.goBack();
@@ -50,7 +51,6 @@ async function checkHome(browser: Browser, width: number, height: number) {
     const jumps: Array<[string, string]> = [
       ["ABOUT", "#home-about"],
       ["JOURNAL", "#home-journal"],
-      ["GET INVOLVED", "#home-grownups"],
     ];
     for (const [name, hash] of jumps) {
       const menu = page.getByRole("button", { name: "Open menu" });
@@ -60,6 +60,14 @@ async function checkHome(browser: Browser, width: number, height: number) {
       await page.getByRole("button", { name, exact: true }).click();
       await expect.poll(() => page.url(), { timeout: 10_000 }).toContain(hash);
     }
+    // GROWN-UPS -> Get involved lands on the grown-ups section.
+    const grownMenu = page.getByRole("button", { name: "Open menu" });
+    if ((await grownMenu.count()) > 0 && !(await page.getByTestId("nav-grownups-button").filter({ visible: true }).isVisible().catch(() => false))) {
+      await grownMenu.click();
+    }
+    await page.getByTestId("nav-grownups-button").filter({ visible: true }).click();
+    await page.getByTestId("nav-get-involved").click();
+    await expect.poll(() => page.url(), { timeout: 10_000 }).toContain("#home-grownups");
     await page.getByRole("button", { name: /join/i }).first().click();
     await expect.poll(() => page.url(), { timeout: 10_000 }).toContain("#home-map-games");
   } finally {

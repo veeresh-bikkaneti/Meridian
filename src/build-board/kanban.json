@@ -414,12 +414,13 @@
     "prod-live.overlay-rule",
     "prod-live.pt2-tidy-up",
     "prod-live.bench-cups",
+    "prod-live.nav-mega-menu",
     "prod-live.extra-clue-after-hard-cases"
    ],
    "rollup": {
     "col": "In progress",
-    "done": 4,
-    "total": 9
+    "done": 6,
+    "total": 10
    }
   },
   {
@@ -3551,13 +3552,48 @@
     "dep": ""
    }
   },
+ {
+  "id": "prod-live.nav-mega-menu",
+  "num": "FW-09.9",
+  "story": "prod-live",
+  "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+  "lane": "product",
+  "col": "In progress",
+  "phase": null,
+  "prompt": null,
+  "owner": "unassigned",
+  "owns": [],
+  "ownsStatus": "unknown",
+  "ownsNote": null,
+  "dependsOn": [],
+  "blockedBy": null,
+  "gate": null,
+  "prs": [
+    {
+     "number": 739,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/739"
+    }
+   ],
+  "issues": [],
+  "branches": [
+   "feat/nav-play-mega-menu"
+  ],
+  "evidence": "In progress (2026-12-16): owner-approved mockup \u2014 PLAY tap-open panel (Map Games column + Puzzles/Why Learn released subjects), GROWN-UPS panel (What's coming, Contact, Get involved), JOURNAL and ABOUT flat. Card also sits in unmerged draft PR #736; this PR carries it In progress, following the FW-09.8 precedent in PR #738. Not dependent on the bench-cups fix; separate PR by owner order.",
+  "v1": {
+   "index": 68,
+   "id": "nav-mega-menu",
+   "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+   "dep": ""
+  }
+ },
   {
    "id": "prod-live.bench-cups",
    "num": "FW-09.8",
    "story": "prod-live",
    "title": "Bench cups leave with the seated scene: no mugs on the bench, none in standing Holmes's hands",
    "lane": "product",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3572,13 +3608,13 @@
    "prs": [
     {
      "number": 738,
-     "role": "ref",
+     "role": "closes",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/738"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "In progress in draft PR #738. Owner-reported with a screenshot on 2026-12-16: when the pair rise from the bench, Watson goes to his station and Holmes stands alone centred in the bench slot, exactly between the pair's two coffee cups left on the bench, so the cups land in his two hands and he reads as a waiter holding two mugs. Owner ruling 2026-12-16: the seated scene keeps sip-and-talk with one mug for Holmes and one for Watson; the bench cups are removed entirely, so no cups rest on the bench and none appear in standing Holmes's hands. The card previously existed only in draft PR #736 (unmerged), so it is added here.",
+   "evidence": "Merged in PR #738 (2026-12-16). Owner-reported with a screenshot on 2026-12-16: when the pair rise from the bench, Watson goes to his station and Holmes stands alone centred in the bench slot, exactly between the pair's two coffee cups left on the bench, so the cups land in his two hands and he reads as a waiter holding two mugs. Owner ruling 2026-12-16: the seated scene keeps sip-and-talk with one mug for Holmes and one for Watson; the bench cups are removed entirely, so no cups rest on the bench and none appear in standing Holmes's hands. The card previously existed only in draft PR #736 (unmerged), so it is added here.",
    "v1": {
     "index": 67,
     "id": "bench-cups",
@@ -3592,7 +3628,7 @@
    "story": "prod-live",
    "title": "Pity Clues: extra clue card offered after 2 lost cases, never auto-solve",
    "lane": "product",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3605,13 +3641,13 @@
    "prs": [
     {
      "number": 743,
-     "role": "ref",
+     "role": "closes",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/743"
     }
    ],
    "issues": [],
    "branches": [],
-   "evidence": "In progress in draft PR #743. Themed mockup approved 2026-12-16: after two consecutive lost GeoDetective cases Watson offers an extra clue card for the next case, never forced; accepting opens the next case with one more of its own ladder cards (dashed gold), guesses and streak untouched, Cold Trail excluded. FW-09.9 is the nav build and FW-09.10 is claimed by the pair lane, so this card is FW-09.11.",
+   "evidence": "Merged in PR #743 (2026-12-16). Themed mockup approved 2026-12-16: after two consecutive lost GeoDetective cases Watson offers an extra clue card for the next case, never forced; accepting opens the next case with one more of its own ladder cards (dashed gold), guesses and streak untouched, Cold Trail excluded. FW-09.9 is the nav build and FW-09.10 is claimed by the pair lane, so this card is FW-09.11.",
    "v1": {
     "index": 68,
     "id": "extra-clue-after-hard-cases",

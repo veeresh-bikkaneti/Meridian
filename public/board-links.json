@@ -316,6 +316,12 @@
       "records": [
         738
       ],
+      "carried": "done"
+    },
+    "every-game-under-one-play-menu": {
+      "records": [
+        739
+      ],
       "carried": "in-progress"
     },
     "extra-clue-after-hard-cases": {
