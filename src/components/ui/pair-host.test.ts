@@ -25,7 +25,7 @@ describe("pair host", () => {
   });
 });
 
-import { pairDisplayMoment, pairMomentMotion } from "./pair-host-line.ts";
+import { pairDisplayMoment, pairMomentMotion, pairShouldAutoSpeak } from "./pair-host-line.ts";
 describe("pair host motion + greeting", () => {
   it("greets open on mount, then shows the real moment", () => {
     assert.equal(pairDisplayMoment(false, "question"), "open");
@@ -41,5 +41,11 @@ describe("pair host motion + greeting", () => {
     assert.equal(pairMomentMotion("unsolved"), "cheer");
     assert.equal(pairMomentPoses("open").holmes, "walk");
     assert.equal(pairMomentPoses("correct").watson, "clap");
+  });
+  it("greeting speaks even when questions are tap-to-hear", () => {
+    assert.equal(pairShouldAutoSpeak(false, "open"), true);
+    assert.equal(pairShouldAutoSpeak(false, "question"), false);
+    assert.equal(pairShouldAutoSpeak(false, "finished"), false);
+    assert.equal(pairShouldAutoSpeak(true, "correct"), true);
   });
 });

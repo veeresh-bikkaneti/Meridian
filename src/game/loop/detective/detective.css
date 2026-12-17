@@ -1051,7 +1051,7 @@
 @keyframes pair-pump { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
 @keyframes pair-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 .pair-motion-high-five { animation: pair-bounce 0.56s ease-in-out infinite; }
-.pair-motion-high-five [data-part="arm-front"], .pair-motion-high-five [data-part="arm-back"] { animation: pair-pump 0.28s ease-in-out infinite alternate; }
+/* No arm pump on high-five: mirrored figures rotating the same way move palms apart; the shared bounce keeps contact. */
 .pair-motion-high-five [data-part="head"] { animation: pair-head-talk 0.56s ease-in-out infinite; }
 /* Handshake: both reach arms + bodies pump in phase, palms
    stay clasped through the pump. */

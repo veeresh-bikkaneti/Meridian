@@ -1815,8 +1815,9 @@ export function PlayLoaded({
   // reserved bottom strip — the map area shrinks by the strip
   // height, so the pair never overlays map, clue, or targets.
   const pairStripVisible =
-    !!place && !tutorial &&
-    (run.phase === "aim" || ((run.phase === "story" || run.phase === "done") && revealDone));
+    !tutorial &&
+    ((!!place && (run.phase === "aim" || ((run.phase === "story" || run.phase === "done") && revealDone))) ||
+      run.phase === "summary");
   return (
     <>
       <div className={`absolute inset-x-0 top-0 ${pairStripVisible ? "bottom-[176px] sm:bottom-[136px]" : "bottom-0"}`}>
@@ -2287,20 +2288,21 @@ export function PlayLoaded({
         />
       ) : null}
       {pairStripVisible ? (
-        <div data-testid="pair-strip" className="fixed inset-x-0 bottom-0 z-40 h-[176px] bg-[rgba(10,12,16,0.92)] px-3 text-white sm:h-[136px] [&_.pair-host]:mt-1 [&_.pair-host-caption]:text-sm [&_.pair-drawing]:h-[72px] [&_.pair-host-caption]:text-[13px] [&_.pair-host-caption]:leading-snug [&_.pair-host]:flex-nowrap [&_.pair-host-caption]:min-w-0 [&_.pair-host-hear]:shrink-0 [&_.pair-host-hear]:px-2 [&_.pair-host-hear]:text-sm">
+        <div data-testid="pair-strip" className="fixed inset-x-0 bottom-0 z-40 h-[176px] overflow-hidden bg-[rgba(10,12,16,0.92)] px-3 text-white sm:h-[136px] [&_.pair-host]:mt-1 [&_.pair-host-caption]:text-sm [&_.pair-drawing]:h-[96px] sm:[&_.pair-drawing]:h-[88px] [&_.pair-host-caption]:text-[13px] [&_.pair-host-caption]:leading-snug [&_.pair-host]:flex-nowrap [&_.pair-host-caption]:min-w-0 [&_.pair-host-hear]:shrink-0 [&_.pair-host-hear]:px-2 [&_.pair-host-hear]:text-sm">
           <Suspense fallback={null}>
             <PairHost
               surface={review ? "review-misses" : "expedition"}
-              moment={expeditionPairMoment(run.phase, run.results[run.results.length - 1]?.hit)}
+              moment={expeditionPairMoment(run.phase, run.results[run.results.length - 1]?.hit, run.results.filter((r) => r.hit).length)}
               questionText={`Find ${questionLabel}.`}
-              autoSpeak={run.phase !== "aim"}
-              speakKey={`${review ? "review" : "expedition"}-${place!.id}-${run.phase}-${run.results.length}`}
+              autoSpeak={run.phase === "story" || run.phase === "done"}
+              greet={run.phase !== "summary"}
+              speakKey={`${review ? "review" : "expedition"}-${place?.id ?? "summary"}-${run.phase}-${run.results.length}`}
             />
           </Suspense>
         </div>
       ) : null}
       {run.phase === "summary" && summary ? (
-        <>
+        <div className="absolute inset-x-0 top-0 bottom-[176px] sm:bottom-[136px]">
         <RunSummaryCard
           summary={summary}
           regionName={run.regionName}
@@ -2319,7 +2321,7 @@ export function PlayLoaded({
           challengeSecondary={summaryChallengeOffers.secondary}
           onChallengePrimaryPreview={() => setSummaryPreviewOpen(true)}
         />
-        </>
+        </div>
       ) : null}
       {summaryPreviewEl}
     </>

@@ -159,11 +159,11 @@ test("U8 celebrate layout: CELEBRATE_LAYOUT offset makes the two contact anchors
   };
   assert.ok(Math.abs(placedWatson.x - holmesContactPx.x) < 1e-9, "anchors coincide on x");
   assert.ok(Math.abs(placedWatson.y - holmesContactPx.y) < 1e-9, "anchors coincide on y");
-  // FK-solved rig palms: Holmes flipped (120-108),44 and Watson
-  // 16,53, both ×104/178.
-  assert.ok(Math.abs(holmesContactPx.x - 7.01) < 0.05);
+  // FK-solved rig palms: Holmes facing right 108,44 and Watson
+  // facing left 16,53, both ×104/178; Watson stands to the right.
+  assert.ok(Math.abs(holmesContactPx.x - 63.1) < 0.05);
   assert.ok(Math.abs(holmesContactPx.y - 25.71) < 0.05);
-  assert.ok(Math.abs(watsonOffsetPx.x - -2.34) < 0.05);
+  assert.ok(Math.abs(watsonOffsetPx.x - 53.75) < 0.05);
   assert.ok(Math.abs(watsonOffsetPx.y - -5.26) < 0.05);
   assert.equal(HIGH_FIVE_CONTACT.holmes, RIG_GEOMETRY.holmes.highFivePalm);
 });

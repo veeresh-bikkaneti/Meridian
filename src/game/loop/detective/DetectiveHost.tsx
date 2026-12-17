@@ -1693,7 +1693,7 @@ export default function DetectiveHost(
         {bubbleFor("holmes")}
         <HolmesRig
           pose={view.holmes.pose}
-          facing={view.holmes.pose === "high-five" ? "left" : "right"}
+          facing="right"
           speaking={speakingWho === "holmes"}
           halo={stagingOn}
         />

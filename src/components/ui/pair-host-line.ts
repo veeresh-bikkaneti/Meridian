@@ -54,3 +54,9 @@ export function pairVoiceParams(who: "holmes" | "watson"): { pitch: number; rate
   return who === "holmes" ? { pitch: 0.8, rate: 0.95 } : { pitch: 1.15, rate: 1.0 };
 }
 
+
+/** Greeting always speaks; other moments obey the surface's
+ * autoSpeak (expedition question + summary are tap-to-hear). */
+export function pairShouldAutoSpeak(autoSpeak: boolean, moment: PairMoment): boolean {
+  return autoSpeak || moment === "open";
+}

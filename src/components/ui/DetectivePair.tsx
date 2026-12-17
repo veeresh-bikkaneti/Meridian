@@ -68,15 +68,15 @@ export const HIGH_FIVE_CONTACT = {
 } as const;
 export const DETECTIVE_RIG_HEIGHT_PX = 104;
 const scale = DETECTIVE_RIG_HEIGHT_PX / 178;
-/** Summary high-five: Holmes flipped (facing left), so his palm
- * displays at 120-100=20 — exactly Watson's palm x. Offset
- * only closes the 4-unit height gap; feet stay planted. */
+/** Celebrate high-five: Holmes faces right (palm at his right),
+ * Watson stands to his right facing left (palm at his left);
+ * Watson's offset makes the two palms coincide in the cluster. */
 export const CELEBRATE_LAYOUT = {
   rigHeightPx: DETECTIVE_RIG_HEIGHT_PX,
-  holmesContactPx: { x: (120 - HIGH_FIVE_CONTACT.holmes.x) * scale, y: HIGH_FIVE_CONTACT.holmes.y * scale },
+  holmesContactPx: { x: HIGH_FIVE_CONTACT.holmes.x * scale, y: HIGH_FIVE_CONTACT.holmes.y * scale },
   watsonContactPx: { x: HIGH_FIVE_CONTACT.watson.x * scale, y: HIGH_FIVE_CONTACT.watson.y * scale },
   watsonOffsetPx: {
-    x: (120 - HIGH_FIVE_CONTACT.holmes.x - HIGH_FIVE_CONTACT.watson.x) * scale,
+    x: (HIGH_FIVE_CONTACT.holmes.x - HIGH_FIVE_CONTACT.watson.x) * scale,
     y: (HIGH_FIVE_CONTACT.holmes.y - HIGH_FIVE_CONTACT.watson.y) * scale,
   },
 } as const;
@@ -293,13 +293,13 @@ function head(
             key={mouthPulse}
             className="detective-mouth pair-drawing-mouth"
             data-mouth="open"
-            cx={g.mouth.x} cy={g.mouth.y} rx={4.6} ry={3.2}
+            cx={g.mouth.x} cy={g.mouth.y} rx={6.4} ry={4.6}
             fill="#7a2e22"
           />
         ) : (
           <path
             data-mouth="closed"
-            d={`M${g.mouth.x - 4.5},${g.mouth.y} q4.5,3 9,0`}
+            d={`M${g.mouth.x - 6},${g.mouth.y} q6,4 12,0`}
             stroke="#8a4a34" strokeWidth={2.2} fill="none" strokeLinecap="round"
           />
         )}

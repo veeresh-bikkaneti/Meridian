@@ -25,7 +25,7 @@ import {
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel.ts";
 import { isSoundEnabled } from "@/game/audio/sfx.ts";
 import { HANDSHAKE_LAYOUT, HolmesRig, WatsonRig } from "./DetectivePair.tsx";
-import { pairDisplayMoment, pairMomentMotion, pairMomentPoses, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
+import { pairDisplayMoment, pairMomentMotion, pairMomentPoses, pairShouldAutoSpeak, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
 import "@/game/loop/detective/detective.css";
 
 
@@ -51,7 +51,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   // (correct/wrong/finished/unsolved) interrupts the greeting at
   // once — celebrate/cheer-up never waits behind "Hey kids", and
   // no stale greeting carries into the next round.
-  const [greeted, setGreeted] = useState(!greet);
+  const [greeted, setGreeted] = useState(!greet || (moment !== "question" && moment !== "open"));
   useEffect(() => {
     if (moment !== "question" && moment !== "open") setGreeted(true);
   }, [moment]);
@@ -115,7 +115,10 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   );
 
   useEffect(() => {
-    if (autoSpeak) speak(false);
+    // Greeting is always spoken (expedition questions are tap-to-hear,
+    // but "Hey kids" must not be caption-only); later moments obey
+    // autoSpeak.
+    if (pairShouldAutoSpeak(autoSpeak, displayMoment)) speak(false);
     return stop;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [speakKey, surface, displayMoment]);
