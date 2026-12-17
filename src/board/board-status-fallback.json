@@ -1,10 +1,10 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-17T17:45:18.000Z",
+  "updatedAt": "2026-12-17T20:41:51.061Z",
   "counts": {
-    "done": 40,
-    "inProgress": 11,
+    "done": 42,
+    "inProgress": 9,
     "notStarted": 7,
     "total": 58
   },
@@ -438,7 +438,7 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 11,
+          "done": 13,
           "total": 13,
           "bonds": 0,
           "stories": [
@@ -499,8 +499,8 @@
             {
               "slug": "every-game-under-one-play-menu",
               "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
-              "status": "in-progress",
-              "line": "Still planning"
+              "status": "done",
+              "line": "Ready to play"
             },
             {
               "slug": "extra-clue-after-hard-cases",
@@ -511,8 +511,8 @@
             {
               "slug": "detective-live-e2e-fixes",
               "title": "GeoDetective live-play fixes — honest clue copy, steadier map tiles, a visible Listen cue, no false search miss, no speech backlog",
-              "status": "in-progress",
-              "line": "Still planning"
+              "status": "done",
+              "line": "Ready to play"
             },
             {
               "slug": "live-check-fixes-age-start-over-banner",

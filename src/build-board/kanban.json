@@ -476,6 +476,23 @@
     "done": 3,
     "total": 6
    }
+  },
+  {
+   "id": "duckduck-reviews",
+   "num": "RV-DUCKDUCK",
+   "lane": "product",
+   "title": "duckduck reviews",
+   "phase": null,
+   "why": "Reviews claimed by duckduck, shown on the board so who is reviewing what is visible.",
+   "prompts": [],
+   "subtasks": [
+    "duckduck-reviews.review-741"
+   ],
+   "rollup": {
+    "col": "In review",
+    "done": 0,
+    "total": 1
+   }
   }
  ],
  "subtasks": [
@@ -3764,6 +3781,39 @@
    "title": "Live-check fixes: age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
    "dep": ""
   }
+ },
+ {
+  "id": "duckduck-reviews.review-741",
+  "num": "RV-DUCKDUCK.741",
+  "story": "duckduck-reviews",
+  "title": "duckduck: review #741 FW-09.10 Holmes & Watson pair",
+  "lane": "product",
+  "col": "In review",
+  "phase": null,
+  "prompt": null,
+  "owner": "duckduck",
+  "owns": [],
+  "ownsStatus": "unknown",
+  "ownsNote": null,
+  "dependsOn": [],
+  "blockedBy": null,
+  "gate": null,
+  "prs": [
+   {
+    "number": 741,
+    "role": "ref",
+    "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+   }
+  ],
+  "issues": [],
+  "branches": [],
+  "evidence": "Review claimed 2026-12-17 under the seat review rule: duckduck is reviewing PR #741 (FW-09.10 Holmes & Watson pair). The board PR that adds this card is linked closes; PR #741 is linked ref.",
+  "v1": {
+   "index": 71,
+   "id": "review-741",
+   "title": "duckduck: review #741 FW-09.10 Holmes & Watson pair",
+   "dep": ""
+  }
  }
- ]
+]
 }
