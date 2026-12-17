@@ -1,11 +1,11 @@
 {
   "version": 3,
   "source": "generated",
-  "updatedAt": "2026-12-17T17:16:37.496Z",
+  "updatedAt": "2026-12-17T17:36:05.386Z",
   "counts": {
     "done": 38,
-    "inProgress": 10,
-    "notStarted": 8,
+    "inProgress": 11,
+    "notStarted": 7,
     "total": 56
   },
   "epics": [
@@ -487,8 +487,8 @@
             {
               "slug": "shared-fit-check-and-behaviour-tests",
               "title": "Tidy up — one shared Fit-note check and behaviour tests for the section back link",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "in-progress",
+              "line": "Still planning"
             },
             {
               "slug": "bench-cups-left-on-the-bench",
