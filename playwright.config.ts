@@ -661,6 +661,14 @@ export default defineConfig({
       testMatch: /kanban\.spec\.ts/,
       use: { viewport: { width: 1280, height: 800 } },
     },
+    {
+      // FW-09.11 pity clues: owner-config playthrough (band 7-10, tap
+      // speech mode) — lose twice, Watson offers, accept/decline legs.
+      // The spec drives its own 390/1280 viewports.
+      name: "pity-clues",
+      testMatch: /pity-clues\.spec\.ts/,
+      use: { viewport: { width: 390, height: 844 } },
+    },
     ...privateBrowsingProjects(),
   ],
   reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],

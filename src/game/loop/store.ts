@@ -130,7 +130,9 @@ export function isLoopPuzzleState(value: unknown): value is LoopPuzzleState {
     // Band-config snapshot + hint usage (follow-up Item A): optional,
     // absent on pre-snapshot stores.
     (s.dealBandConfig === undefined || isBandRunConfig(s.dealBandConfig)) &&
-    (s.hintsUsed === undefined || isNonNegativeInt(s.hintsUsed))
+    (s.hintsUsed === undefined || isNonNegativeInt(s.hintsUsed)) &&
+    // Pity extra card marker (FW-09.11): absent, or exactly true.
+    (s.pityExtraClue === undefined || s.pityExtraClue === true)
   );
 }
 
@@ -443,6 +445,7 @@ export function freshLoopPuzzleState(
   startClues: number = 1,
   maxGuesses: number = LOOP_MAX_GUESSES,
   deckId?: string,
+  pityExtraClue = false,
 ): LoopPuzzleState {
   const dealtClues = Math.min(LOOP_MAX_GUESSES, Math.max(1, startClues));
   return {
@@ -460,6 +463,7 @@ export function freshLoopPuzzleState(
     dealMaxGuesses: maxGuesses,
     dealBandConfig: getBandConfig(loadProfile().band),
     hintsUsed: 0,
+    ...(pityExtraClue ? { pityExtraClue: true as const } : {}),
   };
 }
 
