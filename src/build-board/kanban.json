@@ -3718,7 +3718,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "In progress in draft PR #741: art sheet, contact sheet, the eight ending drawings and two 15-second preview films are posted, waiting for the owner's drawing approval. The newer film shows the pair walking in, shaking hands, talking, a high-five and a clap. Nothing is wired into the game yet.",
+   "evidence": "In progress in draft PR #741: art sheet, contact sheet, the eight ending drawings and two 15-second preview films are posted, owner directed wiring: the new drawings now render on every detective surface (old rig retired), celebrate on correct/finished and cheer up on wrong/unsolved, with fresh contextual scripts per surface. Draft only, not merged.",
    "v1": {
     "index": 68,
     "id": "pair-drawings-and-endings",
