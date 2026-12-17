@@ -613,6 +613,13 @@
               "title": "Pity Clues — Watson offers an extra clue card after two lost cases, never auto-solve",
               "records": [743],
               "carriedStatus": "in-progress"
+            },
+            {
+              "sourceId": "play-test/detective-live-e2e-fixes",
+              "slug": "detective-live-e2e-fixes",
+              "title": "GeoDetective live-play fixes — honest clue copy, steadier map tiles, a visible Listen cue, no false search miss, no speech backlog",
+              "records": [],
+              "carriedStatus": "in-progress"
             }
           ]
         }

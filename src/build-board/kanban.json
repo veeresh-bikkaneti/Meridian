@@ -415,7 +415,8 @@
     "prod-live.pt2-tidy-up",
     "prod-live.bench-cups",
     "prod-live.nav-mega-menu",
-    "prod-live.extra-clue-after-hard-cases"
+    "prod-live.extra-clue-after-hard-cases",
+    "prod-live.detective-live-e2e-fixes"
    ],
    "rollup": {
     "col": "In progress",
@@ -3652,6 +3653,35 @@
     "index": 68,
     "id": "extra-clue-after-hard-cases",
     "title": "Pity Clues: extra clue card offered after 2 lost cases, never auto-solve",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.detective-live-e2e-fixes",
+   "num": "FW-09.12",
+   "story": "prod-live",
+   "title": "GeoDetective live-play fixes: clue copy, map tiles, Listen affordance, search flash, speech backlog, case header",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "unassigned",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [],
+   "issues": [],
+   "branches": [
+    "fix/blackbox-743-detective"
+   ],
+   "evidence": "Owner order 2026-12-17 from the live play report on merged PR #743: clue copy must state the starting deal, map tiles must not stretch past their last zoom or crossfade into patchwork, the pity line needs a visible Listen affordance, place search must never flash a false no-match, a spent guess must drop the queued clue chain, and the reveal header must name the finished case. Declining pity then losing once more correctly raises no offer (two fresh losses re-arm, FW-09.11 spec).",
+   "v1": {
+    "index": 69,
+    "id": "detective-live-e2e-fixes",
+    "title": "GeoDetective live-play fixes: clue copy, map tiles, Listen affordance, search flash, speech backlog, case header",
     "dep": ""
    }
   },

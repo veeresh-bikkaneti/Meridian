@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-17T03:31:00.720Z",
+  "updatedAt": "2026-12-17T11:09:28.300Z",
   "counts": {
     "done": 38,
-    "inProgress": 10,
+    "inProgress": 11,
     "notStarted": 8,
-    "total": 56
+    "total": 57
   },
   "epics": [
     {
@@ -439,7 +439,7 @@
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
           "done": 9,
-          "total": 11,
+          "total": 12,
           "bonds": 0,
           "stories": [
             {
@@ -507,6 +507,12 @@
               "title": "Pity Clues — Watson offers an extra clue card after two lost cases, never auto-solve",
               "status": "done",
               "line": "Ready to play"
+            },
+            {
+              "slug": "detective-live-e2e-fixes",
+              "title": "GeoDetective live-play fixes — honest clue copy, steadier map tiles, a visible Listen cue, no false search miss, no speech backlog",
+              "status": "in-progress",
+              "line": "Still planning"
             }
           ]
         }
