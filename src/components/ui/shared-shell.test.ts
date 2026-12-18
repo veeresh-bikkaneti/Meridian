@@ -114,10 +114,6 @@ describe("SiteHeader", () => {
   const base = {
     onHome: () => {},
     nav: "default",
-    navItems: [
-      { label: "What's coming", onClick: () => {} },
-      { label: "Get involved", onClick: () => {} },
-    ],
     status: createElement("span", { "data-testid": "status" }, "12 ★"),
     mute: createElement("button", { type: "button", "data-testid": "mute" }, "Sound"),
     endGame: createElement("button", { type: "button", "data-testid": "end" }, "End game"),
@@ -125,7 +121,7 @@ describe("SiteHeader", () => {
 
   it("renders the home control, nav, status, mute, end game in the fixed slot order", async () => {
     const html = await render("SiteHeader", base);
-    const order = ["home-button", "Get involved", "status", "mute", "end"].map((needle) => html.indexOf(needle));
+    const order = ["home-button", "GROWN-UPS", "status", "mute", "end"].map((needle) => html.indexOf(needle));
     assert.ok(order.every((i) => i >= 0), html);
     assert.deepEqual([...order].sort((a, b) => a - b), order);
     assert.match(html, /data-nav-mode="inline"/);
@@ -165,7 +161,8 @@ describe("SiteHeader", () => {
 
   it("nav items carry their section id for the derived highlight, and the panel closes on a pick", () => {
     const src = read("src/components/ui/site-header.tsx");
-    assert.match(src, /data-nav-section=\{"sectionId" in item \? item\.sectionId : undefined\}/);
+    const navBar = read("src/components/ui/nav-bar.ts");
+    assert.match(navBar, /"data-nav-section": item\.sectionId/);
     assert.match(src, /aria-current", "location"/);
     assert.match(src, /setMenuOpen\(false\)/);
     // The pick-to-close lives in the drawer now (TD-06.16): a click
@@ -191,7 +188,7 @@ describe("SiteHeader", () => {
     const html = await render("SiteHeader", { ...base, navMode: "menu" });
     assert.match(html, /data-nav-mode="menu"/);
     assert.doesNotMatch(html, /site-header-nav"/);
-    assert.doesNotMatch(html, /What's coming/);
+    assert.doesNotMatch(html, /GROWN-UPS/);
     // Slots stay on the line even in menu mode.
     assert.match(html, /data-testid="end"/);
     assert.match(html, /data-testid="mute"/);
@@ -202,7 +199,7 @@ describe("SiteHeader", () => {
       ...base,
       back: createElement("button", { type: "button", "data-testid": "back" }, "Back"),
     });
-    const order = ["home-button", 'data-testid="back"', "Get involved"].map((needle) => html.indexOf(needle));
+    const order = ["home-button", 'data-testid="back"', "GROWN-UPS"].map((needle) => html.indexOf(needle));
     assert.ok(order.every((i) => i >= 0), html);
     assert.deepEqual([...order].sort((a, b) => a - b), order);
   });
@@ -216,27 +213,30 @@ describe("SiteHeader", () => {
     assert.match(cream, /aria-label="Meridian home"/);
   });
 
-  it("an icon nav item renders its icon before the label, aria-hidden", async () => {
+  it("arrows only where a panel exists: PLAY and GROWN-UPS carry ▾, links never do (#756)", async () => {
     const html = await render("SiteHeader", {
       onHome: () => {},
       nav: "default",
       status: null,
       mute: null,
-      navItems: [{ label: "Atlas", onClick: () => {}, icon: createElement("svg", { "data-testid": "nav-icon" }) }],
     });
-    const order = ["nav-icon", "Atlas"].map((needle) => html.indexOf(needle));
-    assert.ok(order.every((i) => i >= 0), html);
-    assert.deepEqual([...order].sort((a, b) => a - b), order);
-    assert.match(html, /site-header-nav-icon" aria-hidden="true"/);
+    assert.equal(html.split("▾").length - 1, 2);
+    assert.match(html, /data-testid="nav-play-button"[^>]*aria-expanded="false"/);
+    assert.match(html, /data-testid="nav-grownups-button"[^>]*aria-expanded="false"/);
+    assert.match(html, /href="\/#home-journal"/);
+    assert.match(html, /href="\/#home-about"/);
+    assert.match(html, /data-testid="nav-join"[^>]*href="\/#home-map-games"|href="\/#home-map-games"[^>]*data-testid="nav-join"/);
+    assert.doesNotMatch(html, /#map-games"/, "the dead hash never returns");
   });
 
-  it("a link nav item renders through the router Link, an action item through a button", () => {
+  it("route tiles render through the router Link, hash tiles through anchors, handled tiles through buttons", () => {
     // Source-level (the harness renders without a router, like the
-    // SiteFooter test): the two item kinds share one data shape.
-    const src = read("src/components/ui/site-header.tsx");
-    assert.match(src, /item\.to \? \(/);
-    assert.match(src, /<Link/);
-    assert.match(src, /<button/);
+    // SiteFooter test): one tile shape, three renderings by kind.
+    const src = read("src/components/ui/nav-bar.ts");
+    assert.match(src, /if \(tile\.to\)/);
+    assert.match(src, /createElement\(\s*Link,/);
+    assert.match(src, /navHref\(tile\.href/);
+    assert.match(src, /menu\.pickAndClose\(handler\)/);
   });
 
   it("accepts explicit null slots (required-but-nullable): a silent, starless screen renders clean", async () => {
