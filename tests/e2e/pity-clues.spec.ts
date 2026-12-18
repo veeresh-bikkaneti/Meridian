@@ -46,6 +46,11 @@ async function openCase(page: Page): Promise<void> {
     timeout: 30_000,
   });
   await expect(page.getByTestId("loop-map")).toBeVisible({ timeout: 30_000 });
+  // The intro states the starting deal (7-10 opens with three clues),
+  // so a guess unlocking the next card never contradicts the copy.
+  await expect(
+    page.getByText(/Six guesses, one mystery place\. You start with three clues/),
+  ).toBeVisible();
   // Tap mode holds the bench scene until play moves it on; the search
   // surface below it is live either way, so guessing starts directly.
 }
@@ -96,6 +101,7 @@ test("two lost cases → Watson offers → accept opens the next case with the e
   // The offer, in flow, exact wording, both choices ≥52px.
   const offer = page.getByTestId("pity-offer");
   await expect(offer).toBeVisible({ timeout: 30_000 });
+  await expect(offer).toContainText("🔊 Listen");
   await expect(offer).toContainText(
     "That one slipped past us, detective. Every great detective has hard cases. Shall Holmes and I bring an extra clue card to the next case?",
   );
@@ -152,4 +158,9 @@ test("declining hides the offer and the next case opens ordinarily", async ({ pa
   );
   expect(store.current.dealStartClues).toBe(3);
   expect(store.current.pityExtraClue).toBeUndefined();
+  // One fresh loss after declining must NOT re-offer: two fresh
+  // consecutive losses re-arm (the shipped spec), so the third
+  // consecutive loss overall is only the first fresh one.
+  await loseCase(page);
+  await expect(page.getByTestId("pity-offer")).toHaveCount(0);
 });
