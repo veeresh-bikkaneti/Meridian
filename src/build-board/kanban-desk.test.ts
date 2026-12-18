@@ -639,6 +639,15 @@ describe("desk", () => {
       "occupant", "tenant", "landlord", "helper", "volunteer",
       "observer", "alpha-place", "alpha-chatbot", "alpha-operator",
       "alpha-individual", "operator-alpha", "chatbot-alpha",
+      "alpha-nobody", "alpha-anybody", "alpha-someone", "alpha-everyone",
+      "alpha-anywhere", "alpha-somewhere", "alpha-unknown", "alpha-unnamed",
+      "alpha-unassigned", "alpha-helper", "alpha-observer", "alpha-location",
+      "alpha-nobodies", "alpha-helpers", "alpha-observers",
+      "alpha-nobody-beta", "alpha-unknown-beta", "nobody-alpha-beta",
+      "watcher", "viewer", "reader", "listener", "position",
+      "alpha-watcher", "alpha-viewer", "alpha-reader", "alpha-listener",
+      "alpha-spectator", "alpha-audience", "alpha-position", "alpha-spot",
+      "alpha-site", "alpha-area", "alpha-zone", "alpha-region",
     ];
     const info = pull({ headSha: "efa24b6ccc", labels: ["C:Alpha"] });
     for (const word of generic) {

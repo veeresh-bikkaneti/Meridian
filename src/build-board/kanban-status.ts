@@ -215,7 +215,7 @@ export const NON_SEAT_WORDS = new Set([
   // words name nobody in particular either, so a verdict from
   // "chatbot seat" or "operator seat" discharges nobody.
   "place", "whereabouts", "hereabouts", "thereabouts",
-  "location", "locale", "venue", "site", "spot", "region",
+  "location", "locale", "venue", "site", "spot", "region", "position",
   "area", "zone", "district", "neighborhood", "neighbourhood",
   "hometown", "birthplace", "workplace", "marketplace",
   "chatbot", "robot", "android", "cyborg", "automaton",
@@ -228,7 +228,8 @@ export const NON_SEAT_WORDS = new Set([
   "coordinator", "facilitator", "organizer", "organiser",
   "planner", "scheduler", "dispatcher", "handler", "caretaker",
   "guardian", "keeper", "warden", "custodian", "helper",
-  "volunteer", "observer", "spectator", "audience",
+  "volunteer", "observer", "spectator", "audience", "watcher",
+  "viewer", "reader", "listener",
   "individual", "creature", "entity", "being", "mortal",
   "soul", "folk", "guy", "gal", "man", "woman", "men", "women",
   "child", "children", "kid", "adult", "stranger", "visitor",
@@ -255,23 +256,10 @@ function reservedForm(word: string): boolean {
   return word.endsWith("s") && NON_SEAT_WORDS.has(word.slice(0, -1));
 }
 
-// Compound tails that make any prefix generic: someone-else,
-// other-person, review-team, any-thing. A specific prefix with a
-// role tail (game-tester, code-review) stays a named seat.
-const GENERIC_TAILS = new Set([
-  "else", "person", "people", "team", "thing", "one", "body",
-  "where", "place", "self", "selves", "human", "system", "bot",
-  "ones", "anonymous", "here", "there", "machine", "computer",
-  "program", "software", "tool", "group", "agent", "user",
-  "admin", "guest", "member", "staff", "oneself", "myself",
-  "yourself", "himself", "herself", "itself", "ourselves",
-  "yourselves", "themselves", "thyself", "meself", "chatbot",
-  "robot", "android", "cyborg", "operator", "assistant",
-  "participant", "actor", "individual", "creature", "entity",
-  "being", "mortal", "soul", "folk", "stranger", "visitor",
-  "colleague", "teammate", "partner", "friend", "neighbor",
-  "citizen", "resident", "dweller", "occupant", "tenant",
-]);
+// The only reserved segments a named seat may carry, and only
+// as its tail behind a specific head: game-tester, code-review.
+// Every other reserved segment, in any position, is generic.
+const LEGIT_TAIL_SEGMENTS = new Set(["tester", "review"]);
 
 // Suffix families that stay generic however they are joined:
 // anywhere/some-where, anything, anyone, anybody, someone-else,
@@ -282,6 +270,14 @@ const REFLEXIVE = /^(?:my|your|him|her|it|our|them|one|thy|me)sel(?:f|ves)$/;
 // Joined machine and place compounds stay generic however they
 // are prefixed: chatbot, robot, workplace, whereabouts.
 const GENERIC_JOINED = /(?:bot|place|abouts)$/;
+
+/** One hyphen segment that names nobody in particular. */
+function genericSegment(segment: string): boolean {
+  return reservedForm(segment)
+    || GENERIC_SUFFIX.test(segment)
+    || REFLEXIVE.test(segment)
+    || GENERIC_JOINED.test(segment);
+}
 
 export function isSeatKey(key: string): boolean {
   if (!/^[a-z]+(?:-[a-z]+)*$/.test(key)) return false;
@@ -296,13 +292,18 @@ export function isSeatKey(key: string): boolean {
   if (GENERIC_JOINED.test(joined)) return false;
   const segments = key.split("-");
   if (segments.length < 2) return true;
-  const tail = segments[segments.length - 1];
-  if (GENERIC_TAILS.has(tail) || reservedForm(tail) && GENERIC_TAILS.has(tail.replace(/s$/, ""))) {
-    return false;
-  }
-  // A generic or role first segment names nobody in particular:
-  // nobody-alpha and reviewer-beta are not seats.
-  return !reservedForm(segments[0]);
+  // Any generic segment, head, middle, or tail, names nobody in
+  // particular: alpha-nobody, alpha-unknown-beta, and
+  // reviewer-beta are not seats. The segment rule derives from
+  // the one reserved set, so a reserved word cannot escape by
+  // moving position. Only the pinned legit tails (game-tester,
+  // code-review) may close a seat, never open or sit inside one.
+  return segments.every((segment, index) => {
+    if (index === segments.length - 1 && LEGIT_TAIL_SEGMENTS.has(segment)) {
+      return true;
+    }
+    return !genericSegment(segment);
+  });
 }
 
 /**

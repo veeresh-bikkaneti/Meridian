@@ -513,6 +513,15 @@ describe("seat lanes and status-only cards", () => {
       "occupant", "tenant", "landlord", "helper", "volunteer",
       "observer", "alpha-place", "alpha-chatbot", "alpha-operator",
       "alpha-individual", "operator-alpha", "chatbot-alpha",
+      "alpha-nobody", "alpha-anybody", "alpha-someone", "alpha-everyone",
+      "alpha-anywhere", "alpha-somewhere", "alpha-unknown", "alpha-unnamed",
+      "alpha-unassigned", "alpha-helper", "alpha-observer", "alpha-location",
+      "alpha-nobodies", "alpha-helpers", "alpha-observers",
+      "alpha-nobody-beta", "alpha-unknown-beta", "nobody-alpha-beta",
+      "watcher", "viewer", "reader", "listener", "position",
+      "alpha-watcher", "alpha-viewer", "alpha-reader", "alpha-listener",
+      "alpha-spectator", "alpha-audience", "alpha-position", "alpha-spot",
+      "alpha-site", "alpha-area", "alpha-zone", "alpha-region",
     ];
     for (const seat of generic) {
       assert.equal(
@@ -525,10 +534,17 @@ describe("seat lanes and status-only cards", () => {
     // Case folds before the reserved check, so shouting mints nothing.
     assert.deepEqual(seatLanes(["Nobody", "UNKNOWN"]).map((lane) => lane.key), [""]);
     // A specific prefix with a role tail is still a named seat.
+    // The tester/review exception is tail-only: opening or
+    // sitting inside a compound, the same words stay generic.
     assert.deepEqual(
       seatLanes(["beta", "game-tester", "code-review"]).map((lane) => lane.key),
       ["", "beta", "code-review", "game-tester"],
     );
+    for (const seat of [
+      "tester-alpha", "alpha-tester-beta", "review-alpha", "alpha-review-beta",
+    ]) {
+      assert.deepEqual(seatLanes([seat]).map((lane) => lane.key), [""], seat);
+    }
   });
 
   it("names seats past the lane cap instead of dropping them", () => {
