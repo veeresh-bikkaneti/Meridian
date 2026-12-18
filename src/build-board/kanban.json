@@ -536,6 +536,23 @@
         "done": 0,
         "total": 1
       }
+    },
+    {
+      "id": "edge-builds",
+      "num": "TD-22",
+      "lane": "tech-debt",
+      "title": "edge builds: who built what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the edge prefix and owner, so build ownership is visible on /kanban and /board.",
+      "prompts": [],
+      "subtasks": [
+        "edge-builds.claim-751"
+      ],
+      "rollup": {
+        "col": "In review",
+        "done": 0,
+        "total": 1
+      }
     }
   ],
   "subtasks": [
@@ -4271,6 +4288,47 @@
         "index": 82,
         "id": "review-741",
         "title": "duckduck: review #741 FW-09.10 Holmes & Watson pair",
+        "dep": ""
+      }
+    },
+    {
+      "id": "edge-builds.claim-751",
+      "num": "TD-22.1",
+      "story": "edge-builds",
+      "title": "edge: build/cure #751 seat swimlanes",
+      "lane": "tech-debt",
+      "col": "In review",
+      "phase": null,
+      "prompt": null,
+      "owner": "edge",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Merge-ready only after third-party APPROVE on exact #751 head + blackbox/visual pass + council clear + CI green; merge is owner word. This ledger card lands before #751 merges.",
+      "prs": [
+        {
+          "number": 751,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/751"
+        },
+        {
+          "number": 757,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/757"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "feat/kanban-seat-swimlanes",
+        "chore/edge-claim-751"
+      ],
+      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319f, firefox REQUEST CHANGES on a183319f cured at #751 head b6232b613e971837727402ca9b6f0b1b70b13ba3 — firefox re-review + blackbox owed on that exact head. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. v1 index 78 (80 collided TD-19.2 on main after #753/#755; #758 TD-21.1=79). Draft, not merge-ready; this ledger lands before #751.",
+      "v1": {
+        "index": 78,
+        "id": "edge-claim-751",
+        "title": "edge: build/cure #751 seat swimlanes",
         "dep": ""
       }
     }
