@@ -185,9 +185,20 @@ export const NON_SEAT_WORDS = new Set([
   "everybody", "any", "everyone", "somebody", "no-one", "unassigned",
   "anybody", "noone", "each", "either", "neither", "both",
   "other", "others", "whoever", "whomever", "person", "people",
+  // Thing-compounds and whatever-class words name no one either.
+  "anything", "something", "everything", "nothing", "whatever",
+  "whosoever", "whomsoever", "whatsoever", "whichever",
+  "whenever", "wherever", "however", "thing", "else", "team",
+  "every", "some", "several", "many", "few", "most", "another",
+  "same", "such", "certain", "various", "myself", "yourself",
+  "himself", "herself", "itself", "ourselves", "yourselves",
+  "themselves", "mine", "yours", "hers", "ours", "theirs",
+  "whom", "whose", "which", "what", "these", "those",
   // Role words name a job in the loop, never a seat.
   "reviewer", "builder", "author", "tester", "maintainer",
   "contributor", "assignee", "reporter", "approver",
+  "admin", "moderator", "member", "user", "guest", "developer",
+  "engineer", "designer", "manager", "lead", "staff", "agent",
 ]);
 
 /**
@@ -197,14 +208,37 @@ export const NON_SEAT_WORDS = new Set([
  * inner hyphens, never a reserved word. Digits, dots, spaces,
  * and tags like WIP or FW-09.10 are not seats.
  */
+/** Reserved, or a plural of a reserved word: reviewers, nobodies. */
+function reservedForm(word: string): boolean {
+  if (NON_SEAT_WORDS.has(word)) return true;
+  if (word.endsWith("ies") && NON_SEAT_WORDS.has(`${word.slice(0, -3)}y`)) return true;
+  if (word.endsWith("es") && NON_SEAT_WORDS.has(word.slice(0, -2))) return true;
+  return word.endsWith("s") && NON_SEAT_WORDS.has(word.slice(0, -1));
+}
+
+// Compound tails that make any prefix generic: someone-else,
+// other-person, review-team, any-thing. A specific prefix with a
+// role tail (game-tester, code-review) stays a named seat.
+const GENERIC_TAILS = new Set(["else", "person", "people", "team", "thing", "one", "body"]);
+
 export function isSeatKey(key: string): boolean {
+  if (!/^[a-z]+(?:-[a-z]+)*$/.test(key)) return false;
   // Hyphen compounds of reserved words stay reserved: every-one,
   // no-body, and any-body read as everyone, nobody, and anybody.
-  return (
-    /^[a-z]+(?:-[a-z]+)*$/.test(key) &&
-    !NON_SEAT_WORDS.has(key) &&
-    !NON_SEAT_WORDS.has(key.replace(/-/g, ""))
-  );
+  // Plurals and -else forms normalise to the reserved base, so
+  // reviewers, nobodies, and someone-else mint nothing either.
+  const joined = key.replace(/-/g, "");
+  if (reservedForm(key) || reservedForm(joined)) return false;
+  if (joined.endsWith("else") && reservedForm(joined.slice(0, -4))) return false;
+  const segments = key.split("-");
+  if (segments.length < 2) return true;
+  const tail = segments[segments.length - 1];
+  if (GENERIC_TAILS.has(tail) || reservedForm(tail) && GENERIC_TAILS.has(tail.replace(/s$/, ""))) {
+    return false;
+  }
+  // A generic or role first segment names nobody in particular:
+  // nobody-alpha and reviewer-beta are not seats.
+  return !reservedForm(segments[0]);
 }
 
 /**
@@ -461,7 +495,10 @@ function statusIsNewer(next: StatusReport, prev: StatusReport): boolean {
 
 /**
  * Trusted comments only. Caps total reports and distinct seats
- * so a comment flood cannot mint thousands of lanes.
+ * so a comment flood cannot mint thousands of lanes. Anti-flood
+ * exception, deliberate: reports past either cap are dropped
+ * before lane naming, so a flooded seat is neither carded nor
+ * named hidden; counts reconcile to what is shown.
  */
 export function statusReportsFromComments(
   comments: readonly StatusComment[],

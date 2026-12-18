@@ -605,6 +605,13 @@ describe("desk", () => {
       "no-body", "some-body", "any-body", "every-body",
       "reviewer", "builder", "author", "each", "either",
       "neither", "both", "other", "others", "whoever",
+      "reviewers", "builders", "authors", "owners", "testers",
+      "nobodies", "persons", "anything", "something", "everything",
+      "nothing", "any-thing", "some-thing", "whatever", "whosoever",
+      "someone-else", "anybody-else", "nobody-else", "everyone-else",
+      "other-person", "any-person", "no-person", "each-person",
+      "some-person", "every-person", "people-person",
+      "review-team", "build-team",
     ];
     const info = pull({ headSha: "efa24b6ccc", labels: ["C:Alpha"] });
     for (const word of generic) {

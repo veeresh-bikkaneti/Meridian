@@ -479,6 +479,13 @@ describe("seat lanes and status-only cards", () => {
       "no-body", "some-body", "any-body", "every-body",
       "reviewer", "builder", "author", "each", "either",
       "neither", "both", "other", "others", "whoever",
+      "reviewers", "builders", "authors", "owners", "testers",
+      "nobodies", "persons", "anything", "something", "everything",
+      "nothing", "any-thing", "some-thing", "whatever", "whosoever",
+      "someone-else", "anybody-else", "nobody-else", "everyone-else",
+      "other-person", "any-person", "no-person", "each-person",
+      "some-person", "every-person", "people-person",
+      "review-team", "build-team",
     ];
     for (const seat of generic) {
       assert.equal(
@@ -490,6 +497,11 @@ describe("seat lanes and status-only cards", () => {
     }
     // Case folds before the reserved check, so shouting mints nothing.
     assert.deepEqual(seatLanes(["Nobody", "UNKNOWN"]).map((lane) => lane.key), [""]);
+    // A specific prefix with a role tail is still a named seat.
+    assert.deepEqual(
+      seatLanes(["beta", "game-tester", "code-review"]).map((lane) => lane.key),
+      ["", "beta", "code-review", "game-tester"],
+    );
   });
 
   it("names seats past the lane cap instead of dropping them", () => {
