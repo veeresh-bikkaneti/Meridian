@@ -633,8 +633,17 @@ test("home UX polish across 6 viewports: unified map-mode pill, whole-card journ
     // FW-09.9: Contact lives in the GROWN-UPS panel; open it (and
     // the Menu first, below the collapse) to measure the tile.
     let menuOpened = false;
-    if ((await page.getByTestId("nav-grownups-button").filter({ visible: true }).count()) === 0) {
-      await page.locator(".site-header-menu-button").click();
+    // The header hides its nav while re-probing after a resize, so an
+    // instantaneous count can sample 0 grown-ups buttons at a width
+    // where the Menu button never shows. Wait for either control to
+    // be visible, then branch on which one settled visible.
+    const grownupsVisible = page.getByTestId("nav-grownups-button").filter({ visible: true });
+    const menuVisible = page.locator(".site-header-menu-button:visible");
+    await expect
+      .poll(async () => (await grownupsVisible.count()) + (await menuVisible.count()))
+      .toBeGreaterThan(0);
+    if ((await grownupsVisible.count()) === 0) {
+      await menuVisible.click();
       menuOpened = true;
     }
     await page.getByTestId("nav-grownups-button").filter({ visible: true }).click();

@@ -73,7 +73,7 @@ export const MANIFEST = [
   { suite: "Voice contract", command: `node ${NODE_TEST.join(" ")} src/platform/audio/voice.contract.test.ts` },
   { suite: "Globe contract", command: `node ${NODE_TEST.join(" ")} src/lib/home-globe/globe-contract.test.ts` },
   { suite: "Credits", command: `node ${NODE_TEST.join(" ")} src/lib/credits.test.ts` },
-  { suite: "Kanban board units", command: `node ${NODE_TEST.join(" ")} src/build-board/kanban-data.test.ts src/build-board/kanban-live.test.ts` },
+  { suite: "Kanban board units", command: `node ${NODE_TEST.join(" ")} src/build-board/kanban-data.test.ts src/build-board/kanban-live.test.ts src/build-board/kanban-seat.test.ts src/build-board/kanban-desk.test.ts` },
   {
     suite: "Playwright smoke",
     command: `npx playwright test --workers=1 ${PLAYWRIGHT_PROJECTS.map((p) => `--project=${p}`).join(" ")}`,
@@ -327,7 +327,12 @@ export async function runProfile(deps = {}) {
   nodeSuite("Voice contract", ["src/platform/audio/voice.contract.test.ts"]);
   nodeSuite("Globe contract", ["src/lib/home-globe/globe-contract.test.ts"]);
   nodeSuite("Credits", ["src/lib/credits.test.ts"]);
-  nodeSuite("Kanban board units", ["src/build-board/kanban-data.test.ts", "src/build-board/kanban-live.test.ts"]);
+  nodeSuite("Kanban board units", [
+    "src/build-board/kanban-data.test.ts",
+    "src/build-board/kanban-live.test.ts",
+    "src/build-board/kanban-seat.test.ts",
+    "src/build-board/kanban-desk.test.ts",
+  ]);
 
   // Playwright smoke.
   {

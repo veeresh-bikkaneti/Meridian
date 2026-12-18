@@ -11,7 +11,6 @@ import {
   boardCensus,
   COLUMNS,
   columnForPull,
-  columnRank,
   deriveBoardItems,
   deriveBugCards,
   extractItemKey,
@@ -363,16 +362,6 @@ describe("loadSnapshot (schema v2)", () => {
     const bad = structuredClone(snapshotJson);
     bad.subtasks[0].dependsOn = ["no.such.task"];
     assert.throws(() => loadSnapshot(bad));
-  });
-});
-
-describe("columnRank", () => {
-  it("ranks Backlog = Blocked < In progress < In review < Done", () => {
-    assert.equal(columnRank("Backlog"), 0);
-    assert.equal(columnRank("Blocked"), 0);
-    assert.equal(columnRank("In progress"), 1);
-    assert.equal(columnRank("In review"), 2);
-    assert.equal(columnRank("Done"), 3);
   });
 });
 
@@ -762,13 +751,13 @@ describe("applyOverlay numbered pulls and branches", () => {
             state: "open",
             draft: false,
             title: "also TD-10.3",
-            labels: ["C:Opera", "C:Bot"],
+            labels: ["C:Opera", "C:Beta"],
           },
         ],
       ),
       new Set(),
     );
-    assert.deepEqual(out.seatTags, ["C:Opera", "C:Edge", "C:Bot"]);
+    assert.deepEqual(out.seatTags, ["C:Opera", "C:Edge", "C:Beta"]);
     assert.equal(out.col, "In review");
   });
 
@@ -793,11 +782,11 @@ describe("storySeatTags", () => {
     assert.deepEqual(
       storySeatTags([
         { seatTags: ["C:Opera", "C:Edge"] },
-        { seatTags: ["C:Opera", "C:Bot"] },
+        { seatTags: ["C:Opera", "C:Beta"] },
         {},
         { seatTags: ["notes", "C:DuckDuck"] },
       ]),
-      ["C:Opera", "C:Edge", "C:Bot", "C:DuckDuck"],
+      ["C:Opera", "C:Edge", "C:Beta", "C:DuckDuck"],
     );
   });
 });
