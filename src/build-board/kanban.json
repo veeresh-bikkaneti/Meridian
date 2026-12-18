@@ -418,12 +418,13 @@
         "prod-live.extra-clue-after-hard-cases",
         "prod-live.detective-live-e2e-fixes",
         "prod-live.blackbox-nav-shell",
-        "prod-live.nav-every-screen"
+        "prod-live.nav-every-screen",
+        "prod-live.ring-label-world-clamp"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 11,
-        "total": 13
+        "total": 14
       }
     },
     {
@@ -3837,6 +3838,38 @@
         "title": "Nav on every choosing/reading screen, grown-ups panel anchored to its trigger, current pill unsqueezed",
         "dep": ""
       }
+    },
+    {
+      "id": "prod-live.ring-label-world-clamp",
+      "num": "FW-09.15",
+      "story": "prod-live",
+      "title": "[chrome] Ring label beside its X, far-ring words, one world (no duplicated map)",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [
+        "src/game/loop/rings.ts",
+        "src/components/ui/LoopMap.tsx"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 752,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/752"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "fix/ring-label-world-clamp"
+      ],
+      "evidence": "Owner screenshot 2026-12-17: 12,788 km miss label over US west coast, X over Arabia, world duplicated. Triage council priced label anchor + far-ring words + world clamp; owner tapped fix now. In progress in PR #752; clue-above-fold mockup and pair placement are separate lanes."
     },
     {
       "id": "opera-reviews.review-742",
