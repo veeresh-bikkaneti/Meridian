@@ -72,7 +72,7 @@ type SiteHeaderSlots = {
   /** Nav actions switched off on this surface (Home's Why Learn
    * while dark): their tiles render disabled. */
   navDisabledActions?: readonly NavActionId[];
-  /** Optional back control, placed between Home and the nav. The
+  /** Optional back control, placed after the nav (DOM + visual). The
    *  host builds it (its label and behaviour are the screen's); the
    *  header only reserves the slot so back lives in one place. */
   back?: ReactNode;
@@ -221,10 +221,14 @@ export function SiteHeader({
     >
       <div className="site-header-row">
         {home.to ? <BrandHomeButton to="/" /> : <BrandHomeButton onHome={home.onHome} />}
-        {back ? <span className="site-header-back">{back}</span> : null}
         {navMode === "inline" && hasNav ? (
           <SiteHeaderNav navNode={navNode} onCollapseChange={onNavCollapse} onCompactChange={setNavCompact} moreButtonRef={moreButtonRef} />
         ) : null}
+        {/* Back after the nav in DOM as well as visually (CSS order
+            2): tab order must equal visual order, never jump back
+            across the bar (#759 opera). Geometry is CSS-owned and
+            unchanged by the DOM move. */}
+        {back ? <span className="site-header-back">{back}</span> : null}
         <div className="site-header-actions">
           {status}
           {mute}

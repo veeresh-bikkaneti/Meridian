@@ -194,12 +194,16 @@ describe("SiteHeader", () => {
     assert.match(html, /data-testid="mute"/);
   });
 
-  it("the back slot renders between the home control and the nav (PR 3 Step 2)", async () => {
+  it("tab order = visual order: back renders after the nav in DOM (#759 opera)", async () => {
+    // CSS order puts back between nav and actions visually; DOM
+    // must match or keyboard focus jumps backwards across the bar.
     const html = await render("SiteHeader", {
       ...base,
       back: createElement("button", { type: "button", "data-testid": "back" }, "Back"),
     });
-    const order = ["home-button", 'data-testid="back"', "GROWN-UPS"].map((needle) => html.indexOf(needle));
+    const order = ["home-button", "GROWN-UPS", 'data-testid="back"', 'data-testid="end"'].map((needle) =>
+      html.indexOf(needle),
+    );
     assert.ok(order.every((i) => i >= 0), html);
     assert.deepEqual([...order].sort((a, b) => a - b), order);
   });
