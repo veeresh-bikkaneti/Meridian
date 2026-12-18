@@ -203,6 +203,37 @@ test("PWA: waiting update shows the toast but never reloads on its own", async (
   expect(await loadCount(page)).toBe(loads);
 });
 
+test("PWA: a deploy landing between sessions shows the pill on next boot (FW-09.21)", async ({
+  page,
+  context,
+}) => {
+  await page.goto(APP_URL);
+  await waitForControlled(page);
+  await expect(updateToast(page)).toBeHidden();
+
+  // A new deploy replaces sw.js at the SAME url between sessions. No
+  // manual register, no visibility flip, no hourly wait: the next boot
+  // must discover it and show the pill on its own. (Negative case for
+  // the owner bug: discovery used to wait for exactly those triggers.)
+  const base = await readFile(path.join(DIST, "sw.js"), "utf8");
+  const v2 = base.replace(
+    /const VERSION = "meridian-[^"]*"/,
+    'const VERSION = "meridian-v2-boot"',
+  );
+  await context.route("**/sw.js", async (route) => {
+    await route.fulfill({
+      status: 200,
+      body: v2,
+      contentType: "text/javascript; charset=utf-8",
+    });
+  });
+  await page.reload();
+  await expect(updateToast(page)).toBeVisible({ timeout: 30_000 });
+  await expect
+    .poll(async () => (await swState(page)).hasWaiting, { timeout: 30_000 })
+    .toBe(true);
+});
+
 test("PWA: tapping Update activates the worker and reloads exactly once", async ({
   page,
 }) => {
