@@ -363,13 +363,13 @@ export function Choose({
         endGame={
           <button
             type="button"
-            className="hv5-btn hv5-btn-brown"
+            className="site-header-join"
             data-testid="nav-join"
             onClick={() => scrollTo("home-map-games")}
           >
             <span className="site-header-join-label">JOIN THE JOURNEY</span>
             <span className="site-header-join-label-short">Join</span>
-            <svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M1 5.5h12M9 1l4.5 4.5L9 10" stroke="currentColor" fill="none" strokeWidth="1.7" /></svg>
+            <span aria-hidden="true">→</span>
           </button>
         }
       />

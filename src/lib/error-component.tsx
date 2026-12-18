@@ -68,3 +68,9 @@ export function AppErrorComponent({ error }: ErrorComponentProps) {
     />
   );
 }
+
+/** Unknown route: same shared error screen (with the one navbar),
+ * never a bare "Not Found" line. */
+export function AppNotFoundComponent() {
+  return <ErrorScreen onRetry={() => window.location.reload()} onHome={() => window.location.assign("/")} />;
+}

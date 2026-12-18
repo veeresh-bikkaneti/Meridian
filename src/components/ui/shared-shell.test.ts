@@ -229,6 +229,19 @@ describe("SiteHeader", () => {
     assert.doesNotMatch(html, /#map-games"/, "the dead hash never returns");
   });
 
+  it("one header geometry every page: uniform bar width, back after nav (#756 consistency)", () => {
+    // Owner defect 2026-12-18: header inherited each page column's
+    // width, so nav geometry and panel options differed per page
+    // and items ran under JOIN on narrow pages. The bar breaks out
+    // to one centred width; the back slot is ordered after the nav
+    // so it can never shift the items. Geometry itself is pinned
+    // by the home-nav-menu consistency e2e across 8 routes.
+    const css = read("src/styles.css");
+    assert.match(css, /width: min\(1240px, calc\(100vw - 40px\)\)/);
+    assert.match(css, /\.site-header-back \{ order: 2;/);
+    assert.match(css, /\.site-header-nav \{\n  order: 1;/);
+  });
+
   it("route tiles render through the router Link, hash tiles through anchors, handled tiles through buttons", () => {
     // Source-level (the harness renders without a router, like the
     // SiteFooter test): one tile shape, three renderings by kind.

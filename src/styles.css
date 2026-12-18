@@ -2239,9 +2239,11 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
   align-items: center;
   flex-wrap: nowrap;
   gap: 18px;
-  padding: 22px 0 18px;
+  /* Same bar height every page: 44px controls + 20/20 padding. */
+  padding: 20px 0;
 }
 .site-header-nav {
+  order: 1;
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
@@ -2271,7 +2273,9 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--fg);
+  /* Ink on the cream bar in both themes (the bar is cream on every
+   * page now, like Home's approved mockup). */
+  color: #2b2118;
   white-space: nowrap;
 }
 .site-header-nav-link:hover {
@@ -2284,6 +2288,7 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
   color: var(--hv5-brown);
 }
 .site-header-actions {
+  order: 3;
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
@@ -2293,6 +2298,11 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
 .site-header-actions > * {
   white-space: nowrap;
 }
+/* Back slot after the nav (#756 consistency): a page's back link
+ * (Map Games, All subjects) must never shift the nav items, so it
+ * rides between nav and actions instead of before the nav. */
+.site-header-back { order: 2; margin-left: auto; display: inline-flex; }
+.site-header[data-has-back="true"] .site-header-actions { margin-left: 18px; }
 .site-header {
   /* Frozen bar (PR 529 Part 2, N1 — owner-approved Phase A mocks):
    * the ONE shell header sticks to the top of the viewport on every
@@ -2301,7 +2311,19 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
    * content never shows through the bar while it rides over it. */
   position: sticky;
   top: 0;
-  background: var(--bg, var(--atlas-bg-1));
+  /* ONE header geometry on every page (#756 consistency cure): the
+   * bar breaks out of its page column to the same centred width
+   * everywhere (1240px, 20px gutters), so brand, nav items, JOIN
+   * and the dropdown panels sit at identical x/width on Home, a
+   * narrow text page and the board alike. Before this the header
+   * inherited each column's width (536–1240px measured at 1280px):
+   * on narrow pages the nav ran under the JOIN pill and off the
+   * bar, and PLAY panels changed width page to page. The margin
+   * centres the bar on its column's centre, which is the viewport
+   * centre on every shell page. */
+  width: min(1240px, calc(100vw - 40px));
+  margin-left: calc(50% - min(620px, calc(50vw - 20px)));
+  background: #fdfbf3;
   border-bottom: 1px solid var(--atlas-card-line);
   z-index: var(--z-header);
   min-height: var(--header-height);
@@ -2396,16 +2418,18 @@ body:has(> header.site-header) {
 .site-header[data-sticky="true"] {
   position: sticky;
   top: 0;
-  background: var(--bg, var(--atlas-bg-1));
+  background: #fdfbf3;
 }
 .mode-screen:not(.why-learn-screen) .site-header[data-sticky="true"] {
-  background: var(--atlas-bg-1);
+  background: #fdfbf3;
 }
 /* Map variant (PR 3 Step 2): the header floats over the map on the
    shared game-chrome surface instead of the page's cream. */
 .site-header[data-variant="map"] {
-  background: var(--game-chrome-bg);
-  border-bottom: 1px solid var(--game-chrome-line);
+  /* Same cream bar as every page (#756 consistency); the variant
+   * name stays for callers, the surface no longer drifts. */
+  background: #fdfbf3;
+  border-bottom: 1px solid var(--atlas-card-line);
 }
 .site-header-nav-icon {
   display: inline-flex;
@@ -2569,7 +2593,7 @@ body:has(> header.site-header) {
   left: 0;
   right: 0;
   z-index: var(--z-menu);
-  background: var(--hv5-card, var(--atlas-card));
+  background: #fdfbf3;
   border: 1px solid var(--hv5-line, var(--atlas-card-line));
   border-radius: 18px;
   box-shadow: 0 18px 40px rgba(90, 65, 30, 0.14);

@@ -27,7 +27,7 @@ test.beforeEach(async ({ context }) => {
   // Direct navigation to a client route needs the shell document
   // (the board spec's pattern): the artifact has no board/ file.
   const shell = readFileSync("dist/client/_shell.html");
-  for (const pattern of ["**/Meridian/board*", "**/Meridian/kanban*", "**/Meridian/credits*"]) {
+  for (const pattern of ["**/Meridian/board*", "**/Meridian/kanban*", "**/Meridian/credits*", "**/Meridian/privacy*", "**/Meridian/flags*"]) {
     await context.route(pattern, async (route) => {
       if (route.request().isNavigationRequest()) {
         return route.fulfill({ status: 200, body: shell, contentType: "text/html; charset=utf-8" });
@@ -278,4 +278,78 @@ test("no nav label is clipped and no nav control drops under 44px at 1280, 768 o
 
 test("parity: board carries the same nav, panels and destinations as Home at 390", async ({ page }) => {
   await parityAt(page, 390);
+});
+
+test("consistency: header, nav, JOIN and panel geometry identical on every full-nav page at 1280", async ({ context }) => {
+  // Owner defect 2026-12-18: "The naver is not consistent, and the
+  // options will show are also not." Measured cause: the header
+  // inherited each page column's width (536-1240px at 1280px), so on
+  // narrow pages nav items ran under JOIN and off the bar, back
+  // links shifted the nav, and PLAY panels changed width per page.
+  // Negative: no page may move/resize the bar, the items, JOIN or
+  // the panel, and no nav item may overlap JOIN.
+  // Client routes first: once Home registers its service worker it
+  // answers later direct navigations itself (measured: board reads
+  // "not found"), so the shell routes go before any Home visit.
+  const routes = [
+    "http://127.0.0.1:4123/Meridian/board?idle-ms=3600000",
+    "http://127.0.0.1:4123/Meridian/kanban?idle-ms=3600000",
+    "http://127.0.0.1:4123/Meridian/flags?idle-ms=3600000",
+    "http://127.0.0.1:4123/Meridian/credits?idle-ms=3600000",
+    "http://127.0.0.1:4123/Meridian/privacy?idle-ms=3600000",
+    "http://127.0.0.1:4123/Meridian/?idle-ms=3600000",
+    "http://127.0.0.1:4123/Meridian/?idle-ms=3600000#map-games",
+    "http://127.0.0.1:4123/Meridian/?idle-ms=3600000#why-learn",
+  ];
+  const seen: unknown[] = [];
+  for (const url of routes) {
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(url);
+    await expect(page.getByTestId("nav-play-button").filter({ visible: true }).first(), url).toBeVisible({ timeout: 30_000 });
+    await page.waitForTimeout(600);
+    const geo = await page.evaluate(() => {
+      const box = (el: Element | null) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return [Math.round(r.x), Math.round(r.width), Math.round(r.height)];
+      };
+      const vis = (id: string) =>
+        [...document.querySelectorAll(`[data-testid="${id}"]`)].find((el) => el.getClientRects().length > 0) ?? null;
+      return {
+        header: box(document.querySelector("header.site-header")),
+        play: box(vis("nav-play-button")),
+        journal: box(vis("nav-journal-link")),
+        about: box(vis("nav-about-link")),
+        grownups: box(vis("nav-grownups-button")),
+        join: box(vis("nav-join")),
+      };
+    });
+    // No nav item overlaps JOIN, none leaves the bar.
+    const joinLeft = (geo.join as number[])[0];
+    for (const item of [geo.play, geo.journal, geo.about, geo.grownups] as number[][]) {
+      expect(item[0] + item[1]).toBeLessThanOrEqual(joinLeft);
+    }
+    await page.getByTestId("nav-play-button").filter({ visible: true }).first().click();
+    await expect(page.getByTestId("nav-panel-play")).toBeVisible();
+    const panel = await page.evaluate(() => {
+      const p = document.querySelector("[data-testid='nav-panel-play']")!;
+      const r = p.getBoundingClientRect();
+      return {
+        box: [Math.round(r.x), Math.round(r.width)],
+        tiles: [...p.querySelectorAll(".nav-dropdown-tile-title")].map((el) => el.textContent),
+      };
+    });
+    await page.keyboard.press("Escape");
+    seen.push({ ...geo, panel });
+    // The app service worker answers later direct navigations
+    // itself ("not found" measured); drop it between routes so
+    // each page loads the shell the same way.
+    await page.evaluate(async () => {
+      for (const reg of await navigator.serviceWorker.getRegistrations()) await reg.unregister();
+      for (const key of await caches.keys()) await caches.delete(key);
+    });
+    await page.close();
+  }
+  for (const entry of seen.slice(1)) expect(entry).toEqual(seen[0]);
 });

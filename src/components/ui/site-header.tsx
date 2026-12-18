@@ -214,13 +214,14 @@ export function SiteHeader({
       data-variant={variant}
       data-sticky={sticky ? "true" : undefined}
       data-nav-mode={navMode}
+      data-has-back={back ? "true" : undefined}
       data-nav-collapsed={navCollapsed ? "true" : undefined}
       data-nav-compact={navCompact ? "true" : undefined}
       data-menu-open={menuOpen || navMenu.openId !== null ? "true" : "false"}
     >
       <div className="site-header-row">
         {home.to ? <BrandHomeButton to="/" /> : <BrandHomeButton onHome={home.onHome} />}
-        {back}
+        {back ? <span className="site-header-back">{back}</span> : null}
         {navMode === "inline" && hasNav ? (
           <SiteHeaderNav navNode={navNode} onCollapseChange={onNavCollapse} onCompactChange={setNavCompact} moreButtonRef={moreButtonRef} />
         ) : null}
