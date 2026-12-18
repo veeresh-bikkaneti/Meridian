@@ -1108,3 +1108,6 @@
 .detective-host-dock-watson { left: 90px; }
 
 .pair-host[data-surface="home"] { max-width: 760px; margin: 12px auto 4px; padding: 0 16px; position: relative; z-index: 10; }
+
+.pair-host-film { width: min(270px, 100%); aspect-ratio: 9 / 16; border-radius: 16px; background: #111; }
+[data-testid="pair-strip"] .pair-host-film { grid-column: 1 / -1; width: min(180px, 100%); }

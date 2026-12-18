@@ -48,6 +48,7 @@ export interface PairHostProps {
 }
 
 let pairMutedThisSession = false;
+const PAIR_FILM_BASE = `${import.meta.env.BASE_URL}assets/detective/`;
 
 export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement | null {
   // Single moment state (fix round 3): greeting is the only local
@@ -87,6 +88,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const motion = pairMomentMotion(displayMoment);
   const spoken = pairSpokenText(surface, displayMoment, questionText);
   const [speaking, setSpeaking] = useState(false);
+  const [filmOpen, setFilmOpen] = useState(false);
   const [mouthPulse, setMouthPulse] = useState(0);
   const claimRef = useRef<VoiceClaim | null>(null);
   const tokenRef = useRef(0);
@@ -212,6 +214,17 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       <p className="pair-host-caption">
         <strong>{line.who === "holmes" ? "Holmes" : "Watson"}:</strong> {spoken}
       </p>
+      {displayMoment !== "question" ? (
+        <button type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { stop(); setFilmOpen(!filmOpen); }}>
+          {filmOpen ? "Hide film" : "▶ Watch Holmes & Watson"}
+        </button>
+      ) : null}
+      {filmOpen && displayMoment !== "question" ? (
+        <video className="pair-host-film" controls preload="none" muted={muted || !isSoundEnabled()} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onPlay={(e) => { stop(); const claim = claimVoice("pair-film", () => e.currentTarget.pause(), { userInitiated: true }); if (!claim) { e.currentTarget.pause(); return; } claimRef.current = claim; }} onPause={() => { claimRef.current?.release(); claimRef.current = null; }} onEnded={() => { claimRef.current?.release(); claimRef.current = null; }}>
+          <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" />
+          <track kind="captions" src={`${PAIR_FILM_BASE}pair-film.vtt`} srcLang="en" label="English" />
+        </video>
+      ) : null}
       <button
         type="button"
         className="pair-host-hear"

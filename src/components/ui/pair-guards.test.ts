@@ -41,6 +41,13 @@ describe("pair guards", () => {
     assert.ok(host.includes("if (!claimRef.current) return;"), "cleanup only stops held claim");
     assert.ok(host.includes("Mute Holmes and Watson") && host.includes("Hear Watson say it again"));
   });
+  it("complete motion film wired with captions, lazy preload", () => {
+    const host = read("./pair-host.tsx");
+    assert.ok(host.includes("pair-film.mp4") && host.includes("import.meta.env.BASE_URL")); assert.ok(host.includes('claimVoice("pair-film"')); assert.ok(host.includes('displayMoment !== "question"'));
+    assert.ok(host.includes('preload="none"'));
+    assert.ok(host.includes("pair-film.vtt"));
+    assert.ok(host.includes("Watch Holmes & Watson"));
+  });
   it("cold trail wiring removed, home greeting mounted", () => {
     const trail = read("../../game/coldtrail/TrailScreen.tsx");
     assert.ok(!trail.includes("PairHost"), "no Cold Trail pair v1");
