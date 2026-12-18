@@ -377,7 +377,7 @@ describe("fetchKanbanLive — fast tier", () => {
     }
   });
 
-  it("writes and reads the v10 cache, including title, headRef, issues and statuses", async () => {
+  it("writes and reads the v11 cache, including title, headRef, issues and statuses", async () => {
     const storage = memoryStorage();
     const stub = stubGlobalFetch((url) => {
       if (url.includes("/branches")) return { status: 200, body: branchesBody };
@@ -411,7 +411,7 @@ describe("fetchKanbanLive — fast tier", () => {
       assert.equal(state.issuesUnavailable, false);
       assert.equal(stub.calls.length, 5);
       const raw = storage.map.get(KANBAN_LIVE_CACHE_KEY);
-      assert.equal(KANBAN_LIVE_CACHE_KEY, "meridian-kanban-live:v10");
+      assert.equal(KANBAN_LIVE_CACHE_KEY, "meridian-kanban-live:v11");
       assert.ok(raw);
       assert.equal(raw.includes("phase1/ports-part-b"), true);
       assert.equal(storage.map.has("meridian-kanban-live:v5"), false);
@@ -490,7 +490,7 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
       assert.equal(state.pulls.size, 130);
       assert.ok(state.pulls.has(125));
       assert.equal(state.pulls.get(125)?.merged, true);
-      assert.equal(stub.calls.filter((c) => c.url.includes("page=3")).length, 0);
+      assert.equal(stub.calls.filter((c) => /[?&]page=3/.test(c.url)).length, 0);
       assert.equal(stub.calls.length, 6);
     } finally {
       stub.restore();
@@ -526,7 +526,7 @@ describe("fetchKanbanLive — deep tier (TD-08.7)", () => {
       const state = await fetchKanbanLive({ storage: null, deepStorage: null });
       assert.ok(state);
       assert.equal(state.pulls.size, 500);
-      assert.equal(stub.calls.filter((c) => c.url.includes("page=6")).length, 0);
+      assert.equal(stub.calls.filter((c) => /[?&]page=6/.test(c.url)).length, 0);
       assert.equal(stub.calls.filter((c) => /[?&]page=/.test(c.url)).length, 4);
       assert.equal(stub.calls.length, 9);
       assert.ok(githubPullsPageUrl(3).endsWith("&page=3"));
@@ -1288,3 +1288,72 @@ describe("fetchKanbanLive — STATUS comments", () => {
   });
 });
 
+
+describe("cache invariants and comment pagination", () => {
+  it("a forged cache status with a mismatched seat key is rejected and refetched", async () => {
+    const storage = memoryStorage();
+    storage.map.set(
+      KANBAN_LIVE_CACHE_KEY,
+      JSON.stringify({
+        fetchedAt: 5_000,
+        pulls: [],
+        branches: [],
+        issues: [],
+        issuesUnavailable: false,
+        statuses: [{
+          num: "TD-08.1", seat: "chrome", seatKey: "opera", status: "done",
+          updated: "2026-12-17T12:00:00.000Z", commentId: 1,
+          author: "veeresh-bikkaneti", authorTrusted: true,
+        }],
+        statusesUnavailable: false,
+        verdicts: [],
+        runs: [],
+        runsUnavailable: false,
+      }),
+    );
+    const stub = stubGlobalFetch((url) => {
+      if (url.includes("/branches")) return { status: 200, body: [] };
+      if (url.includes("/issues")) return { status: 200, body: [] };
+      if (url.includes("sort=updated")) return { status: 200, body: [] };
+      return { status: 200, body: { workflow_runs: [] } };
+    });
+    try {
+      const state = await fetchKanbanLive({ storage, deepStorage: null, now: 6_000 });
+      assert.ok(state);
+      assert.ok(stub.calls.length > 0, "forged cache must not answer");
+      assert.deepEqual(state.statuses, []);
+    } finally {
+      stub.restore();
+    }
+  });
+
+  it("a full first comments page fetches page 2 exactly once", async () => {
+    const comment = (id: number) => ({
+      id,
+      body: "hello",
+      updated_at: "2026-12-17T12:00:00.000Z",
+      user: { login: "veeresh-bikkaneti" },
+      author_association: "OWNER",
+      issue_url: "https://api.github.com/repos/x/y/issues/751",
+    });
+    const stub = stubGlobalFetch((url) => {
+      if (url.includes("/issues/comments") && url.includes("page=2")) {
+        return { status: 200, body: [comment(101)] };
+      }
+      if (url.includes("/issues/comments")) {
+        return { status: 200, body: Array.from({ length: 100 }, (_, i) => comment(i + 1)) };
+      }
+      if (url.includes("/branches")) return { status: 200, body: [] };
+      if (url.includes("/issues")) return { status: 200, body: [] };
+      if (url.includes("sort=updated")) return { status: 200, body: [] };
+      return { status: 200, body: { workflow_runs: [] } };
+    });
+    try {
+      const state = await fetchKanbanLive({ storage: null, deepStorage: null, now: 9_200 });
+      assert.ok(state);
+      assert.equal(stub.calls.filter((c) => c.url.includes("/issues/comments")).length, 2);
+    } finally {
+      stub.restore();
+    }
+  });
+});

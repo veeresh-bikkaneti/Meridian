@@ -42,8 +42,12 @@ export interface StatusReport {
   commentId: number;
   /** Login that GitHub recorded on the comment. */
   author: string;
-  /** Always true: untrusted comments never become reports. */
-  verified: true;
+  /**
+   * Always true, and only this: the comment author was trusted
+   * (OWNER/MEMBER/COLLABORATOR or allowlisted). The seat inside
+   * the JSON is still claimed free text, never author-verified.
+   */
+  authorTrusted: true;
 }
 
 export interface StatusComment {
@@ -167,6 +171,40 @@ export const STATE_SEAT_WORDS = new Set([
   "backlog",
   "progress",
 ]);
+
+/** Words that name a role, state, or title tag, never a seat. */
+export const NON_SEAT_WORDS = new Set([
+  ...STATE_SEAT_WORDS,
+  "this", "that", "the", "a", "an", "build", "blackbox", "owner",
+  "unnamed", "default", "wip", "bug", "feat", "fix", "chore", "docs",
+  "test", "tests", "ci", "draft", "hotfix", "release", "revert",
+]);
+
+/**
+ * The one seat-shape rule, shared by builder labels, title
+ * prefixes, and verdict claimants: plain lowercase letters with
+ * inner hyphens, never a reserved word. Digits, dots, spaces,
+ * and tags like WIP or FW-09.10 are not seats.
+ */
+export function isSeatKey(key: string): boolean {
+  return /^[a-z]+(?:-[a-z]+)*$/.test(key) && !NON_SEAT_WORDS.has(key);
+}
+
+/**
+ * Drop quoted, fenced, inline-code, HTML-comment, and indented
+ * code text before reading a claim: somebody else's words must
+ * never supply a seat, a head, or a STATUS block.
+ */
+export function stripQuotedText(body: string): string {
+  return body
+    .replace(/<!--[\s\S]*?(?:-->|$)/g, " ")
+    .replace(/```[\s\S]*?(?:```|$)/g, " ")
+    .replace(/~~~[\s\S]*?(?:~~~|$)/g, " ")
+    .replace(/`[^`\n]*`/g, " ")
+    .split("\n")
+    .filter((row) => !/^\s*>/.test(row) && !/^(?: {4}|\t)/.test(row))
+    .join("\n");
+}
 
 /**
  * Decompose before stripping marks: NFKC first would compose
@@ -298,7 +336,7 @@ export function scanJsonObject(
 export function parseStatusReports(comment: StatusComment, now = Date.now()): StatusReport[] {
   if (!commentIsTrusted(comment)) return [];
   if (!serverTimeOk(comment.updatedAt, now)) return [];
-  const body = comment.body;
+  const body = stripQuotedText(comment.body);
   const out: StatusReport[] = [];
   let cursor = 0;
   let attempts = 0;
@@ -359,7 +397,7 @@ function statusReportFromJson(json: string, comment: StatusComment): StatusRepor
     updated: comment.updatedAt,
     commentId: comment.id,
     author: comment.login,
-    verified: true,
+    authorTrusted: true,
   };
   if (typeof row.note === "string" && row.note.trim()) {
     report.note = row.note.trim().slice(0, 240);

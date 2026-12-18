@@ -22,7 +22,7 @@
  * list marked unavailable. A failed deep page keeps the
  * previous cached deep pages and does not fail the check.
  * Overlapping callers share one in-flight sequence. A
- * 5-minute session cache (key v10) makes a repeat free; it
+ * 5-minute session cache (key v11) makes a repeat free; it
  * answers only while younger than the TTL minus the 5 s tick
  * slack, the same window the refetch decision uses. The
  * board polls every 5 minutes while it is visible (paused
@@ -46,6 +46,7 @@ import {
   type Snapshot,
   type StatusReport,
 } from "./kanban-data.ts";
+import { isSeatKey, seatKeyOf } from "./kanban-status.ts";
 import {
   parseReviewVerdicts,
   parseWorkflowRuns,
@@ -103,11 +104,18 @@ export const GITHUB_RECENT_PULLS_URL =
   `${GITHUB_REPO_API}/pulls?state=all&sort=updated&direction=desc&per_page=100`;
 export const GITHUB_ISSUES_URL =
   `${GITHUB_REPO_API}/issues?labels=bug&state=open&per_page=100`;
-/** Recent issue comments, newest first. STATUS reports are parsed from these. */
+/**
+ * Recent issue comments, newest first. STATUS reports and
+ * verdicts are parsed from these. Page 1 always; page 2 only
+ * when page 1 is full, so a busy hour cannot evict a trusted
+ * report with one extra call at most. Bound: newest 200.
+ */
 export const GITHUB_ISSUE_COMMENTS_URL =
   `${GITHUB_REPO_API}/issues/comments?per_page=100&sort=updated&direction=desc`;
-/** Recent workflow runs. One call. A failure leaves the board live. */
-export const GITHUB_RUNS_URL = `${GITHUB_REPO_API}/actions/runs?per_page=8`;
+export const GITHUB_ISSUE_COMMENTS_PAGE2_URL = `${GITHUB_ISSUE_COMMENTS_URL}&page=2`;
+export const COMMENTS_PAGE_SIZE = 100;
+/** Recent workflow runs, newest 30. One call. A failure leaves the board live. */
+export const GITHUB_RUNS_URL = `${GITHUB_REPO_API}/actions/runs?per_page=30`;
 
 /** The pulls list URL for one deep-tier page (pages 2..5). */
 export function githubPullsPageUrl(page: number): string {
@@ -281,7 +289,7 @@ export function parseGithubBranches(payload: unknown): Set<string> {
 /* Session cache (sessionStorage, 5 minutes)                           */
 /* ------------------------------------------------------------------ */
 
-export const KANBAN_LIVE_CACHE_KEY = "meridian-kanban-live:v10";
+export const KANBAN_LIVE_CACHE_KEY = "meridian-kanban-live:v11";
 export const KANBAN_LIVE_CACHE_TTL_MS = 5 * 60_000;
 
 /* ------------------------------------------------------------------ */
@@ -421,9 +429,15 @@ function isStatusReport(value: unknown): value is StatusReport {
   ) {
     return false;
   }
-  if (typeof p.updated !== "string" || typeof p.commentId !== "number") return false;
-  if (typeof p.author !== "string" || p.verified !== true) return false;
-  if (p.note !== undefined && typeof p.note !== "string") return false;
+  if (typeof p.updated !== "string" || !Number.isFinite(Date.parse(p.updated))) return false;
+  if (!Number.isInteger(p.commentId) || p.commentId < 0) return false;
+  if (typeof p.author !== "string" || p.author.length === 0 || p.authorTrusted !== true) return false;
+  // Invariants, not just shape: a forged cache row whose seat
+  // key disagrees with its seat, or whose num is malformed,
+  // is rejected whole rather than trusted.
+  if (!/^[A-Z][A-Z0-9]*-\d{2}(?:\.\d+[a-z]?)?$/.test(p.num)) return false;
+  if (!p.seatKey || p.seatKey !== seatKeyOf(p.seat)) return false;
+  if (p.note !== undefined && (typeof p.note !== "string" || p.note.length > 240)) return false;
   return true;
 }
 
@@ -432,7 +446,11 @@ function isReviewVerdict(value: unknown): value is ReviewVerdict {
   const row = value as ReviewVerdict;
   if (typeof row.pr !== "number" || typeof row.head !== "string" || typeof row.seat !== "string") return false;
   if (row.kind !== "APPROVE" && row.kind !== "REQUEST CHANGES") return false;
-  if (typeof row.updated !== "string" || typeof row.commentId !== "number") return false;
+  if (typeof row.updated !== "string" || !Number.isFinite(Date.parse(row.updated))) return false;
+  if (!Number.isInteger(row.pr) || row.pr <= 0) return false;
+  if (!Number.isInteger(row.commentId) || row.commentId < 0) return false;
+  if (row.head !== "" && !/^[0-9a-f]{7,40}$/i.test(row.head)) return false;
+  if (row.seat !== "unnamed" && !isSeatKey(seatKeyOf(row.seat))) return false;
   if (typeof row.reporter !== "string" || row.reporter.length === 0) return false;
   return true;
 }
@@ -445,6 +463,8 @@ function isWorkflowRun(value: unknown): value is WorkflowRun {
     return false;
   }
   if (row.conclusion !== null && typeof row.conclusion !== "string") return false;
+  if (!/^[0-9a-f]{7,40}$/i.test(row.sha)) return false;
+  if (!Number.isFinite(Date.parse(row.updatedAt))) return false;
   return true;
 }
 
@@ -795,10 +815,22 @@ async function fetchStatusComments(
   try {
     const payload = await fetchViaPort(options.commentsUrl ?? GITHUB_ISSUE_COMMENTS_URL);
     if (!Array.isArray(payload)) return { statuses: [], verdicts: [], unavailable: true };
-    const rows = parseIssueComments(payload);
+    let all: unknown[] = payload;
+    const looksLikeComments = payload.some(
+      (row) => row !== null && typeof row === "object" && typeof (row as { body?: unknown }).body === "string",
+    );
+    if (!options.commentsUrl && looksLikeComments && payload.length >= COMMENTS_PAGE_SIZE) {
+      try {
+        const page2 = await fetchViaPort(GITHUB_ISSUE_COMMENTS_PAGE2_URL);
+        if (Array.isArray(page2)) all = [...payload, ...page2];
+      } catch {
+        // Page 2 is best-effort: page 1 alone still renders.
+      }
+    }
+    const rows = parseIssueComments(all);
     return {
       statuses: statusReportsFromComments(rows, now),
-      verdicts: parseReviewVerdicts(rows),
+      verdicts: parseReviewVerdicts(rows, now),
       unavailable: false,
     };
   } catch {

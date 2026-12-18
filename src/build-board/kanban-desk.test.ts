@@ -3,6 +3,9 @@ import { describe, it } from "node:test";
 import { storySeatTags, type PullInfo } from "./kanban-data.ts";
 import {
   assembleDeskCards,
+  builderSeatKeys,
+  DESK_LIST_CAP,
+  shaMatches,
   buildDesk,
   cardFace,
   ciForSha,
@@ -137,14 +140,14 @@ describe("desk", () => {
       {
         name: "CI",
         branch: "main",
-        sha: "abc",
+        sha: "abc1234",
         status: "completed",
         conclusion: "failure",
         htmlUrl: "https://example.test/run",
         updatedAt: "2026-12-17T12:00:00.000Z",
       },
     ];
-    assert.equal(ciForSha(runs, "abc"), "red");
+    assert.equal(ciForSha(runs, "abc1234"), "red");
     const face = cardFace(
       {
         num: "TD-01.1",
@@ -258,7 +261,7 @@ describe("desk", () => {
       {
         name: "CI",
         branch: "main",
-        sha: "abc",
+        sha: "abc1234",
         status: "completed",
         conclusion: "success",
         htmlUrl: "https://example.test/run",
@@ -368,7 +371,7 @@ describe("desk", () => {
     const run = (name: string, conclusion: string, at: string): WorkflowRun => ({
       name,
       branch: "main",
-      sha: "abc",
+      sha: "abc1234",
       status: "completed",
       conclusion,
       htmlUrl: "https://example.test/run",
@@ -533,5 +536,106 @@ describe("desk", () => {
     const alert = mainAlert([run], pulls, new Set([1, 3]));
     assert.deepEqual(alert?.updatedSince.map((row) => row.number), [1]);
     assert.equal(alert?.updatedSinceMore, 0);
+  });
+
+  it("unknown builder tags never make the builder known", () => {
+    for (const info of [
+      pull({ title: "[WIP] desk" }),
+      pull({ title: "[bug] desk" }),
+      pull({ title: "[FW-09.10] desk" }),
+      pull({ labels: ["C:v2"] }),
+      pull({ labels: ["C:123"] }),
+    ]) {
+      assert.deepEqual(builderSeatKeys(info), []);
+    }
+    assert.deepEqual(builderSeatKeys(pull({ title: "[grok project] desk" })), ["grok"]);
+    assert.deepEqual(builderSeatKeys(pull({ labels: ["C:Chrome"] })), ["chrome"]);
+  });
+
+  it("punctuation fragments and quoted claims never mint a reviewer", () => {
+    const bodies = [
+      "chr.ome seat",
+      "chr/ome seat",
+      "chr\u00b7ome seat",
+      "`firefox seat`",
+      "<!-- firefox seat -->",
+      "    firefox seat",
+    ];
+    for (const claim of bodies) {
+      const rows = parseReviewVerdicts(
+        [{
+          id: 1,
+          body: `[review] APPROVE head abc1234\n${claim}`,
+          updatedAt: "2026-12-17T12:00:00.000Z",
+          login: "veeresh-bikkaneti",
+          association: "OWNER",
+          issueNumber: 751,
+        }],
+        NOW,
+      );
+      assert.equal(rows[0]?.seat, "unnamed", claim);
+    }
+    // Circled-letter fragment folds to the builder seat itself,
+    // so it can never count as a different reviewer.
+    const circled = parseReviewVerdicts(
+      [{
+        id: 2,
+        body: "[review] APPROVE head abc1234\n\u24b8hrome seat",
+        updatedAt: "2026-12-17T12:00:00.000Z",
+        login: "veeresh-bikkaneti",
+        association: "OWNER",
+        issueNumber: 751,
+      }],
+      NOW,
+    );
+    assert.equal(circled[0]?.seat, "Chrome");
+    assert.equal(
+      verdictCounts(circled[0], pull({ headSha: "abc1234", labels: ["C:Chrome"] })),
+      false,
+    );
+  });
+
+  it("sha matching needs seven hex on both sides, case aside", () => {
+    assert.equal(shaMatches("efa24b6", "e"), false);
+    assert.equal(shaMatches("efa24b6", "EFA24B6CCC"), true);
+    assert.equal(shaMatches("zzzzzzz", "zzzzzzz"), false);
+    assert.equal(shaMatches("efa24b", "efa24b6"), false);
+  });
+
+  it("future and invalid verdict dates are dropped", () => {
+    const base = {
+      id: 1,
+      body: "[review] APPROVE head abc1234 chrome seat",
+      login: "veeresh-bikkaneti",
+      association: "OWNER",
+      issueNumber: 751,
+    };
+    assert.equal(parseReviewVerdicts([{ ...base, updatedAt: "not-a-date" }], NOW).length, 0);
+    assert.equal(
+      parseReviewVerdicts([{ ...base, updatedAt: "2026-12-17T19:00:00.000Z" }], NOW).length,
+      0,
+    );
+    assert.equal(
+      parseReviewVerdicts([{ ...base, updatedAt: "2026-12-17T17:00:00.000Z" }], NOW).length,
+      1,
+    );
+  });
+
+  it("desk list cap is pinned and enforced", () => {
+    assert.equal(DESK_LIST_CAP, 8);
+    const run: WorkflowRun = {
+      name: "build", branch: "main", sha: "abc1234", status: "completed",
+      conclusion: "failure", htmlUrl: "https://example.test/run",
+      updatedAt: "2026-12-17T10:00:00.000Z",
+    };
+    const pulls = new Map(
+      Array.from({ length: 12 }, (_, i) => [
+        i + 1,
+        pull({ title: `p${i}`, updatedAt: "2026-12-17T11:00:00.000Z" }),
+      ]),
+    );
+    const alert = mainAlert([run], pulls);
+    assert.equal(alert?.updatedSince.length, 8);
+    assert.equal(alert?.updatedSinceMore, 4);
   });
 });

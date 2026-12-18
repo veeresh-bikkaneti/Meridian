@@ -16,6 +16,8 @@
   --hv5-ink: #33302a;
   --hv5-ink-soft: #5c564a;
   --hv5-brown: #8a6d2f;
+  /* Claim ink darkened for text: 5.75:1 on parchment (floor 4.5). */
+  --kb-claim-ink: #755a1f;
   --hv5-forest: #33503f;
   --hv5-sage: #8fa382;
   --hv5-line: #e3d9c3;
@@ -160,8 +162,9 @@
   flex-wrap: wrap;
   background: var(--hv5-card);
   border: 1px solid var(--hv5-line-warm);
-  border-radius: 999px;
+  border-radius: 16px;
   padding: 3px;
+  max-width: 100%;
 }
 
 .build-board .kb-seg button {
@@ -169,7 +172,7 @@
   background: none;
   min-height: 44px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: 12px;
   font: inherit;
   font-size: 14px;
   color: var(--hv5-ink-soft);
@@ -200,12 +203,12 @@
 }
 
 .build-board .kb-claim {
-  border: 1px solid var(--hv5-brown);
-  color: var(--hv5-brown);
+  border: 1px solid var(--kb-claim-ink);
+  color: var(--kb-claim-ink);
 }
 
 .build-board .kb-claim[aria-pressed="true"] {
-  background: var(--hv5-brown);
+  background: var(--kb-claim-ink);
   color: var(--hv5-card);
 }
 

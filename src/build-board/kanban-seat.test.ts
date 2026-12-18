@@ -15,6 +15,16 @@ import {
   type StatusReport,
   type Subtask,
 } from "./kanban-data.ts";
+import {
+  MAX_SEAT_LANES,
+  MAX_STATUS_OBJECT_BYTES,
+  MAX_STATUS_ONLY,
+  MAX_STATUS_PER_COMMENT,
+  MAX_STATUS_REPORTS,
+  MAX_STATUS_SCAN_ATTEMPTS,
+  scanJsonObject,
+  statusReportsFromComments,
+} from "./kanban-status.ts";
 
 const NOW = Date.parse("2026-12-31T00:00:00.000Z");
 
@@ -395,5 +405,38 @@ describe("seat lanes and status-only cards", () => {
       { stories: [{ num: "TD-01" }] } as never,
     );
     assert.equal(story.length, 0);
+  });
+
+  it("quoted, fenced, inline, and indented STATUS blocks never move a card", () => {
+    const block = 'STATUS: {"num":"TD-08.1","seat":"chrome","status":"done"}';
+    for (const body of [`> ${block}`, "```\n" + block + "\n```", "`" + block + "`", `    ${block}`, `<!-- ${block} -->`]) {
+      assert.equal(owned(body).length, 0, body.slice(0, 24));
+    }
+    assert.equal(owned(block).length, 1);
+    assert.equal(owned(block)[0]?.authorTrusted, true);
+  });
+
+  it("cap constants are pinned and enforced", () => {
+    assert.equal(MAX_SEAT_LANES, 12);
+    assert.equal(MAX_STATUS_PER_COMMENT, 8);
+    assert.equal(MAX_STATUS_REPORTS, 40);
+    assert.equal(MAX_STATUS_ONLY, 20);
+    assert.equal(MAX_STATUS_SCAN_ATTEMPTS, 32);
+    assert.equal(MAX_STATUS_OBJECT_BYTES, 4_000);
+    const lanes = seatLanes(Array.from({ length: 20 }, (_, i) => `seat${"abcdefghijklmnopqrst"[i]}`));
+    assert.equal(lanes.length, 13);
+    const many = Array.from({ length: 12 }, (_, i) =>
+      `STATUS: {"num":"TD-08.${i + 1}","seat":"chrome","status":"review"}`).join("\n");
+    assert.equal(owned(many).length, 8);
+    const comments = Array.from({ length: 45 }, (_, i) => ({
+      id: i + 1,
+      body: `STATUS: {"v":1,"num":"TD-${String(10 + i)}","seat":"chrome","status":"review"}`,
+      updatedAt: "2026-12-17T16:00:00.000Z",
+      login: "veeresh-bikkaneti",
+      association: "OWNER",
+    }));
+    assert.equal(statusReportsFromComments(comments, NOW).length, 40);
+    assert.equal(scanJsonObject(`{"x":"${"a".repeat(4_100)}"}`, 0), null);
+    assert.ok(scanJsonObject('{"x":"ok"}', 0));
   });
 });
