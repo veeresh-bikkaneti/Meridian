@@ -323,8 +323,9 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.wildlife": "FW-10.11",
         "prod-grow.map-games": "FW-10.12",
         "prod-grow.flags": "FW-10.13",
-        "chrome-reviews.review-751": "TD-19.2",
         "prod-grow.pick-flag": "FW-10.14",
+        "chrome-reviews.review-749": "TD-19.1",
+        "chrome-reviews.review-751": "TD-19.2",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
