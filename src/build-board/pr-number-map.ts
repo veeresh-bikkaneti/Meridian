@@ -165,6 +165,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 751, ids: ["TD-22.1"], evidence: "kanban.json closes TD-22.1; edge build/cure of seat swimlanes, ledger card #757 is ref only" },
   { pr: 761, ids: ["FW-09.17"], evidence: "kanban.json lists it on FW-09.17 (closes, in progress); JOURNAL/ABOUT section scroll from every page" },
   { pr: 759, ids: ["FW-09.16"], evidence: "kanban.json lists it on FW-09.16 (closes, in progress); one NavBar config, overlay dropdowns, issue #756" },
+  { pr: 763, ids: ["FW-09.19"], evidence: "kanban.json lists it on FW-09.19 (closes, in progress); Skip-tour clear of hamburger + detective rules truth" },
   { pr: 758, ids: ["TD-21.1"], evidence: "kanban.json closes TD-21.1; edge review task for #741, reviewed PR is ref link only" },
 ];
 
