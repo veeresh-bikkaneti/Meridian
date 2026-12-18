@@ -519,6 +519,23 @@
         "done": 3,
         "total": 3
       }
+    },
+    {
+      "id": "duckduck-reviews",
+      "num": "TD-20",
+      "lane": "tech-debt",
+      "title": "duckduck reviews",
+      "phase": null,
+      "why": "Reviews claimed by duckduck, shown on the board so who is reviewing what is visible.",
+      "prompts": [],
+      "subtasks": [
+        "duckduck-reviews.review-741"
+      ],
+      "rollup": {
+        "col": "In review",
+        "done": 0,
+        "total": 1
+      }
     }
   ],
   "subtasks": [
@@ -4216,6 +4233,44 @@
         "index": 81,
         "id": "chrome-review-741",
         "title": "chrome: review #741 pair",
+        "dep": ""
+      }
+    },
+    {
+      "id": "duckduck-reviews.review-741",
+      "num": "TD-20.1",
+      "story": "duckduck-reviews",
+      "title": "duckduck: review #741 FW-09.10 Holmes & Watson pair",
+      "lane": "tech-debt",
+      "col": "In review",
+      "phase": null,
+      "prompt": null,
+      "owner": "duckduck",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 741,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+        },
+        {
+          "number": 755,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/755"
+        }
+      ],
+      "issues": [],
+      "branches": [],
+      "evidence": "Review claimed 2026-12-17 under the seat review rule: duckduck is reviewing PR #741 (FW-09.10 Holmes & Watson pair). The board PR that adds this card is linked closes; PR #741 is linked ref.",
+      "v1": {
+        "index": 82,
+        "id": "review-741",
+        "title": "duckduck: review #741 FW-09.10 Holmes & Watson pair",
         "dep": ""
       }
     }

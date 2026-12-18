@@ -224,6 +224,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow": "FW-10",
         "arch-guardrails": "TD-17",
         "chrome-reviews": "TD-19",
+        "duckduck-reviews": "TD-20",
         "opera-reviews": "TD-18",
       },
     );
@@ -327,6 +328,7 @@ describe("loadSnapshot (schema v2)", () => {
         "chrome-reviews.review-749": "TD-19.1",
         "chrome-reviews.review-751": "TD-19.2",
         "chrome-reviews.review-741": "TD-19.3",
+        "duckduck-reviews.review-741": "TD-20.1",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
