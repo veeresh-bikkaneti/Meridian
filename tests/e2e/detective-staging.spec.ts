@@ -490,11 +490,11 @@ test("staging samples: Holmes-alone berth separation + FORCED anchor-null fallba
     await expect(page.getByTestId("detective-station")).toBeVisible({
       timeout: 30_000,
     });
-    await expect(page.getByTestId("detective-bench")).toHaveAttribute(
-      "data-staging-stage",
-      "standing",
-      { timeout: 30_000 },
-    );
+    // Bench unmounts at rise; Holmes waits at his map dock.
+    await expect(page.getByTestId("detective-bench")).toHaveCount(0);
+    await expect(page.getByTestId("detective-standing-dock")).toBeVisible({
+      timeout: 30_000,
+    });
     await page.evaluate(() => {
       document
         .querySelectorAll('article[aria-label^="Clue"]')

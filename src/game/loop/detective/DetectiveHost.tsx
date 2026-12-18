@@ -1876,6 +1876,11 @@ export default function DetectiveHost(
      * holds the flank slot instead (row or strip, below). */
     !flankOn;
   const watsonOnMap = view.watson.placement === "dock";
+  /* Bench-removal cure: standing stage has no bench slot, so Holmes
+   * waits at his map dock (left, Watson right) instead of vanishing
+   * until entry. Flank mode keeps its slot choreography. */
+  const holmesStandingDock =
+    stagingOn && !flankOn && stagingStage === "standing" && !celebrating;
   const effectivePlacement = berthHidden
     ? "hidden"
     : view.holmes.placement === "berth"
@@ -2531,7 +2536,7 @@ export default function DetectiveHost(
           {celebrateEl ?? stationFigures}
         </div>
       ) : null}
-      {(holmesOnMap || watsonOnMap || celebrateOnMap || failOnMap) && mapEl
+      {(holmesOnMap || holmesStandingDock || watsonOnMap || celebrateOnMap || failOnMap) && mapEl
         ? createPortal(
             <>
               {failOnMap ? (
@@ -2571,6 +2576,11 @@ export default function DetectiveHost(
                 {watsonOnMap && watsonEl ? (
                   <div className="detective-host-dock detective-host-dock-watson" data-testid="detective-dock">
                     {watsonEl}
+                  </div>
+                ) : null}
+                {holmesStandingDock && holmesEl ? (
+                  <div className="detective-host-dock" data-testid="detective-standing-dock">
+                    {holmesEl}
                   </div>
                 ) : null}
                 {holmesMapEl}

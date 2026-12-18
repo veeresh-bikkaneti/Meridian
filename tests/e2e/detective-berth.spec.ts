@@ -129,7 +129,7 @@ function berthPointFor(
 ) {
   return width === 390
     ? { x: mb.x + mb.width * 0.72, y: mb.y + mb.height * 0.3 }
-    : { x: mb.x + mb.width * 0.48, y: mb.y + mb.height * 0.5 };
+    : { x: mb.x + mb.width * 0.38, y: mb.y + mb.height * 0.5 };
 }
 
 type Landed = { x: number; y: number; distFromDock: number; centreDist: number };
@@ -248,8 +248,8 @@ test("real berth: touch pause lands Holmes at the pause point (phone 390)", asyn
     // dwarfs either reading). The diagnosis trace measured the same
     // dock at (141,527) on a 350x439 map.
     const dockPos = {
-      x: Math.round(mapBox!.x + 120),
-      y: Math.round(mapBox!.y + mapBox!.height - 12 - 104),
+      x: Math.round(mapBox!.x + 12),
+      y: Math.round(mapBox!.y + mapBox!.height - 28 - 104),
     };
     const point = berthPointFor(390, mapBox!);
     const cdp = await context.newCDPSession(page);

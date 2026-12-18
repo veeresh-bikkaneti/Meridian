@@ -374,6 +374,13 @@
   width: auto;
 }
 
+/* Layout constants (gutter/flank/dock) derive from Watson's 100px
+ * rendered box; the pair rig's shared viewBox renders 70px, so pin
+ * Watson's box back to the derived geometry. */
+.detective-host-figure[data-detective="watson"] svg {
+  width: 100px;
+}
+
 /* --- celebrate cluster (U8) ------------------------------------------ */
 /* A fixed stage inside the station cluster: Holmes at the origin,
    Watson offset by CELEBRATE_LAYOUT (DetectivePair.tsx) so the two
