@@ -224,6 +224,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow": "FW-10",
         "arch-guardrails": "TD-17",
         "chrome-reviews": "TD-19",
+        "duckduck-reviews": "TD-20",
         "opera-reviews": "TD-18",
         "edge-builds": "TD-22",
       },
@@ -305,7 +306,6 @@ describe("loadSnapshot (schema v2)", () => {
         "opera-reviews.review-746": "TD-18.4",
         "opera-reviews.review-747": "TD-18.5",
         "opera-reviews.review-748": "TD-18.6",
-        "edge-builds.claim-751": "TD-22.1",
         "prod-grow.pennant": "FW-10.1",
         "prod-grow.science-review": "FW-10.2",
         "prod-grow.adult-band": "FW-10.3",
@@ -327,6 +327,10 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.flags": "FW-10.13",
         "prod-grow.pick-flag": "FW-10.14",
         "chrome-reviews.review-749": "TD-19.1",
+        "chrome-reviews.review-751": "TD-19.2",
+        "chrome-reviews.review-741": "TD-19.3",
+        "duckduck-reviews.review-741": "TD-20.1",
+        "edge-builds.claim-751": "TD-22.1",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
