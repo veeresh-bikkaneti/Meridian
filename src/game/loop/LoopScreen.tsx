@@ -997,6 +997,8 @@ export function LoopScreen({
       <PageShell
         header={{
           onHome: onLeave,
+          // nav null: slim mid-case chrome, no accidental exits
+          nav: null,
           back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="loop-back-to-map-games" />,
           sticky: true,
           status: <p className="text-sm text-fg">{`Case #${headerCaseNo}`}</p>,
