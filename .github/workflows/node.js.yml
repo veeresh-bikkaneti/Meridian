@@ -138,6 +138,45 @@ jobs:
           test-results/
         retention-days: 7
 
+  # FW-09.19: the Skip-tour pill once covered the mobile hamburger, making
+  # PLAY unreachable. Its negative test lives in the grandpa-tour project,
+  # whose spec needs VITE_KOFI_URL at build time (the tour renders nothing
+  # without it), so it cannot ride the e2e job above. This job builds with
+  # that env and runs only the hamburger test — the rest of the tour spec
+  # stays local-only. If this flakes, that is a signal about the pill/menu
+  # geometry, not a reason to drop the test.
+  e2e-grandpa-tour:
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22.x
+        cache: 'npm'
+    - run: npm ci
+    - run: npx playwright install --with-deps chromium
+    - run: npm run build:pages
+      env:
+        VITE_KOFI_URL: https://ko-fi.com/thesaltandpepperguy
+    - run: >-
+        npx playwright test
+        tests/e2e/grandpa-tasting-tour.spec.ts
+        --project=grandpa-tour
+        -g "skip tour never covers the hamburger"
+        --workers=1 --reporter=line
+      env:
+        VITE_KOFI_URL: https://ko-fi.com/thesaltandpepperguy
+    - name: Upload the Playwright report on failure
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: playwright-report-grandpa-tour
+        path: |
+          playwright-report/
+          test-results/
+        retention-days: 7
+
   # TD-06.9: the two friend-challenge specs drive the challenge receive,
   # preview and completion surface through real map taps, and no other CI
   # job touches them. Desktop project only; no retries and no raised

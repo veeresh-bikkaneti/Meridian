@@ -9,3 +9,5 @@ council 80/20 fix 1).
 - [ ] Third-party review exact head; merge owner word.
 
 - Opera REQUEST CHANGES cure: build CI red was board bookkeeping (FW-09 rollup total 16 vs 17 subtasks; planning map missing FW-09.19). Both cured; no game code change.
+
+- Opera RC cure (ce558920): hamburger negative test was not executed in CI. Added dedicated e2e-grandpa-tour job (Ko-fi build env, grandpa-tour project, hamburger test only).
