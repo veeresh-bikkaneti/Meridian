@@ -325,6 +325,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.flags": "FW-10.13",
         "prod-grow.pick-flag": "FW-10.14",
         "chrome-reviews.review-749": "TD-19.1",
+        "chrome-reviews.review-751": "TD-19.2",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
