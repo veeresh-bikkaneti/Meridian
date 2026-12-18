@@ -152,8 +152,9 @@ function unquoted(body: string): string {
  * inner hyphens, reads unnamed and fails closed.
  */
 function claimedSeat(body: string): string {
+  // Boundary captured, not lookbehind: the bundle targets Safari 15.
   const token =
-    /(?<![\p{L}\p{M}\p{Cf}\p{N}_-])([\p{L}\p{M}\p{Cf}\p{N}_-]{1,48})\s+seat\b/u.exec(body)?.[1] ?? "";
+    /(?:^|[^\p{L}\p{M}\p{Cf}\p{N}_-])([\p{L}\p{M}\p{Cf}\p{N}_-]{1,48})\s+seat\b/u.exec(body)?.[1] ?? "";
   if (!token || /\p{N}/u.test(token)) return "unnamed";
   const key = seatKeyOf(token.replace(/[-_]+$/u, ""));
   if (!key || !/^[a-z]+(?:-[a-z]+)*$/.test(key) || RESERVED_SEAT_WORDS.has(key)) return "unnamed";
