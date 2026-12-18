@@ -1111,3 +1111,7 @@
 
 .pair-host-film { width: min(270px, 100%); aspect-ratio: 9 / 16; border-radius: 16px; background: #111; }
 [data-testid="pair-strip"] .pair-host-film { grid-column: 1 / -1; width: min(180px, 100%); }
+
+.pair-film-overlay{position:fixed;inset:0;z-index:300;display:grid;place-items:center;gap:10px;padding:16px;background:rgba(10,10,20,.92);overflow:auto}
+.pair-film-overlay .pair-host-film{width:min(390px,92vw);max-height:72vh}
+.pair-film-transcript{max-width:560px;color:#fff;background:#222;padding:10px 14px;border-radius:12px}

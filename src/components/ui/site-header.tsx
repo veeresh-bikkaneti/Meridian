@@ -44,6 +44,7 @@ import { BrandHomeButton } from "./home-button.ts";
 import { SiteHeaderDrawer } from "./site-header-drawer.ts";
 import { SiteHeaderNav } from "./site-header-nav.ts";
 import { cn } from "@/lib/cn";
+import { DEFAULT_NAV_ITEMS } from "./site-links.ts";
 
 export type SiteNavItem = {
   label: string;
@@ -63,8 +64,12 @@ type SiteHeaderSlots = {
    *  that. "menu": nav behind Menu at every width — for narrow
    *  read-column screens that can never fit the full nav. */
   navMode?: "inline" | "menu";
-  /** Explicit nav node; overrides navItems. */
-  nav?: ReactNode;
+  /** Required nav choice (FW-09.14): "default" = full nav from
+   * site-links (choosing/reading surfaces), a node = bespoke nav
+   * (Home), null = slim chrome for mid-case screens only — pass a
+   * reason comment at the call site. Omission is a type error, so a
+   * surface can never silently lose its nav again. */
+  nav: ReactNode | "default" | null;
   /** The default nav link row, built from data when `nav` is absent. */
   navItems?: readonly SiteNavItem[];
   /** Optional back control, placed between Home and the nav. The
@@ -187,14 +192,14 @@ export function SiteHeader({
       window.removeEventListener("click", onClick);
     };
   }, []);
+  const items = navItems ?? DEFAULT_NAV_ITEMS;
   const navNode: ReactNode =
-    nav ??
-    (navItems ? (
+    nav === null ? null : nav !== "default" ? nav : (
       <>
-        {navItems.map((item) => {
+        {items.map((item) => {
           const inner = (
             <>
-              {item.icon ? (
+              {"icon" in item && item.icon ? (
                 <span className="site-header-nav-icon" aria-hidden="true">
                   {item.icon}
                 </span>
@@ -202,14 +207,28 @@ export function SiteHeader({
               {item.label}
             </>
           );
+          const hash = "hash" in item ? item.hash : undefined;
+          if (hash) {
+            const base = import.meta.env?.BASE_URL ?? "/";
+            return (
+              <a
+                key={item.label}
+                href={`${base.endsWith("/") ? base : `${base}/`}${hash}`}
+                className="site-header-nav-link"
+                data-testid={item.testId}
+              >
+                {inner}
+              </a>
+            );
+          }
           return item.to ? (
             <Link
               key={item.label}
               to={item.to}
               className="site-header-nav-link"
               data-testid={item.testId}
-              aria-label={item.ariaLabel}
-              data-nav-section={item.sectionId}
+              aria-label={"ariaLabel" in item ? item.ariaLabel : undefined}
+              data-nav-section={"sectionId" in item ? item.sectionId : undefined}
             >
               {inner}
             </Link>
@@ -218,17 +237,17 @@ export function SiteHeader({
               key={item.label}
               type="button"
               className="site-header-nav-link"
-              onClick={item.onClick}
+              onClick={"onClick" in item ? item.onClick : undefined}
               data-testid={item.testId}
-              aria-label={item.ariaLabel}
-              data-nav-section={item.sectionId}
+              aria-label={"ariaLabel" in item ? item.ariaLabel : undefined}
+              data-nav-section={"sectionId" in item ? item.sectionId : undefined}
             >
               {inner}
             </button>
           );
         })}
       </>
-    ) : null);
+    );
   const hasNav = navNode !== null && navNode !== undefined;
 
   return (
@@ -252,7 +271,21 @@ export function SiteHeader({
         <div className="site-header-actions">
           {status}
           {mute}
-          {endGame ? <span className="site-header-exit">{endGame}</span> : null}
+          {endGame ? (
+            <span className="site-header-exit">{endGame}</span>
+          ) : nav === "default" ? (
+            <span className="site-header-exit">
+              <a
+                className="site-header-join"
+                data-testid="nav-default-join"
+                href={`${(import.meta.env?.BASE_URL ?? "/").replace(/\/?$/, "/")}#map-games`}
+              >
+                <span className="site-header-join-label">JOIN THE JOURNEY</span>
+                <span className="site-header-join-label-short">Join</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </span>
+          ) : null}
           {hasNav ? (
             <button
               ref={menuButtonRef}

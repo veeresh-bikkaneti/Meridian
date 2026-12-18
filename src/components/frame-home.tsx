@@ -54,9 +54,6 @@ import {
  */
 
 type ChooseProps = ComponentProps<typeof Choose>;
-// Home greeting beat (review cure): lazy + detectivePair-gated inside
-// PairHost, so flag-off Home is byte-identical and entry stays lean.
-const PairHost = lazy(() => import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })));
 type ChallengeMenuProps = ComponentProps<typeof ChallengeMenu>;
 
 /** Same union as the shell's Menu. Restated so this file stays below the shell. */
@@ -339,11 +336,6 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         onDifficultyChoice={ctx.setDifficultyChoice}
         tutorialInvite={
           <>
-          {/* Home greeting beat (review cure): below header, in flow,
-              detectivePair-gated inside PairHost (flag-off = null). */}
-          <Suspense fallback={null}>
-            <PairHost surface="home" moment="open" speakKey="home-greeting" />
-          </Suspense>
           {// PT-4: behind a friend-challenge welcome card the queue
           // waits — not rendered, but still pending, so the shelf
           // greeting hold above stays on until it drains.

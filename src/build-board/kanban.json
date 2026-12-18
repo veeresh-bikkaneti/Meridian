@@ -418,12 +418,14 @@
     "prod-live.extra-clue-after-hard-cases",
     "prod-live.detective-live-e2e-fixes",
     "prod-live.blackbox-nav-shell",
+    "prod-live.nav-every-screen",
+    "prod-live.ring-label-world-clamp",
     "prod-live.pair-drawings-and-endings",
     "prod-live.pair-drawings-review"
    ],
    "rollup": {
-    "col": "In review",
-    "done": 9,
+    "col": "In progress",
+    "done": 11,
     "total": 14
    }
   },
@@ -477,6 +479,45 @@
     "col": "Backlog",
     "done": 3,
     "total": 6
+   }
+  },
+  {
+   "id": "opera-reviews",
+   "num": "TD-18",
+   "lane": "tech-debt",
+   "title": "opera reviews: who reviewed what, on the board",
+   "phase": null,
+   "why": "Scrum transparency (Radhae, 2026-12-17): building tasks carry the opera prefix, reviewing gets its own board task linked to the PR under review, so ownership is visible on /kanban and /board.",
+   "prompts": [],
+   "subtasks": [
+    "opera-reviews.review-742",
+    "opera-reviews.review-744",
+    "opera-reviews.review-745",
+    "opera-reviews.review-746",
+    "opera-reviews.review-747",
+    "opera-reviews.review-748"
+   ],
+   "rollup": {
+    "col": "Done",
+    "done": 6,
+    "total": 6
+   }
+  },
+  {
+   "id": "chrome-reviews",
+   "num": "TD-19",
+   "lane": "tech-debt",
+   "title": "chrome reviews: who reviewed what, on the board",
+   "phase": null,
+   "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the chrome prefix, reviewing gets its own board task linked to the PR under review, so ownership is visible on /kanban and /board.",
+   "prompts": [],
+   "subtasks": [
+    "chrome-reviews.review-749"
+   ],
+   "rollup": {
+    "col": "Done",
+    "done": 1,
+    "total": 1
    }
   }
  ],
@@ -632,7 +673,7 @@
     "src/platform/transport/use-transport.ts"
    ],
    "ownsStatus": "known",
-   "ownsNote": "Deleted in #579 — the deletion is this card’s work, so the path stays as the record.",
+   "ownsNote": "Deleted in #579 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
    "dependsOn": [],
    "blockedBy": null,
    "gate": "Prove it is unused with grep first (prompt 09 item 2)",
@@ -722,7 +763,7 @@
     "index": 6,
     "id": "add-storybook-react-devdependency",
     "title": "Add @storybook/react devDependency",
-    "dep": "Install gate: owner approval (AGENTS.md §12)"
+    "dep": "Install gate: owner approval (AGENTS.md \u00a712)"
    }
   },
   {
@@ -973,7 +1014,7 @@
     ".github/workflows/pages.yml"
    ],
    "ownsStatus": "known",
-   "ownsNote": "Same file and same PR as arch-pages.retire. The file was deleted in #577 — the deletion is this card’s work, so the path stays as the record.",
+   "ownsNote": "Same file and same PR as arch-pages.retire. The file was deleted in #577 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
    "dependsOn": [
     "arch-pages.retire"
    ],
@@ -1717,7 +1758,7 @@
    "ownsStatus": "partial",
    "ownsNote": "Plus one new domain module for the map crash marker; path not given.",
    "dependsOn": [],
-   "blockedBy": "Veeresh's 3 rulings (HANDOVER §3)",
+   "blockedBy": "Veeresh's 3 rulings (HANDOVER \u00a73)",
    "gate": null,
    "prs": [],
    "issues": [],
@@ -1894,7 +1935,7 @@
     ".github/workflows/pages.yml"
    ],
    "ownsStatus": "known",
-   "ownsNote": "Keep the build:pages script; it is a CI gate. The workflow file itself was deleted in #577 — the deletion is this card’s work, so the path stays as the record.",
+   "ownsNote": "Keep the build:pages script; it is a CI gate. The workflow file itself was deleted in #577 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
    "dependsOn": [],
    "blockedBy": null,
    "gate": null,
@@ -2390,10 +2431,10 @@
     "src/routes/-game-app.tsx"
    ],
    "ownsStatus": "partial",
-   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
    "dependsOn": [],
    "blockedBy": null,
-   "gate": "≤ 2,050 lines",
+   "gate": "\u2264 2,050 lines",
    "prs": [
     {
      "number": 647,
@@ -2432,12 +2473,12 @@
     "src/routes/-game-app.tsx"
    ],
    "ownsStatus": "partial",
-   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
    "dependsOn": [
     "arch-split.run-storage-out"
    ],
    "blockedBy": null,
-   "gate": "≤ 1,950 lines",
+   "gate": "\u2264 1,950 lines",
    "prs": [
     {
      "number": 648,
@@ -2519,12 +2560,12 @@
     "src/routes/-game-app.tsx"
    ],
    "ownsStatus": "partial",
-   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
    "dependsOn": [
     "arch-split.helpers-out"
    ],
    "blockedBy": null,
-   "gate": "≤ 1,720 lines",
+   "gate": "\u2264 1,720 lines",
    "prs": [
     {
      "number": 649,
@@ -2563,13 +2604,13 @@
     "src/routes/-game-app.tsx"
    ],
    "ownsStatus": "partial",
-   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
    "dependsOn": [
     "arch-split.screen-character-seam",
     "arch-split.shell-notices-out"
    ],
    "blockedBy": null,
-   "gate": "≤ 1,580 lines",
+   "gate": "\u2264 1,580 lines",
    "prs": [
     {
      "number": 653,
@@ -2608,12 +2649,12 @@
     "src/routes/-game-app.tsx"
    ],
    "ownsStatus": "partial",
-   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
    "dependsOn": [
     "arch-split.session-frame-registry"
    ],
    "blockedBy": null,
-   "gate": "≤ 1,450 lines",
+   "gate": "\u2264 1,450 lines",
    "prs": [
     {
      "number": 662,
@@ -2652,12 +2693,12 @@
     "src/routes/-game-app.tsx"
    ],
    "ownsStatus": "partial",
-   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
    "dependsOn": [
     "arch-split.home-frame-out"
    ],
    "blockedBy": null,
-   "gate": "≤ 1,250 lines",
+   "gate": "\u2264 1,250 lines",
    "prs": [
     {
      "number": 666,
@@ -2696,12 +2737,12 @@
     "src/routes/-game-app.tsx"
    ],
    "ownsStatus": "partial",
-   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
    "dependsOn": [
     "arch-split.boot-hooks"
    ],
    "blockedBy": null,
-   "gate": "≤ 1,050 lines",
+   "gate": "\u2264 1,050 lines",
    "prs": [
     {
      "number": 673,
@@ -2740,12 +2781,12 @@
     "src/routes/-game-app.tsx"
    ],
    "ownsStatus": "partial",
-   "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+   "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
    "dependsOn": [
     "arch-split.run-flow-hook"
    ],
    "blockedBy": null,
-   "gate": "≤ 880 lines",
+   "gate": "\u2264 880 lines",
    "prs": [
     {
      "number": 678,
@@ -2791,7 +2832,7 @@
     "arch-imports.imports-hard-zero"
    ],
    "blockedBy": null,
-   "gate": "≤ 800 lines, shell-ban 0",
+   "gate": "\u2264 800 lines, shell-ban 0",
    "prs": [
     {
      "number": 684,
@@ -3668,7 +3709,7 @@
    "story": "prod-live",
    "title": "GeoDetective live-play fixes: clue copy, map tiles, Listen affordance, search flash, speech backlog, case header",
    "lane": "product",
-   "col": "In progress",
+   "col": "Done",
    "phase": null,
    "prompt": null,
    "owner": "unassigned",
@@ -3681,7 +3722,7 @@
    "prs": [
     {
      "number": 745,
-     "role": "ref",
+     "role": "closes",
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/745"
     }
    ],
@@ -3689,7 +3730,7 @@
    "branches": [
     "fix/blackbox-743-detective"
    ],
-   "evidence": "Owner order 2026-12-17 from the live play report on merged PR #743: clue copy must state the starting deal, map tiles must not stretch past their last zoom or crossfade into patchwork, the pity line needs a visible Listen affordance, place search must never flash a false no-match, a spent guess must drop the queued clue chain, and the reveal header must name the finished case. Declining pity then losing once more correctly raises no offer (two fresh losses re-arm, FW-09.11 spec).",
+   "evidence": "Merged in PR #745 (2026-12-17, squash 90f01b95). Owner order 2026-12-17 from the live play report on merged PR #743: clue copy must state the starting deal, map tiles must not stretch past their last zoom or crossfade into patchwork, the pity line needs a visible Listen affordance, place search must never flash a false no-match, a spent guess must drop the queued clue chain, and the reveal header must name the finished case. Declining pity then losing once more correctly raises no offer (two fresh losses re-arm, FW-09.11 spec).",
    "v1": {
     "index": 69,
     "id": "detective-live-e2e-fixes",
@@ -3726,7 +3767,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Merged and live 2026-12-13 at /flags: a country or state is named, and the player picks its flag from four cards. Players open it from the \"Pick the flag — the Capitals & Flags card game\" link on the pack shelf inside GeoDetective and Cold Trail, not from Home.",
+   "evidence": "Merged and live 2026-12-13 at /flags: a country or state is named, and the player picks its flag from four cards. Players open it from the \"Pick the flag \u2014 the Capitals & Flags card game\" link on the pack shelf inside GeoDetective and Cold Trail, not from Home.",
    "v1": {
     "index": 61,
     "id": "pick-flag",
@@ -3759,11 +3800,342 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "Merged in PR #747 (2026-12-17, squash b6a109a0): the five live findings reported on PR #739 after the nav merge, fixed by owner order — unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane, FW-09.11 pity clues and FW-09.12 the detective live-play fixes (PR #745), so this card is FW-09.13 (renumbered 2026-12-17 to cure the FW-09.12 collision with PR #745).",
+   "evidence": "Merged in PR #747 (2026-12-17, squash b6a109a0): the five live findings reported on PR #739 after the nav merge, fixed by owner order \u2014 unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane, FW-09.11 pity clues and FW-09.12 the detective live-play fixes (PR #745), so this card is FW-09.13 (renumbered 2026-12-17 to cure the FW-09.12 collision with PR #745).",
    "v1": {
     "index": 70,
     "id": "blackbox-nav-shell",
     "title": "Live-check fixes: age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.nav-every-screen",
+   "num": "FW-09.14",
+   "story": "prod-live",
+   "title": "[chrome] Nav on every choosing/reading screen, grown-ups panel anchored to its trigger, current pill unsqueezed",
+   "lane": "product",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "chrome",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 748,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/748"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Owner screenshots 2026-12-17: grown-ups panel detached under JOIN, ABOUT pill clipped, board and Map Games shelf headers missing nav entirely. Fix: nav required-but-nullable (default full nav from site-links, slim null mid-case only), panel anchored to trigger, pill padding-inline 16px, shelf duplicate Back deleted, inventory + geometry gates.",
+   "v1": {
+    "index": 71,
+    "id": "nav-every-screen",
+    "title": "Nav on every choosing/reading screen, grown-ups panel anchored to its trigger, current pill unsqueezed",
+    "dep": ""
+   }
+  },
+  {
+   "id": "prod-live.ring-label-world-clamp",
+   "num": "FW-09.15",
+   "story": "prod-live",
+   "title": "[chrome] Ring label beside its X, far-ring words, one world (no duplicated map)",
+   "lane": "product",
+   "col": "In progress",
+   "phase": null,
+   "prompt": null,
+   "owner": "chrome",
+   "owns": [
+    "src/game/loop/rings.ts",
+    "src/components/ui/LoopMap.tsx"
+   ],
+   "ownsStatus": "known",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 752,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/752"
+    }
+   ],
+   "issues": [],
+   "branches": [
+    "fix/ring-label-world-clamp"
+   ],
+   "evidence": "Owner screenshot 2026-12-17: 12,788 km miss label over US west coast, X over Arabia, world duplicated. Triage council priced label anchor + far-ring words + world clamp; owner tapped fix now. In progress in PR #752; clue-above-fold mockup and pair placement are separate lanes."
+  },
+  {
+   "id": "opera-reviews.review-742",
+   "num": "TD-18.1",
+   "story": "opera-reviews",
+   "title": "opera: review #742 vite dependency bump",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 742,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/742"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #742 head d8b0f85f: REQUEST CHANGES \u2014 update branch onto current main + CI re-run with entry-size evidence. Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 71,
+    "id": "opera-review-742",
+    "title": "opera: review #742 vite dependency bump",
+    "dep": ""
+   }
+  },
+  {
+   "id": "opera-reviews.review-744",
+   "num": "TD-18.2",
+   "story": "opera-reviews",
+   "title": "opera: review #744 board FW-09.9 nav mega menu done",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 744,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/744"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #744 head 62f4b502: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 72,
+    "id": "opera-review-744",
+    "title": "opera: review #744 board FW-09.9 nav mega menu done",
+    "dep": ""
+   }
+  },
+  {
+   "id": "opera-reviews.review-745",
+   "num": "TD-18.3",
+   "story": "opera-reviews",
+   "title": "opera: review #745 FW-09.12 detective live-play fixes",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 745,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/745"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #745 head 85d291a6: APPROVE \u2014 no required fixes; detective CI was still running at review, landed green after. Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 73,
+    "id": "opera-review-745",
+    "title": "opera: review #745 FW-09.12 detective live-play fixes",
+    "dep": ""
+   }
+  },
+  {
+   "id": "opera-reviews.review-746",
+   "num": "TD-18.4",
+   "story": "opera-reviews",
+   "title": "opera: review #746 FW-09.7 shared Fit-note check",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 746,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/746"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #746 head 8bb6139c: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 74,
+    "id": "opera-review-746",
+    "title": "opera: review #746 FW-09.7 shared Fit-note check",
+    "dep": ""
+   }
+  },
+  {
+   "id": "opera-reviews.review-747",
+   "num": "TD-18.5",
+   "story": "opera-reviews",
+   "title": "opera: review #747 FW-09.13 shell blackbox fixes",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 747,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/747"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #747 head d79577a4: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 75,
+    "id": "opera-review-747",
+    "title": "opera: review #747 FW-09.13 shell blackbox fixes",
+    "dep": ""
+   }
+  },
+  {
+   "id": "opera-reviews.review-748",
+   "num": "TD-18.6",
+   "story": "opera-reviews",
+   "title": "opera: review #748 FW-09.14 nav on every choosing screen",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "opera",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 749,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    },
+    {
+     "number": 748,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/748"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] posted 2026-12-17 on #748 head dd76d090: REQUEST CHANGES \u2014 restore gutted BRANCH_STATUS.md; complete board link/regen. Head has since moved (fix round). Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 76,
+    "id": "opera-review-748",
+    "title": "opera: review #748 FW-09.14 nav on every choosing screen",
+    "dep": ""
+   }
+  },
+  {
+   "id": "chrome-reviews.review-749",
+   "num": "TD-19.1",
+   "story": "chrome-reviews",
+   "title": "chrome: review #749 opera review tasks board",
+   "lane": "tech-debt",
+   "col": "Done",
+   "phase": null,
+   "prompt": null,
+   "owner": "chrome",
+   "owns": [],
+   "ownsStatus": "unknown",
+   "ownsNote": null,
+   "dependsOn": [],
+   "blockedBy": null,
+   "gate": null,
+   "prs": [
+    {
+     "number": 750,
+     "role": "closes",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/750"
+    },
+    {
+     "number": 749,
+     "role": "ref",
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+    }
+   ],
+   "issues": [],
+   "branches": [],
+   "evidence": "Fresh-context [review] APPROVE posted 2026-12-17 on #749 head cfec6138: no required fixes, nits only (no C:Opera label on #749, pr-number-map row order). E2e checks still pending at posting; merge gate waits for them. Review task only; the reviewed PR's own card state is unchanged.",
+   "v1": {
+    "index": 77,
+    "id": "chrome-review-749",
+    "title": "chrome: review #749 opera review tasks board",
     "dep": ""
    }
   },
@@ -3794,7 +4166,7 @@
    ],
    "issues": [],
    "branches": [],
-   "evidence": "[firefox] building in draft PR #741 (fix round 4): celebrate contact layout fixed, spoken expedition greeting, summary strip reachable, rendered contact/walk proof, sabotage 11/11. Draft only, ready for review, not merge-ready.",
+   "evidence": "[firefox] building in draft PR #741 (fix round 4): celebrate contact layout fixed, spoken expedition greeting, summary strip reachable, rendered contact/walk proof, sabotage 11/11. Draft only, ready for review, not merge-ready. Edge review cure: dark ship detectivePair=false, Home removed (owner ruling), film overlay/captions/transcript, mute sticky. Liz ordered fold wiring+film and heart-reacted film (reversal of bench-A-only stop on record).",
    "v1": {
     "index": 68,
     "id": "pair-drawings-and-endings",
@@ -3804,14 +4176,14 @@
   },
   {
    "id": "prod-live.pair-drawings-review",
-   "num": "FW-09.14",
+   "num": "FW-09.16",
    "story": "prod-live",
-   "title": "chrome: review #741 [firefox] FW-09.10 Holmes & Watson pair",
+   "title": "edge: review #741 [firefox] FW-09.10 Holmes & Watson pair",
    "lane": "product",
    "col": "In review",
    "phase": null,
    "prompt": null,
-   "owner": "chrome",
+   "owner": "edge",
    "owns": [],
    "ownsStatus": "unknown",
    "ownsNote": "Third-party review owed; firefox self-check only, never reviews own build",

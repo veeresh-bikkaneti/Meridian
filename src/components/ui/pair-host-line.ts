@@ -68,7 +68,7 @@ export interface PairAutoGate {
 }
 export const PAIR_AUTO_BEAT_CAP = 2;
 export function pairShouldAutoSpeak(autoSpeak: boolean, moment: PairMoment, gate?: PairAutoGate): boolean {
-  if (!autoSpeak && moment !== "open") return false;
+  if (!autoSpeak) return false;
   if (!gate) return true;
   return gate.prefAllowsAuto && gate.soundOn && !gate.muted
     && gate.connectionAllowsAuto && gate.autoBeatsUsed < PAIR_AUTO_BEAT_CAP;

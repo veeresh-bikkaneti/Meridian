@@ -24,6 +24,7 @@ describe("single moment derivation (fix round 3)", () => {
     assert.equal(flagsPairMoment(false, 0, false), "question");
     assert.equal(flagsPairMoment(false, 1, true), "wrong");
     assert.equal(flagsPairMoment(false, 3, true), "unsolved");
+    assert.equal(flagsPairMoment(false, 3, false), "question");
     assert.equal(flagsPairMoment(true, 3, true), "correct");
     // Next round inputs (misses reset) cannot carry the cheer-up.
     assert.equal(flagsPairMoment(false, 0, false), "question");

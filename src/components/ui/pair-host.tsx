@@ -1,14 +1,14 @@
 /**
  * PairHost — Holmes & Watson on surfaces without a detective host
- * (FW-09.10): home, flags, expeditions, review-misses.
+ * (FW-09.10): flags, expeditions, review-misses (Home removed: owner clues-only ruling, no waiver; shelf greeting is the existing host).
  * Speaks the contextual catalogue (pair-scripts.ts) plus, on the
  * question moment, the question text exactly as shown — never the
  * answer (answer-blind: the host only ever receives shown text).
  *
  * Voice source, honestly: device speechSynthesis (generated on the
  * player's device, offline), NOT fixed recorded clips. Holmes and
- * Watson differ by pitch/rate only. GeoDetective/subject/capitals
- * keep their existing recorded-clip voice and do not mount this.
+ * Watson differ by pitch/rate only. GeoDetective/subject keep their existing recorded-clip voice;
+ * capitals uses the flags host. No claim of a PairHost mount there.
  * One voice at a time via claimVoice(); auto lines wait their turn,
  * a tap on "Hear it" takes the channel. Caption always shows the
  * spoken words; mouth/body motion runs only while speaking, pulsed
@@ -91,6 +91,9 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const [filmOpen, setFilmOpen] = useState(false);
   const [mouthPulse, setMouthPulse] = useState(0);
   const claimRef = useRef<VoiceClaim | null>(null);
+  const filmClaimRef = useRef<VoiceClaim | null>(null);
+  const watchBtnRef = useRef<HTMLButtonElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const tokenRef = useRef(0);
 
   const stop = useCallback(() => {
@@ -109,7 +112,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const speak = useCallback(
     (userInitiated: boolean) => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-      if (!isSoundEnabled()) return;
+      if (!isSoundEnabled() || pairMutedThisSession) return;
       const synth = window.speechSynthesis;
       const claim = claimVoice("pair-host", stop, { userInitiated });
       if (!claim) return; // someone else is speaking; caption still shows
@@ -179,7 +182,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       data-speaking={speaking ? line.who : ""}
     >
       <div className="pair-host-figures">
-        <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} onClick={() => { if (!muted) stop(); setMuted(!muted); }}>
+        <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => { if (!muted) stop(); setMuted(!muted); }}>
         <HolmesRig
           pose={poses.holmes}
           facing={finished ? "right" : "right"}
@@ -188,7 +191,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
           motion={motion}
         />
         </button>
-        <button type="button" className="pair-host-figure-btn" aria-label="Hear Watson say it again" onClick={() => { setMuted(false); speak(true); }}>
+        <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Watson is muted" : "Hear Watson say it again"} aria-pressed={muted} onClick={() => { if (!muted) speak(true); }}>
         <span
           style={
             finished
@@ -215,23 +218,27 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
         <strong>{line.who === "holmes" ? "Holmes" : "Watson"}:</strong> {spoken}
       </p>
       {displayMoment !== "question" ? (
-        <button type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { stop(); setFilmOpen(!filmOpen); }}>
-          {filmOpen ? "Hide film" : "▶ Watch Holmes & Watson"}
+        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { stop(); setFilmOpen(!filmOpen); if (filmOpen) watchBtnRef.current?.focus(); }}>
+          {filmOpen ? "Hide film" : "Watch Holmes & Watson"}
         </button>
       ) : null}
       {filmOpen && displayMoment !== "question" ? (
-        <video className="pair-host-film" controls preload="none" muted={muted || !isSoundEnabled()} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onPlay={(e) => { stop(); const claim = claimVoice("pair-film", () => e.currentTarget.pause(), { userInitiated: true }); if (!claim) { e.currentTarget.pause(); return; } claimRef.current = claim; }} onPause={() => { claimRef.current?.release(); claimRef.current = null; }} onEnded={() => { claimRef.current?.release(); claimRef.current = null; }}>
-          <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" />
-          <track kind="captions" src={`${PAIR_FILM_BASE}pair-film.vtt`} srcLang="en" label="English" />
-        </video>
+        <div className="pair-film-overlay" role="dialog" aria-modal="true" aria-label="Holmes and Watson film">
+          <button type="button" className="pair-host-hear" onClick={() => { videoRef.current?.pause(); setFilmOpen(false); watchBtnRef.current?.focus(); }}>Close film</button>
+          <video ref={videoRef} className="pair-host-film" controls playsInline preload="none" muted={muted || !isSoundEnabled()} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onPlay={(e) => { stop(); if (muted) { e.currentTarget.pause(); return; } const claim = claimVoice("pair-film", () => e.currentTarget.pause(), { userInitiated: true }); if (!claim) { e.currentTarget.pause(); return; } filmClaimRef.current = claim; }} onPause={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }} onEnded={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }}>
+            <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" />
+            <track kind="captions" src={`${PAIR_FILM_BASE}pair-film.vtt`} srcLang="en" label="English" default />
+          </video>
+          <details className="pair-film-transcript"><summary>Film transcript</summary><p>Holmes and Watson sit on a bench with mugs, set the mugs down, stand, walk, and shake hands. Holmes: Hey kids! Which country has this flag? Watson: Brilliant work! Holmes: Good try — let&apos;s look at the clues together.</p></details>
+        </div>
       ) : null}
       <button
         type="button"
         className="pair-host-hear"
-        onClick={() => (speaking ? stop() : speak(true))}
+        onClick={() => (speaking ? stop() : !muted && speak(true))}
         aria-label={speaking ? "Stop Holmes and Watson" : "Hear Holmes and Watson"}
       >
-        {speaking ? "⏸ Stop" : "🔊 Hear it"}
+        {speaking ? "Stop" : muted ? "Muted" : "Hear it"}
       </button>
     </div>
   );

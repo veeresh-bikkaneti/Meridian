@@ -42,8 +42,8 @@ describe("pair host motion + greeting", () => {
     assert.equal(pairMomentPoses("open").holmes, "walk");
     assert.equal(pairMomentPoses("correct").watson, "clap");
   });
-  it("greeting speaks even when questions are tap-to-hear", () => {
-    assert.equal(pairShouldAutoSpeak(false, "open"), true);
+  it("tap-to-hear surfaces never auto-speak, greeting included (leak cure)", () => {
+    assert.equal(pairShouldAutoSpeak(false, "open"), false);
     assert.equal(pairShouldAutoSpeak(false, "question"), false);
     assert.equal(pairShouldAutoSpeak(false, "finished"), false);
     assert.equal(pairShouldAutoSpeak(true, "correct"), true);

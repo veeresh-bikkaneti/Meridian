@@ -39,7 +39,7 @@ describe("pair guards", () => {
     assert.ok(host.includes('isEnabled("detectivePair")'), "PairHost self-gates");
     assert.ok(host.includes("shouldAutoPlayReadAloud"), "read-aloud pref honoured");
     assert.ok(host.includes("if (!claimRef.current) return;"), "cleanup only stops held claim");
-    assert.ok(host.includes("Mute Holmes and Watson") && host.includes("Hear Watson say it again"));
+    assert.ok(host.includes("aria-pressed={muted}")); assert.ok(!host.includes("setMuted(false); speak"));
   });
   it("complete motion film wired with captions, lazy preload", () => {
     const host = read("./pair-host.tsx");
@@ -48,10 +48,10 @@ describe("pair guards", () => {
     assert.ok(host.includes("pair-film.vtt"));
     assert.ok(host.includes("Watch Holmes & Watson"));
   });
-  it("cold trail wiring removed, home greeting mounted", () => {
+  it("cold trail and home wiring removed", () => {
     const trail = read("../../game/coldtrail/TrailScreen.tsx");
     assert.ok(!trail.includes("PairHost"), "no Cold Trail pair v1");
     const home = read("../frame-home.tsx");
-    assert.ok(home.includes('surface="home"'), "home greeting beat");
+    assert.ok(!home.includes("PairHost"), "no Home pair: owner clues-only ruling");
   });
 });

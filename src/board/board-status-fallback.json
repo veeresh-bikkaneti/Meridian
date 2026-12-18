@@ -1,10 +1,10 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-17T21:40:04.229Z",
+  "updatedAt": "2026-12-18T01:28:53.183Z",
   "counts": {
-    "done": 41,
-    "inProgress": 10,
+    "done": 40,
+    "inProgress": 11,
     "notStarted": 7,
     "total": 58
   },
@@ -33,7 +33,7 @@
               "slug": "pair-art-sheets-and-endings",
               "title": "New drawings of Holmes & Watson, and how each case ends",
               "status": "in-progress",
-              "line": "Waiting for drawing approval"
+              "line": "Drawing in progress"
             },
             {
               "slug": "holmes-follow-and-home-first-landing",
@@ -438,7 +438,7 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 12,
+          "done": 11,
           "total": 13,
           "bonds": 0,
           "stories": [
@@ -499,8 +499,8 @@
             {
               "slug": "every-game-under-one-play-menu",
               "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
-              "status": "done",
-              "line": "Ready to play"
+              "status": "in-progress",
+              "line": "Still planning"
             },
             {
               "slug": "extra-clue-after-hard-cases",

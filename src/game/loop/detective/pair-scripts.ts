@@ -75,7 +75,7 @@ export const PAIR_SCRIPTS: Record<PairSurface, Record<PairMoment, PairLine>> = {
  * celebrate/cheer-up into the next round. Cold Trail is not wired in v1 (review ruling). */
 export function flagsPairMoment(solved: boolean, misses: number, picked: boolean): PairMoment {
   if (solved) return "correct";
-  if (misses >= 3) return "unsolved";
+  if (misses >= 3 && picked) return "unsolved";
   return picked ? "wrong" : "question";
 }
 export function expeditionPairMoment(

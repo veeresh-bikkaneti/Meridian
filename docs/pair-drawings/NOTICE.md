@@ -13,3 +13,12 @@ payload removal). The runtime pair is the authored rig in
 The former 3D models (`public/models/detective/*.glb`, Blender-script
 modelled, `scripts/detective3d/`) and their renderer were removed in
 the same cure as dead payload: no runtime caller remained.
+
+The complete-motion film (`public/assets/detective/pair-film.mp4`,
+poster, captions) and painted bench art were generated for this
+project from the owner's Holmes & Watson reference (2026-12-17);
+voices in the film are generated, not recorded actors. Project-owned,
+no third-party licence. Liz ordered wiring + film folded into this
+PR (2026-12-17) and heart-reacted the film; that reversal of the
+bench-A-only stop is recorded here and in the [build] comment.
+Lip-sync is not machine-certified; mouth movement is approximate.
