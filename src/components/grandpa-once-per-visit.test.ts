@@ -14,6 +14,9 @@
  * 2. Inside one walk the quip rotation survives the kettle beat:
  *    walking → kettle → walking never replays line 0 and the 7s
  *    interval continues from the next index.
+ * 3. claimWalk={false} (the boot splash, which paints the shared
+ *    footer before Home mounts) renders the scene but writes no
+ *    session flag, so the next mount still gets its walk.
  */
 import { describe, it, after } from "node:test";
 import assert from "node:assert/strict";
@@ -123,7 +126,10 @@ function tickInterval(): void {
 /* ---------------- bundled component module ---------------- */
 
 type GrandpaModule = {
-  GrandpaCoffeeRun: (props: { tastingTour?: boolean }) => ReactNode;
+  GrandpaCoffeeRun: (props: {
+    tastingTour?: boolean;
+    claimWalk?: boolean;
+  }) => ReactNode;
 };
 
 type Renderer = ReturnType<typeof TestRenderer.create>;
@@ -219,10 +225,13 @@ const nodeMock = () => ({
   style: {},
 });
 
-async function mount(m: GrandpaModule): Promise<Renderer> {
+async function mount(
+  m: GrandpaModule,
+  props: { tastingTour?: boolean; claimWalk?: boolean } = {},
+): Promise<Renderer> {
   let renderer!: Renderer;
   await act(async () => {
-    renderer = TestRenderer.create(createElement(m.GrandpaCoffeeRun, {}), {
+    renderer = TestRenderer.create(createElement(m.GrandpaCoffeeRun, props), {
       createNodeMock: nodeMock,
     });
   });
@@ -256,6 +265,40 @@ describe("GrandpaCoffeeRun once per visit", () => {
     second.root.findByProps({ "data-testid": "grandpa-donation-bubble" });
     assert.deepEqual(trailCalls(), [0], "no trail line replays");
     await act(async () => second.unmount());
+  });
+
+  it("claimWalk={false} (boot splash) writes no session flag; the next mount still walks", async () => {
+    const m = await loadModule();
+    sessionStore = new MemStorage();
+    localStore = new MemStorage();
+    installGlobals();
+
+    // The splash paints the shared footer before Home mounts. Its
+    // scene renders (strip mode) but must not claim the session's
+    // one walk — claiming here seats Home's tour before it walks.
+    const splash = await mount(m, { tastingTour: false, claimWalk: false });
+    const splashScene = splash.root.findByProps({
+      "data-testid": "grandpa-scene",
+    });
+    assert.equal(splashScene.props["data-mode"], "strip");
+    assert.equal(
+      sessionStore.getItem("meridian.grandpa.walkedSession"),
+      null,
+      "the splash mount writes no walked-session flag",
+    );
+    await act(async () => splash.unmount());
+
+    // Home's mount is then the session's first claim: it walks and
+    // writes the flag exactly as a first mount always has.
+    const home = await mount(m);
+    const homeScene = home.root.findByProps({ "data-testid": "grandpa-scene" });
+    assert.equal(homeScene.props["data-mode"], "strip");
+    assert.equal(
+      sessionStore.getItem("meridian.grandpa.walkedSession"),
+      "1",
+      "the first claiming mount still writes the session flag",
+    );
+    await act(async () => home.unmount());
   });
 
   it("quip rotation continues across the kettle beat, never replaying line 0", async () => {

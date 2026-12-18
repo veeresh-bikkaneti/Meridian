@@ -1196,7 +1196,10 @@ function TourLayer({
 
 /* ================= The scene (strip finale + desktop) ================= */
 
-export function GrandpaCoffeeRun({ tastingTour = true }: { tastingTour?: boolean } = {}) {
+export function GrandpaCoffeeRun({
+  tastingTour = true,
+  claimWalk = true,
+}: { tastingTour?: boolean; claimWalk?: boolean } = {}) {
   const [online, setOnline] = useState(
     typeof navigator === "undefined" ? true : navigator.onLine,
   );
@@ -1256,11 +1259,17 @@ export function GrandpaCoffeeRun({ tastingTour = true }: { tastingTour?: boolean
   // The session's one walk starts with this mount: record it now, so
   // navigating away mid-walk (or the tour stepping down to the strip)
   // still counts — the next page mounts seated instead of replaying.
+  // claimWalk={false} is the boot splash's opt-out: the splash paints
+  // the shared footer (scene included) before Home mounts, and that
+  // transient mount must not claim the walk Home's tour is owed.
   const mountModeRef = useRef(mode);
   useEffect(() => {
-    if (mountModeRef.current === "strip" || mountModeRef.current === "tour")
+    if (
+      claimWalk &&
+      (mountModeRef.current === "strip" || mountModeRef.current === "tour")
+    )
       setSessionStorageItem(STORAGE_KEYS.grandpaWalkedSession, 1);
-  }, []);
+  }, [claimWalk]);
 
   // Beat machine for the "strip" mode: the previous behavior — desktop's
   // slow stroll, and the mobile level-2 fallback walk. (In "tour" mode the

@@ -396,7 +396,9 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
     const src = read("src/components/boot-splash.tsx");
     assert.match(src, /<PageColumn width="narrow">/);
     assert.match(src, /<SiteHeader to="\/" nav=\{null\} status=\{null\} mute=\{null\} \/>/);
-    assert.match(src, /<SiteFooter \/>/);
+    // The splash footer must not claim the session's one Grandpa
+    // walk before Home mounts (that seats Home's tour unwalked).
+    assert.match(src, /<SiteFooter grandpaClaimWalk=\{false\} \/>/);
     assert.doesNotMatch(src, /<main[\s>]/);
     assert.match(src, /Geography, math and science/);
     assert.match(read("src/components/boot-splash.css"), /\.boot-splash-mark/);

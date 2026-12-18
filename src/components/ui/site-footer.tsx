@@ -20,9 +20,10 @@
  * 2026-11-18: Grandpa present in the footer of all pages, the real
  * coffee-run Grandpa, one standardized component). Pages differ
  * only by props: the lead slot (each page's tailored pill or
- * control), and three Home-only flags — grandpaTour (the tasting
+ * control), three Home-only flags — grandpaTour (the tasting
  * tour measures Home's cards), grandpaAnchor (the band carries
  * #home-involved, the nav's get-involved target), and width="wide"
+ * — plus the boot splash's grandpaClaimWalk opt-out (below).
  * (Home renders the footer after </main>, so the links row takes
  * the page column's width and gutters itself). No page imports the
  * Grandpa scene directly; the shell registry test enforces that.
@@ -66,6 +67,11 @@ export type SiteFooterProps = {
   grandpa?: boolean;
   /** Home only: let the band's scene run the full tasting tour. */
   grandpaTour?: boolean;
+  /** Whether the band's scene claims the session's one Grandpa walk
+   *  (default true). Only the boot splash turns this off: it paints
+   *  this footer before Home mounts, and claiming there would seat
+   *  Home's tour before it ever walks. */
+  grandpaClaimWalk?: boolean;
   /** Home only: the band carries the #home-involved anchor. */
   grandpaAnchor?: boolean;
   /** "wide": the links row constrains itself to the wide page
@@ -82,6 +88,7 @@ export function SiteFooter({
   note = true,
   grandpa = true,
   grandpaTour = false,
+  grandpaClaimWalk = true,
   grandpaAnchor = false,
   width,
   className,
@@ -132,7 +139,7 @@ export function SiteFooter({
           {...(grandpaAnchor ? { id: "home-involved", tabIndex: -1 } : {})}
         >
           <Suspense fallback={null}>
-            <GrandpaCoffeeRun tastingTour={grandpaTour} />
+            <GrandpaCoffeeRun tastingTour={grandpaTour} claimWalk={grandpaClaimWalk} />
           </Suspense>
         </div>
       ) : null}
