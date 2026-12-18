@@ -511,12 +511,13 @@
       "prompts": [],
       "subtasks": [
         "chrome-reviews.review-749",
-        "chrome-reviews.review-751"
+        "chrome-reviews.review-751",
+        "chrome-reviews.review-741"
       ],
       "rollup": {
         "col": "Done",
-        "done": 2,
-        "total": 2
+        "done": 3,
+        "total": 3
       }
     },
     {
@@ -4196,6 +4197,46 @@
       }
     },
     {
+      "id": "chrome-reviews.review-741",
+      "num": "TD-19.3",
+      "story": "chrome-reviews",
+      "title": "chrome: review #741 pair",
+      "lane": "tech-debt",
+      "col": "Done",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 754,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/754"
+        },
+        {
+          "number": 741,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "chore/chrome-review-741"
+      ],
+      "evidence": "Done (2026-12-17): council of 5 clean-context seats on exact head 80bd1381, all FAIL, chrome [review] REQUEST CHANGES posted https://github.com/veeresh-bikkaneti/Meridian/pull/741#issuecomment-7819046781 — no dark kill-switch (ungated PairHost mounts), Cold Trail/maps-start wired vs v1, mockup approval never granted, Home greeting missing, bench figure mid-case, Watson/Holmes order reversed, flat SVG not Pixar, strip swallows Next/reveal/Zoom taps (e2e 20m timeout = deterministic regression), verdict leak pre-reveal, auto-speech ignores read-aloud pref, provenance/dead payload 626,569 B. Holds: entry 321,980/323,865, voice claim, reduced-motion, contrast. Snapshot Done = review task complete; overlay In progress until #754 merges; builder cures, chrome re-reviews new head.",
+      "v1": {
+        "index": 81,
+        "id": "chrome-review-741",
+        "title": "chrome: review #741 pair",
+        "dep": ""
+      }
+    },
+    {
       "id": "duckduck-reviews.review-741",
       "num": "TD-20.1",
       "story": "duckduck-reviews",
@@ -4227,7 +4268,7 @@
       "branches": [],
       "evidence": "Review claimed 2026-12-17 under the seat review rule: duckduck is reviewing PR #741 (FW-09.10 Holmes & Watson pair). The board PR that adds this card is linked closes; PR #741 is linked ref.",
       "v1": {
-        "index": 81,
+        "index": 82,
         "id": "review-741",
         "title": "duckduck: review #741 FW-09.10 Holmes & Watson pair",
         "dep": ""
