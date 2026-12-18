@@ -199,6 +199,17 @@ export const NON_SEAT_WORDS = new Set([
   "contributor", "assignee", "reporter", "approver",
   "admin", "moderator", "member", "user", "guest", "developer",
   "engineer", "designer", "manager", "lead", "staff", "agent",
+  // Place, machine, and pronoun words name no seat either: a
+  // verdict from "human seat" or "bot seat" discharges nobody,
+  // and a STATUS seat of "anywhere" seats no one. Plurals
+  // normalise to these bases in reservedForm.
+  "anywhere", "somewhere", "nowhere", "everywhere", "elsewhere",
+  "where", "here", "there", "one", "self", "oneself", "anonymous",
+  "human", "system", "bot", "machine", "computer", "program",
+  "software", "tool", "group",
+  "it", "its", "he", "she", "they", "them", "his", "her", "their",
+  "we", "us", "you", "your", "my", "him", "who", "when", "why",
+  "how", "no", "not",
 ]);
 
 /**
@@ -219,7 +230,21 @@ function reservedForm(word: string): boolean {
 // Compound tails that make any prefix generic: someone-else,
 // other-person, review-team, any-thing. A specific prefix with a
 // role tail (game-tester, code-review) stays a named seat.
-const GENERIC_TAILS = new Set(["else", "person", "people", "team", "thing", "one", "body"]);
+const GENERIC_TAILS = new Set([
+  "else", "person", "people", "team", "thing", "one", "body",
+  "where", "self", "selves", "human", "system", "bot", "ones",
+  "anonymous", "here", "there", "machine", "computer", "program",
+  "software", "tool", "group", "agent", "user", "admin", "guest",
+  "member", "staff", "oneself", "myself", "yourself", "himself",
+  "herself", "itself", "ourselves", "yourselves", "themselves",
+]);
+
+// Suffix families that stay generic however they are joined:
+// anywhere/some-where, anything, anyone, anybody, someone-else,
+// oneself/themselves. A generic stem plus a generic suffix names
+// nobody in particular, so the joined form fails closed.
+const GENERIC_SUFFIX = /^(?:any|some|no|every|else|other|each)(?:where|thing|one|body|else)$/;
+const REFLEXIVE = /^(?:my|your|him|her|it|our|them|one)sel(?:f|ves)$/;
 
 export function isSeatKey(key: string): boolean {
   if (!/^[a-z]+(?:-[a-z]+)*$/.test(key)) return false;
@@ -230,6 +255,7 @@ export function isSeatKey(key: string): boolean {
   const joined = key.replace(/-/g, "");
   if (reservedForm(key) || reservedForm(joined)) return false;
   if (joined.endsWith("else") && reservedForm(joined.slice(0, -4))) return false;
+  if (GENERIC_SUFFIX.test(joined) || REFLEXIVE.test(joined)) return false;
   const segments = key.split("-");
   if (segments.length < 2) return true;
   const tail = segments[segments.length - 1];

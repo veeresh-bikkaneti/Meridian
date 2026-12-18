@@ -750,13 +750,13 @@ describe("applyOverlay numbered pulls and branches", () => {
             state: "open",
             draft: false,
             title: "also TD-10.3",
-            labels: ["C:Opera", "C:Bot"],
+            labels: ["C:Opera", "C:Beta"],
           },
         ],
       ),
       new Set(),
     );
-    assert.deepEqual(out.seatTags, ["C:Opera", "C:Edge", "C:Bot"]);
+    assert.deepEqual(out.seatTags, ["C:Opera", "C:Edge", "C:Beta"]);
     assert.equal(out.col, "In review");
   });
 
@@ -781,11 +781,11 @@ describe("storySeatTags", () => {
     assert.deepEqual(
       storySeatTags([
         { seatTags: ["C:Opera", "C:Edge"] },
-        { seatTags: ["C:Opera", "C:Bot"] },
+        { seatTags: ["C:Opera", "C:Beta"] },
         {},
         { seatTags: ["notes", "C:DuckDuck"] },
       ]),
-      ["C:Opera", "C:Edge", "C:Bot", "C:DuckDuck"],
+      ["C:Opera", "C:Edge", "C:Beta", "C:DuckDuck"],
     );
   });
 });

@@ -4413,7 +4413,7 @@
         "feat/kanban-seat-swimlanes",
         "chore/edge-claim-751"
       ],
-      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319f, firefox REQUEST CHANGES on a183319f cured at #751 head b6232b613e971837727402ca9b6f0b1b70b13ba3 — firefox re-review + blackbox owed on that exact head. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. v1 index 78 (80 collided TD-19.2 on main after #753/#755; #758 TD-21.1=79). Draft, not merge-ready; this ledger lands before #751.",
+      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319f, cure rounds through head 660d32d613c7507a81dbe8f39216ed188134eee8; generic seat-mint cure on top of that head — third-party re-review + blackbox owed on the cure head. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. v1 index 78 (80 collided TD-19.2 on main after #753/#755; #758 TD-21.1=79). Draft, not merge-ready; this ledger lands before #751.",
       "v1": {
         "index": 78,
         "id": "edge-claim-751",

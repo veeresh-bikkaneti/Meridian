@@ -486,6 +486,18 @@ describe("seat lanes and status-only cards", () => {
       "other-person", "any-person", "no-person", "each-person",
       "some-person", "every-person", "people-person",
       "review-team", "build-team",
+      "anywhere", "somewhere", "nowhere", "everywhere", "elsewhere",
+      "any-where", "some-where", "no-where", "every-where", "else-where",
+      "human", "humans", "oneself", "ones", "system", "systems", "bot", "bots",
+      "where", "one", "self", "one-self", "anonymous", "here", "there",
+      "machine", "computer", "program", "software", "tool", "tools", "group",
+      "myself", "yourself", "himself", "herself", "itself", "ourselves",
+      "yourselves", "themselves", "it", "its", "he", "she", "they", "them",
+      "his", "her", "their", "we", "us", "you", "your", "my", "him",
+      "who", "when", "why", "how", "no", "this", "that", "these", "those",
+      "alpha-where", "alpha-human", "alpha-system", "alpha-bot",
+      "alpha-oneself", "alpha-ones", "alpha-self", "alpha-anonymous",
+      "human-alpha", "bot-alpha", "system-alpha",
     ];
     for (const seat of generic) {
       assert.equal(
