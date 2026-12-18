@@ -22,7 +22,7 @@
  * list marked unavailable. A failed deep page keeps the
  * previous cached deep pages and does not fail the check.
  * Overlapping callers share one in-flight sequence. A
- * 5-minute session cache (key v6) makes a repeat free; it
+ * 5-minute session cache (key v11) makes a repeat free; it
  * answers only while younger than the TTL minus the 5 s tick
  * slack, the same window the refetch decision uses. The
  * board polls every 5 minutes while it is visible (paused
@@ -40,10 +40,19 @@ import {
 import {
   issueHtmlUrl,
   loadSnapshot,
+  statusReportsFromComments,
   type IssueInfo,
   type PullInfo,
   type Snapshot,
+  type StatusReport,
 } from "./kanban-data.ts";
+import { isSeatKey, MAX_STATUS_REPORTS, seatKeyOf, STATUS_FUTURE_SKEW_MS } from "./kanban-status.ts";
+import {
+  parseReviewVerdicts,
+  parseWorkflowRuns,
+  type ReviewVerdict,
+  type WorkflowRun,
+} from "./kanban-desk.ts";
 
 /* ------------------------------------------------------------------ */
 /* The per-deploy public snapshot                                      */
@@ -95,6 +104,18 @@ export const GITHUB_RECENT_PULLS_URL =
   `${GITHUB_REPO_API}/pulls?state=all&sort=updated&direction=desc&per_page=100`;
 export const GITHUB_ISSUES_URL =
   `${GITHUB_REPO_API}/issues?labels=bug&state=open&per_page=100`;
+/**
+ * Recent issue comments, newest first. STATUS reports and
+ * verdicts are parsed from these. Page 1 always; page 2 only
+ * when page 1 is full, so a busy hour cannot evict a trusted
+ * report with one extra call at most. Bound: newest 200.
+ */
+export const GITHUB_ISSUE_COMMENTS_URL =
+  `${GITHUB_REPO_API}/issues/comments?per_page=100&sort=updated&direction=desc`;
+export const GITHUB_ISSUE_COMMENTS_PAGE2_URL = `${GITHUB_ISSUE_COMMENTS_URL}&page=2`;
+export const COMMENTS_PAGE_SIZE = 100;
+/** Recent workflow runs, newest 30. One call. A failure leaves the board live. */
+export const GITHUB_RUNS_URL = `${GITHUB_REPO_API}/actions/runs?per_page=30`;
 
 /** The pulls list URL for one deep-tier page (pages 2..5). */
 export function githubPullsPageUrl(page: number): string {
@@ -124,13 +145,24 @@ export function parseGithubPull(
     typeof head === "object" && head !== null && typeof (head as { ref?: unknown }).ref === "string"
       ? (head as { ref: string }).ref
       : undefined;
+  const headSha =
+    typeof head === "object" && head !== null && typeof (head as { sha?: unknown }).sha === "string"
+      ? (head as { sha: string }).sha
+      : undefined;
   const info: PullInfo = {
     state: o.state,
     draft: o.draft === true,
     merged: typeof o.merged_at === "string" && o.merged_at.length > 0,
   };
+  if (typeof o.merged_at === "string" && o.merged_at.length > 0) info.mergedAt = o.merged_at;
+  if (typeof o.closed_at === "string" && o.closed_at.length > 0) info.closedAt = o.closed_at;
   if (typeof o.title === "string") info.title = o.title;
   if (headRef !== undefined) info.headRef = headRef;
+  if (headSha !== undefined && headSha.length > 0) info.headSha = headSha;
+  if (typeof o.updated_at === "string" && o.updated_at.length > 0) info.updatedAt = o.updated_at;
+  if (typeof o.mergeable_state === "string" && o.mergeable_state.length > 0) {
+    info.mergeableState = o.mergeable_state;
+  }
   const labels = parseLabelNames(o.labels);
   if (labels !== undefined) info.labels = labels;
   return { number: o.number, info };
@@ -195,6 +227,50 @@ export function parseGithubIssues(payload: unknown): Map<number, IssueInfo> {
   return out;
 }
 
+/** One issue-comment row the STATUS parser can read. Rows without a body or server time are skipped. */
+export interface IssueCommentRow {
+  id: number;
+  body: string;
+  updatedAt: string;
+  login: string;
+  association: string;
+  /** Pull or issue number from `issue_url`. 0 when the URL is missing. */
+  issueNumber: number;
+}
+
+function issueNumberFromUrl(value: unknown): number {
+  if (typeof value !== "string") return 0;
+  const match = /\/(?:issues|pulls)\/(\d+)\s*$/.exec(value);
+  if (!match) return 0;
+  return Number(match[1]);
+}
+
+export function parseIssueComments(payload: unknown): IssueCommentRow[] {
+  if (!Array.isArray(payload)) return [];
+  const out: IssueCommentRow[] = [];
+  for (const row of payload) {
+    if (!row || typeof row !== "object") continue;
+    const o = row as Record<string, unknown>;
+    if (typeof o.id !== "number" || typeof o.body !== "string" || o.body.length === 0) continue;
+    if (typeof o.updated_at !== "string" || o.updated_at.length === 0) continue;
+    const user = o.user;
+    const login =
+      typeof user === "object" && user !== null && typeof (user as { login?: unknown }).login === "string"
+        ? (user as { login: string }).login
+        : "";
+    const association = typeof o.author_association === "string" ? o.author_association : "";
+    out.push({
+      id: o.id,
+      body: o.body,
+      updatedAt: o.updated_at,
+      login,
+      association,
+      issueNumber: issueNumberFromUrl(o.issue_url),
+    });
+  }
+  return out;
+}
+
 /** Parse the GitHub branches payload into the set of branch names. */
 export function parseGithubBranches(payload: unknown): Set<string> {
   const out = new Set<string>();
@@ -213,8 +289,16 @@ export function parseGithubBranches(payload: unknown): Set<string> {
 /* Session cache (sessionStorage, 5 minutes)                           */
 /* ------------------------------------------------------------------ */
 
-export const KANBAN_LIVE_CACHE_KEY = "meridian-kanban-live:v6";
+export const KANBAN_LIVE_CACHE_KEY = "meridian-kanban-live:v11";
 export const KANBAN_LIVE_CACHE_TTL_MS = 5 * 60_000;
+/** Cache array caps: one page window each, never a flood. A
+ * cache past a cap, or stamped in the future, is dropped whole
+ * and refetched instead of served. */
+export const MAX_CACHE_PULLS = 500;
+export const MAX_CACHE_BRANCHES = 100;
+export const MAX_CACHE_ISSUES = 100;
+export const MAX_CACHE_VERDICTS = 200;
+export const MAX_CACHE_RUNS = 30;
 
 /* ------------------------------------------------------------------ */
 /* Deep-tier cache (localStorage, 60 minutes, shared across tabs)      */
@@ -244,6 +328,7 @@ function safeDeepStorage(
 
 function readDeepCache(
   storage: KeyValueStorage | null | undefined,
+  now: number,
 ): { fetchedAt: number; pulls: Map<number, PullInfo> } | null {
   const store = safeDeepStorage(storage);
   if (!store) return null;
@@ -251,7 +336,15 @@ function readDeepCache(
     const raw = store.getItem(KANBAN_DEEP_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<DeepCache>;
-    if (typeof parsed.fetchedAt !== "number" || !Array.isArray(parsed.pulls)) return null;
+    if (
+      typeof parsed.fetchedAt !== "number" ||
+      !Number.isFinite(parsed.fetchedAt) ||
+      parsed.fetchedAt > now + STATUS_FUTURE_SKEW_MS ||
+      !Array.isArray(parsed.pulls) ||
+      parsed.pulls.length > MAX_CACHE_PULLS
+    ) {
+      return null;
+    }
     for (const entry of parsed.pulls) {
       if (!Array.isArray(entry) || typeof entry[0] !== "number" || !isPullInfo(entry[1])) {
         return null;
@@ -298,6 +391,16 @@ export interface KanbanLiveState {
   issues: ReadonlyMap<number, IssueInfo>;
   /** The issues call failed: the board is live, the bug list is not. */
   issuesUnavailable: boolean;
+  /** Newest STATUS report per num. Empty when the comment fetch failed or none parsed. */
+  statuses: StatusReport[];
+  /** The comment call failed: the board is live, seat reports are not. */
+  statusesUnavailable: boolean;
+  /** [review] verdicts from the same comment page. */
+  verdicts: ReviewVerdict[];
+  /** Recent workflow runs. Empty when that call failed. */
+  runs: WorkflowRun[];
+  /** The workflow call failed. Widgets stay up and say so. */
+  runsUnavailable: boolean;
   fetchedAt: number;
 }
 
@@ -307,6 +410,11 @@ interface LiveCache {
   branches: string[];
   issues: [number, IssueInfo][];
   issuesUnavailable: boolean;
+  statuses: StatusReport[];
+  statusesUnavailable: boolean;
+  verdicts: ReviewVerdict[];
+  runs: WorkflowRun[];
+  runsUnavailable: boolean;
 }
 
 function isIssueInfo(value: unknown): value is IssueInfo {
@@ -324,6 +432,61 @@ function isIssueInfo(value: unknown): value is IssueInfo {
   return true;
 }
 
+function isStatusReport(value: unknown, now: number): value is StatusReport {
+  if (!value || typeof value !== "object") return false;
+  const p = value as StatusReport;
+  if (typeof p.num !== "string" || typeof p.seat !== "string" || typeof p.seatKey !== "string") {
+    return false;
+  }
+  if (
+    p.status !== "in-progress" &&
+    p.status !== "blocked" &&
+    p.status !== "review" &&
+    p.status !== "done"
+  ) {
+    return false;
+  }
+  if (typeof p.updated !== "string" || !Number.isFinite(Date.parse(p.updated))) return false;
+  if (Date.parse(p.updated) > now + STATUS_FUTURE_SKEW_MS) return false;
+  if (!Number.isInteger(p.commentId) || p.commentId < 0) return false;
+  if (typeof p.author !== "string" || p.author.length === 0 || p.authorTrusted !== true) return false;
+  // Invariants, not just shape: a forged cache row whose seat
+  // key disagrees with its seat, or whose num is malformed,
+  // is rejected whole rather than trusted.
+  if (!/^[A-Z][A-Z0-9]*-\d{2}(?:\.\d+[a-z]?)?$/.test(p.num)) return false;
+  if (!isSeatKey(p.seatKey) || p.seatKey !== seatKeyOf(p.seat)) return false;
+  if (p.note !== undefined && (typeof p.note !== "string" || p.note.length > 240)) return false;
+  return true;
+}
+
+function isReviewVerdict(value: unknown, now: number): value is ReviewVerdict {
+  if (!value || typeof value !== "object") return false;
+  const row = value as ReviewVerdict;
+  if (typeof row.pr !== "number" || typeof row.head !== "string" || typeof row.seat !== "string") return false;
+  if (row.kind !== "APPROVE" && row.kind !== "REQUEST CHANGES") return false;
+  if (typeof row.updated !== "string" || !Number.isFinite(Date.parse(row.updated))) return false;
+  if (Date.parse(row.updated) > now + STATUS_FUTURE_SKEW_MS) return false;
+  if (!Number.isInteger(row.pr) || row.pr <= 0) return false;
+  if (!Number.isInteger(row.commentId) || row.commentId < 0) return false;
+  if (row.head !== "" && !/^[0-9a-f]{7,40}$/i.test(row.head)) return false;
+  if (row.seat !== "unnamed" && !isSeatKey(seatKeyOf(row.seat))) return false;
+  if (typeof row.reporter !== "string" || row.reporter.length === 0) return false;
+  return true;
+}
+
+function isWorkflowRun(value: unknown): value is WorkflowRun {
+  if (!value || typeof value !== "object") return false;
+  const row = value as WorkflowRun;
+  if (typeof row.name !== "string" || typeof row.branch !== "string" || typeof row.sha !== "string") return false;
+  if (typeof row.status !== "string" || typeof row.htmlUrl !== "string" || typeof row.updatedAt !== "string") {
+    return false;
+  }
+  if (row.conclusion !== null && typeof row.conclusion !== "string") return false;
+  if (!/^[0-9a-f]{7,40}$/i.test(row.sha)) return false;
+  if (!Number.isFinite(Date.parse(row.updatedAt))) return false;
+  return true;
+}
+
 function isPullInfo(value: unknown): value is PullInfo {
   if (!value || typeof value !== "object") return false;
   const p = value as PullInfo;
@@ -338,6 +501,11 @@ function isPullInfo(value: unknown): value is PullInfo {
   }
   if (p.title !== undefined && typeof p.title !== "string") return false;
   if (p.headRef !== undefined && typeof p.headRef !== "string") return false;
+  if (p.mergedAt !== undefined && typeof p.mergedAt !== "string") return false;
+  if (p.closedAt !== undefined && typeof p.closedAt !== "string") return false;
+  if (p.headSha !== undefined && typeof p.headSha !== "string") return false;
+  if (p.updatedAt !== undefined && typeof p.updatedAt !== "string") return false;
+  if (p.mergeableState !== undefined && typeof p.mergeableState !== "string") return false;
   if (
     p.labels !== undefined &&
     !(Array.isArray(p.labels) && p.labels.every((label) => typeof label === "string"))
@@ -363,29 +531,66 @@ function readLiveCache(
     // is never answered from the cache instead.
     if (
       typeof parsed.fetchedAt !== "number" ||
+      !Number.isFinite(parsed.fetchedAt) ||
+      parsed.fetchedAt > now + STATUS_FUTURE_SKEW_MS ||
       now - parsed.fetchedAt >= KANBAN_LIVE_CACHE_TTL_MS - KANBAN_TICK_SLACK_MS
     ) {
       return null;
     }
-    if (!Array.isArray(parsed.pulls) || !Array.isArray(parsed.branches)) return null;
+    if (
+      !Array.isArray(parsed.pulls) ||
+      parsed.pulls.length > MAX_CACHE_PULLS ||
+      !Array.isArray(parsed.branches) ||
+      parsed.branches.length > MAX_CACHE_BRANCHES
+    ) {
+      return null;
+    }
     for (const entry of parsed.pulls) {
       if (!Array.isArray(entry) || typeof entry[0] !== "number" || !isPullInfo(entry[1])) {
         return null;
       }
     }
     if (!parsed.branches.every((b) => typeof b === "string")) return null;
-    if (!Array.isArray(parsed.issues)) return null;
+    if (!Array.isArray(parsed.issues) || parsed.issues.length > MAX_CACHE_ISSUES) return null;
     for (const entry of parsed.issues) {
       if (!Array.isArray(entry) || typeof entry[0] !== "number" || !isIssueInfo(entry[1])) {
         return null;
       }
     }
     if (typeof parsed.issuesUnavailable !== "boolean") return null;
+    if (
+      !Array.isArray(parsed.statuses) ||
+      parsed.statuses.length > MAX_STATUS_REPORTS ||
+      !parsed.statuses.every((row) => isStatusReport(row, now))
+    ) {
+      return null;
+    }
+    if (typeof parsed.statusesUnavailable !== "boolean") return null;
+    if (
+      !Array.isArray(parsed.verdicts) ||
+      parsed.verdicts.length > MAX_CACHE_VERDICTS ||
+      !parsed.verdicts.every((row) => isReviewVerdict(row, now))
+    ) {
+      return null;
+    }
+    if (
+      !Array.isArray(parsed.runs) ||
+      parsed.runs.length > MAX_CACHE_RUNS ||
+      !parsed.runs.every(isWorkflowRun)
+    ) {
+      return null;
+    }
+    if (typeof parsed.runsUnavailable !== "boolean") return null;
     return {
       pulls: new Map(parsed.pulls),
       branches: new Set(parsed.branches),
       issues: new Map(parsed.issues),
       issuesUnavailable: parsed.issuesUnavailable,
+      statuses: parsed.statuses,
+      statusesUnavailable: parsed.statusesUnavailable,
+      verdicts: parsed.verdicts,
+      runs: parsed.runs,
+      runsUnavailable: parsed.runsUnavailable,
       fetchedAt: parsed.fetchedAt,
     };
   } catch {
@@ -403,6 +608,11 @@ function writeLiveCache(storage: KeyValueStorage | null | undefined, state: Kanb
       branches: [...state.branches],
       issues: [...state.issues.entries()],
       issuesUnavailable: state.issuesUnavailable,
+      statuses: state.statuses,
+      statusesUnavailable: state.statusesUnavailable,
+      verdicts: state.verdicts,
+      runs: state.runs,
+      runsUnavailable: state.runsUnavailable,
     };
     store.setItem(KANBAN_LIVE_CACHE_KEY, JSON.stringify(cache));
   } catch {
@@ -437,6 +647,7 @@ export function shouldRefetchKanbanLive(input: {
 }): boolean {
   if (input.event === "hidden") return false;
   if (input.cacheFetchedAt === null) return true;
+  if (input.cacheFetchedAt > input.now + STATUS_FUTURE_SKEW_MS) return true;
   const age = input.now - input.cacheFetchedAt;
   if (input.event === "tick") return age >= KANBAN_POLL_INTERVAL_MS - KANBAN_TICK_SLACK_MS;
   return age >= KANBAN_LIVE_CACHE_TTL_MS;
@@ -527,6 +738,10 @@ export interface FetchKanbanLiveOptions {
   recentPullsUrl?: string;
   branchesUrl?: string;
   issuesUrl?: string;
+  /** Recent issue comments. Defaults to GITHUB_ISSUE_COMMENTS_URL. */
+  commentsUrl?: string;
+  /** Recent workflow runs. Defaults to GITHUB_RUNS_URL. */
+  runsUrl?: string;
 }
 
 /** The detailed outcome of one fetch sequence, for the rate-limit signal. */
@@ -596,7 +811,7 @@ async function deepPullsForRefresh(
   options: FetchKanbanLiveOptions,
   now: number,
 ): Promise<{ pulls: Map<number, PullInfo>; rateLimited: boolean }> {
-  const entry = readDeepCache(options.deepStorage);
+  const entry = readDeepCache(options.deepStorage, now);
   if (entry !== null && now - entry.fetchedAt < KANBAN_DEEP_CACHE_TTL_MS) {
     return { pulls: entry.pulls, rateLimited: false };
   }
@@ -636,6 +851,56 @@ async function fetchIssues(
 }
 
 /**
+ * Newest STATUS reports from the recent comment page. A failure
+ * never fails the live check: the board renders and seat
+ * reports stay empty until the next poll.
+ */
+async function fetchStatusComments(
+  options: FetchKanbanLiveOptions,
+  now: number,
+): Promise<{ statuses: StatusReport[]; verdicts: ReviewVerdict[]; unavailable: boolean }> {
+  try {
+    const payload = await fetchViaPort(options.commentsUrl ?? GITHUB_ISSUE_COMMENTS_URL);
+    if (!Array.isArray(payload)) return { statuses: [], verdicts: [], unavailable: true };
+    let all: unknown[] = payload;
+    const looksLikeComments = payload.some(
+      (row) => row !== null && typeof row === "object" && typeof (row as { body?: unknown }).body === "string",
+    );
+    if (!options.commentsUrl && looksLikeComments && payload.length >= COMMENTS_PAGE_SIZE) {
+      try {
+        const page2 = await fetchViaPort(GITHUB_ISSUE_COMMENTS_PAGE2_URL);
+        if (Array.isArray(page2)) all = [...payload, ...page2];
+      } catch {
+        // Page 2 is best-effort: page 1 alone still renders.
+      }
+    }
+    const rows = parseIssueComments(all);
+    return {
+      statuses: statusReportsFromComments(rows, now),
+      verdicts: parseReviewVerdicts(rows, now),
+      unavailable: false,
+    };
+  } catch {
+    return { statuses: [], verdicts: [], unavailable: true };
+  }
+}
+
+async function fetchWorkflowRuns(
+  options: FetchKanbanLiveOptions,
+): Promise<{ runs: WorkflowRun[]; unavailable: boolean }> {
+  try {
+    const payload = await fetchViaPort(options.runsUrl ?? GITHUB_RUNS_URL);
+    const runs = parseWorkflowRuns(payload);
+    if (!payload || typeof payload !== "object" || !Array.isArray((payload as { workflow_runs?: unknown }).workflow_runs)) {
+      return { runs: [], unavailable: true };
+    }
+    return { runs, unavailable: false };
+  } catch {
+    return { runs: [], unavailable: true };
+  }
+}
+
+/**
  * The live check, in two tiers: the fast tier (the newest pulls
  * page, the branches page, and the open `bug` issues page) must
  * succeed on pulls and branches or the whole check fails; the
@@ -664,6 +929,7 @@ async function fetchKanbanLiveOutcome(
       if (!Array.isArray(branchesPayload)) return { kind: "failed" };
 
       const { issues, unavailable: issuesUnavailable } = await fetchIssues(options);
+      const { statuses, verdicts, unavailable: statusesUnavailable } = await fetchStatusComments(options, now);
 
       let pulls = fastPulls;
       if (recentPayload.length >= 100) {
@@ -671,12 +937,18 @@ async function fetchKanbanLiveOutcome(
         if (deep.rateLimited) return { kind: "rateLimited" };
         pulls = new Map([...deep.pulls, ...fastPulls]);
       }
+      const { runs, unavailable: runsUnavailable } = await fetchWorkflowRuns(options);
 
       const state: KanbanLiveState = {
         pulls,
         branches: parseGithubBranches(branchesPayload),
         issues,
         issuesUnavailable,
+        statuses,
+        statusesUnavailable,
+        verdicts,
+        runs,
+        runsUnavailable,
         fetchedAt: now,
       };
       writeLiveCache(options.storage, state);

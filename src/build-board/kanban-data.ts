@@ -22,6 +22,9 @@
  * Pull bodies are never read. Live PR and branch evidence for
  * a subtask is read as one set through standingForPulls
  * (TD-08.7), so one merged pull never outvotes an open one.
+ * A STATUS comment (see parseStatusReports) moves a subtask
+ * only when that set has no open pull and no work branch:
+ * an open pull or a live work branch still wins the column.
  * The view renders ledger stories with these columns, plus
  * extra cards for GitHub-only items.
  *
@@ -30,27 +33,48 @@
  */
 import { PR_NUMBER_MAP, mappedIdsFor } from "./pr-number-map.ts";
 import gameAppLinesGaugeJson from "./game-app-lines-gauge.json" with { type: "json" };
+import {
+  applyStatusToDerived,
+  columnForAgentStatus,
+  MAX_STATUS_ONLY,
+  seatKeyOf,
+  seatLabelOf,
+  settledAtOf,
+  STATE_SEAT_WORDS,
+  statusBeatsSettled,
+  type StatusReport,
+} from "./kanban-status.ts";
+
+export {
+  AGENT_STATUS_KINDS,
+  applyStatusToDerived,
+  columnForAgentStatus,
+  commentIsTrusted,
+  DEFAULT_SEAT_LABEL,
+  MAX_SEAT_LANES,
+  MAX_STATUS_ONLY,
+  MAX_STATUS_PER_COMMENT,
+  MAX_STATUS_REPORTS,
+  newestStatusByNum,
+  parseStatusReports,
+  scanJsonObject,
+  seatKeyOf,
+  seatLabelOf,
+  seatLaneBoard,
+  seatLanes,
+  settledAtOf,
+  STATUS_LOGIN_ALLOWLIST,
+  statusBeatsSettled,
+  statusReportsFromComments,
+  TRUSTED_ASSOCIATIONS,
+} from "./kanban-status.ts";
+export type { AgentStatusKind, StatusComment, StatusReport } from "./kanban-status.ts";
 
 export type Lane = "tech-debt" | "architecture" | "product";
 
 export type Column = "Backlog" | "Blocked" | "In progress" | "In review" | "Done";
 
 export const COLUMNS: Column[] = ["Backlog", "Blocked", "In progress", "In review", "Done"];
-
-/** Forward-only ranking, kept for the per-PR column rule. */
-export function columnRank(col: Column): number {
-  switch (col) {
-    case "Backlog":
-    case "Blocked":
-      return 0;
-    case "In progress":
-      return 1;
-    case "In review":
-      return 2;
-    case "Done":
-      return 3;
-  }
-}
 
 export interface PrLink {
   number: number;
@@ -109,6 +133,10 @@ export interface Subtask {
   note?: string;
   /** Set by the overlay only: distinct `C:` labels from matched pulls. */
   seatTags?: string[];
+  /** Set by the overlay only: free-form seat from the newest STATUS comment. */
+  seat?: string;
+  /** Who set the column: GitHub evidence, or a trusted STATUS comment. */
+  columnFrom?: "github" | "seat";
 }
 
 export interface Story {
@@ -185,12 +213,22 @@ export interface PullInfo {
   state: "open" | "closed";
   draft: boolean;
   merged: boolean;
+  /** GitHub `merged_at`, when the pull merged. */
+  mergedAt?: string;
+  /** GitHub `closed_at`, when the pull is closed. */
+  closedAt?: string;
   /** Pull title, when the live check recorded one. */
   title?: string;
   /** Head branch name (`head.ref`), when the live check recorded one. */
   headRef?: string;
   /** Label names, when the live check recorded them. */
   labels?: string[];
+  /** Head commit SHA, when the live check recorded one. */
+  headSha?: string;
+  /** GitHub `updated_at`, when the live check recorded one. */
+  updatedAt?: string;
+  /** GitHub `mergeable_state`, when the live check recorded one. */
+  mergeableState?: string;
 }
 
 /** Ledger nums keep their filed case (TD-06.20d); compare via this. */
@@ -337,6 +375,10 @@ export interface DerivedCard {
   note?: string;
   prs: PrLink[];
   seatTags: string[];
+  /** Free-form seat from a STATUS comment, when one names this card. */
+  seat?: string;
+  /** Who set the column: GitHub evidence, or a trusted STATUS comment. */
+  columnFrom?: "github" | "seat";
   unnumbered: boolean;
 }
 
@@ -416,8 +458,9 @@ interface DerivedAcc {
 }
 
 function takeSeatTags(acc: DerivedAcc, labels: string[] | undefined): void {
+  const have = new Set(acc.seatTags.map((tag) => seatKeyOf(tag.slice(2))));
   for (const tag of storySeatTags([{ seatTags: labels ?? [] }])) {
-    if (!acc.seatTags.includes(tag)) acc.seatTags.push(tag);
+    if (!have.has(seatKeyOf(tag.slice(2)))) acc.seatTags.push(tag);
   }
 }
 
@@ -697,7 +740,7 @@ function liveStanding(
   branches: ReadonlySet<string>,
   byPull: ReadonlyMap<string, [number, PullInfo][]>,
   byBranch: ReadonlyMap<string, string[]>,
-): { col: Column | null; note?: string } {
+): { col: Column | null; note?: string; openPull: boolean; branch: boolean; settledAt: number | null } {
   const closes = sub.prs.filter((p) => p.role === "closes");
   const closesComplete = closes.every((p) => pulls.has(p.number));
   const recordedInfos = closesComplete
@@ -711,11 +754,17 @@ function liveStanding(
     autoBranchesFor(sub, byBranch).length > 0 || recordedWorkBranchExists(sub, branches);
   const infos = [...recordedInfos, ...autoInfos];
   if (infos.length === 0) {
-    return branchEvidence ? { col: "In progress" } : { col: null };
+    return branchEvidence
+      ? { col: "In progress", openPull: false, branch: true, settledAt: null }
+      : { col: null, openPull: false, branch: false, settledAt: null };
   }
   const standing = standingForPulls(infos);
-  if (standing.col === "Backlog" && branchEvidence) return { col: "In progress" };
-  return standing;
+  const openPull = infos.some((info) => info.state === "open");
+  const settledAt = settledAtOf(infos);
+  if (standing.col === "Backlog" && branchEvidence) {
+    return { col: "In progress", openPull, branch: true, settledAt };
+  }
+  return { col: standing.col, note: standing.note, openPull, branch: branchEvidence, settledAt };
 }
 
 /** A recorded `work` branch exists in the live branch set. */
@@ -799,6 +848,14 @@ function enrichPrs(sub: Subtask, matched: readonly [number, PullInfo][]): PrLink
   return extra.length === 0 ? sub.prs : [...sub.prs, ...extra];
 }
 
+/** One canonical `C:<Seat>` chip per folded seat key; case and look-alikes collapse. */
+function canonicalSeatTag(label: string): string | null {
+  if (!/^c:/i.test(label)) return null;
+  const key = seatKeyOf(label.slice(2));
+  if (!key || STATE_SEAT_WORDS.has(key)) return null;
+  return `C:${seatLabelOf(label.slice(2))}`;
+}
+
 function seatTagsFor(
   sub: Subtask,
   pulls: ReadonlyMap<number, PullInfo>,
@@ -808,9 +865,10 @@ function seatTagsFor(
   const out: string[] = [];
   const take = (info: PullInfo | undefined) => {
     for (const label of info?.labels ?? []) {
-      if (!label.startsWith("C:") || seen.has(label)) continue;
-      seen.add(label);
-      out.push(label);
+      const tag = canonicalSeatTag(label);
+      if (!tag || seen.has(seatKeyOf(tag.slice(2)))) continue;
+      seen.add(seatKeyOf(tag.slice(2)));
+      out.push(tag);
     }
   };
   for (const pr of sub.prs) {
@@ -829,24 +887,38 @@ function seatTagsFor(
  * to Backlog with the "closed unmerged" note. Without any
  * evidence, a filed Backlog/Blocked stands, and a filed
  * Done/In review/In progress falls back to Backlog with the
- * note "not verified live". Newly numbered pulls are appended
- * as `closes` links (existing numbers are left as recorded).
- * Inputs are not mutated.
+ * note "not verified live". A newest trusted STATUS comment
+ * beats that ledger fallback, and beats a merged or
+ * closed-unmerged standing only when the comment server time
+ * is after that pull's merged_at or closed_at. An open pull
+ * or a live work branch still keeps the GitHub column.
+ * The seat is recorded either way. Newly numbered pulls are
+ * appended as `closes` links (existing numbers are left as
+ * recorded). Inputs are not mutated.
  */
 export function applyOverlay<T extends Subtask>(
   subtasks: readonly T[],
   pulls: ReadonlyMap<number, PullInfo>,
   branches: ReadonlySet<string>,
+  statuses?: ReadonlyMap<string, StatusReport>,
 ): T[] {
   const byPull = indexPulls(pulls);
   const byBranch = indexBranches(branches);
   return subtasks.map((sub) => {
     const live = liveStanding(sub, pulls, branches, byPull, byBranch);
+    const status = statuses?.get(normNum(sub.num));
+    const beats = statusBeatsSettled(status, live);
     let col: Column;
     let note: string | undefined;
-    if (live.col !== null) {
+    let columnFrom: "github" | "seat" | undefined;
+    if (!beats && live.col !== null) {
       col = live.col;
       note = live.note;
+      columnFrom = "github";
+    } else if (status && beats) {
+      col = columnForAgentStatus(status.status);
+      note = status.note;
+      columnFrom = "seat";
     } else if (sub.col === "Backlog" || sub.col === "Blocked") {
       col = sub.col;
     } else {
@@ -856,7 +928,9 @@ export function applyOverlay<T extends Subtask>(
     const matched = autoPullsFor(sub, byPull);
     const seatTags = seatTagsFor(sub, pulls, matched);
     const next: T = { ...sub, col, note, prs: enrichPrs(sub, matched) };
+    if (columnFrom) next.columnFrom = columnFrom;
     if (seatTags.length > 0) next.seatTags = seatTags;
+    if (status) next.seat = status.seat;
     return next;
   });
 }
@@ -907,18 +981,72 @@ export function storyRollup(
   return { col, done, total: cols.length };
 }
 
-/** Distinct `C:` seat tags across a story's subtasks, first-seen order. */
+/** Distinct `C:` seat tags across a story's subtasks, first-seen order, folded by seat key. */
 export function storySeatTags(subtasks: readonly Pick<Subtask, "seatTags">[]): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
   for (const sub of subtasks) {
-    for (const tag of sub.seatTags ?? []) {
-      if (!tag.startsWith("C:") || seen.has(tag)) continue;
-      seen.add(tag);
+    for (const raw of sub.seatTags ?? []) {
+      const tag = canonicalSeatTag(raw);
+      if (!tag || seen.has(seatKeyOf(tag.slice(2)))) continue;
+      seen.add(seatKeyOf(tag.slice(2)));
       out.push(tag);
     }
   }
   return out;
+}
+
+export interface StatusCard {
+  num: string;
+  title: string;
+  col: Column;
+  seat: string;
+  note?: string;
+  lane: Lane;
+}
+
+/**
+ * STATUS nums with no ledger subtask and no derived card,
+ * capped so a flood cannot fill the board. The hidden count
+ * is the eligible reports the cap held back, never silent.
+ */
+export function statusOnlyBoard(
+  statuses: ReadonlyMap<string, StatusReport>,
+  subtasks: readonly Pick<Subtask, "num">[],
+  derived: readonly Pick<DerivedCard, "num">[],
+  snapshot: Snapshot | null,
+): { cards: StatusCard[]; hidden: number } {
+  const taken = new Set(subtasks.map((sub) => normNum(sub.num)));
+  for (const item of derived) if (item.num) taken.add(normNum(item.num));
+  if (snapshot) for (const story of snapshot.stories) taken.add(normNum(story.num));
+  const cards: StatusCard[] = [];
+  let hidden = 0;
+  for (const status of statuses.values()) {
+    if (taken.has(status.num)) continue;
+    if (cards.length >= MAX_STATUS_ONLY) {
+      hidden += 1;
+      continue;
+    }
+    cards.push({
+      num: status.num,
+      title: status.note?.trim() || status.num,
+      col: columnForAgentStatus(status.status),
+      seat: status.seat,
+      note: status.note,
+      lane: laneForItem(status.num, status.note ? [status.note] : [], snapshot),
+    });
+  }
+  cards.sort((a, b) => (a.num < b.num ? -1 : a.num > b.num ? 1 : 0));
+  return { cards, hidden };
+}
+
+export function statusOnlyCards(
+  statuses: ReadonlyMap<string, StatusReport>,
+  subtasks: readonly Pick<Subtask, "num">[],
+  derived: readonly Pick<DerivedCard, "num">[],
+  snapshot: Snapshot | null,
+): StatusCard[] {
+  return statusOnlyBoard(statuses, subtasks, derived, snapshot).cards;
 }
 
 /** Two owned paths clash when equal, or when one is a directory of the other. */
