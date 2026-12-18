@@ -4098,7 +4098,7 @@
       "branches": [
         "chore/chrome-review-751"
       ],
-      "evidence": "Done (2026-12-17): re-review round 5 - council of 5 re-seated on edge cured head ac920681 (6 round-4 required items + cap guard); units 172/172, sabotage bites, captures 390/768/1280; chrome [review] REQUEST CHANGES round 5 posted https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7826354132 - fragment truncation mints fake reviewer seat, combining marks survive fold (duplicate chip/lane), view/desk/summary counts do not reconcile, ledger card pre-merge condition. UI/UX + accessibility + architect seats APPROVE. Snapshot Done = review task complete; overlay In progress until #753 merges.",
+      "evidence": "Done (2026-12-18): re-review round 6 - council of 5 on edge cured head a183319f; units 178/178, sabotage bites, captures 390/768/1280; chrome [review] REQUEST CHANGES round 6 https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7833997752 + [blackbox] FAIL https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7833998406 - marks outside strip duplicate lanes/own-seat discharge, hidden-separator mint, status-only cap hides +n, blocked mismatch, empty-lane wall, a11y targets/contrast; architect PASS, ledger merge condition. Snapshot Done = review task complete; overlay In progress until #753 merges.",
       "v1": {
         "index": 77,
         "id": "chrome-review-751",
