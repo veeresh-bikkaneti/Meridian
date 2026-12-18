@@ -221,9 +221,12 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       data-moment={displayMoment}
       data-speaking={speaking ? line.who : ""}
     >
-      <div className="pair-host-figures" key={`${displayMoment}-${speaking}`}>
+      {/* Replay key on the rigs, not this wrapper: keying an
+          ancestor remounts the figure buttons and drops keyboard
+          focus to body on speaking/moment change (opera P2). */}
+      <div className="pair-host-figures">
         <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => { if (!muted) stop(); setMuted(!muted); }}>
-        <HolmesRig
+        <HolmesRig key={`${displayMoment}-${speaking}`}
           pose={poses.holmes}
           facing="right"
           speaking={speaking && line.who === "holmes"}
@@ -242,7 +245,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
               : undefined
           }
         >
-          <WatsonRig
+          <WatsonRig key={`${displayMoment}-${speaking}`}
             pose={poses.watson}
             facing="left"
             speaking={speaking && line.who === "watson"}

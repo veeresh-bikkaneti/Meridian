@@ -58,6 +58,12 @@ describe("pair guards", () => {
     assert.ok(dock.includes("calc(${pairStripH}px + max(6.5rem"), "aim dock driven by measured strip height, not fixed 284px");
     const host = read("./pair-host.tsx");
     assert.ok(host.includes("key={`${displayMoment}-${speaking}`}"), "finite motion replays on moment/speaking change");
+    // Opera P2: replay key sits on the rigs inside the figure
+    // buttons, never on an ancestor of a button — a keyed ancestor
+    // remounts the focused mute/repeat button and drops keyboard
+    // focus to body on every speaking/moment change.
+    assert.ok(!host.includes('className="pair-host-figures" key='), "figures wrapper unkeyed: buttons survive remount");
+    assert.equal(host.match(/key=\{`\$\{displayMoment\}-\$\{speaking\}`\}/g)?.length, 2, "both rigs keyed for replay");
   });
   it("one voice via claimVoice, pref-gated auto-speech, self-gate", () => {
     const host = read("./pair-host.tsx");

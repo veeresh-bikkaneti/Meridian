@@ -75,3 +75,11 @@ Current state (2026-12-18, supersedes stale lines above):
   cycles finite <5s total (WCAG 2.2.2), figures remount on
   moment/speaking change to replay. Board FW-09.10 stays
   In progress/firefox/#741, never Done before merge.
+- Opera cure round (review 7850713391/blackbox 7850713866): synced
+  main 72af1b01 (#762) in (merge, never rebase); board union keeps
+  #762 resumed-case card + own FW-09.10 In progress/firefox/#741;
+  detective-staging berth keeps #762 live-geometry helper with
+  Holmes-left fractions. P2 remount focus loss cured: replay key
+  moved from figures wrapper onto the rigs inside the figure
+  buttons, so mute/repeat buttons survive speaking/moment remount
+  and keyboard focus is retained; guard red parent/green cure.
