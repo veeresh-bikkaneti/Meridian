@@ -548,7 +548,7 @@ describe("desk", () => {
     ]) {
       assert.deepEqual(builderSeatKeys(info), []);
     }
-    assert.deepEqual(builderSeatKeys(pull({ title: "[grok project] desk" })), ["grok"]);
+    assert.deepEqual(builderSeatKeys(pull({ title: "[alpha project] desk" })), ["alpha"]);
     assert.deepEqual(builderSeatKeys(pull({ labels: ["C:Chrome"] })), ["chrome"]);
   });
 
@@ -575,8 +575,8 @@ describe("desk", () => {
       );
       assert.equal(rows[0]?.seat, "unnamed", claim);
     }
-    // Circled-letter fragment folds to the builder seat itself,
-    // so it can never count as a different reviewer.
+    // A circled-letter fragment is not a seat shape, so it
+    // reads unnamed and can never count as a reviewer.
     const circled = parseReviewVerdicts(
       [{
         id: 2,
@@ -588,7 +588,7 @@ describe("desk", () => {
       }],
       NOW,
     );
-    assert.equal(circled[0]?.seat, "Chrome");
+    assert.equal(circled[0]?.seat, "unnamed");
     assert.equal(
       verdictCounts(circled[0], pull({ headSha: "abc1234", labels: ["C:Chrome"] })),
       false,
@@ -637,5 +637,93 @@ describe("desk", () => {
     const alert = mainAlert([run], pulls);
     assert.equal(alert?.updatedSince.length, 8);
     assert.equal(alert?.updatedSinceMore, 4);
+  });
+
+  it("hidden separators and punctuation never restart a claim token", () => {
+    const claims = [
+      "alpha\u0001beta seat",
+      "alpha\u2028beta seat",
+      "alpha\u2029beta seat",
+      "alpha\u2013beta seat",
+      "alpha\u2014beta seat",
+      "alpha\uE000beta seat",
+      "alpha\u0378beta seat",
+      "alpha\u00a0beta seat",
+      "alp,ha seat",
+      "alp;ha seat",
+      "alp:ha seat",
+      "alp(ha seat",
+      "alp)ha seat",
+      "alpha2 seat",
+      "blocked seat",
+    ];
+    for (const claim of claims) {
+      const rows = parseReviewVerdicts(
+        [{
+          id: 1,
+          body: `[review] APPROVE head abc1234\n${claim}`,
+          updatedAt: "2026-12-17T12:00:00.000Z",
+          login: "veeresh-bikkaneti",
+          association: "OWNER",
+          issueNumber: 751,
+        }],
+        NOW,
+      );
+      assert.equal(rows[0]?.seat, "unnamed", claim);
+      assert.equal(
+        verdictCounts(rows[0], pull({ headSha: "abc1234", labels: ["C:Alpha"] })),
+        false,
+        claim,
+      );
+    }
+    for (const claim of ["beta seat", "(beta seat)", "alpha-beta seat"]) {
+      const rows = parseReviewVerdicts(
+        [{
+          id: 2,
+          body: `[review] APPROVE head abc1234\n${claim}`,
+          updatedAt: "2026-12-17T12:00:00.000Z",
+          login: "veeresh-bikkaneti",
+          association: "OWNER",
+          issueNumber: 751,
+        }],
+        NOW,
+      );
+      assert.notEqual(rows[0]?.seat, "unnamed", claim);
+      assert.equal(
+        verdictCounts(rows[0], pull({ headSha: "abc1234", labels: ["C:Alpha"] })),
+        true,
+        claim,
+      );
+    }
+  });
+
+  it("counts unseated blocked subtasks apart from visible cards", () => {
+    const cards = assembleDeskCards({
+      live: true,
+      subs: Array.from({ length: 12 }, (_, i) => ({
+        id: `u${i}`,
+        col: "Blocked" as const,
+      })),
+      extras: [],
+      lane: "all",
+      only: [],
+      bugs: [],
+    });
+    const desk = buildDesk({
+      cards,
+      pulls: new Map(),
+      verdicts: new Map(),
+      runs: [],
+      now: NOW,
+      storyDone: 0,
+      storyTotal: 0,
+      runsUnavailable: false,
+      statusOnlyHidden: 5,
+    });
+    assert.equal(desk.seats[0]?.seat, "Default");
+    assert.equal(desk.seats[0]?.blocked, 12);
+    assert.equal(desk.unseatedBlocked, 12);
+    assert.equal(desk.blocked.length + desk.blockedMore, 0);
+    assert.equal(desk.statusOnlyHidden, 5);
   });
 });

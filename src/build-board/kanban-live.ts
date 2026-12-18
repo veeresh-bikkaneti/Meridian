@@ -46,7 +46,7 @@ import {
   type Snapshot,
   type StatusReport,
 } from "./kanban-data.ts";
-import { isSeatKey, seatKeyOf } from "./kanban-status.ts";
+import { isSeatKey, MAX_STATUS_REPORTS, seatKeyOf, STATUS_FUTURE_SKEW_MS } from "./kanban-status.ts";
 import {
   parseReviewVerdicts,
   parseWorkflowRuns,
@@ -291,6 +291,14 @@ export function parseGithubBranches(payload: unknown): Set<string> {
 
 export const KANBAN_LIVE_CACHE_KEY = "meridian-kanban-live:v11";
 export const KANBAN_LIVE_CACHE_TTL_MS = 5 * 60_000;
+/** Cache array caps: one page window each, never a flood. A
+ * cache past a cap, or stamped in the future, is dropped whole
+ * and refetched instead of served. */
+export const MAX_CACHE_PULLS = 500;
+export const MAX_CACHE_BRANCHES = 100;
+export const MAX_CACHE_ISSUES = 100;
+export const MAX_CACHE_VERDICTS = 200;
+export const MAX_CACHE_RUNS = 30;
 
 /* ------------------------------------------------------------------ */
 /* Deep-tier cache (localStorage, 60 minutes, shared across tabs)      */
@@ -320,6 +328,7 @@ function safeDeepStorage(
 
 function readDeepCache(
   storage: KeyValueStorage | null | undefined,
+  now: number,
 ): { fetchedAt: number; pulls: Map<number, PullInfo> } | null {
   const store = safeDeepStorage(storage);
   if (!store) return null;
@@ -327,7 +336,15 @@ function readDeepCache(
     const raw = store.getItem(KANBAN_DEEP_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<DeepCache>;
-    if (typeof parsed.fetchedAt !== "number" || !Array.isArray(parsed.pulls)) return null;
+    if (
+      typeof parsed.fetchedAt !== "number" ||
+      !Number.isFinite(parsed.fetchedAt) ||
+      parsed.fetchedAt > now + STATUS_FUTURE_SKEW_MS ||
+      !Array.isArray(parsed.pulls) ||
+      parsed.pulls.length > MAX_CACHE_PULLS
+    ) {
+      return null;
+    }
     for (const entry of parsed.pulls) {
       if (!Array.isArray(entry) || typeof entry[0] !== "number" || !isPullInfo(entry[1])) {
         return null;
@@ -415,7 +432,7 @@ function isIssueInfo(value: unknown): value is IssueInfo {
   return true;
 }
 
-function isStatusReport(value: unknown): value is StatusReport {
+function isStatusReport(value: unknown, now: number): value is StatusReport {
   if (!value || typeof value !== "object") return false;
   const p = value as StatusReport;
   if (typeof p.num !== "string" || typeof p.seat !== "string" || typeof p.seatKey !== "string") {
@@ -430,23 +447,25 @@ function isStatusReport(value: unknown): value is StatusReport {
     return false;
   }
   if (typeof p.updated !== "string" || !Number.isFinite(Date.parse(p.updated))) return false;
+  if (Date.parse(p.updated) > now + STATUS_FUTURE_SKEW_MS) return false;
   if (!Number.isInteger(p.commentId) || p.commentId < 0) return false;
   if (typeof p.author !== "string" || p.author.length === 0 || p.authorTrusted !== true) return false;
   // Invariants, not just shape: a forged cache row whose seat
   // key disagrees with its seat, or whose num is malformed,
   // is rejected whole rather than trusted.
   if (!/^[A-Z][A-Z0-9]*-\d{2}(?:\.\d+[a-z]?)?$/.test(p.num)) return false;
-  if (!p.seatKey || p.seatKey !== seatKeyOf(p.seat)) return false;
+  if (!isSeatKey(p.seatKey) || p.seatKey !== seatKeyOf(p.seat)) return false;
   if (p.note !== undefined && (typeof p.note !== "string" || p.note.length > 240)) return false;
   return true;
 }
 
-function isReviewVerdict(value: unknown): value is ReviewVerdict {
+function isReviewVerdict(value: unknown, now: number): value is ReviewVerdict {
   if (!value || typeof value !== "object") return false;
   const row = value as ReviewVerdict;
   if (typeof row.pr !== "number" || typeof row.head !== "string" || typeof row.seat !== "string") return false;
   if (row.kind !== "APPROVE" && row.kind !== "REQUEST CHANGES") return false;
   if (typeof row.updated !== "string" || !Number.isFinite(Date.parse(row.updated))) return false;
+  if (Date.parse(row.updated) > now + STATUS_FUTURE_SKEW_MS) return false;
   if (!Number.isInteger(row.pr) || row.pr <= 0) return false;
   if (!Number.isInteger(row.commentId) || row.commentId < 0) return false;
   if (row.head !== "" && !/^[0-9a-f]{7,40}$/i.test(row.head)) return false;
@@ -512,28 +531,55 @@ function readLiveCache(
     // is never answered from the cache instead.
     if (
       typeof parsed.fetchedAt !== "number" ||
+      !Number.isFinite(parsed.fetchedAt) ||
+      parsed.fetchedAt > now + STATUS_FUTURE_SKEW_MS ||
       now - parsed.fetchedAt >= KANBAN_LIVE_CACHE_TTL_MS - KANBAN_TICK_SLACK_MS
     ) {
       return null;
     }
-    if (!Array.isArray(parsed.pulls) || !Array.isArray(parsed.branches)) return null;
+    if (
+      !Array.isArray(parsed.pulls) ||
+      parsed.pulls.length > MAX_CACHE_PULLS ||
+      !Array.isArray(parsed.branches) ||
+      parsed.branches.length > MAX_CACHE_BRANCHES
+    ) {
+      return null;
+    }
     for (const entry of parsed.pulls) {
       if (!Array.isArray(entry) || typeof entry[0] !== "number" || !isPullInfo(entry[1])) {
         return null;
       }
     }
     if (!parsed.branches.every((b) => typeof b === "string")) return null;
-    if (!Array.isArray(parsed.issues)) return null;
+    if (!Array.isArray(parsed.issues) || parsed.issues.length > MAX_CACHE_ISSUES) return null;
     for (const entry of parsed.issues) {
       if (!Array.isArray(entry) || typeof entry[0] !== "number" || !isIssueInfo(entry[1])) {
         return null;
       }
     }
     if (typeof parsed.issuesUnavailable !== "boolean") return null;
-    if (!Array.isArray(parsed.statuses) || !parsed.statuses.every(isStatusReport)) return null;
+    if (
+      !Array.isArray(parsed.statuses) ||
+      parsed.statuses.length > MAX_STATUS_REPORTS ||
+      !parsed.statuses.every((row) => isStatusReport(row, now))
+    ) {
+      return null;
+    }
     if (typeof parsed.statusesUnavailable !== "boolean") return null;
-    if (!Array.isArray(parsed.verdicts) || !parsed.verdicts.every(isReviewVerdict)) return null;
-    if (!Array.isArray(parsed.runs) || !parsed.runs.every(isWorkflowRun)) return null;
+    if (
+      !Array.isArray(parsed.verdicts) ||
+      parsed.verdicts.length > MAX_CACHE_VERDICTS ||
+      !parsed.verdicts.every((row) => isReviewVerdict(row, now))
+    ) {
+      return null;
+    }
+    if (
+      !Array.isArray(parsed.runs) ||
+      parsed.runs.length > MAX_CACHE_RUNS ||
+      !parsed.runs.every(isWorkflowRun)
+    ) {
+      return null;
+    }
     if (typeof parsed.runsUnavailable !== "boolean") return null;
     return {
       pulls: new Map(parsed.pulls),
@@ -601,6 +647,7 @@ export function shouldRefetchKanbanLive(input: {
 }): boolean {
   if (input.event === "hidden") return false;
   if (input.cacheFetchedAt === null) return true;
+  if (input.cacheFetchedAt > input.now + STATUS_FUTURE_SKEW_MS) return true;
   const age = input.now - input.cacheFetchedAt;
   if (input.event === "tick") return age >= KANBAN_POLL_INTERVAL_MS - KANBAN_TICK_SLACK_MS;
   return age >= KANBAN_LIVE_CACHE_TTL_MS;
@@ -764,7 +811,7 @@ async function deepPullsForRefresh(
   options: FetchKanbanLiveOptions,
   now: number,
 ): Promise<{ pulls: Map<number, PullInfo>; rateLimited: boolean }> {
-  const entry = readDeepCache(options.deepStorage);
+  const entry = readDeepCache(options.deepStorage, now);
   if (entry !== null && now - entry.fetchedAt < KANBAN_DEEP_CACHE_TTL_MS) {
     return { pulls: entry.pulls, rateLimited: false };
   }

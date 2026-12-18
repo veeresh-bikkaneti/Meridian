@@ -15,6 +15,11 @@ import {
   KANBAN_POLL_INTERVAL_MS,
   loadKanbanLive,
   loadPublicSnapshot,
+  MAX_CACHE_BRANCHES,
+  MAX_CACHE_ISSUES,
+  MAX_CACHE_PULLS,
+  MAX_CACHE_RUNS,
+  MAX_CACHE_VERDICTS,
   parseGithubBranches,
   parseGithubIssue,
   parseGithubIssues,
@@ -1241,7 +1246,7 @@ describe("fetchKanbanLive — STATUS comments", () => {
           body: [
             {
               id: 42,
-              body: 'STATUS: {"v":1,"num":"TD-08.1","seat":"Blackbox","status":"in-progress","note":"validation probe","updated":"2020-01-01T00:00:00.000Z"}',
+              body: 'STATUS: {"v":1,"num":"TD-08.1","seat":"Alpha","status":"in-progress","note":"validation probe","updated":"2020-01-01T00:00:00.000Z"}',
               updated_at: "1970-01-01T00:00:05.000Z",
               user: { login: "veeresh-bikkaneti" },
               author_association: "OWNER",
@@ -1260,7 +1265,7 @@ describe("fetchKanbanLive — STATUS comments", () => {
       assert.equal(state.statusesUnavailable, false);
       assert.equal(state.statuses.length, 1);
       assert.equal(state.statuses[0].num, "TD-08.1");
-      assert.equal(state.statuses[0].seat, "Blackbox");
+      assert.equal(state.statuses[0].seat, "Alpha");
       assert.equal(state.statuses[0].status, "in-progress");
       assert.equal(stub.calls.length, 5);
     } finally {
@@ -1355,5 +1360,86 @@ describe("cache invariants and comment pagination", () => {
     } finally {
       stub.restore();
     }
+  });
+
+  it("drops a future, over-cap, or bad-seat cache and refetches", async () => {
+    assert.equal(MAX_CACHE_PULLS, 500);
+    assert.equal(MAX_CACHE_BRANCHES, 100);
+    assert.equal(MAX_CACHE_ISSUES, 100);
+    assert.equal(MAX_CACHE_VERDICTS, 200);
+    assert.equal(MAX_CACHE_RUNS, 30);
+    const base = {
+      fetchedAt: 5_000,
+      pulls: [] as unknown[],
+      branches: [] as unknown[],
+      issues: [] as unknown[],
+      issuesUnavailable: false,
+      statuses: [] as unknown[],
+      statusesUnavailable: false,
+      verdicts: [] as unknown[],
+      runs: [] as unknown[],
+      runsUnavailable: false,
+    };
+    const statusRow = (seat: string, seatKey: string) => ({
+      num: "TD-08.1",
+      seat,
+      seatKey,
+      status: "done",
+      updated: "1970-01-01T00:00:05.000Z",
+      commentId: 1,
+      author: "veeresh-bikkaneti",
+      authorTrusted: true,
+    });
+    const cases: Record<string, unknown>[] = [
+      { ...base, fetchedAt: 6_000 + 365 * 24 * 60 * 60_000 },
+      { ...base, branches: Array.from({ length: 101 }, (_, i) => `b${i}`) },
+      {
+        ...base,
+        pulls: Array.from({ length: 501 }, (_, i) => [
+          i + 1,
+          { state: "open", draft: false, merged: false },
+        ]),
+      },
+      { ...base, statuses: Array.from({ length: 41 }, () => statusRow("alpha", "alpha")) },
+      {
+        ...base,
+        verdicts: [{
+          pr: 751,
+          kind: "APPROVE",
+          head: "abc1234",
+          seat: "beta",
+          reporter: "veeresh-bikkaneti",
+          updated: "2999-01-01T00:00:00.000Z",
+          commentId: 9,
+        }],
+      },
+      { ...base, statuses: [statusRow("blocked", "blocked")] },
+      { ...base, statuses: [statusRow("alpha2", "alpha2")] },
+      { ...base, statuses: [statusRow("alpha house", "alpha house")] },
+      { ...base, statuses: [statusRow("alp\u20D0ha", "alp\u20D0ha")] },
+    ];
+    for (const [index, cache] of cases.entries()) {
+      const storage = memoryStorage();
+      storage.map.set(KANBAN_LIVE_CACHE_KEY, JSON.stringify(cache));
+      const stub = stubGlobalFetch((url) => {
+        if (url.includes("/branches")) return { status: 200, body: [] };
+        if (url.includes("/issues")) return { status: 200, body: [] };
+        if (url.includes("sort=updated")) return { status: 200, body: [] };
+        return { status: 200, body: { workflow_runs: [] } };
+      });
+      try {
+        const state = await fetchKanbanLive({ storage, deepStorage: null, now: 6_000 });
+        assert.ok(state, `case ${index}`);
+        assert.ok(stub.calls.length > 0, `case ${index} must refetch`);
+        assert.deepEqual(state.verdicts, [], `case ${index}`);
+        assert.deepEqual(state.statuses, [], `case ${index}`);
+      } finally {
+        stub.restore();
+      }
+    }
+    assert.equal(
+      shouldRefetchKanbanLive({ event: "tick", cacheFetchedAt: 999_999_999, now: 6_000 }),
+      true,
+    );
   });
 });

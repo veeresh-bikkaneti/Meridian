@@ -182,7 +182,8 @@ export const NON_SEAT_WORDS = new Set([
 
 /**
  * The one seat-shape rule, shared by builder labels, title
- * prefixes, and verdict claimants: plain lowercase letters with
+ * prefixes, verdict claimants, STATUS seats, lanes, and cached
+ * rows: plain lowercase letters with
  * inner hyphens, never a reserved word. Digits, dots, spaces,
  * and tags like WIP or FW-09.10 are not seats.
  */
@@ -242,8 +243,10 @@ export function columnForAgentStatus(status: AgentStatusKind): Column {
 export function seatKeyOf(seat: string | undefined | null): string {
   const folded = foldSeatName(seat ?? "").replace(/\s+/g, " ").trim();
   if (folded.length < 1 || folded.length > 40) return "";
-  if (folded.toLowerCase() === "default") return "";
-  return folded.toLowerCase();
+  const key = folded.toLowerCase();
+  // One shape everywhere: a folded key with a digit, a space, a
+  // surviving mark, or a reserved word is not a seat at all.
+  return isSeatKey(key) ? key : "";
 }
 
 /** Display label after the same fold as `seatKeyOf`. Empty and Default become "Default". */
@@ -263,7 +266,7 @@ export function seatLanes(labels: readonly string[]): { key: string; label: stri
   const seen = new Map<string, string>();
   for (const raw of labels) {
     const key = seatKeyOf(raw);
-    if (!key || seen.has(key)) continue;
+    if (!isSeatKey(key) || seen.has(key)) continue;
     seen.set(key, seatLabelOf(raw));
     if (seen.size >= MAX_SEAT_LANES) break;
   }
@@ -272,7 +275,7 @@ export function seatLanes(labels: readonly string[]): { key: string; label: stri
 }
 
 function cleanSeat(raw: string): string | null {
-  if (!seatKeyOf(raw)) return null;
+  if (!isSeatKey(seatKeyOf(raw))) return null;
   return seatLabelOf(raw);
 }
 

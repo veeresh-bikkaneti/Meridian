@@ -75,21 +75,6 @@ export type Column = "Backlog" | "Blocked" | "In progress" | "In review" | "Done
 
 export const COLUMNS: Column[] = ["Backlog", "Blocked", "In progress", "In review", "Done"];
 
-/** Forward-only ranking, kept for the per-PR column rule. */
-export function columnRank(col: Column): number {
-  switch (col) {
-    case "Backlog":
-    case "Blocked":
-      return 0;
-    case "In progress":
-      return 1;
-    case "In review":
-      return 2;
-    case "Done":
-      return 3;
-  }
-}
-
 export interface PrLink {
   number: number;
   /** "closes": merging it completes the subtask. "ref": context only. */
@@ -1020,26 +1005,27 @@ export interface StatusCard {
 }
 
 /**
- * STATUS nums that have no ledger subtask and no derived card.
- * Capped so a comment flood cannot fill the board.
+ * STATUS nums with no ledger subtask and no derived card,
+ * capped so a flood cannot fill the board. The hidden count
+ * is the eligible reports the cap held back, never silent.
  */
-export function statusOnlyCards(
+export function statusOnlyBoard(
   statuses: ReadonlyMap<string, StatusReport>,
   subtasks: readonly Pick<Subtask, "num">[],
   derived: readonly Pick<DerivedCard, "num">[],
   snapshot: Snapshot | null,
-): StatusCard[] {
+): { cards: StatusCard[]; hidden: number } {
   const taken = new Set(subtasks.map((sub) => normNum(sub.num)));
-  for (const item of derived) {
-    if (item.num) taken.add(normNum(item.num));
-  }
-  if (snapshot) {
-    for (const story of snapshot.stories) taken.add(normNum(story.num));
-  }
+  for (const item of derived) if (item.num) taken.add(normNum(item.num));
+  if (snapshot) for (const story of snapshot.stories) taken.add(normNum(story.num));
   const cards: StatusCard[] = [];
+  let hidden = 0;
   for (const status of statuses.values()) {
     if (taken.has(status.num)) continue;
-    if (cards.length >= MAX_STATUS_ONLY) break;
+    if (cards.length >= MAX_STATUS_ONLY) {
+      hidden += 1;
+      continue;
+    }
     cards.push({
       num: status.num,
       title: status.note?.trim() || status.num,
@@ -1050,7 +1036,16 @@ export function statusOnlyCards(
     });
   }
   cards.sort((a, b) => (a.num < b.num ? -1 : a.num > b.num ? 1 : 0));
-  return cards;
+  return { cards, hidden };
+}
+
+export function statusOnlyCards(
+  statuses: ReadonlyMap<string, StatusReport>,
+  subtasks: readonly Pick<Subtask, "num">[],
+  derived: readonly Pick<DerivedCard, "num">[],
+  snapshot: Snapshot | null,
+): StatusCard[] {
+  return statusOnlyBoard(statuses, subtasks, derived, snapshot).cards;
 }
 
 /** Two owned paths clash when equal, or when one is a directory of the other. */

@@ -11,7 +11,6 @@ import {
   boardCensus,
   COLUMNS,
   columnForPull,
-  columnRank,
   deriveBoardItems,
   deriveBugCards,
   extractItemKey,
@@ -351,16 +350,6 @@ describe("loadSnapshot (schema v2)", () => {
     const bad = structuredClone(snapshotJson);
     bad.subtasks[0].dependsOn = ["no.such.task"];
     assert.throws(() => loadSnapshot(bad));
-  });
-});
-
-describe("columnRank", () => {
-  it("ranks Backlog = Blocked < In progress < In review < Done", () => {
-    assert.equal(columnRank("Backlog"), 0);
-    assert.equal(columnRank("Blocked"), 0);
-    assert.equal(columnRank("In progress"), 1);
-    assert.equal(columnRank("In review"), 2);
-    assert.equal(columnRank("Done"), 3);
   });
 });
 

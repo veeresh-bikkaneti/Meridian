@@ -7,6 +7,7 @@ import {
   newestStatusByNum,
   parseStatusReports as parseStatus,
   seatLanes,
+  statusOnlyBoard,
   statusOnlyCards,
   storyRollup,
   type DerivedCard,
@@ -87,7 +88,7 @@ function statusMap(body: string, commentId = 1, updatedAt = "2026-12-17T16:00:00
 }
 
 const PROBE =
-  'STATUS: {"num":"TD-08.1","seat":"Blackbox","status":"in-progress","note":"validation probe","updated":"2026-12-17T16:00:00.000Z"}';
+  'STATUS: {"num":"TD-08.1","seat":"Alpha","status":"in-progress","note":"validation probe","updated":"2026-12-17T16:00:00.000Z"}';
 
 describe("parseStatusReports", () => {
   it("reads the contract example and maps the column", () => {
@@ -108,11 +109,11 @@ describe("parseStatusReports", () => {
 
   it("skips malformed blocks and keeps a later valid one", () => {
     const reports = owned(
-      'STATUS: {"num":"nope","seat":"X","status":"nope","updated":"nope"}\nSTATUS: not-json\nSTATUS: {"num":"td-08.1","seat":" blackbox ","status":"review","updated":"2026-12-17T16:00:00Z"}',
+      'STATUS: {"num":"nope","seat":"X","status":"nope","updated":"nope"}\nSTATUS: not-json\nSTATUS: {"num":"td-08.1","seat":" alpha ","status":"review","updated":"2026-12-17T16:00:00Z"}',
     );
     assert.equal(reports.length, 1);
     assert.equal(reports[0].num, "TD-08.1");
-    assert.equal(reports[0].seat, "blackbox");
+    assert.equal(reports[0].seat, "alpha");
     assert.equal(reports[0].status, "review");
   });
 
@@ -135,15 +136,15 @@ describe("parseStatusReports", () => {
       5,
     );
     const tieB = owned(
-      'STATUS: {"num":"TD-02.2","seat":"Game Tester","status":"review","updated":"2026-12-17T00:00:00Z"}',
+      'STATUS: {"num":"TD-02.2","seat":"game-tester","status":"review","updated":"2026-12-17T00:00:00Z"}',
       9,
     );
-    assert.equal(newestStatusByNum([...tieA, ...tieB]).get("TD-02.2")?.seat, "Game Tester");
+    assert.equal(newestStatusByNum([...tieA, ...tieB]).get("TD-02.2")?.seat, "game-tester");
   });
 
   it("keeps a brace inside a note and a later block after an unclosed one", () => {
     const reports = owned(
-      'STATUS: {"num":"TD-08.1","seat":"Blackbox","status":"in-progress","note":"fixed } brace"}\nSTATUS: {"num":"TD-01.1","seat":"Backend","status":"blocked"}',
+      'STATUS: {"num":"TD-08.1","seat":"Alpha","status":"in-progress","note":"fixed } brace"}\nSTATUS: {"num":"TD-01.1","seat":"Backend","status":"blocked"}',
     );
     assert.equal(reports.length, 2);
     assert.equal(reports[0].note, "fixed } brace");
@@ -235,11 +236,11 @@ describe("applyOverlay STATUS comments", () => {
       new Map(),
       new Set(["feat/td-02.1"]),
       statusMap(
-        'STATUS: {"num":"TD-02.1","seat":"Code Review","status":"done","updated":"2026-12-17T15:00:00Z"}',
+        'STATUS: {"num":"TD-02.1","seat":"code-review","status":"done","updated":"2026-12-17T15:00:00Z"}',
       ),
     );
     assert.equal(out.col, "In progress");
-    assert.equal(out.seat, "Code Review");
+    assert.equal(out.seat, "code-review");
   });
 
   it("a merged pull does not beat a newer STATUS", () => {
@@ -262,7 +263,7 @@ describe("applyOverlay STATUS comments", () => {
       statusMap(PROBE),
     );
     assert.equal(out.col, "In progress");
-    assert.equal(out.seat, "Blackbox");
+    assert.equal(out.seat, "Alpha");
     assert.equal(out.note, "validation probe");
     assert.equal(out.columnFrom, "seat");
   });
@@ -287,7 +288,7 @@ describe("applyOverlay STATUS comments", () => {
     );
     assert.equal(stale.col, "Done");
     assert.equal(stale.columnFrom, "github");
-    assert.equal(stale.seat, "Blackbox");
+    assert.equal(stale.seat, "Alpha");
     const [undated] = applyOverlay(
       [sub],
       pullsOf([574, { state: "closed", merged: true, draft: false }]),
@@ -380,13 +381,13 @@ describe("seat lanes and status-only cards", () => {
     assert.equal(kept.col, "In review");
     assert.equal(kept.seat, "Backend");
     assert.equal(moved.col, "In progress");
-    assert.equal(moved.seat, "Blackbox");
+    assert.equal(moved.seat, "Alpha");
   });
 
   it("builds a card when the num is not on the ledger or a pull", () => {
     const cards = statusOnlyCards(
       statusMap(
-        'STATUS: {"num":"FW-11.4","seat":"Game Tester","status":"blocked","note":"save bug","updated":"2026-12-17T15:00:00Z"}',
+        'STATUS: {"num":"FW-11.4","seat":"game-tester","status":"blocked","note":"save bug","updated":"2026-12-17T15:00:00Z"}',
       ),
       [makeSubtask()],
       [],
@@ -395,7 +396,7 @@ describe("seat lanes and status-only cards", () => {
     assert.equal(cards.length, 1);
     assert.equal(cards[0].num, "FW-11.4");
     assert.equal(cards[0].col, "Blocked");
-    assert.equal(cards[0].seat, "Game Tester");
+    assert.equal(cards[0].seat, "game-tester");
     assert.equal(cards[0].lane, "product");
     assert.equal(cards[0].title, "save bug");
     const story = statusOnlyCards(
@@ -438,5 +439,59 @@ describe("seat lanes and status-only cards", () => {
     assert.equal(statusReportsFromComments(comments, NOW).length, 40);
     assert.equal(scanJsonObject(`{"x":"${"a".repeat(4_100)}"}`, 0), null);
     assert.ok(scanJsonObject('{"x":"ok"}', 0));
+  });
+
+  it("rejects exotic marks, reserved words, digits, and spaced seats", () => {
+    const marks = ["\u20D0", "\u05B0", "\u1DC0", "\uFE20", "\u0600", "\uFFF9", "\u1D173"];
+    for (const mark of marks) {
+      const seat = `alp${mark}ha`;
+      assert.equal(
+        owned(`STATUS: {"num":"TD-08.1","seat":"${seat}","status":"done"}`).length,
+        0,
+        seat,
+      );
+      assert.deepEqual(
+        seatLanes(["alpha", seat]).map((lane) => lane.key),
+        ["", "alpha"],
+        seat,
+      );
+    }
+    for (const seat of ["blocked", "review", "done", "alpha2", "alpha house", "unnamed"]) {
+      assert.equal(
+        owned(`STATUS: {"num":"TD-08.1","seat":"${seat}","status":"done"}`).length,
+        0,
+        seat,
+      );
+      assert.deepEqual(
+        seatLanes([seat]).map((lane) => lane.key),
+        [""],
+        seat,
+      );
+    }
+  });
+
+  it("reports status-only cards the cap held back", () => {
+    const statuses = new Map<string, StatusReport>(
+      Array.from({ length: 25 }, (_, i) => {
+        const num = `TD-90.${i + 1}`;
+        return [
+          num,
+          {
+            num,
+            seat: "alpha",
+            seatKey: "alpha",
+            status: "review" as const,
+            updated: "2026-12-17T16:00:00.000Z",
+            commentId: i + 1,
+            author: "veeresh-bikkaneti",
+            authorTrusted: true as const,
+          },
+        ];
+      }),
+    );
+    const board = statusOnlyBoard(statuses, [], [], null);
+    assert.equal(board.cards.length, 20);
+    assert.equal(board.hidden, 5);
+    assert.equal(statusOnlyCards(statuses, [], [], null).length, 20);
   });
 });

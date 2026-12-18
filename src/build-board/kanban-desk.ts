@@ -49,6 +49,9 @@ export interface DeskCard {
   seatKey: string;
   col: Column;
   prs: readonly number[];
+  /** False for a subtask with no seat: counted, but only
+   * reachable inside its story, never as a lane card. */
+  visible?: boolean;
 }
 
 export interface CardFace {
@@ -119,25 +122,24 @@ export function parseReviewVerdicts(comments: readonly VerdictComment[], now = D
 }
 
 /**
- * The seat named before the word "seat", read as one whole
- * token. The token capture includes combining marks, format
- * characters, digits, and hyphens, so a hidden character can
- * never restart the match and mint a truncated fake seat.
- * The whole token folds through `seatKeyOf`; a token with a
- * digit, or one that does not fold to plain letters with
- * inner hyphens, reads unnamed and fails closed.
+ * The seat named before the word "seat", read as the maximal
+ * token before it. Only an ordinary space, tab, or line break
+ * ends the token, so a hidden separator, a dash variant, or
+ * punctuation inside the token can never restart the match
+ * and mint a truncated fake seat. The whole token must be
+ * letters, marks, and inner hyphens, and must fold to the one
+ * seat shape; anything else reads unnamed and fails closed.
+ * Only plain boundary punctuation may wrap the token.
  */
 function claimedSeat(body: string): string {
-  // Boundary captured, not lookbehind: the bundle targets Safari 15.
-  // Punctuation and symbols stay inside the token, so a claim
-  // like chr.ome or a circled-letter fragment folds whole and
-  // fails the seat shape instead of restarting at the suffix.
-  const token =
-    /(?:^|[^\p{L}\p{M}\p{Cf}\p{N}\p{So}_.\/·-])([\p{L}\p{M}\p{Cf}\p{N}\p{So}_.\/·-]{1,48})\s+seat\b/u.exec(body)?.[1] ?? "";
-  if (!token) return "unnamed";
-  const key = seatKeyOf(token.replace(/[-_]+$/u, ""));
-  if (!isSeatKey(key)) return "unnamed";
-  return seatLabelOf(token.replace(/[-_]+$/u, ""));
+  const raw = /([^ \t\r\n]+)[ \t\r\n]+seat(?![A-Za-z0-9_])/u.exec(body)?.[1] ?? "";
+  const token = raw
+    .replace(/^[([{<"'\u201c\u201d\u2018\u2019\u2013\u2014-]+/u, "")
+    .replace(/[)\]}>"'\u201c\u201d\u2018\u2019\u2013\u2014:;,.]+$/u, "");
+  if (!token || token.length > 48) return "unnamed";
+  if (!/^[\p{L}\p{M}-]+$/u.test(token)) return "unnamed";
+  if (!isSeatKey(seatKeyOf(token))) return "unnamed";
+  return seatLabelOf(token);
 }
 
 export function latestVerdictByPr(verdicts: readonly ReviewVerdict[]): Map<number, ReviewVerdict> {
@@ -496,6 +498,10 @@ export interface DeskModel {
   staleMore: number;
   runsUnavailable: boolean;
   stateCounts: Record<DeskFilter, number>;
+  /** Blocked subtasks with no seat, so no lane card shows them. */
+  unseatedBlocked: number;
+  /** Status-only cards the board cap held back. */
+  statusOnlyHidden: number;
 }
 
 export function buildDesk(input: {
@@ -507,6 +513,7 @@ export function buildDesk(input: {
   storyDone: number;
   storyTotal: number;
   runsUnavailable: boolean;
+  statusOnlyHidden?: number;
   /** IANA zone for "merged today". Defaults to the runtime local zone. */
   timeZone?: string;
 }): DeskModel {
@@ -578,6 +585,10 @@ export function buildDesk(input: {
     staleMore: Math.max(0, stale.length - DESK_LIST_CAP),
     runsUnavailable: input.runsUnavailable,
     stateCounts: countStates(input.cards),
+    unseatedBlocked: input.cards.filter(
+      (card) => card.visible === false && card.col === "Blocked",
+    ).length,
+    statusOnlyHidden: Math.max(0, input.statusOnlyHidden ?? 0),
   };
 }
 
@@ -624,6 +635,7 @@ export function assembleDeskCards(input: {
       seatKey: key,
       col: sub.col,
       prs: prNums(sub.prs),
+      visible: key !== "",
     });
   }
   for (const item of input.extras) {
@@ -635,6 +647,7 @@ export function assembleDeskCards(input: {
       seatKey: key,
       col: item.col,
       prs: prNums(item.prs),
+      visible: true,
     });
   }
   for (const card of input.only) {
@@ -645,11 +658,12 @@ export function assembleDeskCards(input: {
       seatKey: key,
       col: card.col,
       prs: [],
+      visible: true,
     });
   }
   for (const bug of input.bugs) {
     if (input.lane !== "all" && bug.lane !== input.lane) continue;
-    cards.push({ id: bug.id, seatLabel: "Default", seatKey: "", col: bug.col, prs: [] });
+    cards.push({ id: bug.id, seatLabel: "Default", seatKey: "", col: bug.col, prs: [], visible: true });
   }
   return cards;
 }
