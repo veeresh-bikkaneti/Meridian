@@ -211,6 +211,53 @@ async function holmesWrapperPos(page: Page) {
   });
 }
 
+/**
+ * Legal berth point from LIVE geometry. The entry tap collapses the
+ * bench slot and can scroll the page, so a map box measured before
+ * entry may no longer describe the map the pause lands on; at
+ * tablet width that drift can push the fractional point past
+ * BERTH_REMOTE_DISTANCE (320 px), where the solver lawfully answers
+ * "remote" and no berth can ever land (CI #762: tablet 768,
+ * phase=SEARCH_IDLE, companion=full, 60 s no berth). Recapture the
+ * map box after entry and clamp the point to 280 px from the dock
+ * centre — inside the remote cutoff with headroom, still far over
+ * the >40 px displacement a real walk must prove.
+ */
+async function legalBerthPoint(
+  page: Page,
+  width: number,
+  dockPos: { x: number; y: number },
+) {
+  const liveMapBox = await page.getByTestId("loop-map").boundingBox();
+  expect(liveMapBox, "live map box after entry").not.toBeNull();
+  const raw =
+    width === 390
+      ? {
+          x: liveMapBox!.x + liveMapBox!.width * 0.62,
+          y: liveMapBox!.y + liveMapBox!.height * 0.35,
+        }
+      : {
+          x: liveMapBox!.x + liveMapBox!.width * 0.38,
+          y: liveMapBox!.y + liveMapBox!.height * 0.5,
+        };
+  const dockCentre = { x: dockPos.x + 35, y: dockPos.y + 52 };
+  const dx = raw.x - dockCentre.x;
+  const dy = raw.y - dockCentre.y;
+  const dist = Math.hypot(dx, dy);
+  const point =
+    dist > 280
+      ? {
+          x: dockCentre.x + (dx / dist) * 280,
+          y: dockCentre.y + (dy / dist) * 280,
+        }
+      : raw;
+  expect(
+    Math.hypot(point.x - dockCentre.x, point.y - dockCentre.y),
+    "berth point inside BERTH_REMOTE_DISTANCE of dock centre",
+  ).toBeLessThanOrEqual(280);
+  return point;
+}
+
 const WIDTHS = [
   { name: "phone 390", width: 390, height: 844 },
   { name: "tablet 768", width: 768, height: 1024 },
@@ -382,17 +429,7 @@ for (const w of WIDTHS) {
        * prove. (An interim desktop-only point (0.45w, 0.35h)
        * measured 309.7 px — legal but ~10 px of margin; replaced
        * by this unified point.) */
-      // Dock centre moved with Holmes-left dock order: (47, mapH-80).
-      const berthPoint =
-        w.width === 390
-          ? {
-              x: mapBox!.x + mapBox!.width * 0.62,
-              y: mapBox!.y + mapBox!.height * 0.35,
-            }
-          : {
-              x: mapBox!.x + mapBox!.width * 0.38,
-              y: mapBox!.y + mapBox!.height * 0.5,
-            };
+      const berthPoint = await legalBerthPoint(page, w.width, dockPos!);
       await berthAt(page, berthPoint, dockPos!);
       trail.absorb(await berthWindow, `berth @ ${w.name}`);
 
@@ -550,12 +587,9 @@ test("staging samples: Holmes-alone berth separation + FORCED anchor-null fallba
      * on the map (it swallowed guess taps), so no alias box rides
      * the berth; Watson's replay box and the pair chip stay
      * disjoint from where he stands. */
-    const berthPoint = {
-      x: mapBox!.x + mapBox!.width * 0.72,
-      y: mapBox!.y + mapBox!.height * 0.3,
-    };
     const dockPos = await holmesWrapperPos(page);
     expect(dockPos).not.toBeNull();
+    const berthPoint = await legalBerthPoint(page, 390, dockPos!);
     await berthAt(page, berthPoint, dockPos!);
     const boxes = await page.evaluate(() => {
       const rect = (sel: string) => {

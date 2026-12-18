@@ -534,6 +534,14 @@ export function LoopScreen({
   // its reveal, and it is cleared by the next deal and by a deck
   // pick. Resumed/revealed cases and healthy deals never set it.
   const [deckFallbackNotice, setDeckFallbackNotice] = useState<string | null>(null);
+  // Owner bug 2026-12-18: entering GeoDetective resumed an open case
+  // silently — rings/pins from a guess made in an earlier session sat
+  // on the map before the player had started, reading as a stale
+  // overlay on a fresh case. A resumed case with guesses on it says
+  // so in the case-source slot; fresh deals and next cases never do.
+  // Flag only: the banner count derives from current.guesses.length
+  // at render, so another guess never leaves a stale count behind.
+  const [resumedCase, setResumedCase] = useState(false);
   // "Next mystery" idempotence: the button deals once and unmounts with
   // the reveal; a second tap during the deal is a no-op.
   const dealingRef = useRef(false);
@@ -646,6 +654,7 @@ export function LoopScreen({
       // the notice alone (it starts null and those cases get none).
       let dealNotice: string | null = null;
       if (next.current && next.current.status === "playing") {
+        if (!cancelled) setResumedCase(next.current.guesses.length > 0);
         // Resume first: neither the seam nor a fresh deal ever clobbers an
         // in-progress mystery (the seam param survives reloads in the URL —
         // re-pinning here would wipe the player's guesses).
@@ -891,6 +900,7 @@ export function LoopScreen({
           isLoopClueFile,
         );
         setDeckFallbackNotice(dealNotice);
+        setResumedCase(false);
         setLoad({ phase: "ready", clue, index: dealt.index });
         // SFX audio spec §2.5: the "case file snapped open" fires when the
         // next mystery deals — only on this explicit user tap, and only on
@@ -1158,7 +1168,10 @@ export function LoopScreen({
           no open case, so there is nothing to name. */}
       {current && load.phase === "ready" && !endedSummary ? (
         <p role="status" data-testid="case-source-line" className="mt-4 text-sm text-fg">
-          {deckFallbackNotice ?? caseSourceText(deckIdOfPuzzle(current))}
+          {deckFallbackNotice ??
+            (resumedCase && current.guesses.length > 0 && current.status === "playing"
+              ? `Welcome back — this case already started, with ${current.guesses.length} ${current.guesses.length === 1 ? "guess" : "guesses"} on the map. ${caseSourceText(deckIdOfPuzzle(current))}`
+              : caseSourceText(deckIdOfPuzzle(current)))}
         </p>
       ) : null}
 
