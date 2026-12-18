@@ -102,3 +102,15 @@ export function pairResetAutoLinesForTest(): void { autoSpoken.clear(); }
 export function pairSpeechWatchdogMs(text: string): number {
   return Math.min(20000, Math.max(4000, text.length * 110));
 }
+
+/** Continuous-motion budget per beat (WCAG 2.2.2, edge addendum
+ * P1.1): greeting -> question chain and speaking remounts share
+ * ONE 4.8s window; only a new beat (result moment / new speakKey)
+ * or a user tap (Hear it, unmute) opens a fresh window. Mute
+ * stills motion at once. */
+export const PAIR_MOTION_BUDGET_MS = 4800;
+export function pairMotionWindowResets(prev: PairMoment, next: PairMoment): boolean {
+  if (prev === next) return false;
+  // The chained path: greeting hands straight to the question.
+  return !(prev === "open" && next === "question");
+}

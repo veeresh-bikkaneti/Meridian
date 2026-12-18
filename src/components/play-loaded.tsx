@@ -2308,7 +2308,7 @@ export function PlayLoaded({
         />
       ) : null}
       {pairStripVisible ? (
-        <div ref={pairStripRef} data-testid="pair-strip" className="fixed inset-x-0 bottom-0 z-40 min-h-[176px] overflow-hidden bg-[rgba(10,12,16,0.92)] px-3 text-white sm:min-h-[136px] [&_.pair-host]:mt-1 [&_.pair-host-caption]:text-sm [&_.pair-drawing]:h-[96px] sm:[&_.pair-drawing]:h-[88px] [&_.pair-host-caption]:text-[13px] [&_.pair-host-caption]:leading-snug [&_.pair-host]:flex-nowrap [&_.pair-host-caption]:min-w-0 [&_.pair-host-hear]:shrink-0 [&_.pair-host-hear]:px-2 [&_.pair-host-hear]:text-sm">
+        <div ref={pairStripRef} data-testid="pair-strip" className="fixed inset-x-0 bottom-0 z-40 min-h-[176px] bg-[rgba(10,12,16,0.92)] px-3 text-white sm:min-h-[136px] [&_.pair-host]:mt-1 [&_.pair-drawing]:h-[96px] sm:[&_.pair-drawing]:h-[88px] [&_.pair-host-caption]:text-[13px] [&_.pair-host-caption]:leading-snug [&_.pair-host]:flex-nowrap [&_.pair-host-caption]:min-w-0 [&_.pair-host-hear]:shrink-0 [&_.pair-host-hear]:px-2 [&_.pair-host-hear]:text-sm">
           <Suspense fallback={null}>
             <PairHost
               surface={review ? "review-misses" : "expedition"}

@@ -83,3 +83,24 @@ Current state (2026-12-18, supersedes stale lines above):
   moved from figures wrapper onto the rigs inside the figure
   buttons, so mute/repeat buttons survive speaking/moment remount
   and keyboard focus is retained; guard red parent/green cure.
+- Edge addendum 7851597434 cure round: (P1.1) every animation in
+  detective.css finite <5s incl. delay — legacy breath/walk/clap
+  bob+arms/speaking/spark/replay-cue bounded, bench watch/head
+  4.6s x1, coffee cups 4.6s/3.2s+1.2s x1, glass-polish delay
+  2.2s; clap arm animation:none specificity raised over legacy
+  Watson rule; PairHost 4.8s continuous-motion window covers
+  greeting->question chain + speaking remounts, mute/film-open
+  still motion at once (pair-host-still), fresh window only on
+  result beat/new speakKey/user tap. (P1.2) strip reflows to one
+  column <=360px (caption/controls full width), overflow-hidden
+  removed, caption class conflict + disabled styling cured;
+  built-artifact probe 320 + WCAG 1.4.12 text-spacing: caption
+  296px no clip, Watch button 296px, strip 277px, motion still
+  after budget, zero running animations. (P1.3) finite-motion
+  guard now parses CSS rules (multiline/longhand/specificity,
+  red on parent/green on cure); dark guard asserts lazy()-only
+  pair-host imports in every mount file. (P1.4) layer-cycle
+  follow-up carded TD-04.5 Backlog/owner firefox/#741 ref;
+  FW-09.10 stays In progress/firefox/#741, never Done.
+  Proof holds still owed: CI exact head, chrome+opera re-review,
+  third-party executed visual/audible. Dark detectivePair=false.

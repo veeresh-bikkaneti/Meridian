@@ -331,12 +331,13 @@
         "arch-imports.clue-card-down",
         "arch-imports.settings-pieces-down",
         "arch-imports.subject-case-config",
-        "arch-imports.imports-hard-zero"
+        "arch-imports.imports-hard-zero",
+        "arch-imports.pair-host-layer-cycle"
       ],
       "rollup": {
-        "col": "Blocked",
+        "col": "Backlog",
         "done": 5,
-        "total": 7
+        "total": 8
       }
     },
     {
@@ -4565,6 +4566,43 @@
         "index": 79,
         "id": "edge-review-741",
         "title": "edge: review #741 Holmes & Watson pair",
+        "dep": ""
+      }
+    },
+    {
+      "id": "arch-imports.pair-host-layer-cycle",
+      "num": "TD-04.5",
+      "story": "arch-imports",
+      "title": "[firefox] Move PairHost out of the UI layer cycle (pair-host imports game domain, game screens import PairHost)",
+      "lane": "architecture",
+      "col": "Backlog",
+      "phase": null,
+      "prompt": null,
+      "owner": "firefox",
+      "owns": [
+        "src/components/ui/pair-host.tsx"
+      ],
+      "ownsStatus": "owned",
+      "ownsNote": "[firefox] follow-up from PR #741 edge addendum 7851597434 P1.4; not started, never Done before its own PR merges",
+      "dependsOn": [
+        "prod-live.pair-drawings-and-endings"
+      ],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 741,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+        }
+      ],
+      "issues": [],
+      "branches": [],
+      "evidence": "Ticketed 2026-12-18 from PR #741 (FW-09.10): src/components/ui/pair-host.tsx imports game domain (pair-scripts, voice-channel, sfx, read-aloud-pref) while game screens import PairHost. Cure is a layer move (PairHost to the game screen layer or scripts/voice down) in its own slice after #741 merges; prose-only follow-up cured by this card (edge addendum P1.4).",
+      "v1": {
+        "index": -1,
+        "id": "",
+        "title": "",
         "dep": ""
       }
     }

@@ -29,7 +29,7 @@ import { isSoundEnabled } from "@/game/audio/sfx.ts";
 import { isEnabled, loadFlags } from "@/lib/flags.ts";
 import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile/read-aloud-pref.ts";
 import { HANDSHAKE_LAYOUT, HolmesRig, WatsonRig } from "./DetectivePair.tsx";
-import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, pairMomentMotion, pairMomentPoses, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
+import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, pairMomentMotion, pairMomentPoses, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
 import "@/game/loop/detective/detective.css";
 
 
@@ -76,6 +76,19 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     setMutedState(next);
   };
   const autoBeatsRef = useRef(0);
+  // Continuous-motion budget (WCAG 2.2.2): one 4.8s window covers
+  // greeting -> question and speaking remounts; mute stills at once.
+  const [motionLive, setMotionLive] = useState(true);
+  const motionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resetMotionWindow = useCallback(() => {
+    setMotionLive(true);
+    if (motionTimerRef.current) clearTimeout(motionTimerRef.current);
+    motionTimerRef.current = setTimeout(() => setMotionLive(false), PAIR_MOTION_BUDGET_MS);
+  }, []);
+  useEffect(() => {
+    resetMotionWindow();
+    return () => { if (motionTimerRef.current) clearTimeout(motionTimerRef.current); };
+  }, [resetMotionWindow]);
   useEffect(() => {
     if (moment !== "question" && moment !== "open") setGreeted(true);
   }, [moment]);
@@ -152,6 +165,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const speak = useCallback(
     (userInitiated: boolean) => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+      if (userInitiated) resetMotionWindow();
       if (!isSoundEnabled() || pairMutedThisSession) return;
       const synth = window.speechSynthesis;
       const claim = claimVoice("pair-host", stop, { userInitiated });
@@ -182,7 +196,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       setSpeaking(true);
       synth.speak(utter);
     },
-    [line.who, spoken, stop],
+    [line.who, spoken, stop, resetMotionWindow],
   );
 
   useEffect(() => {
@@ -211,21 +225,30 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [speakKey, surface, displayMoment, pairOn, muted]);
 
+  const prevBeatRef = useRef({ moment: displayMoment, speakKey });
+  useEffect(() => {
+    const prev = prevBeatRef.current;
+    prevBeatRef.current = { moment: displayMoment, speakKey };
+    if (prev.speakKey !== speakKey || pairMotionWindowResets(prev.moment, displayMoment)) {
+      resetMotionWindow();
+    }
+  }, [displayMoment, speakKey, resetMotionWindow]);
   const finished = displayMoment === "finished";
   if (!pairOn) return null;
   return (
     <div
-      className={`pair-host pair-host-${displayMoment}`}
+      className={`pair-host pair-host-${displayMoment}${muted || filmOpen || !motionLive ? " pair-host-still" : ""}`}
       data-testid="pair-host"
       data-surface={surface}
       data-moment={displayMoment}
       data-speaking={speaking ? line.who : ""}
+      data-motion-live={motionLive && !muted && !filmOpen ? "true" : "false"}
     >
       {/* Replay key on the rigs, not this wrapper: keying an
           ancestor remounts the figure buttons and drops keyboard
           focus to body on speaking/moment change (opera P2). */}
       <div className="pair-host-figures">
-        <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => { if (!muted) stop(); setMuted(!muted); }}>
+        <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => { if (!muted) stop(); else resetMotionWindow(); setMuted(!muted); }}>
         <HolmesRig key={`${displayMoment}-${speaking}`}
           pose={poses.holmes}
           facing="right"

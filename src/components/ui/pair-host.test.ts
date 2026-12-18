@@ -25,7 +25,7 @@ describe("pair host", () => {
   });
 });
 
-import { pairDisplayMoment, pairMomentMotion, pairShouldAutoSpeak, pairSpeechWatchdogMs } from "./pair-host-line.ts";
+import { pairDisplayMoment, pairMomentMotion, pairShouldAutoSpeak, pairSpeechWatchdogMs, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets } from "./pair-host-line.ts";
 describe("pair host motion + greeting", () => {
   it("greets open on mount, then shows the real moment", () => {
     assert.equal(pairDisplayMoment(false, "question"), "open");
@@ -81,5 +81,16 @@ describe("pair host review cure gates", () => {
     pairResetAutoLinesForTest();
     assert.equal(pairClaimAutoLine("flags:finished:x"), true);
     assert.equal(pairClaimAutoLine("flags:finished:x"), false);
+  });
+});
+
+describe("pair motion window (WCAG 2.2.2 chained paths)", () => {
+  it("greeting -> question shares one budget; result beats reset", () => {
+    assert.ok(PAIR_MOTION_BUDGET_MS < 5000);
+    assert.equal(pairMotionWindowResets("open", "question"), false);
+    assert.equal(pairMotionWindowResets("question", "correct"), true);
+    assert.equal(pairMotionWindowResets("question", "wrong"), true);
+    assert.equal(pairMotionWindowResets("open", "correct"), true);
+    assert.equal(pairMotionWindowResets("correct", "correct"), false);
   });
 });

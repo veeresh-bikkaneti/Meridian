@@ -48,7 +48,7 @@
 .detective-pose-notebook-mark [data-part="bob"],
 .detective-pose-read [data-part="bob"],
 .detective-pose-think [data-part="bob"] {
-  animation: detective-breath 2.8s ease-in-out infinite;
+  animation: detective-breath 2.8s ease-in-out 1;
 }
 
 /* --- walk: bob + opposite leg/arm swing --- */
@@ -81,19 +81,19 @@
 }
 
 .detective-pose-walk [data-part="leg-a"] {
-  animation: detective-swing-a 0.36s ease-in-out infinite alternate;
+  animation: detective-swing-a 0.36s ease-in-out 12 alternate;
 }
 
 .detective-pose-walk [data-part="leg-b"] {
-  animation: detective-swing-b 0.36s ease-in-out infinite alternate;
+  animation: detective-swing-b 0.36s ease-in-out 12 alternate;
 }
 
 .detective-pose-walk [data-part="arm-swing"] {
-  animation: detective-swing-b 0.36s ease-in-out infinite alternate;
+  animation: detective-swing-b 0.36s ease-in-out 12 alternate;
 }
 
 .detective-pose-walk [data-part="bob"] {
-  animation: detective-walk-bob 0.36s ease-in-out infinite;
+  animation: detective-walk-bob 0.36s ease-in-out 12;
 }
 
 /* --- dock: occasional glass polish (long cycle, brief motion) --- */
@@ -115,7 +115,7 @@
 
 .detective-pose-dock [data-part="arm-front"] {
   animation: detective-glass-polish 1.25s ease-in-out;
-  animation-delay: 4s;
+  animation-delay: 2.2s;
   animation-iteration-count: 2;
 }
 
@@ -141,7 +141,7 @@
 }
 
 .detective-pose-station-idle [data-part="arm-note"] {
-  animation: detective-pencil-tap 2.8s ease-in-out infinite;
+  animation: detective-pencil-tap 2.8s ease-in-out 1;
 }
 
 /* --- celebrate: jump --- */
@@ -207,23 +207,23 @@
 }
 
 .detective-pose-clap [data-part="bob"] {
-  animation: detective-walk-bob 0.15s ease-in-out infinite;
+  animation: detective-walk-bob 0.15s ease-in-out 30;
 }
 
 .detective-holmes.detective-pose-clap [data-part="arm-front"] {
-  animation: detective-clap-a 0.17s ease-in-out infinite alternate;
+  animation: detective-clap-a 0.17s ease-in-out 26 alternate;
 }
 
 .detective-holmes.detective-pose-clap [data-part="arm-swing"] {
-  animation: detective-clap-b 0.17s ease-in-out infinite alternate;
+  animation: detective-clap-b 0.17s ease-in-out 26 alternate;
 }
 
 .detective-watson.detective-pose-clap [data-part="arm-front"] {
-  animation: detective-clap-watson-front 0.17s ease-in-out infinite alternate;
+  animation: detective-clap-watson-front 0.17s ease-in-out 26 alternate;
 }
 
 .detective-watson.detective-pose-clap [data-part="arm-note"] {
-  animation: detective-clap-watson-note 0.17s ease-in-out infinite alternate;
+  animation: detective-clap-watson-note 0.17s ease-in-out 26 alternate;
 }
 
 /* --- speaking: generic mouth flap — oscillation, NOT lip-sync --- */
@@ -247,11 +247,11 @@
 }
 
 .detective-speaking .detective-mouth {
-  animation: detective-mouth-flap 0.26s ease-in-out infinite alternate;
+  animation: detective-mouth-flap 0.26s ease-in-out 18 alternate;
 }
 
 .detective-speaking [data-part="head"] {
-  animation: detective-speak-bob 0.3s ease-in-out infinite;
+  animation: detective-speak-bob 0.3s ease-in-out 16;
 }
 
 /* --- reduced motion: poses still change, motion does not --- */
@@ -414,7 +414,7 @@
   font-size: 18px;
   line-height: 1;
   pointer-events: none;
-  animation: detective-spark-pulse 0.45s ease-in-out infinite alternate;
+  animation: detective-spark-pulse 0.45s ease-in-out 10 alternate;
 }
 
 @keyframes detective-spark-pulse {
@@ -474,8 +474,8 @@
    figure, so a tap anywhere on Watson asks him to repeat the clue —
    at the station it covers his rendered box (104 px tall, ≈100 px
    wide), at the map dock the same box over the dock cluster. Only the
-   ↻ badge is visible: a small white disc at his lower edge, gently
-   pulsing (transform/opacity only) so a first-time player notices
+   ↻ badge is visible: a small white disc at his lower edge, briefly
+   pulsing (two finite cycles, then still) (transform/opacity only) so a first-time player notices
    Watson is tappable. The station wrapper mirrors the station
    cluster's anchor (fixed, translated up by its full height); the
    button itself carries the pointer events, like the Listen button. */
@@ -522,7 +522,7 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  animation: detective-replay-cue 1.6s ease-in-out infinite alternate;
+  animation: detective-replay-cue 1.6s ease-in-out 2 alternate;
 }
 
 @keyframes detective-replay-cue {
@@ -753,7 +753,7 @@
 }
 
 /* Holmes's watch glance on the bench: his glass arm lifts and his
-   head dips, on a slow idle loop (transform only). It replaces the
+   head dips, one finite 4.6s cycle then still (WCAG 2.2.2). It replaces the
    dock glass-polish inside the bench scope only. */
 @keyframes detective-bench-watch {
   0%,
@@ -768,7 +768,7 @@
 }
 
 .detective-bench .detective-holmes [data-part="arm-front"] {
-  animation: detective-bench-watch 5.2s ease-in-out infinite;
+  animation: detective-bench-watch 4.6s ease-in-out 1;
 }
 
 @keyframes detective-bench-watch-head {
@@ -784,7 +784,7 @@
 }
 
 .detective-bench .detective-holmes [data-part="head"] {
-  animation: detective-bench-watch-head 5.2s ease-in-out infinite;
+  animation: detective-bench-watch-head 4.6s ease-in-out 1;
 }
 
 /* Coffee: a cup in each seated figure's hand area; the sip cycle
@@ -801,12 +801,12 @@
 
 .detective-bench-cup-holmes {
   left: calc(50% - 88px);
-  animation: detective-sip-holmes 6.4s ease-in-out infinite;
+  animation: detective-sip-holmes 4.6s ease-in-out 1;
 }
 
 .detective-bench-cup-watson {
   left: calc(50% + 62px);
-  animation: detective-sip-watson 8.1s ease-in-out 1.7s infinite;
+  animation: detective-sip-watson 3.2s ease-in-out 1.2s 1;
 }
 
 @keyframes detective-sip-holmes {
@@ -1056,7 +1056,7 @@
 @keyframes pair-clap-b { 0%,100% { transform: rotate(16deg); } 50% { transform: rotate(-7deg); } }
 .detective-pose-clap [data-part="fore-front"] { animation: pair-clap-f 0.42s ease-in-out 11; }
 .detective-pose-clap [data-part="fore-back"] { animation: pair-clap-b 0.42s ease-in-out 11; }
-.detective-pose-clap [data-part="arm-front"], .detective-pose-clap [data-part="arm-back"] { animation: none; }
+.detective-holmes.detective-pose-clap [data-part="arm-front"], .detective-holmes.detective-pose-clap [data-part="arm-back"], .detective-watson.detective-pose-clap [data-part="arm-front"], .detective-watson.detective-pose-clap [data-part="arm-back"] { animation: none; }
 
 @keyframes pair-pump { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
 @keyframes pair-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
@@ -1124,3 +1124,22 @@
 .pair-film-overlay .pair-host-film{width:min(390px,calc(100vw - 32px));max-height:72vh}
 .pair-film-transcript summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .pair-film-transcript{max-width:560px;color:#fff;background:#222;padding:10px 14px;border-radius:12px}
+
+/* Motion window (edge addendum P1.1): PairHost adds
+   .pair-host-still when muted or once the 4.8s continuous-motion
+   budget for the beat is spent (greeting->question chain and
+   speaking remounts included) — mute is a real stop control. */
+.pair-host-still .pair-drawing, .pair-host-still .pair-drawing [data-part], .pair-host-still .pair-drawing .pair-drawing-mouth, .pair-host-still .pair-host-figures { animation: none !important; }
+.pair-host-hear:disabled, .pair-host-figure-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+/* 320px reflow (edge addendum P1.2, WCAG 1.4.10/1.4.12): the
+   caption/control column beside the figures is ~155px at 320 and
+   "Watch Holmes & Watson" clips under text-spacing. Stack: figures,
+   then full-width caption and controls; strip height is measured
+   (ResizeObserver) so the grown strip still lifts card/chip/dock. */
+[data-testid="pair-strip"] .pair-host-caption { overflow-wrap: break-word; }
+[data-testid="pair-strip"] .pair-host-hear { max-width: 100%; white-space: normal; overflow-wrap: break-word; }
+@media (max-width: 360px) {
+  [data-testid="pair-strip"] .pair-host { grid-template-columns: minmax(0, 1fr); }
+  [data-testid="pair-strip"] .pair-host-figures { grid-row: auto; }
+  [data-testid="pair-strip"] .pair-host-hear { justify-self: stretch; }
+}
