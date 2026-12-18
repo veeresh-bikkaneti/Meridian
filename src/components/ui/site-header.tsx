@@ -187,7 +187,14 @@ export function SiteHeader({
       if (!root || !window.location) return;
       const hash = window.location.hash.replace(/^#/, "");
       root.querySelectorAll<HTMLElement>("[data-nav-section]").forEach((el) => {
-        const on = hash !== "" && el.dataset.navSection === hash;
+        // Truth, not just the hash: the pill lights only while its
+        // section is actually in view. A hash whose section is
+        // off-screen (or absent, on another page) must not claim
+        // "you are here" (owner bug 2026-12-18).
+        const section = hash ? document.getElementById(hash) : null;
+        const rect = section?.getBoundingClientRect();
+        const inView = !!rect && rect.bottom > 0 && rect.top < window.innerHeight;
+        const on = hash !== "" && el.dataset.navSection === hash && inView;
         el.dataset.current = on ? "true" : "false";
         if (on) el.setAttribute("aria-current", "location");
         else el.removeAttribute("aria-current");
@@ -195,11 +202,22 @@ export function SiteHeader({
     };
     update();
     const onClick = () => requestAnimationFrame(update);
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        update();
+      });
+    };
     window.addEventListener("hashchange", update);
     window.addEventListener("click", onClick);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("hashchange", update);
       window.removeEventListener("click", onClick);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
   const navNode: ReactNode =

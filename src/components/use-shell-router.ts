@@ -65,7 +65,7 @@ import { SCORING_VERSION } from "@/game/scoring-version";
 import { REVIEW_DECK_REGION_ID } from "@/game/review-deck";
 import { writeLoopOpen } from "@/game/loop/store";
 import { writeColdTrailOpen } from "@/game/coldtrail";
-import { hashForScreen, popstateAction, screenForHash } from "@/lib/screen-hash";
+import { hashForScreen, isHomeSectionHash, popstateAction, screenForHash } from "@/lib/screen-hash";
 import type { PickerDifficulty } from "@/game/tier-filter";
 
 type Menu =
@@ -717,6 +717,11 @@ export function useShellRouter(deps: ShellRouterDeps) {
   useEffect(() => {
     const hash = hashForScreen(inAppScreen);
     if (hash === null || window.location.hash === hash) return;
+    // A home-section fragment is the destination (JOURNAL / ABOUT /
+    // JOIN from another page, or a direct /#home-journal load):
+    // pushing #home over it stranded the player at the top with the
+    // section pill lit. Home scrolls to the section; leave the URL.
+    if (inAppScreen === "home" && isHomeSectionHash(window.location.hash)) return;
     // A first visit carrying a screen hash (deep link, e.g.
     // #map-games) must not have #home pushed over it before the
     // deep-link effect below reads it — that effect owns the

@@ -353,3 +353,115 @@ test("consistency: header, nav, JOIN and panel geometry identical on every full-
   }
   for (const entry of seen.slice(1)) expect(entry).toEqual(seen[0]);
 });
+
+test("JOURNAL and ABOUT reach their section from non-Home pages; pill tells the truth", async ({ page }) => {
+  // Owner bug 2026-12-18: from any non-Home page the hash landed,
+  // the pill lit, and the page sat at the top — the shell pushed
+  // #home over the section hash and nothing scrolled. Negative
+  // first: never hash-without-scroll, never a lit pill off-section.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const [route, testId, section] of [
+    ["board", "nav-journal-link", "home-journal"],
+    ["credits", "nav-about-link", "home-about"],
+    ["flags", "nav-journal-link", "home-journal"],
+  ] as const) {
+    await page.goto(`http://127.0.0.1:4123/Meridian/${route}?idle-ms=3600000`);
+    const link = page.getByTestId(testId).filter({ visible: true }).first();
+    await expect(link).toBeVisible({ timeout: 30_000 });
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`#${section}$`));
+    await expect
+      .poll(
+        async () =>
+          page.evaluate((id) => {
+            const el = document.getElementById(id);
+            const hdr = document.querySelector("header.site-header");
+            if (!el || !hdr) return null;
+            return Math.round(el.getBoundingClientRect().top - hdr.getBoundingClientRect().bottom);
+          }, section),
+        { timeout: 15_000 },
+      )
+      .toBeLessThanOrEqual(40);
+    const top = await page.evaluate(
+      (id) => document.getElementById(id)!.getBoundingClientRect().top,
+      section,
+    );
+    expect(top).toBeGreaterThanOrEqual(0);
+    await expect(link).toHaveAttribute("data-current", "true");
+    // Scroll away: the pill must go dark, not claim "you are here".
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(link).toHaveAttribute("data-current", "false");
+    // Back returns to the page we came from.
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`/Meridian/${route}`));
+    // The app service worker answers later direct navigations
+    // itself (consistency test's measured pattern); drop it so the
+    // next route loads the shell the same way.
+    await page.evaluate(async () => {
+      for (const reg of await navigator.serviceWorker.getRegistrations()) await reg.unregister();
+      for (const key of await caches.keys()) await caches.delete(key);
+    });
+  }
+});
+
+test("direct load of /#home-journal and /#home-about lands on the section", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const section of ["home-journal", "home-about"]) {
+    await page.goto(`http://127.0.0.1:4123/Meridian/?idle-ms=3600000#${section}`);
+    await expect
+      .poll(
+        async () =>
+          page.evaluate((id) => {
+            const el = document.getElementById(id);
+            return el ? Math.round(el.getBoundingClientRect().top) : null;
+          }, section),
+        { timeout: 15_000 },
+      )
+      .toBeLessThan(200);
+    await expect(page).toHaveURL(new RegExp(`#${section}$`));
+  }
+});
+
+test("fast tap after JOURNAL arrival is never yanked by the settle re-lands", async ({ page }) => {
+  // Opera P1 on #761: settle re-lands (0/350/1000/2000/3500ms +
+  // ResizeObserver) cancelled on wheel/touch/key but NOT
+  // pointerdown/click, and every re-land refocused the section —
+  // a fast tap after arrival got scroll/focus yanked up to 3.5s
+  // later. Negative: after the player acts, nothing moves.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("http://127.0.0.1:4123/Meridian/board?idle-ms=3600000");
+  const link = page.getByTestId("nav-journal-link").filter({ visible: true }).first();
+  await expect(link).toBeVisible({ timeout: 30_000 });
+  await link.click();
+  await expect(page).toHaveURL(/#home-journal$/);
+  // Act inside the settle window, immediately on arrival (waiting
+  // for the section to settle first lets the window expire —
+  // measured). First landing done (listeners live, settle timers pending),
+  // then the player acts: pointerdown+click on the section and
+  // focus onto a real control inside it.
+  await page.waitForFunction(() => window.scrollY > 0);
+  await page.evaluate(() => {
+    const section = document.getElementById("home-journal")!;
+    section.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    section.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    section.querySelector<HTMLElement>("a[href], button")?.focus({ preventScroll: true });
+  });
+  const before = await page.evaluate(() => ({
+    y: Math.round(window.scrollY),
+    focus: document.activeElement?.tagName ?? null,
+    inSection: !!document.getElementById("home-journal")?.contains(document.activeElement),
+  }));
+  expect(before.inSection).toBe(true);
+  expect(before.focus).not.toBe("SECTION");
+  // Outlast the whole settle window (last re-land at 3500ms) with
+  // no further input: any surviving timer would yank here.
+  await page.waitForTimeout(4_200);
+  const after = await page.evaluate(() => ({
+    y: Math.round(window.scrollY),
+    focus: document.activeElement?.tagName ?? null,
+    sectionId: document.activeElement?.id ?? null,
+  }));
+  expect(after.focus).toBe(before.focus);
+  expect(after.sectionId).not.toBe("home-journal");
+  expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(4);
+});
