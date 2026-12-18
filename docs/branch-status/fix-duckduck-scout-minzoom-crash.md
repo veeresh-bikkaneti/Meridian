@@ -1,6 +1,6 @@
 # fix/duckduck-scout-minzoom-crash
 
-FW-09.19 scout `minZoom` crash fix.
+FW-09.20 scout `minZoom` crash fix.
 
 - Root cause: `worldFillZoom()` could return below MapLibre's `-2`
   floor when the map container was hidden or collapsed during a
@@ -10,7 +10,7 @@ FW-09.19 scout `minZoom` crash fix.
 - Tests: negative-first `worldFillZoom` cases cover zero, tiny,
   negative, and non-finite dimensions; ordinary container floors stay
   unchanged.
-- Board: FW-09.19 claimed in the same PR. FW-09.18 was already claimed
-  by open PR #762 when this work started.
+- Board: FW-09.20 claimed in the same PR. FW-09.18 and FW-09.19 were already claimed
+  by open PRs #762 and #763 when this claim was finalized.
 - State: ready for third-party review once CI is green on the exact
   head. Merge is the owner's word.

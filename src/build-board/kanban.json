@@ -3999,9 +3999,9 @@
     },
     {
       "id": "prod-live.scout-minzoom-crash",
-      "num": "FW-09.19",
+      "num": "FW-09.20",
       "story": "prod-live",
-      "title": "[duckduck] FW-09.19 fix scout minZoom crash",
+      "title": "[duckduck] FW-09.20 fix scout minZoom crash",
       "lane": "product",
       "col": "In progress",
       "phase": null,
@@ -4021,11 +4021,11 @@
       "branches": [
         "fix/duckduck-scout-minzoom-crash"
       ],
-      "evidence": "Crash reports 2026-12-18 (build fbf5f4cb, scout, desktop Chrome): minZoom below MapLibre's -2 floor when the map container is hidden/collapsed during a transition. Cure clamps worldFillZoom to [-2, 19] and sanitizes unusable container dimensions; negative-first tests cover zero, tiny, negative and non-finite sizes. FW-09.18 was already claimed by open PR #762, so this claim uses FW-09.19.",
+      "evidence": "Crash reports 2026-12-18 (build fbf5f4cb, scout, desktop Chrome): minZoom below MapLibre's -2 floor when the map container is hidden/collapsed during a transition. Cure clamps worldFillZoom to [-2, 19] and sanitizes unusable container dimensions; negative-first tests cover zero, tiny, negative and non-finite sizes. FW-09.18 and FW-09.19 were already claimed by open PRs #762 and #763, so this claim uses FW-09.20.",
       "v1": {
         "index": 83,
         "id": "scout-minzoom-crash",
-        "title": "[duckduck] FW-09.19 fix scout minZoom crash",
+        "title": "[duckduck] FW-09.20 fix scout minZoom crash",
         "dep": ""
       }
     },
