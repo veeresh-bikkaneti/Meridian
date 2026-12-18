@@ -85,6 +85,17 @@ export function ringPolygon(lon: number, lat: number, radiusKm: number, steps = 
   return { type: "Polygon", coordinates: [ring] };
 }
 
+/** Shift a longitude by whole worlds so it sits beside a reference
+ *  longitude — the copy nearest the guess, never the one at the
+ *  opposite map edge (antimeridian guesses). Renderer wrapping draws
+ *  out-of-range longitudes correctly. */
+export function unwrapNear(lon: number, referenceLon: number): number {
+  let out = lon;
+  while (out - referenceLon > 180) out -= 360;
+  while (out - referenceLon < -180) out += 360;
+  return out;
+}
+
 export interface ArrowGeometry {
   /** Shaft: guessed place → toward the target. */
   shaft: GeoJSON.LineString;
@@ -104,14 +115,79 @@ export function guessArrow(
   distKm: number,
 ): ArrowGeometry {
   const lengthKm = Math.max(distKm * 0.3, 1);
-  const tip = destination(lon, lat, bearingDeg, lengthKm);
+  const rawTip = destination(lon, lat, bearingDeg, lengthKm);
+  const tip: LngLat = [unwrapNear(rawTip[0], lon), rawTip[1]];
   // Head scales with the shaft and never below a visible minimum — but
   // stays proportionate (a 40 km floor on a 1.5 km shaft is just a V).
   const headLenKm = Math.max(lengthKm * 0.35, 0.5);
-  const left = destination(tip[0], tip[1], bearingDeg + 155, headLenKm);
-  const right = destination(tip[0], tip[1], bearingDeg - 155, headLenKm);
+  const rawLeft = destination(tip[0], tip[1], bearingDeg + 155, headLenKm);
+  const rawRight = destination(tip[0], tip[1], bearingDeg - 155, headLenKm);
+  const left: LngLat = [unwrapNear(rawLeft[0], tip[0]), rawLeft[1]];
+  const right: LngLat = [unwrapNear(rawRight[0], tip[0]), rawRight[1]];
   return {
     shaft: { type: "LineString", coordinates: [[lon, lat], tip] },
     head: { type: "LineString", coordinates: [left, tip, right] },
   };
+}
+
+/** True when a miss is farther than a quarter of the planet — the ring
+ *  then wraps the far side (antipode reframe above) and kids need words
+ *  for it, not just a giant loop. */
+export function isFarRing(distKm: number): boolean {
+  return distKm > QUARTER_CIRCUMFERENCE_KM;
+}
+
+/** Kid-words far-ring line, or null for an ordinary miss. Shown under
+ *  the map and folded into the ring announcement so the loop reads as
+ *  "the answer is on the far side", never as a route or border. */
+export function farRingWords(distKm: number): string | null {
+  if (!isFarRing(distKm)) return null;
+  return "That guess is more than a quarter of the way around the planet — the gold ring wraps around the far side of the world, and the answer sits somewhere on it.";
+}
+
+/** Farthest the distance label may sit from its ✕, in km. At world zoom
+ *  2,500 km is a short hop on screen; the old north-point anchor put a
+ *  far label half a planet from the guess it described. */
+export const LABEL_MAX_FROM_X_KM = 2500;
+/** Rings at or under this keep the label ON the ring (its north point):
+ *  close enough to the ✕ to read as one object, and on the line itself. */
+export const LABEL_ON_RING_MAX_KM = 1500;
+
+/**
+ * Where the distance label sits for a guess ring.
+ *
+ * Small ring: the ring's north point, on the line. Bigger ring: on the
+ * direction-arrow shaft toward the target, capped LABEL_MAX_FROM_X_KM
+ * from the ✕ — label, arrow and ✕ read as one feedback object at any
+ * miss distance, including far rings whose north point lands over
+ * another continent. Bearing null (no direction known) falls back to
+ * north, still capped.
+ */
+export function ringLabelAnchor(
+  lon: number,
+  lat: number,
+  distKm: number,
+  bearingDeg: number | null,
+): LngLat {
+  const anchor =
+    distKm <= LABEL_ON_RING_MAX_KM
+      ? destination(lon, lat, 0, distKm)
+      : destination(lon, lat, bearingDeg ?? 0, Math.min(distKm * 0.3, LABEL_MAX_FROM_X_KM));
+  const unwrapped = unwrapNear(anchor[0], lon);
+  // Edge guard: an anchor past ±165° renders its text split across
+  // both map edges. Mirror it to the other side of the ✕ — same
+  // distance from the guess, fully readable, still beside its X.
+  const anchorLon = Math.abs(unwrapped) > 165 ? 2 * lon - unwrapped : unwrapped;
+  return [anchorLon, anchor[1]];
+}
+
+/**
+ * Smallest zoom at which one world fills a container of this size —
+ * the zoom-out floor that stops the world duplicating at the edges.
+ * MapLibre's world is 512·2^zoom px square, so the floor is set by the
+ * container's larger side; below it a second Australia slides in.
+ */
+export function worldFillZoom(containerWidthPx: number, containerHeightPx: number): number {
+  const side = Math.max(containerWidthPx, containerHeightPx, 1);
+  return Math.log2(side / 512);
 }
