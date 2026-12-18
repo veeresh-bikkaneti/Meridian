@@ -190,7 +190,7 @@ export function DeskStrip({
             {model.seats.map((seat) => (
               <li key={seat.seat}>
                 {seat.seat}: building {seat.building}, reviewing {seat.reviewing}, blocked {seat.blocked}, done{" "}
-                {seat.done}
+                {seat.done}, queued {seat.queued}
               </li>
             ))}
           </ul>
@@ -198,14 +198,14 @@ export function DeskStrip({
         <p>
           Reviewer owed {owed}. Verdicts {model.verdicts.length + model.verdictsMore}
           {model.verdicts[0]
-            ? `, latest ${model.verdicts[0].kind} on #${model.verdicts[0].pr} by ${model.verdicts[0].reporter} (${model.verdicts[0].seat})`
+            ? `, latest ${model.verdicts[0].kind} on #${model.verdicts[0].pr} by ${model.verdicts[0].reporter} (${model.verdicts[0].seat})${model.verdicts[0].current ? " · on this head" : " · not current"}`
             : ""}
           . Blocked pulls {blocked}; cards in the Blocked column {model.stateCounts.blocked}. Done today{" "}
-          {model.doneToday}. Done this week {model.doneWeek}. Stale {stale}. Stories (whole board){" "}
+          {model.doneToday}. Done this week {model.doneWeek}. Stale {stale}. Story subtasks (whole board){" "}
           {model.storyDone}/{model.storyTotal} done.
         </p>
         <p className="kb-scope">
-          Lists match the cards on screen. Main CI and the story rollup are the whole repo.
+          Seat counts count work items — subtasks and cards, not story containers. Lists match the pulls on those work items. Main CI and the story rollup are the whole repo.
         </p>
       </section>
       {model.runsUnavailable ? <p className="kb-count-note">Workflow status unavailable.</p> : null}
@@ -265,7 +265,7 @@ export function DeskStrip({
           <section className="kb-widget" aria-label="Done">
             <h2>Done</h2>
             <p>
-              Merged today {model.doneToday}. Merged in the last 7 days {model.doneWeek}. Stories (whole board){" "}
+              Merged today {model.doneToday}. Merged in the last 7 days {model.doneWeek}. Story subtasks (whole board){" "}
               {model.storyDone}/{model.storyTotal} done.
             </p>
           </section>

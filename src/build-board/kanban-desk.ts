@@ -3,7 +3,7 @@
  * same cards the lanes render. GitHub stays the source of truth.
  */
 import type { Column, PullInfo } from "./kanban-data.ts";
-import { commentIsTrusted, seatKeyOf, seatLabelOf } from "./kanban-status.ts";
+import { commentIsTrusted, seatKeyOf, seatLabelOf, STATE_SEAT_WORDS } from "./kanban-status.ts";
 
 export const DAY_MS = 24 * 60 * 60 * 1000;
 export const WEEK_MS = 7 * DAY_MS;
@@ -87,6 +87,7 @@ const RESERVED_SEAT_WORDS = new Set([
   "owner",
   "blocked",
   "unnamed",
+  ...STATE_SEAT_WORDS,
 ]);
 
 const RUNNING = new Set(["queued", "in_progress", "waiting", "pending", "requested"]);
@@ -113,12 +114,11 @@ export function parseReviewVerdicts(comments: readonly VerdictComment[]): Review
     const line = /^\s*\[review\]\s+(APPROVE|REQUEST CHANGES)\b/i.exec(comment.body);
     if (!line) continue;
     const kind = line[1].toUpperCase() === "APPROVE" ? "APPROVE" : "REQUEST CHANGES";
-    const head = /\bhead\s+([0-9a-f]{7,40})\b/i.exec(comment.body)?.[1] ?? "";
-    const seatRaw = /([\p{L}][\p{L}\p{N}_-]{0,39})\s+seat\b/u.exec(comment.body)?.[1] ?? "";
-    const seat =
-      seatKeyOf(seatRaw) && !RESERVED_SEAT_WORDS.has(seatKeyOf(seatRaw))
-        ? seatLabelOf(seatRaw)
-        : "unnamed";
+    // Quoted or fenced text is somebody else's words: it must
+    // never supply the seat claim or the head.
+    const own = unquoted(comment.body);
+    const head = /\bhead\s+([0-9a-f]{7,40})\b/i.exec(own)?.[1] ?? "";
+    const seat = claimedSeat(own);
     out.push({
       pr: comment.issueNumber,
       kind,
@@ -130,6 +130,34 @@ export function parseReviewVerdicts(comments: readonly VerdictComment[]): Review
     });
   }
   return out;
+}
+
+/** Drop fenced blocks and quoted lines before reading a claim. */
+function unquoted(body: string): string {
+  return body
+    .replace(/```[\s\S]*?(?:```|$)/g, " ")
+    .replace(/~~~[\s\S]*?(?:~~~|$)/g, " ")
+    .split("\n")
+    .filter((row) => !/^\s*>/.test(row))
+    .join("\n");
+}
+
+/**
+ * The seat named before the word "seat", read as one whole
+ * token. The token capture includes combining marks, format
+ * characters, digits, and hyphens, so a hidden character can
+ * never restart the match and mint a truncated fake seat.
+ * The whole token folds through `seatKeyOf`; a token with a
+ * digit, or one that does not fold to plain letters with
+ * inner hyphens, reads unnamed and fails closed.
+ */
+function claimedSeat(body: string): string {
+  const token =
+    /(?<![\p{L}\p{M}\p{Cf}\p{N}_-])([\p{L}\p{M}\p{Cf}\p{N}_-]{1,48})\s+seat\b/u.exec(body)?.[1] ?? "";
+  if (!token || /\p{N}/u.test(token)) return "unnamed";
+  const key = seatKeyOf(token.replace(/[-_]+$/u, ""));
+  if (!key || !/^[a-z]+(?:-[a-z]+)*$/.test(key) || RESERVED_SEAT_WORDS.has(key)) return "unnamed";
+  return seatLabelOf(token.replace(/[-_]+$/u, ""));
 }
 
 export function latestVerdictByPr(verdicts: readonly ReviewVerdict[]): Map<number, ReviewVerdict> {
@@ -196,20 +224,31 @@ export function verdictIsStale(verdict: ReviewVerdict, info: PullInfo | undefine
   return !shaMatches(verdict.head, info.headSha);
 }
 
-/** Seat that built the pull: `C:<Seat>` label, else a `[seat]` title prefix. */
-export function builderSeatKey(info: PullInfo | undefined): string {
-  if (!info) return "";
+/**
+ * Every seat that built the pull: each `C:<Seat>` label, else a
+ * `[seat]` title prefix. With two builder labels both seats
+ * are builders, so neither one's verdict counts as review.
+ */
+export function builderSeatKeys(info: PullInfo | undefined): string[] {
+  if (!info) return [];
+  const keys: string[] = [];
   for (const label of info.labels ?? []) {
     if (!/^c:/i.test(label)) continue;
     const key = seatKeyOf(label.slice(2));
-    if (key && !RESERVED_SEAT_WORDS.has(key)) return key;
+    if (key && !RESERVED_SEAT_WORDS.has(key) && !keys.includes(key)) keys.push(key);
   }
+  if (keys.length > 0) return keys;
   const head = /^\s*(?:\[[^\]]{1,40}\]\s*)+/.exec(info.title ?? "")?.[0] ?? "";
   for (const match of head.matchAll(/\[([^\]]{1,40})\]/g)) {
     const key = seatKeyOf(match[1].trim().split(/\s+/)[0]);
-    if (key && !RESERVED_SEAT_WORDS.has(key)) return key;
+    if (key && !RESERVED_SEAT_WORDS.has(key) && !keys.includes(key)) keys.push(key);
   }
-  return "";
+  return keys;
+}
+
+/** Seat that built the pull: first `C:<Seat>` label, else a `[seat]` title prefix. */
+export function builderSeatKey(info: PullInfo | undefined): string {
+  return builderSeatKeys(info)[0] ?? "";
 }
 
 /**
@@ -220,12 +259,12 @@ export function builderSeatKey(info: PullInfo | undefined): string {
  */
 export function verdictCounts(verdict: ReviewVerdict, info: PullInfo | undefined): boolean {
   if (verdictIsStale(verdict, info)) return false;
-  const builder = builderSeatKey(info);
+  const builders = builderSeatKeys(info);
   const seat = seatKeyOf(verdict.seat);
   // Fail closed: an unnamed reviewer or an unknown builder can
   // never prove the verdict came from a different seat.
-  if (!builder || !seat || RESERVED_SEAT_WORDS.has(seat)) return false;
-  return seat !== builder;
+  if (builders.length === 0 || !seat || RESERVED_SEAT_WORDS.has(seat)) return false;
+  return !builders.includes(seat);
 }
 
 export type MainHealth = "red" | "green" | "running" | "unknown" | "unavailable";

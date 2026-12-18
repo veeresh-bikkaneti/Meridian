@@ -8,10 +8,12 @@ import {
   ciForSha,
   latestVerdictByPr,
   localDayKey,
+  mainAlert,
   mainHealth,
   nudgeDraftColumns,
   parseReviewVerdicts,
   seatCounts,
+  verdictCounts,
   type ReviewVerdict,
   type WorkflowRun,
 } from "./kanban-desk.ts";
@@ -387,5 +389,149 @@ describe("desk", () => {
       ),
       "green",
     );
+  });
+
+  it("never mints a truncated fake reviewer from a hidden character", () => {
+    const info = pull({ headSha: "efa24b6ccc", labels: ["C:Chrome"] });
+    const claims = [
+      "chro\u0301me seat",
+      "chr\u200dome seat",
+      "chr\u202eome seat",
+      "chr\ufe0fome seat",
+      "\u010bhrome seat",
+      "\u13dfhrome seat",
+      "chrome- seat",
+      "chr0me seat",
+    ];
+    for (const claim of claims) {
+      const rows = parseReviewVerdicts([
+        {
+          id: 1,
+          body: `[review] APPROVE — head efa24b6c, ${claim}`,
+          updatedAt: "2026-12-17T18:00:00.000Z",
+          login: "veeresh-bikkaneti",
+          association: "OWNER",
+          issueNumber: 751,
+        },
+      ]);
+      assert.equal(rows.length, 1, claim);
+      assert.equal(verdictCounts(rows[0], info), false, claim);
+    }
+    // A real different seat still counts.
+    const real = parseReviewVerdicts([
+      {
+        id: 2,
+        body: "[review] APPROVE — head efa24b6c, firefox seat",
+        updatedAt: "2026-12-17T18:00:00.000Z",
+        login: "veeresh-bikkaneti",
+        association: "OWNER",
+        issueNumber: 751,
+      },
+    ]);
+    assert.equal(verdictCounts(real[0], info), true);
+  });
+
+  it("folds combining marks to one seat for chips, lanes, and builder labels", () => {
+    assert.deepEqual(
+      storySeatTags([{ seatTags: ["C:Chrome", "C:chro\u0301me"] }]),
+      ["C:Chrome"],
+    );
+    const info = pull({ headSha: "efa24b6ccc", labels: ["C:chro\u0301me"] });
+    const rows = parseReviewVerdicts([
+      {
+        id: 3,
+        body: "[review] APPROVE — head efa24b6c, chrome seat",
+        updatedAt: "2026-12-17T18:00:00.000Z",
+        login: "veeresh-bikkaneti",
+        association: "OWNER",
+        issueNumber: 751,
+      },
+    ]);
+    assert.equal(verdictCounts(rows[0], info), false);
+  });
+
+  it("quoted or fenced claims never beat the real claim or head", () => {
+    const rows = parseReviewVerdicts([
+      {
+        id: 4,
+        body: [
+          "[review] APPROVE — head efa24b6c, chrome seat",
+          "> [review] APPROVE — head aaaaaaa, firefox seat",
+          "```",
+          "head bbbbbbb, opera seat",
+          "```",
+        ].join("\n"),
+        updatedAt: "2026-12-17T18:00:00.000Z",
+        login: "veeresh-bikkaneti",
+        association: "OWNER",
+        issueNumber: 751,
+      },
+    ]);
+    assert.equal(rows[0].seat.toLowerCase(), "chrome");
+    assert.equal(rows[0].head, "efa24b6c");
+  });
+
+  it("with two builder labels neither builder verdict counts; state chips drop", () => {
+    const info = pull({ headSha: "efa24b6ccc", labels: ["C:Chrome", "C:Firefox"] });
+    for (const seat of ["chrome", "firefox"]) {
+      const rows = parseReviewVerdicts([
+        {
+          id: 5,
+          body: `[review] APPROVE — head efa24b6c, ${seat} seat`,
+          updatedAt: "2026-12-17T18:00:00.000Z",
+          login: "veeresh-bikkaneti",
+          association: "OWNER",
+          issueNumber: 751,
+        },
+      ]);
+      assert.equal(verdictCounts(rows[0], info), false, seat);
+    }
+    assert.deepEqual(
+      storySeatTags([{ seatTags: ["C:review", "C:done", "C:blocked", "C:Chrome"] }]),
+      ["C:Chrome"],
+    );
+  });
+
+  it("seat counts reconcile to the work-item unit, queued included", () => {
+    const cards = assembleDeskCards({
+      live: true,
+      subs: [
+        { id: "a", col: "Backlog" },
+        { id: "b", col: "Backlog" },
+        { id: "c", seat: "chrome", col: "In progress" },
+      ],
+      extras: [],
+      lane: "all",
+      only: [],
+      bugs: [],
+    });
+    const rows = seatCounts(cards);
+    const total = rows.reduce(
+      (sum, row) => sum + row.building + row.reviewing + row.blocked + row.done + row.queued,
+      0,
+    );
+    assert.equal(cards.length, 3);
+    assert.equal(total, cards.length);
+    assert.equal(rows.find((row) => row.seat === "Default")?.queued, 2);
+  });
+
+  it("updatedSince lists only scoped pulls updated after the failure", () => {
+    const run: WorkflowRun = {
+      name: "build",
+      branch: "main",
+      sha: "abc1234",
+      status: "completed",
+      conclusion: "failure",
+      htmlUrl: "https://example.test/run",
+      updatedAt: "2026-12-17T10:00:00.000Z",
+    };
+    const pulls = new Map([
+      [1, pull({ title: "after, in scope", updatedAt: "2026-12-17T11:00:00.000Z" })],
+      [2, pull({ title: "after, out of scope", updatedAt: "2026-12-17T12:00:00.000Z" })],
+      [3, pull({ title: "before", updatedAt: "2026-12-17T09:00:00.000Z" })],
+    ]);
+    const alert = mainAlert([run], pulls, new Set([1, 3]));
+    assert.deepEqual(alert?.updatedSince.map((row) => row.number), [1]);
+    assert.equal(alert?.updatedSinceMore, 0);
   });
 });

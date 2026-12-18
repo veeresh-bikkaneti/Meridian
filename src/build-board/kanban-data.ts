@@ -40,6 +40,7 @@ import {
   seatKeyOf,
   seatLabelOf,
   settledAtOf,
+  STATE_SEAT_WORDS,
   statusBeatsSettled,
   type StatusReport,
 } from "./kanban-status.ts";
@@ -865,7 +866,7 @@ function enrichPrs(sub: Subtask, matched: readonly [number, PullInfo][]): PrLink
 function canonicalSeatTag(label: string): string | null {
   if (!/^c:/i.test(label)) return null;
   const key = seatKeyOf(label.slice(2));
-  if (!key || key === "blocked") return null;
+  if (!key || STATE_SEAT_WORDS.has(key)) return null;
   return `C:${seatLabelOf(label.slice(2))}`;
 }
 

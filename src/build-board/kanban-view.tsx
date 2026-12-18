@@ -950,7 +950,7 @@ export function KanbanView() {
                 >
                   <h2 className="kb-swimlane-label">
                     {seatLane.label}
-                    <span>{laneTotal}</span>
+                    <span> · {laneTotal}</span>
                   </h2>
                   <div className="kb-swimlane-scroll">
                     <div className="kb-swimlane-cols">{columns}</div>

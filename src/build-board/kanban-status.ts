@@ -142,13 +142,47 @@ const SEAT_FOLD: Record<string, string> = {
   "\u1D21": "w",
   "\u028F": "y",
   "\u1D22": "z",
+  "\u13DF": "c",
+  "\u13A0": "D",
+  "\u13BB": "H",
+  "\u13AA": "K",
+  "\u13B7": "M",
+  "\u13C2": "R",
+  "\u13D4": "T",
+  "\u13D9": "V",
+  "\u13B3": "W",
+  "\u13A9": "Y",
+  "\u13C1": "Z",
 };
 
 const normNum = (num: string): string => num.toUpperCase();
 
-/** NFKC, strip hidden characters, fold look-alike letters. Display and lane key both use this. */
+/** Words that name a board state, never a seat. */
+export const STATE_SEAT_WORDS = new Set([
+  "blocked",
+  "review",
+  "done",
+  "building",
+  "queued",
+  "backlog",
+  "progress",
+]);
+
+/**
+ * Decompose before stripping marks: NFKC first would compose
+ * `o` + combining acute into a precomposed letter the strip
+ * cannot reach, splitting one seat into two lanes. NFD, strip,
+ * then NFKC for width forms, strip again, fold look-alikes.
+ * Display and lane key both use this one fold.
+ */
 export function foldSeatName(raw: string): string {
-  const stripped = raw.normalize("NFKC").replace(SEAT_STRIP, "").replace(TAG_CHARS, "");
+  const stripped = raw
+    .normalize("NFD")
+    .replace(SEAT_STRIP, "")
+    .replace(TAG_CHARS, "")
+    .normalize("NFKC")
+    .replace(SEAT_STRIP, "")
+    .replace(TAG_CHARS, "");
   let out = "";
   for (const ch of stripped) out += SEAT_FOLD[ch] ?? ch;
   return out;
