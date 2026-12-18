@@ -15,3 +15,10 @@ nav ran under JOIN on narrow pages, panel width changed per page);
 back slot ordered after nav; home JOIN is the shared pill; unknown
 routes get the shared error screen with navbar. Route-geometry e2e
 pins identical header/nav/JOIN/panel across 8 routes.
+
+E2E cure (CI red on b8c6b109): fit-ladder B/C narrowed the page
+column, which no longer narrows the breakout bar — spec now pins
+column-narrow stays inline (owner consistency) and narrows the bar
+to prove the fold; GeoDetective 360 overflow (scrollWidth 370) was
+the back slot double-counting row gap (extra 18px margin) plus a
+non-shrinkable slot — margin removed, slot min-width 0.

@@ -2301,8 +2301,13 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
 /* Back slot after the nav (#756 consistency): a page's back link
  * (Map Games, All subjects) must never shift the nav items, so it
  * rides between nav and actions instead of before the nav. */
-.site-header-back { order: 2; margin-left: auto; display: inline-flex; }
-.site-header[data-has-back="true"] .site-header-actions { margin-left: 18px; }
+.site-header-back { order: 2; margin-left: auto; display: inline-flex; min-width: 0; }
+/* Row gap already spaces back from actions; an extra margin here
+ * double-counted it and pushed GeoDetective's slim cluster 30px
+ * past the bar at 360px (scrollWidth 370, measured). The slot also
+ * stays shrinkable (min-width 0): the back label wraps narrower on
+ * phones instead of forcing the actions off-bar. */
+.site-header[data-has-back="true"] .site-header-actions { margin-left: 0; }
 .site-header {
   /* Frozen bar (PR 529 Part 2, N1 — owner-approved Phase A mocks):
    * the ONE shell header sticks to the top of the viewport on every

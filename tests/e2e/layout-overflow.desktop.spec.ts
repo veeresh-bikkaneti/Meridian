@@ -204,9 +204,13 @@ async function expectPanelLabels(page: Page, tag: string) {
   }
 }
 
-/** Narrows the Home column below the 1208px cap, so the row no
- *  longer fits at any compact spacing. */
+/** Narrows the bar itself so the row no longer fits at any compact
+ *  spacing. Since #756 the bar breaks out of the page column to one
+ *  geometry on every page, so narrowing the column must NOT fold
+ *  the nav (owner consistency spec) — B pins that negative first,
+ *  then narrows the bar to prove the fold still bites. */
 const NARROW_HOME = ".atlas-home { max-width: 680px !important; }";
+const NARROW_BAR = ".site-header { width: 680px !important; }";
 
 test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
   test("A: inline at the capped row at 1280/1366/1600/1920/2400, compact from 1365", async ({ page }) => {
@@ -264,7 +268,7 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
     expect(loops, "ResizeObserver loop errors during A").toEqual([]);
   });
 
-  test("B: folds only when it truly cannot fit (819 menu; 1920 with a narrowed column)", async ({ page }) => {
+  test("B: folds only when it truly cannot fit (819 menu; 1920 narrowed column stays inline, narrowed bar folds)", async ({ page }) => {
     test.setTimeout(120_000);
     const loops = watchResizeLoops(page);
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -289,13 +293,21 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
     await menuButton.click();
     await expect(panel).toHaveCount(0);
 
-    // 1920 with the column narrowed: the row cannot fit even compact,
-    // so it collapses behind Menu and every label is in the panel.
+    // 1920 with the column narrowed: the bar keeps its one geometry
+    // (#756), so the nav stays inline — a narrow page column never
+    // folds or moves the navbar. Then narrow the bar itself: the
+    // row cannot fit even compact, so it collapses behind Menu and
+    // every label is in the panel.
     await page.setViewportSize({ width: 1920, height: 900 });
     await page.evaluate(() => window.scrollTo(0, 0));
     await waitForHeaderSettled(page);
     await waitForNavSettled(page);
-    const narrow = await page.addStyleTag({ content: NARROW_HOME });
+    const narrowColumn = await page.addStyleTag({ content: NARROW_HOME });
+    await waitForNavSettled(page);
+    await expect(header, "1920 narrowed column: not collapsed").not.toHaveAttribute("data-nav-collapsed");
+    await expect(inlineNav, "1920 narrowed column: inline nav visible").toBeVisible();
+    await narrowColumn.evaluate((el) => el.remove());
+    const narrow = await page.addStyleTag({ content: NARROW_BAR });
     await waitForNavSettled(page);
     await expect(header, "1920 narrowed collapsed").toHaveAttribute("data-nav-collapsed", "true");
     await expect(menuButton, "1920 narrowed Menu visible").toBeVisible();
@@ -325,7 +337,7 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
     await page.evaluate(() => window.scrollTo(0, 0));
     await waitForHeaderSettled(page);
     await waitForNavSettled(page);
-    const narrow = await page.addStyleTag({ content: NARROW_HOME });
+    const narrow = await page.addStyleTag({ content: NARROW_BAR });
     await waitForNavSettled(page);
     await expect(header).toHaveAttribute("data-nav-collapsed", "true");
     await menuButton.click();
@@ -346,7 +358,7 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
     await expect(panel, "unfolded: panel gone").toHaveCount(0);
 
     // Re-fold: the nav collapses again, with the panel still closed.
-    const again = await page.addStyleTag({ content: NARROW_HOME });
+    const again = await page.addStyleTag({ content: NARROW_BAR });
     await waitForNavSettled(page);
     await expect(header, "re-folded: collapsed").toHaveAttribute("data-nav-collapsed", "true");
     await expect(header, "re-folded: menu still closed").toHaveAttribute("data-menu-open", "false");
