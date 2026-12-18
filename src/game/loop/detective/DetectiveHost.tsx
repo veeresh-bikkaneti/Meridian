@@ -1880,7 +1880,16 @@ export default function DetectiveHost(
    * waits at his map dock (left, Watson right) instead of vanishing
    * until entry. Flank mode keeps its slot choreography. */
   const holmesStandingDock =
-    stagingOn && !flankOn && stagingStage === "standing" && !celebrating;
+    stagingOn &&
+    !flankOn &&
+    stagingStage === "standing" &&
+    !celebrating &&
+    /* Single-casting: once entered holmesMapEl casts him at the
+     * dock/berth, and a closed case casts him in the ending dock
+     * (failOnMap) — the standing dock is only for pre-entry play. */
+    !holmesOnMap &&
+    !failOnMap &&
+    status === "playing";
   const effectivePlacement = berthHidden
     ? "hidden"
     : view.holmes.placement === "berth"
