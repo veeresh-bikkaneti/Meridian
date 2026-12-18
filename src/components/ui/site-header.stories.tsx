@@ -16,6 +16,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     onHome: () => {},
+    nav: "default",
     navItems: [
       { label: "What's coming", onClick: () => {} },
       { label: "Get involved", onClick: () => {} },
@@ -30,6 +31,7 @@ export const OnMap: Story = {
   args: {
     onHome: () => {},
     variant: "map",
+    nav: null,
     status: null,
     mute: null,
   },

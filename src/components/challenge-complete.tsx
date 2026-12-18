@@ -686,7 +686,7 @@ export function ChallengeComplete({
           actions (challenge-done) stays: the end-of-flow exit
           beside the shares. No failure branch exists on this
           screen, so there is nothing to route to ErrorScreen. */}
-      <SiteHeader onHome={onDone} status={null} mute={null} />
+      <SiteHeader onHome={onDone} nav="default" status={null} mute={null} />
       <div className="flex flex-1 flex-col justify-center">
       <p className="text-sm tracking-wide text-muted uppercase">
         {isMc2 ? run.regionName : CHALLENGE_REGION_NAME}
