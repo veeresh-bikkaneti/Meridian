@@ -269,7 +269,7 @@ describe("pair guards", () => {
       ["name/duration split rules", ".x { animation-name: a; } .x { animation-duration: 99s; }"],
     ];
     for (const [label, snippet] of evasions) {
-      assert.throws(() => assertFiniteCss(snippet), undefined, label);
+      assert.throws(() => assertFiniteCss(snippet), label);
     }
     // Legit finite shapes still pass (guard is not just always-red).
     assert.equal(assertFiniteCss(
