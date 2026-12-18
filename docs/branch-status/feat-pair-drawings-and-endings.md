@@ -36,3 +36,16 @@ B/C articulated but flatter; captions must not overclaim contact.
 Nothing wired. BLOCKED awaiting Liz variation pick + chrome re-review.
 Detective CI on 3784eef4: detective + detective-gate failed, other
 checks green; 2-attempt BLOCKED stands, no silent third attempt.
+
+Current state (2026-12-18, supersedes stale lines above):
+- Home greeting beat NOT mounted (removed; clues-only, Cold Trail
+  unwired). detectivePair dark (false) on this branch; main has
+  detectivePair:true + pair3d:true, so merging as-is turns the live
+  pair off — owner acceptance owed, not assumed.
+- Edge P0/P1 cures landed; all 8 checks green on 95cb6262 before
+  syncing main 60526dde in. Film captions gap 18.8-25.8s and
+  celebrate+cheer contradiction still owed.
+- NOT merge-ready. Owed: owner art call (flat SVG rig vs Pixar
+  ruling / bench-A mockup-only) + Liz reversal in her own words,
+  live-pair-off acceptance, edge/chrome re-review on exact head,
+  clean-context blackbox E2E+visual on exact head, Veeresh merge word.

@@ -5,29 +5,11 @@
  * (wrong/unsolved — kind, encouraging, never blaming).
  * Question lines are templates: the host speaks the question text
  * itself (read aloud), the pair only frames it. */
-export type PairSurface =
-  | "geo" | "subject" | "flags" | "capitals"
-  | "expedition" | "review-misses";
+export type PairSurface = "flags" | "expedition" | "review-misses";
 export type PairMoment = "open" | "question" | "correct" | "wrong" | "finished" | "unsolved";
 export interface PairLine { who: "holmes" | "watson"; text: string; gesture: string }
 const L = (who: PairLine["who"], text: string, gesture: string): PairLine => ({ who, text, gesture });
 export const PAIR_SCRIPTS: Record<PairSurface, Record<PairMoment, PairLine>> = {
-  geo: {
-    open: L("holmes", "Hey kids, a new case on the map. Let's find the clues together!", "walk-in"),
-    question: L("watson", "Listen to the clue, then tap where you think it is.", "notebook"),
-    correct: L("holmes", "You found it! Splendid detective work!", "jump"),
-    wrong: L("watson", "Good try! Every detective checks the clues again. You've got this.", "thumbs-up"),
-    finished: L("holmes", "Case closed! Give yourself a high five!", "high-five"),
-    unsolved: L("watson", "That was a tricky one. You worked hard, and that's what matters.", "nod"),
-  },
-  subject: {
-    open: L("watson", "Hey kids, a new subject case. Ready when you are!", "walk-in"),
-    question: L("holmes", "Read the question with me, then choose your answer.", "point"),
-    correct: L("watson", "Brilliant! That's exactly right!", "clap"),
-    wrong: L("holmes", "Nearly! Have another look — I believe in you.", "thumbs-up"),
-    finished: L("watson", "Finished! What a fine piece of work!", "high-five"),
-    unsolved: L("holmes", "A tough case today. We'll crack the next one together.", "nod"),
-  },
   flags: {
     open: L("watson", "Hey kids, flags up! Can you spot the right one?", "walk-in"),
     question: L("holmes", "Look at the colours and shapes, then tap your flag.", "point"),
@@ -35,14 +17,6 @@ export const PAIR_SCRIPTS: Record<PairSurface, Record<PairMoment, PairLine>> = {
     wrong: L("holmes", "Close! Compare the colours once more — you can do it.", "thumbs-up"),
     finished: L("watson", "All flags found. Wonderful work!", "high-five"),
     unsolved: L("holmes", "Flags can be tricky twins. Good effort today.", "nod"),
-  },
-  capitals: {
-    open: L("holmes", "Hey kids, capital cities today. Let's explore!", "walk-in"),
-    question: L("watson", "Hear the city clue, then choose its home.", "notebook"),
-    correct: L("holmes", "Spot on! That capital is yours!", "clap"),
-    wrong: L("watson", "Good guess! Think of the map again — nearly there.", "thumbs-up"),
-    finished: L("holmes", "Every capital found. Case closed!", "high-five"),
-    unsolved: L("watson", "A hard set today. You kept going, and that matters.", "nod"),
   },
   expedition: {
     open: L("watson", "Hey kids, expedition time. Boots on, eyes open!", "walk-in"),

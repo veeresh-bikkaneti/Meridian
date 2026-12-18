@@ -207,7 +207,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
         <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => { if (!muted) stop(); setMuted(!muted); }}>
         <HolmesRig
           pose={poses.holmes}
-          facing={finished ? "right" : "right"}
+          facing="right"
           speaking={speaking && line.who === "holmes"}
           mouthPulse={mouthPulse}
           motion={motion}
@@ -247,7 +247,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       {filmOpen && displayMoment !== "question" ? (
         <div ref={overlayRef} className="pair-film-overlay" role="dialog" aria-modal="true" aria-label="Holmes and Watson film">
           <button type="button" className="pair-host-hear" onClick={closeFilm}>Close film</button>
-          <video ref={videoRef} className="pair-host-film" controls playsInline preload="none" muted={muted || !isSoundEnabled()} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onPlay={(e) => { stop(); if (muted || !isSoundEnabled()) { e.currentTarget.muted = true; return; } const claim = claimVoice("pair-film", () => e.currentTarget.pause(), { userInitiated: true }); if (!claim) { e.currentTarget.muted = true; return; } filmClaimRef.current = claim; }} onPause={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }} onEnded={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }}>
+          <video ref={videoRef} className="pair-host-film" controls playsInline preload="none" muted={muted || !isSoundEnabled()} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onPlay={(e) => { stop(); if (muted || !isSoundEnabled()) { e.currentTarget.muted = true; return; } const claim = claimVoice("pair-film", () => e.currentTarget.pause(), { userInitiated: true }); if (!claim) { e.currentTarget.muted = true; return; } filmClaimRef.current = claim; }} onPause={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }} onEnded={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted && (muted || !isSoundEnabled() || !filmClaimRef.current)) v.muted = true; }}>
             <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" />
             <track kind="captions" src={`${PAIR_FILM_BASE}pair-film.vtt`} srcLang="en" label="English" default />
           </video>
