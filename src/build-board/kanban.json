@@ -502,8 +502,25 @@
       }
     },
     {
+      "id": "chrome-reviews",
+      "num": "TD-19",
+      "lane": "tech-debt",
+      "title": "chrome reviews: who reviewed what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the chrome prefix, reviewing gets its own board task linked to the PR under review, so ownership is visible on /kanban and /board.",
+      "prompts": [],
+      "subtasks": [
+        "chrome-reviews.review-749"
+      ],
+      "rollup": {
+        "col": "Done",
+        "done": 1,
+        "total": 1
+      }
+    },
+    {
       "id": "edge-builds",
-      "num": "TD-20",
+      "num": "TD-22",
       "lane": "tech-debt",
       "title": "edge builds: who built what, on the board",
       "phase": null,
@@ -4100,8 +4117,46 @@
       }
     },
     {
+      "id": "chrome-reviews.review-749",
+      "num": "TD-19.1",
+      "story": "chrome-reviews",
+      "title": "chrome: review #749 opera review tasks board",
+      "lane": "tech-debt",
+      "col": "Done",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 750,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/750"
+        },
+        {
+          "number": 749,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+        }
+      ],
+      "issues": [],
+      "branches": [],
+      "evidence": "Fresh-context [review] APPROVE posted 2026-12-17 on #749 head cfec6138: no required fixes, nits only (no C:Opera label on #749, pr-number-map row order). E2e checks still pending at posting; merge gate waits for them. Review task only; the reviewed PR's own card state is unchanged.",
+      "v1": {
+        "index": 77,
+        "id": "chrome-review-749",
+        "title": "chrome: review #749 opera review tasks board",
+        "dep": ""
+      }
+    },
+    {
       "id": "edge-builds.claim-751",
-      "num": "TD-20.1",
+      "num": "TD-22.1",
       "story": "edge-builds",
       "title": "edge: build/cure #751 seat swimlanes",
       "lane": "tech-debt",
@@ -4114,17 +4169,17 @@
       "ownsNote": null,
       "dependsOn": [],
       "blockedBy": null,
-      "gate": null,
+      "gate": "Merge-ready only after third-party APPROVE on exact #751 head + blackbox/visual pass + council clear + CI green; merge is owner word. This ledger card lands before #751 merges.",
       "prs": [
         {
-          "number": 757,
+          "number": 751,
           "role": "closes",
-          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/757"
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/751"
         },
         {
-          "number": 751,
+          "number": 757,
           "role": "ref",
-          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/751"
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/757"
         }
       ],
       "issues": [],
@@ -4132,9 +4187,9 @@
         "feat/kanban-seat-swimlanes",
         "chore/edge-claim-751"
       ],
-      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure head ac920681 (units 172/172, e2e flake proven same-head rerun), round-5 cure head 0d9959cd (units 178/178), syntax cure head a183319fd92daabb82a6aab7e8968ee7def194ee (lookbehind removed, check:syntax pass). Chrome owes round-6 re-review + blackbox on exact head a183319f. Draft, not merge-ready; merge is owner word after chrome APPROVE + CI green + this ledger card on board.",
+      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319fd92daabb82a6aab7e8968ee7def194ee. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. Chrome owes round-6 re-review + blackbox on exact #751 head; firefox re-review owed on #757 cured head. Draft, not merge-ready.",
       "v1": {
-        "index": 78,
+        "index": 80,
         "id": "edge-claim-751",
         "title": "edge: build/cure #751 seat swimlanes",
         "dep": ""

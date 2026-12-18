@@ -223,8 +223,9 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live": "FW-09",
         "prod-grow": "FW-10",
         "arch-guardrails": "TD-17",
+        "chrome-reviews": "TD-19",
         "opera-reviews": "TD-18",
-        "edge-builds": "TD-20",
+        "edge-builds": "TD-22",
       },
     );
     assert.deepEqual(
@@ -304,7 +305,7 @@ describe("loadSnapshot (schema v2)", () => {
         "opera-reviews.review-746": "TD-18.4",
         "opera-reviews.review-747": "TD-18.5",
         "opera-reviews.review-748": "TD-18.6",
-        "edge-builds.claim-751": "TD-20.1",
+        "edge-builds.claim-751": "TD-22.1",
         "prod-grow.pennant": "FW-10.1",
         "prod-grow.science-review": "FW-10.2",
         "prod-grow.adult-band": "FW-10.3",
@@ -325,10 +326,21 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.map-games": "FW-10.12",
         "prod-grow.flags": "FW-10.13",
         "prod-grow.pick-flag": "FW-10.14",
+        "chrome-reviews.review-749": "TD-19.1",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
     assert.equal(new Set(nums).size, nums.length);
+    const claim = snap.subtasks.find((s) => s.id === "edge-builds.claim-751");
+    assert.equal(claim?.owner, "edge");
+    assert.equal(claim?.col, "In review");
+    assert.deepEqual(
+      claim?.prs.map((pr) => [pr.number, pr.role]),
+      [
+        [751, "closes"],
+        [757, "ref"],
+      ],
+    );
   });
 
   it("throws when a dependsOn id does not exist", () => {
