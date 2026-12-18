@@ -156,9 +156,13 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 746, ids: ["FW-09.7"], evidence: "kanban.json lists it on FW-09.7 (closes, done); the FW-09.7 tidy-up after PT-2, merged in PR #746" },
   { pr: 747, ids: ["FW-09.13"], evidence: "kanban.json lists it on FW-09.13 (closes, done); live-check fixes after the nav merge, merged in PR #747, renumbered from FW-09.12 which PR #745 keeps" },
   { pr: 750, ids: ["TD-19.1"], evidence: "kanban.json lists it on TD-19.1 (closes, done); chrome review task for #749, APPROVE recorded" },
+  { pr: 753, ids: ["TD-19.2"], evidence: "kanban.json closes TD-19.2; chrome review task for #751, card first, round-6 REQUEST CHANGES recorded" },
+  { pr: 754, ids: ["TD-19.3"], evidence: "kanban.json closes TD-19.3; chrome review task for #741, card first, REQUEST CHANGES verdict recorded" },
+  { pr: 755, ids: ["TD-20.1"], evidence: "kanban.json lists it on TD-20.1 (closes); board claim for the review of #741" },
   { pr: 748, ids: ["FW-09.14"], evidence: "kanban.json lists it on FW-09.14 (closes, done); nav on every choosing screen, grown-ups panel anchored to trigger" },
   { pr: 749, ids: ["TD-18.1", "TD-18.2", "TD-18.3", "TD-18.4", "TD-18.5", "TD-18.6"], evidence: "kanban.json closes TD-18.1-TD-18.6 (opera review tasks); reviewed PRs are ref links only" },
   { pr: 752, ids: ["FW-09.15"], evidence: "kanban.json lists it on FW-09.15 (closes, in progress); ring label beside its X, far-ring words, one-world clamp" },
+  { pr: 751, ids: ["TD-22.1"], evidence: "kanban.json closes TD-22.1; edge build/cure of seat swimlanes, ledger card #757 is ref only" },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(
