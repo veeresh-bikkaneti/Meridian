@@ -95,8 +95,15 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const watchBtnRef = useRef<HTMLButtonElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
+  const inertedRef = useRef<HTMLElement[]>([]);
   const closeFilm = useCallback(() => {
     videoRef.current?.pause();
+    // Un-inert before focusing Watch: it sits in an inerted subtree
+    // while the film is open, and focusing an inert element is a
+    // no-op (focus would drop to body). Effect cleanup runs only
+    // after re-render, too late for a synchronous focus() here.
+    for (const el of inertedRef.current) el.removeAttribute("inert");
+    inertedRef.current = [];
     setFilmOpen(false);
     watchBtnRef.current?.focus();
   }, []);
@@ -105,7 +112,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     if (!filmOpen) return;
     overlayRef.current?.querySelector<HTMLElement>("button")?.focus();
     // True modal: background inert while film open (aria-modal claim).
-    const inerted: HTMLElement[] = [];
+    const inerted: HTMLElement[] = inertedRef.current;
     for (let node: HTMLElement | null = overlayRef.current; node && node !== document.body; node = node.parentElement) {
       for (const sib of node.parentElement?.children ?? []) {
         if (sib !== node && sib instanceof HTMLElement && !sib.hasAttribute("inert")) {
@@ -123,7 +130,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
     document.addEventListener("keydown", onKey, true);
-    return () => { document.removeEventListener("keydown", onKey, true); for (const el of inerted) el.removeAttribute("inert"); };
+    return () => { document.removeEventListener("keydown", onKey, true); for (const el of inerted) el.removeAttribute("inert"); inertedRef.current = []; };
   }, [filmOpen, closeFilm]);
   const tokenRef = useRef(0);
 
@@ -260,7 +267,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
             <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" />
             <track kind="captions" src={`${PAIR_FILM_BASE}pair-film.vtt`} srcLang="en" label="English" default />
           </video>
-          <details className="pair-film-transcript"><summary>Film transcript</summary><p>Holmes and Watson sit on a bench with mugs, set the mugs down, stand, walk, and shake hands. Holmes: Hey kids! Which country has this flag? Watson: Brilliant work! Holmes: Good try — let&apos;s look at the clues together.</p></details>
+          <details className="pair-film-transcript"><summary>Film transcript</summary><p>Holmes and Watson sit on a bench with mugs, set the mugs down, stand, walk, and shake hands. Holmes: Hey kids! Which country has this flag? [Music plays; they jump, high-five, and clap.] Watson: Brilliant work! Holmes: Good try — let&apos;s look at the clues together.</p></details>
         </div>
       ) : null}
       <button

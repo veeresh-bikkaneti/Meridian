@@ -62,6 +62,23 @@ describe("pair guards", () => {
     assert.ok(host.includes("e.currentTarget.muted = true"));
     assert.ok(!css.includes('data-surface="home"'), "dead Home CSS removed");
   });
+  it("film close un-inerts before returning focus to Watch", () => {
+    const host = read("./pair-host.tsx");
+    const close = host.slice(host.indexOf("const closeFilm"), host.indexOf("Real modal behaviour"));
+    const unInert = close.indexOf('removeAttribute("inert")');
+    const focus = close.indexOf("watchBtnRef.current?.focus()");
+    assert.ok(unInert >= 0 && focus > unInert, "focus after un-inert, never into an inert subtree");
+  });
+  it("film captions cover the whole film with no gap", () => {
+    const vtt = read("../../../public/assets/detective/pair-film.vtt");
+    const cues = [...vtt.matchAll(/(\d+):(\d+\.\d+) --> (\d+):(\d+\.\d+)/g)]
+      .map((m) => [Number(m[1]) * 60 + Number(m[2]), Number(m[3]) * 60 + Number(m[4])] as const);
+    assert.ok(cues.length >= 5);
+    for (let i = 1; i < cues.length; i++) {
+      assert.ok(cues[i][0] - cues[i - 1][1] <= 0.5, `caption gap before cue ${i}`);
+    }
+    assert.ok(vtt.includes("[Music plays."), "silent-motion segment descriptively captioned");
+  });
   it("cold trail and home wiring removed", () => {
     const trail = read("../../game/coldtrail/TrailScreen.tsx");
     assert.ok(!trail.includes("PairHost"), "no Cold Trail pair v1");

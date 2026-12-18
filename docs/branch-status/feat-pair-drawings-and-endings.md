@@ -43,8 +43,18 @@ Current state (2026-12-18, supersedes stale lines above):
   detectivePair:true + pair3d:true, so merging as-is turns the live
   pair off — owner-accepted 2026-12-18 ([build] 7843562276: keep flat dark-shipped, live pair off OK).
 - Edge P0/P1 cures landed; all 8 checks green on 95cb6262 before
-  syncing main 60526dde in. Film captions gap 18.8-25.8s and
-  celebrate+cheer contradiction still owed.
+  syncing main 60526dde in. Film caption gap 18.8-25.8s cured
+  (descriptive music/motion cue; segment has no speech).
+- Ticketed residuals (opera [review] 7844614431, owner decision owed):
+  (a) Film outcome contradiction: celebrate "Brilliant work!" and
+  cheer "Good try" are both truly in the film audio, so captions
+  must not falsify either. Owner call: re-cut film to one outcome,
+  or accept as a both-endings showcase.
+  (b) Layer cycle: src/components/ui/pair-host.tsx imports game
+  domain (pair-scripts, voice-channel, sfx, read-aloud-pref) while
+  game screens import PairHost. Cure is a layer move (PairHost to
+  the game screen layer or scripts/voice down), not a drive-by in
+  this PR; ticketed here for a named follow-up slice.
 - NOT merge-ready. Owner art call settled (above). Owed:
   edge/chrome re-review on exact head,
   clean-context blackbox E2E+visual on exact head, Veeresh merge word.
