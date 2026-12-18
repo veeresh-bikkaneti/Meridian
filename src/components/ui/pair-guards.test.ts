@@ -79,6 +79,14 @@ describe("pair guards", () => {
     }
     assert.ok(vtt.includes("[Music plays."), "silent-motion segment descriptively captioned");
   });
+  it("dark payload: flags/subject mounts gated, lazy chunk unfetched flag-off", () => {
+    const flags = read("../flags/pick-flag-screen.tsx");
+    assert.ok(flags.includes('setPairOn(isEnabled("detectivePair"))'), "pick-flag reads flag before mounting PairHost");
+    assert.equal(flags.match(/\{pairOn \?/g)?.length, 2, "both pick-flag PairHost mounts gated");
+    const subject = read("../../subjects/shared/SubjectCase.tsx");
+    assert.ok(subject.includes('setPairOn(isEnabled("detectivePair"))'), "SubjectCase reads flag before mounting host");
+    assert.ok(subject.includes("{pairOn ? ("), "subject host mount gated");
+  });
   it("cold trail and home wiring removed", () => {
     const trail = read("../../game/coldtrail/TrailScreen.tsx");
     assert.ok(!trail.includes("PairHost"), "no Cold Trail pair v1");
