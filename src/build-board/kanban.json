@@ -418,12 +418,13 @@
         "prod-live.extra-clue-after-hard-cases",
         "prod-live.detective-live-e2e-fixes",
         "prod-live.blackbox-nav-shell",
-        "prod-live.nav-every-screen"
+        "prod-live.nav-every-screen",
+        "prod-live.ring-label-world-clamp"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 11,
-        "total": 13
+        "total": 14
       }
     },
     {
@@ -509,12 +510,14 @@
       "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the chrome prefix, reviewing gets its own board task linked to the PR under review, so ownership is visible on /kanban and /board.",
       "prompts": [],
       "subtasks": [
+        "chrome-reviews.review-749",
+        "chrome-reviews.review-751",
         "chrome-reviews.review-741"
       ],
       "rollup": {
         "col": "Done",
-        "done": 1,
-        "total": 1
+        "done": 3,
+        "total": 3
       }
     }
   ],
@@ -3839,6 +3842,38 @@
       }
     },
     {
+      "id": "prod-live.ring-label-world-clamp",
+      "num": "FW-09.15",
+      "story": "prod-live",
+      "title": "[chrome] Ring label beside its X, far-ring words, one world (no duplicated map)",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [
+        "src/game/loop/rings.ts",
+        "src/components/ui/LoopMap.tsx"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 752,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/752"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "fix/ring-label-world-clamp"
+      ],
+      "evidence": "Owner screenshot 2026-12-17: 12,788 km miss label over US west coast, X over Arabia, world duplicated. Triage council priced label anchor + far-ring words + world clamp; owner tapped fix now. In progress in PR #752; clue-above-fold mockup and pair placement are separate lanes."
+    },
+    {
       "id": "opera-reviews.review-742",
       "num": "TD-18.1",
       "story": "opera-reviews",
@@ -4067,6 +4102,84 @@
       }
     },
     {
+      "id": "chrome-reviews.review-749",
+      "num": "TD-19.1",
+      "story": "chrome-reviews",
+      "title": "chrome: review #749 opera review tasks board",
+      "lane": "tech-debt",
+      "col": "Done",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 750,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/750"
+        },
+        {
+          "number": 749,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+        }
+      ],
+      "issues": [],
+      "branches": [],
+      "evidence": "Fresh-context [review] APPROVE posted 2026-12-17 on #749 head cfec6138: no required fixes, nits only (no C:Opera label on #749, pr-number-map row order). E2e checks still pending at posting; merge gate waits for them. Review task only; the reviewed PR's own card state is unchanged.",
+      "v1": {
+        "index": 77,
+        "id": "chrome-review-749",
+        "title": "chrome: review #749 opera review tasks board",
+        "dep": ""
+      }
+    },
+    {
+      "id": "chrome-reviews.review-751",
+      "num": "TD-19.2",
+      "story": "chrome-reviews",
+      "title": "chrome: review #751 seat swimlanes",
+      "lane": "tech-debt",
+      "col": "Done",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 753,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/753"
+        },
+        {
+          "number": 751,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/751"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "chore/chrome-review-751"
+      ],
+      "evidence": "Done (2026-12-18): re-review round 6 - council of 5 on edge cured head a183319f; units 178/178, sabotage bites, captures 390/768/1280; chrome [review] REQUEST CHANGES round 6 https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7833997752 + [blackbox] FAIL https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7833998406 - marks outside strip duplicate lanes/own-seat discharge, hidden-separator mint, status-only cap hides +n, blocked mismatch, empty-lane wall, a11y targets/contrast; architect PASS, ledger merge condition. Snapshot Done = review task complete; overlay In progress until #753 merges.",
+      "v1": {
+        "index": 80,
+        "id": "chrome-review-751",
+        "title": "chrome: review #751 seat swimlanes",
+        "dep": ""
+      }
+    },
+    {
       "id": "chrome-reviews.review-741",
       "num": "TD-19.3",
       "story": "chrome-reviews",
@@ -4100,7 +4213,7 @@
       ],
       "evidence": "Done (2026-12-17): council of 5 clean-context seats on exact head 80bd1381, all FAIL, chrome [review] REQUEST CHANGES posted https://github.com/veeresh-bikkaneti/Meridian/pull/741#issuecomment-7819046781 — no dark kill-switch (ungated PairHost mounts), Cold Trail/maps-start wired vs v1, mockup approval never granted, Home greeting missing, bench figure mid-case, Watson/Holmes order reversed, flat SVG not Pixar, strip swallows Next/reveal/Zoom taps (e2e 20m timeout = deterministic regression), verdict leak pre-reveal, auto-speech ignores read-aloud pref, provenance/dead payload 626,569 B. Holds: entry 321,980/323,865, voice claim, reduced-motion, contrast. Snapshot Done = review task complete; overlay In progress until #754 merges; builder cures, chrome re-reviews new head.",
       "v1": {
-        "index": 77,
+        "index": 81,
         "id": "chrome-review-741",
         "title": "chrome: review #741 pair",
         "dep": ""

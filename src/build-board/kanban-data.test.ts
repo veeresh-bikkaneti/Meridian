@@ -297,6 +297,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.detective-live-e2e-fixes": "FW-09.12",
         "prod-live.blackbox-nav-shell": "FW-09.13",
         "prod-live.nav-every-screen": "FW-09.14",
+        "prod-live.ring-label-world-clamp": "FW-09.15",
         "opera-reviews.review-742": "TD-18.1",
         "opera-reviews.review-744": "TD-18.2",
         "opera-reviews.review-745": "TD-18.3",
@@ -322,8 +323,10 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.wildlife": "FW-10.11",
         "prod-grow.map-games": "FW-10.12",
         "prod-grow.flags": "FW-10.13",
-        "chrome-reviews.review-741": "TD-19.3",
         "prod-grow.pick-flag": "FW-10.14",
+        "chrome-reviews.review-749": "TD-19.1",
+        "chrome-reviews.review-751": "TD-19.2",
+        "chrome-reviews.review-741": "TD-19.3",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
