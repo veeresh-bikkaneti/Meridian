@@ -42,7 +42,7 @@ import { GlobeChunkFallback } from "./globe-chunk-fallback";
 import { MAP_GAMES_LINE, SHELF_TITLE_ID } from "./map-games-shelf-title";
 import { isLoopLocked, type AgeBandId } from "@/game/age-profile";
 import { geodetectiveConfig } from "@/game/age-profile/difficulty";
-import { numberWord } from "@/lib/number-words";
+import { detectiveRulesLine } from "@/game/loop/rules-copy";
 import {
   freshLoopUnlimitedStore,
   peekLoopProgress,
@@ -275,7 +275,7 @@ export function MapGamesShelf({
                   GeoDetective<span className="hv5-chip">Unlocked</span>
                 </h2>
                 <p>
-                  {`${numberWord(geodetectiveConfig(ageBand)?.guessCap ?? 5)} guesses, one mystery place. You start with ${numberWord(geodetectiveConfig(ageBand)?.startingClues ?? 1).toLowerCase()} ${(geodetectiveConfig(ageBand)?.startingClues ?? 1) === 1 ? "clue" : "clues"}, and each guess unlocks another — solve as many cases as you can.`}
+                  {detectiveRulesLine(geodetectiveConfig(ageBand) ?? geodetectiveConfig(null)!, "solve as many cases as you can.")}
                 </p>
                 {loopProgress.streak > 0 ? (
                   <p className="hv5-streak">🔥 Streak: {loopProgress.streak}</p>

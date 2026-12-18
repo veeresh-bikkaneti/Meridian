@@ -634,6 +634,33 @@ test("skip tour: button settles the tour immediately", async ({ page }) => {
   expectCleanConsole(errors);
 });
 
+test("skip tour never covers the hamburger: menu tap works with tour visible", async ({ page }) => {
+  const errors = await loadHome(page);
+  await waitForWalkStage(page);
+  const skip = page.getByTestId("tour-skip");
+  await expect(skip).toBeVisible();
+  const menu = page.getByRole("button", { name: "Open menu" });
+  await expect(menu).toBeVisible();
+  const [skipBox, menuBox] = await Promise.all([skip.boundingBox(), menu.boundingBox()]);
+  expect(skipBox).not.toBeNull();
+  expect(menuBox).not.toBeNull();
+  const overlap =
+    skipBox!.x < menuBox!.x + menuBox!.width &&
+    skipBox!.x + skipBox!.width > menuBox!.x &&
+    skipBox!.y < menuBox!.y + menuBox!.height &&
+    skipBox!.y + skipBox!.height > menuBox!.y;
+  expect(overlap, "Skip tour must not overlap the hamburger").toBe(false);
+  // The tap at the hamburger centre must land on the hamburger itself.
+  const hit = await page.evaluate(({ x, y }) => {
+    const el = document.elementFromPoint(x, y);
+    return el?.closest("button")?.getAttribute("aria-label") ?? el?.textContent ?? "";
+  }, { x: menuBox!.x + menuBox!.width / 2, y: menuBox!.y + menuBox!.height / 2 });
+  expect(hit).toContain("Open menu");
+  await menu.click();
+  await expect(page.getByRole("button", { name: /PLAY/ }).first()).toBeVisible();
+  expectCleanConsole(errors);
+});
+
 test("manual scroll opts out of auto-scroll; the walk continues", async ({
   page,
 }) => {

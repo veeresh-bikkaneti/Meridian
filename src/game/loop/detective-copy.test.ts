@@ -9,9 +9,10 @@ const read = (rel: string) => readFileSync(join(here, rel), "utf8");
 
 test("clue copy states the starting deal, never one-clue-per-guess alone", () => {
   const loop = read("LoopScreen.tsx");
-  assert.match(loop, /You start with \$\{numberWord\(activeDealConfig\.startingClues\)/);
+  assert.match(loop, /detectiveRulesLine\(activeDealConfig,/);
   const shelf = read("../../components/map-games-shelf.tsx");
-  assert.match(shelf, /You start with \$\{numberWord\(geodetectiveConfig\(ageBand\)\?\.startingClues/);
+  assert.match(shelf, /detectiveRulesLine\(geodetectiveConfig\(ageBand\)/);
+  assert.doesNotMatch(loop + shelf, /each guess unlocks another/);
 });
 
 test("copy spacing rides single strings; the reveal header names the finished case", () => {
