@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { storySeatTags, type PullInfo } from "./kanban-data.ts";
 import {
@@ -725,5 +726,19 @@ describe("desk", () => {
     assert.equal(desk.unseatedBlocked, 12);
     assert.equal(desk.blocked.length + desk.blockedMore, 0);
     assert.equal(desk.statusOnlyHidden, 5);
+  });
+
+  it("board styles keep targets, contrast, and small lanes reachable", () => {
+    const css = readFileSync(new URL("./kanban.css", import.meta.url), "utf8");
+    const dash = readFileSync(new URL("./kanban-dash.tsx", import.meta.url), "utf8");
+    assert.match(css, /--hv5-brown: #755a1f;/);
+    assert.doesNotMatch(css, /data-theme="night"/);
+    assert.match(css, /\.kb-sub-owns summary,\s*\n\.build-board \.kb-hidden-note a \{[^}]*min-height: 44px;/s);
+    assert.match(css, /@media \(max-width: 768px\) \{[\s\S]*?\.kb-swimlane-cols \{[^}]*min-width: 0;/);
+    assert.match(css, /@media \(max-width: 768px\) \{[\s\S]*?\.kb-col-empty \{\s*display: none;/);
+    assert.match(css, /\.kb-swimlane-cols \{[^}]*repeat\(5, minmax\(200px, 1fr\)\)/);
+    assert.match(dash, /status-only hidden by the board cap/);
+    assert.match(dash, /not\s+seated on the board/);
+    assert.doesNotMatch(dash, /aria-label="Seats"/);
   });
 });

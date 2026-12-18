@@ -41,7 +41,7 @@ import {
   seatKeyOf,
   seatLabelOf,
   seatLanes,
-  statusOnlyCards,
+  statusOnlyBoard,
   storyRollup,
   storySeatTags,
   type BugCard as BugCardData,
@@ -667,12 +667,13 @@ export function KanbanView() {
       ),
     [subtasks, lane],
   );
+  const onlyBoard = useMemo(
+    () => statusOnlyBoard(statusMap, subtasks, items, snapshot),
+    [statusMap, subtasks, items, snapshot],
+  );
   const onlyCards = useMemo(
-    () =>
-      statusOnlyCards(statusMap, subtasks, items, snapshot).filter(
-        (card) => lane === "all" || card.lane === lane,
-      ),
-    [statusMap, subtasks, items, snapshot, lane],
+    () => onlyBoard.cards.filter((card) => lane === "all" || card.lane === lane),
+    [onlyBoard, lane],
   );
   const seatedExtras = useMemo(
     () =>
@@ -712,6 +713,7 @@ export function KanbanView() {
     storyDone,
     storyTotal,
     runsUnavailable,
+    statusOnlyHidden: onlyBoard.hidden,
   });
   /* In free-to-claim mode the matching stories render
    * auto-expanded; outside it, expansion is the reader's own.
@@ -894,7 +896,7 @@ export function KanbanView() {
                 return (
                   <section
                     key={col}
-                    className={`kb-col${total === 0 && !isDefault ? " kb-col-quiet" : ""}`}
+                    className={`kb-col${total === 0 ? " kb-col-empty" : ""}${total === 0 && !isDefault ? " kb-col-quiet" : ""}`}
                     data-col={col}
                   >
                     <h3>

@@ -189,12 +189,25 @@ export function DeskStrip({
           <ul className="kb-summary-seats">
             {model.seats.map((seat) => (
               <li key={seat.seat}>
-                {seat.seat}: building {seat.building}, reviewing {seat.reviewing}, blocked {seat.blocked}, done{" "}
-                {seat.done}, queued {seat.queued}
+                {seat.seat}: building {seat.building}, reviewing {seat.reviewing}, blocked {seat.blocked}
+                {seat.seat === "Default" && model.unseatedBlocked > 0
+                  ? ` (${model.unseatedBlocked} not seated)`
+                  : ""}
+                , done {seat.done}, queued {seat.queued}
               </li>
             ))}
           </ul>
         )}
+        {model.unseatedBlocked > 0 ? (
+          <p>
+            {model.unseatedBlocked} blocked subtask{model.unseatedBlocked === 1 ? "" : "s"} not
+            seated on the board — inside stories in the Default lane; expand a story to see the
+            blocker.
+          </p>
+        ) : null}
+        {model.statusOnlyHidden > 0 ? (
+          <p>+{model.statusOnlyHidden} status-only hidden by the board cap.</p>
+        ) : null}
         <p>
           Reviewer owed {owed}. Verdicts {model.verdicts.length + model.verdictsMore}
           {model.verdicts[0]
@@ -212,18 +225,6 @@ export function DeskStrip({
       <details className="kb-desk-more">
         <summary>Widget details</summary>
         <div className="kb-desk-row">
-          <section className="kb-widget" aria-label="Seats">
-            <h2>Seats</h2>
-            {model.seats.length === 0 ? <p>No cards in this filter.</p> : null}
-            <ul>
-              {model.seats.map((seat) => (
-                <li key={seat.seat}>
-                  {seat.seat}: building {seat.building}, reviewing {seat.reviewing}, blocked {seat.blocked}, done{" "}
-                  {seat.done}, queued {seat.queued}
-                </li>
-              ))}
-            </ul>
-          </section>
           <section className="kb-widget" aria-label="Reviewer owed">
             <h2>Reviewer owed</h2>
             {owed === 0 ? <p>No open pull on screen is waiting on a reviewer.</p> : null}
@@ -262,13 +263,6 @@ export function DeskStrip({
               {moreLine(model.blockedMore)}
             </ul>
           </section>
-          <section className="kb-widget" aria-label="Done">
-            <h2>Done</h2>
-            <p>
-              Merged today {model.doneToday}. Merged in the last 7 days {model.doneWeek}. Story subtasks (whole board){" "}
-              {model.storyDone}/{model.storyTotal} done.
-            </p>
-          </section>
           <section className="kb-widget" aria-label="Stale">
             <h2>Stale</h2>
             {stale === 0 ? <p>No open pull on screen has sat still for 24 hours.</p> : null}
@@ -304,6 +298,7 @@ export function useBuildDesk(input: {
   storyDone: number;
   storyTotal: number;
   runsUnavailable: boolean;
+  statusOnlyHidden?: number;
 }): { desk: DeskModel; deskLive: DeskLive; stateCounts: Record<DeskFilter, number> } {
   const verdicts = input.verdicts;
   const pulls = input.pulls;
@@ -332,6 +327,7 @@ export function useBuildDesk(input: {
         storyDone: input.storyDone,
         storyTotal: input.storyTotal,
         runsUnavailable: input.runsUnavailable,
+        statusOnlyHidden: input.statusOnlyHidden ?? 0,
       }),
       deskLive: { pulls, verdicts: verdictMap, runs, statuses, now: input.now },
     };
@@ -352,5 +348,6 @@ export function useBuildDesk(input: {
     input.storyDone,
     input.storyTotal,
     input.runsUnavailable,
+    input.statusOnlyHidden,
   ]);
 }

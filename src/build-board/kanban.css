@@ -15,9 +15,8 @@
   --hv5-card: #fdfbf3;
   --hv5-ink: #33302a;
   --hv5-ink-soft: #5c564a;
-  --hv5-brown: #8a6d2f;
-  /* Claim ink darkened for text: 5.75:1 on parchment (floor 4.5). */
-  --kb-claim-ink: #755a1f;
+  /* Brown darkened for text: 5.75:1 on parchment (floor 4.5). */
+  --hv5-brown: #755a1f;
   --hv5-forest: #33503f;
   --hv5-sage: #8fa382;
   --hv5-line: #e3d9c3;
@@ -203,12 +202,12 @@
 }
 
 .build-board .kb-claim {
-  border: 1px solid var(--kb-claim-ink);
-  color: var(--kb-claim-ink);
+  border: 1px solid var(--hv5-brown);
+  color: var(--hv5-brown);
 }
 
 .build-board .kb-claim[aria-pressed="true"] {
-  background: var(--kb-claim-ink);
+  background: var(--hv5-brown);
   color: var(--hv5-card);
 }
 
@@ -247,10 +246,6 @@
   outline-offset: 2px;
 }
 
-:root[data-theme="night"] .build-board :focus-visible,
-:root[data-theme="night"] .build-board .kb-board:focus {
-  outline-color: #f6f3ea;
-}
 
 .build-board .kb-swimlane-scroll {
   max-width: 100%;
@@ -727,6 +722,28 @@
   }
 }
 
+/* Small screens: lanes stack in one column and empty columns
+ * hide, so a sparse seat is its cards, not a blank wall. Seat
+ * names and counts stay in the summary above the lanes. */
+@media (max-width: 768px) {
+  .build-board .kb-swimlane-scroll {
+    overflow-x: visible;
+  }
+
+  .build-board .kb-swimlane-cols {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .build-board .kb-col {
+    min-height: 0;
+  }
+
+  .build-board .kb-col-empty {
+    display: none;
+  }
+}
+
 /* Loading skeleton (pending live check): card-shaped placeholders
  * in the real columns, so the board's shape is present from the
  * first paint instead of a blank board. */
@@ -808,7 +825,9 @@
 .build-board .kb-widget a,
 .build-board .kb-alert a,
 .build-board .kb-summary a,
-.build-board .kb-desk-more summary {
+.build-board .kb-desk-more summary,
+.build-board .kb-sub-owns summary,
+.build-board .kb-hidden-note a {
   min-height: 44px;
   min-width: 44px;
   display: inline-flex;
@@ -865,13 +884,6 @@
   color: #8a3b2a;
 }
 
-:root[data-theme="night"] .build-board .kb-health[data-health="green"] {
-  color: #b7d7c4;
-}
-
-:root[data-theme="night"] .build-board .kb-health[data-health="red"] {
-  color: #f1948a;
-}
 
 .build-board .kb-scope {
   color: var(--hv5-ink-soft);
