@@ -6,6 +6,7 @@ import {
   columnForAgentStatus,
   newestStatusByNum,
   parseStatusReports as parseStatus,
+  seatLaneBoard,
   seatLanes,
   statusOnlyBoard,
   statusOnlyCards,
@@ -468,6 +469,45 @@ describe("seat lanes and status-only cards", () => {
         seat,
       );
     }
+  });
+
+  it("generic words never mint a lane or a STATUS seat", () => {
+    const generic = [
+      "nobody", "unknown", "none", "all", "anyone", "someone",
+      "everybody", "any", "everyone", "somebody", "no-one", "unassigned",
+    ];
+    for (const seat of generic) {
+      assert.equal(
+        owned(`STATUS: {"num":"TD-08.1","seat":"${seat}","status":"done"}`).length,
+        0,
+        seat,
+      );
+      assert.deepEqual(seatLanes([seat]).map((lane) => lane.key), [""], seat);
+    }
+    // Case folds before the reserved check, so shouting mints nothing.
+    assert.deepEqual(seatLanes(["Nobody", "UNKNOWN"]).map((lane) => lane.key), [""]);
+  });
+
+  it("names seats past the lane cap instead of dropping them", () => {
+    const seats = Array.from({ length: 15 }, (_, i) => `seat${"abcdefghijklmno"[i]}`);
+    const board = seatLaneBoard(seats);
+    assert.equal(board.lanes.length, 13);
+    assert.equal(board.lanes[0].key, "");
+    assert.deepEqual(
+      board.hidden.map((seat) => seat.key),
+      ["seatm", "seatn", "seato"],
+    );
+    assert.deepEqual(
+      board.hidden.map((seat) => seat.label),
+      ["seatm", "seatn", "seato"],
+    );
+    // Duplicates and generic words never consume a lane slot.
+    const mixed = seatLaneBoard([...seats.slice(0, 12), "seata", "nobody", "unknown"]);
+    assert.equal(mixed.lanes.length, 13);
+    assert.deepEqual(mixed.hidden, []);
+    // Order in does not choose who hides: key order decides.
+    const reversed = seatLaneBoard([...seats].reverse());
+    assert.deepEqual(reversed.hidden.map((seat) => seat.key), ["seatm", "seatn", "seato"]);
   });
 
   it("reports status-only cards the cap held back", () => {

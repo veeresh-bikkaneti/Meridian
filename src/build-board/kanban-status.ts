@@ -178,6 +178,11 @@ export const NON_SEAT_WORDS = new Set([
   "this", "that", "the", "a", "an", "build", "blackbox", "owner",
   "unnamed", "default", "wip", "bug", "feat", "fix", "chore", "docs",
   "test", "tests", "ci", "draft", "hotfix", "release", "revert",
+  // Generic words name nobody in particular, so they can never
+  // mint a reviewer or a lane: a verdict from "nobody seat" is
+  // unnamed, and a STATUS seat of "unknown" seats no one.
+  "nobody", "unknown", "none", "all", "anyone", "someone",
+  "everybody", "any", "everyone", "somebody", "no-one", "unassigned",
 ]);
 
 /**
@@ -261,17 +266,34 @@ export function commentIsTrusted(comment: Pick<StatusComment, "login" | "associa
   return (STATUS_LOGIN_ALLOWLIST as readonly string[]).some((name) => name.toLowerCase() === login);
 }
 
-/** Default lane first, then other seats by key. First display label wins. */
-export function seatLanes(labels: readonly string[]): { key: string; label: string }[] {
+/**
+ * Default lane first, then seats by key up to the lane cap.
+ * Seats past the cap are named in `hidden`, never dropped
+ * silently: the summary reports them so counted work with no
+ * lane to render in is visible as hidden, not missing.
+ * First display label wins per seat.
+ */
+export function seatLaneBoard(labels: readonly string[]): {
+  lanes: { key: string; label: string }[];
+  hidden: { key: string; label: string }[];
+} {
   const seen = new Map<string, string>();
   for (const raw of labels) {
     const key = seatKeyOf(raw);
     if (!isSeatKey(key) || seen.has(key)) continue;
     seen.set(key, seatLabelOf(raw));
-    if (seen.size >= MAX_SEAT_LANES) break;
   }
-  const rows = [...seen.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  return [{ key: "", label: DEFAULT_SEAT_LABEL }, ...rows.map(([key, label]) => ({ key, label }))];
+  const rows = [...seen.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([key, label]) => ({ key, label }));
+  return {
+    lanes: [{ key: "", label: DEFAULT_SEAT_LABEL }, ...rows.slice(0, MAX_SEAT_LANES)],
+    hidden: rows.slice(MAX_SEAT_LANES),
+  };
+}
+
+export function seatLanes(labels: readonly string[]): { key: string; label: string }[] {
+  return seatLaneBoard(labels).lanes;
 }
 
 function cleanSeat(raw: string): string | null {

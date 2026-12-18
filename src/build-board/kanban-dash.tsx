@@ -208,6 +208,13 @@ export function DeskStrip({
         {model.statusOnlyHidden > 0 ? (
           <p>+{model.statusOnlyHidden} status-only hidden by the board cap.</p>
         ) : null}
+        {model.hiddenSeats.length > 0 ? (
+          <p>
+            +{model.hiddenSeats.length} seat{model.hiddenSeats.length === 1 ? "" : "s"} hidden by
+            the lane cap: {model.hiddenSeats.join(", ")}. Their cards are counted above but have
+            no lane below.
+          </p>
+        ) : null}
         <p>
           Reviewer owed {owed}. Verdicts {model.verdicts.length + model.verdictsMore}
           {model.verdicts[0]
@@ -299,6 +306,7 @@ export function useBuildDesk(input: {
   storyTotal: number;
   runsUnavailable: boolean;
   statusOnlyHidden?: number;
+  hiddenSeats?: readonly string[];
 }): { desk: DeskModel; deskLive: DeskLive; stateCounts: Record<DeskFilter, number> } {
   const verdicts = input.verdicts;
   const pulls = input.pulls;
@@ -328,6 +336,7 @@ export function useBuildDesk(input: {
         storyTotal: input.storyTotal,
         runsUnavailable: input.runsUnavailable,
         statusOnlyHidden: input.statusOnlyHidden ?? 0,
+        hiddenSeats: input.hiddenSeats ?? [],
       }),
       deskLive: { pulls, verdicts: verdictMap, runs, statuses, now: input.now },
     };
@@ -349,5 +358,6 @@ export function useBuildDesk(input: {
     input.storyTotal,
     input.runsUnavailable,
     input.statusOnlyHidden,
+    input.hiddenSeats,
   ]);
 }

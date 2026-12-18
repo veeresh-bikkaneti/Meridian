@@ -596,6 +596,40 @@ describe("desk", () => {
     );
   });
 
+  it("generic words never mint a reviewer", () => {
+    const generic = [
+      "nobody", "unknown", "none", "all", "anyone", "someone",
+      "everybody", "any", "everyone", "somebody", "no-one", "unassigned",
+    ];
+    const info = pull({ headSha: "efa24b6ccc", labels: ["C:Alpha"] });
+    for (const word of generic) {
+      const rows = parseReviewVerdicts([
+        {
+          id: 1,
+          body: `[review] APPROVE — head efa24b6c, ${word} seat`,
+          updatedAt: "2026-12-17T18:00:00.000Z",
+          login: "veeresh-bikkaneti",
+          association: "OWNER",
+          issueNumber: 751,
+        },
+      ]);
+      assert.equal(rows[0]?.seat, "unnamed", word);
+      assert.equal(verdictCounts(rows[0], info), false, word);
+    }
+    // A real different seat still counts.
+    const real = parseReviewVerdicts([
+      {
+        id: 2,
+        body: "[review] APPROVE — head efa24b6c, beta seat",
+        updatedAt: "2026-12-17T18:00:00.000Z",
+        login: "veeresh-bikkaneti",
+        association: "OWNER",
+        issueNumber: 751,
+      },
+    ]);
+    assert.equal(verdictCounts(real[0], info), true);
+  });
+
   it("sha matching needs seven hex on both sides, case aside", () => {
     assert.equal(shaMatches("efa24b6", "e"), false);
     assert.equal(shaMatches("efa24b6", "EFA24B6CCC"), true);
@@ -720,12 +754,14 @@ describe("desk", () => {
       storyTotal: 0,
       runsUnavailable: false,
       statusOnlyHidden: 5,
+      hiddenSeats: ["seatm", "seatn", "seato"],
     });
     assert.equal(desk.seats[0]?.seat, "Default");
     assert.equal(desk.seats[0]?.blocked, 12);
     assert.equal(desk.unseatedBlocked, 12);
     assert.equal(desk.blocked.length + desk.blockedMore, 0);
     assert.equal(desk.statusOnlyHidden, 5);
+    assert.deepEqual(desk.hiddenSeats, ["seatm", "seatn", "seato"]);
   });
 
   it("board styles keep targets, contrast, and small lanes reachable", () => {
@@ -738,6 +774,7 @@ describe("desk", () => {
     assert.match(css, /@media \(max-width: 768px\) \{[\s\S]*?\.kb-col-empty \{\s*display: none;/);
     assert.match(css, /\.kb-swimlane-cols \{[^}]*repeat\(5, minmax\(200px, 1fr\)\)/);
     assert.match(dash, /status-only hidden by the board cap/);
+    assert.match(dash, /hidden by\s+the lane cap/);
     assert.match(dash, /not\s+seated on the board/);
     assert.doesNotMatch(dash, /aria-label="Seats"/);
   });

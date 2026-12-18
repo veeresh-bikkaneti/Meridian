@@ -502,6 +502,8 @@ export interface DeskModel {
   unseatedBlocked: number;
   /** Status-only cards the board cap held back. */
   statusOnlyHidden: number;
+  /** Seat labels past the lane cap: counted work, no lane. Named, never silent. */
+  hiddenSeats: string[];
 }
 
 export function buildDesk(input: {
@@ -514,6 +516,7 @@ export function buildDesk(input: {
   storyTotal: number;
   runsUnavailable: boolean;
   statusOnlyHidden?: number;
+  hiddenSeats?: readonly string[];
   /** IANA zone for "merged today". Defaults to the runtime local zone. */
   timeZone?: string;
 }): DeskModel {
@@ -589,6 +592,7 @@ export function buildDesk(input: {
       (card) => card.visible === false && card.col === "Blocked",
     ).length,
     statusOnlyHidden: Math.max(0, input.statusOnlyHidden ?? 0),
+    hiddenSeats: [...(input.hiddenSeats ?? [])],
   };
 }
 

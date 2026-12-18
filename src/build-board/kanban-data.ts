@@ -60,6 +60,7 @@ export {
   scanJsonObject,
   seatKeyOf,
   seatLabelOf,
+  seatLaneBoard,
   seatLanes,
   settledAtOf,
   STATUS_LOGIN_ALLOWLIST,

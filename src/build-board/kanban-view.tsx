@@ -40,7 +40,7 @@ import {
   newestStatusByNum,
   seatKeyOf,
   seatLabelOf,
-  seatLanes,
+  seatLaneBoard,
   statusOnlyBoard,
   storyRollup,
   storySeatTags,
@@ -682,14 +682,19 @@ export function KanbanView() {
       ),
     [extras, lane],
   );
-  const swimlanes = useMemo(() => {
-    if (mode !== "live") return [{ key: "", label: "Default" }];
-    return seatLanes([
+  const laneBoard = useMemo(() => {
+    if (mode !== "live") return { lanes: [{ key: "", label: "Default" }], hidden: [] };
+    return seatLaneBoard([
       ...seatedSubs.map((sub) => sub.seat ?? ""),
       ...seatedExtras.map((item) => item.seat ?? ""),
       ...onlyCards.map((card) => card.seat),
     ]);
   }, [mode, seatedSubs, seatedExtras, onlyCards]);
+  const swimlanes = laneBoard.lanes;
+  const hiddenSeatLabels = useMemo(
+    () => laneBoard.hidden.map((seat) => seat.label),
+    [laneBoard],
+  );
   let storyDone = 0;
   let storyTotal = 0;
   for (const roll of rollups.values()) {
@@ -714,6 +719,7 @@ export function KanbanView() {
     storyTotal,
     runsUnavailable,
     statusOnlyHidden: onlyBoard.hidden,
+    hiddenSeats: hiddenSeatLabels,
   });
   /* In free-to-claim mode the matching stories render
    * auto-expanded; outside it, expansion is the reader's own.
