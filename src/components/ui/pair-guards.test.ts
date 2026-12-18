@@ -31,6 +31,8 @@ describe("pair guards", () => {
     assert.ok(play.includes("detectivePairEnabled && !tutorial"), "kill-switch gates strip");
     assert.ok(play.includes('run.phase !== "summary"'), "summary has one pair");
     assert.ok(play.includes("bottom-[176px]"), "map reserves strip height");
+    assert.ok(play.includes("min-h-[176px]") && play.includes("sm:min-h-[136px]"), "strip grows, never clips caption/button (WCAG 1.4.12)");
+    assert.ok(!play.includes("z-40 h-[176px]"), "no fixed strip height");
     assert.ok(css.includes('[data-testid="pair-strip"] { pointer-events: none; }'), "strip never swallows taps");
     assert.ok(play.includes("liftAbovePairStrip={pairStripVisible}"), "ResultCard lifted above strip");
     const card = read("../result-card.tsx");
