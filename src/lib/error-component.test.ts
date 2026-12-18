@@ -320,6 +320,10 @@ async function loadErrorComponent(): Promise<ErrorComponentModule> {
       JSON.stringify(new URL("./chunk-recovery.ts", import.meta.url).href),
     ],
     [
+      '"./asset-base.ts"',
+      JSON.stringify(new URL("./asset-base.ts", import.meta.url).href),
+    ],
+    [
       '"../platform/storage/browser-storage.ts"',
       JSON.stringify(new URL("../platform/storage/browser-storage.ts", import.meta.url).href),
     ],
@@ -491,7 +495,10 @@ describe("TD-05.3: the router error page is the shared ErrorScreen", () => {
     const src = await readFile(join(here, "error-component.tsx"), "utf8");
     assert.match(src, /import \{ ErrorScreen \} from "\.\.\/components\/ui\/error-screen\.tsx";/);
     assert.match(src, /<ErrorScreen[\s\S]*onRetry=\{\(\) => window\.location\.reload\(\)\}/);
-    assert.match(src, /onHome=\{\(\) => window\.location\.assign\("\/"\)\}/);
+    // Home exits stay inside the Pages subpath: base-aware root,
+    // never the domain root "/" (#759 opera).
+    assert.match(src, /onHome=\{\(\) => window\.location\.assign\(assetBase\(\)\)\}/);
+    assert.doesNotMatch(src, /window\.location\.assign\("\/"\)/);
     assert.doesNotMatch(src, /<main[\s>]/);
   });
 

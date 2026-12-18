@@ -419,12 +419,13 @@
         "prod-live.detective-live-e2e-fixes",
         "prod-live.blackbox-nav-shell",
         "prod-live.nav-every-screen",
-        "prod-live.ring-label-world-clamp"
+        "prod-live.ring-label-world-clamp",
+        "prod-live.nav-dropdown-cure"
       ],
       "rollup": {
         "col": "In progress",
         "done": 11,
-        "total": 14
+        "total": 15
       }
     },
     {
@@ -3923,6 +3924,43 @@
         "fix/ring-label-world-clamp"
       ],
       "evidence": "Owner screenshot 2026-12-17: 12,788 km miss label over US west coast, X over Arabia, world duplicated. Triage council priced label anchor + far-ring words + world clamp; owner tapped fix now. In progress in PR #752; clue-above-fold mockup and pair placement are separate lanes."
+    },
+    {
+      "id": "prod-live.nav-dropdown-cure",
+      "num": "FW-09.16",
+      "story": "prod-live",
+      "title": "[chrome] FW-09.16 navbar dropdown cure: one NavBar config, overlay panels (#756)",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [
+        "src/components/ui/nav-bar.ts",
+        "src/components/ui/site-header.tsx"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: firefox blackbox + council re-triage on exact head, CI green; merge is owner word.",
+      "prs": [
+        {
+          "number": 759,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/759"
+        }
+      ],
+      "issues": [
+        {
+          "number": 756,
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/issues/756"
+        }
+      ],
+      "branches": [
+        "fix/nav-dropdown-756"
+      ],
+      "evidence": "Owner approved overlay mockup 2026-12-18. Cure: one NavBar config + NavDropdown overlay for Home/default/drawer, bespoke+default split deleted, dead #map-games fixed, keyed CSS-anchored panels, negative-first unit+e2e (switch both orders, zero hero movement, parity 1280/390). Draft PR #759, ready for review; firefox reviews."
     },
     {
       "id": "opera-reviews.review-742",

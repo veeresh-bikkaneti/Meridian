@@ -105,6 +105,9 @@ export type SiteHeaderNavRowProps = {
   /** True while the header's attribute-driven styles settle: the nav
    * keeps its layout but is not painted. */
   settling?: boolean;
+  /** The host's ref for the More button, so focus can return to it
+   * when a dropdown opened from the More panel closes (#756). */
+  moreButtonRef?: RefObject<HTMLButtonElement | null>;
 };
 
 /** The row itself, mode-driven so the node harness can render both. */
@@ -116,8 +119,10 @@ export function SiteHeaderNavRow({
   navRef,
   visibleCount,
   settling = false,
+  moreButtonRef: hostMoreButtonRef,
 }: SiteHeaderNavRowProps) {
-  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const ownMoreButtonRef = useRef<HTMLButtonElement>(null);
+  const moreButtonRef = hostMoreButtonRef ?? ownMoreButtonRef;
   const { visible, rest } =
     mode === "more"
       ? splitNavItems(items, visibleCount)
@@ -163,7 +168,9 @@ export function SiteHeaderNav({
   navNode,
   onCollapseChange,
   onCompactChange,
+  moreButtonRef,
 }: {
+  moreButtonRef?: RefObject<HTMLButtonElement | null>;
   navNode: ReactNode;
   /** Reports the container-fit collapse: true when the row still
    * overflows at compact spacing outside the More band, so the shell
@@ -175,7 +182,7 @@ export function SiteHeaderNav({
    * the band's values. Called only on a change. */
   onCompactChange?: (compact: boolean) => void;
 }) {
-  /* Unwrap a top-level fragment: Home (and the navItems-built node)
+  /* Unwrap a top-level fragment: The NavBar node
    * pass the nav as <>…</>, and Children.toArray of a fragment
    * element returns the fragment itself, not its items — the split
    * would see one item and never fire. */
@@ -363,5 +370,6 @@ export function SiteHeaderNav({
     navRef,
     visibleCount,
     settling,
+    moreButtonRef,
   });
 }

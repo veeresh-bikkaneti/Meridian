@@ -2239,9 +2239,11 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
   align-items: center;
   flex-wrap: nowrap;
   gap: 18px;
-  padding: 22px 0 18px;
+  /* Same bar height every page: 44px controls + 20/20 padding. */
+  padding: 20px 0;
 }
 .site-header-nav {
+  order: 1;
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
@@ -2271,7 +2273,9 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--fg);
+  /* Ink on the cream bar in both themes (the bar is cream on every
+   * page now, like Home's approved mockup). */
+  color: #2b2118;
   white-space: nowrap;
 }
 .site-header-nav-link:hover {
@@ -2284,6 +2288,7 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
   color: var(--hv5-brown);
 }
 .site-header-actions {
+  order: 3;
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
@@ -2293,6 +2298,16 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
 .site-header-actions > * {
   white-space: nowrap;
 }
+/* Back slot after the nav (#756 consistency): a page's back link
+ * (Map Games, All subjects) must never shift the nav items, so it
+ * rides between nav and actions instead of before the nav. */
+.site-header-back { order: 2; margin-left: auto; display: inline-flex; min-width: 0; }
+/* Row gap already spaces back from actions; an extra margin here
+ * double-counted it and pushed GeoDetective's slim cluster 30px
+ * past the bar at 360px (scrollWidth 370, measured). The slot also
+ * stays shrinkable (min-width 0): the back label wraps narrower on
+ * phones instead of forcing the actions off-bar. */
+.site-header[data-has-back="true"] .site-header-actions { margin-left: 0; }
 .site-header {
   /* Frozen bar (PR 529 Part 2, N1 — owner-approved Phase A mocks):
    * the ONE shell header sticks to the top of the viewport on every
@@ -2301,7 +2316,19 @@ div.first-visit-queue-overlay.first-visit-queue-modal {
    * content never shows through the bar while it rides over it. */
   position: sticky;
   top: 0;
-  background: var(--bg, var(--atlas-bg-1));
+  /* ONE header geometry on every page (#756 consistency cure): the
+   * bar breaks out of its page column to the same centred width
+   * everywhere (1240px, 20px gutters), so brand, nav items, JOIN
+   * and the dropdown panels sit at identical x/width on Home, a
+   * narrow text page and the board alike. Before this the header
+   * inherited each column's width (536–1240px measured at 1280px):
+   * on narrow pages the nav ran under the JOIN pill and off the
+   * bar, and PLAY panels changed width page to page. The margin
+   * centres the bar on its column's centre, which is the viewport
+   * centre on every shell page. */
+  width: min(1240px, calc(100vw - 40px));
+  margin-left: calc(50% - min(620px, calc(50vw - 20px)));
+  background: #fdfbf3;
   border-bottom: 1px solid var(--atlas-card-line);
   z-index: var(--z-header);
   min-height: var(--header-height);
@@ -2396,16 +2423,18 @@ body:has(> header.site-header) {
 .site-header[data-sticky="true"] {
   position: sticky;
   top: 0;
-  background: var(--bg, var(--atlas-bg-1));
+  background: #fdfbf3;
 }
 .mode-screen:not(.why-learn-screen) .site-header[data-sticky="true"] {
-  background: var(--atlas-bg-1);
+  background: #fdfbf3;
 }
 /* Map variant (PR 3 Step 2): the header floats over the map on the
    shared game-chrome surface instead of the page's cream. */
 .site-header[data-variant="map"] {
-  background: var(--game-chrome-bg);
-  border-bottom: 1px solid var(--game-chrome-line);
+  /* Same cream bar as every page (#756 consistency); the variant
+   * name stays for callers, the surface no longer drifts. */
+  background: #fdfbf3;
+  border-bottom: 1px solid var(--atlas-card-line);
 }
 .site-header-nav-icon {
   display: inline-flex;
@@ -2501,7 +2530,16 @@ body:has(> header.site-header) {
     padding: 0;
   }
 }
+/* The Menu drawer is an overlay too (#756): absolute under the
+   header, container-aligned, so opening it never pushes the page
+   down. The header is sticky (a positioned ancestor), so top: 100%
+   lands it just under the bar. */
 .site-header-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: var(--z-menu);
   flex-direction: column;
   align-items: stretch;
   gap: 4px;
@@ -2509,7 +2547,8 @@ body:has(> header.site-header) {
   border: 1px solid var(--atlas-card-line);
   border-radius: 18px;
   padding: 8px;
-  margin-top: 8px;
+  max-height: calc(100dvh - var(--header-height) - 24px);
+  overflow-y: auto;
 }
 .site-header-panel .site-header-nav-link {
   display: flex;
@@ -2518,18 +2557,11 @@ body:has(> header.site-header) {
   width: 100%;
   text-align: left;
 }
-/* The More panel (TD-06.16): unlike the menu panel it lives inside
- * the nav row, so it hangs below the header as an overlay instead
- * of pushing the page down. The header is sticky (a positioned
- * ancestor), so top: 100% lands it just under the bar. */
+/* The More panel (TD-06.16) lives inside the nav row in the DOM but
+ * shares the drawer's overlay geometry above: the header is the
+ * positioned ancestor either way. */
 .site-header-more-panel {
   display: flex;
-  position: absolute;
-  top: 100%;
-  left: 16px;
-  right: 16px;
-  z-index: var(--z-menu);
-  margin-top: 8px;
 }
 /* Cream drawer on Home (TD-06.16): the menu and More panels ride
  * the home card surface, matching the cream header bar from commit
@@ -2538,53 +2570,65 @@ body:has(> header.site-header) {
   background: var(--hv5-card);
   border-color: var(--hv5-line);
 }
-/* Home nav mega menu (FW-09.9, owner-approved mockup 2026-12-16):
- * PLAY / GROWN-UPS tap-open panels render in flow below the header,
- * pushing the hero down — never covering the heading or JOIN.
+/* Nav dropdowns (FW-09.9 tiles; #756 overlay, owner-approved mockup
+ * 2026-12-18): PLAY / GROWN-UPS tap-open panels hang below the
+ * header as an overlay — the page never moves. PLAY spans the
+ * container; GROWN-UPS is right-aligned at its tile-column width.
  * Tiles are big tap targets (>=52px); the open toggle carries the
- * brass underline from the mockup. */
-.home-nav-toggle[data-open="true"] {
+ * brass pill. Motion is transform/opacity only. */
+.nav-dropdown-toggle[data-open="true"] {
   color: var(--hv5-brown, var(--atlas-brass-text));
   background: rgba(138, 109, 47, 0.14);
   border-radius: 999px;
 }
-.home-nav-toggle[data-open="true"] .home-nav-chevron {
+.nav-dropdown-toggle[data-open="true"] .nav-dropdown-chevron {
   transform: rotate(180deg);
 }
-.home-nav-chevron {
+.nav-dropdown-chevron {
   font-size: 10px;
   line-height: 1;
   transition: transform 160ms ease-out;
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-nav-chevron { transition: none; }
+  .nav-dropdown-chevron { transition: none; }
 }
-.home-nav-panel {
-  background: var(--hv5-card, var(--atlas-card));
+.nav-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: var(--z-menu);
+  background: #fdfbf3;
   border: 1px solid var(--hv5-line, var(--atlas-card-line));
-  border-top: none;
-  border-radius: 0 0 18px 18px;
+  border-radius: 18px;
   box-shadow: 0 18px 40px rgba(90, 65, 30, 0.14);
   padding: 22px 26px;
-  margin-bottom: 18px;
-  animation: home-nav-panel-in 160ms ease-out;
+  max-height: calc(100dvh - var(--header-height) - 24px);
+  overflow-y: auto;
+  animation: nav-dropdown-panel-in 160ms ease-out;
 }
-@keyframes home-nav-panel-in {
+.nav-dropdown-toggle:focus-visible,
+.nav-dropdown-tile:focus-visible {
+  outline: 3px solid var(--atlas-brass-text);
+  outline-offset: 2px;
+}
+@keyframes nav-dropdown-panel-in {
   from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-nav-panel { animation: none; }
+  .nav-dropdown-panel { animation: none; }
 }
-.home-nav-panel-grownups {
+.nav-dropdown-panel-grownups {
+  left: auto;
   width: min(420px, 100%);
 }
-.home-nav-cols {
+.nav-dropdown-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px;
 }
-.home-nav-panel-heading {
+.nav-dropdown-panel-heading {
   font-family: var(--font-atlas-body);
   font-size: 11px;
   font-weight: 700;
@@ -2592,7 +2636,7 @@ body:has(> header.site-header) {
   color: var(--hv5-brown, var(--atlas-brass-text));
   margin: 0 0 12px;
 }
-.home-nav-tile {
+.nav-dropdown-tile {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -2609,47 +2653,47 @@ body:has(> header.site-header) {
   text-decoration: none;
   cursor: pointer;
 }
-.home-nav-tile:hover {
+.nav-dropdown-tile:hover {
   border-color: var(--hv5-brown, var(--atlas-brass-text));
 }
-.home-nav-tile:disabled {
+.nav-dropdown-tile:disabled {
   cursor: default;
   opacity: 0.55;
 }
-.home-nav-tile-icon {
+.nav-dropdown-tile-icon {
   font-size: 24px;
   line-height: 1;
   flex: none;
 }
-.home-nav-tile-text {
+.nav-dropdown-tile-text {
   display: flex;
   flex-direction: column;
 }
-.home-nav-tile-title {
+.nav-dropdown-tile-title {
   font-size: 17px;
   font-weight: 700;
 }
-.home-nav-tile-sub {
+.nav-dropdown-tile-sub {
   font-family: var(--font-atlas-body);
   font-size: 12px;
   color: var(--hv5-ink-soft, var(--fg));
 }
-.home-nav-subjects {
+.nav-dropdown-subjects {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-.home-nav-subjects .home-nav-tile {
+.nav-dropdown-subjects .nav-dropdown-tile {
   margin-bottom: 0;
   min-height: 52px;
 }
 @media (max-width: 819.5px) {
-  .home-nav-cols { grid-template-columns: 1fr; }
-  .home-nav-panel { padding: 18px 16px; }
-  .home-nav-panel-grownups { max-width: none; }
+  .nav-dropdown-cols { grid-template-columns: 1fr; }
+  .nav-dropdown-panel { padding: 18px 16px; }
+  .nav-dropdown-panel-grownups { width: 100%; }
 }
 @media (max-width: 430px) {
-  .home-nav-subjects { grid-template-columns: 1fr; }
+  .nav-dropdown-subjects { grid-template-columns: 1fr; }
 }
 /* The Menu button shows below 820px (TD-06.16), and at any width where
  * the container-fit collapse sets data-nav-collapsed="true" (see the

@@ -301,6 +301,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.blackbox-nav-shell": "FW-09.13",
         "prod-live.nav-every-screen": "FW-09.14",
         "prod-live.ring-label-world-clamp": "FW-09.15",
+        "prod-live.nav-dropdown-cure": "FW-09.16",
         "opera-reviews.review-742": "TD-18.1",
         "opera-reviews.review-744": "TD-18.2",
         "opera-reviews.review-745": "TD-18.3",
@@ -337,6 +338,13 @@ describe("loadSnapshot (schema v2)", () => {
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
     assert.equal(new Set(nums).size, nums.length);
+    const navCure = snap.subtasks.find((s) => s.id === "prod-live.nav-dropdown-cure");
+    assert.equal(navCure?.owner, "chrome");
+    assert.equal(navCure?.col, "In progress");
+    assert.deepEqual(
+      navCure?.prs.map((pr) => [pr.number, pr.role]),
+      [[759, "closes"]],
+    );
     const claim = snap.subtasks.find((s) => s.id === "edge-builds.claim-751");
     assert.equal(claim?.owner, "edge");
     assert.equal(claim?.col, "In review");
