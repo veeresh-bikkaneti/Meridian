@@ -648,6 +648,19 @@ describe("desk", () => {
       "alpha-watcher", "alpha-viewer", "alpha-reader", "alpha-listener",
       "alpha-spectator", "alpha-audience", "alpha-position", "alpha-spot",
       "alpha-site", "alpha-area", "alpha-zone", "alpha-region",
+      "alphanobody", "alphaunknown", "alphahelper", "alphaobserver",
+      "alphareviewer", "alphaoperator", "alphaanybody", "alphasomeone",
+      "alphaanywhere", "alphawatcher", "alphaviewer", "alphanobodies",
+      "nobodyalpha", "unknownalpha", "helperalpha", "revieweralpha",
+      "operatoralpha", "alphatester", "alphareview", "testeralpha",
+      "reviewalpha", "worker", "workers", "employee", "employees",
+      "onlooker", "bystander", "passerby", "passersby", "newcomer",
+      "outsider", "insider", "coder", "programmer", "creator", "maker",
+      "player", "gamer", "student", "teacher", "parent",
+      "seat", "lane", "column", "board", "desk", "card",
+      "alpha-worker", "alpha-onlooker", "alpha-seat", "alpha-card",
+      "alpha-board", "worker-alpha", "seat-alpha", "alphaworker",
+      "alphaworkers", "workeralphabeta",
     ];
     const info = pull({ headSha: "efa24b6ccc", labels: ["C:Alpha"] });
     for (const word of generic) {
@@ -802,21 +815,21 @@ describe("desk", () => {
       storyTotal: 0,
       runsUnavailable: false,
       statusOnlyHidden: 5,
-      hiddenSeats: ["seatm", "seatn", "seato"],
+      hiddenSeats: ["dockm", "dockn", "docko"],
     });
     assert.equal(desk.seats[0]?.seat, "Default");
     assert.equal(desk.seats[0]?.blocked, 12);
     assert.equal(desk.unseatedBlocked, 12);
     assert.equal(desk.blocked.length + desk.blockedMore, 0);
     assert.equal(desk.statusOnlyHidden, 5);
-    assert.deepEqual(desk.hiddenSeats, ["seatm", "seatn", "seato"]);
+    assert.deepEqual(desk.hiddenSeats, ["dockm", "dockn", "docko"]);
   });
 
   it("scopes the hidden-seats note to the seat filter", () => {
-    const hidden = ["seatm", "seatn", "seato"];
+    const hidden = ["dockm", "dockn", "docko"];
     assert.deepEqual(scopeHiddenSeats(hidden, "all"), hidden);
     assert.deepEqual(scopeHiddenSeats(hidden, "alpha"), []);
-    assert.deepEqual(scopeHiddenSeats(hidden, "seatn"), ["seatn"]);
+    assert.deepEqual(scopeHiddenSeats(hidden, "dockn"), ["dockn"]);
   });
 
   it("board styles keep targets, contrast, and small lanes reachable", () => {

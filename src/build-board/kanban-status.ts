@@ -239,6 +239,13 @@ export const NON_SEAT_WORDS = new Set([
   "lady", "gentleman", "gentlemen", "personage", "character",
   "figure", "crowd", "public", "community", "society",
   "population",
+  // Work, school, and bystander words, plus the board's own
+  // furniture, name no seat either: "worker seat" and
+  // "alpha-seat" discharge nobody.
+  "worker", "employee", "onlooker", "bystander", "passerby", "passersby",
+  "newcomer", "outsider", "insider", "coder", "programmer",
+  "creator", "maker", "player", "gamer", "student", "teacher",
+  "parent", "seat", "lane", "column", "board", "desk", "card",
 ]);
 
 /**
@@ -279,6 +286,33 @@ function genericSegment(segment: string): boolean {
     || GENERIC_JOINED.test(segment);
 }
 
+// Removing the hyphen must not escape the segment rule:
+// alphanobody and nobodyalpha name nobody just as alpha-nobody
+// does. So the joined form is segmented against the reserved
+// stems themselves — any reserved stem of four or more letters
+// found anywhere inside a longer joined form fails closed,
+// plural stem included (nobodies carries nobodi). Short stems
+// stay segment-only, so a name merely containing "her" or "man"
+// is untouched. The pinned exceptions are exact: the joined
+// forms of game-tester and code-review, whose tails the segment
+// rule already allows; any other joined tester/review compound
+// (alphatester, reviewalpha) stays generic.
+const JOINED_STEMS = [...NON_SEAT_WORDS]
+  .filter((word) => /^[a-z]{4,}$/.test(word)
+    && !LEGIT_TAIL_SEGMENTS.has(word) && word !== "test" && word !== "tests")
+  .flatMap((word) => (word.endsWith("y") ? [word, `${word.slice(0, -1)}i`] : [word]));
+const LEGIT_JOINED = new Set(["gametester", "codereview"]);
+
+function joinedGeneric(joined: string, hyphenated: boolean): boolean {
+  if (LEGIT_JOINED.has(joined)) return false;
+  // Hyphenated tester/review tails are judged by the segment
+  // rule below; one joined segment carrying them is generic.
+  if (!hyphenated && /(?:tester|review)/.test(joined)) return true;
+  return JOINED_STEMS.some(
+    (stem) => joined.length > stem.length && joined.includes(stem),
+  );
+}
+
 export function isSeatKey(key: string): boolean {
   if (!/^[a-z]+(?:-[a-z]+)*$/.test(key)) return false;
   // Hyphen compounds of reserved words stay reserved: every-one,
@@ -290,6 +324,7 @@ export function isSeatKey(key: string): boolean {
   if (joined.endsWith("else") && reservedForm(joined.slice(0, -4))) return false;
   if (GENERIC_SUFFIX.test(joined) || REFLEXIVE.test(joined)) return false;
   if (GENERIC_JOINED.test(joined)) return false;
+  if (joinedGeneric(joined, key.includes("-"))) return false;
   const segments = key.split("-");
   if (segments.length < 2) return true;
   // Any generic segment, head, middle, or tail, names nobody in

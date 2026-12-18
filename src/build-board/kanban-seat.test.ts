@@ -425,7 +425,7 @@ describe("seat lanes and status-only cards", () => {
     assert.equal(MAX_STATUS_ONLY, 20);
     assert.equal(MAX_STATUS_SCAN_ATTEMPTS, 32);
     assert.equal(MAX_STATUS_OBJECT_BYTES, 4_000);
-    const lanes = seatLanes(Array.from({ length: 20 }, (_, i) => `seat${"abcdefghijklmnopqrst"[i]}`));
+    const lanes = seatLanes(Array.from({ length: 20 }, (_, i) => `dock${"abcdefghijklmnopqrst"[i]}`));
     assert.equal(lanes.length, 13);
     const many = Array.from({ length: 12 }, (_, i) =>
       `STATUS: {"num":"TD-08.${i + 1}","seat":"chrome","status":"review"}`).join("\n");
@@ -522,6 +522,19 @@ describe("seat lanes and status-only cards", () => {
       "alpha-watcher", "alpha-viewer", "alpha-reader", "alpha-listener",
       "alpha-spectator", "alpha-audience", "alpha-position", "alpha-spot",
       "alpha-site", "alpha-area", "alpha-zone", "alpha-region",
+      "alphanobody", "alphaunknown", "alphahelper", "alphaobserver",
+      "alphareviewer", "alphaoperator", "alphaanybody", "alphasomeone",
+      "alphaanywhere", "alphawatcher", "alphaviewer", "alphanobodies",
+      "nobodyalpha", "unknownalpha", "helperalpha", "revieweralpha",
+      "operatoralpha", "alphatester", "alphareview", "testeralpha",
+      "reviewalpha", "worker", "workers", "employee", "employees",
+      "onlooker", "bystander", "passerby", "passersby", "newcomer",
+      "outsider", "insider", "coder", "programmer", "creator", "maker",
+      "player", "gamer", "student", "teacher", "parent",
+      "seat", "lane", "column", "board", "desk", "card",
+      "alpha-worker", "alpha-onlooker", "alpha-seat", "alpha-card",
+      "alpha-board", "worker-alpha", "seat-alpha", "alphaworker",
+      "alphaworkers", "workeralphabeta",
     ];
     for (const seat of generic) {
       assert.equal(
@@ -540,6 +553,12 @@ describe("seat lanes and status-only cards", () => {
       seatLanes(["beta", "game-tester", "code-review"]).map((lane) => lane.key),
       ["", "beta", "code-review", "game-tester"],
     );
+    // Board owners stay seats under the joined-stem rule.
+    assert.deepEqual(
+      seatLanes(["opera", "chrome", "firefox", "grok", "edge", "grok-edge"])
+        .map((lane) => lane.key),
+      ["", "chrome", "edge", "firefox", "grok", "grok-edge", "opera"],
+    );
     for (const seat of [
       "tester-alpha", "alpha-tester-beta", "review-alpha", "alpha-review-beta",
     ]) {
@@ -548,25 +567,25 @@ describe("seat lanes and status-only cards", () => {
   });
 
   it("names seats past the lane cap instead of dropping them", () => {
-    const seats = Array.from({ length: 15 }, (_, i) => `seat${"abcdefghijklmno"[i]}`);
+    const seats = Array.from({ length: 15 }, (_, i) => `dock${"abcdefghijklmno"[i]}`);
     const board = seatLaneBoard(seats);
     assert.equal(board.lanes.length, 13);
     assert.equal(board.lanes[0].key, "");
     assert.deepEqual(
       board.hidden.map((seat) => seat.key),
-      ["seatm", "seatn", "seato"],
+      ["dockm", "dockn", "docko"],
     );
     assert.deepEqual(
       board.hidden.map((seat) => seat.label),
-      ["seatm", "seatn", "seato"],
+      ["dockm", "dockn", "docko"],
     );
     // Duplicates and generic words never consume a lane slot.
-    const mixed = seatLaneBoard([...seats.slice(0, 12), "seata", "nobody", "unknown"]);
+    const mixed = seatLaneBoard([...seats.slice(0, 12), "docka", "nobody", "unknown"]);
     assert.equal(mixed.lanes.length, 13);
     assert.deepEqual(mixed.hidden, []);
     // Order in does not choose who hides: key order decides.
     const reversed = seatLaneBoard([...seats].reverse());
-    assert.deepEqual(reversed.hidden.map((seat) => seat.key), ["seatm", "seatn", "seato"]);
+    assert.deepEqual(reversed.hidden.map((seat) => seat.key), ["dockm", "dockn", "docko"]);
   });
 
   it("reports status-only cards the cap held back", () => {
