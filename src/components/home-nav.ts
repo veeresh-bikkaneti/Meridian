@@ -21,6 +21,7 @@
 import {
   createElement,
   useCallback,
+  useLayoutEffect,
   useRef,
   useState,
   type MouseEvent as ReactMouseEvent,
@@ -208,6 +209,31 @@ export function HomeNavPanel({
 }) {
   const panelRef = useRef<HTMLElement>(null);
   usePanelTrap(openMenu !== null, panelRef, onClose);
+  /* Anchor the grown-ups panel to its trigger (FW-09.14): left edge
+   * = trigger left, right edge clamped inside the column with a
+   * 16px margin. Measured, never margin-left:auto (that detached
+   * the panel under JOIN). PLAY stays the full-width mega panel. */
+  useLayoutEffect(() => {
+    if (openMenu !== "grownups") return;
+    const anchor = () => {
+      const panel = panelRef.current;
+      const parent = panel?.parentElement;
+      const toggle = [...document.querySelectorAll<HTMLElement>('[data-testid="nav-grownups-button"]')]
+        .find((el) => el.getClientRects().length > 0);
+      if (!panel || !parent || !toggle) return;
+      panel.style.marginLeft = "0px";
+      const parentBox = parent.getBoundingClientRect();
+      const padLeft = parseFloat(getComputedStyle(parent).paddingLeft) || 0;
+      const padRight = parseFloat(getComputedStyle(parent).paddingRight) || 0;
+      const contentWidth = parentBox.width - padLeft - padRight;
+      const wanted = toggle.getBoundingClientRect().left - parentBox.left - padLeft;
+      const max = Math.max(0, contentWidth - panel.offsetWidth - 16);
+      panel.style.marginLeft = `${Math.min(Math.max(0, wanted), max)}px`;
+    };
+    anchor();
+    window.addEventListener("resize", anchor);
+    return () => window.removeEventListener("resize", anchor);
+  }, [openMenu]);
   if (openMenu === null) return null;
 
   if (openMenu === "grownups") {
