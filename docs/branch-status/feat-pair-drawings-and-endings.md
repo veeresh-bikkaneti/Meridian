@@ -104,3 +104,26 @@ Current state (2026-12-18, supersedes stale lines above):
   FW-09.10 stays In progress/firefox/#741, never Done.
   Proof holds still owed: CI exact head, chrome+opera re-review,
   third-party executed visual/audible. Dark detectivePair=false.
+- Edge [review] 7852828676/[blackbox] 7852831349 P1.2 cure round:
+  finite-motion + dark guards rebuilt on real parsers already in
+  the dependency tree (lightningcss for CSS, TypeScript AST for
+  imports; no new dependency). Cascade order (shorthand/longhand,
+  !important), case/whitespace/function timing forms (var/env/
+  clamp/max/calc fail closed or resolve), -webkit-, exponent
+  times/counts, escaped identifiers, nested @media/style rules,
+  braces-in-strings, pseudo co-match merge, animation-timeline/
+  range and transition bounds all sabotage-pinned; dark scan
+  catches template/concat/comment/query/variable/require
+  specifiers and non-TS surfaces, ignores type-only imports.
+  P2 over-bite cured (@keyframes infinite name, import type).
+  Ticketed residuals, NOT claimed closed (owner decision owed):
+  (a) cross-selector co-match duration x count across different
+  selectors matching one DOM element — static guard proves
+  per-selector spans only; closing it needs a DOM-aware check.
+  (b) import specifiers built at runtime with no literal pair
+  text in the file (char codes/decoding). (c) WAAPI/inline-style
+  motion asserted absent in pair components only, not app-wide.
+  Proof holds still owed: CI terminal green exact head incl.
+  detective-gate, chrome+opera+edge re-review, third-party
+  executed visual/audible, Veeresh merge word. Ready for review
+  only, NOT merge-ready.

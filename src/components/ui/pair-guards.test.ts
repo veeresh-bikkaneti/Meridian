@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { transform } from "lightningcss";
+import ts from "typescript";
 const here = dirname(fileURLToPath(import.meta.url));
 const read = (f: string) => readFileSync(join(here, f), "utf8");
 /** Static guards for motion/voice/layout invariants that unit
@@ -11,158 +13,313 @@ const read = (f: string) => readFileSync(join(here, f), "utf8");
  * in a reserved strip (map shrinks, summary dialog reserves it);
  * one voice via claimVoice. */
 
-/** Minimal CSS rule parser for the finite-motion guard (edge
- * addendum P1.3): string-presence guards were evadable by reorder,
- * multiline selectors and longhand properties. This parses rules
- * (comments stripped, @media/@keyframes bodies flattened in source
- * order), splits selector lists and declaration lists, and resolves
- * shorthand + longhand animation timing per rule. */
-type CssRule = { selectors: string[]; decls: Map<string, string>; raw: [string, string][]; order: number };
-const important = (v: string) => /!important\s*$/.test(v);
-/** Cascade-set one declaration: !important beats a later plain
- * duplicate (edge P1.4 duplicate-!important evasion). */
-function setDecl(decls: Map<string, string>, prop: string, value: string) {
-  const prev = decls.get(prop);
-  if (prev && important(prev) && !important(value)) return;
-  decls.set(prop, value);
+/** Finite-motion guard (edge P1.2 cure): real CSS parser
+ * (lightningcss, already a direct dependency) instead of regex.
+ * Scope, honestly: this proves every animation/transition span
+ * <5s for each selector (same selector merged in cascade order,
+ * pseudo-stripped variants merged too) in the pair stylesheet.
+ * It does NOT prove cross-selector co-match combinations (two
+ * different selectors matching one element in the real DOM) or
+ * WAAPI/inline-style motion; those residuals are ticketed in
+ * docs/branch-status/feat-pair-drawings-and-endings.md, not
+ * claimed closed here. Unresolvable timing (var/env/attr/unparsed
+ * animation or transition declarations) fails closed. */
+type Decl = { property: string; value: unknown; important: boolean };
+type CssRule = { selectors: string[]; decls: Map<string, string>; raw: Decl[]; order: number };
+const rec = (v: unknown): Record<string, unknown> =>
+  (typeof v === "object" && v !== null ? v : {}) as Record<string, unknown>;
+const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+const str = (v: unknown): string => (typeof v === "string" ? v : "");
+function selectorText(sel: unknown): string {
+  return arr(sel).map((c) => {
+    const o = rec(c);
+    switch (o.type) {
+      case "class": return `.${str(o.name)}`;
+      case "id": return `#${str(o.name)}`;
+      case "type": return str(o.name);
+      case "universal": return "*";
+      case "nesting": return "&";
+      case "attribute": {
+        const op = rec(o.operation);
+        return op.operator === "equal" ? `[${str(o.name)}="${str(op.value)}"]` : `[${str(o.name)}]`;
+      }
+      case "pseudo-class": return `:${str(o.kind)}`;
+      case "pseudo-element": return `::${str(o.kind)}`;
+      case "combinator":
+        return o.value === "descendant" ? " " : o.value === "child" ? " > "
+          : o.value === "next-sibling" ? " + " : " ~ ";
+      default: return "";
+    }
+  }).join("").trim();
 }
 function parseCssRules(cssText: string): CssRule[] {
-  const text = cssText.replace(/\/\*[\s\S]*?\*\//g, "");
   const rules: CssRule[] = [];
   let order = 0;
-  const walk = (chunk: string) => {
-    let i = 0;
-    while (i < chunk.length) {
-      const open = chunk.indexOf("{", i);
-      if (open < 0) return;
-      const prelude = chunk.slice(i, open).trim().split(";").pop()!.trim();
-      let depth = 1; let j = open + 1;
-      while (j < chunk.length && depth > 0) {
-        if (chunk[j] === "{") depth += 1;
-        else if (chunk[j] === "}") depth -= 1;
-        j += 1;
+  const push = (selectors: string[], block: unknown) => {
+    const b = rec(block);
+    const raw: Decl[] = [
+      ...arr(b.declarations).map((d) => ({ ...rec(d), important: false }) as Decl),
+      ...arr(b.importantDeclarations).map((d) => ({ ...rec(d), important: true }) as Decl),
+    ];
+    const decls = new Map<string, string>();
+    for (const d of raw) {
+      if (d.property === "animation") {
+        decls.set("animation", arr(d.value).map((a) => str(rec(rec(a).name).value) || "none").join(","));
       }
-      const body = chunk.slice(open + 1, j - 1);
-      if (prelude.startsWith("@")) {
-        // Flatten every grouping at-rule (@media/@supports/@layer/
-        // @container/@scope/...): hiding a rule inside one must not
-        // evade the guard. Keyframes/font-face bodies hold no
-        // element animation declarations.
-        if (!/^@(keyframes|font-face|page|property)\b/.test(prelude) && body.includes("{")) walk(body);
-      } else if (prelude) {
-        const decls = new Map<string, string>();
-        const raw: [string, string][] = [];
-        // Declarations outside any nested rule (CSS nesting).
-        const flat = body.replace(/[^{}]*\{[^{}]*\}/g, "");
-        for (const part of flat.split(";")) {
-          const colon = part.indexOf(":");
-          if (colon > 0) {
-            const prop = part.slice(0, colon).trim();
-            const value = part.slice(colon + 1).trim();
-            raw.push([prop, value]);
-            setDecl(decls, prop, value);
-          }
-        }
-        rules.push({ selectors: prelude.split(",").map((x) => x.trim().replace(/\s+/g, " ")), decls, raw, order: order++ });
-        if (body.includes("{")) walk(body);
-      }
-      i = j;
     }
+    rules.push({ selectors, decls, raw, order: order++ });
   };
-  walk(text);
+  // Throws on invalid CSS: fail closed, never silently skip.
+  transform({
+    filename: "pair-guards.css",
+    code: Buffer.from(cssText),
+    visitor: {
+      Rule(rule) {
+        const r = rec(rule);
+        const v = rec(r.value);
+        if (r.type === "style") push(arr(v.selectors).map(selectorText), v.declarations);
+        else if (r.type === "nested-declarations") push([`&nested-${order}`], v.declarations);
+        // @media/@supports/@layer/@container style rules are visited
+        // as their own style rules; @keyframes bodies hold no element
+        // animation (a keyframes named "infinite" is a name, not a
+        // count) and are not element rules.
+      },
+    },
+  });
   return rules;
 }
-const splitTopLevel = (value: string): string[] => {
-  const out: string[] = []; let depth = 0; let cur = "";
-  for (const ch of value) {
-    if (ch === "(") depth += 1;
-    if (ch === ")") depth -= 1;
-    if (ch === "," && depth === 0) { out.push(cur.trim()); cur = ""; } else cur += ch;
-  }
-  if (cur.trim()) out.push(cur.trim());
-  return out;
+const timeS = (t: unknown): number => {
+  const o = rec(t);
+  const n = typeof o.value === "number" ? o.value : Number.NaN;
+  return o.type === "milliseconds" ? n / 1000 : n;
 };
-const timeS = (tok: string): number | null => {
-  const m = tok.trim().replace(/!important\s*$/, "").match(/^(-?[\d.]+)(ms|s)$/);
-  return m ? Number(m[1]) * (m[2] === "ms" ? 0.001 : 1) : null;
+const nameOf = (n: unknown): string => {
+  const o = rec(n);
+  return o.type === "none" ? "none" : str(o.value) || "none";
 };
-/** Total animated span (delay + duration x iterations) for every
- * animation a (per-selector merged) rule declares. Every raw
- * animation* declaration is scanned, winner or not: infinite,
- * var()/calc() timing (statically unresolvable) anywhere fails.
- * Longhand timing must sit in the same merged selector as the
- * shorthand/name it modifies, so a separate-rule or cross-selector
- * override cannot stretch a span unseen. */
-function animationSpans(rule: CssRule): number[] {
-  const where = rule.selectors.join(",");
-  for (const [prop, value] of rule.raw) {
-    if (!prop.startsWith("animation")) continue;
-    assert.ok(!/\binfinite\b/.test(value), `infinite ${prop}: ${where} { ${value} }`);
-    assert.ok(!/\b(var|calc)\s*\(/.test(value), `unresolvable ${prop} timing: ${where} { ${value} }`);
-  }
-  const list = (prop: string) => {
-    const v = rule.decls.get(prop);
-    return v ? splitTopLevel(v.replace(/!important\s*$/, "")) : null;
-  };
-  const durations = list("animation-duration");
-  const delays = list("animation-delay");
-  const counts = list("animation-iteration-count");
-  const shorthand = rule.decls.get("animation");
-  const name = rule.decls.get("animation-name");
-  if ((durations || delays || counts) && !shorthand && !(name && name !== "none")) {
-    assert.fail(`orphan animation longhand (no shorthand/name in same selector): ${where}`);
-  }
-  const pick = <T,>(arr: T[] | null, k: number) => (arr ? arr[k % arr.length] : undefined);
-  const spans: number[] = [];
-  const bases: { duration: number; delay: number; count: number }[] = [];
-  if (shorthand) {
-    for (const single of splitTopLevel(shorthand.replace(/!important\s*$/, ""))) {
-      const toks = single.replace(/\([^)]*\)/g, " ").split(/\s+/).filter(Boolean);
-      if (toks.includes("none")) { bases.push({ duration: 0, delay: 0, count: 1 }); continue; }
-      const times = toks.map(timeS).filter((t): t is number => t !== null);
-      const nums = toks.filter((t) => /^[\d.]+$/.test(t)).map(Number);
-      bases.push({ duration: times[0] ?? 0, delay: Math.max(times[1] ?? 0, 0), count: nums[0] ?? 1 });
+/** Effective spans for one merged selector. Declarations apply in
+ * cascade order (all normal in source order, then all !important
+ * in source order): a shorthand resets every longhand list, a
+ * longhand replaces its own list — so longhand-before-shorthand
+ * and !important-shorthand-vs-plain-longhand resolve as browsers
+ * do. Any infinite count, scroll/view timeline, animation-range,
+ * or unparsed (var/env/...) animation/transition declaration
+ * fails wherever it appears, winner or not. */
+function assertMergedFinite(sel: string, decls: Decl[]): number {
+  let names: string[] | null = null;
+  let durations: number[] = []; let delays: number[] = []; let counts: number[] = [];
+  let tProps: string[] | null = null;
+  let tDurations: number[] = []; let tDelays: number[] = [];
+  const ordered = [...decls.filter((d) => !d.important), ...decls.filter((d) => d.important)];
+  for (const d of ordered) {
+    const prop = d.property;
+    if (prop === "unparsed") {
+      const id = str(rec(rec(d.value).propertyId).property);
+      assert.ok(!/^(animation|transition|all\b)/.test(id),
+        `unresolvable ${id} timing (var/env/global keyword): ${sel}`);
+      continue;
     }
-  } else if (name && name !== "none") {
-    for (const _n of splitTopLevel(name)) bases.push({ duration: 0, delay: 0, count: 1 });
-  }
-  bases.forEach((base, k) => {
-    // Longhands override shorthand/name timing (same merged selector).
-    const d = pick(durations, k); const dl = pick(delays, k); const c = pick(counts, k);
-    const duration = d !== undefined ? timeS(d) : base.duration;
-    const delay = dl !== undefined ? timeS(dl) : base.delay;
-    const count = c !== undefined ? Number(c) : base.count;
-    assert.ok(duration !== null && delay !== null && Number.isFinite(count),
-      `unparseable animation timing: ${where}`);
-    spans.push(Math.max(delay!, 0) + duration! * count);
-  });
-  return spans;
-}
-/** Finite-motion guard over a stylesheet: rules merged per selector
- * in source order (separate-rule longhands combine), every span
- * <5s. Returns the animated-span count so callers can prove the
- * guard actually saw animations. */
-function assertFiniteCss(cssText: string): number {
-  const merged = new Map<string, CssRule>();
-  for (const rule of parseCssRules(cssText)) {
-    for (const sel of rule.selectors) {
-      let m = merged.get(sel);
-      if (!m) { m = { selectors: [sel], decls: new Map(), raw: [], order: rule.order }; merged.set(sel, m); }
-      for (const [prop, value] of rule.raw) { m.raw.push([prop, value]); setDecl(m.decls, prop, value); }
-    }
+    if (prop === "all") {
+      assert.ok(!/^(inherit|revert)/.test(str(d.value)), `all:${str(d.value)} could inherit motion: ${sel}`);
+    } else if (prop === "animation") {
+      const list = arr(d.value).map(rec);
+      names = list.map((a) => nameOf(a.name));
+      durations = list.map((a) => timeS(a.duration));
+      delays = list.map((a) => timeS(a.delay));
+      counts = list.map((a) => {
+        const c = rec(a.iterationCount);
+        assert.notEqual(c.type, "infinite", `infinite animation: ${sel}`);
+        return typeof c.value === "number" ? c.value : 1;
+      });
+      for (const a of list) {
+        const tl = str(rec(a.timeline).type);
+        assert.ok(tl === "" || tl === "auto" || tl === "none",
+          `scroll/view animation-timeline is time-unbounded: ${sel}`);
+      }
+    } else if (prop === "animation-name") names = arr(d.value).map(nameOf);
+    else if (prop === "animation-duration") durations = arr(d.value).map(timeS);
+    else if (prop === "animation-delay") delays = arr(d.value).map(timeS);
+    else if (prop === "animation-iteration-count") {
+      counts = arr(d.value).map((c) => {
+        assert.notEqual(rec(c).type, "infinite", `infinite animation-iteration-count: ${sel}`);
+        return typeof rec(c).value === "number" ? (rec(c).value as number) : Number.NaN;
+      });
+    } else if (prop === "animation-timeline") {
+      for (const t of arr(d.value)) {
+        const tl = str(rec(t).type);
+        assert.ok(tl === "auto" || tl === "none", `scroll/view animation-timeline: ${sel}`);
+      }
+    } else if (/^animation-range/.test(prop)) {
+      assert.fail(`animation-range is scroll-driven, time-unbounded: ${sel}`);
+    } else if (prop === "transition") {
+      const list = arr(d.value).map(rec);
+      tProps = list.map((t) => str(rec(t.property).property) || "all");
+      tDurations = list.map((t) => timeS(t.duration));
+      tDelays = list.map((t) => timeS(t.delay));
+    } else if (prop === "transition-property") {
+      tProps = arr(d.value).map((t) => str(rec(t).property) || "all");
+    } else if (prop === "transition-duration") tDurations = arr(d.value).map(timeS);
+    else if (prop === "transition-delay") tDelays = arr(d.value).map(timeS);
   }
   let animated = 0;
-  for (const rule of merged.values()) {
-    for (const span of animationSpans(rule)) {
+  if (names === null) {
+    assert.ok(durations.length === 0 && delays.length === 0 && counts.length === 0,
+      `orphan animation longhand (no shorthand/name in same selector): ${sel}`);
+  } else {
+    names.forEach((name, k) => {
+      if (name === "none") return;
+      const duration = durations[k % Math.max(durations.length, 1)] ?? 0;
+      const delay = delays[k % Math.max(delays.length, 1)] ?? 0;
+      const count = counts[k % Math.max(counts.length, 1)] ?? 1;
+      assert.ok(Number.isFinite(duration) && duration >= 0 && Number.isFinite(delay)
+        && Number.isFinite(count) && count >= 0, `unparseable animation timing: ${sel}`);
+      const span = Math.max(delay, 0) + duration * count;
       if (span > 0) animated += 1;
-      assert.ok(span < 5, `${rule.selectors.join(", ")} spans ${span}s`);
+      assert.ok(span < 5, `${sel} animation ${name} spans ${span}s`);
+    });
+  }
+  // transition-property defaults to all: an orphan duration/delay
+  // longhand really applies, so it is bounded too.
+  const props = tProps ?? (tDurations.length || tDelays.length ? ["all"] : []);
+  props.forEach((property, k) => {
+    if (property === "none") return;
+    const duration = tDurations[k % Math.max(tDurations.length, 1)] ?? 0;
+    const delay = tDelays[k % Math.max(tDelays.length, 1)] ?? 0;
+    assert.ok(Number.isFinite(duration) && duration >= 0 && Number.isFinite(delay),
+      `unparseable transition timing: ${sel}`);
+    assert.ok(Math.max(delay, 0) + duration < 5,
+      `${sel} transition ${property} spans ${Math.max(delay, 0) + duration}s`);
+  });
+  return animated;
+}
+/** Finite-motion guard over a stylesheet: rules merged per
+ * selector in source order, then again with pseudo-classes/
+ * elements stripped (`.x` and `.x:hover` co-match one element).
+ * Returns the animated-span count so callers can prove the guard
+ * actually saw animations. */
+function assertFiniteCss(cssText: string): number {
+  const rules = parseCssRules(cssText);
+  const merge = (key: (sel: string) => string): Map<string, Decl[]> => {
+    const merged = new Map<string, Decl[]>();
+    for (const rule of rules) {
+      for (const sel of rule.selectors) {
+        const k = key(sel);
+        merged.set(k, [...(merged.get(k) ?? []), ...rule.raw]);
+      }
     }
+    return merged;
+  };
+  let animated = 0;
+  for (const [sel, decls] of merge((s) => s)) animated += assertMergedFinite(sel, decls);
+  for (const [sel, decls] of merge((s) => s.replace(/::?[\w-]+(\([^)]*\))?/g, ""))) {
+    assertMergedFinite(sel, decls);
   }
   return animated;
 }
 const specificity = (sel: string): number =>
   (sel.match(/\.[\w-]+/g)?.length ?? 0) + (sel.match(/\[[^\]]+\]/g)?.length ?? 0)
   + (sel.match(/:(?!:)[\w-]+/g)?.length ?? 0);
+
+/** Dark-payload import scan (edge P1.2): TypeScript AST (already a
+ * direct dependency), not regex. Static, side-effect, re-export,
+ * dynamic-import and require() specifiers are read from the AST,
+ * so comments between tokens, template literals, string concat,
+ * const-variable specifiers and ?query/#hash suffixes cannot hide
+ * a pair import; `import type` / type-only specifiers / typeof
+ * import() are type-only and correctly ignored (no runtime chunk).
+ * Residual, ticketed not claimed: specifiers built at runtime
+ * with no literal "pair" text in the file (char codes, decoding). */
+const pairSpecifier = (spec: string): string | null => {
+  const clean = spec.split(/[?#]/)[0];
+  const base = clean.split("/").pop() ?? "";
+  const m = base.match(/^(pair-host|SubjectDetectiveHost)(\.(ts|tsx|js|jsx|mjs|cjs|mts|cts))?$/);
+  return m ? m[1] : null;
+};
+function pairImportScan(rel: string, src: string): { violations: string[]; lazy: number } {
+  const violations: string[] = [];
+  let lazy = 0;
+  const kind = /\.tsx$/.test(rel) ? ts.ScriptKind.TSX
+    : /\.jsx$/.test(rel) ? ts.ScriptKind.JSX
+    : /\.js$|\.mjs$|\.cjs$/.test(rel) ? ts.ScriptKind.JS : ts.ScriptKind.TS;
+  const file = ts.createSourceFile(rel, src, ts.ScriptTarget.Latest, true, kind);
+  const env = new Map<string, string>();
+  const evaluate = (node: ts.Node): string | null => {
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
+    if (ts.isIdentifier(node)) return env.get(node.text) ?? null;
+    if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)
+      || ts.isSatisfiesExpression(node)) return evaluate(node.expression);
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+      const l = evaluate(node.left); const r = evaluate(node.right);
+      return l !== null && r !== null ? l + r : null;
+    }
+    if (ts.isTemplateExpression(node)) {
+      let out = node.head.text;
+      for (const span of node.templateSpans) {
+        const v = evaluate(span.expression);
+        if (v === null) return null;
+        out += v + span.literal.text;
+      }
+      return out;
+    }
+    return null;
+  };
+  const allowed = new Map([
+    ["components/play-loaded.tsx", "pair-host"],
+    ["components/flags/pick-flag-screen.tsx", "pair-host"],
+    ["subjects/shared/SubjectCase.tsx", "SubjectDetectiveHost"],
+  ]);
+  const check = (spec: string | null, dynamic: boolean, what: string) => {
+    if (spec === null) return;
+    if (spec.includes("pair-film") && rel !== "components/ui/pair-host.tsx") {
+      violations.push(`${rel}: pair-film ${what} "${spec}" outside pair-host (dark network)`);
+    }
+    const pair = pairSpecifier(spec);
+    if (!pair) return;
+    if (!dynamic) violations.push(`${rel}: static pair import "${spec}" (dark chunk)`);
+    else if (allowed.get(rel) !== pair) violations.push(`${rel}: non-allowlisted pair import "${spec}"`);
+    else lazy += 1;
+  };
+  const visit = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
+      const v = evaluate(node.initializer);
+      if (v !== null) env.set(node.name.text, v);
+    } else if (ts.isImportDeclaration(node)) {
+      const clause = node.importClause;
+      const typeOnly = clause?.isTypeOnly
+        || (clause?.namedBindings && ts.isNamedImports(clause.namedBindings)
+          && clause.namedBindings.elements.length > 0
+          && clause.namedBindings.elements.every((e) => e.isTypeOnly));
+      if (!typeOnly && ts.isStringLiteral(node.moduleSpecifier)) {
+        check(node.moduleSpecifier.text, false, "import");
+      }
+    } else if (ts.isExportDeclaration(node) && node.moduleSpecifier
+      && ts.isStringLiteral(node.moduleSpecifier)) {
+      const typeOnly = node.isTypeOnly
+        || (node.exportClause && ts.isNamedExports(node.exportClause)
+          && node.exportClause.elements.length > 0
+          && node.exportClause.elements.every((e) => e.isTypeOnly));
+      if (!typeOnly) check(node.moduleSpecifier.text, false, "re-export");
+    } else if (ts.isCallExpression(node)) {
+      const isImport = node.expression.kind === ts.SyntaxKind.ImportKeyword;
+      const isRequire = ts.isIdentifier(node.expression) && node.expression.text === "require";
+      if ((isImport || isRequire) && node.arguments.length > 0) {
+        check(evaluate(node.arguments[0]), isImport, isImport ? "dynamic import" : "require");
+      }
+    } else if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+      if (node.text.includes("pair-film") && rel !== "components/ui/pair-host.tsx") {
+        violations.push(`${rel}: pair-film string outside pair-host (dark network)`);
+      }
+    } else if (ts.isTemplateExpression(node) || ts.isBinaryExpression(node)) {
+      const v = evaluate(node);
+      if (v !== null && v.includes("pair-film") && rel !== "components/ui/pair-host.tsx") {
+        violations.push(`${rel}: pair-film expression outside pair-host (dark network)`);
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return { violations, lazy };
+}
 
 describe("pair guards", () => {
   const css = read("../../game/loop/detective/detective.css");
@@ -250,7 +407,7 @@ describe("pair guards", () => {
     assert.ok(!host.includes('className="pair-host-figures" key='), "figures wrapper unkeyed: buttons survive remount");
     assert.equal(host.match(/key=\{`\$\{displayMoment\}-\$\{speaking\}`\}/g)?.length, 2, "both rigs keyed for replay");
   });
-  it("finite-motion guard bites every known evasion (edge P1.4 sabotage)", () => {
+  it("finite-motion guard bites every known evasion (edge P1.2 sabotage)", () => {
     const evasions: [string, string][] = [
       ["separate-rule longhand infinite", ".x { animation: a 1s; } .x { animation-iteration-count: infinite; }"],
       ["separate-rule duration override", ".x { animation: a 1s; } .x { animation-duration: 99s; }"],
@@ -267,15 +424,79 @@ describe("pair guards", () => {
       ["orphan longhand count", ".x { animation-iteration-count: 3; }"],
       ["orphan longhand duration", ".y { animation-duration: 4.9s; }"],
       ["name/duration split rules", ".x { animation-name: a; } .x { animation-duration: 99s; }"],
+      // Edge P1.2 classes: cascade order, case/whitespace/function
+      // forms, nesting, strings, timeline/transition, pseudo co-match.
+      ["longhand before shorthand, count survives via later rule", ".x { animation-iteration-count: 3; } .x { animation: a 2s; } .x { animation-iteration-count: 3; }"],
+      ["!important longhand count beats shorthand reset", ".x { animation-iteration-count: 3 !important; animation: a 2s; }"],
+      ["!important longhand duration after shorthand", ".x { animation: a 1s; animation-duration: 99s !important; }"],
+      ["uppercase property and INFINITE", ".x { ANIMATION: a 1s INFINITE; }"],
+      ["uppercase VAR()", ".x { animation: a VAR(--d); }"],
+      ["spaced ! important", ".x { animation: a 1s infinite ! important; animation: a 1s; }"],
+      ["env() timing", ".x { animation-name: a; animation-duration: env(--d); }"],
+      ["clamp() timing", ".x { animation-name: a; animation-duration: clamp(1s, 99s, 99s); }"],
+      ["max() timing", ".x { animation: a max(1s, 99s); }"],
+      ["-webkit- prefix", ".x { -webkit-animation: a 9s infinite; }"],
+      ["exponent time", ".x { animation: a 1e1s; }"],
+      ["exponent count", ".x { animation: a 1s; animation-iteration-count: 1e1; }"],
+      ["escaped identifier property", ".x { anim\\61tion: a 9s infinite; }"],
+      ["nested @media in rule body", ".x { @media (min-width: 1px) { animation: a 9s infinite; } }"],
+      ["nested style rule", ".x { animation: a 1s; &:hover { animation: b 9s infinite; } }"],
+      ["braces in strings", '.x { content: "}"; animation: a 9s infinite; }'],
+      ["pseudo co-match count", ".x { animation: a 2s; } .x:hover { animation-name: a; animation-iteration-count: 3; }"],
+      ["animation-timeline scroll", ".x { animation: a 1s; animation-timeline: scroll(); }"],
+      ["animation-timeline in shorthand", ".x { animation: a 1s scroll(); }"],
+      ["animation-range", ".x { animation: a 1s; animation-range: 0% 100%; }"],
+      ["transition shorthand 99s", ".x { transition: all 99s; }"],
+      ["transition longhand orphan", ".x { transition-duration: 99s; }"],
+      ["-webkit-transition", ".x { -webkit-transition: all 99s; }"],
+      ["transition delay pushes span", ".x { transition: opacity 4s 2s; }"],
+      ["all: inherit", ".x { all: inherit; }"],
+      ["animation: inherit", ".x { animation: inherit; }"],
+      ["negative duration", ".x { animation: a -99s; }"],
+      ["multi-animation second span", ".x { animation: a 1s, b 2s; animation-iteration-count: 1, 3; }"],
     ];
     for (const [label, snippet] of evasions) {
       assert.throws(() => assertFiniteCss(snippet), label);
     }
-    // Legit finite shapes still pass (guard is not just always-red).
+    // Legit finite shapes still pass (guard is not just always-red),
+    // incl. P2 over-bite cures: a keyframes named "infinite" and
+    // animation-name: infinite are names, not counts.
     assert.equal(assertFiniteCss(
       ".x { animation: a 1.25s ease-in-out; animation-delay: 2.2s; animation-iteration-count: 2; }"
-      + " @media (max-width: 360px) { .y { animation: b 1s; } } .z { animation: none !important; }",
-    ), 2);
+      + " @media (max-width: 360px) { .y { animation: b 1s; } } .z { animation: none !important; }"
+      + " @keyframes infinite { from { opacity: 0; } }"
+      + " .w { animation-name: infinite; animation-duration: 1s; }"
+      + " .v { transition: opacity 0.45s; } .u { animation-duration: 99s; animation: a 1s; }",
+    ), 4);
+    // Dark-scan sabotage (AST): every specifier form must bite,
+    // type-only forms must not (P2 over-bite).
+    const darkEvasions: [string, string][] = [
+      ["static import", 'import { PairHost } from "./pair-host";'],
+      ["side-effect import", 'import "./pair-host";'],
+      ["re-export", 'export * from "./pair-host";'],
+      ["template-literal dynamic", "const m = import(`./pair-host`);"],
+      ["concat dynamic", 'const m = import("./pair-" + "host");'],
+      ["comment in dynamic", 'const m = import(/* lazy */ "./pair-host");'],
+      ["query specifier", 'import { PairHost } from "./pair-host?url";'],
+      ["variable specifier", 'const p = "./pair-host"; const m = import(p);'],
+      ["template variable specifier", 'const n = "host"; const m = import(`./pair-${n}`);'],
+      ["require", 'const m = require("./pair-host");'],
+      ["extension specifier", 'import { PairHost } from "./pair-host.tsx";'],
+      ["film string", 'const u = "assets/pair-film.mp4";'],
+      ["film concat", 'const u = "assets/pair-" + "film.mp4";'],
+    ];
+    for (const [label, snippet] of darkEvasions) {
+      assert.ok(pairImportScan("components/evil.tsx", snippet).violations.length > 0, label);
+    }
+    for (const [label, snippet] of [
+      ["import type", 'import type { PairHost } from "./pair-host";'],
+      ["type-only specifier", 'import { type PairHost } from "./pair-host";'],
+      ["typeof import", 'type M = typeof import("./pair-host");'],
+      ["export type", 'export type { PairHost } from "./pair-host";'],
+      ["commented import", '// import { PairHost } from "./pair-host";'],
+    ] as [string, string][]) {
+      assert.deepEqual(pairImportScan("components/evil.tsx", snippet).violations, [], label);
+    }
   });
   it("one voice via claimVoice, pref-gated auto-speech, self-gate", () => {
     const host = read("./pair-host.tsx");
@@ -326,39 +547,37 @@ describe("pair guards", () => {
     const subject = read("../../subjects/shared/SubjectCase.tsx");
     assert.ok(subject.includes('setPairOn(isEnabled("detectivePair"))'), "SubjectCase reads flag before mounting host");
     assert.ok(subject.includes("{pairOn ? ("), "subject host mount gated");
-    // Whole-src scan (edge P1.4: enumerated mounts + regex were
-    // evadable by extension/side-effect imports). Every non-test
-    // module specifier naming pair-host / SubjectDetectiveHost —
-    // static, side-effect, re-export, dynamic, with or without
-    // extension — must be an allowlisted lazy() dynamic import.
+    // Whole-src AST scan (edge P1.2): every non-test module whose
+    // text mentions the pair (a specifier naming it must contain
+    // that text literally, in pieces, or via a const in the file)
+    // is parsed; pair imports must be the three allowlisted lazy
+    // dynamic imports. Non-TS surfaces (css/html) are text-scanned
+    // for film assets and pair @import/url pulls.
     const srcRoot = join(here, "../..");
-    const allowed = new Map([
-      ["components/play-loaded.tsx", "pair-host"],
-      ["components/flags/pick-flag-screen.tsx", "pair-host"],
-      ["subjects/shared/SubjectCase.tsx", "SubjectDetectiveHost"],
-    ]);
-    const specRe = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+|\bexport\s+[^;]*?\bfrom\s*)["']([^"']+)["']/g;
     let lazySeen = 0;
     for (const rel of readdirSync(srcRoot, { recursive: true }) as string[]) {
-      if (!/\.(ts|tsx)$/.test(rel) || /\.test\.(ts|tsx)$/.test(rel)) continue;
+      if (/\.(css|html|htm)$/.test(rel)) {
+        const src = readFileSync(join(srcRoot, rel), "utf8");
+        assert.ok(!/pair-film\.(mp4|vtt)/.test(src), `${rel}: pair film asset on non-TS surface`);
+        assert.ok(!/@import[^;]*pair|url\([^)]*pair/.test(src), `${rel}: pair @import/url pull`);
+        continue;
+      }
+      if (!/\.(ts|tsx|js|jsx|mjs|cjs|mts|cts)$/.test(rel) || /\.test\.(ts|tsx|js|jsx)$/.test(rel)) continue;
       const src = readFileSync(join(srcRoot, rel), "utf8");
-      for (const m of src.matchAll(specRe)) {
-        const spec = m[1];
-        if (!/(^|\/)(pair-host|SubjectDetectiveHost)(\.(ts|tsx|js|jsx|mjs))?$/.test(spec)) continue;
-        const want = allowed.get(rel);
-        assert.ok(want && spec.includes(want),
-          `${rel}: non-allowlisted pair import "${spec}" (dark chunk)`);
-        assert.ok(m[0].startsWith("import(") || /\bimport\s*\(/.test(m[0]),
-          `${rel}: pair import must be dynamic, got "${m[0]}"`);
-        lazySeen += 1;
-      }
-      // Film assets may only be referenced inside pair-host itself:
-      // no preload/prefetch/fetch surface can pull them flag-off.
-      if (rel !== "components/ui/pair-host.tsx") {
-        assert.ok(!/pair-film/.test(src), `${rel}: pair-film referenced outside pair-host (dark network)`);
-      }
+      if (!/pair|SubjectDetectiveHost/.test(src)) continue;
+      const scan = pairImportScan(rel, src);
+      assert.deepEqual(scan.violations, [], scan.violations.join("; "));
+      lazySeen += scan.lazy;
     }
     assert.equal(lazySeen, 3, "exactly the three allowlisted lazy pair imports");
+    // WAAPI / inline-style motion scope: pair components declare no
+    // element.animate() and no inline animation/transition style;
+    // all pair motion lives in the guarded stylesheet.
+    for (const f of ["./pair-host.tsx", "./DetectivePair.tsx", "../../subjects/shared/SubjectDetectiveHost.tsx"]) {
+      const src = read(f);
+      assert.ok(!/\.animate\s*\(/.test(src), `${f}: no WAAPI animate()`);
+      assert.ok(!/\b(animation|transition)\s*:/.test(src), `${f}: no inline animation/transition style`);
+    }
     for (const [name, src] of [["play-loaded", read("../play-loaded.tsx")], ["pick-flag", flags]] as const) {
       assert.match(src, /lazy\(\(\) =>\s*import\("@\/components\/ui\/pair-host"\)/, `${name}: pair-host behind lazy()`);
     }
