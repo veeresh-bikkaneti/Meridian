@@ -31,3 +31,11 @@ Bench seated, mugs in hands, options fully uncovered in every frame.
 - Strip rig still thinner than the bench painting (painted slices).
 - 1280 is the centred 390 canvas, not a desktop layout.
 - Mockup only: no src wiring, awaiting Liz pick + chrome re-review.
+
+## Rebuild at bench proportions (Liz tap)
+- Non-uniform plump scale: Holmes xf 1.42, Watson xf 1.24, limbs 1.28x
+  wider, torso/limbs/shoes widened together; shoulder-cap blobs removed;
+  legs drawn over torso so trousers cover coat tears; strip height 212.
+- Hands 1.45x, grip = two clasping palms; mouth narrower, teeth bar
+  removed, natural lips. Bench seated/mugs/science intact, options
+  uncovered every frame. Mockup only, awaiting Liz pick + chrome review.
