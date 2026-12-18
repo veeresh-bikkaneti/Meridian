@@ -422,12 +422,13 @@
         "prod-live.ring-label-world-clamp",
         "prod-live.nav-dropdown-cure",
         "prod-live.nav-journal-about-scroll",
-        "prod-live.pair-drawings-and-endings"
+        "prod-live.pair-drawings-and-endings",
+        "prod-live.scout-minzoom-crash"
       ],
       "rollup": {
         "col": "In progress",
         "done": 11,
-        "total": 17
+        "total": 18
       }
     },
     {
@@ -3996,6 +3997,44 @@
         "fix/nav-journal-about-scroll"
       ],
       "evidence": "Owner bug 2026-12-18 screenshot: /#home-journal at top, JOURNAL pill lit. Measured every full-nav route 1280/390: non-Home JOURNAL/ABOUT + direct hash -> shell pushed #home, scrollY 0, section 2625-3890px below, pill current. Cure: shell never pushes #home over home-section hash; Home scrolls to section on arrival/hashchange with settle re-land; pill lights only while section in view. Negative e2e board/credits/flags + direct hash + pill truth + Back; sabotage red."
+    },
+    {
+      "id": "prod-live.scout-minzoom-crash",
+      "num": "FW-09.20",
+      "story": "prod-live",
+      "title": "[duckduck] FW-09.20 fix scout minZoom crash",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "duckduck",
+      "owns": [
+        "src/game/loop/rings.ts",
+        "src/game/loop/rings.test.ts"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: third-party [review] APPROVE + blackbox/visual pass + council clear on exact head, CI green; merge is owner word.",
+      "prs": [
+        {
+          "number": 764,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/764"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "fix/duckduck-scout-minzoom-crash"
+      ],
+      "evidence": "Crash reports 2026-12-18 (build fbf5f4cb, scout, desktop Chrome): minZoom below MapLibre's -2 floor when the map container is hidden/collapsed during a transition. Cure clamps worldFillZoom to [-2, 19] and sanitizes unusable container dimensions; negative-first tests cover zero, tiny, negative and non-finite sizes. FW-09.18 and FW-09.19 were already claimed by open PRs #762 and #763, so this claim uses FW-09.20.",
+      "v1": {
+        "index": 83,
+        "id": "scout-minzoom-crash",
+        "title": "[duckduck] FW-09.20 fix scout minZoom crash",
+        "dep": ""
+      }
     },
     {
       "id": "opera-reviews.review-742",
