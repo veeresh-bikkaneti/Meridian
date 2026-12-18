@@ -420,12 +420,13 @@
         "prod-live.blackbox-nav-shell",
         "prod-live.nav-every-screen",
         "prod-live.ring-label-world-clamp",
-        "prod-live.nav-dropdown-cure"
+        "prod-live.nav-dropdown-cure",
+        "prod-live.nav-journal-about-scroll"
       ],
       "rollup": {
         "col": "In progress",
         "done": 11,
-        "total": 15
+        "total": 16
       }
     },
     {
@@ -3961,6 +3962,33 @@
         "fix/nav-dropdown-756"
       ],
       "evidence": "Owner approved overlay mockup 2026-12-18. Cure: one NavBar config + NavDropdown overlay for Home/default/drawer, bespoke+default split deleted, dead #map-games fixed, keyed CSS-anchored panels, negative-first unit+e2e (switch both orders, zero hero movement, parity 1280/390). Draft PR #759, ready for review; firefox reviews."
+    },
+    {
+      "id": "prod-live.nav-journal-about-scroll",
+      "num": "FW-09.17",
+      "story": "prod-live",
+      "title": "[chrome] FW-09.17 JOURNAL/ABOUT reach their section from every page",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [
+        "src/components/choose.tsx",
+        "src/components/use-shell-router.ts",
+        "src/lib/screen-hash.ts"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: firefox/opera blackbox on exact head, CI green; merge is owner word.",
+      "prs": [],
+      "issues": [],
+      "branches": [
+        "fix/nav-journal-about-scroll"
+      ],
+      "evidence": "Owner bug 2026-12-18 screenshot: /#home-journal at top, JOURNAL pill lit. Measured every full-nav route 1280/390: non-Home JOURNAL/ABOUT + direct hash -> shell pushed #home, scrollY 0, section 2625-3890px below, pill current. Cure: shell never pushes #home over home-section hash; Home scrolls to section on arrival/hashchange with settle re-land; pill lights only while section in view. Negative e2e board/credits/flags + direct hash + pill truth + Back; sabotage red."
     },
     {
       "id": "opera-reviews.review-742",

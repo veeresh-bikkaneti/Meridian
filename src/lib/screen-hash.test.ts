@@ -5,7 +5,7 @@
  */
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { hashForScreen, popstateAction, screenForHash } from "./screen-hash.ts";
+import { hashForScreen, isHomeSectionHash, popstateAction, screenForHash } from "./screen-hash.ts";
 
 test("every mapped screen round-trips through its hash", () => {
   for (const screen of [
@@ -86,4 +86,14 @@ test("Forward onto an ended #play rewrites to the showing screen", () => {
     hash: "#map-games",
   });
   assert.deepEqual(popstateAction("#play", true, "globe"), { kind: "ignore" });
+});
+
+test("home section fragments are scroll targets, never screens", () => {
+  for (const hash of ["#home-journal", "#home-about", "#home-map-games", "#home-grownups"]) {
+    assert.equal(isHomeSectionHash(hash), true, hash);
+    assert.equal(screenForHash(hash), null, hash);
+  }
+  for (const hash of ["", "#home", "#map-games", "#why-learn", "#c=abc", "#home-"]) {
+    assert.equal(isHomeSectionHash(hash), false, hash || "(empty)");
+  }
 });
