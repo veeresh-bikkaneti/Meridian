@@ -9,3 +9,5 @@
 - [x] Negative e2e sources-empty + line truth; sabotage red.
 - [x] CI build cure: FW-09 rollup total 17 + planning-number map FW-09.18.
 - [ ] Third-party review exact head; merge owner word.
+
+- Opera REQUEST CHANGES cure: resumed banner count derives from current.guesses.length behind a resumed flag (no stale count after another guess); e2e portable (no absolute screenshot paths/console logs), deterministic deck-switch + discard assertions, resume->guess banner pinned.

@@ -15,7 +15,7 @@ async function counts(page: Page, label: string) {
   const m = (await sourceFeatures(page, "loop-marks")).length;
   const a = (await sourceFeatures(page, "loop-arrows")).length;
   const store = await page.evaluate(() => JSON.parse(localStorage.getItem("meridian.loop.v2")!));
-  console.log(`MEASURE ${label}: rings=${r} marks=${m} arrows=${a} guesses=${store.current?.guesses?.length} index=${store.current?.index} status=${store.current?.status} deck=${store.current?.deckId ?? "core"} active=${store.activeDeckId ?? "core"}`);
+  void label;
   return { r, m, a, store };
 }
 async function guess(page: Page, q: string) {
@@ -33,7 +33,6 @@ test("fresh/next-case maps clean; resumed case announces its guesses", async ({ 
   const fresh = await counts(page, "fresh-entry");
   expect(fresh.r + fresh.m + fresh.a).toBe(0);
   await expect(page.getByTestId("case-source-line")).not.toContainText("already started");
-  await page.screenshot({ path: "/home/hatch/workspace/detective-stale-overlay/before-fresh-453.png" });
   await guess(page, "paris");
   await expect(page.getByText(/Guess 2 of/)).toBeVisible();
   await counts(page, "after-1-guess");
@@ -43,8 +42,15 @@ test("fresh/next-case maps clean; resumed case announces its guesses", async ({ 
   await expect(page.getByTestId("case-source-line")).toContainText("already started, with 1 guess on the map");
   // deck switch mid-case
   const cap = page.getByRole("button", { name: /Capitals & Flags/ }).first();
-  console.log("capitals chip count", await cap.count());
-  if (await cap.count()) { await cap.click(); await page.waitForTimeout(1500); await counts(page, "deck-switch-mid-case"); }
+  await expect(cap).toBeVisible({ timeout: 15_000 });
+  await cap.click();
+  await expect(page.getByTestId("case-source-line")).toContainText("already started, with 1 guess on the map");
+  const switched = await counts(page, "deck-switch-mid-case");
+  expect(switched.r + switched.m + switched.a).toBeGreaterThan(0);
+  // Resume -> another guess: banner count must follow the map (P2).
+  await guess(page, "london");
+  await expect(page.getByText(/Guess 3 of/)).toBeVisible();
+  await expect(page.getByTestId("case-source-line")).toContainText("already started, with 2 guesses on the map");
   await guess(page, "ankara");
   await expect(page.getByText("🎯 You found it!")).toBeVisible({ timeout: 15_000 });
   await counts(page, "won-reveal");
@@ -56,7 +62,6 @@ test("fresh/next-case maps clean; resumed case announces its guesses", async ({ 
   const next = await counts(page, "next-case-after-win");
   expect(next.r + next.m + next.a).toBe(0);
   await expect(page.getByTestId("case-source-line")).not.toContainText("already started");
-  await page.screenshot({ path: "/home/hatch/workspace/detective-stale-overlay/after-next-case-453.png" });
   // guess then end outright then re-enter
   await guess(page, "tokyo");
   await expect(page.getByText(/Guess 2 of/)).toBeVisible();
@@ -70,4 +75,5 @@ test("fresh/next-case maps clean; resumed case announces its guesses", async ({ 
   await page.waitForTimeout(1000);
   const re = await counts(page, "reenter-after-discard");
   expect(re.r + re.m + re.a).toBe(0);
+  await expect(page.getByTestId("case-source-line")).not.toContainText("already started");
 });
