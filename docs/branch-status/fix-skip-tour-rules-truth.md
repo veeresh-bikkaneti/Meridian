@@ -7,3 +7,5 @@ council 80/20 fix 1).
 - [x] One detectiveRulesLine(config) shelf + case; lock notes true.
 - [x] Unit per band, sabotage red->green; arch/nav/provenance.
 - [ ] Third-party review exact head; merge owner word.
+
+- Opera REQUEST CHANGES cure: build CI red was board bookkeeping (FW-09 rollup total 16 vs 17 subtasks; planning map missing FW-09.19). Both cured; no game code change.
