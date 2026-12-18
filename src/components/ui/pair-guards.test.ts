@@ -41,6 +41,24 @@ describe("pair guards", () => {
     assert.ok(card.includes('liftAbovePairStrip ? "bottom-[176px] sm:bottom-[136px]"'), "Next CTA clears strip band");
     assert.ok(card.includes("bottom-[calc(176px+"), "dismissed Next pill clears strip band");
   });
+  it("pair motion finite <5s, chip and aim dock lift by measured strip (edge addendum P1)", () => {
+    for (const line of css.split("\n")) {
+      if (/\.pair-motion-|\.detective-pose-clap|pair-drawing-mouth/.test(line) && line.includes("animation:") && !line.includes("animation: none")) {
+        assert.ok(!line.includes("infinite"), line);
+        const m = line.match(/animation: [\w-]+ ([\d.]+)s [^;]*? (\d+);/);
+        assert.ok(m, line);
+        assert.ok(Number(m[1]) * Number(m[2]) < 5, line);
+      }
+    }
+    const play = read("../play-loaded.tsx");
+    const chip = play.slice(play.indexOf('data-testid="challenge-target-chip"'), play.indexOf('data-testid="aim-dock"'));
+    assert.ok(chip.includes("pairStripVisible ?"), "chip lifts when strip visible");
+    assert.ok(chip.includes("calc(${pairStripH}px + max(6.5rem"), "chip driven by measured strip height");
+    const dock = play.slice(play.indexOf('data-testid="aim-dock"'), play.indexOf('data-testid="aim-dock"') + 400);
+    assert.ok(dock.includes("calc(${pairStripH}px + max(6.5rem"), "aim dock driven by measured strip height, not fixed 284px");
+    const host = read("./pair-host.tsx");
+    assert.ok(host.includes("key={`${displayMoment}-${speaking}`}"), "finite motion replays on moment/speaking change");
+  });
   it("one voice via claimVoice, pref-gated auto-speech, self-gate", () => {
     const host = read("./pair-host.tsx");
     assert.ok(host.includes("claimVoice"));

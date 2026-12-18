@@ -70,3 +70,8 @@ Current state (2026-12-18, supersedes stale lines above):
   on main, not pair-caused. Widest element is the top-right HUD column
   (flex flex-col items-end, right edge 425px at 320 viewport). Needs
   its own HUD-at-320 slice; do not fix inside FW-09.10.
+- Edge addendum 7850323543 P1 cures: challenge chip + aim dock lift
+  by measured pairStripH (class fallback first paint); pair motion
+  cycles finite <5s total (WCAG 2.2.2), figures remount on
+  moment/speaking change to replay. Board FW-09.10 stays
+  In progress/firefox/#741, never Done before merge.

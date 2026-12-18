@@ -14,6 +14,8 @@
  * spoken words; mouth/body motion runs only while speaking, pulsed
  * by utterance boundary events (speechSynthesis exposes no audio
  * envelope to analyse). Reduced motion: stills (detective.css).
+ * Motion cycles are finite (<5s, WCAG 2.2.2); figures remount on
+ * moment/speaking change so a replayed line moves again.
  * In-flow block: never overlays clue/question text. No pipe, ever.
  */
 import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
@@ -219,7 +221,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       data-moment={displayMoment}
       data-speaking={speaking ? line.who : ""}
     >
-      <div className="pair-host-figures">
+      <div className="pair-host-figures" key={`${displayMoment}-${speaking}`}>
         <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => { if (!muted) stop(); setMuted(!muted); }}>
         <HolmesRig
           pose={poses.holmes}

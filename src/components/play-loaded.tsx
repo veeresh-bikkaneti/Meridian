@@ -2098,7 +2098,8 @@ export function PlayLoaded({
               <div
                 data-testid="challenge-target-chip"
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))] z-30 flex justify-center"
+                className={`pointer-events-none absolute inset-x-0 z-30 flex justify-center ${pairStripVisible ? "bottom-[max(17.75rem,calc(env(safe-area-inset-bottom)+16.75rem))] sm:bottom-[max(16.25rem,calc(env(safe-area-inset-bottom)+15.25rem))]" : "bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]"}`}
+                style={pairStripVisible && pairStripH > 0 ? { bottom: `calc(${pairStripH}px + max(6.5rem, env(safe-area-inset-bottom) + 5.5rem))` } : undefined}
               >
                 <p className="game-chrome rounded-full px-3 py-1.5 text-sm font-semibold tabular-nums">
                   {unreachable
@@ -2124,6 +2125,7 @@ export function PlayLoaded({
         <div
           className={`pointer-events-none absolute right-3 z-30 flex w-[min(300px,calc(100vw-24px))] flex-col items-end gap-2 ${pairStripVisible ? "bottom-[max(17.75rem,calc(env(safe-area-inset-bottom)+16.75rem))] sm:bottom-[max(16.25rem,calc(env(safe-area-inset-bottom)+15.25rem))]" : "bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]"}`}
           data-testid="aim-dock"
+          style={pairStripVisible && pairStripH > 0 ? { bottom: `calc(${pairStripH}px + max(6.5rem, env(safe-area-inset-bottom) + 5.5rem))` } : undefined}
         >
           {place ? (
             <HintPanel
