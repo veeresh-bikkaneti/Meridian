@@ -557,6 +557,33 @@ export async function answerFirstVisitQueue(page: Page): Promise<void> {
   }
 }
 
+/**
+ * Seed an active age profile (default 10-18, the band an unset
+ * profile used to resolve to) so a spec can start a case directly.
+ * Since FW-09.13 every case start — fresh deal or resume — asks
+ * first when no band is set; specs that are not testing the ask
+ * itself seed a band instead of answering the picker in every
+ * openCase. A spec's own later seedBand init script still wins
+ * (init scripts run in registration order).
+ */
+export async function seedAgeBand(
+  context: BrowserContext,
+  band: "7-10" | "10-18" | "18+" = "10-18",
+): Promise<void> {
+  await context.addInitScript((b) => {
+    window.localStorage.setItem(
+      "meridian.ageProfile.v1",
+      JSON.stringify({
+        status: "active",
+        band: b,
+        updatedAt: new Date().toISOString(),
+        changeCount: 0,
+        schemaVersion: 2,
+      }),
+    );
+  }, band);
+}
+
 export async function serveBuiltArtifact(
   context: BrowserContext,
   opts: { spoofCapableDevice?: boolean } = {},

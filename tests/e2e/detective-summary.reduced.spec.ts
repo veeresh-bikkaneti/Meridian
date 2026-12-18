@@ -5,6 +5,7 @@ import {
   commitPin,
   dismissTileOverlayIfPresent,
   openMapGames,
+  seedAgeBand,
 } from "./helpers";
 import { fulfillFlagsOn, collectAudioRequests } from "./detective-u10";
 
@@ -22,6 +23,7 @@ test.setTimeout(240_000);
 
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);
+  await seedAgeBand(context);
 });
 
 async function startStateRun(page: Page): Promise<void> {

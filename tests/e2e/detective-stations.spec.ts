@@ -1,7 +1,7 @@
 import { test, expect } from "playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand, openMapGames } from "./helpers";
 import {
   ACK_POOL,
   assertSubsequence,
@@ -44,6 +44,7 @@ const SINGLE_CASE_MANIFEST = {
 
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);
+  await seedAgeBand(context);
   await installDetectiveRecorder(context, 3);
 });
 
