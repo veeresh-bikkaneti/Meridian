@@ -500,6 +500,23 @@
         "done": 6,
         "total": 6
       }
+    },
+    {
+      "id": "edge-builds",
+      "num": "TD-20",
+      "lane": "tech-debt",
+      "title": "edge builds: who built what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the edge prefix and owner, so build ownership is visible on /kanban and /board.",
+      "prompts": [],
+      "subtasks": [
+        "edge-builds.claim-751"
+      ],
+      "rollup": {
+        "col": "In review",
+        "done": 0,
+        "total": 1
+      }
     }
   ],
   "subtasks": [
@@ -4079,6 +4096,42 @@
         "index": 76,
         "id": "opera-review-748",
         "title": "opera: review #748 FW-09.14 nav on every choosing screen",
+        "dep": ""
+      }
+    },
+    {
+      "id": "edge-builds.claim-751",
+      "num": "TD-20.1",
+      "story": "edge-builds",
+      "title": "edge: build/cure #751 seat swimlanes",
+      "lane": "tech-debt",
+      "col": "In review",
+      "phase": null,
+      "prompt": null,
+      "owner": "edge",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 751,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/751"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "feat/kanban-seat-swimlanes",
+        "chore/edge-claim-751"
+      ],
+      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure head ac920681 (units 172/172, e2e flake proven same-head rerun), round-5 cure head 0d9959cd (units 178/178), syntax cure head a183319fd92daabb82a6aab7e8968ee7def194ee (lookbehind removed, check:syntax pass). Chrome owes round-6 re-review + blackbox on exact head a183319f. Draft, not merge-ready; merge is owner word after chrome APPROVE + CI green + this ledger card on board.",
+      "v1": {
+        "index": 78,
+        "id": "edge-claim-751",
+        "title": "edge: build/cure #751 seat swimlanes",
         "dep": ""
       }
     }
