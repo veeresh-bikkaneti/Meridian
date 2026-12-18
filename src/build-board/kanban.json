@@ -421,7 +421,8 @@
         "prod-live.nav-every-screen",
         "prod-live.ring-label-world-clamp",
         "prod-live.nav-dropdown-cure",
-        "prod-live.nav-journal-about-scroll"
+        "prod-live.nav-journal-about-scroll",
+        "prod-live.detective-resumed-case-signal"
       ],
       "rollup": {
         "col": "In progress",
@@ -3995,6 +3996,37 @@
         "fix/nav-journal-about-scroll"
       ],
       "evidence": "Owner bug 2026-12-18 screenshot: /#home-journal at top, JOURNAL pill lit. Measured every full-nav route 1280/390: non-Home JOURNAL/ABOUT + direct hash -> shell pushed #home, scrollY 0, section 2625-3890px below, pill current. Cure: shell never pushes #home over home-section hash; Home scrolls to section on arrival/hashchange with settle re-land; pill lights only while section in view. Negative e2e board/credits/flags + direct hash + pill truth + Back; sabotage red."
+    },
+    {
+      "id": "prod-live.detective-resumed-case-signal",
+      "num": "FW-09.18",
+      "story": "prod-live",
+      "title": "[chrome] FW-09.18 resumed detective case announces guesses on map",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [
+        "src/game/loop/LoopScreen.tsx"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: third-party blackbox on exact head, CI green; merge is owner word.",
+      "prs": [
+        {
+          "number": 762,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/762"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "fix/detective-stale-overlay"
+      ],
+      "evidence": "Owner bug 2026-12-18: case not started but map shows lines/pins. Measured sources fresh/next/discard=0, reload/deck-switch resume by design; root silent resume. Cure case-source slot announces resumed guesses; negative e2e sources empty + line truth, sabotage red."
     },
     {
       "id": "opera-reviews.review-742",
