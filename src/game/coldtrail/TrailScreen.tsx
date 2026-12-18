@@ -261,6 +261,7 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
         <PageShell
           header={{
             onHome: onLeave,
+            nav: "default",
             back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="coldtrail-back-to-map-games" />,
             status: null,
             mute: null,
@@ -573,6 +574,8 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
       <PageShell
         header={{
           onHome: onLeave,
+          // nav null: slim mid-case chrome, no accidental exits
+          nav: null,
           back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="coldtrail-back-to-map-games" />,
           status: (
             <p data-testid="coldtrail-stars" className="text-sm text-fg" aria-label={`${store.stars} stars`}>

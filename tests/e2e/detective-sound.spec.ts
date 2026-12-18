@@ -1023,8 +1023,10 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
     )
     .toBe(true);
   // Back Home for the subject card; the greeting session above is
-  // what #478 is about (narrator spoke on the way in).
-  await page.getByTestId("shelf-back").click();
+  // what #478 is about (narrator spoke on the way in). FW-09.14
+  // removed the duplicate shelf Back — the brand lockup is the one
+  // home control on every choosing screen.
+  await page.getByRole("button", { name: "Meridian home", exact: true }).click();
   await expect(page.getByTestId("home-heading")).toBeVisible({
     timeout: 30_000,
   });

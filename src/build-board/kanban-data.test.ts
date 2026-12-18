@@ -295,6 +295,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.extra-clue-after-hard-cases": "FW-09.11",
         "prod-live.detective-live-e2e-fixes": "FW-09.12",
         "prod-live.blackbox-nav-shell": "FW-09.13",
+        "prod-live.nav-every-screen": "FW-09.14",
         "opera-reviews.review-742": "TD-18.1",
         "opera-reviews.review-744": "TD-18.2",
         "opera-reviews.review-745": "TD-18.3",
