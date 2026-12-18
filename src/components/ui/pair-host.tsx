@@ -94,6 +94,28 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const filmClaimRef = useRef<VoiceClaim | null>(null);
   const watchBtnRef = useRef<HTMLButtonElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+  const closeFilm = useCallback(() => {
+    videoRef.current?.pause();
+    setFilmOpen(false);
+    watchBtnRef.current?.focus();
+  }, []);
+  // Real modal behaviour (edge P1): focus in, Tab trapped, Escape closes.
+  useEffect(() => {
+    if (!filmOpen) return;
+    overlayRef.current?.querySelector<HTMLElement>("button")?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); closeFilm(); return; }
+      if (e.key !== "Tab" || !overlayRef.current) return;
+      const els = [...overlayRef.current.querySelectorAll<HTMLElement>("button, video[controls], summary")];
+      if (!els.length) return;
+      const first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, [filmOpen, closeFilm]);
   const tokenRef = useRef(0);
 
   const stop = useCallback(() => {
@@ -191,7 +213,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
           motion={motion}
         />
         </button>
-        <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Watson is muted" : "Hear Watson say it again"} aria-pressed={muted} onClick={() => { if (!muted) speak(true); }}>
+        <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Watson is muted" : "Hear Watson say it again"} disabled={muted} onClick={() => speak(true)}>
         <span
           style={
             finished
@@ -223,9 +245,9 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
         </button>
       ) : null}
       {filmOpen && displayMoment !== "question" ? (
-        <div className="pair-film-overlay" role="dialog" aria-modal="true" aria-label="Holmes and Watson film">
-          <button type="button" className="pair-host-hear" onClick={() => { videoRef.current?.pause(); setFilmOpen(false); watchBtnRef.current?.focus(); }}>Close film</button>
-          <video ref={videoRef} className="pair-host-film" controls playsInline preload="none" muted={muted || !isSoundEnabled()} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onPlay={(e) => { stop(); if (muted) { e.currentTarget.pause(); return; } const claim = claimVoice("pair-film", () => e.currentTarget.pause(), { userInitiated: true }); if (!claim) { e.currentTarget.pause(); return; } filmClaimRef.current = claim; }} onPause={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }} onEnded={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }}>
+        <div ref={overlayRef} className="pair-film-overlay" role="dialog" aria-modal="true" aria-label="Holmes and Watson film">
+          <button type="button" className="pair-host-hear" onClick={closeFilm}>Close film</button>
+          <video ref={videoRef} className="pair-host-film" controls playsInline preload="none" muted={muted || !isSoundEnabled()} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onPlay={(e) => { stop(); if (muted || !isSoundEnabled()) { e.currentTarget.muted = true; return; } const claim = claimVoice("pair-film", () => e.currentTarget.pause(), { userInitiated: true }); if (!claim) { e.currentTarget.muted = true; return; } filmClaimRef.current = claim; }} onPause={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }} onEnded={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }}>
             <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" />
             <track kind="captions" src={`${PAIR_FILM_BASE}pair-film.vtt`} srcLang="en" label="English" default />
           </video>
@@ -235,8 +257,9 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       <button
         type="button"
         className="pair-host-hear"
-        onClick={() => (speaking ? stop() : !muted && speak(true))}
-        aria-label={speaking ? "Stop Holmes and Watson" : "Hear Holmes and Watson"}
+        disabled={muted && !speaking}
+        onClick={() => (speaking ? stop() : speak(true))}
+        aria-label={speaking ? "Stop Holmes and Watson" : muted ? "Holmes and Watson are muted" : "Hear Holmes and Watson"}
       >
         {speaking ? "Stop" : muted ? "Muted" : "Hear it"}
       </button>

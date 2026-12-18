@@ -48,6 +48,15 @@ describe("pair guards", () => {
     assert.ok(host.includes("pair-film.vtt"));
     assert.ok(host.includes("Watch Holmes & Watson"));
   });
+  it("film overlay tappable in strip, real modal, muted plays captioned", () => {
+    const host = read("./pair-host.tsx");
+    assert.match(css, /\.pair-film-overlay\{[^}]*pointer-events:auto/);
+    assert.match(css, /\.pair-film-overlay\{[^}]*color:#fff/);
+    assert.ok(host.includes('e.key === "Escape"') && host.includes('e.key !== "Tab"'));
+    assert.ok(!host.includes("if (muted) { e.currentTarget.pause()"), "muted film not refused");
+    assert.ok(host.includes("e.currentTarget.muted = true"));
+    assert.ok(!css.includes('data-surface="home"'), "dead Home CSS removed");
+  });
   it("cold trail and home wiring removed", () => {
     const trail = read("../../game/coldtrail/TrailScreen.tsx");
     assert.ok(!trail.includes("PairHost"), "no Cold Trail pair v1");

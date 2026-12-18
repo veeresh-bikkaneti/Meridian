@@ -7,7 +7,7 @@
  * itself (read aloud), the pair only frames it. */
 export type PairSurface =
   | "geo" | "subject" | "flags" | "capitals"
-  | "expedition" | "review-misses" | "home";
+  | "expedition" | "review-misses";
 export type PairMoment = "open" | "question" | "correct" | "wrong" | "finished" | "unsolved";
 export interface PairLine { who: "holmes" | "watson"; text: string; gesture: string }
 const L = (who: PairLine["who"], text: string, gesture: string): PairLine => ({ who, text, gesture });
@@ -51,14 +51,6 @@ export const PAIR_SCRIPTS: Record<PairSurface, Record<PairMoment, PairLine>> = {
     wrong: L("holmes", "A wrong turn is part of exploring. Let's look again.", "thumbs-up"),
     finished: L("watson", "Expedition complete. What an adventure!", "clap"),
     unsolved: L("holmes", "We didn't reach the end today, but what a journey.", "nod"),
-  },
-  home: {
-    open: L("holmes", "Hey kids, welcome home! Pick a case and we'll investigate together.", "walk-in"),
-    question: L("watson", "Choose a game to begin.", "notebook"),
-    correct: L("holmes", "Splendid choice!", "jump"),
-    wrong: L("watson", "No rush — try any case you like.", "thumbs-up"),
-    finished: L("holmes", "Case closed!", "high-five"),
-    unsolved: L("watson", "We'll try again together.", "nod"),
   },
   "review-misses": {
     open: L("holmes", "Hey kids, let's revisit a few clues together. No rush.", "walk-in"),
