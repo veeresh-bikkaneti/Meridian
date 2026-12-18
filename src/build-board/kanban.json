@@ -538,6 +538,23 @@
       }
     },
     {
+      "id": "edge-reviews",
+      "num": "TD-21",
+      "lane": "tech-debt",
+      "title": "edge reviews: who reviewed what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the edge prefix, reviewing gets its own board task linked to the PR under review, so ownership is visible on /kanban and /board.",
+      "prompts": [],
+      "subtasks": [
+        "edge-reviews.review-741"
+      ],
+      "rollup": {
+        "col": "In review",
+        "done": 0,
+        "total": 1
+      }
+    },
+    {
       "id": "edge-builds",
       "num": "TD-22",
       "lane": "tech-debt",
@@ -4329,6 +4346,46 @@
         "index": 78,
         "id": "edge-claim-751",
         "title": "edge: build/cure #751 seat swimlanes",
+        "dep": ""
+      }
+    },
+    {
+      "id": "edge-reviews.review-741",
+      "num": "TD-21.1",
+      "story": "edge-reviews",
+      "title": "edge: review #741 Holmes & Watson pair",
+      "lane": "tech-debt",
+      "col": "In review",
+      "phase": null,
+      "prompt": null,
+      "owner": "edge",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 758,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/758"
+        },
+        {
+          "number": 741,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "chore/edge-review-741"
+      ],
+      "evidence": "In review (2026-12-18): edge claimed review of #741 on owner order 2026-12-18; reviewing head b571d4c7f13199e032b7567faf0edd2d846f1ec7, builder firefox, draft. Edge did not build #741. Review verdict pending on exact head; merge is owner word.",
+      "v1": {
+        "index": 79,
+        "id": "edge-review-741",
+        "title": "edge: review #741 Holmes & Watson pair",
         "dep": ""
       }
     }
