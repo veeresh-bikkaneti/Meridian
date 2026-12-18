@@ -502,6 +502,24 @@
       }
     },
     {
+      "id": "chrome-reviews",
+      "num": "TD-19",
+      "lane": "tech-debt",
+      "title": "chrome reviews: who reviewed what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the chrome prefix, reviewing gets its own board task linked to the PR under review, so ownership is visible on /kanban and /board.",
+      "prompts": [],
+      "subtasks": [
+        "chrome-reviews.review-749",
+        "chrome-reviews.review-751"
+      ],
+      "rollup": {
+        "col": "Done",
+        "done": 2,
+        "total": 2
+      }
+    },
+    {
       "id": "duckduck-reviews",
       "num": "TD-20",
       "lane": "tech-debt",
@@ -4100,6 +4118,84 @@
       }
     },
     {
+      "id": "chrome-reviews.review-749",
+      "num": "TD-19.1",
+      "story": "chrome-reviews",
+      "title": "chrome: review #749 opera review tasks board",
+      "lane": "tech-debt",
+      "col": "Done",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 750,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/750"
+        },
+        {
+          "number": 749,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/749"
+        }
+      ],
+      "issues": [],
+      "branches": [],
+      "evidence": "Fresh-context [review] APPROVE posted 2026-12-17 on #749 head cfec6138: no required fixes, nits only (no C:Opera label on #749, pr-number-map row order). E2e checks still pending at posting; merge gate waits for them. Review task only; the reviewed PR's own card state is unchanged.",
+      "v1": {
+        "index": 77,
+        "id": "chrome-review-749",
+        "title": "chrome: review #749 opera review tasks board",
+        "dep": ""
+      }
+    },
+    {
+      "id": "chrome-reviews.review-751",
+      "num": "TD-19.2",
+      "story": "chrome-reviews",
+      "title": "chrome: review #751 seat swimlanes",
+      "lane": "tech-debt",
+      "col": "Done",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 753,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/753"
+        },
+        {
+          "number": 751,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/751"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "chore/chrome-review-751"
+      ],
+      "evidence": "Done (2026-12-18): re-review round 6 - council of 5 on edge cured head a183319f; units 178/178, sabotage bites, captures 390/768/1280; chrome [review] REQUEST CHANGES round 6 https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7833997752 + [blackbox] FAIL https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7833998406 - marks outside strip duplicate lanes/own-seat discharge, hidden-separator mint, status-only cap hides +n, blocked mismatch, empty-lane wall, a11y targets/contrast; architect PASS, ledger merge condition. Snapshot Done = review task complete; overlay In progress until #753 merges.",
+      "v1": {
+        "index": 80,
+        "id": "chrome-review-751",
+        "title": "chrome: review #751 seat swimlanes",
+        "dep": ""
+      }
+    },
+    {
       "id": "duckduck-reviews.review-741",
       "num": "TD-20.1",
       "story": "duckduck-reviews",
@@ -4131,7 +4227,7 @@
       "branches": [],
       "evidence": "Review claimed 2026-12-17 under the seat review rule: duckduck is reviewing PR #741 (FW-09.10 Holmes & Watson pair). The board PR that adds this card is linked closes; PR #741 is linked ref.",
       "v1": {
-        "index": 77,
+        "index": 81,
         "id": "review-741",
         "title": "duckduck: review #741 FW-09.10 Holmes & Watson pair",
         "dep": ""
