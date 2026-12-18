@@ -626,27 +626,37 @@ test("home UX polish across 6 viewports: unified map-mode pill, whole-card journ
       }
     }
 
-    // CONTACT stays a >=44px target at every width: inline in the nav
-    // from 1024px, behind the Menu button below that (the adopted
-    // header's collapse). Measure whichever copy is visible; close the
-    // menu again so the rest of the loop sees the resting header.
-    // FW-09.9: Contact lives in the GROWN-UPS panel; open it (and
-    // the Menu first, below the collapse) to measure the tile.
-    let menuOpened = false;
-    // The header hides its nav while re-probing after a resize, so an
-    // instantaneous count can sample 0 grown-ups buttons at a width
-    // where the Menu button never shows. Wait for either control to
-    // be visible, then branch on which one settled visible.
-    const grownupsVisible = page.getByTestId("nav-grownups-button").filter({ visible: true });
-    const menuVisible = page.locator(".site-header-menu-button:visible");
+    // CONTACT stays a >=44px target at every width. FW-09.9: Contact
+    // lives in the GROWN-UPS panel; open it to measure the tile.
+    // GROWN-UPS itself has three resting states, not two: inline in
+    // the row, behind the Menu button below 820px / when collapsed,
+    // and behind the More button in the 820–1364px band when the
+    // adaptive row shrinks past it (measured CI failure: at 1024px
+    // the row shrank to three links, GROWN-UPS sat in the More
+    // panel, and this spec clicked the hidden Menu button until the
+    // 180s timeout). The row also paints nothing while its fit
+    // probe settles after a viewport change, so wait for a reachable
+    // state — GROWN-UPS visible, or exactly one visible opener —
+    // instead of sampling once.
+    const grownupsButton = page.getByTestId("nav-grownups-button").filter({ visible: true });
+    const navOpener = page.locator(
+      ".site-header-menu-button:visible, .site-header-more-button:visible",
+    );
     await expect
-      .poll(async () => (await grownupsVisible.count()) + (await menuVisible.count()))
-      .toBeGreaterThan(0);
-    if ((await grownupsVisible.count()) === 0) {
-      await menuVisible.click();
-      menuOpened = true;
+      .poll(
+        async () =>
+          (await grownupsButton.count()) > 0 || (await navOpener.count()) > 0
+            ? "reachable"
+            : "settling",
+        { message: `${w}x${h} GROWN-UPS or its Menu/More opener must become reachable` },
+      )
+      .toBe("reachable");
+    if ((await grownupsButton.count()) === 0) {
+      await expect(navOpener).toHaveCount(1);
+      await navOpener.click();
+      await expect(grownupsButton).toHaveCount(1);
     }
-    await page.getByTestId("nav-grownups-button").filter({ visible: true }).click();
+    await grownupsButton.click();
     const navContact = page.locator('[data-testid="nav-contact-link"]:visible');
     await expect(navContact).toHaveCount(1);
     const cBox = (await navContact.boundingBox())!;
@@ -655,7 +665,6 @@ test("home UX polish across 6 viewports: unified map-mode pill, whole-card journ
     await page.keyboard.press("Escape");
     // The drawer closed when the GROWN-UPS toggle was picked inside
     // it; Escape closed the grown-ups panel. Nothing left open.
-    void menuOpened;
     await expect(page.locator(".site-header-panel")).toHaveCount(0);
 
     // Map-mode popover opens directly below map-mode-button and scrolls WITH the button
