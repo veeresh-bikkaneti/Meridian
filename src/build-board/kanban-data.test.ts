@@ -223,6 +223,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live": "FW-09",
         "prod-grow": "FW-10",
         "arch-guardrails": "TD-17",
+        "chrome-reviews": "TD-19",
         "opera-reviews": "TD-18",
       },
     );
@@ -323,6 +324,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.map-games": "FW-10.12",
         "prod-grow.flags": "FW-10.13",
         "prod-grow.pick-flag": "FW-10.14",
+        "chrome-reviews.review-749": "TD-19.1",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
