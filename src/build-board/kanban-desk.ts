@@ -605,6 +605,20 @@ function openBlocker(info: PullInfo, ci: CiState): string | null {
   return parts.join("; ");
 }
 
+/**
+ * Hidden-seat labels scoped to the seat filter: unfiltered, every
+ * hidden seat is counted in the desk above; filtered to one seat,
+ * only that seat's hidden note stays true, the rest would claim
+ * cards are counted when the filter excluded them.
+ */
+export function scopeHiddenSeats(
+  hiddenSeats: readonly string[],
+  seatFilter: string,
+): string[] {
+  if (seatFilter === "all") return [...hiddenSeats];
+  return hiddenSeats.filter((label) => seatKeyOf(label) === seatFilter);
+}
+
 export function visibleCards(
   cards: readonly DeskCard[],
   seatFilter: string,

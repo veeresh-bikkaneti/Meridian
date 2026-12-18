@@ -183,6 +183,11 @@ export const NON_SEAT_WORDS = new Set([
   // unnamed, and a STATUS seat of "unknown" seats no one.
   "nobody", "unknown", "none", "all", "anyone", "someone",
   "everybody", "any", "everyone", "somebody", "no-one", "unassigned",
+  "anybody", "noone", "each", "either", "neither", "both",
+  "other", "others", "whoever", "whomever", "person", "people",
+  // Role words name a job in the loop, never a seat.
+  "reviewer", "builder", "author", "tester", "maintainer",
+  "contributor", "assignee", "reporter", "approver",
 ]);
 
 /**
@@ -193,7 +198,13 @@ export const NON_SEAT_WORDS = new Set([
  * and tags like WIP or FW-09.10 are not seats.
  */
 export function isSeatKey(key: string): boolean {
-  return /^[a-z]+(?:-[a-z]+)*$/.test(key) && !NON_SEAT_WORDS.has(key);
+  // Hyphen compounds of reserved words stay reserved: every-one,
+  // no-body, and any-body read as everyone, nobody, and anybody.
+  return (
+    /^[a-z]+(?:-[a-z]+)*$/.test(key) &&
+    !NON_SEAT_WORDS.has(key) &&
+    !NON_SEAT_WORDS.has(key.replace(/-/g, ""))
+  );
 }
 
 /**

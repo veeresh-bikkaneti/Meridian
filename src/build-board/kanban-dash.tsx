@@ -11,6 +11,7 @@ import {
   cardFace,
   countStates,
   latestVerdictByPr,
+  scopeHiddenSeats,
   visibleCards,
   type CardFace,
   type DeskFilter,
@@ -336,7 +337,7 @@ export function useBuildDesk(input: {
         storyTotal: input.storyTotal,
         runsUnavailable: input.runsUnavailable,
         statusOnlyHidden: input.statusOnlyHidden ?? 0,
-        hiddenSeats: input.hiddenSeats ?? [],
+        hiddenSeats: scopeHiddenSeats(input.hiddenSeats ?? [], input.seatFilter),
       }),
       deskLive: { pulls, verdicts: verdictMap, runs, statuses, now: input.now },
     };

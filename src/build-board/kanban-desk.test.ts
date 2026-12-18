@@ -16,6 +16,7 @@ import {
   mainHealth,
   nudgeDraftColumns,
   parseReviewVerdicts,
+  scopeHiddenSeats,
   seatCounts,
   verdictCounts,
   type ReviewVerdict,
@@ -600,6 +601,10 @@ describe("desk", () => {
     const generic = [
       "nobody", "unknown", "none", "all", "anyone", "someone",
       "everybody", "any", "everyone", "somebody", "no-one", "unassigned",
+      "anybody", "noone", "every-one", "any-one", "some-one",
+      "no-body", "some-body", "any-body", "every-body",
+      "reviewer", "builder", "author", "each", "either",
+      "neither", "both", "other", "others", "whoever",
     ];
     const info = pull({ headSha: "efa24b6ccc", labels: ["C:Alpha"] });
     for (const word of generic) {
@@ -762,6 +767,13 @@ describe("desk", () => {
     assert.equal(desk.blocked.length + desk.blockedMore, 0);
     assert.equal(desk.statusOnlyHidden, 5);
     assert.deepEqual(desk.hiddenSeats, ["seatm", "seatn", "seato"]);
+  });
+
+  it("scopes the hidden-seats note to the seat filter", () => {
+    const hidden = ["seatm", "seatn", "seato"];
+    assert.deepEqual(scopeHiddenSeats(hidden, "all"), hidden);
+    assert.deepEqual(scopeHiddenSeats(hidden, "alpha"), []);
+    assert.deepEqual(scopeHiddenSeats(hidden, "seatn"), ["seatn"]);
   });
 
   it("board styles keep targets, contrast, and small lanes reachable", () => {

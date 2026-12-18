@@ -475,6 +475,10 @@ describe("seat lanes and status-only cards", () => {
     const generic = [
       "nobody", "unknown", "none", "all", "anyone", "someone",
       "everybody", "any", "everyone", "somebody", "no-one", "unassigned",
+      "anybody", "noone", "every-one", "any-one", "some-one",
+      "no-body", "some-body", "any-body", "every-body",
+      "reviewer", "builder", "author", "each", "either",
+      "neither", "both", "other", "others", "whoever",
     ];
     for (const seat of generic) {
       assert.equal(
