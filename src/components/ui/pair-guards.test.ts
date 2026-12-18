@@ -236,8 +236,8 @@ const specificity = (sel: string): number =>
  * addendum 7853517285): the whole-src scan has no text prefilter,
  * so a concat-split specifier in a file with no literal "pair"
  * is still parsed. The one provably-non-pair shape allowed is a
- * fixed directory prefix plus a fixed non-module extension
- * suffix (the legit `../data/${code}.json` glob imports: the
+ * fixed directory prefix plus a fixed `.json` suffix only
+ * (the legit `../data/${code}.json` glob imports: the
  * bundler glob cannot resolve them to a pair module). Residual,
  * ticketed TD-04.6 not claimed: indirect loaders (eval/Function/
  * blob URLs) and cross-selector co-match. */
@@ -254,6 +254,41 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
     : /\.jsx$/.test(rel) ? ts.ScriptKind.JSX
     : /\.js$|\.mjs$|\.cjs$/.test(rel) ? ts.ScriptKind.JS : ts.ScriptKind.TS;
   const file = ts.createSourceFile(rel, src, ts.ScriptTarget.Latest, true, kind);
+  // Scope-unsound flat env cure (edge P1.3): a name is trusted only
+  // when bound exactly once in the whole file, as a const. Any
+  // second binding — let/var/param/destructure/for/catch/import/
+  // function/class shadow, or a second const — evicts it, so a
+  // shadowed specifier is unresolvable and fails closed instead of
+  // reading the outer const's stale value.
+  const bindingCount = new Map<string, number>();
+  const countBinding = (name: ts.BindingName): void => {
+    if (ts.isIdentifier(name)) {
+      bindingCount.set(name.text, (bindingCount.get(name.text) ?? 0) + 1);
+    } else {
+      for (const el of name.elements) {
+        if (ts.isBindingElement(el)) countBinding(el.name);
+      }
+    }
+  };
+  const countBindings = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) || ts.isParameter(node)) countBinding(node.name);
+    else if (ts.isImportDeclaration(node) && node.importClause) {
+      const clause = node.importClause;
+      if (clause.name) countBinding(clause.name);
+      if (clause.namedBindings) {
+        if (ts.isNamespaceImport(clause.namedBindings)) countBinding(clause.namedBindings.name);
+        else for (const el of clause.namedBindings.elements) countBinding(el.name);
+      }
+    } else if (ts.isCatchClause(node) && node.variableDeclaration) {
+      countBinding(node.variableDeclaration.name);
+    } else if ((ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node)
+      || ts.isFunctionExpression(node) || ts.isClassExpression(node)
+      || ts.isImportEqualsDeclaration(node)) && node.name) {
+      countBinding(node.name);
+    }
+    ts.forEachChild(node, countBindings);
+  };
+  countBindings(file);
   const env = new Map<string, string>();
   const evaluate = (node: ts.Node): string | null => {
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
@@ -305,9 +340,7 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
   };
   const provablyNonPair = (node: ts.Node): boolean => {
     const { pre, post } = affixes(node);
-    return pre.includes("/") && !/[?#]/.test(pre)
-      && /^\.[a-z0-9]+$/i.test(post)
-      && !/^\.(ts|tsx|js|jsx|mjs|cjs|mts|cts)$/i.test(post);
+    return pre.includes("/") && !/[?#]/.test(pre) && post === ".json";
   };
   const check = (spec: string | null, dynamic: boolean, what: string, node?: ts.Node) => {
     if (spec === null) {
@@ -330,11 +363,16 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
       && ts.isVariableDeclarationList(node.parent)
       && (node.parent.flags & ts.NodeFlags.Const) !== 0) {
       const v = evaluate(node.initializer);
-      if (v !== null) env.set(node.name.text, v);
+      if (v !== null && bindingCount.get(node.name.text) === 1) env.set(node.name.text, v);
     } else if (ts.isBinaryExpression(node) && ts.isIdentifier(node.left)
       && node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment
       && node.operatorToken.kind <= ts.SyntaxKind.LastAssignment) {
       env.delete(node.left.text);
+    } else if ((ts.isPrefixUnaryExpression(node) || ts.isPostfixUnaryExpression(node))
+      && ts.isIdentifier(node.operand)
+      && (node.operator === ts.SyntaxKind.PlusPlusToken
+        || node.operator === ts.SyntaxKind.MinusMinusToken)) {
+      env.delete(node.operand.text);
     } else if (ts.isImportDeclaration(node)) {
       const clause = node.importClause;
       const typeOnly = clause?.isTypeOnly
@@ -550,6 +588,21 @@ describe("pair guards", () => {
       ["template unknown tail", "const m = import(`./${name}`);"],
       ["concat unknown tail", 'const m = import("./" + name);'],
       ["unresolvable require", "const m = require(specFor());"],
+      // Shadowed specifier env (edge P1.3): an inner binding of the
+      // same name must evict the outer const, never read it stale.
+      ["let shadow", 'const p = "./x"; function f() { let p = "./pair-host"; return import(p); }'],
+      ["var shadow", 'const p = "./x"; function f() { var p = "./pair-host"; return import(p); }'],
+      ["param shadow", 'const p = "./x"; function f(p) { return import(p); }'],
+      ["destructure param shadow", 'const p = "./x"; function f({ p }) { return import(p); }'],
+      ["destructure const shadow", 'const p = "./x"; function f(o) { const { p } = o; return import(p); }'],
+      ["for-of shadow", 'const p = "./x"; for (const p of specs) { import(p); }'],
+      ["for-in shadow", 'const p = "./x"; for (const p in specs) { import(p); }'],
+      ["catch shadow", 'const p = "./x"; try { go(); } catch (p) { import(p); }'],
+      ["import shadow", 'import p from "./x"; const q = "./x"; const m = import(p);'],
+      ["inner const shadow", 'const p = "./x"; function f() { const p = "./pair-host"; return import(p); }'],
+      ["function name shadow", 'const p = "./x"; function p() {} const m = import(p);'],
+      ["non-json glob suffix", "const m = import(`../data/${code}.css`);"],
+      ["wasm glob suffix", "const m = import(`../data/${code}.wasm`);"],
     ] as [string, string][]) {
       assert.ok(pairImportScan("components/evil.tsx", snippet).violations.length > 0, label);
     }
@@ -589,6 +642,13 @@ describe("pair guards", () => {
     assert.ok(!host.includes("if (muted) { e.currentTarget.pause()"), "muted film not refused");
     assert.ok(host.includes("e.currentTarget.muted = true"));
     assert.ok(!css.includes('data-surface="home"'), "dead Home CSS removed");
+    // Moment-flip inert leak (edge P1.2): overlay + Watch stay
+    // mounted while filmOpen, so a flip to question cannot strand
+    // the inert background or drop focus to body. Source pin only;
+    // the executed keyboard journey stays third-party proof (P1.4).
+    assert.ok(host.includes("{filmOpen ? ("), "overlay renders whenever filmOpen");
+    assert.ok(!host.includes('filmOpen && displayMoment !== "question"'), "overlay never unmounts on moment flip");
+    assert.ok(host.includes('displayMoment !== "question" || filmOpen'), "Watch (focus-return target) stays mounted while film open");
   });
   it("film close un-inerts before returning focus to Watch", () => {
     const host = read("./pair-host.tsx");
@@ -603,7 +663,7 @@ describe("pair guards", () => {
       .map((m) => [Number(m[1]) * 60 + Number(m[2]), Number(m[3]) * 60 + Number(m[4])] as const);
     assert.ok(cues.length >= 5);
     for (let i = 1; i < cues.length; i++) {
-      assert.ok(cues[i][0] - cues[i - 1][1] <= 0.5, `caption gap before cue ${i}`);
+      assert.ok(cues[i][0] - cues[i - 1][1] <= 0.4 + 1e-9, `caption gap before cue ${i}`);
     }
     assert.ok(vtt.includes("[Music plays."), "silent-motion segment descriptively captioned");
   });

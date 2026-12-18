@@ -140,3 +140,16 @@ Current state (2026-12-18, supersedes stale lines above):
   CI detective+gate terminal, third-party visual/audible,
   chrome+opera+edge re-review, Veeresh merge word. Ready for
   review only, NOT merge-ready. Dark detectivePair=false.
+- Edge review 7854128361 / blackbox 7854128821 cure round:
+  (P1.2) film overlay + Watch stay mounted while filmOpen, so a
+  moment flip to question cannot strand the inert background or
+  drop focus (source-pinned; executed keyboard journey remains
+  third-party proof). (P1.3) guard specifier env trusts only
+  singly-bound consts; any shadow binding evicts, fail closed,
+  sabotage shapes for let/var/param/destructure/for/catch/import/
+  inner-const/function-name. P2 cheap: glob exception .json only,
+  caption-gap guard at spec 0.4s; remaining P2 residuals named in
+  TD-04.6 evidence (d)-(i), owner-accept or close before flag flip.
+  Proof P1s unchanged: CI terminal incl. detective-gate,
+  third-party visual/audible/keyboard/SR, chrome+opera verdicts,
+  Veeresh merge word. Ready for review only, NOT merge-ready.

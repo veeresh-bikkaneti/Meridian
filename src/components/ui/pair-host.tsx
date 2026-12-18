@@ -283,12 +283,16 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       <p className="pair-host-caption">
         <strong>{line.who === "holmes" ? "Holmes" : "Watson"}:</strong> {spoken}
       </p>
-      {displayMoment !== "question" ? (
+      {/* Watch + overlay stay mounted while the film is open, even
+          if the moment flips to question underneath: unmounting
+          either would strand the inert background and drop focus
+          to body with only Escape as recovery (edge P1.2). */}
+      {displayMoment !== "question" || filmOpen ? (
         <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { stop(); setFilmOpen(!filmOpen); if (filmOpen) watchBtnRef.current?.focus(); }}>
           {filmOpen ? "Hide film" : "Watch Holmes & Watson"}
         </button>
       ) : null}
-      {filmOpen && displayMoment !== "question" ? (
+      {filmOpen ? (
         <div ref={overlayRef} className="pair-film-overlay" role="dialog" aria-modal="true" aria-label="Holmes and Watson film">
           <button type="button" className="pair-host-hear" onClick={closeFilm}>Close film</button>
           <video ref={videoRef} className="pair-host-film" controls playsInline preload="none" muted={muted || !isSoundEnabled()} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onPlay={(e) => { stop(); if (muted || !isSoundEnabled()) { e.currentTarget.muted = true; return; } const claim = claimVoice("pair-film", () => e.currentTarget.pause(), { userInitiated: true }); if (!claim) { e.currentTarget.muted = true; return; } filmClaimRef.current = claim; }} onPause={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }} onEnded={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted && (muted || !isSoundEnabled() || !filmClaimRef.current)) v.muted = true; }}>
