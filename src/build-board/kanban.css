@@ -15,7 +15,8 @@
   --hv5-card: #fdfbf3;
   --hv5-ink: #33302a;
   --hv5-ink-soft: #5c564a;
-  --hv5-brown: #8a6d2f;
+  /* Brown darkened for text: 5.75:1 on parchment (floor 4.5). */
+  --hv5-brown: #755a1f;
   --hv5-forest: #33503f;
   --hv5-sage: #8fa382;
   --hv5-line: #e3d9c3;
@@ -160,8 +161,9 @@
   flex-wrap: wrap;
   background: var(--hv5-card);
   border: 1px solid var(--hv5-line-warm);
-  border-radius: 999px;
+  border-radius: 16px;
   padding: 3px;
+  max-width: 100%;
 }
 
 .build-board .kb-seg button {
@@ -169,7 +171,7 @@
   background: none;
   min-height: 44px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: 12px;
   font: inherit;
   font-size: 14px;
   color: var(--hv5-ink-soft);
@@ -219,27 +221,42 @@
   color: var(--hv5-card);
 }
 
-/* Board + columns. Fix 4: five columns of min 200 px need about
- * 1,050 px, so at every narrower width the board scrolls
- * horizontally INSIDE this container (snap + a styled, always
- * visible scrollbar as the affordance) and the page itself
- * never scrolls sideways. */
+/* Board + seat swimlanes. Five columns of min 200 px need about
+ * 1,050 px, so at every narrower width each seat row scrolls
+ * horizontally inside .kb-swimlane-scroll. The seat label stays
+ * outside that scroller, so it does not slide off at 390 px.
+ * Default is always first. */
 
 .build-board .kb-board {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(200px, 1fr));
-  gap: 12px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+  max-width: 100%;
+  padding-bottom: 10px;
+}
+
+.build-board .kb-board:focus {
+  outline: 3px solid #1d1a16;
+  outline-offset: 2px;
+}
+
+.build-board :focus-visible {
+  outline: 3px solid #1d1a16;
+  outline-offset: 2px;
+}
+
+
+.build-board .kb-swimlane-scroll {
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  padding-bottom: 10px;
   scrollbar-width: thin;
   scrollbar-color: var(--hv5-line-warm) transparent;
 }
 
-.build-board .kb-board::-webkit-scrollbar {
+.build-board .kb-board::-webkit-scrollbar,
+.build-board .kb-swimlane-scroll::-webkit-scrollbar {
   height: 8px;
 }
 
@@ -252,6 +269,40 @@
   background: transparent;
 }
 
+.build-board .kb-swimlane-label {
+  font-family: var(--hv5-display);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
+  margin: 2px 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--hv5-paper, transparent);
+}
+
+.build-board .kb-swimlane-label span {
+  font-family: var(--hv5-body);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1;
+  background: var(--hv5-line);
+  border-radius: 999px;
+  padding: 3px 8px;
+}
+
+.build-board .kb-swimlane-cols {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(200px, 1fr));
+  gap: 12px;
+  align-items: start;
+  min-width: 1050px;
+}
+
 .build-board .kb-col {
   background: rgba(255, 255, 255, 0.35);
   border: 1px solid var(--hv5-line);
@@ -262,7 +313,14 @@
   scroll-snap-align: start;
 }
 
-.build-board .kb-col h2 {
+.build-board .kb-col-quiet {
+  min-height: 0;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.build-board .kb-col h2,
+.build-board .kb-col h3 {
   font-family: var(--hv5-display);
   font-weight: 600;
   font-size: 15px;
@@ -270,10 +328,17 @@
   margin: 2px 4px 10px;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 6px;
 }
 
-.build-board .kb-col h2 span {
+.build-board .kb-col-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.build-board .kb-col h2 span,
+.build-board .kb-col h3 span {
   font-family: var(--hv5-body);
   font-weight: 600;
   font-size: 12px;
@@ -552,8 +617,15 @@
   color: var(--hv5-forest);
   background: color-mix(in srgb, var(--hv5-sage) 22%, var(--hv5-card));
   border-radius: 6px;
-  padding: 2px 6px;
+  padding: 8px 10px;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .build-board .kb-sub-evidence {
@@ -640,12 +712,35 @@
     height: 48px;
   }
 
-  .build-board .kb-board {
+  .build-board .kb-swimlane-scroll,
+  .build-board .kb-swimlane-cols {
     scroll-snap-type: x mandatory;
   }
 
   .build-board .kb-toggles {
     margin-left: 0;
+  }
+}
+
+/* Small screens: lanes stack in one column and empty columns
+ * hide, so a sparse seat is its cards, not a blank wall. Seat
+ * names and counts stay in the summary above the lanes. */
+@media (max-width: 768px) {
+  .build-board .kb-swimlane-scroll {
+    overflow-x: visible;
+  }
+
+  .build-board .kb-swimlane-cols {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .build-board .kb-col {
+    min-height: 0;
+  }
+
+  .build-board .kb-col-empty {
+    display: none;
   }
 }
 
@@ -676,4 +771,129 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.build-board .kb-sub-ref {
+  overflow-wrap: anywhere;
+  color: var(--hv5-ink-soft);
+  max-width: 100%;
+}
+
+.build-board a.kb-chip {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.build-board .kb-desk {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 8px 0 12px;
+}
+
+.build-board .kb-desk-row,
+.build-board .kb-desk-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.build-board .kb-widget {
+  border: 1px solid var(--hv5-line);
+  border-radius: 12px;
+  padding: 8px 10px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 180px;
+}
+
+.build-board .kb-widget h2 {
+  font-size: 14px;
+  line-height: 1.3;
+  margin: 0 0 6px;
+}
+
+.build-board .kb-widget ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.build-board .kb-desk button,
+.build-board .kb-widget a,
+.build-board .kb-alert a,
+.build-board .kb-summary a,
+.build-board .kb-desk-more summary,
+.build-board .kb-sub-owns summary,
+.build-board .kb-hidden-note a {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.build-board .kb-alert {
+  background: color-mix(in srgb, #8a3b2a 12%, var(--hv5-card));
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.build-board .kb-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.build-board .kb-facts,
+.build-board .kb-chip,
+.build-board .kb-widget li,
+.build-board .kb-summary,
+.build-board .kb-summary li,
+.build-board .kb-summary p {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.build-board .kb-summary {
+  border: 1px solid var(--hv5-line);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.build-board .kb-summary p,
+.build-board .kb-summary ul {
+  margin: 0 0 6px;
+}
+
+.build-board .kb-summary-seats {
+  padding-left: 18px;
+}
+
+.build-board .kb-health[data-health="green"] {
+  color: var(--hv5-forest, #33503f);
+}
+
+.build-board .kb-health[data-health="red"] {
+  color: #8a3b2a;
+}
+
+
+.build-board .kb-scope {
+  color: var(--hv5-ink-soft);
+  font-size: 12px;
+}
+
+.build-board .kb-blocker {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #8a3b2a;
+  font-size: 12px;
 }

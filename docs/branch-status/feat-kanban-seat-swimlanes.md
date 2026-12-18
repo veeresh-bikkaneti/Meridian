@@ -1,0 +1,11 @@
+# feat/kanban-seat-swimlanes
+
+Seat swimlanes from trusted STATUS comments, plus a read-only desk.
+
+- Round-4 cure: verdict discharge fails closed (unnamed reviewer, unknown builder, state label, label case, look-alike seat claims). Seat tags fold to one chip per seat. Summary shows verdict count and latest; blocked pulls and Blocked-column cards are labelled as two counts. Alert list follows the cards on screen; main health aggregates the latest run per workflow; the story rollup is labelled whole-board. Desk counts work items (subtasks plus extra, status-only, and bug cards), never story containers. STATUS precedence routes through one helper.
+- Desk lists follow the cards on screen. "Merged today" is the local calendar day. Capped lists say "+n more" and a test guards the count. A story number does not mint a second card.
+- Cache key is `meridian-kanban-live:v11`. Kanban units 192 pass, desk tests wired into the regression wave. The ledger card landed on main before this cure.
+- Title prefix stays as the owner asked.
+- Review cure: one seat-shape rule for builder labels, title prefixes, and verdict claimants; punctuation fragments and quoted, fenced, inline, or indented claims never mint a reviewer or a STATUS report. Author trust is named as such, never seat verification. Comments paginate to the newest 200 when page 1 is full; runs read the newest 30; cache rows re-validate invariants. Head matching needs seven hex on both sides. Claim text contrast and wrapped filter shape fixed. Cap constants pinned by tests.
+- Cure: maximal claim token fails closed on hidden separators and punctuation; STATUS, lane, and cache seats share the one seat shape; status-only cap reports its hidden count; unseated blocked subtasks are named in the summary with where to find them; small screens stack lanes and hide empty columns; named targets reach 44px, brown text passes contrast, dormant night overrides removed; cache drops future stamps and over-cap arrays. Duplicate seat and done widgets removed; dead ranking helper removed, data file shrinks.
+- Cure: generic seat words fail closed by suffix family (-where/-thing/-one/-body/-else/reflexive) plus place, machine, and pronoun stems in the one shared seat rule, pinned on claim, STATUS, lane, and cache paths; named seats still count.
