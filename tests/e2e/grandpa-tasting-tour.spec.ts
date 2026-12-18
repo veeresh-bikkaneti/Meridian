@@ -635,8 +635,60 @@ test("skip tour: button settles the tour immediately", async ({ page }) => {
 });
 
 test("skip tour never covers the hamburger: menu tap works with tour visible", async ({ page }) => {
+  // A returning player who already handled the first-run tutorial invite:
+  // the invite card is not part of this geometry, and its buttons are
+  // interactives the tour measurement must clear. Seed it seen (the same
+  // state dismissing it writes) so the walk can start.
+  await page.addInitScript(() =>
+    localStorage.setItem("meridian.tutorialSeen", "1"),
+  );
   const errors = await loadHome(page);
-  await waitForWalkStage(page);
+  try {
+    await waitForWalkStage(page);
+  } catch {
+    // The tour steps down silently when its geometry refuses the layout;
+    // name the measured reason instead of a bare element-not-found.
+    const diag = await page.evaluate(() => {
+      const rect = (el: Element | null) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return {
+          left: Math.round(r.left),
+          top: Math.round(r.top + window.scrollY),
+          right: Math.round(r.right),
+          bottom: Math.round(r.bottom + window.scrollY),
+        };
+      };
+      const main = document.querySelector("main.home-v5");
+      const crowding: string[] = [];
+      main
+        ?.querySelectorAll('button, a[href], input, select, textarea, [role="button"]')
+        .forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) return;
+          // Gutter runs at x=14 and x=width-14 need 16px clearance.
+          if (r.left < 30 || r.right > window.innerWidth - 30) {
+            crowding.push(
+              `${el.tagName.toLowerCase()}[${el.getAttribute("data-testid") ?? el.getAttribute("aria-label") ?? el.textContent?.trim().slice(0, 24)}] ${Math.round(r.left)}..${Math.round(r.right)} @${Math.round(r.top + window.scrollY)}`,
+            );
+          }
+        });
+      return {
+        mode: document
+          .querySelector('[data-testid="grandpa-scene"]')
+          ?.getAttribute("data-mode"),
+        difficulty: rect(document.querySelector('[data-testid="tour-stop-difficulty"]')),
+        mapgames: rect(document.querySelector('[data-testid="map-games-card"]')),
+        journal: rect(document.querySelector('[data-testid="journal-card"]')),
+        scene: rect(document.querySelector('[data-testid="grandpa-scene"]')),
+        walker: rect(document.querySelector('[data-testid="grandpa-walker"]')),
+        crowding,
+      };
+    });
+    throw new Error(
+      `tour never reached walk stage; measured: ${JSON.stringify(diag)}`,
+    );
+  }
   const skip = page.getByTestId("tour-skip");
   await expect(skip).toBeVisible();
   const menu = page.getByRole("button", { name: "Open menu" });
