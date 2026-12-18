@@ -48,6 +48,11 @@ describe("pair host motion + greeting", () => {
     assert.equal(pairShouldAutoSpeak(false, "finished"), false);
     assert.equal(pairShouldAutoSpeak(true, "correct"), true);
   });
+  it("muted gate blocks auto-speech (behaviour)", () => {
+    const gate = { prefAllowsAuto: true, soundOn: true, muted: true, connectionAllowsAuto: true, autoBeatsUsed: 0 };
+    assert.equal(pairShouldAutoSpeak(true, "correct", gate), false);
+    assert.equal(pairShouldAutoSpeak(true, "correct", { ...gate, muted: false }), true);
+  });
   it("speech watchdog always releases the voice claim", () => {
     assert.ok(pairSpeechWatchdogMs("Hey kids!") >= 4000);
     assert.ok(pairSpeechWatchdogMs("x".repeat(500)) <= 20000);
