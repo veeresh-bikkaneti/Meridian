@@ -918,6 +918,23 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
   await expect(page.getByTestId("home-heading")).toBeVisible({
     timeout: 30_000,
   });
+  // The walked-session seed above must actually seat every Grandpa
+  // scene; if it regresses, this fails here instead of the greeting
+  // gesture silently losing the voice channel downstream. Checked on
+  // Home, where the scene mounts: the Map Games shelf footer carries
+  // no Grandpa scene, so the same poll there waits on an empty list.
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(() => {
+          const modes = [
+            ...document.querySelectorAll('[data-testid="grandpa-scene"]'),
+          ].map((el) => el.getAttribute("data-mode"));
+          return modes.length > 0 && modes.every((m) => m === "seated");
+        }),
+      { timeout: 30_000 },
+    )
+    .toBe(true);
   // PT-3: the storyteller lives on the Map Games shelf, not Home.
   await openMapGames(page);
   // The tutorial invite is seeded seen above (PT-4 greeting hold):
@@ -943,21 +960,6 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
       { timeout: 60_000 },
     )
     .toBe("200");
-  // The walked-session seed above must actually seat every Grandpa
-  // scene; if it regresses, this fails here instead of the greeting
-  // gesture silently losing the voice channel downstream.
-  await expect
-    .poll(
-      async () =>
-        page.evaluate(() => {
-          const modes = [
-            ...document.querySelectorAll('[data-testid="grandpa-scene"]'),
-          ].map((el) => el.getAttribute("data-mode"));
-          return modes.length > 0 && modes.every((m) => m === "seated");
-        }),
-      { timeout: 30_000 },
-    )
-    .toBe(true);
   // A stray auto-played clip (Grandpa's trail audio, autoplay allowed in
   // this browser) holds the voice channel until it ends, and the
   // greeting's autoplay claim fails while anyone speaks — consuming the
