@@ -4016,7 +4016,13 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Ready for review only: third-party [review] APPROVE + blackbox/visual pass + council clear on exact head, CI green; merge is owner word.",
-      "prs": [],
+      "prs": [
+        {
+          "number": 764,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/764"
+        }
+      ],
       "issues": [],
       "branches": [
         "fix/duckduck-scout-minzoom-crash"
