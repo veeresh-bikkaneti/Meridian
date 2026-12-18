@@ -424,9 +424,9 @@
     "prod-live.pair-drawings-review"
    ],
    "rollup": {
-    "col": "In progress",
     "done": 11,
-    "total": 14
+    "total": 16,
+    "col": "In review"
    }
   },
   {

@@ -298,6 +298,8 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.blackbox-nav-shell": "FW-09.13",
         "prod-live.nav-every-screen": "FW-09.14",
         "prod-live.ring-label-world-clamp": "FW-09.15",
+        "prod-live.pair-drawings-and-endings": "FW-09.10",
+        "prod-live.pair-drawings-review": "FW-09.16",
         "opera-reviews.review-742": "TD-18.1",
         "opera-reviews.review-744": "TD-18.2",
         "opera-reviews.review-745": "TD-18.3",
