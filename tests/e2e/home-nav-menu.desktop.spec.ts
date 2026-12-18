@@ -421,3 +421,47 @@ test("direct load of /#home-journal and /#home-about lands on the section", asyn
     await expect(page).toHaveURL(new RegExp(`#${section}$`));
   }
 });
+
+test("fast tap after JOURNAL arrival is never yanked by the settle re-lands", async ({ page }) => {
+  // Opera P1 on #761: settle re-lands (0/350/1000/2000/3500ms +
+  // ResizeObserver) cancelled on wheel/touch/key but NOT
+  // pointerdown/click, and every re-land refocused the section —
+  // a fast tap after arrival got scroll/focus yanked up to 3.5s
+  // later. Negative: after the player acts, nothing moves.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("http://127.0.0.1:4123/Meridian/board?idle-ms=3600000");
+  const link = page.getByTestId("nav-journal-link").filter({ visible: true }).first();
+  await expect(link).toBeVisible({ timeout: 30_000 });
+  await link.click();
+  await expect(page).toHaveURL(/#home-journal$/);
+  // Act inside the settle window, immediately on arrival (waiting
+  // for the section to settle first lets the window expire —
+  // measured). First landing done (listeners live, settle timers pending),
+  // then the player acts: pointerdown+click on the section and
+  // focus onto a real control inside it.
+  await page.waitForFunction(() => window.scrollY > 0);
+  await page.evaluate(() => {
+    const section = document.getElementById("home-journal")!;
+    section.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    section.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    section.querySelector<HTMLElement>("a[href], button")?.focus({ preventScroll: true });
+  });
+  const before = await page.evaluate(() => ({
+    y: Math.round(window.scrollY),
+    focus: document.activeElement?.tagName ?? null,
+    inSection: !!document.getElementById("home-journal")?.contains(document.activeElement),
+  }));
+  expect(before.inSection).toBe(true);
+  expect(before.focus).not.toBe("SECTION");
+  // Outlast the whole settle window (last re-land at 3500ms) with
+  // no further input: any surviving timer would yank here.
+  await page.waitForTimeout(4_200);
+  const after = await page.evaluate(() => ({
+    y: Math.round(window.scrollY),
+    focus: document.activeElement?.tagName ?? null,
+    sectionId: document.activeElement?.id ?? null,
+  }));
+  expect(after.focus).toBe(before.focus);
+  expect(after.sectionId).not.toBe("home-journal");
+  expect(Math.abs(after.y - before.y)).toBeLessThanOrEqual(4);
+});

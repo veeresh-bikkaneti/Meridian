@@ -272,7 +272,7 @@ export function Choose({
   // keyboard / screen-reader users at the top of the page (WCAG 2.4.3).
   // Targets carry tabIndex={-1}; preventScroll keeps our scroll as the
   // only movement. Missing targets are a no-op by construction.
-  const scrollTo = (id: string, instant = false) => {
+  const scrollTo = (id: string, instant = false, focus = true) => {
     const el = document.getElementById(id);
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -282,7 +282,7 @@ export function Choose({
     // the player halfway (measured 2026-12-18). In-page taps keep
     // the smooth glide.
     el.scrollIntoView({ behavior: reduce || instant ? "auto" : "smooth", block: "start" });
-    el.focus({ preventScroll: true });
+    if (focus) el.focus({ preventScroll: true });
     const next = `#${id}`;
     if (window.location.hash !== next) history.replaceState(null, "", next);
   };
@@ -295,9 +295,18 @@ export function Choose({
   // page sat at the top (owner bug 2026-12-18).
   useEffect(() => {
     let landedY = -1;
+    // Only the first landing of a settle moves focus; re-lands are
+    // scroll-only, so a late timer never steals focus back from a
+    // player who has already tapped into the section (opera P1).
+    let focused = false;
     const go = () => {
       if (!isHomeSectionHash(window.location.hash)) return;
-      scrollTo(window.location.hash.slice(1), true);
+      // Never steal focus the player already placed on a control,
+      // even on the first landing (tap raced ahead of mount).
+      const active = document.activeElement;
+      const focusFree = !active || active === document.body || active.id === window.location.hash.slice(1);
+      scrollTo(window.location.hash.slice(1), true, !focused && focusFree);
+      focused = true;
       landedY = window.scrollY;
     };
     // Late layout growth (lazy shelf, journal notes, globe) moves
@@ -312,6 +321,7 @@ export function Choose({
       observer = null;
     };
     const settle = () => {
+      focused = false;
       cancel();
       timers = [0, 350, 1000, 2000, 3500].map((ms) => window.setTimeout(go, ms));
       if (typeof ResizeObserver !== "undefined") {
@@ -331,6 +341,12 @@ export function Choose({
     window.addEventListener("wheel", cancel, { passive: true });
     window.addEventListener("touchmove", cancel, { passive: true });
     window.addEventListener("keydown", cancel);
+    // A tap/click after arrival is the player acting, not settling:
+    // cancel before a re-land can yank scroll/focus (opera P1). The
+    // arriving JOURNAL/ABOUT click itself fires before Home mounts
+    // (or before hashchange re-arms settle), so it cannot self-cancel.
+    window.addEventListener("pointerdown", cancel, { passive: true });
+    window.addEventListener("click", cancel);
     return () => {
       cancel();
       window.removeEventListener("hashchange", settle);
@@ -338,6 +354,8 @@ export function Choose({
       window.removeEventListener("wheel", cancel);
       window.removeEventListener("touchmove", cancel);
       window.removeEventListener("keydown", cancel);
+      window.removeEventListener("pointerdown", cancel);
+      window.removeEventListener("click", cancel);
     };
     // scrollTo is stable in practice (reads DOM + matchMedia only).
     // eslint-disable-next-line react-hooks/exhaustive-deps
