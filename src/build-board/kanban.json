@@ -500,6 +500,23 @@
         "done": 6,
         "total": 6
       }
+    },
+    {
+      "id": "edge-reviews",
+      "num": "TD-21",
+      "lane": "tech-debt",
+      "title": "edge reviews: who reviewed what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the edge prefix, reviewing gets its own board task linked to the PR under review, so ownership is visible on /kanban and /board.",
+      "prompts": [],
+      "subtasks": [
+        "edge-reviews.review-741"
+      ],
+      "rollup": {
+        "col": "In review",
+        "done": 0,
+        "total": 1
+      }
     }
   ],
   "subtasks": [
@@ -4079,6 +4096,41 @@
         "index": 76,
         "id": "opera-review-748",
         "title": "opera: review #748 FW-09.14 nav on every choosing screen",
+        "dep": ""
+      }
+    },
+    {
+      "id": "edge-reviews.review-741",
+      "num": "TD-21.1",
+      "story": "edge-reviews",
+      "title": "edge: review #741 Holmes & Watson pair",
+      "lane": "tech-debt",
+      "col": "In review",
+      "phase": null,
+      "prompt": null,
+      "owner": "edge",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 741,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "chore/edge-review-741"
+      ],
+      "evidence": "In review (2026-12-18): edge claimed review of #741 on owner order 2026-12-18; reviewing head 3a13438513d28f9a8a4c414fd2ee69d5f584e96b, builder firefox, draft. Edge did not build #741. Review verdict pending on exact head; merge is owner word.",
+      "v1": {
+        "index": 79,
+        "id": "edge-review-741",
+        "title": "edge: review #741 Holmes & Watson pair",
         "dep": ""
       }
     }
