@@ -35,6 +35,8 @@ describe("pair guards", () => {
     assert.ok(!play.includes("z-40 h-[176px]"), "no fixed strip height");
     assert.ok(css.includes('[data-testid="pair-strip"] { pointer-events: none; }'), "strip never swallows taps");
     assert.ok(play.includes("liftAbovePairStrip={pairStripVisible}"), "ResultCard lifted above strip");
+    assert.ok(play.includes("pairStripHeight={pairStripVisible ? pairStripH : 0}"), "measured strip height lifts card");
+    assert.ok(play.includes("new ResizeObserver(() => setPairStripH(el.offsetHeight))"), "strip height measured, grown strip cannot cover card");
     const card = read("../result-card.tsx");
     assert.ok(card.includes('liftAbovePairStrip ? "bottom-[176px] sm:bottom-[136px]"'), "Next CTA clears strip band");
     assert.ok(card.includes("bottom-[calc(176px+"), "dismissed Next pill clears strip band");

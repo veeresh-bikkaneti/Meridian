@@ -58,3 +58,15 @@ Current state (2026-12-18, supersedes stale lines above):
 - NOT merge-ready. Owner art call settled (above). Owed:
   edge/chrome re-review on exact head,
   clean-context blackbox E2E+visual on exact head, Veeresh merge word.
+- Opera cure round (review 7849463213): synced main aaf7b95a (#751)
+  in, kanban union, own FW-09.10 card In progress/firefox/#741 ref.
+  Grown-strip cover PROVEN at 320 flag-on reveal: strip 199px normal
+  / 257px text-spacing vs fixed 176px lift covered ResultCard bottom
+  (Next itself clear); cured by measured strip height (ResizeObserver)
+  driving map reserve + card/dismissed-pill lift, class lift as
+  first-paint fallback.
+- Ticketed, NOT this slice: expedition docOverflowX 106px at 320 is
+  identical dark (flag off) and flag-on, question phase — pre-existing
+  on main, not pair-caused. Widest element is the top-right HUD column
+  (flex flex-col items-end, right edge 425px at 320 viewport). Needs
+  its own HUD-at-320 slice; do not fix inside FW-09.10.

@@ -718,6 +718,18 @@ export function PlayLoaded({
   // celebration on the run summary (every edition). Boot-time value,
   // like the other flag reads here; off = the summary is today's.
   const [detectivePairEnabled, setDetectivePairEnabled] = useState(false);
+  // Measured pair-strip height: the strip grows past its 176px/136px
+  // minimum under text-spacing (257px measured at 320), so the map
+  // reserve and ResultCard lift follow the real height, not the
+  // minimum — a fixed lift lets the grown strip cover card content.
+  const [pairStripH, setPairStripH] = useState(0);
+  const pairStripRef = useCallback((el: HTMLDivElement | null) => {
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => setPairStripH(el.offsetHeight));
+    ro.observe(el);
+    setPairStripH(el.offsetHeight);
+    return () => ro.disconnect();
+  }, []);
   const [learningStore, setLearningStore] = useState<LearningStore | null>(null);
   useEffect(() => {
     let active = true;
@@ -1824,7 +1836,7 @@ export function PlayLoaded({
   const pairStripVisible = detectivePairEnabled && !tutorial && !!place && run.phase !== "summary";
   return (
     <>
-      <div className={`absolute inset-x-0 top-0 ${pairStripVisible ? "bottom-[176px] sm:bottom-[136px]" : "bottom-0"}`}>
+      <div className={`absolute inset-x-0 top-0 ${pairStripVisible ? "bottom-[176px] sm:bottom-[136px]" : "bottom-0"}`} style={pairStripVisible && pairStripH > 0 ? { bottom: pairStripH } : undefined}>
         <MapErrorBoundary>
             <MapHost
               key={`${mapKeyForCard}:${mapRemountNonce}`}
@@ -2195,6 +2207,7 @@ export function PlayLoaded({
           empty={places.length === 0}
           dismissed={cardDismissed}
           liftAbovePairStrip={pairStripVisible}
+          pairStripHeight={pairStripVisible ? pairStripH : 0}
           onDismissedChange={setCardDismissed}
           onContinue={() => {
             // PBI-5: the deferred switch note clears on Continue — it
@@ -2293,7 +2306,7 @@ export function PlayLoaded({
         />
       ) : null}
       {pairStripVisible ? (
-        <div data-testid="pair-strip" className="fixed inset-x-0 bottom-0 z-40 min-h-[176px] overflow-hidden bg-[rgba(10,12,16,0.92)] px-3 text-white sm:min-h-[136px] [&_.pair-host]:mt-1 [&_.pair-host-caption]:text-sm [&_.pair-drawing]:h-[96px] sm:[&_.pair-drawing]:h-[88px] [&_.pair-host-caption]:text-[13px] [&_.pair-host-caption]:leading-snug [&_.pair-host]:flex-nowrap [&_.pair-host-caption]:min-w-0 [&_.pair-host-hear]:shrink-0 [&_.pair-host-hear]:px-2 [&_.pair-host-hear]:text-sm">
+        <div ref={pairStripRef} data-testid="pair-strip" className="fixed inset-x-0 bottom-0 z-40 min-h-[176px] overflow-hidden bg-[rgba(10,12,16,0.92)] px-3 text-white sm:min-h-[136px] [&_.pair-host]:mt-1 [&_.pair-host-caption]:text-sm [&_.pair-drawing]:h-[96px] sm:[&_.pair-drawing]:h-[88px] [&_.pair-host-caption]:text-[13px] [&_.pair-host-caption]:leading-snug [&_.pair-host]:flex-nowrap [&_.pair-host-caption]:min-w-0 [&_.pair-host-hear]:shrink-0 [&_.pair-host-hear]:px-2 [&_.pair-host-hear]:text-sm">
           <Suspense fallback={null}>
             <PairHost
               surface={review ? "review-misses" : "expedition"}
