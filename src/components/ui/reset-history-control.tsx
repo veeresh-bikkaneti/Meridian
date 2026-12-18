@@ -16,14 +16,15 @@ import { createPortal } from "react-dom";
 import type { ResetHistoryResult } from "@/game/reset-history";
 
 /**
- * Locked player-facing copy for the "Start over" reset (manifest
- * 2026-10-28 §4 — byte-exact; do not paraphrase, punctuate, or
- * re-wrap in code or tests).
+ * Player-facing copy for the "Start over" reset (manifest
+ * 2026-10-28 §4; the sub line was reworded 2026-12-17 when the
+ * wipe grew to age pick + player preferences, so the confirm
+ * names exactly what resets and what stays).
  */
 const RESET_HISTORY_COPY = {
   opener: "Start over",
   title: "Start over?",
-  sub: "This clears your misses to practise again, every place you have seen or cleared, your learning growth, your GeoDetective streaks and solved cases, your Cold Trail case and stars, any game you left in the middle, and your score for today. Your badges stay. Your grown-up choices stay. This cannot be undone.",
+  sub: "This clears your misses to practise again, every place you have seen or cleared, your learning growth, your GeoDetective streaks and solved cases, your Cold Trail case and stars, any game you left in the middle, your score for today, your age pick, and your difficulty, sound and read-aloud choices. Your badges and high-contrast setting stay. This cannot be undone.",
   confirm: "Yes, start over",
   cancel: "Keep my history",
   partial: "Some things could not be cleared. Try again.",

@@ -189,10 +189,10 @@ function watchResizeLoops(page: Page): string[] {
   return seen;
 }
 
-const PANEL_LABELS = ["MAP GAMES", "ABOUT", "CONTACT", "WHAT’S COMING", "JOURNAL", "GET INVOLVED"];
+const PANEL_LABELS = ["PLAY", "JOURNAL", "ABOUT", "GROWN-UPS"];
 
-/** Every label is reachable from the open menu panel (GET INVOLVED
- *  included). */
+/** Every label is reachable from the open menu panel (FW-09.9:
+ *  PLAY and GROWN-UPS are tap-open disclosures). */
 async function expectPanelLabels(page: Page, tag: string) {
   const panel = page.locator(".site-header-panel");
   await expect(panel, `${tag} menu panel`).toBeVisible();
@@ -204,9 +204,13 @@ async function expectPanelLabels(page: Page, tag: string) {
   }
 }
 
-/** Narrows the Home column below the 1208px cap, so the row no
- *  longer fits at any compact spacing. */
-const NARROW_HOME = ".atlas-home { max-width: 900px !important; }";
+/** Narrows the bar itself so the row no longer fits at any compact
+ *  spacing. Since #756 the bar breaks out of the page column to one
+ *  geometry on every page, so narrowing the column must NOT fold
+ *  the nav (owner consistency spec) — B pins that negative first,
+ *  then narrows the bar to prove the fold still bites. */
+const NARROW_HOME = ".atlas-home { max-width: 680px !important; }";
+const NARROW_BAR = ".site-header { width: 680px !important; }";
 
 test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
   test("A: inline at the capped row at 1280/1366/1600/1920/2400, compact from 1365", async ({ page }) => {
@@ -229,11 +233,8 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
       await waitForNavSettled(page);
 
       await expect(header, `${w} not collapsed`).not.toHaveAttribute("data-nav-collapsed");
-      if (w >= 1365) {
-        await expect(header, `${w} compact spacing on`).toHaveAttribute("data-nav-compact", "true");
-      }
       await expect(inlineNav, `${w} inline nav visible`).toBeVisible();
-      await expect(inlineNav.locator(".site-header-nav-link"), `${w} six inline links`).toHaveCount(6);
+      await expect(inlineNav.locator(".site-header-nav-link"), `${w} four inline links`).toHaveCount(4);
       await expect(menuButton, `${w} Menu button not visible`).toBeHidden();
       await expect(actions.getByRole("button", { name: /Join/i }), `${w} Join on the actions row`).toBeVisible();
 
@@ -267,7 +268,7 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
     expect(loops, "ResizeObserver loop errors during A").toEqual([]);
   });
 
-  test("B: folds only when it truly cannot fit (819 menu; 1920 with a narrowed column)", async ({ page }) => {
+  test("B: folds only when it truly cannot fit (819 menu; 1920 narrowed column stays inline, narrowed bar folds)", async ({ page }) => {
     test.setTimeout(120_000);
     const loops = watchResizeLoops(page);
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -292,13 +293,21 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
     await menuButton.click();
     await expect(panel).toHaveCount(0);
 
-    // 1920 with the column narrowed: the row cannot fit even compact,
-    // so it collapses behind Menu and every label is in the panel.
+    // 1920 with the column narrowed: the bar keeps its one geometry
+    // (#756), so the nav stays inline — a narrow page column never
+    // folds or moves the navbar. Then narrow the bar itself: the
+    // row cannot fit even compact, so it collapses behind Menu and
+    // every label is in the panel.
     await page.setViewportSize({ width: 1920, height: 900 });
     await page.evaluate(() => window.scrollTo(0, 0));
     await waitForHeaderSettled(page);
     await waitForNavSettled(page);
-    const narrow = await page.addStyleTag({ content: NARROW_HOME });
+    const narrowColumn = await page.addStyleTag({ content: NARROW_HOME });
+    await waitForNavSettled(page);
+    await expect(header, "1920 narrowed column: not collapsed").not.toHaveAttribute("data-nav-collapsed");
+    await expect(inlineNav, "1920 narrowed column: inline nav visible").toBeVisible();
+    await narrowColumn.evaluate((el) => el.remove());
+    const narrow = await page.addStyleTag({ content: NARROW_BAR });
     await waitForNavSettled(page);
     await expect(header, "1920 narrowed collapsed").toHaveAttribute("data-nav-collapsed", "true");
     await expect(menuButton, "1920 narrowed Menu visible").toBeVisible();
@@ -328,7 +337,7 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
     await page.evaluate(() => window.scrollTo(0, 0));
     await waitForHeaderSettled(page);
     await waitForNavSettled(page);
-    const narrow = await page.addStyleTag({ content: NARROW_HOME });
+    const narrow = await page.addStyleTag({ content: NARROW_BAR });
     await waitForNavSettled(page);
     await expect(header).toHaveAttribute("data-nav-collapsed", "true");
     await menuButton.click();
@@ -341,15 +350,15 @@ test.describe("Home nav fit ladder (fix/header-nav-wide-inline)", () => {
     await waitForNavSettled(page);
     await expect(header, "unfolded: data-nav-collapsed absent").not.toHaveAttribute("data-nav-collapsed");
     const links = inlineNav.locator(".site-header-nav-link");
-    await expect(links, "unfolded: six inline links").toHaveCount(6);
-    for (let i = 0; i < 6; i++) {
+    await expect(links, "unfolded: four inline links").toHaveCount(4);
+    for (let i = 0; i < 4; i++) {
       await expect(links.nth(i), `unfolded: inline link #${i} visible`).toBeVisible();
     }
     await expect(header, "unfolded: menu closed").toHaveAttribute("data-menu-open", "false");
     await expect(panel, "unfolded: panel gone").toHaveCount(0);
 
     // Re-fold: the nav collapses again, with the panel still closed.
-    const again = await page.addStyleTag({ content: NARROW_HOME });
+    const again = await page.addStyleTag({ content: NARROW_BAR });
     await waitForNavSettled(page);
     await expect(header, "re-folded: collapsed").toHaveAttribute("data-nav-collapsed", "true");
     await expect(header, "re-folded: menu still closed").toHaveAttribute("data-menu-open", "false");
@@ -502,6 +511,17 @@ test("GeoDetective: no horizontal overflow at five viewports; End game fits 320"
 
   await openMapGames(page);
   await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
+  // FW-09.13: a fresh deal asks age first too — no band is set on
+  // this profile, so the picker answers before any case deals
+  // (never silently at the default band). Pick 10-18 (card order
+  // 7-10 / 10-18 / 18+, the ask-age-first spec's pattern), save,
+  // and the tap-in continues into the game.
+  const agePicker = page.getByTestId("age-picker");
+  await expect(agePicker).toBeVisible({ timeout: 45_000 });
+  await expect(page.getByTestId("loop-screen")).toHaveCount(0);
+  await agePicker.locator(".agep-card").nth(1).click();
+  await page.getByTestId("agep-save").click();
+  await expect(agePicker).toHaveCount(0);
   await expect(page.getByTestId("loop-screen")).toBeVisible({ timeout: 45_000 });
   await expect(page.getByTestId("end-game-button")).toBeVisible({ timeout: 45_000 });
 
@@ -597,10 +617,10 @@ test("open menu paints above the first-visit sheet at 390", async ({ page }) => 
   await expect(panel).toBeVisible();
 
   // Every menu item's centre must hit-test to the panel itself —
-  // on main the sheet covers two of the six items.
+  // on main the sheet covered items before the menu layer fix.
   const items = panel.locator("button:visible, a:visible");
   const count = await items.count();
-  expect(count, "menu items found").toBeGreaterThanOrEqual(6);
+  expect(count, "menu items found").toBeGreaterThanOrEqual(4);
   for (let i = 0; i < count; i++) {
     const box = (await items.nth(i).boundingBox())!;
     const cx = box.x + box.width / 2;

@@ -223,6 +223,11 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live": "FW-09",
         "prod-grow": "FW-10",
         "arch-guardrails": "TD-17",
+        "chrome-reviews": "TD-19",
+        "duckduck-reviews": "TD-20",
+        "opera-reviews": "TD-18",
+        "edge-reviews": "TD-21",
+        "edge-builds": "TD-22",
       },
     );
     assert.deepEqual(
@@ -290,6 +295,20 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.overlay-rule": "FW-09.6",
         "prod-live.pt2-tidy-up": "FW-09.7",
         "prod-live.bench-cups": "FW-09.8",
+        "prod-live.nav-mega-menu": "FW-09.9",
+        "prod-live.extra-clue-after-hard-cases": "FW-09.11",
+        "prod-live.detective-live-e2e-fixes": "FW-09.12",
+        "prod-live.blackbox-nav-shell": "FW-09.13",
+        "prod-live.nav-every-screen": "FW-09.14",
+        "prod-live.ring-label-world-clamp": "FW-09.15",
+        "prod-live.nav-dropdown-cure": "FW-09.16",
+        "opera-reviews.review-742": "TD-18.1",
+        "opera-reviews.review-744": "TD-18.2",
+        "opera-reviews.review-745": "TD-18.3",
+        "opera-reviews.review-746": "TD-18.4",
+        "opera-reviews.review-747": "TD-18.5",
+        "opera-reviews.review-748": "TD-18.6",
+        "edge-reviews.review-741": "TD-21.1",
         "prod-grow.pennant": "FW-10.1",
         "prod-grow.science-review": "FW-10.2",
         "prod-grow.adult-band": "FW-10.3",
@@ -310,10 +329,32 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.map-games": "FW-10.12",
         "prod-grow.flags": "FW-10.13",
         "prod-grow.pick-flag": "FW-10.14",
+        "chrome-reviews.review-749": "TD-19.1",
+        "chrome-reviews.review-751": "TD-19.2",
+        "chrome-reviews.review-741": "TD-19.3",
+        "duckduck-reviews.review-741": "TD-20.1",
+        "edge-builds.claim-751": "TD-22.1",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
     assert.equal(new Set(nums).size, nums.length);
+    const navCure = snap.subtasks.find((s) => s.id === "prod-live.nav-dropdown-cure");
+    assert.equal(navCure?.owner, "chrome");
+    assert.equal(navCure?.col, "In progress");
+    assert.deepEqual(
+      navCure?.prs.map((pr) => [pr.number, pr.role]),
+      [[759, "closes"]],
+    );
+    const claim = snap.subtasks.find((s) => s.id === "edge-builds.claim-751");
+    assert.equal(claim?.owner, "edge");
+    assert.equal(claim?.col, "In review");
+    assert.deepEqual(
+      claim?.prs.map((pr) => [pr.number, pr.role]),
+      [
+        [751, "closes"],
+        [757, "ref"],
+      ],
+    );
   });
 
   it("throws when a dependsOn id does not exist", () => {

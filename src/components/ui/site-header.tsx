@@ -25,12 +25,12 @@
  *   a readout the host builds (GeoDetective puts "Case #N" there);
  *   this header only places it. (The slot was named `stars` until
  *   PR 3 Step 2 — it carries any status readout, not just stars.)
- * - Nav items come in two kinds from one data shape: action items
- *   (`onClick` buttons) and link items (`to` router links), either
- *   with an optional decorative `icon` before the label. A screen
- *   whose nav mixes both with bespoke markup still uses the `nav`
- *   node slot (Home does) with the shared .site-header-nav-link
- *   class — one line geometry for buttons and links alike.
+ * - The nav is the ONE NavBar config (nav-bar.ts, issue #756):
+ *   PLAY / GROWN-UPS dropdowns and JOURNAL / ABOUT links, identical
+ *   on Home, on default pages, and in the mobile drawer. A host may
+ *   inject in-app handlers (Home does) so tiles open screens without
+ *   a reload; the destinations never change. The dropdown panel is
+ *   an overlay under the header — it never pushes the page down.
  * - Every control keeps a ≥44px hit box, links included; the compact
  *   band (1024–1279px) shrinks type, never the hit box.
  * - Visual values live in styles.css as .site-header … (shell
@@ -38,36 +38,41 @@
  *   home-scoped --hv5-* tokens).
  */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
 import { BrandHomeButton } from "./home-button.ts";
 import { SiteHeaderDrawer } from "./site-header-drawer.ts";
 import { SiteHeaderNav } from "./site-header-nav.ts";
 import { cn } from "@/lib/cn";
-
-export type SiteNavItem = {
-  label: string;
-  testId?: string;
-  ariaLabel?: string;
-  /** Decorative glyph rendered before the label (aria-hidden). */
-  icon?: ReactNode;
-  /** Home-section id this item jumps to (N1 derived highlight): the
-   *  item renders data-nav-section and is marked current —
-   *  aria-current="location" + the filled-tile style — while the
-   *  location hash names this section. */
-  sectionId?: string;
-} & ({ onClick: () => void; to?: never } | { to: string; onClick?: never });
+import {
+  NAV_JOIN,
+  NavBar,
+  NavDropdownPanel,
+  navHref,
+  useNavMenu,
+  type NavActionId,
+  type NavHandlers,
+} from "./nav-bar.ts";
 
 type SiteHeaderSlots = {
   /** "inline" (default): nav on the line from 1024px, behind Menu below
    *  that. "menu": nav behind Menu at every width — for narrow
    *  read-column screens that can never fit the full nav. */
   navMode?: "inline" | "menu";
-  /** Explicit nav node; overrides navItems. */
-  nav?: ReactNode;
-  /** The default nav link row, built from data when `nav` is absent. */
-  navItems?: readonly SiteNavItem[];
-  /** Optional back control, placed between Home and the nav. The
+  /** Required nav choice (FW-09.14, #756): "default" = the one
+   * NavBar config (nav-bar.ts) with its dropdown panels, on Home and
+   * every choosing/reading surface alike; null = slim chrome for
+   * mid-case screens only — pass a reason comment at the call site.
+   * Omission is a type error, so a surface can never silently lose
+   * its nav again. There is no bespoke-nav slot any more. */
+  nav: "default" | null;
+  /** In-app handlers for nav actions (Home): a tile with a handler
+   * opens its screen in place instead of following its href. The
+   * destination is the config's either way. */
+  navHandlers?: NavHandlers;
+  /** Nav actions switched off on this surface (Home's Why Learn
+   * while dark): their tiles render disabled. */
+  navDisabledActions?: readonly NavActionId[];
+  /** Optional back control, placed after the nav (DOM + visual). The
    *  host builds it (its label and behaviour are the screen's); the
    *  header only reserves the slot so back lives in one place. */
   back?: ReactNode;
@@ -107,7 +112,8 @@ export type SiteHeaderProps = SiteHeaderSlots &
 export function SiteHeader({
   navMode = "inline",
   nav,
-  navItems,
+  navHandlers,
+  navDisabledActions,
   back,
   status,
   mute,
@@ -118,7 +124,18 @@ export function SiteHeader({
   style,
   ...home
 }: SiteHeaderProps) {
+  const headerRef = useRef<HTMLElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  /* The dropdown panels (PLAY / GROWN-UPS). Focus fallback is the
+   * Menu button: a panel opened from the drawer outlives the drawer,
+   * so Escape cannot always return to the toggle that opened it. */
+  const moreButtonRef = useRef<HTMLButtonElement | null>(null);
+  const navMenu = useNavMenu(() => {
+    const menu = menuButtonRef.current;
+    if (menu && menu.getClientRects().length > 0) menu.focus();
+    else moreButtonRef.current?.focus();
+  });
   /* Container-fit collapse (SiteHeaderNav measures it): the full
    * nav row does not fit the row this header actually gets — a
    * capped page column can starve it at any window width — so the
@@ -138,8 +155,6 @@ export function SiteHeader({
    * it). ~0 JS: no scroll-spy, no router change. Exactly the item
    * whose section matches carries aria-current="location" and the
    * data-current hook the filled-tile style keys on. */
-  const headerRef = useRef<HTMLElement | null>(null);
-  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeMenu = () => {
     setMenuOpen(false);
     menuButtonRef.current?.focus();
@@ -188,47 +203,7 @@ export function SiteHeader({
     };
   }, []);
   const navNode: ReactNode =
-    nav ??
-    (navItems ? (
-      <>
-        {navItems.map((item) => {
-          const inner = (
-            <>
-              {item.icon ? (
-                <span className="site-header-nav-icon" aria-hidden="true">
-                  {item.icon}
-                </span>
-              ) : null}
-              {item.label}
-            </>
-          );
-          return item.to ? (
-            <Link
-              key={item.label}
-              to={item.to}
-              className="site-header-nav-link"
-              data-testid={item.testId}
-              aria-label={item.ariaLabel}
-              data-nav-section={item.sectionId}
-            >
-              {inner}
-            </Link>
-          ) : (
-            <button
-              key={item.label}
-              type="button"
-              className="site-header-nav-link"
-              onClick={item.onClick}
-              data-testid={item.testId}
-              aria-label={item.ariaLabel}
-              data-nav-section={item.sectionId}
-            >
-              {inner}
-            </button>
-          );
-        })}
-      </>
-    ) : null);
+    nav === null ? null : <NavBar menu={navMenu} handlers={navHandlers} />;
   const hasNav = navNode !== null && navNode !== undefined;
 
   return (
@@ -239,20 +214,40 @@ export function SiteHeader({
       data-variant={variant}
       data-sticky={sticky ? "true" : undefined}
       data-nav-mode={navMode}
+      data-has-back={back ? "true" : undefined}
       data-nav-collapsed={navCollapsed ? "true" : undefined}
       data-nav-compact={navCompact ? "true" : undefined}
-      data-menu-open={menuOpen ? "true" : "false"}
+      data-menu-open={menuOpen || navMenu.openId !== null ? "true" : "false"}
     >
       <div className="site-header-row">
         {home.to ? <BrandHomeButton to="/" /> : <BrandHomeButton onHome={home.onHome} />}
-        {back}
         {navMode === "inline" && hasNav ? (
-          <SiteHeaderNav navNode={navNode} onCollapseChange={onNavCollapse} onCompactChange={setNavCompact} />
+          <SiteHeaderNav navNode={navNode} onCollapseChange={onNavCollapse} onCompactChange={setNavCompact} moreButtonRef={moreButtonRef} />
         ) : null}
+        {/* Back after the nav in DOM as well as visually (CSS order
+            2): tab order must equal visual order, never jump back
+            across the bar (#759 opera). Geometry is CSS-owned and
+            unchanged by the DOM move. */}
+        {back ? <span className="site-header-back">{back}</span> : null}
         <div className="site-header-actions">
           {status}
           {mute}
-          {endGame ? <span className="site-header-exit">{endGame}</span> : null}
+          {endGame ? (
+            <span className="site-header-exit">{endGame}</span>
+          ) : nav === "default" ? (
+            <span className="site-header-exit">
+              <a
+                className="site-header-join"
+                data-testid={NAV_JOIN.testId}
+                href={navHref(NAV_JOIN.href)}
+                onClick={navMenu.close}
+              >
+                <span className="site-header-join-label">JOIN THE JOURNEY</span>
+                <span className="site-header-join-label-short">Join</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </span>
+          ) : null}
           {hasNav ? (
             <button
               ref={menuButtonRef}
@@ -269,6 +264,9 @@ export function SiteHeader({
           ) : null}
         </div>
       </div>
+      {hasNav ? (
+        <NavDropdownPanel menu={navMenu} handlers={navHandlers} disabledActions={navDisabledActions} />
+      ) : null}
       {hasNav ? (
         <SiteHeaderDrawer open={menuOpen} onClose={closeMenu}>
           {navNode}

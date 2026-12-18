@@ -341,7 +341,7 @@ export default function SubjectPicker({
         data-testid="subject-picker"
         data-band={band}
       >
-        <SiteHeader onHome={onExit} status={null} mute={null} />
+        <SiteHeader onHome={onExit} nav="default" status={null} mute={null} />
         <ProgressDashboard
           band={band}
           blocks={dashboardBlocks(rows, subjectProgress, band)}
@@ -355,7 +355,7 @@ export default function SubjectPicker({
             setSubjectProgress(readSubjectProgress());
           }}
         />
-        <SiteFooter lead={<Pill>Ages {band}</Pill>} onGrownUps={onOpenAgeSettings} />
+        <SiteFooter lead={<Pill>{profileStatus === "unset" ? "Pick your age" : `Ages ${band}`}</Pill>} onGrownUps={onOpenAgeSettings} />
       </section>
     );
   }
@@ -384,6 +384,7 @@ export default function SubjectPicker({
           measured places. */}
       <SiteHeader
         onHome={onExit}
+        nav="default"
         back={<SectionBackLink label="All subjects" hash={SUBJECTS_HASH} testId="picker-back-to-subjects" />}
         status={null}
         mute={null}
@@ -639,7 +640,7 @@ export default function SubjectPicker({
           its tailored lead is the current band's pill, which
           follows the band state, and Grandpa's band rides under
           the links like on every other page. */}
-      <SiteFooter lead={<Pill>Ages {band}</Pill>} onGrownUps={onOpenAgeSettings} />
+      <SiteFooter lead={<Pill>{profileStatus === "unset" ? "Pick your age" : `Ages ${band}`}</Pill>} onGrownUps={onOpenAgeSettings} />
     </section>
   );
 }

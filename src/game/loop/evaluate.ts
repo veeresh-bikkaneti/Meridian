@@ -75,6 +75,21 @@ export function nearPlaceEntry(
 
 export const LOOP_SUGGESTION_LIMIT = 8;
 
+/** "No places match" may show only for the query the ranking actually
+ * ran on: suggestions lag typing by the debounce, so an unsettled
+ * query with an empty (stale) result must never flash a false miss. */
+export function shouldShowNoMatch(input: {
+  query: string;
+  rankQuery: string;
+  suggestionCount: number;
+}): boolean {
+  return (
+    input.query.trim().length > 0 &&
+    input.rankQuery === input.query &&
+    input.suggestionCount === 0
+  );
+}
+
 /**
  * How well the normalized name matches the query words:
  * 0 = exact (whole name equals the whole query), 1 = a query word starts a

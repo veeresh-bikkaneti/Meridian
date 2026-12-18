@@ -51,10 +51,11 @@ export function RegionList({
           classes ScreenShell rendered. Top padding gives back the
           ~24px the shell header row adds (32 -> 8px, Step 3.3). */}
       {kind === "home" ? (
-        <SiteHeader onHome={onBack} status={null} mute={null} />
+        <SiteHeader onHome={onBack} nav="default" status={null} mute={null} />
       ) : (
         <SiteHeader
           onHome={onHome ?? onBack}
+          nav="default"
           status={null}
           mute={null}
           back={

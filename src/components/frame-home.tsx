@@ -6,7 +6,6 @@ import {
   type RefObject,
 } from "react";
 import { playCardTap } from "@/game/audio/sfx";
-import { peekLoopProgress } from "@/game/loop/store";
 import { writeColdTrailOpen } from "@/game/coldtrail";
 import { ADMIN1_BY_COUNTRY, COUNTRIES } from "@/game/regions";
 import { poolSizeFor } from "@/game/generated-places";
@@ -244,17 +243,14 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
   // cards open the same games through the same paths (one entry
   // behaviour per game, wherever it is tapped from).
   const onLoop = ctx.withCardTap("mystery", () => {
-    // Ask-first (owner decision, 2026-11-14): the resume offer while
-    // a mystery is mid-play is a case start — with no band set the
-    // age picker answers first and the tap-in runs off the pick. A
-    // fresh deal (no mystery in progress) is not gated here.
-    if (peekLoopProgress().inProgress) {
-      ctx.askAgeFirst(() => {
-        ctx.openGeoDetective();
-      });
-    } else {
+    // Ask-first (owner decision, 2026-11-14): every case start —
+    // resume or fresh deal — is gated the same way. With no band
+    // set the age picker answers first and the tap-in runs off the
+    // pick, so a case never deals silently at the unset profile's
+    // full-access default band while other surfaces ask.
+    ctx.askAgeFirst(() => {
       ctx.openGeoDetective();
-    }
+    });
   });
   const onColdTrail = ctx.withCardTap("coldtrail", () => {
     writeColdTrailOpen(true);
@@ -321,6 +317,7 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         onBegin={ctx.withCardTap("Globe", () => ctx.openRun("globe", "globe", "Globe", ctx.difficultyChoice))}
         onMapGames={ctx.withCardTap("map-games", () => ctx.setMapGamesOpen(true))}
         onLoop={onLoop}
+        onColdTrail={onColdTrail}
         onReview={ctx.startReview}
         whyLearnEnabled
         onWhyLearn={ctx.withCardTap("why-learn", () => {

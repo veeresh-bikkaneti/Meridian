@@ -366,7 +366,7 @@ function BoardPage() {
             the one Home control; the board's dark-capable theme rides
             the shell's map variant (a prop, not a fork). The board's
             own title block below is content, not a second header. */}
-        <SiteHeader to="/" variant="map" status={null} mute={null} />
+        <SiteHeader to="/" variant="map" nav="default" status={null} mute={null} />
         <div className="v3-head">
           <p className="v3-eyebrow">For grown-ups</p>
           <h1 className="v3-title">What&rsquo;s coming</h1>
@@ -520,7 +520,20 @@ function BoardPage() {
         ) : null}
 
         {!loaded ? (
-          <p className="v3-loading">Loading what&rsquo;s coming…</p>
+          <div data-testid="board-skeleton" aria-busy="true">
+            <p className="v3-loading" role="status">
+              Loading what&rsquo;s coming…
+            </p>
+            <div className="v3-skeleton-grid" aria-hidden="true">
+              {[0, 1, 2, 3, 4, 5].map((card) => (
+                <div key={card} className="v3-skeleton-card">
+                  <div className="v3-skeleton-line v3-skeleton-line--title" />
+                  <div className="v3-skeleton-line" />
+                  <div className="v3-skeleton-line v3-skeleton-line--short" />
+                </div>
+              ))}
+            </div>
+          </div>
         ) : view === "trail" ? (
           <TrailView
             board={board}

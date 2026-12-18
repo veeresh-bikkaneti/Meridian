@@ -630,20 +630,24 @@ test("home UX polish across 6 viewports: unified map-mode pill, whole-card journ
     // from 1024px, behind the Menu button below that (the adopted
     // header's collapse). Measure whichever copy is visible; close the
     // menu again so the rest of the loop sees the resting header.
-    const navContact = page.locator('[data-testid="nav-contact-link"]:visible');
+    // FW-09.9: Contact lives in the GROWN-UPS panel; open it (and
+    // the Menu first, below the collapse) to measure the tile.
     let menuOpened = false;
-    if ((await navContact.count()) === 0) {
+    if ((await page.getByTestId("nav-grownups-button").filter({ visible: true }).count()) === 0) {
       await page.locator(".site-header-menu-button").click();
       menuOpened = true;
-      await expect(navContact).toHaveCount(1);
     }
+    await page.getByTestId("nav-grownups-button").filter({ visible: true }).click();
+    const navContact = page.locator('[data-testid="nav-contact-link"]:visible');
+    await expect(navContact).toHaveCount(1);
     const cBox = (await navContact.boundingBox())!;
     expect(cBox.width).toBeGreaterThanOrEqual(44);
     expect(cBox.height).toBeGreaterThanOrEqual(44);
-    if (menuOpened) {
-      await page.locator(".site-header-menu-button").click();
-      await expect(page.locator(".site-header-panel")).toHaveCount(0);
-    }
+    await page.keyboard.press("Escape");
+    // The drawer closed when the GROWN-UPS toggle was picked inside
+    // it; Escape closed the grown-ups panel. Nothing left open.
+    void menuOpened;
+    await expect(page.locator(".site-header-panel")).toHaveCount(0);
 
     // Map-mode popover opens directly below map-mode-button and scrolls WITH the button
     const mapBtnVp = page.getByTestId("map-mode-button");
@@ -718,8 +722,9 @@ test("home UX polish across 6 viewports: unified map-mode pill, whole-card journ
     .poll(() => page.evaluate(() => document.activeElement?.id ?? null))
     .toBe("home-journal");
 
-  // 3. Navbar GET INVOLVED scrolls & focuses #home-grownups ("For grown-ups" card)
-  const getInvolvedBtn = page.locator("header.site-header nav").getByRole("button", { name: "GET INVOLVED" });
+  // 3. Navbar GROWN-UPS -> Get involved scrolls & focuses #home-grownups
+  await page.getByTestId("nav-grownups-button").filter({ visible: true }).click();
+  const getInvolvedBtn = page.getByTestId("nav-get-involved");
   await getInvolvedBtn.scrollIntoViewIfNeeded();
   await getInvolvedBtn.click();
   await expect
@@ -755,7 +760,8 @@ test("home UX polish across 6 viewports: unified map-mode pill, whole-card journ
   await page.goBack();
   await expect(grownupsCard).toBeVisible();
 
-  // 6. Top navbar CONTACT link right after ABOUT navigates to /contact
+  // 6. Navbar GROWN-UPS -> Contact tile navigates to /contact
+  await page.getByTestId("nav-grownups-button").filter({ visible: true }).click();
   const navContact = page.getByTestId("nav-contact-link");
   await navContact.scrollIntoViewIfNeeded();
   await expect(navContact).toBeVisible();

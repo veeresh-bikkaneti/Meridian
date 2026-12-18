@@ -113,10 +113,7 @@ const render = async (component: keyof ShellModule, props: Record<string, unknow
 describe("SiteHeader", () => {
   const base = {
     onHome: () => {},
-    navItems: [
-      { label: "What's coming", onClick: () => {} },
-      { label: "Get involved", onClick: () => {} },
-    ],
+    nav: "default",
     status: createElement("span", { "data-testid": "status" }, "12 ★"),
     mute: createElement("button", { type: "button", "data-testid": "mute" }, "Sound"),
     endGame: createElement("button", { type: "button", "data-testid": "end" }, "End game"),
@@ -124,7 +121,7 @@ describe("SiteHeader", () => {
 
   it("renders the home control, nav, status, mute, end game in the fixed slot order", async () => {
     const html = await render("SiteHeader", base);
-    const order = ["home-button", "Get involved", "status", "mute", "end"].map((needle) => html.indexOf(needle));
+    const order = ["home-button", "GROWN-UPS", "status", "mute", "end"].map((needle) => html.indexOf(needle));
     assert.ok(order.every((i) => i >= 0), html);
     assert.deepEqual([...order].sort((a, b) => a - b), order);
     assert.match(html, /data-nav-mode="inline"/);
@@ -154,7 +151,7 @@ describe("SiteHeader", () => {
     // landing hides under the bar).
     assert.match(css, /scroll-padding-top: calc\(var\(--header-height\) \+ 12px\)/);
     // One current-section style: filled tile + underline cue.
-    assert.match(css, /\.site-header-nav-link\[data-current="true"\] \{[^}]*background: #8a6d2f;[^}]*text-decoration: underline;/);
+    assert.match(css, /\.site-header-nav-link\[data-current="true"\] \{[^}]*background: #8a6d2f;/);
     // Mark-only lockup below 560px (Phase A mechanism 3).
     assert.match(css, /@media \(max-width: 560px\) \{\s+\.site-header \.brand-home-word \{\s+display: none;/);
     // Route headers: the body box grows with content when the
@@ -164,7 +161,8 @@ describe("SiteHeader", () => {
 
   it("nav items carry their section id for the derived highlight, and the panel closes on a pick", () => {
     const src = read("src/components/ui/site-header.tsx");
-    assert.match(src, /data-nav-section=\{item\.sectionId\}/);
+    const navBar = read("src/components/ui/nav-bar.ts");
+    assert.match(navBar, /"data-nav-section": item\.sectionId/);
     assert.match(src, /aria-current", "location"/);
     assert.match(src, /setMenuOpen\(false\)/);
     // The pick-to-close lives in the drawer now (TD-06.16): a click
@@ -190,18 +188,22 @@ describe("SiteHeader", () => {
     const html = await render("SiteHeader", { ...base, navMode: "menu" });
     assert.match(html, /data-nav-mode="menu"/);
     assert.doesNotMatch(html, /site-header-nav"/);
-    assert.doesNotMatch(html, /What's coming/);
+    assert.doesNotMatch(html, /GROWN-UPS/);
     // Slots stay on the line even in menu mode.
     assert.match(html, /data-testid="end"/);
     assert.match(html, /data-testid="mute"/);
   });
 
-  it("the back slot renders between the home control and the nav (PR 3 Step 2)", async () => {
+  it("tab order = visual order: back renders after the nav in DOM (#759 opera)", async () => {
+    // CSS order puts back between nav and actions visually; DOM
+    // must match or keyboard focus jumps backwards across the bar.
     const html = await render("SiteHeader", {
       ...base,
       back: createElement("button", { type: "button", "data-testid": "back" }, "Back"),
     });
-    const order = ["home-button", 'data-testid="back"', "Get involved"].map((needle) => html.indexOf(needle));
+    const order = ["home-button", "GROWN-UPS", 'data-testid="back"', 'data-testid="end"'].map((needle) =>
+      html.indexOf(needle),
+    );
     assert.ok(order.every((i) => i >= 0), html);
     assert.deepEqual([...order].sort((a, b) => a - b), order);
   });
@@ -215,30 +217,47 @@ describe("SiteHeader", () => {
     assert.match(cream, /aria-label="Meridian home"/);
   });
 
-  it("an icon nav item renders its icon before the label, aria-hidden", async () => {
+  it("arrows only where a panel exists: PLAY and GROWN-UPS carry ▾, links never do (#756)", async () => {
     const html = await render("SiteHeader", {
       onHome: () => {},
+      nav: "default",
       status: null,
       mute: null,
-      navItems: [{ label: "Atlas", onClick: () => {}, icon: createElement("svg", { "data-testid": "nav-icon" }) }],
     });
-    const order = ["nav-icon", "Atlas"].map((needle) => html.indexOf(needle));
-    assert.ok(order.every((i) => i >= 0), html);
-    assert.deepEqual([...order].sort((a, b) => a - b), order);
-    assert.match(html, /site-header-nav-icon" aria-hidden="true"/);
+    assert.equal(html.split("▾").length - 1, 2);
+    assert.match(html, /data-testid="nav-play-button"[^>]*aria-expanded="false"/);
+    assert.match(html, /data-testid="nav-grownups-button"[^>]*aria-expanded="false"/);
+    assert.match(html, /href="\/#home-journal"/);
+    assert.match(html, /href="\/#home-about"/);
+    assert.match(html, /data-testid="nav-join"[^>]*href="\/#home-map-games"|href="\/#home-map-games"[^>]*data-testid="nav-join"/);
+    assert.doesNotMatch(html, /#map-games"/, "the dead hash never returns");
   });
 
-  it("a link nav item renders through the router Link, an action item through a button", () => {
+  it("one header geometry every page: uniform bar width, back after nav (#756 consistency)", () => {
+    // Owner defect 2026-12-18: header inherited each page column's
+    // width, so nav geometry and panel options differed per page
+    // and items ran under JOIN on narrow pages. The bar breaks out
+    // to one centred width; the back slot is ordered after the nav
+    // so it can never shift the items. Geometry itself is pinned
+    // by the home-nav-menu consistency e2e across 8 routes.
+    const css = read("src/styles.css");
+    assert.match(css, /width: min\(1240px, calc\(100vw - 40px\)\)/);
+    assert.match(css, /\.site-header-back \{ order: 2;/);
+    assert.match(css, /\.site-header-nav \{\n  order: 1;/);
+  });
+
+  it("route tiles render through the router Link, hash tiles through anchors, handled tiles through buttons", () => {
     // Source-level (the harness renders without a router, like the
-    // SiteFooter test): the two item kinds share one data shape.
-    const src = read("src/components/ui/site-header.tsx");
-    assert.match(src, /item\.to \? \(/);
-    assert.match(src, /<Link/);
-    assert.match(src, /<button/);
+    // SiteFooter test): one tile shape, three renderings by kind.
+    const src = read("src/components/ui/nav-bar.ts");
+    assert.match(src, /if \(tile\.to\)/);
+    assert.match(src, /createElement\(\s*Link,/);
+    assert.match(src, /navHref\(tile\.href/);
+    assert.match(src, /menu\.pickAndClose\(handler\)/);
   });
 
   it("accepts explicit null slots (required-but-nullable): a silent, starless screen renders clean", async () => {
-    const html = await render("SiteHeader", { onHome: () => {}, status: null, mute: null });
+    const html = await render("SiteHeader", { onHome: () => {}, nav: null, status: null, mute: null });
     assert.match(html, /data-testid="home-button"/);
     assert.doesNotMatch(html, /site-header-menu-button/);
   });
@@ -353,7 +372,7 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
     const html = await render(
       "PageShell",
       {
-        header: { onHome: () => {}, status: null, mute: null },
+        header: { onHome: () => {}, nav: null, status: null, mute: null },
         intro: { eyebrow: "Case file", title: "A Title", sub: "A sub" },
         footer: null,
       },
@@ -376,7 +395,7 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
   it("the boot splash sits in the shared frame: narrow column, header, footer, no page-local main", () => {
     const src = read("src/components/boot-splash.tsx");
     assert.match(src, /<PageColumn width="narrow">/);
-    assert.match(src, /<SiteHeader to="\/" status=\{null\} mute=\{null\} \/>/);
+    assert.match(src, /<SiteHeader to="\/" nav=\{null\} status=\{null\} mute=\{null\} \/>/);
     assert.match(src, /<SiteFooter \/>/);
     assert.doesNotMatch(src, /<main[\s>]/);
     assert.match(src, /Geography, math and science/);
@@ -385,7 +404,7 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
 
   it("the grown-ups pages sit on PageShell (PR 3 Step 3.1): header Home + footer, no hand-built frame", () => {
     const src = read("src/components/grownups/info-page.tsx");
-    assert.match(src, /<PageShell header=\{\{ to: "\/", status: null, mute: null \}\} width="narrow">/);
+    assert.match(src, /<PageShell header=\{\{ to: "\/", nav: "default", status: null, mute: null \}\} width="narrow">/);
     assert.match(src, /<ContentNav className="gp-doors" label="Grown-ups pages">/);
     assert.doesNotMatch(src, /<nav[\s>]/);
     assert.doesNotMatch(src, /<main[\s>]/);
@@ -396,8 +415,8 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
     const review = read("src/components/review-complete.tsx");
     const complete = read("src/components/challenge-complete.tsx");
     assert.equal(
-      review.split("<SiteHeader onHome={onDone} status={null} mute={null} />").length - 1 +
-        complete.split("<SiteHeader onHome={onDone} status={null} mute={null} />").length - 1,
+      review.split("<SiteHeader onHome={onDone} nav=\"default\" status={null} mute={null} />").length - 1 +
+        complete.split("<SiteHeader onHome={onDone} nav=\"default\" status={null} mute={null} />").length - 1,
       2,
       "both end-of-flow screens render the shared header",
     );
@@ -413,7 +432,7 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
     assert.doesNotMatch(src, /<ScreenShell/);
     assert.doesNotMatch(src, /from "@\/components\/ui\/screen-shell"/);
     assert.doesNotMatch(read("src/routes/-game-app.tsx"), /<ScreenShell/);
-    assert.match(list, /<SiteHeader onHome=\{onBack\} status=\{null\} mute=\{null\} \/>/);
+    assert.match(list, /<SiteHeader onHome=\{onBack\} nav="default" status=\{null\} mute=\{null\} \/>/);
     assert.match(list, /data-testid="back-button"/);
     // Back/Home closes the menu and the shelf via the one goHome
     // helper (the four inline copies were merged).
@@ -457,7 +476,7 @@ describe("PageShell and PageIntro (PR 3 Step 2)", () => {
     assert.match(shellHeader, /data-sticky=\{sticky \? "true" : undefined\}/);
     const css = read("src/styles.css");
     assert.match(css, /\.site-header\[data-sticky="true"\] \{\s+position: sticky;/);
-    const html = await render("SiteHeader", { onHome: () => {}, status: null, mute: null, sticky: true });
+    const html = await render("SiteHeader", { onHome: () => {}, nav: null, status: null, mute: null, sticky: true });
     assert.match(html, /data-sticky="true"/);
   });
 

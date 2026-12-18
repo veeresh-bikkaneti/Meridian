@@ -590,7 +590,7 @@
               "sourceId": "play-test/pt2-tidy-up",
               "slug": "shared-fit-check-and-behaviour-tests",
               "title": "Tidy up — one shared Fit-note check and behaviour tests for the section back link",
-              "records": [],
+              "records": [746],
               "carriedStatus": "not-started"
             },
             {
@@ -598,6 +598,34 @@
               "slug": "bench-cups-left-on-the-bench",
               "title": "One mug each while seated, no cups left on the bench — Holmes never looks like he is carrying two mugs",
               "records": [738],
+              "carriedStatus": "done"
+            },
+            {
+              "sourceId": "play-test/nav-mega-menu",
+              "slug": "every-game-under-one-play-menu",
+              "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
+              "records": [739],
+              "carriedStatus": "in-progress"
+            },
+            {
+              "sourceId": "play-test/extra-clue-after-hard-cases",
+              "slug": "extra-clue-after-hard-cases",
+              "title": "Pity Clues — Watson offers an extra clue card after two lost cases, never auto-solve",
+              "records": [743],
+              "carriedStatus": "in-progress"
+            },
+            {
+              "sourceId": "play-test/detective-live-e2e-fixes",
+              "slug": "detective-live-e2e-fixes",
+              "title": "GeoDetective live-play fixes — honest clue copy, steadier map tiles, a visible Listen cue, no false search miss, no speech backlog",
+              "records": [745],
+              "carriedStatus": "in-progress"
+            },
+            {
+              "sourceId": "play-test/blackbox-nav-shell",
+              "slug": "live-check-fixes-age-start-over-banner",
+              "title": "Live-check fixes — age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+              "records": [747],
               "carriedStatus": "in-progress"
             }
           ]

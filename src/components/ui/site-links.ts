@@ -4,7 +4,8 @@
  * the grown-ups doors nav (InfoPage) — renders its own labels from
  * these same entries. A route or label changes in one place; the
  * surfaces cannot drift apart (the footer and the doors carried
- * separate hand-copied lists until this file existed).
+ * separate hand-copied lists until this file existed). The header
+ * navbar's own config lives in nav-bar.ts (issue #756).
  *
  * Labels differ per surface on purpose: the footer speaks to the
  * child holding the device ("Contact us (grown-ups)"), the doors

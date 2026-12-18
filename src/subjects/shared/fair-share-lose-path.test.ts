@@ -181,7 +181,13 @@ describe("(c) a right pick on fair-share is unchanged", () => {
     );
     assert.ok(solvedSection.includes("🎯 You got it!"));
     assert.ok(
-      solvedSection.includes("The answer is <strong>{answer.correct}</strong>. {answer.derivation}"),
+      solvedSection.includes(
+        'The answer is <strong>{answer.correct}</strong>.{" "}{answer.derivation}',
+      ),
+      // Exact win copy, FW-09.13: the explicit {" "} is part of
+      // the copy — it guarantees the rendered space, so the line
+      // reads "The answer is 8. 40 coins…", never the blackbox
+      // run-together "8.40 coins". Dropping it fails here.
       "the win path already states the answer, with the derivation",
     );
     assert.ok(!solvedSection.includes("here's how"), "the win section carries no lose line");

@@ -436,7 +436,8 @@ export function SubjectCase({
   if (!item || !answer) {
     return (
       <section className="mode-screen mx-auto flex min-h-dvh w-full max-w-(--page-narrow) flex-col px-5 pt-2 pb-8 why-learn-screen subject-case-screen">
-        <SiteHeader onHome={onExit} back={backControl} status={null} mute={null} endGame={headerControls} />
+        {/* nav null: slim mid-puzzle chrome */}
+        <SiteHeader onHome={onExit} nav={null} back={backControl} status={null} mute={null} endGame={headerControls} />
         <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-4 text-3xl text-fg">
           {`${title} puzzle`}
         </h1>
@@ -611,7 +612,7 @@ export function SubjectCase({
           pattern). The end-of-flow Home pill (EndOfFlowHome) in the
           result sections below stays: it is the sanctioned end
           surface, not header/footer chrome. */}
-      <SiteHeader onHome={onExit} back={backControl} status={null} mute={null} endGame={headerControls} />
+      <SiteHeader onHome={onExit} nav={null} back={backControl} status={null} mute={null} endGame={headerControls} />
       <p className="name-eyebrow mt-4">Puzzles · Why it matters</p>
       <h1 ref={headingRef} tabIndex={-1} className="mode-title mt-1 text-3xl text-fg">
         {`Why Do We Learn This? — ${title}`}
@@ -682,7 +683,7 @@ export function SubjectCase({
           >
             <p className="verdict-headline loop-verdict-headline">🎯 You got it!</p>
             <p className="mt-2 text-fg">
-              The answer is <strong>{answer.correct}</strong>. {answer.derivation}
+              The answer is <strong>{answer.correct}</strong>.{" "}{answer.derivation}
             </p>
             {answer.followUp ? (
               <p className="mt-2 text-fg">

@@ -88,6 +88,7 @@ export function Choose({
   onBegin,
   onMapGames,
   onLoop,
+  onColdTrail,
   onReview,
   whyLearnEnabled,
   onWhyLearn,
@@ -110,6 +111,8 @@ export function Choose({
   onMapGames: (e: ReactMouseEvent) => void;
   /** Resume chip: open GeoDetective straight from the umbrella card. */
   onLoop: (e: ReactMouseEvent) => void;
+  /** Cold Trail entry, shared with the shelf card (PLAY menu tile). */
+  onColdTrail: (e: ReactMouseEvent) => void;
   /** Review chip: start a review session over the due deck cards. */
   onReview: () => void;
   /** Show the "Why Do We Learn This?" card. Live for everyone since
@@ -330,12 +333,11 @@ export function Choose({
       {notice}
       {/* The shared shell header (fix/ui-shared-shell, Round 2
           adoption): SiteHeader owns the home control (the brand
-          lockup, "Meridian home", top-left) and the row; the five
-          section buttons carry data-nav-section for the header's
-          derived current-section highlight (N1); home's nav mixes scroll buttons with
-          two router Links, so it rides the `nav` node slot with the
-          shared link class. ABOUT and JOURNAL jump to the sections at
-          the bottom of the home page. Home's sound toggle keeps its
+          lockup, "Meridian home", top-left), the row, and the one
+          NavBar config (#756) — Home only injects its in-app
+          handlers, so PLAY / GROWN-UPS panels and JOURNAL / ABOUT
+          jumps behave exactly as on every other page, as an overlay
+          that never pushes the hero down. Home's sound toggle keeps its
           owner-ordered place in the hero (2026-10-07/08), so the mute
           slot is an explicit null here; the Join pill is the header's
           one exit control, in the endGame slot. */}
@@ -343,29 +345,31 @@ export function Choose({
         onHome={scrollTop}
         className="home-rise"
         style={rise(0)}
-        nav={
-          <>
-            <button type="button" className="site-header-nav-link" onClick={onMapGames}>
-              MAP GAMES
-            </button>
-            <button type="button" className="site-header-nav-link" data-nav-section="home-about" onClick={() => scrollTo("home-about")}>ABOUT</button>
-            <Link to="/contact" className="site-header-nav-link" data-testid="nav-contact-link">CONTACT</Link>
-            <Link to="/board" className="site-header-nav-link" data-testid="nav-board-link">WHAT&rsquo;S COMING</Link>
-            <button type="button" className="site-header-nav-link" data-nav-section="home-journal" onClick={() => scrollTo("home-journal")}>JOURNAL</button>
-            <button type="button" className="site-header-nav-link" data-nav-section="home-grownups" onClick={() => scrollTo("home-grownups")}>GET INVOLVED</button>
-          </>
-        }
+        nav="default"
+        navHandlers={{
+          journal: () => scrollTo("home-journal"),
+          about: () => scrollTo("home-about"),
+          expeditions: onMapGames,
+          geodetective: onLoop,
+          "cold-trail": onColdTrail,
+          "capitals-flags": onMapGames,
+          "review-misses": () => onReview(),
+          subject: onWhyLearn,
+          "get-involved": () => scrollTo("home-grownups"),
+        }}
+        navDisabledActions={onWhyLearn ? undefined : ["subject"]}
         status={null}
         mute={null}
         endGame={
           <button
             type="button"
-            className="hv5-btn hv5-btn-brown"
+            className="site-header-join"
+            data-testid="nav-join"
             onClick={() => scrollTo("home-map-games")}
           >
             <span className="site-header-join-label">JOIN THE JOURNEY</span>
             <span className="site-header-join-label-short">Join</span>
-            <svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M1 5.5h12M9 1l4.5 4.5L9 10" stroke="currentColor" fill="none" strokeWidth="1.7" /></svg>
+            <span aria-hidden="true">→</span>
           </button>
         }
       />

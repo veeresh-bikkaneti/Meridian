@@ -15,7 +15,19 @@ import { flagEntry } from "@/lib/flag-registry";
 import { isEnabled } from "@/lib/flags";
 import { claimUpdateBlock } from "@/lib/update-gate";
 import { numberWord } from "@/lib/number-words";
-import { buildDetectiveHostProps } from "./detective/detective-host-props";
+import { buildDetectiveHostProps, type PitySpeechRequest } from "./detective/detective-host-props";
+import {
+  acceptPityOffer,
+  consumePityForDeal,
+  declinePityOffer,
+  initialPityClues,
+  pityStartingClues,
+  recordPityOutcome,
+  PITY_OFFER_FIXED_ID,
+  PITY_OPEN_FIXED_ID,
+  type PityClueState,
+} from "./pity-clues";
+import { PityOfferCard, PityOpenCard } from "./PityClues";
 import { GradeChip } from "@/components/ui/grade-chip";
 import { ScrollCue, useMoreBelow } from "@/components/ui/scroll-cue";
 import { BRAND } from "@/game/brand";
@@ -38,6 +50,7 @@ import { nextWatchdogCount, shouldArmClueWatchdog } from "./clue-watchdog";
 import { LoopSessionSummaryPanel } from "./LoopSessionSummary.tsx";
 import { displayLoopName, fetchLoopIndex, isDuplicateGuess, unlabeledSpotEntry } from "./evaluate";
 import { LoopMap, ringAnnouncement, type LoopMapHandle } from "../../components/ui/LoopMap";
+import { farRingWords } from "./rings";
 import { LoopMapBoundary, LoopMapOffLine } from "../../components/ui/loop-map-boundary";
 import { ClueCard, Rise } from "@/components/ui/clue-card";
 import {
@@ -145,6 +158,11 @@ const DetectiveHost = lazy(() => import("./detective/DetectiveHost"));
 const CLUE_PRESENT_WATCHDOG_MS = 30_000;
 /** Puzzles whose hook narration already played this session (auto once per puzzle). */
 const hookNarratedPuzzles = new Set<string>();
+/** Pity-clue session state (FW-09.11): module scope = one page
+ * session, so leaving and re-entering GeoDetective neither re-nags a
+ * declined offer nor drops an accepted extra card. Never persisted:
+ * a reload starts the count fresh. */
+let pitySession: PityClueState = initialPityClues;
 /**
  * Fail-safe deal when the band has no GeoDetective config (the loop is
  * locked for the band — reachable via a mid-run band change to a group
@@ -519,6 +537,24 @@ export function LoopScreen({
   // "Next mystery" idempotence: the button deals once and unmounts with
   // the reveal; a second tap during the deal is a no-op.
   const dealingRef = useRef(false);
+  // Pity clues (FW-09.11): the session state above, mirrored into
+  // React state for rendering; every write goes through setPity so the
+  // module copy (read by the async deal paths) never goes stale.
+  const [pity, setPityState] = useState<PityClueState>(pitySession);
+  const setPity = (next: PityClueState) => {
+    pitySession = next;
+    setPityState(next);
+  };
+  const [pitySpeech, setPitySpeech] = useState<PitySpeechRequest | null>(null);
+  const pitySpeechNonceRef = useRef(0);
+  const speakPity = (line: "offer" | "open", gesture: boolean) => {
+    pitySpeechNonceRef.current += 1;
+    setPitySpeech({
+      id: line === "offer" ? PITY_OFFER_FIXED_ID : PITY_OPEN_FIXED_ID,
+      nonce: pitySpeechNonceRef.current,
+      gesture,
+    });
+  };
 
   // The deal-time config for the open mystery. Captured once per deal and
   // preserved for the whole mystery — a mid-run band change never re-tunes
@@ -533,8 +569,13 @@ export function LoopScreen({
   // group (bands.ts); the hint policy is 7-10 "free", 10-18 "one-per-round",
   // 18+ ("none", no button) — the policy table decides, not the loop.
   const [dealBand, setDealBand] = useState<AgeBandId | null>(null);
-  const captureDealConfig = (): GeoDetectiveConfig => {
-    const config = geodetectiveConfig(resolveBand()) ?? SAFE_DEAL_FALLBACK;
+  const captureDealConfig = (pityExtra = false): GeoDetectiveConfig => {
+    const band = geodetectiveConfig(resolveBand()) ?? SAFE_DEAL_FALLBACK;
+    // Pity extra card (FW-09.11): the deal opens one more of the
+    // case's own ladder cards. Guess cap is untouched.
+    const config = pityExtra
+      ? { ...band, startingClues: pityStartingClues(band.startingClues, true, band.maxClues) }
+      : band;
     setDealConfig(config);
     setDealBand(resolveBand());
     return config;
@@ -617,8 +658,10 @@ export function LoopScreen({
         // Pinned path: deal the pinned puzzle directly — the deck is untouched.
         // Only applies when no mystery is open.
         dealIndex = seam;
-        const seamConfig = captureDealConfig();
-        next = { ...next, current: freshLoopPuzzleState(seam, next.deck.cycle, seamConfig.startingClues, seamConfig.guessCap) };
+        const pityDeal = consumePityForDeal(pitySession);
+        setPity(pityDeal.state);
+        const seamConfig = captureDealConfig(pityDeal.extra);
+        next = { ...next, current: freshLoopPuzzleState(seam, next.deck.cycle, seamConfig.startingClues, seamConfig.guessCap, undefined, pityDeal.extra) };
       } else {
         const dealt = dealActiveDeck(next, manifest.size, pack);
         dealIndex = dealt.index;
@@ -627,10 +670,12 @@ export function LoopScreen({
         dealNotice = dealFellBack(next, dealt.deckId)
           ? deckFallbackNoticeText(activeDeckIdOf(next))
           : null;
-        const dealtConfig = captureDealConfig();
+        const pityDeal = consumePityForDeal(pitySession);
+        setPity(pityDeal.state);
+        const dealtConfig = captureDealConfig(pityDeal.extra);
         next = {
           ...dealt.store,
-          current: freshLoopPuzzleState(dealIndex, dealt.cycle, dealtConfig.startingClues, dealtConfig.guessCap, dealt.deckId),
+          current: freshLoopPuzzleState(dealIndex, dealt.cycle, dealtConfig.startingClues, dealtConfig.guessCap, dealt.deckId, pityDeal.extra),
         };
       }
       if (cancelled) return;
@@ -753,6 +798,9 @@ export function LoopScreen({
       else playLose();
       const completedStore = completePuzzle(s, progressed, calendarDate("UTC", new Date()));
       commitStore(completedStore);
+      // Pity clues (FW-09.11): count consecutive losses host-side,
+      // exactly once per finished case (this handler). A win resets.
+      setPity(recordPityOutcome(pitySession, progressed.status === "won" ? "won" : "lost"));
       // Clean Round badge (age-profile B4): 11–13 no-hint WINS only.
       // Cosmetic Passport badge — never points, never scoring.
       // #113 BLOCK 1: the band comes from the immutable deal-time snapshot
@@ -828,10 +876,13 @@ export function LoopScreen({
       const dealNotice = dealFellBack(next, dealt.deckId)
         ? deckFallbackNoticeText(activeDeckIdOf(next))
         : null;
-      const dealtConfig = captureDealConfig();
+      const pityBeforeDeal = pitySession;
+      const pityDeal = consumePityForDeal(pitySession);
+      setPity(pityDeal.state);
+      const dealtConfig = captureDealConfig(pityDeal.extra);
       next = {
         ...dealt.store,
-        current: freshLoopPuzzleState(dealt.index, dealt.cycle, dealtConfig.startingClues, dealtConfig.guessCap, dealt.deckId),
+        current: freshLoopPuzzleState(dealt.index, dealt.cycle, dealtConfig.startingClues, dealtConfig.guessCap, dealt.deckId, pityDeal.extra),
       };
       commitStore(next);
       try {
@@ -848,6 +899,9 @@ export function LoopScreen({
         // fires it.
         playDeal();
       } catch (err: unknown) {
+        // The deal rolled back, so the pity state it consumed (an
+        // accepted extra card, an unanswered offer) is restored too.
+        setPity(pityBeforeDeal);
         const rolled = clampDeckToPoolSize(
           { ...rollbackDeal(next, dealt.deckId, dealt.index), current: null },
           manifest.size,
@@ -883,6 +937,10 @@ export function LoopScreen({
     return claimUpdateBlock("loop-case");
   }, [currentStatus]);
   const caseNo = store ? caseNumber(store) : 1;
+  // Totals advance when a case finishes, so caseNo already names the
+  // NEXT case on the reveal; the header names the case on screen.
+  const headerCaseNo =
+    current && current.status !== "playing" ? Math.max(1, caseNo - 1) : caseNo;
   // Pack sidecar: when the open mystery came from a pack deck, load that
   // pack's loop-meta for its briefing line and pairing blurb. The key is
   // the mystery's own deck, not the active deck — a mystery dealt from a
@@ -940,9 +998,11 @@ export function LoopScreen({
       <PageShell
         header={{
           onHome: onLeave,
+          // nav null: slim mid-case chrome, no accidental exits
+          nav: null,
           back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="loop-back-to-map-games" />,
           sticky: true,
-          status: <p className="text-sm text-fg">Case #{caseNo}</p>,
+          status: <p className="text-sm text-fg">{`Case #${headerCaseNo}`}</p>,
           mute: <SoundToggle testId="sound-toggle-loop" className="atlas-sound-toggle" />,
           endGame:
             store && load.phase === "ready" && !endedSummary ? (
@@ -964,8 +1024,7 @@ export function LoopScreen({
       <div className="mt-4">
         <h1 ref={headingRef} tabIndex={-1} className="mode-title text-4xl text-fg sm:text-5xl">GeoDetective</h1>
         <p className="mt-3 max-w-md text-lg text-fg">
-          {numberWord(activeDealConfig.guessCap)} guesses, one mystery place. Each guess unlocks another clue — and tells you how
-          far off you were, and in which direction.
+          {`${numberWord(activeDealConfig.guessCap)} guesses, one mystery place. You start with ${numberWord(activeDealConfig.startingClues).toLowerCase()} ${activeDealConfig.startingClues === 1 ? "clue" : "clues"}, and each guess unlocks another — and tells you how far off you were, and in which direction.`}
         </p>
       </div>
 
@@ -1163,6 +1222,14 @@ export function LoopScreen({
           dealConfig={activeDealConfig}
           dealBand={dealBandResolved}
           cleanRoundBadge={cleanRoundBadge}
+          pityOffer={pity.offer && current.status === "lost"}
+          pitySpeech={pitySpeech}
+          onPityAccept={() => {
+            setPity(acceptPityOffer(pitySession));
+            onNextMystery();
+          }}
+          onPityDecline={() => setPity(declinePityOffer(pitySession))}
+          onPitySpeak={speakPity}
           onHintUsed={(count) => {
             const s = storeRef.current;
             if (s?.current) {
@@ -1227,6 +1294,11 @@ function LoopGame({
   dealConfig,
   dealBand,
   cleanRoundBadge,
+  pityOffer,
+  pitySpeech,
+  onPityAccept,
+  onPityDecline,
+  onPitySpeak,
   onHintUsed,
 }: {
   clue: LoopClueFile;
@@ -1261,6 +1333,12 @@ function LoopGame({
   dealBand: AgeBandId;
   /** Just-earned Clean Round badge, forwarded to the win reveal. */
   cleanRoundBadge: PassportBadge | null;
+  /** Watson's pity offer is waiting (FW-09.11, lost cases only). */
+  pityOffer: boolean;
+  pitySpeech: PitySpeechRequest | null;
+  onPityAccept: () => void;
+  onPityDecline: () => void;
+  onPitySpeak: (line: "offer" | "open", gesture: boolean) => void;
   /**
    * #113 BLOCK: hint usage must be committed to the loop store (the Clean
    * Round badge reads progressed.hintsUsed). The parent commits it.
@@ -1390,6 +1468,21 @@ function LoopGame({
   // Tap speech mode (the 7-10 default): Watson's read waits for the
   // player's Listen / Watson tap. That wait is not a stall.
   const [readHeld, setReadHeld] = useState(false);
+  // Pity lines join the pair's speech queue when their card appears
+  // (FW-09.11): a non-gesture aside, so tap speech mode stays silent
+  // until the kid taps the bubble, auto mode speaks in queue order —
+  // never over a guess read. Once per case per line.
+  const pitySpokenRef = useRef<string | null>(null);
+  useEffect(() => {
+    const key = pityOffer
+      ? `offer:${puzzleKey}`
+      : puzzle.pityExtraClue && !finished && puzzle.guesses.length === 0
+        ? `open:${puzzleKey}`
+        : null;
+    if (!key || pitySpokenRef.current === key) return;
+    pitySpokenRef.current = key;
+    onPitySpeak(pityOffer ? "offer" : "open", false);
+  }, [pityOffer, puzzle.pityExtraClue, puzzle.guesses.length, finished, puzzleKey, onPitySpeak]);
   useEffect(() => {
     if (
       !shouldArmClueWatchdog({
@@ -1520,7 +1613,7 @@ function LoopGame({
           {/* #337: while playing, the number is the next guess
               (guesses made + 1). Once the case is finished there is
               no next guess, so count the guesses actually made. */}
-          Guess {finished ? puzzle.guesses.length : puzzle.guesses.length + 1} of {dealConfig.guessCap}
+          {`Guess ${finished ? puzzle.guesses.length : puzzle.guesses.length + 1} of ${dealConfig.guessCap}`}
           {guessesLeft <= 2 && !finished ? ` — ${guessesLeft} left` : ""}
         </p>
         {/* Hint UI (follow-up Item B): 10-18 and no-profile runs get one
@@ -1561,6 +1654,12 @@ function LoopGame({
             <p className="text-xs text-muted" aria-hidden="true">
               ✕&thinsp;=&thinsp;searched&ensp;·&ensp;<span className="text-[#f2c14e]">gold ring</span>&thinsp;=&thinsp;exact distance from that guess
             </p>
+            {puzzle.guesses.length > 0 &&
+            farRingWords(puzzle.guesses[puzzle.guesses.length - 1]!.distKm) ? (
+              <p className="text-sm text-fg" data-testid="far-ring-words">
+                {farRingWords(puzzle.guesses[puzzle.guesses.length - 1]!.distKm)}
+              </p>
+            ) : null}
             {emptyTapHint === "loading" ? (
               <p role="status" className="text-sm text-fg">
                 Still loading place names — one moment…
@@ -1619,6 +1718,7 @@ function LoopGame({
                     : selected.id
                   : null,
               freshDeal: freshDealNow,
+              pitySpeech,
               answerPlaceId: clue.placeId, // U8: the props builder gates this to the post-solve reveal only
             })}
             onCluePresented={onCluePresented}
@@ -1626,6 +1726,14 @@ function LoopGame({
           />
         </Suspense>
         </div>
+      ) : null}
+
+      {pityOffer ? (
+        <PityOfferCard
+          onAccept={onPityAccept}
+          onDecline={onPityDecline}
+          onTapLine={() => onPitySpeak("offer", true)}
+        />
       ) : null}
 
       {selected && !finished ? (
@@ -1677,9 +1785,16 @@ function LoopGame({
               tier={CLUE_TIERS[i]!}
               index={i}
               text={text}
+              extra={!!puzzle.pityExtraClue && i === dealConfig.startingClues - 1}
               // When the mystery is over there is no "next guess" — reveal every
-              // clue so the locked cards never promise one.
-              revealed={finished || i < visibleClues}
+              // clue so the locked cards never promise one. The pity
+              // extra card is on the table from the deal (FW-09.11):
+              // it never waits behind the one-at-a-time presentation.
+              revealed={
+                finished ||
+                i < visibleClues ||
+                (!!puzzle.pityExtraClue && i === dealConfig.startingClues - 1)
+              }
               reduced={reduced}
             />
             {i === CLUE_TIERS.length - 1 && packFlagKey && (finished || i < visibleClues) ? (
@@ -1703,6 +1818,10 @@ function LoopGame({
           </Fragment>
         ))}
       </section>
+
+      {puzzle.pityExtraClue && !finished && puzzle.guesses.length === 0 ? (
+        <PityOpenCard onTapLine={() => onPitySpeak("open", true)} />
+      ) : null}
 
       {puzzle.guesses.length > 0 ? (
         <section aria-label="Your guesses" className="flex flex-col gap-2">
@@ -2180,7 +2299,7 @@ function LoopReveal({
           >
             🔎 Next mystery
           </Button>
-          <p className="text-center text-sm text-muted">Case #{caseNo} is on your desk.</p>
+          <p className="text-center text-sm text-muted">{`Case #${caseNo} is on your desk.`}</p>
           <EndOfFlowHome onHome={onLeave} testId="home-button-end" className="min-h-[48px]" />
         </div>
         <p role="status" aria-live="polite" className="sr-only">

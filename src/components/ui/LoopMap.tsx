@@ -8,7 +8,13 @@ import { IMAGERY_TILES } from "@/lib/imagery";
 import { isWebgl2Unavailable } from "@/lib/webgl2-unavailable";
 import { LOOP_LABELS_ATTRIBUTION, LOOP_LABELS_TILES } from "../../game/loop/map-labels";
 import { buildPlaceGrid, nearestPlace, type PlaceGrid } from "../../game/loop/place-resolve";
-import { destination, guessArrow, ringPolygon } from "../../game/loop/rings";
+import {
+  farRingWords,
+  guessArrow,
+  ringLabelAnchor,
+  ringPolygon,
+  worldFillZoom,
+} from "../../game/loop/rings";
 import { fetchLoopIndex, nearPlaceEntry, unlabeledSpotEntry } from "../../game/loop/evaluate";
 import type { LoopGuess, LoopNameEntry } from "../../game/loop/types";
 import type { TrailEvidenceMark, TrailEvidenceRing } from "../../game/loop/trail-evidence.ts";
@@ -259,12 +265,31 @@ export function LoopMap({
           },
         },
         layers: [
-          { id: SAT_SOURCE, type: "raster", source: SAT_SOURCE },
-          { id: LABEL_SOURCE, type: "raster", source: LABEL_SOURCE },
+          // Unloaded tiles read as deep water, never blank page beige.
+          { id: "loop-background", type: "background", paint: { "background-color": "#102a43" } },
+          // No raster crossfade: a loaded tile replaces its parent at
+          // once instead of blending two zooms into patchwork seams.
+          { id: SAT_SOURCE, type: "raster", source: SAT_SOURCE, paint: { "raster-fade-duration": 0 } },
+          { id: LABEL_SOURCE, type: "raster", source: LABEL_SOURCE, paint: { "raster-fade-duration": 0 } },
         ],
       },
       center: [8, 28],
-      zoom: 1.6,
+      // One world only (FW-09.15): the zoom-out floor is the zoom where
+      // one world exactly fills this container, and maxBounds stops
+      // panning into a repeated copy — no second Australia at the edge.
+      // renderWorldCopies stays ON deliberately: ring longitudes are
+      // unwrapped past ±180 and rely on renderer wrapping, so turning
+      // copies off could clip a far ring; with the floor + bounds the
+      // viewport never exceeds one world, so copies are never seen.
+      minZoom: worldFillZoom(container.clientWidth, container.clientHeight),
+      maxBounds: [
+        [-180, -85.0511],
+        [180, 85.0511],
+      ],
+      zoom: Math.max(1.6, worldFillZoom(container.clientWidth, container.clientHeight)),
+      // Both tile sources end at 19; past it MapLibre stretches the
+      // last tiles into giant labels and blurred/black rectangles.
+      maxZoom: 19,
       attributionControl: { compact: true },
       // Detective's gestures: pan + zoom only. No rotation (keeps the
       // evidence board north-up), no box zoom, double-click zoom stays.
@@ -275,6 +300,13 @@ export function LoopMap({
       boxZoom: false,
     });
     map.touchZoomRotate.disableRotation();
+    // Keep the one-world floor honest across rotation/resize: a wider
+    // container needs a higher floor or the world duplicates again.
+    map.on("resize", () => {
+      const floor = worldFillZoom(container.clientWidth, container.clientHeight);
+      map.setMinZoom(floor);
+      if (map.getZoom() < floor) map.setZoom(floor);
+    });
     mapRef.current = map;
     (globalThis as { mh?: { attachLoopMap?: (el: object, map: unknown) => void } }).mh?.attachLoopMap?.(
       container,
@@ -561,7 +593,7 @@ export function LoopMap({
           },
         });
       }
-      // Exact-km label at each ring's northmost point: the map is a
+      // Exact-km label beside its ✕ (ringLabelAnchor): the map is a
       // self-contained deduction surface, no scrolling to the list needed.
       if (!map.getLayer("loop-ring-label")) {
         map.addLayer({
@@ -572,6 +604,7 @@ export function LoopMap({
           layout: {
             "text-field": ["get", "label"],
             "text-size": 13,
+            "text-offset": [0, -1.1],
             "text-allow-overlap": false,
           },
           paint: {
@@ -725,14 +758,18 @@ export function LoopMap({
         properties: { placeId: g.placeId },
         geometry: ringPolygon(g.lon, g.lat, g.distKm),
       });
-      // Ring label at the ring's northmost point (bearing 0 from the guess),
-      // in the screen's unit (mi for a USA mystery, km elsewhere).
+      const bearing = flatMapBearing([g.lon, g.lat], [target.lon, target.lat]);
+      // Ring label beside its ✕, on the arrow shaft for big rings
+      // (ringLabelAnchor) — never half a planet away on the ring's
+      // north point. Unit: mi for a USA mystery, km elsewhere.
       ringFeatures.push({
         type: "Feature",
         properties: { kind: "ring-label", label: formatLength(g.distKm, unit) },
-        geometry: { type: "Point", coordinates: destination(g.lon, g.lat, 0, g.distKm) },
+        geometry: {
+          type: "Point",
+          coordinates: ringLabelAnchor(g.lon, g.lat, g.distKm, bearing),
+        },
       });
-      const bearing = flatMapBearing([g.lon, g.lat], [target.lon, target.lat]);
       if (bearing !== null) {
         const arrow = guessArrow(g.lon, g.lat, bearing, g.distKm);
         arrowFeatures.push(
@@ -761,7 +798,7 @@ export function LoopMap({
       ringFeatures.push({
         type: "Feature",
         properties: { kind: "ring-label", label: r.label },
-        geometry: { type: "Point", coordinates: destination(r.lon, r.lat, 0, r.radiusKm) },
+        geometry: { type: "Point", coordinates: ringLabelAnchor(r.lon, r.lat, r.radiusKm, 0) },
       });
     }
     for (const m of evidenceMarks ?? []) {
@@ -932,5 +969,6 @@ export function LoopMap({
  * The distance speaks the screen's unit (mi for a USA mystery). */
 export function ringAnnouncement(guess: LoopGuess, unit: LengthUnit): string {
   const arrow = guess.octant.replace("-", " ");
-  return `${guess.name}: the target is ${formatLength(guess.distKm, unit)} ${arrow} of your guess.`;
+  const far = farRingWords(guess.distKm);
+  return `${guess.name}: the target is ${formatLength(guess.distKm, unit)} ${arrow} of your guess.${far ? ` ${far}` : ""}`;
 }

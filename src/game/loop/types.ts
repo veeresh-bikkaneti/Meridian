@@ -103,6 +103,13 @@ export interface LoopPuzzleState extends LoopPuzzleProgress {
    * identical across bands); the hint policy enum rides in dealBandConfig.
    */
   hintsUsed?: number;
+  /**
+   * True when this case was dealt with the pity extra card (FW-09.11):
+   * dealStartClues already includes it, and this marker names WHICH
+   * starting card is the gift (the last one) so it keeps its dashed
+   * brass dress across a reload. Absent on ordinary deals.
+   */
+  pityExtraClue?: true;
 }
 
 /** The shuffled deck: indexes in deal order, head = next to deal. */

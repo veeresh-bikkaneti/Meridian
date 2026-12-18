@@ -44,7 +44,7 @@ const APP_URL = "http://127.0.0.1:4123/Meridian/";
 const FLAGS_PATTERN = "**/flags.json";
 
 const LOCKED_SUB =
-  "This clears your misses to practise again, every place you have seen or cleared, your learning growth, your GeoDetective streaks and solved cases, your Cold Trail case and stars, any game you left in the middle, and your score for today. Your badges stay. Your grown-up choices stay. This cannot be undone.";
+  "This clears your misses to practise again, every place you have seen or cleared, your learning growth, your GeoDetective streaks and solved cases, your Cold Trail case and stars, any game you left in the middle, your score for today, your age pick, and your difficulty, sound and read-aloud choices. Your badges and high-contrast setting stay. This cannot be undone.";
 
 async function setupContext(context: BrowserContext) {
   await serveBuiltArtifact(context);

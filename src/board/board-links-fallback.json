@@ -309,12 +309,38 @@
       "carried": "done"
     },
     "shared-fit-check-and-behaviour-tests": {
-      "records": [],
+      "records": [
+        746
+      ],
       "carried": "not-started"
     },
     "bench-cups-left-on-the-bench": {
       "records": [
         738
+      ],
+      "carried": "done"
+    },
+    "every-game-under-one-play-menu": {
+      "records": [
+        739
+      ],
+      "carried": "in-progress"
+    },
+    "extra-clue-after-hard-cases": {
+      "records": [
+        743
+      ],
+      "carried": "in-progress"
+    },
+    "detective-live-e2e-fixes": {
+      "records": [
+        745
+      ],
+      "carried": "in-progress"
+    },
+    "live-check-fixes-age-start-over-banner": {
+      "records": [
+        747
       ],
       "carried": "in-progress"
     }

@@ -116,14 +116,15 @@ test("Shelf: geography cards, globe hero, Capitals and Pick the flag cards, Back
   await expect(page.getByTestId("shelf-capitals")).toContainText("Capitals & Flags");
   await expect(page.getByTestId("shelf-pick-flag")).toContainText("Pick the flag");
   await expect(page.getByTestId("challenge-a-friend")).toBeVisible();
-  await page.getByTestId("shelf-back").click();
+  await page.getByRole("button", { name: "Meridian home" }).click();
   await expect(page.getByTestId("map-games-card")).toBeVisible();
   await expect(page).toHaveURL(/#home$/);
 });
 
-test("Header MAP GAMES nav opens the shelf, not a scroll to the card", async ({ page }) => {
+test("Header PLAY menu Expeditions tile opens the shelf, not a scroll to the card", async ({ page }) => {
   await openHome(page);
-  await page.getByRole("button", { name: "MAP GAMES", exact: true }).click();
+  await page.getByTestId("nav-play-button").filter({ visible: true }).click();
+  await page.getByTestId("nav-tile-expeditions").click();
   await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
   await expect(page).toHaveURL(/#map-games$/);
 });
@@ -487,7 +488,12 @@ test("Shelf greeting coming and going never moves the State button", async ({
       .getByRole("button", { name: "Dismiss the storyteller's greeting" })
       .click();
     await expect(bubble).toHaveCount(0);
-    expect(await stateY(), `State button moved at ${width}px`).toBe(withBubble);
+    // Sub-pixel rounding (measured 0.0018px drift in CI) is not a move;
+    // a real layout shift from the greeting leaving would be many pixels.
+    expect(
+      Math.abs((await stateY()) - withBubble),
+      `State button moved at ${width}px`,
+    ).toBeLessThanOrEqual(1);
     await page.goto(APP_URL);
   }
 });

@@ -536,6 +536,7 @@ test("home links to the board from nav, grown-ups card and footer — and loads 
     if (r.url().includes("molecule-map")) moleculeLoaded = true;
   });
   await page.goto("http://127.0.0.1:4123/Meridian/?idle-ms=3600000");
+  await page.getByTestId("nav-grownups-button").filter({ visible: true }).click();
   await expect(page.getByTestId("nav-board-link")).toBeVisible();
   await expect(page.getByTestId("board-link")).toBeVisible();
   await expect(page.getByTestId("grownups-board-link")).toBeVisible();
