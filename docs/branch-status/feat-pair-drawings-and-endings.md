@@ -26,3 +26,13 @@ Review cure (chrome REQUEST CHANGES 7819046781 + owner pushback
 - Art: NOT Pixar-close. Side-by-side fidelity evidence +
   FIDELITY-CEILING.md for owner keep/tweak/scrap/reassign call.
   Mockup approval gate before any art ready-for-review claim.
+
+Tweak mockup (Liz tapped tweak): docs/pair-drawings/tweak-mockup.html
+zero-build, real prod captures (Home/bench/flags/summary/unsolved),
+4 variations A Painted 2.5D / B Shaded SVG / C Toy clay / D Movie film,
+switcher + Play/Pause/Replay + celebrate/cheer + summary cards.
+Independent reviewer NEEDS WORK: A look closest but whole-body motion,
+B/C articulated but flatter; captions must not overclaim contact.
+Nothing wired. BLOCKED awaiting Liz variation pick + chrome re-review.
+Detective CI on 3784eef4: detective + detective-gate failed, other
+checks green; 2-attempt BLOCKED stands, no silent third attempt.
