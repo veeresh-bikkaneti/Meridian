@@ -14,7 +14,7 @@ const ROOT = join(import.meta.dirname, "..", "..");
 
 /** file -> expected nav choices in that file, in order. */
 const INVENTORY: Record<string, string[]> = {
-  "components/choose.tsx": ["bespoke"],
+  "components/choose.tsx": ["default"],
   "components/map-games-shelf.tsx": ["default"],
   "components/region-list.tsx": ["default", "default"],
   "components/review-complete.tsx": ["default"],
@@ -61,7 +61,7 @@ describe("site header nav inventory (FW-09.14)", () => {
       assert.deepEqual(
         navChoices(source),
         INVENTORY[rel],
-        `${rel}: nav classification drifted — full surfaces keep nav="default", slim mid-case only nav={null}; classify new surfaces in INVENTORY`,
+        `${rel}: nav classification drifted — full surfaces (Home included, #756) keep nav="default", slim mid-case only nav={null}; classify new surfaces in INVENTORY`,
       );
     }
     for (const rel of Object.keys(INVENTORY)) {
@@ -69,10 +69,14 @@ describe("site header nav inventory (FW-09.14)", () => {
     }
   });
 
-  it("grown-ups panel is never detached with margin-left:auto", () => {
+  it("dropdown panels overlay the page, never push it or anchor by margin (#756)", () => {
     const css = readFileSync(join(ROOT, "styles.css"), "utf8");
-    const block = css.match(/\.home-nav-panel-grownups \{([^}]*)\}/)?.[1] ?? "";
-    assert.ok(!/margin-left:\s*auto/.test(block), "panel must anchor to its trigger, not the right edge");
+    const panel = css.match(/\.nav-dropdown-panel \{([^}]*)\}/)?.[1] ?? "";
+    assert.match(panel, /position: absolute/, "overlay under the header");
+    assert.ok(!/margin/.test(panel), "no margin anchoring (the marginLeft leak)");
+    const grownups = css.match(/\.nav-dropdown-panel-grownups \{([^}]*)\}/)?.[1] ?? "";
+    assert.match(grownups, /left: auto/, "container-aligned right edge");
+    assert.ok(!/margin/.test(grownups));
   });
 
   it("nav links carry pill-safe inline padding", () => {

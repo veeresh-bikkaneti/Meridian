@@ -8,6 +8,7 @@ import {
   isChunkLoadError,
   shouldReportChunkFailure,
 } from "./chunk-recovery";
+import { assetBase } from "./asset-base.ts";
 import { readSessionItem } from "../platform/storage/browser-storage.ts";
 import { STORAGE_KEYS } from "../platform/storage/keys.ts";
 
@@ -60,11 +61,18 @@ export function AppErrorComponent({ error }: ErrorComponentProps) {
   // error message (no error text on screen; telemetry above keeps
   // it). F4 holds: Try again reloads, so the page is never
   // button-less. Home is a truthful exit here — this page is outside
-  // any run, and a full load of "/" lands on Home.
+  // any run, and a full load of the base root (assetBase(), so the
+  // Pages subpath stays inside the site) lands on Home.
   return (
     <ErrorScreen
       onRetry={() => window.location.reload()}
-      onHome={() => window.location.assign("/")}
+      onHome={() => window.location.assign(assetBase())}
     />
   );
+}
+
+/** Unknown route: same shared error screen (with the one navbar),
+ * never a bare "Not Found" line. */
+export function AppNotFoundComponent() {
+  return <ErrorScreen onRetry={() => window.location.reload()} onHome={() => window.location.assign(assetBase())} />;
 }

@@ -29,7 +29,6 @@ import { playDifficultySelect } from "@/game/audio/sfx";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent, type ReactNode, type RefObject } from "react";
 import { Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/ui/site-header";
-import { HomeNavPanel, HomeNavToggle, useHomeNavMenu } from "./home-nav";
 import { HighContrastToggle } from "./high-contrast-toggle";
 import { CometEmblem } from "./ui/comet-emblem";
 import {
@@ -281,7 +280,6 @@ export function Choose({
     const next = `#${id}`;
     if (window.location.hash !== next) history.replaceState(null, "", next);
   };
-  const { openMenu, toggleMenu, closeMenu, pickAndClose } = useHomeNavMenu();
   const scrollTop = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
@@ -335,12 +333,11 @@ export function Choose({
       {notice}
       {/* The shared shell header (fix/ui-shared-shell, Round 2
           adoption): SiteHeader owns the home control (the brand
-          lockup, "Meridian home", top-left) and the row; the five
-          section buttons carry data-nav-section for the header's
-          derived current-section highlight (N1); home's nav mixes scroll buttons with
-          two router Links, so it rides the `nav` node slot with the
-          shared link class. ABOUT and JOURNAL jump to the sections at
-          the bottom of the home page. Home's sound toggle keeps its
+          lockup, "Meridian home", top-left), the row, and the one
+          NavBar config (#756) — Home only injects its in-app
+          handlers, so PLAY / GROWN-UPS panels and JOURNAL / ABOUT
+          jumps behave exactly as on every other page, as an overlay
+          that never pushes the hero down. Home's sound toggle keeps its
           owner-ordered place in the hero (2026-10-07/08), so the mute
           slot is an explicit null here; the Join pill is the header's
           one exit control, in the endGame slot. */}
@@ -348,37 +345,33 @@ export function Choose({
         onHome={scrollTop}
         className="home-rise"
         style={rise(0)}
-        nav={
-          <>
-            <HomeNavToggle id="play" label="PLAY" openMenu={openMenu} onToggle={toggleMenu} />
-            <button type="button" className="site-header-nav-link" data-nav-section="home-journal" onClick={() => scrollTo("home-journal")}>JOURNAL</button>
-            <button type="button" className="site-header-nav-link" data-nav-section="home-about" onClick={() => scrollTo("home-about")}>ABOUT</button>
-            <HomeNavToggle id="grownups" label="GROWN-UPS" openMenu={openMenu} onToggle={toggleMenu} />
-          </>
-        }
+        nav="default"
+        navHandlers={{
+          journal: () => scrollTo("home-journal"),
+          about: () => scrollTo("home-about"),
+          expeditions: onMapGames,
+          geodetective: onLoop,
+          "cold-trail": onColdTrail,
+          "capitals-flags": onMapGames,
+          "review-misses": () => onReview(),
+          subject: onWhyLearn,
+          "get-involved": () => scrollTo("home-grownups"),
+        }}
+        navDisabledActions={onWhyLearn ? undefined : ["subject"]}
         status={null}
         mute={null}
         endGame={
           <button
             type="button"
-            className="hv5-btn hv5-btn-brown"
+            className="site-header-join"
+            data-testid="nav-join"
             onClick={() => scrollTo("home-map-games")}
           >
             <span className="site-header-join-label">JOIN THE JOURNEY</span>
             <span className="site-header-join-label-short">Join</span>
-            <svg width="15" height="11" viewBox="0 0 15 11" aria-hidden="true"><path d="M1 5.5h12M9 1l4.5 4.5L9 10" stroke="currentColor" fill="none" strokeWidth="1.7" /></svg>
+            <span aria-hidden="true">→</span>
           </button>
         }
-      />
-      {/* FW-09.9: the PLAY / GROWN-UPS panel sits in flow below the
-          header, pushing content down — never covering the heading
-          or JOIN. Opening it is a user action; the first-visit
-          prompt queue below is unchanged. */}
-      <HomeNavPanel
-        openMenu={openMenu}
-        handlers={{ onMapGames, onLoop, onColdTrail, onReview, onWhyLearn, scrollTo }}
-        onClose={closeMenu}
-        pickAndClose={pickAndClose}
       />
       {/* PT-4: first-visit prompt slot sits below the header in
           flow. It reserves its own height, so the hero heading and

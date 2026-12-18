@@ -4,7 +4,8 @@
  * the grown-ups doors nav (InfoPage) — renders its own labels from
  * these same entries. A route or label changes in one place; the
  * surfaces cannot drift apart (the footer and the doors carried
- * separate hand-copied lists until this file existed).
+ * separate hand-copied lists until this file existed). The header
+ * navbar's own config lives in nav-bar.ts (issue #756).
  *
  * Labels differ per surface on purpose: the footer speaks to the
  * child holding the device ("Contact us (grown-ups)"), the doors
@@ -58,20 +59,4 @@ export const GROWNUP_DOORS: readonly { to: string; label: string; search?: { vie
   { to: ROUTES.contact.to, label: ROUTES.contact.doorsLabel },
   { to: ROUTES.credits.to, label: ROUTES.credits.doorsLabel },
   { to: ROUTES.privacy.to, label: ROUTES.privacy.doorsLabel },
-];
-
-/** Default header nav (FW-09.14): the full nav every choosing/reading
- * surface carries when it passes nav="default" to SiteHeader. PLAY /
- * JOURNAL / ABOUT land on Home sections by hash; GROWN-UPS is the
- * board route. Home keeps its bespoke scroll nav via the slot. */
-export const DEFAULT_NAV_ITEMS: readonly {
-  label: string;
-  testId: string;
-  hash?: string;
-  to?: string;
-}[] = [
-  { label: "PLAY", testId: "nav-default-play", hash: "#map-games" },
-  { label: "JOURNAL", testId: "nav-default-journal", hash: "#home-journal" },
-  { label: "ABOUT", testId: "nav-default-about", hash: "#home-about" },
-  { label: "GROWN-UPS", testId: "nav-default-grownups", hash: "board" },
 ];
