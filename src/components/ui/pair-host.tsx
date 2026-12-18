@@ -108,6 +108,12 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const claimRef = useRef<VoiceClaim | null>(null);
   const filmClaimRef = useRef<VoiceClaim | null>(null);
   const watchBtnRef = useRef<HTMLButtonElement | null>(null);
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  // Latest moment for the stable closeFilm: making closeFilm depend
+  // on displayMoment would re-run the modal effect on a flip under
+  // the open film (inert churn + focus reset to Close).
+  const displayMomentRef = useRef(displayMoment);
+  displayMomentRef.current = displayMoment;
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const inertedRef = useRef<HTMLElement[]>([]);
@@ -120,7 +126,13 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     for (const el of inertedRef.current) el.removeAttribute("inert");
     inertedRef.current = [];
     setFilmOpen(false);
-    watchBtnRef.current?.focus();
+    // Close-after-flip (edge P1.1): at the question moment Watch
+    // unmounts on this re-render (question && !filmOpen), so
+    // focusing it drops focus to body one frame later (WCAG
+    // 2.4.3). Focus the host region instead: it always survives,
+    // unlike Hear, which is disabled while muted. Otherwise
+    // return focus to the Watch trigger as before.
+    (displayMomentRef.current === "question" ? hostRef : watchBtnRef).current?.focus();
   }, []);
   // Real modal behaviour (edge P1): focus in, Tab trapped, Escape closes.
   useEffect(() => {
@@ -200,7 +212,10 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   );
 
   useEffect(() => {
-    if (!pairOn) return;
+    // No auto-speak behind the inert film modal (edge P2): the
+    // beat is not claimed while the film is open, so it speaks
+    // audibly on close instead of burning its dedup unheard.
+    if (!pairOn || filmOpen) return;
     const connection = typeof navigator !== "undefined"
       ? (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
       : undefined;
@@ -223,7 +238,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     }
     return stop;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [speakKey, surface, displayMoment, pairOn, muted]);
+  }, [speakKey, surface, displayMoment, pairOn, muted, filmOpen]);
 
   const prevBeatRef = useRef({ moment: displayMoment, speakKey });
   useEffect(() => {
@@ -237,6 +252,9 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   if (!pairOn) return null;
   return (
     <div
+      ref={hostRef}
+      tabIndex={-1}
+      aria-label="Holmes and Watson"
       className={`pair-host pair-host-${displayMoment}${muted || filmOpen || !motionLive ? " pair-host-still" : ""}`}
       data-testid="pair-host"
       data-surface={surface}
@@ -288,7 +306,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
           either would strand the inert background and drop focus
           to body with only Escape as recovery (edge P1.2). */}
       {displayMoment !== "question" || filmOpen ? (
-        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { stop(); setFilmOpen(!filmOpen); if (filmOpen) watchBtnRef.current?.focus(); }}>
+        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { if (filmOpen) closeFilm(); else { stop(); setFilmOpen(true); } }}>
           {filmOpen ? "Hide film" : "Watch Holmes & Watson"}
         </button>
       ) : null}

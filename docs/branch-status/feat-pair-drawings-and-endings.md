@@ -153,3 +153,19 @@ Current state (2026-12-18, supersedes stale lines above):
   Proof P1s unchanged: CI terminal incl. detective-gate,
   third-party visual/audible/keyboard/SR, chrome+opera verdicts,
   Veeresh merge word. Ready for review only, NOT merge-ready.
+- Edge review 7854541329 / blackbox 7854541838 cure round:
+  (P1.1) close-after-flip focus lands on the surviving host region
+  (tabIndex -1) at the question moment instead of Watch, which
+  unmounts on the close re-render and dropped focus to body;
+  source-pinned, executed keyboard journey remains third-party
+  proof. (P1.2) guard env is scope-aware (use inside the const's scope,
+after its declaration; top-level-only over-bit legit in-scope
+function consts),
+  `with` distrusts the env, enum/namespace bindings counted,
+  glob exception requires ./ or ../ prefix with no scheme colon;
+  sabotage shapes per class. P2 cheap: auto-speak gated by
+  filmOpen; remaining P2 residuals named in TD-04.6 evidence (j),
+  owner-accept or close before flag flip. Proof P1s unchanged:
+  CI terminal incl. detective-gate, third-party
+  visual/audible/keyboard/SR, chrome+opera verdicts, Veeresh
+  merge word. Ready for review only, NOT merge-ready.

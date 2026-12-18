@@ -254,13 +254,20 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
     : /\.jsx$/.test(rel) ? ts.ScriptKind.JSX
     : /\.js$|\.mjs$|\.cjs$/.test(rel) ? ts.ScriptKind.JS : ts.ScriptKind.TS;
   const file = ts.createSourceFile(rel, src, ts.ScriptTarget.Latest, true, kind);
-  // Scope-unsound flat env cure (edge P1.3): a name is trusted only
-  // when bound exactly once in the whole file, as a const. Any
+  // Scope-sound env (edge P1.3 + P1.2): a name is trusted only
+  // when bound exactly once in the whole file, as a const, and the
+  // use sits inside that const's scope after its declaration.
+  // Single-binding alone proved uniqueness, not scope: a
+  // function/block/dead-block const was trusted at a free-variable
+  // use outside its scope (top-level-only would over-bite legit
+  // in-scope function consts, e.g. rate-limiter.server.ts). Any
   // second binding — let/var/param/destructure/for/catch/import/
-  // function/class shadow, or a second const — evicts it, so a
-  // shadowed specifier is unresolvable and fails closed instead of
-  // reading the outer const's stale value.
+  // function/class/enum/namespace shadow, or a second const —
+  // evicts it, and a `with` anywhere distrusts the whole env (its
+  // object can shadow any identifier), so a shadowed specifier is
+  // unresolvable and fails closed instead of reading a stale value.
   const bindingCount = new Map<string, number>();
+  let hasWith = false;
   const countBinding = (name: ts.BindingName): void => {
     if (ts.isIdentifier(name)) {
       bindingCount.set(name.text, (bindingCount.get(name.text) ?? 0) + 1);
@@ -283,26 +290,36 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
       countBinding(node.variableDeclaration.name);
     } else if ((ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node)
       || ts.isFunctionExpression(node) || ts.isClassExpression(node)
-      || ts.isImportEqualsDeclaration(node)) && node.name) {
+      || ts.isImportEqualsDeclaration(node) || ts.isEnumDeclaration(node)) && node.name) {
+      countBinding(node.name);
+    } else if (ts.isModuleDeclaration(node) && ts.isIdentifier(node.name)) {
       countBinding(node.name);
     }
+    if (ts.isWithStatement(node)) hasWith = true;
     ts.forEachChild(node, countBindings);
   };
   countBindings(file);
-  const env = new Map<string, string>();
-  const evaluate = (node: ts.Node): string | null => {
+  const env = new Map<string, { value: string; scope: ts.Node; declPos: number }>();
+  // ctx is the use site: an identifier resolves only when the use
+  // is inside the const's scope and after its declaration.
+  const evaluate = (node: ts.Node, ctx: ts.Node = node): string | null => {
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
-    if (ts.isIdentifier(node)) return env.get(node.text) ?? null;
+    if (ts.isIdentifier(node)) {
+      const entry = env.get(node.text);
+      return entry && entry.declPos < ctx.pos
+        && entry.scope.pos <= ctx.pos && ctx.end <= entry.scope.end
+        ? entry.value : null;
+    }
     if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)
-      || ts.isSatisfiesExpression(node)) return evaluate(node.expression);
+      || ts.isSatisfiesExpression(node)) return evaluate(node.expression, ctx);
     if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
-      const l = evaluate(node.left); const r = evaluate(node.right);
+      const l = evaluate(node.left, ctx); const r = evaluate(node.right, ctx);
       return l !== null && r !== null ? l + r : null;
     }
     if (ts.isTemplateExpression(node)) {
       let out = node.head.text;
       for (const span of node.templateSpans) {
-        const v = evaluate(span.expression);
+        const v = evaluate(span.expression, ctx);
         if (v === null) return null;
         out += v + span.literal.text;
       }
@@ -340,7 +357,9 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
   };
   const provablyNonPair = (node: ts.Node): boolean => {
     const { pre, post } = affixes(node);
-    return pre.includes("/") && !/[?#]/.test(pre) && post === ".json";
+    // Relative ./ or ../ prefix only, no scheme colon: a
+    // data:/https: .json glob is not a bundler data glob (edge P1.2).
+    return /^\.\.?\//.test(pre) && !pre.includes(":") && !/[?#]/.test(pre) && post === ".json";
   };
   const check = (spec: string | null, dynamic: boolean, what: string, node?: ts.Node) => {
     if (spec === null) {
@@ -361,9 +380,15 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
   const visit = (node: ts.Node): void => {
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer
       && ts.isVariableDeclarationList(node.parent)
-      && (node.parent.flags & ts.NodeFlags.Const) !== 0) {
-      const v = evaluate(node.initializer);
-      if (v !== null && bindingCount.get(node.name.text) === 1) env.set(node.name.text, v);
+      && (node.parent.flags & ts.NodeFlags.Const) !== 0 && !hasWith) {
+      const v = evaluate(node.initializer, node);
+      // Scope of the declaration: the block/module/file holding
+      // its statement, or the for-statement heading its list.
+      const stmt = node.parent.parent;
+      const scope = ts.isVariableStatement(stmt) ? stmt.parent : stmt;
+      if (v !== null && bindingCount.get(node.name.text) === 1) {
+        env.set(node.name.text, { value: v, scope, declPos: node.pos });
+      }
     } else if (ts.isBinaryExpression(node) && ts.isIdentifier(node.left)
       && node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment
       && node.operatorToken.kind <= ts.SyntaxKind.LastAssignment) {
@@ -601,13 +626,32 @@ describe("pair guards", () => {
       ["import shadow", 'import p from "./x"; const q = "./x"; const m = import(p);'],
       ["inner const shadow", 'const p = "./x"; function f() { const p = "./pair-host"; return import(p); }'],
       ["function name shadow", 'const p = "./x"; function p() {} const m = import(p);'],
+      ["enum shadow", 'const p = "./x"; enum p { A } const m = import(p);'],
+      ["namespace shadow", 'const p = "./x"; namespace p { export const y = 1; } const m = import(p);'],
+      // Scope escape (edge P1.2): a non-top-level const must not be
+      // trusted at a use outside its scope, where the name is a
+      // free/global variable.
+      ["function-scope const escape", 'function f() { const p = "./x"; } const m = import(p);'],
+      ["block const escape", '{ const p = "./x"; } const m = import(p);'],
+      ["dead-block const escape", 'if (false) { const p = "./x"; } const m = import(p);'],
+      ["with shadow", 'const p = "./x"; with ({ p: "./pair-host" }) { import(p); }'],
       ["non-json glob suffix", "const m = import(`../data/${code}.css`);"],
       ["wasm glob suffix", "const m = import(`../data/${code}.wasm`);"],
+      ["https json glob", "const m = import(`https://cdn.example/${code}.json`);"],
+      ["data json glob", "const m = import(`data:/${code}.json`);"],
+      ["bare-dir json glob", "const m = import(`data/${code}.json`);"],
+      ["protocol-relative json glob", "const m = import(`//cdn.example/${code}.json`);"],
     ] as [string, string][]) {
       assert.ok(pairImportScan("components/evil.tsx", snippet).violations.length > 0, label);
     }
+    assert.ok(pairImportScan("components/evil.cjs",
+      'with ({ p: "./pair-host" }) { import(p); }').violations.length > 0,
+      "with free-variable specifier in .cjs fails closed");
     for (const [label, snippet] of [
       ["legit json glob template", "const m = import(`../map/data/admin1/${code}.json`);"],
+      ["legit top-level const specifier", 'const p = "./home-globe"; const m = import(p);'],
+      ["legit nested use of top-level const", 'const p = "./home-globe"; function f() { return import(p); }'],
+      ["legit in-scope function const", 'async function f() { const p = "cloudflare:workers"; return import(p); }'],
       ["legit literal dynamic", 'const m = import("./home-globe");'],
       ["import type", 'import type { PairHost } from "./pair-host";'],
       ["type-only specifier", 'import { type PairHost } from "./pair-host";'],
@@ -654,8 +698,23 @@ describe("pair guards", () => {
     const host = read("./pair-host.tsx");
     const close = host.slice(host.indexOf("const closeFilm"), host.indexOf("Real modal behaviour"));
     const unInert = close.indexOf('removeAttribute("inert")');
-    const focus = close.indexOf("watchBtnRef.current?.focus()");
+    const focus = close.indexOf("? hostRef : watchBtnRef).current?.focus()");
     assert.ok(unInert >= 0 && focus > unInert, "focus after un-inert, never into an inert subtree");
+    // Close-after-flip (edge P1.1): at the question moment Watch
+    // unmounts on the close re-render, so focus must land on the
+    // surviving host region, never the just-unmounted Watch (focus
+    // would fall to body) and never Hear (disabled while muted).
+    // Source pin only: no DOM harness mounts the dark pair, so the
+    // executed keyboard journey (activeElement !== body) remains
+    // third-party proof, not claimed here.
+    assert.ok(close.includes('displayMomentRef.current === "question" ? hostRef : watchBtnRef'),
+      "close at question focuses surviving host region");
+    assert.ok(host.includes("ref={hostRef}") && host.includes("tabIndex={-1}"),
+      "host region is programmatically focusable");
+    assert.ok(!close.includes("watchBtnRef.current?.focus()"),
+      "no unconditional Watch focus that unmounts under it");
+    assert.ok(host.includes("if (!pairOn || filmOpen) return;"),
+      "auto-speak beat gated by filmOpen, dedup not burned unheard");
   });
   it("film captions cover the whole film with no gap", () => {
     const vtt = read("../../../public/assets/detective/pair-film.vtt");
