@@ -303,6 +303,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.ring-label-world-clamp": "FW-09.15",
         "prod-live.pair-drawings-and-endings": "FW-09.10",
         "prod-live.nav-dropdown-cure": "FW-09.16",
+        "prod-live.nav-journal-about-scroll": "FW-09.17",
         "opera-reviews.review-742": "TD-18.1",
         "opera-reviews.review-744": "TD-18.2",
         "opera-reviews.review-745": "TD-18.3",

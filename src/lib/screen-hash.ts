@@ -42,6 +42,15 @@ export function hashForScreen(screen: string): string | null {
   return SCREEN_TO_HASH[screen] ?? null;
 }
 
+/** Home section fragments (#home-journal, #home-about, #home-map-games,
+ * #home-grownups) are scroll targets on Home, not screens. The shell
+ * must never push #home over one: that erased the destination of every
+ * JOURNAL / ABOUT / JOIN click from a non-Home page (owner bug
+ * 2026-12-18 — hash landed, page stayed at the top, pill stayed lit). */
+export function isHomeSectionHash(hash: string): boolean {
+  return /^#home-[a-z][a-z-]*$/.test(hash);
+}
+
 /** The in-app screen a hash names, or null when it names none. */
 export function screenForHash(hash: string): string | null {
   if (!hash.startsWith("#")) return null;

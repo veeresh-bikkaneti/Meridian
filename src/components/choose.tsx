@@ -46,6 +46,7 @@ import { JournalBoundary } from "./journal-boundary";
 import { type AgeBandId } from "@/game/age-profile";
 import { withChunkTimeout } from "@/lib/chunk-timeout";
 import { peekLoopProgress } from "@/game/loop/store";
+import { isHomeSectionHash } from "@/lib/screen-hash";
 import { AtlasBackdrop, HeroTrailOverlay, HeroTrekkerOverlay } from "./hero-overlays";
 
 // Journal movie player: React.lazy like the hosts above — the player and
@@ -271,15 +272,94 @@ export function Choose({
   // keyboard / screen-reader users at the top of the page (WCAG 2.4.3).
   // Targets carry tabIndex={-1}; preventScroll keeps our scroll as the
   // only movement. Missing targets are a no-op by construction.
-  const scrollTo = (id: string) => {
+  const scrollTo = (id: string, instant = false, focus = true) => {
     const el = document.getElementById(id);
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    el.focus({ preventScroll: true });
+    // Arrival from another page (or a direct hash load) lands
+    // instantly, like a browser fragment jump: a smooth scroll over
+    // ~2800px gets restarted by late layout growth and can strand
+    // the player halfway (measured 2026-12-18). In-page taps keep
+    // the smooth glide.
+    el.scrollIntoView({ behavior: reduce || instant ? "auto" : "smooth", block: "start" });
+    if (focus) el.focus({ preventScroll: true });
     const next = `#${id}`;
     if (window.location.hash !== next) history.replaceState(null, "", next);
   };
+  // Arrival with a home-section hash (JOURNAL / ABOUT / JOIN clicked
+  // on another page, a direct /#home-journal load, or Back onto one):
+  // the browser's own fragment jump fires before this screen mounts,
+  // and the shell resets scroll on screen change — so Home itself
+  // scrolls to the named section, on mount and on every later
+  // hashchange. Without this the hash landed, the pill lit, and the
+  // page sat at the top (owner bug 2026-12-18).
+  useEffect(() => {
+    let landedY = -1;
+    // Only the first landing of a settle moves focus; re-lands are
+    // scroll-only, so a late timer never steals focus back from a
+    // player who has already tapped into the section (opera P1).
+    let focused = false;
+    const go = () => {
+      if (!isHomeSectionHash(window.location.hash)) return;
+      // Never steal focus the player already placed on a control,
+      // even on the first landing (tap raced ahead of mount).
+      const active = document.activeElement;
+      const focusFree = !active || active === document.body || active.id === window.location.hash.slice(1);
+      scrollTo(window.location.hash.slice(1), true, !focused && focusFree);
+      focused = true;
+      landedY = window.scrollY;
+    };
+    // Late layout growth (lazy shelf, journal notes, globe) moves
+    // the section after the first jump — measured 420px on arrival.
+    // Re-land a few times while the page settles; any real user
+    // scroll input cancels, so we never fight the player.
+    let timers: number[] = [];
+    let observer: ResizeObserver | null = null;
+    const cancel = () => {
+      timers.forEach(clearTimeout);
+      observer?.disconnect();
+      observer = null;
+    };
+    const settle = () => {
+      focused = false;
+      cancel();
+      timers = [0, 350, 1000, 2000, 3500].map((ms) => window.setTimeout(go, ms));
+      if (typeof ResizeObserver !== "undefined") {
+        observer = new ResizeObserver(go);
+        observer.observe(document.body);
+        timers.push(window.setTimeout(cancel, 4000));
+      }
+    };
+    settle();
+    window.addEventListener("hashchange", settle);
+    // A scroll away from where we landed (player, keyboard, or a
+    // programmatic jump to top) ends the settling for good.
+    const onScroll = () => {
+      if (landedY >= 0 && Math.abs(window.scrollY - landedY) > 80) cancel();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("touchmove", cancel, { passive: true });
+    window.addEventListener("keydown", cancel);
+    // A tap/click after arrival is the player acting, not settling:
+    // cancel before a re-land can yank scroll/focus (opera P1). The
+    // arriving JOURNAL/ABOUT click itself fires before Home mounts
+    // (or before hashchange re-arms settle), so it cannot self-cancel.
+    window.addEventListener("pointerdown", cancel, { passive: true });
+    window.addEventListener("click", cancel);
+    return () => {
+      cancel();
+      window.removeEventListener("hashchange", settle);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchmove", cancel);
+      window.removeEventListener("keydown", cancel);
+      window.removeEventListener("pointerdown", cancel);
+      window.removeEventListener("click", cancel);
+    };
+    // scrollTo is stable in practice (reads DOM + matchMedia only).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const scrollTop = () => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
