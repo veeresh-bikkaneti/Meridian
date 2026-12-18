@@ -181,13 +181,25 @@ export function ringLabelAnchor(
   return [anchorLon, anchor[1]];
 }
 
+const WORLD_TILE_PX = 512;
+const MIN_WORLD_FILL_ZOOM = -2;
+const MAX_WORLD_FILL_ZOOM = 19;
+
 /**
  * Smallest zoom at which one world fills a container of this size —
  * the zoom-out floor that stops the world duplicating at the edges.
  * MapLibre's world is 512·2^zoom px square, so the floor is set by the
  * container's larger side; below it a second Australia slides in.
+ * A hidden or collapsed container can briefly report unusable sizes
+ * during a transition, so the floor is clamped to MapLibre's accepted
+ * zoom range instead of letting construction or resize throw.
  */
 export function worldFillZoom(containerWidthPx: number, containerHeightPx: number): number {
-  const side = Math.max(containerWidthPx, containerHeightPx, 1);
-  return Math.log2(side / 512);
+  const usableSide = (px: number) => (Number.isFinite(px) && px > 0 ? px : 0);
+  const side = Math.max(usableSide(containerWidthPx), usableSide(containerHeightPx));
+  if (side === 0) return MIN_WORLD_FILL_ZOOM;
+  return Math.max(
+    MIN_WORLD_FILL_ZOOM,
+    Math.min(MAX_WORLD_FILL_ZOOM, Math.log2(side / WORLD_TILE_PX)),
+  );
 }

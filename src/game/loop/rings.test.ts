@@ -200,6 +200,29 @@ test("worldFillZoom: one world exactly fills the container, never less", () => {
   }
 });
 
+test("worldFillZoom stays inside MapLibre zoom bounds for bad container sizes", () => {
+  // Crash guard: a hidden or collapsed map container can report zero,
+  // tiny, negative, or non-finite dimensions during a transition. The
+  // resulting minZoom must never leave MapLibre's accepted [-2, 19]
+  // range, and a later real size must restore the ordinary floor.
+  for (const [w, h] of [
+    [0, 0],
+    [127, 0],
+    [0, 127],
+    [-100, -1],
+    [Number.NaN, Number.NaN],
+    [Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY],
+    [Number.NEGATIVE_INFINITY, 0],
+  ] as const) {
+    assert.equal(worldFillZoom(w, h), -2, `container ${w}x${h}`);
+  }
+  assert.equal(worldFillZoom(128, 0), -2);
+  assert.equal(worldFillZoom(Number.POSITIVE_INFINITY, 512), 0);
+  assert.equal(worldFillZoom(1e12, 1e12), 19);
+  assert.equal(worldFillZoom(390, 500), Math.log2(500 / 512));
+  assert.equal(worldFillZoom(1920, 800), Math.log2(1920 / 512));
+});
+
 test("far ring is not clipped by the one-world clamp frame (FW-09.15)", () => {
   // Adversarial gate: clamping must never cut the far ring. Vertices
   // may unwrap a hair past ±180 (antipode near the antimeridian), which
