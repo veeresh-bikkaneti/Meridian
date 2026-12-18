@@ -2,10 +2,15 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import {
   HALF_CIRCUMFERENCE_KM,
+  LABEL_MAX_FROM_X_KM,
   QUARTER_CIRCUMFERENCE_KM,
   destination,
+  farRingWords,
   guessArrow,
+  isFarRing,
+  ringLabelAnchor,
   ringPolygon,
+  worldFillZoom,
 } from "./rings.ts";
 import { distanceKm, pointInRing } from "../geo.ts";
 
@@ -124,18 +129,98 @@ test("ringPolygon near-antipodal miss draws a tiny loop at the antipode", () => 
   }
 });
 
-test("ring label point stays on the reframed ring (issue #166)", () => {
-  // LoopMap places the km label at destination(guess, 0, distKm) — the
-  // ring's northmost point. That point is a vertex of the true circle,
-  // so it must sit at the reframed radius from the antipode, i.e. ON
-  // the drawn loop, or the label would float away from its ring.
-  const guess: [number, number] = [-123.3933, -48.8766];
-  const antipode: [number, number] = [56.6067, 48.8766];
-  const label = destination(guess[0], guess[1], 0, 17895);
-  assert.ok(
-    Math.abs(distanceKm(antipode, label) - (HALF_CIRCUMFERENCE_KM - 17895)) < 5,
-    `label ${distanceKm(antipode, label)} km from antipode`,
-  );
+test("ring label never sits half a planet from its X (FW-09.15)", () => {
+  // Owner screenshot case: guess over Arabia, 12,788 km miss. The old
+  // north-point anchor landed the label over the US west coast. The
+  // label must now stay within LABEL_MAX_FROM_X_KM of the guess at
+  // EVERY miss distance, far rings included.
+  const guesses: Array<[number, number]> = [
+    [67, 33], // Arabia/Pakistan, the photographed X
+    [-123.3933, -48.8766], // Point Nemo
+    [139.6917, 35.6895], // Tokyo
+    [0, 78], // near-pole guess
+    [179, -45], // antimeridian guess
+  ];
+  for (const [lon, lat] of guesses) {
+    for (const distKm of [100, 1499, 1501, 4000, 8764, 10006, 10009, 12788, 17895, 19500, 20015]) {
+      for (const bearing of [0, 90, 200, 315, null]) {
+        const label = ringLabelAnchor(lon, lat, distKm, bearing);
+        const fromX = distanceKm([lon, lat], label);
+        assert.ok(
+          fromX <= LABEL_MAX_FROM_X_KM + 5,
+          `label ${fromX} km from X at dist ${distKm}, bearing ${bearing}`,
+        );
+      }
+    }
+  }
+});
+
+test("small ring label stays ON the ring; big ring label rides the arrow shaft", () => {
+  // Small ring: north point, exactly distKm from the guess (on the line).
+  const small = ringLabelAnchor(2.35, 48.85, 500, 90);
+  assert.ok(Math.abs(distanceKm([2.35, 48.85], small) - 500) < 2);
+  // Big ring: on the bearing toward the target, inside the arrow shaft
+  // (shaft length is 0.3 x distKm), so label + arrow + X read as one.
+  const big = ringLabelAnchor(67, 33, 12788, 200);
+  const fromX = distanceKm([67, 33], big);
+  assert.ok(fromX <= 12788 * 0.3 + 5, `label ${fromX} km along shaft`);
+  const tip = guessArrow(67, 33, 200, 12788).shaft.coordinates[1]! as [number, number];
+  assert.ok(distanceKm(big, tip) > 100, "label capped before the arrow tip at far range");
+});
+
+test("label and arrow unwrap beside an antimeridian guess, never the far edge", () => {
+  // Honolulu (-157.8, 21.3) guessing toward Beersheba: bearing runs
+  // west across the antimeridian. The label/arrow copies nearest the
+  // X sit just west of it (lon < -180 unwrapped); the normalized copy
+  // at +179 would render at the opposite map edge, detached again.
+  const label = ringLabelAnchor(-157.8, 21.3, 14070, 285);
+  assert.ok(Math.abs(label[0] - -157.8) < 40, `label lon ${label[0]} beside X`);
+  assert.ok(Math.abs(label[0]) <= 165, `label lon ${label[0]} not split across map edges`);
+  const tip = guessArrow(-157.8, 21.3, 285, 14070).shaft.coordinates[1]!;
+  assert.ok(Math.abs(tip[0]! - -157.8) < 60, `arrow tip lon ${tip[0]} beside X`);
+});
+
+test("far-ring words appear exactly past a quarter of the planet", () => {
+  assert.equal(isFarRing(QUARTER_CIRCUMFERENCE_KM - 1), false);
+  assert.equal(isFarRing(QUARTER_CIRCUMFERENCE_KM + 1), true);
+  assert.equal(farRingWords(4000), null);
+  assert.equal(farRingWords(QUARTER_CIRCUMFERENCE_KM), null);
+  const words = farRingWords(12788);
+  assert.ok(words && words.includes("far side of the world"), `words: ${words}`);
+});
+
+test("worldFillZoom: one world exactly fills the container, never less", () => {
+  // World px at zoom z is 512 * 2^z. The floor must make the world at
+  // least as wide AND tall as the container (no duplicated edge), and
+  // no larger than needed (kids keep the widest honest view).
+  for (const [w, h] of [[390, 500], [768, 600], [1280, 600], [1920, 800], [320, 420]]) {
+    const worldPx = 512 * 2 ** worldFillZoom(w, h);
+    assert.ok(worldPx >= Math.max(w, h) - 0.001, `world ${worldPx}px < container ${w}x${h}`);
+    assert.ok(worldPx <= Math.max(w, h) * 1.001, `world ${worldPx}px overshoots ${w}x${h}`);
+  }
+});
+
+test("far ring is not clipped by the one-world clamp frame (FW-09.15)", () => {
+  // Adversarial gate: clamping must never cut the far ring. Vertices
+  // may unwrap a hair past ±180 (antipode near the antimeridian), which
+  // is exactly why LoopMap keeps renderWorldCopies ON: the copy at
+  // lon-360 lands inside the single-world frame the clamp allows.
+  // Every vertex, wrapped into [-180,180], must sit in that frame —
+  // and this test fails if copies are ever turned off without a
+  // re-proven ring path.
+  for (const [lon, lat, distKm] of [
+    [67, 33, 12788],
+    [-123.3933, -48.8766, 17895],
+    [139.6917, 35.6895, 15000],
+    [0, 0, 19500],
+  ] as const) {
+    const ring = ringPolygon(lon, lat, distKm).coordinates[0]!;
+    for (const pt of ring) {
+      const wrappedLon = (((pt[0]! + 540) % 360) - 180);
+      assert.ok(Math.abs(wrappedLon) <= 180, `ring lon ${pt[0]} wraps outside clamp frame`);
+      assert.ok(Math.abs(pt[1]!) <= 85.0511, `ring lat ${pt[1]} outside clamp frame`);
+    }
+  }
 });
 
 test("guessArrow points along the bearing and scales with distance", () => {
