@@ -210,6 +210,34 @@ export const NON_SEAT_WORDS = new Set([
   "it", "its", "he", "she", "they", "them", "his", "her", "their",
   "we", "us", "you", "your", "my", "him", "who", "when", "why",
   "how", "no", "not",
+  // Synonyms of the same classes stay generic: place words,
+  // machine words, reflexive forms, role words, and person
+  // words name nobody in particular either, so a verdict from
+  // "chatbot seat" or "operator seat" discharges nobody.
+  "place", "whereabouts", "hereabouts", "thereabouts",
+  "location", "locale", "venue", "site", "spot", "region",
+  "area", "zone", "district", "neighborhood", "neighbourhood",
+  "hometown", "birthplace", "workplace", "marketplace",
+  "chatbot", "robot", "android", "cyborg", "automaton",
+  "automata", "humanoid", "droid", "drone", "avatar",
+  "selves", "thyself", "meself", "thou", "thee", "thy", "thine",
+  "operator", "assistant", "participant", "actor", "attendant",
+  "aide", "deputy", "proxy", "representative", "delegate",
+  "spokesperson", "chairperson", "chairman", "chairwoman",
+  "leader", "chief", "boss", "supervisor", "overseer",
+  "coordinator", "facilitator", "organizer", "organiser",
+  "planner", "scheduler", "dispatcher", "handler", "caretaker",
+  "guardian", "keeper", "warden", "custodian", "helper",
+  "volunteer", "observer", "spectator", "audience",
+  "individual", "creature", "entity", "being", "mortal",
+  "soul", "folk", "guy", "gal", "man", "woman", "men", "women",
+  "child", "children", "kid", "adult", "stranger", "visitor",
+  "colleague", "teammate", "partner", "friend", "neighbor",
+  "neighbour", "citizen", "resident", "inhabitant", "dweller",
+  "occupant", "tenant", "landlord", "landlady", "fellow",
+  "lady", "gentleman", "gentlemen", "personage", "character",
+  "figure", "crowd", "public", "community", "society",
+  "population",
 ]);
 
 /**
@@ -232,19 +260,28 @@ function reservedForm(word: string): boolean {
 // role tail (game-tester, code-review) stays a named seat.
 const GENERIC_TAILS = new Set([
   "else", "person", "people", "team", "thing", "one", "body",
-  "where", "self", "selves", "human", "system", "bot", "ones",
-  "anonymous", "here", "there", "machine", "computer", "program",
-  "software", "tool", "group", "agent", "user", "admin", "guest",
-  "member", "staff", "oneself", "myself", "yourself", "himself",
-  "herself", "itself", "ourselves", "yourselves", "themselves",
+  "where", "place", "self", "selves", "human", "system", "bot",
+  "ones", "anonymous", "here", "there", "machine", "computer",
+  "program", "software", "tool", "group", "agent", "user",
+  "admin", "guest", "member", "staff", "oneself", "myself",
+  "yourself", "himself", "herself", "itself", "ourselves",
+  "yourselves", "themselves", "thyself", "meself", "chatbot",
+  "robot", "android", "cyborg", "operator", "assistant",
+  "participant", "actor", "individual", "creature", "entity",
+  "being", "mortal", "soul", "folk", "stranger", "visitor",
+  "colleague", "teammate", "partner", "friend", "neighbor",
+  "citizen", "resident", "dweller", "occupant", "tenant",
 ]);
 
 // Suffix families that stay generic however they are joined:
 // anywhere/some-where, anything, anyone, anybody, someone-else,
 // oneself/themselves. A generic stem plus a generic suffix names
 // nobody in particular, so the joined form fails closed.
-const GENERIC_SUFFIX = /^(?:any|some|no|every|else|other|each)(?:where|thing|one|body|else)$/;
-const REFLEXIVE = /^(?:my|your|him|her|it|our|them|one)sel(?:f|ves)$/;
+const GENERIC_SUFFIX = /^(?:any|some|no|every|else|other|each)(?:where|thing|one|body|else|place)$/;
+const REFLEXIVE = /^(?:my|your|him|her|it|our|them|one|thy|me)sel(?:f|ves)$/;
+// Joined machine and place compounds stay generic however they
+// are prefixed: chatbot, robot, workplace, whereabouts.
+const GENERIC_JOINED = /(?:bot|place|abouts)$/;
 
 export function isSeatKey(key: string): boolean {
   if (!/^[a-z]+(?:-[a-z]+)*$/.test(key)) return false;
@@ -256,6 +293,7 @@ export function isSeatKey(key: string): boolean {
   if (reservedForm(key) || reservedForm(joined)) return false;
   if (joined.endsWith("else") && reservedForm(joined.slice(0, -4))) return false;
   if (GENERIC_SUFFIX.test(joined) || REFLEXIVE.test(joined)) return false;
+  if (GENERIC_JOINED.test(joined)) return false;
   const segments = key.split("-");
   if (segments.length < 2) return true;
   const tail = segments[segments.length - 1];

@@ -498,6 +498,21 @@ describe("seat lanes and status-only cards", () => {
       "alpha-where", "alpha-human", "alpha-system", "alpha-bot",
       "alpha-oneself", "alpha-ones", "alpha-self", "alpha-anonymous",
       "human-alpha", "bot-alpha", "system-alpha",
+      "someplace", "anyplace", "noplace", "everyplace", "elseplace",
+      "some-place", "any-place", "no-place", "every-place", "else-place",
+      "whereabouts", "hereabouts", "thereabouts", "place", "workplace",
+      "chatbot", "chatbots", "robot", "robots", "android", "androids",
+      "cyborg", "automaton", "humanoid", "droid", "drone",
+      "selves", "thyself", "meself", "thy-self",
+      "operator", "operators", "assistant", "participant", "actor",
+      "individual", "individuals", "creature", "entity", "entities",
+      "being", "beings", "mortal", "soul", "folk", "folks", "guy", "gal",
+      "man", "woman", "men", "women", "child", "children", "kid", "adult",
+      "stranger", "visitor", "colleague", "teammate", "partner", "friend",
+      "neighbor", "citizen", "resident", "inhabitant", "dweller",
+      "occupant", "tenant", "landlord", "helper", "volunteer",
+      "observer", "alpha-place", "alpha-chatbot", "alpha-operator",
+      "alpha-individual", "operator-alpha", "chatbot-alpha",
     ];
     for (const seat of generic) {
       assert.equal(
