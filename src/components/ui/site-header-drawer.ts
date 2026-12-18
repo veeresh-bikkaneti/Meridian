@@ -75,6 +75,10 @@ export function usePanelTrap(
   open: boolean,
   panelRef: RefObject<HTMLElement | null>,
   onClose: () => void,
+  /* Re-arm when the panel node is swapped under an open trap (the
+   * nav dropdowns switch PLAY <-> GROWN-UPS without closing): the
+   * key handler must bind the fresh node, never the detached one. */
+  trapKey?: unknown,
 ): void {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -87,7 +91,7 @@ export function usePanelTrap(
       handlePanelKeyDown(event, panel, document.activeElement, () => onCloseRef.current());
     document.addEventListener("keydown", onKeyDown, true);
     return () => document.removeEventListener("keydown", onKeyDown, true);
-  }, [open, panelRef]);
+  }, [open, panelRef, trapKey]);
 }
 
 export type SiteHeaderDrawerProps = {

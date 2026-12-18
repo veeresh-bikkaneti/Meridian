@@ -421,10 +421,10 @@
         "prod-live.nav-every-screen",
         "prod-live.ring-label-world-clamp",
         "prod-live.pair-drawings-and-endings",
-        "prod-live.pair-drawings-review"
+        "prod-live.nav-dropdown-cure"
       ],
       "rollup": {
-        "col": "In review",
+        "col": "In progress",
         "done": 11,
         "total": 16
       }
@@ -532,6 +532,23 @@
       "prompts": [],
       "subtasks": [
         "duckduck-reviews.review-741"
+      ],
+      "rollup": {
+        "col": "In review",
+        "done": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "edge-reviews",
+      "num": "TD-21",
+      "lane": "tech-debt",
+      "title": "edge reviews: who reviewed what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the edge prefix, reviewing gets its own board task linked to the PR under review, so ownership is visible on /kanban and /board.",
+      "prompts": [],
+      "subtasks": [
+        "edge-reviews.review-741"
       ],
       "rollup": {
         "col": "In review",
@@ -3910,6 +3927,43 @@
       "evidence": "Owner screenshot 2026-12-17: 12,788 km miss label over US west coast, X over Arabia, world duplicated. Triage council priced label anchor + far-ring words + world clamp; owner tapped fix now. In progress in PR #752; clue-above-fold mockup and pair placement are separate lanes."
     },
     {
+      "id": "prod-live.nav-dropdown-cure",
+      "num": "FW-09.16",
+      "story": "prod-live",
+      "title": "[chrome] FW-09.16 navbar dropdown cure: one NavBar config, overlay panels (#756)",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [
+        "src/components/ui/nav-bar.ts",
+        "src/components/ui/site-header.tsx"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: firefox blackbox + council re-triage on exact head, CI green; merge is owner word.",
+      "prs": [
+        {
+          "number": 759,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/759"
+        }
+      ],
+      "issues": [
+        {
+          "number": 756,
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/issues/756"
+        }
+      ],
+      "branches": [
+        "fix/nav-dropdown-756"
+      ],
+      "evidence": "Owner approved overlay mockup 2026-12-18. Cure: one NavBar config + NavDropdown overlay for Home/default/drawer, bespoke+default split deleted, dead #map-games fixed, keyed CSS-anchored panels, negative-first unit+e2e (switch both orders, zero hero movement, parity 1280/390). Draft PR #759, ready for review; firefox reviews."
+    },
+    {
       "id": "opera-reviews.review-742",
       "num": "TD-18.1",
       "story": "opera-reviews",
@@ -4370,22 +4424,27 @@
       }
     },
     {
-      "id": "prod-live.pair-drawings-review",
-      "num": "FW-09.16",
-      "story": "prod-live",
-      "title": "edge: review #741 [firefox] FW-09.10 Holmes & Watson pair",
-      "lane": "product",
+      "id": "edge-reviews.review-741",
+      "num": "TD-21.1",
+      "story": "edge-reviews",
+      "title": "edge: review #741 Holmes & Watson pair",
+      "lane": "tech-debt",
       "col": "In review",
       "phase": null,
       "prompt": null,
       "owner": "edge",
       "owns": [],
       "ownsStatus": "unknown",
-      "ownsNote": "Third-party review owed; firefox self-check only, never reviews own build",
+      "ownsNote": null,
       "dependsOn": [],
       "blockedBy": null,
       "gate": null,
       "prs": [
+        {
+          "number": 758,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/758"
+        },
         {
           "number": 741,
           "role": "ref",
@@ -4393,12 +4452,14 @@
         }
       ],
       "issues": [],
-      "branches": [],
-      "evidence": "Review owed by a different seat / Veeresh for draft PR #741 fix round 4. Firefox self-check only; ready for review is not merge-ready. Blackbox owed after third-party review. Renumbered FW-09.12 to FW-09.14 on main sync: FW-09.12 is the detective live-play card on main.",
+      "branches": [
+        "chore/edge-review-741"
+      ],
+      "evidence": "In review (2026-12-18): edge claimed review of #741 on owner order 2026-12-18; reviewing head b571d4c7f13199e032b7567faf0edd2d846f1ec7, builder firefox, draft. Edge did not build #741. Review verdict pending on exact head; merge is owner word.",
       "v1": {
-        "index": 69,
-        "id": "pair-drawings-review",
-        "title": "chrome: review #741 [firefox] FW-09.10 Holmes & Watson pair",
+        "index": 79,
+        "id": "edge-review-741",
+        "title": "edge: review #741 Holmes & Watson pair",
         "dep": ""
       }
     }

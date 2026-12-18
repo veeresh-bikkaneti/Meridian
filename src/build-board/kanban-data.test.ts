@@ -226,6 +226,7 @@ describe("loadSnapshot (schema v2)", () => {
         "chrome-reviews": "TD-19",
         "duckduck-reviews": "TD-20",
         "opera-reviews": "TD-18",
+        "edge-reviews": "TD-21",
         "edge-builds": "TD-22",
       },
     );
@@ -301,13 +302,14 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.nav-every-screen": "FW-09.14",
         "prod-live.ring-label-world-clamp": "FW-09.15",
         "prod-live.pair-drawings-and-endings": "FW-09.10",
-        "prod-live.pair-drawings-review": "FW-09.16",
+        "prod-live.nav-dropdown-cure": "FW-09.16",
         "opera-reviews.review-742": "TD-18.1",
         "opera-reviews.review-744": "TD-18.2",
         "opera-reviews.review-745": "TD-18.3",
         "opera-reviews.review-746": "TD-18.4",
         "opera-reviews.review-747": "TD-18.5",
         "opera-reviews.review-748": "TD-18.6",
+        "edge-reviews.review-741": "TD-21.1",
         "prod-grow.pennant": "FW-10.1",
         "prod-grow.science-review": "FW-10.2",
         "prod-grow.adult-band": "FW-10.3",
@@ -337,6 +339,13 @@ describe("loadSnapshot (schema v2)", () => {
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
     assert.equal(new Set(nums).size, nums.length);
+    const navCure = snap.subtasks.find((s) => s.id === "prod-live.nav-dropdown-cure");
+    assert.equal(navCure?.owner, "chrome");
+    assert.equal(navCure?.col, "In progress");
+    assert.deepEqual(
+      navCure?.prs.map((pr) => [pr.number, pr.role]),
+      [[759, "closes"]],
+    );
     const claim = snap.subtasks.find((s) => s.id === "edge-builds.claim-751");
     assert.equal(claim?.owner, "edge");
     assert.equal(claim?.col, "In review");
