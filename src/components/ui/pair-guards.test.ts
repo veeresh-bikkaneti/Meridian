@@ -197,8 +197,13 @@ function assertMergedFinite(sel: string, decls: Decl[]): number {
  * elements stripped (`.x` and `.x:hover` co-match one element).
  * Returns the animated-span count so callers can prove the guard
  * actually saw animations. */
-function assertFiniteCss(cssText: string): number {
-  const rules = parseCssRules(cssText);
+const pairSelector = /pair[-_]|detective-(pose|holmes|watson)|SubjectDetective/;
+function assertFiniteCss(cssText: string, pairOnly = false): number {
+  const all = parseCssRules(cssText);
+  const rules = pairOnly
+    ? all.filter((r) => r.selectors.some((sel) => pairSelector.test(sel)))
+        .map((r) => ({ ...r, selectors: r.selectors.filter((sel) => pairSelector.test(sel)) }))
+    : all;
   const merge = (key: (sel: string) => string): Map<string, Decl[]> => {
     const merged = new Map<string, Decl[]>();
     for (const rule of rules) {
@@ -227,8 +232,15 @@ const specificity = (sel: string): number =>
  * const-variable specifiers and ?query/#hash suffixes cannot hide
  * a pair import; `import type` / type-only specifiers / typeof
  * import() are type-only and correctly ignored (no runtime chunk).
- * Residual, ticketed not claimed: specifiers built at runtime
- * with no literal "pair" text in the file (char codes, decoding). */
+ * Unresolvable dynamic/require specifiers fail closed (edge
+ * addendum 7853517285): the whole-src scan has no text prefilter,
+ * so a concat-split specifier in a file with no literal "pair"
+ * is still parsed. The one provably-non-pair shape allowed is a
+ * fixed directory prefix plus a fixed non-module extension
+ * suffix (the legit `../data/${code}.json` glob imports: the
+ * bundler glob cannot resolve them to a pair module). Residual,
+ * ticketed TD-04.6 not claimed: indirect loaders (eval/Function/
+ * blob URLs) and cross-selector co-match. */
 const pairSpecifier = (spec: string): string | null => {
   const clean = spec.split(/[?#]/)[0];
   const base = clean.split("/").pop() ?? "";
@@ -268,8 +280,42 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
     ["components/flags/pick-flag-screen.tsx", "pair-host"],
     ["subjects/shared/SubjectCase.tsx", "SubjectDetectiveHost"],
   ]);
-  const check = (spec: string | null, dynamic: boolean, what: string) => {
-    if (spec === null) return;
+  // Known prefix/suffix around the unknown parts of a specifier.
+  const affixes = (node: ts.Node): { pre: string; post: string } => {
+    const v = evaluate(node);
+    if (v !== null) return { pre: v, post: v };
+    if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)
+      || ts.isSatisfiesExpression(node)) return affixes(node.expression);
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+      const l = affixes(node.left); const r = affixes(node.right);
+      const lv = evaluate(node.left); const rv = evaluate(node.right);
+      return { pre: lv !== null ? lv + r.pre : l.pre, post: rv !== null ? l.post + rv : r.post };
+    }
+    if (ts.isTemplateExpression(node)) {
+      let pre = node.head.text; let post = "";
+      let known = true;
+      for (const span of node.templateSpans) {
+        const v = evaluate(span.expression);
+        if (known && v !== null) pre += v + span.literal.text;
+        else { known = false; post = span.literal.text; }
+      }
+      return { pre, post: known ? pre : post };
+    }
+    return { pre: "", post: "" };
+  };
+  const provablyNonPair = (node: ts.Node): boolean => {
+    const { pre, post } = affixes(node);
+    return pre.includes("/") && !/[?#]/.test(pre)
+      && /^\.[a-z0-9]+$/i.test(post)
+      && !/^\.(ts|tsx|js|jsx|mjs|cjs|mts|cts)$/i.test(post);
+  };
+  const check = (spec: string | null, dynamic: boolean, what: string, node?: ts.Node) => {
+    if (spec === null) {
+      if (node && !provablyNonPair(node)) {
+        violations.push(`${rel}: unresolvable ${what} specifier (fail closed, dark guard)`);
+      }
+      return;
+    }
     if (spec.includes("pair-film") && rel !== "components/ui/pair-host.tsx") {
       violations.push(`${rel}: pair-film ${what} "${spec}" outside pair-host (dark network)`);
     }
@@ -280,9 +326,15 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
     else lazy += 1;
   };
   const visit = (node: ts.Node): void => {
-    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer
+      && ts.isVariableDeclarationList(node.parent)
+      && (node.parent.flags & ts.NodeFlags.Const) !== 0) {
       const v = evaluate(node.initializer);
       if (v !== null) env.set(node.name.text, v);
+    } else if (ts.isBinaryExpression(node) && ts.isIdentifier(node.left)
+      && node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment
+      && node.operatorToken.kind <= ts.SyntaxKind.LastAssignment) {
+      env.delete(node.left.text);
     } else if (ts.isImportDeclaration(node)) {
       const clause = node.importClause;
       const typeOnly = clause?.isTypeOnly
@@ -303,7 +355,7 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
       const isImport = node.expression.kind === ts.SyntaxKind.ImportKeyword;
       const isRequire = ts.isIdentifier(node.expression) && node.expression.text === "require";
       if ((isImport || isRequire) && node.arguments.length > 0) {
-        check(evaluate(node.arguments[0]), isImport, isImport ? "dynamic import" : "require");
+        check(evaluate(node.arguments[0]), isImport, isImport ? "dynamic import" : "require", node.arguments[0]);
       }
     } else if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
       if (node.text.includes("pair-film") && rel !== "components/ui/pair-host.tsx") {
@@ -489,6 +541,21 @@ describe("pair guards", () => {
       assert.ok(pairImportScan("components/evil.tsx", snippet).violations.length > 0, label);
     }
     for (const [label, snippet] of [
+      ["split concat, no pair literal", 'const m = import("./pa" + "ir-host");'],
+      ["reassigned let specifier", 'let p = "./x"; p = "./pair-host"; const m = import(p);'],
+      ["member specifier", "const m = import(paths.pair);"],
+      ["conditional specifier", "const m = import(flag ? a : b);"],
+      ["call specifier", "const m = import(specFor());"],
+      ["unknown identifier specifier", "const m = import(somewhere);"],
+      ["template unknown tail", "const m = import(`./${name}`);"],
+      ["concat unknown tail", 'const m = import("./" + name);'],
+      ["unresolvable require", "const m = require(specFor());"],
+    ] as [string, string][]) {
+      assert.ok(pairImportScan("components/evil.tsx", snippet).violations.length > 0, label);
+    }
+    for (const [label, snippet] of [
+      ["legit json glob template", "const m = import(`../map/data/admin1/${code}.json`);"],
+      ["legit literal dynamic", 'const m = import("./home-globe");'],
       ["import type", 'import type { PairHost } from "./pair-host";'],
       ["type-only specifier", 'import { type PairHost } from "./pair-host";'],
       ["typeof import", 'type M = typeof import("./pair-host");'],
@@ -547,12 +614,15 @@ describe("pair guards", () => {
     const subject = read("../../subjects/shared/SubjectCase.tsx");
     assert.ok(subject.includes('setPairOn(isEnabled("detectivePair"))'), "SubjectCase reads flag before mounting host");
     assert.ok(subject.includes("{pairOn ? ("), "subject host mount gated");
-    // Whole-src AST scan (edge P1.2): every non-test module whose
-    // text mentions the pair (a specifier naming it must contain
-    // that text literally, in pieces, or via a const in the file)
-    // is parsed; pair imports must be the three allowlisted lazy
-    // dynamic imports. Non-TS surfaces (css/html) are text-scanned
-    // for film assets and pair @import/url pulls.
+    // Whole-src AST scan (edge P1.2 + addendum 7853517285): EVERY
+    // non-test module is parsed — no text prefilter, so a
+    // concat-split specifier in a file with no literal "pair"
+    // cannot hide. Pair imports must be the three allowlisted
+    // lazy dynamic imports; unresolvable specifiers fail closed
+    // except provably-non-pair fixed-dir + .json glob shapes.
+    // Non-TS surfaces (css/html) are text-scanned for film assets
+    // and pair @import/url pulls, and every stylesheet's pair
+    // selectors are finite-motion checked (addendum item 2).
     const srcRoot = join(here, "../..");
     let lazySeen = 0;
     for (const rel of readdirSync(srcRoot, { recursive: true }) as string[]) {
@@ -564,12 +634,36 @@ describe("pair guards", () => {
       }
       if (!/\.(ts|tsx|js|jsx|mjs|cjs|mts|cts)$/.test(rel) || /\.test\.(ts|tsx|js|jsx)$/.test(rel)) continue;
       const src = readFileSync(join(srcRoot, rel), "utf8");
-      if (!/pair|SubjectDetectiveHost/.test(src)) continue;
       const scan = pairImportScan(rel, src);
       assert.deepEqual(scan.violations, [], scan.violations.join("; "));
       lazySeen += scan.lazy;
     }
     assert.equal(lazySeen, 3, "exactly the three allowlisted lazy pair imports");
+    // Finite-motion scope (addendum item 2): detective.css is
+    // checked whole above; every other stylesheet is checked for
+    // pair selectors, so pair animation cannot hide in another
+    // sheet. Tailwind animate-*/arbitrary animation utilities are
+    // banned in pair components and their mount files (infinite
+    // utilities animate-spin/pulse/bounce/ping included).
+    let cssSeen = 0;
+    for (const rel of readdirSync(srcRoot, { recursive: true }) as string[]) {
+      if (!/\.css$/.test(rel)) continue;
+      cssSeen += 1;
+      assertFiniteCss(readFileSync(join(srcRoot, rel), "utf8"), true);
+    }
+    assert.ok(cssSeen >= 24, `all stylesheets scanned (${cssSeen})`);
+    assert.throws(() => assertFiniteCss(".pair-host { animation: a 1s infinite; }", true),
+      "pair rule in another sheet bites");
+    assert.equal(assertFiniteCss(".other { animation: a 1s infinite; }", true), 0,
+      "non-pair rules in other sheets are not this guard's scope");
+    const tailwindAnimate = /\banimate-(spin|pulse|bounce|ping|\[)|\[animation:/;
+    for (const f of ["./pair-host.tsx", "./DetectivePair.tsx",
+      "../../subjects/shared/SubjectDetectiveHost.tsx",
+      "../play-loaded.tsx", "../flags/pick-flag-screen.tsx",
+      "../../subjects/shared/SubjectCase.tsx"]) {
+      assert.ok(!tailwindAnimate.test(read(f)), `${f}: no Tailwind animate-* on pair surface`);
+    }
+    assert.ok(tailwindAnimate.test('className="pair-host animate-spin"'), "animate-spin sabotage shape bites");
     // WAAPI / inline-style motion scope: pair components declare no
     // element.animate() and no inline animation/transition style;
     // all pair motion lives in the guarded stylesheet.

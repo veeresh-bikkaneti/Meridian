@@ -250,6 +250,7 @@ describe("loadSnapshot (schema v2)", () => {
         "arch-imports.subject-case-config": "TD-04.4c",
         "arch-imports.imports-hard-zero": "TD-04.4d",
         "arch-imports.pair-host-layer-cycle": "TD-04.5",
+        "arch-imports.pair-guard-residuals": "TD-04.6",
         "arch-shell.nav-tests": "TD-05.1",
         "arch-shell.sweep": "TD-05.2",
         "arch-split.map": "TD-06.1",

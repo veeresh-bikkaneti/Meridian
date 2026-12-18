@@ -127,3 +127,16 @@ Current state (2026-12-18, supersedes stale lines above):
   detective-gate, chrome+opera+edge re-review, third-party
   executed visual/audible, Veeresh merge word. Ready for review
   only, NOT merge-ready.
+- Edge addendum 7853517285 cure round: (1) dark scan prefilter
+  dropped — every non-test module AST-parsed, unresolvable
+  dynamic/require specifiers fail closed except provably-non-pair
+  fixed-dir + fixed non-module-extension (.json glob) shapes;
+  const-only specifier env, reassignment evicts. (2) finite-motion
+  pair selectors checked in ALL stylesheets (detective.css whole),
+  Tailwind animate-*/arbitrary animation banned in pair components
+  + mount files. (3) residuals (a)-(c) carded TD-04.6
+  Backlog/owner firefox/#741 ref (arch-imports story, next free
+  TD-04.6; (b) narrowed to indirect loaders). Proof P1s unchanged:
+  CI detective+gate terminal, third-party visual/audible,
+  chrome+opera+edge re-review, Veeresh merge word. Ready for
+  review only, NOT merge-ready. Dark detectivePair=false.
