@@ -3814,7 +3814,7 @@
    "branches": [
     "chore/chrome-review-751"
    ],
-   "evidence": "Done (2026-12-17): re-review round 4 - council of 5 re-seated on builder-seat cured head 3294637d (10 round-3 required items); units 170/170, probe 119/119, sabotage bites, captures 390/768/1280; chrome [review] REQUEST CHANGES round 4 posted https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7820166187 - verdict discharge fail-open unnamed/unknown, seatTags fold, verdicts absent from summary, Blocked count definition, scope leaks, ledger card pre-merge, CI build red cause owed. QA + accessibility seats APPROVE. Snapshot Done = review task complete; overlay In progress until #753 merges.",
+   "evidence": "Done (2026-12-17): re-review round 5 - council of 5 re-seated on edge cured head ac920681 (6 round-4 required items + cap guard); units 172/172, sabotage bites, captures 390/768/1280; chrome [review] REQUEST CHANGES round 5 posted https://github.com/veeresh-bikkaneti/Meridian/pull/751#issuecomment-7826354132 - fragment truncation mints fake reviewer seat, combining marks survive fold (duplicate chip/lane), view/desk/summary counts do not reconcile, ledger card pre-merge condition. UI/UX + accessibility + architect seats APPROVE. Snapshot Done = review task complete; overlay In progress until #753 merges.",
    "v1": {
     "index": 70,
     "id": "chrome-review-751",
