@@ -418,12 +418,13 @@
         "prod-live.extra-clue-after-hard-cases",
         "prod-live.detective-live-e2e-fixes",
         "prod-live.blackbox-nav-shell",
+        "prod-live.nav-every-screen",
         "prod-live.ring-label-world-clamp"
       ],
       "rollup": {
         "col": "In progress",
         "done": 9,
-        "total": 13
+        "total": 14
       }
     },
     {
@@ -3763,6 +3764,39 @@
         "index": 70,
         "id": "blackbox-nav-shell",
         "title": "Live-check fixes: age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+        "dep": ""
+      }
+    },
+    {
+      "id": "prod-live.nav-every-screen",
+      "num": "FW-09.14",
+      "story": "prod-live",
+      "title": "[chrome] Nav on every choosing/reading screen, grown-ups panel anchored to its trigger, current pill unsqueezed",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 748,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/748"
+        }
+      ],
+      "issues": [],
+      "branches": [],
+      "evidence": "Owner screenshots 2026-12-17: grown-ups panel detached under JOIN, ABOUT pill clipped, board and Map Games shelf headers missing nav entirely. Fix: nav required-but-nullable (default full nav from site-links, slim null mid-case only), panel anchored to trigger, pill padding-inline 16px, shelf duplicate Back deleted, inventory + geometry gates.",
+      "v1": {
+        "index": 71,
+        "id": "nav-every-screen",
+        "title": "Nav on every choosing/reading screen, grown-ups panel anchored to its trigger, current pill unsqueezed",
         "dep": ""
       }
     },

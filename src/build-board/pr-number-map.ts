@@ -155,6 +155,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 745, ids: ["FW-09.12"], evidence: "kanban.json lists it on FW-09.12 (ref, in progress); GeoDetective live-play fixes from the report on #743" },
   { pr: 746, ids: ["FW-09.7"], evidence: "kanban.json lists it on FW-09.7 (closes, done); the FW-09.7 tidy-up after PT-2, merged in PR #746" },
   { pr: 747, ids: ["FW-09.13"], evidence: "kanban.json lists it on FW-09.13 (closes, done); live-check fixes after the nav merge, merged in PR #747, renumbered from FW-09.12 which PR #745 keeps" },
+  { pr: 748, ids: ["FW-09.14"], evidence: "kanban.json lists it on FW-09.14 (closes, in progress); nav on every choosing screen, grown-ups panel anchored to trigger" },
   { pr: 752, ids: ["FW-09.15"], evidence: "kanban.json lists it on FW-09.15 (closes, in progress); ring label beside its X, far-ring words, one-world clamp" },
 ];
 
