@@ -86,3 +86,46 @@ test("mobile: Menu -> PLAY -> Escape returns focus to the Menu button", async ({
   await expect(page.getByTestId("home-nav-panel-play")).toHaveCount(0);
   await expect(page.locator(".site-header-menu-button")).toBeFocused();
 });
+
+test("FW-09.14: grown-ups panel anchors to its trigger, pill never squeezes", async ({ page }) => {
+  for (const width of [1280, 768, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await openHome(page);
+    if (width < 820) await page.locator(".site-header-menu-button").click();
+    const toggle = page.getByTestId("nav-grownups-button").filter({ visible: true });
+    await toggle.click();
+    const panel = page.getByTestId("home-nav-panel-grownups");
+    await expect(panel).toBeVisible();
+    const t = (await toggle.boundingBox())!;
+    const p = (await panel.boundingBox())!;
+    // Anchored: panel left edge tracks the trigger (right-clamped on
+    // narrow widths), never detached at the far right under JOIN.
+    expect(p.x).toBeLessThanOrEqual(t.x + 1);
+    expect(p.x + p.width).toBeLessThanOrEqual(width - 8);
+    if (width >= 1280) expect(Math.abs(p.x - t.x)).toBeLessThanOrEqual(24);
+    // No nav label is clipped by its pill.
+    const clipped = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>(".site-header-nav-link")]
+        .filter((el) => el.getClientRects().length > 0)
+        .filter((el) => el.scrollWidth > el.clientWidth + 1)
+        .map((el) => el.textContent?.trim()),
+    );
+    expect(clipped).toEqual([]);
+    await page.keyboard.press("Escape");
+  }
+});
+
+test("FW-09.14: full nav on board, kanban and Map Games shelf", async ({ page }) => {
+  for (const path of ["/Meridian/board", "/Meridian/kanban"]) {
+    await page.goto(`http://127.0.0.1:4123${path}?idle-ms=3600000`);
+    for (const id of ["nav-default-play", "nav-default-journal", "nav-default-about", "nav-default-grownups", "nav-default-join"]) {
+      await expect(page.getByTestId(id).filter({ visible: true }).first()).toBeVisible({ timeout: 30_000 });
+    }
+  }
+  await page.goto(APP_URL);
+  await expect(page.getByTestId("home-heading")).toBeVisible({ timeout: 30_000 });
+  await page.evaluate(() => { window.location.hash = "#map-games"; });
+  await expect(page.getByTestId("map-games-shelf")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("nav-default-play").filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByTestId("shelf-back")).toHaveCount(0);
+});
