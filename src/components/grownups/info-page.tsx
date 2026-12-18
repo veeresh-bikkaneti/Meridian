@@ -91,7 +91,7 @@ export function InfoPage({
   return (
     <div className="grown-page">
       <div className="gp-shell-pad">
-        <PageShell header={{ to: "/", status: null, mute: null }} width="narrow">
+        <PageShell header={{ to: "/", nav: "default", status: null, mute: null }} width="narrow">
           <ContentNav className="gp-doors" label="Grown-ups pages">
             {DOORS.map((door) => {
               const isCurrent = pathname === door.to && !door.search;

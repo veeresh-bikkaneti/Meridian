@@ -223,7 +223,8 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live": "FW-09",
         "prod-grow": "FW-10",
         "arch-guardrails": "TD-17",
-        "duckduck-reviews": "TD-18",
+        "duckduck-reviews": "TD-20",
+        "opera-reviews": "TD-18",
       },
     );
     assert.deepEqual(
@@ -295,6 +296,15 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.extra-clue-after-hard-cases": "FW-09.11",
         "prod-live.detective-live-e2e-fixes": "FW-09.12",
         "prod-live.blackbox-nav-shell": "FW-09.13",
+        "prod-live.nav-every-screen": "FW-09.14",
+        "prod-live.ring-label-world-clamp": "FW-09.15",
+        "opera-reviews.review-742": "TD-18.1",
+        "opera-reviews.review-744": "TD-18.2",
+        "opera-reviews.review-745": "TD-18.3",
+        "opera-reviews.review-746": "TD-18.4",
+        "opera-reviews.review-747": "TD-18.5",
+        "opera-reviews.review-748": "TD-18.6",
+        "duckduck-reviews.review-741": "TD-20.1",
         "prod-grow.pennant": "FW-10.1",
         "prod-grow.science-review": "FW-10.2",
         "prod-grow.adult-band": "FW-10.3",
@@ -315,7 +325,6 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-grow.map-games": "FW-10.12",
         "prod-grow.flags": "FW-10.13",
         "prod-grow.pick-flag": "FW-10.14",
-        "duckduck-reviews.review-741": "TD-18.1",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);

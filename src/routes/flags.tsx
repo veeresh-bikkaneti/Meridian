@@ -36,6 +36,7 @@ function FlagsPage() {
     <PageShell
       header={{
         to: "/",
+        nav: "default",
         back: <SectionBackLink label="Map Games" hash={MAP_GAMES_HASH} testId="flags-back-to-map-games" />,
         status: null,
         mute: null,
