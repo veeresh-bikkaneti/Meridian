@@ -183,6 +183,7 @@ export function ResultCard({
   growthLine,
   poolPlaces,
   challengeOffer,
+  liftAbovePairStrip = false,
 }: {
   run: Run;
   place: Starter | null;
@@ -222,6 +223,8 @@ export function ResultCard({
    * absent/null means the footer renders exactly as before.
    */
   challengeOffer?: { regionName: string; onChallenge: () => void } | null;
+  /** Pair strip (176px/136px) owns the bottom band: lift card + Next CTA above it. */
+  liftAbovePairStrip?: boolean;
 }) {
   const reduced = usePrefersReducedMotion();
   const aiSports = useAiSportsTeams(place);
@@ -366,7 +369,7 @@ export function ResultCard({
     // company with the continue action, so hiding the card can't funnel the
     // player into "End game" as the only visible way forward.
     return (
-      <div className="pointer-events-none absolute bottom-[max(16px,env(safe-area-inset-bottom))] left-2.5 z-20">
+      <div className={`pointer-events-none absolute left-2.5 z-20 ${liftAbovePairStrip ? "bottom-[calc(176px+max(16px,env(safe-area-inset-bottom)))] sm:bottom-[calc(136px+max(16px,env(safe-area-inset-bottom)))]" : "bottom-[max(16px,env(safe-area-inset-bottom))]"}`}>
         <Fade reduced={reduced}>
           <div className="pointer-events-auto flex items-center gap-2">
             <button
@@ -393,7 +396,7 @@ export function ResultCard({
   }
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center px-2.5 pb-[max(16px,env(safe-area-inset-bottom))]">
+    <div className={`pointer-events-none absolute inset-x-0 z-20 flex justify-center px-2.5 pb-[max(16px,env(safe-area-inset-bottom))] ${liftAbovePairStrip ? "bottom-[176px] sm:bottom-[136px]" : "bottom-0"}`}>
       <Rise reduced={reduced}>
         <section aria-label="Result" className="game-chrome result-card pointer-events-auto">
           {/* ---- Zone 1: pinned header — meta band + verdict, never buried ---- */}

@@ -32,6 +32,10 @@ describe("pair guards", () => {
     assert.ok(play.includes('run.phase !== "summary"'), "summary has one pair");
     assert.ok(play.includes("bottom-[176px]"), "map reserves strip height");
     assert.ok(css.includes('[data-testid="pair-strip"] { pointer-events: none; }'), "strip never swallows taps");
+    assert.ok(play.includes("liftAbovePairStrip={pairStripVisible}"), "ResultCard lifted above strip");
+    const card = read("../result-card.tsx");
+    assert.ok(card.includes('liftAbovePairStrip ? "bottom-[176px] sm:bottom-[136px]"'), "Next CTA clears strip band");
+    assert.ok(card.includes("bottom-[calc(176px+"), "dismissed Next pill clears strip band");
   });
   it("one voice via claimVoice, pref-gated auto-speech, self-gate", () => {
     const host = read("./pair-host.tsx");
@@ -53,6 +57,7 @@ describe("pair guards", () => {
     assert.match(css, /\.pair-film-overlay\{[^}]*pointer-events:auto/);
     assert.match(css, /\.pair-film-overlay\{[^}]*color:#fff/);
     assert.ok(host.includes('e.key === "Escape"') && host.includes('e.key !== "Tab"'));
+    assert.ok(host.includes('setAttribute("inert", "")') && host.includes('removeAttribute("inert")'), "background inert while aria-modal");
     assert.ok(!host.includes("if (muted) { e.currentTarget.pause()"), "muted film not refused");
     assert.ok(host.includes("e.currentTarget.muted = true"));
     assert.ok(!css.includes('data-surface="home"'), "dead Home CSS removed");

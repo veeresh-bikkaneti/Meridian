@@ -104,6 +104,15 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   useEffect(() => {
     if (!filmOpen) return;
     overlayRef.current?.querySelector<HTMLElement>("button")?.focus();
+    // True modal: background inert while film open (aria-modal claim).
+    const inerted: HTMLElement[] = [];
+    for (let node: HTMLElement | null = overlayRef.current; node && node !== document.body; node = node.parentElement) {
+      for (const sib of node.parentElement?.children ?? []) {
+        if (sib !== node && sib instanceof HTMLElement && !sib.hasAttribute("inert")) {
+          sib.setAttribute("inert", ""); inerted.push(sib);
+        }
+      }
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); closeFilm(); return; }
       if (e.key !== "Tab" || !overlayRef.current) return;
@@ -114,7 +123,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
     document.addEventListener("keydown", onKey, true);
-    return () => document.removeEventListener("keydown", onKey, true);
+    return () => { document.removeEventListener("keydown", onKey, true); for (const el of inerted) el.removeAttribute("inert"); };
   }, [filmOpen, closeFilm]);
   const tokenRef = useRef(0);
 

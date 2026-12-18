@@ -2194,6 +2194,7 @@ export function PlayLoaded({
           story={story}
           empty={places.length === 0}
           dismissed={cardDismissed}
+          liftAbovePairStrip={pairStripVisible}
           onDismissedChange={setCardDismissed}
           onContinue={() => {
             // PBI-5: the deferred switch note clears on Continue — it
