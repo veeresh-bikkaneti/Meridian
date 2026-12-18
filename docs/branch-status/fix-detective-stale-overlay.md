@@ -11,3 +11,5 @@
 - [ ] Third-party review exact head; merge owner word.
 
 - Opera REQUEST CHANGES cure: resumed banner count derives from current.guesses.length behind a resumed flag (no stale count after another guess); e2e portable (no absolute screenshot paths/console logs), deterministic deck-switch + discard assertions, resume->guess banner pinned.
+
+- CI e2e cure (head 8e68edd2): grownups 6-viewport spec clicked hidden Menu at 1024px where GROWN-UPS sits behind More; spec now waits for reachable state and opens Menu or More, whichever is visible.
