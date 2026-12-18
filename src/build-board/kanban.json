@@ -3983,7 +3983,13 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Ready for review only: firefox/opera blackbox on exact head, CI green; merge is owner word.",
-      "prs": [],
+      "prs": [
+        {
+          "number": 761,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/761"
+        }
+      ],
       "issues": [],
       "branches": [
         "fix/nav-journal-about-scroll"
