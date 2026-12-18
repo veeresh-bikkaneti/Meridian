@@ -5,6 +5,7 @@ import {
   readPhase,
   serveBuiltArtifact,
   openMapGames,
+  seedAgeBand,
 } from "./helpers";
 import {
   collectAudioRequests,
@@ -107,6 +108,7 @@ async function soundKey(page: import("playwright/test").Page): Promise<string | 
 
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);
+  await seedAgeBand(context);
 });
 
 test("(a) GeoDetective in-screen toggle flips the persisted key both ways", async ({ page }) => {

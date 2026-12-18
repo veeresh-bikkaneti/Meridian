@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand, openMapGames } from "./helpers";
 import {
   companionMode,
   currentPhase,
@@ -194,6 +194,7 @@ test("real berth: mouse pause lands Holmes at the pause point (desktop 1280)", a
   });
   try {
     await serveBuiltArtifact(context);
+    await seedAgeBand(context);
     await installDetectiveRecorder(context, 3);
     await fulfillFlagsStaging(context);
     const page = await context.newPage();
@@ -228,6 +229,7 @@ test("real berth: touch pause lands Holmes at the pause point (phone 390)", asyn
   });
   try {
     await serveBuiltArtifact(context);
+    await seedAgeBand(context);
     await installDetectiveRecorder(context, 3);
     await fulfillFlagsStaging(context);
     const page = await context.newPage();
@@ -313,6 +315,7 @@ test("real berth: post-throttle recovery — kill latches, re-qualifies, berths 
   const logs: string[] = [];
   try {
     await serveBuiltArtifact(context);
+    await seedAgeBand(context);
     await installDetectiveRecorder(context, 3);
     await fulfillFlagsStaging(context);
     const page = await context.newPage();

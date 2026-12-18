@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext, type Page } from "playwright/test";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand, openMapGames } from "./helpers";
 import {
   AuditTrail,
   collectAuditWindow,
@@ -226,6 +226,7 @@ for (const w of WIDTHS) {
     });
     try {
       await serveBuiltArtifact(context);
+      await seedAgeBand(context);
       await installDetectiveRecorder(context, 3);
       const trail = new AuditTrail();
       const page = await context.newPage();
@@ -453,6 +454,7 @@ for (const w of WIDTHS) {
     });
     try {
       await serveBuiltArtifact(context);
+      await seedAgeBand(context);
       await installDetectiveRecorder(context, 3);
       const trail = new AuditTrail();
       const page = await context.newPage();
@@ -492,6 +494,7 @@ test("staging samples: Holmes-alone berth separation + FORCED anchor-null fallba
   });
   try {
     await serveBuiltArtifact(context);
+    await seedAgeBand(context);
     await installDetectiveRecorder(context, 3);
     const page = await context.newPage();
     await fulfillFlagsStaging(context);
@@ -643,6 +646,7 @@ for (const w of WIDTHS) {
     });
     try {
       await serveBuiltArtifact(context);
+      await seedAgeBand(context);
       await installDetectiveRecorder(context, 3);
       const page = await context.newPage();
       await fulfillFlagsStaging(context);
@@ -726,6 +730,7 @@ for (const w of WIDTHS) {
     });
     try {
       await serveBuiltArtifact(offContext);
+      await seedAgeBand(offContext);
       await installDetectiveRecorder(offContext, 3);
       const page = await offContext.newPage();
       await fulfillFlagsStaging(offContext);
@@ -762,6 +767,7 @@ test("staging cure C12: remote-first-entry lands Holmes AT the dock (desktop 128
   });
   try {
     await serveBuiltArtifact(context);
+    await seedAgeBand(context);
     await installDetectiveRecorder(context, 3);
     const page = await context.newPage();
     await fulfillFlagsStaging(context);

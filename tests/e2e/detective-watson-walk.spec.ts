@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "playwright/test";
-import { serveBuiltArtifact, openMapGames } from "./helpers";
+import { serveBuiltArtifact, seedAgeBand, openMapGames } from "./helpers";
 import {
   ACK_POOL,
   ackFiles,
@@ -229,6 +229,7 @@ for (const w of WIDTHS) {
     });
     try {
       await serveBuiltArtifact(context);
+      await seedAgeBand(context);
       await installDetectiveRecorder(context, 3);
       const trail = new AuditTrail();
       const page = await context.newPage();
@@ -368,6 +369,7 @@ for (const w of WIDTHS) {
     });
     try {
       await serveBuiltArtifact(context);
+      await seedAgeBand(context);
       await installDetectiveRecorder(context, 3);
       const trail = new AuditTrail();
       const page = await context.newPage();
@@ -401,6 +403,7 @@ test("watson walk: tap on Watson MID-WALK is ignored — one figure, walk arrive
   });
   try {
     await serveBuiltArtifact(context);
+    await seedAgeBand(context);
     await installDetectiveRecorder(context, 3);
     const page = await context.newPage();
     await fulfillFlagsWalk(context);
@@ -540,6 +543,7 @@ test("watson walk: sheet opens mid-walk — walk cancels, held read never fires 
   });
   try {
     await serveBuiltArtifact(context);
+    await seedAgeBand(context);
     await installDetectiveRecorder(context, 3);
     const page = await context.newPage();
     await fulfillFlagsWalk(context);
@@ -634,6 +638,7 @@ test("watson walk kill-switch: watsonWalk off = teleport + read at reveal, no an
   });
   try {
     await serveBuiltArtifact(context);
+    await seedAgeBand(context);
     await installDetectiveRecorder(context, 3);
     const page = await context.newPage();
     await fulfillFlagsStaging(context);

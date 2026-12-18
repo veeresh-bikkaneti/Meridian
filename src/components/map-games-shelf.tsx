@@ -284,8 +284,7 @@ export function MapGamesShelf({
                   GeoDetective<span className="hv5-chip">Unlocked</span>
                 </h2>
                 <p>
-                  {numberWord(geodetectiveConfig(ageBand)?.guessCap ?? 5)} guesses, one mystery
-                  place. Each guess unlocks a clue — solve as many cases as you can.
+                  {`${numberWord(geodetectiveConfig(ageBand)?.guessCap ?? 5)} guesses, one mystery place. You start with ${numberWord(geodetectiveConfig(ageBand)?.startingClues ?? 1).toLowerCase()} ${(geodetectiveConfig(ageBand)?.startingClues ?? 1) === 1 ? "clue" : "clues"}, and each guess unlocks another — solve as many cases as you can.`}
                 </p>
                 {loopProgress.streak > 0 ? (
                   <p className="hv5-streak">🔥 Streak: {loopProgress.streak}</p>
