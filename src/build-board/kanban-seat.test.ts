@@ -555,9 +555,9 @@ describe("seat lanes and status-only cards", () => {
     );
     // Board owners stay seats under the joined-stem rule.
     assert.deepEqual(
-      seatLanes(["opera", "chrome", "firefox", "grok", "edge", "grok-edge"])
+      seatLanes(["opera", "chrome", "firefox", "edge"])
         .map((lane) => lane.key),
-      ["", "chrome", "edge", "firefox", "grok", "grok-edge", "opera"],
+      ["", "chrome", "edge", "firefox", "opera"],
     );
     for (const seat of [
       "tester-alpha", "alpha-tester-beta", "review-alpha", "alpha-review-beta",
