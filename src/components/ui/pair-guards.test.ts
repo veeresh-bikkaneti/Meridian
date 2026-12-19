@@ -219,8 +219,16 @@ function cssImports(cssText: string): string[] {
  * case-insensitively, an overflow+definite-size combo
  * aggregated across suspect rules/sheets (any definite size,
  * aspect-ratio/grid-track/flex-basis derivations included;
- * overflow alone, the shipped body scroll-lock, passes),
+ * overflow alone, the shipped body scroll-lock, passes;
+ * flex/grid/grid-auto-rows/columns derivations included),
  * container-type:size and container shorthand size,
+ * -webkit-mask-box-image(-source) other than none,
+ * a :focus-within ancestor hiding kill (opacity/visibility/
+ * display/mask/filter/etc on any :focus-within selector —
+ * plain ancestor rules and focus-within lift/ring shapes stay
+ * residual/shipped), a ::before/::after overlay (content +
+ * fixed, or absolute on a broad/ancestor base, covering inset,
+ * unless provably behind + non-interactive),
  * -webkit-opacity <50%,
  * size/paint containment, mask-border, opacity <50%, zoom <1,
  * outline width <1px, any @import not provably scanned (parser-
@@ -369,6 +377,8 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     "outline-offset", "color", "visibility", "opacity", "display", "all", "content-visibility",
     "clip-path", "clip", "contain", "rotate", "transform", "filter", "translate", "scale",
     "mask", "mask-image", "mask-border", "mask-border-source",
+    "mask-box-image", "mask-box-image-source",
+    "-webkit-mask-box-image", "-webkit-mask-box-image-source",
     "width", "height", "max-width", "max-height",
     "inline-size", "block-size", "max-inline-size", "max-block-size",
     "overflow", "overflow-x", "overflow-y", "overflow-block", "overflow-inline",
@@ -544,9 +554,14 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       case "rotate":
         return d.value === "none" ? null : "rotate can turn the host/ring away";
       case "mask-border":
-      case "mask-border-source": {
-        const src = d.property === "mask-border" ? rec(v.source) : v;
-        return src.type === "none" ? null : "mask-border can mask the host away";
+      case "mask-border-source":
+      case "mask-box-image":
+      case "mask-box-image-source": {
+        // Vendor mask-box alias (edge 7872211370 P1.2) parses
+        // as mask-box-image(-source) with vendorPrefix webkit;
+        // same source-none floor as mask-border.
+        const src = d.property.endsWith("-source") ? v : rec(v.source);
+        return src.type === "none" ? null : "mask-border/mask-box can mask the host away";
       }
       case "translate":
       case "scale":
@@ -643,7 +658,15 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       default: return null;
     }
   };
-  const suspect = (sel: string): boolean => {
+  const suspect = (sel: string, ignoreFocusWithin = false): boolean => {
+    // :focus-within ancestor kill (edge 7872211370 P1.3):
+    // body/main/html/:root/.app/.detective-bench:focus-within
+    // hides the host exactly when focus lands in it. Any
+    // :focus-within selector is scanned, but the scan loop
+    // applies only hiding kills to focus-within-only rules
+    // (shipped .board-card lift / .why-learn-card ring pass);
+    // plain ancestor rules stay a documented residual.
+    if (!ignoreFocusWithin && /:focus-within\b/i.test(sel)) return true;
     // :has anywhere — any compound, class/id-qualified, nested
     // in :where — is suspect before every exemption (edge
     // 7870028597 P1.1/P1.2): the subject is an ancestor keyed
@@ -749,7 +772,8 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   // (scroll-lock) and classed bench (non-suspect) still pass.
   const sizeProps = new Set(["width", "height", "max-width", "max-height",
     "inline-size", "block-size", "max-inline-size", "max-block-size",
-    "flex-basis", "aspect-ratio",
+    "flex-basis", "aspect-ratio", "flex", "grid",
+    "grid-auto-rows", "grid-auto-columns",
     "grid-template-rows", "grid-template-columns", "grid-template"]);
   const overflowClip = (d: Decl): boolean => {
     const v = rec(d.value);
@@ -776,13 +800,22 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     const v = rec(d.value);
     if (d.property === "unparsed") return sizeProps.has(str(rec(v.propertyId).property));
     if (d.property === "custom") {
+      // Custom-form shorthand/auto-track (edge 7872211370
+      // P1.1) fails closed like the unparsed/var form.
+      if (sizeProps.has(str(v.name).toLowerCase())) return true;
       if (!/^-webkit-(max-)?logical-(width|height)$/.test(str(v.name).toLowerCase())) return false;
       const toks = arr(v.value).map(rec);
       const ident = str(rec(toks[0]?.value).value).toLowerCase();
       return !(toks.length === 1 && (ident === "auto" || ident === "none"));
     }
     if (d.property === "aspect-ratio") return Array.isArray(v.ratio);
-    if (d.property.startsWith("grid-template")) return definiteTrack(d.value);
+    // Shorthand/auto-track derivations (edge 7872211370
+    // P1.1): flex basis length-percentage (flex:none/auto
+    // basis auto passes), grid/grid-auto track lists via
+    // definiteTrack (grid:none, fr tracks, auto/minmax(0,1fr)
+    // auto-tracks pass).
+    if (d.property === "flex") return str(rec(v.basis).type) === "length-percentage";
+    if (d.property === "grid" || d.property.startsWith("grid-")) return definiteTrack(d.value);
     if (!sizeProps.has(d.property)) return false;
     // auto/none/content keywords size to content, no clip;
     // length-percentage and any unknown form are definite.
@@ -823,7 +856,77 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       }
     }
     for (const rule of parseCssRules(sheet)) {
-      if (!rule.selectors.some(suspect)) continue;
+      // Pseudo-element overlay (edge 7872211370 P1.4):
+      // ::before/::after with content + covering inset +
+      // fixed (any base) or absolute on a broad/ancestor base
+      // covers the figures and blocks tap. Provably behind +
+      // non-interactive (shipped .mode-screen::before:
+      // z-index:-1 and pointer-events:none) and classed
+      // absolute shapes (shipped .hv5-stretch::after) pass.
+      const overlaySel = rule.selectors.find((sel) => {
+        const lastCompound = sel.match(/(?:^|[\s>+~])([^\s>+~]+)$/)?.[1] ?? sel;
+        if (!/::(before|after)\b/i.test(lastCompound)) return false;
+        const decl = (name: string) => rule.raw.find((d) =>
+          d.property === name
+          || (d.property === "custom" && str(rec(d.value).name).toLowerCase() === name)
+          || (d.property === "unparsed"
+            && str(rec(rec(d.value).propertyId).property) === name));
+        const content = decl("content");
+        if (!content) return false;
+        if (content.property === "custom"
+          && arr(rec(content.value).value).every((t) =>
+            ["none", "normal"].includes(str(rec(rec(t).value).value).toLowerCase()))) return false;
+        const pos = decl("position");
+        const posType = pos?.property === "position" ? str(rec(pos.value).type)
+          : pos ? "fixed" : "";
+        if (posType !== "fixed" && posType !== "absolute") return false;
+        const side = (x: unknown): { zero: boolean; full: boolean } => {
+          const o = rec(x);
+          if (o.type !== "length-percentage") return { zero: false, full: false };
+          const inner = rec(o.value);
+          if (inner.type === "percentage") {
+            const n = Number(inner.value);
+            return { zero: n === 0, full: n >= 1 };
+          }
+          const dim = rec(inner.value);
+          const n = Number(dim.value);
+          return { zero: n === 0, full: ["vw", "vh", "svw", "svh", "dvw", "dvh"].includes(str(dim.unit)) && n >= 100 };
+        };
+        const inset = decl("inset");
+        const iv = rec(inset?.value);
+        const cover = (inset !== undefined && inset.property === "inset"
+            && ["top", "right", "bottom", "left"].every((k) => side(iv[k]).zero))
+          || (side(rec(decl("top")?.value)).zero && side(rec(decl("left")?.value)).zero
+            && ((side(rec(decl("right")?.value)).zero && side(rec(decl("bottom")?.value)).zero)
+              || (side(rec(decl("width")?.value)).full && side(rec(decl("height")?.value)).full)));
+        if (!cover) return false;
+        const z = rec(decl("z-index")?.value);
+        const pe = decl("pointer-events");
+        const behind = z.type === "integer" && Number(z.value) < 0
+          && pe?.property === "custom"
+          && arr(rec(pe.value).value).some((t) =>
+            str(rec(rec(t).value).value).toLowerCase() === "none");
+        if (behind) return false;
+        if (posType === "fixed") return true;
+        const classes = [...lastCompound.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
+        const el = lastCompound.match(/^([a-z][a-z0-9-]*)/i)?.[1].toLowerCase();
+        return classes.length === 0
+          || classes.some((c) => hostClasses.has(c) || c === "app" || c === "detective-bench")
+          || ["div", "body", "html", "main"].includes(el ?? "");
+      });
+      if (overlaySel) return `pseudo-element overlay covers the host/ring (${overlaySel})`;
+      if (!rule.selectors.some((sel) => suspect(sel))) continue;
+      // Focus-within-only rules: hiding kills only (P1.3) —
+      // outline/transform lift/ring shapes are not ancestor
+      // kills; everything else in killProps fails closed.
+      const focusWithinOnly = !rule.selectors.some((sel) => suspect(sel, true));
+      const hidingKill = (d: Decl): boolean => {
+        const name = d.property === "unparsed"
+          ? str(rec(rec(d.value).propertyId).property)
+          : d.property === "custom" ? str(rec(d.value).name).toLowerCase()
+          : d.property;
+        return !/^(outline|transform|translate|scale|rotate)/.test(name);
+      };
       if (clipSel === null && rule.raw.some(overflowClip)
         && !rule.selectors.every((sel) => scrollLocks.has(sel))) clipSel = rule.selectors.join(", ");
       if (sizeSel === null && rule.raw.some(definiteSize)) sizeSel = rule.selectors.join(", ");
@@ -834,6 +937,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         // TD-04.6 (k) residual).
         if (d.property.startsWith("overflow")
           && !rule.selectors.some((sel) => /pair-host|\[(class|data-testid|aria-label)/i.test(sel))) continue;
+        if (focusWithinOnly && !hidingKill(d)) continue;
         const kill = killReason(d);
         if (kill) return `${kill} (${rule.selectors.join(", ")})`;
       }
@@ -1847,6 +1951,32 @@ describe("pair guards", () => {
       ["overflow grid-template-rows kill", pinHost, pinCss + " div { display: grid; grid-template-rows: 2px; overflow: hidden; }", []],
       ["overflow grid-template-columns kill", pinHost, pinCss + " div { display: grid; grid-template-columns: 2px; overflow: hidden; }", []],
       ["overflow flex-basis kill", pinHost, pinCss + " div { overflow: hidden; flex-basis: 2px; }", []],
+      // Edge 7872211370 P1.1: shorthand/auto-track size
+      // derivations evaded the overflow aggregate.
+      ["overflow flex shorthand kill", pinHost, pinCss + " div { overflow: hidden; } div { flex: 0 0 2px; }", []],
+      ["overflow grid shorthand kill", pinHost, pinCss + " div { display: grid; overflow: hidden; grid: 2px / 100px; }", []],
+      ["overflow grid-auto-rows kill", pinHost, pinCss + " div { overflow: hidden; grid-auto-rows: 2px; }", []],
+      ["overflow grid-auto-columns kill", pinHost, pinCss + " div { overflow: hidden; grid-auto-columns: 2px; }", []],
+      ["overflow flex var kill", pinHost, pinCss + " div { overflow: hidden; flex: var(--x); }", []],
+      ["overflow grid var kill", pinHost, pinCss + " div { overflow: hidden; grid: var(--x); }", []],
+      ["overflow grid-auto-rows var kill", pinHost, pinCss + " div { overflow: hidden; grid-auto-rows: var(--x); }", []],
+      ["overflow grid-auto-columns var kill", pinHost, pinCss + " div { overflow: hidden; grid-auto-columns: var(--x); }", []],
+      // P1.2: vendor mask-box alias unscanned.
+      ["webkit mask-box-image kill", pinHost, pinCss + " .pair-host { -webkit-mask-box-image: linear-gradient(transparent, transparent) 30; }", []],
+      ["webkit mask-box-image-source kill", pinHost, pinCss + " .pair-host { -webkit-mask-box-image-source: linear-gradient(transparent, transparent); }", []],
+      ["webkit mask-box-image var kill", pinHost, pinCss + " .pair-host { -webkit-mask-box-image: var(--x); }", []],
+      // P1.3: focus-triggered ancestor kill (:focus-within
+      // targeted; plain ancestor rules stay residual).
+      ["body focus-within kill", pinHost, pinCss + " body:focus-within { opacity: 0; }", []],
+      ["main focus-within kill", pinHost, pinCss + " main:focus-within { opacity: 0; }", []],
+      ["html focus-within kill", pinHost, pinCss + " html:focus-within { visibility: hidden; }", []],
+      ["root focus-within kill", pinHost, pinCss + " :root:focus-within { opacity: 0; }", []],
+      ["app focus-within kill", pinHost, pinCss + " .app:focus-within { opacity: 0; }", []],
+      ["bench focus-within kill", pinHost, pinCss + " .detective-bench:focus-within { opacity: 0; }", []],
+      // P1.4: pseudo-element overlay covers figures/blocks tap.
+      ["div after overlay kill", pinHost, pinCss + ' div::after { content: ""; position: fixed; inset: 0; background: #fff; }', []],
+      ["universal before overlay kill", pinHost, pinCss + ' *::before { content: ""; position: fixed; inset: 0; background: #fff; }', []],
+      ["bench after overlay kill", pinHost, pinCss + ' .detective-bench::after { content: ""; position: absolute; inset: 0; background: #fff; }', []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -1927,6 +2057,26 @@ describe("pair guards", () => {
     assert.equal(focusLandingPin(pinHost, pinCss
       + " div { overflow: hidden; height: auto; aspect-ratio: auto; }"), null,
       "overflow with content-sized height pins (no definite size)");
+    // Edge 7872211370 controls: content-sized shorthand/auto
+    // tracks, mask-box none, shipped focus-within shapes, and
+    // shipped pseudo shapes must not blanket-reject.
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " div { overflow: hidden; flex: none; grid: none; grid-auto-rows: auto; grid-auto-columns: minmax(0, 1fr); }"), null,
+      "overflow with flex/grid none + auto tracks pins");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " div { overflow: hidden; flex: auto; grid: 1fr / 1fr; }"), null,
+      "overflow with flex auto + fr grid pins");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .pair-host { -webkit-mask-box-image: none; -webkit-mask-box-image-source: none; }"), null,
+      "mask-box none pins");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .board-card:focus-within { transform: translateY(-2px); }"
+      + " .why-learn-card:focus-within { outline: 3px solid var(--atlas-ink); outline-offset: 3px; }"), null,
+      "shipped focus-within lift/ring shapes pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + ' .mode-screen::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: red; }'
+      + ' .hv5-stretch::after { content: ""; position: absolute; inset: 0; border: 3px solid transparent; }'), null,
+      "shipped behind/non-interactive + classed pseudo shapes pin");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(
