@@ -32,7 +32,7 @@ export const LEGACY_WARNING_BASELINE = [
   "claim:TD-09.2",
   "claim:TD-10.1",
   "claim:TD-16.2",
-  "wip:chrome:Active:5",
+  "wip:chrome:Active:6",
 ];
 
 export function azureRuleProblems(board) {
