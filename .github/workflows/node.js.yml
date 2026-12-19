@@ -207,3 +207,35 @@ jobs:
           playwright-report/
           test-results/
         retention-days: 7
+
+  # FW-09.21: the PWA update pill never showed in a normal session —
+  # discovery waited for the hourly poll / visibility flip / the
+  # browser's 24h-throttled check, and pwa.spec rode no CI job at all.
+  # This job runs only the boot-discovery + waiting-toast tests; the
+  # mid-game deferral legs stay local-only (heavy map sessions).
+  e2e-pwa:
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22.x
+        cache: 'npm'
+    - run: npm ci
+    - run: npx playwright install --with-deps chromium
+    - run: npm run build:pages
+    - run: >-
+        npx playwright test
+        tests/e2e/pwa.spec.ts
+        -g "deploy landing between sessions|waiting update shows the toast"
+        --workers=1 --reporter=line
+    - name: Upload the Playwright report on failure
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: playwright-report-pwa
+        path: |
+          playwright-report/
+          test-results/
+        retention-days: 7

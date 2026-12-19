@@ -104,6 +104,10 @@ export async function registerServiceWorker(testEnv?: {
   try {
     registration = await navigator.serviceWorker.register(swUrl(env.BASE_URL), {
       scope: env.BASE_URL ?? "/",
+      // Update checks must never be answered from the HTTP cache: a cached
+      // sw.js byte-compares equal to the running worker, so no waiting
+      // worker ever appears and the update pill never shows (FW-09.21).
+      updateViaCache: "none",
     });
   } catch {
     return null; // e.g. Pages preview without the file — never break the app
@@ -142,6 +146,10 @@ export async function registerServiceWorker(testEnv?: {
   };
 
   track(registration.waiting);
+  // A worker may already be installing when register() resolves (the
+  // browser's navigation check started it): no updatefound fires for it,
+  // so track it directly or its installed state is never noticed.
+  track(registration.installing);
   registration.addEventListener("updatefound", () => track(registration.installing));
 
   const poll = () => {
@@ -149,6 +157,13 @@ export async function registerServiceWorker(testEnv?: {
     registration.update().catch(() => {});
   };
   const pollTimer = window.setInterval(poll, POLL_INTERVAL_MS);
+  // Check once at boot (FW-09.21): without this, discovery waited for the
+  // hourly interval, a visibility flip, or the browser's own
+  // 24h-throttled navigation check — in a normal session the update pill
+  // simply never appeared. The boot check also starts the visibility
+  // throttle clock so a quick tab flip does not double-check.
+  lastVisibilityCheck = Date.now();
+  poll();
 
   const onVisibility = () => {
     if (document.visibilityState !== "visible" || disposed) return;
