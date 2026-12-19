@@ -355,3 +355,12 @@ function consts),
   close before flag flip. Ready for review only, NOT
   merge-ready. Board FW-09.10 In progress/firefox/#741,
   TD-04.6 Backlog, never Done before merge.
+- 2026-12-19 sync cure (opera [review] 7868644298/[blackbox]
+  7868644542, proof-only RC, no firefox code cure owed): merged
+  main 51774ea1 ([chrome] #763) in, never rebase; conflicts only
+  generated board-status files, regenerated via publish-status
+  (all seats' claims preserved). FW-09.10 In progress/firefox/
+  #741 ref, never Done; detectivePair=false unchanged. Owed:
+  chrome verdict + third-party executed visual/audible/keyboard/
+  SR proof exact head, opera re-review, Veeresh merge word.
+  Ready for review only, NOT merge-ready.

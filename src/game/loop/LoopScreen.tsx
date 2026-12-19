@@ -14,7 +14,6 @@ import { FlagImg } from "@/components/ui/flag-img";
 import { flagEntry } from "@/lib/flag-registry";
 import { isEnabled } from "@/lib/flags";
 import { claimUpdateBlock } from "@/lib/update-gate";
-import { numberWord } from "@/lib/number-words";
 import { buildDetectiveHostProps, type PitySpeechRequest } from "./detective/detective-host-props";
 import {
   acceptPityOffer,
@@ -47,6 +46,7 @@ import { SoundToggle } from "@/components/ui/SoundToggle";
 import { ShareButton } from "@/components/ui/share-button";
 import { GuessInput } from "./guess-input";
 import { nextWatchdogCount, shouldArmClueWatchdog } from "./clue-watchdog";
+import { clueLockNote, detectiveRulesLine } from "./rules-copy";
 import { LoopSessionSummaryPanel } from "./LoopSessionSummary.tsx";
 import { displayLoopName, fetchLoopIndex, isDuplicateGuess, unlabeledSpotEntry } from "./evaluate";
 import { LoopMap, ringAnnouncement, type LoopMapHandle } from "../../components/ui/LoopMap";
@@ -1034,7 +1034,7 @@ export function LoopScreen({
       <div className="mt-4">
         <h1 ref={headingRef} tabIndex={-1} className="mode-title text-4xl text-fg sm:text-5xl">GeoDetective</h1>
         <p className="mt-3 max-w-md text-lg text-fg">
-          {`${numberWord(activeDealConfig.guessCap)} guesses, one mystery place. You start with ${numberWord(activeDealConfig.startingClues).toLowerCase()} ${activeDealConfig.startingClues === 1 ? "clue" : "clues"}, and each guess unlocks another — and tells you how far off you were, and in which direction.`}
+          {detectiveRulesLine(activeDealConfig, "and each guess tells you how far off you were, and in which direction.")}
         </p>
       </div>
 
@@ -1809,6 +1809,7 @@ function LoopGame({
                 (!!puzzle.pityExtraClue && i === dealConfig.startingClues - 1)
               }
               reduced={reduced}
+              lockNote={clueLockNote(i, puzzle.cluesRevealed)}
             />
             {i === CLUE_TIERS.length - 1 && packFlagKey && (finished || i < visibleClues) ? (
               <p className="flex items-center gap-2 pl-1 text-xs text-muted" data-testid="loop-giveaway-flag">
