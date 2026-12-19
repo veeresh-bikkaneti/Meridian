@@ -336,7 +336,7 @@
         "arch-imports.pair-guard-residuals"
       ],
       "rollup": {
-        "col": "Blocked",
+        "col": "Backlog",
         "done": 5,
         "total": 9
       }
@@ -432,7 +432,7 @@
         "prod-live.pair-drawings-and-endings"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 18,
         "total": 22
       }
