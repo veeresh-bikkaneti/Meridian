@@ -146,6 +146,12 @@ function cssImports(cssText: string): string[] {
  * content-visibility hidden, all:*, clip-path/filter/mask other
  * than none, any transform/translate/scale, zoom <0.5,
  * width/height/max-width/max-height 0, rotate, legacy clip,
+ * offscreen positioning (edge 7869428066 P1.3): position other
+ * than static/relative, any nonzero left/right/top/bottom/
+ * inset(-inline/-block)* offset, negative or >64px or non-px
+ * margin(-inline/-block)* (shipped margin-top 16px/4px and
+ * margin auto pass), negative z-index, or var()/unparsed forms
+ * of any of those,
  * size/paint containment, mask-border, opacity <50%, zoom <1,
  * outline width <1px, any @import not provably scanned (parser-
  * based: only a relative import resolving to a sheet in this
@@ -290,7 +296,12 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     "outline-offset", "color", "visibility", "opacity", "display", "all", "content-visibility",
     "clip-path", "clip", "contain", "rotate", "transform", "filter", "translate", "scale",
     "mask", "mask-image", "mask-border", "mask-border-source",
-    "width", "height", "max-width", "max-height", "overflow", "overflow-x", "overflow-y"]);
+    "width", "height", "max-width", "max-height", "overflow", "overflow-x", "overflow-y",
+    "position", "left", "right", "top", "bottom", "inset", "inset-inline", "inset-block",
+    "inset-inline-start", "inset-inline-end", "inset-block-start", "inset-block-end",
+    "margin", "margin-top", "margin-right", "margin-bottom", "margin-left",
+    "margin-inline", "margin-block", "margin-inline-start", "margin-inline-end",
+    "margin-block-start", "margin-block-end", "z-index"]);
   const alphaZero = (v: unknown): boolean => typeof rec(v).alpha === "number" && (rec(v).alpha as number) < 0.5; // alpha <50% (0.01 near-miss, edge P2)
   // Sub-1px outline is a near-miss kill (0.01px ring); thin/
   // medium/thick keywords are >=1px. Unknown units fail closed.
@@ -429,6 +440,47 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         const s = JSON.stringify(d.value);
         return s.includes('"none"') || s.includes('"contents"') ? "display removes the host box" : null;
       }
+      case "position":
+        return ["static", "relative"].includes(str(v.type)) ? null
+          : `position:${str(v.type)} takes the host out of flow (offscreen kill)`;
+      case "z-index":
+        return v.type === "auto" || (v.type === "integer" && Number(v.value) >= 0) ? null
+          : "negative z-index buries the host/ring";
+      case "left": case "right": case "top": case "bottom":
+      case "inset": case "inset-inline": case "inset-block":
+      case "inset-inline-start": case "inset-inline-end":
+      case "inset-block-start": case "inset-block-end": {
+        // auto or exactly 0 only: any real offset on a suspect
+        // rule can park the host offscreen (fail closed).
+        const sides = v.type ? [v] : Object.values(v).map(rec);
+        const bad = sides.some((side) => {
+          if (side.type === "auto") return false;
+          const inner = rec(side.value);
+          if (side.type !== "length-percentage") return true;
+          return inner.type === "percentage" ? Number(inner.value) !== 0
+            : Number(rec(inner.value).value) !== 0;
+        });
+        return bad ? `${d.property} offset can park the host offscreen` : null;
+      }
+      case "margin": case "margin-top": case "margin-right":
+      case "margin-bottom": case "margin-left": case "margin-inline":
+      case "margin-block": case "margin-inline-start":
+      case "margin-inline-end": case "margin-block-start":
+      case "margin-block-end": {
+        // auto, 0, or small positive px (shipped 16px/4px) only:
+        // negative/huge/non-px margins push the host offscreen.
+        const sides = v.type ? [v] : Object.values(v).map(rec);
+        const bad = sides.some((side) => {
+          if (side.type === "auto") return false;
+          const inner = rec(side.value);
+          if (side.type !== "length-percentage") return true;
+          if (inner.type === "percentage") return Number(inner.value) !== 0;
+          const dim = rec(inner.value);
+          const n = Number(dim.value);
+          return !(n === 0 || (dim.unit === "px" && n > 0 && n <= 64));
+        });
+        return bad ? `${d.property} can push the host offscreen` : null;
+      }
       default: return null;
     }
   };
@@ -455,6 +507,11 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     if (cur) compounds.push(cur);
     const last = compounds.pop() ?? "";
     if (last.includes("&") || last.includes("\\")) return true; // escaped ident could name the host
+    // A named non-div element type cannot match the host div
+    // (article[aria-label] margin is not a host kill); div/*,
+    // class/attr/pseudo-only compounds stay suspect below.
+    const el = last.match(/^([a-z][a-z0-9-]*)/i)?.[1].toLowerCase();
+    if (el && el !== "div") return false;
     // Host classes are pinned pair-* only and it carries no id:
     // a last compound naming another class/id cannot match it.
     const classes = [...last.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
@@ -1312,10 +1369,43 @@ describe("pair guards", () => {
       ["&& null literal spaced falsy", hostMut('className="pair-host"', 'className={`pair-host ${null && "pair-host-still"}`}'), pinCss + " .null { opacity: 0; }", []],
       ["&& zero literal glued falsy", hostMut('className="pair-host"', 'className={`pair-host${0 && " pair-host-still"}`}'), pinCss + " .pair-host0 { opacity: 0; }", []],
       ["&& document.all spaced falsy", hostMut('className="pair-host"', 'className={`pair-host ${document.all && "pair-host-still"}`}'), pinCss, []],
+      // Edge 7869428066 P1.3: offscreen positioning family evaded
+      // killProps entirely; every member must red the pin.
+      ["offscreen fixed left/top", pinHost, pinCss + " .pair-host { position: fixed; left: -9999px; top: -9999px; }", []],
+      ["offscreen inset shorthand", pinHost, pinCss + " .pair-host { inset: auto auto auto -9999px; }", []],
+      ["offscreen margin-left", pinHost, pinCss + " .pair-host { margin-left: -9999px; }", []],
+      ["position absolute alone", pinHost, pinCss + " .pair-host { position: absolute; }", []],
+      ["position sticky alone", pinHost, pinCss + " .pair-host { position: sticky; }", []],
+      ["right offset", pinHost, pinCss + " .pair-host { position: relative; right: -9999px; }", []],
+      ["bottom offset", pinHost, pinCss + " .pair-host { position: relative; bottom: 9999px; }", []],
+      ["inset-inline-start offset", pinHost, pinCss + " .pair-host { inset-inline-start: -9999px; }", []],
+      ["inset-block offset", pinHost, pinCss + " .pair-host { inset-block: -9999px 0; }", []],
+      ["margin shorthand negative", pinHost, pinCss + " .pair-host { margin: 0 0 0 -9999px; }", []],
+      ["margin-top huge positive", pinHost, pinCss + " .pair-host { margin-top: 9999px; }", []],
+      ["margin-inline negative", pinHost, pinCss + " .pair-host { margin-inline: -9999px; }", []],
+      ["margin-block-end huge", pinHost, pinCss + " .pair-host { margin-block-end: 9999px; }", []],
+      ["margin percentage push", pinHost, pinCss + " .pair-host { margin-left: 200%; }", []],
+      ["margin em push", pinHost, pinCss + " .pair-host { margin-left: 999em; }", []],
+      ["z-index negative relative", pinHost, pinCss + " .pair-host { position: relative; z-index: -9999; }", []],
+      ["left var() unparsed", pinHost, pinCss + " .pair-host { left: var(--x); }", []],
+      ["margin-left var() unparsed", pinHost, pinCss + " .pair-host { margin-left: var(--x); }", []],
+      ["position var() unparsed", pinHost, pinCss + " .pair-host { position: var(--x); }", []],
+      ["z-index var() unparsed", pinHost, pinCss + " .pair-host { z-index: var(--x); }", []],
+      ["div aria-label margin kill", pinHost, pinCss + ' div[aria-label="Holmes and Watson"] { margin-left: -9999px; }', []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
     assert.deepEqual(evading, [], "every sabotage fixture reds the pin");
+    // Offscreen-family positive controls: shipped shapes still pin.
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .pair-host { margin-top: 16px; } [data-testid=\"pair-strip\"] .pair-host { margin-top: 4px; }"), null,
+      "shipped small positive margins pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .pair-host { margin: 0 auto; position: relative; z-index: 0; left: auto; top: 0; }"), null,
+      "margin auto / relative / z-index 0 / zero offsets pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + ' .detective-staging-on article[aria-label^="Clue"] { margin-right: 118px; }'), null,
+      "non-div element rule cannot match the host div");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(

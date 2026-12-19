@@ -364,3 +364,16 @@ function consts),
   chrome verdict + third-party executed visual/audible/keyboard/
   SR proof exact head, opera re-review, Veeresh merge word.
   Ready for review only, NOT merge-ready.
+- 2026-12-19 pin cure (edge [review] 7869428066 P1.3 +
+  [blackbox] 7869430523): focus-landing pin fail-closed on the
+  offscreen family — position other than static/relative, any
+  nonzero left/right/top/bottom/inset(-inline/-block)* offset,
+  negative/>64px/non-px margin(-inline/-block)* (shipped
+  margin-top 16px/4px, margin auto pass), negative z-index,
+  var()/unparsed forms; non-div element rules cannot match the
+  host div. 21 new sabotage fixtures + positive controls;
+  pair-guards 13/13, typecheck + eslint clean. P1.1 chrome+opera
+  exact-head verdicts and P1.2 third-party executed visual/
+  audible/keyboard/SR proof owed, not firefox code.
+  detectivePair=false unchanged. Ready for review only, NOT
+  merge-ready; FW-09.10 In progress/firefox/#741, never Done.
