@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Azure board rules over the checked-in ledger.
+ * Project management board rules over the checked-in ledger.
  * Structural violations fail. Legacy policy debt (unclaimed Active,
  * WIP over limit) is pinned in LEGACY_WARNING_BASELINE: any warning
  * outside the baseline fails, and a baseline entry that no longer
@@ -33,7 +33,7 @@ export const LEGACY_WARNING_BASELINE = [
   "claim:TD-16.2",
 ];
 
-export function azureRuleProblems(board) {
+export function boardRuleProblems(board) {
   const errors = [];
   const warnings = [];
   const storyIds = new Set(board.stories.map((s) => s.id));
@@ -55,7 +55,7 @@ export function azureRuleProblems(board) {
     if (state === "Active" && seat === "unassigned") {
       warnings.push({
         key: `claim:${sub.num}`,
-        message: `${sub.num} is Active without an owner seat (claim-before-build)`,
+        message: `${sub.num} is Active without an assignee (claim-before-build)`,
       });
     }
     if (WIP[state] !== undefined && seat !== "unassigned") {
@@ -94,15 +94,15 @@ export function warningBaselineProblems(warnings, baseline = LEGACY_WARNING_BASE
 function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
   const board = JSON.parse(readFileSync(path.join(root, "src/build-board/kanban.json"), "utf8"));
-  const { errors, warnings } = azureRuleProblems(board);
+  const { errors, warnings } = boardRuleProblems(board);
   for (const w of warnings) console.log(`warning: ${w.message}`);
   const problems = [...errors, ...warningBaselineProblems(warnings)];
   if (problems.length > 0) {
-    console.error(`check-azure-rules: ${problems.length} violation(s)\n${problems.join("\n")}`);
+    console.error(`check-board-rules: ${problems.length} violation(s)\n${problems.join("\n")}`);
     process.exit(1);
   }
   console.log(
-    `check-azure-rules: OK — ${board.stories.length} stories, ${board.subtasks.length} tasks, ${warnings.length} legacy warning(s) at baseline`,
+    `check-board-rules: OK — ${board.stories.length} stories, ${board.subtasks.length} tasks, ${warnings.length} legacy warning(s) at baseline`,
   );
 }
 

@@ -1,3 +1,3 @@
-# feat/build-board-azure
+# Project board phase 1 (merged)
 
-Azure board phase 1: seat taskboard, dashboard, rules. Claimed on the ledger as TD-22.2, owner edge.
+Project management board phase 1: taskboard, dashboard, rules. Claimed on the ledger as TD-22.2, owner edge.

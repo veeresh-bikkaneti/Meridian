@@ -4677,13 +4677,7 @@
         }
       ],
       "issues": [],
-      "branches": [
-        {
-          "name": "feat/build-board-azure",
-          "role": "work",
-          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/build-board-azure"
-        }
-      ],
+      "branches": [],
       "evidence": "Claimed 2026-12-18 on owner word: full project board epic, mockup approved. Phase 1 reconciles 24 stories / 104 tasks, seat lanes x New/Active/Resolved/Closed visible offline and live, dashboard and rules. Done sync 2026-12-19: #766 merged 2026-12-19 (d4ec7123).",
       "v1": {
         "index": 84,

@@ -94,7 +94,8 @@ test("no page-level horizontal overflow and every story card at five viewports",
     await page.setViewportSize(viewport);
     await openKanban(page);
     await expect(page.getByRole("heading", { name: "Build board" })).toBeVisible();
-    await expect(page.locator(".kb-col")).toHaveCount(5);
+    await expect(page.locator(".kb-col[data-col]")).toHaveCount(5);
+    await expect(page.locator(".kb-project-col")).toHaveCount(4);
     for (const col of ["Backlog", "Blocked", "In progress", "In review", "Done"]) {
       await expect(page.locator(`.kb-col[data-col="${col}"]`)).toHaveCount(1);
     }
@@ -106,11 +107,12 @@ test("no page-level horizontal overflow and every story card at five viewports",
       innerWidth: window.innerWidth,
     }));
     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.innerWidth);
-    await expect(page.getByText("TD-01", { exact: true })).toBeVisible();
+    await expect(page.locator(".kb-story").getByText("TD-01", { exact: true })).toBeVisible();
     await expandAllStories(page);
-    await expect(page.getByText("TD-01.1", { exact: true })).toBeVisible();
+    await expect(page.locator(".kb-story").getByText("TD-01.1", { exact: true })).toBeVisible();
+    // Main board plus project panel each carry every story/task number.
     await expect(page.locator(".kb-num")).toHaveCount(
-      SNAPSHOT.stories.length + SNAPSHOT.subtasks.length,
+      2 * (SNAPSHOT.stories.length + SNAPSHOT.subtasks.length),
     );
     const expanded = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
@@ -121,6 +123,58 @@ test("no page-level horizontal overflow and every story card at five viewports",
   // The real shell, not a mock frame: the shared header + footer.
   await expect(page.locator("header").first()).toBeVisible();
   await expect(page.locator("footer").first()).toBeVisible();
+});
+
+test("project management board: all stories default, every filter button switches", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openKanban(page);
+  const panel = page.locator(".kb-project");
+  await expect(panel.getByRole("heading", { name: "Project management board" })).toBeVisible();
+  await expect(panel.locator(".kb-project-card")).toHaveCount(SNAPSHOT.stories.length);
+  // No agent swimlanes anywhere on the page.
+  await expect(page.locator("[data-azure-seat], .kb-swimlane[data-seat]")).toHaveCount(0);
+  const stateOf = (col: string) =>
+    ({ Backlog: "New", Blocked: "Active", "In progress": "Active", "In review": "Resolved", Done: "Closed" })[col];
+  for (const [label, state] of [
+    ["New — backlog", "New"],
+    ["Active — in progress", "Active"],
+    ["Resolved — in review", "Resolved"],
+    ["Closed — done", "Closed"],
+  ] as const) {
+    await panel.getByRole("button", { name: label, exact: true }).click();
+    const expected = SNAPSHOT.stories.filter((story) => stateOf(story.rollup.col) === state).length;
+    await expect(panel.locator(".kb-project-card")).toHaveCount(expected);
+    await expect(panel.locator(`.kb-project-card:not([data-state="${state}"])`)).toHaveCount(0);
+    await expect(panel.getByText(`Showing ${expected} of ${SNAPSHOT.stories.length} stories`)).toBeVisible();
+  }
+  await panel.getByRole("button", { name: "Blocked", exact: true }).click();
+  const blockedCards = panel.locator(".kb-project-card");
+  for (let i = 0; i < (await blockedCards.count()); i += 1) {
+    await expect(blockedCards.nth(i).locator(".kb-chip-blocked").first()).toBeVisible();
+  }
+  await panel.getByRole("button", { name: "All states", exact: true }).click();
+  await expect(panel.locator(".kb-project-card")).toHaveCount(SNAPSHOT.stories.length);
+  // Every agent button: only stories that agent has a task in.
+  const agentButtons = panel.locator('[aria-label="Filter by agent"] button');
+  const labels = await agentButtons.allTextContents();
+  expect(labels[0]).toBe("All agents");
+  for (const label of labels.slice(1)) {
+    await panel.getByRole("button", { name: label, exact: true }).click();
+    const visible = panel.locator(".kb-project-card");
+    const count = await visible.count();
+    expect(count).toBeGreaterThan(0);
+    for (let i = 0; i < count; i += 1) {
+      await expect(visible.nth(i).locator(`[data-assignee="${label}"]`).first()).toBeVisible();
+    }
+  }
+  await panel.getByRole("button", { name: "All agents", exact: true }).click();
+  await expect(panel.locator(".kb-project-card")).toHaveCount(SNAPSHOT.stories.length);
+  // Story expands to tasks with their own assignees.
+  const td22 = panel.locator('[data-story-num="TD-22"]');
+  await td22.locator("summary").click();
+  await expect(td22.locator('[data-task-num="TD-22.4"]')).toContainText("edge");
 });
 
 test("a story that is not in the snapshot appears from the API alone, within the request budget", async ({
@@ -228,7 +282,7 @@ test("a story that is not in the snapshot appears from the API alone, within the
   await expect(td01Num).toBeVisible();
   // TD-01.1 is a subtask row inside the collapsed TD-01 story,
   // not a top-level card.
-  await expect(page.getByText("TD-01.1", { exact: true })).toHaveCount(0);
+  await expect(page.locator(".kb-story").getByText("TD-01.1", { exact: true })).toHaveCount(0);
   // Both open bugs appear as bug cards, including #478, which the
   // ledger already links; the pull row in the issues payload does not.
   await expect(page.locator(".kb-bug")).toHaveCount(2);
