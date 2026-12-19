@@ -78,6 +78,23 @@ function parseCssRules(cssText: string): CssRule[] {
       markConditional(rec(o.value).rules);
     }
   };
+  // Ancestor composition (edge 7870272726 P1.2): nested rules
+  // and @scope children are visited flat with only their own
+  // selector, so body:has(.pair-host){ article{...} } and
+  // @scope (body:has(.pair-host)){ article{...} } hid the :has
+  // ancestor. Parents visit before children: register the
+  // composed selector by child location, propagate through
+  // conditional groups, compose on push (& / :scope replaced
+  // by the ancestor, otherwise descendant).
+  const ancestorCtx = new Map<string, string[]>();
+  const registerCtx = (inner: unknown, ctx: string[]): void => {
+    for (const r of arr(inner)) ancestorCtx.set(locKey(rec(rec(r).value).loc), ctx);
+  };
+  const compose = (ctx: string[], own: string[]): string[] =>
+    ctx.flatMap((p) => own.map((sel) => !p ? sel
+      : sel.includes("&") ? sel.replaceAll("&", p)
+      : sel.includes(":scope") ? sel.replaceAll(":scope", p)
+      : `${p} ${sel}`));
   const push = (selectors: string[], block: unknown, conditional = false) => {
     const b = rec(block);
     const raw: Decl[] = [
@@ -100,10 +117,19 @@ function parseCssRules(cssText: string): CssRule[] {
       Rule(rule) {
         const r = rec(rule);
         const v = rec(r.value);
-        if (["media", "supports", "container", "layer-block", "starting-style", "scope"].includes(str(r.type))) {
+        if (r.type === "scope") {
           markConditional(v.rules);
+          const ctx = ancestorCtx.get(locKey(v.loc)) ?? [""];
+          registerCtx(v.rules, compose(ctx, arr(v.scopeStart).map(selectorText)));
+        } else if (["media", "supports", "container", "layer-block", "starting-style"].includes(str(r.type))) {
+          markConditional(v.rules);
+          const ctx = ancestorCtx.get(locKey(v.loc));
+          if (ctx) registerCtx(v.rules, ctx);
         } else if (r.type === "style") {
-          push(arr(v.selectors).map(selectorText), v.declarations, conditionalLocs.has(locKey(v.loc)));
+          const composed = compose(ancestorCtx.get(locKey(v.loc)) ?? [""],
+            arr(v.selectors).map(selectorText));
+          registerCtx(v.rules, composed);
+          push(composed, v.declarations, conditionalLocs.has(locKey(v.loc)));
         } else if (r.type === "nested-declarations") push([`&nested-${order}`], v.declarations);
         // @media/@supports/@layer/@container style rules are visited
         // as their own style rules; @keyframes bodies hold no element
@@ -535,7 +561,11 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     // div:not(.foo) still matches the host, so the inner class
     // must not earn the class exemption (selectorText recursed
     // into arguments for the :has check above).
-    const last = (compounds.pop() ?? "").replace(/\([^()]*\)/g, "");
+    // Fixed-point strip (edge 7870272726 P1.1): one pass left a
+    // depth->=2 sibling class/id — div:is(:where(div), .foo)
+    // stripped only (div), so .foo earned the exemption.
+    let last = compounds.pop() ?? "";
+    for (let prev = ""; prev !== last; ) { prev = last; last = last.replace(/\([^()]*\)/g, ""); }
     if (last.includes("&") || last.includes("\\")) return true; // escaped ident could name the host
     // Host classes are pinned pair-* only and it carries no id:
     // a last compound naming another class/id cannot match it.
@@ -1459,6 +1489,16 @@ describe("pair guards", () => {
       ["body:has article opacity kill", pinHost, pinCss + " body:has(.pair-host) article { opacity: 0; }", []],
       ["body:has child main opacity kill", pinHost, pinCss + " body:has(.pair-host) > main { opacity: 0; }", []],
       ["main:has section opacity kill", pinHost, pinCss + " main:has(.pair-host) section { opacity: 0; }", []],
+      // Edge 7870272726 P1.1: single-pass pseudo-strip left a
+      // sibling class/id at depth >=2 to earn the exemption.
+      ["depth2 is-where sibling class opacity kill", pinHost, pinCss + " div:is(:where(div), .foo) { opacity: 0; }", []],
+      ["depth2 is-where host sibling class opacity kill", pinHost, pinCss + " :is(:where(.pair-host), .foo) { opacity: 0; }", []],
+      ["depth2 article is-where host opacity kill", pinHost, pinCss + " article:is(:where(.pair-host), .foo) { opacity: 0; }", []],
+      ["depth2 is not sibling class opacity kill", pinHost, pinCss + " div:is(.foo, :not(.bar)) { opacity: 0; }", []],
+      // Edge 7870272726 P1.2: nesting/@scope split — parser never
+      // composed the parent :has ancestor with the nested rule.
+      ["nested body:has article opacity kill", pinHost, pinCss + " body:has(.pair-host) { article { opacity: 0; } }", []],
+      ["scope body:has article opacity kill", pinHost, pinCss + " @scope (body:has(.pair-host)) { article { opacity: 0; } }", []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -1487,6 +1527,11 @@ describe("pair guards", () => {
     assert.equal(focusLandingPin(pinHost, pinCss
       + " .site-header-nav:not(.site-header-panel) { display: none; }"), null,
       "shipped classed :not display none pins (not :has-first)");
+    // Edge 7870272726 controls: composition/strip must not
+    // blanket-reject nested or @scope rules naming other classes.
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .wrapper { .other { opacity: 0; } } @scope (.wrapper) { .other { opacity: 0; } }"), null,
+      "nested/@scope other-class rules pin");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(

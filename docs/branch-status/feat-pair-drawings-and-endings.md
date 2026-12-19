@@ -418,3 +418,24 @@ function consts),
   proof owed, not firefox code. detectivePair=false
   unchanged. Ready for review only, NOT merge-ready; FW-09.10
   In progress/firefox/#741, never Done.
+- 2026-12-19 pin cure (edge [review] 7870272726 +
+  [blackbox] 7870275244): (P1.1) cure-introduced depth->=2
+  pseudo-strip evasion — single-pass strip left a sibling
+  class/id (div:is(:where(div), .foo),
+  :is(:where(.pair-host), .foo),
+  article:is(:where(.pair-host), .foo),
+  div:is(.foo, :not(.bar))) to earn the exemption; strip now
+  runs to fixed point. (P1.2) nesting/@scope split evaded —
+  parser never composed parent selectors
+  (body:has(.pair-host){ article{...} },
+  @scope (body:has(.pair-host)){ article{...} }); parseCssRules
+  now registers composed ancestor context by child location
+  (parents visit first), propagates through conditional
+  groups, composes & / :scope / descendant on push. Nested/
+  @scope other-class controls pass. 6 new sabotage fixtures
+  measured evading parent 5ba45f47, red after; pair-guards
+  13/13. P1.3 CI terminal incl. detective + detective-gate,
+  P1.4 chrome+opera exact-head verdicts, P1.5 third-party
+  executed proof owed, not firefox code. detectivePair=false
+  unchanged. Ready for review only, NOT merge-ready; FW-09.10
+  In progress/firefox/#741, never Done.
