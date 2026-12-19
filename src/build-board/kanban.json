@@ -573,7 +573,7 @@
         "edge-builds.seat-registry"
       ],
       "rollup": {
-        "col": "In progress",
+        "col": "In review",
         "done": 0,
         "total": 3
       }

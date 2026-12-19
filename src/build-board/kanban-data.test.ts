@@ -337,6 +337,8 @@ describe("loadSnapshot (schema v2)", () => {
         "chrome-reviews.review-741": "TD-19.3",
         "duckduck-reviews.review-741": "TD-20.1",
         "edge-builds.claim-751": "TD-22.1",
+        "edge-builds.build-board": "TD-22.2",
+        "edge-builds.seat-registry": "TD-22.3",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
