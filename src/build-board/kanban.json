@@ -4776,7 +4776,13 @@
       ],
       "blockedBy": null,
       "gate": "Merge-ready only after third-party APPROVE on exact head + blackbox/visual pass + council clear + CI green; merge is owner word.",
-      "prs": [],
+      "prs": [
+        {
+          "number": 769,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/769"
+        }
+      ],
       "issues": [],
       "branches": [
         {
