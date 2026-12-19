@@ -299,6 +299,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.bench-cups": "FW-09.8",
         "prod-live.nav-mega-menu": "FW-09.9",
         "prod-live.extra-clue-after-hard-cases": "FW-09.11",
+        "prod-live.pity-narrow-the-field": "FW-09.22",
         "prod-live.detective-live-e2e-fixes": "FW-09.12",
         "prod-live.blackbox-nav-shell": "FW-09.13",
         "prod-live.nav-every-screen": "FW-09.14",

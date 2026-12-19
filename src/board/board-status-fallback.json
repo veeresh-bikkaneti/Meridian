@@ -1,12 +1,12 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-19T14:26:02.356Z",
+  "updatedAt": "2026-12-19T18:48:59.229Z",
   "counts": {
     "done": 41,
     "inProgress": 10,
-    "notStarted": 7,
-    "total": 58
+    "notStarted": 8,
+    "total": 59
   },
   "epics": [
     {
@@ -439,7 +439,7 @@
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
           "done": 12,
-          "total": 13,
+          "total": 14,
           "bonds": 0,
           "stories": [
             {
@@ -507,6 +507,12 @@
               "title": "Pity Clues — Watson offers an extra clue card after two lost cases, never auto-solve",
               "status": "done",
               "line": "Ready to play"
+            },
+            {
+              "slug": "pity-narrow-the-field",
+              "title": "Narrow the field — after two misses, an optional hint shows where the answer could be in every game and subject, never the answer itself (highest priority)",
+              "status": "not-started",
+              "line": "Not started yet"
             },
             {
               "slug": "detective-live-e2e-fixes",
