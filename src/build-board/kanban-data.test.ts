@@ -307,6 +307,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.nav-journal-about-scroll": "FW-09.17",
         "prod-live.detective-resumed-case-signal": "FW-09.18",
         "prod-live.scout-minzoom-crash": "FW-09.20",
+        "prod-live.pwa-update-pill-discovery": "FW-09.21",
         "opera-reviews.review-742": "TD-18.1",
         "opera-reviews.review-744": "TD-18.2",
         "opera-reviews.review-745": "TD-18.3",
