@@ -43,7 +43,13 @@ function selectorText(sel: unknown): string {
         const op = rec(o.operation);
         return op.operator === "equal" ? `[${str(o.name)}="${str(op.value)}"]` : `[${str(o.name)}]`;
       }
-      case "pseudo-class": return `:${str(o.kind)}`;
+      case "pseudo-class": {
+        // Recurse into selector-list arguments (:is/:where/:has/
+        // :not) so a nested :has — .foo:where(:has(.pair-host))
+        // — is visible to suspect() (edge 7870028597 P1.1).
+        const inner = arr(o.selectors).map(selectorText);
+        return `:${str(o.kind)}${inner.length ? `(${inner.join(",")})` : ""}`;
+      }
       case "pseudo-element": return `::${str(o.kind)}`;
       case "combinator":
         return o.value === "descendant" ? " " : o.value === "child" ? " > "
@@ -497,9 +503,17 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     }
   };
   const suspect = (sel: string): boolean => {
-    // Last compound: split on combinators outside []/quotes, so a
-    // quoted attr value with spaces ([aria-label="Holmes and
-    // Watson"]) is not torn into fake compounds.
+    // :has anywhere — any compound, class/id-qualified, nested
+    // in :where — is suspect before every exemption (edge
+    // 7870028597 P1.1/P1.2): the subject is an ancestor keyed
+    // on the host, so its class/id/element identity proves
+    // nothing. :is/:where/:not stay after the class/id
+    // exemption below (blanket pseudo-first false-positives
+    // shipped .site-header-nav:not(.site-header-panel)).
+    if (/:has\b/i.test(sel)) return true;
+    // Last compound: split on combinators outside []/()/quotes,
+    // so a quoted attr value with spaces ([aria-label="Holmes
+    // and Watson"]) is not torn into fake compounds.
     const compounds: string[] = [];
     let cur = "";
     let depth = 0;
@@ -507,8 +521,8 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     for (const ch of sel) {
       if (quote) { cur += ch; if (ch === quote) quote = ""; continue; }
       if (ch === '"' || ch === "'") { quote = ch; cur += ch; continue; }
-      if (ch === "[") depth++;
-      if (ch === "]") depth--;
+      if (ch === "[" || ch === "(") depth++;
+      if (ch === "]" || ch === ")") depth--;
       if (depth === 0 && /[\s>+~]/.test(ch)) {
         if (cur) compounds.push(cur);
         cur = "";
@@ -517,7 +531,11 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       cur += ch;
     }
     if (cur) compounds.push(cur);
-    const last = compounds.pop() ?? "";
+    // Strip pseudo arguments before the class/id/element checks:
+    // div:not(.foo) still matches the host, so the inner class
+    // must not earn the class exemption (selectorText recursed
+    // into arguments for the :has check above).
+    const last = (compounds.pop() ?? "").replace(/\([^()]*\)/g, "");
     if (last.includes("&") || last.includes("\\")) return true; // escaped ident could name the host
     // Host classes are pinned pair-* only and it carries no id:
     // a last compound naming another class/id cannot match it.
@@ -533,12 +551,11 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     // (edge 7859127509 P1.2): DIV, [DATA-TESTID=...], [CLASS~=...]
     // all match the host. Class names stay case-sensitive above.
     // selectorText drops namespaces, so *|DIV arrives as DIV.
-    // :is/:where/:has/:not BEFORE the non-div exemption (edge
-    // 7869739172 P1.1): selectorText drops pseudo arguments, so
-    // body:has(.pair-host) arrives as "body:has" — an ancestor
-    // rule keyed on the host, not a plain body rule. Class/id
-    // exemption above still applies first, as before the cure
-    // that introduced the element exemption.
+    // :is/:where/:not BEFORE the non-div exemption (edge
+    // 7869739172 P1.1): article:is(.pair-host) is a host rule,
+    // not a plain article rule. Class/id exemption above still
+    // applies first for these (only :has jumps it, edge
+    // 7870028597 P1.1).
     if (/:(is|where|has|not|matches)\b/i.test(last)) return true;
     // A named non-div element type cannot match the host div
     // (article[aria-label] margin is not a host kill); div/*,
@@ -1424,6 +1441,24 @@ describe("pair guards", () => {
       ["logical size zero kill", pinHost, pinCss + " .pair-host { inline-size: 0; block-size: 0; }", []],
       ["logical max-size zero kill", pinHost, pinCss + " .pair-host { max-inline-size: 0; max-block-size: 0; }", []],
       ["logical size var() unparsed", pinHost, pinCss + " .pair-host { inline-size: var(--x); }", []],
+      // Edge 7870028597 P1.1: class/id exemption ran before the
+      // pseudo check, so class/id-qualified :has ancestor kills
+      // evaded; real wrappers carry class/id. :has (only) is
+      // suspect before every exemption — the subject is an
+      // ancestor keyed on the host, identity proves nothing.
+      // selectorText now recurses into pseudo arguments, so a
+      // :has nested in :where is visible too.
+      ["body class :has host opacity kill", pinHost, pinCss + " body.foo:has(.pair-host) { opacity: 0; }", []],
+      ["wrapper class :has host opacity kill", pinHost, pinCss + " .wrapper:has(.pair-host) { opacity: 0; }", []],
+      ["app id :has host opacity kill", pinHost, pinCss + " #app:has(.pair-host) { opacity: 0; }", []],
+      ["main id :has host offscreen kill", pinHost, pinCss + " main#app:has(.pair-host) { position: fixed; left: -9999px; }", []],
+      ["where nested :has host opacity kill", pinHost, pinCss + " .foo:where(:has(.pair-host)) { opacity: 0; }", []],
+      // Edge 7870028597 P1.2: :has in a non-last compound was
+      // ignored (only the last compound was inspected) — same
+      // host-keyed ancestor kill, one combinator later.
+      ["body:has article opacity kill", pinHost, pinCss + " body:has(.pair-host) article { opacity: 0; }", []],
+      ["body:has child main opacity kill", pinHost, pinCss + " body:has(.pair-host) > main { opacity: 0; }", []],
+      ["main:has section opacity kill", pinHost, pinCss + " main:has(.pair-host) section { opacity: 0; }", []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -1441,6 +1476,17 @@ describe("pair guards", () => {
     assert.equal(focusLandingPin(pinHost, pinCss
       + " .pair-host { inline-size: auto; block-size: auto; max-inline-size: none; max-block-size: none; }"), null,
       "logical size auto/none pin (same value logic as width/height)");
+    // Edge 7870028597 P1.1 controls: :has-first must not blanket-
+    // reject shipped shapes — a classed :has rule with a non-kill
+    // declaration pins, and :is/:where/:not stay after the
+    // class/id exemption (shipped .site-header-nav:not(...)
+    // display:none is not a host kill).
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + ' .home-v5 .hv5-hero:has([data-testid="map-mode-popover"]) { border: 2px solid red; }'), null,
+      "shipped classed :has non-kill rule pins");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .site-header-nav:not(.site-header-panel) { display: none; }"), null,
+      "shipped classed :not display none pins (not :has-first)");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(

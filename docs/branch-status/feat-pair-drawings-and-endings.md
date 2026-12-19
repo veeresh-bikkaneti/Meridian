@@ -398,3 +398,23 @@ function consts),
   third-party executed proof owed, not firefox code.
   detectivePair=false unchanged. Ready for review only, NOT
   merge-ready; FW-09.10 In progress/firefox/#741, never Done.
+- 2026-12-19 pin cure (edge [review] 7870028597 +
+  [blackbox] 7870031842): (P1.1) class/id exemption ran before
+  the pseudo check, so body.foo:has(.pair-host)/.wrapper:has/
+  #app:has/main#app:has/.foo:where(:has(.pair-host)) ancestor
+  kills evaded — :has (only) now suspect before every
+  exemption, selectorText recurses into pseudo arguments so
+  nested :has is visible, pseudo arguments stripped before
+  class/id/element checks (div:not(.foo) earns no exemption);
+  :is/:where/:not stay after class/id (shipped
+  .site-header-nav:not(.site-header-panel) display:none and
+  classed :has non-kill controls pass). (P1.2) :has in a
+  non-last compound (body:has(.pair-host) article/> main,
+  main:has section) ignored — whole-selector :has check
+  covers every compound. 8 new sabotage fixtures measured
+  evading parent a07ced0a, red after; pair-guards 13/13.
+  P1.3 CI terminal incl. detective + detective-gate, P1.4
+  chrome+opera exact-head verdicts, P1.5 third-party executed
+  proof owed, not firefox code. detectivePair=false
+  unchanged. Ready for review only, NOT merge-ready; FW-09.10
+  In progress/firefox/#741, never Done.
