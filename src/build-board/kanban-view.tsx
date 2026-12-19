@@ -63,6 +63,7 @@ import {
   type KanbanRefresh,
 } from "./kanban-live";
 import { Gauges } from "./gauges";
+import { AzurePanel } from "./azure-panel";
 import { DeskFacts, DeskFilters, DeskLiveProvider, DeskStrip, useBuildDesk } from "./kanban-dash";
 import { acceptSeat, columnMatchesState, latestVerdictByPr, nudgeDraftColumns, type DeskFilter, type ReviewVerdict, type WorkflowRun } from "./kanban-desk";
 import { humanTitle, selectVisibleExtras } from "./live-extras";
@@ -777,6 +778,7 @@ export function KanbanView() {
           building Meridian.
         </p>
         <Gauges gaugeInfo={snapshot.gaugeInfo} calm={calm} />
+        <AzurePanel stories={snapshot.stories} subtasks={subtasks} />
         <div className="kb-controls">
           <div className="kb-seg" role="group" aria-label="Swimlane">
             {LANE_FILTERS.map((filter) => {

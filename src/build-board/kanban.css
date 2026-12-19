@@ -897,3 +897,24 @@
   color: #8a3b2a;
   font-size: 12px;
 }
+
+.build-board .kb-azure { margin: 16px 0; }
+.build-board .kb-azure-note { color: var(--hv5-ink-soft); font-size: 13px; }
+.build-board .kb-azure-dash {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px; margin: 10px 0;
+}
+.build-board .kb-azure-stat {
+  border: 1px solid var(--hv5-line); border-radius: 12px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 2px; font-size: 12px;
+}
+.build-board .kb-azure-stat strong { font-size: 18px; }
+.build-board .kb-azure-rules {
+  border: 1px solid var(--hv5-line); border-radius: 12px; padding: 10px 12px; margin: 10px 0;
+}
+.build-board .kb-azure-rules ul { margin: 6px 0; padding-left: 18px; font-size: 13px; }
+.build-board .kb-azure-rules select { min-height: 44px; }
+.build-board .kb-azure-ok { color: var(--hv5-forest, #33503f); }
+.build-board .kb-azure-no { color: #8a3b2a; }
+.build-board .kb-azure-cols { grid-template-columns: repeat(4, minmax(220px, 1fr)); }
+.build-board .kb-azure-card { margin-bottom: 8px; }

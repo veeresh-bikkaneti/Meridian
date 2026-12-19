@@ -4585,7 +4585,13 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Merge-ready only after third-party APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word.",
-      "prs": [],
+      "prs": [
+        {
+          "number": 766,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/766"
+        }
+      ],
       "issues": [],
       "branches": [
         {
