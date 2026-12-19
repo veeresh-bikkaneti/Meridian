@@ -141,8 +141,9 @@ function cssImports(cssText: string): string[] {
  * ring/visibility kill: outline none/hidden/<1px/non-px-width/
  * alpha<50%, outline-color or color alpha<50%, outline-offset
  * >16px or non-px, visibility hidden, opacity <50%, overflow
- * hidden/clip/scroll/auto, width/height/max-* <=1px or <=1%,
- * display none/contents,
+ * hidden/clip/scroll/auto, width/height/max-* and logical
+ * inline-size/block-size/max-inline-size/max-block-size
+ * <=1px or <=1%, display none/contents,
  * content-visibility hidden, all:*, clip-path/filter/mask other
  * than none, any transform/translate/scale, zoom <0.5,
  * width/height/max-width/max-height 0, rotate, legacy clip,
@@ -171,9 +172,12 @@ function cssImports(cssText: string): string[] {
  * undefined/0/NaN) it stringifies to inside a template, unless
  * provably a truthy literal; the && return is cap-checked.
  * It does NOT prove cascade-effective visibility in a browser:
- * generated/Tailwind CSS, keyframe/WAAPI outline animation,
- * conditional-render false branches, mount-wrapper ancestors,
- * shadow DOM, forced-colors/UA overrides, and the executed
+ * generated/Tailwind CSS, keyframe/WAAPI outline animation and
+ * keyframe end-states, offset-path, grid/flex placement,
+ * padding/border/text-indent/font-size displacement (explicitly
+ * out of scope, capped here — not scanned), conditional-render
+ * false branches, mount-wrapper ancestors, shadow DOM,
+ * forced-colors/UA overrides, and the executed
  * computed-outline/activeElement/SR journey stay residuals
  * (TD-04.6 (k)) and third-party proof. Returns failure or null. */
 function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string[] = [],
@@ -296,7 +300,9 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     "outline-offset", "color", "visibility", "opacity", "display", "all", "content-visibility",
     "clip-path", "clip", "contain", "rotate", "transform", "filter", "translate", "scale",
     "mask", "mask-image", "mask-border", "mask-border-source",
-    "width", "height", "max-width", "max-height", "overflow", "overflow-x", "overflow-y",
+    "width", "height", "max-width", "max-height",
+    "inline-size", "block-size", "max-inline-size", "max-block-size",
+    "overflow", "overflow-x", "overflow-y",
     "position", "left", "right", "top", "bottom", "inset", "inset-inline", "inset-block",
     "inset-inline-start", "inset-inline-end", "inset-block-start", "inset-block-end",
     "margin", "margin-top", "margin-right", "margin-bottom", "margin-left",
@@ -417,10 +423,16 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         });
         return benign ? null : "mask can mask the host away";
       }
+      // Logical equivalents included (edge 7869739172 P1.2):
+      // same value shape and <=1px/<=1% floor; auto/none pass.
       case "width":
       case "height":
       case "max-width":
-      case "max-height": {
+      case "max-height":
+      case "inline-size":
+      case "block-size":
+      case "max-inline-size":
+      case "max-block-size": {
         const inner = rec(v.value);
         const dim = rec(inner.value);
         const tinySize = v.type === "length-percentage"
@@ -507,11 +519,6 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     if (cur) compounds.push(cur);
     const last = compounds.pop() ?? "";
     if (last.includes("&") || last.includes("\\")) return true; // escaped ident could name the host
-    // A named non-div element type cannot match the host div
-    // (article[aria-label] margin is not a host kill); div/*,
-    // class/attr/pseudo-only compounds stay suspect below.
-    const el = last.match(/^([a-z][a-z0-9-]*)/i)?.[1].toLowerCase();
-    if (el && el !== "div") return false;
     // Host classes are pinned pair-* only and it carries no id:
     // a last compound naming another class/id cannot match it.
     const classes = [...last.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
@@ -526,7 +533,18 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     // (edge 7859127509 P1.2): DIV, [DATA-TESTID=...], [CLASS~=...]
     // all match the host. Class names stay case-sensitive above.
     // selectorText drops namespaces, so *|DIV arrives as DIV.
+    // :is/:where/:has/:not BEFORE the non-div exemption (edge
+    // 7869739172 P1.1): selectorText drops pseudo arguments, so
+    // body:has(.pair-host) arrives as "body:has" — an ancestor
+    // rule keyed on the host, not a plain body rule. Class/id
+    // exemption above still applies first, as before the cure
+    // that introduced the element exemption.
     if (/:(is|where|has|not|matches)\b/i.test(last)) return true;
+    // A named non-div element type cannot match the host div
+    // (article[aria-label] margin is not a host kill); div/*,
+    // class/attr/pseudo-only compounds stay suspect below.
+    const el = last.match(/^([a-z][a-z0-9-]*)/i)?.[1].toLowerCase();
+    if (el && el !== "div") return false;
     if (/\[(tabindex|class|role|aria-label|data-(testid|moment|surface|speaking|motion-live))/i.test(last)) return true;
     return /^(div|\*)?(:[a-z-]+(\([^)]*\))?)*$/i.test(last) && !/^:(root|host)\b/i.test(last);
   };
@@ -1392,6 +1410,20 @@ describe("pair guards", () => {
       ["position var() unparsed", pinHost, pinCss + " .pair-host { position: var(--x); }", []],
       ["z-index var() unparsed", pinHost, pinCss + " .pair-host { z-index: var(--x); }", []],
       ["div aria-label margin kill", pinHost, pinCss + ' div[aria-label="Holmes and Watson"] { margin-left: -9999px; }', []],
+      // Edge 7869739172 P1.1: cure-introduced non-div exemption ran
+      // before the :is/:where/:has/:not suspect check, so an
+      // ancestor rule keyed on the host evaded (selectorText drops
+      // pseudo arguments, so body:has(.pair-host) is "body:has").
+      ["body:has host offscreen kill", pinHost, pinCss + " body:has(.pair-host) { position: fixed; left: -9999px; }", []],
+      ["main:has host margin kill", pinHost, pinCss + " main:has(.pair-host) { margin-left: -9999px; }", []],
+      ["article:has host opacity kill", pinHost, pinCss + " article:has(.pair-host) { opacity: 0; }", []],
+      ["article:is host opacity kill", pinHost, pinCss + " article:is(.pair-host) { opacity: 0; }", []],
+      ["article:not host opacity kill", pinHost, pinCss + " article:not(.other) { opacity: 0; }", []],
+      // Edge 7869739172 P1.2: logical size equivalents of
+      // width/height/max-* were not in killProps at all.
+      ["logical size zero kill", pinHost, pinCss + " .pair-host { inline-size: 0; block-size: 0; }", []],
+      ["logical max-size zero kill", pinHost, pinCss + " .pair-host { max-inline-size: 0; max-block-size: 0; }", []],
+      ["logical size var() unparsed", pinHost, pinCss + " .pair-host { inline-size: var(--x); }", []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -1406,6 +1438,9 @@ describe("pair guards", () => {
     assert.equal(focusLandingPin(pinHost, pinCss
       + ' .detective-staging-on article[aria-label^="Clue"] { margin-right: 118px; }'), null,
       "non-div element rule cannot match the host div");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .pair-host { inline-size: auto; block-size: auto; max-inline-size: none; max-block-size: none; }"), null,
+      "logical size auto/none pin (same value logic as width/height)");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(

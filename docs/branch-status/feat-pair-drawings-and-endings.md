@@ -377,3 +377,24 @@ function consts),
   audible/keyboard/SR proof owed, not firefox code.
   detectivePair=false unchanged. Ready for review only, NOT
   merge-ready; FW-09.10 In progress/firefox/#741, never Done.
+- 2026-12-19 pin cure (edge [review] 7869739172 +
+  [blackbox] 7869739491): (P1.1) cure-introduced non-div
+  exemption ran before the :is/:where/:has/:not suspect check,
+  so body:has(.pair-host)/main:has(.pair-host)/
+  article:has(.pair-host) ancestor kills evaded — pseudo check
+  now before the element exemption (class/id exemption first,
+  as pre-cure); shipped article[aria-label^="Clue"] margin
+  control still passes. (P1.2) logical sizes inline-size/
+  block-size/max-inline-size/max-block-size added to killProps
+  with the same <=1px/<=1% value logic as width/height/max-*,
+  auto/none pass, var() fails closed. 8 new sabotage fixtures
+  measured evading parent a3cd8cb9, red after; pair-guards
+  13/13. P2 residuals appended TD-04.6 (k): offset-path,
+  grid/flex placement, keyframe end-states; padding/border/
+  text-indent/font-size displacement explicitly out of scope
+  in the pin header, capped not scanned; owner-accept or
+  close before flag flip. P1.3 CI terminal incl. detective +
+  detective-gate, P1.4 chrome+opera exact-head verdicts, P1.5
+  third-party executed proof owed, not firefox code.
+  detectivePair=false unchanged. Ready for review only, NOT
+  merge-ready; FW-09.10 In progress/firefox/#741, never Done.
