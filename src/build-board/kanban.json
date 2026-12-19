@@ -4152,7 +4152,13 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "HIGHEST PRIORITY backlog (owner, 2026-12-19). Spec only so far: build starts only on owner word, after owner decisions D-1..D-5 in the spec. Build needs siloed review + blackbox on exact head; merge is owner word.",
-      "prs": [],
+      "prs": [
+        {
+          "number": 767,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/767"
+        }
+      ],
       "issues": [],
       "branches": [
         "docs/spec-k12-pity-clues"
