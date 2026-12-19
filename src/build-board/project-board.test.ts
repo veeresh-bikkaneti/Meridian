@@ -144,6 +144,13 @@ test("story dashboard: progression and remaining partition all stories", () => {
   )[0];
   assert.equal(empty.state, "New");
   assert.equal(empty.composition, "no tasks");
+  assert.deepEqual(empty.assignees, ["unassigned"], "empty story shows unassigned chip");
+  assert.deepEqual(
+    filterStories([empty], "all", "unassigned").map((c) => c.num),
+    ["TD-99"],
+    "empty story is visible to the unassigned filter",
+  );
+  assert.equal(filterStories([empty], "all", "edge").length, 0);
   assert.equal(storyDashboard([empty]).delivered, 0);
   assert.equal(storyDashboard([empty]).remaining, 1);
   // A story is delivered only when completely Done.
@@ -182,5 +189,87 @@ test("rules: claim, WIP, review gate and auto-close refuse by name", () => {
   assert.equal(
     evaluateMove(card({ state: "Resolved", hasPr: true, closesPr: true }), "Closed", []).allowed,
     true,
+  );
+});
+
+
+test("one board, one vocabulary, one filter system in the view", () => {
+  const view = readFileSync(new URL("./kanban-view.tsx", import.meta.url), "utf8");
+  assert.equal(view.match(/<ProjectPanel/g)?.length, 1, "exactly one board renders");
+  assert.doesNotMatch(view, /DeskFilters|Swimlane|storyMatchesAgent/);
+  assert.match(view, /aria-label="Work lane"/);
+  assert.doesNotMatch(view, /data-col=/, "no legacy-vocabulary columns");
+});
+
+test("registry survives claim-story rename via task owners", () => {
+  const renamed = snap.stories.map((s) => ({ ...s, id: `renamed-${s.id}` }));
+  const registry = agentRegistry(renamed, snap.subtasks);
+  for (const agent of ["chrome", "duckduck", "edge", "opera"]) {
+    assert.ok(registry.includes(agent), `${agent} still registered from owners`);
+  }
+  assert.ok(!registry.includes("agent") && !registry.includes("veeresh"));
+});
+
+test("blockedBy is remaining blocked work in rollup and composition", () => {
+  const story = { ...snap.stories[0], num: "TD-98", subtasks: ["probe-sub"] };
+  const sub = {
+    ...snap.subtasks[0],
+    id: "probe-sub",
+    num: "TD-98.1",
+    story: story.id,
+    col: "Done" as const,
+    blockedBy: "waiting on a ruling",
+  };
+  const [card] = storyCards([story], [sub]);
+  assert.equal(card.state, "Active", "Done + blockedBy sits Blocked (Active + tag), never Closed");
+  assert.equal(card.blocked, true);
+  assert.match(card.composition, /Blocked/);
+  assert.equal(storyDashboard([card]).delivered, 0);
+});
+
+test("reconcile names duplicate numbers and orphan tasks", () => {
+  const dup = { ...snap.subtasks[0] };
+  const orphan = { ...snap.subtasks[1], id: "orphan-sub", num: "TD-97.1", story: "no-such-story" };
+  const r = reconcile(snap.stories, [...snap.subtasks, dup, orphan], cards);
+  assert.deepEqual(r.duplicates, [dup.num]);
+  assert.ok(r.orphans.includes("TD-97.1"));
+  const clean = reconcile(snap.stories, snap.subtasks, cards);
+  assert.deepEqual(clean.duplicates, []);
+  assert.deepEqual(clean.orphans, []);
+});
+
+test("agent and blocked exact sets match the raw ledger, not the projection", () => {
+  const registry = new Set(agentRegistry(snap.stories, snap.subtasks));
+  const ownerOf = (owner: string | null) => {
+    const key = (owner ?? "").trim().toLowerCase();
+    return registry.has(key) ? key : "unassigned";
+  };
+  const byId = new Map(snap.subtasks.map((s) => [s.id, s]));
+  for (const agent of [...registry, "unassigned"]) {
+    const expected = snap.stories
+      .filter((story) =>
+        story.subtasks.length === 0
+          ? agent === "unassigned"
+          : story.subtasks.some((id) => ownerOf(byId.get(id)?.owner ?? null) === agent),
+      )
+      .map((s) => s.num);
+    assert.deepEqual(
+      filterStories(stories, "all", agent).map((s) => s.num),
+      expected,
+      `exact story set for ${agent}`,
+    );
+  }
+  const expectedBlocked = snap.stories
+    .filter((story) =>
+      story.subtasks.some((id) => {
+        const sub = byId.get(id);
+        return sub && (sub.col === "Blocked" || sub.blockedBy);
+      }),
+    )
+    .map((s) => s.num);
+  assert.ok(expectedBlocked.length > 0, "ledger has blocked stories");
+  assert.deepEqual(
+    filterStories(stories, "Blocked", "all").map((s) => s.num),
+    expectedBlocked,
   );
 });

@@ -58,14 +58,23 @@ export function workLaneOf(story: Pick<Story, "id" | "lane" | "title">): WorkLan
 /**
  * Agent registry, derived from the ledger itself: an agent
  * exists when a claim story (`<agent>-builds` / `-reviews`)
- * names it. A checked-in registry is carded as TD-22.3.
- * Generic owners never mint an agent.
+ * names it OR a task owner is a single lowercase token.
+ * Renaming or deleting a claim story therefore cannot
+ * silently unassign that agent while their tasks remain.
+ * Generic or human owners ("agent (prompt 09)", "Veeresh") never mint
+ * an agent. A checked-in registry is carded as TD-22.3.
  */
-export function agentRegistry(stories: Story[]): string[] {
+export function agentRegistry(stories: Story[], subtasks: Subtask[] = []): string[] {
   const agents = new Set<string>();
   for (const story of stories) {
     const m = /^([a-z]+)-(?:builds|reviews)$/.exec(story.id);
     if (m) agents.add(m[1]);
+  }
+  for (const sub of subtasks) {
+    const owner = (sub.owner ?? "").trim().toLowerCase();
+    if (/^[a-z]+$/.test(owner) && owner !== "unassigned" && owner !== "agent" && owner !== "veeresh") {
+      agents.add(owner);
+    }
   }
   return [...agents].sort();
 }
@@ -90,7 +99,7 @@ export interface TaskCard {
 
 export function taskCards(stories: Story[], subtasks: Subtask[]): TaskCard[] {
   const storyById = new Map(stories.map((s) => [s.id, s]));
-  const registry = agentRegistry(stories);
+  const registry = agentRegistry(stories, subtasks);
   return subtasks.map((sub) => {
     const story = storyById.get(sub.story);
     const { state, blocked } = boardStateOf(sub.col);
@@ -188,17 +197,39 @@ export function reconcile(
   stories: Story[],
   subtasks: Subtask[],
   cards: TaskCard[],
-): { stories: number; tasks: number; projected: number; lost: string[] } {
+): {
+  stories: number;
+  tasks: number;
+  projected: number;
+  lost: string[];
+  duplicates: string[];
+  orphans: string[];
+} {
   const projected = new Set(cards.map((c) => c.num));
+  const seen = new Set<string>();
+  const duplicates: string[] = [];
+  for (const sub of subtasks) {
+    if (seen.has(sub.num) && !duplicates.includes(sub.num)) duplicates.push(sub.num);
+    seen.add(sub.num);
+  }
+  const storyIds = new Set(stories.map((s) => s.id));
+  const listed = new Set(stories.flatMap((s) => s.subtasks));
+  const orphans = subtasks
+    .filter((s) => !storyIds.has(s.story) || !listed.has(s.id))
+    .map((s) => s.num);
   return {
     stories: stories.length,
     tasks: subtasks.length,
     projected: cards.length,
     lost: subtasks.filter((s) => !projected.has(s.num)).map((s) => s.num),
+    duplicates,
+    orphans,
   };
 }
 
 export interface StoryCard {
+  id: string;
+  lane: Story["lane"];
   num: string;
   title: string;
   workLane: WorkLane;
@@ -221,21 +252,30 @@ export function storyCards(stories: Story[], subtasks: Subtask[]): StoryCard[] {
     const subs = story.subtasks
       .map((id) => byId.get(id))
       .filter((s): s is Subtask => Boolean(s));
-    const { state, blocked } = boardStateOf(rollupColumn(subs.map((s) => s.col)));
+    // A blockedBy note is remaining blocked work even when the
+    // filed column says otherwise: it counts in the rollup and
+    // the composition, so a Closed story never carries the flag.
+    const effective = subs.map((s) => (s.blockedBy ? "Blocked" : s.col));
+    const { state, blocked } = boardStateOf(rollupColumn(effective));
     const storyTasks = subs
       .map((s) => tasks.get(s.num))
       .filter((t): t is TaskCard => Boolean(t));
+    const assignees = [...new Set(storyTasks.map((t) => t.assignee))];
     return {
+      id: story.id,
+      lane: story.lane,
       num: story.num,
       title: story.title,
       workLane: workLaneOf(story),
       state,
       blocked: blocked || storyTasks.some((t) => t.blocked),
-      assignees: [...new Set(storyTasks.map((t) => t.assignee))],
+      // Assignee on every card: an empty story is unassigned,
+      // visible to the unassigned filter, never blank.
+      assignees: assignees.length > 0 ? assignees : ["unassigned"],
       tasks: storyTasks,
       done: subs.filter((s) => s.col === "Done").length,
       total: subs.length,
-      composition: compositionBadge(subs.map((s) => s.col)),
+      composition: compositionBadge(effective),
     };
   });
 }

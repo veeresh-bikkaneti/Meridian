@@ -4,8 +4,9 @@
  * (round 2), so this file renders no header, footer, column or
  * main landmark of its own. Inside: the four gauges,
  * the lane segment with story and subtask counts, the
- * free-to-claim and Calm toggles, and the five columns of STORY
- * cards. A story expands into its subtasks; subtasks never
+ * free-to-claim and Calm toggles, and the one project
+ * management board of STORY cards (New/Active/Resolved/
+ * Closed, Blocked as a tag). A story expands into its subtasks; subtasks never
  * render as top-level cards.
  *
  * Data flow:
@@ -39,11 +40,9 @@ import {
   loadSnapshot,
   newestStatusByNum,
   seatKeyOf,
-  seatLabelOf,
   seatLaneBoard,
   statusOnlyBoard,
   storyRollup,
-  storySeatTags,
   type BugCard as BugCardData,
   type Column,
   type DerivedCard,
@@ -64,10 +63,9 @@ import {
 } from "./kanban-live";
 import { Gauges } from "./gauges";
 import { ProjectPanel } from "./project-panel";
-import { compositionBadge } from "./story-rollup";
-import { DeskFacts, DeskFilters, DeskLiveProvider, DeskStrip, useBuildDesk } from "./kanban-dash";
-import { columnMatchesState, latestVerdictByPr, nudgeDraftColumns, type DeskFilter, type ReviewVerdict, type WorkflowRun } from "./kanban-desk";
-import { humanTitle, selectVisibleExtras } from "./live-extras";
+import { DeskLiveProvider, DeskStrip, useBuildDesk } from "./kanban-dash";
+import { latestVerdictByPr, nudgeDraftColumns, type ReviewVerdict, type WorkflowRun } from "./kanban-desk";
+import { selectVisibleExtras } from "./live-extras";
 import { beginMotion, endMotion, motionSettled } from "./motion-budget";
 import snapshotJson from "./kanban.json";
 import "./kanban.css";
@@ -105,313 +103,6 @@ function stampText(stamp: Stamp, bundledAsOf: string): string {
 }
 
 /* ------------------------------------------------------------------ */
-/* Subtask rows (rendered only inside an expanded story)               */
-/* ------------------------------------------------------------------ */
-
-function SubtaskRow({ sub, free }: { sub: Subtask; free: boolean }) {
-  return (
-    <li className={`kb-sub${free ? " kb-sub-free" : ""}`}>
-      <div className="kb-sub-head">
-        <span className="kb-sub-title">
-          <span className="kb-num">{sub.num}</span> {sub.title}
-        </span>
-        <span className="kb-chip kb-chip-col" data-col={sub.col}>
-          {sub.col}
-        </span>
-        {free ? <span className="kb-chip kb-chip-free">free</span> : null}
-      </div>
-      <div className="kb-sub-meta">
-        <span className="kb-sub-owner">{sub.owner}</span>
-        {sub.prompt ? <span className="kb-chip">Prompt {sub.prompt}</span> : null}
-        {sub.gate ? <span className="kb-chip kb-chip-gate">Gate: {sub.gate}</span> : null}
-        {sub.blockedBy ? (
-          <span className="kb-chip kb-chip-blocked">Blocked: {sub.blockedBy}</span>
-        ) : null}
-        {sub.note ? <span className="kb-chip kb-chip-note">{sub.note}</span> : null}
-        {seatKeyOf(sub.seat) ? (
-          <span className="kb-chip kb-chip-seat" data-seat={seatKeyOf(sub.seat)}>
-            {seatLabelOf(sub.seat)}
-          </span>
-        ) : null}
-        {sub.ownsStatus === "unknown" ? (
-          <span className="kb-chip kb-chip-unknown">
-            files not mapped, check before you start
-          </span>
-        ) : null}
-      </div>
-      {sub.prs.length > 0 || sub.issues.length > 0 || sub.branches.length > 0 ? (
-        <div className="kb-card-links">
-          {sub.prs.map((pr) => (
-            <a key={`pr-${pr.number}`} href={pr.href}>
-              {pr.role === "closes" ? `finishes #${pr.number}` : `context #${pr.number}`}
-            </a>
-          ))}
-          {sub.issues.map((issue) => (
-            <a key={`issue-${issue.number}`} href={issue.href}>
-              {`issue #${issue.number}`}
-            </a>
-          ))}
-          {sub.branches.map((branch) =>
-            branch.href ? (
-              <a key={`branch-${branch.name}`} href={branch.href}>
-                {branch.role === "work"
-                  ? `branch ${branch.name}`
-                  : `context branch ${branch.name}`}
-              </a>
-            ) : (
-              <span key={`branch-${branch.name}`} className="kb-link-chip">
-                {branch.role === "work"
-                  ? `branch ${branch.name}`
-                  : `context branch ${branch.name}`}
-              </span>
-            ),
-          )}
-        </div>
-      ) : null}
-      {sub.evidence ? <div className="kb-sub-evidence">{sub.evidence}</div> : null}
-      {sub.owns.length > 0 ? (
-        <details className="kb-sub-owns">
-          <summary>Files it touches ({sub.owns.length})</summary>
-          <ul>
-            {sub.owns.map((path) => (
-              <li key={path}>
-                <code>{path}</code>
-              </li>
-            ))}
-          </ul>
-          {sub.ownsNote ? <p className="kb-sub-owns-note">{sub.ownsNote}</p> : null}
-        </details>
-      ) : sub.ownsNote ? (
-        <p className="kb-sub-owns-note">{sub.ownsNote}</p>
-      ) : sub.ownsStatus === "none" ? (
-        <p className="kb-sub-owns-note">No files change.</p>
-      ) : null}
-    </li>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Story cards (the only top-level cards)                              */
-/* ------------------------------------------------------------------ */
-
-function StoryCard({
-  story,
-  laneLabel,
-  rollup,
-  subtasks,
-  open,
-  onToggle,
-  freeIds,
-}: {
-  story: Story;
-  laneLabel: string;
-  rollup: { col: Column; done: number; total: number };
-  subtasks: Subtask[];
-  open: boolean;
-  onToggle: () => void;
-  freeIds: ReadonlySet<string>;
-}) {
-  const listId = `kb-subs-${story.id}`;
-  const seatTags = storySeatTags(subtasks);
-  return (
-    <article className="kb-card kb-story" data-lane={story.lane} data-story-id={story.id}>
-      <div className="kb-story-top">
-        <div className="kb-story-main">
-          <div className="kb-card-lane">{laneLabel}</div>
-          <div className="kb-card-title">
-            <span className="kb-num">{story.num}</span> {story.title}
-          </div>
-          <div className="kb-project-assignees">
-            <span className="kb-chip" data-composition={compositionBadge(subtasks.map((sub) => sub.col))}>
-              {compositionBadge(subtasks.map((sub) => sub.col))}
-            </span>
-            {subtasks.some((sub) => sub.col === "Blocked" || sub.blockedBy) ? (
-              <span className="kb-chip kb-chip-blocked">⚠ Blocked</span>
-            ) : null}
-            {[...new Set(subtasks.map((sub) => sub.owner))].map((owner) => (
-              <span key={owner} className="kb-chip" data-assignee={owner}>
-                Assignee: {owner}
-              </span>
-            ))}
-          </div>
-          {seatTags.length > 0 ? (
-            <div className="kb-seat-tags">
-              {seatTags.map((tag) => (
-                <span key={tag} className="kb-chip kb-chip-seat" data-seat-tag={tag}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-          ) : null}
-          {story.why ? <div className="kb-story-why">{story.why}</div> : null}
-          {story.phase || story.prompts.length > 0 ? (
-            <div className="kb-story-meta">
-              {story.phase ? `Phase ${story.phase}` : null}
-              {story.phase && story.prompts.length > 0 ? " · " : null}
-              {story.prompts.length > 0 ? `Prompts ${story.prompts.join(", ")}` : null}
-            </div>
-          ) : null}
-          <div className="kb-story-progress">
-            <span>
-              {rollup.done}/{rollup.total} done
-            </span>
-            <span className="kb-bar" aria-hidden="true">
-              <span
-                className="kb-bar-fill"
-                style={{
-                  width: `${rollup.total > 0 ? (rollup.done / rollup.total) * 100 : 0}%`,
-                }}
-              />
-            </span>
-          </div>
-        </div>
-        <button
-          type="button"
-          className="kb-expand"
-          aria-expanded={open}
-          aria-controls={listId}
-          aria-label={`${open ? "Hide" : "Show"} subtasks for ${story.num} ${story.title}`}
-          onClick={onToggle}
-        >
-          <span className={`kb-chevron${open ? " kb-chevron-open" : ""}`} aria-hidden="true">
-            ▾
-          </span>
-        </button>
-      </div>
-      {open ? (
-        <ul className="kb-subs" id={listId}>
-          {subtasks.map((sub) => (
-            <SubtaskRow key={sub.id} sub={sub} free={freeIds.has(sub.id)} />
-          ))}
-        </ul>
-      ) : null}
-    </article>
-  );
-}
-
-function LiveCard({ item, laneLabel }: { item: DerivedCard; laneLabel: string }) {
-  return (
-    <article
-      className="kb-card kb-story"
-      data-lane={item.lane}
-      data-story-id={item.id}
-      data-num={item.num ?? undefined}
-      data-col={item.col}
-      data-seat={item.seat ? seatKeyOf(item.seat) : undefined}
-      data-column-from={item.columnFrom}
-      data-group={item.unnumbered ? "Unnumbered" : "numbered"}
-    >
-      <div className="kb-story-top">
-        <div className="kb-story-main">
-          <div className="kb-card-lane">{item.unnumbered ? "Unnumbered" : laneLabel}</div>
-          <div className="kb-card-title">
-            {item.num ? (
-              <span className="kb-num">{item.num}</span>
-            ) : (
-              <span className="kb-num">Unnumbered</span>
-            )}{" "}
-            {humanTitle(item.title, item.prs[0]?.number)}
-          </div>
-          {item.seatTags.length > 0 ? (
-            <div className="kb-seat-tags">
-              {item.seatTags.map((tag) => (
-                <span key={tag} className="kb-chip kb-chip-seat" data-seat-tag={tag}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-          ) : null}
-          {item.note ? <span className="kb-chip kb-chip-note">{item.note}</span> : null}
-          <Provenance from={item.columnFrom} />
-          <DeskFacts
-            num={item.num}
-            col={item.col}
-            columnFrom={item.columnFrom}
-            seat={item.seat}
-            note={item.note}
-            prs={item.prs}
-          />
-          {item.prs.length > 0 ? (
-            <div className="kb-card-links">
-              {item.prs.map((pr) => (
-                <a key={pr.number} className="kb-chip" href={pr.href}>
-                  #{pr.number}
-                </a>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function BugCard({ bug, laneLabel }: { bug: BugCardData; laneLabel: string }) {
-  return (
-    <article
-      className="kb-card kb-bug"
-      data-bug-id={bug.issue.number}
-      data-col={bug.col}
-      data-lane={bug.lane}
-    >
-      <div className="kb-story-top">
-        <div className="kb-story-main">
-          <div className="kb-card-lane">{laneLabel}</div>
-          <div className="kb-card-title">
-            <span className="kb-num">#{bug.issue.number}</span> {bug.issue.title}
-          </div>
-          <div className="kb-card-links">
-            <span className="kb-chip kb-chip-bug">Bug</span>
-            <a className="kb-chip" href={bug.issue.htmlUrl}>
-              Issue #{bug.issue.number}
-            </a>
-          </div>
-          <DeskFacts
-            num={null}
-            col={bug.col}
-            owner="unassigned"
-            prs={bug.linkedPrs.map((number) => ({ number }))}
-          />
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function Provenance({ from }: { from: "github" | "seat" | undefined }) {
-  if (from === "seat") return <span className="kb-chip kb-chip-note">seat-reported</span>;
-  return null;
-}
-
-function StatusOnlyCard({ card, laneLabel }: { card: StatusCard; laneLabel: string }) {
-  return (
-    <article
-      className="kb-card kb-status"
-      data-num={card.num}
-      data-seat={seatKeyOf(card.seat)}
-      data-col={card.col}
-      data-lane={card.lane}
-      data-status-card="true"
-      data-column-from="seat"
-    >
-      <div className="kb-card-lane">{laneLabel}</div>
-      <div className="kb-card-title">
-        <span className="kb-num">{card.num}</span> {card.title}
-      </div>
-      <Provenance from="seat" />
-      <DeskFacts
-        num={card.num}
-        col={card.col}
-        columnFrom="seat"
-        seat={card.seat}
-        note={card.note}
-        prs={[]}
-      />
-    </article>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* The view                                                            */
 /* ------------------------------------------------------------------ */
 
@@ -427,14 +118,11 @@ export function KanbanView() {
   const [verdicts, setVerdicts] = useState<ReviewVerdict[]>([]);
   const [runs, setRuns] = useState<WorkflowRun[]>([]);
   const [runsUnavailable, setRunsUnavailable] = useState(false);
-  const [stateFilter, setStateFilter] = useState<DeskFilter>("all");
-  const [seatFilter, setSeatFilter] = useState("all");
   const [mode, setMode] = useState<"pending" | "live" | "offline">("pending");
   const [stamp, setStamp] = useState<Stamp>({ kind: "bundled" });
   const [lane, setLane] = useState<Lane | "all">("all");
   const [claimOnly, setClaimOnly] = useState(false);
   const [calm, setCalm] = useState(false);
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
   const boardRef = useRef<HTMLDivElement>(null);
   /* The effect below closes over the first render. Later refreshes
    * must still lane cards against the snapshot on screen (the
@@ -627,16 +315,6 @@ export function KanbanView() {
     };
   };
 
-  const visibleStories = snapshot.stories.filter(
-    (story) =>
-      (lane === "all" || story.lane === lane) &&
-      (!claimOnly || freeStoryIds.has(story.id)),
-  );
-  /* Live mode ignores free-to-claim: every ledger story renders,
-   * with its subtask columns derived from GitHub. */
-  const liveStories = snapshot.stories.filter(
-    (story) => lane === "all" || story.lane === lane,
-  );
   const statusMap = useMemo(() => newestStatusByNum(statusReports), [statusReports]);
   const seatedSubs = useMemo(
     () =>
@@ -679,15 +357,15 @@ export function KanbanView() {
     storyDone += roll.done;
     storyTotal += roll.total;
   }
-  const { desk, deskLive, stateCounts } = useBuildDesk({
+  const { desk, deskLive } = useBuildDesk({
     live: mode === "live",
     subs: subtasks.filter((sub) => lane === "all" || sub.lane === lane),
     extras,
     lane,
     only: onlyCards,
     bugs: bugs.map((bug) => ({ id: `bug-${bug.issue.number}`, col: bug.col, lane: bug.lane })),
-    seatFilter,
-    stateFilter,
+    seatFilter: "all",
+    stateFilter: "all",
     pulls,
     verdicts,
     runs,
@@ -699,19 +377,6 @@ export function KanbanView() {
     statusOnlyHidden: onlyBoard.hidden,
     hiddenSeats: hiddenSeatLabels,
   });
-  /* In free-to-claim mode the matching stories render
-   * auto-expanded; outside it, expansion is the reader's own.
-   * Live mode never auto-expands: the button is hidden there. */
-  const openStories: ReadonlySet<string> =
-    claimOnly && mode !== "live" ? freeStoryIds : expanded;
-  const toggleStory = (id: string) =>
-    setExpanded((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-
   const LANE_FILTERS: { key: Lane | "all"; label: string }[] = [
     { key: "all", label: "All" },
     ...snapshot.lanes.map((l) => ({ key: l.id as Lane | "all", label: l.label })),
@@ -729,35 +394,15 @@ export function KanbanView() {
               : stampText(stamp, snapshot.asOf)}
         </span>
         <DeskLiveProvider value={deskLive}>
-        {mode === "live" ? (
-          <>
-            <DeskStrip
-              model={desk}
-              filtered={seatFilter !== "all" || stateFilter !== "all"}
-              onReset={() => {
-                setSeatFilter("all");
-                setStateFilter("all");
-              }}
-            />
-            <DeskFilters
-              stateFilter={stateFilter}
-              seatFilter={seatFilter}
-              seats={swimlanes.filter((seat) => seat.key !== "")}
-              counts={stateCounts}
-              onState={setStateFilter}
-              onSeat={setSeatFilter}
-            />
-          </>
-        ) : null}
+        {mode === "live" ? <DeskStrip model={desk} filtered={false} onReset={() => {}} /> : null}
         <p className="kb-sub">
           The handover work, as plain-English stories with their subtasks — what is
-          queued, blocked, being built, in review and done — for the people and agents
+          new, active, resolved and closed, with blocked as a tag — for the people and agents
           building Meridian.
         </p>
         <Gauges gaugeInfo={snapshot.gaugeInfo} calm={calm} />
-        <ProjectPanel stories={snapshot.stories} subtasks={subtasks} />
         <div className="kb-controls">
-          <div className="kb-seg" role="group" aria-label="Swimlane">
+          <div className="kb-seg" role="group" aria-label="Work lane">
             {LANE_FILTERS.map((filter) => {
               const counts = laneCountsFor(filter.key);
               return (
@@ -793,6 +438,20 @@ export function KanbanView() {
             </button>
           </div>
         </div>
+        <div ref={boardRef}>
+        <ProjectPanel
+          stories={snapshot.stories}
+          subtasks={subtasks}
+          lane={lane}
+          claimOnly={claimOnly}
+          freeIds={freeIds}
+          freeStoryIds={freeStoryIds}
+          extras={extras}
+          bugs={bugs}
+          statusCards={onlyCards}
+          live={mode === "live"}
+        />
+        </div>
         {mode === "live" ? (
           <p className="kb-count-note">
             Counts include the checked-in ledger plus the last 500 updated PRs
@@ -805,132 +464,6 @@ export function KanbanView() {
             {statusesUnavailable ? " · seat reports unavailable" : ""}
           </p>
         ) : null}
-        <div
-          className="kb-board"
-          ref={boardRef}
-          aria-label="Build board, all stories"
-        >
-          {mode === "pending" ? (
-            <>
-              <span className="kb-sr-only" role="status">
-                Checking GitHub…
-              </span>
-              {snapshot.columns.map((col) => (
-                <section key={col} className="kb-col" data-col={col} aria-hidden="true">
-                  <h2>{col}</h2>
-                  <div className="kb-skeleton-card" />
-                  <div className="kb-skeleton-card kb-skeleton-card--short" />
-                </section>
-              ))}
-            </>
-          ) : (
-            <section className="kb-swimlane" aria-label="All stories">
-              <div className="kb-swimlane-scroll">
-                <div className="kb-swimlane-cols">
-                  {snapshot.columns.map((col) => {
-                    const showCol = columnMatchesState(col, stateFilter);
-                    const storyMatchesAgent = (story: Story) =>
-                      seatFilter === "all" ||
-                      story.subtasks.some((id) => {
-                        const sub = subtasksById.get(id);
-                        return (
-                          sub &&
-                          (seatKeyOf(sub.seat) === seatFilter ||
-                            sub.owner.toLowerCase() === seatFilter)
-                        );
-                      });
-                    const colStories = (
-                      showCol ? (mode === "live" ? liveStories : visibleStories) : []
-                    ).filter(
-                      (story) => rollups.get(story.id)?.col === col && storyMatchesAgent(story),
-                    );
-                    const colExtras =
-                      mode === "live" && showCol
-                        ? extras.filter(
-                            (item) =>
-                              item.col === col &&
-                              (lane === "all" || item.lane === lane) &&
-                              (seatFilter === "all" || seatKeyOf(item.seat) === seatFilter),
-                          )
-                        : [];
-                    const extraNumbered = colExtras.filter((item) => !item.unnumbered);
-                    const extraUnnumbered = colExtras.filter((item) => item.unnumbered);
-                    const colBugs =
-                      mode === "live" && showCol && seatFilter === "all"
-                        ? bugs.filter(
-                            (bug) => bug.col === col && (lane === "all" || bug.lane === lane),
-                          )
-                        : [];
-                    const colStatus =
-                      mode === "live" && showCol
-                        ? onlyCards.filter(
-                            (card) =>
-                              card.col === col &&
-                              (seatFilter === "all" || seatKeyOf(card.seat) === seatFilter),
-                          )
-                        : [];
-                    const total =
-                      colStories.length + colExtras.length + colBugs.length + colStatus.length;
-                    return (
-                      <section
-                        key={col}
-                        className={`kb-col${total === 0 ? " kb-col-empty" : ""}`}
-                        data-col={col}
-                      >
-                        <h3>
-                          <span className="kb-col-name">{col}</span>
-                          <span className="kb-col-count"> · {total}</span>
-                        </h3>
-                        {colStories.map((story) => (
-                          <StoryCard
-                            key={story.id}
-                            story={story}
-                            laneLabel={laneLabel(story.lane)}
-                            rollup={
-                              rollups.get(story.id) as {
-                                col: Column;
-                                done: number;
-                                total: number;
-                              }
-                            }
-                            subtasks={story.subtasks
-                              .map((id) => subtasksById.get(id))
-                              .filter((sub): sub is Subtask => Boolean(sub))}
-                            open={openStories.has(story.id)}
-                            onToggle={() => toggleStory(story.id)}
-                            freeIds={freeIds}
-                          />
-                        ))}
-                        {extraNumbered.map((item) => (
-                          <LiveCard key={item.id} item={item} laneLabel={laneLabel(item.lane)} />
-                        ))}
-                        {extraUnnumbered.length > 0 ? (
-                          <p className="kb-group">Unnumbered</p>
-                        ) : null}
-                        {extraUnnumbered.map((item) => (
-                          <LiveCard key={item.id} item={item} laneLabel={laneLabel(item.lane)} />
-                        ))}
-                        {colStatus.map((card) => (
-                          <StatusOnlyCard
-                            key={card.num}
-                            card={card}
-                            laneLabel={laneLabel(card.lane)}
-                          />
-                        ))}
-                        {colBugs.map((bug) => (
-                          <BugCard key={bug.issue.number} bug={bug} laneLabel={laneLabel(bug.lane)} />
-                        ))}
-                        {total === 0 && stateFilter === "all" ? (
-                          <div className="kb-empty">Nothing here yet</div>
-                        ) : null}
-                      </section>
-                    );
-                  })}
-                </div>
-              </div>
-            </section>
-          )}
-        </div>
         </DeskLiveProvider>
         {mode === "live" &&
         hiddenExtras.branchOnly + hiddenExtras.closedUnmerged + hiddenExtras.olderDone > 0 ? (

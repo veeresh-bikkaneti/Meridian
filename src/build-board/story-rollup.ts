@@ -16,6 +16,12 @@
  *     Backlog + Blocked stays Backlog + flag: not started.
  *  7. otherwise (all Backlog, or Backlog + Blocked) -> Backlog
  *
+ * Ratified precedence (council addendum, 2026-12-19):
+ * InReview+Blocked = In review + flag; Backlog+Blocked =
+ * Backlog + flag; Done+Blocked = Blocked; empty = Backlog
+ * "no tasks"; Done+Backlog = In progress (remaining work).
+ * Blocked outranks Done only; the flag carries the rest.
+ *
  * The column is always derived here, never stored or dragged;
  * the card carries the composition badge and blocked flag so
  * a mixed story never reads as uniformly in its column.
