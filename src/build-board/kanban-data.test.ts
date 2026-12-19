@@ -227,6 +227,7 @@ describe("loadSnapshot (schema v2)", () => {
         "opera-reviews": "TD-18",
         "edge-reviews": "TD-21",
         "edge-builds": "TD-22",
+        "chrome-builds": "TD-23",
       },
     );
     assert.deepEqual(
@@ -341,20 +342,21 @@ describe("loadSnapshot (schema v2)", () => {
         "edge-builds.claim-751": "TD-22.1",
         "edge-builds.build-board": "TD-22.2",
         "edge-builds.seat-registry": "TD-22.3",
+        "chrome-builds.board-done-sync-2026-12-19": "TD-23.1",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
     assert.equal(new Set(nums).size, nums.length);
     const navCure = snap.subtasks.find((s) => s.id === "prod-live.nav-dropdown-cure");
     assert.equal(navCure?.owner, "chrome");
-    assert.equal(navCure?.col, "In progress");
+    assert.equal(navCure?.col, "Done"); // #759 merged 2026-12-18
     assert.deepEqual(
       navCure?.prs.map((pr) => [pr.number, pr.role]),
       [[759, "closes"]],
     );
     const claim = snap.subtasks.find((s) => s.id === "edge-builds.claim-751");
     assert.equal(claim?.owner, "edge");
-    assert.equal(claim?.col, "In review");
+    assert.equal(claim?.col, "Done"); // #751 merged 2026-12-18
     assert.deepEqual(
       claim?.prs.map((pr) => [pr.number, pr.role]),
       [

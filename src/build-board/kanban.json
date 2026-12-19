@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-14",
-  "mainSha": "45d39930f30789201eee7afe883eca502dc7d8eb",
+  "asOf": "2026-12-19",
+  "mainSha": "d4ec712302999f4ff3f1b6d6814e808bbe14687c",
   "sources": [
     "handover-docs/HANDOVER.md",
     "handover-docs/plan/",
@@ -429,8 +429,8 @@
         "prod-live.pwa-update-pill-discovery"
       ],
       "rollup": {
-        "col": "In progress",
-        "done": 11,
+        "col": "Backlog",
+        "done": 18,
         "total": 21
       }
     },
@@ -460,7 +460,7 @@
       ],
       "rollup": {
         "col": "In progress",
-        "done": 5,
+        "done": 6,
         "total": 14
       }
     },
@@ -539,8 +539,8 @@
         "duckduck-reviews.review-741"
       ],
       "rollup": {
-        "col": "In review",
-        "done": 0,
+        "col": "Done",
+        "done": 1,
         "total": 1
       }
     },
@@ -556,8 +556,8 @@
         "edge-reviews.review-741"
       ],
       "rollup": {
-        "col": "In review",
-        "done": 0,
+        "col": "Done",
+        "done": 1,
         "total": 1
       }
     },
@@ -575,9 +575,26 @@
         "edge-builds.seat-registry"
       ],
       "rollup": {
-        "col": "In review",
-        "done": 0,
+        "col": "Backlog",
+        "done": 2,
         "total": 3
+      }
+    },
+    {
+      "id": "chrome-builds",
+      "num": "TD-23",
+      "lane": "tech-debt",
+      "title": "chrome builds: who built what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the chrome prefix and owner, so build ownership is visible on /kanban and /board.",
+      "prompts": [],
+      "subtasks": [
+        "chrome-builds.board-done-sync-2026-12-19"
+      ],
+      "rollup": {
+        "col": "In progress",
+        "done": 0,
+        "total": 1
       }
     }
   ],
@@ -3314,7 +3331,7 @@
       "story": "prod-grow",
       "title": "Field Instruments and Maps: read maps and use field tools for the nature competition",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "unassigned",
@@ -3333,7 +3350,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Hidden field-maps MVP merged in PR #716 (2026-12-16), hidden until released: players cannot open it yet.",
+      "evidence": "Hidden field-maps MVP merged in PR #716 (2026-12-16), hidden until released: players cannot open it yet. Done sync 2026-12-19: #716 merged 2026-12-16 (1b676238).",
       "v1": {
         "index": 56,
         "id": "field-maps",
@@ -3907,7 +3924,7 @@
       "story": "prod-live",
       "title": "[chrome] Ring label beside its X, far-ring words, one world (no duplicated map)",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -3931,7 +3948,7 @@
       "branches": [
         "fix/ring-label-world-clamp"
       ],
-      "evidence": "Owner screenshot 2026-12-17: 12,788 km miss label over US west coast, X over Arabia, world duplicated. Triage council priced label anchor + far-ring words + world clamp; owner tapped fix now. In progress in PR #752; clue-above-fold mockup and pair placement are separate lanes."
+      "evidence": "Owner screenshot 2026-12-17: 12,788 km miss label over US west coast, X over Arabia, world duplicated. Triage council priced label anchor + far-ring words + world clamp; owner tapped fix now. In progress in PR #752; clue-above-fold mockup and pair placement are separate lanes. Done sync 2026-12-19: #752 merged 2026-12-18 (79cd8e0c)."
     },
     {
       "id": "prod-live.nav-dropdown-cure",
@@ -3939,7 +3956,7 @@
       "story": "prod-live",
       "title": "[chrome] FW-09.16 navbar dropdown cure: one NavBar config, overlay panels (#756)",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -3968,7 +3985,7 @@
       "branches": [
         "fix/nav-dropdown-756"
       ],
-      "evidence": "Owner approved overlay mockup 2026-12-18. Cure: one NavBar config + NavDropdown overlay for Home/default/drawer, bespoke+default split deleted, dead #map-games fixed, keyed CSS-anchored panels, negative-first unit+e2e (switch both orders, zero hero movement, parity 1280/390). Draft PR #759, ready for review; firefox reviews."
+      "evidence": "Owner approved overlay mockup 2026-12-18. Cure: one NavBar config + NavDropdown overlay for Home/default/drawer, bespoke+default split deleted, dead #map-games fixed, keyed CSS-anchored panels, negative-first unit+e2e (switch both orders, zero hero movement, parity 1280/390). Draft PR #759, ready for review; firefox reviews. Done sync 2026-12-19: #759 merged 2026-12-18 (e2aa4591)."
     },
     {
       "id": "prod-live.nav-journal-about-scroll",
@@ -3976,7 +3993,7 @@
       "story": "prod-live",
       "title": "[chrome] FW-09.17 JOURNAL/ABOUT reach their section from every page",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -4001,7 +4018,7 @@
       "branches": [
         "fix/nav-journal-about-scroll"
       ],
-      "evidence": "Owner bug 2026-12-18 screenshot: /#home-journal at top, JOURNAL pill lit. Measured every full-nav route 1280/390: non-Home JOURNAL/ABOUT + direct hash -> shell pushed #home, scrollY 0, section 2625-3890px below, pill current. Cure: shell never pushes #home over home-section hash; Home scrolls to section on arrival/hashchange with settle re-land; pill lights only while section in view. Negative e2e board/credits/flags + direct hash + pill truth + Back; sabotage red."
+      "evidence": "Owner bug 2026-12-18 screenshot: /#home-journal at top, JOURNAL pill lit. Measured every full-nav route 1280/390: non-Home JOURNAL/ABOUT + direct hash -> shell pushed #home, scrollY 0, section 2625-3890px below, pill current. Cure: shell never pushes #home over home-section hash; Home scrolls to section on arrival/hashchange with settle re-land; pill lights only while section in view. Negative e2e board/credits/flags + direct hash + pill truth + Back; sabotage red. Done sync 2026-12-19: #761 merged 2026-12-18 (fbf5f4cb)."
     },
     {
       "id": "prod-live.detective-resumed-case-signal",
@@ -4009,7 +4026,7 @@
       "story": "prod-live",
       "title": "[chrome] FW-09.18 resumed detective case announces guesses on map",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -4032,7 +4049,7 @@
       "branches": [
         "fix/detective-stale-overlay"
       ],
-      "evidence": "Owner bug 2026-12-18: case not started but map shows lines/pins. Measured sources fresh/next/discard=0, reload/deck-switch resume by design; root silent resume. Cure case-source slot announces resumed guesses; negative e2e sources empty + line truth, sabotage red."
+      "evidence": "Owner bug 2026-12-18: case not started but map shows lines/pins. Measured sources fresh/next/discard=0, reload/deck-switch resume by design; root silent resume. Cure case-source slot announces resumed guesses; negative e2e sources empty + line truth, sabotage red. Done sync 2026-12-19: #762 merged 2026-12-18 (72af1b01)."
     },
     {
       "id": "prod-live.skip-tour-rules-truth",
@@ -4040,7 +4057,7 @@
       "story": "prod-live",
       "title": "[chrome] FW-09.19 Skip-tour clear of hamburger + detective rules truth",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -4066,7 +4083,7 @@
       "branches": [
         "fix/skip-tour-rules-truth"
       ],
-      "evidence": "Owner tap 2026-12-18 council 80/20 fix 1: Skip-tour pill covered hamburger (PLAY unreachable 390); rules copy 5/1 vs 6/3 and unlock promise false at max clues. Cure: skip below --header-height; one detectiveRulesLine(config) shelf+case; locked-card note per position. Negative e2e hamburger tap tour visible; unit per band + sabotage red."
+      "evidence": "Owner tap 2026-12-18 council 80/20 fix 1: Skip-tour pill covered hamburger (PLAY unreachable 390); rules copy 5/1 vs 6/3 and unlock promise false at max clues. Cure: skip below --header-height; one detectiveRulesLine(config) shelf+case; locked-card note per position. Negative e2e hamburger tap tour visible; unit per band + sabotage red. Done sync 2026-12-19: #763 merged 2026-12-19 (51774ea1)."
     },
     {
       "id": "prod-live.scout-minzoom-crash",
@@ -4074,7 +4091,7 @@
       "story": "prod-live",
       "title": "[duckduck] FW-09.20 fix scout minZoom crash",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "duckduck",
@@ -4098,7 +4115,7 @@
       "branches": [
         "fix/duckduck-scout-minzoom-crash"
       ],
-      "evidence": "Crash reports 2026-12-18 (build fbf5f4cb, scout, desktop Chrome): minZoom below MapLibre's -2 floor when the map container is hidden/collapsed during a transition. Cure clamps worldFillZoom to [-2, 19] and sanitizes unusable container dimensions; negative-first tests cover zero, tiny, negative and non-finite sizes. FW-09.18 and FW-09.19 were already claimed by open PRs #762 and #763, so this claim uses FW-09.20.",
+      "evidence": "Crash reports 2026-12-18 (build fbf5f4cb, scout, desktop Chrome): minZoom below MapLibre's -2 floor when the map container is hidden/collapsed during a transition. Cure clamps worldFillZoom to [-2, 19] and sanitizes unusable container dimensions; negative-first tests cover zero, tiny, negative and non-finite sizes. FW-09.18 and FW-09.19 were already claimed by open PRs #762 and #763, so this claim uses FW-09.20. Done sync 2026-12-19: #764 merged 2026-12-18 (73e17fc2).",
       "v1": {
         "index": 83,
         "id": "scout-minzoom-crash",
@@ -4112,7 +4129,7 @@
       "story": "prod-live",
       "title": "[chrome] FW-09.21 PWA update pill discovers deploys at boot",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -4136,7 +4153,7 @@
       "branches": [
         "fix/pwa-update-pill-discovery"
       ],
-      "evidence": "Owner bug 2026-12-18: PWA update pill not showing. Live sw.js stamped + flag true measured; root no boot registration.update() (hourly/visibility/24h-throttle only) + installing-at-register race untracked + pwa.spec in no CI job. Cure boot poll, updateViaCache none, track installing; negative unit red->36/36, e2e boot-discovery + e2e-pwa job. FW-09.19 claimed by open #763, FW-09.20 merged #764, so FW-09.21."
+      "evidence": "Owner bug 2026-12-18: PWA update pill not showing. Live sw.js stamped + flag true measured; root no boot registration.update() (hourly/visibility/24h-throttle only) + installing-at-register race untracked + pwa.spec in no CI job. Cure boot poll, updateViaCache none, track installing; negative unit red->36/36, e2e boot-discovery + e2e-pwa job. FW-09.19 claimed by open #763, FW-09.20 merged #764, so FW-09.21. Done sync 2026-12-19: #765 merged 2026-12-19 (3b928f79)."
     },
     {
       "id": "prod-live.pity-narrow-the-field",
@@ -4519,7 +4536,7 @@
       "story": "duckduck-reviews",
       "title": "duckduck: review #741 FW-09.10 Holmes & Watson pair",
       "lane": "tech-debt",
-      "col": "In review",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "duckduck",
@@ -4543,7 +4560,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Review claimed 2026-12-17 under the seat review rule: duckduck is reviewing PR #741 (FW-09.10 Holmes & Watson pair). The board PR that adds this card is linked closes; PR #741 is linked ref.",
+      "evidence": "Review claimed 2026-12-17 under the seat review rule: duckduck is reviewing PR #741 (FW-09.10 Holmes & Watson pair). The board PR that adds this card is linked closes; PR #741 is linked ref. Done sync 2026-12-19: #755 merged 2026-12-18 (2c80afd5).",
       "v1": {
         "index": 82,
         "id": "review-741",
@@ -4557,7 +4574,7 @@
       "story": "edge-builds",
       "title": "edge: build/cure #751 seat swimlanes",
       "lane": "tech-debt",
-      "col": "In review",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "edge",
@@ -4584,7 +4601,7 @@
         "feat/kanban-seat-swimlanes",
         "chore/edge-claim-751"
       ],
-      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319f, cure rounds through head 9f7ef8cf7557f7addd9ffbb46e5a4c695ec215af; joined-compound and generic-kin seat-mint cure on top of that head — third-party re-review + blackbox owed on the cure head. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. v1 index 78 (80 collided TD-19.2 on main after #753/#755; #758 TD-21.1=79). Draft, not merge-ready; this ledger lands before #751.",
+      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319f, cure rounds through head 9f7ef8cf7557f7addd9ffbb46e5a4c695ec215af; joined-compound and generic-kin seat-mint cure on top of that head — third-party re-review + blackbox owed on the cure head. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. v1 index 78 (80 collided TD-19.2 on main after #753/#755; #758 TD-21.1=79). Draft, not merge-ready; this ledger lands before #751. Done sync 2026-12-19: #751 merged 2026-12-18 (aaf7b95a).",
       "v1": {
         "index": 78,
         "id": "edge-claim-751",
@@ -4598,7 +4615,7 @@
       "story": "edge-reviews",
       "title": "edge: review #741 Holmes & Watson pair",
       "lane": "tech-debt",
-      "col": "In review",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "edge",
@@ -4624,7 +4641,7 @@
       "branches": [
         "chore/edge-review-741"
       ],
-      "evidence": "In review (2026-12-18): edge claimed review of #741 on owner order 2026-12-18; reviewing head b571d4c7f13199e032b7567faf0edd2d846f1ec7, builder firefox, draft. Edge did not build #741. Review verdict pending on exact head; merge is owner word.",
+      "evidence": "In review (2026-12-18): edge claimed review of #741 on owner order 2026-12-18; reviewing head b571d4c7f13199e032b7567faf0edd2d846f1ec7, builder firefox, draft. Edge did not build #741. Review verdict pending on exact head; merge is owner word. Done sync 2026-12-19: #758 merged 2026-12-18 (5bb92a3a).",
       "v1": {
         "index": 79,
         "id": "edge-review-741",
@@ -4638,7 +4655,7 @@
       "story": "edge-builds",
       "title": "edge: build Azure board (taskboard, dashboard, rules)",
       "lane": "tech-debt",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "edge",
@@ -4666,7 +4683,7 @@
           "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/build-board-azure"
         }
       ],
-      "evidence": "Claimed 2026-12-18 on owner word: full Azure board epic, mockup approved. Phase 1 reconciles 24 stories / 104 tasks, seat lanes x New/Active/Resolved/Closed visible offline and live, dashboard and rules.",
+      "evidence": "Claimed 2026-12-18 on owner word: full Azure board epic, mockup approved. Phase 1 reconciles 24 stories / 104 tasks, seat lanes x New/Active/Resolved/Closed visible offline and live, dashboard and rules. Done sync 2026-12-19: #766 merged 2026-12-19 (d4ec7123).",
       "v1": {
         "index": 84,
         "id": "build-board",
@@ -4704,6 +4721,37 @@
         "title": "edge: seat registry and issues/sub-issues migration",
         "dep": ""
       }
+    },
+    {
+      "id": "chrome-builds.board-done-sync-2026-12-19",
+      "num": "TD-23.1",
+      "story": "chrome-builds",
+      "title": "[chrome] TD-23.1 board Done sync for merged cards",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [
+        "src/build-board/kanban.json"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: third-party [review] APPROVE + blackbox pass + council clear on exact head, CI green; merge is owner word.",
+      "prs": [
+        {
+          "number": 768,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/768"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "chore/chrome-board-done-sync-2026-12-19"
+      ],
+      "evidence": "Claimed 2026-12-19 after #766 merged: flip every card whose closes PR merged (FW-09.15-21, FW-10.9, TD-20.1, TD-21.1, TD-22.1, TD-22.2), recompute rollups, refresh asOf/mainSha. This card flips Done only when #768 merges."
     }
   ]
 }
