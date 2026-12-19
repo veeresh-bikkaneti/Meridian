@@ -223,12 +223,21 @@ function cssImports(cssText: string): string[] {
  * flex/grid/grid-auto-rows/columns derivations included),
  * container-type:size and container shorthand size,
  * -webkit-mask-box-image(-source) other than none,
- * a :focus-within ancestor hiding kill (opacity/visibility/
- * display/mask/filter/etc on any :focus-within selector —
- * plain ancestor rules and focus-within lift/ring shapes stay
- * residual/shipped), a ::before/::after overlay (content +
- * fixed, or absolute on a broad/ancestor base, covering inset,
- * unless provably behind + non-interactive),
+ * an ancestor state kill (any :focus-within/:hover/:active/
+ * :target selector — hovering/focusing the host states every
+ * ancestor — scanned with only bounded exemptions: small-px
+ * translate, <=15deg rotate, 0.9-1.25 scale, brightness filter,
+ * visible outline; shipped board-card lift / why-learn ring /
+ * button press shapes pass, scale(0)/var() forms fail closed),
+ * a plain named-ancestor kill (body/html/main/:root/.app/
+ * .detective-bench/.detective-screen subject, same bounded
+ * scan: content-visibility/contain/visibility-collapse/
+ * opacity/display/transform kills; shipped body/bench shapes
+ * pass), a ::before/::after overlay aggregated per selector
+ * across rules/sheets (content + fixed/absolute + covering
+ * inset incl. logical/var/negative forms, full/huge/min size,
+ * or scale blow-up, unless provably behind + non-interactive
+ * or a named shipped-decor selector),
  * -webkit-opacity <50%,
  * size/paint containment, mask-border, opacity <50%, zoom <1,
  * outline width <1px, any @import not provably scanned (parser-
@@ -445,9 +454,10 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         }
         return null;
       }
-      if (name === "content-visibility"
-        && arr(v.value).some((t) => str(rec(rec(t).value).value).toLowerCase() === "hidden")) {
-        return "content-visibility:hidden hides the host";
+      if (name === "content-visibility") {
+        const idents = arr(v.value).map((t) => str(rec(rec(t).value).value).toLowerCase()).filter(Boolean);
+        return idents.length === 1 && ["auto", "visible"].includes(idents[0]) ? null
+          : "content-visibility:hidden hides the host (or unparsed form fails closed)";
       }
       if (name === "zoom") {
         const tok = rec(arr(v.value)[0]);
@@ -458,7 +468,9 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
           ? null : "zoom shrinks the host (or unparsed zoom fails closed)";
       }
       if (name === "contain" || name === "clip") {
-        const idents = arr(v.value).map((t) => str(rec(rec(t).value).value).toLowerCase()).filter(Boolean);
+        const idents = arr(v.value)
+          .filter((t) => str(rec(rec(t).value).type) === "ident")
+          .map((t) => str(rec(rec(t).value).value).toLowerCase()).filter(Boolean);
         const benign = name === "clip"
           ? idents.length === 1 && idents[0] === "auto"
           : idents.length > 0 && idents.every((i) => ["none", "layout", "style"].includes(i));
@@ -658,15 +670,15 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       default: return null;
     }
   };
-  const suspect = (sel: string, ignoreFocusWithin = false): boolean => {
-    // :focus-within ancestor kill (edge 7872211370 P1.3):
-    // body/main/html/:root/.app/.detective-bench:focus-within
-    // hides the host exactly when focus lands in it. Any
-    // :focus-within selector is scanned, but the scan loop
-    // applies only hiding kills to focus-within-only rules
-    // (shipped .board-card lift / .why-learn-card ring pass);
-    // plain ancestor rules stay a documented residual.
-    if (!ignoreFocusWithin && /:focus-within\b/i.test(sel)) return true;
+  // Ancestor state pseudos (opera 7872625058 P1.1/P1.2):
+  // focusing/hovering/pressing the host states every ancestor,
+  // and :target can name one. Any such selector is scanned; the
+  // scan loop applies boundedKill (small lift/press/ring shapes
+  // pass, hiding/transform kills fail closed) instead of the
+  // old blanket transform exemption.
+  const stateRe = /:(focus-within|hover|active|target)\b/i;
+  const suspect = (sel: string, ignoreState = false): boolean => {
+    if (!ignoreState && stateRe.test(sel)) return true;
     // :has anywhere — any compound, class/id-qualified, nested
     // in :where — is suspect before every exemption (edge
     // 7870028597 P1.1/P1.2): the subject is an ancestor keyed
@@ -759,6 +771,123 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     if (/\[(tabindex|class|role|aria-label|data-(testid|moment|surface|speaking|motion-live))/i.test(last)) return true;
     return /^(div|\*)?(:[a-z-]+)*$/i.test(bare) && !/^:(root|host)\b/i.test(bare);
   };
+  const declName = (d: Decl): string => d.property === "unparsed"
+    ? str(rec(rec(d.value).propertyId).property)
+    : d.property === "custom" ? str(rec(d.value).name).toLowerCase()
+    : d.property;
+  // Last compound, combinators split outside []/()/quotes.
+  const lastCompound = (sel: string): string => {
+    let cur = "";
+    let depth = 0;
+    let quote = "";
+    for (let i = 0; i < sel.length; i++) {
+      const ch = sel[i];
+      if (ch === "\\" && i + 1 < sel.length) { cur += ch + sel[++i]; continue; }
+      if (quote) { cur += ch; if (ch === quote) quote = ""; continue; }
+      if (ch === '"' || ch === "'") { quote = ch; cur += ch; continue; }
+      if (ch === "[" || ch === "(") depth++;
+      if (ch === "]" || ch === ")") depth--;
+      if (depth === 0 && /[\s>+~]/.test(ch)) { cur = ""; continue; }
+      cur += ch;
+    }
+    return cur;
+  };
+  // Plain named ancestors (opera 7872625058 P1.4): the subject
+  // is a known wrapper of the host, so containment/visibility/
+  // opacity/display kills on it hide the host with no state
+  // pseudo needed. Qualified forms (body.foo, main#app) count;
+  // :has/state subjects are handled by their own paths.
+  const namedAncestorRe = /^(body|html|main|:root|\.app|\.detective-bench|\.detective-screen)([.#[:]|$)/i;
+  const plainAncestor = (sel: string): boolean =>
+    !stateRe.test(sel) && !/:has\b/i.test(sel) && !/::(before|after)\b/i.test(sel)
+    && namedAncestorRe.test(lastCompound(sel));
+  const namedStateAncestor = (sel: string): boolean =>
+    stateRe.test(sel) && namedAncestorRe.test(lastCompound(sel));
+  // Bounded kill scan for state/plain-ancestor rules: every
+  // killReason kill applies, except the shipped lift/press/ring
+  // shapes, bounded — small-px translate (board-card -2px,
+  // atlas-card -4px), <=15deg rotate (icon -12deg), 0.9-1.25
+  // scale (press 0.965, plush 1.18), brightness-only filter,
+  // visible outline (why-learn ring). var()/unparsed forms of
+  // the transform family fail closed. Overflow alone passes
+  // (shipped bench/scroll-lock); the state overflow+size combo
+  // is checked in the scan loop.
+  const smallPx = (x: unknown): boolean => {
+    const o = rec(x);
+    if (o.type === "dimension") {
+      const dim = rec(o.value);
+      const n = Number(dim.value);
+      return n === 0 || (dim.unit === "px" && Math.abs(n) <= 8);
+    }
+    if (o.type === "length-percentage") return smallPx(o.value);
+    if (o.type === "value") return smallPx({ type: "dimension", value: o.value });
+    return false;
+  };
+  const smallAngle = (x: unknown): boolean => {
+    const o = rec(x);
+    const n = Number(o.value);
+    if (!Number.isFinite(n)) return false;
+    const deg = o.type === "deg" ? n : o.type === "rad" ? n * 180 / Math.PI
+      : o.type === "turn" ? n * 360 : o.type === "grad" ? n * 0.9 : Number.NaN;
+    return Math.abs(deg) <= 15;
+  };
+  const boundedScale = (x: unknown): boolean => {
+    const o = rec(x);
+    return o.type === "number" && Number(o.value) >= 0.9 && Number(o.value) <= 1.25;
+  };
+  const boundedKill = (d: Decl, namedState: boolean): string | null => {
+    const name = declName(d);
+    const v = rec(d.value);
+    if (name.startsWith("overflow")) return null;
+    if (name === "color" && d.property === "unparsed") {
+      // Shipped hover/body colour is var(--token); only a named
+      // ancestor in a state rule fails closed (ring currentColor).
+      return namedState ? "unparsed/var() color on a named ancestor state rule fails closed" : null;
+    }
+    if (d.property === "transform") {
+      const ok = arr(d.value).every((f) => {
+        const fn = rec(f);
+        const arg = fn.value;
+        switch (str(fn.type)) {
+          case "translateX": case "translateY": case "translateZ":
+            return smallPx(arg);
+          case "translate": case "translate3d":
+            return arr(arg).every(smallPx);
+          case "rotate": case "rotateX": case "rotateY": case "rotateZ":
+            return smallAngle(arg);
+          case "scale": case "scale3d":
+            return arr(arg).every(boundedScale);
+          case "scaleX": case "scaleY": case "scaleZ":
+            return boundedScale(arg);
+          default: return false;
+        }
+      });
+      return ok ? null : "unbounded transform on a state/ancestor rule can hide the host";
+    }
+    if (d.property === "translate") {
+      return d.value === "none" || [v.x, v.y, v.z].every((x) => x === undefined || smallPx(x))
+        ? null : "unbounded translate on a state/ancestor rule can move the host away";
+    }
+    if (d.property === "scale") {
+      return d.value === "none" || [v.x, v.y].every((x) => x === undefined || boundedScale(x))
+        ? null : "unbounded scale on a state/ancestor rule can shrink the host away";
+    }
+    if (d.property === "rotate") {
+      return d.value === "none" || smallAngle(v.angle)
+        ? null : "unbounded rotate on a state/ancestor rule can turn the host away";
+    }
+    if (d.property === "filter") {
+      const ok = v.type === "none" || (v.type === "filters" && arr(v.value).every((f) => {
+        const fn = rec(f);
+        const inner = rec(fn.value);
+        return fn.type === "brightness"
+          && ((inner.type === "number" && Number(inner.value) >= 0.5)
+            || (inner.type === "percentage" && Number(inner.value) >= 0.5));
+      }));
+      return ok ? null : "filter on a state/ancestor rule can fade/blur the host away";
+    }
+    return killReason(d);
+  };
   // Overflow+definite-size combo (edge 7871440920 P1.4, widened
   // edge 7871761183 P1.1/P1.5): the broad-selector overflow
   // exemption below (shipped body scroll-lock) composed with a
@@ -831,6 +960,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   // exemption from aggregation, exact selectors only — any other
   // suspect clipping overflow aggregates and fails closed.
   const scrollLocks = new Set(["body:has(.home-v5)", "body:has(.why-learn-screen)"]);
+  const pseudoAgg = new Map<string, Map<string, Decl>>();
   for (const [i, sheet] of sheets.entries()) {
     // Parser-based @import gate (edge 7859365437 P1.2): an import
     // passes only if provably scanned — a relative path resolving
@@ -856,92 +986,141 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       }
     }
     for (const rule of parseCssRules(sheet)) {
-      // Pseudo-element overlay (edge 7872211370 P1.4):
-      // ::before/::after with content + covering inset +
-      // fixed (any base) or absolute on a broad/ancestor base
-      // covers the figures and blocks tap. Provably behind +
-      // non-interactive (shipped .mode-screen::before:
-      // z-index:-1 and pointer-events:none) and classed
-      // absolute shapes (shipped .hv5-stretch::after) pass.
-      const overlaySel = rule.selectors.find((sel) => {
-        const lastCompound = sel.match(/(?:^|[\s>+~])([^\s>+~]+)$/)?.[1] ?? sel;
-        if (!/::(before|after)\b/i.test(lastCompound)) return false;
-        const decl = (name: string) => rule.raw.find((d) =>
-          d.property === name
-          || (d.property === "custom" && str(rec(d.value).name).toLowerCase() === name)
-          || (d.property === "unparsed"
-            && str(rec(rec(d.value).propertyId).property) === name));
-        const content = decl("content");
-        if (!content) return false;
-        if (content.property === "custom"
-          && arr(rec(content.value).value).every((t) =>
-            ["none", "normal"].includes(str(rec(rec(t).value).value).toLowerCase()))) return false;
-        const pos = decl("position");
-        const posType = pos?.property === "position" ? str(rec(pos.value).type)
-          : pos ? "fixed" : "";
-        if (posType !== "fixed" && posType !== "absolute") return false;
-        const side = (x: unknown): { zero: boolean; full: boolean } => {
-          const o = rec(x);
-          if (o.type !== "length-percentage") return { zero: false, full: false };
-          const inner = rec(o.value);
-          if (inner.type === "percentage") {
-            const n = Number(inner.value);
-            return { zero: n === 0, full: n >= 1 };
-          }
-          const dim = rec(inner.value);
-          const n = Number(dim.value);
-          return { zero: n === 0, full: ["vw", "vh", "svw", "svh", "dvw", "dvh"].includes(str(dim.unit)) && n >= 100 };
-        };
-        const inset = decl("inset");
-        const iv = rec(inset?.value);
-        const cover = (inset !== undefined && inset.property === "inset"
-            && ["top", "right", "bottom", "left"].every((k) => side(iv[k]).zero))
-          || (side(rec(decl("top")?.value)).zero && side(rec(decl("left")?.value)).zero
-            && ((side(rec(decl("right")?.value)).zero && side(rec(decl("bottom")?.value)).zero)
-              || (side(rec(decl("width")?.value)).full && side(rec(decl("height")?.value)).full)));
-        if (!cover) return false;
-        const z = rec(decl("z-index")?.value);
-        const pe = decl("pointer-events");
-        const behind = z.type === "integer" && Number(z.value) < 0
-          && pe?.property === "custom"
-          && arr(rec(pe.value).value).some((t) =>
-            str(rec(rec(t).value).value).toLowerCase() === "none");
-        if (behind) return false;
-        if (posType === "fixed") return true;
-        const classes = [...lastCompound.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
-        const el = lastCompound.match(/^([a-z][a-z0-9-]*)/i)?.[1].toLowerCase();
-        return classes.length === 0
-          || classes.some((c) => hostClasses.has(c) || c === "app" || c === "detective-bench")
-          || ["div", "body", "html", "main"].includes(el ?? "");
-      });
-      if (overlaySel) return `pseudo-element overlay covers the host/ring (${overlaySel})`;
-      if (!rule.selectors.some((sel) => suspect(sel))) continue;
-      // Focus-within-only rules: hiding kills only (P1.3) —
-      // outline/transform lift/ring shapes are not ancestor
-      // kills; everything else in killProps fails closed.
-      const focusWithinOnly = !rule.selectors.some((sel) => suspect(sel, true));
-      const hidingKill = (d: Decl): boolean => {
-        const name = d.property === "unparsed"
-          ? str(rec(rec(d.value).propertyId).property)
-          : d.property === "custom" ? str(rec(d.value).name).toLowerCase()
-          : d.property;
-        return !/^(outline|transform|translate|scale|rotate)/.test(name);
-      };
-      if (clipSel === null && rule.raw.some(overflowClip)
-        && !rule.selectors.every((sel) => scrollLocks.has(sel))) clipSel = rule.selectors.join(", ");
-      if (sizeSel === null && rule.raw.some(definiteSize)) sizeSel = rule.selectors.join(", ");
+      // Pseudo-overlay aggregation (opera 7872625058 P1.3):
+      // collect ::before/::after declarations per exact selector
+      // across rules/sheets (split cascade), evaluated after the
+      // sheet loop. Later wins; !important beats normal.
+      for (const sel of rule.selectors) {
+        if (!/::(before|after)\b/i.test(lastCompound(sel))) continue;
+        let agg = pseudoAgg.get(sel);
+        if (!agg) { agg = new Map(); pseudoAgg.set(sel, agg); }
+        for (const d of rule.raw) {
+          const prev = agg.get(declName(d));
+          if (!prev || d.important || !prev.important) agg.set(declName(d), d);
+        }
+      }
+      const fullSuspect = rule.selectors.some((sel) => suspect(sel, true));
+      const stateSuspect = rule.selectors.some((sel) => stateRe.test(sel));
+      const plainSuspect = rule.selectors.some(plainAncestor);
+      if (!fullSuspect && !stateSuspect && !plainSuspect) continue;
+      if (fullSuspect) {
+        if (clipSel === null && rule.raw.some(overflowClip)
+          && !rule.selectors.every((sel) => scrollLocks.has(sel))) clipSel = rule.selectors.join(", ");
+        if (sizeSel === null && rule.raw.some(definiteSize)) sizeSel = rule.selectors.join(", ");
+      } else if (stateSuspect && rule.raw.some(overflowClip) && rule.raw.some(definiteSize)) {
+        return `state-rule overflow + definite size clips the host/ring (${rule.selectors.join(", ")})`;
+      }
+      const namedState = rule.selectors.some(namedStateAncestor);
       for (const d of rule.raw) {
-        // Overflow blast radius: shipped body:has(...) scroll-lock
-        // is suspect via :has but cannot clip the host ring; only
-        // a selector naming the host can (broad div overflow is a
-        // TD-04.6 (k) residual).
-        if (d.property.startsWith("overflow")
-          && !rule.selectors.some((sel) => /pair-host|\[(class|data-testid|aria-label)/i.test(sel))) continue;
-        if (focusWithinOnly && !hidingKill(d)) continue;
-        const kill = killReason(d);
-        if (kill) return `${kill} (${rule.selectors.join(", ")})`;
+        if (fullSuspect) {
+          // Overflow blast radius: shipped body:has(...) scroll-lock
+          // is suspect via :has but cannot clip the host ring; only
+          // a selector naming the host can (broad div overflow is a
+          // TD-04.6 (k) residual).
+          if (d.property.startsWith("overflow")
+            && !rule.selectors.some((sel) => /pair-host|\[(class|data-testid|aria-label)/i.test(sel))) continue;
+          const kill = killReason(d);
+          if (kill) return `${kill} (${rule.selectors.join(", ")})`;
+        } else {
+          const kill = boundedKill(d, namedState);
+          if (kill) return `${kill} (${rule.selectors.join(", ")})`;
+        }
       }
     }
+  }
+  // Pseudo-element overlay verdict on the aggregated decls:
+  // content + fixed/absolute (unparsed position fails closed) +
+  // covering inset (physical/logical, zero/negative/var sides),
+  // full/huge/min size in both axes, or a scale blow-up — on ANY
+  // base, classed included. Provably behind + non-interactive
+  // (shipped .mode-screen::before, .why-learn-screen::after) and
+  // the named shipped-decor selectors pass; every other classed
+  // absolute cover fails closed.
+  const shippedDecor = new Set([".atlas-bg::before", ".atlas-bg::after",
+    ".home-v5 .hv5-stretch::after", ".hv5-stretch::after",
+    ".board-v3 .v3-map-stage::before",
+    ".board-v3 .v4-stop-dot::after", ".comet-mascot::before",
+    ".verdict-strip-dot::after"]);
+  for (const [sel, agg] of pseudoAgg) {
+    if (shippedDecor.has(sel)) continue;
+    const content = agg.get("content");
+    if (!content) continue;
+    if (content.property === "custom"
+      && arr(rec(content.value).value).every((t) =>
+        ["none", "normal"].includes(str(rec(rec(t).value).value).toLowerCase()))) continue;
+    const pos = agg.get("position");
+    const posType = pos?.property === "position" ? str(rec(pos.value).type)
+      : pos ? "fixed" : "";
+    if (posType !== "fixed" && posType !== "absolute") continue;
+    // Side classification: cover (<=0), var (unparsed/custom,
+    // fails closed), other (positive/auto/absent).
+    const sideOf = (x: unknown): string => {
+      const o = rec(x);
+      if (o.type !== "length-percentage") return "other";
+      const inner = rec(o.value);
+      if (inner.type === "percentage") return Number(inner.value) <= 0 ? "cover" : "other";
+      return Number(rec(inner.value).value) <= 0 ? "cover" : "other";
+    };
+    const sides: Record<string, string> = {};
+    const setSides = (d: Decl | undefined, keys: string[]) => {
+      if (!d) return;
+      if (d.property === "unparsed" || d.property === "custom") {
+        for (const k of keys) sides[k] = "var";
+        return;
+      }
+      const v = rec(d.value);
+      if (v.type) { for (const k of keys) sides[k] = sideOf(v); return; }
+      const vals = Object.values(v);
+      keys.forEach((k, idx) => { sides[k] = sideOf(vals[idx]); });
+    };
+    setSides(agg.get("inset"), ["top", "right", "bottom", "left"]);
+    setSides(agg.get("inset-inline"), ["left", "right"]);
+    setSides(agg.get("inset-block"), ["top", "bottom"]);
+    setSides(agg.get("inset-inline-start"), ["left"]);
+    setSides(agg.get("inset-inline-end"), ["right"]);
+    setSides(agg.get("inset-block-start"), ["top"]);
+    setSides(agg.get("inset-block-end"), ["bottom"]);
+    for (const k of ["top", "right", "bottom", "left"]) setSides(agg.get(k), [k]);
+    const insetCover = ["top", "right", "bottom", "left"]
+      .every((k) => sides[k] === "cover" || sides[k] === "var");
+    const sizeCoverAxis = (names: string[]): boolean => names.some((name) => {
+      const d = agg.get(name);
+      if (!d) return false;
+      if (d.property === "unparsed" || d.property === "custom") return true;
+      const v = rec(d.value);
+      if (v.type !== "length-percentage") return false;
+      const inner = rec(v.value);
+      if (inner.type === "percentage") return Number(inner.value) >= 1;
+      const dim = rec(inner.value);
+      const n = Number(dim.value);
+      return (["vw", "vh", "svw", "svh", "dvw", "dvh"].includes(str(dim.unit)) && n >= 100)
+        || (dim.unit === "px" && n >= 1000);
+    });
+    const sizeCover = sizeCoverAxis(["width", "min-width", "inline-size", "min-inline-size"])
+      && sizeCoverAxis(["height", "min-height", "block-size", "min-block-size"]);
+    const tf = agg.get("transform");
+    const scaleBlowup = (tf !== undefined && tf.property === "unparsed")
+      || (tf?.property === "transform" && arr(tf.value).some((f) => {
+        const fn = rec(f);
+        return /^scale/.test(str(fn.type))
+          && (Array.isArray(fn.value) ? fn.value : [fn.value])
+            .some((x) => rec(x).type === "number" && Number(rec(x).value) >= 4);
+      }))
+      || (() => {
+        const sc = agg.get("scale");
+        if (!sc) return false;
+        if (sc.property === "unparsed" || sc.property === "custom") return true;
+        const v = rec(sc.value);
+        return [v.x, v.y].some((x) => rec(x).type === "number" && Number(rec(x).value) >= 4);
+      })();
+    if (!insetCover && !sizeCover && !scaleBlowup) continue;
+    const z = rec(agg.get("z-index")?.value);
+    const pe = agg.get("pointer-events");
+    const behind = z.type === "integer" && Number(z.value) < 0
+      && pe?.property === "custom"
+      && arr(rec(pe.value).value).some((t) =>
+        str(rec(rec(t).value).value).toLowerCase() === "none");
+    if (!behind) return `pseudo-element overlay covers the host/ring (${sel})`;
   }
   if (clipSel !== null && sizeSel !== null) {
     return `overflow + definite size clips the host/ring (overflow: ${clipSel}; size: ${sizeSel})`;
@@ -1977,6 +2156,49 @@ describe("pair guards", () => {
       ["div after overlay kill", pinHost, pinCss + ' div::after { content: ""; position: fixed; inset: 0; background: #fff; }', []],
       ["universal before overlay kill", pinHost, pinCss + ' *::before { content: ""; position: fixed; inset: 0; background: #fff; }', []],
       ["bench after overlay kill", pinHost, pinCss + ' .detective-bench::after { content: ""; position: absolute; inset: 0; background: #fff; }', []],
+      // Opera 7872625058 P1.1: :focus-within transform family was
+      // blanket-exempt (lift/ring shapes); bound it, do not exempt.
+      ["body focus-within transform scale kill", pinHost, pinCss + " body:focus-within { transform: scale(0); }", []],
+      ["app focus-within scale kill", pinHost, pinCss + " .app:focus-within { scale: 0; }", []],
+      ["bench focus-within translate kill", pinHost, pinCss + " .detective-bench:focus-within { translate: -9999px 0; }", []],
+      ["main focus-within rotate kill", pinHost, pinCss + " main:focus-within { rotate: x 90deg; }", []],
+      ["body focus-within transform var kill", pinHost, pinCss + " body:focus-within { transform: var(--x, scale(0)); }", []],
+      ["board-card focus-within scale kill", pinHost, pinCss + " .board-card:focus-within { transform: scale(0); }", []],
+      ["board-card focus-within huge lift kill", pinHost, pinCss + " .board-card:focus-within { transform: translateY(-9999px); }", []],
+      // P1.2: ancestor state kills beyond :focus-within — hovering
+      // the host hovers every ancestor; :active/:target likewise.
+      ["body hover opacity kill", pinHost, pinCss + " body:hover { opacity: 0; }", []],
+      ["html hover visibility kill", pinHost, pinCss + " html:hover { visibility: hidden; }", []],
+      ["main hover display kill", pinHost, pinCss + " main:hover { display: none; }", []],
+      ["app hover transform kill", pinHost, pinCss + " .app:hover { transform: scale(0); }", []],
+      ["bench hover opacity kill", pinHost, pinCss + " .detective-bench:hover { opacity: 0; }", []],
+      ["screen hover opacity kill", pinHost, pinCss + " .detective-screen:hover { opacity: 0; }", []],
+      ["body active opacity kill", pinHost, pinCss + " body:active { opacity: 0; }", []],
+      ["bench active visibility kill", pinHost, pinCss + " .detective-bench:active { visibility: collapse; }", []],
+      ["main target opacity kill", pinHost, pinCss + " main:target { opacity: 0; }", []],
+      ["app target display kill", pinHost, pinCss + " .app:target { display: none; }", []],
+      // P1.3: pseudo-overlay holes — classed absolute, logical/var/
+      // negative inset, min/huge/scale cover, split cascade.
+      ["screen after overlay kill", pinHost, pinCss + ' .detective-screen::after { content: ""; position: absolute; inset: 0; }', []],
+      ["unnamed class before overlay kill", pinHost, pinCss + ' .anything::before { content: ""; position: absolute; inset: 0; }', []],
+      ["logical inset overlay kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; inset-inline: 0; inset-block: 0; }', []],
+      ["var inset overlay kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; inset: var(--x, 0); }', []],
+      ["negative inset overlay kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; inset: -10px; }', []],
+      ["min viewport overlay kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; top: 0; left: 0; min-width: 100vw; min-height: 100vh; }', []],
+      ["huge size overlay kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; top: 0; left: 0; width: 9999px; height: 9999px; }', []],
+      ["scale overlay kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; top: 0; left: 0; width: 10px; height: 10px; transform: scale(1000); }', []],
+      ["split cascade overlay kill", pinHost, pinCss + ' div::after { content: ""; position: fixed; } div::after { inset: 0; }', []],
+      ["split cross-sheet overlay kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; }', ['.x::after { inset: 0; }']],
+      // P1.4: plain-ancestor containment (no state pseudo needed).
+      ["body content-visibility kill", pinHost, pinCss + " body { content-visibility: hidden; }", []],
+      ["bench content-visibility kill", pinHost, pinCss + " .detective-bench { content-visibility: hidden; }", []],
+      ["body contain strict kill", pinHost, pinCss + " body { contain: strict; }", []],
+      ["bench contain strict kill", pinHost, pinCss + " .detective-bench { contain: strict; }", []],
+      ["bench visibility collapse kill", pinHost, pinCss + " .detective-bench { visibility: collapse; }", []],
+      ["body visibility collapse kill", pinHost, pinCss + " body { visibility: collapse; }", []],
+      ["body contain size overflow kill", pinHost, pinCss + " body { contain: size; overflow: hidden; }", []],
+      ["main plain opacity kill", pinHost, pinCss + " main { opacity: 0; }", []],
+      ["app plain display kill", pinHost, pinCss + " .app { display: none; }", []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -2077,6 +2299,26 @@ describe("pair guards", () => {
       + ' .mode-screen::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: red; }'
       + ' .hv5-stretch::after { content: ""; position: absolute; inset: 0; border: 3px solid transparent; }'), null,
       "shipped behind/non-interactive + classed pseudo shapes pin");
+    // Opera 7872625058 controls: bounded state shapes, named
+    // shipped decor, and plain shipped ancestor shapes pin.
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .board-card:hover, .board-card:focus-within { transform: translateY(-2px) rotateX(1.2deg) rotateY(-1.2deg); }"
+      + " .atlas-card:hover { translate: 0 -4px; }"
+      + " .atlas-card:hover .atlas-card-icon { transform: rotate(-12deg) scale(1.12); }"
+      + " .home-v5 .hv5-btn:active { transform: scale(0.965); }"
+      + " .atlas-btn-brass:hover { translate: 0 -2px; filter: brightness(1.07); color: var(--atlas-brass); }"), null,
+      "shipped bounded hover/active lift/press shapes pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + ' .atlas-bg::before { content: ""; position: absolute; inset: 0; }'
+      + ' .atlas-bg::after { content: ""; position: absolute; inset: 0; }'
+      + ' .home-v5 .hv5-stretch::after { content: ""; position: absolute; inset: 0; border: 3px solid transparent; }'
+      + ' .why-learn-screen::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }'), null,
+      "named shipped-decor + behind pseudo shapes pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " html, body { height: 100%; } body { margin: 0; color: var(--fg); }"
+      + " .detective-bench { position: relative; height: 132px; overflow: hidden; }"
+      + " body { contain: layout style; content-visibility: auto; visibility: visible; }"), null,
+      "shipped plain ancestor shapes pin");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(
