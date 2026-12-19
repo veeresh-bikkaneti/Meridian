@@ -406,6 +406,7 @@
       "why": "Bugs and requests from real use.",
       "prompts": [],
       "subtasks": [
+        "prod-live.pity-narrow-the-field",
         "prod-live.walk-fixes",
         "prod-live.open-issues",
         "prod-live.geodetective-pointing",
@@ -430,7 +431,7 @@
       "rollup": {
         "col": "In progress",
         "done": 11,
-        "total": 20
+        "total": 21
       }
     },
     {
@@ -4134,6 +4135,29 @@
         "fix/pwa-update-pill-discovery"
       ],
       "evidence": "Owner bug 2026-12-18: PWA update pill not showing. Live sw.js stamped + flag true measured; root no boot registration.update() (hourly/visibility/24h-throttle only) + installing-at-register race untracked + pwa.spec in no CI job. Cure boot poll, updateViaCache none, track installing; negative unit red->36/36, e2e boot-discovery + e2e-pwa job. FW-09.19 claimed by open #763, FW-09.20 merged #764, so FW-09.21."
+    },
+    {
+      "id": "prod-live.pity-narrow-the-field",
+      "num": "FW-09.22",
+      "story": "prod-live",
+      "title": "Pity clues in every round: offer to narrow the field after 2 misses in Detective Maps, Map Taps and every K-12 topic, never showing the answer",
+      "lane": "product",
+      "col": "Backlog",
+      "phase": null,
+      "prompt": null,
+      "owner": "unassigned",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "HIGHEST PRIORITY backlog (owner, 2026-12-19). Spec only so far: build starts only on owner word, after owner decisions D-1..D-5 in the spec. Build needs siloed review + blackbox on exact head; merge is owner word.",
+      "prs": [],
+      "issues": [],
+      "branches": [
+        "docs/spec-k12-pity-clues"
+      ],
+      "evidence": "Owner ask 2026-12-19: light up where the answer could be in Detective Maps and Map Taps, never pinpoint, and do something similar for all K-12 topics; add to backlog at highest priority. Spec: docs/scaling/k12-pity-clues-narrow-the-field-spec.md (covers 19 real topics, 6-seat council approve, open decisions D-1 Map Taps one pin per place, D-2 subject lose reveal on 2nd wrong). kanban.json has no priority field, so highest priority = first card in the FW-09 story list + gate note. Numbered FW-09.22 after FW-09.21."
     },
     {
       "id": "opera-reviews.review-742",
