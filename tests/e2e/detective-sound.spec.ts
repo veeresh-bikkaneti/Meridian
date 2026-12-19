@@ -923,6 +923,11 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
   // gesture silently losing the voice channel downstream. Checked on
   // Home, where the scene mounts: the Map Games shelf footer carries
   // no Grandpa scene, so the same poll there waits on an empty list.
+  // The Home scene is a lazy footer chunk below the fold and may not
+  // have mounted yet when the heading shows (owner ruling, option
+  // (a)): scroll the footer band into view first so the lazy scene
+  // mounts, then run the same seated poll below, unchanged.
+  await page.locator(".grandpa-band").scrollIntoViewIfNeeded();
   await expect
     .poll(
       async () =>
