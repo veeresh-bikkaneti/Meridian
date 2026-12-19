@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-14",
-  "mainSha": "45d39930f30789201eee7afe883eca502dc7d8eb",
+  "asOf": "2026-12-19",
+  "mainSha": "d4ec712302999f4ff3f1b6d6814e808bbe14687c",
   "sources": [
     "handover-docs/HANDOVER.md",
     "handover-docs/plan/",
@@ -336,7 +336,7 @@
         "arch-imports.pair-guard-residuals"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "Blocked",
         "done": 5,
         "total": 9
       }
@@ -425,15 +425,15 @@
         "prod-live.ring-label-world-clamp",
         "prod-live.nav-dropdown-cure",
         "prod-live.nav-journal-about-scroll",
-        "prod-live.pair-drawings-and-endings",
         "prod-live.detective-resumed-case-signal",
         "prod-live.skip-tour-rules-truth",
         "prod-live.scout-minzoom-crash",
-        "prod-live.pwa-update-pill-discovery"
+        "prod-live.pwa-update-pill-discovery",
+        "prod-live.pair-drawings-and-endings"
       ],
       "rollup": {
-        "col": "In progress",
-        "done": 11,
+        "col": "Backlog",
+        "done": 18,
         "total": 22
       }
     },
@@ -463,7 +463,7 @@
       ],
       "rollup": {
         "col": "In progress",
-        "done": 5,
+        "done": 6,
         "total": 14
       }
     },
@@ -542,8 +542,8 @@
         "duckduck-reviews.review-741"
       ],
       "rollup": {
-        "col": "In review",
-        "done": 0,
+        "col": "Done",
+        "done": 1,
         "total": 1
       }
     },
@@ -559,8 +559,8 @@
         "edge-reviews.review-741"
       ],
       "rollup": {
-        "col": "In review",
-        "done": 0,
+        "col": "Done",
+        "done": 1,
         "total": 1
       }
     },
@@ -578,14 +578,31 @@
         "edge-builds.seat-registry"
       ],
       "rollup": {
-        "col": "In review",
-        "done": 0,
+        "col": "Backlog",
+        "done": 2,
         "total": 3
       }
     },
     {
-      "id": "firefox-builds",
+      "id": "chrome-builds",
       "num": "TD-23",
+      "lane": "tech-debt",
+      "title": "chrome builds: who built what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the chrome prefix and owner, so build ownership is visible on /kanban and /board.",
+      "prompts": [],
+      "subtasks": [
+        "chrome-builds.board-done-sync-2026-12-19"
+      ],
+      "rollup": {
+        "col": "In progress",
+        "done": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "firefox-builds",
+      "num": "TD-24",
       "lane": "tech-debt",
       "title": "firefox builds: who built what, on the board",
       "phase": null,
@@ -753,7 +770,7 @@
         "src/platform/transport/use-transport.ts"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Deleted in #579 — the deletion is this card’s work, so the path stays as the record.",
+      "ownsNote": "Deleted in #579 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Prove it is unused with grep first (prompt 09 item 2)",
@@ -843,7 +860,7 @@
         "index": 6,
         "id": "add-storybook-react-devdependency",
         "title": "Add @storybook/react devDependency",
-        "dep": "Install gate: owner approval (AGENTS.md §12)"
+        "dep": "Install gate: owner approval (AGENTS.md \u00a712)"
       }
     },
     {
@@ -1094,7 +1111,7 @@
         ".github/workflows/pages.yml"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Same file and same PR as arch-pages.retire. The file was deleted in #577 — the deletion is this card’s work, so the path stays as the record.",
+      "ownsNote": "Same file and same PR as arch-pages.retire. The file was deleted in #577 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
       "dependsOn": [
         "arch-pages.retire"
       ],
@@ -1838,7 +1855,7 @@
       "ownsStatus": "partial",
       "ownsNote": "Plus one new domain module for the map crash marker; path not given.",
       "dependsOn": [],
-      "blockedBy": "Veeresh's 3 rulings (HANDOVER §3)",
+      "blockedBy": "Veeresh's 3 rulings (HANDOVER \u00a73)",
       "gate": null,
       "prs": [],
       "issues": [],
@@ -2015,7 +2032,7 @@
         ".github/workflows/pages.yml"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Keep the build:pages script; it is a CI gate. The workflow file itself was deleted in #577 — the deletion is this card’s work, so the path stays as the record.",
+      "ownsNote": "Keep the build:pages script; it is a CI gate. The workflow file itself was deleted in #577 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
       "dependsOn": [],
       "blockedBy": null,
       "gate": null,
@@ -2511,10 +2528,10 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "≤ 2,050 lines",
+      "gate": "\u2264 2,050 lines",
       "prs": [
         {
           "number": 647,
@@ -2553,12 +2570,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.run-storage-out"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,950 lines",
+      "gate": "\u2264 1,950 lines",
       "prs": [
         {
           "number": 648,
@@ -2640,12 +2657,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.helpers-out"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,720 lines",
+      "gate": "\u2264 1,720 lines",
       "prs": [
         {
           "number": 649,
@@ -2684,13 +2701,13 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.screen-character-seam",
         "arch-split.shell-notices-out"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,580 lines",
+      "gate": "\u2264 1,580 lines",
       "prs": [
         {
           "number": 653,
@@ -2729,12 +2746,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.session-frame-registry"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,450 lines",
+      "gate": "\u2264 1,450 lines",
       "prs": [
         {
           "number": 662,
@@ -2773,12 +2790,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.home-frame-out"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,250 lines",
+      "gate": "\u2264 1,250 lines",
       "prs": [
         {
           "number": 666,
@@ -2817,12 +2834,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.boot-hooks"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,050 lines",
+      "gate": "\u2264 1,050 lines",
       "prs": [
         {
           "number": 673,
@@ -2861,12 +2878,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.run-flow-hook"
       ],
       "blockedBy": null,
-      "gate": "≤ 880 lines",
+      "gate": "\u2264 880 lines",
       "prs": [
         {
           "number": 678,
@@ -2912,7 +2929,7 @@
         "arch-imports.imports-hard-zero"
       ],
       "blockedBy": null,
-      "gate": "≤ 800 lines, shell-ban 0",
+      "gate": "\u2264 800 lines, shell-ban 0",
       "prs": [
         {
           "number": 684,
@@ -3334,7 +3351,7 @@
       "story": "prod-grow",
       "title": "Field Instruments and Maps: read maps and use field tools for the nature competition",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "unassigned",
@@ -3353,7 +3370,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Hidden field-maps MVP merged in PR #716 (2026-12-16), hidden until released: players cannot open it yet.",
+      "evidence": "Hidden field-maps MVP merged in PR #716 (2026-12-16), hidden until released: players cannot open it yet. Done sync 2026-12-19: #716 merged 2026-12-16 (1b676238).",
       "v1": {
         "index": 56,
         "id": "field-maps",
@@ -3847,7 +3864,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Merged and live 2026-12-13 at /flags: a country or state is named, and the player picks its flag from four cards. Players open it from the \"Pick the flag — the Capitals & Flags card game\" link on the pack shelf inside GeoDetective and Cold Trail, not from Home.",
+      "evidence": "Merged and live 2026-12-13 at /flags: a country or state is named, and the player picks its flag from four cards. Players open it from the \"Pick the flag \u2014 the Capitals & Flags card game\" link on the pack shelf inside GeoDetective and Cold Trail, not from Home.",
       "v1": {
         "index": 61,
         "id": "pick-flag",
@@ -3880,7 +3897,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Merged in PR #747 (2026-12-17, squash b6a109a0): the five live findings reported on PR #739 after the nav merge, fixed by owner order — unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane, FW-09.11 pity clues and FW-09.12 the detective live-play fixes (PR #745), so this card is FW-09.13 (renumbered 2026-12-17 to cure the FW-09.12 collision with PR #745).",
+      "evidence": "Merged in PR #747 (2026-12-17, squash b6a109a0): the five live findings reported on PR #739 after the nav merge, fixed by owner order \u2014 unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane, FW-09.11 pity clues and FW-09.12 the detective live-play fixes (PR #745), so this card is FW-09.13 (renumbered 2026-12-17 to cure the FW-09.12 collision with PR #745).",
       "v1": {
         "index": 70,
         "id": "blackbox-nav-shell",
@@ -3927,7 +3944,7 @@
       "story": "prod-live",
       "title": "[chrome] Ring label beside its X, far-ring words, one world (no duplicated map)",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -3951,7 +3968,7 @@
       "branches": [
         "fix/ring-label-world-clamp"
       ],
-      "evidence": "Owner screenshot 2026-12-17: 12,788 km miss label over US west coast, X over Arabia, world duplicated. Triage council priced label anchor + far-ring words + world clamp; owner tapped fix now. In progress in PR #752; clue-above-fold mockup and pair placement are separate lanes."
+      "evidence": "Owner screenshot 2026-12-17: 12,788 km miss label over US west coast, X over Arabia, world duplicated. Triage council priced label anchor + far-ring words + world clamp; owner tapped fix now. In progress in PR #752; clue-above-fold mockup and pair placement are separate lanes. Done sync 2026-12-19: #752 merged 2026-12-18 (79cd8e0c)."
     },
     {
       "id": "prod-live.nav-dropdown-cure",
@@ -3959,7 +3976,7 @@
       "story": "prod-live",
       "title": "[chrome] FW-09.16 navbar dropdown cure: one NavBar config, overlay panels (#756)",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -3988,7 +4005,7 @@
       "branches": [
         "fix/nav-dropdown-756"
       ],
-      "evidence": "Owner approved overlay mockup 2026-12-18. Cure: one NavBar config + NavDropdown overlay for Home/default/drawer, bespoke+default split deleted, dead #map-games fixed, keyed CSS-anchored panels, negative-first unit+e2e (switch both orders, zero hero movement, parity 1280/390). Draft PR #759, ready for review; firefox reviews."
+      "evidence": "Owner approved overlay mockup 2026-12-18. Cure: one NavBar config + NavDropdown overlay for Home/default/drawer, bespoke+default split deleted, dead #map-games fixed, keyed CSS-anchored panels, negative-first unit+e2e (switch both orders, zero hero movement, parity 1280/390). Draft PR #759, ready for review; firefox reviews. Done sync 2026-12-19: #759 merged 2026-12-18 (e2aa4591)."
     },
     {
       "id": "prod-live.nav-journal-about-scroll",
@@ -3996,7 +4013,7 @@
       "story": "prod-live",
       "title": "[chrome] FW-09.17 JOURNAL/ABOUT reach their section from every page",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -4021,7 +4038,7 @@
       "branches": [
         "fix/nav-journal-about-scroll"
       ],
-      "evidence": "Owner bug 2026-12-18 screenshot: /#home-journal at top, JOURNAL pill lit. Measured every full-nav route 1280/390: non-Home JOURNAL/ABOUT + direct hash -> shell pushed #home, scrollY 0, section 2625-3890px below, pill current. Cure: shell never pushes #home over home-section hash; Home scrolls to section on arrival/hashchange with settle re-land; pill lights only while section in view. Negative e2e board/credits/flags + direct hash + pill truth + Back; sabotage red."
+      "evidence": "Owner bug 2026-12-18 screenshot: /#home-journal at top, JOURNAL pill lit. Measured every full-nav route 1280/390: non-Home JOURNAL/ABOUT + direct hash -> shell pushed #home, scrollY 0, section 2625-3890px below, pill current. Cure: shell never pushes #home over home-section hash; Home scrolls to section on arrival/hashchange with settle re-land; pill lights only while section in view. Negative e2e board/credits/flags + direct hash + pill truth + Back; sabotage red. Done sync 2026-12-19: #761 merged 2026-12-18 (fbf5f4cb)."
     },
     {
       "id": "prod-live.detective-resumed-case-signal",
@@ -4029,7 +4046,7 @@
       "story": "prod-live",
       "title": "[chrome] FW-09.18 resumed detective case announces guesses on map",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -4052,7 +4069,7 @@
       "branches": [
         "fix/detective-stale-overlay"
       ],
-      "evidence": "Owner bug 2026-12-18: case not started but map shows lines/pins. Measured sources fresh/next/discard=0, reload/deck-switch resume by design; root silent resume. Cure case-source slot announces resumed guesses; negative e2e sources empty + line truth, sabotage red."
+      "evidence": "Owner bug 2026-12-18: case not started but map shows lines/pins. Measured sources fresh/next/discard=0, reload/deck-switch resume by design; root silent resume. Cure case-source slot announces resumed guesses; negative e2e sources empty + line truth, sabotage red. Done sync 2026-12-19: #762 merged 2026-12-18 (72af1b01)."
     },
     {
       "id": "prod-live.skip-tour-rules-truth",
@@ -4060,7 +4077,7 @@
       "story": "prod-live",
       "title": "[chrome] FW-09.19 Skip-tour clear of hamburger + detective rules truth",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -4086,7 +4103,7 @@
       "branches": [
         "fix/skip-tour-rules-truth"
       ],
-      "evidence": "Owner tap 2026-12-18 council 80/20 fix 1: Skip-tour pill covered hamburger (PLAY unreachable 390); rules copy 5/1 vs 6/3 and unlock promise false at max clues. Cure: skip below --header-height; one detectiveRulesLine(config) shelf+case; locked-card note per position. Negative e2e hamburger tap tour visible; unit per band + sabotage red."
+      "evidence": "Owner tap 2026-12-18 council 80/20 fix 1: Skip-tour pill covered hamburger (PLAY unreachable 390); rules copy 5/1 vs 6/3 and unlock promise false at max clues. Cure: skip below --header-height; one detectiveRulesLine(config) shelf+case; locked-card note per position. Negative e2e hamburger tap tour visible; unit per band + sabotage red. Done sync 2026-12-19: #763 merged 2026-12-19 (51774ea1)."
     },
     {
       "id": "prod-live.scout-minzoom-crash",
@@ -4094,7 +4111,7 @@
       "story": "prod-live",
       "title": "[duckduck] FW-09.20 fix scout minZoom crash",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "duckduck",
@@ -4118,7 +4135,7 @@
       "branches": [
         "fix/duckduck-scout-minzoom-crash"
       ],
-      "evidence": "Crash reports 2026-12-18 (build fbf5f4cb, scout, desktop Chrome): minZoom below MapLibre's -2 floor when the map container is hidden/collapsed during a transition. Cure clamps worldFillZoom to [-2, 19] and sanitizes unusable container dimensions; negative-first tests cover zero, tiny, negative and non-finite sizes. FW-09.18 and FW-09.19 were already claimed by open PRs #762 and #763, so this claim uses FW-09.20.",
+      "evidence": "Crash reports 2026-12-18 (build fbf5f4cb, scout, desktop Chrome): minZoom below MapLibre's -2 floor when the map container is hidden/collapsed during a transition. Cure clamps worldFillZoom to [-2, 19] and sanitizes unusable container dimensions; negative-first tests cover zero, tiny, negative and non-finite sizes. FW-09.18 and FW-09.19 were already claimed by open PRs #762 and #763, so this claim uses FW-09.20. Done sync 2026-12-19: #764 merged 2026-12-18 (73e17fc2).",
       "v1": {
         "index": 83,
         "id": "scout-minzoom-crash",
@@ -4132,7 +4149,7 @@
       "story": "prod-live",
       "title": "[chrome] FW-09.21 PWA update pill discovers deploys at boot",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "chrome",
@@ -4156,7 +4173,7 @@
       "branches": [
         "fix/pwa-update-pill-discovery"
       ],
-      "evidence": "Owner bug 2026-12-18: PWA update pill not showing. Live sw.js stamped + flag true measured; root no boot registration.update() (hourly/visibility/24h-throttle only) + installing-at-register race untracked + pwa.spec in no CI job. Cure boot poll, updateViaCache none, track installing; negative unit red->36/36, e2e boot-discovery + e2e-pwa job. FW-09.19 claimed by open #763, FW-09.20 merged #764, so FW-09.21."
+      "evidence": "Owner bug 2026-12-18: PWA update pill not showing. Live sw.js stamped + flag true measured; root no boot registration.update() (hourly/visibility/24h-throttle only) + installing-at-register race untracked + pwa.spec in no CI job. Cure boot poll, updateViaCache none, track installing; negative unit red->36/36, e2e boot-discovery + e2e-pwa job. FW-09.19 claimed by open #763, FW-09.20 merged #764, so FW-09.21. Done sync 2026-12-19: #765 merged 2026-12-19 (3b928f79)."
     },
     {
       "id": "prod-live.pity-narrow-the-field",
@@ -4217,7 +4234,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #742 head d8b0f85f: REQUEST CHANGES — update branch onto current main + CI re-run with entry-size evidence. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #742 head d8b0f85f: REQUEST CHANGES \u2014 update branch onto current main + CI re-run with entry-size evidence. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 71,
         "id": "opera-review-742",
@@ -4255,7 +4272,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #744 head 62f4b502: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #744 head 62f4b502: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 72,
         "id": "opera-review-744",
@@ -4293,7 +4310,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #745 head 85d291a6: APPROVE — no required fixes; detective CI was still running at review, landed green after. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #745 head 85d291a6: APPROVE \u2014 no required fixes; detective CI was still running at review, landed green after. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 73,
         "id": "opera-review-745",
@@ -4331,7 +4348,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #746 head 8bb6139c: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #746 head 8bb6139c: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 74,
         "id": "opera-review-746",
@@ -4369,7 +4386,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #747 head d79577a4: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #747 head d79577a4: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 75,
         "id": "opera-review-747",
@@ -4407,7 +4424,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #748 head dd76d090: REQUEST CHANGES — restore gutted BRANCH_STATUS.md; complete board link/regen. Head has since moved (fix round). Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #748 head dd76d090: REQUEST CHANGES \u2014 restore gutted BRANCH_STATUS.md; complete board link/regen. Head has since moved (fix round). Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 76,
         "id": "opera-review-748",
@@ -4525,7 +4542,7 @@
       "branches": [
         "chore/chrome-review-741"
       ],
-      "evidence": "Done (2026-12-17): council of 5 clean-context seats on exact head 80bd1381, all FAIL, chrome [review] REQUEST CHANGES posted https://github.com/veeresh-bikkaneti/Meridian/pull/741#issuecomment-7819046781 — no dark kill-switch (ungated PairHost mounts), Cold Trail/maps-start wired vs v1, mockup approval never granted, Home greeting missing, bench figure mid-case, Watson/Holmes order reversed, flat SVG not Pixar, strip swallows Next/reveal/Zoom taps (e2e 20m timeout = deterministic regression), verdict leak pre-reveal, auto-speech ignores read-aloud pref, provenance/dead payload 626,569 B. Holds: entry 321,980/323,865, voice claim, reduced-motion, contrast. Snapshot Done = review task complete; overlay In progress until #754 merges; builder cures, chrome re-reviews new head.",
+      "evidence": "Done (2026-12-17): council of 5 clean-context seats on exact head 80bd1381, all FAIL, chrome [review] REQUEST CHANGES posted https://github.com/veeresh-bikkaneti/Meridian/pull/741#issuecomment-7819046781 \u2014 no dark kill-switch (ungated PairHost mounts), Cold Trail/maps-start wired vs v1, mockup approval never granted, Home greeting missing, bench figure mid-case, Watson/Holmes order reversed, flat SVG not Pixar, strip swallows Next/reveal/Zoom taps (e2e 20m timeout = deterministic regression), verdict leak pre-reveal, auto-speech ignores read-aloud pref, provenance/dead payload 626,569 B. Holds: entry 321,980/323,865, voice claim, reduced-motion, contrast. Snapshot Done = review task complete; overlay In progress until #754 merges; builder cures, chrome re-reviews new head.",
       "v1": {
         "index": 81,
         "id": "chrome-review-741",
@@ -4539,7 +4556,7 @@
       "story": "duckduck-reviews",
       "title": "duckduck: review #741 FW-09.10 Holmes & Watson pair",
       "lane": "tech-debt",
-      "col": "In review",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "duckduck",
@@ -4563,7 +4580,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Review claimed 2026-12-17 under the seat review rule: duckduck is reviewing PR #741 (FW-09.10 Holmes & Watson pair). The board PR that adds this card is linked closes; PR #741 is linked ref.",
+      "evidence": "Review claimed 2026-12-17 under the seat review rule: duckduck is reviewing PR #741 (FW-09.10 Holmes & Watson pair). The board PR that adds this card is linked closes; PR #741 is linked ref. Done sync 2026-12-19: #755 merged 2026-12-18 (2c80afd5).",
       "v1": {
         "index": 82,
         "id": "review-741",
@@ -4577,7 +4594,7 @@
       "story": "edge-builds",
       "title": "edge: build/cure #751 seat swimlanes",
       "lane": "tech-debt",
-      "col": "In review",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "edge",
@@ -4604,13 +4621,157 @@
         "feat/kanban-seat-swimlanes",
         "chore/edge-claim-751"
       ],
-      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319f, cure rounds through head 9f7ef8cf7557f7addd9ffbb46e5a4c695ec215af; joined-compound and generic-kin seat-mint cure on top of that head — third-party re-review + blackbox owed on the cure head. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. v1 index 78 (80 collided TD-19.2 on main after #753/#755; #758 TD-21.1=79). Draft, not merge-ready; this ledger lands before #751.",
+      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319f, cure rounds through head 9f7ef8cf7557f7addd9ffbb46e5a4c695ec215af; joined-compound and generic-kin seat-mint cure on top of that head \u2014 third-party re-review + blackbox owed on the cure head. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. v1 index 78 (80 collided TD-19.2 on main after #753/#755; #758 TD-21.1=79). Draft, not merge-ready; this ledger lands before #751. Done sync 2026-12-19: #751 merged 2026-12-18 (aaf7b95a).",
       "v1": {
         "index": 78,
         "id": "edge-claim-751",
         "title": "edge: build/cure #751 seat swimlanes",
         "dep": ""
       }
+    },
+    {
+      "id": "edge-reviews.review-741",
+      "num": "TD-21.1",
+      "story": "edge-reviews",
+      "title": "edge: review #741 Holmes & Watson pair",
+      "lane": "tech-debt",
+      "col": "Done",
+      "phase": null,
+      "prompt": null,
+      "owner": "edge",
+      "owns": [],
+      "ownsStatus": "unknown",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 758,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/758"
+        },
+        {
+          "number": 741,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "chore/edge-review-741"
+      ],
+      "evidence": "In review (2026-12-18): edge claimed review of #741 on owner order 2026-12-18; reviewing head b571d4c7f13199e032b7567faf0edd2d846f1ec7, builder firefox, draft. Edge did not build #741. Review verdict pending on exact head; merge is owner word. Done sync 2026-12-19: #758 merged 2026-12-18 (5bb92a3a).",
+      "v1": {
+        "index": 79,
+        "id": "edge-review-741",
+        "title": "edge: review #741 Holmes & Watson pair",
+        "dep": ""
+      }
+    },
+    {
+      "id": "edge-builds.build-board",
+      "num": "TD-22.2",
+      "story": "edge-builds",
+      "title": "edge: build Azure board (taskboard, dashboard, rules)",
+      "lane": "tech-debt",
+      "col": "Done",
+      "phase": null,
+      "prompt": null,
+      "owner": "edge",
+      "owns": [
+        "src/build-board/",
+        ".github/workflows/board-rules.yml"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Merge-ready only after third-party APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word.",
+      "prs": [
+        {
+          "number": 766,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/766"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        {
+          "name": "feat/build-board-azure",
+          "role": "work",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/build-board-azure"
+        }
+      ],
+      "evidence": "Claimed 2026-12-18 on owner word: full Azure board epic, mockup approved. Phase 1 reconciles 24 stories / 104 tasks, seat lanes x New/Active/Resolved/Closed visible offline and live, dashboard and rules. Done sync 2026-12-19: #766 merged 2026-12-19 (d4ec7123).",
+      "v1": {
+        "index": 84,
+        "id": "build-board",
+        "title": "edge: build Azure board (taskboard, dashboard, rules)",
+        "dep": ""
+      }
+    },
+    {
+      "id": "edge-builds.seat-registry",
+      "num": "TD-22.3",
+      "story": "edge-builds",
+      "title": "edge: seat registry and issues/sub-issues migration",
+      "lane": "tech-debt",
+      "col": "Backlog",
+      "phase": null,
+      "prompt": null,
+      "owner": "edge",
+      "owns": [
+        "src/build-board/"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [
+        "edge-builds.build-board"
+      ],
+      "blockedBy": null,
+      "gate": "Owner word on the registry shape before code.",
+      "prs": [],
+      "issues": [],
+      "branches": [],
+      "evidence": "Follow-up from Azure board phase 1: checked-in seat registry for every approved agent (lanes render before first claim) and story-to-issue / task-to-sub-issue migration preserving the azure-board mapping. Also carded from phase-1 review: panel DOM weight \u2014 the Azure panel duplicates every card plus a full card select above the existing board; collapse, paginate or virtualise it without losing the move checker.",
+      "v1": {
+        "index": 85,
+        "id": "seat-registry",
+        "title": "edge: seat registry and issues/sub-issues migration",
+        "dep": ""
+      }
+    },
+    {
+      "id": "chrome-builds.board-done-sync-2026-12-19",
+      "num": "TD-23.1",
+      "story": "chrome-builds",
+      "title": "[chrome] TD-23.1 board Done sync for merged cards",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [
+        "src/build-board/kanban.json"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: third-party [review] APPROVE + blackbox pass + council clear on exact head, CI green; merge is owner word.",
+      "prs": [
+        {
+          "number": 768,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/768"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "chore/chrome-board-done-sync-2026-12-19"
+      ],
+      "evidence": "Claimed 2026-12-19 after #766 merged: flip every card whose closes PR merged (FW-09.15-21, FW-10.9, TD-20.1, TD-21.1, TD-22.1, TD-22.2), recompute rollups, refresh asOf/mainSha. This card flips Done only when #768 merges."
     },
     {
       "id": "prod-live.pair-drawings-and-endings",
@@ -4644,46 +4805,6 @@
         "index": 68,
         "id": "pair-drawings-and-endings",
         "title": "Draw new Holmes & Watson pictures and the poses for how each case ends",
-        "dep": ""
-      }
-    },
-    {
-      "id": "edge-reviews.review-741",
-      "num": "TD-21.1",
-      "story": "edge-reviews",
-      "title": "edge: review #741 Holmes & Watson pair",
-      "lane": "tech-debt",
-      "col": "In review",
-      "phase": null,
-      "prompt": null,
-      "owner": "edge",
-      "owns": [],
-      "ownsStatus": "unknown",
-      "ownsNote": null,
-      "dependsOn": [],
-      "blockedBy": null,
-      "gate": null,
-      "prs": [
-        {
-          "number": 758,
-          "role": "closes",
-          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/758"
-        },
-        {
-          "number": 741,
-          "role": "ref",
-          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
-        }
-      ],
-      "issues": [],
-      "branches": [
-        "chore/edge-review-741"
-      ],
-      "evidence": "In review (2026-12-18): edge claimed review of #741 on owner order 2026-12-18; reviewing head b571d4c7f13199e032b7567faf0edd2d846f1ec7, builder firefox, draft. Edge did not build #741. Review verdict pending on exact head; merge is owner word.",
-      "v1": {
-        "index": 79,
-        "id": "edge-review-741",
-        "title": "edge: review #741 Holmes & Watson pair",
         "dep": ""
       }
     },
@@ -4753,7 +4874,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Ticketed 2026-12-18 from PR #741 (FW-09.10), edge addendum 7853517285: residuals were branch-status prose only. (a) Cross-selector co-match: finite-motion guard proves per-selector spans in every stylesheet's pair selectors; two different selectors matching one DOM element (duration x count) needs a DOM-aware check. (b) Indirect loaders: unresolvable import/require specifiers now fail closed and the whole-src scan has no text prefilter; eval/Function/blob-URL loading of pair code is outside the AST import scan. (c) WAAPI/inline-style/Tailwind animate-* asserted absent in pair components + mount files only, not app-wide wrappers. Close or owner-accept each before flipping detectivePair on. Edge review 7854128361 P2 residuals also named here (cure round: glob exception restricted to .json only and caption-gap guard tightened to spec 0.4s; the rest remain): (d) non-import loaders unchecked (Worker(new URL(...)), importScripts, module.require/createRequire, import-equals, aliased require) and film string scan not fail-closed for concat/String.raw/join forms; (e) CSS/HTML scan case-sensitive + escape-blind (@IMPORT, URL(, escaped paths), src HTML script src uncaught, outside-src unscanned, .test.* exclusion transitive-importable; (f) pairSpecifier basename scope only pair-host/SubjectDetectiveHost/film (DetectivePair/pair-scripts/detective.css static imports invisible, scope honesty); (g) selectorText drops pair part in other sheets (:is(.pair-host), [class*=pair-host], nested rules, bare [data-part]); (h) animate ban partial (custom animate-wiggle, [animation-iteration-count:infinite], transition utilities, split-string class, wrapper files, inline camelCase animationDuration); (i) transcript summary focus-visible relies on UA ring; pair-guards.test.ts god-test split when this card lands. Edge review 7854541329 P2 residuals also named here (cure round: auto-speak gated by filmOpen and enum/namespace bindings counted; the rest remain): (j) summary/video focus-visible ring, Watch aria-expanded semantics while inert, PairHost unmount-while-open focus, caption first/last cue pins, SR pass before flag flip. Edge review 7858702006 P1.2 residuals also named here (cure round: focus-landing pin re-scoped to a smoke pin, cheap evasion classes cured with committed sabotage fixtures, kill rules scanned in every src stylesheet; the rest remain): (k) pin does not prove cascade-effective visibility — generated/Tailwind CSS unscanned, keyframe/WAAPI outline animation, conditional-render false branches, mount-wrapper ancestors, shadow DOM, forced-colors/UA overrides, var() colour resolving transparent, future PairMoment class, displayMoment space-injection; proof moves to executed computed-outline/activeElement/SR before flag flip. Edge review 7859365437 cure: @import gate is parser-based fail-closed (only relative imports resolving to a scanned sheet pass; tailwindcss in styles.css is the named generated-CSS exception), host class tokens bound to the shipped set, rotate/legacy clip/contain/mask-border and opacity<50%/zoom<1/outline<1px fail closed. (k) residuals remaining: generated/Tailwind CSS incl. that import, position/offscreen kills, label-in-name, aria-haspopup, pair-guards split (i), suspect() blast radius on global div rules, opacity 50-99% fade and 1px ring quality, keyframe/WAAPI outline animation, shadow DOM/forced-colors, executed third-party proof. Edge review 7859812400 cure: pair-host- template fragment is no longer a bound token (only glued to displayMoment; one shared host-class set for binding and suspect(), .pair-host- kill-scanned anyway), alpha<50% outline/color, non-px outline width/offset, <=1px/1% box and host-naming overflow clip fail closed; escaped @import already red, pinned. (k) residuals remaining: Tailwind @utility/@apply generated CSS, label-in-name, aria-haspopup, pair-guards split (i), broad-selector overflow, font-size shrink of em-sized content, prior (k) list. Owner-accept or close before flag flip.",
+      "evidence": "Ticketed 2026-12-18 from PR #741 (FW-09.10), edge addendum 7853517285: residuals were branch-status prose only. (a) Cross-selector co-match: finite-motion guard proves per-selector spans in every stylesheet's pair selectors; two different selectors matching one DOM element (duration x count) needs a DOM-aware check. (b) Indirect loaders: unresolvable import/require specifiers now fail closed and the whole-src scan has no text prefilter; eval/Function/blob-URL loading of pair code is outside the AST import scan. (c) WAAPI/inline-style/Tailwind animate-* asserted absent in pair components + mount files only, not app-wide wrappers. Close or owner-accept each before flipping detectivePair on. Edge review 7854128361 P2 residuals also named here (cure round: glob exception restricted to .json only and caption-gap guard tightened to spec 0.4s; the rest remain): (d) non-import loaders unchecked (Worker(new URL(...)), importScripts, module.require/createRequire, import-equals, aliased require) and film string scan not fail-closed for concat/String.raw/join forms; (e) CSS/HTML scan case-sensitive + escape-blind (@IMPORT, URL(, escaped paths), src HTML script src uncaught, outside-src unscanned, .test.* exclusion transitive-importable; (f) pairSpecifier basename scope only pair-host/SubjectDetectiveHost/film (DetectivePair/pair-scripts/detective.css static imports invisible, scope honesty); (g) selectorText drops pair part in other sheets (:is(.pair-host), [class*=pair-host], nested rules, bare [data-part]); (h) animate ban partial (custom animate-wiggle, [animation-iteration-count:infinite], transition utilities, split-string class, wrapper files, inline camelCase animationDuration); (i) transcript summary focus-visible relies on UA ring; pair-guards.test.ts god-test split when this card lands. Edge review 7854541329 P2 residuals also named here (cure round: auto-speak gated by filmOpen and enum/namespace bindings counted; the rest remain): (j) summary/video focus-visible ring, Watch aria-expanded semantics while inert, PairHost unmount-while-open focus, caption first/last cue pins, SR pass before flag flip. Edge review 7858702006 P1.2 residuals also named here (cure round: focus-landing pin re-scoped to a smoke pin, cheap evasion classes cured with committed sabotage fixtures, kill rules scanned in every src stylesheet; the rest remain): (k) pin does not prove cascade-effective visibility \u2014 generated/Tailwind CSS unscanned, keyframe/WAAPI outline animation, conditional-render false branches, mount-wrapper ancestors, shadow DOM, forced-colors/UA overrides, var() colour resolving transparent, future PairMoment class, displayMoment space-injection; proof moves to executed computed-outline/activeElement/SR before flag flip. Edge review 7859365437 cure: @import gate is parser-based fail-closed (only relative imports resolving to a scanned sheet pass; tailwindcss in styles.css is the named generated-CSS exception), host class tokens bound to the shipped set, rotate/legacy clip/contain/mask-border and opacity<50%/zoom<1/outline<1px fail closed. (k) residuals remaining: generated/Tailwind CSS incl. that import, position/offscreen kills, label-in-name, aria-haspopup, pair-guards split (i), suspect() blast radius on global div rules, opacity 50-99% fade and 1px ring quality, keyframe/WAAPI outline animation, shadow DOM/forced-colors, executed third-party proof. Edge review 7859812400 cure: pair-host- template fragment is no longer a bound token (only glued to displayMoment; one shared host-class set for binding and suspect(), .pair-host- kill-scanned anyway), alpha<50% outline/color, non-px outline width/offset, <=1px/1% box and host-naming overflow clip fail closed; escaped @import already red, pinned. (k) residuals remaining: Tailwind @utility/@apply generated CSS, label-in-name, aria-haspopup, pair-guards split (i), broad-selector overflow, font-size shrink of em-sized content, prior (k) list. Owner-accept or close before flag flip.",
       "v1": {
         "index": -1,
         "id": "",
@@ -4762,81 +4883,8 @@
       }
     },
     {
-      "id": "edge-builds.build-board",
-      "num": "TD-22.2",
-      "story": "edge-builds",
-      "title": "edge: build Azure board (taskboard, dashboard, rules)",
-      "lane": "tech-debt",
-      "col": "In progress",
-      "phase": null,
-      "prompt": null,
-      "owner": "edge",
-      "owns": [
-        "src/build-board/",
-        ".github/workflows/board-rules.yml"
-      ],
-      "ownsStatus": "known",
-      "ownsNote": null,
-      "dependsOn": [],
-      "blockedBy": null,
-      "gate": "Merge-ready only after third-party APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word.",
-      "prs": [
-        {
-          "number": 766,
-          "role": "closes",
-          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/766"
-        }
-      ],
-      "issues": [],
-      "branches": [
-        {
-          "name": "feat/build-board-azure",
-          "role": "work",
-          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/build-board-azure"
-        }
-      ],
-      "evidence": "Claimed 2026-12-18 on owner word: full Azure board epic, mockup approved. Phase 1 reconciles 24 stories / 104 tasks, seat lanes x New/Active/Resolved/Closed visible offline and live, dashboard and rules.",
-      "v1": {
-        "index": 84,
-        "id": "build-board",
-        "title": "edge: build Azure board (taskboard, dashboard, rules)",
-        "dep": ""
-      }
-    },
-    {
-      "id": "edge-builds.seat-registry",
-      "num": "TD-22.3",
-      "story": "edge-builds",
-      "title": "edge: seat registry and issues/sub-issues migration",
-      "lane": "tech-debt",
-      "col": "Backlog",
-      "phase": null,
-      "prompt": null,
-      "owner": "edge",
-      "owns": [
-        "src/build-board/"
-      ],
-      "ownsStatus": "known",
-      "ownsNote": null,
-      "dependsOn": [
-        "edge-builds.build-board"
-      ],
-      "blockedBy": null,
-      "gate": "Owner word on the registry shape before code.",
-      "prs": [],
-      "issues": [],
-      "branches": [],
-      "evidence": "Follow-up from Azure board phase 1: checked-in seat registry for every approved agent (lanes render before first claim) and story-to-issue / task-to-sub-issue migration preserving the azure-board mapping. Also carded from phase-1 review: panel DOM weight — the Azure panel duplicates every card plus a full card select above the existing board; collapse, paginate or virtualise it without losing the move checker.",
-      "v1": {
-        "index": 85,
-        "id": "seat-registry",
-        "title": "edge: seat registry and issues/sub-issues migration",
-        "dep": ""
-      }
-    },
-    {
       "id": "firefox-builds.claim-741",
-      "num": "TD-23.1",
+      "num": "TD-24.1",
       "story": "firefox-builds",
       "title": "firefox: build/cure #741 Holmes/Watson pair (FW-09.10)",
       "lane": "tech-debt",

@@ -172,6 +172,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 764, ids: ["FW-09.20"], evidence: "kanban.json lists it on FW-09.20 (closes, in progress); scout minZoom crash clamp" },
   { pr: 766, ids: ["TD-22.2"], evidence: "kanban.json closes TD-22.2; Azure board phase 1, claim card first" },
   { pr: 765, ids: ["FW-09.21"], evidence: "kanban.json lists it on FW-09.21 (closes, in progress); PWA update pill boot discovery" },
+  { pr: 768, ids: ["TD-23.1"], evidence: "kanban.json closes TD-23.1; chrome board Done sync, claim card first" },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(
