@@ -325,3 +325,33 @@ function consts),
   close before flag flip. Ready for review only, NOT
   merge-ready. Board FW-09.10 In progress/firefox/#741,
   TD-04.6 Backlog, never Done before merge.
+
+- Edge review 7860717351 / blackbox 7860717598 cure round:
+  (P1.1) && falsy-stringification evasion cured: classValues
+  enumerated only "" + right for `a && b`, but a falsy left
+  stringifies inside a template ("pair-hostfalse" glued, or a
+  spaced "false" token with an unscanned .false kill). The &&
+  branch now enumerates the closed falsy-string set
+  (""/false/null/undefined/0/NaN, plus document.all's
+  "[object HTMLAllCollection]") alongside right, skipping it
+  only for a provably-truthy literal left, and cap-checks the
+  && return (64 leaves + falsy set > 64 fails closed). 6 new
+  fixtures measured evading parent 2cb4c136, red after
+  (bool-var/unknown-call/!flag/null/0, glued + spaced, .false
+  kill), plus document.all + cap fixtures; provably-truthy
+  `true &&` still pins. P2 cheap: duplicated moment list
+  deduped to one shared const. Test/doc only, no shipped
+  code, detectivePair=false unchanged.
+  P1.2-P1.4 proof holds owed, never waived/self-certified: CI
+  terminal incl. detective + detective-gate exact head,
+  third-party executed visual/audible/keyboard/SR proof,
+  chrome + opera verdicts exact head, Veeresh merge word.
+  P2 before flag flip, named not cured (TD-04.6 (k)):
+  displayMoment trusted by name only (shadow/param), tiny
+  non-px/logical box, overflow naming-set drift, alpha var(),
+  label-in-name, aria-haspopup, pair-guards split, Tailwind
+  @utility/@apply, a11y toggle label/aria-pressed conflict,
+  summary/video UA ring, redundant svg role; owner-accept or
+  close before flag flip. Ready for review only, NOT
+  merge-ready. Board FW-09.10 In progress/firefox/#741,
+  TD-04.6 Backlog, never Done before merge.

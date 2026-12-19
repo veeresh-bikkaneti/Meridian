@@ -160,7 +160,10 @@ function cssImports(cssText: string): string[] {
  * fail-closed) and tokenized on HTML ASCII whitespace only, so
  * composition adjacency (nested/conditional/paren/||/&&-wrapped
  * template glued outside its substitution) and NBSP/VT/U+2028
- * pseudo-boundaries stay one glued, unbound token.
+ * pseudo-boundaries stay one glued, unbound token. An && left
+ * enumerates the closed falsy-string set (""/false/null/
+ * undefined/0/NaN) it stringifies to inside a template, unless
+ * provably a truthy literal; the && return is cap-checked.
  * It does NOT prove cascade-effective visibility in a browser:
  * generated/Tailwind CSS, keyframe/WAAPI outline animation,
  * conditional-render false branches, mount-wrapper ancestors,
@@ -173,16 +176,15 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   // and suspect() must never drift. The displayMoment template
   // fragment "pair-host-" is NOT a host class and NOT a bound
   // token; it is allowed only glued to ${displayMoment} below.
+  const moments = ["open", "question", "correct", "wrong", "finished", "unsolved"];
   const hostClasses = new Set(["pair-host", "pair-host-still",
-    ...["open", "question", "correct", "wrong", "finished", "unsolved"]
-      .map((m) => `pair-host-${m}`)]);
+    ...moments.map((m) => `pair-host-${m}`)]);
   const file = ts.createSourceFile("pair-host.tsx", hostSrc, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   // Adjacency-sound (edge 7860461820 P1.1): enumerate every class
   // string the expression can produce instead of flattening
   // fragments, so a wrapped template glued outside its substitution
   // stays one glued token. displayMoment is finite; any unknown
   // value or >64 combinations fails closed (null).
-  const moments = ["open", "question", "correct", "wrong", "finished", "unsolved"];
   const classValues = (node: ts.Expression): string[] | null => {
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return [node.text];
     if (ts.isIdentifier(node)) return node.text === "displayMoment" ? moments : null;
@@ -202,12 +204,24 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     }
     if (ts.isBinaryExpression(node)
       && [ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken].includes(node.operatorToken.kind)) {
-      // `a || b` can return either side. `a && b` returns a only
-      // when falsy ("" / false / null — no tokens), so its values
-      // are b's plus "".
+      // `a || b` can return either side. `a && b` returns a when
+      // falsy, and inside a template that falsy left stringifies
+      // (edge 7860717351 P1.1): the closed falsy-string set is
+      // ""/false/null/undefined/0/NaN (0n/-0 stringify "0" too).
+      // Only a provably-truthy literal left skips the set; every
+      // other left (bool var, !flag, unknown, call) enumerates it.
       const right = classValues(node.right);
       if (right === null) return null;
-      if (node.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) return ["", ...right];
+      if (node.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) {
+        const l = node.left;
+        const truthyLiteral = l.kind === ts.SyntaxKind.TrueKeyword
+          || ((ts.isStringLiteral(l) || ts.isNoSubstitutionTemplateLiteral(l)) && l.text !== "");
+        // "[object HTMLAllCollection]" is document.all, the one
+        // falsy object; every other falsy value is a primitive above.
+        const falsy = truthyLiteral ? []
+          : ["", "false", "null", "undefined", "0", "NaN", "[object HTMLAllCollection]"];
+        return falsy.length + right.length > 64 ? null : [...falsy, ...right];
+      }
       const left = classValues(node.left);
       return left === null || left.length + right.length > 64 ? null : [...left, ...right];
     }
@@ -1288,6 +1302,16 @@ describe("pair guards", () => {
       ["VT fragment boundary", hostMut('className="pair-host"', "className={`pair-host\\u000Bpair-host-${displayMoment}`}"), pinCss, []],
       ["U+2028 fragment boundary", hostMut('className="pair-host"', "className={`pair-host\\u2028pair-host-${displayMoment}`}"), pinCss, []],
       ["NBSP literal token glue", hostMut('className="pair-host"', 'className={"pair-host\\u00A0pair-host-still"}'), pinCss, []],
+      // Edge 7860717351 P1.1: `a && b` returns a when falsy, and
+      // inside a template that falsy left stringifies ("false",
+      // "null", ...) — enumerating only "" + right missed it.
+      ["&& bool-var glued falsy", hostMut('className="pair-host"', 'className={`pair-host${speaking && " pair-host-still"}`}'), pinCss + " .pair-hostfalse { opacity: 0; }", []],
+      ["&& bool-var spaced falsy kill", hostMut('className="pair-host"', 'className={`pair-host ${flag && "pair-host-still"}`}'), pinCss + " .false { opacity: 0; }", []],
+      ["&& unknown-call spaced falsy kill", hostMut('className="pair-host"', 'className={`pair-host ${ready() && "pair-host-still"}`}'), pinCss + " .false { opacity: 0; }", []],
+      ["&& negated glued falsy", hostMut('className="pair-host"', 'className={`pair-host${!speaking && " pair-host-still"}`}'), pinCss + " .pair-hostfalse { opacity: 0; }", []],
+      ["&& null literal spaced falsy", hostMut('className="pair-host"', 'className={`pair-host ${null && "pair-host-still"}`}'), pinCss + " .null { opacity: 0; }", []],
+      ["&& zero literal glued falsy", hostMut('className="pair-host"', 'className={`pair-host${0 && " pair-host-still"}`}'), pinCss + " .pair-host0 { opacity: 0; }", []],
+      ["&& document.all spaced falsy", hostMut('className="pair-host"', 'className={`pair-host ${document.all && "pair-host-still"}`}'), pinCss, []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -1300,6 +1324,16 @@ describe("pair guards", () => {
     assert.equal(focusLandingPin(
       hostMut('className="pair-host"', "className={`pair-host pair-host-${displayMoment}${true ? \" pair-host-still\" : \"\"}`}"), pinCss), null,
       "conditional suffix with ASCII boundary pins");
+    assert.equal(focusLandingPin(
+      hostMut('className="pair-host"', 'className={`pair-host${true && " pair-host-still"}`}'), pinCss), null,
+      "provably-truthy && left pins (no falsy stringification possible)");
+    // Edge 7860717351 P1.1 cap: 64 leaves under && plus the falsy
+    // set exceeds the 64 cap and fails closed, never 65 values.
+    let capTree = '"pair-host"';
+    for (let i = 0; i < 6; i++) capTree = `c ? (${capTree}) : (${capTree})`;
+    assert.notEqual(focusLandingPin(
+      hostMut('className="pair-host"', "className={`pair-host ${flag && (" + capTree + ")}`}"), pinCss), null,
+      "64-leaf && return exceeds cap, fails closed");
     assert.equal(focusLandingPin(pinHost, '@import "./other.css"; ' + pinCss,
       [".other { color: red; }"], ["a/main.css", "a/other.css"]), null,
       "relative @import resolving to a scanned sheet passes");
