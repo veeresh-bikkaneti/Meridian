@@ -181,3 +181,26 @@ function consts),
   third-party visual/audible/keyboard/SR, chrome+opera verdicts,
   Veeresh merge word. Ready for review only, NOT merge-ready.
   Dark detectivePair=false.
+- Edge review 7858702006 / blackbox 7858702368 cure round:
+  (P1.2) focus-landing pin re-scoped honestly to a SMOKE pin
+  (claim wording in pair-guards.test.ts names exactly what it
+  proves; cascade-effective visible NOT claimed). Cheap evasion
+  classes cured fail-closed with 26 committed sabotage fixtures:
+  transparent/alpha-0 outline, outline-color and color, huge
+  outline-offset, visibility/opacity/display/content-visibility
+  kills, all:*, nested @media and & kills, :focus-visible and
+  related/broad-selector kills, kill rules in every other src
+  stylesheet, dead (non-returned) bound element, hidden/
+  aria-hidden/inert/inline-style/id attrs, custom-component tag,
+  className template token-boundary and evil class tokens.
+  Adjacent close-film includes() pins now run on comment-stripped
+  printed source (P2). Residuals carded TD-04.6 evidence (k):
+  generated CSS, keyframe/WAAPI outline animation, conditional
+  false branches, mount wrappers, shadow DOM, forced-colors,
+  var() colour, future PairMoment class; executed
+  computed-outline/activeElement/SR proof owed third-party.
+  Proof P1s unchanged: CI terminal incl. detective-gate on the
+  new head, third-party visual/audible/keyboard/SR, chrome+opera
+  verdicts, Veeresh merge word. Ready for review only, NOT
+  merge-ready. Dark detectivePair=false. Board FW-09.10 stays
+  In progress/firefox/#741, never Done before merge.

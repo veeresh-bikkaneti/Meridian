@@ -108,104 +108,226 @@ function parseCssRules(cssText: string): CssRule[] {
   });
   return rules;
 }
-/** Named focus-landing pin (edge P1.2 cure): the old whole-file
- * includes() pins passed on comment strings, split elements,
- * outline:none, and a ring behind a never-matching @media. This
- * binds ref+role+label+tabIndex+pair-host class to ONE JSX element
- * via the TS AST (no spread that could override them), and reads
- * the cascade-effective outline for .pair-host:focus from parsed
- * CSS: an unconditional rule must set a visible outline, and no
- * conditional rule may kill it. Unparsed/var() outline fails
- * closed. Scope, honestly: same-selector cascade only — a
- * different selector matching the host in the real DOM, and the
- * executed keyboard/SR journey, stay third-party proof.
- * Returns the failure reason, or null when pinned. */
-function focusLandingPin(hostSrc: string, cssText: string): string | null {
+/** Named focus-landing SMOKE pin (edge 7858702006 P1.2 cure).
+ * Proves exactly this, no more: one intrinsic <div> in PairHost's
+ * returned JSX binds ref/role/aria-label/tabIndex/pair-host class
+ * (allowlisted attrs only — no spread/hidden/aria-hidden/inert/
+ * inline style/id/custom component; className value is literal
+ * pair-* tokens plus the displayMoment suffix), detective.css has
+ * an unconditional .pair-host:focus rule whose same-selector
+ * cascade outline is visible, and NO rule in ANY src stylesheet
+ * whose last compound could match that div (pair-host class,
+ * div/universal/pseudo-only, host attr selectors, & nesting,
+ * :is/:where/:has/:not) declares a ring/visibility kill:
+ * outline none/hidden/zero-width/transparent, outline-color or
+ * color alpha-0, outline-offset >16px, visibility hidden,
+ * opacity 0, display none/contents, content-visibility hidden,
+ * all:*, or an unparsed/var() form of those (fail closed).
+ * It does NOT prove cascade-effective visibility in a browser:
+ * generated/Tailwind CSS, keyframe/WAAPI outline animation,
+ * conditional-render false branches, mount-wrapper ancestors,
+ * shadow DOM, forced-colors/UA overrides, and the executed
+ * computed-outline/activeElement/SR journey stay residuals
+ * (TD-04.6 (k)) and third-party proof. Returns failure or null. */
+function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string[] = []): string | null {
   const file = ts.createSourceFile("pair-host.tsx", hostSrc, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-  let bound = 0;
-  const visit = (node: ts.Node): void => {
-    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
-      const attrs = new Map<string, ts.JsxAttribute>();
-      let spread = false;
-      for (const a of node.attributes.properties) {
-        if (ts.isJsxSpreadAttribute(a)) spread = true;
-        else attrs.set(a.name.getText(), a);
-      }
-      const literal = (name: string): string | null => {
-        const init = attrs.get(name)?.initializer;
-        return init && ts.isStringLiteral(init) ? init.text : null;
-      };
-      const expr = (name: string): ts.Expression | null => {
-        const init = attrs.get(name)?.initializer;
-        return init && ts.isJsxExpression(init) ? init.expression ?? null : null;
-      };
-      const ref = expr("ref");
-      const tab = expr("tabIndex");
-      const clsExpr = expr("className");
-      const cls = literal("className")
-        ?? (clsExpr && ts.isTemplateExpression(clsExpr) ? clsExpr.head.text : "");
-      if (!spread
-        && ref !== null && ts.isIdentifier(ref) && ref.text === "hostRef"
-        && literal("role") === "group"
-        && literal("aria-label") === "Holmes and Watson"
-        && tab !== null && ts.isPrefixUnaryExpression(tab)
-        && tab.operator === ts.SyntaxKind.MinusToken
-        && ts.isNumericLiteral(tab.operand) && tab.operand.text === "1"
-        && cls.split(/\s+/).includes("pair-host")) bound++;
+  const classValueOk = (node: ts.Expression, texts: string[]): boolean => {
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+      texts.push(node.text); return true;
     }
-    ts.forEachChild(node, visit);
+    if (ts.isTemplateExpression(node)) {
+      texts.push(node.head.text);
+      return node.templateSpans.every((span, i) => {
+        const before = i === 0 ? node.head.text : node.templateSpans[i - 1].literal.text;
+        texts.push(span.literal.text);
+        // Only the shipped moment suffix may be substituted, and
+        // only glued to a pair-host- prefix (token boundary).
+        if (ts.isIdentifier(span.expression)) {
+          return span.expression.text === "displayMoment" && before.endsWith("pair-host-");
+        }
+        return classValueOk(span.expression, texts);
+      });
+    }
+    if (ts.isConditionalExpression(node)) {
+      return classValueOk(node.whenTrue, texts) && classValueOk(node.whenFalse, texts);
+    }
+    if (ts.isBinaryExpression(node)
+      && [ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken].includes(node.operatorToken.kind)) {
+      return classValueOk(node.right, texts);
+    }
+    if (ts.isParenthesizedExpression(node)) return classValueOk(node.expression, texts);
+    return false;
   };
-  visit(file);
-  if (bound !== 1) return `expected exactly one JSX element binding ref/role/label/tabIndex/pair-host, found ${bound}`;
-  const focusRules = parseCssRules(cssText)
-    .filter((r) => r.selectors.includes(".pair-host:focus"));
-  // Cascade for one selector: normal declarations in source order,
-  // then !important in source order; shorthand resets style+width.
-  let style: string | null = null;
-  let widthZero = false;
-  const apply = (d: Decl): string | null => {
-    const v = rec(d.value);
-    if (d.property === "unparsed"
-      && ["outline", "outline-style", "outline-width"].includes(str(rec(v.propertyId).property))) {
-      return "unparsed/var() outline declaration fails closed";
+  const isBound = (node: ts.JsxOpeningElement | ts.JsxSelfClosingElement): boolean => {
+    if (node.tagName.getText() !== "div") return false;
+    const allowed = new Set(["ref", "role", "tabIndex", "aria-label", "className",
+      "data-testid", "data-moment", "data-surface", "data-speaking", "data-motion-live"]);
+    const attrs = new Map<string, ts.JsxAttribute>();
+    for (const a of node.attributes.properties) {
+      if (ts.isJsxSpreadAttribute(a) || !allowed.has(a.name.getText())) return false;
+      attrs.set(a.name.getText(), a);
     }
-    if (d.property === "custom" && ["outline", "outline-style", "outline-width"].includes(str(v.name))) {
-      return "custom-property outline declaration fails closed";
-    }
-    const width = (w: unknown): boolean => {
-      const o = rec(w);
-      return o.type === "length" && rec(rec(o.value).value).value === 0;
+    const literal = (name: string): string | null => {
+      const init = attrs.get(name)?.initializer;
+      return init && ts.isStringLiteral(init) ? init.text : null;
     };
-    if (d.property === "outline") {
-      style = str(rec(v.style).value) || null;
-      widthZero = width(v.width);
-    } else if (d.property === "outline-style") style = str(v.value) || null;
-    else if (d.property === "outline-width") widthZero = width(d.value);
-    return null;
+    const expr = (name: string): ts.Expression | null => {
+      const init = attrs.get(name)?.initializer;
+      return init && ts.isJsxExpression(init) ? init.expression ?? null : null;
+    };
+    const ref = expr("ref");
+    const tab = expr("tabIndex");
+    const clsExpr = expr("className");
+    const texts: string[] = [];
+    const clsOk = literal("className") !== null
+      ? (texts.push(literal("className") as string), true)
+      : clsExpr !== null && classValueOk(clsExpr, texts);
+    const tokens = texts.flatMap((t) => t.split(/\s+/)).filter(Boolean);
+    return ref !== null && ts.isIdentifier(ref) && ref.text === "hostRef"
+      && literal("role") === "group"
+      && literal("aria-label") === "Holmes and Watson"
+      && tab !== null && ts.isPrefixUnaryExpression(tab)
+      && tab.operator === ts.SyntaxKind.MinusToken
+      && ts.isNumericLiteral(tab.operand) && tab.operand.text === "1"
+      && clsOk && tokens.includes("pair-host")
+      && tokens.every((t) => /^pair-host(-[a-z0-9-]*)?$/.test(t));
   };
-  const unconditional = focusRules.filter((r) => !r.conditional);
-  if (unconditional.length === 0) return "no unconditional .pair-host:focus rule";
-  for (const important of [false, true]) {
-    for (const rule of unconditional) {
-      for (const d of rule.raw.filter((x) => x.important === important)) {
-        const err = apply(d);
-        if (err) return err;
+  let bound = 0;
+  const scanReturned = (node: ts.Node): void => {
+    if (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) return;
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && isBound(node)) bound++;
+    ts.forEachChild(node, scanReturned);
+  };
+  const scanPairHost = (node: ts.Node): void => {
+    if (ts.isFunctionDeclaration(node) && node.name?.text === "PairHost" && node.body) {
+      const scanBody = (n: ts.Node): void => {
+        if (n !== node.body && (ts.isArrowFunction(n) || ts.isFunctionExpression(n)
+          || ts.isFunctionDeclaration(n))) return;
+        if (ts.isReturnStatement(n) && n.expression) scanReturned(n.expression);
+        ts.forEachChild(n, scanBody);
+      };
+      scanBody(node.body);
+      return;
+    }
+    ts.forEachChild(node, scanPairHost);
+  };
+  scanPairHost(file);
+  if (bound !== 1) return `expected exactly one returned JSX div binding ref/role/label/tabIndex/pair-host, found ${bound}`;
+  const killProps = new Set(["outline", "outline-style", "outline-width", "outline-color",
+    "outline-offset", "color", "visibility", "opacity", "display", "all", "content-visibility"]);
+  const alphaZero = (v: unknown): boolean => rec(v).alpha === 0;
+  const widthZero = (w: unknown): boolean => {
+    const o = rec(w);
+    return o.type === "length" && rec(rec(o.value).value).value === 0;
+  };
+  const killReason = (d: Decl): string | null => {
+    const v = rec(d.value);
+    if (d.property === "unparsed") {
+      const id = str(rec(v.propertyId).property);
+      if (!killProps.has(id)) return null;
+      // One provably-visible shape passes: outline shorthand with
+      // a visible style + nonzero width in the token stream (the
+      // global :focus-visible ring; its var() colour resolving
+      // transparent stays a TD-04.6 (k) residual).
+      const toks = arr(v.value).map(rec);
+      const idents = toks.map((t) => str(rec(t.value).value));
+      const visibleOutline = id === "outline"
+        && idents.some((i) => ["solid", "dashed", "dotted", "double"].includes(i))
+        && !idents.some((i) => ["none", "hidden", "transparent"].includes(i))
+        && toks.some((t) => t.type === "length" && Number(rec(t.value).value) > 0);
+      return visibleOutline ? null : `unparsed/var() ${id} fails closed`;
+    }
+    if (d.property === "custom") {
+      const name = str(v.name);
+      if (name === "outline-offset") {
+        for (const t of arr(v.value)) {
+          const tok = rec(t);
+          if (tok.type !== "length") return "non-length outline-offset fails closed";
+          const len = rec(tok.value);
+          const px = Number(len.value) * (len.unit === "px" ? 1 : 16);
+          if (!Number.isFinite(px) || Math.abs(px) > 16) return "outline-offset pushes ring off the host";
+        }
+        return null;
+      }
+      if (name === "content-visibility"
+        && arr(v.value).some((t) => str(rec(rec(t).value).value) === "hidden")) {
+        return "content-visibility:hidden hides the host";
+      }
+      return killProps.has(name) ? `custom-form ${name} fails closed` : null;
+    }
+    switch (d.property) {
+      case "all": return "all:* resets the ring";
+      case "outline": {
+        const style = str(rec(v.style).value);
+        if (style === "none" || style === "hidden" || widthZero(v.width) || alphaZero(v.color)) {
+          return "outline shorthand kills the ring";
+        }
+        return null;
+      }
+      case "outline-style":
+        return ["none", "hidden"].includes(str(v.value)) ? "outline-style kills the ring" : null;
+      case "outline-width": return widthZero(d.value) ? "outline-width:0 kills the ring" : null;
+      case "outline-color": return alphaZero(d.value) ? "transparent outline-color kills the ring" : null;
+      case "color": return alphaZero(d.value) ? "transparent color kills the currentColor ring" : null;
+      case "visibility":
+        return ["hidden", "collapse"].includes(str(d.value)) ? "visibility hides the host" : null;
+      case "opacity": return d.value === 0 ? "opacity:0 hides the host" : null;
+      case "display": {
+        const s = JSON.stringify(d.value);
+        return s.includes('"none"') || s.includes('"contents"') ? "display removes the host box" : null;
+      }
+      default: return null;
+    }
+  };
+  const suspect = (sel: string): boolean => {
+    const last = sel.split(/\s*[>+~]\s*|\s+/).filter(Boolean).pop() ?? "";
+    if (last.includes("&")) return true;
+    // Host classes are pinned pair-* only and it carries no id:
+    // a last compound naming another class/id cannot match it.
+    const classes = [...last.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
+    // Host-carriable classes only (child classes like
+    // pair-host-hear cannot match the host div; a future
+    // PairMoment value is a TD-04.6 (k) residual).
+    const hostClasses = new Set(["pair-host", "pair-host-still",
+      ...["open", "question", "correct", "wrong", "finished", "unsolved"]
+        .map((m) => `pair-host-${m}`)]);
+    if (classes.some((c) => hostClasses.has(c))) return true;
+    if (classes.length > 0 || /#[\w-]/.test(last)) return false;
+    if (/:(is|where|has|not|matches)\b/.test(last)) return true;
+    if (/\[(tabindex|class|role|aria-label|data-(testid|moment|surface|speaking|motion-live))/.test(last)) return true;
+    return /^(div|\*)?(:[a-z-]+(\([^)]*\))?)*$/.test(last) && !/^:(root|host)\b/.test(last);
+  };
+  for (const sheet of [cssText, ...otherCssTexts]) {
+    for (const rule of parseCssRules(sheet)) {
+      if (!rule.selectors.some(suspect)) continue;
+      for (const d of rule.raw) {
+        const kill = killReason(d);
+        if (kill) return `${kill} (${rule.selectors.join(", ")})`;
       }
     }
   }
-  if (style === null || style === "none" || style === "hidden" || widthZero) {
-    return `effective .pair-host:focus outline is not visible (style=${String(style)}, widthZero=${String(widthZero)})`;
+  const focusRules = parseCssRules(cssText)
+    .filter((r) => r.selectors.includes(".pair-host:focus") && !r.conditional);
+  if (focusRules.length === 0) return "no unconditional .pair-host:focus rule";
+  let style: string | null = null;
+  let zero = false;
+  let transparent = false;
+  for (const important of [false, true]) {
+    for (const rule of focusRules) {
+      for (const d of rule.raw.filter((x) => x.important === important)) {
+        const v = rec(d.value);
+        if (d.property === "outline") {
+          style = str(rec(v.style).value) || null;
+          zero = widthZero(v.width);
+          transparent = alphaZero(v.color);
+        } else if (d.property === "outline-style") style = str(v.value) || null;
+        else if (d.property === "outline-width") zero = widthZero(d.value);
+        else if (d.property === "outline-color") transparent = alphaZero(d.value);
+      }
+    }
   }
-  // A conditional rule must not kill the ring where it does match.
-  for (const rule of focusRules.filter((r) => r.conditional)) {
-    style = null; widthZero = false;
-    for (const d of rule.raw) {
-      const err = apply(d);
-      if (err) return err;
-    }
-    if (style === "none" || style === "hidden" || widthZero) {
-      return "conditional .pair-host:focus rule kills the outline";
-    }
+  if (style === null || style === "none" || style === "hidden" || zero || transparent) {
+    return `effective .pair-host:focus outline is not visible (style=${String(style)}, widthZero=${String(zero)}, transparent=${String(transparent)})`;
   }
   return null;
 }
@@ -817,7 +939,12 @@ describe("pair guards", () => {
   });
   it("film close un-inerts before returning focus to Watch", () => {
     const host = read("./pair-host.tsx");
-    const close = host.slice(host.indexOf("const closeFilm"), host.indexOf("Real modal behaviour"));
+    // Adjacent includes() pins run on comment-stripped printed
+    // source (edge P2): a comment string cannot satisfy them.
+    const hostCode = ts.createPrinter({ removeComments: true }).printFile(
+      ts.createSourceFile("pair-host.tsx", host, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX));
+    const close = hostCode.slice(hostCode.indexOf("const closeFilm"),
+      hostCode.indexOf("const closeFilm") + 900);
     const unInert = close.indexOf('removeAttribute("inert")');
     const focus = close.indexOf("? hostRef : watchBtnRef).current?.focus()");
     assert.ok(unInert >= 0 && focus > unInert, "focus after un-inert, never into an inert subtree");
@@ -838,11 +965,52 @@ describe("pair guards", () => {
     // hardened per edge P1.2: AST co-location + parsed CSS outline,
     // not whole-file string presence (see focusLandingPin).
     const css = read("../../game/loop/detective/detective.css");
-    assert.equal(focusLandingPin(host, css), null,
-      "one element binds ref/role/label/tabIndex/pair-host with a visible unconditional :focus outline");
+    const srcRoot = join(here, "../..");
+    const otherCss = (readdirSync(srcRoot, { recursive: true }) as string[])
+      .filter((rel) => /\.css$/.test(rel) && !rel.endsWith("detective/detective.css"))
+      .map((rel) => readFileSync(join(srcRoot, rel), "utf8"));
+    assert.ok(otherCss.length >= 20, `all other stylesheets scanned (${otherCss.length})`);
+    assert.equal(focusLandingPin(host, css, otherCss), null,
+      "smoke pin: one returned div binds ref/role/label/tabIndex/pair-host, visible unconditional :focus outline, no kill rule in any stylesheet");
+    // Committed sabotage fixtures (edge 7858702006 P1.2): every
+    // cured evasion class must turn the pin red.
+    const pinHost = 'export function PairHost() { return (<div ref={hostRef} role="group" tabIndex={-1} aria-label="Holmes and Watson" className="pair-host" data-testid="pair-host" />); }';
+    const pinCss = ".pair-host:focus { outline: 3px solid currentColor; outline-offset: 2px; }";
+    assert.equal(focusLandingPin(pinHost, pinCss), null, "sabotage base pins");
+    const hostMut = (from: string, to: string) => pinHost.replace(from, to);
+    for (const [name, h, c, o] of [
+      ["transparent outline", pinHost, ".pair-host:focus { outline: 3px solid transparent; }", []],
+      ["transparent outline-color", pinHost, pinCss + " .pair-host:focus { outline-color: transparent; }", []],
+      ["alpha-0 outline-color", pinHost, pinCss + " .pair-host { outline-color: rgba(0,0,0,0); }", []],
+      ["transparent color", pinHost, pinCss + " .pair-host { color: transparent; }", []],
+      ["huge outline-offset", pinHost, pinCss + " .pair-host:focus { outline-offset: 9999px; }", []],
+      ["visibility kill", pinHost, pinCss + " .pair-host { visibility: hidden; }", []],
+      ["opacity kill", pinHost, pinCss + " .pair-host { opacity: 0; }", []],
+      ["display kill", pinHost, pinCss + " .pair-host { display: none; }", []],
+      ["all:unset", pinHost, pinCss + " .pair-host:focus { all: unset; }", []],
+      ["nested @media kill", pinHost, pinCss + " @media (min-width: 1px) { .pair-host:focus { outline: none; } }", []],
+      ["nested & kill", pinHost, pinCss + " .pair-host { &:focus { outline: none; } }", []],
+      [":focus-visible kill", pinHost, pinCss + " .pair-host:focus-visible { outline: none; }", []],
+      ["related-selector kill", pinHost, pinCss + " body div.pair-host { outline: none; }", []],
+      ["broad-selector kill", pinHost, pinCss + " div:focus { outline: none; }", []],
+      ["other-stylesheet kill", pinHost, pinCss, [".pair-host { opacity: 0; }"]],
+      ["dead bound element", "function Dead() { return (<div ref={hostRef} role=\"group\" tabIndex={-1} aria-label=\"Holmes and Watson\" className=\"pair-host\" />); } export function PairHost() { return null; }", pinCss, []],
+      ["hidden attr", hostMut('data-testid="pair-host"', "hidden"), pinCss, []],
+      ["aria-hidden attr", hostMut('data-testid="pair-host"', 'aria-hidden="true"'), pinCss, []],
+      ["inert attr", hostMut('data-testid="pair-host"', "inert"), pinCss, []],
+      ["inline style", hostMut('data-testid="pair-host"', 'style={{ opacity: 0 }}'), pinCss, []],
+      ["id attr", hostMut('data-testid="pair-host"', 'id="host"'), pinCss, []],
+      ["custom component", hostMut("<div ", "<PairDiv "), pinCss, []],
+      ["className template boundary", hostMut('className="pair-host"', "className={`pair-host${displayMoment}`}"), pinCss, []],
+      ["className evil token", hostMut('className="pair-host"', 'className="pair-host sr-only"'), pinCss, []],
+      ["className evil substitution", hostMut('className="pair-host"', "className={`pair-host ${evil}`}"), pinCss, []],
+      ["comment-only label", hostMut('aria-label="Holmes and Watson"', 'aria-label="Other"') + " /* aria-label=\"Holmes and Watson\" role=\"group\" */", pinCss, []],
+    ] as [string, string, string, string[]][]) {
+      assert.notEqual(focusLandingPin(h, c, o), null, `sabotage reds: ${name}`);
+    }
     assert.ok(!close.includes("watchBtnRef.current?.focus()"),
       "no unconditional Watch focus that unmounts under it");
-    assert.ok(host.includes("if (!pairOn || filmOpen) return;"),
+    assert.ok(hostCode.includes("if (!pairOn || filmOpen)"),
       "auto-speak beat gated by filmOpen, dedup not burned unheard");
   });
   it("film captions cover the whole film with no gap", () => {
