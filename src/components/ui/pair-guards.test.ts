@@ -204,8 +204,8 @@ const pxEq = (n: number, unit: string): number => {
 /** @keyframes bodies by name (edge 7873965272 P1.5): a fade
  * keyframe referenced from a suspect/named/button subject is
  * a kill the static decl scan cannot see. */
-function parseKeyframes(cssText: string): Map<string, { all: Decl[]; end: Decl[] }> {
-  const out = new Map<string, { all: Decl[]; end: Decl[] }>();
+function parseKeyframes(cssText: string): Map<string, { all: Decl[]; end: Decl[]; start: Decl[] }> {
+  const out = new Map<string, { all: Decl[]; end: Decl[]; start: Decl[] }>();
   transform({
     filename: "pair-guards.css",
     code: Buffer.from(cssText),
@@ -219,6 +219,8 @@ function parseKeyframes(cssText: string): Map<string, { all: Decl[]; end: Decl[]
         const decls: Decl[] = [];
         let end: Decl[] = [];
         let endAt = -1;
+        let start: Decl[] = [];
+        let startAt = 2;
         for (const kf of arr(v.keyframes)) {
           const b = rec(rec(kf).declarations);
           const frame = [...arr(b.declarations).map((d) => ({ ...rec(d), important: false }) as Decl),
@@ -232,9 +234,17 @@ function parseKeyframes(cssText: string): Map<string, { all: Decl[]; end: Decl[]
               : o.type === "percentage" ? Number(o.value) : 0;
           }), 0);
           if (at >= 1 && at >= endAt) { endAt = at; end = frame; }
+          // Start frame (edge 7874940972 P1.2): reverse/backwards/
+          // paused resting state is the from/0% frame, not the end.
+          const lo = Math.min(...arr(rec(kf).selectors).map((sel) => {
+            const o = rec(sel);
+            return o.type === "to" ? 1 : o.type === "from" ? 0
+              : o.type === "percentage" ? Number(o.value) : 1;
+          }), 1);
+          if (lo <= 0 && lo <= startAt) { startAt = lo; start = frame; }
         }
         const prev = out.get(name);
-        out.set(name, { all: [...(prev?.all ?? []), ...decls], end });
+        out.set(name, { all: [...(prev?.all ?? []), ...decls], end, start });
       },
     },
   });
@@ -323,6 +333,18 @@ function parseKeyframes(cssText: string): Map<string, { all: Decl[]; end: Decl[]
  * displacement/clip in the pair stylesheet, var() box
  * exemption resolved (edge 7874388522 P1.1-P1.4),
  * -webkit-opacity <50%,
+ * subject parity (pair-owned/component, bare text/svg element,
+ * plain single-class pair-sheet, ::cue subjects; named shipped
+ * exemptions only), animation resting state (direction/fill/
+ * play-state/delay/count, var() name, keyframe custom-prop/
+ * fill/offset-path parity, other-sheet plain div/classed fade),
+ * pseudo full-rect derivation (end offsets, margin/translate
+ * shift, padding+border+outline box-sum, halves padding) and
+ * paint coverage (backdrop/border-image/content-url/tiled/
+ * conic), recursive worst-case var() resolution, plain margin
+ * chain, root-font %/var()/shorthand forms, control prop parity
+ * (flex/aspect/letter-spacing/text-indent/mask-size, svg paint,
+ * offset-path, displacement sums) (edge 7874940972 P1.1-P1.5),
  * size/paint containment, mask-border, opacity <50%, zoom <1,
  * outline width <1px, any @import not provably scanned (parser-
  * based: only a relative import resolving to a sheet in this
@@ -1362,12 +1384,12 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   // unresolvable/var() animation on a scanned subject fails
   // closed. Bounded kill: shipped wobble rotate/translate
   // keyframes pass, opacity/visibility/scale kills red.
-  const keyframes = new Map<string, { all: Decl[]; end: Decl[] }>();
+  const keyframes = new Map<string, { all: Decl[]; end: Decl[]; start: Decl[] }>();
   for (const sheet of sheets) {
     try {
       for (const [name, frames] of parseKeyframes(sheet)) {
         const prev = keyframes.get(name);
-        keyframes.set(name, { all: [...(prev?.all ?? []), ...frames.all], end: frames.end });
+        keyframes.set(name, { all: [...(prev?.all ?? []), ...frames.all], end: frames.end, start: frames.start });
       }
     } catch { return "unparseable stylesheet fails closed"; }
   }
@@ -1397,7 +1419,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       });
       return bad ? `${name} offset parks a subject offscreen` : null;
     }
-    if (/^mask/.test(name)) {
+    if (/^mask/.test(name) && !/mask-(size|position)$/.test(name)) {
       const alphas: number[] = [];
       const walk = (x: unknown): void => {
         const o = rec(x);
@@ -1413,10 +1435,8 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     if (/^(padding|border)/.test(name) && !/color|style|radius/.test(name)) {
       const bound = name.startsWith("padding") ? 64 : 16;
       const vars = varNames(d);
-      const varBad = vars.some((n) => {
-        const def = customProps.get(n);
-        return def ? maxDimPx(def.value) > bound : name.startsWith("padding");
-      });
+      const varBad = vars.some((n) => varDimPx(n) > bound
+        || (!customProps.has(n) && name.startsWith("padding")));
       return maxDimPx(d.value) > bound || varBad
         ? `${name} on a subject pushes/clips it (bound ${bound}px)` : null;
     }
@@ -1428,6 +1448,96 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         && ((inner.type === "dimension" && pxEq(Number(dim.value), str(dim.unit)) <= 1)
           || (inner.type === "percentage" && Number(inner.value) <= 0.01));
       return tiny ? `${name} <=1px collapses a subject box` : null;
+    }
+    // Control/subject prop parity (edge 7874940972 P1.5/P1.1):
+    // flex/aspect/letter-spacing/text-indent/mask-size, svg
+    // paint, offset-path displacement, backdrop blur — same
+    // kill by another property name.
+    const signedDims = (x: unknown, out: number[] = []): number[] => {
+      const o = rec(x);
+      if (o.type === "dimension") {
+        const dim = rec(o.value);
+        out.push(pxEq(Number(dim.value), str(dim.unit)));
+      }
+      if (typeof o.unit === "string" && typeof o.value === "number") {
+        out.push(pxEq(o.value, o.unit));
+      }
+      if (o.type === "percentage") out.push(Number(o.value) * 390);
+      for (const y of Object.values(o)) {
+        if (Array.isArray(y)) y.forEach((z) => signedDims(z, out));
+        else signedDims(y, out);
+      }
+      return out;
+    };
+    if (/^(fill|stroke)(-opacity)?$/.test(name)) {
+      const alphas: number[] = [];
+      const walkA = (x: unknown): void => {
+        const o = rec(x);
+        if (typeof o.alpha === "number") alphas.push(o.alpha);
+        for (const y of Object.values(o)) {
+          if (Array.isArray(y)) y.forEach(walkA); else walkA(y);
+        }
+      };
+      walkA(d.value);
+      const num = typeof d.value === "number" ? d.value : Number.NaN;
+      return (alphas.length > 0 && Math.max(...alphas) < 0.5)
+        || (Number.isFinite(num) && num < 0.5)
+        || d.property === "unparsed"
+        ? `${name} transparent paints a subject away` : null;
+    }
+    if (name.startsWith("offset-")) {
+      const toks = JSON.stringify(d.value).toLowerCase();
+      return toks.includes('"none"') && !toks.includes("path")
+        ? null : `${name} displaces a subject along a path`;
+    }
+    if (name === "backdrop-filter" || name === "-webkit-backdrop-filter") {
+      const bad = arr(rec(d.value).value).some((f) => {
+        const fn = rec(f);
+        if (fn.type === "blur") return signedDims(fn.value).some((px) => !(px <= 8));
+        if (fn.type === "brightness" || fn.type === "opacity") {
+          return Number(rec(fn.value).value) < 0.5;
+        }
+        return false;
+      });
+      return bad || d.property === "unparsed"
+        ? "backdrop-filter blurs/darkens a subject away" : null;
+    }
+    if (name === "flex") {
+      const basis = rec(rec(d.value).basis);
+      const dims = signedDims(basis);
+      return d.property === "unparsed"
+        || (Number(rec(d.value).grow) === 0 && dims.length > 0
+          && Math.max(...dims) <= 1)
+        ? "flex basis collapses a subject box" : null;
+    }
+    if (name === "aspect-ratio") {
+      const ratio = arr(rec(d.value).ratio).map(Number);
+      return d.property === "unparsed"
+        || (ratio.length === 2 && ratio[1] > 0
+          && (ratio[0] / ratio[1] > 10 || ratio[0] / ratio[1] < 0.1))
+        ? "aspect-ratio collapses a subject axis" : null;
+    }
+    if (name === "letter-spacing") {
+      return signedDims(d.value).some((px) => px < -8)
+        ? "letter-spacing crushes subject text" : null;
+    }
+    if (name === "text-indent") {
+      return d.property === "unparsed"
+        || signedDims(d.value).some((px) => Math.abs(px) > 64)
+        ? "text-indent pushes subject text away" : null;
+    }
+    if (/^(-webkit-)?mask-(size|position)$/.test(name)) {
+      const dims = signedDims(d.value);
+      return d.property === "unparsed"
+        || (dims.length > 0 && Math.max(...dims) <= 1)
+        || dims.some((px) => Math.abs(px) > 390)
+        ? `${name} masks a subject away` : null;
+    }
+    if (name === "font") {
+      const dims = signedDims(rec(d.value).size);
+      return (d.property === "unparsed" && varNames(d).length > 0)
+        || dims.some((px) => px > 64 || (px > 0 && px < 8))
+        ? "font shorthand size hides/blows up a subject" : null;
     }
     return subjectKillProps.has(name) ? boundedKill(d, false, true) : null;
   };
@@ -1443,39 +1553,130 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   // is subject-scanned; unenumerated props fail closed outside a
   // benign paint/geometry list. Composition: static rule contrib
   // x keyframe contrib (opacity .51 x brightness .51) aggregates.
-  const benignKeyframe = /^(background|border-color|border-radius|box-shadow|fill|stroke|cx|cy|r|rx|ry|x|y|d|offset-|animation-timing-function|--)/;
+  const benignKeyframe = /^(background|border-color|border-radius|box-shadow|cx|cy|r|rx|ry|x|y|d|stroke-dash|animation-timing-function)/;
+  // Resting-state animation scan (edge 7874940972 P1.2): the
+  // frame a subject rests in is direction/fill/play-state/
+  // delay/count aware — reverse+forwards rests on from,
+  // backwards+delay shows from during the delay, paused shows
+  // its first frame. endOnly subjects (plain classed/div) scan
+  // resting frames only; named/control subjects scan all frames.
   const animationKill = (rule: CssRule, endOnly = false): string | null => {
-    const fillDecl = rule.raw.some((d) => declName(d) === "animation-fill-mode"
-      && JSON.stringify(d.value).match(/forwards|both/));
+    const longhand = (n: string): string[] => rule.raw
+      .filter((d) => declName(d) === n)
+      .flatMap((d) => arr(d.value).map((a) => str(a) || str(rec(a).value)));
+    const fillLH = longhand("animation-fill-mode");
+    const dirLH = longhand("animation-direction");
+    const playLH = longhand("animation-play-state");
+    const delayLH = rule.raw.filter((d) => declName(d) === "animation-delay")
+      .flatMap((d) => arr(d.value).map((a) => Number(rec(a).value) || 0));
+    type Entry = { anim: string; fill: string; dir: string; play: string;
+      delay: number; count: number };
+    const entries: Entry[] = [];
     for (const d of rule.raw) {
       const name = declName(d);
       if (name !== "animation" && name !== "animation-name") continue;
       if (d.property === "unparsed" || d.property === "custom") {
-        return endOnly ? null : `unparsed/var() ${name} on a scanned subject fails closed`;
+        // var() name (animation:var(--a) .1s forwards): no ident
+        // token naming scanned keyframes => fail closed. A named
+        // animation with var() timing still scans its frames.
+        const toks = JSON.stringify(d.value);
+        const idents = [...toks.matchAll(/"type":"ident","value":"([\w-]+)"/g)]
+          .map((m) => m[1]);
+        const named = idents.find((i) => keyframes.has(i));
+        if (!named) return `unparsed/var() ${name} on a scanned subject fails closed`;
+        entries.push({ anim: named,
+          fill: /forwards|both/.test(toks) ? "both" : /backwards/.test(toks) ? "backwards" : "none",
+          dir: /alternate-reverse/.test(toks) ? "alternate-reverse"
+            : /alternate/.test(toks) ? "alternate" : /reverse/.test(toks) ? "reverse" : "normal",
+          play: /paused/.test(toks) ? "paused" : "running",
+          delay: 0, count: 1 });
+        continue;
       }
-      const entries = name === "animation"
-        ? arr(d.value).map((a) => ({ anim: str(rec(rec(a).name).value),
-            fill: ["forwards", "both"].includes(str(rec(a).fillMode)) || fillDecl }))
-        : arr(d.value).map((a) => ({ anim: str(rec(a).value), fill: fillDecl }));
-      for (const { anim, fill } of entries) {
-        if (!anim || anim === "none" || (endOnly && !fill)) continue;
-        const frames = keyframes.get(anim);
-        if (!frames) return `animation ${anim} has no scanned @keyframes (fails closed)`;
-        const decls = endOnly ? frames.end : frames.all;
-        for (const kd of decls) {
-          // End-frame transform family is agg-bounded below
-          // (shipped translate(-50%,0) centring is not a kill).
-          const kill = (endOnly && ["transform", "translate", "scale", "rotate"]
-            .includes(declName(kd)) ? null : subjectKill(kd))
+      if (name === "animation") {
+        for (const a of arr(d.value).map(rec)) {
+          entries.push({ anim: str(rec(a.name).value),
+            fill: str(a.fillMode) || "none", dir: str(a.direction) || "normal",
+            play: str(a.playState) || "running",
+            delay: Number(rec(a.delay).value) || 0,
+            count: rec(a.iterationCount).type === "infinite" ? Number.POSITIVE_INFINITY
+              : Number(rec(a.iterationCount).value) || 1 });
+        }
+      } else {
+        for (const a of arr(d.value)) {
+          entries.push({ anim: str(rec(a).value), fill: "none", dir: "normal",
+            play: "running", delay: 0, count: 1 });
+        }
+      }
+    }
+    // Split longhands override the shorthand lists (same rule).
+    entries.forEach((e, i) => {
+      if (fillLH.length) e.fill = fillLH[i % fillLH.length];
+      if (dirLH.length) e.dir = dirLH[i % dirLH.length];
+      if (playLH.length) e.play = playLH[i % playLH.length];
+      if (delayLH.length) e.delay = delayLH[i % delayLH.length];
+    });
+    for (const e of entries) {
+      if (!e.anim || e.anim === "none") continue;
+      const frames = keyframes.get(e.anim);
+      if (!frames) return `animation ${e.anim} has no scanned @keyframes (fails closed)`;
+      const first = e.dir === "reverse" || e.dir === "alternate-reverse"
+        ? frames.end : frames.start;
+      const last = e.dir === "normal" ? frames.end
+        : e.dir === "reverse" ? frames.start
+        : !Number.isFinite(e.count) ? [...frames.start, ...frames.end]
+        : (e.count % 2 === 1) === (e.dir === "alternate") ? frames.end : frames.start;
+      const resting: Decl[] = [];
+      if (e.play === "paused") resting.push(...first);
+      if ((e.fill === "backwards" || e.fill === "both") && e.delay > 0) {
+        resting.push(...first);
+      }
+      if ((e.fill === "forwards" || e.fill === "both")
+        && Number.isFinite(e.count)) resting.push(...last);
+      const decls = endOnly ? resting : frames.all;
+      if (decls.length === 0) continue;
+      // Keyframe custom-prop kill (edge 7874940972 P1.2):
+      // @keyframes x{to{--o:0}} + opacity:var(--o) rests invisible.
+      const kfVars = new Map<string, string>();
+      for (const kd of decls) {
+        if (declName(kd).startsWith("--")) {
+          kfVars.set(declName(kd), JSON.stringify(kd.value).toLowerCase());
+        }
+      }
+      for (const d of rule.raw) {
+        if (declName(d).startsWith("animation")) continue;
+        for (const ref of varNames(d)) {
+          const v = kfVars.get(ref);
+          if (v && /"value":0[,\]}]|transparent|"hidden"|"none"/.test(v)) {
+            return `animation ${e.anim} keyframe ${ref} kill via var() in ${declName(d)}`;
+          }
+        }
+      }
+      for (const kd of decls) {
+        if (declName(kd).startsWith("--")) continue;
+        // Resting transform: bounded, not exempt — translate
+        // 999% / scale 0 rests displaced/shrunk (P1.2); shipped
+        // centring translate(-50%) and small wobble pass.
+        let kill: string | null = null;
+        if (["transform", "translate", "scale", "rotate"].includes(declName(kd))) {
+          const c = contribOf([kd]);
+          const pcts = [...JSON.stringify(kd.value)
+            .matchAll(/"type":"percentage","value":(-?[\d.]+)/g)]
+            .map((m) => Math.abs(Number(m[1])));
+          kill = c.trans > 64 || pcts.some((x) => x > 1)
+            || Math.min(c.scaleX, c.scaleY) < 0.5
+            || Math.max(c.scaleX, c.scaleY) > 2 || c.rot > 45
+            ? `${declName(kd)} rests displaced/shrunk` : null;
+        } else {
+          kill = subjectKill(kd)
             ?? (subjectKillProps.has(declName(kd)) || benignKeyframe.test(declName(kd))
               ? null : `unenumerated keyframe ${declName(kd)} fails closed`);
-          if (kill) return `animation ${anim} keyframe kill: ${kill}`;
         }
-        const agg = aggKill(contribOf([...rule.raw.filter((x) =>
-          !declName(x).startsWith("animation")), ...decls]),
-          `in animation ${anim} keyframe x static rule`);
-        if (agg) return agg;
+        if (kill) return `animation ${e.anim} keyframe kill: ${kill}`;
       }
+      const agg = aggKill(contribOf([...rule.raw.filter((x) =>
+        !declName(x).startsWith("animation")), ...decls]),
+        `in animation ${e.anim} keyframe x static rule`);
+      if (agg) return agg;
     }
     return null;
   };
@@ -1483,16 +1684,38 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   // P1.3/P1.4): var() paint/box exemptions resolve against them;
   // a var defined huge/opaque cannot hide behind a transparent
   // fallback or a dimension-free token stream.
-  const customProps = new Map<string, Decl>();
+  // All definitions per name (edge 7874940972 P1.4): last-wins
+  // hid a scoped huge def behind a later :root small def
+  // (.wrap{--p:9999px}:root{--p:12px}); resolution is worst-case
+  // over every definition, recursively through var() chains.
+  const customProps = new Map<string, Decl[]>();
   for (const sheet of sheets) {
     try {
       for (const rule of parseCssRules(sheet)) {
         for (const d of rule.raw) {
-          if (declName(d).startsWith("--")) customProps.set(declName(d), d);
+          if (declName(d).startsWith("--")) {
+            customProps.set(declName(d), [...(customProps.get(declName(d)) ?? []), d]);
+          }
         }
       }
     } catch { return "unparseable stylesheet fails closed"; }
   }
+  const varDimPx = (name: string, seen = new Set<string>()): number => {
+    if (seen.has(name)) return 9999; // cyclic var() fails closed
+    seen.add(name);
+    let best = 0;
+    for (const def of customProps.get(name) ?? []) {
+      best = Math.max(best, maxDimPx(def.value));
+      for (const ref of varNames(def)) {
+        if (ref !== name) best = Math.max(best, varDimPx(ref, seen));
+      }
+    }
+    return best;
+  };
+  // Dimension carried by a decl incl. var()/calc() tokens,
+  // recursively resolved (edge 7874940972 P1.4).
+  const declDimPx = (d: Decl): number => Math.max(maxDimPx(d.value),
+    ...varNames(d).map((n) => varDimPx(n)), 0);
   const varNames = (d: Decl): string[] =>
     [...JSON.stringify(d.value).matchAll(/--[\w-]+/g)].map((m) => m[0]);
   const maxDimPx = (x: unknown): number => {
@@ -1597,11 +1820,12 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
           // carry large dimension tokens but centre, not push.
           const displaced = rule.raw.some((d) => {
             const name = declName(d);
-            if (d.property === "unparsed" || d.property === "custom"
-              || JSON.stringify(d.value).includes('"calc"')) return false;
-            if (/^(margin|padding)/.test(name)) return maxDimPx(d.value) > 160;
+            // var()/calc() resolved worst-case (edge 7874940972
+            // P1.4): margin:var(--p) / calc(100% + 9999px) /
+            // border:var(--b) displace like the plain length.
+            if (/^(margin|padding)/.test(name)) return declDimPx(d) > 160;
             if (/^border/.test(name) && !/color|style|radius/.test(name)) {
-              return maxDimPx(d.value) > 32;
+              return declDimPx(d) > 32;
             }
             return false;
           });
@@ -1705,10 +1929,19 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         // Root font-size (edge 7874388522 P1.3): rem geometry
         // assumes a 16px root; a huge root font blows every rem
         // size past the pin's px equivalents.
-        if (declName(d) === "font-size"
-          && rule.selectors.some((sel) => /^(html|:root)([.#[:]|$)/i.test(lastCompound(sel)))
-          && maxDimPx(d.value) > 32) {
-          return `root font-size ${maxDimPx(d.value)}px breaks rem geometry (${rule.selectors.join(", ")})`;
+        if ((declName(d) === "font-size" || declName(d) === "font")
+          && rule.selectors.some((sel) => /^(html|:root)([.#[:]|$)/i.test(lastCompound(sel)))) {
+          // Root font all forms (edge 7874940972 P1.4): 300% /
+          // var(--f) / font:100px break rem geometry like 100px.
+          const pct = [...JSON.stringify(d.value)
+            .matchAll(/"type":"percentage","value":(-?[\d.]+)/g)]
+            .map((m) => Number(m[1]));
+          const dim = declDimPx(d);
+          if (dim > 32 || pct.some((x) => x > 2)
+            || (d.property === "unparsed" && varNames(d)
+              .some((n) => !customProps.has(n)))) {
+            return `root font-size ${dim}px breaks rem geometry (${rule.selectors.join(", ")})`;
+          }
         }
         if (fullSuspect) {
           // Overflow blast radius: shipped body:has(...) scroll-lock
@@ -1759,10 +1992,8 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
             walkBox(d.value);
             if (d.property === "unparsed" || d.property === "custom") {
               const vars = varNames(d);
-              if (vars.some((name) => {
-                const def = customProps.get(name);
-                return !def || maxDimPx(def.value) > bound;
-              })) huge = true;
+              if (vars.some((name) => !customProps.has(name)
+                || varDimPx(name) > bound)) huge = true;
             }
             if (!huge) continue;
           }
@@ -1772,6 +2003,207 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
           const kill = boundedKill(d, namedState, named);
           if (kill) return `${kill} (${rule.selectors.join(", ")})`;
         }
+      }
+    }
+  }
+  // Subject parity (edge 7874940972 P1.1/P1.5): the kill set
+  // applies to every subject that can hide pair content —
+  // pair-owned/component classes, bare text/svg element
+  // subjects, plain single-class subjects in the pair sheet,
+  // ::cue, and control displacement sums — not only the host
+  // div and button/svg/video. Named shipped exemptions only:
+  // solver-hide slot, faded bench board, rig3d canvas swap.
+  const subjectExempt = new Set([".detective-host-holmes-hidden",
+    ".detective-bench-board-faded", ".detective-rig3d > svg"]);
+  const pairKill = (d: Decl, strictColor = true): string | null => {
+    const name = declName(d);
+    if (/^(flex|aspect-ratio|letter-spacing|text-indent|font|fill|stroke|offset-|backdrop-filter|-webkit-backdrop-filter)/.test(name)
+      || /^(-webkit-)?mask-(size|position)$/.test(name)) return subjectKill(d);
+    if (d.property === "unparsed" || d.property === "custom") {
+      if (name === "-webkit-opacity" || name === "zoom") {
+        const tok = rec(arr(rec(d.value).value)[0]);
+        const num = rec(tok.value);
+        const factor = tok.type === "token"
+          && ["number", "percentage"].includes(str(num.type))
+          ? Number(num.value) : Number.NaN;
+        return factor >= 0.5 && factor <= 2 ? null
+          : `${name} outside [0.5,2] on a pair subject`;
+      }
+      if (name === "color") {
+        if (!strictColor) return null;
+        // var() colour resolves worst-case over definitions;
+        // shipped token colours are opaque, transparent def reds.
+        const vars = varNames(d);
+        const fallbackOpaque = /"alpha":1(?![.\d])|"type":"hash"/.test(JSON.stringify(d.value));
+        return (vars.length === 0
+          && !/"value":"(inherit|currentcolor|initial|unset|revert)"/i.test(JSON.stringify(d.value)))
+          || vars.some((n) =>
+          (!(customProps.get(n) ?? []).length && !fallbackOpaque)
+          || (customProps.get(n) ?? []).some((def) => {
+            const j = JSON.stringify(def.value).toLowerCase();
+            return j.includes("transparent") || /"alpha":0(?![.\d])/.test(j);
+          })) ? "var() color on a pair subject resolves transparent/unknown" : null;
+      }
+      return ["opacity", "display", "visibility", "clip-path",
+        "filter", "scale", "translate", "rotate", "all", "content-visibility",
+        "-webkit-opacity", "zoom"].includes(name)
+        ? `unparsed/var() ${name} on a pair subject fails closed` : null;
+    }
+    switch (name) {
+      case "opacity": case "-webkit-opacity":
+        return typeof d.value === "number" && d.value < 0.5
+          ? "opacity <50% fades a pair subject" : null;
+      case "display": {
+        const v = JSON.stringify(d.value);
+        return v.includes('"none"') || v.includes('"contents"')
+          ? "display removes a pair subject" : null;
+      }
+      case "visibility":
+        return ["hidden", "collapse"].includes(str(d.value))
+          ? "visibility hides a pair subject" : null;
+      case "color":
+        return alphaZero(d.value) ? "transparent color hides pair text/cues" : null;
+      case "clip-path":
+        return rec(d.value).type === "none" ? null : "clip-path clips a pair subject";
+      case "filter": case "backdrop-filter": {
+        const bad = arr(rec(d.value).value).some((f) => {
+          const fn = rec(f);
+          if (fn.type === "blur") return maxDimPx(fn.value) > 8;
+          if (fn.type === "brightness" || fn.type === "opacity") {
+            return Number(rec(fn.value).value) < 0.5;
+          }
+          return false;
+        });
+        return rec(d.value).type !== "none" && bad
+          ? "filter fades/blurs a pair subject" : null;
+      }
+      case "scale": {
+        if (d.value === "none") return null;
+        const axes = [rec(d.value).x, rec(d.value).y]
+          .filter((x) => rec(x).type === "number").map((x) => Number(rec(x).value));
+        return axes.some((x) => x < 0.5 || x > 2)
+          ? "scale shrinks/blows up a pair subject" : null;
+      }
+      case "translate": {
+        if (d.value === "none") return null;
+        const pcts = [...JSON.stringify(d.value)
+          .matchAll(/"type":"percentage","value":(-?[\d.]+)/g)]
+          .map((m) => Math.abs(Number(m[1])));
+        return maxDimPx(d.value) > 64 || pcts.some((x) => x > 1)
+          ? "translate displaces a pair subject" : null;
+      }
+      case "rotate": {
+        if (d.value === "none") return null;
+        const deg = degOf(rec(d.value).angle);
+        return !Number.isFinite(deg) || Math.abs(deg) > 45
+          ? "rotate turns a pair subject away" : null;
+      }
+      case "font-size": {
+        const inner = rec(rec(d.value).value);
+        const dim = rec(inner.value);
+        const px = rec(d.value).type !== "length" ? Number.NaN
+          : inner.type === "percentage" ? Number(inner.value) * 16
+          : pxEq(Number(dim.value), str(dim.unit));
+        return px < 8 ? "font-size <8px hides pair text" : null;
+      }
+      case "all": return "all:* resets a pair subject";
+      case "content-visibility":
+        return str(d.value) === "hidden" ? "content-visibility hides a pair subject" : null;
+      default:
+        return /^mask/.test(name) ? subjectKill(d) : null;
+    }
+  };
+  const mergedBySelector = new Map<string, { decls: Map<string, Decl>; sheet: number }>();
+  for (const [i, sheet] of sheets.entries()) {
+    for (const rule of parseCssRules(sheet)) {
+      for (const sel of rule.selectors) {
+        if (subjectExempt.has(sel)) continue;
+        const last = lastCompound(sel);
+        const ancestor = sel.slice(0, sel.length - last.length);
+        const pairOwned = /\.(pair|detective)-[\w-]+/.test(last);
+        const bareElement = /^(p|strong|span|summary|details|path|g|circle|ellipse)(:[a-z-]+)?$/i
+          .test(last) && (ancestor.trim() === "" || /\.(pair|detective)-/.test(ancestor));
+        const cue = /::cue\b/i.test(last);
+        const plainClassed = i === 0 && sel === last
+          && /^([a-z][\w-]*)?\.[a-z][\w-]*(:[a-z-]+)?$/i.test(last)
+          && !pairOwned && baseKey(sel) !== ".sr-only";
+        if (pairOwned || bareElement || cue || plainClassed) {
+          for (const d of rule.raw) {
+            const kill = pairKill(d, !plainClassed)
+              ?? (plainClassed && /^(left|right|top|bottom|inset|position)/.test(declName(d))
+                && declName(d) !== "position" ? subjectKill(d) : null);
+            if (kill) return `${kill} (${sel})`;
+          }
+        }
+        // Control displacement sums (P1.5): offset + margin +
+        // padding per axis, centre geometry, %-offset without
+        // compensating translate.
+        if (controlSubject(sel)) {
+          const axis = (off: string[], mar: string[], pad: string[],
+            centre: number): boolean => {
+            let sum = 0;
+            let pct = 0;
+            for (const d of rule.raw) {
+              const n = declName(d);
+              if (off.includes(n)) {
+                pct = Math.max(pct, ...[...JSON.stringify(d.value)
+                  .matchAll(/"type":"percentage","value":(-?[\d.]+)/g)]
+                  .map((m) => Math.abs(Number(m[1]))), 0);
+                sum += declDimPx(d);
+              } else if (mar.includes(n) || pad.includes(n)) sum += declDimPx(d);
+            }
+            const compensated = rule.raw.some((d) =>
+              ["transform", "translate"].includes(declName(d))
+              && /"type":"percentage","value":-0\.5/.test(JSON.stringify(d.value)));
+            return sum > centre || (pct >= 0.5 && !compensated);
+          };
+          if (axis(["left", "inset-inline-start"], ["margin-left", "margin-inline-start", "margin", "margin-inline"],
+              ["padding-left", "padding-inline-start", "padding", "padding-inline"], 160)
+            || axis(["top", "inset-block-start"], ["margin-top", "margin-block-start", "margin", "margin-block"],
+              ["padding-top", "padding-block-start", "padding", "padding-block"], 66)) {
+            return `control displacement sum parks a control off-centre (${sel})`;
+          }
+        }
+        // Merged per-selector decls for split-cascade animation
+        // resting state + plain margin chain (P1.2/P1.4).
+        const entry = mergedBySelector.get(sel) ?? { decls: new Map(), sheet: i };
+        for (const d of rule.raw) {
+          const prev = entry.decls.get(declName(d));
+          if (!prev || d.important || !prev.important) entry.decls.set(declName(d), d);
+        }
+        mergedBySelector.set(sel, entry);
+      }
+    }
+  }
+  for (const [sel, { decls, sheet }] of mergedBySelector) {
+    const last = lastCompound(sel);
+    if (/::(before|after|cue)\b/i.test(last)) continue;
+    const merged: CssRule = { selectors: [sel], decls: new Map(),
+      raw: [...decls.values()], order: 0, conditional: false };
+    // Expanded animation subjects, every sheet (P1.2): div/*
+    // and classed resting frames; named shipped decor fade
+    // exemptions are exact selectors only.
+    // Other sheets: plain single-class/div subjects only —
+    // ancestor-qualified shipped decor fades are not pair
+    // ancestors; a plain .wrap/div fade in any sheet is.
+    const expanded = sheet === 0
+      ? /^(div|\*)([.#[:]|$)/i.test(last) || /\.[a-z][\w-]*/i.test(last)
+      : sel === last && (/^(div|\*)$/i.test(last) || /^\.[a-z][\w-]*$/i.test(last));
+    if (expanded && !controlSubject(sel)
+      && ![".cs-counter-step", ".storyteller-leave"].includes(sel)) {
+      const animKill = animationKill(merged, true);
+      if (animKill) return `${animKill} (${sel})`;
+    }
+    // Plain margin chain composition (P1.4): split margin
+    // sides/rules sum past centre geometry in the pair sheet.
+    if (sheet === 0 && /^([a-z][\w-]*)?\.[a-z][\w-]*$/i.test(last)
+      && !/\.(pair|detective)-/.test(last) && baseKey(sel) !== ".sr-only") {
+      let marginSum = 0;
+      for (const d of decls.values()) {
+        if (/^margin/.test(declName(d))) marginSum += declDimPx(d);
+      }
+      if (marginSum > 160) {
+        return `plain classed margin chain ${marginSum}px displaces the host (${sel})`;
       }
     }
   }
@@ -1935,16 +2367,16 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         heightSize.px = Math.max(heightSize.px, 9999);
       }
     }
-    // Box derivations (edge 7874388522 P1.3): padding/border/
-    // outline/flex/grid lengths enlarge the pseudo box.
-    const boxExtra = Math.max(...["padding", "padding-inline", "padding-block",
-      "border", "border-width", "outline", "outline-width", "flex-basis",
-      "grid-template-columns", "grid-template-rows", "grid", "flex"]
-      .map((name) => agg.has(name) ? maxDimPx(agg.get(name)?.value) : 0), 0);
-    if (boxExtra > 0) {
-      widthSize.px = Math.max(widthSize.px, boxExtra);
-      heightSize.px = Math.max(heightSize.px, boxExtra);
-    }
+    // Box derivations (edge 7874940972 P1.3): padding+border+
+    // outline SUM (both sides, axis-aware), not max — a
+    // padding:40px;border:40px pseudo is a 160px box.
+    const boxSum = (names: string[]): number => names.reduce((sum, name) =>
+      sum + (agg.has(name) ? 2 * declDimPx(agg.get(name) as Decl) : 0), 0);
+    widthSize.px += boxSum(["padding", "padding-inline", "border",
+      "border-width", "outline", "outline-width", "flex-basis",
+      "grid-template-columns"]);
+    heightSize.px += boxSum(["padding", "padding-block", "border",
+      "border-width", "outline", "outline-width", "grid-template-rows"]);
     // Offset-aware centre geometry: the rect [offset, offset+
     // size] must contain the centre (160,66 px / 50%); no offset
     // defaults to the near edge, var offset fails closed.
@@ -1963,14 +2395,75 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       }
       return 0;
     };
-    const centreAxis = (offset: number, size: { pct: number; px: number },
-      centre: number): boolean => {
-      const px = Math.max(size.px, size.pct * centre * 2) * scaleFactor;
-      return Number.isNaN(offset) ? px >= centre
-        : offset <= centre && offset + px >= centre && px >= centre / 2;
+    // Full rect derivation (edge 7874940972 P1.3): interval
+    // from start OR end offset (right/bottom/logical-end),
+    // shifted by margin + translate; margin:auto centres.
+    const shiftOf = (marginNames: string[], axis: "x" | "y",
+      sizePx: number): number => {
+      let shift = 0;
+      for (const name of marginNames) {
+        const d = agg.get(name);
+        if (d) shift += declDimPx(d);
+      }
+      const tfDecl = agg.get("transform");
+      if (tfDecl?.property === "transform") {
+        for (const f of arr(tfDecl.value).map(rec)) {
+          const t = str(f.type);
+          if (!/^translate/.test(t)) continue;
+          const args = Array.isArray(f.value) ? f.value : [f.value];
+          const arg = t === "translateY" ? (axis === "y" ? args[0] : undefined)
+            : t === "translateX" ? (axis === "x" ? args[0] : undefined)
+            : args[axis === "x" ? 0 : 1];
+          const inner = rec(arg).type === "length-percentage"
+            ? rec(rec(arg).value) : rec(arg);
+          if (inner.type === "percentage") shift += Number(inner.value) * sizePx;
+          else if (inner.type === "dimension") {
+            const dim = rec(inner.value);
+            const px = pxEq(Number(dim.value), str(dim.unit));
+            if (Number.isFinite(px)) shift += px;
+          }
+        }
+      }
+      const tr = agg.get("translate");
+      if (tr?.property === "translate" && tr.value !== "none") {
+        const arg = rec(tr.value)[axis];
+        const inner = rec(rec(arg).value);
+        if (inner.type === "percentage") shift += Number(inner.value) * sizePx;
+        else if (inner.type === "dimension") {
+          const dim = rec(inner.value);
+          const px = pxEq(Number(dim.value), str(dim.unit));
+          if (Number.isFinite(px)) shift += px;
+        }
+      }
+      return shift;
     };
-    const sizeCover = centreAxis(offsetOf(["left", "inset-inline-start"], 160), widthSize, 160)
-      && centreAxis(offsetOf(["top", "inset-block-start"], 66), heightSize, 66);
+    const centreAxis = (startNames: string[], endNames: string[],
+      marginNames: string[], axis: "x" | "y",
+      size: { pct: number; px: number }, centre: number): boolean => {
+      const px = Math.max(size.px, size.pct * centre * 2) * scaleFactor;
+      if (px < centre / 2) return false;
+      const start = offsetOf(startNames, centre);
+      const end = offsetOf(endNames, centre);
+      const shift = shiftOf(marginNames, axis, px);
+      const marginAuto = marginNames.some((n) => agg.has(n)
+        && JSON.stringify(agg.get(n)?.value).includes('"auto"'));
+      let lo: number;
+      if (Number.isNaN(start) || Number.isNaN(end)) return px >= centre;
+      if (agg.has(startNames[0]) || agg.has(startNames[1])) lo = start + shift;
+      else if (agg.has(endNames[0]) || agg.has(endNames[1])) {
+        lo = centre * 2 - end - px + shift;
+      } else if (marginAuto) lo = (centre * 2 - px) / 2;
+      else lo = shift;
+      return lo <= centre && lo + px >= centre;
+    };
+    const sizeCover = centreAxis(["left", "inset-inline-start"],
+        ["right", "inset-inline-end"],
+        ["margin-left", "margin-inline-start", "margin", "margin-inline"],
+        "x", widthSize, 160)
+      && centreAxis(["top", "inset-block-start"],
+        ["bottom", "inset-block-end"],
+        ["margin-top", "margin-block-start", "margin", "margin-block"],
+        "y", heightSize, 66);
     const scaleBlowup = (tf !== undefined && tf.property === "unparsed")
       || scaleFactor >= 4
       || (sc !== undefined && (sc.property === "unparsed" || sc.property === "custom"));
@@ -2000,12 +2493,16 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         // P1.3): --x:#000 behind a transparent fallback is paint.
         const vars = varNames(d);
         if (vars.length > 0 && vars.every((n) => customProps.has(n))) {
-          return vars.some((n) => {
-            const def = JSON.stringify(customProps.get(n)?.value).toLowerCase();
+          return vars.some((n) => (customProps.get(n) ?? []).some((d) => {
+            const def = JSON.stringify(d.value).toLowerCase();
             return !def.includes("transparent") && !def.includes('"alpha":0');
-          });
+          }));
         }
         const toks = JSON.stringify(d.value).toLowerCase();
+        // Conic/repeating gradient token streams (P1.3): an
+        // opaque stop beside a transparent one has unknown
+        // proportion — fail closed as paint.
+        if (toks.includes("gradient") && /"alpha":(0\.[5-9]|1)/.test(toks)) return true;
         return !toks.includes("transparent");
       }
       if (d.property === "box-shadow") {
@@ -2075,7 +2572,30 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         agg.has(name) && maxDimPx(agg.get(name)?.value) > 16
         && !JSON.stringify(agg.get(name)?.value).includes('"alpha":0'))
       || (agg.has("font-size") && maxDimPx(agg.get("font-size")?.value) > 32
-        && /"type":"string","value":"[^"]/.test(JSON.stringify(content.value)));
+        && /"type":"string","value":"[^"]/.test(JSON.stringify(content.value)))
+      // Paint coverage parity (edge 7874940972 P1.3): backdrop
+      // blur/darken, border-image, content url, tiled gradient
+      // (small background-size + repeat) paint the centre too.
+      || (() => {
+        const bd = agg.get("backdrop-filter") ?? agg.get("-webkit-backdrop-filter");
+        if (bd && arr(rec(bd.value).value).some((f) => {
+          const fn = rec(f);
+          return (fn.type === "blur" && maxDimPx(fn.value) > 8)
+            || ((fn.type === "brightness" || fn.type === "opacity")
+              && Number(rec(fn.value).value) < 0.5);
+        })) return true;
+        const bi = agg.get("border-image") ?? agg.get("border-image-source");
+        if (bi && /"alpha":(0\.[5-9]|1)/.test(JSON.stringify(bi.value))
+          && !JSON.stringify(bi.value).toLowerCase().includes("transparent")) return true;
+        if (/"type":"url"/.test(JSON.stringify(content.value))) return true;
+        const bgSize = agg.get("background-size");
+        const bg = agg.get("background") ?? agg.get("background-image");
+        if (bgSize && bg && declDimPx(bgSize) > 0 && declDimPx(bgSize) < 160
+          && /"alpha":(0\.[5-9]|1)/.test(JSON.stringify(bg.value))
+          && !JSON.stringify(agg.get("background-repeat")?.value ?? "")
+            .includes("no-repeat")) return true;
+        return false;
+      })();
     const peAuto = pe?.property === "custom"
       && arr(rec(pe.value).value).some((t) =>
         str(rec(rec(t).value).value).toLowerCase() === "auto");
@@ -2217,6 +2737,16 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       const insetDecl = agg.get("inset");
       if (insetDecl && ["top", "right", "bottom", "left"].includes(name)) {
         readSide(rec(insetDecl.value)[name]);
+      }
+      // Halves box derivation (P1.3): padding/border enlarge
+      // the half like a declared size.
+      const boxNames = name === "width"
+        ? ["padding", "padding-inline", "border", "border-width"]
+        : name === "height"
+          ? ["padding", "padding-block", "border", "border-width"] : [];
+      for (const n of boxNames) {
+        const d = agg.get(n);
+        if (d) px += 2 * declDimPx(d);
       }
       return { pct: pct * halfScale, px: px * halfScale };
     };
@@ -3539,6 +4069,79 @@ describe("pair guards", () => {
       ["plain classed clip aspect kill", pinHost, pinCss + " .wrap { overflow: hidden; width: 132px; aspect-ratio: 4 / 1; }", []],
       ["classed state clip split kill", pinHost, pinCss + " .wrap:focus-within { overflow: hidden; } .wrap:focus-within { width: 100px; }", []],
       ["classed ancestor var padding kill", pinHost, pinCss + " :root { --p: 9999px; } .x > div { padding: var(--p); }", []],
+      // Edge 7874940972 P1.1: subject parity — pair-owned/
+      // component, bare element, plain classed, ::cue subjects.
+      ["pair caption opacity kill", pinHost, pinCss + " .pair-host-caption { opacity: 0; }", []],
+      ["pair figures opacity kill", pinHost, pinCss + " .pair-host-figures { opacity: 0; }", []],
+      ["pair drawing opacity kill", pinHost, pinCss + " .pair-drawing { opacity: 0; }", []],
+      ["pair film overlay opacity kill", pinHost, pinCss + " .pair-film-overlay { opacity: 0; }", []],
+      ["pair hear display kill", pinHost, pinCss + " .pair-host-hear { display: none; }", []],
+      ["pair transcript display kill", pinHost, pinCss + " .pair-film-transcript { display: none; }", []],
+      ["element p opacity kill", pinHost, pinCss + " p { opacity: 0; }", []],
+      ["element strong display kill", pinHost, pinCss + " strong { display: none; }", []],
+      ["element span opacity kill", pinHost, pinCss + " span { opacity: 0; }", []],
+      ["element summary display kill", pinHost, pinCss + " summary { display: none; }", []],
+      ["element details opacity kill", pinHost, pinCss + " details { opacity: 0; }", []],
+      ["svg path fill kill", pinHost, pinCss + " path { fill: transparent; }", []],
+      ["svg g display kill", pinHost, pinCss + " g { display: none; }", []],
+      ["svg circle fill-opacity kill", pinHost, pinCss + " circle { fill-opacity: 0; }", []],
+      ["svg ellipse stroke kill", pinHost, pinCss + " ellipse { stroke: transparent; }", []],
+      ["plain wrap opacity kill", pinHost, pinCss + " .wrap { opacity: 0; }", []],
+      ["plain wrap display kill", pinHost, pinCss + " .wrap { display: none; }", []],
+      ["plain wrap scale kill", pinHost, pinCss + " .wrap { scale: 0; }", []],
+      ["plain wrap clip kill", pinHost, pinCss + " .wrap { clip-path: inset(50%); }", []],
+      ["plain wrap positioned kill", pinHost, pinCss + " .wrap { position: absolute; left: 9999px; }", []],
+      ["plain wrap translate kill", pinHost, pinCss + " .wrap { translate: 9999px 0; }", []],
+      ["cue color kill", pinHost, pinCss + " video::cue { color: transparent; }", []],
+      // P1.2: animation resting state, not end-frame only.
+      ["animation reverse forwards kill", pinHost, pinCss + " .wrap { animation: kf .1s reverse forwards; } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation alternate-reverse forwards kill", pinHost, pinCss + " .wrap { animation: kf .1s alternate-reverse forwards; } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation paused kill", pinHost, pinCss + " .wrap { animation: kf .1s paused; } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation backwards delay kill", pinHost, pinCss + " .wrap { animation: kf .1s backwards; animation-delay: 99s; } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation split longhand kill", pinHost, pinCss + " .wrap { animation-name: kf; animation-duration: .1s; animation-direction: reverse; animation-fill-mode: forwards; } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation var name kill", pinHost, pinCss + " .wrap { animation: var(--a) .1s forwards; } @keyframes kf { to { opacity: 0; } }", []],
+      ["animation keyframe custom-prop kill", pinHost, pinCss + " .wrap { opacity: var(--o); animation: kfo .1s forwards; } @keyframes kfo { to { --o: 0; } }", []],
+      ["animation keyframe offset-path kill", pinHost, pinCss + ' .wrap { animation: kfp .1s forwards; } @keyframes kfp { to { offset-path: path("M9999px 0"); offset-distance: 100%; } }', []],
+      ["animation keyframe fill kill", pinHost, pinCss + " .wrap { animation: kff .1s forwards; } @keyframes kff { to { fill: transparent; } }", []],
+      ["animation end translate percent kill", pinHost, pinCss + " .wrap { animation: kft .1s forwards; } @keyframes kft { to { transform: translateX(999%); } }", []],
+      ["other-sheet div fade kill", pinHost, pinCss, ["div { animation: kf .1s forwards; } @keyframes kf { to { opacity: 0; } }"]],
+      ["other-sheet classed fade kill", pinHost, pinCss, [".wrap { animation: kf .1s forwards; } @keyframes kf { to { opacity: 0; } }"]],
+      ["animation split delay rule kill", pinHost, pinCss + " .wrap { animation: kf .1s backwards; } .wrap { animation-delay: 99s; } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      // P1.3: pseudo/decor geometry + paint.
+      ["pseudo right bottom centre kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; right: 80px; bottom: 33px; width: 159px; height: 65px; }', []],
+      ["pseudo logical-end centre kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; inset-inline-end: 80px; inset-block-end: 33px; width: 159px; height: 65px; }', []],
+      ["pseudo translate centre kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; left: 0; top: 0; width: 159px; height: 65px; transform: translate(80px, 33px); }', []],
+      ["pseudo margin centre kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; left: 0; top: 0; margin-left: 80px; margin-top: 33px; width: 159px; height: 65px; }', []],
+      ["pseudo box-sum centre kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; left: 80px; top: 33px; width: 79px; height: 25px; padding: 20px; border: 20px solid #000; }', []],
+      ["pseudo halves padding kill", pinHost, pinCss + ' .x::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 20%; padding-block: 40px; } .x::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 20%; padding-block: 40px; }', []],
+      ["decor backdrop blur kill", pinHost, pinCss + ' .atlas-bg::before { content: ""; position: absolute; inset: 0; z-index: 2; backdrop-filter: blur(99px); }', []],
+      ["decor shadow spread kill", pinHost, pinCss + ' .atlas-bg::before { content: ""; position: absolute; inset: 0; z-index: 2; box-shadow: 0 0 0 9999px #000; }', []],
+      ["decor conic paint kill", pinHost, pinCss + ' .atlas-bg::before { content: ""; position: absolute; inset: 0; z-index: 2; background: repeating-conic-gradient(#000 0 10deg, transparent 10deg 20deg); }', []],
+      ["decor border-image kill", pinHost, pinCss + ' .atlas-bg::before { content: ""; position: absolute; inset: 0; z-index: 2; border-image: linear-gradient(#000, #000) 30 fill; }', []],
+      ["decor tiled gradient kill", pinHost, pinCss + ' .atlas-bg::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(#000 10%, transparent 10%); background-size: 4px 4px; }', []],
+      ["decor content url kill", pinHost, pinCss + ' .atlas-bg::before { content: url(x.png); position: absolute; inset: 0; z-index: 2; }', []],
+      // P1.4: var/cascade/root-font.
+      ["var chain plain margin kill", pinHost, pinCss + " :root { --p: var(--q); --q: 9999px; } .wrap { margin: var(--p); }", []],
+      ["plain margin calc kill", pinHost, pinCss + " .wrap { margin: calc(100% + 9999px); }", []],
+      ["plain border var kill", pinHost, pinCss + " :root { --b: 9999px; } .wrap { border: var(--b) solid #000; }", []],
+      ["plain margin chain kill", pinHost, pinCss + " .wrap { margin-left: 60px; } .wrap { margin-right: 60px; } .wrap { margin-top: 60px; }", []],
+      ["var specificity scoped kill", pinHost, pinCss + " .wrap { --p: 9999px; } :root { --p: 12px; } .wrap { margin: var(--p); }", []],
+      ["root font percent kill", pinHost, pinCss + " html { font-size: 300%; }", []],
+      ["root font var kill", pinHost, pinCss + " :root { --f: 100px; } html { font-size: var(--f); }", []],
+      ["root font shorthand kill", pinHost, pinCss + " html { font: 100px serif; }", []],
+      // P1.5: control parity.
+      ["button flex collapse kill", pinHost, pinCss + " button { flex: 0 0 0; }", []],
+      ["button aspect kill", pinHost, pinCss + " button { aspect-ratio: 1000 / 1; }", []],
+      ["button letter-spacing kill", pinHost, pinCss + " button { letter-spacing: -999px; }", []],
+      ["button text-indent kill", pinHost, pinCss + " button { text-indent: -9999px; }", []],
+      ["button mask-size kill", pinHost, pinCss + " button { mask-image: linear-gradient(#000, #000); mask-size: 0 0; }", []],
+      ["button centre offset kill", pinHost, pinCss + " button { position: absolute; left: 50%; top: 50%; }", []],
+      ["button displacement sum kill", pinHost, pinCss + " button { position: absolute; left: 60px; margin-left: 60px; padding-left: 60px; }", []],
+      ["svg fill kill", pinHost, pinCss + " svg { fill: transparent; }", []],
+      ["svg stroke kill", pinHost, pinCss + " svg { stroke: transparent; }", []],
+      ["svg fill-opacity kill", pinHost, pinCss + " svg { fill-opacity: 0; }", []],
+      ["host offset-path kill", pinHost, pinCss + ' .pair-host { offset-path: path("M9999px 0"); }', []],
+      ["button offset-path kill", pinHost, pinCss + ' button { offset-path: path("M9999px 0"); }', []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -3714,6 +4317,34 @@ describe("pair guards", () => {
       + " .wrap { margin-inline-start: 16px; overflow: hidden; width: 200px; aspect-ratio: 2 / 1; }"
       + " :root { --p: 12px; } .x > div { padding: var(--p); } html { font-size: 16px; }"), null,
       "bounded control/animation/pseudo/decor/classed shapes pin");
+    // Edge 7874940972 controls: shipped pair-component/element/
+    // cue shapes, resting-state-safe animations, small pseudo/
+    // decor, small var/root-font, bounded control props pin.
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .pair-host-caption { flex: 1 1 220px; margin: 0; font-size: 15px; }"
+      + " .pair-host-hear { min-width: 44px; min-height: 44px; padding: 8px 14px; }"
+      + " .pair-film-transcript summary { min-height: 44px; display: flex; }"
+      + " .detective-host-holmes-hidden { opacity: 0; visibility: hidden; }"
+      + " path { fill: #000; } video::cue { color: #fff; font-size: 16px; }"
+      + " .wrap { opacity: 1; scale: 1; translate: 0 0; }"), null,
+      "shipped pair-component/element/cue/plain shapes pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .wrap { animation: kfr .1s reverse forwards; }"
+      + " @keyframes kfr { from { opacity: 1; } to { opacity: 0; } }"
+      + " .still { animation: kfs .1s paused; }"
+      + " @keyframes kfs { from { opacity: 1; } to { opacity: 0; } }"), null,
+      "resting-frame-safe reverse/paused animations pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + ' .x::after { content: ""; position: absolute; right: 8px; bottom: 8px; width: 50px; height: 20px; }'
+      + ' .atlas-bg::before { content: ""; position: absolute; inset: 0; z-index: 2; backdrop-filter: blur(2px); }'
+      + " :root { --p: var(--q); --q: 12px; } .wrap { margin: var(--p); }"
+      + " html { font-size: 100%; }"), null,
+      "small pseudo/decor/var/root-font shapes pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " button { flex: 1 1 auto; aspect-ratio: 1 / 1; letter-spacing: 0.04em;"
+      + " text-indent: 0; position: absolute; left: 8px; top: 8px;"
+      + " margin-left: 8px; padding-left: 8px; } svg { fill: #000; fill-opacity: 1; }"), null,
+      "bounded control prop shapes pin");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(
