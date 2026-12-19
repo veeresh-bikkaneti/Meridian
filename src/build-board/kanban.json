@@ -568,12 +568,13 @@
       "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the edge prefix and owner, so build ownership is visible on /kanban and /board.",
       "prompts": [],
       "subtasks": [
-        "edge-builds.claim-751"
+        "edge-builds.claim-751",
+        "edge-builds.build-board"
       ],
       "rollup": {
-        "col": "In review",
+        "col": "In progress",
         "done": 0,
-        "total": 1
+        "total": 2
       }
     }
   ],
@@ -4562,6 +4563,42 @@
         "index": 79,
         "id": "edge-review-741",
         "title": "edge: review #741 Holmes & Watson pair",
+        "dep": ""
+      }
+    },
+    {
+      "id": "edge-builds.build-board",
+      "num": "TD-22.2",
+      "story": "edge-builds",
+      "title": "edge: build Azure board (taskboard, dashboard, rules)",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "edge",
+      "owns": [
+        "src/build-board/",
+        ".github/workflows/board-rules.yml"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Merge-ready only after third-party APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word.",
+      "prs": [],
+      "issues": [],
+      "branches": [
+        {
+          "name": "feat/build-board-azure",
+          "role": "work",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/build-board-azure"
+        }
+      ],
+      "evidence": "Claimed 2026-12-18 on owner word: full Azure board epic, mockup approved. Phase 1 reconciles 24 stories / 104 tasks, seat lanes x New/Active/Resolved/Closed visible offline and live, dashboard and rules.",
+      "v1": {
+        "index": 84,
+        "id": "build-board",
+        "title": "edge: build Azure board (taskboard, dashboard, rules)",
         "dep": ""
       }
     }
