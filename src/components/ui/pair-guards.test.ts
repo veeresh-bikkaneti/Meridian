@@ -186,6 +186,29 @@ function cssImports(cssText: string): string[] {
   });
   return urls;
 }
+/** @property initial-value registry (edge 7875488066 P1.2):
+ * a registered custom property's initial value is its var()
+ * resolution when unset — margin:var(--p) with
+ * @property --p{initial-value:9999px} displaces like 9999px. */
+function propertyInitials(cssText: string): Map<string, Decl[]> {
+  const out = new Map<string, Decl[]>();
+  transform({
+    filename: "pair-guards.css",
+    code: Buffer.from(cssText),
+    visitor: {
+      Rule(rule) {
+        const r = rec(rule);
+        if (r.type !== "property") return;
+        const v = rec(r.value);
+        const name = str(v.name);
+        if (!name || v.initialValue === undefined) return;
+        out.set(name, [...(out.get(name) ?? []),
+          { property: "custom", value: { name, value: v.initialValue }, important: false }]);
+      },
+    },
+  });
+  return out;
+}
 // All-unit px equivalent at the shipped phone geometry
 // (390x844, 16px root, ch/ex ~8px): absolute units exact,
 // viewport/container units at phone size. Unknown unit is
@@ -345,6 +368,13 @@ function parseKeyframes(cssText: string): Map<string, { all: Decl[]; end: Decl[]
  * chain, root-font %/var()/shorthand forms, control prop parity
  * (flex/aspect/letter-spacing/text-indent/mask-size, svg paint,
  * offset-path, displacement sums) (edge 7874940972 P1.1-P1.5),
+ * animation var()/fractional/paused-negative-delay any-frame
+ * resting state, @property initial-value registry, universal
+ * root font, cross-sheet/compound/id subject + displacement
+ * chains, text-fill/SVG-geometry/box/details-content parity,
+ * matrix/offset-path pseudo shift, plain overlay element,
+ * same-kind opaque halves, keyframe geometry/dash/inset-shadow/
+ * var-colour parity (edge 7875488066 P1.1-P1.4),
  * size/paint containment, mask-border, opacity <50%, zoom <1,
  * outline width <1px, any @import not provably scanned (parser-
  * based: only a relative import resolving to a sheet in this
@@ -1398,7 +1428,10 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   // set, not a fade-only subset. Position alone passes (shipped
   // absolute icons/buttons); offsets are bounded, not zero-only.
   const subjectKillProps = new Set([...killProps, "font-size", "flex-basis", "zoom",
-    "min-width", "min-height", "min-inline-size", "min-block-size"]);
+    "min-width", "min-height", "min-inline-size", "min-block-size",
+    "r", "rx", "ry", "cx", "cy", "x", "y", "d", "stroke-dasharray",
+    "stroke-dashoffset", "box-shadow", "-webkit-text-fill-color", "color",
+    "width", "height", "max-width", "max-height", "max-inline-size", "max-block-size"]);
   const subjectKill = (d: Decl): string | null => {
     const name = declName(d);
     if (name === "position" || name.startsWith("overflow")) return null;
@@ -1502,6 +1535,55 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       return bad || d.property === "unparsed"
         ? "backdrop-filter blurs/darkens a subject away" : null;
     }
+    // Text-fill / SVG geometry / dash / inset shadow / var
+    // colour parity (edge 7875488066 P1.3/P1.4): same kill by
+    // another property name, keyframes included.
+    if (name === "-webkit-text-fill-color" || name === "color") {
+      const j = JSON.stringify(d.value).toLowerCase();
+      const vars = varNames(d);
+      return alphaZero(d.value) || j.includes('"transparent"')
+        || vars.some((n) => (customProps.get(n) ?? []).some((def) => {
+            const dj = JSON.stringify(def.value).toLowerCase();
+            return dj.includes("transparent") || /"alpha":0(?![.\d])/.test(dj);
+          }))
+        ? `${name} transparent paints a subject away` : null;
+    }
+    if (/^(r|rx|ry|cx|cy|x|y)$/.test(name)) {
+      const dims = signedDims(d.value);
+      const nums = [...JSON.stringify(d.value)
+        .matchAll(/"type":"number","value":(-?[\d.]+)/g)].map((m) => Number(m[1]));
+      const vals = dims.length ? dims : nums;
+      return /^(r|rx|ry)$/.test(name)
+        ? (vals.some((x) => x <= 1) ? `${name} <=1 collapses SVG geometry` : null)
+        : (vals.some((x) => Math.abs(x) > 64) ? `${name} parks SVG geometry offscreen` : null);
+    }
+    if (name === "d") {
+      const j = JSON.stringify(d.value);
+      const path = /"value":"([^"]*)"/.exec(j)?.[1] ?? "";
+      return d.property === "unparsed" || path.replace(/[^a-z]/gi, "").length <= 1
+        ? "d:path() with no drawn segment erases SVG geometry" : null;
+    }
+    if (name === "stroke-dasharray") {
+      const nums = [...JSON.stringify(d.value)
+        .matchAll(/"value":(-?[\d.]+)/g)].map((m) => Number(m[1]));
+      return nums.some((x) => x >= 390)
+        || (nums.includes(0) && nums.some((x) => x > 10))
+        ? "stroke-dasharray gaps the whole stroke away" : null;
+    }
+    if (name === "box-shadow") {
+      const j = JSON.stringify(d.value).toLowerCase();
+      return j.includes('"inset":true') && maxDimPx(d.value) > 16
+        ? "inset box-shadow paints over a subject" : null;
+    }
+    if (/^(width|height|max-width|max-height|max-inline-size|max-block-size)$/.test(name)) {
+      const v = rec(d.value);
+      const inner = rec(v.value);
+      const dim = rec(inner.value);
+      const tiny = v.type === "length-percentage"
+        && ((inner.type === "dimension" && pxEq(Number(dim.value), str(dim.unit)) <= 1)
+          || (inner.type === "percentage" && Number(inner.value) <= 0.01));
+      return tiny ? `${name} <=1px collapses a subject box` : null;
+    }
     if (name === "flex") {
       const basis = rec(rec(d.value).basis);
       const dims = signedDims(basis);
@@ -1553,7 +1635,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   // is subject-scanned; unenumerated props fail closed outside a
   // benign paint/geometry list. Composition: static rule contrib
   // x keyframe contrib (opacity .51 x brightness .51) aggregates.
-  const benignKeyframe = /^(background|border-color|border-radius|box-shadow|cx|cy|r|rx|ry|x|y|d|stroke-dash|animation-timing-function)/;
+  const benignKeyframe = /^(background|border-color|border-radius|animation-timing-function)/;
   // Resting-state animation scan (edge 7874940972 P1.2): the
   // frame a subject rests in is direction/fill/play-state/
   // delay/count aware — reverse+forwards rests on from,
@@ -1569,6 +1651,30 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     const playLH = longhand("animation-play-state");
     const delayLH = rule.raw.filter((d) => declName(d) === "animation-delay")
       .flatMap((d) => arr(d.value).map((a) => Number(rec(a).value) || 0));
+    const countLH = rule.raw.filter((d) => declName(d) === "animation-iteration-count")
+      .flatMap((d) => arr(d.value).map((a) => Number(rec(a).value) || 0));
+    // Var() animation components (edge 7875488066 P1.1): a var
+    // resolving to a direction/fill/play keyword, a time, or a
+    // count makes the resting frame unknowable statically —
+    // scan every frame. Easing vars (cubic-bezier defs) pass.
+    const varAnyFrame = rule.raw.some((d) => {
+      if (!declName(d).startsWith("animation")) return false;
+      if (declName(d) === "animation-timing-function") return false;
+      return varNames(d).some((n) => {
+        const defs = customProps.get(n) ?? [];
+        if (defs.length === 0) {
+          const j = JSON.stringify(d.value).toLowerCase();
+          return /reverse|forwards|backwards|both|paused/.test(j)
+            || !/"fallback":(?!null)/.test(j);
+        }
+        return defs.some((def) => {
+          const j = JSON.stringify(def.value).toLowerCase();
+          return /reverse|forwards|backwards|\bboth\b|paused/.test(j)
+            || (/"type":"(number|time|dimension)"/.test(j)
+              && !j.includes("cubic") && !j.includes("bezier"));
+        });
+      });
+    });
     type Entry = { anim: string; fill: string; dir: string; play: string;
       delay: number; count: number };
     const entries: Entry[] = [];
@@ -1614,6 +1720,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       if (dirLH.length) e.dir = dirLH[i % dirLH.length];
       if (playLH.length) e.play = playLH[i % playLH.length];
       if (delayLH.length) e.delay = delayLH[i % delayLH.length];
+      if (countLH.length) e.count = countLH[i % countLH.length];
     });
     for (const e of entries) {
       if (!e.anim || e.anim === "none") continue;
@@ -1632,7 +1739,13 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       }
       if ((e.fill === "forwards" || e.fill === "both")
         && Number.isFinite(e.count)) resting.push(...last);
-      const decls = endOnly ? resting : frames.all;
+      // Fractional count rests mid-iteration; paused with a
+      // negative delay rests mid-frame; var() components rest
+      // anywhere (P1.1) — any-frame resting state.
+      const anyFrame = varAnyFrame
+        || (Number.isFinite(e.count) && e.count % 1 !== 0)
+        || (e.play === "paused" && e.delay < 0);
+      const decls = anyFrame ? frames.all : endOnly ? resting : frames.all;
       if (decls.length === 0) continue;
       // Keyframe custom-prop kill (edge 7874940972 P1.2):
       // @keyframes x{to{--o:0}} + opacity:var(--o) rests invisible.
@@ -1696,6 +1809,9 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
           if (declName(d).startsWith("--")) {
             customProps.set(declName(d), [...(customProps.get(declName(d)) ?? []), d]);
           }
+        }
+        for (const [name, defs] of propertyInitials(sheet)) {
+          customProps.set(name, [...(customProps.get(name) ?? []), ...defs]);
         }
       }
     } catch { return "unparseable stylesheet fails closed"; }
@@ -1930,7 +2046,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         // assumes a 16px root; a huge root font blows every rem
         // size past the pin's px equivalents.
         if ((declName(d) === "font-size" || declName(d) === "font")
-          && rule.selectors.some((sel) => /^(html|:root)([.#[:]|$)/i.test(lastCompound(sel)))) {
+          && rule.selectors.some((sel) => /^(html|:root|\*)([.#[:]|$)/i.test(lastCompound(sel)))) {
           // Root font all forms (edge 7874940972 P1.4): 300% /
           // var(--f) / font:100px break rem geometry like 100px.
           const pct = [...JSON.stringify(d.value)
@@ -2014,10 +2130,12 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   // div and button/svg/video. Named shipped exemptions only:
   // solver-hide slot, faded bench board, rig3d canvas swap.
   const subjectExempt = new Set([".detective-host-holmes-hidden",
-    ".detective-bench-board-faded", ".detective-rig3d > svg"]);
+    ".detective-bench-board-faded", ".detective-rig3d > svg",
+    ".detective-bench-collapsing"]);
   const pairKill = (d: Decl, strictColor = true): string | null => {
     const name = declName(d);
-    if (/^(flex|aspect-ratio|letter-spacing|text-indent|font|fill|stroke|offset-|backdrop-filter|-webkit-backdrop-filter)/.test(name)
+    if (/^(flex|aspect-ratio|letter-spacing|text-indent|font|fill|stroke|offset-|backdrop-filter|-webkit-backdrop-filter|-webkit-text-fill-color|r|rx|ry|cx|cy|x|y|d|stroke-dasharray|box-shadow|width|height|max-width|max-height|max-inline-size|max-block-size)$/.test(name)
+      || /^(flex|aspect-ratio|letter-spacing|text-indent|font|fill|stroke|offset-|backdrop-filter|-webkit-backdrop-filter)/.test(name)
       || /^(-webkit-)?mask-(size|position)$/.test(name)) return subjectKill(d);
     if (d.property === "unparsed" || d.property === "custom") {
       if (name === "-webkit-opacity" || name === "zoom") {
@@ -2030,7 +2148,8 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
           : `${name} outside [0.5,2] on a pair subject`;
       }
       if (name === "color") {
-        if (!strictColor) return null;
+        // Transparent definition reds even for plain subjects;
+        // unknown var() inherits (not transparent) unless strict.
         // var() colour resolves worst-case over definitions;
         // shipped token colours are opaque, transparent def reds.
         const vars = varNames(d);
@@ -2038,7 +2157,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         return (vars.length === 0
           && !/"value":"(inherit|currentcolor|initial|unset|revert)"/i.test(JSON.stringify(d.value)))
           || vars.some((n) =>
-          (!(customProps.get(n) ?? []).length && !fallbackOpaque)
+          (strictColor && !(customProps.get(n) ?? []).length && !fallbackOpaque)
           || (customProps.get(n) ?? []).some((def) => {
             const j = JSON.stringify(def.value).toLowerCase();
             return j.includes("transparent") || /"alpha":0(?![.\d])/.test(j);
@@ -2123,16 +2242,43 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         const pairOwned = /\.(pair|detective)-[\w-]+/.test(last);
         const bareElement = /^(p|strong|span|summary|details|path|g|circle|ellipse)(:[a-z-]+)?$/i
           .test(last) && (ancestor.trim() === "" || /\.(pair|detective)-/.test(ancestor));
-        const cue = /::cue\b/i.test(last);
-        const plainClassed = i === 0 && sel === last
-          && /^([a-z][\w-]*)?\.[a-z][\w-]*(:[a-z-]+)?$/i.test(last)
-          && !pairOwned && baseKey(sel) !== ".sr-only";
+        const cue = /::(cue|details-content)\b/i.test(last);
+        // Cross-sheet + compound/id parity (edge 7875488066
+        // P1.2/P1.3): a plain .wrap/.wrap.inner/#wrap kill in
+        // any sheet hides pair content like the pair-sheet form.
+        const plainClassed = sel === last
+          && (/^([a-z][\w-]*)?(\.[a-z][\w-]*)+(:[a-z-]+)?$/i.test(last)
+            || /^#[a-z][\w-]*(:[a-z-]+)?$/i.test(last))
+          && !pairOwned && baseKey(sel) !== ".sr-only"
+          && ![".cs-counter-step", ".storyteller-leave",
+            // Named shipped non-pair subjects (exact selectors
+            // only): animation-start / hidden-by-design elements
+            // in other sheets, never pair ancestors.
+            ".agep-primary:disabled", ".cheers-spark", ".comet-backplate", ".comet-greeting-word", ".cs-dim", ".cs-wash", ".grandpa-donation-bubble", ".kettle-stage", ".kettle-stream", ".mug-puff", ".park-vignette", ".pose-front", ".pose-seated", ".pour-steam", ".scroll-cue-wrap", ".seated-spark", ".site-header-exit", ".site-header-join-label-short", ".soil-hint:empty", ".storyteller-idle", ".storyteller-sendoff", ".storyteller-sendoff-hide", ".storyteller-word", ".tour-caption", ".tour-compass-pop", ".tour-trail", ".why-learn-drift", ".wl-gk-cloud-b", ".wl-gk-pin", ".wl-gk-ring"].includes(sel);
         if (pairOwned || bareElement || cue || plainClassed) {
           for (const d of rule.raw) {
-            const kill = pairKill(d, !plainClassed)
-              ?? (plainClassed && /^(left|right|top|bottom|inset|position)/.test(declName(d))
+            const kill = (plainClassed && i > 0 && rule.conditional ? null
+              : plainClassed && i > 0
+              && !/^(opacity|-webkit-opacity|display|visibility|color|-webkit-text-fill-color|content-visibility|all|zoom)$/.test(declName(d))
+              ? null : pairKill(d, pairOwned || bareElement || cue))
+              ?? (plainClassed && i === 0 && /^(left|right|top|bottom|inset|position)/.test(declName(d))
                 && declName(d) !== "position" ? subjectKill(d) : null);
             if (kill) return `${kill} (${sel})`;
+          }
+        }
+        // Plain overlay element (edge 7875488066 P1.4): a
+        // fixed/absolute inset-cover element with opaque paint
+        // in the pair sheet covers like a pseudo overlay; the
+        // shipped film modal is the named exemption.
+        if (i === 0 && plainClassed && sel !== ".pair-film-overlay") {
+          const pos = rule.raw.find((d) => declName(d) === "position");
+          const inset = rule.raw.find((d) => declName(d) === "inset");
+          const bg = rule.raw.find((d) => /^(background|background-color)$/.test(declName(d)));
+          if (pos && inset && bg
+            && /fixed|absolute/.test(JSON.stringify(pos.value))
+            && maxDimPx(inset.value) <= 16
+            && /"alpha":(0\.[5-9]|1)|"type":"hash"/.test(JSON.stringify(bg.value))) {
+            return `plain overlay element covers the pair (${sel})`;
           }
         }
         // Control displacement sums (P1.5): offset + margin +
@@ -2194,16 +2340,20 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       const animKill = animationKill(merged, true);
       if (animKill) return `${animKill} (${sel})`;
     }
-    // Plain margin chain composition (P1.4): split margin
-    // sides/rules sum past centre geometry in the pair sheet.
-    if (sheet === 0 && /^([a-z][\w-]*)?\.[a-z][\w-]*$/i.test(last)
-      && !/\.(pair|detective)-/.test(last) && baseKey(sel) !== ".sr-only") {
+    // Plain displacement chain composition (P1.4, widened
+    // edge 7875488066 P1.2): split margin/padding sides/rules
+    // sum past centre geometry, any sheet, compound/id too.
+    if (sel === last
+      && (/^([a-z][\w-]*)?(\.[a-z][\w-]*)+$/i.test(last)
+        || /^#[a-z][\w-]*$/i.test(last))
+      && !/\.(pair|detective)-/.test(last) && baseKey(sel) !== ".sr-only"
+      && ![".site-header", ".mm-dlg-card"].includes(sel)) {
       let marginSum = 0;
       for (const d of decls.values()) {
-        if (/^margin/.test(declName(d))) marginSum += declDimPx(d);
+        if (/^(margin|padding)/.test(declName(d))) marginSum += declDimPx(d);
       }
       if (marginSum > 160) {
-        return `plain classed margin chain ${marginSum}px displaces the host (${sel})`;
+        return `plain classed displacement chain ${marginSum}px displaces the host (${sel})`;
       }
     }
   }
@@ -2409,6 +2559,13 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       if (tfDecl?.property === "transform") {
         for (const f of arr(tfDecl.value).map(rec)) {
           const t = str(f.type);
+          if (t === "matrix" || t === "matrix3d") {
+            // Matrix translation (edge 7875488066 P1.4):
+            // matrix(...,80,33) shifts like translate(80px,33px).
+            const m = rec(f.value);
+            shift += Number(axis === "x" ? (m.e ?? m.m41) : (m.f ?? m.m42)) || 0;
+            continue;
+          }
           if (!/^translate/.test(t)) continue;
           const args = Array.isArray(f.value) ? f.value : [f.value];
           const arg = t === "translateY" ? (axis === "y" ? args[0] : undefined)
@@ -2423,6 +2580,14 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
             if (Number.isFinite(px)) shift += px;
           }
         }
+      }
+      const op = agg.get("offset-path");
+      if (op && !JSON.stringify(op.value).includes('"none"')) {
+        // Offset-path centre shift (P1.4): path start point
+        // displaces the pseudo; unknown path fails closed.
+        const nums = [...JSON.stringify(op.value)
+          .matchAll(/(-?[\d.]+)px/g)].map((m) => Number(m[1]));
+        shift += nums.length >= 2 ? nums[axis === "x" ? 0 : 1] : 9999;
       }
       const tr = agg.get("translate");
       if (tr?.property === "translate" && tr.value !== "none") {
@@ -2790,6 +2955,17 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   const afterHalf = halves.find((h) => h.kind === "after");
   if (beforeHalf && afterHalf) {
     return `pseudo-element halves cover the host/ring (${beforeHalf.sel} + ${afterHalf.sel})`;
+  }
+  // Two same-kind halves (edge 7875488066 P1.4): two opaque
+  // ::before halves cover together like before+after.
+  const opaqueHalves = halves.filter((h) => {
+    const agg = pseudoAgg.get(h.sel);
+    const bg = agg?.get("background") ?? agg?.get("background-color");
+    return bg !== undefined
+      && /"alpha":(0\.[5-9]|1)|"type":"hash"/.test(JSON.stringify(bg.value));
+  });
+  if (opaqueHalves.length >= 2) {
+    return `pseudo-element halves cover the host/ring (${opaqueHalves[0].sel} + ${opaqueHalves[1].sel})`;
   }
   if (clipSel !== null && sizeSel !== null) {
     return `overflow + definite size clips the host/ring (overflow: ${clipSel}; size: ${sizeSel})`;
@@ -4142,6 +4318,57 @@ describe("pair guards", () => {
       ["svg fill-opacity kill", pinHost, pinCss + " svg { fill-opacity: 0; }", []],
       ["host offset-path kill", pinHost, pinCss + ' .pair-host { offset-path: path("M9999px 0"); }', []],
       ["button offset-path kill", pinHost, pinCss + ' button { offset-path: path("M9999px 0"); }', []],
+      // Edge 7875488066 P1.1: animation var()/fractional/paused
+      // negative-delay resting state is any frame, not end/start.
+      ["animation var direction kill", pinHost, pinCss + " :root { --d: reverse; } .wrap { animation: kf .1s var(--d) forwards; } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation var fill kill", pinHost, pinCss + " :root { --f: forwards; } .wrap { animation: kf .1s var(--f); } @keyframes kf { from { opacity: 1; } to { opacity: 0; } }", []],
+      ["animation var play-state kill", pinHost, pinCss + " :root { --s: paused; } .wrap { animation: kf .1s var(--s); } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation var delay kill", pinHost, pinCss + " :root { --t: 99s; } .wrap { animation: kf .1s backwards var(--t); } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation var count kill", pinHost, pinCss + " :root { --n: 1.5; } .wrap { animation: kf .1s var(--n) forwards; } @keyframes kf { from { opacity: 1; } 50% { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation longhand var direction kill", pinHost, pinCss + " :root { --d: reverse; } .wrap { animation-name: kf; animation-duration: .1s; animation-direction: var(--d); animation-fill-mode: forwards; } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation longhand var fill kill", pinHost, pinCss + " :root { --f: forwards; } .wrap { animation-name: kf; animation-duration: .1s; animation-fill-mode: var(--f); } @keyframes kf { to { opacity: 0; } }", []],
+      ["animation longhand var play kill", pinHost, pinCss + " :root { --s: paused; } .wrap { animation-name: kf; animation-duration: .1s; animation-play-state: var(--s); } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation longhand var delay kill", pinHost, pinCss + " :root { --t: 99s; } .wrap { animation-name: kf; animation-duration: .1s; animation-fill-mode: backwards; animation-delay: var(--t); } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation longhand var count kill", pinHost, pinCss + " :root { --n: 1.5; } .wrap { animation-name: kf; animation-duration: .1s; animation-iteration-count: var(--n); animation-fill-mode: forwards; } @keyframes kf { 50% { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation fractional 1.5 kill", pinHost, pinCss + " .wrap { animation: kf .1s 1.5 forwards; } @keyframes kf { from { opacity: 1; } 50% { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation fractional .5 kill", pinHost, pinCss + " .wrap { animation: kf .1s .5 forwards; } @keyframes kf { from { opacity: 1; } 50% { opacity: 0; } to { opacity: 1; } }", []],
+      ["animation paused negative delay kill", pinHost, pinCss + " .wrap { animation: kf 1s paused; animation-delay: -.5s; } @keyframes kf { from { opacity: 1; } 50% { opacity: 0; } to { opacity: 1; } }", []],
+      // P1.2: @property registry, universal root font, var chains.
+      ["property initial margin kill", pinHost, pinCss + ' @property --p { syntax: "<length>"; inherits: false; initial-value: 9999px; } .wrap { margin: var(--p); }', []],
+      ["property initial color kill", pinHost, pinCss + ' @property --c { syntax: "<color>"; inherits: false; initial-value: transparent; } .wrap { color: var(--c); }', []],
+      ["universal font-size kill", pinHost, pinCss + " * { font-size: 100px; }", []],
+      ["plain wrap var color kill", pinHost, pinCss + " :root { --c: transparent; } .wrap { color: var(--c); }", []],
+      ["other-sheet margin chain kill", pinHost, pinCss, [".wrap { margin-left: 60px; } .wrap { margin-right: 60px; } .wrap { margin-top: 60px; }"]],
+      ["other-sheet padding chain kill", pinHost, pinCss, [".wrap { padding-left: 60px; } .wrap { padding-right: 60px; } .wrap { padding-top: 60px; }"]],
+      ["compound margin chain kill", pinHost, pinCss + " .wrap.inner { margin-left: 60px; margin-right: 60px; margin-top: 60px; }", []],
+      ["id margin chain kill", pinHost, pinCss + " #wrap { margin-left: 60px; margin-right: 60px; margin-top: 60px; }", []],
+      ["inline displacement chain kill", pinHost, pinCss + " .wrap { margin-inline-start: 60px; margin-inline-end: 60px; padding-inline-start: 60px; }", []],
+      // P1.3: subject/control parity.
+      ["other-sheet wrap opacity kill", pinHost, pinCss, [".wrap { opacity: 0; }"]],
+      ["other-sheet wrap display kill", pinHost, pinCss, [".wrap { display: none; }"]],
+      ["compound wrap opacity kill", pinHost, pinCss + " .wrap.inner { opacity: 0; }", []],
+      ["id wrap opacity kill", pinHost, pinCss + " #wrap { opacity: 0; }", []],
+      ["button text-fill kill", pinHost, pinCss + " button { -webkit-text-fill-color: transparent; }", []],
+      ["caption text-fill kill", pinHost, pinCss + " .pair-host-caption { -webkit-text-fill-color: transparent; }", []],
+      ["hear text-fill kill", pinHost, pinCss + " .pair-host-hear { -webkit-text-fill-color: transparent; }", []],
+      ["cue text-fill kill", pinHost, pinCss + " video::cue { -webkit-text-fill-color: transparent; }", []],
+      ["circle r zero kill", pinHost, pinCss + " circle { r: 0; }", []],
+      ["ellipse rx zero kill", pinHost, pinCss + " ellipse { rx: 0; }", []],
+      ["circle cx offscreen kill", pinHost, pinCss + " circle { cx: -9999px; }", []],
+      ["path d empty kill", pinHost, pinCss + " path { d: path('M0 0'); }", []],
+      ["caption max-height clip kill", pinHost, pinCss + " .pair-host-caption { max-height: 0; overflow: hidden; }", []],
+      ["figures height zero kill", pinHost, pinCss + " .pair-host-figures { height: 0; overflow: hidden; }", []],
+      ["details content display kill", pinHost, pinCss + " details::details-content { display: none; }", []],
+      // P1.4: pseudo/decor/keyframe parity.
+      ["pseudo matrix centre kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; left: 0; top: 0; width: 159px; height: 65px; transform: matrix(1, 0, 0, 1, 80, 33); }', []],
+      ["pseudo offset-path centre kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; left: 0; top: 0; width: 159px; height: 65px; offset-path: path("M80px 33px"); offset-distance: 100%; }', []],
+      ["plain overlay element kill", pinHost, pinCss + " .overlay { position: fixed; inset: 0; background: #000; }", []],
+      ["two before halves kill", pinHost, pinCss + ' .a::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: #000; } .b::before { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 50%; background: #000; }', []],
+      ["keyframe r zero kill", pinHost, pinCss + " .wrap { animation: kf .1s forwards; } @keyframes kf { to { r: 0; } }", []],
+      ["keyframe cx offscreen kill", pinHost, pinCss + " .wrap { animation: kf .1s forwards; } @keyframes kf { to { cx: -9999px; } }", []],
+      ["keyframe dasharray kill", pinHost, pinCss + " .wrap { animation: kf .1s forwards; } @keyframes kf { to { stroke-dasharray: 0 9999; } }", []],
+      ["keyframe inset shadow kill", pinHost, pinCss + " .wrap { animation: kf .1s forwards; } @keyframes kf { to { box-shadow: inset 0 0 0 9999px #000; } }", []],
+      ["keyframe var color kill", pinHost, pinCss + " :root { --c: rgba(0,0,0,0); } .wrap { animation: kf .1s forwards; } @keyframes kf { to { color: var(--c); } }", []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -4345,6 +4572,19 @@ describe("pair guards", () => {
       + " text-indent: 0; position: absolute; left: 8px; top: 8px;"
       + " margin-left: 8px; padding-left: 8px; } svg { fill: #000; fill-opacity: 1; }"), null,
       "bounded control prop shapes pin");
+    // Edge 7875488066 controls: bounded var/animation/subject/
+    // pseudo shapes must not blanket-reject.
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " :root { --c: #111; --p: 12px; } .wrap { color: var(--c); margin: var(--p); }"
+      + " * { font-size: 16px; } circle { r: 8px; cx: 12px; } ellipse { rx: 8px; }"
+      + " button { -webkit-text-fill-color: currentColor; }"
+      + " .pair-host-caption { max-height: 200px; overflow: hidden; }"
+      + " details::details-content { display: block; }"), null,
+      "bounded var/universal/geometry/text-fill/box/details shapes pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .wrap { animation: kfv .1s var(--d, normal) forwards; }"
+      + " @keyframes kfv { from { opacity: 1; } to { opacity: 1; } }"), null,
+      "var() animation component with safe fallback + safe resting frame pins");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(
