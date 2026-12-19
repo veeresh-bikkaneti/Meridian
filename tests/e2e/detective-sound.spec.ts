@@ -894,6 +894,15 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
     // drains, so the tour invite is seeded seen — the figure tap no
     // longer dismisses it to start the greeting.
     localStorage.setItem("meridian.tutorialSeen", "1");
+    // Returning player, same seeding class: this session already had
+    // Grandpa's one walk, so every scene mounts seated and no trail
+    // quip sounds. Since the boot splash stopped claiming the walk
+    // (FW-09.19), a fresh session really walks — quips rotate every
+    // 7 s while each clip runs 9-13 s at quarter speed, so every clip
+    // is stopped by the next before it can end and the voice channel
+    // is never free for the greeting gesture below. Grandpa's walk is
+    // not this test's subject; Watson's open line is.
+    sessionStorage.setItem("meridian.grandpa.walkedSession", "1");
     localStorage.setItem(
       "meridian.ageProfile.v1",
       JSON.stringify({
@@ -909,6 +918,28 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
   await expect(page.getByTestId("home-heading")).toBeVisible({
     timeout: 30_000,
   });
+  // The walked-session seed above must actually seat every Grandpa
+  // scene; if it regresses, this fails here instead of the greeting
+  // gesture silently losing the voice channel downstream. Checked on
+  // Home, where the scene mounts: the Map Games shelf footer carries
+  // no Grandpa scene, so the same poll there waits on an empty list.
+  // The Home scene is a lazy footer chunk below the fold and may not
+  // have mounted yet when the heading shows (owner ruling, option
+  // (a)): scroll the footer band into view first so the lazy scene
+  // mounts, then run the same seated poll below, unchanged.
+  await page.locator(".grandpa-band").scrollIntoViewIfNeeded();
+  await expect
+    .poll(
+      async () =>
+        page.evaluate(() => {
+          const modes = [
+            ...document.querySelectorAll('[data-testid="grandpa-scene"]'),
+          ].map((el) => el.getAttribute("data-mode"));
+          return modes.length > 0 && modes.every((m) => m === "seated");
+        }),
+      { timeout: 30_000 },
+    )
+    .toBe(true);
   // PT-3: the storyteller lives on the Map Games shelf, not Home.
   await openMapGames(page);
   // The tutorial invite is seeded seen above (PT-4 greeting hold):
@@ -937,8 +968,10 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
   // A stray auto-played clip (Grandpa's trail audio, autoplay allowed in
   // this browser) holds the voice channel until it ends, and the
   // greeting's autoplay claim fails while anyone speaks — consuming the
-  // one-shot. At quarter speed the clip runs ~12 s: wait for it to end
-  // so the first gesture finds a free channel.
+  // one-shot. Wait until NO trail clip is sounding so the first gesture
+  // finds a free channel. (Not "the first trail clip ended": a clip
+  // stopped by the next quip is paused, never ended, so that predicate
+  // can wait forever — the FW-09.19 detective failure.)
   await expect
     .poll(
       async () =>
@@ -949,10 +982,9 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
                 __detectiveAudios?: HTMLMediaElement[];
               }
             ).__detectiveAudios ?? [];
-          const trail = els.find((el) =>
-            (el.currentSrc || el.src).includes("trail-"),
-          );
-          return trail ? trail.ended : false;
+          return els
+            .filter((el) => (el.currentSrc || el.src).includes("trail-"))
+            .every((el) => el.paused || el.ended);
         }),
       { timeout: 60_000 },
     )

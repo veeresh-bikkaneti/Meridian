@@ -634,6 +634,120 @@ test("skip tour: button settles the tour immediately", async ({ page }) => {
   expectCleanConsole(errors);
 });
 
+test("skip tour never covers the hamburger: menu tap works with tour visible", async ({ page }) => {
+  // A returning player who already handled every first-run ask: the
+  // tutorial invite, the age ask and the read-aloud ask are not part of
+  // this geometry, and their buttons are interactives the tour
+  // measurement must clear. Seeding tutorialSeen alone (cure attempt 1)
+  // unmasked the read-aloud modal in CI — screenshot showed it covering
+  // the page while the tour stepped down to seated. Seed the full
+  // returning-player state (the same bytes dismissing each ask writes),
+  // and clear the once-per-session / once-per-day tour flags so this
+  // mount is the session's walk even if the page reloads once.
+  await page.addInitScript(() => {
+    localStorage.setItem("meridian.tutorialSeen", "1");
+    localStorage.setItem(
+      "meridian.ageProfile.v1",
+      JSON.stringify({
+        status: "active",
+        band: "7-10",
+        updatedAt: new Date().toISOString(),
+        changeCount: 0,
+        schemaVersion: 2,
+      }),
+    );
+    localStorage.setItem(
+      "meridian.readAloudPref.v1",
+      JSON.stringify({
+        schemaVersion: 1,
+        value: "sometimes",
+        updatedAt: new Date().toISOString(),
+      }),
+    );
+    localStorage.removeItem("meridian.grandpaTour.lastDate");
+    sessionStorage.removeItem("meridian.grandpa.walkedSession");
+  });
+  const errors = await loadHome(page);
+  try {
+    await waitForWalkStage(page);
+  } catch {
+    // The tour steps down silently when its geometry refuses the layout;
+    // name the measured reason instead of a bare element-not-found.
+    const diag = await page.evaluate(() => {
+      const rect = (el: Element | null) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return {
+          left: Math.round(r.left),
+          top: Math.round(r.top + window.scrollY),
+          right: Math.round(r.right),
+          bottom: Math.round(r.bottom + window.scrollY),
+        };
+      };
+      const main = document.querySelector("main.home-v5");
+      const crowding: string[] = [];
+      main
+        ?.querySelectorAll('button, a[href], input, select, textarea, [role="button"]')
+        .forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) return;
+          // Gutter runs at x=14 and x=width-14 need 16px clearance.
+          if (r.left < 30 || r.right > window.innerWidth - 30) {
+            crowding.push(
+              `${el.tagName.toLowerCase()}[${el.getAttribute("data-testid") ?? el.getAttribute("aria-label") ?? el.textContent?.trim().slice(0, 24)}] ${Math.round(r.left)}..${Math.round(r.right)} @${Math.round(r.top + window.scrollY)}`,
+            );
+          }
+        });
+      return {
+        mode: document
+          .querySelector('[data-testid="grandpa-scene"]')
+          ?.getAttribute("data-mode"),
+        stage: document
+          .querySelector('[data-testid="grandpa-tour"]')
+          ?.getAttribute("data-tour-stage"),
+        reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+        walkedSession: sessionStorage.getItem("meridian.grandpa.walkedSession"),
+        tourLastDate: localStorage.getItem("meridian.grandpaTour.lastDate"),
+        modal: document
+          .querySelector('[role="dialog"], [aria-modal="true"]')
+          ?.textContent?.trim()
+          .slice(0, 80),
+        difficulty: rect(document.querySelector('[data-testid="tour-stop-difficulty"]')),
+        mapgames: rect(document.querySelector('[data-testid="map-games-card"]')),
+        journal: rect(document.querySelector('[data-testid="journal-card"]')),
+        scene: rect(document.querySelector('[data-testid="grandpa-scene"]')),
+        walker: rect(document.querySelector('[data-testid="grandpa-walker"]')),
+        crowding,
+      };
+    });
+    throw new Error(
+      `tour never reached walk stage; measured: ${JSON.stringify(diag)}`,
+    );
+  }
+  const skip = page.getByTestId("tour-skip");
+  await expect(skip).toBeVisible();
+  const menu = page.getByRole("button", { name: "Open menu" });
+  await expect(menu).toBeVisible();
+  const [skipBox, menuBox] = await Promise.all([skip.boundingBox(), menu.boundingBox()]);
+  expect(skipBox).not.toBeNull();
+  expect(menuBox).not.toBeNull();
+  const overlap =
+    skipBox!.x < menuBox!.x + menuBox!.width &&
+    skipBox!.x + skipBox!.width > menuBox!.x &&
+    skipBox!.y < menuBox!.y + menuBox!.height &&
+    skipBox!.y + skipBox!.height > menuBox!.y;
+  expect(overlap, "Skip tour must not overlap the hamburger").toBe(false);
+  // The tap at the hamburger centre must land on the hamburger itself.
+  const hit = await page.evaluate(({ x, y }) => {
+    const el = document.elementFromPoint(x, y);
+    return el?.closest("button")?.getAttribute("aria-label") ?? el?.textContent ?? "";
+  }, { x: menuBox!.x + menuBox!.width / 2, y: menuBox!.y + menuBox!.height / 2 });
+  expect(hit).toContain("Open menu");
+  await menu.click();
+  await expect(page.getByRole("button", { name: /PLAY/ }).first()).toBeVisible();
+  expectCleanConsole(errors);
+});
+
 test("manual scroll opts out of auto-scroll; the walk continues", async ({
   page,
 }) => {

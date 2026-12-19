@@ -60,6 +60,7 @@ export function ClueCard({
   revealed,
   reduced,
   extra = false,
+  lockNote = "Unlocks after your next guess.",
 }: {
   tier: string;
   index: number;
@@ -70,6 +71,8 @@ export function ClueCard({
    * "★ Extra clue" eyebrow so the gift is visible as a gift. The
    * card is still the case's own next ladder card. */
   extra?: boolean;
+  /** Truthful locked note (rules-copy clueLockNote). */
+  lockNote?: string;
 }) {
   const body = revealed ? (
     <Rise key={`revealed-${index}`} reduced={reduced} index={index}>
@@ -77,7 +80,7 @@ export function ClueCard({
     </Rise>
   ) : (
     <p className="mt-1 text-sm text-muted">
-      <span aria-hidden="true">🔒 </span>Unlocks after your next guess.
+      <span aria-hidden="true">🔒 </span>{lockNote}
     </p>
   );
   return (

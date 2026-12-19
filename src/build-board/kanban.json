@@ -423,13 +423,14 @@
         "prod-live.nav-dropdown-cure",
         "prod-live.nav-journal-about-scroll",
         "prod-live.detective-resumed-case-signal",
+        "prod-live.skip-tour-rules-truth",
         "prod-live.scout-minzoom-crash",
         "prod-live.pwa-update-pill-discovery"
       ],
       "rollup": {
         "col": "In progress",
         "done": 11,
-        "total": 19
+        "total": 20
       }
     },
     {
@@ -4031,6 +4032,40 @@
         "fix/detective-stale-overlay"
       ],
       "evidence": "Owner bug 2026-12-18: case not started but map shows lines/pins. Measured sources fresh/next/discard=0, reload/deck-switch resume by design; root silent resume. Cure case-source slot announces resumed guesses; negative e2e sources empty + line truth, sabotage red."
+    },
+    {
+      "id": "prod-live.skip-tour-rules-truth",
+      "num": "FW-09.19",
+      "story": "prod-live",
+      "title": "[chrome] FW-09.19 Skip-tour clear of hamburger + detective rules truth",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [
+        "src/components/ui/grandpa-coffee-run.css",
+        "src/game/loop/rules-copy.ts",
+        "src/components/map-games-shelf.tsx",
+        "src/game/loop/LoopScreen.tsx"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: firefox/opera blackbox on exact head, CI green; merge is owner word.",
+      "prs": [
+        {
+          "number": 763,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/763"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "fix/skip-tour-rules-truth"
+      ],
+      "evidence": "Owner tap 2026-12-18 council 80/20 fix 1: Skip-tour pill covered hamburger (PLAY unreachable 390); rules copy 5/1 vs 6/3 and unlock promise false at max clues. Cure: skip below --header-height; one detectiveRulesLine(config) shelf+case; locked-card note per position. Negative e2e hamburger tap tour visible; unit per band + sabotage red."
     },
     {
       "id": "prod-live.scout-minzoom-crash",
