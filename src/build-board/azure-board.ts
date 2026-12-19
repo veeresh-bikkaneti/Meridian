@@ -38,9 +38,9 @@ export type WorkLane = (typeof WORK_LANES)[number];
 export function workLaneOf(story: Pick<Story, "id" | "lane" | "title">): WorkLane {
   const text = `${story.id} ${story.title}`.toLowerCase();
   if (/journal|story|movie|video|narration/.test(text)) return "Journal";
-  if (/game|detective|geo|map|quiz|play/.test(text)) return "Game";
   if (/doc|handover|handbook|readme/.test(text)) return "Docs";
   if (story.lane === "architecture") return "Platform";
+  if (/game|detective|geo|map|quiz|play/.test(text)) return "Game";
   if (story.lane === "product") return "Game";
   return "Debt";
 }
@@ -83,6 +83,7 @@ export interface AzureCard {
 
 export function azureCards(stories: Story[], subtasks: Subtask[]): AzureCard[] {
   const storyById = new Map(stories.map((s) => [s.id, s]));
+  const registry = seatRegistry(stories);
   return subtasks.map((sub) => {
     const story = storyById.get(sub.story);
     const { state, blocked } = azureStateOf(sub.col);
@@ -91,7 +92,7 @@ export function azureCards(stories: Story[], subtasks: Subtask[]): AzureCard[] {
       title: sub.title,
       storyNum: story?.num ?? sub.story,
       workLane: story ? workLaneOf(story) : "Debt",
-      seat: seatOf(sub.owner, seatRegistry(stories)),
+      seat: seatOf(sub.owner, registry),
       state,
       blocked: blocked || Boolean(sub.blockedBy),
       hasPr: sub.prs.length > 0,

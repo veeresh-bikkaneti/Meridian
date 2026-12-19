@@ -11,8 +11,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const STATE = { Backlog: "New", Blocked: "Active", "In progress": "Active", "In review": "Resolved", Done: "Closed" };
-const WIP = { Active: 4, Resolved: 3 };
+export const STATE = { Backlog: "New", Blocked: "Active", "In progress": "Active", "In review": "Resolved", Done: "Closed" };
+export const WIP = { Active: 4, Resolved: 3 };
 
 /** Warning keys grandfathered at phase 1. Shrink-only: never add a key. */
 export const LEGACY_WARNING_BASELINE = [

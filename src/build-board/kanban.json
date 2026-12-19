@@ -4667,7 +4667,7 @@
       "prs": [],
       "issues": [],
       "branches": [],
-      "evidence": "Follow-up from Azure board phase 1: checked-in seat registry for every approved agent (lanes render before first claim) and story-to-issue / task-to-sub-issue migration preserving the azure-board mapping.",
+      "evidence": "Follow-up from Azure board phase 1: checked-in seat registry for every approved agent (lanes render before first claim) and story-to-issue / task-to-sub-issue migration preserving the azure-board mapping. Also carded from phase-1 review: panel DOM weight — the Azure panel duplicates every card plus a full card select above the existing board; collapse, paginate or virtualise it without losing the move checker.",
       "v1": {
         "index": 85,
         "id": "seat-registry",

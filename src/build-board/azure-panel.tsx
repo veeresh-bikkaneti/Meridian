@@ -31,7 +31,7 @@ export function AzurePanel({ stories, subtasks }: { stories: Story[]; subtasks: 
     <section className="kb-azure" aria-label="Azure board">
       <h2>Azure board</h2>
       <p className="kb-azure-note">
-        {rec.stories} stories · {rec.tasks} tasks reconciled, none lost · {dash.blocked}{" "}
+        {rec.stories} stories · {rec.tasks} tasks reconciled, {rec.lost.length} lost · {dash.blocked}{" "}
         blocked · {dash.unassigned} unassigned. States New → Active → Resolved → Closed,
         Blocked is a tag.
       </p>
@@ -57,15 +57,15 @@ export function AzurePanel({ stories, subtasks }: { stories: Story[]; subtasks: 
         </div>
         <div className="kb-azure-stat">
           <strong>{dash.cycleCompletionPct}%</strong>
-          <span>cycle completion</span>
+          <span>cycle completion (proxy)</span>
         </div>
         <div className="kb-azure-stat">
           <strong>{dash.leadCompletionPct}%</strong>
-          <span>lead completion</span>
+          <span>lead completion (proxy)</span>
         </div>
         <div className="kb-azure-stat">
           <strong>{dash.cumulativeFlow.map((f) => f.count).join(" → ")}</strong>
-          <span>cumulative flow</span>
+          <span>cumulative by state (snapshot proxy)</span>
         </div>
       </div>
       <div className="kb-azure-rules">

@@ -2,8 +2,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
+  azureStateOf,
+  seatOf,
+  seatRegistry,
+  WIP_LIMITS,
+} from "../../src/build-board/azure-board.ts";
+import {
   azureRuleProblems,
   LEGACY_WARNING_BASELINE,
+  STATE,
+  WIP,
   warningBaselineProblems,
 } from "./check-azure-rules.mjs";
 
@@ -47,4 +55,19 @@ test("fixing a baselined warning without shrinking the baseline fails", () => {
   assert.deepEqual(problems, [
     "stale legacy baseline entry claim:TD-99.1: warning fixed, shrink the baseline",
   ]);
+});
+
+test("drift: script state/WIP/seat logic matches azure-board.ts", () => {
+  for (const [col, state] of Object.entries(STATE)) {
+    assert.equal(azureStateOf(col).state, state, col);
+  }
+  assert.deepEqual(WIP, WIP_LIMITS);
+  const stories = [{ id: "edge-builds" }, { id: "opera-reviews" }, { id: "arch-split" }];
+  const registry = seatRegistry(stories);
+  assert.deepEqual(registry, ["edge", "opera"]);
+  // Script seat rule (registered owner else unassigned) agrees with seatOf.
+  for (const owner of ["edge", "opera", "nobody", null]) {
+    const scriptSeat = registry.includes(owner) ? owner : "unassigned";
+    assert.equal(seatOf(owner, registry), scriptSeat);
+  }
 });

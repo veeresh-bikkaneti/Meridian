@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
   azureCards,
@@ -49,9 +50,26 @@ test("seatOf fails closed to unassigned for non-seat owners", () => {
   assert.equal(seatOf("agent (prompt 09)", registry), "unassigned");
 });
 
-test("work lanes cover the owner-approved set", () => {
-  const lanes = new Set(snap.stories.map((s) => workLaneOf(s)));
-  for (const lane of lanes) assert.ok(["Game", "Journal", "Platform", "Debt", "Docs"].includes(lane));
+test("work lanes: every approved lane is reachable, architecture beats game keywords", () => {
+  const probe = (id: string, lane: string, title: string) =>
+    workLaneOf({ id, lane, title } as Parameters<typeof workLaneOf>[0]);
+  assert.equal(probe("x", "product", "Geo quiz"), "Game");
+  assert.equal(probe("x", "product", "Journal movies"), "Journal");
+  assert.equal(probe("x", "architecture", "Break the giant game screen"), "Platform");
+  assert.equal(probe("x", "tech-debt", "Remove dead code"), "Debt");
+  assert.equal(probe("x", "tech-debt", "Handover handbook"), "Docs");
+  const archSplit = snap.stories.find((s) => s.id === "arch-split");
+  assert.ok(archSplit);
+  assert.equal(workLaneOf(archSplit), "Platform");
+});
+
+test("panel prints the real lost count and labels dashboard proxies", () => {
+  const panel = readFileSync(new URL("./azure-panel.tsx", import.meta.url), "utf8");
+  assert.match(panel, /\{rec\.lost\.length\} lost/);
+  assert.doesNotMatch(panel, /none lost/);
+  assert.match(panel, /cycle completion \(proxy\)/);
+  assert.match(panel, /lead completion \(proxy\)/);
+  assert.match(panel, /cumulative by state \(snapshot proxy\)/);
 });
 
 test("dashboard counts sum to the ledger and burndown excludes Closed", () => {
