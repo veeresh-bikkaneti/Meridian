@@ -1,0 +1,26 @@
+name: Board rules
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "src/build-board/**"
+      - "scripts/board/check-azure-rules.mjs"
+      - "scripts/board/check-azure-rules.test.mjs"
+      - ".github/workflows/board-rules.yml"
+  workflow_dispatch:
+
+jobs:
+  board-rules:
+    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+      - name: Azure board rules over the ledger
+        run: node scripts/board/check-azure-rules.mjs
+      - name: Azure board unit tests
+        run: node --experimental-strip-types --test src/build-board/azure-board.test.ts scripts/board/check-azure-rules.test.mjs

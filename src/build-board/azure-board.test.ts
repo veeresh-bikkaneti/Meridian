@@ -1,0 +1,88 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  azureCards,
+  azureStateOf,
+  dashboard,
+  evaluateMove,
+  reconcile,
+  seatOf,
+  seatRegistry,
+  taskboard,
+  workLaneOf,
+  type AzureCard,
+} from "./azure-board.ts";
+import { loadSnapshot } from "./kanban-data.ts";
+import snapshotJson from "./kanban.json" with { type: "json" };
+
+const snap = loadSnapshot(snapshotJson);
+const cards = azureCards(snap.stories, snap.subtasks);
+
+test("every ledger column maps to an Azure state, Blocked as a tag", () => {
+  assert.deepEqual(azureStateOf("Backlog"), { state: "New", blocked: false });
+  assert.deepEqual(azureStateOf("Blocked"), { state: "Active", blocked: true });
+  assert.deepEqual(azureStateOf("In progress"), { state: "Active", blocked: false });
+  assert.deepEqual(azureStateOf("In review"), { state: "Resolved", blocked: false });
+  assert.deepEqual(azureStateOf("Done"), { state: "Closed", blocked: false });
+});
+
+test("reconcile: no story or task is lost in the projection", () => {
+  const r = reconcile(snap.stories, snap.subtasks, cards);
+  assert.equal(r.stories, snap.stories.length);
+  assert.equal(r.tasks, r.projected);
+  assert.deepEqual(r.lost, []);
+});
+
+test("taskboard always renders every seat lane, offline data included", () => {
+  const board = taskboard(cards, seatRegistry(snap.stories));
+  assert.ok(board.has("edge") && board.has("chrome") && board.has("opera"));
+  assert.equal([...board.keys()].at(-1), "unassigned");
+  const edgeActive = board.get("edge")?.get("Active") ?? [];
+  assert.ok(edgeActive.some((c) => c.num === "TD-22.2"), "claim card sits in edge/Active");
+});
+
+test("seatOf fails closed to unassigned for non-seat owners", () => {
+  const registry = seatRegistry(snap.stories);
+  assert.equal(seatOf("edge", registry), "edge");
+  assert.equal(seatOf("Veeresh", registry), "unassigned");
+  assert.equal(seatOf(null, registry), "unassigned");
+  assert.equal(seatOf("agent (prompt 09)", registry), "unassigned");
+});
+
+test("work lanes cover the owner-approved set", () => {
+  const lanes = new Set(snap.stories.map((s) => workLaneOf(s)));
+  for (const lane of lanes) assert.ok(["Game", "Journal", "Platform", "Debt", "Docs"].includes(lane));
+});
+
+test("dashboard counts sum to the ledger and burndown excludes Closed", () => {
+  const d = dashboard(cards);
+  const sum = Object.values(d.byState).reduce((a, b) => a + b, 0);
+  assert.equal(sum, d.total);
+  assert.equal(d.burndownRemaining, d.total - d.byState.Closed);
+  assert.equal(d.cumulativeFlow.at(-1)?.count, d.total);
+});
+
+const card = (over: Partial<AzureCard>): AzureCard => ({
+  num: "TD-99.1",
+  title: "probe",
+  storyNum: "TD-99",
+  workLane: "Debt",
+  seat: "edge",
+  state: "New",
+  blocked: false,
+  hasPr: false,
+  closesPr: false,
+  ...over,
+});
+
+test("rules: claim, WIP, review gate and auto-close refuse by name", () => {
+  assert.match(evaluateMove(card({ seat: "unassigned" }), "Active", []).rule, /claim/);
+  const full = Array.from({ length: 4 }, () => card({ state: "Active" }));
+  assert.match(evaluateMove(card({}), "Active", full).rule, /WIP/);
+  assert.match(evaluateMove(card({ state: "Active" }), "Resolved", []).rule, /review gate/);
+  assert.match(evaluateMove(card({ state: "Resolved", hasPr: true }), "Closed", []).rule, /auto-close/);
+  assert.equal(
+    evaluateMove(card({ state: "Resolved", hasPr: true, closesPr: true }), "Closed", []).allowed,
+    true,
+  );
+});
