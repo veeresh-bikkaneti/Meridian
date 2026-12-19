@@ -487,3 +487,27 @@ function consts),
   executed proof owed, not firefox code. detectivePair=false
   unchanged. Ready for review only, NOT merge-ready;
   FW-09.10 In progress/firefox/#741, never Done.
+- 2026-12-19 pin cure (edge [review] 7871440920 +
+  [blackbox] 7871443803): (P1.1) :nth-child(of S) list lives
+  in `of`, not `selectors` — article/body/.wrapper/#root
+  :nth-child(1 of :has(.pair-host)) and :nth-last-child
+  dropped the :has ancestor key; selectorText now recurses
+  o.of. Control article:nth-child(1 of .foo) passes.
+  (P1.2) interactivity:inert kill-checked (auto passes,
+  var() fails closed). (P1.3) vendor logical margins
+  -webkit-/-moz-margin-start/end/before/after kill-checked
+  at the margin floor (small positive/0/auto pass).
+  (P1.4) overflow+small-size combo on a suspect rule fails
+  closed (<=16px/<=5%/<2 non-px, incl. logical
+  overflow-block/inline and -webkit-(max-)logical-width/
+  height aliases, var() size); overflow alone (shipped
+  body:has(.home-v5) scroll-lock) and classed bench
+  overflow+132px pass. (P2) container-type:size
+  kill-checked (inline-size passes). TD-04.6 (k) residuals
+  stand. 28 new sabotage fixtures measured evading parent
+  fe0b90ab, red after; pair-guards 13/13. P1.5 CI terminal
+  incl. detective + detective-gate, P1.6 chrome+opera
+  exact-head verdicts, P1.7 third-party executed proof
+  owed, not firefox code. detectivePair=false unchanged.
+  Ready for review only, NOT merge-ready; FW-09.10 In
+  progress/firefox/#741, never Done.
