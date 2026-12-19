@@ -90,8 +90,12 @@ function parseCssRules(cssText: string): CssRule[] {
   const registerCtx = (inner: unknown, ctx: string[]): void => {
     for (const r of arr(inner)) ancestorCtx.set(locKey(rec(rec(r).value).loc), ctx);
   };
+  // Empty own (implicit @scope, edge 7870560831 P1.2) inherits
+  // the ancestor ctx — composing to [] dropped the subtree.
   const compose = (ctx: string[], own: string[]): string[] =>
-    ctx.flatMap((p) => own.map((sel) => !p ? sel
+    own.length === 0 ? ctx
+    : ctx.length === 0 ? own
+    : ctx.flatMap((p) => own.map((sel) => !p ? sel
       : sel.includes("&") ? sel.replaceAll("&", p)
       : sel.includes(":scope") ? sel.replaceAll(":scope", p)
       : `${p} ${sel}`));
@@ -561,22 +565,38 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     // div:not(.foo) still matches the host, so the inner class
     // must not earn the class exemption (selectorText recursed
     // into arguments for the :has check above).
-    // Fixed-point strip (edge 7870272726 P1.1): one pass left a
-    // depth->=2 sibling class/id — div:is(:where(div), .foo)
-    // stripped only (div), so .foo earned the exemption.
-    let last = compounds.pop() ?? "";
-    for (let prev = ""; prev !== last; ) { prev = last; last = last.replace(/\([^()]*\)/g, ""); }
-    if (last.includes("&") || last.includes("\\")) return true; // escaped ident could name the host
+    // Quote-aware strip (edge 7870560831 P1.1; supersedes the
+    // fixed-point regex strip of 7870272726 P1.1, which was
+    // quote-blind: div:not([data-x=") .foo ("]) hid .foo inside
+    // the strip span). Remove (...) groups respecting quotes
+    // and nesting, then [...] groups likewise, so class/id
+    // extraction sees only outside brackets+quotes.
+    const stripGroups = (s: string, open: string, close: string): string => {
+      let out = "";
+      let depth = 0;
+      let quote = "";
+      for (const ch of s) {
+        if (quote) { if (depth === 0) out += ch; if (ch === quote) quote = ""; continue; }
+        if (ch === '"' || ch === "'") { quote = ch; if (depth === 0) out += ch; continue; }
+        if (ch === open) { depth++; continue; }
+        if (ch === close && depth > 0) { depth--; continue; }
+        if (depth === 0) out += ch;
+      }
+      return out;
+    };
+    const last = stripGroups(compounds.pop() ?? "", "(", ")");
+    const bare = stripGroups(last, "[", "]");
+    if (bare.includes("&") || bare.includes("\\")) return true; // escaped ident could name the host
     // Host classes are pinned pair-* only and it carries no id:
     // a last compound naming another class/id cannot match it.
-    const classes = [...last.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
+    const classes = [...bare.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
     // Host-carriable classes only (child classes like
     // pair-host-hear cannot match the host div; a future
     // PairMoment value is a TD-04.6 (k) residual). The fragment
     // class .pair-host- is suspect too, defence in depth: if it
     // ever reached the DOM its kill rules are still scanned.
     if (classes.some((c) => hostClasses.has(c) || c === "pair-host-")) return true;
-    if (classes.length > 0 || /#[\w-]/.test(last)) return false;
+    if (classes.length > 0 || /#[\w-]/.test(bare)) return false;
     // HTML element/attribute/pseudo names are case-insensitive
     // (edge 7859127509 P1.2): DIV, [DATA-TESTID=...], [CLASS~=...]
     // all match the host. Class names stay case-sensitive above.
@@ -586,14 +606,14 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     // not a plain article rule. Class/id exemption above still
     // applies first for these (only :has jumps it, edge
     // 7870028597 P1.1).
-    if (/:(is|where|has|not|matches)\b/i.test(last)) return true;
+    if (/:(is|where|has|not|matches)\b/i.test(bare)) return true;
     // A named non-div element type cannot match the host div
     // (article[aria-label] margin is not a host kill); div/*,
     // class/attr/pseudo-only compounds stay suspect below.
-    const el = last.match(/^([a-z][a-z0-9-]*)/i)?.[1].toLowerCase();
+    const el = bare.match(/^([a-z][a-z0-9-]*)/i)?.[1].toLowerCase();
     if (el && el !== "div") return false;
     if (/\[(tabindex|class|role|aria-label|data-(testid|moment|surface|speaking|motion-live))/i.test(last)) return true;
-    return /^(div|\*)?(:[a-z-]+(\([^)]*\))?)*$/i.test(last) && !/^:(root|host)\b/i.test(last);
+    return /^(div|\*)?(:[a-z-]+)*$/i.test(bare) && !/^:(root|host)\b/i.test(bare);
   };
   const sheets = [cssText, ...otherCssTexts];
   const scanned = new Set(sheetPaths);
@@ -1128,6 +1148,10 @@ describe("pair guards", () => {
       ["escaped identifier property", ".x { anim\\61tion: a 9s infinite; }"],
       ["nested @media in rule body", ".x { @media (min-width: 1px) { animation: a 9s infinite; } }"],
       ["nested style rule", ".x { animation: a 1s; &:hover { animation: b 9s infinite; } }"],
+      // Edge 7870560831 P1.2: implicit @scope dropped its subtree
+      // from shared parseCssRules, blinding this guard too.
+      ["implicit @scope body", "@scope { .x { animation: a 1s infinite; } }"],
+      ["implicit @scope nested body", ".x { @scope { div { animation: a 1s infinite; } } }"],
       ["braces in strings", '.x { content: "}"; animation: a 9s infinite; }'],
       ["pseudo co-match count", ".x { animation: a 2s; } .x:hover { animation-name: a; animation-iteration-count: 3; }"],
       ["animation-timeline scroll", ".x { animation: a 1s; animation-timeline: scroll(); }"],
@@ -1499,6 +1523,25 @@ describe("pair guards", () => {
       // composed the parent :has ancestor with the nested rule.
       ["nested body:has article opacity kill", pinHost, pinCss + " body:has(.pair-host) { article { opacity: 0; } }", []],
       ["scope body:has article opacity kill", pinHost, pinCss + " @scope (body:has(.pair-host)) { article { opacity: 0; } }", []],
+      // Edge 7870560831 P1.1: fixed-point pseudo-strip was
+      // quote-blind — a quoted paren pair hid a sibling class/id
+      // inside the strip span, earning the exemption. Class/id
+      // extraction must see only outside brackets+quotes.
+      ["quoted-paren not sibling class opacity kill", pinHost, pinCss + ' div:not([data-x=") .foo ("]) { opacity: 0; }', []],
+      ["quoted-paren is sibling class opacity kill", pinHost, pinCss + ' div:is(div, [aria-label=") .foo ("]) { opacity: 0; }', []],
+      ["quoted-paren is class-first opacity kill", pinHost, pinCss + ' div:is(.foo, [aria-label="("], div) { opacity: 0; }', []],
+      ["quoted-paren not sibling id opacity kill", pinHost, pinCss + ' div:not([data-x=") #foo ("]) { opacity: 0; }', []],
+      ["quoted-paren where sibling class opacity kill", pinHost, pinCss + ' div:where(div, [aria-label=") .foo ("]) { opacity: 0; }', []],
+      ["quoted-paren article is host opacity kill", pinHost, pinCss + ' article:is(.pair-host, [aria-label="("], article) { opacity: 0; }', []],
+      ["quoted-paren single-quote sibling class opacity kill", pinHost, pinCss + " div:not([data-x=') .foo (']) { opacity: 0; }", []],
+      ["quoted class in attr value opacity kill", pinHost, pinCss + ' div[data-x=".foo"] { opacity: 0; }', []],
+      // Edge 7870560831 P1.2: implicit @scope (empty scopeStart)
+      // composed to zero selectors, dropping the whole subtree
+      // instead of inheriting the ancestor context.
+      ["implicit scope nested body:has article opacity kill", pinHost, pinCss + " body:has(.pair-host) { @scope { article { opacity: 0; } } }", []],
+      ["implicit scope to-limit div opacity kill", pinHost, pinCss + " @scope to (main) { div { opacity: 0; } }", []],
+      ["implicit scope nested pair-host div opacity kill", pinHost, pinCss + " .pair-host { @scope { div { opacity: 0; } } }", []],
+      ["implicit scope top-level div opacity kill", pinHost, pinCss + " @scope { div { opacity: 0; } }", []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -1532,6 +1575,14 @@ describe("pair guards", () => {
     assert.equal(focusLandingPin(pinHost, pinCss
       + " .wrapper { .other { opacity: 0; } } @scope (.wrapper) { .other { opacity: 0; } }"), null,
       "nested/@scope other-class rules pin");
+    // Edge 7870560831 controls: quote-aware strip / implicit-
+    // @scope inheritance must not blanket-reject other classes.
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + ' .foo:is([aria-label="("]) { opacity: 0; }'), null,
+      "classed :is quoted-paren other-class rule pins");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .wrapper { @scope { .other { opacity: 0; } } }"), null,
+      "implicit @scope other-class rule pins");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(

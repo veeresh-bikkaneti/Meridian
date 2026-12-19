@@ -439,3 +439,26 @@ function consts),
   executed proof owed, not firefox code. detectivePair=false
   unchanged. Ready for review only, NOT merge-ready; FW-09.10
   In progress/firefox/#741, never Done.
+- 2026-12-19 pin cure (edge [review] 7870560831 +
+  [blackbox] 7870561189): (P1.1) fixed-point pseudo-strip was
+  quote-blind — div:not([data-x=") .foo ("]),
+  div:is(div,[aria-label=") .foo ("]),
+  div:is(.foo,[aria-label="("],div) (+ id/where/single-quote
+  variants, quoted class in attr value) hid a sibling class/id
+  inside the strip span and earned the exemption; strip is now
+  quote/nesting-aware and class/id extraction sees only
+  outside brackets+quotes. Control
+  .foo:is([aria-label="("]) passes. (P1.2) implicit @scope
+  (empty scopeStart) composed to zero selectors, dropping the
+  subtree (body:has(.pair-host){@scope{article{...}}},
+  @scope to (main){div{...}}, .pair-host{@scope{div{...}}});
+  empty own now inherits ancestor ctx (top-level root ctx),
+  which also un-blinds the finite-motion guard sharing
+  parseCssRules. Control .wrapper{@scope{.other{...}}} passes.
+  11 new sabotage fixtures measured evading parent 884499b3
+  (+2 finite-motion implicit-@scope fixtures), red after;
+  pair-guards 13/13. P1.3 CI terminal incl. detective +
+  detective-gate, P1.4 chrome+opera exact-head verdicts,
+  P1.5 third-party executed proof owed, not firefox code.
+  detectivePair=false unchanged. Ready for review only, NOT
+  merge-ready; FW-09.10 In progress/firefox/#741, never Done.
