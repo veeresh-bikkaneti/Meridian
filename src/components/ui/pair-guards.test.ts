@@ -108,6 +108,24 @@ function parseCssRules(cssText: string): CssRule[] {
   });
   return rules;
 }
+/** Parser-based @import list (edge 7859365437 P1.2): lightningcss
+ * normalises every spelling (no-space, comment-separated,
+ * uppercase @IMPORT) to the same url, so no regex evasion.
+ * Throws on invalid CSS: caller fails closed. */
+function cssImports(cssText: string): string[] {
+  const urls: string[] = [];
+  transform({
+    filename: "pair-guards.css",
+    code: Buffer.from(cssText),
+    visitor: {
+      Rule(rule) {
+        const r = rec(rule);
+        if (r.type === "import") urls.push(str(rec(r.value).url));
+      },
+    },
+  });
+  return urls;
+}
 /** Named focus-landing SMOKE pin (edge 7858702006 P1.2 cure).
  * Proves exactly this, no more: one intrinsic <div> in PairHost's
  * returned JSX binds ref/role/aria-label/tabIndex/pair-host class
@@ -125,15 +143,23 @@ function parseCssRules(cssText: string): CssRule[] {
  * >16px, visibility hidden, opacity <=5%, display none/contents,
  * content-visibility hidden, all:*, clip-path/filter/mask other
  * than none, any transform/translate/scale, zoom <0.5,
- * width/height/max-width/max-height 0, an external @import, or
- * an unparsed/var() form of those (fail closed).
+ * width/height/max-width/max-height 0, rotate, legacy clip,
+ * size/paint containment, mask-border, opacity <50%, zoom <1,
+ * outline width <1px, any @import not provably scanned (parser-
+ * based: only a relative import resolving to a sheet in this
+ * scan, plus the named tailwindcss generated-CSS residual in
+ * styles.css), or an unparsed/var() form of those (fail closed).
+ * Host class tokens are bound to the shipped set (pair-host,
+ * pair-host-still, pair-host-<moment>), so an arbitrary
+ * pair-host-foo token cannot smuggle an unscanned class.
  * It does NOT prove cascade-effective visibility in a browser:
  * generated/Tailwind CSS, keyframe/WAAPI outline animation,
  * conditional-render false branches, mount-wrapper ancestors,
  * shadow DOM, forced-colors/UA overrides, and the executed
  * computed-outline/activeElement/SR journey stay residuals
  * (TD-04.6 (k)) and third-party proof. Returns failure or null. */
-function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string[] = []): string | null {
+function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string[] = [],
+  sheetPaths: string[] = []): string | null {
   const file = ts.createSourceFile("pair-host.tsx", hostSrc, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const classValueOk = (node: ts.Expression, texts: string[]): boolean => {
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
@@ -193,6 +219,12 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       ? (texts.push(literal("className") as string), true)
       : clsExpr !== null && classValueOk(clsExpr, texts);
     const tokens = texts.flatMap((t) => t.split(/\s+/)).filter(Boolean);
+    // Bound token set (edge 7859365437 P1.2): only classes the
+    // suspect() scan knows can match the host; "pair-host-" is
+    // the displayMoment template fragment, not a real token.
+    const boundTokens = new Set(["pair-host", "pair-host-still", "pair-host-",
+      ...["open", "question", "correct", "wrong", "finished", "unsolved"]
+        .map((m) => `pair-host-${m}`)]);
     return ref !== null && ts.isIdentifier(ref) && ref.text === "hostRef"
       && literal("role") === "group"
       && literal("aria-label") === "Holmes and Watson"
@@ -200,7 +232,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       && tab.operator === ts.SyntaxKind.MinusToken
       && ts.isNumericLiteral(tab.operand) && tab.operand.text === "1"
       && clsOk && tokens.includes("pair-host")
-      && tokens.every((t) => /^pair-host(-[a-z0-9-]*)?$/.test(t));
+      && tokens.every((t) => boundTokens.has(t));
   };
   let bound = 0;
   const scanReturned = (node: ts.Node): void => {
@@ -225,12 +257,20 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   if (bound !== 1) return `expected exactly one returned JSX div binding ref/role/label/tabIndex/pair-host, found ${bound}`;
   const killProps = new Set(["outline", "outline-style", "outline-width", "outline-color",
     "outline-offset", "color", "visibility", "opacity", "display", "all", "content-visibility",
-    "clip-path", "transform", "filter", "translate", "scale", "mask", "mask-image",
+    "clip-path", "clip", "contain", "rotate", "transform", "filter", "translate", "scale",
+    "mask", "mask-image", "mask-border", "mask-border-source",
     "width", "height", "max-width", "max-height"]);
   const alphaZero = (v: unknown): boolean => rec(v).alpha === 0;
-  const widthZero = (w: unknown): boolean => {
+  // Sub-1px outline is a near-miss kill (0.01px ring); thin/
+  // medium/thick keywords are >=1px. Unknown units fail closed.
+  const widthTooThin = (w: unknown): boolean => {
     const o = rec(w);
-    return o.type === "length" && rec(rec(o.value).value).value === 0;
+    if (["thin", "medium", "thick"].includes(str(o.type))) return false;
+    if (o.type !== "length") return true;
+    const len = rec(rec(o.value).value);
+    const px = Number(len.value) * (len.unit === "px" ? 1
+      : len.unit === "em" || len.unit === "rem" ? 16 : Number.NaN);
+    return !Number.isFinite(px) || px < 1;
   };
   const killReason = (d: Decl): string | null => {
     const v = rec(d.value);
@@ -269,9 +309,16 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         const tok = rec(arr(v.value)[0]);
         const num = rec(tok.value);
         // zoom parses as a custom property; only a plain number
-        // >= 0.5 is provably not a shrink-to-invisible kill.
-        return tok.type === "token" && num.type === "number" && Number(num.value) >= 0.5
+        // >= 1 is provably not a shrink kill (0.5 halves the host).
+        return tok.type === "token" && num.type === "number" && Number(num.value) >= 1
           ? null : "zoom shrinks the host (or unparsed zoom fails closed)";
+      }
+      if (name === "contain" || name === "clip") {
+        const idents = arr(v.value).map((t) => str(rec(rec(t).value).value)).filter(Boolean);
+        const benign = name === "clip"
+          ? idents.length === 1 && idents[0] === "auto"
+          : idents.length > 0 && idents.every((i) => ["none", "layout", "style"].includes(i));
+        return benign ? null : `${name} can clip/collapse the host (or unparsed form fails closed)`;
       }
       return killProps.has(name) ? `custom-form ${name} fails closed` : null;
     }
@@ -279,21 +326,21 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       case "all": return "all:* resets the ring";
       case "outline": {
         const style = str(rec(v.style).value);
-        if (style === "none" || style === "hidden" || widthZero(v.width) || alphaZero(v.color)) {
+        if (style === "none" || style === "hidden" || widthTooThin(v.width) || alphaZero(v.color)) {
           return "outline shorthand kills the ring";
         }
         return null;
       }
       case "outline-style":
         return ["none", "hidden"].includes(str(v.value)) ? "outline-style kills the ring" : null;
-      case "outline-width": return widthZero(d.value) ? "outline-width:0 kills the ring" : null;
+      case "outline-width": return widthTooThin(d.value) ? "outline-width <1px kills the ring" : null;
       case "outline-color": return alphaZero(d.value) ? "transparent outline-color kills the ring" : null;
       case "color": return alphaZero(d.value) ? "transparent color kills the currentColor ring" : null;
       case "visibility":
         return ["hidden", "collapse"].includes(str(d.value)) ? "visibility hides the host" : null;
       case "opacity":
-        return typeof d.value === "number" && d.value <= 0.05
-          ? "opacity <=5% hides the host" : null;
+        return typeof d.value === "number" && d.value < 0.5
+          ? "opacity <50% fades the host/ring" : null;
       case "clip-path":
         return v.type === "none" ? null : "clip-path can clip the host away";
       case "transform":
@@ -304,6 +351,13 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
           ? null : "transform on a suspect rule fails closed";
       case "filter":
         return v.type === "none" ? null : "filter can fade/blur the host away";
+      case "rotate":
+        return d.value === "none" ? null : "rotate can turn the host/ring away";
+      case "mask-border":
+      case "mask-border-source": {
+        const src = d.property === "mask-border" ? rec(v.source) : v;
+        return src.type === "none" ? null : "mask-border can mask the host away";
+      }
       case "translate":
       case "scale":
         return d.value === "none" ? null : `${d.property} can move/shrink the host away`;
@@ -354,7 +408,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     }
     if (cur) compounds.push(cur);
     const last = compounds.pop() ?? "";
-    if (last.includes("&")) return true;
+    if (last.includes("&") || last.includes("\\")) return true; // escaped ident could name the host
     // Host classes are pinned pair-* only and it carries no id:
     // a last compound naming another class/id cannot match it.
     const classes = [...last.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
@@ -374,12 +428,31 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     if (/\[(tabindex|class|role|aria-label|data-(testid|moment|surface|speaking|motion-live))/i.test(last)) return true;
     return /^(div|\*)?(:[a-z-]+(\([^)]*\))?)*$/i.test(last) && !/^:(root|host)\b/i.test(last);
   };
-  for (const sheet of [cssText, ...otherCssTexts]) {
-    // An external @import pulls unscanned kill rules (P2); relative
-    // imports resolve to src stylesheets already in this scan
-    // (generated/Tailwind CSS stays a TD-04.6 (k) residual).
-    if (/@import\s+(?:url\(\s*)?["']?(?:https?:)?\/\//i.test(sheet)) {
-      return "external @import pulls unscanned styles";
+  const sheets = [cssText, ...otherCssTexts];
+  const scanned = new Set(sheetPaths);
+  for (const [i, sheet] of sheets.entries()) {
+    // Parser-based @import gate (edge 7859365437 P1.2): an import
+    // passes only if provably scanned — a relative path resolving
+    // (posix, against the importing sheet's src-relative path) to
+    // a sheet in this scan. External/data:/absolute/bare/escaping
+    // imports fail closed. Sole named exception: tailwindcss in
+    // styles.css, the generated-CSS TD-04.6 (k) residual.
+    let imports: string[];
+    try { imports = cssImports(sheet); } catch { return "unparseable stylesheet fails closed"; }
+    for (const url of imports) {
+      if (url === "tailwindcss" && sheetPaths[i] === "styles.css") continue;
+      const from = sheetPaths[i] ?? "";
+      const parts = from.split("/").slice(0, -1);
+      let ok = /^(\.\/|\.\.\/)/.test(url) && !/[?#\\]/.test(url);
+      if (ok) {
+        for (const seg of url.split("/")) {
+          if (seg === "..") { if (parts.length === 0) { ok = false; break; } parts.pop(); }
+          else if (seg !== "." && seg !== "") parts.push(seg);
+        }
+      }
+      if (!ok || !scanned.has(parts.join("/"))) {
+        return `@import "${url}" is not provably scanned`;
+      }
     }
     for (const rule of parseCssRules(sheet)) {
       if (!rule.selectors.some(suspect)) continue;
@@ -401,10 +474,10 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         const v = rec(d.value);
         if (d.property === "outline") {
           style = str(rec(v.style).value) || null;
-          zero = widthZero(v.width);
+          zero = widthTooThin(v.width);
           transparent = alphaZero(v.color);
         } else if (d.property === "outline-style") style = str(v.value) || null;
-        else if (d.property === "outline-width") zero = widthZero(d.value);
+        else if (d.property === "outline-width") zero = widthTooThin(d.value);
         else if (d.property === "outline-color") transparent = alphaZero(d.value);
       }
     }
@@ -1049,11 +1122,12 @@ describe("pair guards", () => {
     // not whole-file string presence (see focusLandingPin).
     const css = read("../../game/loop/detective/detective.css");
     const srcRoot = join(here, "../..");
-    const otherCss = (readdirSync(srcRoot, { recursive: true }) as string[])
-      .filter((rel) => /\.css$/.test(rel) && !rel.endsWith("detective/detective.css"))
-      .map((rel) => readFileSync(join(srcRoot, rel), "utf8"));
+    const otherRels = (readdirSync(srcRoot, { recursive: true }) as string[])
+      .filter((rel) => /\.css$/.test(rel) && !rel.endsWith("detective/detective.css"));
+    const otherCss = otherRels.map((rel) => readFileSync(join(srcRoot, rel), "utf8"));
     assert.ok(otherCss.length >= 20, `all other stylesheets scanned (${otherCss.length})`);
-    assert.equal(focusLandingPin(host, css, otherCss), null,
+    assert.equal(focusLandingPin(host, css, otherCss,
+      ["game/loop/detective/detective.css", ...otherRels]), null,
       "smoke pin: one returned div binds ref/role/label/tabIndex/pair-host, visible unconditional :focus outline, no enumerated kill rule (see focusLandingPin doc) in any stylesheet");
     // Committed sabotage fixtures (edge 7858702006 P1.2): every
     // cured evasion class must turn the pin red.
@@ -1111,9 +1185,42 @@ describe("pair guards", () => {
       ["external @import kill", pinHost, "@import url(\"https://evil.example/x.css\"); " + pinCss, []],
       ["className || left evil token", hostMut('className="pair-host"', 'className={"sr-only" || "pair-host"}'), pinCss, []],
       ["className || left identifier", hostMut('className="pair-host"', 'className={evil || "pair-host"}'), pinCss, []],
+      // Edge 7859365437 P1.2: @import regex evasions + unbound
+      // pair-host-foo token (each measured evading the parent pin).
+      ["@import no-space https", pinHost, '@import"https://evil.example/x.css"; ' + pinCss, []],
+      ["@import comment url https", pinHost, "@import/**/url(https://evil.example/x.css); " + pinCss, []],
+      ["@import data uri", pinHost, '@import "data:text/css,.pair-host{opacity:0}"; ' + pinCss, []],
+      ["@import absolute path", pinHost, '@import "/evil.css"; ' + pinCss, []],
+      ["@import parent escape", pinHost, '@import "../evil.css"; ' + pinCss, []],
+      ["@import bare internal", pinHost, '@import "evil.css"; ' + pinCss, []],
+      ["@import relative unscanned", pinHost, '@import "./evil.css"; ' + pinCss, []],
+      ["@import protocol-relative no-space", pinHost, '@import"//evil.example/x.css"; ' + pinCss, []],
+      ["pair-host-foo token", hostMut('className="pair-host"', 'className="pair-host pair-host-foo"'), pinCss, []],
+      // P2 cheap fail-closed: rotate/legacy clip/contain/
+      // mask-border + threshold near-misses (evaded parent pin).
+      ["rotate kill", pinHost, pinCss + " .pair-host { rotate: 180deg; }", []],
+      ["legacy clip kill", pinHost, pinCss + " .pair-host { clip: rect(0 0 0 0); }", []],
+      ["contain strict kill", pinHost, pinCss + " .pair-host { contain: strict; }", []],
+      ["mask-border kill", pinHost, pinCss + " .pair-host { mask-border-source: linear-gradient(transparent, transparent); }", []],
+      ["opacity 6% kill", pinHost, pinCss + " .pair-host { opacity: 0.06; }", []],
+      ["zoom 0.5 kill", pinHost, pinCss + " .pair-host { zoom: 0.5; }", []],
+      ["outline 0.01px kill", pinHost, pinCss + " .pair-host:focus { outline-width: 0.01px; }", []],
+      // QA families already red on parent pin; pinned as regressions.
+      ["class~= PAIR-HOST i kill", pinHost, pinCss + ' [class~="PAIR-HOST" i] { opacity: 0; }', []],
+      [":has focus kill", pinHost, pinCss + " div:has(> .pair-host-figures):focus { outline: none; }", []],
+      [":not focus kill", pinHost, pinCss + " div:not(.other):focus { outline: none; }", []],
+      ["attr operator kill", pinHost, pinCss + ' [class^="pair-"] { opacity: 0; }', []],
+      ["escaped class kill", pinHost, pinCss + " .pair\\-host { opacity: 0; }", []],
+
     ] as [string, string, string, string[]][]) {
       assert.notEqual(focusLandingPin(h, c, o), null, `sabotage reds: ${name}`);
     }
+    assert.equal(focusLandingPin(pinHost, '@import "./other.css"; ' + pinCss,
+      [".other { color: red; }"], ["a/main.css", "a/other.css"]), null,
+      "relative @import resolving to a scanned sheet passes");
+    assert.notEqual(focusLandingPin(pinHost, '@import "../other.css"; ' + pinCss,
+      [".other { color: red; }"], ["main.css", "other.css"]), null,
+      "@import escaping the scanned root fails closed");
     assert.ok(!close.includes("watchBtnRef.current?.focus()"),
       "no unconditional Watch focus that unmounts under it");
     assert.ok(hostCode.includes("if (!pairOn || filmOpen)"),

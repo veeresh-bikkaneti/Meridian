@@ -224,3 +224,32 @@ function consts),
   review only, NOT merge-ready. Dark detectivePair=false.
   Board FW-09.10 stays In progress/firefox/#741, never Done
   before merge.
+- Edge review 7859365437 / blackbox 7859367890 cure round:
+  (P1.1) build (22.x) kanban rollup failure cured: FW-09 stored
+  rollup recomputed mechanically with storyRollup over every
+  story (only FW-09 total 19->20 changed; FW-09.10 + FW-09.21
+  union), publish-kanban + check-board-fresh pass, kanban-data
+  tests green. No hand-edited total. (P1.2) @import gate now
+  parser-based (lightningcss) fail-closed: only a relative
+  import resolving to a sheet in the scan passes; no-space,
+  comment-separated, data:, absolute, bare, protocol-relative
+  and ../-escaping imports all red; sole named exception
+  tailwindcss in styles.css (generated CSS, TD-04.6 (k)).
+  Host class tokens bound to the shipped set, so pair-host-foo
+  is red. P2 cured cheaply fail-closed: rotate, legacy clip,
+  contain (size/paint/strict/content), mask-border, opacity
+  <50%, zoom <1, outline width <1px; QA families
+  ([class~="PAIR-HOST" i], :has/:not focus, attr operators,
+  escaped class) pinned as fixtures (already red on parent).
+  16 new fixtures measured evading the parent pin, all red
+  after. Residuals stay TD-04.6 evidence (k): generated/
+  Tailwind CSS, position/offscreen kills, label-in-name,
+  aria-haspopup, pair-guards split (i), suspect blast radius
+  on global div rules, opacity 50-99%/1px ring quality, prior
+  (k) list; owner-accept or close before flag flip. Proof P1s
+  unchanged: CI terminal incl. detective-gate exact head,
+  third-party executed visual/audible/keyboard/SR, opera/edge/
+  chrome verdicts exact head, Veeresh merge word. Ready for
+  review only, NOT merge-ready. Dark detectivePair=false.
+  Board FW-09.10 In progress/firefox/#741, FW-09.21 chrome
+  kept, never Done before merge.
