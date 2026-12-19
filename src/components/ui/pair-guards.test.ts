@@ -711,6 +711,15 @@ describe("pair guards", () => {
       "close at question focuses surviving host region");
     assert.ok(host.includes("ref={hostRef}") && host.includes("tabIndex={-1}"),
       "host region is programmatically focusable");
+    // Named landing (edge/opera P1.1): aria-label on a role-less div
+    // is prohibited naming (generic role), so the SR announcement on
+    // close-after-flip landing is unreliable. role="group" (not
+    // region: no landmark) makes the name announceable; :focus (not
+    // only :focus-visible) rings the programmatic landing.
+    assert.ok(host.includes('role="group"') && host.includes('aria-label="Holmes and Watson"'),
+      "focus landing is a named group, not a role-less labelled div");
+    const css = read("../../game/loop/detective/detective.css");
+    assert.ok(css.includes(".pair-host:focus,"), "programmatic landing shows focus ring");
     assert.ok(!close.includes("watchBtnRef.current?.focus()"),
       "no unconditional Watch focus that unmounts under it");
     assert.ok(host.includes("if (!pairOn || filmOpen) return;"),

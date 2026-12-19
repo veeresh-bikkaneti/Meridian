@@ -253,6 +253,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   return (
     <div
       ref={hostRef}
+      role="group"
       tabIndex={-1}
       aria-label="Holmes and Watson"
       className={`pair-host pair-host-${displayMoment}${muted || filmOpen || !motionLive ? " pair-host-still" : ""}`}
