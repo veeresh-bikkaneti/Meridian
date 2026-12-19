@@ -227,6 +227,7 @@ describe("loadSnapshot (schema v2)", () => {
         "opera-reviews": "TD-18",
         "edge-reviews": "TD-21",
         "edge-builds": "TD-22",
+        "firefox-builds": "TD-23",
       },
     );
     assert.deepEqual(
@@ -343,6 +344,7 @@ describe("loadSnapshot (schema v2)", () => {
         "edge-builds.claim-751": "TD-22.1",
         "edge-builds.build-board": "TD-22.2",
         "edge-builds.seat-registry": "TD-22.3",
+        "firefox-builds.claim-741": "TD-23.1",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
