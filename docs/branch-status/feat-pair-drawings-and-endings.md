@@ -169,3 +169,15 @@ function consts),
   CI terminal incl. detective-gate, third-party
   visual/audible/keyboard/SR, chrome+opera verdicts, Veeresh
   merge word. Ready for review only, NOT merge-ready.
+- Edge review 7858414936 / blackbox 7858415425 cure round:
+  (P1.2) named focus-landing pin hardened: TS AST binds
+  ref/role/aria-label/tabIndex/pair-host class to one JSX element
+  (no spread override), parsed CSS asserts the cascade-effective
+  .pair-host:focus outline is visible from an unconditional rule
+  and no conditional rule kills it; unparsed/var() outline fails
+  closed. Mutation-checked: comment-string label, outline:none,
+  and never-matching @media each turn the pin red. Proof P1s
+  unchanged: CI terminal incl. detective-gate on the new head,
+  third-party visual/audible/keyboard/SR, chrome+opera verdicts,
+  Veeresh merge word. Ready for review only, NOT merge-ready.
+  Dark detectivePair=false.

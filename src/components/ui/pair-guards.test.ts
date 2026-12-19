@@ -25,7 +25,7 @@ const read = (f: string) => readFileSync(join(here, f), "utf8");
  * claimed closed here. Unresolvable timing (var/env/attr/unparsed
  * animation or transition declarations) fails closed. */
 type Decl = { property: string; value: unknown; important: boolean };
-type CssRule = { selectors: string[]; decls: Map<string, string>; raw: Decl[]; order: number };
+type CssRule = { selectors: string[]; decls: Map<string, string>; raw: Decl[]; order: number; conditional: boolean };
 const rec = (v: unknown): Record<string, unknown> =>
   (typeof v === "object" && v !== null ? v : {}) as Record<string, unknown>;
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
@@ -55,7 +55,24 @@ function selectorText(sel: unknown): string {
 function parseCssRules(cssText: string): CssRule[] {
   const rules: CssRule[] = [];
   let order = 0;
-  const push = (selectors: string[], block: unknown) => {
+  // Style rules nested in a conditional group (@media/@supports/
+  // @container/@layer/...) are visited flat, indistinguishable from
+  // top-level rules — record their locations when the group rule is
+  // visited (groups visit before their children) so a pin can tell
+  // an unconditional rule from one behind a never-matching query.
+  const conditionalLocs = new Set<string>();
+  const locKey = (loc: unknown): string => {
+    const l = rec(loc);
+    return `${String(l.line)}:${String(l.column)}`;
+  };
+  const markConditional = (inner: unknown): void => {
+    for (const r of arr(inner)) {
+      const o = rec(r);
+      conditionalLocs.add(locKey(rec(o.value).loc));
+      markConditional(rec(o.value).rules);
+    }
+  };
+  const push = (selectors: string[], block: unknown, conditional = false) => {
     const b = rec(block);
     const raw: Decl[] = [
       ...arr(b.declarations).map((d) => ({ ...rec(d), important: false }) as Decl),
@@ -67,7 +84,7 @@ function parseCssRules(cssText: string): CssRule[] {
         decls.set("animation", arr(d.value).map((a) => str(rec(rec(a).name).value) || "none").join(","));
       }
     }
-    rules.push({ selectors, decls, raw, order: order++ });
+    rules.push({ selectors, decls, raw, order: order++, conditional });
   };
   // Throws on invalid CSS: fail closed, never silently skip.
   transform({
@@ -77,8 +94,11 @@ function parseCssRules(cssText: string): CssRule[] {
       Rule(rule) {
         const r = rec(rule);
         const v = rec(r.value);
-        if (r.type === "style") push(arr(v.selectors).map(selectorText), v.declarations);
-        else if (r.type === "nested-declarations") push([`&nested-${order}`], v.declarations);
+        if (["media", "supports", "container", "layer-block", "starting-style", "scope"].includes(str(r.type))) {
+          markConditional(v.rules);
+        } else if (r.type === "style") {
+          push(arr(v.selectors).map(selectorText), v.declarations, conditionalLocs.has(locKey(v.loc)));
+        } else if (r.type === "nested-declarations") push([`&nested-${order}`], v.declarations);
         // @media/@supports/@layer/@container style rules are visited
         // as their own style rules; @keyframes bodies hold no element
         // animation (a keyframes named "infinite" is a name, not a
@@ -87,6 +107,107 @@ function parseCssRules(cssText: string): CssRule[] {
     },
   });
   return rules;
+}
+/** Named focus-landing pin (edge P1.2 cure): the old whole-file
+ * includes() pins passed on comment strings, split elements,
+ * outline:none, and a ring behind a never-matching @media. This
+ * binds ref+role+label+tabIndex+pair-host class to ONE JSX element
+ * via the TS AST (no spread that could override them), and reads
+ * the cascade-effective outline for .pair-host:focus from parsed
+ * CSS: an unconditional rule must set a visible outline, and no
+ * conditional rule may kill it. Unparsed/var() outline fails
+ * closed. Scope, honestly: same-selector cascade only — a
+ * different selector matching the host in the real DOM, and the
+ * executed keyboard/SR journey, stay third-party proof.
+ * Returns the failure reason, or null when pinned. */
+function focusLandingPin(hostSrc: string, cssText: string): string | null {
+  const file = ts.createSourceFile("pair-host.tsx", hostSrc, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  let bound = 0;
+  const visit = (node: ts.Node): void => {
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const attrs = new Map<string, ts.JsxAttribute>();
+      let spread = false;
+      for (const a of node.attributes.properties) {
+        if (ts.isJsxSpreadAttribute(a)) spread = true;
+        else attrs.set(a.name.getText(), a);
+      }
+      const literal = (name: string): string | null => {
+        const init = attrs.get(name)?.initializer;
+        return init && ts.isStringLiteral(init) ? init.text : null;
+      };
+      const expr = (name: string): ts.Expression | null => {
+        const init = attrs.get(name)?.initializer;
+        return init && ts.isJsxExpression(init) ? init.expression ?? null : null;
+      };
+      const ref = expr("ref");
+      const tab = expr("tabIndex");
+      const clsExpr = expr("className");
+      const cls = literal("className")
+        ?? (clsExpr && ts.isTemplateExpression(clsExpr) ? clsExpr.head.text : "");
+      if (!spread
+        && ref !== null && ts.isIdentifier(ref) && ref.text === "hostRef"
+        && literal("role") === "group"
+        && literal("aria-label") === "Holmes and Watson"
+        && tab !== null && ts.isPrefixUnaryExpression(tab)
+        && tab.operator === ts.SyntaxKind.MinusToken
+        && ts.isNumericLiteral(tab.operand) && tab.operand.text === "1"
+        && cls.split(/\s+/).includes("pair-host")) bound++;
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  if (bound !== 1) return `expected exactly one JSX element binding ref/role/label/tabIndex/pair-host, found ${bound}`;
+  const focusRules = parseCssRules(cssText)
+    .filter((r) => r.selectors.includes(".pair-host:focus"));
+  // Cascade for one selector: normal declarations in source order,
+  // then !important in source order; shorthand resets style+width.
+  let style: string | null = null;
+  let widthZero = false;
+  const apply = (d: Decl): string | null => {
+    const v = rec(d.value);
+    if (d.property === "unparsed"
+      && ["outline", "outline-style", "outline-width"].includes(str(rec(v.propertyId).property))) {
+      return "unparsed/var() outline declaration fails closed";
+    }
+    if (d.property === "custom" && ["outline", "outline-style", "outline-width"].includes(str(v.name))) {
+      return "custom-property outline declaration fails closed";
+    }
+    const width = (w: unknown): boolean => {
+      const o = rec(w);
+      return o.type === "length" && rec(rec(o.value).value).value === 0;
+    };
+    if (d.property === "outline") {
+      style = str(rec(v.style).value) || null;
+      widthZero = width(v.width);
+    } else if (d.property === "outline-style") style = str(v.value) || null;
+    else if (d.property === "outline-width") widthZero = width(d.value);
+    return null;
+  };
+  const unconditional = focusRules.filter((r) => !r.conditional);
+  if (unconditional.length === 0) return "no unconditional .pair-host:focus rule";
+  for (const important of [false, true]) {
+    for (const rule of unconditional) {
+      for (const d of rule.raw.filter((x) => x.important === important)) {
+        const err = apply(d);
+        if (err) return err;
+      }
+    }
+  }
+  if (style === null || style === "none" || style === "hidden" || widthZero) {
+    return `effective .pair-host:focus outline is not visible (style=${String(style)}, widthZero=${String(widthZero)})`;
+  }
+  // A conditional rule must not kill the ring where it does match.
+  for (const rule of focusRules.filter((r) => r.conditional)) {
+    style = null; widthZero = false;
+    for (const d of rule.raw) {
+      const err = apply(d);
+      if (err) return err;
+    }
+    if (style === "none" || style === "hidden" || widthZero) {
+      return "conditional .pair-host:focus rule kills the outline";
+    }
+  }
+  return null;
 }
 const timeS = (t: unknown): number => {
   const o = rec(t);
@@ -709,17 +830,16 @@ describe("pair guards", () => {
     // third-party proof, not claimed here.
     assert.ok(close.includes('displayMomentRef.current === "question" ? hostRef : watchBtnRef'),
       "close at question focuses surviving host region");
-    assert.ok(host.includes("ref={hostRef}") && host.includes("tabIndex={-1}"),
-      "host region is programmatically focusable");
     // Named landing (edge/opera P1.1): aria-label on a role-less div
     // is prohibited naming (generic role), so the SR announcement on
     // close-after-flip landing is unreliable. role="group" (not
     // region: no landmark) makes the name announceable; :focus (not
-    // only :focus-visible) rings the programmatic landing.
-    assert.ok(host.includes('role="group"') && host.includes('aria-label="Holmes and Watson"'),
-      "focus landing is a named group, not a role-less labelled div");
+    // only :focus-visible) rings the programmatic landing. Pin
+    // hardened per edge P1.2: AST co-location + parsed CSS outline,
+    // not whole-file string presence (see focusLandingPin).
     const css = read("../../game/loop/detective/detective.css");
-    assert.ok(css.includes(".pair-host:focus,"), "programmatic landing shows focus ring");
+    assert.equal(focusLandingPin(host, css), null,
+      "one element binds ref/role/label/tabIndex/pair-host with a visible unconditional :focus outline");
     assert.ok(!close.includes("watchBtnRef.current?.focus()"),
       "no unconditional Watch focus that unmounts under it");
     assert.ok(host.includes("if (!pairOn || filmOpen) return;"),
