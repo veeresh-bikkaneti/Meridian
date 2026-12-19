@@ -615,6 +615,13 @@
               "carriedStatus": "in-progress"
             },
             {
+              "sourceId": "play-test/pity-narrow-the-field",
+              "slug": "pity-narrow-the-field",
+              "title": "Narrow the field — after two misses, an optional hint shows where the answer could be in every game and subject, never the answer itself (highest priority)",
+              "records": [],
+              "carriedStatus": "not-started"
+            },
+            {
               "sourceId": "play-test/detective-live-e2e-fixes",
               "slug": "detective-live-e2e-fixes",
               "title": "GeoDetective live-play fixes — honest clue copy, steadier map tiles, a visible Listen cue, no false search miss, no speech backlog",
