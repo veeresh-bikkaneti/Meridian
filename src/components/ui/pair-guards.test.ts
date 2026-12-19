@@ -402,7 +402,16 @@ function parseKeyframes(cssText: string): Map<string, { all: Decl[]; end: Decl[]
  * false branches, mount-wrapper ancestors, shadow DOM,
  * forced-colors/UA overrides, and the executed
  * computed-outline/activeElement/SR journey stay residuals
- * (TD-04.6 (k)) and third-party proof. Returns failure or null. */
+ * (TD-04.6 (k)) and third-party proof. Transitive var() graph
+ * resolution, cross-sheet/conditional/selector-spelling plain
+ * parity (named shipped selector+property exemptions only),
+ * plain-overlay cross-rule/sheet/longhand aggregation +
+ * near-cover, pseudo individual-translate/offset-circle centre
+ * geometry, alpha-form text-fill, drawn-length d:path() and
+ * stroke-width bound (edge 7876067976 P1.1-P1.4); exemption
+ * scope: bench-collapsing height-only pair sheet, cheers-spark
+ * shipped sheet only, site-header margin shipped styles.css
+ * only (P2). Returns failure or null. */
 function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string[] = [],
   sheetPaths: string[] = []): string | null {
   // Single shared host-class set (edge 7859812400 P1.1): binding
@@ -1539,20 +1548,31 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     // colour parity (edge 7875488066 P1.3/P1.4): same kill by
     // another property name, keyframes included.
     if (name === "-webkit-text-fill-color" || name === "color") {
+      // Alpha forms (P1.4): rgba(0,0,0,0) / color-mix(...
+      // transparent 100%) parse to a nested colour token with
+      // alpha 0 — any alpha <50% anywhere, var graph included.
       const j = JSON.stringify(d.value).toLowerCase();
       const vars = varNames(d);
-      return alphaZero(d.value) || j.includes('"transparent"')
-        || vars.some((n) => (customProps.get(n) ?? []).some((def) => {
-            const dj = JSON.stringify(def.value).toLowerCase();
-            return dj.includes("transparent") || /"alpha":0(?![.\d])/.test(dj);
-          }))
+      return alphaZero(d.value) || alphaLtHalf(j) || j.includes('"transparent"')
+        || vars.some((n) => {
+            const gj = varGraphJson(n);
+            return gj.includes("transparent") || alphaNearZero(gj);
+          })
         ? `${name} transparent paints a subject away` : null;
     }
     if (/^(r|rx|ry|cx|cy|x|y)$/.test(name)) {
       const dims = signedDims(d.value);
       const nums = [...JSON.stringify(d.value)
         .matchAll(/"type":"number","value":(-?[\d.]+)/g)].map((m) => Number(m[1]));
-      const vals = dims.length ? dims : nums;
+      // Defined-var geometry (P1.1): circle{r:var(--r)} --r:0
+      // resolves through the graph; an undefined var fails
+      // closed (no shipped var() geometry).
+      const vars = varNames(d);
+      const varVals = vars.flatMap((n) => varGraphNums(n));
+      const vals = [...(dims.length ? dims : nums), ...varVals];
+      if (vars.some((n) => !customProps.has(n))) {
+        return `unresolved var() ${name} fails closed`;
+      }
       return /^(r|rx|ry)$/.test(name)
         ? (vals.some((x) => x <= 1) ? `${name} <=1 collapses SVG geometry` : null)
         : (vals.some((x) => Math.abs(x) > 64) ? `${name} parks SVG geometry offscreen` : null);
@@ -1560,19 +1580,34 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     if (name === "d") {
       const j = JSON.stringify(d.value);
       const path = /"value":"([^"]*)"/.exec(j)?.[1] ?? "";
-      return d.property === "unparsed" || path.replace(/[^a-z]/gi, "").length <= 1
+      // Drawn length (P1.4): path("M0 0 L0.1 0") has two
+      // commands but draws 0.1 units — sum point-to-point
+      // distance over the coordinate pairs.
+      const coords = [...path.matchAll(/-?[\d.]+/g)].map((m) => Number(m[0]));
+      let drawn = 0;
+      for (let i = 2; i + 1 < coords.length; i += 2) {
+        drawn += Math.hypot(coords[i] - coords[i - 2], coords[i + 1] - coords[i - 1]);
+      }
+      return d.property === "unparsed" || drawn < 2
         ? "d:path() with no drawn segment erases SVG geometry" : null;
     }
+    if (name === "stroke-width") {
+      // Stroke bound (P1.4): shipped <=8; 9999 paints over.
+      return declDimPx(d) > 32
+        || varNames(d).some((n) => varGraphNums(n).some((x) => x > 32))
+        ? "stroke-width paints over a subject" : null;
+    }
     if (name === "stroke-dasharray") {
-      const nums = [...JSON.stringify(d.value)
-        .matchAll(/"value":(-?[\d.]+)/g)].map((m) => Number(m[1]));
+      const nums = [...[...JSON.stringify(d.value)
+        .matchAll(/"value":(-?[\d.]+)/g)].map((m) => Number(m[1])),
+        ...varNames(d).flatMap((n) => varGraphNums(n))];
       return nums.some((x) => x >= 390)
         || (nums.includes(0) && nums.some((x) => x > 10))
         ? "stroke-dasharray gaps the whole stroke away" : null;
     }
     if (name === "box-shadow") {
       const j = JSON.stringify(d.value).toLowerCase();
-      return j.includes('"inset":true') && maxDimPx(d.value) > 16
+      return (j.includes('"inset":true') || j.includes('"value":"inset"')) && declDimPx(d) > 16
         ? "inset box-shadow paints over a subject" : null;
     }
     if (/^(width|height|max-width|max-height|max-inline-size|max-block-size)$/.test(name)) {
@@ -1663,16 +1698,19 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       return varNames(d).some((n) => {
         const defs = customProps.get(n) ?? [];
         if (defs.length === 0) {
+          // Undefined var: the fallback is the resting value —
+          // a time/number/keyword fallback (var(--t,-.5s))
+          // rests anywhere like a defined one (P1.1).
           const j = JSON.stringify(d.value).toLowerCase();
           return /reverse|forwards|backwards|both|paused/.test(j)
-            || !/"fallback":(?!null)/.test(j);
+            || !/"fallback":(?!null)/.test(j)
+            || /"value":-/.test(j)
+            || /"type":"number","value":\d+\.\d+/.test(j);
         }
-        return defs.some((def) => {
-          const j = JSON.stringify(def.value).toLowerCase();
-          return /reverse|forwards|backwards|\bboth\b|paused/.test(j)
-            || (/"type":"(number|time|dimension)"/.test(j)
-              && !j.includes("cubic") && !j.includes("bezier"));
-        });
+        const j = varGraphJson(n);
+        return /reverse|forwards|backwards|\bboth\b|paused/.test(j)
+          || (/"type":"(number|time|dimension)"/.test(j)
+            && !j.includes("cubic") && !j.includes("bezier"));
       });
     });
     type Entry = { anim: string; fill: string; dir: string; play: string;
@@ -1834,6 +1872,25 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     ...varNames(d).map((n) => varDimPx(n)), 0);
   const varNames = (d: Decl): string[] =>
     [...JSON.stringify(d.value).matchAll(/--[\w-]+/g)].map((m) => m[0]);
+  // Transitive var() graph (edge 7876067976 P1.1): one hop
+  // (--d:var(--e), --e:reverse) defeated every direct-def
+  // check. Resolution walks the whole graph, worst-case over
+  // all definitions; cycles contribute nothing new (seen set).
+  const varGraphJson = (name: string, seen = new Set<string>()): string => {
+    if (seen.has(name)) return "";
+    seen.add(name);
+    return (customProps.get(name) ?? []).map((def) =>
+      JSON.stringify(def.value).toLowerCase() + " "
+      + varNames(def).map((ref) => varGraphJson(ref, seen)).join(" ")).join(" ");
+  };
+  const varGraphNums = (name: string): number[] =>
+    [...varGraphJson(name).matchAll(/"value":(-?[\d.]+)/g)].map((m) => Number(m[1]));
+  const alphaLtHalf = (j: string): boolean =>
+    [...j.matchAll(/"alpha":(-?[\d.]+)/g)].some((m) => Number(m[1]) < 0.5);
+  // Var-graph alpha: shipped decor tokens carry alpha .15;
+  // only a (near-)zero alpha in the graph is a paint-away.
+  const alphaNearZero = (j: string): boolean =>
+    [...j.matchAll(/"alpha":(-?[\d.]+)/g)].some((m) => Number(m[1]) < 0.05);
   const maxDimPx = (x: unknown): number => {
     const o = rec(x);
     let best = 0;
@@ -2046,7 +2103,8 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         // assumes a 16px root; a huge root font blows every rem
         // size past the pin's px equivalents.
         if ((declName(d) === "font-size" || declName(d) === "font")
-          && rule.selectors.some((sel) => /^(html|:root|\*)([.#[:]|$)/i.test(lastCompound(sel)))) {
+          && rule.selectors.some((sel) => /^(html|:root|\*)([.#[:]|$)/i.test(lastCompound(sel))
+            || /^:(is|where|matches)\((html|:root|\*)([,)]|$)/i.test(lastCompound(sel)))) {
           // Root font all forms (edge 7874940972 P1.4): 300% /
           // var(--f) / font:100px break rem geometry like 100px.
           const pct = [...JSON.stringify(d.value)
@@ -2134,7 +2192,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     ".detective-bench-collapsing"]);
   const pairKill = (d: Decl, strictColor = true): string | null => {
     const name = declName(d);
-    if (/^(flex|aspect-ratio|letter-spacing|text-indent|font|fill|stroke|offset-|backdrop-filter|-webkit-backdrop-filter|-webkit-text-fill-color|r|rx|ry|cx|cy|x|y|d|stroke-dasharray|box-shadow|width|height|max-width|max-height|max-inline-size|max-block-size)$/.test(name)
+    if (/^(flex|aspect-ratio|letter-spacing|text-indent|font|fill|stroke|stroke-width|offset-|backdrop-filter|-webkit-backdrop-filter|-webkit-text-fill-color|r|rx|ry|cx|cy|x|y|d|stroke-dasharray|box-shadow|width|height|max-width|max-height|max-inline-size|max-block-size)$/.test(name)
       || /^(flex|aspect-ratio|letter-spacing|text-indent|font|fill|stroke|offset-|backdrop-filter|-webkit-backdrop-filter)/.test(name)
       || /^(-webkit-)?mask-(size|position)$/.test(name)) return subjectKill(d);
     if (d.property === "unparsed" || d.property === "custom") {
@@ -2158,13 +2216,12 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
           && !/"value":"(inherit|currentcolor|initial|unset|revert)"/i.test(JSON.stringify(d.value)))
           || vars.some((n) =>
           (strictColor && !(customProps.get(n) ?? []).length && !fallbackOpaque)
-          || (customProps.get(n) ?? []).some((def) => {
-            const j = JSON.stringify(def.value).toLowerCase();
-            return j.includes("transparent") || /"alpha":0(?![.\d])/.test(j);
-          })) ? "var() color on a pair subject resolves transparent/unknown" : null;
+          || (() => { const j = varGraphJson(n);
+            return j.includes("transparent") || alphaNearZero(j); })())
+          ? "var() color on a pair subject resolves transparent/unknown" : null;
       }
       return ["opacity", "display", "visibility", "clip-path",
-        "filter", "scale", "translate", "rotate", "all", "content-visibility",
+        "filter", "scale", "translate", "rotate", "transform", "all", "content-visibility",
         "-webkit-opacity", "zoom"].includes(name)
         ? `unparsed/var() ${name} on a pair subject fails closed` : null;
     }
@@ -2211,6 +2268,19 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         return maxDimPx(d.value) > 64 || pcts.some((x) => x > 1)
           ? "translate displaces a pair subject" : null;
       }
+      case "transform": {
+        // Transform parity (P1.2): bounded like translate/
+        // scale/rotate — shipped lifts pass, 9999px/scale(0)
+        // park/shrink a plain subject in any sheet.
+        const c = contribOf([d]);
+        const pcts = [...JSON.stringify(d.value)
+          .matchAll(/"type":"percentage","value":(-?[\d.]+)/g)]
+          .map((m) => Math.abs(Number(m[1])));
+        return c.trans > 64 || pcts.some((x) => x > 1)
+          || Math.min(c.scaleX, c.scaleY) < 0.5
+          || Math.max(c.scaleX, c.scaleY) > 2 || c.rot > 45
+          ? "transform displaces/shrinks a pair subject" : null;
+      }
       case "rotate": {
         if (d.value === "none") return null;
         const deg = degOf(rec(d.value).angle);
@@ -2236,7 +2306,10 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   for (const [i, sheet] of sheets.entries()) {
     for (const rule of parseCssRules(sheet)) {
       for (const sel of rule.selectors) {
-        if (subjectExempt.has(sel)) continue;
+        // .detective-bench-collapsing exemption scoped to its
+        // shipped height:0 in the pair sheet (P2) — any
+        // other property on it scans like any pair subject.
+        if (subjectExempt.has(sel) && sel !== ".detective-bench-collapsing") continue;
         const last = lastCompound(sel);
         const ancestor = sel.slice(0, sel.length - last.length);
         const pairOwned = /\.(pair|detective)-[\w-]+/.test(last);
@@ -2247,38 +2320,60 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         // P1.2/P1.3): a plain .wrap/.wrap.inner/#wrap kill in
         // any sheet hides pair content like the pair-sheet form.
         const plainClassed = sel === last
-          && (/^([a-z][\w-]*)?(\.[a-z][\w-]*)+(:[a-z-]+)?$/i.test(last)
-            || /^#[a-z][\w-]*(:[a-z-]+)?$/i.test(last))
+          && (/^([a-z][\w-]*|\*)?(\.[a-z][\w-]*)+(:[a-z-]+(\([^()]*\))?)*$/i.test(last)
+            || /^#[a-z][\w-]*(:[a-z-]+)?$/i.test(last)
+            || /^\[class[^\]]*\]$/i.test(last))
           && !pairOwned && baseKey(sel) !== ".sr-only"
-          && ![".cs-counter-step", ".storyteller-leave",
+          && !(sel === ".cheers-spark"
+            && sheetPaths[i] === "components/ui/grandpa-coffee-run.css")
+          && ![".cs-counter-step", ".storyteller-leave", ".site-header-nav:not(.site-header-panel)",
             // Named shipped non-pair subjects (exact selectors
             // only): animation-start / hidden-by-design elements
             // in other sheets, never pair ancestors.
-            ".agep-primary:disabled", ".cheers-spark", ".comet-backplate", ".comet-greeting-word", ".cs-dim", ".cs-wash", ".grandpa-donation-bubble", ".kettle-stage", ".kettle-stream", ".mug-puff", ".park-vignette", ".pose-front", ".pose-seated", ".pour-steam", ".scroll-cue-wrap", ".seated-spark", ".site-header-exit", ".site-header-join-label-short", ".soil-hint:empty", ".storyteller-idle", ".storyteller-sendoff", ".storyteller-sendoff-hide", ".storyteller-word", ".tour-caption", ".tour-compass-pop", ".tour-trail", ".why-learn-drift", ".wl-gk-cloud-b", ".wl-gk-pin", ".wl-gk-ring"].includes(sel);
+            ".agep-primary:disabled", ".comet-backplate", ".comet-greeting-word", ".cs-dim", ".cs-wash", ".grandpa-donation-bubble", ".kettle-stage", ".kettle-stream", ".mug-puff", ".park-vignette", ".pose-front", ".pose-seated", ".pour-steam", ".scroll-cue-wrap", ".seated-spark", ".site-header-exit", ".site-header-join-label-short", ".soil-hint:empty", ".storyteller-idle", ".storyteller-sendoff", ".storyteller-sendoff-hide", ".storyteller-word", ".tour-caption", ".tour-compass-pop", ".tour-trail", ".why-learn-drift", ".wl-gk-cloud-b", ".wl-gk-pin", ".wl-gk-ring"].includes(sel);
         if (pairOwned || bareElement || cue || plainClassed) {
           for (const d of rule.raw) {
-            const kill = (plainClassed && i > 0 && rule.conditional ? null
-              : plainClassed && i > 0
-              && !/^(opacity|-webkit-opacity|display|visibility|color|-webkit-text-fill-color|content-visibility|all|zoom)$/.test(declName(d))
-              ? null : pairKill(d, pairOwned || bareElement || cue))
-              ?? (plainClassed && i === 0 && /^(left|right|top|bottom|inset|position)/.test(declName(d))
-                && declName(d) !== "position" ? subjectKill(d) : null);
+            // Named shipped plain subjects, exact selector +
+            // property, other sheets only (P1.2 parity cure):
+            // responsive hides / decor paint in shipped sheets
+            // that are never pair ancestors.
+            const shippedPlain: Record<string, string[]> = {
+              ".game-chrome": ["backdrop-filter"],
+              ".ct-overlap-pulse": ["display"],
+              ".site-header-join-label": ["display"],
+              ".wl-resume-of": ["display"], ".wl-world": ["display"],
+              ".wl-gk-over": ["display"],
+              ".board-side-label": ["display"],
+              ".board-side-card": ["display"],
+              ".board-side-foot": ["display"],
+              ".board-graph-line": ["stroke"],
+              ".storyteller-idle-note": ["opacity"],
+              ".storyteller-idle-scroll": ["opacity", "transform"],
+              ".grandpa-path": ["clip-path"],
+              ".trail-dots": ["stroke"],
+              ".tour-compass-ring": ["stroke"],
+              ".tour-compass-star": ["fill"],
+              ".tour-compass-dot": ["fill"],
+              ".tour-layer": ["display"], ".tour-skip": ["display"],
+              ".pose-side": ["opacity"], ".mm-perf": ["flex"],
+            };
+            if (plainClassed && i > 0
+              && (shippedPlain[sel] ?? []).includes(declName(d))) continue;
+            if (sel === ".detective-bench-collapsing" && i === 0
+              && declName(d) === "height") continue;
+            // Full parity (P1.2): no cross-sheet prop blanket,
+            // no conditional exemption — a plain subject kill
+            // reds in any sheet, @media included; shipped
+            // shapes are named exemptions above, exact only.
+            // Other-sheet single-axis tiny is shipped decor
+            // (1px rules); both-axes-tiny merged below is the
+            // parity kill (width:0;height:0, P1.2).
+            if (plainClassed && i > 0
+              && /^(width|height|max-width|max-height|max-inline-size|max-block-size)$/.test(declName(d))) continue;
+            const kill = pairKill(d, pairOwned || bareElement || cue)
+              ?? (plainClassed && i === 0 && /^(left|right|top|bottom|inset)/.test(declName(d))
+                ? subjectKill(d) : null);
             if (kill) return `${kill} (${sel})`;
-          }
-        }
-        // Plain overlay element (edge 7875488066 P1.4): a
-        // fixed/absolute inset-cover element with opaque paint
-        // in the pair sheet covers like a pseudo overlay; the
-        // shipped film modal is the named exemption.
-        if (i === 0 && plainClassed && sel !== ".pair-film-overlay") {
-          const pos = rule.raw.find((d) => declName(d) === "position");
-          const inset = rule.raw.find((d) => declName(d) === "inset");
-          const bg = rule.raw.find((d) => /^(background|background-color)$/.test(declName(d)));
-          if (pos && inset && bg
-            && /fixed|absolute/.test(JSON.stringify(pos.value))
-            && maxDimPx(inset.value) <= 16
-            && /"alpha":(0\.[5-9]|1)|"type":"hash"/.test(JSON.stringify(bg.value))) {
-            return `plain overlay element covers the pair (${sel})`;
           }
         }
         // Control displacement sums (P1.5): offset + margin +
@@ -2340,6 +2435,74 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       const animKill = animationKill(merged, true);
       if (animKill) return `${animKill} (${sel})`;
     }
+    // Plain overlay aggregation (P1.3): merged decls across
+    // rules/sheets — longhand sides, viewport size, near-cover
+    // inset, gradient/var paint all cover like inset:0 solid.
+    // Shipped film modal is the named exemption; other shipped
+    // overlays are named exact selectors below.
+    if (sel === last && !/::(before|after)/i.test(last)
+      && (/^([a-z][\w-]*|\*)?(\.[a-z][\w-]*)+(:[a-z-]+(\([^()]*\))?)*$/i.test(last)
+        || /^#[a-z][\w-]*$/i.test(last))
+      && sel !== ".pair-film-overlay"
+      && !(sheet > 0 && [".atlas-bg", "div.first-visit-modal-backdrop",
+        ".agep-screen", ".agep-dialog-backdrop",
+        ".comet-backplate"].includes(sel))) {
+      const pos = decls.get("position");
+      if (pos && /fixed|absolute/.test(JSON.stringify(pos.value))) {
+        const sidePx = (names: string[]): number => {
+          let best = Number.POSITIVE_INFINITY;
+          for (const n of names) {
+            const d = decls.get(n);
+            if (!d) continue;
+            if (d.property === "unparsed" || d.property === "custom") return 0;
+            const v = rec(d.value);
+            const vals = v.type ? [v] : Object.values(v).map(rec);
+            for (const side of vals) {
+              if (side.type !== "length-percentage") continue;
+              const inner = rec(side.value);
+              if (inner.type === "percentage") best = Math.min(best, Number(inner.value) * 390);
+              else {
+                const dim = rec(inner.value);
+                const px = pxEq(Number(dim.value), str(dim.unit));
+                if (Number.isFinite(px)) best = Math.min(best, px);
+              }
+            }
+          }
+          return best;
+        };
+        const top = sidePx(["top", "inset-block-start", "inset-block", "inset"]);
+        const left = sidePx(["left", "inset-inline-start", "inset-inline", "inset"]);
+        const right = sidePx(["right", "inset-inline-end", "inset-inline", "inset"]);
+        const bottom = sidePx(["bottom", "inset-block-end", "inset-block", "inset"]);
+        const wDecl = decls.get("width") ?? decls.get("inline-size");
+        const hDecl = decls.get("height") ?? decls.get("block-size");
+        const bigW = wDecl !== undefined && declDimPx(wDecl) >= 300;
+        const bigH = hDecl !== undefined && declDimPx(hDecl) >= 132;
+        const cover = (top <= 32 && left <= 32 && right <= 32 && bottom <= 32)
+          || (top <= 32 && left <= 32 && bigW && bigH);
+        const paint = ["background", "background-color", "background-image"]
+          .map((n) => decls.get(n)).filter((d) => d !== undefined)
+          .some((d) => {
+            const j = JSON.stringify((d as Decl).value).toLowerCase();
+            if (/"alpha":(0\.[5-9]|1)|"type":"hash"/.test(j)) return true;
+            return varNames(d as Decl).some((n) => {
+              const gj = varGraphJson(n);
+              return /"alpha":(0\.[5-9]|1)|"type":"hash"/.test(gj);
+            });
+          });
+        if (cover && paint) {
+          return `plain overlay element covers the pair (${sel})`;
+        }
+      }
+    }
+    if (sel === last && /^\.[a-z][\w-]*$/i.test(last)
+      && baseKey(sel) !== ".sr-only") {
+      const w = decls.get("width") ?? decls.get("max-width");
+      const h = decls.get("height") ?? decls.get("max-height");
+      if (w && h && subjectKill(w) && subjectKill(h)) {
+        return `plain subject zero size in both axes (${sel})`;
+      }
+    }
     // Plain displacement chain composition (P1.4, widened
     // edge 7875488066 P1.2): split margin/padding sides/rules
     // sum past centre geometry, any sheet, compound/id too.
@@ -2347,7 +2510,8 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       && (/^([a-z][\w-]*)?(\.[a-z][\w-]*)+$/i.test(last)
         || /^#[a-z][\w-]*$/i.test(last))
       && !/\.(pair|detective)-/.test(last) && baseKey(sel) !== ".sr-only"
-      && ![".site-header", ".mm-dlg-card"].includes(sel)) {
+      && !(sel === ".site-header" && sheetPaths[sheet] === "styles.css")
+      && sel !== ".mm-dlg-card") {
       let marginSum = 0;
       for (const d of decls.values()) {
         if (/^(margin|padding)/.test(declName(d))) marginSum += declDimPx(d);
@@ -2585,15 +2749,26 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       if (op && !JSON.stringify(op.value).includes('"none"')) {
         // Offset-path centre shift (P1.4): path start point
         // displaces the pseudo; unknown path fails closed.
-        const nums = [...JSON.stringify(op.value)
-          .matchAll(/(-?[\d.]+)px/g)].map((m) => Number(m[1]));
+        const oj = JSON.stringify(op.value);
+        // circle(0px at 80px 33px) (P1.3): the centre is the
+        // point after `at`, not the radius.
+        const atIdx = oj.indexOf('"value":"at"');
+        const tail = atIdx >= 0 ? oj.slice(atIdx) : oj;
+        const nums = [...tail.matchAll(/"unit":"px","value":(-?[\d.]+)/g),
+          ...tail.matchAll(/(-?[\d.]+)px/g)].map((m) => Number(m[1]));
         shift += nums.length >= 2 ? nums[axis === "x" ? 0 : 1] : 9999;
       }
       const tr = agg.get("translate");
       if (tr?.property === "translate" && tr.value !== "none") {
-        const arg = rec(tr.value)[axis];
-        const inner = rec(rec(arg).value);
-        if (inner.type === "percentage") shift += Number(inner.value) * sizePx;
+        // Individual translate (P1.3): x/y are dimension
+        // objects directly, not length-percentage wrappers.
+        const arg = rec(rec(tr.value)[axis]);
+        const inner = rec(arg.value);
+        if (arg.type === "percentage") shift += Number(arg.value) * sizePx;
+        else if (arg.type === "dimension") {
+          const px = pxEq(Number(inner.value), str(inner.unit));
+          if (Number.isFinite(px)) shift += px;
+        } else if (inner.type === "percentage") shift += Number(inner.value) * sizePx;
         else if (inner.type === "dimension") {
           const dim = rec(inner.value);
           const px = pxEq(Number(dim.value), str(dim.unit));
@@ -2658,10 +2833,10 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         // P1.3): --x:#000 behind a transparent fallback is paint.
         const vars = varNames(d);
         if (vars.length > 0 && vars.every((n) => customProps.has(n))) {
-          return vars.some((n) => (customProps.get(n) ?? []).some((d) => {
-            const def = JSON.stringify(d.value).toLowerCase();
+          return vars.some((n) => {
+            const def = varGraphJson(n);
             return !def.includes("transparent") && !def.includes('"alpha":0');
-          }));
+          });
         }
         const toks = JSON.stringify(d.value).toLowerCase();
         // Conic/repeating gradient token streams (P1.3): an
@@ -2960,9 +3135,12 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   // ::before halves cover together like before+after.
   const opaqueHalves = halves.filter((h) => {
     const agg = pseudoAgg.get(h.sel);
-    const bg = agg?.get("background") ?? agg?.get("background-color");
+    const bg = agg?.get("background") ?? agg?.get("background-color")
+      ?? agg?.get("background-image");
     return bg !== undefined
-      && /"alpha":(0\.[5-9]|1)|"type":"hash"/.test(JSON.stringify(bg.value));
+      && (/"alpha":(0\.[5-9]|1)|"type":"hash"/.test(JSON.stringify(bg.value))
+        || varNames(bg).some((n) =>
+          /"alpha":(0\.[5-9]|1)|"type":"hash"/.test(varGraphJson(n))));
   });
   if (opaqueHalves.length >= 2) {
     return `pseudo-element halves cover the host/ring (${opaqueHalves[0].sel} + ${opaqueHalves[1].sel})`;
@@ -4369,6 +4547,53 @@ describe("pair guards", () => {
       ["keyframe dasharray kill", pinHost, pinCss + " .wrap { animation: kf .1s forwards; } @keyframes kf { to { stroke-dasharray: 0 9999; } }", []],
       ["keyframe inset shadow kill", pinHost, pinCss + " .wrap { animation: kf .1s forwards; } @keyframes kf { to { box-shadow: inset 0 0 0 9999px #000; } }", []],
       ["keyframe var color kill", pinHost, pinCss + " :root { --c: rgba(0,0,0,0); } .wrap { animation: kf .1s forwards; } @keyframes kf { to { color: var(--c); } }", []],
+      // Edge 7876067976 P1.1: var() chains (transitive resolution).
+      ["var chain direction kill", pinHost, pinCss + " :root { --e: reverse; --d: var(--e); } .wrap { animation: kf .1s var(--d) forwards; } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["var chain fill kill", pinHost, pinCss + " :root { --e: forwards; --f: var(--e); } .wrap { animation: kf .1s var(--f); } @keyframes kf { to { opacity: 0; } }", []],
+      ["var chain play kill", pinHost, pinCss + " :root { --e: paused; --s: var(--e); } .wrap { animation: kf .1s var(--s); } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["var chain delay kill", pinHost, pinCss + " :root { --e: 99s; --t: var(--e); } .wrap { animation: kf .1s backwards var(--t); } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }", []],
+      ["var chain count kill", pinHost, pinCss + " :root { --e: 1.5; --n: var(--e); } .wrap { animation: kf .1s var(--n) forwards; } @keyframes kf { 50% { opacity: 0; } to { opacity: 1; } }", []],
+      ["var chain paused negative delay kill", pinHost, pinCss + " :root { --e: -.5s; --t: var(--e); } .wrap { animation: kf 1s paused; animation-delay: var(--t); } @keyframes kf { 50% { opacity: 0; } to { opacity: 1; } }", []],
+      ["property chain direction kill", pinHost, pinCss + ' @property --e { syntax: "*"; inherits: false; initial-value: reverse; } :root { --d: var(--e); } .wrap { animation: kf .1s var(--d) forwards; } @keyframes kf { from { opacity: 0; } to { opacity: 1; } }', []],
+      ["var chain text-fill kill", pinHost, pinCss + " :root { --e: transparent; --c: var(--e); } .wrap { -webkit-text-fill-color: var(--c); }", []],
+      ["var chain cx kill", pinHost, pinCss + " :root { --e: 9999px; --x: var(--e); } circle { cx: var(--x); }", []],
+      ["var chain box kill", pinHost, pinCss + " :root { --e: 9999px; --p: var(--e); } .wrap { padding: var(--p); }", []],
+      ["var chain dash kill", pinHost, pinCss + " :root { --e: 9999; --g: var(--e); } path { stroke-dasharray: 0 var(--g); }", []],
+      ["var chain shadow kill", pinHost, pinCss + " :root { --e: 9999px; --s: var(--e); } .wrap { box-shadow: inset 0 0 0 var(--s) #000; }", []],
+      ["defined var geometry kill", pinHost, pinCss + " :root { --r: 0; } circle { r: var(--r); }", []],
+      ["longhand fallback delay kill", pinHost, pinCss + " .wrap { animation: kf 1s paused; animation-delay: var(--t, -.5s); } @keyframes kf { 50% { opacity: 0; } to { opacity: 1; } }", []],
+      // P1.2: cross-sheet/conditional/selector parity.
+      ["other-sheet transform kill", pinHost, pinCss, [".wrap { transform: translateX(9999px); }"]],
+      ["other-sheet scale kill", pinHost, pinCss, [".wrap { scale: 0; }"]],
+      ["other-sheet zero size kill", pinHost, pinCss, [".wrap { width: 0; height: 0; }"]],
+      ["other-sheet font-size kill", pinHost, pinCss, [".wrap { font-size: 0; }"]],
+      ["conditional media opacity kill", pinHost, pinCss, ["@media (max-width: 9999px) { .wrap { opacity: 0; } }"]],
+      ["not spelling opacity kill", pinHost, pinCss + " .wrap:not(.x) { opacity: 0; }", []],
+      ["universal class spelling opacity kill", pinHost, pinCss + " *.wrap { opacity: 0; }", []],
+      ["is spelling opacity kill", pinHost, pinCss + " .wrap:is(.inner) { opacity: 0; }", []],
+      ["class attr opacity kill", pinHost, pinCss + " [class] { opacity: 0; }", []],
+      ["is universal root font kill", pinHost, pinCss + " :is(*) { font-size: 100px; }", []],
+      ["where html root font kill", pinHost, pinCss + " :where(html) { font-size: 100px; }", []],
+      // P1.3: overlay/pseudo aggregation.
+      ["overlay longhand kill", pinHost, pinCss + " .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; }", []],
+      ["overlay viewport size kill", pinHost, pinCss + " .overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; }", []],
+      ["overlay inset 17 kill", pinHost, pinCss + " .overlay { position: fixed; inset: 17px; background: #000; }", []],
+      ["overlay split rule kill", pinHost, pinCss + " .overlay { position: fixed; } .overlay { inset: 0; background: #000; }", []],
+      ["other-sheet overlay kill", pinHost, pinCss, [".overlay { position: fixed; inset: 0; background: #000; }"]],
+      ["overlay gradient image kill", pinHost, pinCss + " .overlay { position: fixed; inset: 0; background-image: linear-gradient(#000, #000); }", []],
+      ["gradient halves kill", pinHost, pinCss + ' .a::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 50%; background-image: linear-gradient(#000, #000); } .b::before { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 50%; background-image: linear-gradient(#000, #000); }', []],
+      ["overlay var paint kill", pinHost, pinCss + " :root { --e: #000; --c: var(--e); } .overlay { position: fixed; inset: 0; background: var(--c); }", []],
+      ["pseudo translate centre kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; left: 0; top: 0; width: 159px; height: 65px; translate: 80px 33px; background: #000; }', []],
+      ["pseudo offset circle centre kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; left: 0; top: 0; width: 159px; height: 65px; offset-path: circle(0px at 80px 33px); background: #000; }', []],
+      // P1.4: subject parity leftovers.
+      ["text-fill rgba zero kill", pinHost, pinCss + " .wrap { -webkit-text-fill-color: rgba(0,0,0,0); }", []],
+      ["text-fill color-mix kill", pinHost, pinCss + " .wrap { -webkit-text-fill-color: color-mix(in srgb, #000, transparent 100%); }", []],
+      ["path d micro kill", pinHost, pinCss + ' path { d: path("M0 0 L0.1 0"); }', []],
+      ["stroke-width huge kill", pinHost, pinCss + " path { stroke-width: 9999; }", []],
+      // P2: exemption scope (shipped sheet/property only).
+      ["bench collapsing other prop kill", pinHost, pinCss + " .detective-bench-collapsing { opacity: 0; }", []],
+      ["cheers spark pair-sheet kill", pinHost, pinCss + " .cheers-spark { opacity: 0; }", []],
+      ["site-header other-sheet margin chain kill", pinHost, pinCss, [".site-header { margin-left: 60px; margin-right: 60px; margin-top: 60px; }"]],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -4585,6 +4810,26 @@ describe("pair guards", () => {
       + " .wrap { animation: kfv .1s var(--d, normal) forwards; }"
       + " @keyframes kfv { from { opacity: 1; } to { opacity: 1; } }"), null,
       "var() animation component with safe fallback + safe resting frame pins");
+    // Edge 7876067976 controls: bounded var chains, other-sheet/
+    // conditional/selector-spelling shapes, small overlay/pseudo,
+    // alpha/drawn/stroke shapes must not blanket-reject.
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " :root { --e: normal; --d: var(--e); --c: #111; --x: var(--c); }"
+      + " .wrap { animation: kfc .1s var(--d) forwards; color: var(--x);"
+      + " -webkit-text-fill-color: rgba(0,0,0,1); }"
+      + " @keyframes kfc { from { opacity: 1; } to { opacity: 1; } }"
+      + " circle { r: 8px; cx: 12px; } path { d: path('M0 0 L24 0'); stroke-width: 3; }"), null,
+      "bounded var chain/geometry/drawn/stroke shapes pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .wrap:not(.x) { opacity: 1; } *.wrap { transform: translateY(-2px); }"
+      + " .wrap:is(.inner) { font-size: 16px; } [class] { opacity: 1; }"
+      + " :is(*) { font-size: 16px; } :where(html) { font-size: 16px; }"
+      + ' .x::after { content: ""; position: absolute; left: 0; top: 0;'
+      + " width: 50px; height: 20px; translate: 4px 2px; }"
+      + " .overlay { position: fixed; top: 0; left: 0; width: 100px; height: 40px; background: #000; }",
+      [".wrap { transform: translateY(-2px); scale: 1; width: 200px; height: 100px; font-size: 16px; }"
+      + " @media (max-width: 9999px) { .wrap { opacity: 1; } }"]), null,
+      "bounded cross-sheet/conditional/spelling/overlay shapes pin");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(
