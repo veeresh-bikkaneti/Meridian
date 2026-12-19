@@ -276,3 +276,27 @@ function consts),
   merge-ready. Dark detectivePair=false. Board FW-09.10 In
   progress/firefox/#741, FW-09.21 chrome kept, never Done
   before merge.
+
+- Edge review 7860212971 / blackbox 7860213241 cure round:
+  (P1.1) fragment boundary evasion cured: displayMoment
+  substitution now requires whitespace/start before the
+  pair-host- fragment and whitespace/end after it; glued
+  prefix (pair-hostpair-host-${displayMoment}) and suffix
+  (pair-host-${displayMoment}pair-host) fixtures measured
+  evading parent aa584670, red after. (P1.2) unparsed-outline
+  width bypass cured: var() outline exception now applies
+  the px>=1 width floor to every length token; 0.01px and
+  0.1em var() fixtures evaded parent, red after. Test/doc
+  only, no shipped code, detectivePair=false unchanged.
+  P2 before flag flip, named not cured this round (TD-04.6
+  evidence (k)): tiny non-px/logical box (width:0.01em,
+  inline-size/block-size/max-inline-size 1px, flex basis),
+  overflow naming-set drift ([role="group"] overflow), alpha
+  var() residual, label-in-name, aria-haspopup, pair-guards
+  split, Tailwind @utility/@apply residual; owner-accept or
+  close before flag flip. Proof P1s unchanged, never waived:
+  CI terminal incl. detective + detective-gate exact head,
+  third-party executed visual/audible/keyboard/SR proof,
+  chrome + opera verdicts exact head, Veeresh merge word.
+  Ready for review only, NOT merge-ready. Board FW-09.10 In
+  progress/firefox/#741, never Done before merge.

@@ -184,8 +184,15 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         // only glued to a pair-host- prefix (token boundary). The
         // fragment is consumed by the substitution, never a token:
         // strip it so a literal pair-host- token fails binding.
+        // Boundary both sides (edge 7860212971 P1.1): whitespace
+        // or start before the fragment, whitespace or end after
+        // the substitution — glued prefix/suffix smuggles an
+        // unscanned class (pair-hostpair-host-open).
+        const fragAt = before.length - "pair-host-".length;
         if (ts.isIdentifier(span.expression)
-          && span.expression.text === "displayMoment" && before.endsWith("pair-host-")) {
+          && span.expression.text === "displayMoment" && before.endsWith("pair-host-")
+          && (fragAt === 0 || /\s/.test(before[fragAt - 1]))
+          && (span.literal.text === "" || /^\s/.test(span.literal.text))) {
           texts[texts.length - 1] = before.slice(0, -"pair-host-".length);
           texts.push(span.literal.text);
           return true;
@@ -297,10 +304,17 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       // transparent stays a TD-04.6 (k) residual).
       const toks = arr(v.value).map(rec);
       const idents = toks.map((t) => str(rec(t.value).value));
+      // Width check applies here too (edge 7860212971 P1.2):
+      // every length token must be px >= 1, same floor as
+      // widthTooThin — 0.01px / 0.1em var() outlines fail closed.
+      const lens = toks.filter((t) => t.type === "length");
       const visibleOutline = id === "outline"
         && idents.some((i) => ["solid", "dashed", "dotted", "double"].includes(i))
         && !idents.some((i) => ["none", "hidden", "transparent"].includes(i))
-        && toks.some((t) => t.type === "length" && Number(rec(t.value).value) > 0);
+        && lens.length > 0
+        && lens.every((t) => rec(t.value).unit === "px"
+          && Number.isFinite(Number(rec(t.value).value))
+          && Number(rec(t.value).value) >= 1);
       return visibleOutline ? null : `unparsed/var() ${id} fails closed`;
     }
     if (d.property === "custom") {
@@ -1255,6 +1269,14 @@ describe("pair guards", () => {
       ["overflow hidden 1px clip", pinHost, pinCss + " .pair-host { overflow: hidden; width: 1px; height: 1px; }", []],
       ["1px max-width", pinHost, pinCss + " .pair-host { max-width: 1px; }", []],
       ["escaped @import keyword (already red on parent)", pinHost, '@\\69mport "https://evil.example/x.css"; ' + pinCss, []],
+      // Edge 7860212971 P1.1: fragment strip checked endsWith only,
+      // so a glued prefix/suffix smuggled an unscanned class.
+      ["fragment glued prefix token", hostMut('className="pair-host"', "className={`pair-host pair-hostpair-host-${displayMoment}`}"), pinCss + " .pair-hostpair-host-open { opacity: 0; }", []],
+      ["fragment glued suffix token", hostMut('className="pair-host"', "className={`pair-host pair-host-${displayMoment}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      // Edge 7860212971 P1.2: unparsed outline var() exception
+      // accepted any length >0, widthTooThin never applied.
+      ["unparsed outline 0.01px var kill", pinHost, pinCss + " .pair-host:focus { outline: 0.01px solid var(--c); }", []],
+      ["unparsed outline 0.1em var kill", pinHost, pinCss + " .pair-host:focus { outline: 0.1em solid var(--c); }", []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
