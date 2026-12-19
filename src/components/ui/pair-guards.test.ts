@@ -138,9 +138,11 @@ function cssImports(cssText: string): string[] {
  * div/universal/pseudo-only, host attr selectors, & nesting,
  * :is/:where/:has/:not; element/attribute names matched
  * case-insensitively, as HTML does) declares an enumerated
- * ring/visibility kill: outline none/hidden/zero-width/
- * transparent, outline-color or color alpha-0, outline-offset
- * >16px, visibility hidden, opacity <=5%, display none/contents,
+ * ring/visibility kill: outline none/hidden/<1px/non-px-width/
+ * alpha<50%, outline-color or color alpha<50%, outline-offset
+ * >16px or non-px, visibility hidden, opacity <50%, overflow
+ * hidden/clip/scroll/auto, width/height/max-* <=1px or <=1%,
+ * display none/contents,
  * content-visibility hidden, all:*, clip-path/filter/mask other
  * than none, any transform/translate/scale, zoom <0.5,
  * width/height/max-width/max-height 0, rotate, legacy clip,
@@ -150,8 +152,10 @@ function cssImports(cssText: string): string[] {
  * scan, plus the named tailwindcss generated-CSS residual in
  * styles.css), or an unparsed/var() form of those (fail closed).
  * Host class tokens are bound to the shipped set (pair-host,
- * pair-host-still, pair-host-<moment>), so an arbitrary
- * pair-host-foo token cannot smuggle an unscanned class.
+ * pair-host-still, pair-host-<moment>; one shared set for binding
+ * and suspect()), so an arbitrary pair-host-foo token — or the
+ * literal pair-host- template fragment — cannot smuggle an
+ * unscanned class; .pair-host- rules are kill-scanned anyway.
  * It does NOT prove cascade-effective visibility in a browser:
  * generated/Tailwind CSS, keyframe/WAAPI outline animation,
  * conditional-render false branches, mount-wrapper ancestors,
@@ -160,6 +164,13 @@ function cssImports(cssText: string): string[] {
  * (TD-04.6 (k)) and third-party proof. Returns failure or null. */
 function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string[] = [],
   sheetPaths: string[] = []): string | null {
+  // Single shared host-class set (edge 7859812400 P1.1): binding
+  // and suspect() must never drift. The displayMoment template
+  // fragment "pair-host-" is NOT a host class and NOT a bound
+  // token; it is allowed only glued to ${displayMoment} below.
+  const hostClasses = new Set(["pair-host", "pair-host-still",
+    ...["open", "question", "correct", "wrong", "finished", "unsolved"]
+      .map((m) => `pair-host-${m}`)]);
   const file = ts.createSourceFile("pair-host.tsx", hostSrc, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const classValueOk = (node: ts.Expression, texts: string[]): boolean => {
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
@@ -169,12 +180,18 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       texts.push(node.head.text);
       return node.templateSpans.every((span, i) => {
         const before = i === 0 ? node.head.text : node.templateSpans[i - 1].literal.text;
-        texts.push(span.literal.text);
         // Only the shipped moment suffix may be substituted, and
-        // only glued to a pair-host- prefix (token boundary).
-        if (ts.isIdentifier(span.expression)) {
-          return span.expression.text === "displayMoment" && before.endsWith("pair-host-");
+        // only glued to a pair-host- prefix (token boundary). The
+        // fragment is consumed by the substitution, never a token:
+        // strip it so a literal pair-host- token fails binding.
+        if (ts.isIdentifier(span.expression)
+          && span.expression.text === "displayMoment" && before.endsWith("pair-host-")) {
+          texts[texts.length - 1] = before.slice(0, -"pair-host-".length);
+          texts.push(span.literal.text);
+          return true;
         }
+        texts.push(span.literal.text);
+        if (ts.isIdentifier(span.expression)) return false;
         return classValueOk(span.expression, texts);
       });
     }
@@ -219,12 +236,9 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       ? (texts.push(literal("className") as string), true)
       : clsExpr !== null && classValueOk(clsExpr, texts);
     const tokens = texts.flatMap((t) => t.split(/\s+/)).filter(Boolean);
-    // Bound token set (edge 7859365437 P1.2): only classes the
-    // suspect() scan knows can match the host; "pair-host-" is
-    // the displayMoment template fragment, not a real token.
-    const boundTokens = new Set(["pair-host", "pair-host-still", "pair-host-",
-      ...["open", "question", "correct", "wrong", "finished", "unsolved"]
-        .map((m) => `pair-host-${m}`)]);
+    // Bound tokens = hostClasses exactly (edge 7859812400 P1.1):
+    // a literal "pair-host-" fragment token is not bound.
+    const boundTokens = hostClasses;
     return ref !== null && ts.isIdentifier(ref) && ref.text === "hostRef"
       && literal("role") === "group"
       && literal("aria-label") === "Holmes and Watson"
@@ -259,8 +273,8 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     "outline-offset", "color", "visibility", "opacity", "display", "all", "content-visibility",
     "clip-path", "clip", "contain", "rotate", "transform", "filter", "translate", "scale",
     "mask", "mask-image", "mask-border", "mask-border-source",
-    "width", "height", "max-width", "max-height"]);
-  const alphaZero = (v: unknown): boolean => rec(v).alpha === 0;
+    "width", "height", "max-width", "max-height", "overflow", "overflow-x", "overflow-y"]);
+  const alphaZero = (v: unknown): boolean => typeof rec(v).alpha === "number" && (rec(v).alpha as number) < 0.5; // alpha <50% (0.01 near-miss, edge P2)
   // Sub-1px outline is a near-miss kill (0.01px ring); thin/
   // medium/thick keywords are >=1px. Unknown units fail closed.
   const widthTooThin = (w: unknown): boolean => {
@@ -268,9 +282,9 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     if (["thin", "medium", "thick"].includes(str(o.type))) return false;
     if (o.type !== "length") return true;
     const len = rec(rec(o.value).value);
-    const px = Number(len.value) * (len.unit === "px" ? 1
-      : len.unit === "em" || len.unit === "rem" ? 16 : Number.NaN);
-    return !Number.isFinite(px) || px < 1;
+    // px only: em/rem width rides on font-size, which a suspect
+    // rule can shrink, so the 16px assumption fails closed (P2).
+    return len.unit !== "px" || !Number.isFinite(Number(len.value)) || Number(len.value) < 1;
   };
   const killReason = (d: Decl): string | null => {
     const v = rec(d.value);
@@ -296,8 +310,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
           const tok = rec(t);
           if (tok.type !== "length") return "non-length outline-offset fails closed";
           const len = rec(tok.value);
-          const px = Number(len.value) * (len.unit === "px" ? 1 : 16);
-          if (!Number.isFinite(px) || Math.abs(px) > 16) return "outline-offset pushes ring off the host";
+          if (len.unit !== "px" || !Number.isFinite(Number(len.value)) || Math.abs(Number(len.value)) > 16) return "outline-offset pushes ring off the host (non-px fails closed)";
         }
         return null;
       }
@@ -374,10 +387,19 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       case "max-width":
       case "max-height": {
         const inner = rec(v.value);
-        const zeroSize = v.type === "length-percentage"
-          && ((inner.type === "dimension" && Number(rec(inner.value).value) === 0)
-            || (inner.type === "percentage" && Number(inner.value) === 0));
-        return zeroSize ? `${d.property}:0 collapses the host box` : null;
+        const dim = rec(inner.value);
+        const tinySize = v.type === "length-percentage"
+          && ((inner.type === "dimension" && (Number(dim.value) === 0
+              || (dim.unit === "px" && Number(dim.value) <= 1)))
+            || (inner.type === "percentage" && Number(inner.value) <= 0.01));
+        return tinySize ? `${d.property} <=1px/1% collapses the host box` : null;
+      }
+      case "overflow":
+      case "overflow-x":
+      case "overflow-y": {
+        const vals = d.property === "overflow" ? [str(v.x), str(v.y)] : [str(d.value)];
+        return vals.some((x) => ["hidden", "clip", "scroll", "auto"].includes(x))
+          ? "overflow clips the host/ring" : null;
       }
       case "display": {
         const s = JSON.stringify(d.value);
@@ -414,11 +436,10 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     const classes = [...last.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
     // Host-carriable classes only (child classes like
     // pair-host-hear cannot match the host div; a future
-    // PairMoment value is a TD-04.6 (k) residual).
-    const hostClasses = new Set(["pair-host", "pair-host-still",
-      ...["open", "question", "correct", "wrong", "finished", "unsolved"]
-        .map((m) => `pair-host-${m}`)]);
-    if (classes.some((c) => hostClasses.has(c))) return true;
+    // PairMoment value is a TD-04.6 (k) residual). The fragment
+    // class .pair-host- is suspect too, defence in depth: if it
+    // ever reached the DOM its kill rules are still scanned.
+    if (classes.some((c) => hostClasses.has(c) || c === "pair-host-")) return true;
     if (classes.length > 0 || /#[\w-]/.test(last)) return false;
     // HTML element/attribute/pseudo names are case-insensitive
     // (edge 7859127509 P1.2): DIV, [DATA-TESTID=...], [CLASS~=...]
@@ -457,6 +478,12 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     for (const rule of parseCssRules(sheet)) {
       if (!rule.selectors.some(suspect)) continue;
       for (const d of rule.raw) {
+        // Overflow blast radius: shipped body:has(...) scroll-lock
+        // is suspect via :has but cannot clip the host ring; only
+        // a selector naming the host can (broad div overflow is a
+        // TD-04.6 (k) residual).
+        if (d.property.startsWith("overflow")
+          && !rule.selectors.some((sel) => /pair-host|\[(class|data-testid|aria-label)/i.test(sel))) continue;
         const kill = killReason(d);
         if (kill) return `${kill} (${rule.selectors.join(", ")})`;
       }
@@ -1135,6 +1162,7 @@ describe("pair guards", () => {
     const pinCss = ".pair-host:focus { outline: 3px solid currentColor; outline-offset: 2px; }";
     assert.equal(focusLandingPin(pinHost, pinCss), null, "sabotage base pins");
     const hostMut = (from: string, to: string) => pinHost.replace(from, to);
+    const evading: string[] = [];
     for (const [name, h, c, o] of [
       ["transparent outline", pinHost, ".pair-host:focus { outline: 3px solid transparent; }", []],
       ["transparent outline-color", pinHost, pinCss + " .pair-host:focus { outline-color: transparent; }", []],
@@ -1211,10 +1239,26 @@ describe("pair guards", () => {
       [":not focus kill", pinHost, pinCss + " div:not(.other):focus { outline: none; }", []],
       ["attr operator kill", pinHost, pinCss + ' [class^="pair-"] { opacity: 0; }', []],
       ["escaped class kill", pinHost, pinCss + " .pair\\-host { opacity: 0; }", []],
-
+      // Edge 7859812400 P1.1: the displayMoment template fragment
+      // pair-host- was a bound token but not a suspect class, so a
+      // literal fragment class smuggled an unscanned kill rule.
+      ["literal pair-host- fragment token", hostMut('className="pair-host"', 'className="pair-host pair-host-"'), pinCss + " .pair-host- { opacity: 0; }", []],
+      ["pair-host- fragment class kill", pinHost, pinCss + " .pair-host- { opacity: 0; }", []],
+      ["template pair-host- fragment token", hostMut('className="pair-host"', "className={`pair-host pair-host-`}"), pinCss, []],
+      // P2 cheap fail-closed (each measured evading the parent pin).
+      ["alpha 0.01 outline-color", pinHost, pinCss + " .pair-host { outline-color: rgba(0,0,0,0.01); }", []],
+      ["alpha 0.01 outline shorthand", pinHost, ".pair-host:focus { outline: 3px solid rgba(0,0,0,0.01); }", []],
+      ["alpha 0.01 color", pinHost, pinCss + " .pair-host { color: rgba(0,0,0,0.01); }", []],
+      ["em outline-width", pinHost, pinCss + " .pair-host:focus { outline-width: 0.1em; }", []],
+      ["rem outline-width", pinHost, pinCss + " .pair-host:focus { outline-width: 0.1rem; }", []],
+      ["em outline-offset", pinHost, pinCss + " .pair-host:focus { outline-offset: 1em; }", []],
+      ["overflow hidden 1px clip", pinHost, pinCss + " .pair-host { overflow: hidden; width: 1px; height: 1px; }", []],
+      ["1px max-width", pinHost, pinCss + " .pair-host { max-width: 1px; }", []],
+      ["escaped @import keyword (already red on parent)", pinHost, '@\\69mport "https://evil.example/x.css"; ' + pinCss, []],
     ] as [string, string, string, string[]][]) {
-      assert.notEqual(focusLandingPin(h, c, o), null, `sabotage reds: ${name}`);
+      if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
+    assert.deepEqual(evading, [], "every sabotage fixture reds the pin");
     assert.equal(focusLandingPin(pinHost, '@import "./other.css"; ' + pinCss,
       [".other { color: red; }"], ["a/main.css", "a/other.css"]), null,
       "relative @import resolving to a scanned sheet passes");

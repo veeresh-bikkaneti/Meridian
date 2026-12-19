@@ -253,3 +253,26 @@ function consts),
   review only, NOT merge-ready. Dark detectivePair=false.
   Board FW-09.10 In progress/firefox/#741, FW-09.21 chrome
   kept, never Done before merge.
+
+- Edge review 7859812400 / blackbox 7859814015 cure round:
+  (P1.1) host-token fragment hole cured: "pair-host-" is no
+  longer a bound token — allowed only as template head glued to
+  displayMoment (consumed by the substitution); binding and
+  suspect() share one host-class const, and .pair-host- rules
+  are kill-scanned anyway. P2 cured cheaply fail-closed:
+  outline/color alpha <50%, non-px outline width/offset (em/rem
+  16px assumption + font-size shrink), width/height/max-* <=1px
+  or <=1%, host-naming overflow hidden/clip/scroll/auto;
+  escaped-@import fixture pinned (already red on parent); pin
+  doc thresholds refreshed. 11 new fixtures measured evading
+  the parent pin, all red after. Residuals stay TD-04.6
+  evidence (k): Tailwind @utility/@apply generated CSS,
+  label-in-name, aria-haspopup, pair-guards split (i),
+  broad-selector overflow, prior (k) list; owner-accept or
+  close before flag flip. Proof P1s unchanged: CI terminal
+  incl. detective-gate exact head, third-party executed
+  visual/audible/keyboard/SR, opera/edge/chrome verdicts exact
+  head, Veeresh merge word. Ready for review only, NOT
+  merge-ready. Dark detectivePair=false. Board FW-09.10 In
+  progress/firefox/#741, FW-09.21 chrome kept, never Done
+  before merge.
