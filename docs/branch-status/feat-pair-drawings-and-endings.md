@@ -462,3 +462,28 @@ function consts),
   P1.5 third-party executed proof owed, not firefox code.
   detectivePair=false unchanged. Ready for review only, NOT
   merge-ready; FW-09.10 In progress/firefox/#741, never Done.
+- 2026-12-19 pin cure (edge [review] 7870894202 +
+  [blackbox] 7870896606): (P1.1) selectorText re-emitted
+  decoded attr values / class-id idents unescaped —
+  div:not([data-x='a" ) .foo ( b']) (+ escaped/hex-quote,
+  :is/:where, sibling class/id, @scope, nested, @media) and
+  div:is(div,.foo\)bar) (+ :not/:where, sibling id,
+  article:is(.pair-host,...), nested, @scope) desynced the
+  quote-aware strip and earned the exemption; selectorText
+  now escapes attr values and class/id/type/attr/pseudo
+  idents, suspect() compound/strip scanners treat \x as
+  inert. Controls .foo:is([aria-label="("]),
+  .foo:is([aria-label='a" (']) and implicit-@scope
+  other-class pass. (P2) alias pseudos article:-webkit-any/
+  -moz-any/:matches(.pair-host) named in selectorText
+  (kind any / custom-function name) and suspect;
+  direct-declaration implicit @scope
+  .pair-host{@scope{opacity:0}} and comment-embedded
+  div/*x*/:not(.foo) pinned (already red). TD-04.6 (k)
+  residuals stand. 20 new sabotage fixtures measured
+  evading parent 67831e80, red after; pair-guards 13/13.
+  P1.2 CI terminal incl. detective + detective-gate,
+  P1.3 chrome+opera exact-head verdicts, P1.4 third-party
+  executed proof owed, not firefox code. detectivePair=false
+  unchanged. Ready for review only, NOT merge-ready;
+  FW-09.10 In progress/firefox/#741, never Done.

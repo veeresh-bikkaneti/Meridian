@@ -30,27 +30,47 @@ const rec = (v: unknown): Record<string, unknown> =>
   (typeof v === "object" && v !== null ? v : {}) as Record<string, unknown>;
 const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 const str = (v: unknown): string => (typeof v === "string" ? v : "");
+// Re-emission must escape decoded values (edge 7870894202
+// P1.1): lightningcss hands back decoded attr values and
+// idents, so a value containing " or an ident containing )
+// re-emitted raw desyncs suspect()'s quote-aware strip and
+// exposes a fake sibling class/id. Escape every delimiter;
+// suspect() scanners treat \x as one inert char.
+const escIdent = (s: string): string => s.replace(/[^\w-]/g, (c) =>
+  c.charCodeAt(0) >= 0x80 ? c
+  : c.charCodeAt(0) < 0x20 || c.charCodeAt(0) === 0x7f
+    ? `\\${c.charCodeAt(0).toString(16).padStart(6, "0")}` : `\\${c}`);
+const escString = (s: string): string => [...s].map((c) =>
+  c === '"' || c === "\\" ? `\\${c}`
+  : c.charCodeAt(0) < 0x20 || c.charCodeAt(0) === 0x7f
+    ? `\\${c.charCodeAt(0).toString(16).padStart(6, "0")}` : c).join("");
 function selectorText(sel: unknown): string {
   return arr(sel).map((c) => {
     const o = rec(c);
     switch (o.type) {
-      case "class": return `.${str(o.name)}`;
-      case "id": return `#${str(o.name)}`;
-      case "type": return str(o.name);
+      case "class": return `.${escIdent(str(o.name))}`;
+      case "id": return `#${escIdent(str(o.name))}`;
+      case "type": return escIdent(str(o.name));
       case "universal": return "*";
       case "nesting": return "&";
       case "attribute": {
         const op = rec(o.operation);
-        return op.operator === "equal" ? `[${str(o.name)}="${str(op.value)}"]` : `[${str(o.name)}]`;
+        return op.operator === "equal"
+          ? `[${escIdent(str(o.name))}="${escString(str(op.value))}"]`
+          : `[${escIdent(str(o.name))}]`;
       }
       case "pseudo-class": {
         // Recurse into selector-list arguments (:is/:where/:has/
         // :not) so a nested :has — .foo:where(:has(.pair-host))
         // — is visible to suspect() (edge 7870028597 P1.1).
         const inner = arr(o.selectors).map(selectorText);
-        return `:${str(o.kind)}${inner.length ? `(${inner.join(",")})` : ""}`;
+        // :matches arrives as custom-function+name, vendor
+        // :-webkit-any/-moz-any as kind "any" (edge 7870894202
+        // P2): emit the real name so suspect() can see it.
+        const name = o.kind === "custom-function" ? str(o.name) : str(o.kind);
+        return `:${escIdent(name)}${inner.length ? `(${inner.join(",")})` : ""}`;
       }
-      case "pseudo-element": return `::${str(o.kind)}`;
+      case "pseudo-element": return `::${escIdent(str(o.kind))}`;
       case "combinator":
         return o.value === "descendant" ? " " : o.value === "child" ? " > "
           : o.value === "next-sibling" ? " + " : " ~ ";
@@ -548,7 +568,11 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     let cur = "";
     let depth = 0;
     let quote = "";
-    for (const ch of sel) {
+    for (let i = 0; i < sel.length; i++) {
+      const ch = sel[i];
+      // Escaped char is inert (edge 7870894202 P1.1): \" does
+      // not close a quote, \) / \  are not delimiters.
+      if (ch === "\\" && i + 1 < sel.length) { cur += ch + sel[++i]; continue; }
       if (quote) { cur += ch; if (ch === quote) quote = ""; continue; }
       if (ch === '"' || ch === "'") { quote = ch; cur += ch; continue; }
       if (ch === "[" || ch === "(") depth++;
@@ -575,7 +599,13 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       let out = "";
       let depth = 0;
       let quote = "";
-      for (const ch of s) {
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        if (ch === "\\" && i + 1 < s.length) {
+          if (depth === 0) out += ch + s[i + 1];
+          i++;
+          continue;
+        }
         if (quote) { if (depth === 0) out += ch; if (ch === quote) quote = ""; continue; }
         if (ch === '"' || ch === "'") { quote = ch; if (depth === 0) out += ch; continue; }
         if (ch === open) { depth++; continue; }
@@ -606,7 +636,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     // not a plain article rule. Class/id exemption above still
     // applies first for these (only :has jumps it, edge
     // 7870028597 P1.1).
-    if (/:(is|where|has|not|matches)\b/i.test(bare)) return true;
+    if (/:(is|where|has|not|matches|any)\b/i.test(bare)) return true;
     // A named non-div element type cannot match the host div
     // (article[aria-label] margin is not a host kill); div/*,
     // class/attr/pseudo-only compounds stay suspect below.
@@ -1542,6 +1572,34 @@ describe("pair guards", () => {
       ["implicit scope to-limit div opacity kill", pinHost, pinCss + " @scope to (main) { div { opacity: 0; } }", []],
       ["implicit scope nested pair-host div opacity kill", pinHost, pinCss + " .pair-host { @scope { div { opacity: 0; } } }", []],
       ["implicit scope top-level div opacity kill", pinHost, pinCss + " @scope { div { opacity: 0; } }", []],
+      // Edge 7870894202 P1.1: selectorText re-emitted decoded
+      // attr values / class-id idents unescaped, so a decoded
+      // quote or ) desynced the quote-aware strip and exposed
+      // a fake sibling class/id earning the exemption.
+      ["unescaped attr quote not sibling class opacity kill", pinHost, pinCss + " div:not([data-x='a\" ) .foo ( b']) { opacity: 0; }", []],
+      ["escaped attr quote not sibling class opacity kill", pinHost, pinCss + ' div:not([data-x="a\\" ) .foo ( b"]) { opacity: 0; }', []],
+      ["hex attr quote not sibling class opacity kill", pinHost, pinCss + " div:not([data-x='a\\22  ) .foo ( b']) { opacity: 0; }", []],
+      ["unescaped attr quote is sibling class opacity kill", pinHost, pinCss + " div:is(div, [data-x='a\" ) .foo ( b']) { opacity: 0; }", []],
+      ["unescaped attr quote where sibling class opacity kill", pinHost, pinCss + " div:where(div, [data-x='a\" ) .foo ( b']) { opacity: 0; }", []],
+      ["unescaped attr quote not sibling id opacity kill", pinHost, pinCss + " div:not([data-x='a\" ) #foo ( b']) { opacity: 0; }", []],
+      ["unescaped attr quote is sibling id opacity kill", pinHost, pinCss + " div:is(div, [data-x='a\" ) #foo ( b']) { opacity: 0; }", []],
+      ["unescaped attr quote scope opacity kill", pinHost, pinCss + " @scope (div:not([data-x='a\" ) .foo ( b'])) { div { opacity: 0; } }", []],
+      ["unescaped attr quote nested opacity kill", pinHost, pinCss + " div { &:not([data-x='a\" ) .foo ( b']) { opacity: 0; } }", []],
+      ["unescaped attr quote media opacity kill", pinHost, pinCss + " @media (min-width: 1px) { div:not([data-x='a\" ) .foo ( b']) { opacity: 0; } }", []],
+      ["escaped ident paren is sibling class opacity kill", pinHost, pinCss + " div:is(div, .foo\\)bar) { opacity: 0; }", []],
+      ["escaped ident paren not opacity kill", pinHost, pinCss + " div:not(.foo\\)bar) { opacity: 0; }", []],
+      ["escaped ident paren where sibling class opacity kill", pinHost, pinCss + " div:where(div, .foo\\)bar) { opacity: 0; }", []],
+      ["escaped ident paren is sibling id opacity kill", pinHost, pinCss + " div:is(div, #foo\\)bar) { opacity: 0; }", []],
+      ["escaped ident paren article is host opacity kill", pinHost, pinCss + " article:is(.pair-host, .foo\\)bar) { opacity: 0; }", []],
+      ["escaped ident paren nested opacity kill", pinHost, pinCss + " div { &:is(div, .foo\\)bar) { opacity: 0; } }", []],
+      ["escaped ident paren scope opacity kill", pinHost, pinCss + " @scope (div:is(div, .foo\\)bar)) { div { opacity: 0; } }", []],
+      // Edge 7870894202 P2 (cheap): alias functional pseudos
+      // and direct-declaration implicit @scope / comment forms.
+      ["webkit-any article host opacity kill", pinHost, pinCss + " article:-webkit-any(.pair-host) { opacity: 0; }", []],
+      ["moz-any article host opacity kill", pinHost, pinCss + " article:-moz-any(.pair-host) { opacity: 0; }", []],
+      ["matches article host opacity kill", pinHost, pinCss + " article:matches(.pair-host) { opacity: 0; }", []],
+      ["direct implicit scope pair-host opacity kill", pinHost, pinCss + " .pair-host { @scope { opacity: 0; } }", []],
+      ["comment embedded not opacity kill", pinHost, pinCss + " div/*x*/:not(.foo) { opacity: 0; }", []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -1583,6 +1641,11 @@ describe("pair guards", () => {
     assert.equal(focusLandingPin(pinHost, pinCss
       + " .wrapper { @scope { .other { opacity: 0; } } }"), null,
       "implicit @scope other-class rule pins");
+    // Edge 7870894202 controls: escaping re-emission must not
+    // blanket-reject other classes carrying quoted delimiters.
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .foo:is([aria-label='a\" (']) { opacity: 0; }"), null,
+      "classed :is quoted-quote other-class rule pins");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(
