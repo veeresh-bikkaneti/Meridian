@@ -578,6 +578,23 @@
         "done": 2,
         "total": 3
       }
+    },
+    {
+      "id": "chrome-builds",
+      "num": "TD-23",
+      "lane": "tech-debt",
+      "title": "chrome builds: who built what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the chrome prefix and owner, so build ownership is visible on /kanban and /board.",
+      "prompts": [],
+      "subtasks": [
+        "chrome-builds.board-done-sync-2026-12-19"
+      ],
+      "rollup": {
+        "col": "In progress",
+        "done": 0,
+        "total": 1
+      }
     }
   ],
   "subtasks": [
@@ -4674,6 +4691,37 @@
         "title": "edge: seat registry and issues/sub-issues migration",
         "dep": ""
       }
+    },
+    {
+      "id": "chrome-builds.board-done-sync-2026-12-19",
+      "num": "TD-23.1",
+      "story": "chrome-builds",
+      "title": "[chrome] TD-23.1 board Done sync for merged cards",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "chrome",
+      "owns": [
+        "src/build-board/kanban.json"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: third-party [review] APPROVE + blackbox pass + council clear on exact head, CI green; merge is owner word.",
+      "prs": [
+        {
+          "number": 768,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/768"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "chore/chrome-board-done-sync-2026-12-19"
+      ],
+      "evidence": "Claimed 2026-12-19 after #766 merged: flip every card whose closes PR merged (FW-09.15-21, FW-10.9, TD-20.1, TD-21.1, TD-22.1, TD-22.2), recompute rollups, refresh asOf/mainSha. This card flips Done only when #768 merges."
     }
   ]
 }
