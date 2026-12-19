@@ -244,7 +244,14 @@ function cssImports(cssText: string): string[] {
  * filter/opacity stacking per rule and across the named
  * ancestor chain, transform-origin, pointer-events:none on
  * host/named-ancestor rules, and zoom/padding/border bounds
- * on named ancestors,
+ * on named ancestors, cross-mechanism opacity x brightness
+ * fade (incl. -webkit-opacity), zoom x scale and padding/
+ * border chain sums, host padding/border bounds, rotate x
+ * transform-origin swing, pseudo near-cover thresholds with
+ * margin (32px/20% inset, 80% / 200px size), pseudo scale-
+ * stacking product/zoom/stretch/halves, decor opaque-
+ * background bound, overflow+unit/grid size derivations,
+ * and pointer-events:none on button subjects,
  * -webkit-opacity <50%,
  * size/paint containment, mask-border, opacity <50%, zoom <1,
  * outline width <1px, any @import not provably scanned (parser-
@@ -401,6 +408,14 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     "overflow", "overflow-x", "overflow-y", "overflow-block", "overflow-inline",
     "interactivity", "container-type", "container", "-webkit-opacity",
     "pointer-events", "transform-origin",
+    "padding", "padding-top", "padding-right", "padding-bottom", "padding-left",
+    "padding-inline", "padding-block", "padding-inline-start", "padding-inline-end",
+    "padding-block-start", "padding-block-end",
+    "border", "border-width", "border-top", "border-right", "border-bottom",
+    "border-left", "border-inline", "border-block", "border-inline-start",
+    "border-inline-end", "border-block-start", "border-block-end",
+    "border-top-width", "border-right-width", "border-bottom-width",
+    "border-left-width", "border-inline-width", "border-block-width",
     "-webkit-margin-start", "-webkit-margin-end",
     "-webkit-margin-before", "-webkit-margin-after",
     "-moz-margin-start", "-moz-margin-end",
@@ -550,6 +565,35 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         return tiny ? `${name} <=1px/1% collapses the host box` : null;
       }
       return killProps.has(name) ? `custom-form ${name} fails closed` : null;
+    }
+    // Host box displacement (edge 7873518988 P1.2): padding
+    // <=64px, border width <=16px per side on a suspect rule,
+    // same bounds as named ancestors; colour/style/radius pass.
+    if (d.property.startsWith("padding") || d.property.startsWith("border")) {
+      if (/color|style|radius/.test(d.property)) return null;
+      const bound = d.property.startsWith("padding") ? 64 : 16;
+      let bad = false;
+      const walk = (x: unknown): void => {
+        const o = rec(x);
+        if (o.type === "dimension") {
+          const dim = rec(o.value);
+          const n = Number(dim.value);
+          const px = dim.unit === "px" ? n
+            : ["rem", "em"].includes(str(dim.unit)) ? n * 16 : Number.NaN;
+          if (!(px >= 0 && px <= bound)) bad = true;
+        }
+        if (o.type === "percentage" && Number(o.value) > 0.25) bad = true;
+        if (typeof o.unit === "string" && typeof o.value === "number") {
+          const px = o.unit === "px" ? o.value
+            : ["rem", "em"].includes(o.unit) ? o.value * 16 : Number.NaN;
+          if (!(px >= 0 && px <= bound)) bad = true;
+        }
+        for (const y of Object.values(o)) {
+          if (Array.isArray(y)) y.forEach(walk); else walk(y);
+        }
+      };
+      walk(d.value);
+      return bad ? `${d.property} on a suspect rule pushes/clips the host (bound ${bound}px)` : null;
     }
     switch (d.property) {
       case "all": return "all:* resets the ring";
@@ -899,9 +943,31 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     return o.type === "deg" ? n : o.type === "rad" ? n * 180 / Math.PI
       : o.type === "turn" ? n * 360 : o.type === "grad" ? n * 0.9 : Number.NaN;
   };
-  type Contrib = { trans: number; rot: number; scaleX: number; scaleY: number; bright: number; opacity: number };
+  type Contrib = { trans: number; rot: number; scaleX: number; scaleY: number; bright: number; opacity: number; zoom: number; pad: number; border: number; origin: number };
   const contribOf = (decls: Decl[]): Contrib => {
-    const c: Contrib = { trans: 0, rot: 0, scaleX: 1, scaleY: 1, bright: 1, opacity: 1 };
+    const c: Contrib = { trans: 0, rot: 0, scaleX: 1, scaleY: 1, bright: 1, opacity: 1, zoom: 1, pad: 0, border: 0, origin: 0 };
+    // Largest px-equivalent length in a box decl (edge
+    // 7873518988 P1.2): padding/border chain sums use it.
+    const boxPx = (x: unknown): number => {
+      const o = rec(x);
+      let best = 0;
+      if (o.type === "dimension") {
+        const dim = rec(o.value);
+        const n = Number(dim.value);
+        best = Math.max(best, dim.unit === "px" ? n
+          : ["rem", "em"].includes(str(dim.unit)) ? n * 16 : 0);
+      }
+      if (o.type === "percentage") best = Math.max(best, Number(o.value) * 390);
+      if (typeof o.unit === "string" && typeof o.value === "number") {
+        best = Math.max(best, o.unit === "px" ? o.value
+          : ["rem", "em"].includes(o.unit) ? o.value * 16 : 0);
+      }
+      for (const y of Object.values(o)) {
+        if (Array.isArray(y)) for (const z of y) best = Math.max(best, boxPx(z));
+        else best = Math.max(best, boxPx(y));
+      }
+      return best;
+    };
     for (const d of decls) {
       const v = rec(d.value);
       if (d.property === "transform") {
@@ -944,6 +1010,34 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         }
       } else if (d.property === "opacity" && typeof d.value === "number") {
         c.opacity *= d.value;
+      } else if (d.property === "custom") {
+        // -webkit-opacity is opacity; zoom composes with scale
+        // (edge 7873518988 P1.1/P1.2).
+        const name = str(v.name).toLowerCase();
+        const tok = rec(arr(v.value)[0]);
+        const num = rec(tok.value);
+        if (name === "-webkit-opacity" && tok.type === "token"
+          && ["number", "percentage"].includes(str(num.type))) c.opacity *= Number(num.value);
+        if (name === "zoom" && tok.type === "token"
+          && ["number", "percentage"].includes(str(num.type))) c.zoom *= Number(num.value);
+      } else if (d.property.startsWith("padding")) {
+        c.pad += boxPx(d.value);
+      } else if (d.property.startsWith("border")
+        && !/color|style|radius/.test(d.property)) {
+        c.border += boxPx(d.value);
+      } else if (d.property === "transform-origin") {
+        // Origin distance (px-equivalent, 100% = 640) for the
+        // rotate x origin displacement bound (P1.2).
+        for (const axis of [v.x, v.y]) {
+          const o = rec(axis);
+          if (o.type === "side") c.origin = Math.max(c.origin, 640);
+          else if (o.type === "center") c.origin = Math.max(c.origin, 320);
+          else if (o.type === "length") {
+            const inner = rec(o.value);
+            c.origin = Math.max(c.origin, inner.type === "percentage"
+              ? Number(inner.value) * 640 : boxPx(axis));
+          }
+        }
       }
     }
     return c;
@@ -955,6 +1049,17 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       ? `aggregate scale ${c.scaleX}x${c.scaleY} ${where} shrinks/blows up the host`
     : c.bright < 0.5 - 1e-6 ? `aggregate brightness ${c.bright} ${where} fades the host away`
     : c.opacity < 0.5 - 1e-6 ? `aggregate opacity ${c.opacity} ${where} fades the host/ring`
+    // Cross-mechanism composition (edge 7873518988 P1.1/P1.2):
+    // opacity x brightness fade, zoom x scale blow-up, padding/
+    // border chain displacement, rotate x origin swing.
+    : c.opacity * c.bright < 0.5 - 1e-6
+      ? `aggregate opacity x brightness ${c.opacity * c.bright} ${where} fades the host away`
+    : c.zoom > 2 + 1e-6 || c.zoom * Math.max(c.scaleX, c.scaleY) > 2 + 1e-6
+      ? `aggregate zoom x scale ${c.zoom * Math.max(c.scaleX, c.scaleY)} ${where} blows up the host`
+    : c.pad > 96 ? `aggregate padding ${c.pad}px ${where} pushes the host away`
+    : c.border > 32 ? `aggregate border ${c.border}px ${where} pushes the host away`
+    : Math.sin(Math.min(c.rot, 90) * Math.PI / 180) * c.origin > 64
+      ? `rotate x transform-origin swing ${where} moves the host away`
     : null;
   const boundedKill = (d: Decl, namedState: boolean, named = false): string | null => {
     const name = declName(d);
@@ -1110,16 +1215,39 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   const smallSize = (d: Decl): boolean => {
     if (!definiteSize(d)) return false;
     if (d.property === "unparsed" || d.property === "custom") return true;
+    // Grid track derivation (edge 7873518988 P1.4): a definite
+    // track under the clip bound sizes the host's row/column.
+    if (d.property === "grid" || d.property.startsWith("grid-")) {
+      let small = false;
+      const walk = (x: unknown): void => {
+        const o = rec(x);
+        if (o.type === "dimension") {
+          const dim = rec(o.value);
+          const n = Number(dim.value);
+          const px = dim.unit === "px" ? n
+            : ["rem", "em"].includes(str(dim.unit)) ? n * 16 : Number.NaN;
+          if (Number.isFinite(px) && px > 0 && px < 128) small = true;
+        }
+        for (const y of Object.values(o)) {
+          if (Array.isArray(y)) y.forEach(walk); else walk(y);
+        }
+      };
+      walk(d.value);
+      return small;
+    }
     const v = rec(d.value);
     if (v.type !== "length-percentage") return false;
     const inner = rec(v.value);
     if (inner.type === "percentage") return Number(inner.value) < 0.25;
     const dim = rec(inner.value);
     const n = Number(dim.value);
+    // Viewport units at a 390x844 phone (P1.4): 10vw/10vh clip;
+    // bound 128px keeps the shipped 132px bench passing.
     const px = dim.unit === "px" ? n
       : ["rem", "em"].includes(str(dim.unit)) ? n * 16
-      : /^(s|l|d)?v[wh]$/.test(str(dim.unit)) ? n * 8 : Number.NaN;
-    return Number.isFinite(px) && px < 64;
+      : /^(s|l|d)?vw$/.test(str(dim.unit)) ? n * 3.9
+      : /^(s|l|d)?vh$/.test(str(dim.unit)) ? n * 8.44 : Number.NaN;
+    return Number.isFinite(px) && px < 128;
   };
   const sheets = [cssText, ...otherCssTexts];
   const scanned = new Set(sheetPaths);
@@ -1133,7 +1261,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   const pseudoAgg = new Map<string, Map<string, Decl>>();
   // Named-ancestor chain aggregate + plain/state clip+size
   // per subject base (edge 7873089689 P1.1/P1.2).
-  const chain: Contrib = { trans: 0, rot: 0, scaleX: 1, scaleY: 1, bright: 1, opacity: 1 };
+  const chain: Contrib = { trans: 0, rot: 0, scaleX: 1, scaleY: 1, bright: 1, opacity: 1, zoom: 1, pad: 0, border: 0, origin: 0 };
   const clipSize = new Map<string, { clip: boolean; small: boolean }>();
   const baseKey = (sel: string): string => lastCompound(sel)
     .replace(/:(focus-within|hover|active|target)\b/gi, "")
@@ -1176,6 +1304,16 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
           if (!prev || d.important || !prev.important) agg.set(declName(d), d);
         }
       }
+      // Button subject scan (edge 7873518988 P1.4): the pair's
+      // figure/Watch buttons are <button>s; pointer-events:none
+      // on any button subject makes them untappable.
+      if (rule.selectors.some((sel) => /^button([.#[:]|$)/i.test(lastCompound(sel)))
+        && rule.raw.some((d) => declName(d) === "pointer-events"
+          && !(d.property === "custom"
+            && arr(rec(d.value).value).every((t) =>
+              str(rec(rec(t).value).value).toLowerCase() === "auto")))) {
+        return `pointer-events:none on a button subject makes the figure buttons untappable (${rule.selectors.join(", ")})`;
+      }
       const fullSuspect = rule.selectors.some((sel) => suspect(sel, true));
       const stateSuspect = rule.selectors.some((sel) => stateRe.test(sel));
       const plainSuspect = rule.selectors.some(plainAncestor);
@@ -1197,6 +1335,8 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
           chain.trans += c.trans; chain.rot += c.rot;
           chain.scaleX *= c.scaleX; chain.scaleY *= c.scaleY;
           chain.bright *= c.bright; chain.opacity *= c.opacity;
+          chain.zoom *= c.zoom; chain.pad += c.pad; chain.border += c.border;
+          chain.origin = Math.max(chain.origin, c.origin);
         }
         for (const sel of rule.selectors) {
           if (!plainAncestor(sel) && !namedStateAncestor(sel)
@@ -1223,6 +1363,16 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
               || /^(div|\*|body|html|main|section)([.#[:]|$)/i.test(lastCompound(sel)))) continue;
           if (d.property.startsWith("overflow")
             && !rule.selectors.some((sel) => /pair-host|\[(class|data-testid|aria-label)/i.test(sel))) continue;
+          // Box decls under a classed/id ancestor that does not
+          // name the host (shipped .site-header-exit > *,
+          // .board-principles > div var() shapes): the host
+          // subject and plain-element subjects stay bounded.
+          if ((declName(d).startsWith("padding") || declName(d).startsWith("border"))
+            && rule.selectors.every((sel) => {
+              const last = lastCompound(sel);
+              const ancestor = sel.slice(0, sel.length - last.length);
+              return !/pair-host/.test(last) && /[.#][\w-]/.test(ancestor);
+            })) continue;
           const kill = killReason(d);
           if (kill) return `${kill} (${rule.selectors.join(", ")})`;
         } else {
@@ -1258,7 +1408,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     ".home-v5 .hv5-stretch::after", ".hv5-stretch::after",
     ".board-v3 .v3-map-stage::before",
     ".board-v3 .v4-stop-dot::after", ".comet-mascot::before",
-    ".verdict-strip-dot::after"]);
+    ".verdict-strip-dot::after", ".home-v5 .hv5-globe-zone::before"]);
   const pseudoKill = (sel: string, agg: Map<string, Decl>,
     decorSelector: boolean): string | null => {
     const content = agg.get("content");
@@ -1274,12 +1424,14 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       const o = rec(x);
       if (o.type !== "length-percentage") return "other";
       const inner = rec(o.value);
-      if (inner.type === "percentage") return Number(inner.value) <= 0.10 + 1e-6 ? "cover" : "other";
+      // Real margin (edge 7873518988 P1.3): inset 17px/11%
+      // still covers the host centre.
+      if (inner.type === "percentage") return Number(inner.value) <= 0.20 + 1e-6 ? "cover" : "other";
       const dim = rec(inner.value);
       const n = Number(dim.value);
       const px = dim.unit === "px" ? n
         : ["rem", "em"].includes(str(dim.unit)) ? n * 16 : Number.NaN;
-      return px <= 16 ? "cover" : "other";
+      return px <= 32 ? "cover" : "other";
     };
     const sides: Record<string, string> = {};
     const setSides = (d: Decl | undefined, keys: string[]) => {
@@ -1304,42 +1456,55 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     const insetCover = ["top", "right", "bottom", "left"]
       .every((k) => sides[k] === "cover" || sides[k] === "var");
     const tf = agg.get("transform");
+    // Scale stacking multiplies (edge 7873518988 P1.3):
+    // scale(1.9) x4 and pseudo zoom compose, not max.
     let scaleFactor = 1;
     if (tf?.property === "transform") {
       for (const f of arr(tf.value)) {
         const fn = rec(f);
         if (/^scale/.test(str(fn.type))) {
-          for (const x of Array.isArray(fn.value) ? fn.value : [fn.value]) {
-            if (rec(x).type === "number") scaleFactor = Math.max(scaleFactor, Number(rec(x).value));
-          }
+          const axes = (Array.isArray(fn.value) ? fn.value : [fn.value])
+            .filter((x) => rec(x).type === "number")
+            .map((x) => Number(rec(x).value));
+          if (axes.length) scaleFactor *= Math.max(...axes);
         }
       }
     }
     const sc = agg.get("scale");
     if (sc?.property === "scale") {
       const v = rec(sc.value);
-      for (const x of [v.x, v.y]) {
-        if (rec(x).type === "number") scaleFactor = Math.max(scaleFactor, Number(rec(x).value));
-      }
+      const axes = [v.x, v.y].filter((x) => rec(x).type === "number")
+        .map((x) => Number(rec(x).value));
+      if (axes.length) scaleFactor *= Math.max(...axes);
+    }
+    const zm = agg.get("zoom");
+    if (zm?.property === "custom") {
+      const tok = rec(arr(rec(zm.value).value)[0]);
+      const num = rec(tok.value);
+      if (tok.type === "token" && ["number", "percentage"].includes(str(num.type))) {
+        scaleFactor *= Number(num.value);
+      } else scaleFactor = Number.POSITIVE_INFINITY;
     }
     const sizeCoverAxis = (names: string[]): boolean => names.some((name) => {
       const d = agg.get(name);
       if (!d) return false;
       if (d.property === "unparsed" || d.property === "custom") return true;
       const v = rec(d.value);
+      // width/height:stretch fills the containing block (P1.3).
+      if (v.type === "stretch") return true;
       if (v.type !== "length-percentage") return false;
       const inner = rec(v.value);
-      if (inner.type === "percentage") return Number(inner.value) * scaleFactor >= 0.9;
+      if (inner.type === "percentage") return Number(inner.value) * scaleFactor >= 0.8;
       const dim = rec(inner.value);
       const n = Number(dim.value);
       const unit = str(dim.unit);
       if (/^(s|l|d)?v[whminmax]+$/.test(unit) || /^cq[wh]$/.test(unit)) {
-        return n * scaleFactor >= 90;
+        return n * scaleFactor >= 80;
       }
       const px = unit === "px" ? n
         : ["rem", "em"].includes(unit) ? n * 16
         : unit === "ch" ? n * 8 : Number.NaN;
-      return px * scaleFactor >= 300;
+      return px * scaleFactor >= 200;
     });
     const sizeCover = sizeCoverAxis(["width", "min-width", "inline-size", "min-inline-size"])
       && sizeCoverAxis(["height", "min-height", "block-size", "min-block-size"]);
@@ -1356,10 +1521,28 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       && arr(rec(pe.value).value).some((t) =>
         str(rec(rec(t).value).value).toLowerCase() === "none");
     if (behind) return null;
+    // Decor bound (edge 7873518988 P1.3): shipped decor is a
+    // gradient/border shape; an opaque solid background or an
+    // explicit pointer-events:auto is an overlay, not decor.
+    const opaqueBg = (() => {
+      const bc = rec(agg.get("background-color")?.value);
+      if (typeof bc.alpha === "number" && bc.alpha >= 0.5) return true;
+      const bg = agg.get("background");
+      if (bg?.property === "background") {
+        return arr(bg.value).some((layer) => {
+          const color = rec(rec(layer).color);
+          return typeof color.alpha === "number" && color.alpha >= 0.5;
+        });
+      }
+      return false; // var() background: shipped decor shape, residual
+    })();
+    const peAuto = pe?.property === "custom"
+      && arr(rec(pe.value).value).some((t) =>
+        str(rec(rec(t).value).value).toLowerCase() === "auto");
     const decorBound = decorSelector && posType === "absolute"
       && (z.type === "auto" || z.type === undefined
         || (z.type === "integer" && Number(z.value) <= 2))
-      && scaleFactor <= 1;
+      && scaleFactor <= 1 && !opaqueBg && !peAuto;
     return decorBound ? null
       : `pseudo-element overlay covers the host/ring (${sel})`;
   };
@@ -1402,6 +1585,59 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     const kill = pseudoKill(sels.join(" + "), merged,
       sels.some((sel) => shippedDecor.has(sel)));
     if (kill) return kill;
+  }
+  // Halves aggregation (edge 7873518988 P1.3): ::before top
+  // half + ::after bottom half of one base cover together.
+  const halfCover = (agg: Map<string, Decl>): boolean => {
+    if (!agg.has("content")) return false;
+    const pos = agg.get("position");
+    const posType = pos?.property === "position" ? str(rec(pos.value).type) : pos ? "fixed" : "";
+    if (posType !== "fixed" && posType !== "absolute") return false;
+    const z = rec(agg.get("z-index")?.value);
+    const pe = agg.get("pointer-events");
+    if (((z.type === "integer" && Number(z.value) < 0))
+      && pe?.property === "custom"
+      && arr(rec(pe.value).value).some((t) =>
+        str(rec(rec(t).value).value).toLowerCase() === "none")) return false;
+    const dimOf = (name: string): { pct: number; px: number } => {
+      const d = agg.get(name);
+      if (!d || d.property !== name) return { pct: 0, px: 0 };
+      const v = rec(d.value);
+      if (v.type === "stretch") return { pct: 1, px: 9999 };
+      if (v.type !== "length-percentage") return { pct: 0, px: 0 };
+      const inner = rec(v.value);
+      if (inner.type === "percentage") return { pct: Number(inner.value), px: 0 };
+      const dim = rec(inner.value);
+      return { pct: 0, px: dim.unit === "px" ? Number(dim.value)
+        : ["rem", "em"].includes(str(dim.unit)) ? Number(dim.value) * 16 : 0 };
+    };
+    const sideCover = (name: string): boolean => {
+      const s = dimOf(name);
+      return agg.has(name) && (s.pct <= 0.2 || s.px <= 32);
+    };
+    const widthCover = (sideCover("left") && sideCover("right"))
+      || dimOf("width").pct >= 0.8 || dimOf("width").px >= 200;
+    const heightHalf = dimOf("height").pct >= 0.4 || dimOf("height").px >= 150
+      || (sideCover("top") && dimOf("bottom").pct >= 0.4 && dimOf("bottom").pct <= 0.6)
+      || (sideCover("bottom") && dimOf("top").pct >= 0.4 && dimOf("top").pct <= 0.6);
+    return widthCover && heightHalf;
+  };
+  const pseudoBases = new Map<string, Map<string, { sel: string; agg: Map<string, Decl> }>>();
+  for (const [sel, agg] of pseudoAgg) {
+    const m = /::(before|after)\b/i.exec(lastCompound(sel));
+    if (!m) continue;
+    const base = sel.replace(/::(before|after)\b/i, "");
+    let entry = pseudoBases.get(base);
+    if (!entry) { entry = new Map(); pseudoBases.set(base, entry); }
+    entry.set(m[1].toLowerCase(), { sel, agg });
+  }
+  for (const entry of pseudoBases.values()) {
+    const before = entry.get("before");
+    const after = entry.get("after");
+    if (before && after && halfCover(before.agg) && halfCover(after.agg)
+      && !(shippedDecor.has(before.sel) && shippedDecor.has(after.sel))) {
+      return `pseudo-element halves cover the host/ring (${before.sel} + ${after.sel})`;
+    }
   }
   if (clipSel !== null && sizeSel !== null) {
     return `overflow + definite size clips the host/ring (overflow: ${clipSel}; size: ${sizeSel})`;
@@ -2527,6 +2763,40 @@ describe("pair guards", () => {
       ["body pointer-events kill", pinHost, pinCss + " body { pointer-events: none; }", []],
       ["main hover pointer-events kill", pinHost, pinCss + " main:hover { pointer-events: none; }", []],
       ["pair-host pointer-events kill", pinHost, pinCss + " .pair-host { pointer-events: none; }", []],
+      // Edge 7873518988 P1.1: cross-mechanism fade — opacity and
+      // brightness each pass their own floor but compose to ~0.26.
+      ["cross-fade same rule kill", pinHost, pinCss + " body { opacity: .51; filter: brightness(.51); }", []],
+      ["cross-fade split rule kill", pinHost, pinCss + " body { opacity: .51; } body { filter: brightness(.51); }", []],
+      ["cross-fade split ancestor kill", pinHost, pinCss + " body { opacity: .51; } main { filter: brightness(.51); }", []],
+      ["cross-fade focus-within kill", pinHost, pinCss + " body:focus-within { opacity: .51; filter: brightness(.51); }", []],
+      ["webkit-opacity chain kill", pinHost, pinCss + " body { -webkit-opacity: .5; } main { opacity: .5; }", []],
+      // P1.2: zoom/box chain aggregation, host box, rotate x origin.
+      ["zoom chain x3 kill", pinHost, pinCss + " body { zoom: 2; } main { zoom: 2; } section { zoom: 2; }", []],
+      ["zoom plus scale kill", pinHost, pinCss + " body { zoom: 2; } main { transform: scale(1.25); }", []],
+      ["padding chain x6 kill", pinHost, pinCss + " body { padding-top: 64px; } html { padding-top: 64px; } main { padding-top: 64px; } section { padding-top: 64px; } .app { padding-top: 64px; } .detective-bench { padding-top: 64px; }", []],
+      ["border chain x6 kill", pinHost, pinCss + " body { border-top: 16px solid red; } html { border-top: 16px solid red; } main { border-top: 16px solid red; } section { border-top: 16px solid red; } .app { border-top: 16px solid red; } .detective-bench { border-top: 16px solid red; }", []],
+      ["host padding kill", pinHost, pinCss + " .pair-host { padding: 9999px; }", []],
+      ["host border kill", pinHost, pinCss + " .pair-host { border: 9999px solid red; }", []],
+      ["rotate origin px kill", pinHost, pinCss + " body { rotate: 15deg; transform-origin: 640px 640px; }", []],
+      ["rotate origin pct kill", pinHost, pinCss + " body { rotate: 15deg; transform-origin: 100% 100%; }", []],
+      // P1.3: pseudo near-cover thresholds, scale/zoom/stretch/
+      // halves aggregation, decor background bound.
+      ["pseudo inset 17px kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; inset: 17px; }', []],
+      ["pseudo inset 11pct kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; inset: 11%; }', []],
+      ["pseudo 89vw kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; top: 0; left: 0; width: 89vw; height: 89vh; }', []],
+      ["pseudo 299px kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; top: 0; left: 0; width: 299px; height: 299px; }', []],
+      ["pseudo scale stack kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; top: 0; left: 0; width: 100px; height: 100px; transform: scale(1.9) scale(1.9) scale(1.9) scale(1.9); }', []],
+      ["pseudo zoom kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; top: 0; left: 0; width: 100px; height: 100px; zoom: 9; }', []],
+      ["pseudo stretch kill", pinHost, pinCss + ' .x::after { content: ""; position: absolute; top: 0; left: 0; width: stretch; height: stretch; }', []],
+      ["pseudo halves kill", pinHost, pinCss + ' .x::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 50%; } .x::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 50%; }', []],
+      ["decor opaque bg kill", pinHost, pinCss + ' .atlas-bg::before { content: ""; position: absolute; inset: 0; z-index: 2; background: #000; }', []],
+      // P1.4: overflow+unit/grid size derivations, button subject.
+      ["main overflow width vw kill", pinHost, pinCss + " main { overflow: hidden; width: 10vw; }", []],
+      ["main overflow height vh kill", pinHost, pinCss + " main { overflow: hidden; height: 10vh; }", []],
+      ["main overflow grid rows kill", pinHost, pinCss + " main { overflow: hidden; display: grid; grid-template-rows: 10px; }", []],
+      ["main overflow grid auto rows kill", pinHost, pinCss + " main { overflow: hidden; display: grid; grid-auto-rows: 10px; }", []],
+      ["button pointer-events kill", pinHost, pinCss + " button { pointer-events: none; }", []],
+      ["pair-strip button pointer-events kill", pinHost, pinCss + ' [data-testid="pair-strip"] button { pointer-events: none; }', []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -2664,6 +2934,21 @@ describe("pair guards", () => {
       + ' .x::after { content: ""; position: absolute; inset: 1px; z-index: -1; pointer-events: none; }'
       + ' .y::after { content: ""; position: absolute; top: 0; left: 0; width: 100px; height: 100px; }'), null,
       "near-cover behind/non-interactive + small pseudo pin");
+    // Edge 7873518988 controls: composed fade/zoom/box/origin
+    // inside bounds, host box, small pseudo, decor gradient,
+    // button pointer-events auto must not blanket-reject.
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " body { opacity: .8; filter: brightness(.8); padding: 16px; border: 2px solid red; }"
+      + " main { zoom: 1.5; padding-top: 16px; }"
+      + " body:focus-within { rotate: 5deg; transform-origin: 50% 50%; }"
+      + " .pair-host { padding: 16px; border: 2px solid red; }"
+      + ' [data-testid="pair-strip"] button { pointer-events: auto; }'), null,
+      "bounded cross-fade/zoom/box/origin + host box + button auto pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + ' .x::after { content: ""; position: absolute; top: 0; left: 0; width: 150px; height: 150px; }'
+      + ' .atlas-bg::before { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, red 0 1px, transparent 1px 76px); }'
+      + " main { overflow: hidden; height: 132px; width: 50vw; }"), null,
+      "small pseudo + decor gradient + 132px/50vw clip size pin");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(
