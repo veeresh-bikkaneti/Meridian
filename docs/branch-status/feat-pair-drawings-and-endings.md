@@ -1,0 +1,366 @@
+# feat/pair-drawings-and-endings
+
+[firefox] FW-09.10 building, owner firefox; review owed chrome
+(FW-09.12, chrome: review #741). Draft PR #741 only — ready for
+review, never merge/mark ready without owner word. No self-approval.
+
+Review cure (chrome REQUEST CHANGES 7819046781 + owner pushback
+7819140536 + correction 7819193818):
+- detectivePair dark kill-switch gates every PairHost mount and the
+  expedition strip; flag-off zero behaviour change, sabotage-pinned.
+- Cold Trail / maps-start pair wiring removed (v1 ruling, no owner
+  waiver on record). Conflict recorded: Liz earlier said all
+  detective cases; newest owner/review ruling wins.
+- Home greeting beat mounted (lazy, gated).
+- Bench: Holmes left / Watson right, cups at hands, no bench figure
+  mid-case; win-dock celebrate order Holmes left.
+- Strip tap-through (pointer-events none, buttons auto) — swallowed
+  Next/reveal/Zoom taps cured; flag-off strip gone (e2e timeout root).
+- Verdict leak masked done&&!revealDone.
+- Read-aloud pref sometimes/never honoured, muted start, dedup,
+  2-beat auto cap, Save-Data/slow-2g no auto-speech.
+- One-voice cleanup stops only a held claim. Tap Holmes mute,
+  Watson replay. Summary one pair.
+- Dead payload removed: traced SVGs to docs reference + NOTICE,
+  GLBs + pair3d renderer deleted.
+- Art: NOT Pixar-close. Side-by-side fidelity evidence +
+  FIDELITY-CEILING.md for owner keep/tweak/scrap/reassign call.
+  Mockup approval gate before any art ready-for-review claim.
+
+Tweak mockup (Liz tapped tweak): docs/pair-drawings/tweak-mockup.html
+zero-build, real prod captures (Home/bench/flags/summary/unsolved),
+4 variations A Painted 2.5D / B Shaded SVG / C Toy clay / D Movie film,
+switcher + Play/Pause/Replay + celebrate/cheer + summary cards.
+Independent reviewer NEEDS WORK: A look closest but whole-body motion,
+B/C articulated but flatter; captions must not overclaim contact.
+Nothing wired. BLOCKED awaiting Liz variation pick + chrome re-review.
+Detective CI on 3784eef4: detective + detective-gate failed, other
+checks green; 2-attempt BLOCKED stands, no silent third attempt.
+
+Current state (2026-12-18, supersedes stale lines above):
+- Home greeting beat NOT mounted (removed; clues-only, Cold Trail
+  unwired). detectivePair dark (false) on this branch; main has
+  detectivePair:true + pair3d:true, so merging as-is turns the live
+  pair off — owner-accepted 2026-12-18 ([build] 7843562276: keep flat dark-shipped, live pair off OK).
+- Edge P0/P1 cures landed; all 8 checks green on 95cb6262 before
+  syncing main 60526dde in. Film caption gap 18.8-25.8s cured
+  (descriptive music/motion cue; segment has no speech).
+- Ticketed residuals (opera [review] 7844614431, owner decision owed):
+  (a) Film outcome contradiction: celebrate "Brilliant work!" and
+  cheer "Good try" are both truly in the film audio, so captions
+  must not falsify either. Owner call: re-cut film to one outcome,
+  or accept as a both-endings showcase.
+  (b) Layer cycle: src/components/ui/pair-host.tsx imports game
+  domain (pair-scripts, voice-channel, sfx, read-aloud-pref) while
+  game screens import PairHost. Cure is a layer move (PairHost to
+  the game screen layer or scripts/voice down), not a drive-by in
+  this PR; ticketed here for a named follow-up slice.
+- NOT merge-ready. Owner art call settled (above). Owed:
+  edge/chrome re-review on exact head,
+  clean-context blackbox E2E+visual on exact head, Veeresh merge word.
+- Opera cure round (review 7849463213): synced main aaf7b95a (#751)
+  in, kanban union, own FW-09.10 card In progress/firefox/#741 ref.
+  Grown-strip cover PROVEN at 320 flag-on reveal: strip 199px normal
+  / 257px text-spacing vs fixed 176px lift covered ResultCard bottom
+  (Next itself clear); cured by measured strip height (ResizeObserver)
+  driving map reserve + card/dismissed-pill lift, class lift as
+  first-paint fallback.
+- Ticketed, NOT this slice: expedition docOverflowX 106px at 320 is
+  identical dark (flag off) and flag-on, question phase — pre-existing
+  on main, not pair-caused. Widest element is the top-right HUD column
+  (flex flex-col items-end, right edge 425px at 320 viewport). Needs
+  its own HUD-at-320 slice; do not fix inside FW-09.10.
+- Edge addendum 7850323543 P1 cures: challenge chip + aim dock lift
+  by measured pairStripH (class fallback first paint); pair motion
+  cycles finite <5s total (WCAG 2.2.2), figures remount on
+  moment/speaking change to replay. Board FW-09.10 stays
+  In progress/firefox/#741, never Done before merge.
+- Opera cure round (review 7850713391/blackbox 7850713866): synced
+  main 72af1b01 (#762) in (merge, never rebase); board union keeps
+  #762 resumed-case card + own FW-09.10 In progress/firefox/#741;
+  detective-staging berth keeps #762 live-geometry helper with
+  Holmes-left fractions. P2 remount focus loss cured: replay key
+  moved from figures wrapper onto the rigs inside the figure
+  buttons, so mute/repeat buttons survive speaking/moment remount
+  and keyboard focus is retained; guard red parent/green cure.
+- Edge addendum 7851597434 cure round: (P1.1) every animation in
+  detective.css finite <5s incl. delay — legacy breath/walk/clap
+  bob+arms/speaking/spark/replay-cue bounded, bench watch/head
+  4.6s x1, coffee cups 4.6s/3.2s+1.2s x1, glass-polish delay
+  2.2s; clap arm animation:none specificity raised over legacy
+  Watson rule; PairHost 4.8s continuous-motion window covers
+  greeting->question chain + speaking remounts, mute/film-open
+  still motion at once (pair-host-still), fresh window only on
+  result beat/new speakKey/user tap. (P1.2) strip reflows to one
+  column <=360px (caption/controls full width), overflow-hidden
+  removed, caption class conflict + disabled styling cured;
+  built-artifact probe 320 + WCAG 1.4.12 text-spacing: caption
+  296px no clip, Watch button 296px, strip 277px, motion still
+  after budget, zero running animations. (P1.3) finite-motion
+  guard now parses CSS rules (multiline/longhand/specificity,
+  red on parent/green on cure); dark guard asserts lazy()-only
+  pair-host imports in every mount file. (P1.4) layer-cycle
+  follow-up carded TD-04.5 Backlog/owner firefox/#741 ref;
+  FW-09.10 stays In progress/firefox/#741, never Done.
+  Proof holds still owed: CI exact head, chrome+opera re-review,
+  third-party executed visual/audible. Dark detectivePair=false.
+- Edge [review] 7852828676/[blackbox] 7852831349 P1.2 cure round:
+  finite-motion + dark guards rebuilt on real parsers already in
+  the dependency tree (lightningcss for CSS, TypeScript AST for
+  imports; no new dependency). Cascade order (shorthand/longhand,
+  !important), case/whitespace/function timing forms (var/env/
+  clamp/max/calc fail closed or resolve), -webkit-, exponent
+  times/counts, escaped identifiers, nested @media/style rules,
+  braces-in-strings, pseudo co-match merge, animation-timeline/
+  range and transition bounds all sabotage-pinned; dark scan
+  catches template/concat/comment/query/variable/require
+  specifiers and non-TS surfaces, ignores type-only imports.
+  P2 over-bite cured (@keyframes infinite name, import type).
+  Ticketed residuals, NOT claimed closed (owner decision owed):
+  (a) cross-selector co-match duration x count across different
+  selectors matching one DOM element — static guard proves
+  per-selector spans only; closing it needs a DOM-aware check.
+  (b) import specifiers built at runtime with no literal pair
+  text in the file (char codes/decoding). (c) WAAPI/inline-style
+  motion asserted absent in pair components only, not app-wide.
+  Proof holds still owed: CI terminal green exact head incl.
+  detective-gate, chrome+opera+edge re-review, third-party
+  executed visual/audible, Veeresh merge word. Ready for review
+  only, NOT merge-ready.
+- Edge addendum 7853517285 cure round: (1) dark scan prefilter
+  dropped — every non-test module AST-parsed, unresolvable
+  dynamic/require specifiers fail closed except provably-non-pair
+  fixed-dir + fixed non-module-extension (.json glob) shapes;
+  const-only specifier env, reassignment evicts. (2) finite-motion
+  pair selectors checked in ALL stylesheets (detective.css whole),
+  Tailwind animate-*/arbitrary animation banned in pair components
+  + mount files. (3) residuals (a)-(c) carded TD-04.6
+  Backlog/owner firefox/#741 ref (arch-imports story, next free
+  TD-04.6; (b) narrowed to indirect loaders). Proof P1s unchanged:
+  CI detective+gate terminal, third-party visual/audible,
+  chrome+opera+edge re-review, Veeresh merge word. Ready for
+  review only, NOT merge-ready. Dark detectivePair=false.
+- Edge review 7854128361 / blackbox 7854128821 cure round:
+  (P1.2) film overlay + Watch stay mounted while filmOpen, so a
+  moment flip to question cannot strand the inert background or
+  drop focus (source-pinned; executed keyboard journey remains
+  third-party proof). (P1.3) guard specifier env trusts only
+  singly-bound consts; any shadow binding evicts, fail closed,
+  sabotage shapes for let/var/param/destructure/for/catch/import/
+  inner-const/function-name. P2 cheap: glob exception .json only,
+  caption-gap guard at spec 0.4s; remaining P2 residuals named in
+  TD-04.6 evidence (d)-(i), owner-accept or close before flag flip.
+  Proof P1s unchanged: CI terminal incl. detective-gate,
+  third-party visual/audible/keyboard/SR, chrome+opera verdicts,
+  Veeresh merge word. Ready for review only, NOT merge-ready.
+- Edge review 7854541329 / blackbox 7854541838 cure round:
+  (P1.1) close-after-flip focus lands on the surviving host region
+  (tabIndex -1) at the question moment instead of Watch, which
+  unmounts on the close re-render and dropped focus to body;
+  source-pinned, executed keyboard journey remains third-party
+  proof. (P1.2) guard env is scope-aware (use inside the const's scope,
+after its declaration; top-level-only over-bit legit in-scope
+function consts),
+  `with` distrusts the env, enum/namespace bindings counted,
+  glob exception requires ./ or ../ prefix with no scheme colon;
+  sabotage shapes per class. P2 cheap: auto-speak gated by
+  filmOpen; remaining P2 residuals named in TD-04.6 evidence (j),
+  owner-accept or close before flag flip. Proof P1s unchanged:
+  CI terminal incl. detective-gate, third-party
+  visual/audible/keyboard/SR, chrome+opera verdicts, Veeresh
+  merge word. Ready for review only, NOT merge-ready.
+- Edge review 7858414936 / blackbox 7858415425 cure round:
+  (P1.2) named focus-landing pin hardened: TS AST binds
+  ref/role/aria-label/tabIndex/pair-host class to one JSX element
+  (no spread override), parsed CSS asserts the cascade-effective
+  .pair-host:focus outline is visible from an unconditional rule
+  and no conditional rule kills it; unparsed/var() outline fails
+  closed. Mutation-checked: comment-string label, outline:none,
+  and never-matching @media each turn the pin red. Proof P1s
+  unchanged: CI terminal incl. detective-gate on the new head,
+  third-party visual/audible/keyboard/SR, chrome+opera verdicts,
+  Veeresh merge word. Ready for review only, NOT merge-ready.
+  Dark detectivePair=false.
+- Edge review 7858702006 / blackbox 7858702368 cure round:
+  (P1.2) focus-landing pin re-scoped honestly to a SMOKE pin
+  (claim wording in pair-guards.test.ts names exactly what it
+  proves; cascade-effective visible NOT claimed). Cheap evasion
+  classes cured fail-closed with 26 committed sabotage fixtures:
+  transparent/alpha-0 outline, outline-color and color, huge
+  outline-offset, visibility/opacity/display/content-visibility
+  kills, all:*, nested @media and & kills, :focus-visible and
+  related/broad-selector kills, kill rules in every other src
+  stylesheet, dead (non-returned) bound element, hidden/
+  aria-hidden/inert/inline-style/id attrs, custom-component tag,
+  className template token-boundary and evil class tokens.
+  Adjacent close-film includes() pins now run on comment-stripped
+  printed source (P2). Residuals carded TD-04.6 evidence (k):
+  generated CSS, keyframe/WAAPI outline animation, conditional
+  false branches, mount wrappers, shadow DOM, forced-colors,
+  var() colour, future PairMoment class; executed
+  computed-outline/activeElement/SR proof owed third-party.
+  Proof P1s unchanged: CI terminal incl. detective-gate on the
+  new head, third-party visual/audible/keyboard/SR, chrome+opera
+  verdicts, Veeresh merge word. Ready for review only, NOT
+  merge-ready. Dark detectivePair=false. Board FW-09.10 stays
+  In progress/firefox/#741, never Done before merge.
+- Edge review 7859127509 / blackbox 7859130064 cure round:
+  (P1.2) focus-landing smoke pin suspect() is case-insensitive
+  for HTML element/attribute/pseudo names (DIV, DATA-TESTID,
+  CLASS~=, ARIA-LABEL, ROLE kills now red; last-compound split
+  respects quoted attr values). P2 cured cheaply fail-closed:
+  clip-path/transform/filter/translate/scale/mask kills, zoom
+  <0.5, zero width/height/max-*, opacity <=5%, external @import,
+  className `||` left operand checked; assert wording narrowed
+  to "enumerated kill rule". 20 new sabotage fixtures, each
+  measured passing (i.e. evading) on the parent pin, all red
+  after the cure. Remaining residuals stay TD-04.6 evidence
+  (k): escaped-identifier selectors, position/offscreen kills,
+  label-in-name, aria-haspopup, pair-guards split (i), plus the
+  prior (k) list; owner-accept or close before flag flip.
+  Proof P1s unchanged: CI terminal incl. detective-gate on the
+  new head, third-party visual/audible/keyboard/SR, opera/edge/
+  chrome verdicts exact head, Veeresh merge word. Ready for
+  review only, NOT merge-ready. Dark detectivePair=false.
+  Board FW-09.10 stays In progress/firefox/#741, never Done
+  before merge.
+- Edge review 7859365437 / blackbox 7859367890 cure round:
+  (P1.1) build (22.x) kanban rollup failure cured: FW-09 stored
+  rollup recomputed mechanically with storyRollup over every
+  story (only FW-09 total 19->20 changed; FW-09.10 + FW-09.21
+  union), publish-kanban + check-board-fresh pass, kanban-data
+  tests green. No hand-edited total. (P1.2) @import gate now
+  parser-based (lightningcss) fail-closed: only a relative
+  import resolving to a sheet in the scan passes; no-space,
+  comment-separated, data:, absolute, bare, protocol-relative
+  and ../-escaping imports all red; sole named exception
+  tailwindcss in styles.css (generated CSS, TD-04.6 (k)).
+  Host class tokens bound to the shipped set, so pair-host-foo
+  is red. P2 cured cheaply fail-closed: rotate, legacy clip,
+  contain (size/paint/strict/content), mask-border, opacity
+  <50%, zoom <1, outline width <1px; QA families
+  ([class~="PAIR-HOST" i], :has/:not focus, attr operators,
+  escaped class) pinned as fixtures (already red on parent).
+  16 new fixtures measured evading the parent pin, all red
+  after. Residuals stay TD-04.6 evidence (k): generated/
+  Tailwind CSS, position/offscreen kills, label-in-name,
+  aria-haspopup, pair-guards split (i), suspect blast radius
+  on global div rules, opacity 50-99%/1px ring quality, prior
+  (k) list; owner-accept or close before flag flip. Proof P1s
+  unchanged: CI terminal incl. detective-gate exact head,
+  third-party executed visual/audible/keyboard/SR, opera/edge/
+  chrome verdicts exact head, Veeresh merge word. Ready for
+  review only, NOT merge-ready. Dark detectivePair=false.
+  Board FW-09.10 In progress/firefox/#741, FW-09.21 chrome
+  kept, never Done before merge.
+
+- Edge review 7859812400 / blackbox 7859814015 cure round:
+  (P1.1) host-token fragment hole cured: "pair-host-" is no
+  longer a bound token — allowed only as template head glued to
+  displayMoment (consumed by the substitution); binding and
+  suspect() share one host-class const, and .pair-host- rules
+  are kill-scanned anyway. P2 cured cheaply fail-closed:
+  outline/color alpha <50%, non-px outline width/offset (em/rem
+  16px assumption + font-size shrink), width/height/max-* <=1px
+  or <=1%, host-naming overflow hidden/clip/scroll/auto;
+  escaped-@import fixture pinned (already red on parent); pin
+  doc thresholds refreshed. 11 new fixtures measured evading
+  the parent pin, all red after. Residuals stay TD-04.6
+  evidence (k): Tailwind @utility/@apply generated CSS,
+  label-in-name, aria-haspopup, pair-guards split (i),
+  broad-selector overflow, prior (k) list; owner-accept or
+  close before flag flip. Proof P1s unchanged: CI terminal
+  incl. detective-gate exact head, third-party executed
+  visual/audible/keyboard/SR, opera/edge/chrome verdicts exact
+  head, Veeresh merge word. Ready for review only, NOT
+  merge-ready. Dark detectivePair=false. Board FW-09.10 In
+  progress/firefox/#741, FW-09.21 chrome kept, never Done
+  before merge.
+
+- Edge review 7860212971 / blackbox 7860213241 cure round:
+  (P1.1) fragment boundary evasion cured: displayMoment
+  substitution now requires whitespace/start before the
+  pair-host- fragment and whitespace/end after it; glued
+  prefix (pair-hostpair-host-${displayMoment}) and suffix
+  (pair-host-${displayMoment}pair-host) fixtures measured
+  evading parent aa584670, red after. (P1.2) unparsed-outline
+  width bypass cured: var() outline exception now applies
+  the px>=1 width floor to every length token; 0.01px and
+  0.1em var() fixtures evaded parent, red after. Test/doc
+  only, no shipped code, detectivePair=false unchanged.
+  P2 before flag flip, named not cured this round (TD-04.6
+  evidence (k)): tiny non-px/logical box (width:0.01em,
+  inline-size/block-size/max-inline-size 1px, flex basis),
+  overflow naming-set drift ([role="group"] overflow), alpha
+  var() residual, label-in-name, aria-haspopup, pair-guards
+  split, Tailwind @utility/@apply residual; owner-accept or
+  close before flag flip. Proof P1s unchanged, never waived:
+  CI terminal incl. detective + detective-gate exact head,
+  third-party executed visual/audible/keyboard/SR proof,
+  chrome + opera verdicts exact head, Veeresh merge word.
+  Ready for review only, NOT merge-ready. Board FW-09.10 In
+  progress/firefox/#741, never Done before merge.
+
+- Edge review 7860461820 / blackbox 7860465419 cure round:
+  (P1.1) composition-adjacency boundary evasion cured:
+  classValueOk fragment-flattening replaced by whole-value
+  enumeration (finite displayMoment, 64-combination cap
+  fail-closed, unknown values fail closed); every enumerated
+  class string tokenized on HTML ASCII whitespace only
+  ([\t\n\f\r ]), so nested/conditional/paren/||/&&-wrapped
+  template glued outside its substitution and NBSP/VT/U+2028
+  pseudo-boundaries stay one glued unbound token. 10 new
+  fixtures measured evading parent 18e635c6, red after;
+  spaced nested/conditional composition still pins. Test/doc
+  only, no shipped code, detectivePair=false unchanged.
+  P1.2-P1.4 proof holds owed, never waived/self-certified: CI
+  terminal incl. detective + detective-gate exact head,
+  third-party executed visual/audible/keyboard/SR proof,
+  chrome + opera verdicts exact head, Veeresh merge word.
+  P2 before flag flip, named not cured (TD-04.6 (k)): tiny
+  non-px/logical box, overflow naming-set drift, alpha var(),
+  label-in-name, aria-haspopup, pair-guards split, Tailwind
+  @utility/@apply, a11y toggle label/aria-pressed conflict,
+  summary/video UA ring, redundant svg role; owner-accept or
+  close before flag flip. Ready for review only, NOT
+  merge-ready. Board FW-09.10 In progress/firefox/#741,
+  TD-04.6 Backlog, never Done before merge.
+
+- Edge review 7860717351 / blackbox 7860717598 cure round:
+  (P1.1) && falsy-stringification evasion cured: classValues
+  enumerated only "" + right for `a && b`, but a falsy left
+  stringifies inside a template ("pair-hostfalse" glued, or a
+  spaced "false" token with an unscanned .false kill). The &&
+  branch now enumerates the closed falsy-string set
+  (""/false/null/undefined/0/NaN, plus document.all's
+  "[object HTMLAllCollection]") alongside right, skipping it
+  only for a provably-truthy literal left, and cap-checks the
+  && return (64 leaves + falsy set > 64 fails closed). 6 new
+  fixtures measured evading parent 2cb4c136, red after
+  (bool-var/unknown-call/!flag/null/0, glued + spaced, .false
+  kill), plus document.all + cap fixtures; provably-truthy
+  `true &&` still pins. P2 cheap: duplicated moment list
+  deduped to one shared const. Test/doc only, no shipped
+  code, detectivePair=false unchanged.
+  P1.2-P1.4 proof holds owed, never waived/self-certified: CI
+  terminal incl. detective + detective-gate exact head,
+  third-party executed visual/audible/keyboard/SR proof,
+  chrome + opera verdicts exact head, Veeresh merge word.
+  P2 before flag flip, named not cured (TD-04.6 (k)):
+  displayMoment trusted by name only (shadow/param), tiny
+  non-px/logical box, overflow naming-set drift, alpha var(),
+  label-in-name, aria-haspopup, pair-guards split, Tailwind
+  @utility/@apply, a11y toggle label/aria-pressed conflict,
+  summary/video UA ring, redundant svg role; owner-accept or
+  close before flag flip. Ready for review only, NOT
+  merge-ready. Board FW-09.10 In progress/firefox/#741,
+  TD-04.6 Backlog, never Done before merge.
+- 2026-12-19 sync cure (opera [review] 7868644298/[blackbox]
+  7868644542, proof-only RC, no firefox code cure owed): merged
+  main 51774ea1 ([chrome] #763) in, never rebase; conflicts only
+  generated board-status files, regenerated via publish-status
+  (all seats' claims preserved). FW-09.10 In progress/firefox/
+  #741 ref, never Done; detectivePair=false unchanged. Owed:
+  chrome verdict + third-party executed visual/audible/keyboard/
+  SR proof exact head, opera re-review, Veeresh merge word.
+  Ready for review only, NOT merge-ready.

@@ -130,7 +130,12 @@ const DOCK_GAP = 8;
  * ("Holmes and Watson is not in prod"). The berth solver receives
  * this same spot as its dock reference, so remote distances and
  * dock returns stay honest. */
-const HOLMES_DOCK_X = DOCK_INSET + WATSON_DOCK_W + DOCK_GAP;
+/* Review cure (owner order): Holmes LEFT, Watson right at the dock
+ * too — Holmes takes the inset spot, Watson stands beside him at
+ * DOCK_INSET + HOLMES_BOX.w + DOCK_GAP (CSS .detective-host-dock-watson
+ * + replay-dock left mirror this). Dock lifted above map attribution. */
+const HOLMES_DOCK_X = DOCK_INSET;
+const DOCK_BOTTOM = 28;
 /* The station cluster gap (4 px) and the speaker chip's clear air
  * (8 px) — two of the three look-alike gaps (the dock gap is the
  * third) that stay distinct by name (PR A re-derivation) — are
@@ -317,6 +322,10 @@ export default function DetectiveHost(
    * it can never stall waiting for a drain that will not come —
    * and the read itself never fires late. */
   const deferredDrainRef = useRef(false);
+  /* Review cure: the held clue read itself, stashed on sheet-open
+   * cancel and enqueued on sheet close — clues 2-5 must not go
+   * silent with ack/decode mismatched (fake drain removed). */
+  const deferredClueRef = useRef<{ kind: "clue"; clueIndex: number } | null>(null);
   /* Walk machinery entry points (defined with the speech player
    * below; runEffect and the transitionend handler reach them via
    * these refs, the dispatchRef pattern). */
@@ -511,8 +520,11 @@ export default function DetectiveHost(
     setWatsonWalkOffsetY(0);
     prevStationCentreRef.current = walkTargetCentreRef.current;
     if (heldClueRef.current) {
+      if (deferDrain) {
+        deferredClueRef.current = heldClueRef.current;
+        deferredDrainRef.current = true;
+      }
       heldClueRef.current = null;
-      if (deferDrain) deferredDrainRef.current = true;
     }
   };
   cancelWatsonWalkRef.current = cancelWatsonWalk;
@@ -720,6 +732,7 @@ export default function DetectiveHost(
       walkRafRef.current = null;
     }
     heldClueRef.current = null;
+    deferredClueRef.current = null;
     deferredDrainRef.current = false;
     prevStationCentreRef.current = null;
     firstWalkOfCaseRef.current = true;
@@ -870,7 +883,11 @@ export default function DetectiveHost(
     }
     if (deferredDrainRef.current) {
       deferredDrainRef.current = false;
-      dispatchRef.current({ type: "speechEnded" });
+      const held = deferredClueRef.current;
+      deferredClueRef.current = null;
+      // Read the clue for real; its drain advances the ladder.
+      if (held) playerRef.current?.enqueue(held);
+      else dispatchRef.current({ type: "speechEnded" });
     }
   }, [sheetOpen]);
 
@@ -1186,7 +1203,7 @@ export default function DetectiveHost(
     const r = mapRectRef.current;
     return {
       x: HOLMES_DOCK_X,
-      y: r ? r.height - DOCK_INSET - HOLMES_BOX.h : 0,
+      y: r ? r.height - DOCK_BOTTOM - HOLMES_BOX.h : 0,
     };
   };
 
@@ -1439,7 +1456,7 @@ export default function DetectiveHost(
         viewport: { w: window.innerWidth, h: window.innerHeight },
         dock: {
           x: rect.left + HOLMES_DOCK_X,
-          y: rect.top + rect.height - DOCK_INSET - HOLMES_BOX.h,
+          y: rect.top + rect.height - DOCK_BOTTOM - HOLMES_BOX.h,
         },
         exclusions: measureExclusions(),
         pointerType: lastPointerType,
@@ -1750,6 +1767,9 @@ export default function DetectiveHost(
    * the only Watson on the page. */
   /* Flank strip: Watson leaves the gutter for the strip (below) —
    * the station cluster must not also cast him. */
+  // Win-dock/celebrate order: Holmes left, Watson right (owner
+  // reference). Non-celebrate station keeps Watson-only gutter.
+  if (celebratingEarly && holmesEl) stationFigures.push(<span key="h">{holmesEl}</span>);
   if (
     view.watson.placement === "station" &&
     watsonEl &&
@@ -1762,7 +1782,7 @@ export default function DetectiveHost(
    * gutter beside the card, Holmes waits in the bench slot (before
    * entry) or lives on the map (after entry). The one exception is
    * the shipped CELEBRATE cluster, which keeps its choreography. */
-  if (view.holmes.placement === "station" && holmesEl && (!stagingOn || celebratingEarly)) stationFigures.push(<span key="h">{holmesEl}</span>);
+  if (view.holmes.placement === "station" && holmesEl && !stagingOn) stationFigures.push(<span key="h">{holmesEl}</span>);
 
   /* CELEBRATE layout (U8): the pair stands side-by-side in a fixed
    * cluster — Holmes at the origin, Watson offset by exactly
@@ -1856,6 +1876,20 @@ export default function DetectiveHost(
      * holds the flank slot instead (row or strip, below). */
     !flankOn;
   const watsonOnMap = view.watson.placement === "dock";
+  /* Bench-removal cure: standing stage has no bench slot, so Holmes
+   * waits at his map dock (left, Watson right) instead of vanishing
+   * until entry. Flank mode keeps its slot choreography. */
+  const holmesStandingDock =
+    stagingOn &&
+    !flankOn &&
+    stagingStage === "standing" &&
+    !celebrating &&
+    /* Single-casting: once entered holmesMapEl casts him at the
+     * dock/berth, and a closed case casts him in the ending dock
+     * (failOnMap) — the standing dock is only for pre-entry play. */
+    !holmesOnMap &&
+    !failOnMap &&
+    status === "playing";
   const effectivePlacement = berthHidden
     ? "hidden"
     : view.holmes.placement === "berth"
@@ -2388,13 +2422,9 @@ export default function DetectiveHost(
    * endings instead of vanishing with the slot. Bench during
    * CASE_OPEN (status "playing") is exactly as shipped. */
   const benchEl =
-    stagingOn && stagingStage !== "gone" && status === "playing" ? (
+    stagingOn && stagingStage === "bench" && status === "playing" ? (
       <div
-        className={
-          stagingStage === "entering"
-            ? "detective-bench detective-bench-collapsing"
-            : "detective-bench"
-        }
+        className="detective-bench"
         data-testid="detective-bench"
         data-staging-stage={stagingStage}
         aria-hidden="true"
@@ -2416,18 +2446,17 @@ export default function DetectiveHost(
                   and Watson's by bench Watson. Their poses stay the
                   seated bench poses; only the mouth flap follows
                   the speaker. */}
-              <div className="detective-bench-figure" data-bench="watson" data-detective="watson">
-                <WatsonRig pose="station-idle" facing="left" speaking={speakingWho === "watson"} halo={stagingOn} />
-              </div>
+              {/* Owner reference order: Holmes left, Watson right. */}
               <div className="detective-bench-figure" data-bench="holmes" data-detective="holmes">
                 <HolmesRig pose="dock" facing="right" speaking={speakingWho === "holmes"} halo={stagingOn} />
               </div>
+              <div className="detective-bench-figure" data-bench="watson" data-detective="watson">
+                <WatsonRig pose="station-idle" facing="left" speaking={speakingWho === "watson"} halo={stagingOn} />
+              </div>
             </>
-          ) : stagingStage === "standing" ? (
-            <div className="detective-bench-figure" data-bench="holmes" data-detective="holmes">
-              <HolmesRig pose="dock" facing="right" speaking={false} halo={stagingOn} />
-            </div>
           ) : null}
+          {/* No bench figure mid-case (review cure): standing stage
+              shows no figure in the slot; Holmes is at his dock. */}
           {/* Entering: NO bench figure. Holmes leaves WITH the
               map-side entry walk (same beat); the slot collapses
               empty. A lingering bench figure — even fading — could
@@ -2442,18 +2471,10 @@ export default function DetectiveHost(
             rise the cups leave with that scene — none rest on the
             bench and none appear in standing Holmes's hands
             (owner ruling 2026-12-16). */}
-        {stagingStage === "bench" ? (
-          <>
-            {cupSvg("detective-bench-cup detective-bench-cup-watson", "detective-coffee-watson")}
-            {cupSvg("detective-bench-cup detective-bench-cup-holmes", "detective-coffee-holmes")}
-          </>
-        ) : null}
+        {cupSvg("detective-bench-cup detective-bench-cup-watson", "detective-coffee-watson")}
+        {cupSvg("detective-bench-cup detective-bench-cup-holmes", "detective-coffee-holmes")}
         <svg
-          className={
-            stagingStage === "bench"
-              ? "detective-bench-board"
-              : "detective-bench-board detective-bench-board-faded"
-          }
+          className="detective-bench-board"
           data-testid="detective-bench-board"
           viewBox="0 0 340 62"
           aria-hidden="true"
@@ -2524,7 +2545,7 @@ export default function DetectiveHost(
           {celebrateEl ?? stationFigures}
         </div>
       ) : null}
-      {(holmesOnMap || watsonOnMap || celebrateOnMap || failOnMap) && mapEl
+      {(holmesOnMap || holmesStandingDock || watsonOnMap || celebrateOnMap || failOnMap) && mapEl
         ? createPortal(
             <>
               {failOnMap ? (
@@ -2562,8 +2583,13 @@ export default function DetectiveHost(
                 aria-hidden="true"
               >
                 {watsonOnMap && watsonEl ? (
-                  <div className="detective-host-dock" data-testid="detective-dock">
+                  <div className="detective-host-dock detective-host-dock-watson" data-testid="detective-dock">
                     {watsonEl}
+                  </div>
+                ) : null}
+                {holmesStandingDock && holmesEl ? (
+                  <div className="detective-host-dock" data-testid="detective-standing-dock">
+                    {holmesEl}
                   </div>
                 ) : null}
                 {holmesMapEl}

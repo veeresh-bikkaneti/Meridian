@@ -17,9 +17,12 @@
  * so the answer is never read out early. After a pick the card
  * names its land, and the live region says what happened.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 import { FlagImg } from "@/components/ui/flag-img";
+const PairHost = lazy(() =>
+  import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })),
+);
 import { Button } from "@/components/ui/button";
 import { SetEndScreen } from "@/components/ui/set-end-screen";
 import { MAP_GAMES_HASH } from "@/components/ui/section-back-link";
@@ -35,6 +38,8 @@ import {
 } from "@/game/flags/pick-flag";
 import { getStorageItem, setStorageItem } from "@/platform/storage/browser-storage";
 import { STORAGE_KEYS } from "@/platform/storage/keys";
+import { flagsPairMoment } from "@/game/loop/detective/pair-scripts";
+import { isEnabled, loadFlags } from "@/lib/flags";
 
 export function PickFlagScreen({
   entries: givenEntries,
@@ -54,6 +59,18 @@ export function PickFlagScreen({
     return freshPickFlagState(entries);
   });
   const nextRef = useRef<HTMLButtonElement>(null);
+  // Hooks before every early return (FW-09.10 fix round 3): misses
+  // used to be declared after the finished/target returns, so
+  // finishing a set changed the hook count and crashed React.
+  const [misses, setMisses] = useState(0);
+  // Dark payload gate: mount PairHost only when detectivePair is on,
+  // so its lazy chunk is never fetched while the pair ships dark.
+  const [pairOn, setPairOn] = useState(false);
+  useEffect(() => {
+    let active = true;
+    loadFlags().then(() => { if (active) setPairOn(isEnabled("detectivePair")); });
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     if (persist) setStorageItem(STORAGE_KEYS.pickFlagStore, state);
@@ -80,10 +97,11 @@ export function PickFlagScreen({
         <h1 id="pick-flag-title" className="mode-title mt-1 text-4xl text-fg">
           Pick the flag
         </h1>
+        {pairOn ? <Suspense fallback={null}><PairHost surface="flags" moment="finished" greet={false} speakKey={`flags-finished-${state.finished}`} /></Suspense> : null}
         <SetEndScreen
           title="You finished the set!"
           resultLine={`You found all ${entries.length} flags in this set.`}
-          onPlayAgain={() => setState((s) => playAgainPickFlagState(entries, s))}
+          onPlayAgain={() => { setMisses(0); setState((s) => playAgainPickFlagState(entries, s)); }}
           backLabel="Back to Map Games"
           backHash={MAP_GAMES_HASH}
           testId="pick-flag-end"
@@ -98,10 +116,12 @@ export function PickFlagScreen({
 
   const pick = (flagKey: string) => {
     if (solved) return;
+    if (flagKey !== round.targetKey) setMisses((m) => m + 1);
     setState((s) => (s.round ? { ...s, round: { ...s.round, pickedKey: flagKey } } : s));
   };
 
   const next = () => {
+    setMisses(0);
     setState((s) => nextPickFlagState(entries, s));
   };
 
@@ -169,6 +189,16 @@ export function PickFlagScreen({
         ) : null}
       </div>
 
+      {pairOn ? (
+      <Suspense fallback={null}>
+        <PairHost
+          surface="flags"
+          moment={flagsPairMoment(solved, misses, picked !== null)}
+          questionText={`Which flag belongs to ${target.land}?`}
+          speakKey={`flags-${state.finished}-${solved}-${misses}-${picked?.land ?? ""}`}
+        />
+      </Suspense>
+      ) : null}
       {solved ? (
         <Button ref={nextRef} size="lg" data-testid="pick-flag-next" onClick={next}>
           Next flag

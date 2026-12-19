@@ -331,12 +331,14 @@
         "arch-imports.clue-card-down",
         "arch-imports.settings-pieces-down",
         "arch-imports.subject-case-config",
-        "arch-imports.imports-hard-zero"
+        "arch-imports.imports-hard-zero",
+        "arch-imports.pair-host-layer-cycle",
+        "arch-imports.pair-guard-residuals"
       ],
       "rollup": {
-        "col": "Blocked",
+        "col": "Backlog",
         "done": 5,
-        "total": 7
+        "total": 9
       }
     },
     {
@@ -422,6 +424,7 @@
         "prod-live.ring-label-world-clamp",
         "prod-live.nav-dropdown-cure",
         "prod-live.nav-journal-about-scroll",
+        "prod-live.pair-drawings-and-endings",
         "prod-live.detective-resumed-case-signal",
         "prod-live.skip-tour-rules-truth",
         "prod-live.scout-minzoom-crash",
@@ -430,7 +433,7 @@
       "rollup": {
         "col": "In progress",
         "done": 11,
-        "total": 20
+        "total": 21
       }
     },
     {
@@ -4561,6 +4564,41 @@
       }
     },
     {
+      "id": "prod-live.pair-drawings-and-endings",
+      "num": "FW-09.10",
+      "story": "prod-live",
+      "title": "[firefox] Draw new Holmes & Watson pictures and the poses for how each case ends",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "firefox",
+      "owns": [
+        "firefox"
+      ],
+      "ownsStatus": "owned",
+      "ownsNote": "[firefox] building (scrum pick/own, Liz board transparency)",
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 741,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+        }
+      ],
+      "issues": [],
+      "branches": [],
+      "evidence": "[firefox] building in draft PR #741 (fix round 4): celebrate contact layout fixed, spoken expedition greeting, summary strip reachable, rendered contact/walk proof, sabotage 11/11. Draft only, ready for review, not merge-ready. Edge review cure: dark ship detectivePair=false, Home removed (owner ruling), film overlay/captions/transcript, mute sticky. Liz ordered fold wiring+film and heart-reacted film (reversal of bench-A-only stop on record).",
+      "v1": {
+        "index": 68,
+        "id": "pair-drawings-and-endings",
+        "title": "Draw new Holmes & Watson pictures and the poses for how each case ends",
+        "dep": ""
+      }
+    },
+    {
       "id": "edge-reviews.review-741",
       "num": "TD-21.1",
       "story": "edge-reviews",
@@ -4597,6 +4635,80 @@
         "index": 79,
         "id": "edge-review-741",
         "title": "edge: review #741 Holmes & Watson pair",
+        "dep": ""
+      }
+    },
+    {
+      "id": "arch-imports.pair-host-layer-cycle",
+      "num": "TD-04.5",
+      "story": "arch-imports",
+      "title": "[firefox] Move PairHost out of the UI layer cycle (pair-host imports game domain, game screens import PairHost)",
+      "lane": "architecture",
+      "col": "Backlog",
+      "phase": null,
+      "prompt": null,
+      "owner": "firefox",
+      "owns": [
+        "src/components/ui/pair-host.tsx"
+      ],
+      "ownsStatus": "owned",
+      "ownsNote": "[firefox] follow-up from PR #741 edge addendum 7851597434 P1.4; not started, never Done before its own PR merges",
+      "dependsOn": [
+        "prod-live.pair-drawings-and-endings"
+      ],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 741,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+        }
+      ],
+      "issues": [],
+      "branches": [],
+      "evidence": "Ticketed 2026-12-18 from PR #741 (FW-09.10): src/components/ui/pair-host.tsx imports game domain (pair-scripts, voice-channel, sfx, read-aloud-pref) while game screens import PairHost. Cure is a layer move (PairHost to the game screen layer or scripts/voice down) in its own slice after #741 merges; prose-only follow-up cured by this card (edge addendum P1.4).",
+      "v1": {
+        "index": -1,
+        "id": "",
+        "title": "",
+        "dep": ""
+      }
+    },
+    {
+      "id": "arch-imports.pair-guard-residuals",
+      "num": "TD-04.6",
+      "story": "arch-imports",
+      "title": "[firefox] Close pair-guard residuals before detectivePair flag flip (cross-selector co-match, indirect loaders, WAAPI app-wide)",
+      "lane": "architecture",
+      "col": "Backlog",
+      "phase": null,
+      "prompt": null,
+      "owner": "firefox",
+      "owns": [
+        "src/components/ui/pair-guards.test.ts"
+      ],
+      "ownsStatus": "owned",
+      "ownsNote": "[firefox] follow-up from PR #741 edge addendum 7853517285 item 3; residuals carded, not claimed closed; never Done before its own PR merges",
+      "dependsOn": [
+        "prod-live.pair-drawings-and-endings"
+      ],
+      "blockedBy": null,
+      "gate": null,
+      "prs": [
+        {
+          "number": 741,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
+        }
+      ],
+      "issues": [],
+      "branches": [],
+      "evidence": "Ticketed 2026-12-18 from PR #741 (FW-09.10), edge addendum 7853517285: residuals were branch-status prose only. (a) Cross-selector co-match: finite-motion guard proves per-selector spans in every stylesheet's pair selectors; two different selectors matching one DOM element (duration x count) needs a DOM-aware check. (b) Indirect loaders: unresolvable import/require specifiers now fail closed and the whole-src scan has no text prefilter; eval/Function/blob-URL loading of pair code is outside the AST import scan. (c) WAAPI/inline-style/Tailwind animate-* asserted absent in pair components + mount files only, not app-wide wrappers. Close or owner-accept each before flipping detectivePair on. Edge review 7854128361 P2 residuals also named here (cure round: glob exception restricted to .json only and caption-gap guard tightened to spec 0.4s; the rest remain): (d) non-import loaders unchecked (Worker(new URL(...)), importScripts, module.require/createRequire, import-equals, aliased require) and film string scan not fail-closed for concat/String.raw/join forms; (e) CSS/HTML scan case-sensitive + escape-blind (@IMPORT, URL(, escaped paths), src HTML script src uncaught, outside-src unscanned, .test.* exclusion transitive-importable; (f) pairSpecifier basename scope only pair-host/SubjectDetectiveHost/film (DetectivePair/pair-scripts/detective.css static imports invisible, scope honesty); (g) selectorText drops pair part in other sheets (:is(.pair-host), [class*=pair-host], nested rules, bare [data-part]); (h) animate ban partial (custom animate-wiggle, [animation-iteration-count:infinite], transition utilities, split-string class, wrapper files, inline camelCase animationDuration); (i) transcript summary focus-visible relies on UA ring; pair-guards.test.ts god-test split when this card lands. Edge review 7854541329 P2 residuals also named here (cure round: auto-speak gated by filmOpen and enum/namespace bindings counted; the rest remain): (j) summary/video focus-visible ring, Watch aria-expanded semantics while inert, PairHost unmount-while-open focus, caption first/last cue pins, SR pass before flag flip. Edge review 7858702006 P1.2 residuals also named here (cure round: focus-landing pin re-scoped to a smoke pin, cheap evasion classes cured with committed sabotage fixtures, kill rules scanned in every src stylesheet; the rest remain): (k) pin does not prove cascade-effective visibility — generated/Tailwind CSS unscanned, keyframe/WAAPI outline animation, conditional-render false branches, mount-wrapper ancestors, shadow DOM, forced-colors/UA overrides, var() colour resolving transparent, future PairMoment class, displayMoment space-injection; proof moves to executed computed-outline/activeElement/SR before flag flip. Edge review 7859365437 cure: @import gate is parser-based fail-closed (only relative imports resolving to a scanned sheet pass; tailwindcss in styles.css is the named generated-CSS exception), host class tokens bound to the shipped set, rotate/legacy clip/contain/mask-border and opacity<50%/zoom<1/outline<1px fail closed. (k) residuals remaining: generated/Tailwind CSS incl. that import, position/offscreen kills, label-in-name, aria-haspopup, pair-guards split (i), suspect() blast radius on global div rules, opacity 50-99% fade and 1px ring quality, keyframe/WAAPI outline animation, shadow DOM/forced-colors, executed third-party proof. Edge review 7859812400 cure: pair-host- template fragment is no longer a bound token (only glued to displayMoment; one shared host-class set for binding and suspect(), .pair-host- kill-scanned anyway), alpha<50% outline/color, non-px outline width/offset, <=1px/1% box and host-naming overflow clip fail closed; escaped @import already red, pinned. (k) residuals remaining: Tailwind @utility/@apply generated CSS, label-in-name, aria-haspopup, pair-guards split (i), broad-selector overflow, font-size shrink of em-sized content, prior (k) list. Owner-accept or close before flag flip.",
+      "v1": {
+        "index": -1,
+        "id": "",
+        "title": "",
         "dep": ""
       }
     }

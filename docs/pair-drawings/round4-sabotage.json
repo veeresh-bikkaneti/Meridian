@@ -1,0 +1,46 @@
+[
+ {
+  "case": "1 swap correct/wrong (flags)",
+  "result": "RED (guard caught)"
+ },
+ {
+  "case": "2 cold-trail lock=correct semantics",
+  "result": "RED (guard caught)"
+ },
+ {
+  "case": "3 expedition stale result in aim",
+  "result": "RED (guard caught)"
+ },
+ {
+  "case": "4 mouth offset out of face",
+  "result": "RED (guard caught)"
+ },
+ {
+  "case": "5 handshake palm offset",
+  "result": "RED (guard caught)"
+ },
+ {
+  "case": "6 hooks after early return",
+  "result": "RED (guard caught)"
+ },
+ {
+  "case": "7 greeting caption-only",
+  "result": "RED (guard caught)"
+ },
+ {
+  "case": "8 high-five cluster overlap offset",
+  "result": "RED (guard caught)"
+ },
+ {
+  "case": "9 summary finished/unsolved swap",
+  "result": "RED (guard caught)"
+ },
+ {
+  "case": "10 reused script across surfaces",
+  "result": "RED (guard caught)"
+ },
+ {
+  "case": "11 walk bob-only (leg swing removed)",
+  "result": "RED (guard caught)"
+ }
+]

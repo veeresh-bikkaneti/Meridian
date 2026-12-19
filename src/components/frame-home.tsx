@@ -1,4 +1,5 @@
 import {
+  lazy,
   Suspense,
   type ComponentProps,
   type MouseEvent as ReactMouseEvent,
@@ -334,7 +335,8 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
         difficultyChoice={ctx.difficultyChoice}
         onDifficultyChoice={ctx.setDifficultyChoice}
         tutorialInvite={
-          // PT-4: behind a friend-challenge welcome card the queue
+          <>
+          {// PT-4: behind a friend-challenge welcome card the queue
           // waits — not rendered, but still pending, so the shelf
           // greeting hold above stays on until it drains.
           ctx.firstVisitPrompts.length > 0 && !ctx.challengeWelcomeEl ? (
@@ -344,7 +346,8 @@ export function fillHomeFrame(frame: ShellFrame, ctx: HomeFrameCtx): void {
             // itself does not move. The read-aloud arrival modal
             // still portals over the page until answered.
             <FirstVisitQueue prompts={ctx.firstVisitPrompts} seenKey={FIRST_VISIT_QUEUE_KEY} placement="flow" className="relative z-10 mx-auto mt-3 w-full max-w-xl" onModalChange={ctx.setFirstVisitModalOpen} />
-          ) : null
+          ) : null}
+          </>
         }
         ageBand={ctx.ageBand}
         onGrownUpOpen={ctx.openAgeSettings}

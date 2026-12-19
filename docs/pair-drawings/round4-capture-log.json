@@ -1,0 +1,870 @@
+{
+ "flags-390": {
+  "walkX": [
+   -70.9,
+   -42.6,
+   -15.9,
+   10.8
+  ],
+  "info": {
+   "moment": "question",
+   "surface": "flags",
+   "speaking": "holmes",
+   "caption": "Holmes: Look at the colours and shapes, then tap your flag. Which flag belongs to Tunisia?",
+   "spoken": [
+    "Hey kids, flags up! Can you spot the right one?",
+    "Look at the colours and shapes, then tap your flag. Which flag belongs to Tunisia?"
+   ],
+   "hands": [
+    {
+     "part": "hand-back",
+     "x": 40.4,
+     "y": 780.6,
+     "w": 8.2
+    },
+    {
+     "part": "hand-front",
+     "x": 72.8,
+     "y": 770.4,
+     "w": 11.1
+    },
+    {
+     "part": "hand-back",
+     "x": 121.1,
+     "y": 780.9,
+     "w": 9.5
+    },
+    {
+     "part": "hand-front",
+     "x": 163.6,
+     "y": 768.3,
+     "w": 11.3
+    }
+   ],
+   "mouth": {
+    "w": 7.7,
+    "h": 5.7
+   },
+   "strip": null,
+   "figX": 20,
+   "hostRect": {
+    "top": 713,
+    "bottom": 890.25
+   }
+  }
+ },
+ "flags-question-390": {
+  "moment": "question",
+  "surface": "flags",
+  "speaking": "holmes",
+  "caption": "Holmes: Look at the colours and shapes, then tap your flag. Which flag belongs to Tunisia?",
+  "spoken": [
+   "Hey kids, flags up! Can you spot the right one?",
+   "Look at the colours and shapes, then tap your flag. Which flag belongs to Tunisia?"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": 40.4,
+    "y": 780.6,
+    "w": 8.2
+   },
+   {
+    "part": "hand-front",
+    "x": 69.4,
+    "y": 771.4,
+    "w": 11.6
+   },
+   {
+    "part": "hand-back",
+    "x": 121.1,
+    "y": 780.9,
+    "w": 9.5
+   },
+   {
+    "part": "hand-front",
+    "x": 163,
+    "y": 772.3,
+    "w": 10.5
+   }
+  ],
+  "mouth": {
+   "w": 7.5,
+   "h": 5.4
+  },
+  "strip": null,
+  "figX": 20,
+  "hostRect": {
+   "top": 713,
+   "bottom": 890.25
+  }
+ },
+ "handshake-390": {
+  "moment": "open",
+  "surface": "flags",
+  "speaking": "watson",
+  "caption": "Watson: Hey kids, flags up! Can you spot the right one?",
+  "spoken": [
+   "Hey kids, flags up! Can you spot the right one?"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": -31.2,
+    "y": 743.5,
+    "w": 11.1
+   },
+   {
+    "part": "hand-front",
+    "x": 23.7,
+    "y": 743.5,
+    "w": 11.1
+   },
+   {
+    "part": "hand-back",
+    "x": 36.9,
+    "y": 754.8,
+    "w": 11.1
+   },
+   {
+    "part": "hand-front",
+    "x": 92.5,
+    "y": 756.8,
+    "w": 10.4
+   }
+  ],
+  "mouth": {
+   "w": 7.6,
+   "h": 5.5
+  },
+  "strip": null,
+  "figX": -38.8,
+  "hostRect": {
+   "top": 681,
+   "bottom": 837
+  }
+ },
+ "handshake2-390": {
+  "moment": "open",
+  "surface": "flags",
+  "speaking": "watson",
+  "caption": "Watson: Hey kids, flags up! Can you spot the right one?",
+  "spoken": [
+   "Hey kids, flags up! Can you spot the right one?"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": 1.3,
+    "y": 748.9,
+    "w": 9.7
+   },
+   {
+    "part": "hand-front",
+    "x": 18.6,
+    "y": 748.9,
+    "w": 9.7
+   },
+   {
+    "part": "hand-back",
+    "x": 66.4,
+    "y": 759.3,
+    "w": 9.7
+   },
+   {
+    "part": "hand-front",
+    "x": 104.6,
+    "y": 757.6,
+    "w": 10
+   }
+  ],
+  "mouth": {
+   "w": 7.8,
+   "h": 5.8
+  },
+  "strip": null,
+  "figX": -25.1,
+  "hostRect": {
+   "top": 681,
+   "bottom": 837
+  }
+ },
+ "coldtrail-390": {
+  "moment": "question",
+  "surface": "cold-trail",
+  "speaking": "watson",
+  "caption": "Watson: Hear the witness out, then pick your next step. A trail of sightings crosses the map. Three sightings, three rings — triangulate where the trail leads and tap your best guess.",
+  "spoken": [
+   "Hear the witness out, then pick your next step. A trail of sightings crosses the map. Three sightings, three rings — triangulate where the trail leads and tap your best guess."
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": 40.4,
+    "y": 329.1,
+    "w": 8.2
+   },
+   {
+    "part": "hand-front",
+    "x": 73.3,
+    "y": 318.7,
+    "w": 11
+   },
+   {
+    "part": "hand-back",
+    "x": 121.1,
+    "y": 329.4,
+    "w": 9.5
+   },
+   {
+    "part": "hand-front",
+    "x": 163.6,
+    "y": 316.1,
+    "w": 11.4
+   }
+  ],
+  "mouth": {
+   "w": 7.5,
+   "h": 5.4
+  },
+  "strip": null,
+  "figX": 20,
+  "hostRect": {
+   "top": 261.5,
+   "bottom": 504
+  }
+ },
+ "geo-390": {
+  "pair": true,
+  "host": false
+ },
+ "expedition-390": {
+  "moment": "open",
+  "surface": "expedition",
+  "speaking": "watson",
+  "caption": "Watson: Hey kids, expedition time. Boots on, eyes open!",
+  "spoken": [
+   "Hey kids, expedition time. Boots on, eyes open!"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": -37.3,
+    "y": 739.9,
+    "w": 9.7
+   },
+   {
+    "part": "hand-front",
+    "x": -19.8,
+    "y": 739.9,
+    "w": 9.7
+   },
+   {
+    "part": "hand-back",
+    "x": 27.8,
+    "y": 750.4,
+    "w": 9.7
+   },
+   {
+    "part": "hand-front",
+    "x": 67.8,
+    "y": 747.7,
+    "w": 10.5
+   }
+  ],
+  "mouth": {
+   "w": 7.7,
+   "h": 5.7
+  },
+  "strip": {
+   "top": 668,
+   "bottom": 844
+  },
+  "figX": -63.6,
+  "hostRect": {
+   "top": 672,
+   "bottom": 776
+  }
+ },
+ "expedition-question-390": {
+  "moment": "question",
+  "surface": "expedition",
+  "speaking": "",
+  "caption": "Holmes: Read the next step aloud with me, then decide. Find Guatapé, Antioquia, Colombia.",
+  "spoken": [
+   "Hey kids, expedition time. Boots on, eyes open!"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 768.6,
+    "w": 8.2
+   },
+   {
+    "part": "hand-front",
+    "x": 62.7,
+    "y": 759.1,
+    "w": 11.5
+   },
+   {
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 768.9,
+    "w": 9.5
+   },
+   {
+    "part": "hand-front",
+    "x": 155.3,
+    "y": 758.7,
+    "w": 10.8
+   }
+  ],
+  "mouth": null,
+  "strip": {
+   "top": 668,
+   "bottom": 844
+  },
+  "figX": 12,
+  "hostRect": {
+   "top": 672,
+   "bottom": 805
+  }
+ },
+ "expedition-controls-390": {
+  "stripTop": 668,
+  "btns": [
+   {
+    "t": "End game",
+    "bottom": 644,
+    "top": 600
+   }
+  ]
+ },
+ "summary-390": {
+  "moment": "unsolved",
+  "surface": "expedition",
+  "speaking": "",
+  "caption": "Holmes: We didn't reach the end today, but what a journey.",
+  "spoken": [
+   "Hey kids, expedition time. Boots on, eyes open!"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 739.6,
+    "w": 8.2
+   },
+   {
+    "part": "hand-front",
+    "x": 64.7,
+    "y": 729.4,
+    "w": 11.1
+   },
+   {
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 739.9,
+    "w": 9.5
+   },
+   {
+    "part": "hand-front",
+    "x": 155.6,
+    "y": 727.3,
+    "w": 11.3
+   },
+   {
+    "part": "hand-back",
+    "x": 141.9,
+    "y": 253.6,
+    "w": 8.2
+   },
+   {
+    "part": "hand-front",
+    "x": 176.5,
+    "y": 252.4,
+    "w": 9.6
+   },
+   {
+    "part": "hand-back",
+    "x": 150.1,
+    "y": 248.6,
+    "w": 9.5
+   },
+   {
+    "part": "hand-front",
+    "x": 191.8,
+    "y": 240.5,
+    "w": 10.4
+   }
+  ],
+  "mouth": {
+   "w": 7.8,
+   "h": 4.8
+  },
+  "strip": {
+   "top": 668,
+   "bottom": 844
+  },
+  "figX": 12,
+  "hostRect": {
+   "top": 672,
+   "bottom": 776
+  },
+  "stripTop": 668,
+  "dialogBottom": 668,
+  "btns": [
+   {
+    "t": "Share score",
+    "bottom": 471
+   },
+   {
+    "t": "Share this route with a ",
+    "bottom": 523
+   },
+   {
+    "t": "Play again",
+    "bottom": 575
+   },
+   {
+    "t": "Done",
+    "bottom": 627
+   }
+  ]
+ },
+ "flags-1280": {
+  "walkX": [
+   185.1,
+   214.1,
+   242.4,
+   269.9
+  ],
+  "info": {
+   "moment": "question",
+   "surface": "flags",
+   "speaking": "holmes",
+   "caption": "Holmes: Look at the colours and shapes, then tap your flag. Which flag belongs to South Africa?",
+   "spoken": [
+    "Hey kids, flags up! Can you spot the right one?",
+    "Look at the colours and shapes, then tap your flag. Which flag belongs to South Africa?"
+   ],
+   "hands": [
+    {
+     "part": "hand-back",
+     "x": 296.4,
+     "y": 760.6,
+     "w": 8.2
+    },
+    {
+     "part": "hand-front",
+     "x": 329.3,
+     "y": 750.2,
+     "w": 11
+    },
+    {
+     "part": "hand-back",
+     "x": 377.1,
+     "y": 760.9,
+     "w": 9.5
+    },
+    {
+     "part": "hand-front",
+     "x": 419.6,
+     "y": 747.6,
+     "w": 11.4
+    }
+   ],
+   "mouth": {
+    "w": 7.5,
+    "h": 3.9
+   },
+   "strip": null,
+   "figX": 276,
+   "hostRect": {
+    "top": 693,
+    "bottom": 797
+   }
+  }
+ },
+ "flags-question-1280": {
+  "moment": "question",
+  "surface": "flags",
+  "speaking": "holmes",
+  "caption": "Holmes: Look at the colours and shapes, then tap your flag. Which flag belongs to South Africa?",
+  "spoken": [
+   "Hey kids, flags up! Can you spot the right one?",
+   "Look at the colours and shapes, then tap your flag. Which flag belongs to South Africa?"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": 296.4,
+    "y": 760.6,
+    "w": 8.2
+   },
+   {
+    "part": "hand-front",
+    "x": 327.4,
+    "y": 750.9,
+    "w": 11.4
+   },
+   {
+    "part": "hand-back",
+    "x": 377.1,
+    "y": 760.9,
+    "w": 9.5
+   },
+   {
+    "part": "hand-front",
+    "x": 419.4,
+    "y": 749.9,
+    "w": 11
+   }
+  ],
+  "mouth": {
+   "w": 7.7,
+   "h": 5.6
+  },
+  "strip": null,
+  "figX": 276,
+  "hostRect": {
+   "top": 693,
+   "bottom": 797
+  }
+ },
+ "handshake-1280": {
+  "moment": "open",
+  "surface": "flags",
+  "speaking": "watson",
+  "caption": "Watson: Hey kids, flags up! Can you spot the right one?",
+  "spoken": [
+   "Hey kids, flags up! Can you spot the right one?"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": 228.8,
+    "y": 756.7,
+    "w": 10.9
+   },
+   {
+    "part": "hand-front",
+    "x": 280.3,
+    "y": 756.7,
+    "w": 10.9
+   },
+   {
+    "part": "hand-back",
+    "x": 296.6,
+    "y": 767.8,
+    "w": 10.9
+   },
+   {
+    "part": "hand-front",
+    "x": 351.6,
+    "y": 768.4,
+    "w": 10.6
+   }
+  ],
+  "mouth": {
+   "w": 7.5,
+   "h": 5.4
+  },
+  "strip": null,
+  "figX": 219.5,
+  "hostRect": {
+   "top": 693,
+   "bottom": 797
+  }
+ },
+ "handshake2-1280": {
+  "moment": "open",
+  "surface": "flags",
+  "speaking": "watson",
+  "caption": "Watson: Hey kids, flags up! Can you spot the right one?",
+  "spoken": [
+   "Hey kids, flags up! Can you spot the right one?"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": 260,
+    "y": 760.9,
+    "w": 9.6
+   },
+   {
+    "part": "hand-front",
+    "x": 278.1,
+    "y": 760.9,
+    "w": 9.6
+   },
+   {
+    "part": "hand-back",
+    "x": 325.1,
+    "y": 771.4,
+    "w": 9.6
+   },
+   {
+    "part": "hand-front",
+    "x": 363.2,
+    "y": 769.7,
+    "w": 9.9
+   }
+  ],
+  "mouth": {
+   "w": 7.7,
+   "h": 5.6
+  },
+  "strip": null,
+  "figX": 234,
+  "hostRect": {
+   "top": 693,
+   "bottom": 797
+  }
+ },
+ "coldtrail-1280": {
+  "moment": "question",
+  "surface": "cold-trail",
+  "speaking": "watson",
+  "caption": "Watson: Hear the witness out, then pick your next step. A trail of sightings crosses the map. Three sightings, three rings — triangulate where the trail leads and tap your best guess.",
+  "spoken": [
+   "Hear the witness out, then pick your next step. A trail of sightings crosses the map. Three sightings, three rings — triangulate where the trail leads and tap your best guess."
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": 104.4,
+    "y": 281.1,
+    "w": 8.2
+   },
+   {
+    "part": "hand-front",
+    "x": 136.3,
+    "y": 271.1,
+    "w": 11.2
+   },
+   {
+    "part": "hand-back",
+    "x": 185.1,
+    "y": 281.4,
+    "w": 9.5
+   },
+   {
+    "part": "hand-front",
+    "x": 227.5,
+    "y": 269.3,
+    "w": 11.2
+   }
+  ],
+  "mouth": {
+   "w": 7.6,
+   "h": 5.6
+  },
+  "strip": null,
+  "figX": 84,
+  "hostRect": {
+   "top": 213.5,
+   "bottom": 317.5
+  }
+ },
+ "geo-1280": {
+  "pair": true,
+  "host": false
+ },
+ "expedition-1280": {
+  "moment": "open",
+  "surface": "expedition",
+  "speaking": "watson",
+  "caption": "Watson: Hey kids, expedition time. Boots on, eyes open!",
+  "spoken": [
+   "Hey kids, expedition time. Boots on, eyes open!"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": -46.7,
+    "y": 735.9,
+    "w": 8.9
+   },
+   {
+    "part": "hand-front",
+    "x": -22.7,
+    "y": 735.9,
+    "w": 8.9
+   },
+   {
+    "part": "hand-back",
+    "x": 18.9,
+    "y": 746.4,
+    "w": 8.9
+   },
+   {
+    "part": "hand-front",
+    "x": 59.6,
+    "y": 744.7,
+    "w": 9.9
+   }
+  ],
+  "mouth": {
+   "w": 7.5,
+   "h": 3.8
+  },
+  "strip": {
+   "top": 664,
+   "bottom": 800
+  },
+  "figX": -69.7,
+  "hostRect": {
+   "top": 668,
+   "bottom": 772
+  }
+ },
+ "expedition-question-1280": {
+  "moment": "question",
+  "surface": "expedition",
+  "speaking": "",
+  "caption": "Holmes: Read the next step aloud with me, then decide. Find Rohan, Kharkiv, Ukraine.",
+  "spoken": [
+   "Hey kids, expedition time. Boots on, eyes open!"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 735.6,
+    "w": 8.2
+   },
+   {
+    "part": "hand-front",
+    "x": 62.5,
+    "y": 726.1,
+    "w": 11.5
+   },
+   {
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 735.9,
+    "w": 9.5
+   },
+   {
+    "part": "hand-front",
+    "x": 155.2,
+    "y": 725.9,
+    "w": 10.8
+   }
+  ],
+  "mouth": null,
+  "strip": {
+   "top": 664,
+   "bottom": 800
+  },
+  "figX": 12,
+  "hostRect": {
+   "top": 668,
+   "bottom": 772
+  }
+ },
+ "expedition-controls-1280": {
+  "stripTop": 664,
+  "btns": [
+   {
+    "t": "End game",
+    "bottom": 600,
+    "top": 556
+   }
+  ]
+ },
+ "summary-1280": {
+  "moment": "unsolved",
+  "surface": "expedition",
+  "speaking": "",
+  "caption": "Holmes: We didn't reach the end today, but what a journey.",
+  "spoken": [
+   "Hey kids, expedition time. Boots on, eyes open!"
+  ],
+  "hands": [
+   {
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 735.6,
+    "w": 8.2
+   },
+   {
+    "part": "hand-front",
+    "x": 62,
+    "y": 726.2,
+    "w": 11.6
+   },
+   {
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 735.9,
+    "w": 9.5
+   },
+   {
+    "part": "hand-front",
+    "x": 155.1,
+    "y": 726.5,
+    "w": 10.7
+   },
+   {
+    "part": "hand-back",
+    "x": 516.9,
+    "y": 262.6,
+    "w": 8.2
+   },
+   {
+    "part": "hand-front",
+    "x": 548.7,
+    "y": 262.2,
+    "w": 8.9
+   },
+   {
+    "part": "hand-back",
+    "x": 525.1,
+    "y": 257.6,
+    "w": 9.5
+   },
+   {
+    "part": "hand-front",
+    "x": 566.7,
+    "y": 249.4,
+    "w": 10.4
+   }
+  ],
+  "mouth": {
+   "w": 7.5,
+   "h": 1.7
+  },
+  "strip": {
+   "top": 664,
+   "bottom": 800
+  },
+  "figX": 12,
+  "hostRect": {
+   "top": 668,
+   "bottom": 772
+  },
+  "stripTop": 664,
+  "dialogBottom": 664,
+  "btns": [
+   {
+    "t": "Share score",
+    "bottom": 467
+   },
+   {
+    "t": "Share this route with a ",
+    "bottom": 519
+   },
+   {
+    "t": "Play again",
+    "bottom": 571
+   },
+   {
+    "t": "Done",
+    "bottom": 623
+   }
+  ]
+ }
+}

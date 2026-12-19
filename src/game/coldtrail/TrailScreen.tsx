@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type JSX } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type JSX } from "react";
 import { clampLat, normalizeLon } from "@/game/geo";
 import { formatLength } from "@/game/units";
 // Split imports are deliberate (TD-06.17b): the unit reader lives in
@@ -235,6 +235,48 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
     }
   }, []);
 
+  // Hooks before the fail-closed early return (fix round 3):
+  // placement effects used to sit below it, so a deck that failed
+  // to load changed the hook count.
+  // Escape exits placement mode without locking (the touch path is the
+  // Cancel button; document-level so it works from any focused control).
+  // Re-registers only when `placing` changes (NIT: was every render).
+  useEffect(() => {
+    if (placing === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        const i = placing;
+        setPlacing(null);
+        setDraft(null);
+        setHint("Placement canceled — no ring placed.");
+        requestAnimationFrame(() => cardActionRefs.current[i]?.focus());
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [placing]);
+
+  // Focus the map when placement starts (WCAG 2.4.3): the map container
+  // only becomes focusable AFTER the placing render commits (tabIndex is
+  // conditional on placementActive), so focus in an effect — the synchronous
+  // focusMap() calls in onPlaceRing/onMoveRing fire pre-commit and are no-ops.
+  useEffect(() => {
+    if (placing !== null) {
+      document.querySelector<HTMLElement>('[data-testid="loop-map"]')?.focus();
+    }
+  }, [placing]);
+
+  // Defensive: reveal requires 3 confirmed rings, so placing + revealed is
+  // unreachable — but abort any draft if revealed ever flips (UXA T12).
+  useEffect(() => {
+    if (revealedNow && placing !== null) {
+      setPlacing(null);
+      setDraft(null);
+    }
+  }, [revealedNow, placing]);
+
   const coreDeckSize = coldtrailCaseCount();
   const packDeckSize = capitalsPackCaseCount();
   const caseData = onPackDeck
@@ -450,41 +492,6 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
     focusMap();
   };
 
-  // Escape exits placement mode without locking (the touch path is the
-  // Cancel button; document-level so it works from any focused control).
-  // Re-registers only when `placing` changes (NIT: was every render).
-  useEffect(() => {
-    if (placing === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onCancelPlacement();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [placing]);
-
-  // Focus the map when placement starts (WCAG 2.4.3): the map container
-  // only becomes focusable AFTER the placing render commits (tabIndex is
-  // conditional on placementActive), so focus in an effect — the synchronous
-  // focusMap() calls in onPlaceRing/onMoveRing fire pre-commit and are no-ops.
-  useEffect(() => {
-    if (placing !== null) {
-      document.querySelector<HTMLElement>('[data-testid="loop-map"]')?.focus();
-    }
-  }, [placing]);
-
-  // Defensive: reveal requires 3 confirmed rings, so placing + revealed is
-  // unreachable — but abort any draft if revealed ever flips (UXA T12).
-  useEffect(() => {
-    if (revealed && placing !== null) {
-      setPlacing(null);
-      setDraft(null);
-    }
-  }, [revealed, placing]);
-
   const onInformant = (i: number) => {
     if (revealed || !progress.ringsPlaced[i] || progress.informantOn[i]) return;
     if (store.stars < INFORMANT_COST) {
@@ -606,6 +613,7 @@ export function TrailScreen({ onLeave }: { onLeave: () => void }): JSX.Element {
       <p className="mt-2 text-fg">
         {theme.intro}
       </p>
+      {/* Cold Trail pair wiring removed: v1 ruling, no owner waiver on record (review 7819046781). */}
 
       {/* Pack shelf (story packs): deck chips under the header. A pick
           is stored through onPickDeck before onStartNext runs, and

@@ -1,0 +1,183 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[firefox] Painted A jointed rig mockup</title>
+<style>body{margin:0;background:#241a12;color:#fff;font-family:system-ui;text-align:center}button{min-height:44px;min-width:44px;margin:6px;padding:8px 16px;border-radius:22px;border:1px solid #c9a86a;background:#3a2a1a;color:#fff}canvas{display:block;margin:auto;background:#f7f0e2;max-width:100vw;height:auto}</style>
+<h2>Painted A — jointed rig (mockup only, nothing wired)</h2>
+<div><button id="play">Pause</button><button id="replay">Replay</button><label><input type="checkbox" id="rm"> Reduced motion</label> <span id="beat"></span></div>
+<canvas id="c" width="390" height="844"></canvas>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d'),q=new URLSearchParams(location.search);
+const P={};['h-torso','w-torso','h-jaw','w-jaw',
+ 'h-armL-u','h-armL-l','h-armR-u','h-armR-l','h-legL-u','h-legL-l','h-legR-u','h-legR-l',
+ 'w-armL-u','w-armL-l','w-armR-u','w-armR-l','w-legL-u','w-legL-l','w-legR-u','w-legR-l',
+ 'h-legL-foot','h-legR-foot','w-legL-foot','w-legR-foot']
+ .forEach(n=>{P[n]=new Image();P[n].src='paintedA/parts/'+n+'.png'});
+const bench=new Image();bench.src='paintedA/bench-seated.jpg';
+const prod=new Image();prod.src='round4-flags-question-390.png';
+// Limb: upper/lower painted slices (45px feathered overlap at joint), all coords in
+// full-character space. off=part image origin, j=joint y inside part, piv=shoulder/hip,
+// elb=elbow/knee, tip=palm/foot-contact centre, bend=IK elbow/knee side.
+const L=(u,off,j,piv,elb,tip,bend,wm=1)=>({u:u+'-u',l:u+'-l',off,j,piv,elb,tip,bend,wm});
+const H={W:474,H:1520,xf:1.42,torso:['h-torso',35,0],
+ armL:L('h-armL',[0,435],300,[90,460],[55,735],[58,975],-1),
+ armR:L('h-armR',[360,433],300,[385,460],[415,733],[417,975],1),
+ legL:L('h-legL',[70,940],320,[160,970],[150,1260],[150,1505],1),
+ legR:L('h-legR',[235,940],320,[315,970],[320,1260],[320,1505],-1)};
+const W={W:568,H:1112,xf:1.24,torso:['w-torso',36,0],
+ armL:L('w-armL',[0,410],240,[95,440],[60,650],[60,815],-1),
+ armR:L('w-armR',[450,410],240,[475,440],[510,650],[510,815],1),
+ legL:L('w-legL',[110,775],190,[205,800],[195,965],[195,1100],1),
+ legR:L('w-legR',[285,775],190,[370,800],[375,965],[375,1100],-1)};
+const D=Math.PI/180,lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+// Two-bone IK: palm/foot tip lands exactly on target (clamped to reach), so shared
+// targets = proven palm contact and fixed stance targets = proven foot plants.
+function limb(C,m,cx,ground,h,target){const s=h/C.H;
+ const S=[cx+(m.piv[0]-C.W/2)*s*C.xf,ground-h+m.piv[1]*s]; m.wm=C.xf*1.28;
+ const L1=dist(m.elb,m.piv)*s,L2=dist(m.tip,m.elb)*s;
+ let dx=target[0]-S[0],dy=target[1]-S[1],d=Math.hypot(dx,dy)||.001;
+ const dc=clamp(d,Math.abs(L1-L2)+1,L1+L2-1),tip=[S[0]+dx/d*dc,S[1]+dy/d*dc];
+ const a=(L1*L1-L2*L2+dc*dc)/(2*dc),hh=Math.sqrt(Math.max(L1*L1-a*a,0));
+ const ux=dx/d,uy=dy/d,elb=[S[0]+a*ux-m.bend*hh*uy,S[1]+a*uy+m.bend*hh*ux];
+ const a1=Math.atan2(elb[1]-S[1],elb[0]-S[0])-Math.atan2(m.elb[1]-m.piv[1],m.elb[0]-m.piv[0]);
+ const a2=Math.atan2(tip[1]-elb[1],tip[0]-elb[0])-Math.atan2(m.tip[1]-m.elb[1],m.tip[0]-m.elb[0]);
+ const draw=(img,ox,oy,px,py,ang)=>{if(!img.complete)return;x.save();x.translate(px,py);x.rotate(ang);
+  x.drawImage(img,(ox+img.width/2)*s-img.width*s*m.wm/2,oy*s,img.width*s*m.wm,img.height*s);x.restore();};
+ draw(P[m.u],m.off[0]-m.piv[0],m.off[1]-m.piv[1],S[0],S[1],a1);
+ draw(P[m.l],m.off[0]-m.elb[0],m.off[1]+m.j-45-m.elb[1],elb[0],elb[1],a2);
+ return{tip,elb,S,a2};}
+
+// Dedicated oriented hand sprites over the painted hand: grip (handshake),
+// flat (high-five/clap palms), open (celebrate/cheer). Oriented to forearm.
+function hand(tip,ang,type,k,flip=1){x.save();x.translate(tip[0],tip[1]);
+ x.rotate(type==='flat'?0:type==='open'?ang*.25:ang);x.scale(flip*k,k);
+ x.fillStyle='#f2b98a';x.strokeStyle='#8a5a34';x.lineWidth=1.4/k*1.4;
+ const finger=(fx,fy,len,rot,w=4.6)=>{x.save();x.translate(fx,fy);x.rotate(rot);
+  x.beginPath();x.roundRect(-w/2,-len,w,len,w/2);x.fill();x.stroke();x.restore();};
+ if(type==='grip'){x.beginPath();x.ellipse(-4,0,7,10,.3,0,7);x.fill();x.stroke();x.beginPath();x.ellipse(5,2,7,10,-.3,0,7);x.fill();x.stroke();
+  x.lineWidth=1.6;for(let i=0;i<3;i++){x.beginPath();            // finger wrap lines over palm
+   x.arc(-2+i*3,3+i*2,6-i,Math.PI*.15,Math.PI*.95);x.stroke();}
+  finger(7,-4,9,-.8,4.4);}                                      // thumb over top
+ else if(type==='flat'){x.beginPath();x.roundRect(-8,-8,16,18,7);x.fill();x.stroke();
+  for(let i=0;i<4;i++)finger(-6+i*4,-7,13-(i===0||i===3?3:0),(i-1.5)*.07,3.8);
+  finger(9,2,9,-.8,4.2);}
+ else{x.beginPath();x.ellipse(0,3,9,10,0,0,7);x.fill();x.stroke();
+  for(let i=0;i<4;i++)finger(-7+i*4.6,-4,14-(i===0||i===3?3:0),(i-1.5)*.22,4);
+  finger(9,4,10,-1,4.4);}
+ x.restore();}
+function cap(S,k,coat){x.fillStyle=coat;x.beginPath();x.ellipse(S[0],S[1]+2,6*k,8*k,0,0,7);x.fill();
+ x.strokeStyle='rgba(60,30,15,.45)';x.lineWidth=1.2;x.stroke();}
+function restTip(C,m,cx,ground,h){const s=h/C.H;return[cx+(m.tip[0]-C.W/2)*s*C.xf,ground-h+m.tip[1]*s];}
+function char(C,cx,ground,h,tg={},hands={}){const s=h/C.H,out={},k=h/232,coat=C===H?'#9c3a26':'#2456a6';
+ x.fillStyle='rgba(60,40,20,.25)';x.beginPath();x.ellipse(cx,ground+4,h*.20,7,0,0,7);x.fill();
+ const img=P[C.torso[0]];
+ if(img.complete)x.drawImage(img,cx+(C.torso[1]-C.W/2)*s*C.xf,ground-h,img.width*s*C.xf,img.height*s);
+ for(const k2 of['legL','legR']){out[k2]=limb(C,C[k2],cx,ground,h,tg[k2]||restTip(C,C[k2],cx,ground,h));
+  const f=P[(C===H?'h-':'w-')+k2+'-foot'],m=C[k2],tip=out[k2].tip; // shoe counter-rotated flat in stance
+  if(f.complete){x.save();x.translate(tip[0],tip[1]);
+   x.rotate(tip[1]>=ground-3?0:-.28);
+   x.drawImage(f,(m.off[0]-m.tip[0])*s*C.xf,(C===H?-95:-100)*s,f.width*s*C.xf,f.height*s);x.restore();}}
+ for(const k2 of['armL','armR']){const m=C[k2];
+  out[k2]=limb(C,m,cx,ground,h,tg[k2]||restTip(C,m,cx,ground,h));
+  if(hands[k2])hand(out[k2].tip,out[k2].a2,hands[k2],k*1.45*(C===W?.95:1),k2==='armL'?-1:1);}
+ return out;}
+// Gait: stance foot target is fixed in world space while the body translates past it
+// (relative offset cancels body speed exactly); swing foot arcs forward with lift.
+function gait(cx,ground,dir,stride,phase,lift){const feet={};
+ for(const[k,off]of[['legL',0],['legR',.5]]){const p=(phase+off)%1;let rel,y=ground;
+  if(p<.5)rel=lerp(stride/2,-stride/2,p*2);            // stance: planted
+  else{const u=(p-.5)*2;rel=lerp(-stride/2,stride/2,u);y=ground-Math.sin(u*Math.PI)*lift;}
+  feet[k]={target:[cx+dir*rel,y],planted:p<.5};}
+ return feet;}
+function lips(cx,cy,w,open){const ih=open*w*.40; // lips + jaw drop, aligned on painted mouth
+ x.fillStyle='#6e241c';x.beginPath();x.ellipse(cx,cy+ih/2,w/2,Math.max(1.5,ih/2+1),0,0,7);x.fill();
+ if(open>.25){x.fillStyle='#d97b6c';x.beginPath();x.ellipse(cx,cy+ih-2,w*.26,ih*.22,0,0,7);x.fill();}
+ x.strokeStyle='#a34a3e';x.lineWidth=Math.max(2.5,w*.07);x.lineCap='round';
+ x.beginPath();x.moveTo(cx-w/2,cy);x.quadraticCurveTo(cx-w*.18,cy-w*.13,cx,cy-w*.05);
+ x.quadraticCurveTo(cx+w*.18,cy-w*.13,cx+w/2,cy);x.stroke();                 // upper lip
+ x.beginPath();x.moveTo(cx-w/2,cy+ih*.55);x.quadraticCurveTo(cx,cy+ih+w*.16,cx+w/2,cy+ih*.55);x.stroke();} // lower lip
+function caption(t){x.fillStyle='#2b2118';x.fillRect(0,800,390,44);x.fillStyle='#fff';
+ x.font='16px system-ui';x.textAlign='center';x.fillText(t,195,828);}
+function strip(){ // prod options fully uncovered (scaled, end ~542); taller reserved strip
+ if(prod.complete)x.drawImage(prod,0,0,390,650,30,0,330,550);
+ x.fillStyle='#f3e8d2';x.fillRect(0,550,390,250);x.strokeStyle='#c9a86a';x.strokeRect(0,550,390,250);}
+let marks=[]; // measured palm/foot markers, evidence only (?measure=1)
+function measure(){if(!q.has('measure'))return;x.font='bold 12px system-ui';x.textAlign='left';
+ for(const m of marks){x.strokeStyle='#d40000';x.lineWidth=2;
+  for(const p of m.pts){x.beginPath();x.arc(p[0],p[1],6,0,7);x.stroke();
+   x.beginPath();x.moveTo(p[0]-8,p[1]);x.lineTo(p[0]+8,p[1]);x.moveTo(p[0],p[1]-8);x.lineTo(p[0],p[1]+8);x.stroke();}
+  if(m.pts.length>1){x.beginPath();x.moveTo(...m.pts[0]);x.lineTo(...m.pts[1]);x.stroke();}
+  x.fillStyle='#d40000';x.fillText(m.label,m.at[0],m.at[1]);}}
+let start=performance.now(),paused=q.has('t'),pauseAt=q.has('t')?+q.get('t')*1000:0;
+function frame(now){requestAnimationFrame(frame);
+ let t=((paused?pauseAt:now-start)/1000)%12;
+ if(document.getElementById('rm').checked)t=1;
+ x.clearRect(0,0,390,844);marks=[];let beat='',state={};
+ if(t<2.5){beat='Bench — seated, mugs in hands';
+  if(bench.complete)x.drawImage(bench,180,0,1080,1600,0,90,390,710);
+  x.fillStyle='#f7f0e2';x.fillRect(0,0,390,90);x.fillStyle='#2b2118';
+  x.font='bold 20px system-ui';x.textAlign='center';x.fillText('Painted A',195,50);
+  caption('Holmes: Hey kids! Ready for a case?');}
+ else{strip();const g=788,hh=212; // Holmes full strip height, Watson 0.75x
+  if(t<5){beat='Walk in — knees, elbows, foot plants';const e=t-2.5;
+   const mk=(C,cx0,dir,stride,h)=>{const speed=stride/.45,cx=cx0+dir*speed*e,drop=C===W?9:6;
+    const f=gait(cx,g,dir,stride,e/.9,h*.045),sw=Math.sin(e/.9*2*Math.PI)*stride*.7;
+    const r=char(C,cx,g+drop,h,{legL:f.legL.target,legR:f.legR.target,
+     armL:[restTip(C,C.armL,cx,g+drop,h)[0]+dir*sw,restTip(C,C.armL,cx,g+drop,h)[1]-6],
+     armR:[restTip(C,C.armR,cx,g+drop,h)[0]-dir*sw,restTip(C,C.armR,cx,g+drop,h)[1]-6]});
+    return{cx,f,r};};
+   const a=mk(H,55,1,18,hh),b=mk(W,335,-1,14,hh*.75);
+   state={holmesCx:+a.cx.toFixed(1),watsonCx:+b.cx.toFixed(1),
+    feet:{hL:a.r.legL.tip.map(v=>+v.toFixed(1)),hR:a.r.legR.tip.map(v=>+v.toFixed(1)),
+          wL:b.r.legL.tip.map(v=>+v.toFixed(1)),wR:b.r.legR.tip.map(v=>+v.toFixed(1))},
+    planted:{hL:a.f.legL.planted,hR:a.f.legR.planted,wL:b.f.legL.planted,wR:b.f.legR.planted}};
+   marks=[{pts:[a.r.legL.tip],label:'H footL x='+state.feet.hL[0]+(a.f.legL.planted?' PLANTED':''),at:[8,572]},
+          {pts:[a.r.legR.tip],label:'H footR x='+state.feet.hR[0]+(a.f.legR.planted?' PLANTED':''),at:[8,588]}];
+   caption('Watson: Let us find the clues!');}
+  else if(t<6.5){beat='Handshake — palms meet (pump keeps contact)';
+   const target=[204,668+Math.sin((t-5)*9)*6]; // one shared target: both palms solved onto it
+   const a=char(H,132,g,hh,{armR:target},{armR:'grip'}),b=char(W,272,g,hh*.75,{armL:target},{armL:'grip'});
+   const d=dist(a.armR.tip,b.armL.tip);state={palmDelta:+d.toFixed(2),target};
+   marks=[{pts:[a.armR.tip,b.armL.tip],label:'palm Δ '+d.toFixed(1)+'px',at:[150,600]}];
+   caption('Holmes: Good to see you, Watson!');}
+  else if(t<8.5){beat='Talk — lips + jaw close-up';const osc=.15+Math.abs(Math.sin(t*11))*.85;
+   const hOpen=t<7.5?osc:.04,wOpen=t<7.5?.04:osc,hs=240/460,ws=180/430;
+   if(P['h-torso'].complete)x.drawImage(P['h-torso'],20,0,362,460,8,552,362*hs,240);
+   if(P['h-jaw'].complete)x.drawImage(P['h-jaw'],8+(120-20)*hs,552+322*hs+hOpen*4,165*hs,108*hs);
+   lips(8+(201-20)*hs,552+332*hs,17,hOpen);              // Holmes mouth (201,332) in torso
+   if(P['w-torso'].complete)x.drawImage(P['w-torso'],70,0,385,430,218,612,385*ws,180);
+   if(P['w-jaw'].complete)x.drawImage(P['w-jaw'],218+(170-70)*ws,612+334*ws+wOpen*5,190*ws,78*ws);
+   lips(218+(262-70)*ws,612+340*ws,15,wOpen);            // Watson mouth below moustache
+   state={hOpen:+hOpen.toFixed(2),wOpen:+wOpen.toFixed(2)};
+   caption(t<7.5?'Holmes: Which flag belongs to Tunisia?':'Watson: Let me think, Holmes!');}
+  else if(t<9.5){beat='High-five — palms meet';const hop=Math.abs(Math.sin((t-8.5)*Math.PI))*16;
+   const target=[198,630-hop];
+   const a=char(H,128,g,hh,{armR:target},{armR:'flat'}),b=char(W,252,g-hop,hh*.75,{armL:target,
+    legL:[216,g-hop+8],legR:[264,g-hop+8]},{armL:'flat'});
+   const d=dist(a.armR.tip,b.armL.tip);state={palmDelta:+d.toFixed(2),target};
+   marks=[{pts:[a.armR.tip,b.armL.tip],label:'palm Δ '+d.toFixed(1)+'px',at:[150,580]}];
+   caption('Watson: We did it!');}
+  else if(t<10.5){beat='Clap — palms meet each cycle';
+   const k=Math.abs(Math.sin(t*7)),spread=lerp(1,30,k); // spread 2px at contact
+   const a=char(H,118,g,hh,{armL:[118-spread,655],armR:[118+spread,655]},{armL:'flat',armR:'flat'});
+   const b=char(W,278,g,hh*.75,{armL:[278-spread*.8,702],armR:[278+spread*.8,702]},{armL:'flat',armR:'flat'});
+   const d1=dist(a.armL.tip,a.armR.tip),d2=dist(b.armL.tip,b.armR.tip);
+   state={clapDeltaH:+d1.toFixed(2),clapDeltaW:+d2.toFixed(2),spread:+spread.toFixed(1)};
+   marks=[{pts:[a.armL.tip,a.armR.tip],label:'H palm Δ '+d1.toFixed(1)+'px',at:[60,600]},
+          {pts:[b.armL.tip,b.armR.tip],label:'W palm Δ '+d2.toFixed(1)+'px',at:[240,600]}];
+   caption('Holmes: Brilliant work!');}
+  else if(t<11.3){beat='Celebrate';const j=Math.abs(Math.sin((t-10.5)*9))*22;
+   char(H,118,g-j,hh*.92,{armL:[58,596-j],armR:[178,596-j],legL:[96,g-j+10],legR:[142,g-j+10]},{armL:'open',armR:'open'});
+   char(W,278,g-j*.7,hh*.75,{armL:[240,640-j*.7],armR:[316,640-j*.7]},{armL:'open',armR:'open'});
+   caption('Both: Case solved!');}
+  else{beat='Cheer up';const wv=Math.sin(t*10)*14;
+   char(H,118,g,hh,{armR:[168+wv,596]},{armR:'open'});
+   char(W,278,g,hh*.75,{armL:[232-wv,636]},{armL:'open'});
+   caption('Watson: Good try — next clue!');}}
+ measure();window.__state={t:+t.toFixed(3),beat,...state};
+ document.getElementById('beat').textContent=beat;}
+requestAnimationFrame(frame);
+const playBtn=document.getElementById('play');if(paused)playBtn.textContent='Play';
+playBtn.onclick=e=>{if(paused){start=performance.now()-pauseAt;paused=false;e.target.textContent='Pause'}
+ else{pauseAt=performance.now()-start;paused=true;e.target.textContent='Play'}};
+document.getElementById('replay').onclick=()=>{start=performance.now();paused=false;playBtn.textContent='Pause'};
+</script>

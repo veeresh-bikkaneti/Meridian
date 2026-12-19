@@ -1,0 +1,1441 @@
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { transform } from "lightningcss";
+import ts from "typescript";
+const here = dirname(fileURLToPath(import.meta.url));
+const read = (f: string) => readFileSync(join(here, f), "utf8");
+/** Static guards for motion/voice/layout invariants that unit
+ * logic cannot see (FW-09.10): walk is legs+knees+feet, never
+ * bob-only; reduced motion stills the pair; expedition pair sits
+ * in a reserved strip (map shrinks, summary dialog reserves it);
+ * one voice via claimVoice. */
+
+/** Finite-motion guard (edge P1.2 cure): real CSS parser
+ * (lightningcss, already a direct dependency) instead of regex.
+ * Scope, honestly: this proves every animation/transition span
+ * <5s for each selector (same selector merged in cascade order,
+ * pseudo-stripped variants merged too) in the pair stylesheet.
+ * It does NOT prove cross-selector co-match combinations (two
+ * different selectors matching one element in the real DOM) or
+ * WAAPI/inline-style motion; those residuals are ticketed in
+ * docs/branch-status/feat-pair-drawings-and-endings.md, not
+ * claimed closed here. Unresolvable timing (var/env/attr/unparsed
+ * animation or transition declarations) fails closed. */
+type Decl = { property: string; value: unknown; important: boolean };
+type CssRule = { selectors: string[]; decls: Map<string, string>; raw: Decl[]; order: number; conditional: boolean };
+const rec = (v: unknown): Record<string, unknown> =>
+  (typeof v === "object" && v !== null ? v : {}) as Record<string, unknown>;
+const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+const str = (v: unknown): string => (typeof v === "string" ? v : "");
+function selectorText(sel: unknown): string {
+  return arr(sel).map((c) => {
+    const o = rec(c);
+    switch (o.type) {
+      case "class": return `.${str(o.name)}`;
+      case "id": return `#${str(o.name)}`;
+      case "type": return str(o.name);
+      case "universal": return "*";
+      case "nesting": return "&";
+      case "attribute": {
+        const op = rec(o.operation);
+        return op.operator === "equal" ? `[${str(o.name)}="${str(op.value)}"]` : `[${str(o.name)}]`;
+      }
+      case "pseudo-class": return `:${str(o.kind)}`;
+      case "pseudo-element": return `::${str(o.kind)}`;
+      case "combinator":
+        return o.value === "descendant" ? " " : o.value === "child" ? " > "
+          : o.value === "next-sibling" ? " + " : " ~ ";
+      default: return "";
+    }
+  }).join("").trim();
+}
+function parseCssRules(cssText: string): CssRule[] {
+  const rules: CssRule[] = [];
+  let order = 0;
+  // Style rules nested in a conditional group (@media/@supports/
+  // @container/@layer/...) are visited flat, indistinguishable from
+  // top-level rules — record their locations when the group rule is
+  // visited (groups visit before their children) so a pin can tell
+  // an unconditional rule from one behind a never-matching query.
+  const conditionalLocs = new Set<string>();
+  const locKey = (loc: unknown): string => {
+    const l = rec(loc);
+    return `${String(l.line)}:${String(l.column)}`;
+  };
+  const markConditional = (inner: unknown): void => {
+    for (const r of arr(inner)) {
+      const o = rec(r);
+      conditionalLocs.add(locKey(rec(o.value).loc));
+      markConditional(rec(o.value).rules);
+    }
+  };
+  const push = (selectors: string[], block: unknown, conditional = false) => {
+    const b = rec(block);
+    const raw: Decl[] = [
+      ...arr(b.declarations).map((d) => ({ ...rec(d), important: false }) as Decl),
+      ...arr(b.importantDeclarations).map((d) => ({ ...rec(d), important: true }) as Decl),
+    ];
+    const decls = new Map<string, string>();
+    for (const d of raw) {
+      if (d.property === "animation") {
+        decls.set("animation", arr(d.value).map((a) => str(rec(rec(a).name).value) || "none").join(","));
+      }
+    }
+    rules.push({ selectors, decls, raw, order: order++, conditional });
+  };
+  // Throws on invalid CSS: fail closed, never silently skip.
+  transform({
+    filename: "pair-guards.css",
+    code: Buffer.from(cssText),
+    visitor: {
+      Rule(rule) {
+        const r = rec(rule);
+        const v = rec(r.value);
+        if (["media", "supports", "container", "layer-block", "starting-style", "scope"].includes(str(r.type))) {
+          markConditional(v.rules);
+        } else if (r.type === "style") {
+          push(arr(v.selectors).map(selectorText), v.declarations, conditionalLocs.has(locKey(v.loc)));
+        } else if (r.type === "nested-declarations") push([`&nested-${order}`], v.declarations);
+        // @media/@supports/@layer/@container style rules are visited
+        // as their own style rules; @keyframes bodies hold no element
+        // animation (a keyframes named "infinite" is a name, not a
+        // count) and are not element rules.
+      },
+    },
+  });
+  return rules;
+}
+/** Parser-based @import list (edge 7859365437 P1.2): lightningcss
+ * normalises every spelling (no-space, comment-separated,
+ * uppercase @IMPORT) to the same url, so no regex evasion.
+ * Throws on invalid CSS: caller fails closed. */
+function cssImports(cssText: string): string[] {
+  const urls: string[] = [];
+  transform({
+    filename: "pair-guards.css",
+    code: Buffer.from(cssText),
+    visitor: {
+      Rule(rule) {
+        const r = rec(rule);
+        if (r.type === "import") urls.push(str(rec(r.value).url));
+      },
+    },
+  });
+  return urls;
+}
+/** Named focus-landing SMOKE pin (edge 7858702006 P1.2 cure).
+ * Proves exactly this, no more: one intrinsic <div> in PairHost's
+ * returned JSX binds ref/role/aria-label/tabIndex/pair-host class
+ * (allowlisted attrs only — no spread/hidden/aria-hidden/inert/
+ * inline style/id/custom component; className value is literal
+ * pair-* tokens plus the displayMoment suffix), detective.css has
+ * an unconditional .pair-host:focus rule whose same-selector
+ * cascade outline is visible, and NO rule in ANY src stylesheet
+ * whose last compound could match that div (pair-host class,
+ * div/universal/pseudo-only, host attr selectors, & nesting,
+ * :is/:where/:has/:not; element/attribute names matched
+ * case-insensitively, as HTML does) declares an enumerated
+ * ring/visibility kill: outline none/hidden/<1px/non-px-width/
+ * alpha<50%, outline-color or color alpha<50%, outline-offset
+ * >16px or non-px, visibility hidden, opacity <50%, overflow
+ * hidden/clip/scroll/auto, width/height/max-* <=1px or <=1%,
+ * display none/contents,
+ * content-visibility hidden, all:*, clip-path/filter/mask other
+ * than none, any transform/translate/scale, zoom <0.5,
+ * width/height/max-width/max-height 0, rotate, legacy clip,
+ * size/paint containment, mask-border, opacity <50%, zoom <1,
+ * outline width <1px, any @import not provably scanned (parser-
+ * based: only a relative import resolving to a sheet in this
+ * scan, plus the named tailwindcss generated-CSS residual in
+ * styles.css), or an unparsed/var() form of those (fail closed).
+ * Host class tokens are bound to the shipped set (pair-host,
+ * pair-host-still, pair-host-<moment>; one shared set for binding
+ * and suspect()), so an arbitrary pair-host-foo token — or the
+ * literal pair-host- template fragment — cannot smuggle an
+ * unscanned class; .pair-host- rules are kill-scanned anyway.
+ * Class values are enumerated whole (finite displayMoment, cap
+ * fail-closed) and tokenized on HTML ASCII whitespace only, so
+ * composition adjacency (nested/conditional/paren/||/&&-wrapped
+ * template glued outside its substitution) and NBSP/VT/U+2028
+ * pseudo-boundaries stay one glued, unbound token. An && left
+ * enumerates the closed falsy-string set (""/false/null/
+ * undefined/0/NaN) it stringifies to inside a template, unless
+ * provably a truthy literal; the && return is cap-checked.
+ * It does NOT prove cascade-effective visibility in a browser:
+ * generated/Tailwind CSS, keyframe/WAAPI outline animation,
+ * conditional-render false branches, mount-wrapper ancestors,
+ * shadow DOM, forced-colors/UA overrides, and the executed
+ * computed-outline/activeElement/SR journey stay residuals
+ * (TD-04.6 (k)) and third-party proof. Returns failure or null. */
+function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string[] = [],
+  sheetPaths: string[] = []): string | null {
+  // Single shared host-class set (edge 7859812400 P1.1): binding
+  // and suspect() must never drift. The displayMoment template
+  // fragment "pair-host-" is NOT a host class and NOT a bound
+  // token; it is allowed only glued to ${displayMoment} below.
+  const moments = ["open", "question", "correct", "wrong", "finished", "unsolved"];
+  const hostClasses = new Set(["pair-host", "pair-host-still",
+    ...moments.map((m) => `pair-host-${m}`)]);
+  const file = ts.createSourceFile("pair-host.tsx", hostSrc, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  // Adjacency-sound (edge 7860461820 P1.1): enumerate every class
+  // string the expression can produce instead of flattening
+  // fragments, so a wrapped template glued outside its substitution
+  // stays one glued token. displayMoment is finite; any unknown
+  // value or >64 combinations fails closed (null).
+  const classValues = (node: ts.Expression): string[] | null => {
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return [node.text];
+    if (ts.isIdentifier(node)) return node.text === "displayMoment" ? moments : null;
+    if (ts.isTemplateExpression(node)) {
+      let values = [node.head.text];
+      for (const span of node.templateSpans) {
+        const sub = classValues(span.expression);
+        if (sub === null || values.length * sub.length > 64) return null;
+        values = values.flatMap((v) => sub.map((s) => v + s + span.literal.text));
+      }
+      return values;
+    }
+    if (ts.isConditionalExpression(node)) {
+      const a = classValues(node.whenTrue);
+      const b = classValues(node.whenFalse);
+      return a === null || b === null || a.length + b.length > 64 ? null : [...a, ...b];
+    }
+    if (ts.isBinaryExpression(node)
+      && [ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken].includes(node.operatorToken.kind)) {
+      // `a || b` can return either side. `a && b` returns a when
+      // falsy, and inside a template that falsy left stringifies
+      // (edge 7860717351 P1.1): the closed falsy-string set is
+      // ""/false/null/undefined/0/NaN (0n/-0 stringify "0" too).
+      // Only a provably-truthy literal left skips the set; every
+      // other left (bool var, !flag, unknown, call) enumerates it.
+      const right = classValues(node.right);
+      if (right === null) return null;
+      if (node.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) {
+        const l = node.left;
+        const truthyLiteral = l.kind === ts.SyntaxKind.TrueKeyword
+          || ((ts.isStringLiteral(l) || ts.isNoSubstitutionTemplateLiteral(l)) && l.text !== "");
+        // "[object HTMLAllCollection]" is document.all, the one
+        // falsy object; every other falsy value is a primitive above.
+        const falsy = truthyLiteral ? []
+          : ["", "false", "null", "undefined", "0", "NaN", "[object HTMLAllCollection]"];
+        return falsy.length + right.length > 64 ? null : [...falsy, ...right];
+      }
+      const left = classValues(node.left);
+      return left === null || left.length + right.length > 64 ? null : [...left, ...right];
+    }
+    if (ts.isParenthesizedExpression(node)) return classValues(node.expression);
+    return null;
+  };
+  const isBound = (node: ts.JsxOpeningElement | ts.JsxSelfClosingElement): boolean => {
+    if (node.tagName.getText() !== "div") return false;
+    const allowed = new Set(["ref", "role", "tabIndex", "aria-label", "className",
+      "data-testid", "data-moment", "data-surface", "data-speaking", "data-motion-live"]);
+    const attrs = new Map<string, ts.JsxAttribute>();
+    for (const a of node.attributes.properties) {
+      if (ts.isJsxSpreadAttribute(a) || !allowed.has(a.name.getText())) return false;
+      attrs.set(a.name.getText(), a);
+    }
+    const literal = (name: string): string | null => {
+      const init = attrs.get(name)?.initializer;
+      return init && ts.isStringLiteral(init) ? init.text : null;
+    };
+    const expr = (name: string): ts.Expression | null => {
+      const init = attrs.get(name)?.initializer;
+      return init && ts.isJsxExpression(init) ? init.expression ?? null : null;
+    };
+    const ref = expr("ref");
+    const tab = expr("tabIndex");
+    const clsExpr = expr("className");
+    const values = literal("className") !== null
+      ? [literal("className") as string]
+      : clsExpr !== null ? classValues(clsExpr) : null;
+    // HTML class tokens split only on ASCII whitespace; JS \s also
+    // splits NBSP/VT/U+2028, which the browser keeps glued.
+    const clsOk = values !== null && values.every((v) => {
+      const tokens = v.split(/[\t\n\f\r ]+/).filter(Boolean);
+      return tokens.includes("pair-host") && tokens.every((t) => hostClasses.has(t));
+    });
+    return ref !== null && ts.isIdentifier(ref) && ref.text === "hostRef"
+      && literal("role") === "group"
+      && literal("aria-label") === "Holmes and Watson"
+      && tab !== null && ts.isPrefixUnaryExpression(tab)
+      && tab.operator === ts.SyntaxKind.MinusToken
+      && ts.isNumericLiteral(tab.operand) && tab.operand.text === "1"
+      && clsOk;
+  };
+  let bound = 0;
+  const scanReturned = (node: ts.Node): void => {
+    if (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) return;
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && isBound(node)) bound++;
+    ts.forEachChild(node, scanReturned);
+  };
+  const scanPairHost = (node: ts.Node): void => {
+    if (ts.isFunctionDeclaration(node) && node.name?.text === "PairHost" && node.body) {
+      const scanBody = (n: ts.Node): void => {
+        if (n !== node.body && (ts.isArrowFunction(n) || ts.isFunctionExpression(n)
+          || ts.isFunctionDeclaration(n))) return;
+        if (ts.isReturnStatement(n) && n.expression) scanReturned(n.expression);
+        ts.forEachChild(n, scanBody);
+      };
+      scanBody(node.body);
+      return;
+    }
+    ts.forEachChild(node, scanPairHost);
+  };
+  scanPairHost(file);
+  if (bound !== 1) return `expected exactly one returned JSX div binding ref/role/label/tabIndex/pair-host, found ${bound}`;
+  const killProps = new Set(["outline", "outline-style", "outline-width", "outline-color",
+    "outline-offset", "color", "visibility", "opacity", "display", "all", "content-visibility",
+    "clip-path", "clip", "contain", "rotate", "transform", "filter", "translate", "scale",
+    "mask", "mask-image", "mask-border", "mask-border-source",
+    "width", "height", "max-width", "max-height", "overflow", "overflow-x", "overflow-y"]);
+  const alphaZero = (v: unknown): boolean => typeof rec(v).alpha === "number" && (rec(v).alpha as number) < 0.5; // alpha <50% (0.01 near-miss, edge P2)
+  // Sub-1px outline is a near-miss kill (0.01px ring); thin/
+  // medium/thick keywords are >=1px. Unknown units fail closed.
+  const widthTooThin = (w: unknown): boolean => {
+    const o = rec(w);
+    if (["thin", "medium", "thick"].includes(str(o.type))) return false;
+    if (o.type !== "length") return true;
+    const len = rec(rec(o.value).value);
+    // px only: em/rem width rides on font-size, which a suspect
+    // rule can shrink, so the 16px assumption fails closed (P2).
+    return len.unit !== "px" || !Number.isFinite(Number(len.value)) || Number(len.value) < 1;
+  };
+  const killReason = (d: Decl): string | null => {
+    const v = rec(d.value);
+    if (d.property === "unparsed") {
+      const id = str(rec(v.propertyId).property);
+      if (!killProps.has(id)) return null;
+      // One provably-visible shape passes: outline shorthand with
+      // a visible style + nonzero width in the token stream (the
+      // global :focus-visible ring; its var() colour resolving
+      // transparent stays a TD-04.6 (k) residual).
+      const toks = arr(v.value).map(rec);
+      const idents = toks.map((t) => str(rec(t.value).value));
+      // Width check applies here too (edge 7860212971 P1.2):
+      // every length token must be px >= 1, same floor as
+      // widthTooThin — 0.01px / 0.1em var() outlines fail closed.
+      const lens = toks.filter((t) => t.type === "length");
+      const visibleOutline = id === "outline"
+        && idents.some((i) => ["solid", "dashed", "dotted", "double"].includes(i))
+        && !idents.some((i) => ["none", "hidden", "transparent"].includes(i))
+        && lens.length > 0
+        && lens.every((t) => rec(t.value).unit === "px"
+          && Number.isFinite(Number(rec(t.value).value))
+          && Number(rec(t.value).value) >= 1);
+      return visibleOutline ? null : `unparsed/var() ${id} fails closed`;
+    }
+    if (d.property === "custom") {
+      const name = str(v.name);
+      if (name === "outline-offset") {
+        for (const t of arr(v.value)) {
+          const tok = rec(t);
+          if (tok.type !== "length") return "non-length outline-offset fails closed";
+          const len = rec(tok.value);
+          if (len.unit !== "px" || !Number.isFinite(Number(len.value)) || Math.abs(Number(len.value)) > 16) return "outline-offset pushes ring off the host (non-px fails closed)";
+        }
+        return null;
+      }
+      if (name === "content-visibility"
+        && arr(v.value).some((t) => str(rec(rec(t).value).value) === "hidden")) {
+        return "content-visibility:hidden hides the host";
+      }
+      if (name === "zoom") {
+        const tok = rec(arr(v.value)[0]);
+        const num = rec(tok.value);
+        // zoom parses as a custom property; only a plain number
+        // >= 1 is provably not a shrink kill (0.5 halves the host).
+        return tok.type === "token" && num.type === "number" && Number(num.value) >= 1
+          ? null : "zoom shrinks the host (or unparsed zoom fails closed)";
+      }
+      if (name === "contain" || name === "clip") {
+        const idents = arr(v.value).map((t) => str(rec(rec(t).value).value)).filter(Boolean);
+        const benign = name === "clip"
+          ? idents.length === 1 && idents[0] === "auto"
+          : idents.length > 0 && idents.every((i) => ["none", "layout", "style"].includes(i));
+        return benign ? null : `${name} can clip/collapse the host (or unparsed form fails closed)`;
+      }
+      return killProps.has(name) ? `custom-form ${name} fails closed` : null;
+    }
+    switch (d.property) {
+      case "all": return "all:* resets the ring";
+      case "outline": {
+        const style = str(rec(v.style).value);
+        if (style === "none" || style === "hidden" || widthTooThin(v.width) || alphaZero(v.color)) {
+          return "outline shorthand kills the ring";
+        }
+        return null;
+      }
+      case "outline-style":
+        return ["none", "hidden"].includes(str(v.value)) ? "outline-style kills the ring" : null;
+      case "outline-width": return widthTooThin(d.value) ? "outline-width <1px kills the ring" : null;
+      case "outline-color": return alphaZero(d.value) ? "transparent outline-color kills the ring" : null;
+      case "color": return alphaZero(d.value) ? "transparent color kills the currentColor ring" : null;
+      case "visibility":
+        return ["hidden", "collapse"].includes(str(d.value)) ? "visibility hides the host" : null;
+      case "opacity":
+        return typeof d.value === "number" && d.value < 0.5
+          ? "opacity <50% fades the host/ring" : null;
+      case "clip-path":
+        return v.type === "none" ? null : "clip-path can clip the host away";
+      case "transform":
+        // lightningcss parses transform:none as an empty list; any
+        // actual transform on a suspect rule fails closed (scale /
+        // translate kills are indistinguishable cheaply from benign).
+        return Array.isArray(d.value) && d.value.length === 0
+          ? null : "transform on a suspect rule fails closed";
+      case "filter":
+        return v.type === "none" ? null : "filter can fade/blur the host away";
+      case "rotate":
+        return d.value === "none" ? null : "rotate can turn the host/ring away";
+      case "mask-border":
+      case "mask-border-source": {
+        const src = d.property === "mask-border" ? rec(v.source) : v;
+        return src.type === "none" ? null : "mask-border can mask the host away";
+      }
+      case "translate":
+      case "scale":
+        return d.value === "none" ? null : `${d.property} can move/shrink the host away`;
+      case "mask":
+      case "mask-image": {
+        const benign = arr(d.value).every((m) => {
+          const o = rec(m);
+          return o.type === "none" || rec(o.image).type === "none";
+        });
+        return benign ? null : "mask can mask the host away";
+      }
+      case "width":
+      case "height":
+      case "max-width":
+      case "max-height": {
+        const inner = rec(v.value);
+        const dim = rec(inner.value);
+        const tinySize = v.type === "length-percentage"
+          && ((inner.type === "dimension" && (Number(dim.value) === 0
+              || (dim.unit === "px" && Number(dim.value) <= 1)))
+            || (inner.type === "percentage" && Number(inner.value) <= 0.01));
+        return tinySize ? `${d.property} <=1px/1% collapses the host box` : null;
+      }
+      case "overflow":
+      case "overflow-x":
+      case "overflow-y": {
+        const vals = d.property === "overflow" ? [str(v.x), str(v.y)] : [str(d.value)];
+        return vals.some((x) => ["hidden", "clip", "scroll", "auto"].includes(x))
+          ? "overflow clips the host/ring" : null;
+      }
+      case "display": {
+        const s = JSON.stringify(d.value);
+        return s.includes('"none"') || s.includes('"contents"') ? "display removes the host box" : null;
+      }
+      default: return null;
+    }
+  };
+  const suspect = (sel: string): boolean => {
+    // Last compound: split on combinators outside []/quotes, so a
+    // quoted attr value with spaces ([aria-label="Holmes and
+    // Watson"]) is not torn into fake compounds.
+    const compounds: string[] = [];
+    let cur = "";
+    let depth = 0;
+    let quote = "";
+    for (const ch of sel) {
+      if (quote) { cur += ch; if (ch === quote) quote = ""; continue; }
+      if (ch === '"' || ch === "'") { quote = ch; cur += ch; continue; }
+      if (ch === "[") depth++;
+      if (ch === "]") depth--;
+      if (depth === 0 && /[\s>+~]/.test(ch)) {
+        if (cur) compounds.push(cur);
+        cur = "";
+        continue;
+      }
+      cur += ch;
+    }
+    if (cur) compounds.push(cur);
+    const last = compounds.pop() ?? "";
+    if (last.includes("&") || last.includes("\\")) return true; // escaped ident could name the host
+    // Host classes are pinned pair-* only and it carries no id:
+    // a last compound naming another class/id cannot match it.
+    const classes = [...last.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
+    // Host-carriable classes only (child classes like
+    // pair-host-hear cannot match the host div; a future
+    // PairMoment value is a TD-04.6 (k) residual). The fragment
+    // class .pair-host- is suspect too, defence in depth: if it
+    // ever reached the DOM its kill rules are still scanned.
+    if (classes.some((c) => hostClasses.has(c) || c === "pair-host-")) return true;
+    if (classes.length > 0 || /#[\w-]/.test(last)) return false;
+    // HTML element/attribute/pseudo names are case-insensitive
+    // (edge 7859127509 P1.2): DIV, [DATA-TESTID=...], [CLASS~=...]
+    // all match the host. Class names stay case-sensitive above.
+    // selectorText drops namespaces, so *|DIV arrives as DIV.
+    if (/:(is|where|has|not|matches)\b/i.test(last)) return true;
+    if (/\[(tabindex|class|role|aria-label|data-(testid|moment|surface|speaking|motion-live))/i.test(last)) return true;
+    return /^(div|\*)?(:[a-z-]+(\([^)]*\))?)*$/i.test(last) && !/^:(root|host)\b/i.test(last);
+  };
+  const sheets = [cssText, ...otherCssTexts];
+  const scanned = new Set(sheetPaths);
+  for (const [i, sheet] of sheets.entries()) {
+    // Parser-based @import gate (edge 7859365437 P1.2): an import
+    // passes only if provably scanned — a relative path resolving
+    // (posix, against the importing sheet's src-relative path) to
+    // a sheet in this scan. External/data:/absolute/bare/escaping
+    // imports fail closed. Sole named exception: tailwindcss in
+    // styles.css, the generated-CSS TD-04.6 (k) residual.
+    let imports: string[];
+    try { imports = cssImports(sheet); } catch { return "unparseable stylesheet fails closed"; }
+    for (const url of imports) {
+      if (url === "tailwindcss" && sheetPaths[i] === "styles.css") continue;
+      const from = sheetPaths[i] ?? "";
+      const parts = from.split("/").slice(0, -1);
+      let ok = /^(\.\/|\.\.\/)/.test(url) && !/[?#\\]/.test(url);
+      if (ok) {
+        for (const seg of url.split("/")) {
+          if (seg === "..") { if (parts.length === 0) { ok = false; break; } parts.pop(); }
+          else if (seg !== "." && seg !== "") parts.push(seg);
+        }
+      }
+      if (!ok || !scanned.has(parts.join("/"))) {
+        return `@import "${url}" is not provably scanned`;
+      }
+    }
+    for (const rule of parseCssRules(sheet)) {
+      if (!rule.selectors.some(suspect)) continue;
+      for (const d of rule.raw) {
+        // Overflow blast radius: shipped body:has(...) scroll-lock
+        // is suspect via :has but cannot clip the host ring; only
+        // a selector naming the host can (broad div overflow is a
+        // TD-04.6 (k) residual).
+        if (d.property.startsWith("overflow")
+          && !rule.selectors.some((sel) => /pair-host|\[(class|data-testid|aria-label)/i.test(sel))) continue;
+        const kill = killReason(d);
+        if (kill) return `${kill} (${rule.selectors.join(", ")})`;
+      }
+    }
+  }
+  const focusRules = parseCssRules(cssText)
+    .filter((r) => r.selectors.includes(".pair-host:focus") && !r.conditional);
+  if (focusRules.length === 0) return "no unconditional .pair-host:focus rule";
+  let style: string | null = null;
+  let zero = false;
+  let transparent = false;
+  for (const important of [false, true]) {
+    for (const rule of focusRules) {
+      for (const d of rule.raw.filter((x) => x.important === important)) {
+        const v = rec(d.value);
+        if (d.property === "outline") {
+          style = str(rec(v.style).value) || null;
+          zero = widthTooThin(v.width);
+          transparent = alphaZero(v.color);
+        } else if (d.property === "outline-style") style = str(v.value) || null;
+        else if (d.property === "outline-width") zero = widthTooThin(d.value);
+        else if (d.property === "outline-color") transparent = alphaZero(d.value);
+      }
+    }
+  }
+  if (style === null || style === "none" || style === "hidden" || zero || transparent) {
+    return `effective .pair-host:focus outline is not visible (style=${String(style)}, widthZero=${String(zero)}, transparent=${String(transparent)})`;
+  }
+  return null;
+}
+const timeS = (t: unknown): number => {
+  const o = rec(t);
+  const n = typeof o.value === "number" ? o.value : Number.NaN;
+  return o.type === "milliseconds" ? n / 1000 : n;
+};
+const nameOf = (n: unknown): string => {
+  const o = rec(n);
+  return o.type === "none" ? "none" : str(o.value) || "none";
+};
+/** Effective spans for one merged selector. Declarations apply in
+ * cascade order (all normal in source order, then all !important
+ * in source order): a shorthand resets every longhand list, a
+ * longhand replaces its own list — so longhand-before-shorthand
+ * and !important-shorthand-vs-plain-longhand resolve as browsers
+ * do. Any infinite count, scroll/view timeline, animation-range,
+ * or unparsed (var/env/...) animation/transition declaration
+ * fails wherever it appears, winner or not. */
+function assertMergedFinite(sel: string, decls: Decl[]): number {
+  let names: string[] | null = null;
+  let durations: number[] = []; let delays: number[] = []; let counts: number[] = [];
+  let tProps: string[] | null = null;
+  let tDurations: number[] = []; let tDelays: number[] = [];
+  const ordered = [...decls.filter((d) => !d.important), ...decls.filter((d) => d.important)];
+  for (const d of ordered) {
+    const prop = d.property;
+    if (prop === "unparsed") {
+      const id = str(rec(rec(d.value).propertyId).property);
+      assert.ok(!/^(animation|transition|all\b)/.test(id),
+        `unresolvable ${id} timing (var/env/global keyword): ${sel}`);
+      continue;
+    }
+    if (prop === "all") {
+      assert.ok(!/^(inherit|revert)/.test(str(d.value)), `all:${str(d.value)} could inherit motion: ${sel}`);
+    } else if (prop === "animation") {
+      const list = arr(d.value).map(rec);
+      names = list.map((a) => nameOf(a.name));
+      durations = list.map((a) => timeS(a.duration));
+      delays = list.map((a) => timeS(a.delay));
+      counts = list.map((a) => {
+        const c = rec(a.iterationCount);
+        assert.notEqual(c.type, "infinite", `infinite animation: ${sel}`);
+        return typeof c.value === "number" ? c.value : 1;
+      });
+      for (const a of list) {
+        const tl = str(rec(a.timeline).type);
+        assert.ok(tl === "" || tl === "auto" || tl === "none",
+          `scroll/view animation-timeline is time-unbounded: ${sel}`);
+      }
+    } else if (prop === "animation-name") names = arr(d.value).map(nameOf);
+    else if (prop === "animation-duration") durations = arr(d.value).map(timeS);
+    else if (prop === "animation-delay") delays = arr(d.value).map(timeS);
+    else if (prop === "animation-iteration-count") {
+      counts = arr(d.value).map((c) => {
+        assert.notEqual(rec(c).type, "infinite", `infinite animation-iteration-count: ${sel}`);
+        return typeof rec(c).value === "number" ? (rec(c).value as number) : Number.NaN;
+      });
+    } else if (prop === "animation-timeline") {
+      for (const t of arr(d.value)) {
+        const tl = str(rec(t).type);
+        assert.ok(tl === "auto" || tl === "none", `scroll/view animation-timeline: ${sel}`);
+      }
+    } else if (/^animation-range/.test(prop)) {
+      assert.fail(`animation-range is scroll-driven, time-unbounded: ${sel}`);
+    } else if (prop === "transition") {
+      const list = arr(d.value).map(rec);
+      tProps = list.map((t) => str(rec(t.property).property) || "all");
+      tDurations = list.map((t) => timeS(t.duration));
+      tDelays = list.map((t) => timeS(t.delay));
+    } else if (prop === "transition-property") {
+      tProps = arr(d.value).map((t) => str(rec(t).property) || "all");
+    } else if (prop === "transition-duration") tDurations = arr(d.value).map(timeS);
+    else if (prop === "transition-delay") tDelays = arr(d.value).map(timeS);
+  }
+  let animated = 0;
+  if (names === null) {
+    assert.ok(durations.length === 0 && delays.length === 0 && counts.length === 0,
+      `orphan animation longhand (no shorthand/name in same selector): ${sel}`);
+  } else {
+    names.forEach((name, k) => {
+      if (name === "none") return;
+      const duration = durations[k % Math.max(durations.length, 1)] ?? 0;
+      const delay = delays[k % Math.max(delays.length, 1)] ?? 0;
+      const count = counts[k % Math.max(counts.length, 1)] ?? 1;
+      assert.ok(Number.isFinite(duration) && duration >= 0 && Number.isFinite(delay)
+        && Number.isFinite(count) && count >= 0, `unparseable animation timing: ${sel}`);
+      const span = Math.max(delay, 0) + duration * count;
+      if (span > 0) animated += 1;
+      assert.ok(span < 5, `${sel} animation ${name} spans ${span}s`);
+    });
+  }
+  // transition-property defaults to all: an orphan duration/delay
+  // longhand really applies, so it is bounded too.
+  const props = tProps ?? (tDurations.length || tDelays.length ? ["all"] : []);
+  props.forEach((property, k) => {
+    if (property === "none") return;
+    const duration = tDurations[k % Math.max(tDurations.length, 1)] ?? 0;
+    const delay = tDelays[k % Math.max(tDelays.length, 1)] ?? 0;
+    assert.ok(Number.isFinite(duration) && duration >= 0 && Number.isFinite(delay),
+      `unparseable transition timing: ${sel}`);
+    assert.ok(Math.max(delay, 0) + duration < 5,
+      `${sel} transition ${property} spans ${Math.max(delay, 0) + duration}s`);
+  });
+  return animated;
+}
+/** Finite-motion guard over a stylesheet: rules merged per
+ * selector in source order, then again with pseudo-classes/
+ * elements stripped (`.x` and `.x:hover` co-match one element).
+ * Returns the animated-span count so callers can prove the guard
+ * actually saw animations. */
+const pairSelector = /pair[-_]|detective-(pose|holmes|watson)|SubjectDetective/;
+function assertFiniteCss(cssText: string, pairOnly = false): number {
+  const all = parseCssRules(cssText);
+  const rules = pairOnly
+    ? all.filter((r) => r.selectors.some((sel) => pairSelector.test(sel)))
+        .map((r) => ({ ...r, selectors: r.selectors.filter((sel) => pairSelector.test(sel)) }))
+    : all;
+  const merge = (key: (sel: string) => string): Map<string, Decl[]> => {
+    const merged = new Map<string, Decl[]>();
+    for (const rule of rules) {
+      for (const sel of rule.selectors) {
+        const k = key(sel);
+        merged.set(k, [...(merged.get(k) ?? []), ...rule.raw]);
+      }
+    }
+    return merged;
+  };
+  let animated = 0;
+  for (const [sel, decls] of merge((s) => s)) animated += assertMergedFinite(sel, decls);
+  for (const [sel, decls] of merge((s) => s.replace(/::?[\w-]+(\([^)]*\))?/g, ""))) {
+    assertMergedFinite(sel, decls);
+  }
+  return animated;
+}
+const specificity = (sel: string): number =>
+  (sel.match(/\.[\w-]+/g)?.length ?? 0) + (sel.match(/\[[^\]]+\]/g)?.length ?? 0)
+  + (sel.match(/:(?!:)[\w-]+/g)?.length ?? 0);
+
+/** Dark-payload import scan (edge P1.2): TypeScript AST (already a
+ * direct dependency), not regex. Static, side-effect, re-export,
+ * dynamic-import and require() specifiers are read from the AST,
+ * so comments between tokens, template literals, string concat,
+ * const-variable specifiers and ?query/#hash suffixes cannot hide
+ * a pair import; `import type` / type-only specifiers / typeof
+ * import() are type-only and correctly ignored (no runtime chunk).
+ * Unresolvable dynamic/require specifiers fail closed (edge
+ * addendum 7853517285): the whole-src scan has no text prefilter,
+ * so a concat-split specifier in a file with no literal "pair"
+ * is still parsed. The one provably-non-pair shape allowed is a
+ * fixed directory prefix plus a fixed `.json` suffix only
+ * (the legit `../data/${code}.json` glob imports: the
+ * bundler glob cannot resolve them to a pair module). Residual,
+ * ticketed TD-04.6 not claimed: indirect loaders (eval/Function/
+ * blob URLs) and cross-selector co-match. */
+const pairSpecifier = (spec: string): string | null => {
+  const clean = spec.split(/[?#]/)[0];
+  const base = clean.split("/").pop() ?? "";
+  const m = base.match(/^(pair-host|SubjectDetectiveHost)(\.(ts|tsx|js|jsx|mjs|cjs|mts|cts))?$/);
+  return m ? m[1] : null;
+};
+function pairImportScan(rel: string, src: string): { violations: string[]; lazy: number } {
+  const violations: string[] = [];
+  let lazy = 0;
+  const kind = /\.tsx$/.test(rel) ? ts.ScriptKind.TSX
+    : /\.jsx$/.test(rel) ? ts.ScriptKind.JSX
+    : /\.js$|\.mjs$|\.cjs$/.test(rel) ? ts.ScriptKind.JS : ts.ScriptKind.TS;
+  const file = ts.createSourceFile(rel, src, ts.ScriptTarget.Latest, true, kind);
+  // Scope-sound env (edge P1.3 + P1.2): a name is trusted only
+  // when bound exactly once in the whole file, as a const, and the
+  // use sits inside that const's scope after its declaration.
+  // Single-binding alone proved uniqueness, not scope: a
+  // function/block/dead-block const was trusted at a free-variable
+  // use outside its scope (top-level-only would over-bite legit
+  // in-scope function consts, e.g. rate-limiter.server.ts). Any
+  // second binding — let/var/param/destructure/for/catch/import/
+  // function/class/enum/namespace shadow, or a second const —
+  // evicts it, and a `with` anywhere distrusts the whole env (its
+  // object can shadow any identifier), so a shadowed specifier is
+  // unresolvable and fails closed instead of reading a stale value.
+  const bindingCount = new Map<string, number>();
+  let hasWith = false;
+  const countBinding = (name: ts.BindingName): void => {
+    if (ts.isIdentifier(name)) {
+      bindingCount.set(name.text, (bindingCount.get(name.text) ?? 0) + 1);
+    } else {
+      for (const el of name.elements) {
+        if (ts.isBindingElement(el)) countBinding(el.name);
+      }
+    }
+  };
+  const countBindings = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) || ts.isParameter(node)) countBinding(node.name);
+    else if (ts.isImportDeclaration(node) && node.importClause) {
+      const clause = node.importClause;
+      if (clause.name) countBinding(clause.name);
+      if (clause.namedBindings) {
+        if (ts.isNamespaceImport(clause.namedBindings)) countBinding(clause.namedBindings.name);
+        else for (const el of clause.namedBindings.elements) countBinding(el.name);
+      }
+    } else if (ts.isCatchClause(node) && node.variableDeclaration) {
+      countBinding(node.variableDeclaration.name);
+    } else if ((ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node)
+      || ts.isFunctionExpression(node) || ts.isClassExpression(node)
+      || ts.isImportEqualsDeclaration(node) || ts.isEnumDeclaration(node)) && node.name) {
+      countBinding(node.name);
+    } else if (ts.isModuleDeclaration(node) && ts.isIdentifier(node.name)) {
+      countBinding(node.name);
+    }
+    if (ts.isWithStatement(node)) hasWith = true;
+    ts.forEachChild(node, countBindings);
+  };
+  countBindings(file);
+  const env = new Map<string, { value: string; scope: ts.Node; declPos: number }>();
+  // ctx is the use site: an identifier resolves only when the use
+  // is inside the const's scope and after its declaration.
+  const evaluate = (node: ts.Node, ctx: ts.Node = node): string | null => {
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
+    if (ts.isIdentifier(node)) {
+      const entry = env.get(node.text);
+      return entry && entry.declPos < ctx.pos
+        && entry.scope.pos <= ctx.pos && ctx.end <= entry.scope.end
+        ? entry.value : null;
+    }
+    if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)
+      || ts.isSatisfiesExpression(node)) return evaluate(node.expression, ctx);
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+      const l = evaluate(node.left, ctx); const r = evaluate(node.right, ctx);
+      return l !== null && r !== null ? l + r : null;
+    }
+    if (ts.isTemplateExpression(node)) {
+      let out = node.head.text;
+      for (const span of node.templateSpans) {
+        const v = evaluate(span.expression, ctx);
+        if (v === null) return null;
+        out += v + span.literal.text;
+      }
+      return out;
+    }
+    return null;
+  };
+  const allowed = new Map([
+    ["components/play-loaded.tsx", "pair-host"],
+    ["components/flags/pick-flag-screen.tsx", "pair-host"],
+    ["subjects/shared/SubjectCase.tsx", "SubjectDetectiveHost"],
+  ]);
+  // Known prefix/suffix around the unknown parts of a specifier.
+  const affixes = (node: ts.Node): { pre: string; post: string } => {
+    const v = evaluate(node);
+    if (v !== null) return { pre: v, post: v };
+    if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node)
+      || ts.isSatisfiesExpression(node)) return affixes(node.expression);
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+      const l = affixes(node.left); const r = affixes(node.right);
+      const lv = evaluate(node.left); const rv = evaluate(node.right);
+      return { pre: lv !== null ? lv + r.pre : l.pre, post: rv !== null ? l.post + rv : r.post };
+    }
+    if (ts.isTemplateExpression(node)) {
+      let pre = node.head.text; let post = "";
+      let known = true;
+      for (const span of node.templateSpans) {
+        const v = evaluate(span.expression);
+        if (known && v !== null) pre += v + span.literal.text;
+        else { known = false; post = span.literal.text; }
+      }
+      return { pre, post: known ? pre : post };
+    }
+    return { pre: "", post: "" };
+  };
+  const provablyNonPair = (node: ts.Node): boolean => {
+    const { pre, post } = affixes(node);
+    // Relative ./ or ../ prefix only, no scheme colon: a
+    // data:/https: .json glob is not a bundler data glob (edge P1.2).
+    return /^\.\.?\//.test(pre) && !pre.includes(":") && !/[?#]/.test(pre) && post === ".json";
+  };
+  const check = (spec: string | null, dynamic: boolean, what: string, node?: ts.Node) => {
+    if (spec === null) {
+      if (node && !provablyNonPair(node)) {
+        violations.push(`${rel}: unresolvable ${what} specifier (fail closed, dark guard)`);
+      }
+      return;
+    }
+    if (spec.includes("pair-film") && rel !== "components/ui/pair-host.tsx") {
+      violations.push(`${rel}: pair-film ${what} "${spec}" outside pair-host (dark network)`);
+    }
+    const pair = pairSpecifier(spec);
+    if (!pair) return;
+    if (!dynamic) violations.push(`${rel}: static pair import "${spec}" (dark chunk)`);
+    else if (allowed.get(rel) !== pair) violations.push(`${rel}: non-allowlisted pair import "${spec}"`);
+    else lazy += 1;
+  };
+  const visit = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer
+      && ts.isVariableDeclarationList(node.parent)
+      && (node.parent.flags & ts.NodeFlags.Const) !== 0 && !hasWith) {
+      const v = evaluate(node.initializer, node);
+      // Scope of the declaration: the block/module/file holding
+      // its statement, or the for-statement heading its list.
+      const stmt = node.parent.parent;
+      const scope = ts.isVariableStatement(stmt) ? stmt.parent : stmt;
+      if (v !== null && bindingCount.get(node.name.text) === 1) {
+        env.set(node.name.text, { value: v, scope, declPos: node.pos });
+      }
+    } else if (ts.isBinaryExpression(node) && ts.isIdentifier(node.left)
+      && node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment
+      && node.operatorToken.kind <= ts.SyntaxKind.LastAssignment) {
+      env.delete(node.left.text);
+    } else if ((ts.isPrefixUnaryExpression(node) || ts.isPostfixUnaryExpression(node))
+      && ts.isIdentifier(node.operand)
+      && (node.operator === ts.SyntaxKind.PlusPlusToken
+        || node.operator === ts.SyntaxKind.MinusMinusToken)) {
+      env.delete(node.operand.text);
+    } else if (ts.isImportDeclaration(node)) {
+      const clause = node.importClause;
+      const typeOnly = clause?.isTypeOnly
+        || (clause?.namedBindings && ts.isNamedImports(clause.namedBindings)
+          && clause.namedBindings.elements.length > 0
+          && clause.namedBindings.elements.every((e) => e.isTypeOnly));
+      if (!typeOnly && ts.isStringLiteral(node.moduleSpecifier)) {
+        check(node.moduleSpecifier.text, false, "import");
+      }
+    } else if (ts.isExportDeclaration(node) && node.moduleSpecifier
+      && ts.isStringLiteral(node.moduleSpecifier)) {
+      const typeOnly = node.isTypeOnly
+        || (node.exportClause && ts.isNamedExports(node.exportClause)
+          && node.exportClause.elements.length > 0
+          && node.exportClause.elements.every((e) => e.isTypeOnly));
+      if (!typeOnly) check(node.moduleSpecifier.text, false, "re-export");
+    } else if (ts.isCallExpression(node)) {
+      const isImport = node.expression.kind === ts.SyntaxKind.ImportKeyword;
+      const isRequire = ts.isIdentifier(node.expression) && node.expression.text === "require";
+      if ((isImport || isRequire) && node.arguments.length > 0) {
+        check(evaluate(node.arguments[0]), isImport, isImport ? "dynamic import" : "require", node.arguments[0]);
+      }
+    } else if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+      if (node.text.includes("pair-film") && rel !== "components/ui/pair-host.tsx") {
+        violations.push(`${rel}: pair-film string outside pair-host (dark network)`);
+      }
+    } else if (ts.isTemplateExpression(node) || ts.isBinaryExpression(node)) {
+      const v = evaluate(node);
+      if (v !== null && v.includes("pair-film") && rel !== "components/ui/pair-host.tsx") {
+        violations.push(`${rel}: pair-film expression outside pair-host (dark network)`);
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+  return { violations, lazy };
+}
+
+describe("pair guards", () => {
+  const css = read("../../game/loop/detective/detective.css");
+  it("walk cycle swings legs, bends knees, plants feet", () => {
+    for (const k of ["pair-leg-swing", "pair-knee", "pair-foot", "pair-arm-swing", "pair-host-walk-in"]) {
+      assert.ok(css.includes(k), k);
+    }
+    assert.ok(css.includes('.pair-motion-walk [data-part="leg-front"] { animation: pair-leg-swing'), "leg-front actually swings");
+  });
+  it("reduced motion stills pair and walk-in", () => {
+    assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\.pair-drawing, \.pair-drawing \[data-part\]/);
+    assert.ok(css.includes(".pair-host .pair-host-figures { animation: none !important; }"));
+  });
+  it("mouth closes in pause keyframes", () => {
+    assert.ok(css.includes("scaleY(0.12)"));
+  });
+  it("expedition strip gated, reserved, tap-through, one summary pair", () => {
+    const play = read("../play-loaded.tsx");
+    assert.ok(play.includes('data-testid="pair-strip"'));
+    assert.ok(play.includes("detectivePairEnabled && !tutorial"), "kill-switch gates strip");
+    assert.ok(play.includes('run.phase !== "summary"'), "summary has one pair");
+    assert.ok(play.includes("bottom-[176px]"), "map reserves strip height");
+    assert.ok(play.includes("min-h-[176px]") && play.includes("sm:min-h-[136px]"), "strip grows, never clips caption/button (WCAG 1.4.12)");
+    assert.ok(!play.includes("z-40 h-[176px]"), "no fixed strip height");
+    assert.ok(css.includes('[data-testid="pair-strip"] { pointer-events: none; }'), "strip never swallows taps");
+    assert.ok(!play.includes("min-h-[176px] overflow-hidden"), "strip does not clip caption/controls at 320 text-spacing");
+    assert.ok(!play.includes("[&_.pair-host-caption]:text-sm"), "caption size class conflict removed");
+    assert.ok(play.includes("liftAbovePairStrip={pairStripVisible}"), "ResultCard lifted above strip");
+    assert.ok(play.includes("pairStripHeight={pairStripVisible ? pairStripH : 0}"), "measured strip height lifts card");
+    assert.ok(play.includes("new ResizeObserver(() => setPairStripH(el.offsetHeight))"), "strip height measured, grown strip cannot cover card");
+    const card = read("../result-card.tsx");
+    assert.ok(card.includes('liftAbovePairStrip ? "bottom-[176px] sm:bottom-[136px]"'), "Next CTA clears strip band");
+    assert.ok(card.includes("bottom-[calc(176px+"), "dismissed Next pill clears strip band");
+  });
+  it("pair motion finite <5s, chip and aim dock lift by measured strip (edge addendum P1)", () => {
+    // EVERY animation in the pair stylesheet (legacy rig, bench,
+    // cups, spark, replay cue, pair-motion-*) is finite <5s total
+    // incl. delay — parsed, so multiline/longhand/reorder cannot
+    // evade it (addendum P1.1 + P1.3).
+    const rules = parseCssRules(css);
+    const animated = assertFiniteCss(css);
+    assert.ok(animated >= 30, `guard actually saw animations (${animated})`);
+    // Clap: the winning animation declaration for each arm part
+    // (specificity, then source order) must be none — the legacy
+    // Watson clap rule outranked the old animation:none.
+    for (const who of ["holmes", "watson"]) {
+      for (const part of ["arm-front", "arm-back"]) {
+        let winner: { spec: number; order: number; value: string } | null = null;
+        for (const rule of rules) {
+          const value = rule.decls.get("animation");
+          if (!value) continue;
+          for (const sel of rule.selectors) {
+            if (!sel.includes("detective-pose-clap") || !sel.includes(`[data-part="${part}"]`)) continue;
+            if (sel.includes("detective-holmes") && who !== "holmes") continue;
+            if (sel.includes("detective-watson") && who !== "watson") continue;
+            const spec = specificity(sel);
+            if (!winner || spec > winner.spec || (spec === winner.spec && rule.order > winner.order)) {
+              winner = { spec, order: rule.order, value };
+            }
+          }
+        }
+        assert.equal(winner?.value, "none", `${who} clap ${part} winning animation`);
+      }
+    }
+    // Motion window + mute stop (addendum P1.1 chained paths).
+    const hostSrc = read("./pair-host.tsx");
+    assert.ok(hostSrc.includes("PAIR_MOTION_BUDGET_MS"), "4.8s motion budget wired");
+    assert.ok(hostSrc.includes("pair-host-still"), "still class applied");
+    assert.match(css, /\.pair-host-still \.pair-drawing[^}]*animation: none !important/);
+    // 320px strip reflow (addendum P1.2).
+    assert.match(css, /@media \(max-width: 360px\) \{[\s\S]*?pair-strip[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
+    assert.match(css, /pair-strip[^}]*\.pair-host-hear \{[^}]*white-space: normal/);
+    const play = read("../play-loaded.tsx");
+    const chip = play.slice(play.indexOf('data-testid="challenge-target-chip"'), play.indexOf('data-testid="aim-dock"'));
+    assert.ok(chip.includes("pairStripVisible ?"), "chip lifts when strip visible");
+    assert.ok(chip.includes("calc(${pairStripH}px + max(6.5rem"), "chip driven by measured strip height");
+    const dock = play.slice(play.indexOf('data-testid="aim-dock"'), play.indexOf('data-testid="aim-dock"') + 400);
+    assert.ok(dock.includes("calc(${pairStripH}px + max(6.5rem"), "aim dock driven by measured strip height, not fixed 284px");
+    const host = read("./pair-host.tsx");
+    assert.ok(host.includes("key={`${displayMoment}-${speaking}`}"), "finite motion replays on moment/speaking change");
+    // Opera P2: replay key sits on the rigs inside the figure
+    // buttons, never on an ancestor of a button — a keyed ancestor
+    // remounts the focused mute/repeat button and drops keyboard
+    // focus to body on every speaking/moment change.
+    assert.ok(!host.includes('className="pair-host-figures" key='), "figures wrapper unkeyed: buttons survive remount");
+    assert.equal(host.match(/key=\{`\$\{displayMoment\}-\$\{speaking\}`\}/g)?.length, 2, "both rigs keyed for replay");
+  });
+  it("finite-motion guard bites every known evasion (edge P1.2 sabotage)", () => {
+    const evasions: [string, string][] = [
+      ["separate-rule longhand infinite", ".x { animation: a 1s; } .x { animation-iteration-count: infinite; }"],
+      ["separate-rule duration override", ".x { animation: a 1s; } .x { animation-duration: 99s; }"],
+      ["@supports body", "@supports (display: grid) { .x { animation: a 1s infinite; } }"],
+      ["@layer body", "@layer pair { .x { animation: a 1s infinite; } }"],
+      ["@container body", "@container (min-width: 1px) { .x { animation: a 1s infinite; } }"],
+      ["duplicate !important first", ".x { animation: a 1s infinite !important; animation: a 1s; }"],
+      ["duplicate !important longhand", ".x { animation: a 1s; animation-iteration-count: infinite !important; animation-iteration-count: 1; }"],
+      ["var() duration", ".x { animation: a var(--d); }"],
+      ["calc() duration", ".x { animation: a calc(2s + 99s); }"],
+      ["var() longhand duration", ".x { animation-name: a; animation-duration: var(--d); }"],
+      ["shorthand + duration override", ".x { animation: a 1s; animation-duration: 99s; }"],
+      ["shorthand + count override", ".x { animation: a 2s; animation-iteration-count: 3; }"],
+      ["orphan longhand count", ".x { animation-iteration-count: 3; }"],
+      ["orphan longhand duration", ".y { animation-duration: 4.9s; }"],
+      ["name/duration split rules", ".x { animation-name: a; } .x { animation-duration: 99s; }"],
+      // Edge P1.2 classes: cascade order, case/whitespace/function
+      // forms, nesting, strings, timeline/transition, pseudo co-match.
+      ["longhand before shorthand, count survives via later rule", ".x { animation-iteration-count: 3; } .x { animation: a 2s; } .x { animation-iteration-count: 3; }"],
+      ["!important longhand count beats shorthand reset", ".x { animation-iteration-count: 3 !important; animation: a 2s; }"],
+      ["!important longhand duration after shorthand", ".x { animation: a 1s; animation-duration: 99s !important; }"],
+      ["uppercase property and INFINITE", ".x { ANIMATION: a 1s INFINITE; }"],
+      ["uppercase VAR()", ".x { animation: a VAR(--d); }"],
+      ["spaced ! important", ".x { animation: a 1s infinite ! important; animation: a 1s; }"],
+      ["env() timing", ".x { animation-name: a; animation-duration: env(--d); }"],
+      ["clamp() timing", ".x { animation-name: a; animation-duration: clamp(1s, 99s, 99s); }"],
+      ["max() timing", ".x { animation: a max(1s, 99s); }"],
+      ["-webkit- prefix", ".x { -webkit-animation: a 9s infinite; }"],
+      ["exponent time", ".x { animation: a 1e1s; }"],
+      ["exponent count", ".x { animation: a 1s; animation-iteration-count: 1e1; }"],
+      ["escaped identifier property", ".x { anim\\61tion: a 9s infinite; }"],
+      ["nested @media in rule body", ".x { @media (min-width: 1px) { animation: a 9s infinite; } }"],
+      ["nested style rule", ".x { animation: a 1s; &:hover { animation: b 9s infinite; } }"],
+      ["braces in strings", '.x { content: "}"; animation: a 9s infinite; }'],
+      ["pseudo co-match count", ".x { animation: a 2s; } .x:hover { animation-name: a; animation-iteration-count: 3; }"],
+      ["animation-timeline scroll", ".x { animation: a 1s; animation-timeline: scroll(); }"],
+      ["animation-timeline in shorthand", ".x { animation: a 1s scroll(); }"],
+      ["animation-range", ".x { animation: a 1s; animation-range: 0% 100%; }"],
+      ["transition shorthand 99s", ".x { transition: all 99s; }"],
+      ["transition longhand orphan", ".x { transition-duration: 99s; }"],
+      ["-webkit-transition", ".x { -webkit-transition: all 99s; }"],
+      ["transition delay pushes span", ".x { transition: opacity 4s 2s; }"],
+      ["all: inherit", ".x { all: inherit; }"],
+      ["animation: inherit", ".x { animation: inherit; }"],
+      ["negative duration", ".x { animation: a -99s; }"],
+      ["multi-animation second span", ".x { animation: a 1s, b 2s; animation-iteration-count: 1, 3; }"],
+    ];
+    for (const [label, snippet] of evasions) {
+      assert.throws(() => assertFiniteCss(snippet), label);
+    }
+    // Legit finite shapes still pass (guard is not just always-red),
+    // incl. P2 over-bite cures: a keyframes named "infinite" and
+    // animation-name: infinite are names, not counts.
+    assert.equal(assertFiniteCss(
+      ".x { animation: a 1.25s ease-in-out; animation-delay: 2.2s; animation-iteration-count: 2; }"
+      + " @media (max-width: 360px) { .y { animation: b 1s; } } .z { animation: none !important; }"
+      + " @keyframes infinite { from { opacity: 0; } }"
+      + " .w { animation-name: infinite; animation-duration: 1s; }"
+      + " .v { transition: opacity 0.45s; } .u { animation-duration: 99s; animation: a 1s; }",
+    ), 4);
+    // Dark-scan sabotage (AST): every specifier form must bite,
+    // type-only forms must not (P2 over-bite).
+    const darkEvasions: [string, string][] = [
+      ["static import", 'import { PairHost } from "./pair-host";'],
+      ["side-effect import", 'import "./pair-host";'],
+      ["re-export", 'export * from "./pair-host";'],
+      ["template-literal dynamic", "const m = import(`./pair-host`);"],
+      ["concat dynamic", 'const m = import("./pair-" + "host");'],
+      ["comment in dynamic", 'const m = import(/* lazy */ "./pair-host");'],
+      ["query specifier", 'import { PairHost } from "./pair-host?url";'],
+      ["variable specifier", 'const p = "./pair-host"; const m = import(p);'],
+      ["template variable specifier", 'const n = "host"; const m = import(`./pair-${n}`);'],
+      ["require", 'const m = require("./pair-host");'],
+      ["extension specifier", 'import { PairHost } from "./pair-host.tsx";'],
+      ["film string", 'const u = "assets/pair-film.mp4";'],
+      ["film concat", 'const u = "assets/pair-" + "film.mp4";'],
+    ];
+    for (const [label, snippet] of darkEvasions) {
+      assert.ok(pairImportScan("components/evil.tsx", snippet).violations.length > 0, label);
+    }
+    for (const [label, snippet] of [
+      ["split concat, no pair literal", 'const m = import("./pa" + "ir-host");'],
+      ["reassigned let specifier", 'let p = "./x"; p = "./pair-host"; const m = import(p);'],
+      ["member specifier", "const m = import(paths.pair);"],
+      ["conditional specifier", "const m = import(flag ? a : b);"],
+      ["call specifier", "const m = import(specFor());"],
+      ["unknown identifier specifier", "const m = import(somewhere);"],
+      ["template unknown tail", "const m = import(`./${name}`);"],
+      ["concat unknown tail", 'const m = import("./" + name);'],
+      ["unresolvable require", "const m = require(specFor());"],
+      // Shadowed specifier env (edge P1.3): an inner binding of the
+      // same name must evict the outer const, never read it stale.
+      ["let shadow", 'const p = "./x"; function f() { let p = "./pair-host"; return import(p); }'],
+      ["var shadow", 'const p = "./x"; function f() { var p = "./pair-host"; return import(p); }'],
+      ["param shadow", 'const p = "./x"; function f(p) { return import(p); }'],
+      ["destructure param shadow", 'const p = "./x"; function f({ p }) { return import(p); }'],
+      ["destructure const shadow", 'const p = "./x"; function f(o) { const { p } = o; return import(p); }'],
+      ["for-of shadow", 'const p = "./x"; for (const p of specs) { import(p); }'],
+      ["for-in shadow", 'const p = "./x"; for (const p in specs) { import(p); }'],
+      ["catch shadow", 'const p = "./x"; try { go(); } catch (p) { import(p); }'],
+      ["import shadow", 'import p from "./x"; const q = "./x"; const m = import(p);'],
+      ["inner const shadow", 'const p = "./x"; function f() { const p = "./pair-host"; return import(p); }'],
+      ["function name shadow", 'const p = "./x"; function p() {} const m = import(p);'],
+      ["enum shadow", 'const p = "./x"; enum p { A } const m = import(p);'],
+      ["namespace shadow", 'const p = "./x"; namespace p { export const y = 1; } const m = import(p);'],
+      // Scope escape (edge P1.2): a non-top-level const must not be
+      // trusted at a use outside its scope, where the name is a
+      // free/global variable.
+      ["function-scope const escape", 'function f() { const p = "./x"; } const m = import(p);'],
+      ["block const escape", '{ const p = "./x"; } const m = import(p);'],
+      ["dead-block const escape", 'if (false) { const p = "./x"; } const m = import(p);'],
+      ["with shadow", 'const p = "./x"; with ({ p: "./pair-host" }) { import(p); }'],
+      ["non-json glob suffix", "const m = import(`../data/${code}.css`);"],
+      ["wasm glob suffix", "const m = import(`../data/${code}.wasm`);"],
+      ["https json glob", "const m = import(`https://cdn.example/${code}.json`);"],
+      ["data json glob", "const m = import(`data:/${code}.json`);"],
+      ["bare-dir json glob", "const m = import(`data/${code}.json`);"],
+      ["protocol-relative json glob", "const m = import(`//cdn.example/${code}.json`);"],
+    ] as [string, string][]) {
+      assert.ok(pairImportScan("components/evil.tsx", snippet).violations.length > 0, label);
+    }
+    assert.ok(pairImportScan("components/evil.cjs",
+      'with ({ p: "./pair-host" }) { import(p); }').violations.length > 0,
+      "with free-variable specifier in .cjs fails closed");
+    for (const [label, snippet] of [
+      ["legit json glob template", "const m = import(`../map/data/admin1/${code}.json`);"],
+      ["legit top-level const specifier", 'const p = "./home-globe"; const m = import(p);'],
+      ["legit nested use of top-level const", 'const p = "./home-globe"; function f() { return import(p); }'],
+      ["legit in-scope function const", 'async function f() { const p = "cloudflare:workers"; return import(p); }'],
+      ["legit literal dynamic", 'const m = import("./home-globe");'],
+      ["import type", 'import type { PairHost } from "./pair-host";'],
+      ["type-only specifier", 'import { type PairHost } from "./pair-host";'],
+      ["typeof import", 'type M = typeof import("./pair-host");'],
+      ["export type", 'export type { PairHost } from "./pair-host";'],
+      ["commented import", '// import { PairHost } from "./pair-host";'],
+    ] as [string, string][]) {
+      assert.deepEqual(pairImportScan("components/evil.tsx", snippet).violations, [], label);
+    }
+  });
+  it("one voice via claimVoice, pref-gated auto-speech, self-gate", () => {
+    const host = read("./pair-host.tsx");
+    assert.ok(host.includes("claimVoice"));
+    assert.ok(host.includes('isEnabled("detectivePair")'), "PairHost self-gates");
+    assert.ok(host.includes("shouldAutoPlayReadAloud"), "read-aloud pref honoured");
+    assert.ok(host.includes("if (!claimRef.current) return;"), "cleanup only stops held claim");
+    assert.ok(host.includes("aria-pressed={muted}")); assert.ok(!host.includes("setMuted(false); speak"));
+  });
+  it("complete motion film wired with captions, lazy preload", () => {
+    const host = read("./pair-host.tsx");
+    assert.ok(host.includes("pair-film.mp4") && host.includes("import.meta.env.BASE_URL")); assert.ok(host.includes('claimVoice("pair-film"')); assert.ok(host.includes('displayMoment !== "question"'));
+    assert.ok(host.includes('preload="none"'));
+    assert.ok(host.includes("pair-film.vtt"));
+    assert.ok(host.includes("Watch Holmes & Watson"));
+  });
+  it("film overlay tappable in strip, real modal, muted plays captioned", () => {
+    const host = read("./pair-host.tsx");
+    assert.match(css, /\.pair-film-overlay\{[^}]*pointer-events:auto/);
+    assert.match(css, /\.pair-film-overlay\{[^}]*color:#fff/);
+    assert.ok(host.includes('e.key === "Escape"') && host.includes('e.key !== "Tab"'));
+    assert.ok(host.includes('setAttribute("inert", "")') && host.includes('removeAttribute("inert")'), "background inert while aria-modal");
+    assert.ok(!host.includes("if (muted) { e.currentTarget.pause()"), "muted film not refused");
+    assert.ok(host.includes("e.currentTarget.muted = true"));
+    assert.ok(!css.includes('data-surface="home"'), "dead Home CSS removed");
+    // Moment-flip inert leak (edge P1.2): overlay + Watch stay
+    // mounted while filmOpen, so a flip to question cannot strand
+    // the inert background or drop focus to body. Source pin only;
+    // the executed keyboard journey stays third-party proof (P1.4).
+    assert.ok(host.includes("{filmOpen ? ("), "overlay renders whenever filmOpen");
+    assert.ok(!host.includes('filmOpen && displayMoment !== "question"'), "overlay never unmounts on moment flip");
+    assert.ok(host.includes('displayMoment !== "question" || filmOpen'), "Watch (focus-return target) stays mounted while film open");
+  });
+  it("film close un-inerts before returning focus to Watch", () => {
+    const host = read("./pair-host.tsx");
+    // Adjacent includes() pins run on comment-stripped printed
+    // source (edge P2): a comment string cannot satisfy them.
+    const hostCode = ts.createPrinter({ removeComments: true }).printFile(
+      ts.createSourceFile("pair-host.tsx", host, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX));
+    const close = hostCode.slice(hostCode.indexOf("const closeFilm"),
+      hostCode.indexOf("const closeFilm") + 900);
+    const unInert = close.indexOf('removeAttribute("inert")');
+    const focus = close.indexOf("? hostRef : watchBtnRef).current?.focus()");
+    assert.ok(unInert >= 0 && focus > unInert, "focus after un-inert, never into an inert subtree");
+    // Close-after-flip (edge P1.1): at the question moment Watch
+    // unmounts on the close re-render, so focus must land on the
+    // surviving host region, never the just-unmounted Watch (focus
+    // would fall to body) and never Hear (disabled while muted).
+    // Source pin only: no DOM harness mounts the dark pair, so the
+    // executed keyboard journey (activeElement !== body) remains
+    // third-party proof, not claimed here.
+    assert.ok(close.includes('displayMomentRef.current === "question" ? hostRef : watchBtnRef'),
+      "close at question focuses surviving host region");
+    // Named landing (edge/opera P1.1): aria-label on a role-less div
+    // is prohibited naming (generic role), so the SR announcement on
+    // close-after-flip landing is unreliable. role="group" (not
+    // region: no landmark) makes the name announceable; :focus (not
+    // only :focus-visible) rings the programmatic landing. Pin
+    // hardened per edge P1.2: AST co-location + parsed CSS outline,
+    // not whole-file string presence (see focusLandingPin).
+    const css = read("../../game/loop/detective/detective.css");
+    const srcRoot = join(here, "../..");
+    const otherRels = (readdirSync(srcRoot, { recursive: true }) as string[])
+      .filter((rel) => /\.css$/.test(rel) && !rel.endsWith("detective/detective.css"));
+    const otherCss = otherRels.map((rel) => readFileSync(join(srcRoot, rel), "utf8"));
+    assert.ok(otherCss.length >= 20, `all other stylesheets scanned (${otherCss.length})`);
+    assert.equal(focusLandingPin(host, css, otherCss,
+      ["game/loop/detective/detective.css", ...otherRels]), null,
+      "smoke pin: one returned div binds ref/role/label/tabIndex/pair-host, visible unconditional :focus outline, no enumerated kill rule (see focusLandingPin doc) in any stylesheet");
+    // Committed sabotage fixtures (edge 7858702006 P1.2): every
+    // cured evasion class must turn the pin red.
+    const pinHost = 'export function PairHost() { return (<div ref={hostRef} role="group" tabIndex={-1} aria-label="Holmes and Watson" className="pair-host" data-testid="pair-host" />); }';
+    const pinCss = ".pair-host:focus { outline: 3px solid currentColor; outline-offset: 2px; }";
+    assert.equal(focusLandingPin(pinHost, pinCss), null, "sabotage base pins");
+    const hostMut = (from: string, to: string) => pinHost.replace(from, to);
+    const evading: string[] = [];
+    for (const [name, h, c, o] of [
+      ["transparent outline", pinHost, ".pair-host:focus { outline: 3px solid transparent; }", []],
+      ["transparent outline-color", pinHost, pinCss + " .pair-host:focus { outline-color: transparent; }", []],
+      ["alpha-0 outline-color", pinHost, pinCss + " .pair-host { outline-color: rgba(0,0,0,0); }", []],
+      ["transparent color", pinHost, pinCss + " .pair-host { color: transparent; }", []],
+      ["huge outline-offset", pinHost, pinCss + " .pair-host:focus { outline-offset: 9999px; }", []],
+      ["visibility kill", pinHost, pinCss + " .pair-host { visibility: hidden; }", []],
+      ["opacity kill", pinHost, pinCss + " .pair-host { opacity: 0; }", []],
+      ["display kill", pinHost, pinCss + " .pair-host { display: none; }", []],
+      ["all:unset", pinHost, pinCss + " .pair-host:focus { all: unset; }", []],
+      ["nested @media kill", pinHost, pinCss + " @media (min-width: 1px) { .pair-host:focus { outline: none; } }", []],
+      ["nested & kill", pinHost, pinCss + " .pair-host { &:focus { outline: none; } }", []],
+      [":focus-visible kill", pinHost, pinCss + " .pair-host:focus-visible { outline: none; }", []],
+      ["related-selector kill", pinHost, pinCss + " body div.pair-host { outline: none; }", []],
+      ["broad-selector kill", pinHost, pinCss + " div:focus { outline: none; }", []],
+      ["other-stylesheet kill", pinHost, pinCss, [".pair-host { opacity: 0; }"]],
+      ["dead bound element", "function Dead() { return (<div ref={hostRef} role=\"group\" tabIndex={-1} aria-label=\"Holmes and Watson\" className=\"pair-host\" />); } export function PairHost() { return null; }", pinCss, []],
+      ["hidden attr", hostMut('data-testid="pair-host"', "hidden"), pinCss, []],
+      ["aria-hidden attr", hostMut('data-testid="pair-host"', 'aria-hidden="true"'), pinCss, []],
+      ["inert attr", hostMut('data-testid="pair-host"', "inert"), pinCss, []],
+      ["inline style", hostMut('data-testid="pair-host"', 'style={{ opacity: 0 }}'), pinCss, []],
+      ["id attr", hostMut('data-testid="pair-host"', 'id="host"'), pinCss, []],
+      ["custom component", hostMut("<div ", "<PairDiv "), pinCss, []],
+      ["className template boundary", hostMut('className="pair-host"', "className={`pair-host${displayMoment}`}"), pinCss, []],
+      ["className evil token", hostMut('className="pair-host"', 'className="pair-host sr-only"'), pinCss, []],
+      ["className evil substitution", hostMut('className="pair-host"', "className={`pair-host ${evil}`}"), pinCss, []],
+      ["comment-only label", hostMut('aria-label="Holmes and Watson"', 'aria-label="Other"') + " /* aria-label=\"Holmes and Watson\" role=\"group\" */", pinCss, []],
+      // Edge 7859127509 P1.2: HTML element/attribute names are
+      // case-insensitive, so uppercase selector kills match the host.
+      ["uppercase DIV kill", pinHost, pinCss + " DIV { outline: none; }", []],
+      ["uppercase DATA-TESTID kill", pinHost, pinCss + " [DATA-TESTID=\"pair-host\"] { outline: none; }", []],
+      ["uppercase CLASS~= kill", pinHost, pinCss + " [CLASS~=\"pair-host\"] { opacity: 0; }", []],
+      ["uppercase ARIA-LABEL kill", pinHost, pinCss + " [ARIA-LABEL=\"Holmes and Watson\"] { display: none; }", []],
+      ["uppercase ROLE kill", pinHost, pinCss + " [ROLE=\"group\"] { visibility: hidden; }", []],
+      ["namespaced DIV kill", pinHost, pinCss + " *|DIV { outline: none; }", []],
+      // P2 visibility kills, cured cheaply fail-closed.
+      ["clip-path kill", pinHost, pinCss + " .pair-host { clip-path: inset(50%); }", []],
+      ["transform scale kill", pinHost, pinCss + " .pair-host { transform: scale(0); }", []],
+      ["transform translate kill", pinHost, pinCss + " .pair-host { transform: translateX(-9999px); }", []],
+      ["filter opacity kill", pinHost, pinCss + " .pair-host { filter: opacity(0); }", []],
+      ["translate kill", pinHost, pinCss + " .pair-host { translate: -9999px 0; }", []],
+      ["scale kill", pinHost, pinCss + " .pair-host { scale: 0; }", []],
+      ["zoom kill", pinHost, pinCss + " .pair-host { zoom: 0.01; }", []],
+      ["zero width kill", pinHost, pinCss + " .pair-host { width: 0; }", []],
+      ["zero height kill", pinHost, pinCss + " .pair-host { height: 0; }", []],
+      ["mask kill", pinHost, pinCss + " .pair-host { mask-image: linear-gradient(transparent, transparent); }", []],
+      ["opacity 1% kill", pinHost, pinCss + " .pair-host { opacity: 0.01; }", []],
+      ["external @import kill", pinHost, "@import url(\"https://evil.example/x.css\"); " + pinCss, []],
+      ["className || left evil token", hostMut('className="pair-host"', 'className={"sr-only" || "pair-host"}'), pinCss, []],
+      ["className || left identifier", hostMut('className="pair-host"', 'className={evil || "pair-host"}'), pinCss, []],
+      // Edge 7859365437 P1.2: @import regex evasions + unbound
+      // pair-host-foo token (each measured evading the parent pin).
+      ["@import no-space https", pinHost, '@import"https://evil.example/x.css"; ' + pinCss, []],
+      ["@import comment url https", pinHost, "@import/**/url(https://evil.example/x.css); " + pinCss, []],
+      ["@import data uri", pinHost, '@import "data:text/css,.pair-host{opacity:0}"; ' + pinCss, []],
+      ["@import absolute path", pinHost, '@import "/evil.css"; ' + pinCss, []],
+      ["@import parent escape", pinHost, '@import "../evil.css"; ' + pinCss, []],
+      ["@import bare internal", pinHost, '@import "evil.css"; ' + pinCss, []],
+      ["@import relative unscanned", pinHost, '@import "./evil.css"; ' + pinCss, []],
+      ["@import protocol-relative no-space", pinHost, '@import"//evil.example/x.css"; ' + pinCss, []],
+      ["pair-host-foo token", hostMut('className="pair-host"', 'className="pair-host pair-host-foo"'), pinCss, []],
+      // P2 cheap fail-closed: rotate/legacy clip/contain/
+      // mask-border + threshold near-misses (evaded parent pin).
+      ["rotate kill", pinHost, pinCss + " .pair-host { rotate: 180deg; }", []],
+      ["legacy clip kill", pinHost, pinCss + " .pair-host { clip: rect(0 0 0 0); }", []],
+      ["contain strict kill", pinHost, pinCss + " .pair-host { contain: strict; }", []],
+      ["mask-border kill", pinHost, pinCss + " .pair-host { mask-border-source: linear-gradient(transparent, transparent); }", []],
+      ["opacity 6% kill", pinHost, pinCss + " .pair-host { opacity: 0.06; }", []],
+      ["zoom 0.5 kill", pinHost, pinCss + " .pair-host { zoom: 0.5; }", []],
+      ["outline 0.01px kill", pinHost, pinCss + " .pair-host:focus { outline-width: 0.01px; }", []],
+      // QA families already red on parent pin; pinned as regressions.
+      ["class~= PAIR-HOST i kill", pinHost, pinCss + ' [class~="PAIR-HOST" i] { opacity: 0; }', []],
+      [":has focus kill", pinHost, pinCss + " div:has(> .pair-host-figures):focus { outline: none; }", []],
+      [":not focus kill", pinHost, pinCss + " div:not(.other):focus { outline: none; }", []],
+      ["attr operator kill", pinHost, pinCss + ' [class^="pair-"] { opacity: 0; }', []],
+      ["escaped class kill", pinHost, pinCss + " .pair\\-host { opacity: 0; }", []],
+      // Edge 7859812400 P1.1: the displayMoment template fragment
+      // pair-host- was a bound token but not a suspect class, so a
+      // literal fragment class smuggled an unscanned kill rule.
+      ["literal pair-host- fragment token", hostMut('className="pair-host"', 'className="pair-host pair-host-"'), pinCss + " .pair-host- { opacity: 0; }", []],
+      ["pair-host- fragment class kill", pinHost, pinCss + " .pair-host- { opacity: 0; }", []],
+      ["template pair-host- fragment token", hostMut('className="pair-host"', "className={`pair-host pair-host-`}"), pinCss, []],
+      // P2 cheap fail-closed (each measured evading the parent pin).
+      ["alpha 0.01 outline-color", pinHost, pinCss + " .pair-host { outline-color: rgba(0,0,0,0.01); }", []],
+      ["alpha 0.01 outline shorthand", pinHost, ".pair-host:focus { outline: 3px solid rgba(0,0,0,0.01); }", []],
+      ["alpha 0.01 color", pinHost, pinCss + " .pair-host { color: rgba(0,0,0,0.01); }", []],
+      ["em outline-width", pinHost, pinCss + " .pair-host:focus { outline-width: 0.1em; }", []],
+      ["rem outline-width", pinHost, pinCss + " .pair-host:focus { outline-width: 0.1rem; }", []],
+      ["em outline-offset", pinHost, pinCss + " .pair-host:focus { outline-offset: 1em; }", []],
+      ["overflow hidden 1px clip", pinHost, pinCss + " .pair-host { overflow: hidden; width: 1px; height: 1px; }", []],
+      ["1px max-width", pinHost, pinCss + " .pair-host { max-width: 1px; }", []],
+      ["escaped @import keyword (already red on parent)", pinHost, '@\\69mport "https://evil.example/x.css"; ' + pinCss, []],
+      // Edge 7860212971 P1.1: fragment strip checked endsWith only,
+      // so a glued prefix/suffix smuggled an unscanned class.
+      ["fragment glued prefix token", hostMut('className="pair-host"', "className={`pair-host pair-hostpair-host-${displayMoment}`}"), pinCss + " .pair-hostpair-host-open { opacity: 0; }", []],
+      ["fragment glued suffix token", hostMut('className="pair-host"', "className={`pair-host pair-host-${displayMoment}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      // Edge 7860212971 P1.2: unparsed outline var() exception
+      // accepted any length >0, widthTooThin never applied.
+      ["unparsed outline 0.01px var kill", pinHost, pinCss + " .pair-host:focus { outline: 0.01px solid var(--c); }", []],
+      ["unparsed outline 0.1em var kill", pinHost, pinCss + " .pair-host:focus { outline: 0.1em solid var(--c); }", []],
+      // Edge 7860461820 P1.1: composition adjacency — a wrapped
+      // template glued outside its substitution flattened to bound
+      // fragments, smuggling one unscanned glued token.
+      ["nested template glued suffix", hostMut('className="pair-host"', "className={`${`pair-host pair-host-${displayMoment}`}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      ["nested template glued prefix", hostMut('className="pair-host"', "className={`pair-host${`pair-host-${displayMoment}`}`}"), pinCss + " .pair-hostpair-host-open { opacity: 0; }", []],
+      ["conditional template glued suffix", hostMut('className="pair-host"', "className={`${displayMoment ? `pair-host pair-host-${displayMoment}` : \"pair-host\"}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      ["paren template glued suffix", hostMut('className="pair-host"', "className={`${(`pair-host pair-host-${displayMoment}`)}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      ["|| template glued suffix", hostMut('className="pair-host"', "className={`${`pair-host pair-host-${displayMoment}` || \"pair-host\"}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      ["&& template glued suffix", hostMut('className="pair-host"', "className={`${true && `pair-host pair-host-${displayMoment}`}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      // JS \s splits NBSP/VT/U+2028; HTML class tokens split only
+      // on ASCII whitespace, so these are one glued browser token.
+      ["NBSP fragment boundary", hostMut('className="pair-host"', "className={`pair-host\\u00A0pair-host-${displayMoment}`}"), pinCss, []],
+      ["VT fragment boundary", hostMut('className="pair-host"', "className={`pair-host\\u000Bpair-host-${displayMoment}`}"), pinCss, []],
+      ["U+2028 fragment boundary", hostMut('className="pair-host"', "className={`pair-host\\u2028pair-host-${displayMoment}`}"), pinCss, []],
+      ["NBSP literal token glue", hostMut('className="pair-host"', 'className={"pair-host\\u00A0pair-host-still"}'), pinCss, []],
+      // Edge 7860717351 P1.1: `a && b` returns a when falsy, and
+      // inside a template that falsy left stringifies ("false",
+      // "null", ...) — enumerating only "" + right missed it.
+      ["&& bool-var glued falsy", hostMut('className="pair-host"', 'className={`pair-host${speaking && " pair-host-still"}`}'), pinCss + " .pair-hostfalse { opacity: 0; }", []],
+      ["&& bool-var spaced falsy kill", hostMut('className="pair-host"', 'className={`pair-host ${flag && "pair-host-still"}`}'), pinCss + " .false { opacity: 0; }", []],
+      ["&& unknown-call spaced falsy kill", hostMut('className="pair-host"', 'className={`pair-host ${ready() && "pair-host-still"}`}'), pinCss + " .false { opacity: 0; }", []],
+      ["&& negated glued falsy", hostMut('className="pair-host"', 'className={`pair-host${!speaking && " pair-host-still"}`}'), pinCss + " .pair-hostfalse { opacity: 0; }", []],
+      ["&& null literal spaced falsy", hostMut('className="pair-host"', 'className={`pair-host ${null && "pair-host-still"}`}'), pinCss + " .null { opacity: 0; }", []],
+      ["&& zero literal glued falsy", hostMut('className="pair-host"', 'className={`pair-host${0 && " pair-host-still"}`}'), pinCss + " .pair-host0 { opacity: 0; }", []],
+      ["&& document.all spaced falsy", hostMut('className="pair-host"', 'className={`pair-host ${document.all && "pair-host-still"}`}'), pinCss, []],
+    ] as [string, string, string, string[]][]) {
+      if (focusLandingPin(h, c, o) === null) evading.push(name);
+    }
+    assert.deepEqual(evading, [], "every sabotage fixture reds the pin");
+    // Composition with real ASCII boundaries still pins (the cure
+    // enumerates values, it does not blanket-reject wrapping).
+    assert.equal(focusLandingPin(
+      hostMut('className="pair-host"', "className={`${`pair-host pair-host-${displayMoment}`} pair-host-still`}"), pinCss), null,
+      "nested template with ASCII boundaries pins");
+    assert.equal(focusLandingPin(
+      hostMut('className="pair-host"', "className={`pair-host pair-host-${displayMoment}${true ? \" pair-host-still\" : \"\"}`}"), pinCss), null,
+      "conditional suffix with ASCII boundary pins");
+    assert.equal(focusLandingPin(
+      hostMut('className="pair-host"', 'className={`pair-host${true && " pair-host-still"}`}'), pinCss), null,
+      "provably-truthy && left pins (no falsy stringification possible)");
+    // Edge 7860717351 P1.1 cap: 64 leaves under && plus the falsy
+    // set exceeds the 64 cap and fails closed, never 65 values.
+    let capTree = '"pair-host"';
+    for (let i = 0; i < 6; i++) capTree = `c ? (${capTree}) : (${capTree})`;
+    assert.notEqual(focusLandingPin(
+      hostMut('className="pair-host"', "className={`pair-host ${flag && (" + capTree + ")}`}"), pinCss), null,
+      "64-leaf && return exceeds cap, fails closed");
+    assert.equal(focusLandingPin(pinHost, '@import "./other.css"; ' + pinCss,
+      [".other { color: red; }"], ["a/main.css", "a/other.css"]), null,
+      "relative @import resolving to a scanned sheet passes");
+    assert.notEqual(focusLandingPin(pinHost, '@import "../other.css"; ' + pinCss,
+      [".other { color: red; }"], ["main.css", "other.css"]), null,
+      "@import escaping the scanned root fails closed");
+    assert.ok(!close.includes("watchBtnRef.current?.focus()"),
+      "no unconditional Watch focus that unmounts under it");
+    assert.ok(hostCode.includes("if (!pairOn || filmOpen)"),
+      "auto-speak beat gated by filmOpen, dedup not burned unheard");
+  });
+  it("film captions cover the whole film with no gap", () => {
+    const vtt = read("../../../public/assets/detective/pair-film.vtt");
+    const cues = [...vtt.matchAll(/(\d+):(\d+\.\d+) --> (\d+):(\d+\.\d+)/g)]
+      .map((m) => [Number(m[1]) * 60 + Number(m[2]), Number(m[3]) * 60 + Number(m[4])] as const);
+    assert.ok(cues.length >= 5);
+    for (let i = 1; i < cues.length; i++) {
+      assert.ok(cues[i][0] - cues[i - 1][1] <= 0.4 + 1e-9, `caption gap before cue ${i}`);
+    }
+    assert.ok(vtt.includes("[Music plays."), "silent-motion segment descriptively captioned");
+  });
+  it("dark payload: whole-src import scan, lazy-only, no network surface", () => {
+    const flags = read("../flags/pick-flag-screen.tsx");
+    assert.ok(flags.includes('setPairOn(isEnabled("detectivePair"))'), "pick-flag reads flag before mounting PairHost");
+    assert.equal(flags.match(/\{pairOn \?/g)?.length, 2, "both pick-flag PairHost mounts gated");
+    const subject = read("../../subjects/shared/SubjectCase.tsx");
+    assert.ok(subject.includes('setPairOn(isEnabled("detectivePair"))'), "SubjectCase reads flag before mounting host");
+    assert.ok(subject.includes("{pairOn ? ("), "subject host mount gated");
+    // Whole-src AST scan (edge P1.2 + addendum 7853517285): EVERY
+    // non-test module is parsed — no text prefilter, so a
+    // concat-split specifier in a file with no literal "pair"
+    // cannot hide. Pair imports must be the three allowlisted
+    // lazy dynamic imports; unresolvable specifiers fail closed
+    // except provably-non-pair fixed-dir + .json glob shapes.
+    // Non-TS surfaces (css/html) are text-scanned for film assets
+    // and pair @import/url pulls, and every stylesheet's pair
+    // selectors are finite-motion checked (addendum item 2).
+    const srcRoot = join(here, "../..");
+    let lazySeen = 0;
+    for (const rel of readdirSync(srcRoot, { recursive: true }) as string[]) {
+      if (/\.(css|html|htm)$/.test(rel)) {
+        const src = readFileSync(join(srcRoot, rel), "utf8");
+        assert.ok(!/pair-film\.(mp4|vtt)/.test(src), `${rel}: pair film asset on non-TS surface`);
+        assert.ok(!/@import[^;]*pair|url\([^)]*pair/.test(src), `${rel}: pair @import/url pull`);
+        continue;
+      }
+      if (!/\.(ts|tsx|js|jsx|mjs|cjs|mts|cts)$/.test(rel) || /\.test\.(ts|tsx|js|jsx)$/.test(rel)) continue;
+      const src = readFileSync(join(srcRoot, rel), "utf8");
+      const scan = pairImportScan(rel, src);
+      assert.deepEqual(scan.violations, [], scan.violations.join("; "));
+      lazySeen += scan.lazy;
+    }
+    assert.equal(lazySeen, 3, "exactly the three allowlisted lazy pair imports");
+    // Finite-motion scope (addendum item 2): detective.css is
+    // checked whole above; every other stylesheet is checked for
+    // pair selectors, so pair animation cannot hide in another
+    // sheet. Tailwind animate-*/arbitrary animation utilities are
+    // banned in pair components and their mount files (infinite
+    // utilities animate-spin/pulse/bounce/ping included).
+    let cssSeen = 0;
+    for (const rel of readdirSync(srcRoot, { recursive: true }) as string[]) {
+      if (!/\.css$/.test(rel)) continue;
+      cssSeen += 1;
+      assertFiniteCss(readFileSync(join(srcRoot, rel), "utf8"), true);
+    }
+    assert.ok(cssSeen >= 24, `all stylesheets scanned (${cssSeen})`);
+    assert.throws(() => assertFiniteCss(".pair-host { animation: a 1s infinite; }", true),
+      "pair rule in another sheet bites");
+    assert.equal(assertFiniteCss(".other { animation: a 1s infinite; }", true), 0,
+      "non-pair rules in other sheets are not this guard's scope");
+    const tailwindAnimate = /\banimate-(spin|pulse|bounce|ping|\[)|\[animation:/;
+    for (const f of ["./pair-host.tsx", "./DetectivePair.tsx",
+      "../../subjects/shared/SubjectDetectiveHost.tsx",
+      "../play-loaded.tsx", "../flags/pick-flag-screen.tsx",
+      "../../subjects/shared/SubjectCase.tsx"]) {
+      assert.ok(!tailwindAnimate.test(read(f)), `${f}: no Tailwind animate-* on pair surface`);
+    }
+    assert.ok(tailwindAnimate.test('className="pair-host animate-spin"'), "animate-spin sabotage shape bites");
+    // WAAPI / inline-style motion scope: pair components declare no
+    // element.animate() and no inline animation/transition style;
+    // all pair motion lives in the guarded stylesheet.
+    for (const f of ["./pair-host.tsx", "./DetectivePair.tsx", "../../subjects/shared/SubjectDetectiveHost.tsx"]) {
+      const src = read(f);
+      assert.ok(!/\.animate\s*\(/.test(src), `${f}: no WAAPI animate()`);
+      assert.ok(!/\b(animation|transition)\s*:/.test(src), `${f}: no inline animation/transition style`);
+    }
+    for (const [name, src] of [["play-loaded", read("../play-loaded.tsx")], ["pick-flag", flags]] as const) {
+      assert.match(src, /lazy\(\(\) =>\s*import\("@\/components\/ui\/pair-host"\)/, `${name}: pair-host behind lazy()`);
+    }
+    assert.match(subject, /lazy\(\(\) => import\("\.\/SubjectDetectiveHost"\)\)/, "subject host behind lazy()");
+    // Network surface: pair stylesheet pulls nothing, mount files
+    // never fetch/preload pair assets, film itself preload=none.
+    assert.ok(!/@import|url\s*\(/.test(css), "detective.css: no @import/url() network pull");
+    for (const [name, src] of [["play-loaded", read("../play-loaded.tsx")], ["pick-flag", flags], ["subject", subject]] as const) {
+      assert.ok(!/(fetch\s*\(|new Image|rel=["'](preload|prefetch))[^;]*pair/.test(src),
+        `${name}: no fetch/preload of pair assets flag-off`);
+    }
+  });
+  it("cold trail and home wiring removed", () => {
+    const trail = read("../../game/coldtrail/TrailScreen.tsx");
+    assert.ok(!trail.includes("PairHost"), "no Cold Trail pair v1");
+    const home = read("../frame-home.tsx");
+    assert.ok(!home.includes("PairHost"), "no Home pair: owner clues-only ruling");
+  });
+});

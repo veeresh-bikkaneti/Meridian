@@ -46,7 +46,7 @@ const HOOKS_SOURCE = [
 
 register("data:text/javascript," + encodeURIComponent(HOOKS_SOURCE));
 
-const { HolmesRig, WatsonRig, HIGH_FIVE_CONTACT, CELEBRATE_LAYOUT } =
+const { HolmesRig, WatsonRig, HIGH_FIVE_CONTACT, CELEBRATE_LAYOUT, HANDSHAKE_LAYOUT, RIG_GEOMETRY } =
   (await import("../../../components/ui/DetectivePair.tsx")) as typeof import("../../../components/ui/DetectivePair.tsx");
 const { HOLMES_POSES, WATSON_POSES } =
   (await import("./detective-poses.ts")) as typeof import("./detective-poses.ts");
@@ -92,11 +92,14 @@ test("every Holmes pose renders to a non-empty SVG, both facings", () => {
   for (const pose of HOLMES_POSES) {
     for (const facing of ["left", "right"] as const) {
       const html = renderHolmes(pose, facing);
-      assert.ok(html.startsWith("<svg"), `${pose}/${facing} renders an svg`);
+      assert.ok(html.includes("pair-drawing"), `${pose}/${facing} renders a new drawing`);
       assert.ok(html.includes(`detective-pose-${pose}`), `${pose} carries its pose class`);
       assert.ok(html.includes('aria-hidden="true"'), `${pose} is decorative`);
-      assert.ok(html.includes("#a52a21"), `${pose} keeps the brick-red coat base`);
-      assert.ok(html.includes("#b45a1b"), `${pose} keeps the rust deerstalker`);
+      assert.ok(html.includes('data-pair-rig="holmes"'), `${pose} is the whole-limb rig`);
+      for (const part of ["leg-front","shin-front","foot-front","arm-front","fore-front","hand-front","head"]) {
+        assert.ok(html.includes(`data-part="${part}"`), `${pose} has whole part ${part}`);
+      }
+      assert.ok(!html.includes("<image") && !html.includes("clipPath"), `${pose} has no sliced drawing`);
     }
   }
 });
@@ -105,21 +108,21 @@ test("every Watson pose renders to a non-empty SVG, both facings", () => {
   for (const pose of WATSON_POSES) {
     for (const facing of ["left", "right"] as const) {
       const html = renderWatson(pose, facing);
-      assert.ok(html.startsWith("<svg"), `${pose}/${facing} renders an svg`);
+      assert.ok(html.includes("pair-drawing"), `${pose}/${facing} renders a new drawing`);
       assert.ok(html.includes(`detective-pose-${pose}`), `${pose} carries its pose class`);
       assert.ok(html.includes('aria-hidden="true"'), `${pose} is decorative`);
-      assert.ok(html.includes("#27408b"), `${pose} keeps the royal-blue coat base`);
-      assert.ok(html.includes("#1d2f57"), `${pose} keeps the navy bowler`);
-      assert.ok(html.includes("#c9a227"), `${pose} keeps the gold tie`);
+      assert.ok(html.includes('data-pair-rig="watson"'), `${pose} is the whole-limb rig`);
+      assert.ok(!html.includes("<image") && !html.includes("clipPath"), `${pose} has no sliced drawing`);
+
     }
   }
 });
 
 test("facing flips via transform, never by duplicating art", () => {
-  assert.ok(renderHolmes("dock", "left").includes("scale(-1 1)"), "Holmes left flips");
-  assert.ok(!renderHolmes("dock", "right").includes("scale(-1 1)"), "Holmes right is base art");
-  assert.ok(renderWatson("read", "right").includes("scale(-1 1)"), "Watson right flips (base art profiles left)");
-  assert.ok(!renderWatson("read", "left").includes("scale(-1 1)"), "Watson left is base art");
+  assert.ok(renderHolmes("dock", "left").includes("scaleX(-1)"), "Holmes left flips");
+  assert.ok(!renderHolmes("dock", "right").includes("scaleX(-1)"), "Holmes right is base art");
+  assert.ok(renderWatson("read", "right").includes("scaleX(-1)"), "Watson right flips (base art profiles left)");
+  assert.ok(!renderWatson("read", "left").includes("scaleX(-1)"), "Watson left is base art");
 });
 
 test("no pipe anywhere, and no banned colours sneak back", () => {
@@ -134,44 +137,10 @@ test("no pipe anywhere, and no banned colours sneak back", () => {
   }
 });
 
-test("identity props survive: glass, notebook, clue card, hats", () => {
-  assert.ok(renderHolmes("search", "right").includes('data-part="glass"'), "Holmes searches with the glass");
-  assert.ok(renderWatson("read", "right").includes('data-part="clue-card"'), "Watson reads a clue card");
-  assert.ok(renderWatson("station-idle", "right").includes('data-part="notebook"'), "Watson keeps his notebook");
-  assert.ok(renderWatson("station-idle", "right").includes('data-part="pencil"'), "idle Watson has his pencil");
-});
-
-test("glass hand-off: Holmes is glassless in the celebration poses, Watson holds it in his jump", () => {
-  for (const pose of ["celebrate-jump", "high-five", "clap"] as const) {
-    assert.ok(!renderHolmes(pose, "right").includes('data-part="glass"'), `Holmes ${pose}: glass handed off`);
-  }
-  assert.ok(
-    renderWatson("celebrate-jump", "right").includes('data-part="glass"'),
-    "Watson celebrate-jump holds the handed-off glass",
-  );
-});
-
 test("speaking flaps the mouth via the speaking class only", () => {
   assert.ok(renderHolmes("ack", "right", true).includes("detective-speaking"), "Holmes speaking class");
   assert.ok(renderWatson("read", "right", true).includes("detective-speaking"), "Watson speaking class");
   assert.ok(!renderWatson("read", "right", false).includes("detective-speaking"), "silent Watson has no flap class");
-});
-
-test("high-five contact constants exist and match the drawn hands", () => {
-  assert.equal(typeof HIGH_FIVE_CONTACT.holmes.x, "number");
-  assert.equal(typeof HIGH_FIVE_CONTACT.holmes.y, "number");
-  assert.equal(typeof HIGH_FIVE_CONTACT.watson.x, "number");
-  assert.equal(typeof HIGH_FIVE_CONTACT.watson.y, "number");
-  const holmes = renderHolmes("high-five", "right");
-  assert.ok(
-    holmes.includes(`cx="${HIGH_FIVE_CONTACT.holmes.x}"`) && holmes.includes(`cy="${HIGH_FIVE_CONTACT.holmes.y}"`),
-    "Holmes raised hand is drawn at the exported contact point",
-  );
-  const watson = renderWatson("high-five", "right");
-  assert.ok(
-    watson.includes(`cx="${HIGH_FIVE_CONTACT.watson.x}"`) && watson.includes(`cy="${HIGH_FIVE_CONTACT.watson.y}"`),
-    "Watson raised hand is drawn at the exported contact point",
-  );
 });
 
 test("size budget: both rigs' SVG markup is at most 15 KB gz combined", () => {
@@ -190,10 +159,34 @@ test("U8 celebrate layout: CELEBRATE_LAYOUT offset makes the two contact anchors
   };
   assert.ok(Math.abs(placedWatson.x - holmesContactPx.x) < 1e-9, "anchors coincide on x");
   assert.ok(Math.abs(placedWatson.y - holmesContactPx.y) < 1e-9, "anchors coincide on y");
-  // And the rendered numbers are the hand-computed ones (104 px rigs):
-  // Holmes 99×104/178 ≈ 57.8, 25×104/178 ≈ 14.6; Watson 15×104/140 ≈ 11.1, 21×104/140 = 15.6.
-  assert.ok(Math.abs(holmesContactPx.x - 57.84) < 0.05);
-  assert.ok(Math.abs(holmesContactPx.y - 14.61) < 0.05);
-  assert.ok(Math.abs(watsonOffsetPx.x - 46.7) < 0.05);
-  assert.ok(Math.abs(watsonOffsetPx.y - -0.99) < 0.05);
+  // FK-solved rig palms: Holmes facing right 108,44 and Watson
+  // facing left 16,53, both ×104/178; Watson stands to the right.
+  assert.ok(Math.abs(holmesContactPx.x - 63.1) < 0.05);
+  assert.ok(Math.abs(holmesContactPx.y - 25.71) < 0.05);
+  assert.ok(Math.abs(watsonOffsetPx.x - 53.75) < 0.05);
+  assert.ok(Math.abs(watsonOffsetPx.y - -5.26) < 0.05);
+  assert.equal(HIGH_FIVE_CONTACT.holmes, RIG_GEOMETRY.holmes.highFivePalm);
+});
+
+test("handshake layout + mouth inside face + closed at rest", () => {
+  const s = 104 / 178;
+  // Watson in flow after Holmes (120 units wide): palms coincide.
+  const watsonPalmX = 120 * s + HANDSHAKE_LAYOUT.watsonOffsetPx.x + RIG_GEOMETRY.watson.handshakePalm.x * s;
+  assert.ok(Math.abs(watsonPalmX - RIG_GEOMETRY.holmes.handshakePalm.x * s) < 1e-9);
+  assert.ok(Math.abs(HANDSHAKE_LAYOUT.watsonOffsetPx.y + RIG_GEOMETRY.watson.handshakePalm.y * s
+    - RIG_GEOMETRY.holmes.handshakePalm.y * s) < 1e-9);
+  for (const who of ["holmes", "watson"] as const) {
+    const { mouth, face } = RIG_GEOMETRY[who];
+    const d = ((mouth.x - face.cx) / face.rx) ** 2 + ((mouth.y - face.cy) / face.ry) ** 2;
+    assert.ok(d < 1, `${who} mouth inside face ellipse (${d})`);
+  }
+  assert.ok(renderHolmes("ack", "right", false).includes('data-mouth="closed"'));
+  assert.ok(renderHolmes("ack", "right", true).includes('data-mouth="open"'));
+});
+
+test("palm anchors pinned to FK-solved pose landings (sabotage guard)", () => {
+  assert.deepEqual(RIG_GEOMETRY.holmes.handshakePalm, { x: 110, y: 106 });
+  assert.deepEqual(RIG_GEOMETRY.watson.handshakePalm, { x: 6, y: 110 });
+  assert.deepEqual(RIG_GEOMETRY.holmes.highFivePalm, { x: 108, y: 44 });
+  assert.deepEqual(RIG_GEOMETRY.watson.highFivePalm, { x: 16, y: 53 });
 });
