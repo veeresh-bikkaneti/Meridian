@@ -511,3 +511,33 @@ function consts),
   owed, not firefox code. detectivePair=false unchanged.
   Ready for review only, NOT merge-ready; FW-09.10 In
   progress/firefox/#741, never Done.
+- 2026-12-19 pin cure (edge [review] 7871761183 +
+  [blackbox] 7871761529): (P1.1) overflow+size combo was
+  same-rule only — split cascade (either order, mixed
+  selectors, nested, @media, cross-sheet) evaded; overflow
+  and definite size now aggregate across all suspect
+  rules/sheets. Named exact-selector exemption only for the
+  shipped body:has(.home-v5)/body:has(.why-learn-screen)
+  scroll-locks (pair never mounts there); host-keyed
+  body:has(.pair-host) overflow + split size reds.
+  (P1.2) custom-form property names/keyword values matched
+  ASCII case-insensitively (INTERACTIVITY:INERT,
+  -WEBKIT-MARGIN-START, OVERFLOW-BLOCK, -WEBKIT-LOGICAL-
+  HEIGHT, ZOOM/CONTAIN/CONTENT-VISIBILITY/CLIP).
+  (P1.3) vendor logical size non-token forms (calc/var/min)
+  fail closed; auto/none/plain length pass alone.
+  (P1.4) container shorthand size + -webkit-opacity <50%
+  kill-checked (container:foo / inline-size, -webkit-
+  opacity:1 pass). (P1.5) <=16px threshold dropped: any
+  definite size + clipping overflow fails closed (17px/
+  32px/2rem/5vh/width/max-height/block-size/vendor-logical/
+  calc, aspect-ratio and definite grid-track derivations,
+  flex-basis); overflow alone (scroll-lock), classed bench
+  overflow+132px, overflow+height:auto pass. TD-04.6 (k)
+  residuals stand. 37 new sabotage fixtures measured
+  evading parent 471423e2, red after; pair-guards 13/13.
+  P1.6 CI terminal incl. detective + detective-gate,
+  P1.7 chrome+opera exact-head verdicts, P1.8 third-party
+  executed proof owed, not firefox code. detectivePair=false
+  unchanged. Ready for review only, NOT merge-ready;
+  FW-09.10 In progress/firefox/#741, never Done.

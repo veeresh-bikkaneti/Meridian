@@ -214,9 +214,14 @@ function cssImports(cssText: string): string[] {
  * margin auto pass), negative z-index, or var()/unparsed forms
  * of any of those, :nth-child(of :has(...)) ancestor keys,
  * interactivity inert, vendor logical margins, logical
- * overflow, vendor logical sizes, an overflow+small-size
- * (<=16px/<=5%) combo on a suspect rule (overflow alone, the
- * shipped body scroll-lock, passes), container-type:size,
+ * overflow, vendor logical sizes (non-token calc/var forms
+ * fail closed), custom-form property names matched ASCII
+ * case-insensitively, an overflow+definite-size combo
+ * aggregated across suspect rules/sheets (any definite size,
+ * aspect-ratio/grid-track/flex-basis derivations included;
+ * overflow alone, the shipped body scroll-lock, passes),
+ * container-type:size and container shorthand size,
+ * -webkit-opacity <50%,
  * size/paint containment, mask-border, opacity <50%, zoom <1,
  * outline width <1px, any @import not provably scanned (parser-
  * based: only a relative import resolving to a sheet in this
@@ -367,7 +372,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     "width", "height", "max-width", "max-height",
     "inline-size", "block-size", "max-inline-size", "max-block-size",
     "overflow", "overflow-x", "overflow-y", "overflow-block", "overflow-inline",
-    "interactivity", "container-type",
+    "interactivity", "container-type", "container", "-webkit-opacity",
     "-webkit-margin-start", "-webkit-margin-end",
     "-webkit-margin-before", "-webkit-margin-after",
     "-moz-margin-start", "-moz-margin-end",
@@ -416,7 +421,11 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       return visibleOutline ? null : `unparsed/var() ${id} fails closed`;
     }
     if (d.property === "custom") {
-      const name = str(v.name);
+      // Property names (and keyword values) are ASCII
+      // case-insensitive in Chromium (edge 7871761183 P1.2):
+      // INTERACTIVITY:INERT, -WEBKIT-MARGIN-START, ZOOM etc.
+      // evaded the case-sensitive custom handler. Lowercase once.
+      const name = str(v.name).toLowerCase();
       if (name === "outline-offset") {
         for (const t of arr(v.value)) {
           const tok = rec(t);
@@ -427,7 +436,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         return null;
       }
       if (name === "content-visibility"
-        && arr(v.value).some((t) => str(rec(rec(t).value).value) === "hidden")) {
+        && arr(v.value).some((t) => str(rec(rec(t).value).value).toLowerCase() === "hidden")) {
         return "content-visibility:hidden hides the host";
       }
       if (name === "zoom") {
@@ -439,7 +448,7 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
           ? null : "zoom shrinks the host (or unparsed zoom fails closed)";
       }
       if (name === "contain" || name === "clip") {
-        const idents = arr(v.value).map((t) => str(rec(rec(t).value).value)).filter(Boolean);
+        const idents = arr(v.value).map((t) => str(rec(rec(t).value).value).toLowerCase()).filter(Boolean);
         const benign = name === "clip"
           ? idents.length === 1 && idents[0] === "auto"
           : idents.length > 0 && idents.every((i) => ["none", "layout", "style"].includes(i));
@@ -452,7 +461,17 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       // width/height/max-*, same <=1px floor alone; the
       // overflow+small-size combo below widens it).
       const toks = arr(v.value).map(rec);
-      const idents = toks.map((t) => str(rec(t.value).value)).filter(Boolean);
+      const idents = toks.map((t) => str(rec(t.value).value).toLowerCase()).filter(Boolean);
+      if (name === "-webkit-opacity") {
+        // Alias of opacity (edge 7871761183 P1.4): same <50%
+        // floor; only a plain number/percentage >= 50% passes.
+        const tok = toks[0];
+        const inner = rec(tok?.value);
+        const ok = toks.length === 1 && tok.type === "token"
+          && ((inner.type === "number" && Number(inner.value) >= 0.5)
+            || (inner.type === "percentage" && Number(inner.value) >= 0.5));
+        return ok ? null : "-webkit-opacity <50% fades the host/ring (or unparsed form fails closed)";
+      }
       if (name === "interactivity") {
         return idents.length === 1 && idents[0] === "auto" ? null
           : "interactivity inert (or unparsed form) makes the host inert";
@@ -476,12 +495,19 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       if (/^-webkit-(max-)?logical-(width|height)$/.test(name)) {
         const tok = toks[0];
         const len = rec(tok?.value);
-        const tiny = toks.length === 1 && ((tok.type === "token"
+        // Non-token forms (calc/var/min, edge 7871761183 P1.3)
+        // fail closed: only a single length/percentage/0/auto/
+        // none token is provably not a collapse.
+        const plain = toks.length === 1 && (tok.type === "length"
+          || (tok.type === "token" && ["number", "percentage"].includes(str(rec(tok.value).type)))
+          || idents[0] === "auto" || idents[0] === "none");
+        if (!plain) return `${name} unparsed form fails closed`;
+        const tiny = (tok.type === "token"
             && rec(tok.value).type === "number" && Number(rec(tok.value).value) === 0)
           || (tok.type === "length" && (Number(len.value) === 0
             || (len.unit === "px" && Number(len.value) <= 1)))
           || (tok.type === "token" && rec(tok.value).type === "percentage"
-            && Number(rec(tok.value).value) <= 0.01));
+            && Number(rec(tok.value).value) <= 0.01);
         return tiny ? `${name} <=1px/1% collapses the host box` : null;
       }
       return killProps.has(name) ? `custom-form ${name} fails closed` : null;
@@ -562,6 +588,11 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         // Size containment collapses a box with no definite size
         // (edge 7871440920 P2); inline-size containment does not.
         return str(d.value) === "size" ? "container-type:size collapses the host box" : null;
+      case "container":
+        // Shorthand form (edge 7871761183 P1.4): container:foo /
+        // size is container-type:size; inline-size/normal pass.
+        return ["inline-size", "normal"].includes(str(v.containerType)) ? null
+          : "container shorthand size containment collapses the host box";
       case "interactivity":
         return str(d.value) === "auto" ? null : "interactivity inert makes the host inert";
       case "display": {
@@ -705,48 +736,68 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     if (/\[(tabindex|class|role|aria-label|data-(testid|moment|surface|speaking|motion-live))/i.test(last)) return true;
     return /^(div|\*)?(:[a-z-]+)*$/i.test(bare) && !/^:(root|host)\b/i.test(bare);
   };
-  // Overflow+small-size combo (edge 7871440920 P1.4): the broad-
-  // selector overflow exemption below (shipped body scroll-lock)
-  // composed with a 2px size (above the <=1px floor) into a clip
-  // kill. A suspect rule pairing a clipping overflow (incl.
-  // logical overflow-block/inline) with a small size (<=16px,
-  // <=5%, <2 non-px units, vendor logical aliases, or var())
-  // fails closed; overflow alone (scroll-lock) still passes.
+  // Overflow+definite-size combo (edge 7871440920 P1.4, widened
+  // edge 7871761183 P1.1/P1.5): the broad-selector overflow
+  // exemption below (shipped body scroll-lock) composed with a
+  // definite size into a clip kill — 17px/32px/2rem/5vh clipped
+  // caption+controls, so no px threshold is justified: ANY
+  // definite size (length-percentage, vendor logical alias,
+  // var()/calc, aspect-ratio derivation, definite grid track,
+  // flex-basis) aggregated across ALL suspect rules/sheets with
+  // a clipping overflow (incl. logical overflow-block/inline)
+  // fails closed, split cascade included. Overflow alone
+  // (scroll-lock) and classed bench (non-suspect) still pass.
   const sizeProps = new Set(["width", "height", "max-width", "max-height",
-    "inline-size", "block-size", "max-inline-size", "max-block-size"]);
+    "inline-size", "block-size", "max-inline-size", "max-block-size",
+    "flex-basis", "aspect-ratio",
+    "grid-template-rows", "grid-template-columns", "grid-template"]);
   const overflowClip = (d: Decl): boolean => {
     const v = rec(d.value);
     if (d.property === "unparsed") return str(rec(v.propertyId).property).startsWith("overflow");
     if (d.property === "custom") {
-      return ["overflow-block", "overflow-inline"].includes(str(v.name))
+      return ["overflow-block", "overflow-inline"].includes(str(v.name).toLowerCase())
         && arr(v.value).some((t) => ["hidden", "clip", "scroll", "auto"]
-          .includes(str(rec(rec(t).value).value)));
+          .includes(str(rec(rec(t).value).value).toLowerCase()));
     }
     if (!d.property.startsWith("overflow")) return false;
     const vals = d.property === "overflow" ? [str(v.x), str(v.y)] : [str(d.value)];
     return vals.some((x) => ["hidden", "clip", "scroll", "auto"].includes(x));
   };
-  const smallSize = (d: Decl): boolean => {
+  // Definite grid track: any positive length/percentage in the
+  // track list (minmax(0,1fr) shipped shape has only 0/fr).
+  const definiteTrack = (v: unknown): boolean => {
+    const o = rec(v);
+    if (o.type === "dimension" && Number(rec(o.value).value) > 0) return true;
+    if (o.type === "percentage" && Number(o.value) > 0) return true;
+    return Object.values(o).some((x) => Array.isArray(x)
+      ? x.some(definiteTrack) : definiteTrack(x));
+  };
+  const definiteSize = (d: Decl): boolean => {
     const v = rec(d.value);
     if (d.property === "unparsed") return sizeProps.has(str(rec(v.propertyId).property));
     if (d.property === "custom") {
-      if (!/^-webkit-(max-)?logical-(width|height)$/.test(str(v.name))) return false;
-      const tok = rec(arr(v.value)[0]);
-      const inner = rec(tok.value);
-      return (tok.type === "length" && (Number(inner.value) === 0
-          || (inner.unit === "px" ? Number(inner.value) <= 16 : Number(inner.value) < 2)))
-        || (tok.type === "token" && inner.type === "number" && Number(inner.value) === 0)
-        || (tok.type === "token" && inner.type === "percentage" && Number(inner.value) <= 0.05);
+      if (!/^-webkit-(max-)?logical-(width|height)$/.test(str(v.name).toLowerCase())) return false;
+      const toks = arr(v.value).map(rec);
+      const ident = str(rec(toks[0]?.value).value).toLowerCase();
+      return !(toks.length === 1 && (ident === "auto" || ident === "none"));
     }
-    if (!sizeProps.has(d.property) || v.type !== "length-percentage") return false;
-    const inner = rec(v.value);
-    const dim = rec(inner.value);
-    return inner.type === "percentage" ? Number(inner.value) <= 0.05
-      : Number(dim.value) === 0
-        || (dim.unit === "px" ? Number(dim.value) <= 16 : Number(dim.value) < 2);
+    if (d.property === "aspect-ratio") return Array.isArray(v.ratio);
+    if (d.property.startsWith("grid-template")) return definiteTrack(d.value);
+    if (!sizeProps.has(d.property)) return false;
+    // auto/none/content keywords size to content, no clip;
+    // length-percentage and any unknown form are definite.
+    return !["auto", "none", "fit-content", "min-content",
+      "max-content", "content"].includes(str(v.type));
   };
   const sheets = [cssText, ...otherCssTexts];
   const scanned = new Set(sheetPaths);
+  let clipSel: string | null = null;
+  let sizeSel: string | null = null;
+  // Named shipped scroll-locks (overflow-x:clip on body keyed to
+  // screens the pair never mounts on): the only overflow-side
+  // exemption from aggregation, exact selectors only — any other
+  // suspect clipping overflow aggregates and fails closed.
+  const scrollLocks = new Set(["body:has(.home-v5)", "body:has(.why-learn-screen)"]);
   for (const [i, sheet] of sheets.entries()) {
     // Parser-based @import gate (edge 7859365437 P1.2): an import
     // passes only if provably scanned — a relative path resolving
@@ -773,9 +824,9 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     }
     for (const rule of parseCssRules(sheet)) {
       if (!rule.selectors.some(suspect)) continue;
-      if (rule.raw.some(overflowClip) && rule.raw.some(smallSize)) {
-        return `overflow + small size clips the host/ring (${rule.selectors.join(", ")})`;
-      }
+      if (clipSel === null && rule.raw.some(overflowClip)
+        && !rule.selectors.every((sel) => scrollLocks.has(sel))) clipSel = rule.selectors.join(", ");
+      if (sizeSel === null && rule.raw.some(definiteSize)) sizeSel = rule.selectors.join(", ");
       for (const d of rule.raw) {
         // Overflow blast radius: shipped body:has(...) scroll-lock
         // is suspect via :has but cannot clip the host ring; only
@@ -787,6 +838,9 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         if (kill) return `${kill} (${rule.selectors.join(", ")})`;
       }
     }
+  }
+  if (clipSel !== null && sizeSel !== null) {
+    return `overflow + definite size clips the host/ring (overflow: ${clipSel}; size: ${sizeSel})`;
   }
   const focusRules = parseCssRules(cssText)
     .filter((r) => r.selectors.includes(".pair-host:focus") && !r.conditional);
@@ -1742,6 +1796,57 @@ describe("pair guards", () => {
       // P2 cheap fail-closed: size containment collapses the box.
       ["container-type size host kill", pinHost, pinCss + " .pair-host { container-type: size; }", []],
       ["container-type size div kill", pinHost, pinCss + " div { container-type: size; }", []],
+      // Edge 7871761183 P1.1: overflow+size combo was same-rule
+      // only — a split cascade (either order, mixed selectors,
+      // nested, @media, cross-sheet) evaded. Aggregate across
+      // suspect rules/sheets.
+      ["split overflow then size kill", pinHost, pinCss + " div:focus { overflow: hidden; } div:focus { height: 2px; }", []],
+      ["split size then overflow kill", pinHost, pinCss + " div:focus { height: 2px; } div:focus { overflow: hidden; }", []],
+      ["split mixed selector overflow size kill", pinHost, pinCss + ' div:focus { overflow: hidden; } [role="group"] { height: 2px; }', []],
+      ["split nested overflow size kill", pinHost, pinCss + " div { overflow: hidden; &:focus { height: 2px; } }", []],
+      ["split media overflow size kill", pinHost, pinCss + " div { overflow: hidden; } @media (min-width: 1px) { div { height: 2px; } }", []],
+      ["split cross-sheet overflow size kill", pinHost, pinCss + " div { overflow: hidden; }", ["div { height: 2px; }"]],
+      ["split cross-sheet size overflow kill", pinHost, pinCss + " div { height: 2px; }", ["div { overflow: hidden; }"]],
+      ["split host-keyed body overflow size kill", pinHost, pinCss + " body:has(.pair-host) { overflow: hidden; } div { height: 2px; }", []],
+      // Edge 7871761183 P1.2: custom-form property names matched
+      // case-sensitively; Chromium is ASCII case-insensitive.
+      ["uppercase INTERACTIVITY inert kill", pinHost, pinCss + " .pair-host { INTERACTIVITY: INERT; }", []],
+      ["uppercase webkit margin-start kill", pinHost, pinCss + " div { -WEBKIT-MARGIN-START: -9999px; }", []],
+      ["uppercase OVERFLOW-BLOCK kill", pinHost, pinCss + " .pair-host { OVERFLOW-BLOCK: hidden; }", []],
+      ["mixed-case Overflow-Block Hidden kill", pinHost, pinCss + " .pair-host { Overflow-Block: Hidden; }", []],
+      ["uppercase webkit logical-height zero kill", pinHost, pinCss + " div { -WEBKIT-LOGICAL-HEIGHT: 0; }", []],
+      ["uppercase ZOOM kill", pinHost, pinCss + " .pair-host { ZOOM: 0.01; }", []],
+      ["uppercase CONTAIN kill", pinHost, pinCss + " .pair-host { CONTAIN: strict; }", []],
+      ["uppercase CONTENT-VISIBILITY kill", pinHost, pinCss + " .pair-host { CONTENT-VISIBILITY: hidden; }", []],
+      ["uppercase CLIP kill", pinHost, pinCss + " .pair-host { CLIP: rect(0 0 0 0); }", []],
+      // Edge 7871761183 P1.3: vendor logical size fail-open on
+      // calc/var/min forms (non-token shapes returned null).
+      ["webkit logical-height calc zero kill", pinHost, pinCss + " div { -webkit-logical-height: calc(0px); }", []],
+      ["webkit logical-height var kill", pinHost, pinCss + " div { -webkit-logical-height: var(--x); }", []],
+      ["webkit logical-height min zero kill", pinHost, pinCss + " div { -webkit-logical-height: min(0px, 0px); }", []],
+      ["webkit max-logical-width calc zero kill", pinHost, pinCss + " div { -webkit-max-logical-width: calc(0px); }", []],
+      // Edge 7871761183 P1.4: container shorthand + -webkit-opacity
+      // alias evaded the cured families.
+      ["container shorthand size kill", pinHost, pinCss + " div { container: foo / size; }", []],
+      ["container shorthand size host kill", pinHost, pinCss + " .pair-host { container: foo / size; }", []],
+      ["webkit opacity zero kill", pinHost, pinCss + " div { -webkit-opacity: 0; }", []],
+      ["uppercase WEBKIT OPACITY zero kill", pinHost, pinCss + " div { -WEBKIT-OPACITY: 0; }", []],
+      // Edge 7871761183 P1.5: <=16px threshold + derivation
+      // escapes — any definite size + clipping overflow on a
+      // suspect rule fails closed.
+      ["overflow height 17px kill", pinHost, pinCss + " div { overflow: hidden; height: 17px; }", []],
+      ["overflow height 32px kill", pinHost, pinCss + " div { overflow: hidden; height: 32px; }", []],
+      ["overflow height 2rem kill", pinHost, pinCss + " div { overflow: hidden; height: 2rem; }", []],
+      ["overflow height 5vh kill", pinHost, pinCss + " div { overflow: hidden; height: 5vh; }", []],
+      ["overflow width 17px kill", pinHost, pinCss + " div { overflow: hidden; width: 17px; }", []],
+      ["overflow max-height 17px kill", pinHost, pinCss + " div { overflow: hidden; max-height: 17px; }", []],
+      ["overflow block-size 17px kill", pinHost, pinCss + " div { overflow: hidden; block-size: 17px; }", []],
+      ["overflow webkit logical-height 17px kill", pinHost, pinCss + " div { overflow: hidden; -webkit-logical-height: 17px; }", []],
+      ["overflow height calc kill", pinHost, pinCss + " div { overflow: hidden; height: calc(17px); }", []],
+      ["overflow aspect-ratio kill", pinHost, pinCss + " div { overflow: hidden; aspect-ratio: 1000 / 1; }", []],
+      ["overflow grid-template-rows kill", pinHost, pinCss + " div { display: grid; grid-template-rows: 2px; overflow: hidden; }", []],
+      ["overflow grid-template-columns kill", pinHost, pinCss + " div { display: grid; grid-template-columns: 2px; overflow: hidden; }", []],
+      ["overflow flex-basis kill", pinHost, pinCss + " div { overflow: hidden; flex-basis: 2px; }", []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
@@ -1799,6 +1904,9 @@ describe("pair guards", () => {
       + " body:has(.home-v5) { overflow-x: clip; }"), null,
       "shipped body scroll-lock pins (overflow alone)");
     assert.equal(focusLandingPin(pinHost, pinCss
+      + " body:has(.why-learn-screen) { overflow-x: clip; } .error-screen-actions > * { width: 100%; }"), null,
+      "shipped why-learn scroll-lock + classed size pin (named exemption)");
+    assert.equal(focusLandingPin(pinHost, pinCss
       + " .pair-host { interactivity: auto; container-type: inline-size; }"), null,
       "interactivity auto / inline-size containment pin");
     assert.equal(focusLandingPin(pinHost, pinCss
@@ -1807,6 +1915,18 @@ describe("pair guards", () => {
     assert.equal(focusLandingPin(pinHost, pinCss
       + " .detective-bench { height: 132px; overflow: hidden; }"), null,
       "shipped classed bench overflow+height pins");
+    // Edge 7871761183 controls: container shorthand inline-size,
+    // -webkit-opacity 1, vendor logical auto, and overflow with
+    // only content-sized (auto) height must not blanket-reject.
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " .pair-host { container: foo / inline-size; -webkit-opacity: 1; }"), null,
+      "container inline-size shorthand / -webkit-opacity 1 pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " div { -webkit-logical-height: auto; -webkit-max-logical-width: none; }"), null,
+      "vendor logical auto/none pin");
+    assert.equal(focusLandingPin(pinHost, pinCss
+      + " div { overflow: hidden; height: auto; aspect-ratio: auto; }"), null,
+      "overflow with content-sized height pins (no definite size)");
     // Composition with real ASCII boundaries still pins (the cure
     // enumerates values, it does not blanket-reject wrapping).
     assert.equal(focusLandingPin(
