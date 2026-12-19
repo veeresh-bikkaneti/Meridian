@@ -804,11 +804,13 @@
 }
 
 /* Skip control — the ONE interactive element in the tour plane. Fixed
- * top-right, above the tour overlay (z 40), below dialogs. Rendered only
- * while mode === "tour" (mobile, fresh visit); never in reduced-motion. */
+ * top-right BELOW the shell header (--header-height), above the tour
+ * overlay (z 40), below dialogs: inside the header it covered Join +
+ * the hamburger and swallowed the menu tap (council 2026-12-18).
+ * Rendered only while mode === "tour"; never in reduced-motion. */
 .tour-skip {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  top: calc(env(safe-area-inset-top, 0px) + var(--header-height, 84px) + 16px);
   right: 12px;
   z-index: 45;
   min-height: 44px;

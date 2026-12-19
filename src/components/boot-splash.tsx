@@ -43,7 +43,10 @@ export function BootSplash() {
           <p className="text-sm tracking-wide text-muted uppercase">Geography, math and science</p>
           <h1 className="mt-2 font-display text-5xl text-fg">{BRAND.name}</h1>
         </div>
-        <SiteFooter />
+        {/* The splash is not a page visit: its footer scene must not
+            claim the session's one Grandpa walk before Home mounts,
+            or Home's tour starts seated and never walks. */}
+        <SiteFooter grandpaClaimWalk={false} />
       </PageColumn>
     </div>
   );
