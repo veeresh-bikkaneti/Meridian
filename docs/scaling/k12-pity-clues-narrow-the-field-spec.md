@@ -1,6 +1,6 @@
 # Spec — In-round "Narrow the field" pity clues + assisted-win economy (FW-09.22)
 
-Status: **Draft spec for Veeresh's review** (backlog, highest priority). Nothing here is built.
+Status: **Draft spec for Veeresh's review** (backlog, highest priority). Nothing here is built. All 5 owner decisions in §10 are **Locked (Veeresh, 2026-12-19)**.
 Owner ask (2026-12-19): "in detective maps we could light up the country where the location could be and map taps we should do something similar, we dont pin point the answer but we show where it could be" … "Do something similar to all k12 topics."
 Builds beside, and never replaces, **FW-09.11** Pity Clues (between-case extra clue card after 2 consecutive lost GeoDetective cases, merged in #743).
 
@@ -101,8 +101,8 @@ any state ──new target──▶ IDLE
 |---|---|---|---|
 | GeoDetective (5 guesses) | A wrong guess | Yes (3 guesses left) | Offer after the 2nd wrong guess, in the same case. |
 | Capitals & Flags (GeoDetective engine) | A wrong guess | Yes | Same as GeoDetective. |
-| Expeditions Map (Map Taps, **one pin per place**) | A miss on a place | **No** — the place ends on its one miss | **Owner decision needed (D-1).** Proposed default: after **2 consecutive missed places**, offer the zone **before the pin is dropped on the next place**. This keeps "in-round, before the answer" without changing the one-pin rule. Alternative: allow one retry per place after a miss (changes scoring). |
-| Subject cases (3-choice / typed / stage) | A distinct wrong answer | Today **no**: the 2nd distinct wrong reveals the answer (lose path) | **Owner decision needed (D-2).** Proposed default: on the 2nd distinct wrong, show the narrowing offer **instead of** the immediate reveal. Accept → hint + one more try; decline → today's lose reveal. Keeps the reveal as the safety net, adds a rescue step. |
+| Expeditions Map (Map Taps, **one pin per place**) | A miss on a place | **No** — the place ends on its one miss | **Locked (Veeresh, 2026-12-19), D-1 Option A:** keep 1 pin per place; after **2 consecutive missed places**, offer the zone **before the pin is dropped on the next place**. |
+| Subject cases (3-choice / typed / stage) | A distinct wrong answer | Today **no**: the 2nd distinct wrong reveals the answer (lose path) | **Locked (Veeresh, 2026-12-19), D-2 Option A:** on the 2nd distinct wrong, offer the narrowing hint first ("Narrow it down?" vs "Show answer"). Accept → hint + a 3rd try for an assisted win; decline, or miss try 3 → today's lose reveal. |
 | Pick the flag (4 cards, one pick) | A wrong pick | Depends on its retry rule | Same rule as subject cases once its retry rule is confirmed in build. |
 
 ### 3.4 Coexistence with FW-09.11
@@ -118,7 +118,7 @@ any state ──new target──▶ IDLE
 ### 4.1 Assisted win
 - A solve after accepting a narrowing hint = **win**. Progress and momentum are kept.
 - It is marked **assisted**: a small silver "Helped" mark (icon + text, never colour alone).
-- It **does not extend the clean streak**; the clean streak pauses (does not reset) — proposed default, owner may choose reset (D-3).
+- It **does not extend the clean streak**; the clean streak **pauses** (does not reset) — **Locked (Veeresh, 2026-12-19), D-3**.
 - Score: unchanged in v1 except the assisted mark (no hidden penalty).
 
 ### 4.2 Charges by age band
@@ -168,7 +168,7 @@ Capitals & Flags (direction A names the country/state): lighting the named host 
 | Globe, country target | Its **subregion** or a cluster of **4–6 neighbouring countries**, including the answer |
 | Globe, capital / city / landmark | The **host country** |
 | Country edition, state/city target | Host state, or a cluster of neighbouring states |
-| State edition, town/landmark | The host state is already the whole map → hint a **half or quadrant of the state** by real county/region grouping, never a centre circle (D-4) |
+| State edition, town/landmark | The host state is already the whole map → hint a **half or quadrant of the state** by real county/region grouping, never a centre circle — **Locked (Veeresh, 2026-12-19), D-4** |
 
 ### 5.4 Edge cases
 - **Tiny countries/islands** (Malta, Singapore, Vatican, Monaco, small island states): draw the polygon plus a **dashed halo ring around the whole island** with a minimum on-screen size (~24px), so it is visible; the halo outlines the island and is not centred as a bullseye target for tapping. If the host is tiny and the target is a city, widen to the island plus nearby sea label area is **not** allowed to become a circle; instead widen to the subregion (e.g., Southern Europe) — proposed default.
@@ -187,7 +187,7 @@ Rule for every row: the hint **narrows** and leaves **at least 2 candidates** (o
 | Topic | Status | Answer form | Non-pinpointing hint | Screen-reader text (example) | Edge cases |
 |---|---|---|---|---|---|
 | GeoDetective | Live | Map tap, 5 guesses | §5.2 host country / 4–5 country neighbourhood | "Hint on: look inside Brazil." | Tiny islands, ocean targets |
-| Expeditions Map (Map Taps) | Live | One pin per place | §5.3 subregion / 4–6 neighbours / host country | "Hint on: look in South-eastern Asia." | One-pin rule (D-1) |
+| Expeditions Map (Map Taps) | Live | One pin per place | §5.3 subregion / 4–6 neighbours / host country | "Hint on: look in South-eastern Asia." | One-pin rule: zone offered on the next place after 2 misses in a row (D-1, locked) |
 | Cold Trail | Live | Triangulation rings | **Excluded** (as FW-09.11 excludes it): its rings already narrow the field | — | Revisit only on owner ask |
 | Capitals & Flags | Live | Map tap, 5 guesses | Light the named country or US state | "Hint on: look inside the highlighted country." | US states use state polygons |
 | Pick the flag | Live | 4 flag cards | Fade **1 of the 3 wrong cards** (dashed outline + "not this one"), leaving 3 cards | "Hint on: one flag is ruled out." | Never fade to only the answer |
@@ -221,7 +221,7 @@ Fade rule for choice questions: a faded choice stays visible but marked with a d
 6. **In flow:** the offer card pushes content down; never covers the heading, map or controls.
 7. **Privacy:** session-only, no storage, no tracking, no personal data, works offline.
 8. **Safety:** kind wording; help is offered, never forced; declining never punished.
-9. **Competitive / shared modes:** friend challenges and Cold Trail are **excluded** so shared results stay comparable (proposed, D-5).
+9. **Competitive / shared modes:** friend challenges and Cold Trail are **excluded** so shared results stay comparable — **Locked (Veeresh, 2026-12-19), D-5**.
 
 ---
 
@@ -273,15 +273,15 @@ Fade rule for choice questions: a faded choice stays visible but marked with a d
 
 ---
 
-## 10. Owner decisions needed
+## 10. Owner decisions — all Locked (Veeresh, 2026-12-19)
 
-| ID | Question | Proposed default |
+| ID | Question | Ruling — **Locked (Veeresh, 2026-12-19)** |
 |---|---|---|
-| D-1 | Map Taps has one pin per place, so "2 wrong tries on the current target" can't happen. | Offer on the next place after 2 consecutive misses, before its pin drops. |
-| D-2 | Subject cases reveal the answer on the 2nd distinct wrong. | Show the narrowing offer first; decline → today's reveal. |
-| D-3 | Assisted win: pause or reset the clean streak? | Pause. |
-| D-4 | State edition: the host state is the whole map. | Hint a half/quadrant by county grouping. |
-| D-5 | Friend challenges excluded? | Yes. |
+| D-1 | Map Taps has one pin per place, so "2 wrong tries on the current target" can't happen. | **Option A:** keep 1 pin per place; offer the glowing search zone on the next place after 2 missed places in a row. |
+| D-2 | Subject cases reveal the answer on the 2nd distinct wrong. | **Option A:** on the 2nd distinct wrong try, offer the narrowing hint first ("Narrow it down?" vs "Show answer"); accepting grants a 3rd try for an assisted win; declining or missing try 3 falls back to today's reveal. |
+| D-3 | Assisted win: pause or reset the clean streak? | **Pause** the clean streak (do not reset it). |
+| D-4 | State edition: the host state is the whole map. | Light up a **half or quarter of the state**. |
+| D-5 | Friend challenges excluded? | **Excluded**, same as Cold Trail. |
 
 ---
 
@@ -291,11 +291,11 @@ Facts: §2 (gathered once).
 
 | Seat | Judgment |
 |---|---|
-| 🎓 Learning / Pedagogy | Approve. Narrowing by real structure (country, region, range, habitat) builds knowledge; keep ≥2 candidates so the child still reasons. |
-| 🎮 Kids' Game Design & Economy | Approve with D-1/D-2. Rescue before defeat keeps flow; assisted mark + charges stop "miss twice on purpose" farming for older bands; unlimited for 7–10. |
-| ♿ Accessibility | Approve if §7 holds: dashed border, static reduced motion, polite announcement, ≥52px buttons, keyboard. |
-| 🛡️ Child Safety & Privacy | Approve. Session-only, no tracking, optional, kind wording; exclude competitive shared modes. |
-| 🧪 Subject-matter (Geography + K–12) | Approve. Host country / M49 subregion are sound geography; tiny islands need halo or wider subregion; ranges and faded choices fit maths and science. |
-| 🏛️ Software Architect | Approve. One pure shared module + resolver, reuse atlas painter, subject hints in lazy chunks, entry gzip unchanged within 323,865 B. |
+| 🎓 Learning / Pedagogy | APPROVE. Narrowing by real structure (country, region, range, habitat) builds knowledge; keep ≥2 candidates so the child still reasons. |
+| 🎮 Kids' Game Design & Economy | APPROVE. D-1 and D-2 are locked as Option A. Rescue before defeat keeps flow; assisted mark + charges stop "miss twice on purpose" farming for older bands; unlimited for 7–10. |
+| ♿ Accessibility | APPROVE; §7 is a build requirement: dashed border, static reduced motion, polite announcement, ≥52px buttons, keyboard. |
+| 🛡️ Child Safety & Privacy | APPROVE. Session-only, no tracking, optional, kind wording; exclude competitive shared modes. |
+| 🧪 Subject-matter (Geography + K–12) | APPROVE. Host country / M49 subregion are sound geography; tiny islands need halo or wider subregion; ranges and faded choices fit maths and science. |
+| 🏛️ Software Architect | APPROVE. One pure shared module + resolver, reuse atlas painter, subject hints in lazy chunks, entry gzip unchanged within 323,865 B. |
 
-Council result: **approve the spec for backlog**, with owner decisions D-1…D-5 open.
+Council result: **Unanimous 6–0 APPROVE**. All 5 owner decisions (D-1…D-5) are locked, so no seat's approval is conditional.

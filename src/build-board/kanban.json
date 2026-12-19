@@ -4151,7 +4151,7 @@
       "ownsNote": null,
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "HIGHEST PRIORITY backlog (owner, 2026-12-19). Spec only so far: build starts only on owner word, after owner decisions D-1..D-5 in the spec. Build needs siloed review + blackbox on exact head; merge is owner word.",
+      "gate": "HIGHEST PRIORITY backlog (owner, 2026-12-19). Spec only so far: build starts only on owner word. All 5 owner decisions D-1..D-5 in the spec are locked (Veeresh, 2026-12-19): D-1 Map Taps keeps 1 pin per place, zone offered on the next place after 2 misses in a row; D-2 subject cases offer the narrowing hint on the 2nd distinct wrong, accept gives a 3rd try, decline or 3rd miss shows today's reveal; D-3 assisted win pauses the clean streak; D-4 State edition lights a half or quarter of the state; D-5 friend challenges excluded. Build needs siloed review + blackbox on exact head; merge is owner word.",
       "prs": [
         {
           "number": 767,
@@ -4163,7 +4163,7 @@
       "branches": [
         "docs/spec-k12-pity-clues"
       ],
-      "evidence": "Owner ask 2026-12-19: light up where the answer could be in Detective Maps and Map Taps, never pinpoint, and do something similar for all K-12 topics; add to backlog at highest priority. Spec: docs/scaling/k12-pity-clues-narrow-the-field-spec.md (covers 19 real topics, 6-seat council approve, open decisions D-1 Map Taps one pin per place, D-2 subject lose reveal on 2nd wrong). kanban.json has no priority field, so highest priority = first card in the FW-09 story list + gate note. Numbered FW-09.22 after FW-09.21."
+      "evidence": "Owner ask 2026-12-19: light up where the answer could be in Detective Maps and Map Taps, never pinpoint, and do something similar for all K-12 topics; add to backlog at highest priority. Spec: docs/scaling/k12-pity-clues-narrow-the-field-spec.md (covers 19 real topics, 6-seat council unanimous 6-0 APPROVE; all 5 owner decisions D-1..D-5 locked 2026-12-19). kanban.json has no priority field, so highest priority = first card in the FW-09 story list + gate note. Numbered FW-09.22 after FW-09.21."
     },
     {
       "id": "opera-reviews.review-742",
