@@ -156,6 +156,11 @@ function cssImports(cssText: string): string[] {
  * and suspect()), so an arbitrary pair-host-foo token — or the
  * literal pair-host- template fragment — cannot smuggle an
  * unscanned class; .pair-host- rules are kill-scanned anyway.
+ * Class values are enumerated whole (finite displayMoment, cap
+ * fail-closed) and tokenized on HTML ASCII whitespace only, so
+ * composition adjacency (nested/conditional/paren/||/&&-wrapped
+ * template glued outside its substitution) and NBSP/VT/U+2028
+ * pseudo-boundaries stay one glued, unbound token.
  * It does NOT prove cascade-effective visibility in a browser:
  * generated/Tailwind CSS, keyframe/WAAPI outline animation,
  * conditional-render false branches, mount-wrapper ancestors,
@@ -172,51 +177,42 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     ...["open", "question", "correct", "wrong", "finished", "unsolved"]
       .map((m) => `pair-host-${m}`)]);
   const file = ts.createSourceFile("pair-host.tsx", hostSrc, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-  const classValueOk = (node: ts.Expression, texts: string[]): boolean => {
-    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
-      texts.push(node.text); return true;
-    }
+  // Adjacency-sound (edge 7860461820 P1.1): enumerate every class
+  // string the expression can produce instead of flattening
+  // fragments, so a wrapped template glued outside its substitution
+  // stays one glued token. displayMoment is finite; any unknown
+  // value or >64 combinations fails closed (null).
+  const moments = ["open", "question", "correct", "wrong", "finished", "unsolved"];
+  const classValues = (node: ts.Expression): string[] | null => {
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return [node.text];
+    if (ts.isIdentifier(node)) return node.text === "displayMoment" ? moments : null;
     if (ts.isTemplateExpression(node)) {
-      texts.push(node.head.text);
-      return node.templateSpans.every((span, i) => {
-        const before = i === 0 ? node.head.text : node.templateSpans[i - 1].literal.text;
-        // Only the shipped moment suffix may be substituted, and
-        // only glued to a pair-host- prefix (token boundary). The
-        // fragment is consumed by the substitution, never a token:
-        // strip it so a literal pair-host- token fails binding.
-        // Boundary both sides (edge 7860212971 P1.1): whitespace
-        // or start before the fragment, whitespace or end after
-        // the substitution — glued prefix/suffix smuggles an
-        // unscanned class (pair-hostpair-host-open).
-        const fragAt = before.length - "pair-host-".length;
-        if (ts.isIdentifier(span.expression)
-          && span.expression.text === "displayMoment" && before.endsWith("pair-host-")
-          && (fragAt === 0 || /\s/.test(before[fragAt - 1]))
-          && (span.literal.text === "" || /^\s/.test(span.literal.text))) {
-          texts[texts.length - 1] = before.slice(0, -"pair-host-".length);
-          texts.push(span.literal.text);
-          return true;
-        }
-        texts.push(span.literal.text);
-        if (ts.isIdentifier(span.expression)) return false;
-        return classValueOk(span.expression, texts);
-      });
+      let values = [node.head.text];
+      for (const span of node.templateSpans) {
+        const sub = classValues(span.expression);
+        if (sub === null || values.length * sub.length > 64) return null;
+        values = values.flatMap((v) => sub.map((s) => v + s + span.literal.text));
+      }
+      return values;
     }
     if (ts.isConditionalExpression(node)) {
-      return classValueOk(node.whenTrue, texts) && classValueOk(node.whenFalse, texts);
+      const a = classValues(node.whenTrue);
+      const b = classValues(node.whenFalse);
+      return a === null || b === null || a.length + b.length > 64 ? null : [...a, ...b];
     }
     if (ts.isBinaryExpression(node)
       && [ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken].includes(node.operatorToken.kind)) {
-      // `a || b` returns a when truthy, so the left operand is a
-      // possible class value and must pass too (edge P2). `a && b`
-      // returns a only when falsy ("" / false / null — harmless as
-      // a className), so only the right operand can carry tokens.
-      if (node.operatorToken.kind === ts.SyntaxKind.BarBarToken
-        && !classValueOk(node.left, texts)) return false;
-      return classValueOk(node.right, texts);
+      // `a || b` can return either side. `a && b` returns a only
+      // when falsy ("" / false / null — no tokens), so its values
+      // are b's plus "".
+      const right = classValues(node.right);
+      if (right === null) return null;
+      if (node.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) return ["", ...right];
+      const left = classValues(node.left);
+      return left === null || left.length + right.length > 64 ? null : [...left, ...right];
     }
-    if (ts.isParenthesizedExpression(node)) return classValueOk(node.expression, texts);
-    return false;
+    if (ts.isParenthesizedExpression(node)) return classValues(node.expression);
+    return null;
   };
   const isBound = (node: ts.JsxOpeningElement | ts.JsxSelfClosingElement): boolean => {
     if (node.tagName.getText() !== "div") return false;
@@ -238,22 +234,22 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     const ref = expr("ref");
     const tab = expr("tabIndex");
     const clsExpr = expr("className");
-    const texts: string[] = [];
-    const clsOk = literal("className") !== null
-      ? (texts.push(literal("className") as string), true)
-      : clsExpr !== null && classValueOk(clsExpr, texts);
-    const tokens = texts.flatMap((t) => t.split(/\s+/)).filter(Boolean);
-    // Bound tokens = hostClasses exactly (edge 7859812400 P1.1):
-    // a literal "pair-host-" fragment token is not bound.
-    const boundTokens = hostClasses;
+    const values = literal("className") !== null
+      ? [literal("className") as string]
+      : clsExpr !== null ? classValues(clsExpr) : null;
+    // HTML class tokens split only on ASCII whitespace; JS \s also
+    // splits NBSP/VT/U+2028, which the browser keeps glued.
+    const clsOk = values !== null && values.every((v) => {
+      const tokens = v.split(/[\t\n\f\r ]+/).filter(Boolean);
+      return tokens.includes("pair-host") && tokens.every((t) => hostClasses.has(t));
+    });
     return ref !== null && ts.isIdentifier(ref) && ref.text === "hostRef"
       && literal("role") === "group"
       && literal("aria-label") === "Holmes and Watson"
       && tab !== null && ts.isPrefixUnaryExpression(tab)
       && tab.operator === ts.SyntaxKind.MinusToken
       && ts.isNumericLiteral(tab.operand) && tab.operand.text === "1"
-      && clsOk && tokens.includes("pair-host")
-      && tokens.every((t) => boundTokens.has(t));
+      && clsOk;
   };
   let bound = 0;
   const scanReturned = (node: ts.Node): void => {
@@ -1277,10 +1273,33 @@ describe("pair guards", () => {
       // accepted any length >0, widthTooThin never applied.
       ["unparsed outline 0.01px var kill", pinHost, pinCss + " .pair-host:focus { outline: 0.01px solid var(--c); }", []],
       ["unparsed outline 0.1em var kill", pinHost, pinCss + " .pair-host:focus { outline: 0.1em solid var(--c); }", []],
+      // Edge 7860461820 P1.1: composition adjacency — a wrapped
+      // template glued outside its substitution flattened to bound
+      // fragments, smuggling one unscanned glued token.
+      ["nested template glued suffix", hostMut('className="pair-host"', "className={`${`pair-host pair-host-${displayMoment}`}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      ["nested template glued prefix", hostMut('className="pair-host"', "className={`pair-host${`pair-host-${displayMoment}`}`}"), pinCss + " .pair-hostpair-host-open { opacity: 0; }", []],
+      ["conditional template glued suffix", hostMut('className="pair-host"', "className={`${displayMoment ? `pair-host pair-host-${displayMoment}` : \"pair-host\"}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      ["paren template glued suffix", hostMut('className="pair-host"', "className={`${(`pair-host pair-host-${displayMoment}`)}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      ["|| template glued suffix", hostMut('className="pair-host"', "className={`${`pair-host pair-host-${displayMoment}` || \"pair-host\"}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      ["&& template glued suffix", hostMut('className="pair-host"', "className={`${true && `pair-host pair-host-${displayMoment}`}pair-host`}"), pinCss + " .pair-host-openpair-host { opacity: 0; }", []],
+      // JS \s splits NBSP/VT/U+2028; HTML class tokens split only
+      // on ASCII whitespace, so these are one glued browser token.
+      ["NBSP fragment boundary", hostMut('className="pair-host"', "className={`pair-host\\u00A0pair-host-${displayMoment}`}"), pinCss, []],
+      ["VT fragment boundary", hostMut('className="pair-host"', "className={`pair-host\\u000Bpair-host-${displayMoment}`}"), pinCss, []],
+      ["U+2028 fragment boundary", hostMut('className="pair-host"', "className={`pair-host\\u2028pair-host-${displayMoment}`}"), pinCss, []],
+      ["NBSP literal token glue", hostMut('className="pair-host"', 'className={"pair-host\\u00A0pair-host-still"}'), pinCss, []],
     ] as [string, string, string, string[]][]) {
       if (focusLandingPin(h, c, o) === null) evading.push(name);
     }
     assert.deepEqual(evading, [], "every sabotage fixture reds the pin");
+    // Composition with real ASCII boundaries still pins (the cure
+    // enumerates values, it does not blanket-reject wrapping).
+    assert.equal(focusLandingPin(
+      hostMut('className="pair-host"', "className={`${`pair-host pair-host-${displayMoment}`} pair-host-still`}"), pinCss), null,
+      "nested template with ASCII boundaries pins");
+    assert.equal(focusLandingPin(
+      hostMut('className="pair-host"', "className={`pair-host pair-host-${displayMoment}${true ? \" pair-host-still\" : \"\"}`}"), pinCss), null,
+      "conditional suffix with ASCII boundary pins");
     assert.equal(focusLandingPin(pinHost, '@import "./other.css"; ' + pinCss,
       [".other { color: red; }"], ["a/main.css", "a/other.css"]), null,
       "relative @import resolving to a scanned sheet passes");

@@ -300,3 +300,28 @@ function consts),
   chrome + opera verdicts exact head, Veeresh merge word.
   Ready for review only, NOT merge-ready. Board FW-09.10 In
   progress/firefox/#741, never Done before merge.
+
+- Edge review 7860461820 / blackbox 7860465419 cure round:
+  (P1.1) composition-adjacency boundary evasion cured:
+  classValueOk fragment-flattening replaced by whole-value
+  enumeration (finite displayMoment, 64-combination cap
+  fail-closed, unknown values fail closed); every enumerated
+  class string tokenized on HTML ASCII whitespace only
+  ([\t\n\f\r ]), so nested/conditional/paren/||/&&-wrapped
+  template glued outside its substitution and NBSP/VT/U+2028
+  pseudo-boundaries stay one glued unbound token. 10 new
+  fixtures measured evading parent 18e635c6, red after;
+  spaced nested/conditional composition still pins. Test/doc
+  only, no shipped code, detectivePair=false unchanged.
+  P1.2-P1.4 proof holds owed, never waived/self-certified: CI
+  terminal incl. detective + detective-gate exact head,
+  third-party executed visual/audible/keyboard/SR proof,
+  chrome + opera verdicts exact head, Veeresh merge word.
+  P2 before flag flip, named not cured (TD-04.6 (k)): tiny
+  non-px/logical box, overflow naming-set drift, alpha var(),
+  label-in-name, aria-haspopup, pair-guards split, Tailwind
+  @utility/@apply, a11y toggle label/aria-pressed conflict,
+  summary/video UA ring, redundant svg role; owner-accept or
+  close before flag flip. Ready for review only, NOT
+  merge-ready. Board FW-09.10 In progress/firefox/#741,
+  TD-04.6 Backlog, never Done before merge.
