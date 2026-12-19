@@ -73,7 +73,7 @@ export const MANIFEST = [
   { suite: "Voice contract", command: `node ${NODE_TEST.join(" ")} src/platform/audio/voice.contract.test.ts` },
   { suite: "Globe contract", command: `node ${NODE_TEST.join(" ")} src/lib/home-globe/globe-contract.test.ts` },
   { suite: "Credits", command: `node ${NODE_TEST.join(" ")} src/lib/credits.test.ts` },
-  { suite: "Kanban board units", command: `node ${NODE_TEST.join(" ")} src/build-board/kanban-data.test.ts src/build-board/kanban-live.test.ts src/build-board/kanban-seat.test.ts src/build-board/kanban-desk.test.ts src/build-board/azure-board.test.ts` },
+  { suite: "Kanban board units", command: `node ${NODE_TEST.join(" ")} src/build-board/kanban-data.test.ts src/build-board/kanban-live.test.ts src/build-board/kanban-seat.test.ts src/build-board/kanban-desk.test.ts src/build-board/azure-board.test.ts scripts/board/check-azure-rules.test.mjs` },
   {
     suite: "Playwright smoke",
     command: `npx playwright test --workers=1 ${PLAYWRIGHT_PROJECTS.map((p) => `--project=${p}`).join(" ")}`,

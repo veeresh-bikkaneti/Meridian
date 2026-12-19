@@ -28,7 +28,7 @@ test("every ledger column maps to an Azure state, Blocked as a tag", () => {
 
 test("reconcile: no story or task is lost in the projection", () => {
   const r = reconcile(snap.stories, snap.subtasks, cards);
-  assert.equal(r.stories, 24);
+  assert.equal(r.stories, snap.stories.length);
   assert.equal(r.tasks, r.projected);
   assert.deepEqual(r.lost, []);
 });

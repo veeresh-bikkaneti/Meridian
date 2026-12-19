@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
  * Azure board rules over the checked-in ledger.
- * Structural violations fail; legacy policy debt (unclaimed Active,
- * WIP over limit) is reported as warnings so phase 1 can land
- * without rewriting history. New cards must not add warnings.
+ * Structural violations fail. Legacy policy debt (unclaimed Active,
+ * WIP over limit) is pinned in LEGACY_WARNING_BASELINE: any warning
+ * outside the baseline fails, and a baseline entry that no longer
+ * warns fails too, so the baseline only ever shrinks in the same
+ * change that fixes the card. History is not rewritten.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -11,6 +13,27 @@ import { fileURLToPath } from "node:url";
 
 const STATE = { Backlog: "New", Blocked: "Active", "In progress": "Active", "In review": "Resolved", Done: "Closed" };
 const WIP = { Active: 4, Resolved: 3 };
+
+/** Warning keys grandfathered at phase 1. Shrink-only: never add a key. */
+export const LEGACY_WARNING_BASELINE = [
+  "claim:FW-08.2",
+  "claim:FW-10.10",
+  "claim:FW-10.2",
+  "claim:FW-10.4",
+  "claim:FW-10.8",
+  "claim:FW-10.9",
+  "claim:TD-02.7",
+  "claim:TD-04.2",
+  "claim:TD-04.3",
+  "claim:TD-06.2",
+  "claim:TD-06.3",
+  "claim:TD-06.4",
+  "claim:TD-07.2",
+  "claim:TD-09.2",
+  "claim:TD-10.1",
+  "claim:TD-16.2",
+  "wip:chrome:Active:5",
+];
 
 export function azureRuleProblems(board) {
   const errors = [];
@@ -32,7 +55,10 @@ export function azureRuleProblems(board) {
     }
     const seat = seats.has(sub.owner) ? sub.owner : "unassigned";
     if (state === "Active" && seat === "unassigned") {
-      warnings.push(`${sub.num} is Active without an owner seat (claim-before-build)`);
+      warnings.push({
+        key: `claim:${sub.num}`,
+        message: `${sub.num} is Active without an owner seat (claim-before-build)`,
+      });
     }
     if (WIP[state] !== undefined && seat !== "unassigned") {
       const key = `${seat}:${state}`;
@@ -41,22 +67,44 @@ export function azureRuleProblems(board) {
   }
   for (const [key, count] of wip) {
     const [seat, state] = key.split(":");
-    if (count > WIP[state]) warnings.push(`${seat} has ${count} ${state} cards, WIP limit ${WIP[state]}`);
+    if (count > WIP[state]) {
+      warnings.push({
+        key: `wip:${seat}:${state}:${count}`,
+        message: `${seat} has ${count} ${state} cards, WIP limit ${WIP[state]}`,
+      });
+    }
   }
   return { errors, warnings };
+}
+
+/** Ratchet: warnings must match the baseline exactly. */
+export function warningBaselineProblems(warnings, baseline = LEGACY_WARNING_BASELINE) {
+  const current = new Set(warnings.map((w) => w.key));
+  const allowed = new Set(baseline);
+  const problems = [];
+  for (const w of warnings) {
+    if (!allowed.has(w.key)) problems.push(`new warning not in legacy baseline: ${w.message}`);
+  }
+  for (const key of baseline) {
+    if (!current.has(key)) {
+      problems.push(`stale legacy baseline entry ${key}: warning fixed, shrink the baseline`);
+    }
+  }
+  return problems;
 }
 
 function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
   const board = JSON.parse(readFileSync(path.join(root, "src/build-board/kanban.json"), "utf8"));
   const { errors, warnings } = azureRuleProblems(board);
-  for (const w of warnings) console.log(`warning: ${w}`);
-  if (errors.length > 0) {
-    console.error(`check-azure-rules: ${errors.length} violation(s)\n${errors.join("\n")}`);
+  for (const w of warnings) console.log(`warning: ${w.message}`);
+  const problems = [...errors, ...warningBaselineProblems(warnings)];
+  if (problems.length > 0) {
+    console.error(`check-azure-rules: ${problems.length} violation(s)\n${problems.join("\n")}`);
     process.exit(1);
   }
   console.log(
-    `check-azure-rules: OK — ${board.stories.length} stories, ${board.subtasks.length} tasks, ${warnings.length} legacy warning(s)`,
+    `check-azure-rules: OK — ${board.stories.length} stories, ${board.subtasks.length} tasks, ${warnings.length} legacy warning(s) at baseline`,
   );
 }
 

@@ -6,6 +6,7 @@ on:
     paths:
       - "src/build-board/**"
       - "scripts/board/check-azure-rules.mjs"
+      - "scripts/board/check-azure-rules.test.mjs"
       - ".github/workflows/board-rules.yml"
   workflow_dispatch:
 
@@ -22,4 +23,4 @@ jobs:
       - name: Azure board rules over the ledger
         run: node scripts/board/check-azure-rules.mjs
       - name: Azure board unit tests
-        run: node --experimental-strip-types --test src/build-board/azure-board.test.ts
+        run: node --experimental-strip-types --test src/build-board/azure-board.test.ts scripts/board/check-azure-rules.test.mjs
