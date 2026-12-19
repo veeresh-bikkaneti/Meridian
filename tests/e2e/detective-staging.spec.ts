@@ -200,6 +200,23 @@ async function berthAt(
   );
 }
 
+/**
+ * Companion precondition for a berth: must be "full", but not
+ * sampled instantaneously. The shipped FPS auto-kill can latch
+ * under CI load and then re-qualifies after a sustained healthy
+ * window (companion.ts) — that recovery is the designed path, so
+ * poll for it. A companion that never re-qualifies still fails
+ * here by name; nothing is waived.
+ */
+async function expectCompanionFull(page: Page, label: string) {
+  await expect
+    .poll(() => companionMode(page), {
+      message: `companion must be full (not auto-killed) for ${label}`,
+      timeout: 30_000,
+    })
+    .toBe("full");
+}
+
 async function holmesWrapperPos(page: Page) {
   return page.evaluate(() => {
     const el = document.querySelector(
@@ -244,11 +261,14 @@ async function legalBerthPoint(
   const dx = raw.x - dockCentre.x;
   const dy = raw.y - dockCentre.y;
   const dist = Math.hypot(dx, dy);
+  // Clamp to 279, not 280: a point scaled to exactly 280 can
+  // measure 280.00000000003 after hypot and fail the <=280 assert
+  // below on floating-point epsilon alone (desktop 1280, CI).
   const point =
-    dist > 280
+    dist > 279
       ? {
-          x: dockCentre.x + (dx / dist) * 280,
-          y: dockCentre.y + (dy / dist) * 280,
+          x: dockCentre.x + (dx / dist) * 279,
+          y: dockCentre.y + (dy / dist) * 279,
         }
       : raw;
   expect(
@@ -404,10 +424,7 @@ for (const w of WIDTHS) {
       // FPS on a loaded VM) latches Holmes dock-only for the
       // session — assert the precondition by name so a kill reads
       // as what it is, not as a staging failure.
-      expect(
-        await companionMode(page),
-        "companion must be full (not auto-killed) for the berth walk",
-      ).toBe("full");
+      await expectCompanionFull(page, "the berth walk");
       const dockPos = await holmesWrapperPos(page);
       expect(dockPos).not.toBeNull();
       const berthWindow = collectAuditWindow(page, 3_000);
@@ -571,10 +588,7 @@ test("staging samples: Holmes-alone berth separation + FORCED anchor-null fallba
     await expect(page.getByTestId("detective-bench")).toHaveCount(0, {
       timeout: 10_000,
     });
-    expect(
-      await companionMode(page),
-      "companion must be full (not auto-killed) for the berth sample",
-    ).toBe("full");
+    await expectCompanionFull(page, "the berth sample");
 
     /* Holmes-alone sample: at a berth Holmes stands ALONE on the
      * map (Watson stays at his clue-card station — station cure,
