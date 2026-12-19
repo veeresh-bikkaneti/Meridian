@@ -107,6 +107,7 @@ function installDom(opts: {
   const swListeners = new Map<string, Listener[]>();
   let registerUrl = "";
   let registerScope = "";
+  let registerUpdateViaCache = "";
   let registerCalls = 0;
   let getRegistrationCalls = 0;
 
@@ -143,10 +144,11 @@ function installDom(opts: {
   };
   const swContainer = {
     controller: controller ? {} : null,
-    async register(url: string, opts2: { scope: string }) {
+    async register(url: string, opts2: { scope: string; updateViaCache?: string }) {
       registerCalls++;
       registerUrl = url;
       registerScope = opts2.scope;
+      registerUpdateViaCache = opts2.updateViaCache ?? "";
       if (registerImpl) return registerImpl();
       return registration;
     },
@@ -188,6 +190,9 @@ function installDom(opts: {
     },
     get registerScope() {
       return registerScope;
+    },
+    get registerUpdateViaCache() {
+      return registerUpdateViaCache;
     },
     get registerCalls() {
       return registerCalls;
@@ -411,16 +416,51 @@ describe("registerServiceWorker — dispose", () => {
     const result = await p;
     assert.ok(result);
     const before = dom.registration.updateCalls;
+    // The boot check (FW-09.21) starts the throttle clock: visibility
+    // flips inside the 5-minute window must not re-check.
+    assert.ok(before >= 1);
     dom.doc.fire("visibilitychange");
     dom.doc.fire("visibilitychange");
-    assert.equal(dom.registration.updateCalls, before + 1);
+    assert.equal(dom.registration.updateCalls, before);
     result.handle.dispose();
     dom.doc.fire("visibilitychange");
-    assert.equal(dom.registration.updateCalls, before + 1);
+    assert.equal(dom.registration.updateCalls, before);
   });
 });
 
 describe("registerServiceWorker — polling", () => {
+  it("checks for an update at boot, bypassing the HTTP cache (FW-09.21)", async () => {
+    const dom = installDom();
+    const reg = startRegistration(dom);
+    await reg.settled;
+    // Negative case (owner bug 2026-12-18): with no boot check, discovery
+    // waited for the hourly interval, a visibility flip, or the browser's
+    // 24h-throttled navigation check — the pill never showed in a normal
+    // session. Boot must ask immediately, cache-free.
+    assert.equal(dom.registration.updateCalls, 1);
+    assert.equal(dom.registerUpdateViaCache, "none");
+    const w = makeWorker();
+    w.state = "installed";
+    dom.registration.installing = w;
+    dom.registration.fire("updatefound");
+    await reg.promise.then((r) => r?.handle.dispose());
+  });
+
+  it("tracks a worker already installing when registration resolves (FW-09.21)", async () => {
+    const dom = installDom();
+    const w = makeWorker();
+    // The browser's navigation check started installing before register()
+    // resolved, so no updatefound will fire for this worker.
+    dom.registration.installing = w;
+    const reg = startRegistration(dom);
+    await reg.settled;
+    w.state = "installed";
+    w.fire("statechange");
+    const result = await reg.promise;
+    assert.equal(result?.waiting, w);
+    result?.handle.dispose();
+  });
+
   it("the hourly interval triggers registration.update()", async () => {
     const dom = installDom();
     const reg = startRegistration(dom);

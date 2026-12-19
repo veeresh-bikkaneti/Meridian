@@ -1,4 +1,5 @@
 import { test, expect } from "playwright/test";
+import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import {
@@ -201,6 +202,59 @@ test("PWA: waiting update shows the toast but never reloads on its own", async (
   await page.getByRole("button", { name: "Later" }).click();
   await expect(updateToast(page)).toBeHidden();
   expect(await loadCount(page)).toBe(loads);
+});
+
+test("PWA: a deploy landing between sessions shows the pill on next boot (FW-09.21)", async ({
+  page,
+}) => {
+  // The browser's SW update check (registration.update() and the
+  // navigation soft-check) is NOT intercepted by Playwright routing —
+  // it fetches sw.js from the real origin (see the header comment).
+  // So this leg serves sw.js from a real loopback server on the app
+  // origin's port and flips its bytes between boots; a routed v2
+  // would never be seen by the update mechanism (CI run 50408141453).
+  const base = await readFile(path.join(DIST, "sw.js"), "utf8");
+  const v2 = base.replace(
+    /const VERSION = "meridian-[^"]*"/,
+    'const VERSION = "meridian-v2-boot"',
+  );
+  expect(v2).not.toBe(base);
+  let served = base;
+  const server = createServer((req, res) => {
+    if (req.url?.startsWith("/Meridian/sw.js")) {
+      res.writeHead(200, {
+        "content-type": "text/javascript; charset=utf-8",
+        "cache-control": "no-store",
+      });
+      res.end(served);
+      return;
+    }
+    res.writeHead(404);
+    res.end();
+  });
+  await new Promise<void>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(4123, "127.0.0.1", resolve);
+  });
+  try {
+    await page.goto(APP_URL);
+    await waitForControlled(page);
+    await expect(updateToast(page)).toBeHidden();
+
+    // A new deploy replaces sw.js at the SAME url between sessions. No
+    // manual register, no visibility flip, no hourly wait: the next boot
+    // must discover it and show the pill on its own. (Negative case for
+    // the owner bug: discovery used to wait for exactly those triggers.)
+    served = v2;
+    await page.reload();
+    await expect(updateToast(page)).toBeVisible({ timeout: 30_000 });
+    await expect
+      .poll(async () => (await swState(page)).hasWaiting, { timeout: 30_000 })
+      .toBe(true);
+  } finally {
+    server.closeAllConnections();
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
 });
 
 test("PWA: tapping Update activates the worker and reloads exactly once", async ({
