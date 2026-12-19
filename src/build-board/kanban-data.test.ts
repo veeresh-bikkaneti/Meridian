@@ -346,14 +346,14 @@ describe("loadSnapshot (schema v2)", () => {
     assert.equal(new Set(nums).size, nums.length);
     const navCure = snap.subtasks.find((s) => s.id === "prod-live.nav-dropdown-cure");
     assert.equal(navCure?.owner, "chrome");
-    assert.equal(navCure?.col, "In progress");
+    assert.equal(navCure?.col, "Done"); // #759 merged 2026-12-18
     assert.deepEqual(
       navCure?.prs.map((pr) => [pr.number, pr.role]),
       [[759, "closes"]],
     );
     const claim = snap.subtasks.find((s) => s.id === "edge-builds.claim-751");
     assert.equal(claim?.owner, "edge");
-    assert.equal(claim?.col, "In review");
+    assert.equal(claim?.col, "Done"); // #751 merged 2026-12-18
     assert.deepEqual(
       claim?.prs.map((pr) => [pr.number, pr.role]),
       [

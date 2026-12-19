@@ -38,8 +38,8 @@ test("taskboard always renders every seat lane, offline data included", () => {
   const board = taskboard(cards, seatRegistry(snap.stories));
   assert.ok(board.has("edge") && board.has("chrome") && board.has("opera"));
   assert.equal([...board.keys()].at(-1), "unassigned");
-  const edgeActive = board.get("edge")?.get("Active") ?? [];
-  assert.ok(edgeActive.some((c) => c.num === "TD-22.2"), "claim card sits in edge/Active");
+  const edgeClosed = board.get("edge")?.get("Closed") ?? [];
+  assert.ok(edgeClosed.some((c) => c.num === "TD-22.2"), "claim card sits in edge/Closed"); // #766 merged 2026-12-19
 });
 
 test("seatOf fails closed to unassigned for non-seat owners", () => {
