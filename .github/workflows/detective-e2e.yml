@@ -51,7 +51,15 @@ jobs:
         cache: 'npm'
     - run: npm ci
     - run: npx playwright install --with-deps chromium
+    # FW-09.19: detective-sound (k) asserts every Grandpa scene mounts
+    # seated for a returning player. The scene is fail-closed without
+    # VITE_KOFI_URL (grandpa-coffee-run.tsx renders null), so a build
+    # without it can never satisfy that poll — scroll/wait cannot mount
+    # a scene that renders nothing. Build with the same Ko-fi env the
+    # e2e-grandpa-tour and syntax jobs use; assertions unchanged.
     - run: npm run build:pages
+      env:
+        VITE_KOFI_URL: https://ko-fi.com/thesaltandpepperguy
     - name: Run every detective project
       run: |
         PROJECTS=$(grep -o 'name: "detective[^"]*"' playwright.config.ts | sed 's/name: "/--project=/; s/"$//' | tr '\n' ' ')
