@@ -204,3 +204,23 @@ function consts),
   verdicts, Veeresh merge word. Ready for review only, NOT
   merge-ready. Dark detectivePair=false. Board FW-09.10 stays
   In progress/firefox/#741, never Done before merge.
+- Edge review 7859127509 / blackbox 7859130064 cure round:
+  (P1.2) focus-landing smoke pin suspect() is case-insensitive
+  for HTML element/attribute/pseudo names (DIV, DATA-TESTID,
+  CLASS~=, ARIA-LABEL, ROLE kills now red; last-compound split
+  respects quoted attr values). P2 cured cheaply fail-closed:
+  clip-path/transform/filter/translate/scale/mask kills, zoom
+  <0.5, zero width/height/max-*, opacity <=5%, external @import,
+  className `||` left operand checked; assert wording narrowed
+  to "enumerated kill rule". 20 new sabotage fixtures, each
+  measured passing (i.e. evading) on the parent pin, all red
+  after the cure. Remaining residuals stay TD-04.6 evidence
+  (k): escaped-identifier selectors, position/offscreen kills,
+  label-in-name, aria-haspopup, pair-guards split (i), plus the
+  prior (k) list; owner-accept or close before flag flip.
+  Proof P1s unchanged: CI terminal incl. detective-gate on the
+  new head, third-party visual/audible/keyboard/SR, opera/edge/
+  chrome verdicts exact head, Veeresh merge word. Ready for
+  review only, NOT merge-ready. Dark detectivePair=false.
+  Board FW-09.10 stays In progress/firefox/#741, never Done
+  before merge.

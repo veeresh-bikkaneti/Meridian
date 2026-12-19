@@ -118,11 +118,15 @@ function parseCssRules(cssText: string): CssRule[] {
  * cascade outline is visible, and NO rule in ANY src stylesheet
  * whose last compound could match that div (pair-host class,
  * div/universal/pseudo-only, host attr selectors, & nesting,
- * :is/:where/:has/:not) declares a ring/visibility kill:
- * outline none/hidden/zero-width/transparent, outline-color or
- * color alpha-0, outline-offset >16px, visibility hidden,
- * opacity 0, display none/contents, content-visibility hidden,
- * all:*, or an unparsed/var() form of those (fail closed).
+ * :is/:where/:has/:not; element/attribute names matched
+ * case-insensitively, as HTML does) declares an enumerated
+ * ring/visibility kill: outline none/hidden/zero-width/
+ * transparent, outline-color or color alpha-0, outline-offset
+ * >16px, visibility hidden, opacity <=5%, display none/contents,
+ * content-visibility hidden, all:*, clip-path/filter/mask other
+ * than none, any transform/translate/scale, zoom <0.5,
+ * width/height/max-width/max-height 0, an external @import, or
+ * an unparsed/var() form of those (fail closed).
  * It does NOT prove cascade-effective visibility in a browser:
  * generated/Tailwind CSS, keyframe/WAAPI outline animation,
  * conditional-render false branches, mount-wrapper ancestors,
@@ -153,6 +157,12 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     }
     if (ts.isBinaryExpression(node)
       && [ts.SyntaxKind.AmpersandAmpersandToken, ts.SyntaxKind.BarBarToken].includes(node.operatorToken.kind)) {
+      // `a || b` returns a when truthy, so the left operand is a
+      // possible class value and must pass too (edge P2). `a && b`
+      // returns a only when falsy ("" / false / null — harmless as
+      // a className), so only the right operand can carry tokens.
+      if (node.operatorToken.kind === ts.SyntaxKind.BarBarToken
+        && !classValueOk(node.left, texts)) return false;
       return classValueOk(node.right, texts);
     }
     if (ts.isParenthesizedExpression(node)) return classValueOk(node.expression, texts);
@@ -214,7 +224,9 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
   scanPairHost(file);
   if (bound !== 1) return `expected exactly one returned JSX div binding ref/role/label/tabIndex/pair-host, found ${bound}`;
   const killProps = new Set(["outline", "outline-style", "outline-width", "outline-color",
-    "outline-offset", "color", "visibility", "opacity", "display", "all", "content-visibility"]);
+    "outline-offset", "color", "visibility", "opacity", "display", "all", "content-visibility",
+    "clip-path", "transform", "filter", "translate", "scale", "mask", "mask-image",
+    "width", "height", "max-width", "max-height"]);
   const alphaZero = (v: unknown): boolean => rec(v).alpha === 0;
   const widthZero = (w: unknown): boolean => {
     const o = rec(w);
@@ -253,6 +265,14 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         && arr(v.value).some((t) => str(rec(rec(t).value).value) === "hidden")) {
         return "content-visibility:hidden hides the host";
       }
+      if (name === "zoom") {
+        const tok = rec(arr(v.value)[0]);
+        const num = rec(tok.value);
+        // zoom parses as a custom property; only a plain number
+        // >= 0.5 is provably not a shrink-to-invisible kill.
+        return tok.type === "token" && num.type === "number" && Number(num.value) >= 0.5
+          ? null : "zoom shrinks the host (or unparsed zoom fails closed)";
+      }
       return killProps.has(name) ? `custom-form ${name} fails closed` : null;
     }
     switch (d.property) {
@@ -271,7 +291,40 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
       case "color": return alphaZero(d.value) ? "transparent color kills the currentColor ring" : null;
       case "visibility":
         return ["hidden", "collapse"].includes(str(d.value)) ? "visibility hides the host" : null;
-      case "opacity": return d.value === 0 ? "opacity:0 hides the host" : null;
+      case "opacity":
+        return typeof d.value === "number" && d.value <= 0.05
+          ? "opacity <=5% hides the host" : null;
+      case "clip-path":
+        return v.type === "none" ? null : "clip-path can clip the host away";
+      case "transform":
+        // lightningcss parses transform:none as an empty list; any
+        // actual transform on a suspect rule fails closed (scale /
+        // translate kills are indistinguishable cheaply from benign).
+        return Array.isArray(d.value) && d.value.length === 0
+          ? null : "transform on a suspect rule fails closed";
+      case "filter":
+        return v.type === "none" ? null : "filter can fade/blur the host away";
+      case "translate":
+      case "scale":
+        return d.value === "none" ? null : `${d.property} can move/shrink the host away`;
+      case "mask":
+      case "mask-image": {
+        const benign = arr(d.value).every((m) => {
+          const o = rec(m);
+          return o.type === "none" || rec(o.image).type === "none";
+        });
+        return benign ? null : "mask can mask the host away";
+      }
+      case "width":
+      case "height":
+      case "max-width":
+      case "max-height": {
+        const inner = rec(v.value);
+        const zeroSize = v.type === "length-percentage"
+          && ((inner.type === "dimension" && Number(rec(inner.value).value) === 0)
+            || (inner.type === "percentage" && Number(inner.value) === 0));
+        return zeroSize ? `${d.property}:0 collapses the host box` : null;
+      }
       case "display": {
         const s = JSON.stringify(d.value);
         return s.includes('"none"') || s.includes('"contents"') ? "display removes the host box" : null;
@@ -280,7 +333,27 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
     }
   };
   const suspect = (sel: string): boolean => {
-    const last = sel.split(/\s*[>+~]\s*|\s+/).filter(Boolean).pop() ?? "";
+    // Last compound: split on combinators outside []/quotes, so a
+    // quoted attr value with spaces ([aria-label="Holmes and
+    // Watson"]) is not torn into fake compounds.
+    const compounds: string[] = [];
+    let cur = "";
+    let depth = 0;
+    let quote = "";
+    for (const ch of sel) {
+      if (quote) { cur += ch; if (ch === quote) quote = ""; continue; }
+      if (ch === '"' || ch === "'") { quote = ch; cur += ch; continue; }
+      if (ch === "[") depth++;
+      if (ch === "]") depth--;
+      if (depth === 0 && /[\s>+~]/.test(ch)) {
+        if (cur) compounds.push(cur);
+        cur = "";
+        continue;
+      }
+      cur += ch;
+    }
+    if (cur) compounds.push(cur);
+    const last = compounds.pop() ?? "";
     if (last.includes("&")) return true;
     // Host classes are pinned pair-* only and it carries no id:
     // a last compound naming another class/id cannot match it.
@@ -293,11 +366,21 @@ function focusLandingPin(hostSrc: string, cssText: string, otherCssTexts: string
         .map((m) => `pair-host-${m}`)]);
     if (classes.some((c) => hostClasses.has(c))) return true;
     if (classes.length > 0 || /#[\w-]/.test(last)) return false;
-    if (/:(is|where|has|not|matches)\b/.test(last)) return true;
-    if (/\[(tabindex|class|role|aria-label|data-(testid|moment|surface|speaking|motion-live))/.test(last)) return true;
-    return /^(div|\*)?(:[a-z-]+(\([^)]*\))?)*$/.test(last) && !/^:(root|host)\b/.test(last);
+    // HTML element/attribute/pseudo names are case-insensitive
+    // (edge 7859127509 P1.2): DIV, [DATA-TESTID=...], [CLASS~=...]
+    // all match the host. Class names stay case-sensitive above.
+    // selectorText drops namespaces, so *|DIV arrives as DIV.
+    if (/:(is|where|has|not|matches)\b/i.test(last)) return true;
+    if (/\[(tabindex|class|role|aria-label|data-(testid|moment|surface|speaking|motion-live))/i.test(last)) return true;
+    return /^(div|\*)?(:[a-z-]+(\([^)]*\))?)*$/i.test(last) && !/^:(root|host)\b/i.test(last);
   };
   for (const sheet of [cssText, ...otherCssTexts]) {
+    // An external @import pulls unscanned kill rules (P2); relative
+    // imports resolve to src stylesheets already in this scan
+    // (generated/Tailwind CSS stays a TD-04.6 (k) residual).
+    if (/@import\s+(?:url\(\s*)?["']?(?:https?:)?\/\//i.test(sheet)) {
+      return "external @import pulls unscanned styles";
+    }
     for (const rule of parseCssRules(sheet)) {
       if (!rule.selectors.some(suspect)) continue;
       for (const d of rule.raw) {
@@ -971,7 +1054,7 @@ describe("pair guards", () => {
       .map((rel) => readFileSync(join(srcRoot, rel), "utf8"));
     assert.ok(otherCss.length >= 20, `all other stylesheets scanned (${otherCss.length})`);
     assert.equal(focusLandingPin(host, css, otherCss), null,
-      "smoke pin: one returned div binds ref/role/label/tabIndex/pair-host, visible unconditional :focus outline, no kill rule in any stylesheet");
+      "smoke pin: one returned div binds ref/role/label/tabIndex/pair-host, visible unconditional :focus outline, no enumerated kill rule (see focusLandingPin doc) in any stylesheet");
     // Committed sabotage fixtures (edge 7858702006 P1.2): every
     // cured evasion class must turn the pin red.
     const pinHost = 'export function PairHost() { return (<div ref={hostRef} role="group" tabIndex={-1} aria-label="Holmes and Watson" className="pair-host" data-testid="pair-host" />); }';
@@ -1005,6 +1088,29 @@ describe("pair guards", () => {
       ["className evil token", hostMut('className="pair-host"', 'className="pair-host sr-only"'), pinCss, []],
       ["className evil substitution", hostMut('className="pair-host"', "className={`pair-host ${evil}`}"), pinCss, []],
       ["comment-only label", hostMut('aria-label="Holmes and Watson"', 'aria-label="Other"') + " /* aria-label=\"Holmes and Watson\" role=\"group\" */", pinCss, []],
+      // Edge 7859127509 P1.2: HTML element/attribute names are
+      // case-insensitive, so uppercase selector kills match the host.
+      ["uppercase DIV kill", pinHost, pinCss + " DIV { outline: none; }", []],
+      ["uppercase DATA-TESTID kill", pinHost, pinCss + " [DATA-TESTID=\"pair-host\"] { outline: none; }", []],
+      ["uppercase CLASS~= kill", pinHost, pinCss + " [CLASS~=\"pair-host\"] { opacity: 0; }", []],
+      ["uppercase ARIA-LABEL kill", pinHost, pinCss + " [ARIA-LABEL=\"Holmes and Watson\"] { display: none; }", []],
+      ["uppercase ROLE kill", pinHost, pinCss + " [ROLE=\"group\"] { visibility: hidden; }", []],
+      ["namespaced DIV kill", pinHost, pinCss + " *|DIV { outline: none; }", []],
+      // P2 visibility kills, cured cheaply fail-closed.
+      ["clip-path kill", pinHost, pinCss + " .pair-host { clip-path: inset(50%); }", []],
+      ["transform scale kill", pinHost, pinCss + " .pair-host { transform: scale(0); }", []],
+      ["transform translate kill", pinHost, pinCss + " .pair-host { transform: translateX(-9999px); }", []],
+      ["filter opacity kill", pinHost, pinCss + " .pair-host { filter: opacity(0); }", []],
+      ["translate kill", pinHost, pinCss + " .pair-host { translate: -9999px 0; }", []],
+      ["scale kill", pinHost, pinCss + " .pair-host { scale: 0; }", []],
+      ["zoom kill", pinHost, pinCss + " .pair-host { zoom: 0.01; }", []],
+      ["zero width kill", pinHost, pinCss + " .pair-host { width: 0; }", []],
+      ["zero height kill", pinHost, pinCss + " .pair-host { height: 0; }", []],
+      ["mask kill", pinHost, pinCss + " .pair-host { mask-image: linear-gradient(transparent, transparent); }", []],
+      ["opacity 1% kill", pinHost, pinCss + " .pair-host { opacity: 0.01; }", []],
+      ["external @import kill", pinHost, "@import url(\"https://evil.example/x.css\"); " + pinCss, []],
+      ["className || left evil token", hostMut('className="pair-host"', 'className={"sr-only" || "pair-host"}'), pinCss, []],
+      ["className || left identifier", hostMut('className="pair-host"', 'className={evil || "pair-host"}'), pinCss, []],
     ] as [string, string, string, string[]][]) {
       assert.notEqual(focusLandingPin(h, c, o), null, `sabotage reds: ${name}`);
     }
