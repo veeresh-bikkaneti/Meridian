@@ -170,6 +170,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 763, ids: ["FW-09.19"], evidence: "kanban.json lists it on FW-09.19 (closes, in progress); Skip-tour clear of hamburger + detective rules truth" },
   { pr: 758, ids: ["TD-21.1"], evidence: "kanban.json closes TD-21.1; edge review task for #741, reviewed PR is ref link only" },
   { pr: 764, ids: ["FW-09.20"], evidence: "kanban.json lists it on FW-09.20 (closes, in progress); scout minZoom crash clamp" },
+  { pr: 766, ids: ["TD-22.2"], evidence: "kanban.json closes TD-22.2; Azure board phase 1, claim card first" },
   { pr: 765, ids: ["FW-09.21"], evidence: "kanban.json lists it on FW-09.21 (closes, in progress); PWA update pill boot discovery" },
 ];
 
