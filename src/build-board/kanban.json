@@ -569,12 +569,13 @@
       "prompts": [],
       "subtasks": [
         "edge-builds.claim-751",
-        "edge-builds.build-board"
+        "edge-builds.build-board",
+        "edge-builds.seat-registry"
       ],
       "rollup": {
         "col": "In progress",
         "done": 0,
-        "total": 2
+        "total": 3
       }
     }
   ],
@@ -4605,6 +4606,37 @@
         "index": 84,
         "id": "build-board",
         "title": "edge: build Azure board (taskboard, dashboard, rules)",
+        "dep": ""
+      }
+    },
+    {
+      "id": "edge-builds.seat-registry",
+      "num": "TD-22.3",
+      "story": "edge-builds",
+      "title": "edge: seat registry and issues/sub-issues migration",
+      "lane": "tech-debt",
+      "col": "Backlog",
+      "phase": null,
+      "prompt": null,
+      "owner": "edge",
+      "owns": [
+        "src/build-board/"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [
+        "edge-builds.build-board"
+      ],
+      "blockedBy": null,
+      "gate": "Owner word on the registry shape before code.",
+      "prs": [],
+      "issues": [],
+      "branches": [],
+      "evidence": "Follow-up from Azure board phase 1: checked-in seat registry for every approved agent (lanes render before first claim) and story-to-issue / task-to-sub-issue migration preserving the azure-board mapping.",
+      "v1": {
+        "index": 85,
+        "id": "seat-registry",
+        "title": "edge: seat registry and issues/sub-issues migration",
         "dep": ""
       }
     }

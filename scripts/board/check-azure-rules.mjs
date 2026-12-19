@@ -9,7 +9,6 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SEATS = new Set(["chrome", "opera", "firefox", "edge", "cursor", "grok"]);
 const STATE = { Backlog: "New", Blocked: "Active", "In progress": "Active", "In review": "Resolved", Done: "Closed" };
 const WIP = { Active: 4, Resolved: 3 };
 
@@ -17,6 +16,9 @@ export function azureRuleProblems(board) {
   const errors = [];
   const warnings = [];
   const storyIds = new Set(board.stories.map((s) => s.id));
+  const seats = new Set(
+    board.stories.map((s) => /^([a-z]+)-(?:builds|reviews)$/.exec(s.id)?.[1]).filter(Boolean),
+  );
   const seen = new Set();
   const wip = new Map();
   for (const sub of board.subtasks) {
@@ -28,7 +30,7 @@ export function azureRuleProblems(board) {
     if (state === "Resolved" && sub.prs.length === 0) {
       errors.push(`${sub.num} is Resolved with no linked pull request (review gate)`);
     }
-    const seat = SEATS.has(sub.owner) ? sub.owner : "unassigned";
+    const seat = seats.has(sub.owner) ? sub.owner : "unassigned";
     if (state === "Active" && seat === "unassigned") {
       warnings.push(`${sub.num} is Active without an owner seat (claim-before-build)`);
     }

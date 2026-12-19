@@ -11,6 +11,7 @@ import {
   dashboard,
   evaluateMove,
   reconcile,
+  seatRegistry,
   taskboard,
   type AzureState,
 } from "./azure-board";
@@ -18,7 +19,7 @@ import type { Story, Subtask } from "./kanban-data";
 
 export function AzurePanel({ stories, subtasks }: { stories: Story[]; subtasks: Subtask[] }) {
   const cards = useMemo(() => azureCards(stories, subtasks), [stories, subtasks]);
-  const board = useMemo(() => taskboard(cards), [cards]);
+  const board = useMemo(() => taskboard(cards, seatRegistry(stories)), [cards, stories]);
   const dash = useMemo(() => dashboard(cards), [cards]);
   const rec = useMemo(() => reconcile(stories, subtasks, cards), [stories, subtasks, cards]);
   const [probe, setProbe] = useState("");

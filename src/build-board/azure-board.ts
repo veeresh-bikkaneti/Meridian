@@ -45,13 +45,28 @@ export function workLaneOf(story: Pick<Story, "id" | "lane" | "title">): WorkLan
   return "Debt";
 }
 
-export const SEATS = ["chrome", "opera", "firefox", "edge", "cursor", "grok"] as const;
-export type Seat = (typeof SEATS)[number] | "unassigned";
+export type Seat = string;
 
-/** Seat swimlane for a card: exact owner match, else unassigned. */
-export function seatOf(owner: string | null | undefined): Seat {
+/**
+ * Seat registry, derived from the ledger itself: a seat exists
+ * when a claim story (`<seat>-builds` / `<seat>-reviews`) names
+ * it. Owner-approved agents with no claim story yet get their
+ * lane the moment they claim; a checked-in registry is carded
+ * as follow-up TD-22.3. Generic owners never mint a lane.
+ */
+export function seatRegistry(stories: Story[]): string[] {
+  const seats = new Set<string>();
+  for (const story of stories) {
+    const m = /^([a-z]+)-(?:builds|reviews)$/.exec(story.id);
+    if (m) seats.add(m[1]);
+  }
+  return [...seats].sort();
+}
+
+/** Seat swimlane for a card: registered owner, else unassigned. */
+export function seatOf(owner: string | null | undefined, registry: string[]): Seat {
   const key = (owner ?? "").trim().toLowerCase();
-  return (SEATS as readonly string[]).includes(key) ? (key as Seat) : "unassigned";
+  return registry.includes(key) ? key : "unassigned";
 }
 
 export interface AzureCard {
@@ -76,7 +91,7 @@ export function azureCards(stories: Story[], subtasks: Subtask[]): AzureCard[] {
       title: sub.title,
       storyNum: story?.num ?? sub.story,
       workLane: story ? workLaneOf(story) : "Debt",
-      seat: seatOf(sub.owner),
+      seat: seatOf(sub.owner, seatRegistry(stories)),
       state,
       blocked: blocked || Boolean(sub.blockedBy),
       hasPr: sub.prs.length > 0,
@@ -85,10 +100,13 @@ export function azureCards(stories: Story[], subtasks: Subtask[]): AzureCard[] {
   });
 }
 
-/** Seat swimlanes x Azure states; every seat row always renders. */
-export function taskboard(cards: AzureCard[]): Map<Seat, Map<AzureState, AzureCard[]>> {
+/** Seat swimlanes x Azure states; registry seats + unassigned. */
+export function taskboard(
+  cards: AzureCard[],
+  registry: string[],
+): Map<Seat, Map<AzureState, AzureCard[]>> {
   const board = new Map<Seat, Map<AzureState, AzureCard[]>>();
-  for (const seat of [...SEATS, "unassigned"] as Seat[]) {
+  for (const seat of [...registry, "unassigned"]) {
     board.set(seat, new Map(AZURE_STATES.map((s) => [s, []])));
   }
   for (const card of cards) board.get(card.seat)?.get(card.state)?.push(card);
