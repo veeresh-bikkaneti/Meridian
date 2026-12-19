@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "asOf": "2026-12-19",
-  "mainSha": "d4ec712302999f4ff3f1b6d6814e808bbe14687c",
+  "mainSha": "d3c9716296cbaf28631c428e3bd173eb1cac44a5",
   "sources": [
     "handover-docs/HANDOVER.md",
     "handover-docs/plan/",
@@ -79,7 +79,7 @@
         "td-dead-code.test-stubs"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 1,
         "total": 4
       }
@@ -120,7 +120,7 @@
         "td-tooling.validators-zod"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 1,
         "total": 2
       }
@@ -140,7 +140,7 @@
         "td-pipeline.pages-failing"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 1,
         "total": 2
       }
@@ -176,7 +176,7 @@
         "td-tests.known-failures"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 1,
         "total": 2
       }
@@ -239,7 +239,7 @@
         "arch-ports.last-ten"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 5,
         "total": 7
       }
@@ -259,7 +259,7 @@
         "arch-shell.sweep"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 1,
         "total": 2
       }
@@ -429,7 +429,7 @@
         "prod-live.pwa-update-pill-discovery"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 18,
         "total": 21
       }
@@ -481,7 +481,7 @@
         "arch-guardrails.detective-loop-entry"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 3,
         "total": 6
       }
@@ -572,12 +572,13 @@
       "subtasks": [
         "edge-builds.claim-751",
         "edge-builds.build-board",
-        "edge-builds.seat-registry"
+        "edge-builds.seat-registry",
+        "edge-builds.project-board"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 2,
-        "total": 3
+        "total": 4
       }
     },
     {
@@ -4653,7 +4654,7 @@
       "id": "edge-builds.build-board",
       "num": "TD-22.2",
       "story": "edge-builds",
-      "title": "edge: build Azure board (taskboard, dashboard, rules)",
+      "title": "edge: build project management board (taskboard, dashboard, rules)",
       "lane": "tech-debt",
       "col": "Done",
       "phase": null,
@@ -4683,11 +4684,11 @@
           "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/build-board-azure"
         }
       ],
-      "evidence": "Claimed 2026-12-18 on owner word: full Azure board epic, mockup approved. Phase 1 reconciles 24 stories / 104 tasks, seat lanes x New/Active/Resolved/Closed visible offline and live, dashboard and rules. Done sync 2026-12-19: #766 merged 2026-12-19 (d4ec7123).",
+      "evidence": "Claimed 2026-12-18 on owner word: full project board epic, mockup approved. Phase 1 reconciles 24 stories / 104 tasks, seat lanes x New/Active/Resolved/Closed visible offline and live, dashboard and rules. Done sync 2026-12-19: #766 merged 2026-12-19 (d4ec7123).",
       "v1": {
         "index": 84,
         "id": "build-board",
-        "title": "edge: build Azure board (taskboard, dashboard, rules)",
+        "title": "edge: build project management board (taskboard, dashboard, rules)",
         "dep": ""
       }
     },
@@ -4714,7 +4715,7 @@
       "prs": [],
       "issues": [],
       "branches": [],
-      "evidence": "Follow-up from Azure board phase 1: checked-in seat registry for every approved agent (lanes render before first claim) and story-to-issue / task-to-sub-issue migration preserving the azure-board mapping. Also carded from phase-1 review: panel DOM weight — the Azure panel duplicates every card plus a full card select above the existing board; collapse, paginate or virtualise it without losing the move checker.",
+      "evidence": "Follow-up from project board phase 1: checked-in seat registry for every approved agent and story-to-issue / task-to-sub-issue migration preserving the project-board mapping. Also carded from phase-1 review: panel DOM weight — collapse, paginate or virtualise it without losing the move checker.",
       "v1": {
         "index": 85,
         "id": "seat-registry",
@@ -4752,6 +4753,45 @@
         "chore/chrome-board-done-sync-2026-12-19"
       ],
       "evidence": "Claimed 2026-12-19 after #766 merged: flip every card whose closes PR merged (FW-09.15-21, FW-10.9, TD-20.1, TD-21.1, TD-22.1, TD-22.2), recompute rollups, refresh asOf/mainSha. This card flips Done only when #768 merges."
+    },
+    {
+      "id": "edge-builds.project-board",
+      "num": "TD-22.4",
+      "story": "edge-builds",
+      "title": "edge: project management board — story rollup, all-stories default, story dashboard",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "edge",
+      "owns": [
+        "src/build-board/",
+        "scripts/board/check-board-rules.mjs",
+        ".github/workflows/board-rules.yml"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [
+        "edge-builds.build-board"
+      ],
+      "blockedBy": null,
+      "gate": "Merge-ready only after third-party APPROVE on exact head + blackbox/visual pass + council clear + CI green; merge is owner word.",
+      "prs": [],
+      "issues": [],
+      "branches": [
+        {
+          "name": "feat/project-board-radhae",
+          "role": "work",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/project-board-radhae"
+        }
+      ],
+      "evidence": "Claimed 2026-12-19: council QA FAIL on main d3c97162 — story rollup rule + negative matrix, project management board naming, all-stories default with assignee on card and agent as filter only, readable states and working filters, story-level dashboard.",
+      "v1": {
+        "index": 86,
+        "id": "project-board",
+        "title": "edge: project management board",
+        "dep": ""
+      }
     }
   ]
 }
