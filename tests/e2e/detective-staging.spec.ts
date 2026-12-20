@@ -827,11 +827,12 @@ test("staging cure C12: remote-first-entry lands Holmes AT the dock (desktop 128
      * SwiftShader frames), no pause can ever confirm and the
      * bench simply never leaves — name that precondition like
      * the flow test's berth does, so a kill reads as an
-     * environment result, not as an entry-ownership failure. */
-    expect(
-      await companionMode(page),
-      "companion must be full (not auto-killed) for the hover entry",
-    ).toBe("full");
+     * environment result, not as an entry-ownership failure.
+     * Poll, never sample once: the kill re-qualifies after a
+     * sustained healthy window (expectCompanionFull), and an
+     * instantaneous sample fails a companion that was about to
+     * recover (detective red on 196f81e7, reproduced locally). */
+    await expectCompanionFull(page, "the hover entry");
     await page.mouse.move(point.x, point.y, { steps: 10 });
     await page.mouse.move(point.x + 2, point.y + 1, { steps: 2 });
     // Entry completes: bench gone, wrapper parked AT the dock —

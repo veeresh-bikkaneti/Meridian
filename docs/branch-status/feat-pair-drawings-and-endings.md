@@ -614,3 +614,20 @@ Cure15 (ear-check FAIL + edge [review] 7886343729 Families B/C):
   bounded decision; Liz may override.
 - Spec parent-red 7 failed/1 passed, cure-green 8/8. Pin-guard
   untouched, detectivePair=false. Ready for review only.
+- Detective red on 196f81e7 (gate follows detective; other 9
+  checks green; CI logs/artifact redirect-blocked, failing spec
+  unidentified from CI). Council 4-1 A, architect binding A
+  (Liz 2026-12-20 fallback). Local exact-head diagnosis: FPS
+  auto-kill latch class — staging C12 remote-first-entry failed
+  (companion killed; Holmes docked in screenshot), isolated
+  re-run failed the instantaneous companionMode sample; berth
+  mouse once companion=killed. No cure13-15 regression
+  implicated (staging/berth/companion untouched since green
+  abb12005). Cure: C12 precondition polls expectCompanionFull
+  like sibling berth tests (designed re-qualify path); assert
+  unchanged, never-requalifies still fails by name. Parent-red
+  isolated, cure-green 1 passed; remaining detective projects
+  25 passed/1 skipped; gates typecheck/lint:arch/lint:nav/
+  entry-size/provenance exit 0. Pin-guard untouched,
+  detectivePair=false, ear-check FAIL retest still owed.
+  Ready for review only; if detective red again, BLOCKED.
