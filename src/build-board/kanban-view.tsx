@@ -439,6 +439,13 @@ export function KanbanView() {
           </div>
         </div>
         <div ref={boardRef}>
+        {mode === "pending" ? (
+          <section aria-label="Loading stories" aria-busy="true">
+            <div className="kb-skeleton-card" aria-hidden="true" />
+            <div className="kb-skeleton-card kb-skeleton-card--short" aria-hidden="true" />
+            <div className="kb-skeleton-card" aria-hidden="true" />
+          </section>
+        ) : (
         <ProjectPanel
           stories={snapshot.stories}
           subtasks={subtasks}
@@ -451,6 +458,7 @@ export function KanbanView() {
           statusCards={onlyCards}
           live={mode === "live"}
         />
+        )}
         </div>
         {mode === "live" ? (
           <p className="kb-count-note">
