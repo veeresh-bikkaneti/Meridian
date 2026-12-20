@@ -115,6 +115,10 @@ test("README.md is not relevant and src/routes/-game-app.tsx is", () => {
   assert.equal(isRelevant(["public/audio/detective/a/line.mp3"]), true);
   assert.equal(isRelevant(["playwright.config.ts"]), true);
   assert.equal(isRelevant([".github/workflows/detective-e2e.yml"]), true);
+  assert.equal(isRelevant(["src/components/ui/pair-host.tsx"]), true);
+  assert.equal(isRelevant(["src/components/ui/pair-host-line.ts"]), true);
+  assert.equal(isRelevant(["public/assets/detective/pair-film.mp4"]), true);
+  assert.equal(isRelevant(["public/assets/other/poster.jpg"]), false);
   assert.equal(isRelevant(["src/routes/credits.tsx"]), false);
   assert.equal(isRelevant(["src/game/loop-extra/engine.ts"]), false);
 });

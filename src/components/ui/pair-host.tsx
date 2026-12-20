@@ -109,6 +109,12 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   // session mute / app sound toggle; the in-dialog Film sound
   // toggle then owns it and flips neither global pref.
   const [filmAudible, setFilmAudible] = useState(false);
+  // Ear-check cure (Liz FAIL 2026-12-20, council/architect C):
+  // pair-muted is character-local session state, so Watch+Play is
+  // newer intent for this film and first Play unmutes film-locally.
+  // App sound off is app-wide intent Play must respect; the label
+  // then says "Film sound: off" in words, not only an icon.
+  const filmAutoUnmuteRef = useRef(false);
   const [seekPercent, setSeekPercent] = useState(0);
   const [filmElapsedSec, setFilmElapsedSec] = useState(0);
   const [filmDurationSec, setFilmDurationSec] = useState(0);
@@ -136,6 +142,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     videoRef.current?.pause();
     filmClaimRef.current?.release();
     filmClaimRef.current = null;
+    filmAutoUnmuteRef.current = false;
     // No stale playing label on reopen (opera P1.4).
     setFilmPlaying(false);
     // Un-inert before focusing Watch: it sits in an inerted subtree
@@ -307,6 +314,8 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const toggleFilmSound = () => {
     const v = videoRef.current;
     if (!v) return;
+    // Explicit toggle owns sound state; Play never re-unmutes after it.
+    filmAutoUnmuteRef.current = false;
     if (filmAudible) {
       setFilmAudible(false);
       v.muted = true;
@@ -382,7 +391,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
           either would strand the inert background and drop focus
           to body with only Escape as recovery (edge P1.2). */}
       {displayMoment !== "question" || filmOpen ? (
-        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { if (filmOpen) closeFilm(); else { stop(); setFilmPlaying(false); setFilmAudible(!(muted || !isSoundEnabled())); setFilmOpen(true); } }}>
+        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { if (filmOpen) closeFilm(); else { stop(); setFilmPlaying(false); setFilmAudible(!(muted || !isSoundEnabled())); filmAutoUnmuteRef.current = muted && isSoundEnabled(); setFilmOpen(true); } }}>
           {filmOpen ? "Hide film" : "Watch Holmes & Watson"}
         </button>
       ) : null}
@@ -394,13 +403,13 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
               pointer entry stranded Escape and keyboard users
               could not seek or unmute (opera/edge P1.1/P1.2).
               Captions stay always-on; no fullscreen/PiP/rate. */}
-          <video ref={videoRef} className="pair-host-film" playsInline preload="none" muted={!filmAudible} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onClick={toggleFilmPlay} onLoadedMetadata={(e) => { const v = e.currentTarget; if (Number.isFinite(v.duration)) { setFilmDurationSec(Math.round(v.duration)); if (filmPositionRef.current > 0 && filmPositionRef.current < v.duration) v.currentTime = filmPositionRef.current; setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); setFilmElapsedSec(Math.floor(v.currentTime)); } }} onTimeUpdate={(e) => { const v = e.currentTarget; filmPositionRef.current = v.currentTime; setFilmElapsedSec((prev) => (Math.floor(v.currentTime) === prev ? prev : Math.floor(v.currentTime))); if (!scrubbingRef.current && document.activeElement !== seekRef.current && Number.isFinite(v.duration) && v.duration > 0) setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); }} onPlay={(e) => { const v = e.currentTarget; if (v.error) { setFilmPlaying(false); return; } setFilmPlaying(true); stop(); if (!filmAudible) { e.currentTarget.muted = true; return; } if (!claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } v.muted = false; }} onPause={() => { setFilmPlaying(false); releaseFilmClaim(); }} onEnded={() => { setFilmPlaying(false); filmPositionRef.current = 0; releaseFilmClaim(); }} onError={() => { setFilmPlaying(false); releaseFilmClaim(); }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted) { if (!v.paused && !filmClaimRef.current && !claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } if (!filmAudible) setFilmAudible(true); } else if (filmAudible) { setFilmAudible(false); releaseFilmClaim(); } }}>
-            <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" onError={() => { setFilmPlaying(false); releaseFilmClaim(); }} />
+          <video ref={videoRef} className="pair-host-film" playsInline preload="none" muted={!filmAudible} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onClick={toggleFilmPlay} onLoadedMetadata={(e) => { const v = e.currentTarget; if (Number.isFinite(v.duration)) { setFilmDurationSec(Math.round(v.duration)); if (filmPositionRef.current > 0 && filmPositionRef.current < v.duration) v.currentTime = filmPositionRef.current; setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); setFilmElapsedSec(Math.floor(v.currentTime)); } }} onTimeUpdate={(e) => { const v = e.currentTarget; filmPositionRef.current = v.currentTime; setFilmElapsedSec((prev) => (Math.floor(v.currentTime) === prev ? prev : Math.floor(v.currentTime))); if (!scrubbingRef.current && document.activeElement !== seekRef.current && Number.isFinite(v.duration) && v.duration > 0) setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); }} onPlay={(e) => { const v = e.currentTarget; if (v.error) { setFilmPlaying(false); return; } setFilmPlaying(true); stop(); if (!filmAudible && filmAutoUnmuteRef.current) { filmAutoUnmuteRef.current = false; if (!claimFilmVoice()) { v.muted = true; return; } setFilmAudible(true); v.muted = false; return; } if (!filmAudible) { e.currentTarget.muted = true; return; } if (!claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } v.muted = false; }} onPause={() => { setFilmPlaying(false); releaseFilmClaim(); }} onEnded={() => { setFilmPlaying(false); filmPositionRef.current = 0; releaseFilmClaim(); }} onError={() => { videoRef.current?.pause(); setFilmPlaying(false); releaseFilmClaim(); }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted) { if (!v.paused && !filmClaimRef.current && !claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } if (!filmAudible) setFilmAudible(true); } else if (filmAudible) { setFilmAudible(false); releaseFilmClaim(); } }}>
+            <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" onError={() => { videoRef.current?.pause(); setFilmPlaying(false); releaseFilmClaim(); }} />
             <track kind="captions" src={`${PAIR_FILM_BASE}pair-film.vtt`} srcLang="en" label="English" default />
           </video>
           <button ref={playBtnRef} type="button" className="pair-host-hear" aria-pressed={filmPlaying} onClick={toggleFilmPlay}><span aria-hidden="true">{filmPlaying ? "\u23f8 " : "\u25b6 "}</span>Play film</button>
           <label className="pair-film-seek"><span>Seek</span><input ref={seekRef} type="range" min={0} max={100} step={1} value={seekPercent} aria-label="Seek film" aria-valuetext={`${filmElapsedSec} of ${filmDurationSec} seconds`} onPointerDown={() => { scrubbingRef.current = true; }} onPointerUp={() => { scrubbingRef.current = false; }} onInput={(e) => { const percent = Number(e.currentTarget.value); setSeekPercent(percent); const v = videoRef.current; if (v && Number.isFinite(v.duration)) { const target = (percent / 100) * v.duration; v.currentTime = target; filmPositionRef.current = target; setFilmElapsedSec(Math.floor(target)); } }} /></label>
-          <button type="button" className="pair-host-hear" aria-pressed={filmAudible} onClick={toggleFilmSound}><span aria-hidden="true">{filmAudible ? "\u{1F50A} " : "\u{1F507} "}</span>Film sound</button>
+          <button type="button" className="pair-host-hear" aria-pressed={filmAudible} onClick={toggleFilmSound}><span aria-hidden="true">{filmAudible ? "\u{1F50A} " : "\u{1F507} "}</span>Film sound: {filmAudible ? "on" : "off"}</button>
           <details className="pair-film-transcript"><summary>Film transcript</summary><p>Holmes and Watson sit on a bench with mugs, set the mugs down, stand, walk, and shake hands. Holmes: Hey kids! Which country has this flag? [Music plays; they jump, high-five, and clap.] Watson: Brilliant work! Holmes: Good try — let&apos;s look at the clues together.</p></details>
         </div>
       ) : null}

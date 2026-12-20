@@ -591,3 +591,26 @@ Cure14 (red required check build (22.x) on 941c479d, npm test
   matches the frozen guard; no test weakened/skipped/deleted.
 - Board FW-09.10 In progress/firefox/#741 unchanged, never Done.
   Ear-check NOT-RUN. Ready for review only, NOT merge-ready.
+
+Cure15 (ear-check FAIL + edge [review] 7886343729 Families B/C):
+- Ear-check FAIL: Liz 2026-12-20 "There was no audio" — human
+  FAIL stands, retest owed after this cure. Probe executed:
+  default Play audible (analyser RMS 0.309, muted=false vol=1);
+  app-sound-off and pair-muted starts play silent (RMS 0) with
+  only an icon signalling it. Council/architect C + label:
+  pair-muted first Play unmutes film-locally (claim-gated, no
+  global flip, explicit in-dialog mute never overridden); app
+  sound off respected by Play; label now "Film sound: on/off".
+- B1 Escape parametrized per focused control + backdrop-direct
+  + Shift+Tab pull-to-last. B2 pause-then-jump seek delta, 404
+  asserts mp4 requested, absolute initial transcript/sound/seek
+  states, every click outcome asserted; media-error pauses the
+  element. B3 detective-gate patterns add pair-host* +
+  public/assets/detective/** with relevance unit cases.
+- C4 residual acceptor: fullscreen/captions-off/PiP/rate loss
+  accepted under Liz 2026-12-20 council/architect fallback rule
+  ("convince a council and suggest a best path forward or go
+  with architects decision"), cure13 council 5/5, architect
+  bounded decision; Liz may override.
+- Spec parent-red 7 failed/1 passed, cure-green 8/8. Pin-guard
+  untouched, detectivePair=false. Ready for review only.
