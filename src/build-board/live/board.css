@@ -1,0 +1,35 @@
+
+.lb{--lb-bg:light-dark(#fff,#0d1416);--lb-ink:light-dark(#14161a,#e7ecec);--lb-mut:light-dark(#5b6168,#9aa6a8);--lb-rule:light-dark(#dfe3e6,#26323a);--lb-teal:light-dark(#0b5d63,#4fb8bf);--lb-card:light-dark(#f6f8f8,#132024);--lb-warn:light-dark(#a33a1f,#ff9a7a);background:var(--lb-bg);color:var(--lb-ink);font:16px/1.5 Inter,system-ui,sans-serif;max-width:1240px;margin:0 auto;padding:0 16px 32px}
+.lb-head{padding-top:24px;border-bottom:1px solid var(--lb-rule)}
+.lb h1{font:400 clamp(30px,5vw,46px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 6px}
+.lb h2{font:400 26px/1.1 "Libre Caslon Text",Georgia,serif;margin:24px 0 8px}
+.lb-sub{color:var(--lb-mut);margin:0 0 14px;max-width:70ch}
+.lb nav{display:flex;gap:4px;flex-wrap:wrap}
+.lb nav button{font:500 15px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;color:var(--lb-mut);padding:10px 14px;min-height:44px;cursor:pointer}
+.lb nav button[aria-selected=true]{color:var(--lb-ink);border-color:var(--lb-teal)}
+.lb button:focus-visible,.lb a:focus-visible{outline:2px solid var(--lb-teal);outline-offset:2px}
+.lb-strip{display:flex;gap:14px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--lb-rule);font-size:14px}
+.lb-note{font-size:13px;color:var(--lb-mut);margin:10px 0}.lb-warn{color:var(--lb-warn);font-weight:600}
+.lb-scroll{overflow-x:auto}
+.lb-board{display:grid;grid-template-columns:120px repeat(4,minmax(210px,1fr));min-width:980px;border-top:1px solid var(--lb-rule)}
+.lb-board>div,.lb-tb>div{border-bottom:1px solid var(--lb-rule);padding:8px}
+.lb-colh{font-weight:600;font-size:14px;position:sticky;top:0;background:var(--lb-bg)}
+.lb-colh small{display:block;font-weight:400;color:var(--lb-mut)}.lb-over{color:var(--lb-warn)!important;font-weight:700}
+.lb-lane{font-weight:600;font-size:14px;background:var(--lb-card)}.lb-lane small{display:block;color:var(--lb-mut);font-weight:400}
+.lb-cell{min-height:70px}
+.lb-story{background:var(--lb-card);border:1px solid var(--lb-rule);border-left:4px solid var(--lb-teal);border-radius:6px;padding:10px;margin-bottom:8px}
+.lb-story h3{font:600 14px/1.3 Inter,sans-serif;margin:0 0 6px}.lb-id{color:var(--lb-mut);font-weight:500;font-size:13px}
+.lb-bar{display:block;height:6px;background:var(--lb-rule);border-radius:3px;overflow:hidden;margin:6px 0}.lb-bar i{display:block;height:100%;background:var(--lb-teal)}
+.lb-story ul{list-style:none;padding:0;margin:6px 0;font-size:13px}.lb-d{color:var(--lb-mut);text-decoration:line-through}
+.lb-meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--lb-mut)}
+.lb-flag{color:var(--lb-warn);font-weight:600;font-size:13px}
+.lb-tb{display:grid;grid-template-columns:minmax(180px,1.3fr) repeat(3,minmax(170px,1fr));min-width:760px;border-top:1px solid var(--lb-rule)}
+.lb-task{background:var(--lb-card);border:1px solid var(--lb-rule);border-radius:6px;padding:8px;margin-bottom:6px;font-size:14px}
+.lb-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.lb-kpi{border-top:3px solid var(--lb-teal);padding-top:8px}.lb-kpi b{font:400 38px/1 "Libre Caslon Text",Georgia,serif;display:block}.lb-kpi span{color:var(--lb-mut);font-size:14px}
+.lb-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px) 52px;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.lb-cfd{display:flex;gap:4px;align-items:flex-end;height:160px;border-bottom:1px solid var(--lb-rule)}.lb-cfd div{flex:1;display:flex;flex-direction:column-reverse;height:100%}.lb-cfd s{display:block;text-decoration:none}
+.lb-svg{width:100%;max-width:560px;height:120px}
+.lb-table{border-collapse:collapse;width:100%;font-size:14px}.lb-table th,.lb-table td{text-align:left;padding:8px;border-bottom:1px solid var(--lb-rule)}
+.lb-rules{columns:2 320px;font-size:14px}.lb-rules p{margin:0 0 10px;break-inside:avoid}
+@media(prefers-reduced-motion:no-preference){.lb-story{transition:transform .12s}}
