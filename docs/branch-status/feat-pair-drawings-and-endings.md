@@ -541,3 +541,18 @@ function consts),
   executed proof owed, not firefox code. detectivePair=false
   unchanged. Ready for review only, NOT merge-ready;
   FW-09.10 In progress/firefox/#741, never Done.
+
+Cure (owner-approved 2026-12-20, Escape + detective, one head):
+- Film dialog Escape: native-controls shadow DOM swallows keydown
+  (not composed), so Tabbing into controls stranded Escape
+  (edge P1.1). Video tabIndex -1 (controls pointer/touch only),
+  light-DOM Play/Pause film button for keyboard, trap cycle
+  Close/Play/transcript. Executed parent-fail/cure-pass on built
+  artifact; Cold Trail flag-on pair absent (Case #001, host 0).
+- Detective red: no detective product/spec change in this PR
+  since last green; staging fails under load (FPS auto-kill
+  latch, berth 60 s) and passes clean (3/3 widths). No assertion
+  weakened, no timeout raised, no threshold retuned. CI rerun
+  on this head is the evidence; unresolved until CI says green.
+- Pin-guard frozen (owner ruling); detectivePair=false unchanged.
+  Ready for review only, NOT merge-ready; FW-09.10 In progress.

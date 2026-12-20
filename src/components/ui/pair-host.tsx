@@ -104,6 +104,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const spoken = pairSpokenText(surface, displayMoment, questionText);
   const [speaking, setSpeaking] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
+  const [filmPlaying, setFilmPlaying] = useState(false);
   const [mouthPulse, setMouthPulse] = useState(0);
   const claimRef = useRef<VoiceClaim | null>(null);
   const filmClaimRef = useRef<VoiceClaim | null>(null);
@@ -150,7 +151,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); closeFilm(); return; }
       if (e.key !== "Tab" || !overlayRef.current) return;
-      const els = [...overlayRef.current.querySelectorAll<HTMLElement>("button, video[controls], summary")];
+      const els = [...overlayRef.current.querySelectorAll<HTMLElement>("button, summary")];
       if (!els.length) return;
       const first = els[0], last = els[els.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -314,10 +315,16 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       {filmOpen ? (
         <div ref={overlayRef} className="pair-film-overlay" role="dialog" aria-modal="true" aria-label="Holmes and Watson film">
           <button type="button" className="pair-host-hear" onClick={closeFilm}>Close film</button>
-          <video ref={videoRef} className="pair-host-film" controls playsInline preload="none" muted={muted || !isSoundEnabled()} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onPlay={(e) => { stop(); if (muted || !isSoundEnabled()) { e.currentTarget.muted = true; return; } const claim = claimVoice("pair-film", () => e.currentTarget.pause(), { userInitiated: true }); if (!claim) { e.currentTarget.muted = true; return; } filmClaimRef.current = claim; }} onPause={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }} onEnded={() => { filmClaimRef.current?.release(); filmClaimRef.current = null; }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted && (muted || !isSoundEnabled() || !filmClaimRef.current)) v.muted = true; }}>
+          {/* tabIndex -1: native-controls shadow DOM swallows keydown
+              (not composed), so Tabbing into the controls strands
+              Escape — the dialog could not be closed by keyboard
+              (edge P1.1, executed proof). Controls stay pointer/touch
+              operable; keyboard play/pause is the button below. */}
+          <video ref={videoRef} className="pair-host-film" controls tabIndex={-1} playsInline preload="none" muted={muted || !isSoundEnabled()} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onPlay={(e) => { setFilmPlaying(true); stop(); if (muted || !isSoundEnabled()) { e.currentTarget.muted = true; return; } const claim = claimVoice("pair-film", () => e.currentTarget.pause(), { userInitiated: true }); if (!claim) { e.currentTarget.muted = true; return; } filmClaimRef.current = claim; }} onPause={() => { setFilmPlaying(false); filmClaimRef.current?.release(); filmClaimRef.current = null; }} onEnded={() => { setFilmPlaying(false); filmClaimRef.current?.release(); filmClaimRef.current = null; }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted && (muted || !isSoundEnabled() || !filmClaimRef.current)) v.muted = true; }}>
             <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" />
             <track kind="captions" src={`${PAIR_FILM_BASE}pair-film.vtt`} srcLang="en" label="English" default />
           </video>
+          <button type="button" className="pair-host-hear" onClick={() => { const v = videoRef.current; if (!v) return; if (v.paused) void v.play(); else v.pause(); }}>{filmPlaying ? "Pause film" : "Play film"}</button>
           <details className="pair-film-transcript"><summary>Film transcript</summary><p>Holmes and Watson sit on a bench with mugs, set the mugs down, stand, walk, and shake hands. Holmes: Hey kids! Which country has this flag? [Music plays; they jump, high-five, and clap.] Watson: Brilliant work! Holmes: Good try — let&apos;s look at the clues together.</p></details>
         </div>
       ) : null}
