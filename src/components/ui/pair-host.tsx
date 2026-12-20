@@ -105,6 +105,13 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const [speaking, setSpeaking] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
   const [filmPlaying, setFilmPlaying] = useState(false);
+  // Film-local sound (cure13): snapshotted at open from the pair
+  // session mute / app sound toggle; the in-dialog Film sound
+  // toggle then owns it and flips neither global pref.
+  const [filmAudible, setFilmAudible] = useState(false);
+  const [seekPercent, setSeekPercent] = useState(0);
+  const [filmElapsedSec, setFilmElapsedSec] = useState(0);
+  const [filmDurationSec, setFilmDurationSec] = useState(0);
   const [mouthPulse, setMouthPulse] = useState(0);
   const claimRef = useRef<VoiceClaim | null>(null);
   const filmClaimRef = useRef<VoiceClaim | null>(null);
@@ -116,10 +123,21 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const displayMomentRef = useRef(displayMoment);
   displayMomentRef.current = displayMoment;
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const playBtnRef = useRef<HTMLButtonElement | null>(null);
+  const seekRef = useRef<HTMLInputElement | null>(null);
+  // The video element unmounts on close; keep the position so a
+  // reopen resumes paused where the player left off.
+  const filmPositionRef = useRef(0);
+  const scrubbingRef = useRef(false);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const inertedRef = useRef<HTMLElement[]>([]);
   const closeFilm = useCallback(() => {
+    if (videoRef.current) filmPositionRef.current = videoRef.current.currentTime;
     videoRef.current?.pause();
+    filmClaimRef.current?.release();
+    filmClaimRef.current = null;
+    // No stale playing label on reopen (opera P1.4).
+    setFilmPlaying(false);
     // Un-inert before focusing Watch: it sits in an inerted subtree
     // while the film is open, and focusing an inert element is a
     // no-op (focus would drop to body). Effect cleanup runs only
@@ -138,7 +156,8 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   // Real modal behaviour (edge P1): focus in, Tab trapped, Escape closes.
   useEffect(() => {
     if (!filmOpen) return;
-    overlayRef.current?.querySelector<HTMLElement>("button")?.focus();
+    // Initial focus is Play film, not Close (opera P2).
+    playBtnRef.current?.focus();
     // True modal: background inert while film open (aria-modal claim).
     const inerted: HTMLElement[] = inertedRef.current;
     for (let node: HTMLElement | null = overlayRef.current; node && node !== document.body; node = node.parentElement) {
@@ -151,10 +170,17 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") { e.preventDefault(); closeFilm(); return; }
       if (e.key !== "Tab" || !overlayRef.current) return;
-      const els = [...overlayRef.current.querySelectorAll<HTMLElement>("button, summary")];
+      const els = [...overlayRef.current.querySelectorAll<HTMLElement>("button:not([disabled]), summary, input:not([disabled])")];
       if (!els.length) return;
       const first = els[0], last = els[els.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      // Pointer entry (backdrop/video click) leaves focus outside
+      // the trap set: Tab pulls to the first control, Shift+Tab to
+      // the last, instead of stranding focus (opera P1.1).
+      if (!els.some((el) => el === document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
     document.addEventListener("keydown", onKey, true);
@@ -249,6 +275,54 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       resetMotionWindow();
     }
   }, [displayMoment, speakKey, resetMotionWindow]);
+  // One-voice invariant for the film: a voice claim is held iff
+  // the film is playing AND audible. Every path that changes
+  // playing/audible goes through these two helpers, so the claim
+  // can never silently desync from what the player hears.
+  const releaseFilmClaim = () => {
+    filmClaimRef.current?.release();
+    filmClaimRef.current = null;
+  };
+  const claimFilmVoice = (): boolean => {
+    if (filmClaimRef.current) return true;
+    const claim = claimVoice("pair-film", () => videoRef.current?.pause(), { userInitiated: true });
+    if (!claim) return false;
+    filmClaimRef.current = claim;
+    return true;
+  };
+  const toggleFilmPlay = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    // Media already failed to load (404): play() can still fire
+    // onPlay and never settle, leaving a lying pressed state.
+    if (v.error || v.networkState === v.NETWORK_NO_SOURCE) {
+      setFilmPlaying(false);
+      return;
+    }
+    // A rejected play() (media missing/blocked) must not leave a
+    // lying pressed state or an unhandled rejection (opera P2).
+    if (v.paused) void v.play().catch(() => setFilmPlaying(false));
+    else v.pause();
+  };
+  const toggleFilmSound = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (filmAudible) {
+      setFilmAudible(false);
+      v.muted = true;
+      releaseFilmClaim();
+      return;
+    }
+    // Explicit in-dialog unmute produces sound even when the app
+    // toggle / pair session mute started the film muted; it flips
+    // neither global pref. Claim denied = stays muted, honestly.
+    if (!v.paused && !claimFilmVoice()) {
+      v.muted = true;
+      return;
+    }
+    setFilmAudible(true);
+    v.muted = false;
+  };
   const finished = displayMoment === "finished";
   if (!pairOn) return null;
   return (
@@ -308,23 +382,25 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
           either would strand the inert background and drop focus
           to body with only Escape as recovery (edge P1.2). */}
       {displayMoment !== "question" || filmOpen ? (
-        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { if (filmOpen) closeFilm(); else { stop(); setFilmOpen(true); } }}>
+        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { if (filmOpen) closeFilm(); else { stop(); setFilmPlaying(false); setFilmAudible(!(muted || !isSoundEnabled())); setFilmOpen(true); } }}>
           {filmOpen ? "Hide film" : "Watch Holmes & Watson"}
         </button>
       ) : null}
       {filmOpen ? (
         <div ref={overlayRef} className="pair-film-overlay" role="dialog" aria-modal="true" aria-label="Holmes and Watson film">
           <button type="button" className="pair-host-hear" onClick={closeFilm}>Close film</button>
-          {/* tabIndex -1: native-controls shadow DOM swallows keydown
-              (not composed), so Tabbing into the controls strands
-              Escape — the dialog could not be closed by keyboard
-              (edge P1.1, executed proof). Controls stay pointer/touch
-              operable; keyboard play/pause is the button below. */}
-          <video ref={videoRef} className="pair-host-film" controls tabIndex={-1} playsInline preload="none" muted={muted || !isSoundEnabled()} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onPlay={(e) => { setFilmPlaying(true); stop(); if (muted || !isSoundEnabled()) { e.currentTarget.muted = true; return; } const claim = claimVoice("pair-film", () => e.currentTarget.pause(), { userInitiated: true }); if (!claim) { e.currentTarget.muted = true; return; } filmClaimRef.current = claim; }} onPause={() => { setFilmPlaying(false); filmClaimRef.current?.release(); filmClaimRef.current = null; }} onEnded={() => { setFilmPlaying(false); filmClaimRef.current?.release(); filmClaimRef.current = null; }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted && (muted || !isSoundEnabled() || !filmClaimRef.current)) v.muted = true; }}>
-            <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" />
+          {/* Light-DOM controls only (cure13): native-controls
+              shadow DOM swallows keydown (not composed), so
+              pointer entry stranded Escape and keyboard users
+              could not seek or unmute (opera/edge P1.1/P1.2).
+              Captions stay always-on; no fullscreen/PiP/rate. */}
+          <video ref={videoRef} className="pair-host-film" playsInline preload="metadata" muted={!filmAudible} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onClick={toggleFilmPlay} onLoadedMetadata={(e) => { const v = e.currentTarget; if (Number.isFinite(v.duration)) { setFilmDurationSec(Math.round(v.duration)); if (filmPositionRef.current > 0 && filmPositionRef.current < v.duration) v.currentTime = filmPositionRef.current; setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); setFilmElapsedSec(Math.floor(v.currentTime)); } }} onTimeUpdate={(e) => { const v = e.currentTarget; filmPositionRef.current = v.currentTime; setFilmElapsedSec((prev) => (Math.floor(v.currentTime) === prev ? prev : Math.floor(v.currentTime))); if (!scrubbingRef.current && document.activeElement !== seekRef.current && Number.isFinite(v.duration) && v.duration > 0) setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); }} onPlay={(e) => { const v = e.currentTarget; if (v.error) { setFilmPlaying(false); return; } setFilmPlaying(true); stop(); if (!filmAudible) { v.muted = true; return; } if (!claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } v.muted = false; }} onPause={() => { setFilmPlaying(false); releaseFilmClaim(); }} onEnded={() => { setFilmPlaying(false); filmPositionRef.current = 0; releaseFilmClaim(); }} onError={() => { setFilmPlaying(false); releaseFilmClaim(); }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted) { if (!v.paused && !filmClaimRef.current && !claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } if (!filmAudible) setFilmAudible(true); } else if (filmAudible) { setFilmAudible(false); releaseFilmClaim(); } }}>
+            <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" onError={() => { setFilmPlaying(false); releaseFilmClaim(); }} />
             <track kind="captions" src={`${PAIR_FILM_BASE}pair-film.vtt`} srcLang="en" label="English" default />
           </video>
-          <button type="button" className="pair-host-hear" onClick={() => { const v = videoRef.current; if (!v) return; if (v.paused) void v.play(); else v.pause(); }}>{filmPlaying ? "Pause film" : "Play film"}</button>
+          <button ref={playBtnRef} type="button" className="pair-host-hear" aria-pressed={filmPlaying} onClick={toggleFilmPlay}><span aria-hidden="true">{filmPlaying ? "\u23f8 " : "\u25b6 "}</span>Play film</button>
+          <label className="pair-film-seek"><span>Seek</span><input ref={seekRef} type="range" min={0} max={100} step={1} value={seekPercent} aria-label="Seek film" aria-valuetext={`${filmElapsedSec} of ${filmDurationSec} seconds`} onPointerDown={() => { scrubbingRef.current = true; }} onPointerUp={() => { scrubbingRef.current = false; }} onInput={(e) => { const percent = Number(e.currentTarget.value); setSeekPercent(percent); const v = videoRef.current; if (v && Number.isFinite(v.duration)) { const target = (percent / 100) * v.duration; v.currentTime = target; filmPositionRef.current = target; setFilmElapsedSec(Math.floor(target)); } }} /></label>
+          <button type="button" className="pair-host-hear" aria-pressed={filmAudible} onClick={toggleFilmSound}><span aria-hidden="true">{filmAudible ? "\u{1F50A} " : "\u{1F507} "}</span>Film sound</button>
           <details className="pair-film-transcript"><summary>Film transcript</summary><p>Holmes and Watson sit on a bench with mugs, set the mugs down, stand, walk, and shake hands. Holmes: Hey kids! Which country has this flag? [Music plays; they jump, high-five, and clap.] Watson: Brilliant work! Holmes: Good try — let&apos;s look at the clues together.</p></details>
         </div>
       ) : null}

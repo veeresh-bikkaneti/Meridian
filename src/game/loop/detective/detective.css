@@ -1111,7 +1111,7 @@
 [data-testid="pair-strip"] { pointer-events: none; }
 [data-testid="pair-strip"] button { pointer-events: auto; }
 .pair-host-figure-btn { background: none; border: 0; padding: 0; cursor: pointer; min-width: 44px; min-height: 44px; }
-.pair-host:focus, .pair-host-figure-btn:focus-visible, .pair-host-hear:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.pair-host:focus, .pair-host-figure-btn:focus-visible, .pair-host-hear:focus-visible, .pair-film-overlay input:focus-visible, .pair-film-transcript summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .pair-host-hear { border: 2px solid currentColor; background: transparent; color: inherit; }
 
 /* Watson dock spot: right of Holmes (12 + 70 + 8). */
@@ -1121,7 +1121,9 @@
 [data-testid="pair-strip"] .pair-host-film { grid-column: 1 / -1; width: min(180px, 100%); }
 
 .pair-film-overlay{position:fixed;inset:0;z-index:300;display:grid;place-items:center;align-content:start;gap:10px;padding:16px;background:rgba(10,10,20,.96);color:#fff;overflow:auto;pointer-events:auto}
-.pair-film-overlay .pair-host-film{width:min(390px,calc(100vw - 32px));max-height:72vh}
+.pair-film-overlay .pair-host-film{width:min(390px,calc(100vw - 32px));max-height:60vh;object-fit:contain}
+.pair-film-seek{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:600}
+.pair-film-seek input{min-height:44px;width:min(320px,70vw);cursor:pointer}
 .pair-film-transcript summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .pair-film-transcript{max-width:560px;color:#fff;background:#222;padding:10px 14px;border-radius:12px}
 

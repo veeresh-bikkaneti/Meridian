@@ -556,3 +556,25 @@ Cure (owner-approved 2026-12-20, Escape + detective, one head):
   on this head is the evidence; unresolved until CI says green.
 - Pin-guard frozen (owner ruling); detectivePair=false unchanged.
   Ready for review only, NOT merge-ready; FW-09.10 In progress.
+
+Cure13 (council/architect decision under owner fallback rule
+2026-12-20, A-bounded; opera [review] 7885315213 + edge [review]
+7885302063 on abb12005):
+- Native video controls removed; light-DOM Play film / Seek /
+  Film sound + Close + transcript, captions always-on. Accepted
+  residual: no fullscreen/PiP/rate/captions-off.
+- Escape closes from every pointer/keyboard entry (trap pulls
+  outside focus in); initial focus Play; aria-pressed honest;
+  filmPlaying reset on close/open, position kept; play()
+  rejection + media error handled; film-local sound snapshot,
+  explicit unmute works despite app/pair mute, one-voice claim
+  held iff playing AND audible.
+- Committed regression spec tests/e2e/detective-pair-film.spec.ts
+  (project detective-pair-film): parent abb12005 content 5 failed,
+  cure 5 passed on built artifact. Entry gzip 320,946 -> 320,947 B;
+  dark pair-host chunk gzip 3.12 -> 3.75 kB.
+- Detective CI green on abb12005 (all checks success); new head
+  supersedes it, CI rerun is the evidence. Ear-check NOT-RUN
+  (human). detectivePair=false unchanged; pin-guard untouched.
+  Ready for review only, NOT merge-ready; FW-09.10 In
+  progress/firefox/#741, never Done.
