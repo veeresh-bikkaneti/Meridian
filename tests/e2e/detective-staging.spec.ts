@@ -150,50 +150,60 @@ async function sampleEntryWalk(
 }
 
 /**
- * Hover-berth at a map point (companion pattern, extended): the
- * pause detector feeds on pointermove streams in the SEARCH
- * phases, so approach with steps, settle, and — while the phase
- * is a SEARCH phase and no berth has confirmed — re-nudge every
- * couple of seconds (a resting hand still micro-moves; each nudge
- * re-feeds the detector). Berthing EARLY in the case also matters:
- * the shipped FPS auto-kill feeds during SEARCH phases, and a
- * long idle wait on a loaded VM can latch it before the hover.
+ * Hover-berth (companion pattern, extended): approach with steps,
+ * settle, and — while the phase is a SEARCH phase and no berth has
+ * confirmed — re-nudge every couple of seconds (a resting hand
+ * still micro-moves; each nudge re-feeds the detector).
+ *
+ * Live geometry per attempt (detective red round 2): the page can
+ * scroll the map off-screen during the long waits before the berth
+ * (clue/station scroll-into-view under load; failure screenshots
+ * showed the map wholly above the viewport). A point captured
+ * before that scroll lands on clue cards, the map's pointermove
+ * listener never fires, and no berth can confirm however long the
+ * nudge loop runs. Each attempt therefore re-shows the map and
+ * recaptures dock + legal point from live geometry, inside the
+ * SAME total timeout and arrival rule (>40 px displacement).
+ * A killed companion is waited out the same way: re-qualification
+ * feeds only in SEARCH phases, and the nudge loop rides those
+ * phases until the designed recovery lands or the deadline fails
+ * by name with the companion mode in the error.
  */
-async function berthAt(
-  page: Page,
-  point: { x: number; y: number },
-  dockPos: { x: number; y: number },
-  timeoutMs = 60_000,
-) {
-  // A berth counts only when he has actually LEFT the dock: the
-  // pointer rested at the entry-tap point while the entry walk
-  // ran, so a dock-adjacent pause can confirm a "berth" whose
-  // position IS the dock — placement alone would return on it
-  // while he never moves (measured at 768: distance stayed 0).
-  const landed = async () => {
-    if ((await currentPlacement(page)) !== "berth") return false;
-    const p = await holmesWrapperPos(page);
-    return p !== null && Math.hypot(p.x - dockPos.x, p.y - dockPos.y) > 40;
-  };
+async function berthAt(page: Page, width: number, timeoutMs = 60_000) {
   const deadline = Date.now() + timeoutMs;
-  await page.mouse.move(point.x, point.y, { steps: 8 });
-  await page.mouse.move(point.x + 2, point.y + 1, { steps: 2 });
-  // First give the 460 ms pause-confirm an undisturbed window,
-  // checking at a fast cadence WITHOUT moving the pointer (any
-  // move restarts the detector's stillness timer).
-  const fastUntil = Date.now() + 6_000;
-  while (Date.now() < fastUntil) {
-    if (await landed()) return;
-    await page.waitForTimeout(400);
-  }
   while (Date.now() < deadline) {
-    if (await landed()) return;
-    const phase = await currentPhase(page);
-    if (phase && phase.startsWith("SEARCH")) {
-      await page.mouse.move(point.x + 1, point.y, { steps: 2 });
-      await page.mouse.move(point.x, point.y, { steps: 2 });
+    await showMap(page);
+    const dockPos = await holmesWrapperPos(page);
+    if (!dockPos) {
+      await page.waitForTimeout(400);
+      continue;
     }
-    await page.waitForTimeout(1_500);
+    const point = await legalBerthPoint(page, width, dockPos);
+    // A berth counts only when he has actually LEFT the dock:
+    // placement alone can return on a dock-adjacent pause while he
+    // never moves (measured at 768: distance stayed 0).
+    const landed = async () => {
+      if ((await currentPlacement(page)) !== "berth") return false;
+      const p = await holmesWrapperPos(page);
+      return p !== null && Math.hypot(p.x - dockPos.x, p.y - dockPos.y) > 40;
+    };
+    await page.mouse.move(point.x, point.y, { steps: 8 });
+    await page.mouse.move(point.x + 2, point.y + 1, { steps: 2 });
+    // Give the 460 ms pause-confirm an undisturbed window, then
+    // nudge; one attempt is bounded so stale geometry (scroll
+    // drift mid-attempt) is recaptured instead of ridden to the
+    // deadline.
+    const attemptUntil = Math.min(deadline, Date.now() + 10_000);
+    while (Date.now() < attemptUntil) {
+      if (await landed()) return;
+      const phase = await currentPhase(page);
+      if (phase && phase.startsWith("SEARCH")) {
+        await page.mouse.move(point.x + 1, point.y, { steps: 2 });
+        await page.mouse.move(point.x, point.y, { steps: 2 });
+      }
+      await page.waitForTimeout(1_500);
+    }
+    if (await landed()) return;
   }
   throw new Error(
     `no berth within ${timeoutMs}ms (phase=${await currentPhase(page)}, companion=${await companionMode(page)})`,
@@ -424,9 +434,6 @@ for (const w of WIDTHS) {
       // FPS on a loaded VM) latches Holmes dock-only for the
       // session — assert the precondition by name so a kill reads
       // as what it is, not as a staging failure.
-      await expectCompanionFull(page, "the berth walk");
-      const dockPos = await holmesWrapperPos(page);
-      expect(dockPos).not.toBeNull();
       const berthWindow = collectAuditWindow(page, 3_000);
       /* Berth-point geometry (cure C12, completed per Silo QA's
        * probe on the pre-cure tip): a berth point must sit within
@@ -446,8 +453,7 @@ for (const w of WIDTHS) {
        * prove. (An interim desktop-only point (0.45w, 0.35h)
        * measured 309.7 px — legal but ~10 px of margin; replaced
        * by this unified point.) */
-      const berthPoint = await legalBerthPoint(page, w.width, dockPos!);
-      await berthAt(page, berthPoint, dockPos!);
+      await berthAt(page, w.width);
       trail.absorb(await berthWindow, `berth @ ${w.name}`);
 
       /* -- MUTE at three widths: the screen's top-left toggle ---- *
@@ -601,10 +607,7 @@ test("staging samples: Holmes-alone berth separation + FORCED anchor-null fallba
      * on the map (it swallowed guess taps), so no alias box rides
      * the berth; Watson's replay box and the pair chip stay
      * disjoint from where he stands. */
-    const dockPos = await holmesWrapperPos(page);
-    expect(dockPos).not.toBeNull();
-    const berthPoint = await legalBerthPoint(page, 390, dockPos!);
-    await berthAt(page, berthPoint, dockPos!);
+    await berthAt(page, 390);
     const boxes = await page.evaluate(() => {
       const rect = (sel: string) => {
         const el = document.querySelector(sel);

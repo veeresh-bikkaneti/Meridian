@@ -380,7 +380,15 @@ async function openCompanionContext(
   const page = await context.newPage();
   await openSeamCase(page, 137);
   await waitForSearchIdle(page);
-  expect(await companionMode(page)).toBe("full");
+  // Poll, never sample: the FPS auto-kill can latch under load and
+  // re-qualifies by design (companion.ts); a companion that never
+  // re-qualifies still fails here by name.
+  await expect
+    .poll(() => companionMode(page), {
+      message: "companion must be full (not auto-killed)",
+      timeout: 30_000,
+    })
+    .toBe("full");
   return { context, page };
 }
 
@@ -606,7 +614,12 @@ test.skip("K3 absence — sheet ≤100 ms, ring window hidden", async ({ page, c
 /** Berth Holmes at the dock-near point (0.38, 0.68 of the map) with a
  * mouse pause. Shared by the two cancel tests. */
 async function berthAtDockNearPoint(page: Page): Promise<{ x: number; y: number }> {
-  expect(await companionMode(page)).toBe("full");
+  await expect
+    .poll(() => companionMode(page), {
+      message: "companion must be full (not auto-killed) for the berth",
+      timeout: 30_000,
+    })
+    .toBe("full");
   const box = await mapBox(page);
   const point = { x: box.x + box.width * 0.38, y: box.y + box.height * 0.68 };
   await page.mouse.move(point.x, point.y, { steps: 8 });

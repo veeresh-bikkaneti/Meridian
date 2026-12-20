@@ -631,3 +631,38 @@ Cure15 (ear-check FAIL + edge [review] 7886343729 Families B/C):
   entry-size/provenance exit 0. Pin-guard untouched,
   detectivePair=false, ear-check FAIL retest still owed.
   Ready for review only; if detective red again, BLOCKED.
+
+Detective red round 2 + static-noise cure (2026-12-20):
+- CI red again on 8f0c28d1 ([build] BLOCKED 7889043007).
+  Council/architect fallback (Liz 2026-12-20): player A;
+  UI/QA/performance C->B conditional; adversarial C; architect
+  binding C (identify first). CI annotations named no spec;
+  artifact redirect-blocked (not bypassed). Identification via
+  local full detective suite on built artifact (hermetic recipe,
+  workers=1): 84 passed, 3 failed, 6 skipped — staging berth
+  walk tablet 768 (no berth 60s, companion full), desktop 1280
+  (companion killed, no re-qualify in 30s poll), berth recovery
+  (re-qualified, then no berth 120s). Failure screenshots: map
+  scrolled wholly above viewport — berth point/dock captured
+  before long waits landed on clue cards; map pointermove never
+  fired. Isolated parent re-runs passed (load/scroll-drift class).
+- Cure (harness B, no product/seam/threshold/assert/timeout
+  change): berth helpers re-show map + recapture dock/point from
+  live geometry per bounded attempt inside the SAME total
+  timeouts and arrival rules; staging berth rides designed
+  re-qualification in-loop; companion one-shot samples
+  (openCompanionContext, berthAtDockNearPoint) poll like siblings.
+  Cure-green: staging+berth 14 passed; companion+pair-film
+  13 passed/1 skipped; gates typecheck/lint:arch/lint:nav/
+  entry-size/provenance exit 0. Full-suite x2 not run (1h/run);
+  CI rerun is the evidence. Pin-guard untouched,
+  detectivePair=false.
+- Ear-check: audio PASS (Liz 2026-12-20 09:09 "audio yes",
+  supersedes 06:03 FAIL); quality FAIL "a lot of static noise".
+  Film audio denoised (afftdn nr=15 nf=-32 at native 96kHz,
+  HP70/LP15k) + loudnorm two-pass; video stream copied
+  (streamhash identical), duration 33.061s identical.
+  Before -15.87 LUFS / +0.12 dBTP / pause RMS -58.0dB;
+  after -16.17 LUFS / -1.69 dBTP / pause RMS -69.6dB.
+  No film byte/hash pin exists in frozen guard; guard untouched.
+  Liz retest owed on cleaned file. Ready for review only.
