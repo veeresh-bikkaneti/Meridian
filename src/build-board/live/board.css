@@ -4,9 +4,9 @@
 .lb h1{font:400 clamp(30px,5vw,46px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0 0 6px}
 .lb h2{font:400 26px/1.1 "Libre Caslon Text",Georgia,serif;margin:24px 0 8px}
 .lb-sub{color:var(--lb-mut);margin:0 0 14px;max-width:70ch}
-.lb nav{display:flex;gap:4px;flex-wrap:wrap}
-.lb nav button{font:500 15px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;color:var(--lb-mut);padding:10px 14px;min-height:44px;cursor:pointer}
-.lb nav button[aria-selected=true]{color:var(--lb-ink);border-color:var(--lb-teal)}
+.lb [role=tablist]{display:flex;gap:4px;flex-wrap:wrap}
+.lb [role=tab]{font:500 15px Inter,sans-serif;background:none;border:0;border-bottom:3px solid transparent;color:var(--lb-mut);padding:10px 14px;min-height:44px;cursor:pointer}
+.lb [role=tab][aria-selected=true]{color:var(--lb-ink);border-color:var(--lb-teal)}
 .lb button:focus-visible,.lb a:focus-visible{outline:2px solid var(--lb-teal);outline-offset:2px}
 .lb-strip{display:flex;gap:14px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--lb-rule);font-size:14px}
 .lb-note{font-size:13px;color:var(--lb-mut);margin:10px 0}.lb-warn{color:var(--lb-warn);font-weight:600}
