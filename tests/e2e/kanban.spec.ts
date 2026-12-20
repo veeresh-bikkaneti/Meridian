@@ -27,6 +27,43 @@ test.setTimeout(180_000);
 
 const KANBAN_URL = "http://127.0.0.1:4123/Meridian/kanban";
 
+/** Exact expectations derived from the raw ledger file, never
+ * from the projection under test. */
+const SUB_BY_ID = new Map(SNAPSHOT.subtasks.map((sub) => [sub.id, sub]));
+const REGISTRY = new Set<string>();
+for (const story of SNAPSHOT.stories) {
+  const m = /^([a-z]+)-(?:builds|reviews)$/.exec(story.id);
+  if (m) REGISTRY.add(m[1]);
+}
+for (const sub of SNAPSHOT.subtasks) {
+  const owner = (sub.owner ?? "").trim().toLowerCase();
+  if (/^[a-z]+$/.test(owner) && !["unassigned", "agent", "veeresh"].includes(owner)) {
+    REGISTRY.add(owner);
+  }
+}
+const assigneeOfRaw = (owner: string | null | undefined) => {
+  const key = (owner ?? "").trim().toLowerCase();
+  return REGISTRY.has(key) ? key : "unassigned";
+};
+const expectedAgentNums = (agent: string) =>
+  SNAPSHOT.stories
+    .filter((story) =>
+      story.subtasks.length === 0
+        ? agent === "unassigned"
+        : story.subtasks.some((id) => assigneeOfRaw(SUB_BY_ID.get(id)?.owner) === agent),
+    )
+    .map((story) => story.num)
+    .sort();
+const expectedBlockedNums = SNAPSHOT.stories
+  .filter((story) =>
+    story.subtasks.some((id) => {
+      const sub = SUB_BY_ID.get(id);
+      return sub && (sub.col === "Blocked" || sub.blockedBy);
+    }),
+  )
+  .map((story) => story.num)
+  .sort();
+
 test.beforeEach(async ({ context }) => {
   await serveBuiltArtifact(context);
   const shell = readFileSync("dist/client/_shell.html");
@@ -71,12 +108,8 @@ async function openKanban(page: import("playwright/test").Page) {
 
 /** Expand every story card on the board. */
 async function expandAllStories(page: import("playwright/test").Page) {
-  await page.locator(".kb-expand").evaluateAll((buttons) => {
-    for (const button of buttons) {
-      if (button.getAttribute("aria-expanded") === "false") {
-        (button as HTMLElement).click();
-      }
-    }
+  await page.locator(".kb-project-tasks > summary").evaluateAll((summaries) => {
+    for (const summary of summaries) (summary as HTMLElement).click();
   });
   await expect(page.locator(".kb-sub").first()).toBeVisible();
 }
@@ -94,9 +127,13 @@ test("no page-level horizontal overflow and every story card at five viewports",
     await page.setViewportSize(viewport);
     await openKanban(page);
     await expect(page.getByRole("heading", { name: "Build board" })).toBeVisible();
-    await expect(page.locator(".kb-col")).toHaveCount(5);
-    for (const col of ["Backlog", "Blocked", "In progress", "In review", "Done"]) {
-      await expect(page.locator(`.kb-col[data-col="${col}"]`)).toHaveCount(1);
+    // ONE board, one vocabulary: four state columns, no legacy
+    // Backlog/Blocked/In progress/In review/Done board below.
+    await expect(page.locator(".kb-project")).toHaveCount(1);
+    await expect(page.locator(".kb-col[data-col]")).toHaveCount(0);
+    await expect(page.locator(".kb-project-col")).toHaveCount(4);
+    for (const state of ["New", "Active", "Resolved", "Closed"]) {
+      await expect(page.locator(`.kb-project-col[data-state="${state}"]`)).toHaveCount(1);
     }
     // The board scrolls inside its own container; the page never
     // scrolls sideways, at any width. Story numbers are on the
@@ -106,9 +143,10 @@ test("no page-level horizontal overflow and every story card at five viewports",
       innerWidth: window.innerWidth,
     }));
     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.innerWidth);
-    await expect(page.getByText("TD-01", { exact: true })).toBeVisible();
+    await expect(page.locator(".kb-story").getByText("TD-01", { exact: true })).toBeVisible();
     await expandAllStories(page);
-    await expect(page.getByText("TD-01.1", { exact: true })).toBeVisible();
+    await expect(page.locator(".kb-story").getByText("TD-01.1", { exact: true })).toBeVisible();
+    // Every story/task number exactly once — no duplicated board.
     await expect(page.locator(".kb-num")).toHaveCount(
       SNAPSHOT.stories.length + SNAPSHOT.subtasks.length,
     );
@@ -121,6 +159,212 @@ test("no page-level horizontal overflow and every story card at five viewports",
   // The real shell, not a mock frame: the shared header + footer.
   await expect(page.locator("header").first()).toBeVisible();
   await expect(page.locator("footer").first()).toBeVisible();
+});
+
+test("project management board: all stories default, every filter button switches", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openKanban(page);
+  const panel = page.locator(".kb-project");
+  await expect(panel.getByRole("heading", { name: "Project management board" })).toBeVisible();
+  await expect(panel.locator(".kb-project-card")).toHaveCount(SNAPSHOT.stories.length);
+  // No agent swimlanes anywhere on the page.
+  await expect(page.locator("[data-azure-seat], .kb-swimlane[data-seat]")).toHaveCount(0);
+  const stateOf = (col: string) =>
+    ({ Backlog: "New", Blocked: "Active", "In progress": "Active", "In review": "Resolved", Done: "Closed" })[col];
+  for (const [label, state] of [
+    ["New — backlog", "New"],
+    ["Active — in progress", "Active"],
+    ["Resolved — in review", "Resolved"],
+    ["Closed — done", "Closed"],
+  ] as const) {
+    await panel.getByRole("button", { name: label, exact: true }).click();
+    const expected = SNAPSHOT.stories.filter((story) => stateOf(story.rollup.col) === state).length;
+    await expect(panel.locator(".kb-project-card")).toHaveCount(expected);
+    await expect(panel.locator(`.kb-project-card:not([data-state="${state}"])`)).toHaveCount(0);
+    await expect(panel.getByText(`Showing ${expected} of ${SNAPSHOT.stories.length} stories`)).toBeVisible();
+  }
+  await panel.getByRole("button", { name: "Blocked", exact: true }).click();
+  const blockedCards = panel.locator(".kb-project-card");
+  expect(expectedBlockedNums.length).toBeGreaterThan(0);
+  await expect(blockedCards).toHaveCount(expectedBlockedNums.length);
+  expect(
+    (await blockedCards.evaluateAll((cards) =>
+      cards.map((card) => card.getAttribute("data-story-num")),
+    )).sort(),
+  ).toEqual(expectedBlockedNums);
+  for (let i = 0; i < (await blockedCards.count()); i += 1) {
+    await expect(blockedCards.nth(i).locator(".kb-chip-blocked").first()).toBeVisible();
+  }
+  await panel.getByRole("button", { name: "All states", exact: true }).click();
+  await expect(panel.locator(".kb-project-card")).toHaveCount(SNAPSHOT.stories.length);
+  // Agent-button completeness: the expected labels come from
+  // the raw ledger registry above, never from the DOM under
+  // test — deleting any agent button must go red here.
+  const expectedLabels = ["All agents", ...[...REGISTRY].sort(), "unassigned"];
+  const agentButtons = panel.locator('[aria-label="Filter by agent"] button');
+  expect(await agentButtons.allTextContents()).toEqual(expectedLabels);
+  // Every agent button: only stories that agent has a task in.
+  for (const label of expectedLabels.slice(1)) {
+    await panel.getByRole("button", { name: label, exact: true }).click();
+    const visible = panel.locator(".kb-project-card");
+    const expected = expectedAgentNums(label);
+    expect(expected.length, label).toBeGreaterThan(0);
+    await expect(visible).toHaveCount(expected.length);
+    expect(
+      (await visible.evaluateAll((cards) =>
+        cards.map((card) => card.getAttribute("data-story-num")),
+      )).sort(),
+      label,
+    ).toEqual(expected);
+    for (let i = 0; i < expected.length; i += 1) {
+      await expect(visible.nth(i).locator(`[data-assignee="${label}"]`).first()).toBeVisible();
+    }
+  }
+  await panel.getByRole("button", { name: "All agents", exact: true }).click();
+  await expect(panel.locator(".kb-project-card")).toHaveCount(SNAPSHOT.stories.length);
+  // State and agent compose in the DOM: Active + edge is the
+  // exact intersection derived from the raw ledger.
+  const activeEdge = SNAPSHOT.stories
+    .filter(
+      (story) =>
+        stateOf(story.rollup.col) === "Active" && expectedAgentNums("edge").includes(story.num),
+    )
+    .map((story) => story.num)
+    .sort();
+  expect(activeEdge.length).toBeGreaterThan(0);
+  expect(activeEdge.length).toBeLessThan(expectedAgentNums("edge").length);
+  await panel.getByRole("button", { name: "Active — in progress", exact: true }).click();
+  await panel.getByRole("button", { name: "edge", exact: true }).click();
+  const composed = panel.locator(".kb-project-card");
+  await expect(composed).toHaveCount(activeEdge.length);
+  expect(
+    (await composed.evaluateAll((cards) =>
+      cards.map((card) => card.getAttribute("data-story-num")),
+    )).sort(),
+  ).toEqual(activeEdge);
+  await expect(
+    panel.getByText(`Showing ${activeEdge.length} of ${SNAPSHOT.stories.length} stories`),
+  ).toBeVisible();
+  await panel.getByRole("button", { name: "All states", exact: true }).click();
+  await panel.getByRole("button", { name: "All agents", exact: true }).click();
+  await expect(panel.locator(".kb-project-card")).toHaveCount(SNAPSHOT.stories.length);
+  // Dashboard numbers in the DOM match the raw ledger rollups.
+  const stateCounts = { New: 0, Active: 0, Resolved: 0, Closed: 0 } as Record<string, number>;
+  for (const story of SNAPSHOT.stories) stateCounts[stateOf(story.rollup.col) as string] += 1;
+  for (const state of ["New", "Active", "Resolved", "Closed"]) {
+    await expect(panel.locator(`[data-dash="stories-${state}"]`)).toHaveText(
+      String(stateCounts[state]),
+    );
+  }
+  await expect(panel.locator('[data-dash="remaining"]')).toHaveText(
+    String(SNAPSHOT.stories.length - stateCounts.Closed),
+  );
+  await expect(panel.locator('[data-dash="progression"]')).toHaveText(
+    `${Math.round((stateCounts.Closed / SNAPSHOT.stories.length) * 100)}%`,
+  );
+  // Blocked, burndown and the task proxies in the DOM, each
+  // derived from raw ledger columns, not the projection.
+  await expect(panel.locator('[data-dash="blocked"]')).toHaveText(
+    String(expectedBlockedNums.length),
+  );
+  const taskCounts = { New: 0, Active: 0, Resolved: 0, Closed: 0 } as Record<string, number>;
+  for (const sub of SNAPSHOT.subtasks) taskCounts[stateOf(sub.col) as string] += 1;
+  await expect(panel.locator('[data-dash="burndown"]')).toHaveText(
+    String(SNAPSHOT.subtasks.length - taskCounts.Closed),
+  );
+  let running = 0;
+  const cumulative = ["New", "Active", "Resolved", "Closed"].map((state) => {
+    running += taskCounts[state];
+    return running;
+  });
+  await expect(panel.locator('[data-dash="cumulative"]')).toHaveText(cumulative.join(" → "));
+  const started = SNAPSHOT.subtasks.length - taskCounts.New;
+  await expect(panel.locator('[data-dash="cycle"]')).toHaveText(
+    `${Math.round((taskCounts.Closed / started) * 100)}%`,
+  );
+  await expect(panel.locator('[data-dash="lead"]')).toHaveText(
+    `${Math.round((taskCounts.Closed / SNAPSHOT.subtasks.length) * 100)}%`,
+  );
+  // Filter buttons: 44px targets, text contrast at least
+  // 4.5:1 — at desktop width and at 390px alike. The button
+  // count is the state filters plus the expected agent labels
+  // from the raw ledger, so a deleted button cannot shrink
+  // the measured set.
+  const measureButtons = () =>
+    panel.locator(".kb-project-filters button").evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const rect = button.getBoundingClientRect();
+        const style = getComputedStyle(button);
+        const parse = (value: string) =>
+          (value.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+        const lum = (rgb: number[]) => {
+          const [r, g, b] = rgb.map((v) => {
+            const c = v / 255;
+            return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        let bg = parse(style.backgroundColor);
+        if (style.backgroundColor.includes("rgba") && style.backgroundColor.endsWith(", 0)")) {
+          bg = parse(getComputedStyle(button.closest(".kb-seg") as Element).backgroundColor);
+        }
+        const [hi, lo] = [lum(parse(style.color)), lum(bg)].sort((a, b) => b - a);
+        return {
+          label: button.textContent?.trim(),
+          width: rect.width,
+          height: rect.height,
+          contrast: (hi + 0.05) / (lo + 0.05),
+        };
+      }),
+    );
+  for (const viewport of [
+    { width: 1280, height: 800 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const buttonProof = await measureButtons();
+    expect(buttonProof.length, `${viewport.width}px`).toBe(6 + expectedLabels.length);
+    for (const proof of buttonProof) {
+      expect(proof.width, `${viewport.width}px ${proof.label}`).toBeGreaterThanOrEqual(44);
+      expect(proof.height, `${viewport.width}px ${proof.label}`).toBeGreaterThanOrEqual(44);
+      expect(proof.contrast, `${viewport.width}px ${proof.label}`).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  // Story expands to tasks with their own assignees.
+  const td22 = panel.locator('[data-story-num="TD-22"]');
+  await td22.locator("summary").first().click();
+  await expect(td22.locator('[data-task-num="TD-22.4"]')).toContainText("edge");
+});
+
+test("pending live check shows skeleton cards, never a blank board", async ({
+  page,
+  context,
+}) => {
+  // Hold the GitHub check open: the board stays in pending
+  // mode, which must render skeleton cards with aria-busy —
+  // not the panel, not blank. Releasing the check (abort,
+  // the offline path) swaps in the snapshot stories.
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await context.route("https://api.github.com/**", async (route) => {
+    await held;
+    return route.abort();
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(KANBAN_URL);
+  const loading = page.locator('section[aria-label="Loading stories"]');
+  await expect(loading).toBeVisible();
+  await expect(loading).toHaveAttribute("aria-busy", "true");
+  await expect(loading.locator(".kb-skeleton-card")).toHaveCount(3);
+  await expect(page.locator(".kb-project")).toHaveCount(0);
+  release();
+  await expect(page.locator(".kb-story")).toHaveCount(SNAPSHOT.stories.length);
+  await expect(loading).toHaveCount(0);
 });
 
 test("a story that is not in the snapshot appears from the API alone, within the request budget", async ({
@@ -222,13 +466,13 @@ test("a story that is not in the snapshot appears from the API alone, within the
   // shown GitHub-only card (FW-99.9) renders; the branch-only
   // TD-08.4 card is hidden and counted instead.
   await expect(page.locator(".kb-story")).toHaveCount(SNAPSHOT.stories.length + 1);
-  const td01Num = page.locator('section.kb-col[data-col="Backlog"] .kb-story .kb-num', {
+  const td01Num = page.locator('section.kb-project-col[data-state="New"] .kb-story .kb-num', {
     hasText: /^TD-01$/,
   });
   await expect(td01Num).toBeVisible();
   // TD-01.1 is a subtask row inside the collapsed TD-01 story,
   // not a top-level card.
-  await expect(page.getByText("TD-01.1", { exact: true })).toHaveCount(0);
+  await expect(page.locator(".kb-story").getByText("TD-01.1", { exact: true })).toBeHidden();
   // Both open bugs appear as bug cards, including #478, which the
   // ledger already links; the pull row in the issues payload does not.
   await expect(page.locator(".kb-bug")).toHaveCount(2);
@@ -237,10 +481,10 @@ test("a story that is not in the snapshot appears from the API alone, within the
   await expect(bug590.locator(".kb-chip-bug")).toHaveText("Bug");
   await expect(bug590.locator('a[href*="/issues/590"]')).toBeVisible();
   await expect(
-    page.locator('section.kb-col[data-col="In progress"] .kb-bug[data-bug-id="590"]'),
+    page.locator('section.kb-project-col[data-state="Active"] .kb-bug[data-bug-id="590"]'),
   ).toBeVisible();
   await expect(
-    page.locator('section.kb-col[data-col="Backlog"] .kb-bug[data-bug-id="478"]'),
+    page.locator('section.kb-project-col[data-state="New"] .kb-bug[data-bug-id="478"]'),
   ).toBeVisible();
   await expect(page.locator(".kb-count-note", { hasText: "open bugs" })).toContainText(
     "2 open bugs",
@@ -307,16 +551,14 @@ test("backfilled numbers show live, genuine unknowns stay Unnumbered, counts are
   // expanding the story shows the row with the #571 chip, and
   // no top-level card carries the id.
   await expect(page.locator('[data-story-id="TD-02.5"]')).toHaveCount(0);
-  await page
-    .getByRole("button", { name: /Show subtasks for TD-02 / })
-    .click();
+  await page.locator('[data-story-num="TD-02"] summary').first().click();
   const td025 = page.locator(".kb-subs li", { hasText: "TD-02.5" });
   await expect(td025).toBeVisible();
   await expect(td025.locator('a[href*="/pull/571"]')).toBeVisible();
   // The map also wins over #614's head.ref, which names TD-10.1.
   // TD-10.5 is not a ledger subtask, so it stays a card.
   await expect(page.locator(".kb-story", { hasText: "TD-10.5" })).toBeVisible();
-  await expect(page.locator(".kb-story", { hasText: "TD-10.1" })).toHaveCount(0);
+  await expect(page.locator('[data-story-num="TD-10.1"]')).toHaveCount(0);
   // #616 has no determinable number: it stays under Unnumbered.
   const unknown = page.locator(".kb-story", { hasText: "credits-link click" });
   await expect(unknown).toBeVisible();
@@ -341,7 +583,7 @@ test("backfilled numbers show live, genuine unknowns stay Unnumbered, counts are
   ).toBeVisible();
 
   const tab = (label: string) =>
-    page.getByRole("group", { name: "Swimlane" }).getByRole("button", { name: label });
+    page.getByRole("group", { name: "Work lane" }).getByRole("button", { name: label });
   const laneTab = (label: string, lane: "tech-debt" | "architecture" | "product") =>
     `${label} · ${census[lane].stories} stories, ${census[lane].tasks} tasks`;
   await expect(tab(laneTab("Tech debt", "tech-debt"))).toBeVisible();
@@ -436,7 +678,7 @@ test("the board polls every 5 minutes while visible and keeps the last good stat
   await page.goto(KANBAN_URL);
   await expect(page.locator(".kb-stamp")).toHaveText(/Live · fetched \d{2}:\d{2}/);
   const firstRound = githubUrls.length;
-  assert.equal(firstRound, 3);
+  assert.equal(firstRound, 3, githubUrls.join("\n"));
 
   // Five minutes on, visible, healthy: one steady-state round
   // makes exactly 3 calls (pulls + branches + issues).

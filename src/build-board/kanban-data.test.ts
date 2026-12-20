@@ -346,6 +346,7 @@ describe("loadSnapshot (schema v2)", () => {
         "edge-builds.claim-751": "TD-22.1",
         "edge-builds.build-board": "TD-22.2",
         "edge-builds.seat-registry": "TD-22.3",
+        "edge-builds.project-board": "TD-22.4",
         "chrome-builds.board-done-sync-2026-12-19": "TD-23.1",
         "firefox-builds.claim-741": "TD-24.1",
       },
@@ -833,6 +834,9 @@ describe("storyRollup", () => {
       );
     assert.equal(storyRollup(story, mk(["Done", "Done"])).col, "Done");
     assert.equal(storyRollup(story, mk(["Done", "In review"])).col, "In review");
+    assert.equal(storyRollup(story, mk(["Done", "Backlog"])).col, "In progress");
+    assert.equal(storyRollup(story, mk(["In review", "In progress"])).col, "In progress");
+    assert.equal(storyRollup({ id: "s", subtasks: [] } as Parameters<typeof storyRollup>[0], mk([])).col, "Backlog");
     assert.equal(storyRollup(story, mk(["Blocked", "In progress"])).col, "In progress");
     assert.equal(storyRollup(story, mk(["Blocked", "Backlog"])).col, "Backlog");
     assert.equal(storyRollup(story, mk(["Blocked", "Blocked"])).col, "Blocked");

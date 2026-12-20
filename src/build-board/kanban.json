@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "asOf": "2026-12-19",
-  "mainSha": "d4ec712302999f4ff3f1b6d6814e808bbe14687c",
+  "mainSha": "d3c9716296cbaf28631c428e3bd173eb1cac44a5",
   "sources": [
     "handover-docs/HANDOVER.md",
     "handover-docs/plan/",
@@ -79,7 +79,7 @@
         "td-dead-code.test-stubs"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 1,
         "total": 4
       }
@@ -120,7 +120,7 @@
         "td-tooling.validators-zod"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 1,
         "total": 2
       }
@@ -140,7 +140,7 @@
         "td-pipeline.pages-failing"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 1,
         "total": 2
       }
@@ -176,7 +176,7 @@
         "td-tests.known-failures"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 1,
         "total": 2
       }
@@ -239,7 +239,7 @@
         "arch-ports.last-ten"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 5,
         "total": 7
       }
@@ -259,7 +259,7 @@
         "arch-shell.sweep"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 1,
         "total": 2
       }
@@ -336,7 +336,7 @@
         "arch-imports.pair-guard-residuals"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 5,
         "total": 9
       }
@@ -484,7 +484,7 @@
         "arch-guardrails.detective-loop-entry"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 3,
         "total": 6
       }
@@ -575,12 +575,13 @@
       "subtasks": [
         "edge-builds.claim-751",
         "edge-builds.build-board",
-        "edge-builds.seat-registry"
+        "edge-builds.seat-registry",
+        "edge-builds.project-board"
       ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 2,
-        "total": 3
+        "total": 4
       }
     },
     {
@@ -770,7 +771,7 @@
         "src/platform/transport/use-transport.ts"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Deleted in #579 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
+      "ownsNote": "Deleted in #579 — the deletion is this card’s work, so the path stays as the record.",
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Prove it is unused with grep first (prompt 09 item 2)",
@@ -860,7 +861,7 @@
         "index": 6,
         "id": "add-storybook-react-devdependency",
         "title": "Add @storybook/react devDependency",
-        "dep": "Install gate: owner approval (AGENTS.md \u00a712)"
+        "dep": "Install gate: owner approval (AGENTS.md §12)"
       }
     },
     {
@@ -1111,7 +1112,7 @@
         ".github/workflows/pages.yml"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Same file and same PR as arch-pages.retire. The file was deleted in #577 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
+      "ownsNote": "Same file and same PR as arch-pages.retire. The file was deleted in #577 — the deletion is this card’s work, so the path stays as the record.",
       "dependsOn": [
         "arch-pages.retire"
       ],
@@ -1855,7 +1856,7 @@
       "ownsStatus": "partial",
       "ownsNote": "Plus one new domain module for the map crash marker; path not given.",
       "dependsOn": [],
-      "blockedBy": "Veeresh's 3 rulings (HANDOVER \u00a73)",
+      "blockedBy": "Veeresh's 3 rulings (HANDOVER §3)",
       "gate": null,
       "prs": [],
       "issues": [],
@@ -2032,7 +2033,7 @@
         ".github/workflows/pages.yml"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Keep the build:pages script; it is a CI gate. The workflow file itself was deleted in #577 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
+      "ownsNote": "Keep the build:pages script; it is a CI gate. The workflow file itself was deleted in #577 — the deletion is this card’s work, so the path stays as the record.",
       "dependsOn": [],
       "blockedBy": null,
       "gate": null,
@@ -2528,10 +2529,10 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "\u2264 2,050 lines",
+      "gate": "≤ 2,050 lines",
       "prs": [
         {
           "number": 647,
@@ -2570,12 +2571,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
       "dependsOn": [
         "arch-split.run-storage-out"
       ],
       "blockedBy": null,
-      "gate": "\u2264 1,950 lines",
+      "gate": "≤ 1,950 lines",
       "prs": [
         {
           "number": 648,
@@ -2657,12 +2658,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
       "dependsOn": [
         "arch-split.helpers-out"
       ],
       "blockedBy": null,
-      "gate": "\u2264 1,720 lines",
+      "gate": "≤ 1,720 lines",
       "prs": [
         {
           "number": 649,
@@ -2701,13 +2702,13 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
       "dependsOn": [
         "arch-split.screen-character-seam",
         "arch-split.shell-notices-out"
       ],
       "blockedBy": null,
-      "gate": "\u2264 1,580 lines",
+      "gate": "≤ 1,580 lines",
       "prs": [
         {
           "number": 653,
@@ -2746,12 +2747,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
       "dependsOn": [
         "arch-split.session-frame-registry"
       ],
       "blockedBy": null,
-      "gate": "\u2264 1,450 lines",
+      "gate": "≤ 1,450 lines",
       "prs": [
         {
           "number": 662,
@@ -2790,12 +2791,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
       "dependsOn": [
         "arch-split.home-frame-out"
       ],
       "blockedBy": null,
-      "gate": "\u2264 1,250 lines",
+      "gate": "≤ 1,250 lines",
       "prs": [
         {
           "number": 666,
@@ -2834,12 +2835,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
       "dependsOn": [
         "arch-split.boot-hooks"
       ],
       "blockedBy": null,
-      "gate": "\u2264 1,050 lines",
+      "gate": "≤ 1,050 lines",
       "prs": [
         {
           "number": 673,
@@ -2878,12 +2879,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
       "dependsOn": [
         "arch-split.run-flow-hook"
       ],
       "blockedBy": null,
-      "gate": "\u2264 880 lines",
+      "gate": "≤ 880 lines",
       "prs": [
         {
           "number": 678,
@@ -2929,7 +2930,7 @@
         "arch-imports.imports-hard-zero"
       ],
       "blockedBy": null,
-      "gate": "\u2264 800 lines, shell-ban 0",
+      "gate": "≤ 800 lines, shell-ban 0",
       "prs": [
         {
           "number": 684,
@@ -3864,7 +3865,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Merged and live 2026-12-13 at /flags: a country or state is named, and the player picks its flag from four cards. Players open it from the \"Pick the flag \u2014 the Capitals & Flags card game\" link on the pack shelf inside GeoDetective and Cold Trail, not from Home.",
+      "evidence": "Merged and live 2026-12-13 at /flags: a country or state is named, and the player picks its flag from four cards. Players open it from the \"Pick the flag — the Capitals & Flags card game\" link on the pack shelf inside GeoDetective and Cold Trail, not from Home.",
       "v1": {
         "index": 61,
         "id": "pick-flag",
@@ -3897,7 +3898,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Merged in PR #747 (2026-12-17, squash b6a109a0): the five live findings reported on PR #739 after the nav merge, fixed by owner order \u2014 unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane, FW-09.11 pity clues and FW-09.12 the detective live-play fixes (PR #745), so this card is FW-09.13 (renumbered 2026-12-17 to cure the FW-09.12 collision with PR #745).",
+      "evidence": "Merged in PR #747 (2026-12-17, squash b6a109a0): the five live findings reported on PR #739 after the nav merge, fixed by owner order — unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane, FW-09.11 pity clues and FW-09.12 the detective live-play fixes (PR #745), so this card is FW-09.13 (renumbered 2026-12-17 to cure the FW-09.12 collision with PR #745).",
       "v1": {
         "index": 70,
         "id": "blackbox-nav-shell",
@@ -4234,7 +4235,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #742 head d8b0f85f: REQUEST CHANGES \u2014 update branch onto current main + CI re-run with entry-size evidence. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #742 head d8b0f85f: REQUEST CHANGES — update branch onto current main + CI re-run with entry-size evidence. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 71,
         "id": "opera-review-742",
@@ -4272,7 +4273,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #744 head 62f4b502: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #744 head 62f4b502: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 72,
         "id": "opera-review-744",
@@ -4310,7 +4311,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #745 head 85d291a6: APPROVE \u2014 no required fixes; detective CI was still running at review, landed green after. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #745 head 85d291a6: APPROVE — no required fixes; detective CI was still running at review, landed green after. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 73,
         "id": "opera-review-745",
@@ -4348,7 +4349,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #746 head 8bb6139c: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #746 head 8bb6139c: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 74,
         "id": "opera-review-746",
@@ -4386,7 +4387,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #747 head d79577a4: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #747 head d79577a4: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 75,
         "id": "opera-review-747",
@@ -4424,7 +4425,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #748 head dd76d090: REQUEST CHANGES \u2014 restore gutted BRANCH_STATUS.md; complete board link/regen. Head has since moved (fix round). Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #748 head dd76d090: REQUEST CHANGES — restore gutted BRANCH_STATUS.md; complete board link/regen. Head has since moved (fix round). Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 76,
         "id": "opera-review-748",
@@ -4542,7 +4543,7 @@
       "branches": [
         "chore/chrome-review-741"
       ],
-      "evidence": "Done (2026-12-17): council of 5 clean-context seats on exact head 80bd1381, all FAIL, chrome [review] REQUEST CHANGES posted https://github.com/veeresh-bikkaneti/Meridian/pull/741#issuecomment-7819046781 \u2014 no dark kill-switch (ungated PairHost mounts), Cold Trail/maps-start wired vs v1, mockup approval never granted, Home greeting missing, bench figure mid-case, Watson/Holmes order reversed, flat SVG not Pixar, strip swallows Next/reveal/Zoom taps (e2e 20m timeout = deterministic regression), verdict leak pre-reveal, auto-speech ignores read-aloud pref, provenance/dead payload 626,569 B. Holds: entry 321,980/323,865, voice claim, reduced-motion, contrast. Snapshot Done = review task complete; overlay In progress until #754 merges; builder cures, chrome re-reviews new head.",
+      "evidence": "Done (2026-12-17): council of 5 clean-context seats on exact head 80bd1381, all FAIL, chrome [review] REQUEST CHANGES posted https://github.com/veeresh-bikkaneti/Meridian/pull/741#issuecomment-7819046781 — no dark kill-switch (ungated PairHost mounts), Cold Trail/maps-start wired vs v1, mockup approval never granted, Home greeting missing, bench figure mid-case, Watson/Holmes order reversed, flat SVG not Pixar, strip swallows Next/reveal/Zoom taps (e2e 20m timeout = deterministic regression), verdict leak pre-reveal, auto-speech ignores read-aloud pref, provenance/dead payload 626,569 B. Holds: entry 321,980/323,865, voice claim, reduced-motion, contrast. Snapshot Done = review task complete; overlay In progress until #754 merges; builder cures, chrome re-reviews new head.",
       "v1": {
         "index": 81,
         "id": "chrome-review-741",
@@ -4621,7 +4622,7 @@
         "feat/kanban-seat-swimlanes",
         "chore/edge-claim-751"
       ],
-      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319f, cure rounds through head 9f7ef8cf7557f7addd9ffbb46e5a4c695ec215af; joined-compound and generic-kin seat-mint cure on top of that head \u2014 third-party re-review + blackbox owed on the cure head. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. v1 index 78 (80 collided TD-19.2 on main after #753/#755; #758 TD-21.1=79). Draft, not merge-ready; this ledger lands before #751. Done sync 2026-12-19: #751 merged 2026-12-18 (aaf7b95a).",
+      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319f, cure rounds through head 9f7ef8cf7557f7addd9ffbb46e5a4c695ec215af; joined-compound and generic-kin seat-mint cure on top of that head — third-party re-review + blackbox owed on the cure head. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. v1 index 78 (80 collided TD-19.2 on main after #753/#755; #758 TD-21.1=79). Draft, not merge-ready; this ledger lands before #751. Done sync 2026-12-19: #751 merged 2026-12-18 (aaf7b95a).",
       "v1": {
         "index": 78,
         "id": "edge-claim-751",
@@ -4673,7 +4674,7 @@
       "id": "edge-builds.build-board",
       "num": "TD-22.2",
       "story": "edge-builds",
-      "title": "edge: build Azure board (taskboard, dashboard, rules)",
+      "title": "edge: build project management board (taskboard, dashboard, rules)",
       "lane": "tech-debt",
       "col": "Done",
       "phase": null,
@@ -4696,18 +4697,12 @@
         }
       ],
       "issues": [],
-      "branches": [
-        {
-          "name": "feat/build-board-azure",
-          "role": "work",
-          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/build-board-azure"
-        }
-      ],
-      "evidence": "Claimed 2026-12-18 on owner word: full Azure board epic, mockup approved. Phase 1 reconciles 24 stories / 104 tasks, seat lanes x New/Active/Resolved/Closed visible offline and live, dashboard and rules. Done sync 2026-12-19: #766 merged 2026-12-19 (d4ec7123).",
+      "branches": [],
+      "evidence": "Claimed 2026-12-18 on owner word: full project board epic, mockup approved. Phase 1 reconciles 24 stories / 104 tasks, seat lanes x New/Active/Resolved/Closed visible offline and live, dashboard and rules. Done sync 2026-12-19: #766 merged 2026-12-19 (d4ec7123).",
       "v1": {
         "index": 84,
         "id": "build-board",
-        "title": "edge: build Azure board (taskboard, dashboard, rules)",
+        "title": "edge: build project management board (taskboard, dashboard, rules)",
         "dep": ""
       }
     },
@@ -4734,7 +4729,7 @@
       "prs": [],
       "issues": [],
       "branches": [],
-      "evidence": "Follow-up from Azure board phase 1: checked-in seat registry for every approved agent (lanes render before first claim) and story-to-issue / task-to-sub-issue migration preserving the azure-board mapping. Also carded from phase-1 review: panel DOM weight \u2014 the Azure panel duplicates every card plus a full card select above the existing board; collapse, paginate or virtualise it without losing the move checker.",
+      "evidence": "Follow-up from project board phase 1: checked-in seat registry for every approved agent and story-to-issue / task-to-sub-issue migration preserving the project-board mapping. Also carded from phase-1 review: panel DOM weight — collapse, paginate or virtualise it without losing the move checker.",
       "v1": {
         "index": 85,
         "id": "seat-registry",
@@ -4772,6 +4767,51 @@
         "chore/chrome-board-done-sync-2026-12-19"
       ],
       "evidence": "Claimed 2026-12-19 after #766 merged: flip every card whose closes PR merged (FW-09.15-21, FW-10.9, TD-20.1, TD-21.1, TD-22.1, TD-22.2), recompute rollups, refresh asOf/mainSha. This card flips Done only when #768 merges."
+    },
+    {
+      "id": "edge-builds.project-board",
+      "num": "TD-22.4",
+      "story": "edge-builds",
+      "title": "edge: project management board — story rollup, all-stories default, story dashboard",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "edge",
+      "owns": [
+        "src/build-board/",
+        "scripts/board/check-board-rules.mjs",
+        ".github/workflows/board-rules.yml"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [
+        "edge-builds.build-board"
+      ],
+      "blockedBy": null,
+      "gate": "Merge-ready only after third-party APPROVE on exact head + blackbox/visual pass + council clear + CI green; merge is owner word.",
+      "prs": [
+        {
+          "number": 769,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/769"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        {
+          "name": "feat/project-board-radhae",
+          "role": "work",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/project-board-radhae"
+        }
+      ],
+      "evidence": "Claimed 2026-12-19: council QA FAIL on main d3c97162 — story rollup rule + negative matrix, project management board naming, all-stories default with assignee on card and agent as filter only, readable states and working filters, story-level dashboard.",
+      "v1": {
+        "index": 86,
+        "id": "project-board",
+        "title": "edge: project management board",
+        "dep": ""
+      }
     },
     {
       "id": "prod-live.pair-drawings-and-endings",
@@ -4874,7 +4914,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Ticketed 2026-12-18 from PR #741 (FW-09.10), edge addendum 7853517285: residuals were branch-status prose only. (a) Cross-selector co-match: finite-motion guard proves per-selector spans in every stylesheet's pair selectors; two different selectors matching one DOM element (duration x count) needs a DOM-aware check. (b) Indirect loaders: unresolvable import/require specifiers now fail closed and the whole-src scan has no text prefilter; eval/Function/blob-URL loading of pair code is outside the AST import scan. (c) WAAPI/inline-style/Tailwind animate-* asserted absent in pair components + mount files only, not app-wide wrappers. Close or owner-accept each before flipping detectivePair on. Edge review 7854128361 P2 residuals also named here (cure round: glob exception restricted to .json only and caption-gap guard tightened to spec 0.4s; the rest remain): (d) non-import loaders unchecked (Worker(new URL(...)), importScripts, module.require/createRequire, import-equals, aliased require) and film string scan not fail-closed for concat/String.raw/join forms; (e) CSS/HTML scan case-sensitive + escape-blind (@IMPORT, URL(, escaped paths), src HTML script src uncaught, outside-src unscanned, .test.* exclusion transitive-importable; (f) pairSpecifier basename scope only pair-host/SubjectDetectiveHost/film (DetectivePair/pair-scripts/detective.css static imports invisible, scope honesty); (g) selectorText drops pair part in other sheets (:is(.pair-host), [class*=pair-host], nested rules, bare [data-part]); (h) animate ban partial (custom animate-wiggle, [animation-iteration-count:infinite], transition utilities, split-string class, wrapper files, inline camelCase animationDuration); (i) transcript summary focus-visible relies on UA ring; pair-guards.test.ts god-test split when this card lands. Edge review 7854541329 P2 residuals also named here (cure round: auto-speak gated by filmOpen and enum/namespace bindings counted; the rest remain): (j) summary/video focus-visible ring, Watch aria-expanded semantics while inert, PairHost unmount-while-open focus, caption first/last cue pins, SR pass before flag flip. Edge review 7858702006 P1.2 residuals also named here (cure round: focus-landing pin re-scoped to a smoke pin, cheap evasion classes cured with committed sabotage fixtures, kill rules scanned in every src stylesheet; the rest remain): (k) pin does not prove cascade-effective visibility \u2014 generated/Tailwind CSS unscanned, keyframe/WAAPI outline animation, conditional-render false branches, mount-wrapper ancestors, shadow DOM, forced-colors/UA overrides, var() colour resolving transparent, future PairMoment class, displayMoment space-injection; proof moves to executed computed-outline/activeElement/SR before flag flip. Edge review 7859365437 cure: @import gate is parser-based fail-closed (only relative imports resolving to a scanned sheet pass; tailwindcss in styles.css is the named generated-CSS exception), host class tokens bound to the shipped set, rotate/legacy clip/contain/mask-border and opacity<50%/zoom<1/outline<1px fail closed. (k) residuals remaining: generated/Tailwind CSS incl. that import, position/offscreen kills, label-in-name, aria-haspopup, pair-guards split (i), suspect() blast radius on global div rules, opacity 50-99% fade and 1px ring quality, keyframe/WAAPI outline animation, shadow DOM/forced-colors, executed third-party proof. Edge review 7859812400 cure: pair-host- template fragment is no longer a bound token (only glued to displayMoment; one shared host-class set for binding and suspect(), .pair-host- kill-scanned anyway), alpha<50% outline/color, non-px outline width/offset, <=1px/1% box and host-naming overflow clip fail closed; escaped @import already red, pinned. (k) residuals remaining: Tailwind @utility/@apply generated CSS, label-in-name, aria-haspopup, pair-guards split (i), broad-selector overflow, font-size shrink of em-sized content, prior (k) list. Owner-accept or close before flag flip.",
+      "evidence": "Ticketed 2026-12-18 from PR #741 (FW-09.10), edge addendum 7853517285: residuals were branch-status prose only. (a) Cross-selector co-match: finite-motion guard proves per-selector spans in every stylesheet's pair selectors; two different selectors matching one DOM element (duration x count) needs a DOM-aware check. (b) Indirect loaders: unresolvable import/require specifiers now fail closed and the whole-src scan has no text prefilter; eval/Function/blob-URL loading of pair code is outside the AST import scan. (c) WAAPI/inline-style/Tailwind animate-* asserted absent in pair components + mount files only, not app-wide wrappers. Close or owner-accept each before flipping detectivePair on. Edge review 7854128361 P2 residuals also named here (cure round: glob exception restricted to .json only and caption-gap guard tightened to spec 0.4s; the rest remain): (d) non-import loaders unchecked (Worker(new URL(...)), importScripts, module.require/createRequire, import-equals, aliased require) and film string scan not fail-closed for concat/String.raw/join forms; (e) CSS/HTML scan case-sensitive + escape-blind (@IMPORT, URL(, escaped paths), src HTML script src uncaught, outside-src unscanned, .test.* exclusion transitive-importable; (f) pairSpecifier basename scope only pair-host/SubjectDetectiveHost/film (DetectivePair/pair-scripts/detective.css static imports invisible, scope honesty); (g) selectorText drops pair part in other sheets (:is(.pair-host), [class*=pair-host], nested rules, bare [data-part]); (h) animate ban partial (custom animate-wiggle, [animation-iteration-count:infinite], transition utilities, split-string class, wrapper files, inline camelCase animationDuration); (i) transcript summary focus-visible relies on UA ring; pair-guards.test.ts god-test split when this card lands. Edge review 7854541329 P2 residuals also named here (cure round: auto-speak gated by filmOpen and enum/namespace bindings counted; the rest remain): (j) summary/video focus-visible ring, Watch aria-expanded semantics while inert, PairHost unmount-while-open focus, caption first/last cue pins, SR pass before flag flip. Edge review 7858702006 P1.2 residuals also named here (cure round: focus-landing pin re-scoped to a smoke pin, cheap evasion classes cured with committed sabotage fixtures, kill rules scanned in every src stylesheet; the rest remain): (k) pin does not prove cascade-effective visibility — generated/Tailwind CSS unscanned, keyframe/WAAPI outline animation, conditional-render false branches, mount-wrapper ancestors, shadow DOM, forced-colors/UA overrides, var() colour resolving transparent, future PairMoment class, displayMoment space-injection; proof moves to executed computed-outline/activeElement/SR before flag flip. Edge review 7859365437 cure: @import gate is parser-based fail-closed (only relative imports resolving to a scanned sheet pass; tailwindcss in styles.css is the named generated-CSS exception), host class tokens bound to the shipped set, rotate/legacy clip/contain/mask-border and opacity<50%/zoom<1/outline<1px fail closed. (k) residuals remaining: generated/Tailwind CSS incl. that import, position/offscreen kills, label-in-name, aria-haspopup, pair-guards split (i), suspect() blast radius on global div rules, opacity 50-99% fade and 1px ring quality, keyframe/WAAPI outline animation, shadow DOM/forced-colors, executed third-party proof. Edge review 7859812400 cure: pair-host- template fragment is no longer a bound token (only glued to displayMoment; one shared host-class set for binding and suspect(), .pair-host- kill-scanned anyway), alpha<50% outline/color, non-px outline width/offset, <=1px/1% box and host-naming overflow clip fail closed; escaped @import already red, pinned. (k) residuals remaining: Tailwind @utility/@apply generated CSS, label-in-name, aria-haspopup, pair-guards split (i), broad-selector overflow, font-size shrink of em-sized content, prior (k) list. Owner-accept or close before flag flip.",
       "v1": {
         "index": -1,
         "id": "",
