@@ -45,8 +45,8 @@ export function LiveBoard(){
  return<div className="lb">
   <div className="lb-head"><h1>Meridian board</h1>
   <p className="lb-sub">Stories move across the board. Tasks move on the taskboard. A story reaches Closed only when every task under it is done.</p>
-  <div role="tablist" aria-label="Board views" onKeyDown={onKey}>{TABS.map((t,i)=>
-   <button key={t} role="tab" id={`lb-tab-${i}`} aria-controls={`lb-panel-${i}`} aria-selected={tab===i} tabIndex={tab===i?0:-1}
+  <div className="lb-tablist" role="tablist" aria-label="Board views" onKeyDown={onKey}>{TABS.map((t,i)=>
+   <button key={t} className="lb-tab" role="tab" id={`lb-tab-${i}`} aria-controls={`lb-panel-${i}`} aria-selected={tab===i} tabIndex={tab===i?0:-1}
     ref={el=>{tabRefs.current[i]=el}} onClick={()=>setTab(i)}>{t}</button>)}</div></div>
   <section className="lb-strip" aria-label="Observability">
    <span>{mode==="live"?`● Live · fetched ${snap?.fetchedAt.slice(11,16)} UTC`:mode==="snapshot"?`◐ Snapshot ${ageMin}m old`:"… loading"}</span>
