@@ -28,8 +28,7 @@ import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel.ts";
 import { isSoundEnabled } from "@/game/audio/sfx.ts";
 import { isEnabled, loadFlags } from "@/lib/flags.ts";
 import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile/read-aloud-pref.ts";
-import { HANDSHAKE_LAYOUT, HolmesRig, WatsonRig } from "./DetectivePair.tsx";
-import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, pairMomentMotion, pairMomentPoses, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
+import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
 import "@/game/loop/detective/detective.css";
 
 
@@ -99,8 +98,6 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   }, [greeted]);
   const displayMoment = pairDisplayMoment(greeted, moment);
   const line = PAIR_SCRIPTS[surface][displayMoment];
-  const poses = pairMomentPoses(displayMoment);
-  const motion = pairMomentMotion(displayMoment);
   const spoken = pairSpokenText(surface, displayMoment, questionText);
   const [speaking, setSpeaking] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
@@ -332,7 +329,6 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     setFilmAudible(true);
     v.muted = false;
   };
-  const finished = displayMoment === "finished";
   if (!pairOn) return null;
   return (
     <div
@@ -352,33 +348,10 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
           focus to body on speaking/moment change (opera P2). */}
       <div className="pair-host-figures">
         <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => { if (!muted) stop(); else resetMotionWindow(); setMuted(!muted); }}>
-        <HolmesRig key={`${displayMoment}-${speaking}`}
-          pose={poses.holmes}
-          facing="right"
-          speaking={speaking && line.who === "holmes"}
-          mouthPulse={mouthPulse}
-          motion={motion}
-        />
+          <img key={`${displayMoment}-${speaking}`} className="pair-figure pair-figure-holmes" src={`${PAIR_FILM_BASE}pair-holmes.webp`} alt="" aria-hidden="true" draggable={false} />
         </button>
         <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Watson is muted" : "Hear Watson say it again"} disabled={muted} onClick={() => speak(true)}>
-        <span
-          style={
-            finished
-              ? {
-                  display: "inline-block",
-                  transform: `translate(${HANDSHAKE_LAYOUT.watsonOffsetPx.x}px, ${HANDSHAKE_LAYOUT.watsonOffsetPx.y}px)`,
-                }
-              : undefined
-          }
-        >
-          <WatsonRig key={`${displayMoment}-${speaking}`}
-            pose={poses.watson}
-            facing="left"
-            speaking={speaking && line.who === "watson"}
-            mouthPulse={mouthPulse}
-            motion={motion}
-          />
-        </span>
+          <img key={`${displayMoment}-${speaking}`} className="pair-figure pair-figure-watson" src={`${PAIR_FILM_BASE}pair-watson.webp`} alt="" aria-hidden="true" draggable={false} />
         </button>
       </div>
       {/* Caption is visible text only: the surface announcer is the ONE

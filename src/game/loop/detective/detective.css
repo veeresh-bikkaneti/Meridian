@@ -1145,3 +1145,17 @@
   [data-testid="pair-strip"] .pair-host-figures { grid-row: auto; }
   [data-testid="pair-strip"] .pair-host-hear { justify-self: stretch; }
 }
+
+/* Painted pair strip figures (owner Option 2, 2026-12-20):
+   transparent whole-figure poses, Holmes 104px, Watson 0.75x.
+   Whole-figure bob only; still/reduced-motion rules below. */
+.pair-figure { display: block; width: auto; user-select: none; }
+.pair-figure-holmes { height: 104px; }
+.pair-figure-watson { height: 78px; }
+.pair-host-correct .pair-figure, .pair-host-finished .pair-figure { animation: pair-figure-bob 0.9s ease-in-out 4; }
+.pair-host-wrong .pair-figure, .pair-host-unsolved .pair-figure { animation: pair-figure-bob 1.6s ease-in-out 2; }
+@keyframes pair-figure-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.pair-host-still .pair-figure { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .pair-figure { animation: none !important; }
+}

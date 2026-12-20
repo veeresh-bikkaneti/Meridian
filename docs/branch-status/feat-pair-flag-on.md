@@ -13,3 +13,13 @@ ON in prod — prepare flag PR"). #741 merged 2026-12-20 11:53 CST
   hostsStaging/watsonWalk).
 - Rollback: flip `detectivePair` back to false in flags.json and redeploy.
 - Draft PR, ready for review only; merge on Veeresh's explicit word.
+- Owner art reversal (Liz 2026-12-20 13:03 CST strip art rejected vs
+  approved pair; 13:05 CST tapped Option 2 transparent painted poses):
+  PairHost strip now renders transparent whole-figure painted poses
+  (`public/assets/detective/pair-holmes.webp` 35KB,
+  `pair-watson.webp` 29KB, composited static from paintedA parts;
+  slice animation stays stopped) at Holmes 104px / Watson 78px
+  (0.75x), whole-figure bob on correct/finished/wrong/unsolved,
+  reduced-motion + still class stop it. Flat SVG rig remains in
+  detective-host/celebration surfaces, untouched. Dark gating
+  unchanged: flag-off mounts nothing and fetches no pair assets.
