@@ -135,6 +135,7 @@ import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel";
 import { createVoice } from "../../platform/audio/browser-voice.ts";
 import type { VoiceHandle } from "../../platform/audio/voice.ts";
 import { isSoundEnabled } from "@/game/audio/sfx";
+import { isEnabled, loadFlags } from "@/lib/flags";
 import { soundAudible } from "@/game/audio/play-guards";
 
 /** The supportive line shown — and voiced — ahead of the answer
@@ -194,6 +195,14 @@ export function SubjectCase({
     ),
   );
   const [picked, setPicked] = useState<string | null>(null);
+  // Dark payload gate: mount the pair host only when detectivePair
+  // is on, so its lazy chunk is never fetched while dark.
+  const [pairOn, setPairOn] = useState(false);
+  useEffect(() => {
+    let active = true;
+    loadFlags().then(() => { if (active) setPairOn(isEnabled("detectivePair")); });
+    return () => { active = false; };
+  }, []);
   // L1 lose path: true once the second distinct wrong answer on
   // the entry question has revealed the answer for the current
   // case — on every item, with the item's solved summary as the
@@ -650,6 +659,7 @@ export function SubjectCase({
             never receives the item, the answer, or a pick's value.
             display:contents keeps this layout identical, mirroring
             LoopScreen's detective host slot. */}
+        {pairOn ? (
         <div style={{ display: "contents" }} data-testid="subject-detective-host-slot">
           <Suspense fallback={null}>
             <SubjectDetectiveHost
@@ -661,6 +671,7 @@ export function SubjectCase({
             />
           </Suspense>
         </div>
+        ) : null}
         {lead ? lead(item, reduced) : null}
         {scene ? scene(item, scenePhase, reduced, band) : null}
         {stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}

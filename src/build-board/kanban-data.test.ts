@@ -228,6 +228,7 @@ describe("loadSnapshot (schema v2)", () => {
         "edge-reviews": "TD-21",
         "edge-builds": "TD-22",
         "chrome-builds": "TD-23",
+        "firefox-builds": "TD-24",
       },
     );
     assert.deepEqual(
@@ -250,6 +251,8 @@ describe("loadSnapshot (schema v2)", () => {
         "arch-imports.settings-pieces-down": "TD-04.4b",
         "arch-imports.subject-case-config": "TD-04.4c",
         "arch-imports.imports-hard-zero": "TD-04.4d",
+        "arch-imports.pair-host-layer-cycle": "TD-04.5",
+        "arch-imports.pair-guard-residuals": "TD-04.6",
         "arch-shell.nav-tests": "TD-05.1",
         "arch-shell.sweep": "TD-05.2",
         "arch-split.map": "TD-06.1",
@@ -302,6 +305,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.blackbox-nav-shell": "FW-09.13",
         "prod-live.nav-every-screen": "FW-09.14",
         "prod-live.ring-label-world-clamp": "FW-09.15",
+        "prod-live.pair-drawings-and-endings": "FW-09.10",
         "prod-live.nav-dropdown-cure": "FW-09.16",
         "prod-live.nav-journal-about-scroll": "FW-09.17",
         "prod-live.detective-resumed-case-signal": "FW-09.18",
@@ -344,6 +348,7 @@ describe("loadSnapshot (schema v2)", () => {
         "edge-builds.seat-registry": "TD-22.3",
         "edge-builds.project-board": "TD-22.4",
         "chrome-builds.board-done-sync-2026-12-19": "TD-23.1",
+        "firefox-builds.claim-741": "TD-24.1",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);

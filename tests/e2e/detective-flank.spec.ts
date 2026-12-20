@@ -407,14 +407,14 @@ for (const w of WIDTHS) {
     await waitForSearchIdle(page);
     const g = await flankGeometry(page, 1);
     console.log(`[flank-off ${w.name}] ${JSON.stringify(g)}`);
-    // No flank, no strip, no slot — and the bench slot still
-    // stands (no map interaction yet, exactly as shipped).
+    // No flank, no strip, no slot — bench unmounted at rise,
+    // Holmes at his map dock (no map interaction yet).
     expect(g.flankMode).toBeNull();
     expect(g.strip).toBeNull();
     expect(g.holmesStrip).toBeNull();
     expect(g.holmesRow).toBeNull();
     expect(g.stripSlotCount).toBe(0);
-    expect(g.benchCount).toBe(1);
+    expect(g.benchCount).toBe(0);
     // Baseline card widths (measured pre-change).
     const cardW = w.width === 390 ? 232 : 610;
     expect(g.card).not.toBeNull();

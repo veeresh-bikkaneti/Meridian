@@ -1,0 +1,131 @@
+{
+ "home-390": {
+  "pairHosts": 1,
+  "strip": false,
+  "bench": null,
+  "caption": "Holmes: Hey kids, welcome home! Pick a case and we'll investigate together.",
+  "spoken": [
+   "Hey kids, welcome home! Pick a case and we'll investigate together."
+  ]
+ },
+ "home-1280": {
+  "pairHosts": 1,
+  "strip": false,
+  "bench": null,
+  "caption": "Holmes: Hey kids, welcome home! Pick a case and we'll investigate together.",
+  "spoken": [
+   "Hey kids, welcome home! Pick a case and we'll investigate together."
+  ]
+ },
+ "home-768": {
+  "pairHosts": 1,
+  "strip": false,
+  "bench": null,
+  "caption": "Holmes: Hey kids, welcome home! Pick a case and we'll investigate together.",
+  "spoken": [
+   "Hey kids, welcome home! Pick a case and we'll investigate together."
+  ]
+ },
+ "home-320": {
+  "pairHosts": 1,
+  "strip": false,
+  "bench": null,
+  "caption": "Holmes: Hey kids, welcome home! Pick a case and we'll investigate together.",
+  "spoken": [
+   "Hey kids, welcome home! Pick a case and we'll investigate together."
+  ]
+ },
+ "flags-flagOn": {
+  "pairHosts": 1,
+  "strip": false,
+  "bench": null,
+  "caption": "Watson: Hey kids, flags up! Can you spot the right one?",
+  "spoken": []
+ },
+ "flags-flagOff": {
+  "pairHosts": 0,
+  "strip": false,
+  "bench": null,
+  "caption": null,
+  "spoken": []
+ },
+ "geo": {
+  "pairHosts": 0,
+  "strip": false,
+  "bench": {
+   "top": 481.875,
+   "bottom": 613.875,
+   "holmesX": 103.71875,
+   "watsonX": 200,
+   "cupHolmes": {
+    "x": 107,
+    "y": 531.875
+   },
+   "cupWatson": {
+    "x": 257,
+    "y": 531.875
+   }
+  },
+  "caption": null,
+  "spoken": []
+ },
+ "coldtrail": {
+  "pairHosts": 0,
+  "strip": false,
+  "bench": null,
+  "caption": null,
+  "spoken": []
+ },
+ "expedition": {
+  "strip": {
+   "top": 668,
+   "bottom": 844,
+   "pointer": "none"
+  },
+  "caption": "Watson: Hey kids, expedition time. Boots on, eyes open!",
+  "btns": [
+   {
+    "t": "© Esri",
+    "top": 616,
+    "bottom": 660,
+    "hitSelf": true,
+    "hitTag": "SPAN."
+   },
+   {
+    "t": "Drop pin",
+    "top": 598,
+    "bottom": 648,
+    "hitSelf": true,
+    "hitTag": "BUTTON.pointer-events-auto flex min-h-[44px] mi"
+   },
+   {
+    "t": "End game",
+    "top": 600,
+    "bottom": 644,
+    "hitSelf": true,
+    "hitTag": "BUTTON.game-chrome pointer-events-auto flex min"
+   },
+   {
+    "t": "Mute Holmes and Watson",
+    "top": 672,
+    "bottom": 776,
+    "hitSelf": true,
+    "hitTag": "path."
+   },
+   {
+    "t": "Hear Watson say it again",
+    "top": 672,
+    "bottom": 776,
+    "hitSelf": true,
+    "hitTag": "path."
+   },
+   {
+    "t": "🔊 Hear it",
+    "top": 732,
+    "bottom": 776,
+    "hitSelf": true,
+    "hitTag": "BUTTON.pair-host-hear"
+   }
+  ]
+ }
+}

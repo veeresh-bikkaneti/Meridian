@@ -85,7 +85,11 @@ import { HighContrastToggle } from "./high-contrast-toggle";
 import { directionalHint } from "./ui/hint-logic";
 import { canUseHint } from "@/game/age-profile/run-config.ts";
 import { ResultCard } from "./result-card";
+const PairHost = lazy(() =>
+  import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })),
+);
 import { RunSummaryCard } from "./run-summary";
+import { expeditionPairMoment } from "@/game/loop/detective/pair-scripts";
 import { ShareButton } from "./ui/share-button";
 import { ReviewComplete } from "./review-complete";
 import { ClearedCelebrationDialog, type ClearedInfo } from "./cleared-celebration";
@@ -714,6 +718,18 @@ export function PlayLoaded({
   // celebration on the run summary (every edition). Boot-time value,
   // like the other flag reads here; off = the summary is today's.
   const [detectivePairEnabled, setDetectivePairEnabled] = useState(false);
+  // Measured pair-strip height: the strip grows past its 176px/136px
+  // minimum under text-spacing (257px measured at 320), so the map
+  // reserve and ResultCard lift follow the real height, not the
+  // minimum — a fixed lift lets the grown strip cover card content.
+  const [pairStripH, setPairStripH] = useState(0);
+  const pairStripRef = useCallback((el: HTMLDivElement | null) => {
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => setPairStripH(el.offsetHeight));
+    ro.observe(el);
+    setPairStripH(el.offsetHeight);
+    return () => ro.disconnect();
+  }, []);
   const [learningStore, setLearningStore] = useState<LearningStore | null>(null);
   useEffect(() => {
     let active = true;
@@ -1807,9 +1823,20 @@ export function PlayLoaded({
     );
   }
 
+  // Pair strip (fix round 3): expedition/review pair lives in a
+  // reserved bottom strip — the map area shrinks by the strip
+  // height, so the pair never overlays map, clue, or targets.
+  // Strip stays mounted for the whole run: toggling it resized the
+  // map (and reloaded tiles) every round. Before the reveal lands
+  // the pair simply stays on the question moment.
+  // Dark kill-switch + one pair on summary: strip only when
+  // detectivePair is on and never on summary (the summary
+  // celebration is the single pair there). Flag off = no strip,
+  // no map shrink, no tap interception — zero behaviour change.
+  const pairStripVisible = detectivePairEnabled && !tutorial && !!place && run.phase !== "summary";
   return (
     <>
-      <div className="absolute inset-0">
+      <div className={`absolute inset-x-0 top-0 ${pairStripVisible ? "bottom-[176px] sm:bottom-[136px]" : "bottom-0"}`} style={pairStripVisible && pairStripH > 0 ? { bottom: pairStripH } : undefined}>
         <MapErrorBoundary>
             <MapHost
               key={`${mapKeyForCard}:${mapRemountNonce}`}
@@ -2071,7 +2098,8 @@ export function PlayLoaded({
               <div
                 data-testid="challenge-target-chip"
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))] z-30 flex justify-center"
+                className={`pointer-events-none absolute inset-x-0 z-30 flex justify-center ${pairStripVisible ? "bottom-[max(17.75rem,calc(env(safe-area-inset-bottom)+16.75rem))] sm:bottom-[max(16.25rem,calc(env(safe-area-inset-bottom)+15.25rem))]" : "bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]"}`}
+                style={pairStripVisible && pairStripH > 0 ? { bottom: `calc(${pairStripH}px + max(6.5rem, env(safe-area-inset-bottom) + 5.5rem))` } : undefined}
               >
                 <p className="game-chrome rounded-full px-3 py-1.5 text-sm font-semibold tabular-nums">
                   {unreachable
@@ -2095,8 +2123,9 @@ export function PlayLoaded({
           (onEndGame) is untouched. */}
       {run.phase === "aim" ? (
         <div
-          className="pointer-events-none absolute right-3 bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))] z-30 flex w-[min(300px,calc(100vw-24px))] flex-col items-end gap-2"
+          className={`pointer-events-none absolute right-3 z-30 flex w-[min(300px,calc(100vw-24px))] flex-col items-end gap-2 ${pairStripVisible ? "bottom-[max(17.75rem,calc(env(safe-area-inset-bottom)+16.75rem))] sm:bottom-[max(16.25rem,calc(env(safe-area-inset-bottom)+15.25rem))]" : "bottom-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]"}`}
           data-testid="aim-dock"
+          style={pairStripVisible && pairStripH > 0 ? { bottom: `calc(${pairStripH}px + max(6.5rem, env(safe-area-inset-bottom) + 5.5rem))` } : undefined}
         >
           {place ? (
             <HintPanel
@@ -2179,6 +2208,8 @@ export function PlayLoaded({
           story={story}
           empty={places.length === 0}
           dismissed={cardDismissed}
+          liftAbovePairStrip={pairStripVisible}
+          pairStripHeight={pairStripVisible ? pairStripH : 0}
           onDismissedChange={setCardDismissed}
           onContinue={() => {
             // PBI-5: the deferred switch note clears on Continue — it
@@ -2276,7 +2307,22 @@ export function PlayLoaded({
           onFinish={onTutorialEnd}
         />
       ) : null}
+      {pairStripVisible ? (
+        <div ref={pairStripRef} data-testid="pair-strip" className="fixed inset-x-0 bottom-0 z-40 min-h-[176px] bg-[rgba(10,12,16,0.92)] px-3 text-white sm:min-h-[136px] [&_.pair-host]:mt-1 [&_.pair-drawing]:h-[96px] sm:[&_.pair-drawing]:h-[88px] [&_.pair-host-caption]:text-[13px] [&_.pair-host-caption]:leading-snug [&_.pair-host]:flex-nowrap [&_.pair-host-caption]:min-w-0 [&_.pair-host-hear]:shrink-0 [&_.pair-host-hear]:px-2 [&_.pair-host-hear]:text-sm">
+          <Suspense fallback={null}>
+            <PairHost
+              surface={review ? "review-misses" : "expedition"}
+              moment={expeditionPairMoment((run.phase === "story" || run.phase === "done") && !revealDone ? "aim" : run.phase, run.results[run.results.length - 1]?.hit, run.results.filter((r) => r.hit).length)}
+              questionText={`Find ${questionLabel}.`}
+              autoSpeak={(run.phase === "story" || run.phase === "done") && revealDone}
+              greet={run.phase !== "summary"}
+              speakKey={`${review ? "review" : "expedition"}-${place?.id ?? "summary"}-${run.phase}-${run.results.length}-${revealDone}`}
+            />
+          </Suspense>
+        </div>
+      ) : null}
       {run.phase === "summary" && summary ? (
+        <div className="absolute inset-x-0 top-0 bottom-0">
         <RunSummaryCard
           summary={summary}
           regionName={run.regionName}
@@ -2295,6 +2341,7 @@ export function PlayLoaded({
           challengeSecondary={summaryChallengeOffers.secondary}
           onChallengePrimaryPreview={() => setSummaryPreviewOpen(true)}
         />
+        </div>
       ) : null}
       {summaryPreviewEl}
     </>

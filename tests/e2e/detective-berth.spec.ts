@@ -129,7 +129,7 @@ function berthPointFor(
 ) {
   return width === 390
     ? { x: mb.x + mb.width * 0.72, y: mb.y + mb.height * 0.3 }
-    : { x: mb.x + mb.width * 0.48, y: mb.y + mb.height * 0.5 };
+    : { x: mb.x + mb.width * 0.38, y: mb.y + mb.height * 0.5 };
 }
 
 type Landed = { x: number; y: number; distFromDock: number; centreDist: number };
@@ -155,31 +155,43 @@ async function checkLanded(
 
 /** Mouse hover-berth with the staging spec's nudge discipline, but
  * no companion precondition: a kill mid-attempt is waited out via
- * re-qualification, never read as a pass. */
+ * re-qualification, never read as a pass.
+ *
+ * Live geometry per attempt (detective red round 2): during the
+ * recovery case's throttle/re-qualify waits the page scrolls the
+ * map off-screen (failure screenshot: map wholly above the
+ * viewport), so a point/dock captured before the throttle lands
+ * on clue cards and the map never receives the pause. Each attempt
+ * re-shows the map and recaptures dock + point live, inside the
+ * SAME total timeout and measured-arrival rule. */
 async function berthAtMouse(
   page: Page,
-  point: { x: number; y: number },
-  dockPos: { x: number; y: number },
+  width: number,
   timeoutMs = 120_000,
-): Promise<Landed> {
+): Promise<Landed & { point: { x: number; y: number } }> {
   const deadline = Date.now() + timeoutMs;
-  await page.mouse.move(point.x, point.y, { steps: 8 });
-  await page.mouse.move(point.x + 2, point.y + 1, { steps: 2 });
-  const fastUntil = Date.now() + 6_000;
-  while (Date.now() < fastUntil) {
-    const landed = await checkLanded(page, point, dockPos);
-    if (landed) return landed;
-    await page.waitForTimeout(400);
-  }
   while (Date.now() < deadline) {
-    const landed = await checkLanded(page, point, dockPos);
-    if (landed) return landed;
-    const phase = await currentPhase(page);
-    if (phase && phase.startsWith("SEARCH")) {
-      await page.mouse.move(point.x + 1, point.y, { steps: 2 });
-      await page.mouse.move(point.x, point.y, { steps: 2 });
+    await showMap(page);
+    const mapBox = await page.getByTestId("loop-map").boundingBox();
+    const dockPos = await holmesWrapperPos(page);
+    if (!mapBox || !dockPos) {
+      await page.waitForTimeout(400);
+      continue;
     }
-    await page.waitForTimeout(1_500);
+    const point = berthPointFor(width, mapBox);
+    await page.mouse.move(point.x, point.y, { steps: 8 });
+    await page.mouse.move(point.x + 2, point.y + 1, { steps: 2 });
+    const attemptUntil = Math.min(deadline, Date.now() + 12_000);
+    while (Date.now() < attemptUntil) {
+      const landed = await checkLanded(page, point, dockPos);
+      if (landed) return { ...landed, point };
+      const phase = await currentPhase(page);
+      if (phase && phase.startsWith("SEARCH")) {
+        await page.mouse.move(point.x + 1, point.y, { steps: 2 });
+        await page.mouse.move(point.x, point.y, { steps: 2 });
+      }
+      await page.waitForTimeout(1_500);
+    }
   }
   throw new Error(
     `no REAL berth within ${timeoutMs}ms (phase=${await currentPhase(page)}, companion=${await companionMode(page)}, placement=${await currentPlacement(page)})`,
@@ -208,11 +220,10 @@ test("real berth: mouse pause lands Holmes at the pause point (desktop 1280)", a
     await page.mouse.down();
     await page.mouse.up();
     await dismissSheetIfOpen(page);
-    const dockPos = await waitForDock(page);
-    const point = berthPointFor(1280, mapBox!);
-    const landed = await berthAtMouse(page, point, dockPos);
+    await waitForDock(page);
+    const landed = await berthAtMouse(page, 1280);
     console.log(
-      `[berth mouse 1280] dock=(${dockPos!.x},${dockPos!.y}) point=(${Math.round(point.x)},${Math.round(point.y)}) landed=(${landed.x},${landed.y}) distFromDock=${Math.round(landed.distFromDock)}px centreDist=${Math.round(landed.centreDist)}px companion=${await companionMode(page)}`,
+      `[berth mouse 1280] point=(${Math.round(landed.point.x)},${Math.round(landed.point.y)}) landed=(${landed.x},${landed.y}) distFromDock=${Math.round(landed.distFromDock)}px centreDist=${Math.round(landed.centreDist)}px companion=${await companionMode(page)}`,
     );
   } finally {
     await context.close();
@@ -240,7 +251,7 @@ test("real berth: touch pause lands Holmes at the pause point (phone 390)", asyn
     expect(mapBox).not.toBeNull();
     // The touch pause is the FIRST map interaction, as in production
     // and in the diagnosis trace: entry + berth chain from it. The
-    // dock reference is the dock's own geometry (HOLMES_DOCK_X 120,
+    // dock reference is the dock's own geometry (HOLMES_DOCK_X 12,
     // DOCK_INSET 12, HOLMES_BOX 104 map-relative). The wrapper's
     // first dock sighting in the loop below is logged against it for
     // comparison (a few px of scroll settling sit between the map
@@ -248,8 +259,8 @@ test("real berth: touch pause lands Holmes at the pause point (phone 390)", asyn
     // dwarfs either reading). The diagnosis trace measured the same
     // dock at (141,527) on a 350x439 map.
     const dockPos = {
-      x: Math.round(mapBox!.x + 120),
-      y: Math.round(mapBox!.y + mapBox!.height - 12 - 104),
+      x: Math.round(mapBox!.x + 12),
+      y: Math.round(mapBox!.y + mapBox!.height - 28 - 104),
     };
     const point = berthPointFor(390, mapBox!);
     const cdp = await context.newCDPSession(page);
@@ -329,7 +340,7 @@ test("real berth: post-throttle recovery — kill latches, re-qualifies, berths 
     await page.mouse.down();
     await page.mouse.up();
     await dismissSheetIfOpen(page);
-    const dockPos = await waitForDock(page);
+    await waitForDock(page);
     const point = berthPointFor(1280, mapBox!);
 
     /* -- Throttle in SEARCH until the FG-5 latch provably fires --- */
@@ -378,7 +389,7 @@ test("real berth: post-throttle recovery — kill latches, re-qualifies, berths 
     console.log("[berth recovery] companion re-qualified after unthrottle");
 
     /* -- And now a pause produces a REAL berth --------------------- */
-    const landed = await berthAtMouse(page, point, dockPos);
+    const landed = await berthAtMouse(page, 1280);
     console.log(
       `[berth recovery] landed=(${landed.x},${landed.y}) distFromDock=${Math.round(landed.distFromDock)}px centreDist=${Math.round(landed.centreDist)}px`,
     );

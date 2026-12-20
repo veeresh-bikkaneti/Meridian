@@ -48,7 +48,7 @@
 .detective-pose-notebook-mark [data-part="bob"],
 .detective-pose-read [data-part="bob"],
 .detective-pose-think [data-part="bob"] {
-  animation: detective-breath 2.8s ease-in-out infinite;
+  animation: detective-breath 2.8s ease-in-out 1;
 }
 
 /* --- walk: bob + opposite leg/arm swing --- */
@@ -81,19 +81,19 @@
 }
 
 .detective-pose-walk [data-part="leg-a"] {
-  animation: detective-swing-a 0.36s ease-in-out infinite alternate;
+  animation: detective-swing-a 0.36s ease-in-out 12 alternate;
 }
 
 .detective-pose-walk [data-part="leg-b"] {
-  animation: detective-swing-b 0.36s ease-in-out infinite alternate;
+  animation: detective-swing-b 0.36s ease-in-out 12 alternate;
 }
 
 .detective-pose-walk [data-part="arm-swing"] {
-  animation: detective-swing-b 0.36s ease-in-out infinite alternate;
+  animation: detective-swing-b 0.36s ease-in-out 12 alternate;
 }
 
 .detective-pose-walk [data-part="bob"] {
-  animation: detective-walk-bob 0.36s ease-in-out infinite;
+  animation: detective-walk-bob 0.36s ease-in-out 12;
 }
 
 /* --- dock: occasional glass polish (long cycle, brief motion) --- */
@@ -115,7 +115,7 @@
 
 .detective-pose-dock [data-part="arm-front"] {
   animation: detective-glass-polish 1.25s ease-in-out;
-  animation-delay: 4s;
+  animation-delay: 2.2s;
   animation-iteration-count: 2;
 }
 
@@ -141,7 +141,7 @@
 }
 
 .detective-pose-station-idle [data-part="arm-note"] {
-  animation: detective-pencil-tap 2.8s ease-in-out infinite;
+  animation: detective-pencil-tap 2.8s ease-in-out 1;
 }
 
 /* --- celebrate: jump --- */
@@ -207,23 +207,23 @@
 }
 
 .detective-pose-clap [data-part="bob"] {
-  animation: detective-walk-bob 0.15s ease-in-out infinite;
+  animation: detective-walk-bob 0.15s ease-in-out 30;
 }
 
 .detective-holmes.detective-pose-clap [data-part="arm-front"] {
-  animation: detective-clap-a 0.17s ease-in-out infinite alternate;
+  animation: detective-clap-a 0.17s ease-in-out 26 alternate;
 }
 
 .detective-holmes.detective-pose-clap [data-part="arm-swing"] {
-  animation: detective-clap-b 0.17s ease-in-out infinite alternate;
+  animation: detective-clap-b 0.17s ease-in-out 26 alternate;
 }
 
 .detective-watson.detective-pose-clap [data-part="arm-front"] {
-  animation: detective-clap-watson-front 0.17s ease-in-out infinite alternate;
+  animation: detective-clap-watson-front 0.17s ease-in-out 26 alternate;
 }
 
 .detective-watson.detective-pose-clap [data-part="arm-note"] {
-  animation: detective-clap-watson-note 0.17s ease-in-out infinite alternate;
+  animation: detective-clap-watson-note 0.17s ease-in-out 26 alternate;
 }
 
 /* --- speaking: generic mouth flap — oscillation, NOT lip-sync --- */
@@ -247,11 +247,11 @@
 }
 
 .detective-speaking .detective-mouth {
-  animation: detective-mouth-flap 0.26s ease-in-out infinite alternate;
+  animation: detective-mouth-flap 0.26s ease-in-out 18 alternate;
 }
 
 .detective-speaking [data-part="head"] {
-  animation: detective-speak-bob 0.3s ease-in-out infinite;
+  animation: detective-speak-bob 0.3s ease-in-out 16;
 }
 
 /* --- reduced motion: poses still change, motion does not --- */
@@ -282,7 +282,7 @@
 .detective-host-dock {
   position: absolute;
   left: 12px;
-  bottom: 12px;
+  bottom: 28px;
   z-index: 5;
   display: flex;
   align-items: flex-end;
@@ -374,6 +374,13 @@
   width: auto;
 }
 
+/* Layout constants (gutter/flank/dock) derive from Watson's 100px
+ * rendered box; the pair rig's shared viewBox renders 70px, so pin
+ * Watson's box back to the derived geometry. */
+.detective-host-figure[data-detective="watson"] svg {
+  width: 100px;
+}
+
 /* --- celebrate cluster (U8) ------------------------------------------ */
 /* A fixed stage inside the station cluster: Holmes at the origin,
    Watson offset by CELEBRATE_LAYOUT (DetectivePair.tsx) so the two
@@ -407,7 +414,7 @@
   font-size: 18px;
   line-height: 1;
   pointer-events: none;
-  animation: detective-spark-pulse 0.45s ease-in-out infinite alternate;
+  animation: detective-spark-pulse 0.45s ease-in-out 10 alternate;
 }
 
 @keyframes detective-spark-pulse {
@@ -467,8 +474,8 @@
    figure, so a tap anywhere on Watson asks him to repeat the clue —
    at the station it covers his rendered box (104 px tall, ≈100 px
    wide), at the map dock the same box over the dock cluster. Only the
-   ↻ badge is visible: a small white disc at his lower edge, gently
-   pulsing (transform/opacity only) so a first-time player notices
+   ↻ badge is visible: a small white disc at his lower edge, briefly
+   pulsing (two finite cycles, then still) (transform/opacity only) so a first-time player notices
    Watson is tappable. The station wrapper mirrors the station
    cluster's anchor (fixed, translated up by its full height); the
    button itself carries the pointer events, like the Listen button. */
@@ -493,8 +500,8 @@
 
 .detective-watson-replay-dock {
   position: absolute;
-  left: 12px;
-  bottom: 12px;
+  left: 90px;
+  bottom: 28px;
   z-index: 6;
 }
 
@@ -515,7 +522,7 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  animation: detective-replay-cue 1.6s ease-in-out infinite alternate;
+  animation: detective-replay-cue 1.6s ease-in-out 2 alternate;
 }
 
 @keyframes detective-replay-cue {
@@ -746,7 +753,7 @@
 }
 
 /* Holmes's watch glance on the bench: his glass arm lifts and his
-   head dips, on a slow idle loop (transform only). It replaces the
+   head dips, one finite 4.6s cycle then still (WCAG 2.2.2). It replaces the
    dock glass-polish inside the bench scope only. */
 @keyframes detective-bench-watch {
   0%,
@@ -761,7 +768,7 @@
 }
 
 .detective-bench .detective-holmes [data-part="arm-front"] {
-  animation: detective-bench-watch 5.2s ease-in-out infinite;
+  animation: detective-bench-watch 4.6s ease-in-out 1;
 }
 
 @keyframes detective-bench-watch-head {
@@ -777,7 +784,7 @@
 }
 
 .detective-bench .detective-holmes [data-part="head"] {
-  animation: detective-bench-watch-head 5.2s ease-in-out infinite;
+  animation: detective-bench-watch-head 4.6s ease-in-out 1;
 }
 
 /* Coffee: a cup in each seated figure's hand area; the sip cycle
@@ -786,20 +793,20 @@
    delays) — they alternate, they never sip together. */
 .detective-bench-cup {
   position: absolute;
-  bottom: 64px;
+  bottom: 56px;
   width: 26px;
   height: 26px;
   pointer-events: none;
 }
 
 .detective-bench-cup-holmes {
-  left: calc(50% + 34px);
-  animation: detective-sip-holmes 6.4s ease-in-out infinite;
+  left: calc(50% - 88px);
+  animation: detective-sip-holmes 4.6s ease-in-out 1;
 }
 
 .detective-bench-cup-watson {
-  left: calc(50% - 96px);
-  animation: detective-sip-watson 8.1s ease-in-out 1.7s infinite;
+  left: calc(50% + 62px);
+  animation: detective-sip-watson 3.2s ease-in-out 1.2s 1;
 }
 
 @keyframes detective-sip-holmes {
@@ -978,4 +985,163 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+/* --- pair rig (FW-09.10 fix round 3): whole pivoted limbs ---
+   DetectivePair.tsx authored shapes; each data-part rotates
+   about its joint (transform-box: view-box). Walk: thigh swing,
+   knee bends only in swing phase, shoe plants flat in stance,
+   arms counter-swing, body translates via PairHost walk-in at
+   stride speed (no treadmill). Talk: head/gesture + mouth
+   opens/closes with pauses, only while speaking. Jump/clap/
+   high-five/handshake/cheer celebrate and cheer up; clap and
+   handshake palms meet by FK-solved pose angles and pump in
+   phase so contact holds. Reduced motion: held pose still.
+   WCAG 2.2.2: every pair cycle is finite (<5s total) — motion
+   stops on its own, no pause control needed; a new moment or
+   speaking start remounts the figures and replays it. */
+.pair-drawing { height: 104px; width: auto; }
+.detective-bench-figure .pair-drawing { height: 128px; }
+.pair-drawing [data-part] { transform-box: view-box; will-change: transform; }
+.pair-drawing .detective-mouth { transform-box: fill-box; transform-origin: 50% 50%; }
+
+@keyframes pair-leg-swing { 0%,100% { transform: rotate(-26deg); } 50% { transform: rotate(26deg); } }
+@keyframes pair-leg-swing-b { 0%,100% { transform: rotate(26deg); } 50% { transform: rotate(-26deg); } }
+/* Knee: bent while the leg swings through, straight at plant. */
+@keyframes pair-knee { 0% { transform: rotate(6deg); } 25% { transform: rotate(42deg); } 50%,100% { transform: rotate(2deg); } }
+@keyframes pair-knee-b { 0%,50% { transform: rotate(2deg); } 75% { transform: rotate(42deg); } 100% { transform: rotate(6deg); } }
+/* Shoe: flat plant through stance, toe-off flick at lift. */
+@keyframes pair-foot { 0%,50% { transform: rotate(0deg); } 62% { transform: rotate(-24deg); } 82% { transform: rotate(10deg); } 100% { transform: rotate(0deg); } }
+@keyframes pair-foot-b { 0% { transform: rotate(0deg); } 12% { transform: rotate(-24deg); } 32% { transform: rotate(10deg); } 50%,100% { transform: rotate(0deg); } }
+@keyframes pair-arm-swing { 0%,100% { transform: rotate(20deg); } 50% { transform: rotate(-20deg); } }
+@keyframes pair-arm-swing-b { 0%,100% { transform: rotate(-20deg); } 50% { transform: rotate(20deg); } }
+@keyframes pair-lean { 0%,100% { transform: rotate(2deg) translateY(0); } 25%,75% { transform: translateY(-2.4px); } 50% { transform: rotate(2.6deg) translateY(0); } }
+@keyframes pair-head-walk { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(-3deg) translateY(-1.4px); } }
+.pair-motion-walk [data-part="leg-front"] { animation: pair-leg-swing 0.72s ease-in-out 4; }
+.pair-motion-walk [data-part="leg-back"] { animation: pair-leg-swing-b 0.72s ease-in-out 4; }
+.pair-motion-walk [data-part="shin-front"] { animation: pair-knee 0.72s ease-in-out 4; }
+.pair-motion-walk [data-part="shin-back"] { animation: pair-knee-b 0.72s ease-in-out 4; }
+.pair-motion-walk [data-part="foot-front"] { animation: pair-foot 0.72s ease-in-out 4; }
+.pair-motion-walk [data-part="foot-back"] { animation: pair-foot-b 0.72s ease-in-out 4; }
+.pair-motion-walk [data-part="arm-front"] { animation: pair-arm-swing 0.72s ease-in-out 4; }
+.pair-motion-walk [data-part="arm-back"] { animation: pair-arm-swing-b 0.72s ease-in-out 4; }
+.pair-motion-walk [data-part="bob"] { animation: pair-lean 0.72s ease-in-out 4; }
+.pair-motion-walk [data-part="head"] { animation: pair-head-walk 0.72s ease-in-out 4; }
+
+@keyframes pair-head-talk { 0%,100% { transform: rotate(0deg); } 30% { transform: rotate(3.2deg) translateY(1px); } 60% { transform: rotate(-2.4deg); } }
+@keyframes pair-gesture { 0%,100% { transform: rotate(0deg); } 35% { transform: rotate(-13deg); } 65% { transform: rotate(-5deg); } }
+@keyframes pair-sway { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(1.4deg) translateY(-1.4px); } }
+.pair-motion-talk [data-part="head"], .detective-speaking [data-part="head"] { animation: pair-head-talk 0.62s ease-in-out 8; }
+.pair-motion-talk [data-part="arm-front"], .detective-speaking [data-part="arm-front"] { animation: pair-gesture 0.9s ease-in-out 5; }
+.pair-motion-talk [data-part="bob"] { animation: pair-sway 0.9s ease-in-out 5; }
+/* Mouth: syllable open/close with a closed pause each cycle;
+   rendered only while speaking, closed line otherwise. */
+@keyframes pair-mouth { 0%,18% { transform: scaleY(1); } 30%,42% { transform: scaleY(0.18); } 54%,72% { transform: scaleY(0.85); } 84%,100% { transform: scaleY(0.12); } }
+.pair-drawing .pair-drawing-mouth { animation: pair-mouth 0.58s ease-in-out 8; }
+
+@keyframes pair-jump { 0%,100% { transform: translateY(0) scaleY(1); } 18% { transform: translateY(2px) scaleY(0.96); } 45% { transform: translateY(-15px) scaleY(1.02); } 72% { transform: translateY(-9px); } }
+@keyframes pair-tuck-a { 0%,100% { transform: rotate(0deg); } 45% { transform: rotate(14deg); } }
+@keyframes pair-tuck-b { 0%,100% { transform: rotate(0deg); } 45% { transform: rotate(-14deg); } }
+@keyframes pair-wave-a { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-11deg); } }
+@keyframes pair-wave-b { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(11deg); } }
+.pair-motion-jump { animation: pair-jump 0.78s ease-in-out 6; }
+.pair-motion-jump [data-part="leg-front"] { animation: pair-tuck-a 0.78s ease-in-out 6; }
+.pair-motion-jump [data-part="leg-back"] { animation: pair-tuck-b 0.78s ease-in-out 6; }
+.pair-motion-jump [data-part="arm-front"] { animation: pair-wave-a 0.39s ease-in-out 12; }
+.pair-motion-jump [data-part="arm-back"] { animation: pair-wave-b 0.39s ease-in-out 12; }
+.pair-motion-jump [data-part="head"] { animation: pair-head-talk 0.78s ease-in-out 6; }
+/* Clap: forearms close until palms meet, then part — both
+   hands move in mirror phase, contact at cycle midpoint. */
+@keyframes pair-clap-f { 0%,100% { transform: rotate(-16deg); } 50% { transform: rotate(7deg); } }
+@keyframes pair-clap-b { 0%,100% { transform: rotate(16deg); } 50% { transform: rotate(-7deg); } }
+.detective-pose-clap [data-part="fore-front"] { animation: pair-clap-f 0.42s ease-in-out 11; }
+.detective-pose-clap [data-part="fore-back"] { animation: pair-clap-b 0.42s ease-in-out 11; }
+.detective-holmes.detective-pose-clap [data-part="arm-front"], .detective-holmes.detective-pose-clap [data-part="arm-back"], .detective-watson.detective-pose-clap [data-part="arm-front"], .detective-watson.detective-pose-clap [data-part="arm-back"] { animation: none; }
+
+@keyframes pair-pump { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
+@keyframes pair-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.pair-motion-high-five { animation: pair-bounce 0.56s ease-in-out 8; }
+/* No arm pump on high-five: mirrored figures rotating the same way move palms apart; the shared bounce keeps contact. */
+.pair-motion-high-five [data-part="head"] { animation: pair-head-talk 0.56s ease-in-out 8; }
+/* Handshake: both reach arms + bodies pump in phase, palms
+   stay clasped through the pump. */
+@keyframes pair-shake { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+.pair-motion-handshake { animation: pair-shake 0.52s ease-in-out 9; }
+.pair-motion-handshake [data-part="head"] { animation: pair-head-talk 0.52s ease-in-out 9; }
+.pair-motion-handshake [data-part="bob"] { animation: pair-sway 0.52s ease-in-out 9; }
+
+@keyframes pair-nod { 0%,100% { transform: rotate(0deg); } 40% { transform: rotate(4.5deg) translateY(1.4px); } 70% { transform: rotate(-1.5deg); } }
+@keyframes pair-step-a { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(7deg); } }
+@keyframes pair-step-b { 0%,100% { transform: rotate(7deg); } 50% { transform: rotate(0deg); } }
+.pair-motion-cheer [data-part="head"] { animation: pair-nod 1.1s ease-in-out 4; }
+.pair-motion-cheer [data-part="arm-front"] { animation: pair-wave-a 0.55s ease-in-out 8; }
+.pair-motion-cheer [data-part="bob"] { animation: pair-sway 1.1s ease-in-out 4; }
+.pair-motion-cheer [data-part="leg-front"] { animation: pair-step-a 1.1s ease-in-out 4; }
+.pair-motion-cheer [data-part="leg-back"] { animation: pair-step-b 1.1s ease-in-out 4; }
+
+.pair-motion-idle [data-part="bob"] { animation: detective-breath 2.8s ease-in-out 1; }
+.pair-motion-idle [data-part="head"] { animation: pair-nod 3.4s ease-in-out 1; }
+.pair-motion-idle [data-part="arm-front"] { animation: pair-sway 3.4s ease-in-out 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pair-drawing, .pair-drawing [data-part], .pair-drawing .pair-drawing-mouth { animation: none !important; }
+}
+
+/* --- PairHost (FW-09.10): in-flow, never over clue/question text --- */
+.pair-host { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; margin-top: 16px; }
+.pair-host-figures { display: flex; align-items: flex-end; }
+.pair-host-caption { flex: 1 1 220px; margin: 0; font-size: 15px; line-height: 1.45; }
+.pair-host-hear { min-width: 44px; min-height: 44px; padding: 8px 14px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+/* Walk-in: body translates at stride speed (110px / 2.4s matches
+   the 0.72s leg cycle) — feet plant, no treadmill. */
+.pair-host-open .pair-host-figures { animation: pair-host-walk-in 2.4s linear; }
+@keyframes pair-host-walk-in { from { transform: translateX(-110px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pair-host .pair-host-figures { animation: none !important; }
+}
+/* Expedition/review reserved strip: one row, caption never clips. */
+[data-testid="pair-strip"] .pair-host { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; margin-top: 4px; align-items: end; }
+[data-testid="pair-strip"] .pair-host-figures { grid-row: 1 / span 2; }
+[data-testid="pair-strip"] .pair-host-hear { justify-self: start; }
+[data-testid="pair-strip"] .pair-host-caption { min-width: 0; }
+[data-testid="pair-strip"] .pair-host-hear { flex-shrink: 0; padding: 8px; font-size: 14px; }
+[data-testid="pair-strip"] .pair-host-figures { flex-shrink: 0; }
+/* Review cure: strip never swallows taps (Next/reveal/Zoom pass
+   through); only the pair's own buttons take taps. */
+[data-testid="pair-strip"] { pointer-events: none; }
+[data-testid="pair-strip"] button { pointer-events: auto; }
+.pair-host-figure-btn { background: none; border: 0; padding: 0; cursor: pointer; min-width: 44px; min-height: 44px; }
+.pair-host:focus, .pair-host-figure-btn:focus-visible, .pair-host-hear:focus-visible, .pair-film-overlay input:focus-visible, .pair-film-transcript summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.pair-host-hear { border: 2px solid currentColor; background: transparent; color: inherit; }
+
+/* Watson dock spot: right of Holmes (12 + 70 + 8). */
+.detective-host-dock-watson { left: 90px; }
+
+.pair-host-film { width: min(270px, 100%); aspect-ratio: 9 / 16; border-radius: 16px; background: #111; }
+[data-testid="pair-strip"] .pair-host-film { grid-column: 1 / -1; width: min(180px, 100%); }
+
+.pair-film-overlay{position:fixed;inset:0;z-index:300;display:grid;place-items:center;align-content:start;gap:10px;padding:16px;background:rgba(10,10,20,.96);color:#fff;overflow:auto;pointer-events:auto}
+.pair-film-overlay .pair-host-film{width:min(390px,calc(100vw - 32px));max-height:60vh;object-fit:contain}
+.pair-film-seek{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:600}
+.pair-film-seek input{min-height:44px;width:min(320px,70vw);cursor:pointer}
+.pair-film-transcript summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.pair-film-transcript{max-width:560px;color:#fff;background:#222;padding:10px 14px;border-radius:12px}
+
+/* Motion window (edge addendum P1.1): PairHost adds
+   .pair-host-still when muted or once the 4.8s continuous-motion
+   budget for the beat is spent (greeting->question chain and
+   speaking remounts included) — mute is a real stop control. */
+.pair-host-still .pair-drawing, .pair-host-still .pair-drawing [data-part], .pair-host-still .pair-drawing .pair-drawing-mouth, .pair-host-still .pair-host-figures { animation: none !important; }
+.pair-host-hear:disabled, .pair-host-figure-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+/* 320px reflow (edge addendum P1.2, WCAG 1.4.10/1.4.12): the
+   caption/control column beside the figures is ~155px at 320 and
+   "Watch Holmes & Watson" clips under text-spacing. Stack: figures,
+   then full-width caption and controls; strip height is measured
+   (ResizeObserver) so the grown strip still lifts card/chip/dock. */
+[data-testid="pair-strip"] .pair-host-caption { overflow-wrap: break-word; }
+[data-testid="pair-strip"] .pair-host-hear { max-width: 100%; white-space: normal; overflow-wrap: break-word; }
+@media (max-width: 360px) {
+  [data-testid="pair-strip"] .pair-host { grid-template-columns: minmax(0, 1fr); }
+  [data-testid="pair-strip"] .pair-host-figures { grid-row: auto; }
+  [data-testid="pair-strip"] .pair-host-hear { justify-self: stretch; }
 }

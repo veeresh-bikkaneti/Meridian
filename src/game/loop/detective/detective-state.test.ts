@@ -1289,3 +1289,12 @@ test("sweep: no reachable state places Watson on the map dock (#374)", () => {
   // The sweep must actually reach the play, ending and absence phases.
   for (const p of ["READING", "SEARCH_IDLE", "CELEBRATE", "FAIL_READ", "POUT"]) assert.ok(phases.has(p), `sweep reached ${p}`);
 });
+
+test("review cure: clueUnlocked mid-READING queues, never starts early", () => {
+  const reading = run([{ type: "clueUnlocked", clueIndex: 1 }]);
+  assert.equal(last(reading).phase, "READING");
+  const early = run([{ type: "clueUnlocked", clueIndex: 2 }], last(reading).state);
+  assert.equal(last(early).phase, "READING");
+  assert.deepEqual(speakIds(last(early).effects), []);
+  assert.equal(last(early).state.pendingClue, 2);
+});

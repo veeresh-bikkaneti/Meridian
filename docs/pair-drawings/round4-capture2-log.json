@@ -1,0 +1,772 @@
+{
+ "handshake0-390": {
+  "moment": "finished",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 40.4,
+    "y": 230.2,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 84.2,
+    "y": 224.4,
+    "w": 11.6
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 84.5,
+    "y": 224.4,
+    "w": 10.4
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 150.7,
+    "y": 229.5,
+    "w": 11.8
+   }
+  ],
+  "spoken": [
+   "All flags found. Wonderful work!"
+  ],
+  "caption": "Watson: All flags found. Wonderful work!"
+ },
+ "handshake1-390": {
+  "moment": "finished",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 40.4,
+    "y": 232.4,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 84.2,
+    "y": 226.6,
+    "w": 11.6
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 84.5,
+    "y": 226.6,
+    "w": 10.4
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 148.3,
+    "y": 234.3,
+    "w": 11.7
+   }
+  ],
+  "spoken": [
+   "All flags found. Wonderful work!"
+  ],
+  "caption": "Watson: All flags found. Wonderful work!"
+ },
+ "handshake2-390": {
+  "moment": "finished",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 40.4,
+    "y": 229.1,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 84.2,
+    "y": 223.3,
+    "w": 11.6
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 84.5,
+    "y": 223.3,
+    "w": 10.4
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 146.7,
+    "y": 232.4,
+    "w": 11.6
+   }
+  ],
+  "spoken": [
+   "All flags found. Wonderful work!"
+  ],
+  "caption": "Watson: All flags found. Wonderful work!"
+ },
+ "celeb-jump-390": {
+  "moment": "unsolved",
+  "step": "jump",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 739.6,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 64.6,
+    "y": 729.4,
+    "w": 11.1
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 739.9,
+    "w": 9.5
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 155.6,
+    "y": 727.4,
+    "w": 11.3
+   },
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 131.1,
+    "y": 198.6,
+    "w": 10.9
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 182,
+    "y": 198.6,
+    "w": 10.9
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 184.7,
+    "y": 211.6,
+    "w": 10.9
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 235.9,
+    "y": 211.6,
+    "w": 10.9
+   }
+  ],
+  "spoken": [],
+  "caption": "Holmes: We didn't reach the end today, but what a journey."
+ },
+ "celeb-high-five-390": {
+  "moment": "unsolved",
+  "step": "high-five",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 739.6,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 63.8,
+    "y": 729.7,
+    "w": 11.3
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 739.9,
+    "w": 9.5
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 155.5,
+    "y": 728.4,
+    "w": 11.1
+   },
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 141.9,
+    "y": 253.6,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 184.3,
+    "y": 211.5,
+    "w": 9.3
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 184.7,
+    "y": 211.6,
+    "w": 10.9
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 239.7,
+    "y": 223.5,
+    "w": 9.3
+   }
+  ],
+  "spoken": [],
+  "caption": "Holmes: We didn't reach the end today, but what a journey."
+ },
+ "celeb-clap-390": {
+  "moment": "unsolved",
+  "step": "clap",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 739.6,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 64.5,
+    "y": 729.5,
+    "w": 11.2
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 739.9,
+    "w": 9.5
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 155.5,
+    "y": 727.5,
+    "w": 11.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 154.1,
+    "y": 244.5,
+    "w": 10.9
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 149.6,
+    "y": 236.7,
+    "w": 10.1
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 207.7,
+    "y": 245.5,
+    "w": 9.9
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 226.3,
+    "y": 251.3,
+    "w": 11.8
+   }
+  ],
+  "spoken": [],
+  "caption": "Holmes: We didn't reach the end today, but what a journey."
+ },
+ "celeb-settle-390": {
+  "moment": "unsolved",
+  "step": "settle",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 739.6,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 62,
+    "y": 730.2,
+    "w": 11.6
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 739.9,
+    "w": 9.5
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 155.1,
+    "y": 730.5,
+    "w": 10.7
+   },
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 141.9,
+    "y": 253.6,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 176.7,
+    "y": 252.3,
+    "w": 9.7
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 206.2,
+    "y": 248.6,
+    "w": 9.5
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 248,
+    "y": 240.5,
+    "w": 10.4
+   }
+  ],
+  "spoken": [],
+  "caption": "Holmes: We didn't reach the end today, but what a journey."
+ },
+ "subject-390": {
+  "pair": false,
+  "text": "All subjects\n\nPUZZLES · WHY IT MATTERS\n\nWhy Do We Learn This?\n\nPick a subject · Ages 10-18\n\nAges 10-18\nStart over\nYour progress\na² + b² = c²\nF = ma\ng = 9.8 m/s²\nπr²\na\nb\nc\nPUZZLES · MATH\nMath\n28 puzzle"
+ },
+ "capitals-390": {
+  "pair": true,
+  "host": false,
+  "url": "http://127.0.0.1:4125/Meridian/#geodetective"
+ },
+ "reduced-390": {
+  "animationName": "none"
+ },
+ "handshake0-1280": {
+  "moment": "finished",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 296.4,
+    "y": 229.2,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 340.2,
+    "y": 223.4,
+    "w": 11.6
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 340.5,
+    "y": 223.3,
+    "w": 10.4
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 406.4,
+    "y": 228.8,
+    "w": 11.8
+   }
+  ],
+  "spoken": [
+   "All flags found. Wonderful work!"
+  ],
+  "caption": "Watson: All flags found. Wonderful work!"
+ },
+ "handshake1-1280": {
+  "moment": "finished",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 296.4,
+    "y": 232.5,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 340.2,
+    "y": 226.7,
+    "w": 11.6
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 340.5,
+    "y": 226.6,
+    "w": 10.4
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 403.9,
+    "y": 234.7,
+    "w": 11.7
+   }
+  ],
+  "spoken": [
+   "All flags found. Wonderful work!"
+  ],
+  "caption": "Watson: All flags found. Wonderful work!"
+ },
+ "handshake2-1280": {
+  "moment": "finished",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 296.4,
+    "y": 230.1,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 340.2,
+    "y": 224.3,
+    "w": 11.6
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 340.5,
+    "y": 224.3,
+    "w": 10.4
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 403.9,
+    "y": 232.4,
+    "w": 11.7
+   }
+  ],
+  "spoken": [
+   "All flags found. Wonderful work!"
+  ],
+  "caption": "Watson: All flags found. Wonderful work!"
+ },
+ "celeb-jump-1280": {
+  "moment": "unsolved",
+  "step": "jump",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 735.6,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 63.1,
+    "y": 725.9,
+    "w": 11.4
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 735.9,
+    "w": 9.5
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 155.4,
+    "y": 725.2,
+    "w": 10.9
+   },
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 511.3,
+    "y": 205.6,
+    "w": 9.9
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 551.8,
+    "y": 205.6,
+    "w": 9.9
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 564.2,
+    "y": 218.9,
+    "w": 9.9
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 606.4,
+    "y": 218.9,
+    "w": 9.9
+   }
+  ],
+  "spoken": [
+   "Hey kids, expedition time. Boots on, eyes open!",
+   "Hey kids, expedition time. Boots on, eyes open!"
+  ],
+  "caption": "Holmes: We didn't reach the end today, but what a journey."
+ },
+ "celeb-high-five-1280": {
+  "moment": "unsolved",
+  "step": "high-five",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 735.6,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 62,
+    "y": 726.2,
+    "w": 11.6
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 735.9,
+    "w": 9.5
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 155.1,
+    "y": 726.5,
+    "w": 10.7
+   },
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 516.9,
+    "y": 257.7,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 556.3,
+    "y": 212.3,
+    "w": 9.3
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 559.7,
+    "y": 215.7,
+    "w": 10.9
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 614.7,
+    "y": 227.6,
+    "w": 9.3
+   }
+  ],
+  "spoken": [
+   "Hey kids, expedition time. Boots on, eyes open!",
+   "Hey kids, expedition time. Boots on, eyes open!"
+  ],
+  "caption": "Holmes: We didn't reach the end today, but what a journey."
+ },
+ "celeb-clap-1280": {
+  "moment": "unsolved",
+  "step": "clap",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 735.6,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 61.1,
+    "y": 726.4,
+    "w": 11.7
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 735.9,
+    "w": 9.5
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 154.9,
+    "y": 727.6,
+    "w": 10.4
+   },
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 528.8,
+    "y": 253.8,
+    "w": 11.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 525.3,
+    "y": 247.2,
+    "w": 9
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 582.9,
+    "y": 254.7,
+    "w": 9.3
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 603.2,
+    "y": 260.3,
+    "w": 11.7
+   }
+  ],
+  "spoken": [
+   "Hey kids, expedition time. Boots on, eyes open!",
+   "Hey kids, expedition time. Boots on, eyes open!"
+  ],
+  "caption": "Holmes: We didn't reach the end today, but what a journey."
+ },
+ "celeb-settle-1280": {
+  "moment": "unsolved",
+  "step": "settle",
+  "hands": [
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 32.4,
+    "y": 735.6,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 61.7,
+    "y": 726.3,
+    "w": 11.6
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 113.1,
+    "y": 735.9,
+    "w": 9.5
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 155,
+    "y": 726.9,
+    "w": 10.6
+   },
+   {
+    "who": "holmes",
+    "part": "hand-back",
+    "x": 516.9,
+    "y": 262.6,
+    "w": 8.2
+   },
+   {
+    "who": "holmes",
+    "part": "hand-front",
+    "x": 552.6,
+    "y": 261,
+    "w": 9.9
+   },
+   {
+    "who": "watson",
+    "part": "hand-back",
+    "x": 581.2,
+    "y": 257.6,
+    "w": 9.5
+   },
+   {
+    "who": "watson",
+    "part": "hand-front",
+    "x": 622.9,
+    "y": 249.5,
+    "w": 10.4
+   }
+  ],
+  "spoken": [
+   "Hey kids, expedition time. Boots on, eyes open!",
+   "Hey kids, expedition time. Boots on, eyes open!"
+  ],
+  "caption": "Holmes: We didn't reach the end today, but what a journey."
+ },
+ "subject-1280": {
+  "pair": false,
+  "text": "MERIDIAN\nAll subjects\n\nPUZZLES · WHY IT MATTERS\n\nWhy Do We Learn This?\n\nPick a subject · Ages 10-18\n\nAges 10-18\nStart over\nYour progress\na² + b² = c²\nF = ma\ng = 9.8 m/s²\nπr²\na\nb\nc\nPUZZLES · MATH\nMath\n"
+ },
+ "capitals-1280": {
+  "pair": true,
+  "host": false,
+  "url": "http://127.0.0.1:4125/Meridian/#geodetective"
+ },
+ "reduced-1280": {
+  "animationName": "none"
+ }
+}

@@ -1172,6 +1172,20 @@ export function transition(
         }
         return enqueuePendingClue(state, n);
       }
+      // Review cure: an unlock landing mid-read/celebrate must not
+      // start early (locked clue heard early, current read killed).
+      // Queue it; the ladder bridge reads it when it rests.
+      if (
+        state.phase !== "CASE_OPEN" &&
+        state.phase !== "SEARCH_IDLE" &&
+        state.phase !== "SEARCH_AREA" &&
+        state.phase !== "ASK_NEXT" &&
+        // POUT/CELEBRATE exit only via a new case's clueUnlocked.
+        state.phase !== "POUT" &&
+        state.phase !== "CELEBRATE"
+      ) {
+        return enqueuePendingClue(state, n);
+      }
       // From ASK_NEXT the ask was already spoken (sheetClosed path or
       // the pending path) — go straight to the clue.
       return startClue(state, n, state.selectionReadInFlight);

@@ -206,6 +206,14 @@ export default defineConfig({
       use: { viewport: { width: 1440, height: 900 } },
     },
     {
+      // FW-09.10 cure13: pair film dialog light-DOM controls
+      // (Play/Seek/Film sound, no native controls, Escape from
+      // every pointer/keyboard entry).
+      name: "detective-pair-film",
+      testMatch: /detective-pair-film\.spec\.ts/,
+      use: { viewport: { width: 1440, height: 900 } },
+    },
+    {
       // U10 gates pack: one project per detective gate spec (the U9
       // one-project-per-spec convention).
       name: "detective-stations",

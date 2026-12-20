@@ -36,6 +36,8 @@ export const PATTERNS = [
   "src/game/loop/**",
   "src/subjects/shared/SubjectDetectiveHost.tsx",
   "src/components/ui/shell-registry.ts",
+  "src/components/ui/pair-host*",
+  "public/assets/detective/**",
 ];
 
 const FORCED_EVENTS = new Set(["push", "workflow_dispatch"]);
