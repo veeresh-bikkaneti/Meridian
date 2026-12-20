@@ -74,9 +74,31 @@ test("every state filter button switches to exactly that column", () => {
   assert.equal(filters.length, 6);
 });
 
+test("agent registry matches the raw ledger, derived independently", () => {
+  // Expected set from the raw JSON, never from agentRegistry:
+  // a registry that drops an agent must go red here, and the
+  // e2e asserts the rendered buttons equal this same set.
+  const raw = snapshotJson as {
+    stories: { id: string }[];
+    subtasks: { owner: string | null }[];
+  };
+  const expected = new Set<string>();
+  for (const story of raw.stories) {
+    const m = /^([a-z]+)-(?:builds|reviews)$/.exec(story.id);
+    if (m) expected.add(m[1]);
+  }
+  for (const sub of raw.subtasks) {
+    const owner = (sub.owner ?? "").trim().toLowerCase();
+    if (/^[a-z]+$/.test(owner) && !["unassigned", "agent", "veeresh"].includes(owner)) {
+      expected.add(owner);
+    }
+  }
+  assert.ok(expected.size > 0, "raw ledger names agents");
+  assert.deepEqual(agentRegistry(snap.stories, snap.subtasks), [...expected].sort());
+});
+
 test("every agent filter button switches to stories that agent has a task in", () => {
-  const agents = [...agentRegistry(snap.stories), "unassigned"];
-  assert.ok(agents.includes("edge") && agents.includes("opera"));
+  const agents = [...agentRegistry(snap.stories, snap.subtasks), "unassigned"];
   for (const agent of agents) {
     const visible = filterStories(stories, "all", agent);
     assert.ok(visible.every((s) => s.assignees.includes(agent)), agent);
@@ -199,6 +221,10 @@ test("one board, one vocabulary, one filter system in the view", () => {
   assert.doesNotMatch(view, /DeskFilters|Swimlane|storyMatchesAgent/);
   assert.match(view, /aria-label="Work lane"/);
   assert.doesNotMatch(view, /data-col=/, "no legacy-vocabulary columns");
+  // Pending check shows skeleton cards, never a blank board.
+  assert.match(view, /mode === "pending"/);
+  assert.match(view, /aria-label="Loading stories" aria-busy="true"/);
+  assert.equal(view.match(/kb-skeleton-card(?![-\w])/g)?.length, 3, "three skeleton cards");
 });
 
 test("registry survives claim-story rename via task owners", () => {

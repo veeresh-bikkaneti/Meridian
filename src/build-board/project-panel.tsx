@@ -130,19 +130,25 @@ export function ProjectPanel({
           <span>stories remaining</span>
         </div>
         <div className="kb-project-stat">
+          <strong data-dash="blocked">{storyDash.blocked}</strong>
+          <span>stories blocked</span>
+        </div>
+        <div className="kb-project-stat">
           <strong data-dash="burndown">{dash.burndownRemaining}</strong>
           <span>task burndown remaining</span>
         </div>
         <div className="kb-project-stat">
-          <strong>{dash.cumulativeFlow.map((f) => f.count).join(" → ")}</strong>
+          <strong data-dash="cumulative">
+            {dash.cumulativeFlow.map((f) => f.count).join(" → ")}
+          </strong>
           <span>task cumulative by state (snapshot proxy)</span>
         </div>
         <div className="kb-project-stat">
-          <strong>{dash.cycleCompletionPct}%</strong>
+          <strong data-dash="cycle">{dash.cycleCompletionPct}%</strong>
           <span>task cycle completion (proxy)</span>
         </div>
         <div className="kb-project-stat">
-          <strong>{dash.leadCompletionPct}%</strong>
+          <strong data-dash="lead">{dash.leadCompletionPct}%</strong>
           <span>task lead completion (proxy)</span>
         </div>
       </div>
