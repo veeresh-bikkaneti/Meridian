@@ -578,3 +578,16 @@ Cure13 (council/architect decision under owner fallback rule
   (human). detectivePair=false unchanged; pin-guard untouched.
   Ready for review only, NOT merge-ready; FW-09.10 In
   progress/firefox/#741, never Done.
+
+Cure14 (red required check build (22.x) on 941c479d, npm test
+4296/4298; edge [review] 7886189014 Family A):
+- Lazy-load law restored in product, guard untouched:
+  preload="metadata" -> preload="none" (no video fetch on dialog
+  open; seek/duration populate after Play tap). No owner ruling
+  taken to load on Watch tap; pair-guards.test.ts not edited
+  (pin-guard frozen, TD-04.6 residuals stand).
+- Muted-on-play branch back to e.currentTarget.muted = true
+  (same element/behaviour as v.muted) so the shipped string
+  matches the frozen guard; no test weakened/skipped/deleted.
+- Board FW-09.10 In progress/firefox/#741 unchanged, never Done.
+  Ear-check NOT-RUN. Ready for review only, NOT merge-ready.
