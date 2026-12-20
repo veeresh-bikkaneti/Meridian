@@ -898,23 +898,42 @@
   font-size: 12px;
 }
 
-.build-board .kb-azure { margin: 16px 0; }
-.build-board .kb-azure-note { color: var(--hv5-ink-soft); font-size: 13px; }
-.build-board .kb-azure-dash {
+.build-board .kb-project { margin: 16px 0; }
+.build-board .kb-project-note { color: var(--hv5-ink-soft); font-size: 13px; }
+.build-board .kb-project-dash {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 8px; margin: 10px 0;
 }
-.build-board .kb-azure-stat {
+.build-board .kb-project-stat {
   border: 1px solid var(--hv5-line); border-radius: 12px; padding: 8px 10px;
   display: flex; flex-direction: column; gap: 2px; font-size: 12px;
 }
-.build-board .kb-azure-stat strong { font-size: 18px; }
-.build-board .kb-azure-rules {
+.build-board .kb-project-stat strong { font-size: 18px; }
+.build-board .kb-project-rules {
   border: 1px solid var(--hv5-line); border-radius: 12px; padding: 10px 12px; margin: 10px 0;
 }
-.build-board .kb-azure-rules ul { margin: 6px 0; padding-left: 18px; font-size: 13px; }
-.build-board .kb-azure-rules select { min-height: 44px; }
-.build-board .kb-azure-ok { color: var(--hv5-forest, #33503f); }
-.build-board .kb-azure-no { color: #8a3b2a; }
-.build-board .kb-azure-cols { grid-template-columns: repeat(4, minmax(220px, 1fr)); }
-.build-board .kb-azure-card { margin-bottom: 8px; }
+.build-board .kb-project-rules ul { margin: 6px 0; padding-left: 18px; font-size: 13px; }
+.build-board .kb-project-rules select { min-height: 44px; }
+.build-board .kb-project-ok { color: var(--hv5-forest, #33503f); }
+.build-board .kb-project-no { color: #8a3b2a; }
+.build-board .kb-project-cols { grid-template-columns: repeat(4, minmax(220px, 1fr)); min-width: 920px; }
+.build-board .kb-project-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.build-board .kb-project-assignees { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.build-board .kb-project-tasks { margin-top: 8px; }
+.build-board .kb-project-tasks summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.build-board .kb-project-tasks ul { margin: 0; padding-left: 16px; }
+.build-board .kb-project-tasks li { margin: 6px 0; }
+/* Backlog vs in-progress at a glance: dashed muted New, solid
+ * forest Active with a filled header, brown Resolved, sage Closed. */
+.build-board .kb-project-col[data-state="New"] { border-style: dashed; background: rgba(255, 255, 255, 0.15); }
+.build-board .kb-project-col[data-state="New"] h3 { color: var(--hv5-ink-soft); }
+.build-board .kb-project-col[data-state="Active"] { border: 2px solid var(--hv5-forest); background: color-mix(in srgb, var(--hv5-sage) 18%, var(--hv5-card)); }
+.build-board .kb-project-col[data-state="Active"] h3 { color: var(--hv5-forest); }
+.build-board .kb-project-col[data-state="Resolved"] { border: 2px solid var(--hv5-brown); }
+.build-board .kb-project-col[data-state="Resolved"] h3 { color: var(--hv5-brown); }
+.build-board .kb-project-col[data-state="Closed"] h3 { color: var(--hv5-forest); }
+.build-board .kb-project-card[data-state="New"] { border-left: 4px dashed var(--hv5-ink-soft); opacity: 0.92; }
+.build-board .kb-project-card[data-state="Active"] { border-left: 6px solid var(--hv5-forest); }
+.build-board .kb-project-card[data-state="Resolved"] { border-left: 6px solid var(--hv5-brown); }
+.build-board .kb-project-card[data-state="Closed"] { border-left: 4px solid var(--hv5-sage); }
+.build-board .kb-project-card { margin-bottom: 8px; }

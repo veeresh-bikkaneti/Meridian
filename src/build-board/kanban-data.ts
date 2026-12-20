@@ -32,6 +32,7 @@
  * wins over the derived key; an empty mapping keeps a PR Unnumbered.
  */
 import { PR_NUMBER_MAP, mappedIdsFor } from "./pr-number-map.ts";
+import { rollupColumn } from "./story-rollup.ts";
 import gameAppLinesGaugeJson from "./game-app-lines-gauge.json" with { type: "json" };
 import {
   applyStatusToDerived,
@@ -951,34 +952,17 @@ export function unledgeredCards(
   return items.filter((item) => item.num === null || !nums.has(normNum(item.num)));
 }
 
-/**
- * A story's column from its subtasks' columns, in rule order:
- * all Done → Done; any In review → In review; any In progress →
- * In progress; any Backlog → Backlog; otherwise Blocked. Also
- * returns the done share the card shows as "4/7 done".
- */
+/** A story's column from its tasks (story-rollup.ts owns the rule). */
 export function storyRollup(
   story: Pick<Story, "subtasks">,
   subtasksById: ReadonlyMap<string, Subtask>,
 ): { col: Column; done: number; total: number } {
-  const cols: Column[] = [];
-  let done = 0;
-  for (const id of story.subtasks) {
+  const cols = story.subtasks.map((id) => {
     const sub = subtasksById.get(id);
     if (!sub) throw new Error(`kanban rollup: unknown subtask "${id}"`);
-    cols.push(sub.col);
-    if (sub.col === "Done") done += 1;
-  }
-  const col: Column = cols.every((c) => c === "Done")
-    ? "Done"
-    : cols.includes("In review")
-      ? "In review"
-      : cols.includes("In progress")
-        ? "In progress"
-        : cols.includes("Backlog")
-          ? "Backlog"
-          : "Blocked";
-  return { col, done, total: cols.length };
+    return sub.col;
+  });
+  return { col: rollupColumn(cols), done: cols.filter((c) => c === "Done").length, total: cols.length };
 }
 
 /** Distinct `C:` seat tags across a story's subtasks, first-seen order, folded by seat key. */

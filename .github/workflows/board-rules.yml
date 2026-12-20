@@ -5,8 +5,8 @@ on:
     branches: ["main"]
     paths:
       - "src/build-board/**"
-      - "scripts/board/check-azure-rules.mjs"
-      - "scripts/board/check-azure-rules.test.mjs"
+      - "scripts/board/check-board-rules.mjs"
+      - "scripts/board/check-board-rules.test.mjs"
       - ".github/workflows/board-rules.yml"
   workflow_dispatch:
 
@@ -20,7 +20,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22.x
-      - name: Azure board rules over the ledger
-        run: node scripts/board/check-azure-rules.mjs
-      - name: Azure board unit tests
-        run: node --experimental-strip-types --test src/build-board/azure-board.test.ts scripts/board/check-azure-rules.test.mjs
+      - name: Project management board rules over the ledger
+        run: node scripts/board/check-board-rules.mjs
+      - name: Project management board unit tests
+        run: node --experimental-strip-types --test src/build-board/project-board.test.ts scripts/board/check-board-rules.test.mjs

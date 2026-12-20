@@ -104,9 +104,9 @@ export function DeskFilters({
           </button>
         ))}
       </div>
-      <div className="kb-seg" role="group" aria-label="Seat">
+      <div className="kb-seg" role="group" aria-label="Agent">
         <button type="button" aria-pressed={seatFilter === "all"} onClick={() => onSeat("all")}>
-          All seats
+          All agents
         </button>
         {seats.map((seat) => (
           <button
