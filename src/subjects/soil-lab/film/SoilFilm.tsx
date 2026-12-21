@@ -5,7 +5,6 @@
  * no labels/digits/choice text, tick scale/context where
  * size is a field mark. Lazy chunk via case config.
  */
-import "./film.css";
 import { FieldPlate } from "../../kit/FieldPlate.tsx";
 import textureFeel from "./plates/texture-feel.webp";
 import triangleDrag from "./plates/triangle-drag.webp";

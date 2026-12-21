@@ -21,6 +21,7 @@
  * entry.
  */
 import "./film.css";
+import { FieldPlate } from "../../kit/FieldPlate.tsx";
 import dividePlate from "./plates/watershed-divide.webp";
 import rainPathPlate from "./plates/rain-path.webp";
 import streamOrderFirstPlate from "./plates/stream-order-first.webp";
@@ -199,7 +200,13 @@ export function WaterFilm({
 }): React.ReactElement {
   const label = phase === "solved" ? description.labelSolved : description.labelSetup;
   const plate = itemId ? PLATES[itemId] : undefined;
-  if (plate) return <img src={plate} alt={label} width={640} height={380} loading="lazy" className={`ww-film${phase === "solved" ? " ww-solved" : ""}${reduced ? " ww-reduced" : ""}`} />;
+  if (plate) {
+    return (
+      <FieldPlate src={plate} labelSetup={description.labelSetup}
+        labelSolved={description.labelSolved} phase={phase}
+        reduced={reduced} classPrefix="ww" />
+    );
+  }
   const className = `ww-film${phase === "solved" ? " ww-solved" : ""}${reduced ? " ww-reduced" : ""}`;
   return (
     <svg viewBox="0 0 320 190" role="img" aria-label={label} className={className}>

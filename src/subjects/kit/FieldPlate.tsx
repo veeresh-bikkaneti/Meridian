@@ -1,11 +1,14 @@
 /**
- * FieldPlate — the one shared field-plate picture (rock review,
- * PR #916: soil/forest/wildlife films were near-duplicate <img>
- * wrappers). Each subject keeps its own plate map (its lazy
+ * FieldPlate — the one shared field-plate picture for every
+ * subject film. Each subject keeps its own plate map (its lazy
  * chunk owns the assets) and its own CSS class prefix; the
  * rendering contract — 640x380, lazy, phase alt text, solved /
- * reduced-motion classes — lives here once.
+ * reduced-motion classes — lives here once. The soil, forest
+ * and wildlife settle CSS is the shared ./field-plate.css
+ * beside this component; the other films' motion differs, so
+ * they keep their own film.css.
  */
+import "./field-plate.css";
 export function FieldPlate({ src, labelSetup, labelSolved, phase, reduced, classPrefix }: {
   src: string | undefined;
   labelSetup: string;

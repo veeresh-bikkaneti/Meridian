@@ -27,7 +27,7 @@ test("collapsed by default, toggle is >=44px with aria wiring", () => {
 });
 
 test("solve celebration auto-expands; speech ignores strip state", () => {
-  assert.match(host, /props\.solved \|\| props\.finished\) setExpanded\(true\)/);
+  assert.match(host, /setExpanded\(props\.solved \|\| props\.finished\)/);
   // The player enqueue path never reads `expanded`.
   const enqueueLines = host.split("\n").filter((l) => l.includes("enqueue"));
   assert.ok(enqueueLines.length > 0);

@@ -9,7 +9,6 @@
  * maker is a choice; no labels or digits in the plate.
  * Lazy chunk via the case config, never the entry.
  */
-import "./film.css";
 import { FieldPlate } from "../../kit/FieldPlate.tsx";
 import type { WildlifeFilmDescription } from "../scenes.ts";
 import handPrint from "./plates/hand-print.webp";
