@@ -617,7 +617,7 @@
       ],
       "rollup": {
         "col": "In progress",
-        "done": 0,
+        "done": 3,
         "total": 4
       }
     }
@@ -4931,7 +4931,7 @@
       "story": "firefox-builds",
       "title": "firefox: build/cure #741 Holmes/Watson pair (FW-09.10)",
       "lane": "tech-debt",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "firefox",
@@ -4942,11 +4942,11 @@
       "ownsNote": "[firefox] building (scrum pick/own, Liz board transparency)",
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word. Never Done before #741 merges.",
+      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word. Done: #741 merged (5f9f85e1 on main).",
       "prs": [
         {
           "number": 741,
-          "role": "ref",
+          "role": "closes",
           "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/741"
         }
       ],
@@ -4966,7 +4966,7 @@
       "story": "firefox-builds",
       "title": "firefox: build #775 detectivePair flag flip on",
       "lane": "tech-debt",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "firefox",
@@ -4977,11 +4977,11 @@
       "ownsNote": "[firefox] building (scrum pick/own, Liz board transparency)",
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word. Never Done before #775 merges.",
+      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word. Done: #775 merged (6b393561 on main).",
       "prs": [
         {
           "number": 775,
-          "role": "ref",
+          "role": "closes",
           "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/775"
         }
       ],
@@ -5003,7 +5003,7 @@
       "story": "firefox-builds",
       "title": "firefox: build #913 painted pair on every surface + home collage pair",
       "lane": "tech-debt",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "firefox",
@@ -5014,11 +5014,11 @@
       "ownsNote": "[firefox] building (scrum pick/own, Liz board transparency)",
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word. Never Done before #913 merges.",
+      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word. Done: #913 merged (fb728412 on main).",
       "prs": [
         {
           "number": 913,
-          "role": "ref",
+          "role": "closes",
           "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/913"
         }
       ],

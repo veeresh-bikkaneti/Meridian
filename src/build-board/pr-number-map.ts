@@ -149,7 +149,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 732, ids: ["FW-09.5"], evidence: "kanban.json lists it on FW-09.5 (ref); PT-3 geography under Map Games" },
   { pr: 733, ids: ["FW-09.4"], evidence: "kanban.json lists it on FW-09.4 (ref, in progress); the title carries PT-2, which the id pattern cannot see" },
   { pr: 734, ids: ["FW-09.6"], evidence: "kanban.json lists it on FW-09.6 (ref, in progress); PT-4 overlay rule" },
-  { pr: 741, ids: ["FW-09.10"], evidence: "kanban.json lists it on FW-09.10 (ref, in progress); pair drawings and endings" },
+  { pr: 741, ids: ["FW-09.10", "TD-24.1"], evidence: "kanban.json closes TD-24.1 (done, merged) and lists it on FW-09.10 (ref, in progress); pair drawings and endings" },
   { pr: 738, ids: ["FW-09.8"], evidence: "kanban.json lists it on FW-09.8 (closes, done); bench cups leave with the seated scene" },
   { pr: 739, ids: ["FW-09.9"], evidence: "kanban.json lists it on FW-09.9 (closes, done); PLAY mega menu and GROWN-UPS nav panel" },
   { pr: 743, ids: ["FW-09.11"], evidence: "kanban.json lists it on FW-09.11 (closes, done); pity clues extra clue card after two lost cases" },
@@ -174,7 +174,8 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 765, ids: ["FW-09.21"], evidence: "kanban.json lists it on FW-09.21 (closes, in progress); PWA update pill boot discovery" },
   { pr: 769, ids: ["TD-22.4"], evidence: "kanban.json closes TD-22.4; project management board, claim card first" },
   { pr: 768, ids: ["TD-23.1"], evidence: "kanban.json closes TD-23.1; chrome board Done sync, claim card first" },
-  { pr: 913, ids: ["TD-24.3"], evidence: "kanban.json lists it on TD-24.3 (ref, in progress); firefox painted pair on every surface" },
+  { pr: 775, ids: ["TD-24.2"], evidence: "kanban.json closes TD-24.2 (done, merged); firefox detectivePair flag flip on" },
+  { pr: 913, ids: ["TD-24.3"], evidence: "kanban.json closes TD-24.3 (done, merged); firefox painted pair on every surface" },
   { pr: 915, ids: ["TD-24.4"], evidence: "kanban.json lists it on TD-24.4 (ref, in progress); firefox bench behind the pair, mugs deleted" },
 ];
 
