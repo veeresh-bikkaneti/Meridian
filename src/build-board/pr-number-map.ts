@@ -176,6 +176,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 768, ids: ["TD-23.1"], evidence: "kanban.json closes TD-23.1; chrome board Done sync, claim card first" },
   { pr: 775, ids: ["TD-24.2"], evidence: "kanban.json closes TD-24.2 (done, merged); firefox detectivePair flag flip on" },
   { pr: 913, ids: ["TD-24.3"], evidence: "kanban.json closes TD-24.3 (done, merged); firefox painted pair on every surface" },
+  { pr: 839, ids: ["TD-22.3"], evidence: "kanban.json closes TD-22.3; live GitHub Issues kanban, claim card in same push" },
   { pr: 915, ids: ["TD-24.4"], evidence: "kanban.json lists it on TD-24.4 (ref, in progress); firefox bench behind the pair, mugs deleted" },
 ];
 
