@@ -350,6 +350,7 @@ describe("loadSnapshot (schema v2)", () => {
         "chrome-builds.board-done-sync-2026-12-19": "TD-23.1",
         "firefox-builds.claim-741": "TD-24.1",
         "firefox-builds.claim-775": "TD-24.2",
+        "firefox-builds.claim-913": "TD-24.3",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);

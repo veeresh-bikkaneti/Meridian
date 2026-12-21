@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-20",
   "mainSha": "d3c9716296cbaf28631c428e3bd173eb1cac44a5",
   "sources": [
     "handover-docs/HANDOVER.md",
@@ -611,12 +611,13 @@
       "prompts": [],
       "subtasks": [
         "firefox-builds.claim-741",
-        "firefox-builds.claim-775"
+        "firefox-builds.claim-775",
+        "firefox-builds.claim-913"
       ],
       "rollup": {
         "col": "In progress",
         "done": 0,
-        "total": 2
+        "total": 3
       }
     }
   ],
@@ -4992,6 +4993,43 @@
         "index": 87,
         "id": "firefox-claim-775",
         "title": "firefox: build #775 detectivePair flag flip on",
+        "dep": ""
+      }
+    },
+    {
+      "id": "firefox-builds.claim-913",
+      "num": "TD-24.3",
+      "story": "firefox-builds",
+      "title": "firefox: build #913 painted pair on every surface + home collage pair",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "firefox",
+      "owns": [
+        "firefox"
+      ],
+      "ownsStatus": "owned",
+      "ownsNote": "[firefox] building (scrum pick/own, Liz board transparency)",
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word. Never Done before #913 merges.",
+      "prs": [
+        {
+          "number": 913,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/913"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "feat/pair-painted-everywhere"
+      ],
+      "evidence": "Claim card for draft PR #913, added 2026-12-20 in opera cure push. Liz 2026-12-20 18:43 CST: flat unapproved pair still on case page after #775 strip swap; painted poses everywhere, flat rig + halo deleted, home Map Games collage shows painted Holmes & Watson. Draft, ready for review only, not merge-ready. Live in-game proof owed post-merge/deploy.",
+      "v1": {
+        "index": 88,
+        "id": "firefox-claim-913",
+        "title": "firefox: build #913 painted pair on every surface + home collage pair",
         "dep": ""
       }
     }
