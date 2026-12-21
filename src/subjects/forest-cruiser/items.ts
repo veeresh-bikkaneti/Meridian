@@ -189,7 +189,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "You stand 50 feet from a trunk. A clinometer sighting to the top reads 45 degrees, and your eyes are 5 feet above the ground. How tall is the tree, in feet?",
-      choices: ["55 feet", "45 feet", "60 feet"],
+      choices: ["55 feet", "45 feet", "60 feet", "50 feet"],
       correct: "55 feet",
       value: 55,
       derivation:

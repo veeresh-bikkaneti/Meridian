@@ -13,9 +13,6 @@ import socialStudiesStillUrl from "./social-studies-still.webp";
 import journalsVideoUrl from "./journals-film.mp4";
 import journalsPosterUrl from "./journals-poster.webp";
 import journalsStillUrl from "../home-v5/journal-tree.webp";
-import mentalMathVideoUrl from "./mental-math-film.mp4";
-import mentalMathPosterUrl from "./mental-math-poster.webp";
-import mentalMathStillUrl from "./mental-math-still.webp";
 import soilLabVideoUrl from "./soil-lab-film.mp4";
 import soilLabPosterUrl from "./soil-lab-poster.webp";
 import soilLabStillUrl from "./soil-lab-still.webp";
@@ -71,7 +68,10 @@ import globeStillUrl from "../home-v5/globe-fallback.webp";
  * (src/subjects/shared/GkGlobeOverlay.tsx) — the same recipe the
  * home hero uses over its mountain painting.
  *
- * The six dark subjects (Mental Math and the five Envirothon
+ * The five dark Envirothon stations (Mental Math's film/still are
+ * deferred to its flip PR: its "Coming soon" card is already
+ * visible on prod, so wiring its art here would leak dark work
+ * onto a live surface — rock P1, PR #916). The stations
  * stations) carry films in the same pattern, owner order
  * 2026-12-20 ("The newly added cards dont have motion
  * animations like the others"): original line-craft scenes
@@ -111,7 +111,6 @@ export const SUBJECT_CARD_MEDIA: Record<
     posterUrl: journalsPosterUrl,
     stillUrl: journalsStillUrl,
   },
-  "mental-math": { videoUrl: mentalMathVideoUrl, posterUrl: mentalMathPosterUrl, stillUrl: mentalMathStillUrl },
   "soil-lab": { videoUrl: soilLabVideoUrl, posterUrl: soilLabPosterUrl, stillUrl: soilLabStillUrl },
   "water-watershed": { videoUrl: waterWatershedVideoUrl, posterUrl: waterWatershedPosterUrl, stillUrl: waterWatershedStillUrl },
   "forest-cruiser": { videoUrl: forestCruiserVideoUrl, posterUrl: forestCruiserPosterUrl, stillUrl: forestCruiserStillUrl },
@@ -123,7 +122,10 @@ export const SUBJECT_CARD_MEDIA: Record<
  *  the film cards, and the whole picture for general knowledge. */
 export const SUBJECT_CARD_STILLS: Record<string, string> = {
   math: mathStillUrl,
-  "mental-math": mentalMathStillUrl,
+  // Mental Math stands on math's bridge still as a placeholder: its
+  // "Coming soon" card is visible on prod while dark, so its own
+  // still/film land only in the flip PR (rock P1, PR #916).
+  "mental-math": mathStillUrl,
   "soil-lab": soilLabStillUrl,
   "water-watershed": waterWatershedStillUrl,
   "forest-cruiser": forestCruiserStillUrl,

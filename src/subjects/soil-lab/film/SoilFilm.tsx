@@ -6,6 +6,7 @@
  * size is a field mark. Lazy chunk via case config.
  */
 import "./film.css";
+import { FieldPlate } from "../../kit/FieldPlate.tsx";
 import textureFeel from "./plates/texture-feel.webp";
 import triangleDrag from "./plates/triangle-drag.webp";
 import triangleRead from "./plates/triangle-read.webp";
@@ -44,11 +45,5 @@ export function SoilFilm({ itemId, labelSetup, labelSolved, phase, reduced }: {
   itemId: string; labelSetup: string; labelSolved: string;
   phase: "setup" | "solved"; reduced: boolean;
 }): React.ReactElement | null {
-  const src = PLATES[itemId];
-  if (!src) return null;
-  return (
-    <img src={src} alt={phase === "solved" ? labelSolved : labelSetup}
-      width={640} height={380} loading="lazy"
-      className={`slf-film${phase === "solved" ? " slf-solved" : ""}${reduced ? " slf-reduced" : ""}`} />
-  );
+  return <FieldPlate src={PLATES[itemId]} labelSetup={labelSetup} labelSolved={labelSolved} phase={phase} reduced={reduced} classPrefix="slf" />;
 }

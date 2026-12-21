@@ -19,3 +19,16 @@ facts; facts below are general field natural history.
 - Competition format context (five stations, oral presentation):
   NCF-Envirothon rules, envirothon.org — cited as format facts
   only, never as content.
+
+## Primary source URLs (verified reachable 2026-12-21)
+
+- US Fish & Wildlife Service — habitat, endangered vs threatened,
+  conservation: https://www.fws.gov/ and
+  https://www.fws.gov/program/endangered-species
+- USDA Forest Service — forest/wildlife habitat, succession,
+  riparian buffers: https://www.fs.usda.gov/
+- NCF-Envirothon — competition format/objectives context only,
+  never copied content: https://envirothon.org/
+- USDA-NRCS (nrcs.usda.gov) and USGS (usgs.gov) — soils/water/
+  track-and-sign guidance; bot-blocked to scripted checks
+  (HTTP 403), cited by domain pending educator URL pinning.

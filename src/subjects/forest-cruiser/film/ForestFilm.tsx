@@ -6,6 +6,7 @@
  * size is a field mark. Lazy chunk via case config.
  */
 import "./film.css";
+import { FieldPlate } from "../../kit/FieldPlate.tsx";
 import dbhTapeAround from "./plates/dbh-tape-around.webp";
 import spacingRow from "./plates/spacing-row.webp";
 import spacingSquare from "./plates/spacing-square.webp";
@@ -44,11 +45,5 @@ export function ForestFilm({ itemId, labelSetup, labelSolved, phase, reduced }: 
   itemId: string; labelSetup: string; labelSolved: string;
   phase: "setup" | "solved"; reduced: boolean;
 }): React.ReactElement | null {
-  const src = PLATES[itemId];
-  if (!src) return null;
-  return (
-    <img src={src} alt={phase === "solved" ? labelSolved : labelSetup}
-      width={640} height={380} loading="lazy"
-      className={`fcf-film${phase === "solved" ? " fcf-solved" : ""}${reduced ? " fcf-reduced" : ""}`} />
-  );
+  return <FieldPlate src={PLATES[itemId]} labelSetup={labelSetup} labelSolved={labelSolved} phase={phase} reduced={reduced} classPrefix="fcf" />;
 }

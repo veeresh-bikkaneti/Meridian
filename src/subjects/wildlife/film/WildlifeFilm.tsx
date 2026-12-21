@@ -10,6 +10,7 @@
  * Lazy chunk via the case config, never the entry.
  */
 import "./film.css";
+import { FieldPlate } from "../../kit/FieldPlate.tsx";
 import type { WildlifeFilmDescription } from "../scenes.ts";
 import handPrint from "./plates/hand-print.webp";
 import pellets from "./plates/pellets.webp";
@@ -49,16 +50,9 @@ export function WildlifeFilm({
   description: WildlifeFilmDescription;
   phase: "setup" | "solved";
   reduced: boolean;
-}): React.ReactElement {
-  const label = phase === "solved" ? description.labelSolved : description.labelSetup;
+}): React.ReactElement | null {
   return (
-    <img
-      src={PLATES[description.scene]}
-      alt={label}
-      width={640}
-      height={380}
-      loading="lazy"
-      className={`wf-film${phase === "solved" ? " wf-solved" : ""}${reduced ? " wf-reduced" : ""}`}
-    />
+    <FieldPlate src={PLATES[description.scene]} labelSetup={description.labelSetup}
+      labelSolved={description.labelSolved} phase={phase} reduced={reduced} classPrefix="wf" />
   );
 }

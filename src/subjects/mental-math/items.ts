@@ -188,13 +188,13 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
     useElsewhere: ["shopping: eleven of anything, priced in your head at the stall"],
     answer: {
       prompt: "What is 35 × 11? Split 35 apart and add its digits in the middle.",
-      choices: ["385", "350", "3,155"],
+      choices: ["385", "350", "3,155", "375"],
       correct: "385",
       value: 385,
       derivation: "Split 3 and 5; the middle is 3 + 5 = 8, so the answer reads 385.",
       followUp: {
         prompt: "What is 68 × 11? Split 68 apart and add its digits in the middle.",
-        choices: ["748", "648", "680"],
+        choices: ["748", "648", "680", "738"],
         correct: "748",
         value: 748,
         derivation:
@@ -216,13 +216,13 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
     useElsewhere: ["cooking: scaling a recipe by five or twenty-five servings in your head"],
     answer: {
       prompt: "What is 48 × 5? Halve 48 first, then multiply by ten.",
-      choices: ["240", "24", "480"],
+      choices: ["240", "24", "480", "2,400"],
       correct: "240",
       value: 240,
       derivation: "Halve 48 to 24, then times ten: 24 × 10 = 240.",
       followUp: {
         prompt: "What is 36 × 25? Quarter 36 first, then multiply by a hundred.",
-        choices: ["900", "1,800", "90"],
+        choices: ["900", "1,800", "90", "3,600"],
         correct: "900",
         value: 900,
         derivation: "Quarter 36 by halving twice: 36 to 18 to 9, then times a hundred: 900.",
@@ -243,13 +243,13 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
     useElsewhere: ["building: square areas ending in five, read off before measuring"],
     answer: {
       prompt: "What is 65 × 65? Multiply the front digit by its next-door neighbour, then land the tail.",
-      choices: ["4,225", "3,625", "425"],
+      choices: ["4,225", "3,625", "425", "4,825"],
       correct: "4,225",
       value: 4225,
       derivation: "The tens digit 6 meets its neighbour 7: 6 × 7 = 42, then the tail 25 gives 4,225.",
       followUp: {
         prompt: "What is 85 × 85? Multiply the front digit by its next-door neighbour, then land the tail.",
-        choices: ["7,225", "6,425", "725"],
+        choices: ["7,225", "6,425", "725", "8,025"],
         correct: "7,225",
         value: 7225,
         derivation: "The tens digit 8 meets its neighbour 9: 8 × 9 = 72, then the tail 25 gives 7,225.",

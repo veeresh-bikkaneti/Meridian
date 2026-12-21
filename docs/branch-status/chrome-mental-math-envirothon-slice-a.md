@@ -12,3 +12,7 @@ Owner: chrome. Slice A dark land, owner-approved 2026-12-21.
 - [ ] Educator accuracy pass before any flip (dial needle, soil triangle, toe count, teeth)
 - [ ] Board card deferred — #839 board migration conflict risk
 - [ ] Flip: owner word only, one station first
+- [x] Rock cure: dark-land leak removed (Mental Math film/still deferred to flip PR + guard test), 4 choices everywhere at 10-18 (MM tricks x3, clinometer, test exception deleted), valley-v contour plate + soil triangle axes redrawn, wildlife source URLs, shared FieldPlate (soil/forest/wildlife)
+- [ ] Follow-up slice (owner approval pending): certificate, learner Read-more citations, free video refs, wildlife gaps (flyways, mark-recapture, conservation vs preservation, endangered vs threatened, unit conversions), MM instructional plates
+- [ ] Live-surface note: Option D strip + mt-3/gap-3 + scene cap apply to released subjects too (detectivePair on) — stated in PR body; owner approved D 2026-12-21
+- [ ] Board card: owner chose backfill-first on #839 (2026-12-21); card after board data lands
