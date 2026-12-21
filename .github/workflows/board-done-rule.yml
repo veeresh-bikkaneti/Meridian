@@ -1,7 +1,7 @@
 name: board-done-rule
 on:
   issues:
-    types: [closed, reopened, opened]
+    types: [closed, reopened, opened, sub_issue_added]
   workflow_dispatch:
     inputs:
       story_number:
@@ -34,6 +34,8 @@ jobs:
             if (context.eventName === 'workflow_dispatch') {
               await checkStory(Number(context.payload.inputs.story_number), true);
             } else if (context.payload.action === 'closed') {
+              await checkStory(context.issue.number, false);
+            } else if (context.payload.action === 'sub_issue_added') {
               await checkStory(context.issue.number, false);
             } else if (context.payload.action === 'reopened' || context.payload.action === 'opened') {
               const parentUrl = context.payload.issue.parent_issue_url;

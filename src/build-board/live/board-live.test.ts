@@ -55,4 +55,5 @@ test("state:active label alone cannot jump; strict snapshot sabotage",()=>{
  assert.throws(()=>parseSnapshot({...base,issues:[{...iss(1,["story"]),assignees:[7]}]}),ContractError);
  assert.throws(()=>parseSnapshot({...base,issues:[{...iss(1,["story"]),parent:"1"}]}),ContractError);
  assert.throws(()=>parseSnapshot({...base,fetchedAt:new Date(Date.now()+864e5).toISOString()}),ContractError);
- assert.throws(()=>parseSnapshot({...base,pulls:[{number:1,title:"t",draft:"yes",htmlUrl:"u",head:"h",labels:[]}]}),ContractError);});
+ assert.throws(()=>parseSnapshot({...base,pulls:[{number:1,title:"t",draft:"yes",htmlUrl:"u",head:"h",labels:[]}]}),ContractError);
+ assert.throws(()=>parseSnapshot({fetchedAt:base.fetchedAt,issues:base.issues}),ContractError);});

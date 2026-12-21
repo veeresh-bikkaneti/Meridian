@@ -51,6 +51,6 @@ function validPull(v:unknown):Pull{
  return p;
 }
 export function parseSnapshot(data:unknown):Snapshot{
- const d=data as Raw;if(!d||!Array.isArray(d.issues)||typeof d.fetchedAt!=="string"||Number.isNaN(Date.parse(d.fetchedAt))||Date.parse(d.fetchedAt)>Date.now()+300000)throw new ContractError("snapshot shape");
- return{issues:d.issues.map(validIssue),pulls:Array.isArray(d.pulls)?d.pulls.map(validPull):[],fetchedAt:d.fetchedAt};
+ const d=data as Raw;if(!d||!Array.isArray(d.issues)||!Array.isArray(d.pulls)||typeof d.fetchedAt!=="string"||Number.isNaN(Date.parse(d.fetchedAt))||Date.parse(d.fetchedAt)>Date.now()+300000)throw new ContractError("snapshot shape");
+ return{issues:d.issues.map(validIssue),pulls:(d.pulls as unknown[]).map(validPull),fetchedAt:d.fetchedAt};
 }
