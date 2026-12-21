@@ -610,12 +610,13 @@
       "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the firefox prefix and owner, so build ownership is visible on /kanban and /board. Claim story registers the firefox seat for the Azure board rules (claim-before-build).",
       "prompts": [],
       "subtasks": [
-        "firefox-builds.claim-741"
+        "firefox-builds.claim-741",
+        "firefox-builds.claim-775"
       ],
       "rollup": {
         "col": "In progress",
         "done": 0,
-        "total": 1
+        "total": 2
       }
     }
   ],
@@ -4954,6 +4955,43 @@
         "index": 86,
         "id": "firefox-claim-741",
         "title": "firefox: build/cure #741 Holmes/Watson pair (FW-09.10)",
+        "dep": ""
+      }
+    },
+    {
+      "id": "firefox-builds.claim-775",
+      "num": "TD-24.2",
+      "story": "firefox-builds",
+      "title": "firefox: build #775 detectivePair flag flip on",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "firefox",
+      "owns": [
+        "firefox"
+      ],
+      "ownsStatus": "owned",
+      "ownsNote": "[firefox] building (scrum pick/own, Liz board transparency)",
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word. Never Done before #775 merges.",
+      "prs": [
+        {
+          "number": 775,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/775"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        "feat/pair-flag-on"
+      ],
+      "evidence": "Claim card for draft PR #775, added 2026-12-20. Liz tap 2026-12-20 12:45 CST flip pair ON; #741 merged dark 5f9f85e1. detectivePair false->true in public/flags.json only; draft, ready for review only, not merge-ready.",
+      "v1": {
+        "index": 87,
+        "id": "firefox-claim-775",
+        "title": "firefox: build #775 detectivePair flag flip on",
         "dep": ""
       }
     }
