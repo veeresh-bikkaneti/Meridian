@@ -55,7 +55,6 @@ import {
 } from "@/game/loop/detective/detective-degradation";
 import { createCelebrationLinePlayer } from "@/components/ui/summary-celebration-line";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { isEnabled } from "@/lib/flags";
 import {
   EDITION_LABELS,
 } from "@/game/session-constants";
@@ -194,7 +193,7 @@ export function SummaryDetectiveCelebration(props: {
       >
         <div className="detective-celebrate-holmes">
           <div className="detective-host-figure" data-detective="holmes">
-            <HolmesRig pose={poses.holmes} facing="right" speaking={speaking} halo={isEnabled("hostsStaging")} />
+            <HolmesRig pose={poses.holmes} facing="right" speaking={speaking} />
           </div>
         </div>
         <div
@@ -204,7 +203,7 @@ export function SummaryDetectiveCelebration(props: {
           }}
         >
           <div className="detective-host-figure" data-detective="watson">
-            <WatsonRig pose={poses.watson} facing="left" speaking={false} halo={isEnabled("hostsStaging")} />
+            <WatsonRig pose={poses.watson} facing="left" speaking={false} />
           </div>
         </div>
         {animated && step === "high-five" ? (

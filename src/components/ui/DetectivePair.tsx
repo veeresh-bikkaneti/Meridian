@@ -21,7 +21,6 @@ export interface HolmesRigProps {
   facing?: DetectiveFacing;
   speaking?: boolean;
   mouthPulse?: number;
-  halo?: boolean;
   rig?: CharacterRig;
   motion?: PairMotion;
 }
@@ -30,7 +29,6 @@ export interface WatsonRigProps {
   facing?: DetectiveFacing;
   speaking?: boolean;
   mouthPulse?: number;
-  halo?: boolean;
   rig?: CharacterRig;
   motion?: PairMotion;
 }
@@ -61,9 +59,9 @@ function motionFor(pose: string, speaking: boolean, motion?: PairMotion): PairMo
   return "idle";
 }
 
-function Figure({ who, pose, facing, speaking, motion, halo }: {
+function Figure({ who, pose, facing, speaking, motion }: {
   who: "holmes" | "watson"; pose: string; facing: DetectiveFacing;
-  speaking: boolean; motion?: PairMotion; halo?: boolean;
+  speaking: boolean; motion?: PairMotion;
 }): ReactElement {
   // Painted poses face the player; facing flips the whole figure
   // (Holmes base right, Watson base left, as the rig shipped).
@@ -76,7 +74,6 @@ function Figure({ who, pose, facing, speaking, motion, halo }: {
       aria-hidden="true"
       style={flip ? { transform: "scaleX(-1)" } : undefined}
     >
-      {halo ? <span className="pair-halo" data-halo="true" /> : null}
       <img
         className={`pair-figure pair-figure-${who}`}
         src={`${PAIR_ASSET_BASE}pair-${who}.webp`}
@@ -87,9 +84,9 @@ function Figure({ who, pose, facing, speaking, motion, halo }: {
     </span>
   );
 }
-export function HolmesRig({ pose, facing = "right", speaking = false, motion, halo }: HolmesRigProps): ReactElement {
-  return <Figure who="holmes" pose={pose} facing={facing} speaking={speaking} motion={motion} halo={halo} />;
+export function HolmesRig({ pose, facing = "right", speaking = false, motion }: HolmesRigProps): ReactElement {
+  return <Figure who="holmes" pose={pose} facing={facing} speaking={speaking} motion={motion} />;
 }
-export function WatsonRig({ pose, facing = "right", speaking = false, motion, halo }: WatsonRigProps): ReactElement {
-  return <Figure who="watson" pose={pose} facing={facing} speaking={speaking} motion={motion} halo={halo} />;
+export function WatsonRig({ pose, facing = "right", speaking = false, motion }: WatsonRigProps): ReactElement {
+  return <Figure who="watson" pose={pose} facing={facing} speaking={speaking} motion={motion} />;
 }

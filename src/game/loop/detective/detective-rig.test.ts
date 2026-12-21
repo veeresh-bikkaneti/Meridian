@@ -143,10 +143,10 @@ test("speaking bobs the whole figure via the speaking class only", () => {
   assert.ok(!renderWatson("read", "right", false).includes("detective-speaking"), "silent Watson has no bob class");
 });
 
-test("halo renders only when staging asks for it", () => {
-  const withHalo = renderToString(createElement(HolmesRig, { pose: "dock", halo: true }));
-  assert.ok(withHalo.includes('data-halo="true"'), "halo present when asked");
-  assert.ok(!renderHolmes("dock", "right").includes("data-halo"), "no halo by default");
+test("figures carry no backdrop (owner ruling 2026-12-20: bg invisible)", () => {
+  assert.ok(!renderHolmes("dock", "right").includes("data-halo"), "Holmes has no halo");
+  assert.ok(!renderWatson("station-idle", "right").includes("data-halo"), "Watson has no halo");
+  assert.ok(!renderHolmes("dock", "right").includes("pair-halo"), "no halo element");
 });
 
 test("size budget: both figures' markup is at most 15 KB gz combined", () => {

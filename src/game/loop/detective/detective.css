@@ -426,7 +426,7 @@
 /* All staging rules are scoped under .detective-staging-on or the
    bench's own classes, which only render when the hostsStaging flag
    is on. Flag off, none of this renders and the pair renders its
-   pre-A rigs (the halo is gated in DetectivePair.tsx, cure C5) —
+   pre-A rigs (figures carry no backdrop, owner ruling 2026-12-20) —
    not literally the old layout in every respect: two accepted
    permanent deltas apply in BOTH modes (the restored 70 px dock
    alias, and the LoopScreen host mount order), disclosed in
@@ -726,7 +726,6 @@
 .detective-bench-figure .pair-drawing { height: 128px; width: 86px; }
 .pair-drawing .pair-figure-holmes { height: 100%; }
 .pair-drawing .pair-figure-watson { height: 75%; }
-.pair-halo { position: absolute; inset: 6% 16%; border-radius: 50%; background: rgb(255 215 106 / 0.28); pointer-events: none; }
 
 @keyframes detective-breath { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
 @keyframes detective-walk-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.6px); } }

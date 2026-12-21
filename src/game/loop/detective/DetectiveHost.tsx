@@ -1712,7 +1712,6 @@ export default function DetectiveHost(
           pose={view.holmes.pose}
           facing="right"
           speaking={speakingWho === "holmes"}
-          halo={stagingOn}
         />
       </div>
     ) : null;
@@ -1728,7 +1727,6 @@ export default function DetectiveHost(
           }
           facing="left"
           speaking={speakingWho === "watson"}
-          halo={stagingOn}
         />
       </div>
     ) : null;
@@ -1916,7 +1914,6 @@ export default function DetectiveHost(
           pose={walking ? "walk" : view.holmes.pose}
           facing="right"
           speaking={speakingWho === "holmes"}
-          halo={stagingOn}
         />
       </div>
     </div>
@@ -2446,10 +2443,10 @@ export default function DetectiveHost(
                   the speaker. */}
               {/* Owner reference order: Holmes left, Watson right. */}
               <div className="detective-bench-figure" data-bench="holmes" data-detective="holmes">
-                <HolmesRig pose="dock" facing="right" speaking={speakingWho === "holmes"} halo={stagingOn} />
+                <HolmesRig pose="dock" facing="right" speaking={speakingWho === "holmes"} />
               </div>
               <div className="detective-bench-figure" data-bench="watson" data-detective="watson">
-                <WatsonRig pose="station-idle" facing="left" speaking={speakingWho === "watson"} halo={stagingOn} />
+                <WatsonRig pose="station-idle" facing="left" speaking={speakingWho === "watson"} />
               </div>
             </>
           ) : null}
