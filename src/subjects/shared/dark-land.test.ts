@@ -1,5 +1,5 @@
 /**
- * Dark-land leak guard (rock P1, PR #916): a subject whose
+ * Dark-land leak guard: a subject whose
  * "Coming soon" card is already visible on prod (planned but
  * unreleased — Mental Math) must not gain new card art/film in a
  * dark-land PR; that art lands in the flip PR only. Negative

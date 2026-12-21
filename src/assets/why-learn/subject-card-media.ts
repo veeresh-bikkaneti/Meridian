@@ -68,21 +68,20 @@ import globeStillUrl from "../home-v5/globe-fallback.webp";
  * (src/subjects/shared/GkGlobeOverlay.tsx) — the same recipe the
  * home hero uses over its mountain painting.
  *
- * The five dark Envirothon stations (Mental Math's film/still are
- * deferred to its flip PR: its "Coming soon" card is already
- * visible on prod, so wiring its art here would leak dark work
- * onto a live surface — rock P1, PR #916). The stations
- * stations) carry films in the same pattern, owner order
- * 2026-12-20 ("The newly added cards dont have motion
- * animations like the others"): original line-craft scenes
- * rendered locally, each animating its own still with
- * visible periodic motion (abacus beads slide, a worm
- * travels the soil layers, a fish jumps the watershed, a
- * rabbit hops the meadow), 640x360, 4.0 s, audio stripped,
+ * The five dark Envirothon stations carry films in the same
+ * pattern, owner order 2026-12-20 ("The newly added cards dont
+ * have motion animations like the others"): original line-craft
+ * scenes rendered locally, each animating its own still with
+ * visible periodic motion (a worm travels the soil layers, a
+ * fish jumps the watershed, a rabbit hops the meadow),
+ * 640x360, 4.0 s, audio stripped,
  * seamless by construction (every motion is periodic, so
  * the loop point needs no crossfade), 79-157 KB. Their
  * cards stay dark until each subject's release flip; the
- * media rides this lazy module, never the entry.
+ * media rides this lazy module, never the entry. Mental Math
+ * has no entry here: its "Coming soon" card is already visible
+ * on prod, so its film/still land only in its flip PR — wiring
+ * them now would leak dark work onto a live surface.
  *
  * Content rules, the why-learn-art.ts checklist: all art is original
  * work generated for this page; no TV-show imagery, characters,
@@ -124,7 +123,7 @@ export const SUBJECT_CARD_STILLS: Record<string, string> = {
   math: mathStillUrl,
   // Mental Math stands on math's bridge still as a placeholder: its
   // "Coming soon" card is visible on prod while dark, so its own
-  // still/film land only in the flip PR (rock P1, PR #916).
+  // still/film land only in the flip PR.
   "mental-math": mathStillUrl,
   "soil-lab": soilLabStillUrl,
   "water-watershed": waterWatershedStillUrl,

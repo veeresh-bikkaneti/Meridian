@@ -94,6 +94,22 @@ it("validator rejects a record whose lead carries an internal Fit: note (PT-2)",
   );
 });
 
+it("validator rejects a correct that disagrees with its value", () => {
+  const crosswise = MENTAL_MATH_RECORDS.find(
+    (r) => r.id === "mental-math:tricks:crosswise",
+  );
+  assert.ok(crosswise);
+  const mutated = {
+    ...crosswise,
+    answer: { ...crosswise.answer, correct: "1045", choices: ["1135", "1045", "1035", "935"] },
+  };
+  assert.throws(
+    () => validateMentalMathRecords([mutated]),
+    (error: unknown) =>
+      error instanceof Error && error.message.includes("does not match value 1035"),
+  );
+});
+
 it("records sit in pack order per band (6 / 7 / 5 after the coursework wave)", () => {
   for (const band of BANDS) {
     assert.deepEqual(
@@ -117,7 +133,35 @@ it("each answer recomputes from its rule (nothing copied)", () => {
     "mental-math:tricks:halve-it-ten-it": [(48 / 2) * 10, "240", (36 / 2 / 2) * 100, "900"],
     "mental-math:tricks:ends-in-five": [6 * 7 * 100 + 25, "4,225", 8 * 9 * 100 + 25, "7,225"],
     "mental-math:tricks:any-base-either-side": [98 * 97, "9,506", 1006 * 1007, "1,013,042"],
+    "mental-math:tricks:make-nine": [10 * 7 - 7, "63", 10 * 8 - 8, "72"],
+    "mental-math:tricks:double-double": [13 * 2 * 2, "52", 17 * 2 * 2, "68"],
+    "mental-math:tricks:friend-of-a-hundred": [100 - 37, "63", 100 - 58, "42"],
+    "mental-math:tricks:almost-a-hundred": [100 * 46 - 46, "4554", 100 * 37 - 37, "3663"],
+    "mental-math:tricks:near-the-base": [
+      (97 - 4) * 100 + 3 * 4, "9312", (98 - 3) * 100 + 2 * 3, "9506",
+    ],
+    // Digit-sum: the numeric value is the digit sum itself; the
+    // displayed correct states that sum with its verdict.
+    "mental-math:tricks:digit-sum-detective": [
+      4 + 7 + 3 + 1, "Yes — the digit sum is 15, a multiple of 3",
+      4 + 7 + 3 + 1, "No — the digit sum is 15, not a multiple of 9",
+    ],
+    "mental-math:tricks:crosswise": [
+      2 * 4 * 100 + (2 * 5 + 3 * 4) * 10 + 3 * 5, "1035",
+      3 * 5 * 100 + (3 * 6 + 4 * 5) * 10 + 4 * 6, "1904",
+    ],
+    "mental-math:tricks:square-near-a-hundred": [
+      (98 - 2) * 100 + 2 * 2, "9604", (103 + 3) * 100 + 3 * 3, "10609",
+    ],
+    "mental-math:tricks:percent-swap": [(50 / 100) * 8, "4", (25 / 100) * 16, "4"],
   };
+  // Every record recomputes here except prove-it-race-it, whose
+  // expansion answer carries no numeric value (checked below) — a
+  // new record cannot slip in without a recomputation entry.
+  assert.deepEqual(
+    [...Object.keys(recompute), "mental-math:tricks:prove-it-race-it"].sort(),
+    [...MENTAL_MATH_IDS].sort(),
+  );
   for (const [id, [value, shown, followValue, followShown]] of Object.entries(recompute)) {
     const entry = answerFor(id);
     assert.ok(entry, id);
@@ -140,6 +184,23 @@ it("each answer recomputes from its rule (nothing copied)", () => {
   assert.ok(Math.abs(160 - truth) / truth < 0.1, "160 must score in the race band");
   assert.ok(Math.abs(120 - truth) / truth > 0.1, "120 must miss the race band");
   assert.ok(Math.abs(200 - truth) / truth > 0.1, "200 must miss the race band");
+});
+
+it("choice count by band: 3 at 7-10, 4 at 10-18 and 18+ (number entry exempt)", () => {
+  const want: Record<string, number> = { "7-10": 3, "10-18": 4, "18+": 4 };
+  for (const record of MENTAL_MATH_RECORDS) {
+    for (const [round, answer] of [
+      ["main", record.answer],
+      ["followUp", record.answer.followUp],
+    ] as const) {
+      if (!answer || answer.kind === "number") continue;
+      assert.equal(
+        answer.choices.length,
+        want[record.group],
+        `${record.id} ${round} (${record.group})`,
+      );
+    }
+  }
 });
 
 it("Case 1 carries the two-zero round, so the both-zeros trigger has data", () => {

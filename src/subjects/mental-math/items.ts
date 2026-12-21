@@ -462,14 +462,27 @@ export const MENTAL_MATH_RECORDS: SubjectItem[] = [
     buildsOn: [],
     useElsewhere: ["games: checking whether a score shares evenly"],
     answer: {
-      prompt: "Can 4,731 be shared evenly among 3 friends with nothing left over?",
-      choices: ["Yes", "No"],
-      correct: "Yes",
+      prompt:
+        "Can 4,731 be shared evenly among 3 friends with nothing left over? Use the digit sum.",
+      choices: [
+        "No — the digit sum is 15, not a multiple of 3",
+        "Yes — the digit sum is 15, a multiple of 3",
+        "Yes — the digit sum is 18, a multiple of 3",
+        "No — the digit sum is 14, not a multiple of 3",
+      ],
+      correct: "Yes — the digit sum is 15, a multiple of 3",
+      value: 15,
       derivation: "Add the digits: 4 + 7 + 3 + 1 = 15, and 15 is a multiple of 3, so the whole number is too.",
       followUp: {
-        prompt: "Can 4,731 be shared evenly among 9 friends?",
-        choices: ["No", "Yes"],
-        correct: "No",
+        prompt: "Can 4,731 be shared evenly among 9 friends? Use the digit sum.",
+        choices: [
+          "Yes — the digit sum is 18, a multiple of 9",
+          "No — the digit sum is 14, not a multiple of 9",
+          "Yes — the digit sum is 15, a multiple of 9",
+          "No — the digit sum is 15, not a multiple of 9",
+        ],
+        correct: "No — the digit sum is 15, not a multiple of 9",
+        value: 15,
         derivation: "The digit sum is 15, which is not a multiple of 9, so nine friends cannot share it evenly.",
       },
     },

@@ -5,7 +5,6 @@
  * no labels/digits/choice text, tick scale/context where
  * size is a field mark. Lazy chunk via case config.
  */
-import "./film.css";
 import { FieldPlate } from "../../kit/FieldPlate.tsx";
 import dbhTapeAround from "./plates/dbh-tape-around.webp";
 import spacingRow from "./plates/spacing-row.webp";

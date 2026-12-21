@@ -146,8 +146,11 @@ export default function SubjectDetectiveHost(
   }, [player, props]);
 
   // Solve celebration: expand so the pair is seen celebrating.
+  // Advancing to the next unsolved item collapses the strip
+  // again, so it never stays expanded for the rest of the
+  // session; a manual toggle between signal changes is kept.
   useEffect(() => {
-    if (props.solved || props.finished) setExpanded(true);
+    setExpanded(props.solved || props.finished);
   }, [props.solved, props.finished]);
 
   if (!pairOn) return null;
