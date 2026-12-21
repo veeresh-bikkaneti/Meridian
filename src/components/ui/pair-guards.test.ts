@@ -3523,18 +3523,20 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
 
 describe("pair guards", () => {
   const css = read("../../game/loop/detective/detective.css");
-  it("walk cycle swings legs, bends knees, plants feet", () => {
-    for (const k of ["pair-leg-swing", "pair-knee", "pair-foot", "pair-arm-swing", "pair-host-walk-in"]) {
+  it("walk cycle bobs the painted figure, feet planted", () => {
+    for (const k of ["detective-walk-bob", "pair-host-walk-in"]) {
       assert.ok(css.includes(k), k);
     }
-    assert.ok(css.includes('.pair-motion-walk [data-part="leg-front"] { animation: pair-leg-swing'), "leg-front actually swings");
+    assert.ok(css.includes(".pair-motion-walk .pair-figure { animation: detective-walk-bob"), "walk actually bobs the figure");
+    assert.ok(!css.includes("data-part"), "no flat-rig part selectors remain");
   });
   it("reduced motion stills pair and walk-in", () => {
-    assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\.pair-drawing, \.pair-drawing \[data-part\]/);
+    assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\.pair-drawing \.pair-figure \{ animation: none !important; \}/);
     assert.ok(css.includes(".pair-host .pair-host-figures { animation: none !important; }"));
   });
-  it("mouth closes in pause keyframes", () => {
-    assert.ok(css.includes("scaleY(0.12)"));
+  it("speaking bobs the whole painted figure, no mouth part", () => {
+    assert.ok(css.includes(".detective-speaking .pair-figure { animation: detective-speak-bob"), "speaking bob wired");
+    assert.ok(!css.includes("detective-mouth"), "flat-rig mouth animation deleted");
   });
   it("expedition strip gated, reserved, tap-through, one summary pair", () => {
     const play = read("../play-loaded.tsx");
@@ -3555,35 +3557,32 @@ describe("pair guards", () => {
     assert.ok(card.includes("bottom-[calc(176px+"), "dismissed Next pill clears strip band");
   });
   it("pair motion finite <5s, chip and aim dock lift by measured strip (edge addendum P1)", () => {
-    // EVERY animation in the pair stylesheet (legacy rig, bench,
+    // EVERY animation in the pair stylesheet (painted figures, bench,
     // cups, spark, replay cue, pair-motion-*) is finite <5s total
     // incl. delay — parsed, so multiline/longhand/reorder cannot
     // evade it (addendum P1.1 + P1.3).
     const rules = parseCssRules(css);
     const animated = assertFiniteCss(css);
-    assert.ok(animated >= 30, `guard actually saw animations (${animated})`);
-    // Clap: the winning animation declaration for each arm part
-    // (specificity, then source order) must be none — the legacy
-    // Watson clap rule outranked the old animation:none.
-    for (const who of ["holmes", "watson"]) {
-      for (const part of ["arm-front", "arm-back"]) {
-        let winner: { spec: number; order: number; value: string } | null = null;
-        for (const rule of rules) {
-          const value = rule.decls.get("animation");
-          if (!value) continue;
-          for (const sel of rule.selectors) {
-            if (!sel.includes("detective-pose-clap") || !sel.includes(`[data-part="${part}"]`)) continue;
-            if (sel.includes("detective-holmes") && who !== "holmes") continue;
-            if (sel.includes("detective-watson") && who !== "watson") continue;
-            const spec = specificity(sel);
-            if (!winner || spec > winner.spec || (spec === winner.spec && rule.order > winner.order)) {
-              winner = { spec, order: rule.order, value };
-            }
-          }
+    assert.ok(animated >= 15, `guard actually saw animations (${animated})`);
+    // Clap: a clapping figure carries pair-motion-jump AND
+    // detective-pose-clap; the winning animation declaration
+    // (specificity, then source order) must be the clap bob, so
+    // the celebrate clap step never reads as a jump.
+    let clapWinner: { spec: number; order: number; value: string } | null = null;
+    for (const rule of rules) {
+      const value = rule.decls.get("animation");
+      if (!value) continue;
+      for (const sel of rule.selectors) {
+        const applies = (sel.includes("detective-pose-clap") || sel.includes("pair-motion-jump"))
+          && sel.includes(".pair-figure");
+        if (!applies) continue;
+        const spec = specificity(sel);
+        if (!clapWinner || spec > clapWinner.spec || (spec === clapWinner.spec && rule.order > clapWinner.order)) {
+          clapWinner = { spec, order: rule.order, value };
         }
-        assert.equal(winner?.value, "none", `${who} clap ${part} winning animation`);
       }
     }
+    assert.ok(clapWinner?.value.startsWith("detective-walk-bob"), `clap winning animation (${clapWinner?.value})`);
     // Motion window + mute stop (addendum P1.1 chained paths).
     const hostSrc = read("./pair-host.tsx");
     assert.ok(hostSrc.includes("PAIR_MOTION_BUDGET_MS"), "4.8s motion budget wired");

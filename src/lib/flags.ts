@@ -84,8 +84,8 @@ export const FLAG_DEFAULTS: Record<FlagName, boolean> = {
   // the entry walk onto the map, and the gutter station. false =
   // the kill-switch: redeploy flags.json with hostsStaging false
   // and staging disappears — the pair renders its pre-A rigs (the
-  // makeover halo is gated by this flag in DetectivePair, cure C5,
-  // on every surface including the summary celebration). Two
+  // figures carry no backdrop on any surface, owner ruling
+  // 2026-12-20). Two
   // accepted permanent deltas apply in BOTH modes and are not
   // undone by the kill-switch: (1) Holmes's dock mute alias is the
   // restored full 70 px (PR A decision; PR C shipped a 44 px

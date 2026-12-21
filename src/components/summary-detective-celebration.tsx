@@ -8,8 +8,8 @@ import { useEffect, useRef, useState } from "react";
 // when the `detectivePair` flag is on, behind React.lazy, so the
 // flag-off game pays ~zero bundle cost for the pair and — stronger —
 // contains no pair DOM at all. The choreography reuses the shipped
-// celebration (the DetectivePair rigs, CELEBRATE_LAYOUT's high-five
-// contact arithmetic, detective.css's transform/opacity-only classes,
+// celebration (the DetectivePair painted figures, CELEBRATE_LAYOUT,
+// detective.css's transform/opacity-only classes,
 // and U8's dwell timings), driven by a small LOCAL driver below — the
 // GeoDetective loop's state machine and companion are never touched:
 // a per-case solve still celebrates inside LoopScreen exactly as
@@ -55,7 +55,6 @@ import {
 } from "@/game/loop/detective/detective-degradation";
 import { createCelebrationLinePlayer } from "@/components/ui/summary-celebration-line";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { isEnabled } from "@/lib/flags";
 import {
   EDITION_LABELS,
 } from "@/game/session-constants";
@@ -186,8 +185,7 @@ export function SummaryDetectiveCelebration(props: {
       data-celebration={playing ? "active" : undefined}
     >
       {/* The pair, in the shipped celebrate cluster: Holmes at the
-          origin, Watson offset by CELEBRATE_LAYOUT so the high-five
-          step's raised hands meet palm-to-palm (HIGH_FIVE_CONTACT). */}
+          origin, Watson offset by CELEBRATE_LAYOUT, feet level. */}
       <div
         className="detective-host-celebrate"
         role="img"
@@ -195,7 +193,7 @@ export function SummaryDetectiveCelebration(props: {
       >
         <div className="detective-celebrate-holmes">
           <div className="detective-host-figure" data-detective="holmes">
-            <HolmesRig pose={poses.holmes} facing="right" speaking={speaking} halo={isEnabled("hostsStaging")} />
+            <HolmesRig pose={poses.holmes} facing="right" speaking={speaking} />
           </div>
         </div>
         <div
@@ -205,7 +203,7 @@ export function SummaryDetectiveCelebration(props: {
           }}
         >
           <div className="detective-host-figure" data-detective="watson">
-            <WatsonRig pose={poses.watson} facing="left" speaking={false} halo={isEnabled("hostsStaging")} />
+            <WatsonRig pose={poses.watson} facing="left" speaking={false} />
           </div>
         </div>
         {animated && step === "high-five" ? (

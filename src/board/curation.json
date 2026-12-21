@@ -49,10 +49,10 @@
               "sourceId": "detective-core/pair-art-sheets-and-endings",
               "slug": "pair-art-sheets-and-endings",
               "title": "New drawings of Holmes & Watson, and how each case ends",
-              "records": [741],
+              "records": [741, 913],
               "carriedStatus": "in-progress",
-              "phase": "Waiting for drawing approval",
-              "lineOverride": "Waiting for drawing approval"
+              "phase": "Painted pair on every screen, being checked",
+              "lineOverride": "Painted pair on every screen, being checked"
             },
             {
               "sourceId": "detective-core/holmes-follow-and-home-first-landing",

@@ -15,7 +15,7 @@ import { useEffect, useRef, useState } from "react";
 // with the count in frame), resolveSummaryCelebrationMode /
 // readConnectionSignals for the degradation matrix, the
 // meridian:celebration-open/close yield handshake while playing, and
-// the hostsStaging halo.
+// no backdrop behind the figures (owner ruling 2026-12-20).
 //
 // Why this is its own lazy component: LoopSessionSummary renders it
 // only when the `detectivePair` flag is on, behind React.lazy, so a
@@ -40,7 +40,6 @@ import {
 } from "@/game/loop/detective/detective-degradation";
 import { createCelebrationLinePlayer } from "@/components/ui/summary-celebration-line";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { isEnabled } from "@/lib/flags";
 import "@/game/loop/detective/detective.css";
 
 type CelebrateStep = "jump" | "high-five" | "clap" | "settle";
@@ -164,8 +163,7 @@ export default function LoopSummaryCelebration(props: {
       data-celebration={playing ? "active" : undefined}
     >
       {/* The pair, in the shipped celebrate cluster: Holmes at the
-          origin, Watson offset by CELEBRATE_LAYOUT so the high-five
-          step's raised hands meet palm-to-palm (HIGH_FIVE_CONTACT). */}
+          origin, Watson offset by CELEBRATE_LAYOUT, feet level. */}
       <div
         className="detective-host-celebrate"
         role="img"
@@ -173,7 +171,7 @@ export default function LoopSummaryCelebration(props: {
       >
         <div className="detective-celebrate-holmes">
           <div className="detective-host-figure" data-detective="holmes">
-            <HolmesRig pose={poses.holmes} facing="right" speaking={speaking} halo={isEnabled("hostsStaging")} />
+            <HolmesRig pose={poses.holmes} facing="right" speaking={speaking} />
           </div>
         </div>
         <div
@@ -183,7 +181,7 @@ export default function LoopSummaryCelebration(props: {
           }}
         >
           <div className="detective-host-figure" data-detective="watson">
-            <WatsonRig pose={poses.watson} facing="left" speaking={false} halo={isEnabled("hostsStaging")} />
+            <WatsonRig pose={poses.watson} facing="left" speaking={false} />
           </div>
         </div>
         {animated && step === "high-five" ? (

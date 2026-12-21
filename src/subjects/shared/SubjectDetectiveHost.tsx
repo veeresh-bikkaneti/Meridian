@@ -22,7 +22,7 @@
  *   GeoDetective's station, in plain page flow like its bookend
  *   strip: no walk-ins, no portals, pointer-events none so it can
  *   never cover the AnswerCard buttons. Staging follows
- *   hostsStaging exactly as the other hosts pass it (the halo prop).
+ *   No backdrop behind the figures (owner ruling 2026-12-20).
  *   Same pair for every age band. Reduced motion: detective.css's
  *   own reduced-motion block stills every rig animation — poses
  *   still change, motion does not; audio behaviour is unchanged.
@@ -154,7 +154,6 @@ export default function SubjectDetectiveHost(
           pose={poses.holmes as HolmesPose}
           facing="right"
           speaking={speaking === "holmes"}
-          halo={isEnabled("hostsStaging")}
         />
       </div>
       <div className="detective-host-figure" data-detective="watson">
@@ -162,7 +161,6 @@ export default function SubjectDetectiveHost(
           pose={poses.watson as WatsonPose}
           facing="left"
           speaking={speaking === "watson"}
-          halo={isEnabled("hostsStaging")}
         />
       </div>
     </div>

@@ -127,7 +127,7 @@ async function sampleEntryWalk(
               positions.push({ x, y });
             }
             const pose =
-              wrapper.querySelector("svg")?.getAttribute("data-pose") ??
+              wrapper.querySelector(".pair-drawing")?.getAttribute("data-pose") ??
               null;
             if (pose === "walk") sawWalk = true;
           }
@@ -340,17 +340,17 @@ for (const w of WIDTHS) {
       expect(sips.holmes?.name).toContain("detective-sip-holmes");
       expect(sips.watson?.name).toContain("detective-sip-watson");
       expect(sips.holmes?.duration).not.toBe(sips.watson?.duration);
-      // Watch glance: Holmes's bench arm runs the watch loop.
+      // Watch glance: Holmes's painted bench figure runs the watch loop.
       const watchName = await page.evaluate(() => {
-        const arm = document.querySelector(
-          '.detective-bench .detective-holmes [data-part="arm-front"]',
+        const figure = document.querySelector(
+          ".detective-bench .detective-holmes .pair-figure",
         );
-        return arm ? getComputedStyle(arm).animationName : null;
+        return figure ? getComputedStyle(figure).animationName : null;
       });
       expect(watchName).toContain("detective-bench-watch");
       // Bench figures are the bench size (~128 px).
       const benchHeights = await page.evaluate(() =>
-        Array.from(document.querySelectorAll(".detective-bench-figure svg")).map(
+        Array.from(document.querySelectorAll(".detective-bench-figure .pair-drawing")).map(
           (el) => Math.round(el.getBoundingClientRect().height),
         ),
       );
@@ -372,7 +372,7 @@ for (const w of WIDTHS) {
       // Watson alone at the gutter station, beside (never over) the card.
       const gutter = await page.evaluate(() => {
         const card = document.querySelector('article[aria-label^="Clue 1:"]');
-        const watson = document.querySelector('[data-detective="watson"] svg');
+        const watson = document.querySelector('[data-detective="watson"] .pair-figure');
         const station = document.querySelector(
           '[data-testid="detective-station"]',
         );
@@ -574,7 +574,7 @@ test("staging samples: Holmes-alone berth separation + FORCED anchor-null fallba
         stationLeft: station
           ? Math.round(station.getBoundingClientRect().left)
           : null,
-        watson: box('[data-detective="watson"] svg'),
+        watson: box('[data-detective="watson"] .pair-figure'),
         chip: box('[data-testid="detective-sound-chip"]'),
       };
     });
@@ -707,7 +707,7 @@ for (const w of WIDTHS) {
       const deadline = Date.now() + 45_000;
       while (Date.now() < deadline) {
         const s = await page.evaluate(() => {
-          const speaking = document.querySelector("svg.detective-speaking");
+          const speaking = document.querySelector(".detective-speaking");
           if (!speaking) return null;
           const benchFigure = speaking.closest("[data-bench]");
           return {
