@@ -89,7 +89,7 @@ const PairHost = lazy(() =>
   import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })),
 );
 import { RunSummaryCard } from "./run-summary";
-import { expeditionPairMoment } from "@/game/loop/detective/pair-scripts";
+import { expeditionPairMoment } from "@/game/loop";
 import { ShareButton } from "./ui/share-button";
 import { ReviewComplete } from "./review-complete";
 import { ClearedCelebrationDialog, type ClearedInfo } from "./cleared-celebration";

@@ -11,7 +11,7 @@
  * bench and celebrate geometry do not move. No pipe, ever.
  */
 import type { ReactElement } from "react";
-import type { HolmesPose, WatsonPose } from "@/game/loop/detective/detective-poses.ts";
+import type { HolmesPose, WatsonPose } from "@/game/loop";
 import type { CharacterRig } from "@/game/characters/contract.ts";
 import type { PairMotion } from "./pair-host-line.ts";
 

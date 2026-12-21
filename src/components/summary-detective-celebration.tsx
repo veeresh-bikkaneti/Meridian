@@ -43,16 +43,15 @@ import {
   HolmesRig,
   WatsonRig,
 } from "@/components/ui/DetectivePair";
-import { type HolmesPose, type WatsonPose } from "@/game/loop/detective/detective-poses.ts";
 import {
   CELEBRATE_JUMP_MS,
   CLAP_HOLD_MS,
   HIGH_FIVE_HOLD_MS,
-} from "@/game/loop/detective/detective-state";
-import {
   readConnectionSignals,
   resolveSummaryCelebrationMode,
-} from "@/game/loop/detective/detective-degradation";
+  type HolmesPose,
+  type WatsonPose,
+} from "@/game/loop";
 import { createCelebrationLinePlayer } from "@/components/ui/summary-celebration-line";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import {
@@ -61,7 +60,7 @@ import {
 import {
   type SessionSummary,
 } from "@/game/session";
-import "@/game/loop/detective/detective.css";
+import "@/assets/detective.css";
 
 type CelebrateStep = "jump" | "high-five" | "clap" | "settle";
 

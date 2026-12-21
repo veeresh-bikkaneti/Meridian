@@ -55,12 +55,13 @@ import {
   HolmesRig,
   WatsonRig,
 } from "@/components/ui/DetectivePair";
-import { type HolmesPose, type WatsonPose } from "@/game/loop/detective/detective-poses.ts";
 import {
   createDetectiveSpeech,
   type DetectiveSpeaker,
   type DetectiveSpeechPlayer,
-} from "@/game/loop/detective/detective-audio";
+  type HolmesPose,
+  type WatsonPose,
+} from "@/game/loop";
 import { isEnabled, loadFlags } from "@/lib/flags";
 import {
   speakRefForSubjectSignal,
@@ -69,7 +70,7 @@ import {
   type SubjectCaseSignal,
   type SubjectDetectiveHostProps,
 } from "./subject-host-props";
-import "@/game/loop/detective/detective.css";
+import "@/assets/detective.css";
 
 export default function SubjectDetectiveHost(
   props: SubjectDetectiveHostProps,

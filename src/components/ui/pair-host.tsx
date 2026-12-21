@@ -23,13 +23,13 @@ import {
   PAIR_SCRIPTS,
   type PairMoment,
   type PairSurface,
-} from "@/game/loop/detective/pair-scripts.ts";
+} from "@/game/loop";
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel.ts";
 import { isSoundEnabled } from "@/game/audio/sfx.ts";
 import { isEnabled, loadFlags } from "@/lib/flags.ts";
 import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile/read-aloud-pref.ts";
 import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
-import "@/game/loop/detective/detective.css";
+import "@/assets/detective.css";
 
 
 export interface PairHostProps {

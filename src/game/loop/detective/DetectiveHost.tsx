@@ -103,7 +103,7 @@ import {
   watsonWalkDurationMs,
   WATSON_WALK_FALLBACK_GRACE_MS,
 } from "./watson-walk";
-import "./detective.css";
+import "@/assets/detective.css";
 
 export type { DetectiveHostProps };
 

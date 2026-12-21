@@ -13,7 +13,7 @@ import type { ReactNode } from "react";
 import { startSession } from "@/game/session-facade";
 import { getAgeGroup, isLoopLocked } from "@/game/age-profile";
 import { trailDate } from "@/game/shell-helpers";
-import { peekLoopProgress } from "@/game/loop/store";
+import { peekLoopProgress } from "@/game/loop";
 import type { Run } from "@/game/run";
 import { SatelliteMapHost } from "@/map";
 import { SubjectsHost } from "@/subjects/shared/SubjectsHost";

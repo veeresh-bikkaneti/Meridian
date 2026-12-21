@@ -52,8 +52,7 @@
 
 // Relative imports with extensions, so this module loads under the
 // repo's node --test runner as well as Vite.
-import type { SpeakRef } from "../../game/loop/detective/detective-state.ts";
-import type { DetectiveSpeaker } from "../../game/loop/detective/detective-audio.ts";
+import type { DetectiveSpeaker, SpeakRef } from "../../game/loop/index.ts";
 
 export interface SubjectDetectiveHostProps {
   solved: boolean;

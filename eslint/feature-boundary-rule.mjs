@@ -6,10 +6,10 @@
  * breaking its neighbours (bounded contexts). ENFORCED_FEATURES is
  * the one list of areas the rule covers: it starts with the nine
  * slice-2a areas (the eight with zero deep imports on main plus
- * src/game/coldtrail), slice 2b added src/map, and the list may
- * only GROW as later slices land — a feature joins only when it has
- * zero violations, so CI stays green with nothing tolerated. There
- * is no baseline and no allowlist.
+ * src/game/coldtrail), slice 2b added src/map, slice 2e added
+ * src/game/loop, and the list may only GROW as later slices land — a
+ * feature joins only when it has zero violations, so CI stays green
+ * with nothing tolerated. There is no baseline and no allowlist.
  *
  * Test files (*.test.ts, *.test.tsx) are exempt, like the layer
  * rules. OWNER RULING (Dec 10, 2026): the test-file exemption is
@@ -20,8 +20,7 @@
  * Slices still to land (owner-ruled order, Dec 10, 2026): 2c math,
  * 2d age-profile (moves to the shared layer with one public entry,
  * since it is shared vocabulary, rather than forcing 26 deep imports
- * through a feature index), 2e game loop last (the hub; may need
- * splitting).
+ * through a feature index). 2e (the game loop) has joined.
  */
 
 import { relPath, resolveImportTarget } from "./layer-rule.mjs";
@@ -43,6 +42,7 @@ export const ENFORCED_FEATURES = [
   "src/subjects/mental-math",
   "src/subjects/physics",
   "src/subjects/social-studies",
+  "src/game/loop",
 ];
 
 const isTest = (p) => /\.test\.(ts|tsx)$/.test(p);

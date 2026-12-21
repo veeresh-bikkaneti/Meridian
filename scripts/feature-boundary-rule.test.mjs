@@ -116,12 +116,22 @@ describe("feature/public-entry", () => {
     assert.deepEqual(hits(messages, "feature/public-entry"), [], JSON.stringify(messages));
   });
 
-  it("stays quiet on a deep import into a not-yet-enforced feature (src/game/loop)", () => {
-    const messages = lint(
+  it("fires on a deep import into the detective loop and stays quiet through its entry", () => {
+    const deep = lint(
       'import { clearLoopStore } from "@/game/loop/store.ts";\nconsole.log(clearLoopStore);\n',
       "src/components/choose.tsx",
     );
-    assert.deepEqual(hits(messages, "feature/public-entry"), [], JSON.stringify(messages));
+    const found = hits(deep, "feature/public-entry");
+    assert.equal(found.length, 1, JSON.stringify(deep));
+    assert.match(
+      found[0].message,
+      /through its public entry \(src\/game\/loop\/index\.ts\), not src\/game\/loop\/store\.ts/,
+    );
+    const entry = lint(
+      'import { clearLoopStore } from "@/game/loop";\nconsole.log(clearLoopStore);\n',
+      "src/components/choose.tsx",
+    );
+    assert.deepEqual(hits(entry, "feature/public-entry"), [], JSON.stringify(entry));
   });
 
   it("fires on the real past mistake: a deep map import from the game composer", () => {

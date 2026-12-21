@@ -40,7 +40,7 @@ import {
 } from "@/game/loop/detective/detective-degradation";
 import { createCelebrationLinePlayer } from "@/components/ui/summary-celebration-line";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import "@/game/loop/detective/detective.css";
+import "@/assets/detective.css";
 
 type CelebrateStep = "jump" | "high-five" | "clap" | "settle";
 

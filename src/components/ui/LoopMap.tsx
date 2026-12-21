@@ -6,18 +6,25 @@ import { formatLength, type LengthUnit } from "@/game/units";
 import { playCelebrationSound } from "@/game/audio/play-guards";
 import { IMAGERY_TILES } from "@/lib/imagery";
 import { isWebgl2Unavailable } from "@/lib/webgl2-unavailable";
-import { LOOP_LABELS_ATTRIBUTION, LOOP_LABELS_TILES } from "../../game/loop/map-labels";
-import { buildPlaceGrid, nearestPlace, type PlaceGrid } from "../../game/loop/place-resolve";
 import {
+  LOOP_LABELS_ATTRIBUTION,
+  LOOP_LABELS_TILES,
+  buildPlaceGrid,
   farRingWords,
+  fetchLoopIndex,
   guessArrow,
+  nearPlaceEntry,
+  nearestPlace,
   ringLabelAnchor,
   ringPolygon,
+  unlabeledSpotEntry,
   worldFillZoom,
-} from "../../game/loop/rings";
-import { fetchLoopIndex, nearPlaceEntry, unlabeledSpotEntry } from "../../game/loop/evaluate";
-import type { LoopGuess, LoopNameEntry } from "../../game/loop/types";
-import type { TrailEvidenceMark, TrailEvidenceRing } from "../../game/loop/trail-evidence.ts";
+  type LoopGuess,
+  type LoopNameEntry,
+  type PlaceGrid,
+  type TrailEvidenceMark,
+  type TrailEvidenceRing,
+} from "../../game/loop";
 
 /**
  * The Detective's Atlas: full-screen satellite + Esri reference labels,

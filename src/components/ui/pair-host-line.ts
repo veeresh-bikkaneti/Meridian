@@ -3,7 +3,7 @@ import {
   PAIR_SCRIPTS,
   type PairMoment,
   type PairSurface,
-} from "../../game/loop/detective/pair-scripts.ts";
+} from "../../game/loop/index.ts";
 
 /** Articulated motion per moment (detective.css pair-motion-*):
  * walk-in greeting, talking question, jump+clap celebrate,

@@ -3522,7 +3522,7 @@ function pairImportScan(rel: string, src: string): { violations: string[]; lazy:
 }
 
 describe("pair guards", () => {
-  const css = read("../../game/loop/detective/detective.css");
+  const css = read("../../assets/detective.css");
   it("walk cycle bobs the painted figure, feet planted", () => {
     for (const k of ["detective-walk-bob", "pair-host-walk-in"]) {
       assert.ok(css.includes(k), k);
@@ -3814,14 +3814,14 @@ describe("pair guards", () => {
     // only :focus-visible) rings the programmatic landing. Pin
     // hardened per edge P1.2: AST co-location + parsed CSS outline,
     // not whole-file string presence (see focusLandingPin).
-    const css = read("../../game/loop/detective/detective.css");
+    const css = read("../../assets/detective.css");
     const srcRoot = join(here, "../..");
     const otherRels = (readdirSync(srcRoot, { recursive: true }) as string[])
-      .filter((rel) => /\.css$/.test(rel) && !rel.endsWith("detective/detective.css"));
+      .filter((rel) => /\.css$/.test(rel) && !rel.endsWith("assets/detective.css"));
     const otherCss = otherRels.map((rel) => readFileSync(join(srcRoot, rel), "utf8"));
     assert.ok(otherCss.length >= 20, `all other stylesheets scanned (${otherCss.length})`);
     assert.equal(focusLandingPin(host, css, otherCss,
-      ["game/loop/detective/detective.css", ...otherRels]), null,
+      ["assets/detective.css", ...otherRels]), null,
       "smoke pin: one returned div binds ref/role/label/tabIndex/pair-host, visible unconditional :focus outline, no enumerated kill rule (see focusLandingPin doc) in any stylesheet");
     // Committed sabotage fixtures (edge 7858702006 P1.2): every
     // cured evasion class must turn the pin red.
