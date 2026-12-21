@@ -463,29 +463,6 @@
   pointer-events: none;
 }
 
-/* Backdrop: the bench paints BEHIND the standing figures (first
-   in DOM paint order in benchEl) — slats and seat plank show in
-   the gaps around them, legs reach the shared ground line
-   (bottom: 0), nothing crosses in front of a leg or torso. */
-.detective-bench-board {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: min(320px, 92%);
-  height: 84px;
-  pointer-events: none;
-  transition: opacity 0.45s ease-out;
-}
-
-/* Cure C8: the board does not fade to nothing — it fades to a
-   ghost (0.22) for the whole standing stage, so the bench the pair
-   rose from stays faintly visible. The ghost is gone with the slot
-   when Holmes enters (the slot itself collapses and unmounts). */
-.detective-bench-board-faded {
-  opacity: 0.22;
-}
-
 /* Cure C1 (iii): the muted badge latched on the bench slot while
    the pair stand at the bench and are muted — badge only, no chip. */
 .detective-bench-muted {
@@ -617,8 +594,7 @@
 
 
 @media (prefers-reduced-motion: reduce) {
-  .detective-bench,
-  .detective-bench-board {
+  .detective-bench {
     transition: none;
   }
 }

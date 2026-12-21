@@ -36,3 +36,13 @@ Council Option B (architect binding): standing clear.
   named in-file: deleting bench-watch + both sip animations
   took the shipped count 17 -> 14, floor tracks it exactly.
   No other guard touched.
+
+- Cure 2026-12-21 (owner, supersedes bench-behind): "since they
+  are standing no need for bench" — bench backdrop SVG and
+  .detective-bench-board/-faded CSS deleted entirely. Standing
+  pair only, no bench, no mugs, background invisible; slot stays
+  132 px, feet on the ground line, speaker bob and reduced-motion
+  rules intact. detective-staging now asserts bench-board count
+  0 (stronger than board-visible/behind). Historical "bench"
+  stage/class/testid names retained to avoid churn; pair-guards
+  untouched (frozen, no pin change this cure).

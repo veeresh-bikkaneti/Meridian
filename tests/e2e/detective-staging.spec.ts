@@ -310,7 +310,8 @@ for (const w of WIDTHS) {
       await fulfillFlagsStaging(context);
       await openCaseOnBench(page, 137);
 
-      /* -- BENCH: both standing clear, bench behind, no mugs --- */
+      /* -- INTRO: both standing, NO bench, no mugs (owner
+       * 2026-12-21: standing figures need no bench) --- */
       const bench = page.getByTestId("detective-bench");
       await expect(bench).toHaveAttribute("data-staging-stage", "bench");
       const benchBox = await bench.boundingBox();
@@ -322,28 +323,24 @@ for (const w of WIDTHS) {
       await expect(
         page.locator('[data-testid^="detective-coffee"]'),
       ).toHaveCount(0);
-      await expect(page.getByTestId("detective-bench-board")).toBeVisible();
-      // Bench backdrop paints BEHIND the figures: the board is
-      // first in paint order and no sip/watch animation exists.
+      // No bench at all (owner 2026-12-21): zero bench-board
+      // nodes anywhere, and no sip/watch animation exists.
+      await expect(page.getByTestId("detective-bench-board")).toHaveCount(0);
+      await expect(page.locator(".detective-bench-board")).toHaveCount(0);
       const benchPaint = await page.evaluate(() => {
         const slot = document.querySelector('[data-testid="detective-bench"]');
-        const board = document.querySelector('[data-testid="detective-bench-board"]');
         const figures = document.querySelector(".detective-bench-figures");
         const holmes = document.querySelector(
           ".detective-bench .detective-holmes .pair-figure",
         );
-        if (!slot || !board || !figures) return null;
+        if (!slot || !figures) return null;
         return {
-          boardBeforeFigures:
-            (board.compareDocumentPosition(figures) &
-              Node.DOCUMENT_POSITION_FOLLOWING) !==
-            0,
           holmesAnimation: holmes
             ? getComputedStyle(holmes).animationName
             : null,
         };
       });
-      expect(benchPaint?.boardBeforeFigures).toBe(true);
+      expect(benchPaint).not.toBeNull();
       expect(benchPaint?.holmesAnimation ?? "").not.toContain("sip");
       expect(benchPaint?.holmesAnimation ?? "").not.toContain("bench-watch");
       // Bench figures are the bench size (~128 px).

@@ -2387,14 +2387,13 @@ export default function DetectiveHost(
       )
     ) : null;
 
-  /* The bench (staging): in-flow, rendered where LoopScreen mounts
-   * the host — directly under the map. Council Option B (owner
-   * 2026-12-21: mugs flying, bench should be behind them): the
-   * pair stand clear IN FRONT of a bench backdrop — layer order
-   * back to front is bench SVG, Holmes (128 px, left), Watson
-   * (96 px, 0.75x, right), muted badge; nothing paints in front
-   * of the figures, feet share the slot's ground line, no mugs.
-   * The bench unmounts whole when the case opens. */
+  /* The intro slot (staging): in-flow, rendered where LoopScreen
+   * mounts the host — directly under the map. Owner 2026-12-21:
+   * "since they are standing no need for bench" — no bench, no
+   * mugs, background invisible. Holmes (128 px, left), Watson
+   * (96 px, 0.75x, right), muted badge; feet share the slot's
+   * ground line. The slot unmounts whole when the case opens.
+   * (Stage/class names keep the historical "bench" label.) */
   /* Close-berth cure (2026-11-07, defect 1): the bench exists only
    * while the case is PLAYING. The gate as shipped keyed off the
    * staging stage alone, so any non-"gone" stage re-rendered the
@@ -2415,26 +2414,6 @@ export default function DetectiveHost(
         data-staging-stage={stagingStage}
         aria-hidden="true"
       >
-        {/* Bench backdrop BEHIND the figures (first in paint
-            order): two backrest slats, a seat plank at knee
-            height, legs to the ground line, transparent gaps,
-            no armrests. Slat tops sit ~72 px above the ground —
-            waist height on Holmes, below Watson's chin, never
-            at neck/head height. */}
-        <svg
-          className="detective-bench-board"
-          data-testid="detective-bench-board"
-          viewBox="0 0 320 84"
-          aria-hidden="true"
-        >
-          <rect x="18" y="10" width="9" height="39" fill="#8a5a33" stroke="#171310" strokeWidth="1.4" />
-          <rect x="293" y="10" width="9" height="39" fill="#8a5a33" stroke="#171310" strokeWidth="1.4" />
-          <rect x="8" y="10" width="304" height="9" rx="3" fill="#8a5a33" stroke="#171310" strokeWidth="1.4" />
-          <rect x="8" y="26" width="304" height="9" rx="3" fill="#a06a3a" stroke="#171310" strokeWidth="1.4" />
-          <rect x="4" y="40" width="312" height="9" rx="3" fill="#a06a3a" stroke="#171310" strokeWidth="1.4" />
-          <rect x="22" y="49" width="10" height="35" fill="#8a5a33" stroke="#171310" strokeWidth="1.4" />
-          <rect x="288" y="49" width="10" height="35" fill="#8a5a33" stroke="#171310" strokeWidth="1.4" />
-        </svg>
         <div className="detective-bench-figures">
           {/* Cure C1 (ii): the bench figures speak the CASE_OPEN
               duet — speaking follows speakingWho, so Holmes's
