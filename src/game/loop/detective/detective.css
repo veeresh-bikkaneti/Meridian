@@ -438,10 +438,9 @@
    the moment Holmes enters the map it collapses to zero height and
    unmounts, and it never exists in any other state. Height (cure
    C10): 132 px — the mockup of record's standing height exactly.
-   The seated record (126 px) is not reachable: the bench rigs are
-   128 px tall and the slot clips overflow, so 126 would shave the
-   hats; 132 keeps 4 px of headroom over the rigs for the watch
-   arc. The handbook staging record carries the same numbers. */
+   The bench figures are 128 px tall and the slot clips overflow,
+   so 132 keeps 4 px of headroom over the hats for the speak bob.
+   The handbook staging record carries the same numbers. */
 .detective-bench {
   position: relative;
   height: 132px;
@@ -464,99 +463,14 @@
   pointer-events: none;
 }
 
-/* Seated: the bench's front board paints OVER the figures' legs —
-   the shipped standing rigs read as seated behind it (mockup v2). */
-.detective-bench-board {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: min(340px, 92%);
-  height: 62px;
-  pointer-events: none;
-  transition: opacity 0.45s ease-out;
-}
-
-/* Cure C8: the board does not fade to nothing — it fades to a
-   ghost (0.22) for the whole standing stage, so the bench the pair
-   rose from stays faintly visible. The ghost is gone with the slot
-   when Holmes enters (the slot itself collapses and unmounts). */
-.detective-bench-board-faded {
-  opacity: 0.22;
-}
-
 /* Cure C1 (iii): the muted badge latched on the bench slot while
-   the pair are seated and muted — badge only, no chip. */
+   the pair stand at the bench and are muted — badge only, no chip. */
 .detective-bench-muted {
   position: absolute;
   top: 8px;
   right: 8px;
   z-index: 2;
   pointer-events: none;
-}
-
-/* Holmes's watch glance on the bench: the painted figure dips
-   in one finite 4.6s cycle then still (WCAG 2.2.2). */
-@keyframes detective-bench-watch {
-  0%,
-  62%,
-  100% {
-    transform: translateY(0);
-  }
-  72%,
-  88% {
-    transform: translateY(2px);
-  }
-}
-
-.detective-bench .detective-holmes .pair-figure {
-  animation: detective-bench-watch 4.6s ease-in-out 1;
-}
-
-/* Coffee: a cup in each seated figure's hand area; the sip cycle
-   lifts the cup to the mouth and back. The two cycles are
-   DELIBERATELY unsynchronized (different periods, phase-shifted
-   delays) — they alternate, they never sip together. */
-.detective-bench-cup {
-  position: absolute;
-  bottom: 56px;
-  width: 26px;
-  height: 26px;
-  pointer-events: none;
-}
-
-.detective-bench-cup-holmes {
-  left: calc(50% - 88px);
-  animation: detective-sip-holmes 4.6s ease-in-out 1;
-}
-
-.detective-bench-cup-watson {
-  left: calc(50% + 62px);
-  animation: detective-sip-watson 3.2s ease-in-out 1.2s 1;
-}
-
-@keyframes detective-sip-holmes {
-  0%,
-  58%,
-  100% {
-    transform: translateY(0);
-  }
-  68%,
-  80% {
-    transform: translateY(-16px);
-  }
-}
-
-@keyframes detective-sip-watson {
-  0%,
-  52%,
-  100% {
-    transform: translateY(0);
-  }
-  62%,
-  74% {
-    transform: translateY(-15px);
-  }
 }
 
 /* The gutter station (staging only): Watson stands IN the reserved
@@ -680,13 +594,8 @@
 
 
 @media (prefers-reduced-motion: reduce) {
-  .detective-bench,
-  .detective-bench-board {
+  .detective-bench {
     transition: none;
-  }
-  .detective-bench-cup,
-  .detective-bench .detective-holmes .pair-figure {
-    animation: none !important;
   }
 }
 

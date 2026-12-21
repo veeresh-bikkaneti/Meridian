@@ -3557,13 +3557,18 @@ describe("pair guards", () => {
     assert.ok(card.includes("bottom-[calc(176px+"), "dismissed Next pill clears strip band");
   });
   it("pair motion finite <5s, chip and aim dock lift by measured strip (edge addendum P1)", () => {
-    // EVERY animation in the pair stylesheet (painted figures, bench,
-    // cups, spark, replay cue, pair-motion-*) is finite <5s total
+    // EVERY animation in the pair stylesheet (painted figures,
+    // spark, replay cue, pair-motion-*) is finite <5s total
     // incl. delay — parsed, so multiline/longhand/reorder cannot
     // evade it (addendum P1.1 + P1.3).
     const rules = parseCssRules(css);
     const animated = assertFiniteCss(css);
-    assert.ok(animated >= 15, `guard actually saw animations (${animated})`);
+    // Floor 15 -> 14 (bench-behind cure, owner 2026-12-21): the
+    // three deleted bench animations (detective-bench-watch,
+    // detective-sip-holmes, detective-sip-watson) took the count
+    // 17 -> 14; the floor tracks the shipped count exactly, so
+    // the anti-vacuity bite is unchanged.
+    assert.ok(animated >= 14, `guard actually saw animations (${animated})`);
     // Clap: a clapping figure carries pair-motion-jump AND
     // detective-pose-clap; the winning animation declaration
     // (specificity, then source order) must be the clap bob, so
