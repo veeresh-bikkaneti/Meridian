@@ -223,8 +223,9 @@ export default function DetectiveHost(
 
   /* -- staging rework (PR A, hostsStaging flag) ----------------------
    * Stage machine, host-local and monotonic per case:
-   * bench (both seated, coffee + watch, during CASE_OPEN — before the
-   * case's questions load) -> standing (bench board faded, Watson at
+   * bench (both standing clear in front of the bench backdrop,
+   * during CASE_OPEN — before the case's questions load) ->
+   * standing (Watson at
    * his station, Holmes standing in the slot) -> entering (first map
    * interaction: Holmes walks onto the map, the slot collapses) ->
    * gone (slot unmounted, zero height — no reserved strip remains).
@@ -2387,23 +2388,13 @@ export default function DetectiveHost(
     ) : null;
 
   /* The bench (staging): in-flow, rendered where LoopScreen mounts
-   * the host — directly under the map. Seated stage: both figures
-   * behind the bench board (it paints over their legs), a coffee
-   * cup in each hand — one mug for Holmes, one for Watson, sip
-   * and talk — Holmes's watch glance running (CSS). Standing
-   * stage: the board has faded and the cups are GONE with the
-   * seated scene (owner ruling 2026-12-16: no cups left on the
-   * bench, none in standing Holmes's hands), Watson is at his
-   * station, Holmes stands in the slot. Entering: the slot collapses to zero height
-   * behind his step onto the map; then this element unmounts. */
-  const cupSvg = (cls: string, testId: string) => (
-    <svg className={cls} data-testid={testId} viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7,3 q1.5,2 0,4 M12,3 q1.5,2 0,4 M17,3 q1.5,2 0,4" stroke="#b9c4cc" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-      <path d="M4,10 h15 v5 a5,5 0 0 1 -5,5 h-5 a5,5 0 0 1 -5,-5 Z" fill="#fffdf6" stroke="#171310" strokeWidth="1.7" />
-      <path d="M19,11 h1.5 a2.8,2.8 0 0 1 0,5.6 H19" fill="none" stroke="#171310" strokeWidth="1.7" />
-      <ellipse cx="11.5" cy="10.2" rx="7" ry="1.1" fill="#6b4423" />
-    </svg>
-  );
+   * the host — directly under the map. Council Option B (owner
+   * 2026-12-21: mugs flying, bench should be behind them): the
+   * pair stand clear IN FRONT of a bench backdrop — layer order
+   * back to front is bench SVG, Holmes (128 px, left), Watson
+   * (96 px, 0.75x, right), muted badge; nothing paints in front
+   * of the figures, feet share the slot's ground line, no mugs.
+   * The bench unmounts whole when the case opens. */
   /* Close-berth cure (2026-11-07, defect 1): the bench exists only
    * while the case is PLAYING. The gate as shipped keyed off the
    * staging stage alone, so any non-"gone" stage re-rendered the
@@ -2424,6 +2415,40 @@ export default function DetectiveHost(
         data-staging-stage={stagingStage}
         aria-hidden="true"
       >
+        {/* Bench backdrop BEHIND the figures (first in paint
+            order): two backrest slats, a seat plank at knee
+            height, legs to the ground line, transparent gaps,
+            no armrests. Slat tops sit ~72 px above the ground —
+            waist height on Holmes, below Watson's chin, never
+            at neck/head height. */}
+        <svg
+          className="detective-bench-board"
+          data-testid="detective-bench-board"
+          viewBox="0 0 320 84"
+          aria-hidden="true"
+        >
+          <rect x="18" y="10" width="9" height="39" fill="#8a5a33" stroke="#171310" strokeWidth="1.4" />
+          <rect x="293" y="10" width="9" height="39" fill="#8a5a33" stroke="#171310" strokeWidth="1.4" />
+          <rect x="8" y="10" width="304" height="9" rx="3" fill="#8a5a33" stroke="#171310" strokeWidth="1.4" />
+          <rect x="8" y="26" width="304" height="9" rx="3" fill="#a06a3a" stroke="#171310" strokeWidth="1.4" />
+          <rect x="4" y="40" width="312" height="9" rx="3" fill="#a06a3a" stroke="#171310" strokeWidth="1.4" />
+          <rect x="22" y="49" width="10" height="35" fill="#8a5a33" stroke="#171310" strokeWidth="1.4" />
+          <rect x="288" y="49" width="10" height="35" fill="#8a5a33" stroke="#171310" strokeWidth="1.4" />
+        </svg>
+        <div className="detective-bench-figures">
+          {/* Cure C1 (ii): the bench figures speak the CASE_OPEN
+              duet — speaking follows speakingWho, so Holmes's
+              instruction line is visibly spoken by bench Holmes
+              and Watson's by bench Watson. Only the speaker's
+              whole-figure bob runs (finite, CSS). */}
+          {/* Owner reference order: Holmes left, Watson right. */}
+          <div className="detective-bench-figure" data-bench="holmes" data-detective="holmes">
+            <HolmesRig pose="dock" facing="right" speaking={speakingWho === "holmes"} />
+          </div>
+          <div className="detective-bench-figure" data-bench="watson" data-detective="watson">
+            <WatsonRig pose="station-idle" facing="left" speaking={speakingWho === "watson"} />
+          </div>
+        </div>
         {/* Cure C1 (iii): while muted, the pair's muted badge
             latches on the bench slot — the badge only; the sound
             chip stays suppressed with Watson's station cluster, so
@@ -2432,53 +2457,6 @@ export default function DetectiveHost(
         {benchStage && mutedBadge ? (
           <div className="detective-bench-muted">{mutedBadge}</div>
         ) : null}
-        <div className="detective-bench-figures">
-          {stagingStage === "bench" ? (
-            <>
-              {/* Cure C1 (ii): the bench rigs speak the CASE_OPEN
-                  duet — speaking follows speakingWho, so Holmes's
-                  instruction line is visibly spoken by bench Holmes
-                  and Watson's by bench Watson. Their poses stay the
-                  seated bench poses; only the mouth flap follows
-                  the speaker. */}
-              {/* Owner reference order: Holmes left, Watson right. */}
-              <div className="detective-bench-figure" data-bench="holmes" data-detective="holmes">
-                <HolmesRig pose="dock" facing="right" speaking={speakingWho === "holmes"} />
-              </div>
-              <div className="detective-bench-figure" data-bench="watson" data-detective="watson">
-                <WatsonRig pose="station-idle" facing="left" speaking={speakingWho === "watson"} />
-              </div>
-            </>
-          ) : null}
-          {/* No bench figure mid-case (review cure): standing stage
-              shows no figure in the slot; Holmes is at his dock. */}
-          {/* Entering: NO bench figure. Holmes leaves WITH the
-              map-side entry walk (same beat); the slot collapses
-              empty. A lingering bench figure — even fading — could
-              paint over the first clue card: on a sheet dismiss the
-              card scrolls up inside its own scroller by the full
-              slot height while the slot is still mid-collapse
-              (staging E2E entry window measured the overlap). The
-              zero-overlap law outranks the bench-exit fade. */}
-        </div>
-        {/* Cups exist ONLY in the seated scene: one mug in each
-            figure's hand while they sip and talk. When the pair
-            rise the cups leave with that scene — none rest on the
-            bench and none appear in standing Holmes's hands
-            (owner ruling 2026-12-16). */}
-        {cupSvg("detective-bench-cup detective-bench-cup-watson", "detective-coffee-watson")}
-        {cupSvg("detective-bench-cup detective-bench-cup-holmes", "detective-coffee-holmes")}
-        <svg
-          className="detective-bench-board"
-          data-testid="detective-bench-board"
-          viewBox="0 0 340 62"
-          aria-hidden="true"
-        >
-          <rect x="6" y="6" width="328" height="13" rx="4" fill="#8a5a33" stroke="#171310" strokeWidth="2" />
-          <rect x="6" y="24" width="328" height="22" rx="4" fill="#a06a3a" stroke="#171310" strokeWidth="2" />
-          <rect x="22" y="46" width="12" height="14" fill="#8a5a33" stroke="#171310" strokeWidth="2" />
-          <rect x="306" y="46" width="12" height="14" fill="#8a5a33" stroke="#171310" strokeWidth="2" />
-        </svg>
       </div>
     ) : null;
   return (

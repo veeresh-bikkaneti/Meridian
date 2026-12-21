@@ -612,12 +612,13 @@
       "subtasks": [
         "firefox-builds.claim-741",
         "firefox-builds.claim-775",
-        "firefox-builds.claim-913"
+        "firefox-builds.claim-913",
+        "firefox-builds.claim-bench-behind"
       ],
       "rollup": {
         "col": "In progress",
         "done": 0,
-        "total": 3
+        "total": 4
       }
     }
   ],
@@ -5030,6 +5031,37 @@
         "index": 88,
         "id": "firefox-claim-913",
         "title": "firefox: build #913 painted pair on every surface + home collage pair",
+        "dep": ""
+      }
+    },
+    {
+      "id": "firefox-builds.claim-bench-behind",
+      "num": "TD-24.4",
+      "story": "firefox-builds",
+      "title": "firefox: bench behind the pair, mugs deleted (standing clear)",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "firefox",
+      "owns": [
+        "firefox"
+      ],
+      "ownsStatus": "owned",
+      "ownsNote": "[firefox] building (scrum pick/own, Liz board transparency)",
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word. Never Done before this PR merges.",
+      "prs": [],
+      "issues": [],
+      "branches": [
+        "fix/bench-behind-pair"
+      ],
+      "evidence": "Claim card added 2026-12-21. Owner 2026-12-21: bench mugs flying, bench should be behind them. Council Option B (architect binding): pair stand clear in front of a bench backdrop, mugs deleted entirely, watch dip killed so the speaker bob reads. Draft, ready for review only, not merge-ready.",
+      "v1": {
+        "index": 89,
+        "id": "firefox-claim-bench-behind",
+        "title": "firefox: bench behind the pair, mugs deleted (standing clear)",
         "dep": ""
       }
     }

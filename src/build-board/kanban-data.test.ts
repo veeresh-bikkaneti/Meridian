@@ -351,6 +351,7 @@ describe("loadSnapshot (schema v2)", () => {
         "firefox-builds.claim-741": "TD-24.1",
         "firefox-builds.claim-775": "TD-24.2",
         "firefox-builds.claim-913": "TD-24.3",
+        "firefox-builds.claim-bench-behind": "TD-24.4",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
