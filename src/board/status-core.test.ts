@@ -223,13 +223,16 @@ describe("buildPublished on the real curation file (Phase 0 baseline)", () => {
     assert.ok(!published.epics.some((e) => e.id === "behind"), "Behind the Scenes must not publish");
     assert.equal(published.epics.length, 5);
   });
-  it("carries the v4 line overrides (Waiting for drawing approval; Finished, not Ready to play)", () => {
+  it("carries the v4 line overrides (Painted pair on every screen, being checked; Finished, not Ready to play)", () => {
     const bySlug = new Map(
       published.epics.flatMap((e) =>
         e.features.flatMap((f) => f.stories.map((s) => [s.slug, s] as const)),
       ),
     );
-    assert.equal(bySlug.get("pair-art-sheets-and-endings")?.line, "Waiting for drawing approval");
+    assert.equal(
+      bySlug.get("pair-art-sheets-and-endings")?.line,
+      "Painted pair on every screen, being checked",
+    );
     assert.equal(bySlug.get("religious-journal-movies-hidden")?.line, "Finished");
     // Current state (board cleanup, 2026-11-16): every recorded wait
     // is satisfied — clue pacing and the voice channel are done — so
