@@ -3145,12 +3145,18 @@
       ],
       "blockedBy": null,
       "gate": null,
-      "prs": [],
+      "prs": [
+        {
+          "number": 946,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/946"
+        }
+      ],
       "issues": [],
       "branches": [
         "refactor/td-17-2e-game-loop-front-door"
       ],
-      "evidence": "In progress: outside code reaches the detective game loop only through src/game/loop/index.ts. The architecture lint rejects a deep import into the loop.",
+      "evidence": "In progress on #946: outside code reaches the detective game loop only through src/game/loop/index.ts. The architecture lint rejects a deep import into the loop. Entry JS gzip 320,731 B (limit 323,865 B).",
       "v1": {
         "index": 50,
         "id": "detective-loop-entry",

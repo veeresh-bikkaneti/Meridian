@@ -178,6 +178,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 913, ids: ["TD-24.3"], evidence: "kanban.json closes TD-24.3 (done, merged); firefox painted pair on every surface" },
   { pr: 839, ids: ["TD-22.3"], evidence: "kanban.json closes TD-22.3; live GitHub Issues kanban, claim card in same push" },
   { pr: 915, ids: ["TD-24.4"], evidence: "kanban.json lists it on TD-24.4 (ref, in progress); firefox bench behind the pair, mugs deleted" },
+  { pr: 946, ids: ["TD-17.2e"], evidence: "kanban.json closes TD-17.2e; detective game loop public entry" },
 ];
 
 const BY_PR: ReadonlyMap<number, readonly string[]> = new Map(
