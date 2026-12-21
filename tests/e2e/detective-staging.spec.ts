@@ -340,17 +340,17 @@ for (const w of WIDTHS) {
       expect(sips.holmes?.name).toContain("detective-sip-holmes");
       expect(sips.watson?.name).toContain("detective-sip-watson");
       expect(sips.holmes?.duration).not.toBe(sips.watson?.duration);
-      // Watch glance: Holmes's bench arm runs the watch loop.
+      // Watch glance: Holmes's painted bench figure runs the watch loop.
       const watchName = await page.evaluate(() => {
-        const arm = document.querySelector(
-          '.detective-bench .detective-holmes [data-part="arm-front"]',
+        const figure = document.querySelector(
+          ".detective-bench .detective-holmes .pair-figure",
         );
-        return arm ? getComputedStyle(arm).animationName : null;
+        return figure ? getComputedStyle(figure).animationName : null;
       });
       expect(watchName).toContain("detective-bench-watch");
       // Bench figures are the bench size (~128 px).
       const benchHeights = await page.evaluate(() =>
-        Array.from(document.querySelectorAll(".detective-bench-figure svg")).map(
+        Array.from(document.querySelectorAll(".detective-bench-figure .pair-drawing")).map(
           (el) => Math.round(el.getBoundingClientRect().height),
         ),
       );

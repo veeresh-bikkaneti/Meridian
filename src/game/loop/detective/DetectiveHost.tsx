@@ -1786,12 +1786,10 @@ export default function DetectiveHost(
 
   /* CELEBRATE layout (U8): the pair stands side-by-side in a fixed
    * cluster — Holmes at the origin, Watson offset by exactly
-   * CELEBRATE_LAYOUT.watsonOffsetPx, so in the high-five step the two
-   * HIGH_FIVE_CONTACT anchors coincide (palm meets palm; the rig test
-   * pins the arithmetic). The positions never change between steps —
-   * only the poses do — so the choreography reads as one held frame.
-   * The spark sits ABOVE the contact point (its box ends 8 px over the
-   * hands): it crowns the contact, it never masks it. */
+   * CELEBRATE_LAYOUT.watsonOffsetPx, feet level. The positions never
+   * change between steps — only the poses do — so the choreography
+   * reads as one held frame. The spark crowns the gap between their
+   * heads, never masking either figure. */
   const celebrating = celebratingEarly;
   /* #371 cure: the celebration plays ON THE MAP (bottom-left, the dock
    * corner), never at the clue column. At the station its 147×104

@@ -8,8 +8,8 @@ import { useEffect, useRef, useState } from "react";
 // when the `detectivePair` flag is on, behind React.lazy, so the
 // flag-off game pays ~zero bundle cost for the pair and — stronger —
 // contains no pair DOM at all. The choreography reuses the shipped
-// celebration (the DetectivePair rigs, CELEBRATE_LAYOUT's high-five
-// contact arithmetic, detective.css's transform/opacity-only classes,
+// celebration (the DetectivePair painted figures, CELEBRATE_LAYOUT,
+// detective.css's transform/opacity-only classes,
 // and U8's dwell timings), driven by a small LOCAL driver below — the
 // GeoDetective loop's state machine and companion are never touched:
 // a per-case solve still celebrates inside LoopScreen exactly as
@@ -186,8 +186,7 @@ export function SummaryDetectiveCelebration(props: {
       data-celebration={playing ? "active" : undefined}
     >
       {/* The pair, in the shipped celebrate cluster: Holmes at the
-          origin, Watson offset by CELEBRATE_LAYOUT so the high-five
-          step's raised hands meet palm-to-palm (HIGH_FIVE_CONTACT). */}
+          origin, Watson offset by CELEBRATE_LAYOUT, feet level. */}
       <div
         className="detective-host-celebrate"
         role="img"

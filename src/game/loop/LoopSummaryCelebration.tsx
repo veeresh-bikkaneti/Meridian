@@ -164,8 +164,7 @@ export default function LoopSummaryCelebration(props: {
       data-celebration={playing ? "active" : undefined}
     >
       {/* The pair, in the shipped celebrate cluster: Holmes at the
-          origin, Watson offset by CELEBRATE_LAYOUT so the high-five
-          step's raised hands meet palm-to-palm (HIGH_FIVE_CONTACT). */}
+          origin, Watson offset by CELEBRATE_LAYOUT, feet level. */}
       <div
         className="detective-host-celebrate"
         role="img"
