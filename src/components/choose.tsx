@@ -594,7 +594,25 @@ export function Choose({
             aria-label="Map Games collage: mountain expedition, Holmes and Watson, and Jolly in the snow"
           >
             <img src={heroMountainUrl} alt="" />
-            <img src={cardMedia.geodetectiveFilm.stillUrl} alt="" />
+            {/* Painted pair over the GeoDetective still, so the art
+                matches the collage label (the still alone showed a
+                single detective). Same approved transparent poses
+                as every in-game surface; public assets, no bundle
+                cost beyond the two URLs. */}
+            <span className="mg-pair-cell">
+              <img className="mg-pair-bg" src={cardMedia.geodetectiveFilm.stillUrl} alt="" />
+              <img
+                className="mg-pair-figure mg-pair-holmes"
+                src={`${import.meta.env.BASE_URL}assets/detective/pair-holmes.webp`}
+                alt=""
+              />
+              <img
+                className="mg-pair-figure mg-pair-watson"
+                src={`${import.meta.env.BASE_URL}assets/detective/pair-watson.webp`}
+                alt=""
+              />
+              <span className="mg-pair-label">Holmes &amp; Watson</span>
+            </span>
             <img src={cardMedia.coldtrailMediaForBand(ageBand).stillUrl} alt="" />
           </div>
           <div className="hv5-txt">

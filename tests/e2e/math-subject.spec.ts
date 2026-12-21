@@ -479,10 +479,10 @@ test("detectivePair on (reduced motion): pair visible, still, case still plays",
   await expect(pair).toBeVisible();
   await expect(pair.locator(".detective-holmes")).toBeVisible();
   await expect(pair.locator(".detective-watson")).toBeVisible();
-  // detective.css's reduced-motion block kills every rig animation:
-  // the breathing bob part computes to no animation.
+  // detective.css's reduced-motion block kills every figure animation:
+  // the painted Holmes img computes to no animation.
   const bobAnimation = await pair
-    .locator('.detective-holmes [data-part="bob"]')
+    .locator(".detective-holmes .pair-figure")
     .evaluate((el) => getComputedStyle(el).animationName);
   expect(bobAnimation).toBe("none");
   await solveCase(page, "1,081");

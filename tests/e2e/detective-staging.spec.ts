@@ -127,7 +127,7 @@ async function sampleEntryWalk(
               positions.push({ x, y });
             }
             const pose =
-              wrapper.querySelector("svg")?.getAttribute("data-pose") ??
+              wrapper.querySelector(".pair-drawing")?.getAttribute("data-pose") ??
               null;
             if (pose === "walk") sawWalk = true;
           }
@@ -310,47 +310,42 @@ for (const w of WIDTHS) {
       await fulfillFlagsStaging(context);
       await openCaseOnBench(page, 137);
 
-      /* -- BENCH: both seated, coffee in hand, watch glance ------ */
+      /* -- INTRO: both standing, NO bench, no mugs (owner
+       * 2026-12-21: standing figures need no bench) --- */
       const bench = page.getByTestId("detective-bench");
       await expect(bench).toHaveAttribute("data-staging-stage", "bench");
       const benchBox = await bench.boundingBox();
       expect(benchBox, "bench slot has real height").not.toBeNull();
       expect(benchBox!.height).toBeGreaterThan(100);
       expect(benchBox!.height).toBeLessThan(175);
-      await expect(page.getByTestId("detective-coffee-holmes")).toBeVisible();
-      await expect(page.getByTestId("detective-coffee-watson")).toBeVisible();
-      // Exactly two cups seated: one mug for Holmes, one for Watson.
+      // Mugs deleted entirely (owner 2026-12-21): zero coffee
+      // nodes at the bench, so no sip cycle can run.
       await expect(
         page.locator('[data-testid^="detective-coffee"]'),
-      ).toHaveCount(2);
-      await expect(page.getByTestId("detective-bench-board")).toBeVisible();
-      // Sip cycles: present, animated, and NOT synchronized.
-      const sips = await page.evaluate(() => {
-        const read = (id: string) => {
-          const el = document.querySelector(`[data-testid="${id}"]`);
-          if (!el) return null;
-          const cs = getComputedStyle(el);
-          return { name: cs.animationName, duration: cs.animationDuration };
-        };
-        return {
-          holmes: read("detective-coffee-holmes"),
-          watson: read("detective-coffee-watson"),
-        };
-      });
-      expect(sips.holmes?.name).toContain("detective-sip-holmes");
-      expect(sips.watson?.name).toContain("detective-sip-watson");
-      expect(sips.holmes?.duration).not.toBe(sips.watson?.duration);
-      // Watch glance: Holmes's bench arm runs the watch loop.
-      const watchName = await page.evaluate(() => {
-        const arm = document.querySelector(
-          '.detective-bench .detective-holmes [data-part="arm-front"]',
+      ).toHaveCount(0);
+      // No bench at all (owner 2026-12-21): zero bench-board
+      // nodes anywhere, and no sip/watch animation exists.
+      await expect(page.getByTestId("detective-bench-board")).toHaveCount(0);
+      await expect(page.locator(".detective-bench-board")).toHaveCount(0);
+      const benchPaint = await page.evaluate(() => {
+        const slot = document.querySelector('[data-testid="detective-bench"]');
+        const figures = document.querySelector(".detective-bench-figures");
+        const holmes = document.querySelector(
+          ".detective-bench .detective-holmes .pair-figure",
         );
-        return arm ? getComputedStyle(arm).animationName : null;
+        if (!slot || !figures) return null;
+        return {
+          holmesAnimation: holmes
+            ? getComputedStyle(holmes).animationName
+            : null,
+        };
       });
-      expect(watchName).toContain("detective-bench-watch");
+      expect(benchPaint).not.toBeNull();
+      expect(benchPaint?.holmesAnimation ?? "").not.toContain("sip");
+      expect(benchPaint?.holmesAnimation ?? "").not.toContain("bench-watch");
       // Bench figures are the bench size (~128 px).
       const benchHeights = await page.evaluate(() =>
-        Array.from(document.querySelectorAll(".detective-bench-figure svg")).map(
+        Array.from(document.querySelectorAll(".detective-bench-figure .pair-drawing")).map(
           (el) => Math.round(el.getBoundingClientRect().height),
         ),
       );
@@ -361,10 +356,10 @@ for (const w of WIDTHS) {
       }
       await trail.collect(page, `bench @ ${w.name}`);
 
-      /* -- RISE: questions load, bench gone, cups gone ----- */
+      /* -- RISE: questions load, bench gone ------------------ */
       await unlockSpeech(page);
       // Review cure: no bench figure mid-case — bench unmounts
-      // when the case opens, cups with it.
+      // when the case opens.
       await expect(bench).toHaveCount(0, { timeout: 60_000 });
       await expect(
         page.locator('[data-testid^="detective-coffee"]'),
@@ -372,7 +367,7 @@ for (const w of WIDTHS) {
       // Watson alone at the gutter station, beside (never over) the card.
       const gutter = await page.evaluate(() => {
         const card = document.querySelector('article[aria-label^="Clue 1:"]');
-        const watson = document.querySelector('[data-detective="watson"] svg');
+        const watson = document.querySelector('[data-detective="watson"] .pair-figure');
         const station = document.querySelector(
           '[data-testid="detective-station"]',
         );
@@ -574,7 +569,7 @@ test("staging samples: Holmes-alone berth separation + FORCED anchor-null fallba
         stationLeft: station
           ? Math.round(station.getBoundingClientRect().left)
           : null,
-        watson: box('[data-detective="watson"] svg'),
+        watson: box('[data-detective="watson"] .pair-figure'),
         chip: box('[data-testid="detective-sound-chip"]'),
       };
     });
@@ -707,7 +702,7 @@ for (const w of WIDTHS) {
       const deadline = Date.now() + 45_000;
       while (Date.now() < deadline) {
         const s = await page.evaluate(() => {
-          const speaking = document.querySelector("svg.detective-speaking");
+          const speaking = document.querySelector(".detective-speaking");
           if (!speaking) return null;
           const benchFigure = speaking.closest("[data-bench]");
           return {

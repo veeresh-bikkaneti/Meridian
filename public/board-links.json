@@ -30,11 +30,12 @@
     },
     "pair-art-sheets-and-endings": {
       "records": [
-        741
+        741,
+        913
       ],
       "carried": "in-progress",
-      "phase": "Waiting for drawing approval",
-      "lineOverride": "Waiting for drawing approval"
+      "phase": "Painted pair on every screen, being checked",
+      "lineOverride": "Painted pair on every screen, being checked"
     },
     "holmes-follow-and-home-first-landing": {
       "records": [],

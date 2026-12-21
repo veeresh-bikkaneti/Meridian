@@ -38,13 +38,13 @@ interface PairGeometry {
   overlapArea: number; // Holmes ∩ Watson, px²
 }
 
-/** Measure the pair's ARTWORK (the svg inside each figure host) in
+/** Measure the pair's ARTWORK (the painted img inside each figure host) in
  * client coordinates, wherever the pair currently renders (station
  * cluster or map portal). */
 async function pairGeometry(page: Page): Promise<PairGeometry> {
   return page.evaluate(() => {
     const rectOf = (who: string) => {
-      const svg = document.querySelector(`[data-detective="${who}"] svg`);
+      const svg = document.querySelector(`[data-detective="${who}"] .pair-figure`);
       if (!svg) return null;
       const r = svg.getBoundingClientRect();
       return { left: r.left, top: r.top, right: r.right, bottom: r.bottom };

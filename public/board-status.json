@@ -1,7 +1,7 @@
 {
   "version": 3,
   "source": "generated",
-  "updatedAt": "2026-12-19T18:48:59.229Z",
+  "updatedAt": "2026-12-21T03:41:55.268Z",
   "counts": {
     "done": 41,
     "inProgress": 10,
@@ -33,7 +33,7 @@
               "slug": "pair-art-sheets-and-endings",
               "title": "New drawings of Holmes & Watson, and how each case ends",
               "status": "in-progress",
-              "line": "Waiting for drawing approval"
+              "line": "Painted pair on every screen, being checked"
             },
             {
               "slug": "holmes-follow-and-home-first-landing",
