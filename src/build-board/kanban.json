@@ -5051,8 +5051,14 @@
       "ownsNote": "[firefox] building (scrum pick/own, Liz board transparency)",
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word. Never Done before this PR merges.",
-      "prs": [],
+      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word. Never Done before #915 merges.",
+      "prs": [
+        {
+          "number": 915,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/915"
+        }
+      ],
       "issues": [],
       "branches": [
         "fix/bench-behind-pair"
