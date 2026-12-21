@@ -1,0 +1,10 @@
+/* mental-math clue film — slow drift/glow in solved phase only,
+   never under reduced motion. */
+.mmf-film { display: block; width: 100%; height: auto; }
+.mmf-film.mmf-solved:not(.mmf-reduced) .mmf-drift { animation: mmf-drift 3.2s ease-in-out infinite alternate; }
+.mmf-film.mmf-solved:not(.mmf-reduced) .mmf-glow { animation: mmf-glow 1.6s ease-in-out infinite alternate; }
+@keyframes mmf-drift { from { transform: translateX(-4px); } to { transform: translateX(6px); } }
+@keyframes mmf-glow { from { opacity: 0.55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mmf-film .mmf-drift, .mmf-film .mmf-glow { animation: none; } }
+
+img.mmf-film { object-fit: cover; }

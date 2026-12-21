@@ -62,8 +62,33 @@ it("every stored answer equals the pure math on its givens", () => {
     assert.ok(entry, record.id);
     assert.equal(entry.correct, record.answer.correct, record.id);
     if (entry.kind !== "number") {
-      assert.equal(entry.choices.length, 3, record.id);
+      // Choice count by band: 7-10 keeps three choices; 10-18 and
+      // 18+ carry a fourth close distractor. The one exception is
+      // the clinometer item, whose main choices are pinned to the
+      // stage's own height choices (see the stage test below), so
+      // its main question stays at three while its follow-up has
+      // four.
+      const wantMain =
+        record.group === "7-10" ||
+        record.id === "forest-cruiser:height:clinometer-sightline"
+          ? 3
+          : 4;
+      assert.equal(entry.choices.length, wantMain, record.id);
       assert.ok(entry.choices.includes(entry.correct), record.id);
+      assert.equal(new Set(entry.choices).size, entry.choices.length, record.id);
+    }
+    if (entry.followUp && entry.followUp.kind !== "number") {
+      assert.equal(
+        entry.followUp.choices.length,
+        record.group === "7-10" ? 3 : 4,
+        `${record.id} follow-up`,
+      );
+      assert.ok(entry.followUp.choices.includes(entry.followUp.correct), record.id);
+      assert.equal(
+        new Set(entry.followUp.choices).size,
+        entry.followUp.choices.length,
+        record.id,
+      );
     }
   }
   assert.equal(Object.keys(FOREST_CRUISER_ANSWERS).length, 14);

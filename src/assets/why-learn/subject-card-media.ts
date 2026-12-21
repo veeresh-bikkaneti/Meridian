@@ -13,6 +13,24 @@ import socialStudiesStillUrl from "./social-studies-still.webp";
 import journalsVideoUrl from "./journals-film.mp4";
 import journalsPosterUrl from "./journals-poster.webp";
 import journalsStillUrl from "../home-v5/journal-tree.webp";
+import mentalMathVideoUrl from "./mental-math-film.mp4";
+import mentalMathPosterUrl from "./mental-math-poster.webp";
+import mentalMathStillUrl from "./mental-math-still.webp";
+import soilLabVideoUrl from "./soil-lab-film.mp4";
+import soilLabPosterUrl from "./soil-lab-poster.webp";
+import soilLabStillUrl from "./soil-lab-still.webp";
+import waterWatershedVideoUrl from "./water-watershed-film.mp4";
+import waterWatershedPosterUrl from "./water-watershed-poster.webp";
+import waterWatershedStillUrl from "./water-watershed-still.webp";
+import forestCruiserVideoUrl from "./forest-cruiser-film.mp4";
+import forestCruiserPosterUrl from "./forest-cruiser-poster.webp";
+import forestCruiserStillUrl from "./forest-cruiser-still.webp";
+import fieldMapsVideoUrl from "./field-maps-film.mp4";
+import fieldMapsPosterUrl from "./field-maps-poster.webp";
+import fieldMapsStillUrl from "./field-maps-still.webp";
+import wildlifeVideoUrl from "./wildlife-film.mp4";
+import wildlifePosterUrl from "./wildlife-poster.webp";
+import wildlifeStillUrl from "./wildlife-still.webp";
 import globeStillUrl from "../home-v5/globe-fallback.webp";
 
 /**
@@ -53,6 +71,19 @@ import globeStillUrl from "../home-v5/globe-fallback.webp";
  * (src/subjects/shared/GkGlobeOverlay.tsx) — the same recipe the
  * home hero uses over its mountain painting.
  *
+ * The six dark subjects (Mental Math and the five Envirothon
+ * stations) carry films in the same pattern, owner order
+ * 2026-12-20 ("The newly added cards dont have motion
+ * animations like the others"): original line-craft scenes
+ * rendered locally, each animating its own still with
+ * visible periodic motion (abacus beads slide, a worm
+ * travels the soil layers, a fish jumps the watershed, a
+ * rabbit hops the meadow), 640x360, 4.0 s, audio stripped,
+ * seamless by construction (every motion is periodic, so
+ * the loop point needs no crossfade), 79-157 KB. Their
+ * cards stay dark until each subject's release flip; the
+ * media rides this lazy module, never the entry.
+ *
  * Content rules, the why-learn-art.ts checklist: all art is original
  * work generated for this page; no TV-show imagery, characters,
  * logos or footage, no biology, no politics. The social-studies
@@ -80,16 +111,24 @@ export const SUBJECT_CARD_MEDIA: Record<
     posterUrl: journalsPosterUrl,
     stillUrl: journalsStillUrl,
   },
+  "mental-math": { videoUrl: mentalMathVideoUrl, posterUrl: mentalMathPosterUrl, stillUrl: mentalMathStillUrl },
+  "soil-lab": { videoUrl: soilLabVideoUrl, posterUrl: soilLabPosterUrl, stillUrl: soilLabStillUrl },
+  "water-watershed": { videoUrl: waterWatershedVideoUrl, posterUrl: waterWatershedPosterUrl, stillUrl: waterWatershedStillUrl },
+  "forest-cruiser": { videoUrl: forestCruiserVideoUrl, posterUrl: forestCruiserPosterUrl, stillUrl: forestCruiserStillUrl },
+  "field-maps": { videoUrl: fieldMapsVideoUrl, posterUrl: fieldMapsPosterUrl, stillUrl: fieldMapsStillUrl },
+  "wildlife": { videoUrl: wildlifeVideoUrl, posterUrl: wildlifePosterUrl, stillUrl: wildlifeStillUrl },
 };
 
 /** The still every picker card can stand on — the gated fallback for
  *  the film cards, and the whole picture for general knowledge. */
 export const SUBJECT_CARD_STILLS: Record<string, string> = {
   math: mathStillUrl,
-  // Mental Math stands on math's bridge still as a placeholder: the
-  // subject ships unreleased (its card reads "Coming soon"), and its
-  // own still/film is owed before the release flip.
-  "mental-math": mathStillUrl,
+  "mental-math": mentalMathStillUrl,
+  "soil-lab": soilLabStillUrl,
+  "water-watershed": waterWatershedStillUrl,
+  "forest-cruiser": forestCruiserStillUrl,
+  "field-maps": fieldMapsStillUrl,
+  wildlife: wildlifeStillUrl,
   physics: physicsStillUrl,
   chemistry: chemistryStillUrl,
   "general-knowledge": globeStillUrl,

@@ -1,0 +1,6 @@
+/* WildlifeFilm field plate — slow settle only in the solved
+   phase, never under reduced motion. */
+.wf-film { display: block; width: 100%; height: auto; object-fit: cover; }
+.wf-film.wf-solved:not(.wf-reduced) { animation: wf-settle 3.2s ease-in-out infinite alternate; }
+@keyframes wf-settle { from { transform: scale(1); } to { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .wf-film { animation: none; } }

@@ -652,7 +652,7 @@ export function SubjectCase({
           testId={`${subjectId}-end`}
         />
       ) : (
-      <div className="mt-6 grid gap-4">
+      <div className="mt-3 grid gap-3">
         {/* Holmes & Watson (flag-gated inside the host, default off =
             not rendered at all). Props come from the answer-blind
             whitelist builder ONLY (subject-host-props.ts): the pair
@@ -673,7 +673,7 @@ export function SubjectCase({
         </div>
         ) : null}
         {lead ? lead(item, reduced) : null}
-        {scene ? scene(item, scenePhase, reduced, band) : null}
+        {scene ? <div className="subject-scene-cap">{scene(item, scenePhase, reduced, band)}</div> : null}
         {stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
         {stageNode ? (
           solved && (items.length > 1 || setFinished) ? (

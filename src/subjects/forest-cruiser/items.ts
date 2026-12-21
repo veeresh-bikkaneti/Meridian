@@ -197,7 +197,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "You stand 40 feet from a trunk, the clinometer reads 45 degrees to the top, and your eyes are 5 feet above the ground. How tall is the tree, in feet?",
-        choices: ["45 feet", "40 feet", "50 feet"],
+        choices: ["35 feet", "40 feet", "50 feet", "45 feet"],
         correct: "45 feet",
         value: 45,
         derivation:
@@ -222,7 +222,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "You stand 80 feet from a trunk. The percent scale reads 60 percent to the top, and your eyes are 4 feet above the ground. How tall is the tree, in feet?",
-      choices: ["52 feet", "48 feet", "56 feet"],
+      choices: ["52 feet", "48 feet", "56 feet", "44 feet"],
       correct: "52 feet",
       value: 52,
       derivation:
@@ -230,7 +230,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "You stand 100 feet from a trunk, the percent scale reads 40 percent to the top, and your eyes are 5 feet above the ground. How tall is the tree, in feet?",
-        choices: ["45 feet", "40 feet", "50 feet"],
+        choices: ["35 feet", "45 feet", "40 feet", "50 feet"],
         correct: "45 feet",
         value: 45,
         derivation:
@@ -255,7 +255,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "At 4.5 feet above the ground, a tape around a trunk reads 47.1 inches. Using 3.14 for pi, what is the trunk's diameter in inches?",
-      choices: ["15 inches", "23.55 inches", "47.1 inches"],
+      choices: ["7.5 inches", "47.1 inches", "15 inches", "23.55 inches"],
       correct: "15 inches",
       value: 15,
       derivation:
@@ -263,7 +263,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "A tape at the same measuring height reads 78.5 inches around a trunk. Using 3.14 for pi, what is the diameter in inches?",
-        choices: ["25 inches", "39.25 inches", "78.5 inches"],
+        choices: ["12.5 inches", "39.25 inches", "78.5 inches", "25 inches"],
         correct: "25 inches",
         value: 25,
         derivation: "78.5 divided by 3.14 is 25, so the diameter is 25 inches.",
@@ -287,7 +287,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A trunk measures 10 inches across at breast height. Basal area in square feet is 0.005454 times the diameter in inches squared. What is this trunk's basal area, in square feet?",
-      choices: ["0.55 square feet", "0.54 square feet", "5.45 square feet"],
+      choices: ["0.55 square feet", "0.54 square feet", "5.45 square feet", "1.09 square feet"],
       correct: "0.55 square feet",
       value: 0.55,
       derivation:
@@ -295,7 +295,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "A trunk measures 20 inches across. With the same rule, 0.005454 times diameter squared, what is its basal area in square feet?",
-        choices: ["2.18 square feet", "1.09 square feet", "21.8 square feet"],
+        choices: ["4.36 square feet", "2.18 square feet", "1.09 square feet", "21.8 square feet"],
         correct: "2.18 square feet",
         value: 2.18,
         derivation:
@@ -320,7 +320,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A trunk measures 0.4 metres across. Its basal area is pi times the radius squared. Using 3.14 for pi, what is the basal area in square metres?",
-      choices: ["0.13 square metres", "0.50 square metres", "0.04 square metres"],
+      choices: ["0.06 square metres", "0.04 square metres", "0.13 square metres", "0.50 square metres"],
       correct: "0.13 square metres",
       value: 0.13,
       derivation:
@@ -328,7 +328,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "A trunk measures 0.6 metres across. Using 3.14 for pi, what is its basal area in square metres?",
-        choices: ["0.28 square metres", "0.57 square metres", "0.09 square metres"],
+        choices: ["0.14 square metres", "0.57 square metres", "0.09 square metres", "0.28 square metres"],
         correct: "0.28 square metres",
         value: 0.28,
         derivation:
@@ -353,7 +353,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "Trees are planted on a square grid, 10 feet apart each way. One acre holds 43,560 square feet. About how many trees stand on one acre?",
-      choices: ["436 trees", "4,356 trees", "44 trees"],
+      choices: ["436 trees", "4,356 trees", "44 trees", "218 trees"],
       correct: "436 trees",
       value: 436,
       derivation:
@@ -361,7 +361,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "Trees are planted 20 feet apart each way on a square grid. About how many trees stand on one acre of 43,560 square feet?",
-        choices: ["109 trees", "218 trees", "1,089 trees"],
+        choices: ["54 trees", "109 trees", "218 trees", "1,089 trees"],
         correct: "109 trees",
         value: 109,
         derivation:
@@ -386,7 +386,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "Treat a log as a cylinder with radius 1 foot and length 10 feet. Using 3.14 for pi, what is its volume in cubic feet?",
-      choices: ["31.4 cubic feet", "62.8 cubic feet", "10 cubic feet"],
+      choices: ["15.7 cubic feet", "10 cubic feet", "31.4 cubic feet", "62.8 cubic feet"],
       correct: "31.4 cubic feet",
       value: 31.4,
       derivation:
@@ -394,7 +394,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "A log treated as a cylinder has radius 1 foot and length 20 feet. Using 3.14 for pi, what is its volume in cubic feet?",
-        choices: ["62.8 cubic feet", "31.4 cubic feet", "20 cubic feet"],
+        choices: ["125.6 cubic feet", "31.4 cubic feet", "20 cubic feet", "62.8 cubic feet"],
         correct: "62.8 cubic feet",
         value: 62.8,
         derivation:
@@ -454,7 +454,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A sample plot covers one tenth of an acre and holds 12 trees. At that density, how many trees stand on a full acre?",
-      choices: ["120 trees", "12 trees", "1,200 trees"],
+      choices: ["120 trees", "12 trees", "1,200 trees", "60 trees"],
       correct: "120 trees",
       value: 120,
       derivation:
@@ -462,7 +462,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "A sample plot covers one twentieth of an acre and holds 7 trees. At that density, how many trees stand on a full acre?",
-        choices: ["140 trees", "70 trees", "7 trees"],
+        choices: ["280 trees", "140 trees", "70 trees", "7 trees"],
         correct: "140 trees",
         value: 140,
         derivation:
@@ -490,7 +490,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "On a plot covering one tenth of an acre, the trunks' basal areas add up to 9 square feet. What is the basal area per acre, in square feet?",
-      choices: ["90 square feet", "9 square feet", "900 square feet"],
+      choices: ["45 square feet", "900 square feet", "90 square feet", "9 square feet"],
       correct: "90 square feet",
       value: 90,
       derivation:
@@ -498,7 +498,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "On a plot covering one fifth of an acre, trunk basal areas add up to 16 square feet. What is the basal area per acre, in square feet?",
-        choices: ["80 square feet", "16 square feet", "320 square feet"],
+        choices: ["160 square feet", "16 square feet", "320 square feet", "80 square feet"],
         correct: "80 square feet",
         value: 80,
         derivation:

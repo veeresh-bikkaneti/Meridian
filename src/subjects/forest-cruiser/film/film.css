@@ -1,0 +1,5 @@
+/* ForestFilm field plate — slow settle solved only, never reduced. */
+.fcf-film { display:block; width:100%; height:auto; object-fit:cover; }
+.fcf-film.fcf-solved:not(.fcf-reduced) { animation:fcf-settle 3.2s ease-in-out infinite alternate; }
+@keyframes fcf-settle { from{transform:scale(1)} to{transform:scale(1.03)} }
+@media (prefers-reduced-motion: reduce) { .fcf-film{animation:none} }
