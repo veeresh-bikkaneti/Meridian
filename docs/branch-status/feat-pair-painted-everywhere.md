@@ -27,3 +27,9 @@ player-facing with the approved transparent painted poses
 - Pins updated for the painted art (detective-rig observable
   img behaviour; pair-guards walk/speaking/reduced-motion/clap/
   finite-motion floor) — same strength, no assert weakened.
+- Cure (detective CI red): e2e helpers/specs still selected the
+  deleted flat rig `svg` for figure geometry/pose/speaking and
+  the zero-overlap audit sampled 0 figure/text pairs. Selectors
+  now target the painted figure (`.pair-figure` for artwork /
+  audit, `.pair-drawing` for the layout box / `data-pose`,
+  `.detective-speaking`); assertions unchanged.

@@ -144,22 +144,22 @@ async function flankGeometry(page: Page, clue: number): Promise<FlankGeometry> {
       flankMode: flank?.getAttribute("data-flank-mode") ?? null,
       holmesRow: r(
         document.querySelector(
-          '[data-testid="detective-flank"] [data-detective="holmes"] svg',
+          '[data-testid="detective-flank"] [data-detective="holmes"] .pair-drawing',
         ),
       ),
       holmesStrip: r(
         document.querySelector(
-          '[data-testid="detective-flank-strip"] [data-detective="holmes"] svg',
+          '[data-testid="detective-flank-strip"] [data-detective="holmes"] .pair-drawing',
         ),
       ),
       watsonStation: r(
         document.querySelector(
-          '[data-testid="detective-station"] [data-detective="watson"] svg',
+          '[data-testid="detective-station"] [data-detective="watson"] .pair-drawing',
         ),
       ),
       watsonStrip: r(
         document.querySelector(
-          '[data-testid="detective-flank-strip"] [data-detective="watson"] svg',
+          '[data-testid="detective-flank-strip"] [data-detective="watson"] .pair-drawing',
         ),
       ),
       strip: r(document.querySelector('[data-testid="detective-flank-strip"]')),

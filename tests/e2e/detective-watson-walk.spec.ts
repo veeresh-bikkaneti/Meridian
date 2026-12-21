@@ -110,7 +110,7 @@ async function startWalkTrace(page: Page) {
     w.__walkTrace = [];
     w.__walkTimer = setInterval(() => {
       const st = document.querySelector('[data-testid="detective-station"]');
-      const svg = document.querySelector('[data-detective="watson"] svg');
+      const svg = document.querySelector('[data-detective="watson"] .pair-drawing');
       const plays = (
         (window as unknown as { __detectivePlays: string[] })
           .__detectivePlays ?? []
@@ -475,7 +475,7 @@ test("watson walk: tap on Watson MID-WALK is ignored — one figure, walk arrive
     await expect(page.getByTestId("detective-watson-replay")).toHaveCount(0);
     const centre = await page.evaluate(() => {
       const el =
-        document.querySelector('[data-detective="watson"] svg') ??
+        document.querySelector('[data-detective="watson"] .pair-figure') ??
         document.querySelector('[data-detective="watson"]');
       const r = el!.getBoundingClientRect();
       return { x: r.left + r.width / 2, y: r.top + r.height / 2 };

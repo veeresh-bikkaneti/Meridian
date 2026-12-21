@@ -248,7 +248,7 @@ export async function collectAuditWindow(
           try {
             const figs = Array.from(
               document.querySelectorAll(
-                '[data-detective] svg, .detective-bench-figure svg',
+                '[data-detective] .pair-figure, .detective-bench-figure .pair-figure',
               ),
             );
             const texts = Array.from(
