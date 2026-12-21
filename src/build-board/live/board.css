@@ -33,3 +33,10 @@
 .lb-table{border-collapse:collapse;width:100%;font-size:14px}.lb-table th,.lb-table td{text-align:left;padding:8px;border-bottom:1px solid var(--lb-rule)}
 .lb-rules{columns:2 320px;font-size:14px}.lb-rules p{margin:0 0 10px;break-inside:avoid}
 @media(prefers-reduced-motion:no-preference){.lb-story{transition:transform .12s}}
+.lb{color-scheme:light dark}
+.lb-filter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.lb-chip{min-height:44px;padding:8px 12px;border:1px solid var(--lb-rule);border-radius:999px;background:var(--lb-card);color:var(--lb-ink);cursor:pointer;font:500 14px Inter,sans-serif}
+.lb-chip[aria-pressed=true]{border-color:var(--lb-teal);outline:2px solid var(--lb-teal)}
+.lb-dod{background:none;border:0;color:var(--lb-mut);min-width:44px;min-height:44px;cursor:help;font-size:15px}
+.lb-lane{position:sticky;left:0;z-index:1}
+.lb-owner{color:var(--lb-mut)}

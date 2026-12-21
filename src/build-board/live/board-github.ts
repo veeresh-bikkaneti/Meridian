@@ -30,12 +30,27 @@ export async function fetchBoard(get:GetJson){
    if(data.length<100)break;
   }
  }
- const pullsRaw=await get(`https://api.github.com/repos/${REPO}/pulls?state=open&per_page=100`);
- if(!Array.isArray(pullsRaw))throw new ContractError("GitHub contract: pulls not array");
- return{issues,pulls:(pullsRaw as Raw[]).map(parsePull),fetchedAt:new Date().toISOString()};
+ const pulls:Pull[]=[];
+ for(let page=1;;page++){
+  const pullsRaw=await get(`https://api.github.com/repos/${REPO}/pulls?state=open&per_page=100&page=${page}`);
+  if(!Array.isArray(pullsRaw))throw new ContractError("GitHub contract: pulls not array");
+  pulls.push(...(pullsRaw as Raw[]).map(parsePull));
+  if(pullsRaw.length<100)break;
+ }
+ return{issues,pulls,fetchedAt:new Date().toISOString()};
 }
 export interface Snapshot{issues:Issue[];pulls:Pull[];fetchedAt:string}
+function validIssue(v:unknown):Issue{
+ const i=v as Issue;
+ if(!i||typeof i.number!=="number"||typeof i.title!=="string"||(i.state!=="open"&&i.state!=="closed")||!Array.isArray(i.labels)||!i.labels.every(x=>typeof x==="string")||!Array.isArray(i.assignees)||typeof i.htmlUrl!=="string"||typeof i.createdAt!=="string")throw new ContractError("snapshot issue shape drift");
+ return{...i,body:"",parent:typeof i.parent==="number"?i.parent:null,milestone:typeof i.milestone==="string"?i.milestone:null,closedAt:typeof i.closedAt==="string"?i.closedAt:null,updatedAt:typeof i.updatedAt==="string"?i.updatedAt:i.createdAt};
+}
+function validPull(v:unknown):Pull{
+ const p=v as Pull;
+ if(!p||typeof p.number!=="number"||typeof p.title!=="string"||typeof p.htmlUrl!=="string"||typeof p.head!=="string"||!Array.isArray(p.labels))throw new ContractError("snapshot pull shape drift");
+ return p;
+}
 export function parseSnapshot(data:unknown):Snapshot{
- const d=data as Raw;if(!Array.isArray(d.issues)||typeof d.fetchedAt!=="string")throw new ContractError("snapshot shape");
- return{issues:d.issues as Issue[],pulls:Array.isArray(d.pulls)?d.pulls as Pull[]:[],fetchedAt:d.fetchedAt};
+ const d=data as Raw;if(!d||!Array.isArray(d.issues)||typeof d.fetchedAt!=="string"||Number.isNaN(Date.parse(d.fetchedAt)))throw new ContractError("snapshot shape");
+ return{issues:d.issues.map(validIssue),pulls:Array.isArray(d.pulls)?d.pulls.map(validPull):[],fetchedAt:d.fetchedAt};
 }

@@ -1,21 +1,39 @@
 name: board-done-rule
 on:
   issues:
-    types: [closed]
+    types: [closed, reopened]
+  workflow_dispatch:
+    inputs:
+      story_number:
+        description: Story issue number to check (dry-run comment only)
+        required: true
 permissions:
   issues: write
 jobs:
   reopen-early-close:
-    if: contains(github.event.issue.labels.*.name, 'story')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v7
         with:
           script: |
             const {owner, repo} = context.repo;
-            const subs = await github.paginate(github.rest.issues.listSubIssues, {owner, repo, issue_number: context.issue.number, per_page: 100});
-            const open = subs.filter(s => s.state === 'open');
-            if (!open.length) return;
-            await github.rest.issues.update({owner, repo, issue_number: context.issue.number, state: 'open'});
-            await github.rest.issues.createComment({owner, repo, issue_number: context.issue.number,
-              body: `Reopened: a story reaches Closed only when every task and test under it is closed. Still open: ${open.map(s => '#' + s.number).join(', ')}.`});
+            async function checkStory(number, dryRun) {
+              const {data: story} = await github.rest.issues.get({owner, repo, issue_number: number});
+              if (!story.labels.some(l => l.name === 'story') || story.state !== 'closed') return;
+              const subs = await github.paginate(github.rest.issues.listSubIssues, {owner, repo, issue_number: number, per_page: 100});
+              const open = subs.filter(s => s.state === 'open');
+              if (!open.length) { core.info(`#${number}: all sub-issues closed, Done rule holds`); return; }
+              const body = `Reopened: a story reaches Closed only when every task and test under it is closed. Still open: ${open.map(s => '#' + s.number).join(', ')}.`;
+              if (dryRun) { core.info(`dry-run #${number}: ${body}`); return; }
+              await github.rest.issues.update({owner, repo, issue_number: number, state: 'open'});
+              await github.rest.issues.createComment({owner, repo, issue_number: number, body});
+            }
+            if (context.eventName === 'workflow_dispatch') {
+              await checkStory(Number(context.payload.inputs.story_number), true);
+            } else if (context.payload.action === 'closed') {
+              await checkStory(context.issue.number, false);
+            } else if (context.payload.action === 'reopened') {
+              const parentUrl = context.payload.issue.parent_issue_url;
+              const m = parentUrl && parentUrl.match(/\/issues\/(\d+)$/);
+              if (m) await checkStory(Number(m[1]), false);
+            }

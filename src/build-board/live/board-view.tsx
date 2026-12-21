@@ -1,11 +1,11 @@
 
 import{useEffect,useMemo,useRef,useState}from"react";
-import{LANES,STATES,WIP,DOD,buildStories,wipOver,taskColumn,testOutcome,type Story}from"./board-rules";
+import{LANES,STATES,WIP,DOD,buildStories,wipOver,taskColumn,testOutcome,agentOf,type Story}from"./board-rules";
 import{fetchBoard,parseSnapshot,RateLimitError,type Snapshot}from"./board-github";
 import{dashboard}from"./board-charts";
 import{getRaw}from"@/platform/transport/browser-transport";
 import"./board.css";
-async function getJson(url:string){const r=await getRaw(url);if(r.status===403||r.status===429)throw new RateLimitError("GitHub hourly limit");if(r.status<200||r.status>=300)throw new Error(`GitHub ${r.status}`);return r.json}
+async function getJson(url:string){const r=await getRaw(url);if(r.status===429||(r.status===403&&JSON.stringify(r.json??"").toLowerCase().includes("rate limit")))throw new RateLimitError("GitHub hourly limit");if(r.status<200||r.status>=300)throw new Error(`GitHub ${r.status}`);return r.json}
 const TABS=["Board","Taskboard","Story dashboard","Rules"]as const;
 function Card({s}:{s:Story}){
  const kids=[...s.tasks,...s.tests],done=kids.filter(k=>k.state==="closed").length;
@@ -15,33 +15,36 @@ function Card({s}:{s:Story}){
   {s.flagged&&<p className="lb-flag">⚠ Closed with open tasks — shown Resolved</p>}
   {s.blocked&&<p className="lb-flag">⚠ Blocked</p>}
   <div className="lb-bar" role="progressbar" aria-valuenow={kids.length?Math.round(done/kids.length*100):0} aria-valuemin={0} aria-valuemax={100}><i style={{width:`${kids.length?done/kids.length*100:0}%`}}/></div>
-  <ul>{s.tasks.map(t=><li key={t.number} className={t.state==="closed"?"lb-d":""}>{t.state==="closed"?"✓":t.labels.includes("doing")?"▸":"○"} {t.title}</li>)}</ul>
+  <ul>{s.tasks.map(t=><li key={t.number} className={t.state==="closed"?"lb-d":""}>{t.state==="closed"?"✓":t.labels.includes("doing")?"▸":"○"} {t.title} <span className="lb-owner">({agentOf(t)})</span></li>)}</ul>
   {s.tests.length>0&&<p className="lb-meta">Tests {passed}/{s.tests.length} passed{failed?` · ${failed} failed`:""}</p>}
   <div className="lb-meta"><span>{kids.length-done?`${kids.length-done} open`:"all done"}</span><span>{s.agent}</span><a href={s.issue.htmlUrl}>Open #{s.issue.number}</a></div>
  </article>;
 }
 export function LiveBoard(){
  const[tab,setTab]=useState(0);const[snap,setSnap]=useState<Snapshot|null>(null);
- const[mode,setMode]=useState<"loading"|"live"|"snapshot">("loading");const[note,setNote]=useState("");
+ const[mode,setMode]=useState<"loading"|"live"|"snapshot"|"unknown">("loading");const[agentFilter,setAgentFilter]=useState("All");const[note,setNote]=useState("");
  const[flags,setFlags]=useState<Record<string,boolean>|null>(null);
  const tabRefs=useRef<(HTMLButtonElement|null)[]>([]);
- useEffect(()=>{let dead=false;
-  const load=async()=>{
+ useEffect(()=>{let dead=false;let busy=false;
+  const load=async()=>{if(busy)return;busy=true;try{
    try{const d=await fetchBoard(getJson);if(!dead){setSnap(d);setMode("live");setNote("")}}
    catch(e){try{const d=parseSnapshot(await getJson("/board-snapshot.json"));
      if(!dead){setSnap(d);setMode("snapshot");setNote(e instanceof RateLimitError?`GitHub's hourly limit was reached; showing the build snapshot from ${d.fetchedAt}`:`Live fetch failed; showing the build snapshot from ${d.fetchedAt}`)}}
-    catch{if(!dead)setNote("UNKNOWN — live fetch and snapshot both failed")}}
+    catch{if(!dead){setMode("unknown");setNote("UNKNOWN — live fetch and snapshot both failed. Counts are UNKNOWN, not zero.")}}}
+   }finally{busy=false}
   };
   load();const id=setInterval(load,600000);
   getJson("/flags.json").then(d=>{if(!dead)setFlags((d as {flags:Record<string,boolean>}).flags)}).catch(()=>{});
   return()=>{dead=true;clearInterval(id)};
  },[]);
- const stories=useMemo(()=>snap?buildStories(snap.issues):[],[snap]);
+ const allStories=useMemo(()=>snap?buildStories(snap.issues):[],[snap]);
+ const agents=useMemo(()=>["All",...new Set(allStories.map(s=>s.agent))].sort((a,b)=>a==="All"?-1:b==="All"?1:a.localeCompare(b)),[allStories]);
+ const stories=useMemo(()=>agentFilter==="All"?allStories:allStories.filter(s=>s.agent===agentFilter),[allStories,agentFilter]);
  const dash=useMemo(()=>dashboard(stories),[stories]);
- const blocked=stories.filter(s=>s.blocked),unassigned=stories.filter(s=>s.agent==="Unassigned"&&s.state!=="Closed");
+ const blocked=stories.filter(s=>s.blocked),unassigned=stories.filter(s=>s.agent==="UNKNOWN"&&s.state!=="Closed");
  const ageMin=snap?Math.round((Date.now()-Date.parse(snap.fetchedAt))/60000):null;
- const sprint=stories.map(s=>s.issue.milestone).find(Boolean);
- const onKey=(e:React.KeyboardEvent)=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=(tab+(e.key==="ArrowRight"?1:3))%4;setTab(n);tabRefs.current[n]?.focus()}};
+ const sprint=(()=>{const c=new Map<string,number>();for(const s of stories)if(s.state!=="Closed"&&s.issue.milestone)c.set(s.issue.milestone,(c.get(s.issue.milestone)??0)+1);return[...c].sort((a,b)=>b[1]-a[1])[0]?.[0]})();
+ const onKey=(e:React.KeyboardEvent)=>{let n:number|null=null;if(e.key==="ArrowRight")n=(tab+1)%4;else if(e.key==="ArrowLeft")n=(tab+3)%4;else if(e.key==="Home")n=0;else if(e.key==="End")n=3;if(n!=null){e.preventDefault();setTab(n);tabRefs.current[n]?.focus()}};
  return<div className="lb">
   <div className="lb-head"><h1>Meridian board</h1>
   <p className="lb-sub">Stories move across the board. Tasks move on the taskboard. A story reaches Closed only when every task under it is done.</p>
@@ -49,23 +52,24 @@ export function LiveBoard(){
    <button key={t} className="lb-tab" role="tab" id={`lb-tab-${i}`} aria-controls={`lb-panel-${i}`} aria-selected={tab===i} tabIndex={tab===i?0:-1}
     ref={el=>{tabRefs.current[i]=el}} onClick={()=>setTab(i)}>{t}</button>)}</div></div>
   <section className="lb-strip" aria-label="Observability">
-   <span>{mode==="live"?`● Live · fetched ${snap?.fetchedAt.slice(11,16)} UTC`:mode==="snapshot"?`◐ Snapshot ${ageMin}m old`:"… loading"}</span>
+   <span>{mode==="live"?`● Live · fetched ${snap?.fetchedAt.slice(11,16)} UTC`:mode==="snapshot"?`◐ Snapshot ${ageMin}m old`:mode==="unknown"?"⚠ UNKNOWN":"… loading"}</span>
    <span>P0 {stories.filter(s=>s.expedite&&s.state!=="Closed").length}</span>
    <span>Blocked {blocked.length}{blocked.length?` (${[...new Set(blocked.map(s=>s.agent))].join(", ")})`:""}</span>
    <span>Unassigned {unassigned.length}</span>
    <span>Open PRs {snap?snap.pulls.length:"UNKNOWN"}</span>
    <span>Flags {flags?`pair ${flags.detectivePair?"on":"dark"} · kanban ${flags.buildKanban?"on":"off"}`:"UNKNOWN"}</span>
-   <span>{dash.closed}/{dash.total} delivered · {dash.remaining} remaining</span>
+   <span>{mode==="unknown"?"UNKNOWN delivered/remaining":`${dash.closed}/${dash.total} delivered · ${dash.remaining} remaining`}</span>
   </section>
   {note&&<p className="lb-note lb-warn" role="status">{note}</p>}
   {mode==="snapshot"&&ageMin!=null&&ageMin>10&&<p className="lb-note lb-warn">⚠ Stale — snapshot is {ageMin} minutes old, live data unavailable.</p>}
   <section role="tabpanel" id="lb-panel-0" aria-labelledby="lb-tab-0" hidden={tab!==0}>
    <p className="lb-note">Live from GitHub Issues. Move work on GitHub; this page follows within 10 minutes.</p>
+   <div className="lb-filter" role="group" aria-label="Filter by agent">{agents.map(a=><button key={a} type="button" className="lb-chip" aria-pressed={agentFilter===a} onClick={()=>setAgentFilter(a)}>{a==="UNKNOWN"?"UNKNOWN (unassigned)":a} ({a==="All"?allStories.length:allStories.filter(s=>s.agent===a).length})</button>)}{agentFilter!=="All"&&<button type="button" className="lb-chip" onClick={()=>setAgentFilter("All")}>Clear</button>}</div>
    <div className="lb-scroll"><div className="lb-board">
     <div className="lb-colh"/><>{STATES.map(st=>{const n=stories.filter(s=>s.state===st).length;const lim=WIP[st];
-     return<div key={st} className="lb-colh">{st} <span className="lb-dod" title={DOD[st]} aria-label={`Definition of Done: ${DOD[st]}`}>ⓘ</span>
+     return<div key={st} className="lb-colh">{st} <button type="button" className="lb-dod" title={DOD[st]} aria-label={`Definition of Done for ${st}: ${DOD[st]}`}>ⓘ</button>
      <small className={wipOver(st,n)?"lb-over":""}>{st==="New"?"Proposed":st==="Active"?"In progress":st==="Closed"?"Completed":"Resolved"} · {lim?`${n}/${lim}`:n}</small></div>})}</>
-    {stories.some(s=>s.expedite&&s.state!=="Closed")&&<>
+    {stories.some(s=>s.expedite)&&<>
      <div className="lb-lane">Expedite</div>
      {STATES.map(st=><div key={st} className="lb-cell">{stories.filter(s=>s.expedite&&s.state===st).map(s=><Card key={s.issue.number} s={s}/>)}</div>)}
     </>}
@@ -74,25 +78,26 @@ export function LiveBoard(){
      {STATES.map(st=><div key={st} className="lb-cell">{stories.filter(s=>!s.expedite&&s.lane===lane&&s.state===st).map(s=><Card key={s.issue.number} s={s}/>)}</div>)}
     </div>)}
     {stories.some(s=>s.lane==="UNKNOWN")&&<div style={{display:"contents"}}><div className="lb-lane lb-flag">UNKNOWN lane</div>
-     {STATES.map(st=><div key={st} className="lb-cell">{stories.filter(s=>s.lane==="UNKNOWN"&&s.state===st).map(s=><Card key={s.issue.number} s={s}/>)}</div>)}</div>}
+     {STATES.map(st=><div key={st} className="lb-cell">{stories.filter(s=>!s.expedite&&s.lane==="UNKNOWN"&&s.state===st).map(s=><Card key={s.issue.number} s={s}/>)}</div>)}</div>}
    </div></div>
   </section>
   <section role="tabpanel" id="lb-panel-1" aria-labelledby="lb-tab-1" hidden={tab!==1}>
    <p className="lb-note">{sprint?`Sprint: ${sprint}`:"No sprint milestone set — showing all open stories."}</p>
    <div className="lb-scroll"><div className="lb-tb">
     <div className="lb-colh">Story</div>{["To do","Doing","Done"].map(c=><div key={c} className="lb-colh">{c}</div>)}
-    {stories.filter(s=>s.state!=="Closed").map(s=><div key={s.issue.number} style={{display:"contents"}}>
+    {stories.filter(s=>s.state!=="Closed"&&(!sprint||s.issue.milestone===sprint)).map(s=><div key={s.issue.number} style={{display:"contents"}}>
      <div className="lb-cell"><span className="lb-id">#{s.issue.number}</span> {s.issue.title}<small className="lb-meta"> {s.state} · {s.agent}</small></div>
-     {["To do","Doing","Done"].map(c=><div key={c} className="lb-cell">{s.tasks.filter(t=>taskColumn(t)===c).map(t=>
-      <div key={t.number} className="lb-task">{t.title}<div className="lb-meta"><a href={t.htmlUrl}>Open #{t.number}</a></div></div>)}</div>)}
+     {["To do","Doing","Done"].map(c=><div key={c} className="lb-cell">{[...s.tasks,...s.tests].filter(t=>taskColumn(t)===c).map(t=>
+      <div key={t.number} className="lb-task">{t.title}<div className="lb-meta"><span>{agentOf(t)}{s.tests.includes(t)?" · test":""}</span><a href={t.htmlUrl}>Open #{t.number}</a></div></div>)}</div>)}
     </div>)}
    </div></div>
   </section>
   <section role="tabpanel" id="lb-panel-2" aria-labelledby="lb-tab-2" hidden={tab!==2}>
+   {mode==="unknown"&&<p className="lb-warn" role="alert">UNKNOWN — live fetch and snapshot both failed; dashboard counts unavailable, not zero.</p>}
    <div className="lb-kpis">
-    {[["Stories",dash.total],["Delivered",dash.closed],["Remaining",dash.remaining],["Tasks done",`${dash.done}/${dash.tasks}`],
+    {[["Stories",mode==="unknown"?"UNKNOWN":dash.total],["Delivered",mode==="unknown"?"UNKNOWN":dash.closed],["Remaining",mode==="unknown"?"UNKNOWN":dash.remaining],["Tasks done",mode==="unknown"?"UNKNOWN":`${dash.done}/${dash.tasks}`],
       ["Lead median",dash.leadMedian==null?"UNKNOWN":`${dash.leadMedian.toFixed(1)}d`],["Lead p85",dash.leadP85==null?"UNKNOWN":`${dash.leadP85.toFixed(1)}d`],
-      ["Blocked",blocked.length],["Open PRs",snap?snap.pulls.length:"UNKNOWN"]].map(([k,v])=>
+      ["Blocked",mode==="unknown"?"UNKNOWN":blocked.length],["Open PRs",snap?snap.pulls.length:"UNKNOWN"]].map(([k,v])=>
      <div key={k} className="lb-kpi"><b>{v}</b><span>{k}</span></div>)}
    </div>
    <h2>Progress by story</h2>
