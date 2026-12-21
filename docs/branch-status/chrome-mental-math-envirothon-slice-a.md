@@ -17,3 +17,4 @@ Owner: chrome. Slice A dark land, owner-approved 2026-12-21.
 - [ ] Follow-up slice (owner approval pending): certificate, learner Read-more citations, free video refs, wildlife gaps (flyways, mark-recapture, conservation vs preservation, endangered vs threatened, unit conversions), MM instructional plates
 - [ ] Live-surface note: Option D strip + mt-3/gap-3 + scene cap apply to released subjects too (detectivePair on) — stated in PR body; owner approved D 2026-12-21
 - [x] Board card landed via #839 live board (issue #939); rock BOARD-1 satisfied
+- [x] CI detective cure: auto-kill exits SEARCH_AREA (gestureStarted) + killed-ref pause gate; guard test detective-kill-latch (berth-before-kill left placement=berth while killed)
