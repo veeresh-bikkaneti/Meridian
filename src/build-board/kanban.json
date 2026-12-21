@@ -3102,10 +3102,10 @@
       "story": "arch-guardrails",
       "title": "Let other code reach the age profile only through its front door",
       "lane": "architecture",
-      "col": "Backlog",
+      "col": "In progress",
       "phase": null,
       "prompt": null,
-      "owner": "unassigned",
+      "owner": "edge",
       "owns": [],
       "ownsStatus": "partial",
       "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
@@ -3114,10 +3114,21 @@
       ],
       "blockedBy": null,
       "gate": null,
-      "prs": [],
-      "issues": [],
+      "prs": [
+        {
+          "number": 945,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/945"
+        }
+      ],
+      "issues": [
+        {
+          "number": 892,
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/issues/892"
+        }
+      ],
       "branches": [],
-      "evidence": "Not started.",
+      "evidence": "In progress on #945: production callers use the age-profile front door, the lint rule covers that folder, and the entry JS gzip is 320,755 B.",
       "v1": {
         "index": 49,
         "id": "age-profile-entry",
