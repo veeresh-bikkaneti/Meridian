@@ -5,8 +5,8 @@ const repo="veeresh-bikkaneti/Meridian";
 const headers={"Accept":"application/vnd.github+json",...(process.env.GH_TOKEN?{Authorization:`Bearer ${process.env.GH_TOKEN}`}:{})};
 async function get(url){const r=await fetch(url,{headers});if(!r.ok)throw new Error(`GitHub ${r.status} ${url}`);return r.json()}
 const seen=new Map();
-for(const label of["story","task","test"])for(let p=1;;p++){
- const d=await get(`https://api.github.com/repos/${repo}/issues?labels=${encodeURIComponent(label)}&state=all&per_page=100&page=${p}`);
+for(let p=1;;p++){
+ const d=await get(`https://api.github.com/repos/${repo}/issues?state=all&per_page=100&page=${p}`);
  for(const r of d){if(r.pull_request)continue;const m=r.parent_issue_url?.match(/\/issues\/(\d+)$/);
   seen.set(r.number,{number:r.number,title:r.title,state:r.state,labels:r.labels.map(l=>l.name),assignees:r.assignees.map(a=>a.login),htmlUrl:r.html_url,createdAt:r.created_at,updatedAt:r.updated_at,closedAt:r.closed_at,parent:m?Number(m[1]):null,milestone:r.milestone?.title??null,body:""});}
  if(d.length<100)break;}

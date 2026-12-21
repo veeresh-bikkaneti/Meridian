@@ -13,7 +13,7 @@ export function deriveState(s:Issue,kids:Issue[]){
  const open=kids.filter(k=>k.state==="open");
  if(s.state==="closed")return open.length||!kids.length?"Resolved":"Closed";
  if(kids.length&&!open.length)return "Resolved";
- if(has(s,"state: active")||kids.some(k=>has(k,"doing")||k.state==="closed"))return "Active";
+ if((has(s,"state: active")&&kids.length)||kids.some(k=>has(k,"doing")||k.state==="closed"))return "Active";
  return "New";
 }
 export function buildStories(issues:Issue[]):Story[]{

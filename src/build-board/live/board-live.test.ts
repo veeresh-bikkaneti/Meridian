@@ -22,8 +22,8 @@ test("fetchBoard pagination, dedupe, rate limit",async()=>{
  const mk=(n:number)=>({number:n,title:"x",state:"open",labels:[{name:"story"}],assignees:[],html_url:"u",created_at:"c",updated_at:"u",closed_at:null,parent_issue_url:null,milestone:null,body:""});
  let calls=0;const fake=async(url:string)=>{calls++;
   if(url.includes("/pulls"))return[];
-  return url.includes("labels=story")&&url.includes("page=1")?[mk(1),mk(1)]:[]};
- const d=await fetchBoard(fake as never);assert.equal(d.issues.length,1);assert.ok(calls>=4);
+  assert.ok(!url.includes("labels="));return url.includes("page=1")?[mk(1),mk(1),{...mk(2),labels:[],parent_issue_url:"https://api.github.com/repos/o/r/issues/1"}]:[]};
+ const d=await fetchBoard(fake as never);assert.equal(d.issues.length,2);assert.equal(d.issues[1].parent,1);assert.ok(calls>=2);
  const limited=async()=>{throw new RateLimitError("x")};
  await assert.rejects(()=>fetchBoard(limited as never),RateLimitError);});
 test("parsePull head short",()=>assert.equal(parsePull({number:1,title:"t",draft:true,html_url:"u",head:{sha:"1234567890"},labels:[]}).head,"12345678"));
@@ -46,5 +46,13 @@ test("parseSnapshot validates, strips body, drift throws",()=>{
  assert.throws(()=>parseSnapshot({fetchedAt:"2026-12-20T00:00:00Z",issues:[{number:1}],pulls:[]}),ContractError);});
 test("dashboard lead median even count, flagged not done in CFD",()=>{
  const mk=(n:number,c:string)=>iss(n,["story","lane: Game"],{state:"closed",closedAt:c});
- const d=dashboard(buildStories([mk(1,"2026-12-03T00:00:00Z"),mk(2,"2026-12-05T00:00:00Z")]));
+ const d=dashboard(buildStories([mk(1,"2026-12-03T00:00:00Z"),mk(2,"2026-12-05T00:00:00Z"),iss(3,["task"],{parent:1,state:"closed"}),iss(4,["task"],{parent:2,state:"closed"})]));
  assert.equal(d.leadMedian,3);});
+
+test("state:active label alone cannot jump; strict snapshot sabotage",()=>{
+ assert.equal(buildStories([iss(1,["story","state: active"])])[0].state,"New");
+ const base={fetchedAt:"2026-12-20T00:00:00Z",issues:[iss(1,["story"])],pulls:[]};
+ assert.throws(()=>parseSnapshot({...base,issues:[{...iss(1,["story"]),assignees:[7]}]}),ContractError);
+ assert.throws(()=>parseSnapshot({...base,issues:[{...iss(1,["story"]),parent:"1"}]}),ContractError);
+ assert.throws(()=>parseSnapshot({...base,fetchedAt:new Date(Date.now()+864e5).toISOString()}),ContractError);
+ assert.throws(()=>parseSnapshot({...base,pulls:[{number:1,title:"t",draft:"yes",htmlUrl:"u",head:"h",labels:[]}]}),ContractError);});

@@ -22,13 +22,13 @@ export function parsePull(r:Raw):Pull{const h=r.head as Raw;return{number:r.numb
 export type GetJson=(url:string)=>Promise<unknown>;
 export async function fetchBoard(get:GetJson){
  const issues:Issue[]=[];const seen=new Set<number>();
- for(const label of["story","task","test"]){
-  for(let page=1;;page++){
-   const data=await get(`https://api.github.com/repos/${REPO}/issues?labels=${encodeURIComponent(label)}&state=all&per_page=100&page=${page}`);
+ // All issues, not label-filtered: an unlabelled sub-issue still counts
+ // toward the Done rule, matching the Done-rule Action contract.
+ for(let page=1;;page++){
+   const data=await get(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=100&page=${page}`);
    if(!Array.isArray(data))throw new ContractError("GitHub contract: issues not array");
    for(const r of data as Raw[]){if(r.pull_request)continue;const i=parseIssue(r);if(!seen.has(i.number)){seen.add(i.number);issues.push(i)}}
    if(data.length<100)break;
-  }
  }
  const pulls:Pull[]=[];
  for(let page=1;;page++){
@@ -42,15 +42,15 @@ export async function fetchBoard(get:GetJson){
 export interface Snapshot{issues:Issue[];pulls:Pull[];fetchedAt:string}
 function validIssue(v:unknown):Issue{
  const i=v as Issue;
- if(!i||typeof i.number!=="number"||typeof i.title!=="string"||(i.state!=="open"&&i.state!=="closed")||!Array.isArray(i.labels)||!i.labels.every(x=>typeof x==="string")||!Array.isArray(i.assignees)||typeof i.htmlUrl!=="string"||typeof i.createdAt!=="string")throw new ContractError("snapshot issue shape drift");
+ if(!i||typeof i.number!=="number"||typeof i.title!=="string"||(i.state!=="open"&&i.state!=="closed")||!Array.isArray(i.labels)||!i.labels.every(x=>typeof x==="string")||!Array.isArray(i.assignees)||!i.assignees.every(x=>typeof x==="string")||(i.parent!=null&&typeof i.parent!=="number")||typeof i.htmlUrl!=="string"||typeof i.createdAt!=="string")throw new ContractError("snapshot issue shape drift");
  return{...i,body:"",parent:typeof i.parent==="number"?i.parent:null,milestone:typeof i.milestone==="string"?i.milestone:null,closedAt:typeof i.closedAt==="string"?i.closedAt:null,updatedAt:typeof i.updatedAt==="string"?i.updatedAt:i.createdAt};
 }
 function validPull(v:unknown):Pull{
  const p=v as Pull;
- if(!p||typeof p.number!=="number"||typeof p.title!=="string"||typeof p.htmlUrl!=="string"||typeof p.head!=="string"||!Array.isArray(p.labels))throw new ContractError("snapshot pull shape drift");
+ if(!p||typeof p.draft!=="boolean"||typeof p.number!=="number"||typeof p.title!=="string"||typeof p.htmlUrl!=="string"||typeof p.head!=="string"||!Array.isArray(p.labels)||!p.labels.every(x=>typeof x==="string"))throw new ContractError("snapshot pull shape drift");
  return p;
 }
 export function parseSnapshot(data:unknown):Snapshot{
- const d=data as Raw;if(!d||!Array.isArray(d.issues)||typeof d.fetchedAt!=="string"||Number.isNaN(Date.parse(d.fetchedAt)))throw new ContractError("snapshot shape");
+ const d=data as Raw;if(!d||!Array.isArray(d.issues)||typeof d.fetchedAt!=="string"||Number.isNaN(Date.parse(d.fetchedAt))||Date.parse(d.fetchedAt)>Date.now()+300000)throw new ContractError("snapshot shape");
  return{issues:d.issues.map(validIssue),pulls:Array.isArray(d.pulls)?d.pulls.map(validPull):[],fetchedAt:d.fetchedAt};
 }
