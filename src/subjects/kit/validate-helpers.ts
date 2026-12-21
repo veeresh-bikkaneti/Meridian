@@ -153,3 +153,63 @@ export function assertNoFitNote(id: string, lead: string): void {
     throw new Error(`${id}: lead carries an internal "Fit:" reviewer note`);
   }
 }
+
+/** The parsed record the shared runner checks: lead, answer, media. */
+export interface ValidatedRecord extends ValidateRecord {
+  media: { id: string; kind: "clip" | "still" }[];
+}
+
+/**
+ * Shared per-subject record runner: schema parse, duplicate ids,
+ * giveaway lead, media registry, stored-year scan. Each subject's
+ * validate.ts is a thin wrapper naming its records + schema, so
+ * the checks live once here instead of copied per subject.
+ */
+export function validateSubjectRecords(
+  records: readonly unknown[],
+  schema: { parse: (record: unknown) => ValidatedRecord },
+): void {
+  const seenIds = new Set<string>();
+  for (const record of records) {
+    const id =
+      record !== null && typeof record === "object" && "id" in record &&
+      typeof (record as { id: unknown }).id === "string"
+        ? (record as { id: string }).id
+        : "(missing id)";
+    if (id !== "(missing id)") {
+      if (seenIds.has(id)) throw new Error(`${id}: duplicate id`);
+      seenIds.add(id);
+    }
+    if (
+      record === null || typeof record !== "object" || Array.isArray(record) ||
+      !("answer" in record) ||
+      (record as { answer: unknown }).answer === null ||
+      (record as { answer: unknown }).answer === undefined
+    ) {
+      throw new Error(`${id}: missing answer`);
+    }
+    let parsed: ValidatedRecord;
+    try {
+      parsed = schema.parse(record);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      throw new Error(`${id}: invalid record — ${detail}`);
+    }
+    assertNoFitNote(id, parsed.why);
+    const leaked = findGiveawayIn(parsed.why, parsed.answer);
+    if (leaked) {
+      throw new Error(
+        `${id}: lead contains the answer (token "${leaked}"): the lead is shown before the question`,
+      );
+    }
+    for (const medium of parsed.media) {
+      const known =
+        medium.kind === "clip" ? loadClipIds().has(medium.id) : loadStillIds().has(medium.id);
+      if (!known) throw new Error(`${id}: unknown ${medium.kind} media id "${medium.id}"`);
+    }
+    for (const text of childStrings(parsed)) {
+      const year = findLiteralYear(text);
+      if (year) throw new Error(`${id}: stored year ${year}: never store the current year`);
+    }
+  }
+}

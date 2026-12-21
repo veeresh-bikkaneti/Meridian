@@ -8,7 +8,7 @@
  */
 import { useState } from "react";
 import type { ReadMoreRef } from "../kit/types.ts";
-import { certificateLines, videoEmbedUrl } from "../kit/coursework.ts";
+import { certificateLines, videoEmbedUrl } from "../kit/coursework-helpers.ts";
 
 export function Certificate({ stationLabel, nextLabel }: { stationLabel: string; nextLabel: string }) {
   const [name, setName] = useState("");
@@ -27,13 +27,13 @@ export function Certificate({ stationLabel, nextLabel }: { stationLabel: string;
     ctx.fillStyle = "#333333";
     ctx.textAlign = "center";
     ctx.font = "bold 44px Georgia, serif";
-    ctx.fillText(lines[0], 480, 170);
+    ctx.fillText(lines[0], 480, 170, 840);
     ctx.font = "bold 56px Georgia, serif";
-    ctx.fillText(lines[1], 480, 300);
+    ctx.fillText(lines[1], 480, 300, 840);
     ctx.font = "32px Georgia, serif";
-    ctx.fillText(lines[2], 480, 390);
+    ctx.fillText(lines[2], 480, 390, 840);
     ctx.font = "26px Georgia, serif";
-    ctx.fillText(lines[3], 480, 520);
+    ctx.fillText(lines[3], 480, 520, 840);
     const link = document.createElement("a");
     link.download = "meridian-certificate.png";
     link.href = canvas.toDataURL("image/png");

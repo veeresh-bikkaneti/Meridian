@@ -4,8 +4,9 @@
  * competition test text is used.
  */
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
+import { toAnswerEntry, toUnitItem } from "../math/items.ts";
 import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
-export { SubjectItemSchema } from "../math/items.ts";
+export { SubjectItemSchema, toAnswerEntry, toUnitItem } from "../math/items.ts";
 export type { SubjectItem, SubjectAnswer };
 export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
   {
@@ -16,14 +17,14 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
     "why": "Rain runs down a driveway toward a drain.",
     "buildsOn": [],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "outdoors: following rainwater downhill"
     ],
     "answer": {
       "prompt": "After rain, muddy water runs off a driveway into a drain. Where is that water most likely headed?",
       "choices": [
         "A stream or river",
-        "Back into the clouds at once",
-        "Under the driveway forever"
+        "A rain barrel on the roof",
+        "The town water tower"
       ],
       "correct": "A stream or river",
       "derivation": "Runoff flows downhill through drains and ditches toward streams."
@@ -42,14 +43,14 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
       "current-issue:runoff:rain-carries"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "gardening: planting to protect a creek"
     ],
     "answer": {
       "prompt": "Which planting beside a creek best slows muddy runoff from a field?",
       "choices": [
         "A wide grassy strip",
-        "A paved strip",
-        "Bare dirt"
+        "A mown lawn edge",
+        "A gravel path"
       ],
       "correct": "A wide grassy strip",
       "derivation": "Grass slows water and traps soil before it reaches the creek."
@@ -66,7 +67,7 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
     "why": "Autumn leaves pile up on hard ground near a drain.",
     "buildsOn": [],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "home: yard care near a storm drain"
     ],
     "answer": {
       "prompt": "Leaves cover a driveway above a storm drain. What is the kindest choice for the creek?",
@@ -92,7 +93,7 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
       "current-issue:runoff:rain-carries"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "science: tracing where pollution starts"
     ],
     "answer": {
       "prompt": "Which is a nonpoint source of pollution?",
@@ -120,16 +121,16 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
       "current-issue:source:point-vs-nonpoint"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "gardening: timing lawn care with the weather"
     ],
     "answer": {
-      "prompt": "Rain is forecast tonight. When should lawn fertilizer go down?",
+      "prompt": "Heavy rain is forecast tonight. When should lawn fertilizer go down?",
       "choices": [
         "After the storm passes",
-        "Right before the storm",
-        "During the storm"
+        "Right before the storm, so rain waters it in",
+        "While the heaviest rain is falling"
       ,
-        "At midnight after rain"
+        "On the wet pavement just before the rain"
       ],
       "correct": "After the storm passes",
       "derivation": "Fertilizer spread before heavy rain washes toward waterways."
@@ -148,16 +149,16 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
       "current-issue:runoff:buffer-strip"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "farming: resting fields between crops"
     ],
     "answer": {
       "prompt": "What does a cover crop mainly protect between cash crops?",
       "choices": [
         "Soil from erosion",
-        "Barns from snow",
-        "Roads from ice"
+        "Soil from being planted at all",
+        "Weeds from ever returning"
       ,
-        "Fences from rust"
+        "Water from reaching any roots"
       ],
       "correct": "Soil from erosion",
       "derivation": "Living roots and leaves hold soil against wind and rain."
@@ -176,16 +177,16 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
       "current-issue:runoff:buffer-strip"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "outdoors: marshes that slow and clean water"
     ],
     "answer": {
       "prompt": "How does a marsh help a lake downstream?",
       "choices": [
         "It slows water and traps sediment",
-        "It speeds water up",
-        "It adds fertilizer"
+        "It filters out every nutrient at once",
+        "It stores the water forever"
       ,
-        "It removes all rain"
+        "It sends water around the lake"
       ],
       "correct": "It slows water and traps sediment",
       "derivation": "Wetland plants slow flow so sediment settles and nutrients are taken up."
@@ -204,16 +205,16 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
       "current-issue:source:point-vs-nonpoint"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "civics: measuring before a town spends"
     ],
     "answer": {
       "prompt": "A town wants cleaner creek water. What is the strongest first step?",
       "choices": [
         "Measure where pollution enters",
-        "Pave the creek bank",
-        "Ban all gardens"
+        "Plant buffers on every bank first",
+        "Ask residents which fix they prefer"
       ,
-        "Buy the biggest machine"
+        "Copy a neighbouring town's plan"
       ],
       "correct": "Measure where pollution enters",
       "derivation": "Data shows which sources matter most before money is spent."
@@ -232,16 +233,16 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
       "current-issue:plan:monitor-first"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "civics: sharing costs for a public benefit"
     ],
     "answer": {
       "prompt": "Why do cost-share programs pay part of a buffer planting?",
       "choices": [
         "Buffers help everyone downstream, not only the farm",
-        "Buffers raise crop prices",
-        "Buffers need no upkeep"
+        "Buffers raise only the farm's land value",
+        "Buffers replace all other farm income"
       ,
-        "Buffers grow money"
+        "Buffers remove the need for any other practice"
       ],
       "correct": "Buffers help everyone downstream, not only the farm",
       "derivation": "Public benefit downstream justifies sharing the private cost."
@@ -260,16 +261,16 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
       "current-issue:tradeoff:cost-share"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "geography: two towns sharing one river"
     ],
     "answer": {
       "prompt": "The upstream town paves its wetlands. What should the downstream town expect?",
       "choices": [
         "Faster, dirtier flood water",
-        "Cleaner, slower water",
-        "No change at all"
+        "The same flow, arriving later",
+        "Less flooding, because pavement absorbs rain"
       ,
-        "More wetland downstream"
+        "Cleaner water from faster runoff"
       ],
       "correct": "Faster, dirtier flood water",
       "derivation": "Lost wetlands mean less slowing and filtering upstream."
@@ -279,11 +280,6 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
     "leadPolicy": "answer-not-in-lead"
   }
 ];
-export function toAnswerEntry(record: SubjectItem): SubjectAnswer { return record.answer; }
-export function toUnitItem(record: SubjectItem): UnitItem {
-  const { answer: _answer, provenance: _p, media: _m, leadPolicy: _l, ...unit } = record;
-  return unit;
-}
 export function currentUnits(): UnitItem[] { return CURRENT_ISSUE_RECORDS.map(toUnitItem); }
 export function itemsForGroup(group: AgeGroup): UnitItem[] {
   return CURRENT_ISSUE_RECORDS.filter((r) => r.group === group).map(toUnitItem);

@@ -5,7 +5,7 @@ import { answerFor } from "./answers";
 import { clueSceneFor } from "./scenes";
 import { FieldPlanFilm } from "./film/FieldPlanFilm";
 const config: SubjectCaseConfig = {
-  title: "Field Plan",
+  title: "Field Plan (oral practice substitute)",
   subjectId: "field-plan",
   ...courseworkFor("field-plan"),
   itemsForGroup,

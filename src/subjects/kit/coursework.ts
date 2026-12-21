@@ -26,9 +26,9 @@ export const COURSEWORK: Record<string, CourseworkExtras> = {
   "soil-lab": {
     certificate: { stationLabel: "Soil Lab", nextLabel: "Next station: Water & Watershed" },
     readMore: {
-      label: "USDA-NRCS Soil Survey Manual",
-      url: "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
-      video: { youtubeId: "GGOlI4c7ZJ0", title: "Envirothon Soils Training Video", source: WVCA, educatorVerify: true },
+      label: "USDA-NRCS Web Soil Survey",
+      url: "https://websoilsurvey.nrcs.usda.gov/app/",
+      video: { youtubeId: "GGOlI4c7ZJ0", title: "2021 WV Envirothon Soils Training Video", source: WVCA, educatorVerify: true },
     },
   },
   "water-watershed": {
@@ -36,15 +36,15 @@ export const COURSEWORK: Record<string, CourseworkExtras> = {
     readMore: {
       label: "USGS Water Science School — watersheds and drainage basins",
       url: "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins",
-      video: { youtubeId: "uCqKMZBaf9w", title: "Envirothon Aquatics Teacher Training Session", source: WVCA, educatorVerify: true },
+      video: { youtubeId: "uCqKMZBaf9w", title: "WV Envirothon Aquatics Video", source: WVCA, educatorVerify: true },
     },
   },
   "forest-cruiser": {
     certificate: { stationLabel: "Forest Cruiser", nextLabel: "Next station: Wildlife" },
     readMore: {
-      label: "USDA Forest Service",
-      url: "https://www.fs.usda.gov/",
-      video: { youtubeId: "4ekUdHsaN9c", title: "Envirothon Forestry Teacher Training Session", source: WVCA, educatorVerify: true },
+      label: "USDA Forest Service — forest management",
+      url: "https://www.fs.usda.gov/managing-land/forest-management",
+      video: { youtubeId: "4ekUdHsaN9c", title: "2021 WV Envirothon Forestry Training Video", source: WVCA, educatorVerify: true },
     },
   },
   wildlife: {
@@ -52,7 +52,7 @@ export const COURSEWORK: Record<string, CourseworkExtras> = {
     readMore: {
       label: "US Fish & Wildlife Service — endangered species",
       url: "https://www.fws.gov/program/endangered-species",
-      video: { youtubeId: "Ib-_Dp7N1Wg", title: "Envirothon Wildlife Training Video", source: WVCA, educatorVerify: true },
+      video: { youtubeId: "Ib-_Dp7N1Wg", title: "2021 WV Envirothon Wildlife Training Video", source: WVCA, educatorVerify: true },
     },
   },
   "field-maps": {
@@ -63,10 +63,10 @@ export const COURSEWORK: Record<string, CourseworkExtras> = {
     },
   },
   "current-issue": {
-    certificate: { stationLabel: "Current Issue", nextLabel: "Next: Field Plan" },
+    certificate: { stationLabel: "Current Issue", nextLabel: "Next: Field Plan (oral practice substitute)" },
     readMore: {
-      label: "US EPA — what is nonpoint source pollution",
-      url: "https://www.epa.gov/sites/default/files/2015-12/documents/whatisnonpointsourcepollution.pdf",
+      label: "US EPA — basic information about nonpoint source pollution",
+      url: "https://www.epa.gov/nps/basic-information-about-nonpoint-source-nps-pollution",
     },
   },
   "field-plan": {
@@ -82,15 +82,4 @@ export function courseworkFor(subjectId: string): CourseworkExtras | Record<stri
   return COURSEWORK[subjectId] ?? {};
 }
 
-/** Certificate lines: the name is typed on-device, shown only on
- * the certificate the learner saves — never stored or sent. */
-export function certificateLines(name: string, stationLabel: string): string[] {
-  const shown = name.trim().slice(0, 40) || "A Meridian explorer";
-  return ["Certificate of completion", shown, `finished the ${stationLabel} station`, "Meridian — free for kids"];
-}
-
-/** Tap-to-load embed: nocookie host, captions on, no autoplay
- * until the tap that creates the iframe. */
-export function videoEmbedUrl(youtubeId: string): string {
-  return `https://www.youtube-nocookie.com/embed/${youtubeId}?cc_load_policy=1&rel=0`;
-}
+export { certificateLines, videoEmbedUrl } from "./coursework-helpers.ts";

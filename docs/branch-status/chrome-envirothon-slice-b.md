@@ -1,7 +1,8 @@
 # Branch status — chrome/envirothon-slice-b
 
 Owner: chrome. Slice B dark, owner-approved 2026-12-21, stacked on
-#916 (`chrome/mental-math-envirothon-slice-a`, head `f6592cf8`).
+#916 (`chrome/mental-math-envirothon-slice-a`, restacked by merge
+onto head `16a8d665`).
 Rock is the reviewer for this feature (owner ruling 2026-12-21).
 
 - [x] Certificate on the end screen for the 8 dark stations:
@@ -27,12 +28,15 @@ Rock is the reviewer for this feature (owner ruling 2026-12-21).
   no numerals — needle does not state the keyed heading),
   compass-four (N/E/S/W rose)
 - [x] Validators wired in prebuild: current-issue, field-plan
-- [ ] Rock review + blackbox on exact head
+- [x] Rock RC cure (comment 7925454575): shared helpers, live
+  official read-more URLs, distinct plates, Field Plan title
+- [ ] Rock re-review + blackbox on exact head
 - [ ] Educator queue before any flip: verify each video is
   human-spoken with working captions (flagged `educatorVerify`
   in coursework.ts — scripted check was SSL-blocked), sign off
   all UNVERIFIED records (Current Issue 10 + Field Plan 8 + the
   slice A 88), plate accuracy at full size
-- [ ] Board card after #839 board data lands (owner backfill-first)
+- [ ] Board card deferred: owner dropped #839 focus 2026-12-21;
+  no board/kanban edit in this PR (migration conflict risk)
 - [ ] Flip: owner word only, one station first; merge #916 first,
   then retarget this PR to main

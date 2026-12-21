@@ -5,8 +5,9 @@
  * test text is used; questions are original.
  */
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
+import { toUnitItem } from "../math/items.ts";
 import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
-export { SubjectItemSchema } from "../math/items.ts";
+export { SubjectItemSchema, toAnswerEntry, toUnitItem } from "../math/items.ts";
 export type { SubjectItem, SubjectAnswer };
 export const WILDLIFE_RECORDS: SubjectItem[] = [
   {
@@ -277,12 +278,6 @@ export const WILDLIFE_RECORDS: SubjectItem[] = [
   },
 ];
 export const WILDLIFE_IDS: readonly string[] = WILDLIFE_RECORDS.map((r) => r.id);
-export function toUnitItem(record: SubjectItem): UnitItem {
-  return { id: record.id, group: record.group, objective: record.objective,
-    standard: record.standard === "UNVERIFIED" ? "UNVERIFIED" : { code: record.standard.code, source: record.standard.source },
-    why: record.why, buildsOn: [...record.buildsOn], useElsewhere: [...record.useElsewhere] };
-}
-export function toAnswerEntry(record: SubjectItem): SubjectAnswer { return record.answer; }
 export function wildlifeUnits(): UnitItem[] { return WILDLIFE_RECORDS.map(toUnitItem); }
 export function itemsForGroup(group: AgeGroup): UnitItem[] {
   return wildlifeUnits().filter((item) => item.group === group);

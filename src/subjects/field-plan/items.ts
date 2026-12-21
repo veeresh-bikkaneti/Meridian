@@ -4,8 +4,9 @@
  * competition test text is used.
  */
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
+import { toAnswerEntry, toUnitItem } from "../math/items.ts";
 import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
-export { SubjectItemSchema } from "../math/items.ts";
+export { SubjectItemSchema, toAnswerEntry, toUnitItem } from "../math/items.ts";
 export type { SubjectItem, SubjectAnswer };
 export const FIELD_PLAN_RECORDS: SubjectItem[] = [
   {
@@ -16,14 +17,14 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
     "why": "Three cards lie on a table out of order.",
     "buildsOn": [],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "school: planning a project in steps"
     ],
     "answer": {
       "prompt": "What order makes a strong field plan?",
       "choices": [
         "Look at the place, make a plan, tell the plan",
-        "Tell first, look later, plan last",
-        "Plan, tell, never look"
+        "Tell the plan, look later, plan last",
+        "Look, tell, then make the plan"
       ],
       "correct": "Look at the place, make a plan, tell the plan",
       "derivation": "Evidence first, then a plan, then presenting it."
@@ -42,14 +43,14 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
       "field-plan:steps:order"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "science: observing before experimenting"
     ],
     "answer": {
       "prompt": "Before fixing a pond bank, what should a team do first?",
       "choices": [
         "Count and note what is there",
-        "Dig at once",
-        "Plant anything handy"
+        "Start digging the bank",
+        "Order plants before visiting"
       ],
       "correct": "Count and note what is there",
       "derivation": "Notes and counts show what the place needs."
@@ -68,16 +69,16 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
       "field-plan:steps:order"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "school: sharing speaking parts in a team"
     ],
     "answer": {
       "prompt": "In a team presentation, what earns the strongest teamwork mark?",
       "choices": [
         "Every member presents a part",
-        "One member talks throughout",
-        "Nobody speaks, slides only"
+        "The strongest speaker presents throughout",
+        "One voice reads every slide"
       ,
-        "The tallest member presents"
+        "Members speak only if asked"
       ],
       "correct": "Every member presents a part",
       "derivation": "Judges reward shared presenting across the whole team."
@@ -96,16 +97,16 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
       "field-plan:data:count-first"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "writing: opening with measured evidence"
     ],
     "answer": {
       "prompt": "Which opening uses evidence best?",
       "choices": [
         "Our counts showed bare banks along most of the creek",
-        "We feel the creek is sad",
-        "Everyone knows creeks matter"
+        "Creeks like ours usually need help",
+        "Our team visited the creek twice"
       ,
-        "Our poster is the prettiest"
+        "Our plan has three parts"
       ],
       "correct": "Our counts showed bare banks along most of the creek",
       "derivation": "Measured evidence makes a plan believable."
@@ -124,16 +125,16 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
       "field-plan:present:use-data"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "decisions: comparing two possible fixes"
     ],
     "answer": {
       "prompt": "Why compare two possible fixes before choosing one?",
       "choices": [
         "Costs and effects differ between fixes",
-        "Judges dislike choices",
-        "The first idea is always best"
+        "Two fixes always cost the same",
+        "Comparing fixes takes no extra time"
       ,
-        "Two sketches look better"
+        "The cheaper fix is always stronger"
       ],
       "correct": "Costs and effects differ between fixes",
       "derivation": "Comparing options shows the chosen fix fits the place."
@@ -152,16 +153,16 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
       "field-plan:plan:alternatives"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "gardening: planning who waters each season"
     ],
     "answer": {
       "prompt": "What must a planting plan name besides the plants?",
       "choices": [
         "Who will care for them each season",
-        "The colour of the fence",
-        "A song for planting day"
+        "The exact weather on planting day",
+        "A fence around every plant"
       ,
-        "A name for the team"
+        "How tall the plants grow in year one"
       ],
       "correct": "Who will care for them each season",
       "derivation": "Maintenance keeps a fix alive after planting day."
@@ -180,16 +181,16 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
       "field-plan:present:everyone-speaks"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "school: answering questions with your data"
     ],
     "answer": {
       "prompt": "A judge asks why your buffer width was chosen. Strongest reply?",
       "choices": [
         "Cite the slope and runoff data behind it",
-        "Say it looked nice",
-        "Change the plan on the spot"
+        "Say other teams used the same width",
+        "Offer to widen it immediately"
       ,
-        "Say the width was a guess"
+        "Repeat the question back to the judge"
       ],
       "correct": "Cite the slope and runoff data behind it",
       "derivation": "Data-backed answers show the plan was reasoned."
@@ -208,16 +209,16 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
       "field-plan:judge:questions"
     ],
     "useElsewhere": [
-      "outdoors: caring for land and water"
+      "presenting: an honest closing slide"
     ],
     "answer": {
       "prompt": "What should a closing slide honestly include?",
       "choices": [
         "Limits and next steps",
-        "A promise of perfection",
-        "No mention of cost"
+        "A guarantee the fix will work",
+        "Only the successes so far"
       ,
-        "A joke to end on"
+        "Thanks, with no follow-up plan"
       ],
       "correct": "Limits and next steps",
       "derivation": "Honest limits and next steps build judge trust."
@@ -227,11 +228,6 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
     "leadPolicy": "answer-not-in-lead"
   }
 ];
-export function toAnswerEntry(record: SubjectItem): SubjectAnswer { return record.answer; }
-export function toUnitItem(record: SubjectItem): UnitItem {
-  const { answer: _answer, provenance: _p, media: _m, leadPolicy: _l, ...unit } = record;
-  return unit;
-}
 export function fieldUnits(): UnitItem[] { return FIELD_PLAN_RECORDS.map(toUnitItem); }
 export function itemsForGroup(group: AgeGroup): UnitItem[] {
   return FIELD_PLAN_RECORDS.filter((r) => r.group === group).map(toUnitItem);
