@@ -14,6 +14,7 @@
  */
 import { createElement } from "react";
 import type { SubjectCaseConfig } from "../kit/types.ts";
+import { courseworkFor } from "../kit/coursework.ts";
 import { ClueScene } from "@/components/ui/clue-scene/ClueScene";
 import { itemsForGroup } from "./items";
 import { answerFor } from "./answers";
@@ -26,6 +27,7 @@ const CLINOMETER_ITEM = "forest-cruiser:height:clinometer-sightline";
 const forestCruiserCaseConfig: SubjectCaseConfig = {
   title: "Forest Cruiser",
   subjectId: "forest-cruiser",
+  ...courseworkFor("forest-cruiser"),
   itemsForGroup,
   answerFor,
   scene: (item, phase, reduced, band) => {

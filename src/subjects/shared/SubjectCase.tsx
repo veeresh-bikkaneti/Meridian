@@ -111,6 +111,7 @@ import {
   type CelebrationSpec,
 } from "@/components/ui/celebration-copy";
 import { AnswerCard } from "./AnswerCard";
+import { Certificate, ReadMoreCard } from "./CourseworkExtras";
 import { usedInLine } from "./used-in-line";
 import { buildSubjectDetectiveHostProps } from "./subject-host-props";
 import { EndOfFlowHome } from "@/components/ui/end-of-flow-home";
@@ -169,6 +170,8 @@ export function SubjectCase({
   resultExtra,
   loseReveal,
   stage,
+  certificate,
+  readMore,
   group,
   onExit,
   onCelebrate,
@@ -639,6 +642,7 @@ export function SubjectCase({
            the result and two choices, Play again (a replay from
            Case 1 that keeps saved progress) and Back to subjects.
            Never a silent wrap to puzzle 1. */
+        <>
         <SetEndScreen
           title="You finished the set!"
           resultLine={
@@ -651,6 +655,8 @@ export function SubjectCase({
           onBack={onSaveAndExit ?? onExit}
           testId={`${subjectId}-end`}
         />
+        {certificate ? <Certificate {...certificate} /> : null}
+        </>
       ) : (
       <div className="mt-3 grid gap-3">
         {/* Holmes & Watson (flag-gated inside the host, default off =
@@ -706,6 +712,7 @@ export function SubjectCase({
             <p className="mt-3 text-fg" data-testid={`${subjectId}-used-in`}>
               {usedInLine(item.useElsewhere)}
             </p>
+            {readMore ? <ReadMoreCard readMore={readMore} /> : null}
             <div className="mt-4 grid gap-2">
               {items.length > 1 || setFinished ? (
                 <button
@@ -737,6 +744,7 @@ export function SubjectCase({
             <p className="mt-3 text-fg" data-testid={`${subjectId}-used-in`}>
               {usedInLine(item.useElsewhere)}
             </p>
+            {readMore ? <ReadMoreCard readMore={readMore} /> : null}
             <div className="mt-4 grid gap-2">
               {items.length > 1 ? (
                 <button
