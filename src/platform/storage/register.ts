@@ -15,7 +15,7 @@
  * nothing — the first registration stands.
  */
 
-import { setAgeProfileStorageBackend } from "../../game/age-profile/storage-backend.ts";
+import { setAgeProfileStorageBackend } from "../../game/age-profile/index.ts";
 import { setVoiceFactory } from "../../game/audio/voice-channel.ts";
 import {
   setLocalBackend,

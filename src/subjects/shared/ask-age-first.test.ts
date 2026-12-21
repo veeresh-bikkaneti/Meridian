@@ -225,7 +225,7 @@ describe("the picker page's band control (amendment)", () => {
 
   it("lives in the age-profile UI module and writes only through the store's own paths", () => {
     assert.ok(
-      bandControl.includes('import { setBand, saveBand } from "@/game/age-profile/store.ts";'),
+      bandControl.includes('import { setBand, saveBand } from "@/game/age-profile";'),
       "the settings flow's own write calls, imported its way",
     );
     assert.ok(bandControl.includes("setBand(id);"), "a first pick uses the unset path");
@@ -315,7 +315,7 @@ describe("the gate itself (AgeAskGate)", () => {
 
   it("writes through the store's unset path before continuing", () => {
     assert.ok(
-      ageAskGate.includes('import { setBand } from "@/game/age-profile/store.ts";'),
+      ageAskGate.includes('import { setBand } from "@/game/age-profile";'),
       "the store's own first-set call, imported the settings flow's way",
     );
     const save = region(ageAskGate, "const save = () => {", "  };");

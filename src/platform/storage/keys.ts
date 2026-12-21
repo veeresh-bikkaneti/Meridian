@@ -12,7 +12,7 @@
 
 import { z } from "zod";
 
-import type { ReadAloudPrefOrUnset } from "../../game/age-profile/read-aloud-pref.ts";
+import type { ReadAloudPrefOrUnset } from "../../game/age-profile/index.ts";
 import type { StorageKeyDef } from "./storage.ts";
 
 /** Per-subject progress: which cases each subject has finished. */

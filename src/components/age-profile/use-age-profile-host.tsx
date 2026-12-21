@@ -34,10 +34,10 @@ import {
   loadProfile,
   onAgeProfileChanged,
   resolveBand,
+  shouldAskReadAloudPref,
   type AgeBandId,
   type AgeProfile,
 } from "@/game/age-profile";
-import { shouldAskReadAloudPref } from "@/game/age-profile/read-aloud-pref";
 import type { FirstVisitPrompt } from "../ui/first-visit-queue";
 import "./age-profile.css";
 import { LockedLoop } from "./LockedLoop";

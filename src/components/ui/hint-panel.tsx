@@ -24,7 +24,7 @@ import {
   hintButtonState,
   mascotOffersHint,
   type HintPolicy,
-} from "@/game/age-profile/run-config.ts";
+} from "@/game/age-profile";
 
 export type HintPanelProps = {
   /** Hint policy from the run's band snapshot (deal-time, never live). */

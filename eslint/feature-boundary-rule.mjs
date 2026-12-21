@@ -6,7 +6,9 @@
  * breaking its neighbours (bounded contexts). ENFORCED_FEATURES is
  * the one list of areas the rule covers: it starts with the nine
  * slice-2a areas (the eight with zero deep imports on main plus
- * src/game/coldtrail), slice 2b added src/map, and the list may
+ * src/game/coldtrail), slice 2b added src/map, slice 2d added
+ * src/game/age-profile (its existing index.ts; it stays in the
+ * domain layer), and the list may
  * only GROW as later slices land — a feature joins only when it has
  * zero violations, so CI stays green with nothing tolerated. There
  * is no baseline and no allowlist.
@@ -18,10 +20,9 @@
  * Type queries (`typeof import("...")`) are checked like imports.
  *
  * Slices still to land (owner-ruled order, Dec 10, 2026): 2c math,
- * 2d age-profile (moves to the shared layer with one public entry,
- * since it is shared vocabulary, rather than forcing 26 deep imports
- * through a feature index), 2e game loop last (the hub; may need
- * splitting).
+ * then 2e game loop last (the hub; may need splitting). 2d
+ * age-profile joined through its existing index.ts and stays in
+ * the domain layer.
  */
 
 import { relPath, resolveImportTarget } from "./layer-rule.mjs";
@@ -36,6 +37,7 @@ export const ENFORCED_FEATURES = [
   "src/game/characters/holmes",
   "src/game/characters/watson",
   "src/game/coldtrail",
+  "src/game/age-profile",
   "src/map",
   "src/subjects/chemistry",
   "src/subjects/general-knowledge",

@@ -19,7 +19,7 @@ import {
   setBand,
   saveBand,
   resetProfile,
-} from "@/game/age-profile/store.ts";
+} from "@/game/age-profile";
 import { useAlertDialogDocumentKeys } from "../ui/alert-dialog-keys";
 
 const GrownUpGate = lazy(() =>

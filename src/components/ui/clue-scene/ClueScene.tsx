@@ -149,7 +149,7 @@ import {
 } from "./clue-scene-kinds-g";
 import { SoilScene } from "./clue-scene-kinds-soil";
 import { useVoice } from "../../../platform/audio/use-voice";
-import { getReadAloudPref } from "../../../game/age-profile/read-aloud-pref";
+import { getReadAloudPref } from "../../../game/age-profile";
 
 const delay = (s: number): CSSProperties => ({ animationDelay: `${s.toFixed(2)}s` });
 const slideFrom = (fx: number, fy: number, s: number): CSSProperties =>

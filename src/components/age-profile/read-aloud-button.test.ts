@@ -18,7 +18,7 @@ const HOOKS_SOURCE = [
   "import { dirname, resolve as resolvePath } from 'node:path';",
   "const ROOT = " + JSON.stringify(REPO_ROOT) + ";",
   "const TS_URL = pathToFileURL(resolvePath(ROOT, 'node_modules/typescript/lib/typescript.js')).href;",
-  "const PROBE_EXTS = ['', '.ts', '.tsx'];",
+  "const PROBE_EXTS = ['', '.ts', '.tsx', '/index.ts', '/index.tsx'];",
   "function isFile(p) { try { return statSync(p).isFile(); } catch (e) { return false; } }",
   "export async function resolve(specifier, context, nextResolve) {",
   "  if (specifier.startsWith('@/')) {",
