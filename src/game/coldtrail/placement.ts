@@ -1,8 +1,7 @@
 import { normalizeLon } from "../geo.ts";
-import type { TrailEvidenceRing, TrailEvidenceMark } from "../loop/trail-evidence.ts";
+import { ringPolygon, type TrailEvidenceMark, type TrailEvidenceRing } from "../loop/index.ts";
 import { formatLength } from "../units.ts";
 import { unitForLoopTarget } from "../territory.ts";
-import { ringPolygon } from "../loop/rings.ts";
 import { effectiveRadius } from "./engine.ts";
 import type { ColdTrailCase, ColdTrailProgress } from "./types.ts";
 

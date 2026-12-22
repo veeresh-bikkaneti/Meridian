@@ -24,7 +24,7 @@ describe("pair guards hardening (TD-04.6)", () => {
       ["blob url", 'const u = URL.createObjectURL(new Blob(["x"])); import(u);'],
       ["test module import", 'import { x } from "./pair-guards.test.ts";'],
       ["pair-scripts elsewhere", 'import { PAIR_SCRIPTS } from "@/game/loop/detective/pair-scripts";'],
-      ["detective.css elsewhere", 'import "@/game/loop/detective/detective.css";'],
+      ["detective.css elsewhere", 'import "@/assets/detective.css";'],
       ["film String.raw", "const f = String.raw`pair-film.mp4`;"],
       ["film join", 'const f = ["pair", "film.mp4"].join("-");'],
       ["film fromCharCode", "const f = String.fromCharCode(112,97,105,114,45,102,105,108,109);"],
@@ -68,12 +68,12 @@ describe("pair guards hardening (TD-04.6)", () => {
     assert.ok(assertCoMatchFinite(
       ".pair-host { animation-duration: 0.3s; } [class*=pair-host] { animation-iteration-count: 16; }") >= 1);
     // Shipped stylesheet compounds inside budget.
-    const css = read("../../game/loop/detective/detective.css");
+    const css = read("../../assets/detective.css");
     assert.ok(assertCoMatchFinite(css) >= 1, "shipped pair motion co-match checked");
   });
 
   it("a11y focus pins: rings, inert aria, unmount restore (AC-4)", () => {
-    const css = read("../../game/loop/detective/detective.css");
+    const css = read("../../assets/detective.css");
     assert.ok(css.includes(".pair-film-transcript summary:focus-visible"),
       "transcript summary focus-visible ring");
     assert.ok(css.includes(".pair-host-film:focus-visible"),

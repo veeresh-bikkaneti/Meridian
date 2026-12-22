@@ -58,7 +58,7 @@ test("AC-4: no invisible button over Holmes on the map swallows taps", () => {
     !host.includes("detective-holmes-mute-map"),
     "the map Holmes mute alias must stay removed",
   );
-  const css = source("./detective/detective.css");
+  const css = source("../../assets/detective.css");
   assert.ok(!css.includes(".detective-holmes-mute-map"));
   // His figure and wrapper stay tap-transparent; the sound chip (the
   // tappable mute on the map) stays pointer-events: auto.

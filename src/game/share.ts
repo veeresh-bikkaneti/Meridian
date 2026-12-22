@@ -1,6 +1,5 @@
 import { BRAND } from "./brand.ts";
-import type { LoopGuess, LoopStatus } from "./loop/types.ts";
-import { LOOP_MAX_GUESSES } from "./loop/types.ts";
+import { LOOP_MAX_GUESSES, type LoopGuess, type LoopStatus } from "./loop/index.ts";
 
 /**
  * Per-place grade for the share-text emoji strip (Wordle-style).

@@ -5,7 +5,7 @@ import { assertFiniteCss, specificity } from "./pair-guards-motion.test.ts";
 import { pairImportScan } from "./pair-guards-imports.test.ts";
 
 describe("pair guards", () => {
-  const css = read("../../game/loop/detective/detective.css");
+  const css = read("../../assets/detective.css");
   it("walk cycle bobs the painted figure, feet planted", () => {
     for (const k of ["detective-walk-bob", "pair-host-walk-in"]) {
       assert.ok(css.includes(k), k);

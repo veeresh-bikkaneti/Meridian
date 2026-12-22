@@ -111,7 +111,7 @@ import {
 import type { MapMark, MapVariation, ScoutRestoreView } from "@/lib/map-view-types";
 import { useMapMode } from "@/map";
 import { TILE_FALLBACK_COPY } from "@/lib/tile-fallback-copy.ts";
-import { writeLoopOpen } from "@/game/loop/store";
+import { writeLoopOpen } from "@/game/loop";
 // F2 bundle split: GeoDetective (Loop) and Cold Trail are play-intent
 // screens — they render only when the player opens them (B7: never on
 // boot from a saved loopOpen flag — tap-in only). Both screens statically
