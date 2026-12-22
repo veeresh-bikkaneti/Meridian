@@ -19,12 +19,22 @@ Base: origin/main `f8c3db1e20b143bbd167aa1936e18cf53e89b2c8`
 - AC-1 PairHost layer cleanliness: deps injection in
   `pair-host.tsx` + `pair-host-line.ts`; wiring in
   `play-loaded.tsx` and `flags/pick-flag-screen.tsx`.
-- AC-2 god-test split: pending.
-- AC-3 loader/CSS guard hardening: pending.
+- AC-2 god-test split: 4,959-line file split into 21 focused
+  modules, each < 1,000 lines (max 845); 13 tests became 17
+  (focus-pin fixtures chunked), assertions 151 -> 160 with
+  duplicated setup, 628 sabotage fixtures preserved.
+- AC-3 loader/CSS guard hardening: non-import loaders fail
+  closed, pair-adjacent modules allowlisted, escaped/
+  case-insensitive CSS+HTML scan incl. public/, custom
+  animate-*/arbitrary/split-string ban, camelCase inline
+  timing ban, cross-selector pair rules scanned.
 - AC-4 a11y/focus: Watch no longer advertises `aria-expanded`
   while inert; unmount-while-open restores focus and un-inerts.
-- AC-5 cross-selector motion co-match: pending.
-- AC-6 regression + board: pending.
+- AC-5 cross-selector motion co-match: duration x count
+  compounded across co-matching selectors bounded by the
+  4.8s budget; per-selector span bound tightened <5s -> 4.8s.
+- AC-6 regression + board: entry JS gzip 320,674 B
+  (limit 323,865 B); board cards In progress in PR #952.
 
 ## Open (live-browser / third-party proof)
 
