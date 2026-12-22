@@ -5,8 +5,8 @@
  * test text is used; questions are original.
  */
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
-import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
-export { SubjectItemSchema } from "../math/items.ts";
+import type { SubjectItem, SubjectAnswer } from "../kit/subject-item.ts";
+export { SubjectItemSchema } from "../kit/subject-item.ts";
 export type { SubjectItem, SubjectAnswer };
 export const WILDLIFE_RECORDS: SubjectItem[] = [
   {

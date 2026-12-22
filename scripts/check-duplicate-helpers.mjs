@@ -55,14 +55,11 @@ export const BASELINE = [
   { name: "mulberry32", files: ["src/board/status-core.ts", "src/game/challenge.ts", "src/game/daily.ts"] },
   { name: "normalizeSnapshotBand", files: ["src/components/play-loaded.tsx", "src/game/loop/LoopScreen.tsx"] },
   { name: "prefersReducedMotion", files: ["src/components/ui/LoopMap.tsx", "src/map/satellite-map.tsx"] },
-  { name: "projectAnswer", files: ["src/subjects/chemistry/items.ts", "src/subjects/general-knowledge/items.ts", "src/subjects/journals/items.ts", "src/subjects/math/items.ts", "src/subjects/mental-math/items.ts", "src/subjects/physics/items.ts", "src/subjects/social-studies/items.ts", "src/subjects/soil-lab/items.ts"] },
   { name: "readJsonValue", files: ["src/lib/map-crash-marker.ts", "src/map/capability.ts"] },
   { name: "resolveStorage", files: ["src/game/challenge-attempts.ts", "src/game/learning.ts", "src/game/review-deck.ts"] },
   { name: "safeStorage", files: ["src/board/live-feed.ts", "src/build-board/kanban-live.ts"] },
   { name: "staticGateAtMount", files: ["src/components/age-profile/LockedTileFilm.tsx", "src/components/ui/card-film.tsx"] },
   { name: "storage", files: ["src/game/audio/sfx.ts", "src/game/loop/store.ts", "src/game/sports-ai.ts", "src/game/story-ai.ts"] },
-  { name: "toAnswerEntry", files: ["src/subjects/chemistry/items.ts", "src/subjects/general-knowledge/items.ts", "src/subjects/journals/items.ts", "src/subjects/math/items.ts", "src/subjects/mental-math/items.ts", "src/subjects/physics/items.ts", "src/subjects/social-studies/items.ts", "src/subjects/soil-lab/items.ts"] },
-  { name: "toUnitItem", files: ["src/subjects/chemistry/items.ts", "src/subjects/general-knowledge/items.ts", "src/subjects/journals/items.ts", "src/subjects/math/items.ts", "src/subjects/mental-math/items.ts", "src/subjects/physics/items.ts", "src/subjects/social-studies/items.ts", "src/subjects/soil-lab/items.ts"] },
   { name: "usePrefersReducedMotion", files: ["src/components/question-bubble.tsx", "src/components/result-card.tsx"] },
 ];
 
