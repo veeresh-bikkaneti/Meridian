@@ -83,7 +83,7 @@ import { QuestionBubble, type BubbleViewState } from "./question-bubble";
 import { HintPanel } from "./ui/hint-panel";
 import { HighContrastToggle } from "./high-contrast-toggle";
 import { directionalHint } from "./ui/hint-logic";
-import { canUseHint } from "@/game/age-profile/run-config.ts";
+import { canUseHint } from "@/game/age-profile";
 import { ResultCard } from "./result-card";
 const PairHost = lazy(() =>
   import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })),

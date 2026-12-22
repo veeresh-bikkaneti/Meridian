@@ -58,7 +58,7 @@ import {
   clearAgeProfileForReset,
   validateProfile,
   PROFILE_STORAGE_KEY,
-} from "./age-profile/store.ts";
+} from "./age-profile/index.ts";
 import { clearAllSubjectProgress } from "./subject-progress-store-key.ts";
 import {
   resolveLocal as resolveSlotLocal,

@@ -27,7 +27,7 @@
 import { useState } from "react";
 import type { AgeBandId, AgeProfile } from "@/game/age-profile";
 import { loadProfile } from "@/game/age-profile";
-import { setBand } from "@/game/age-profile/store.ts";
+import { setBand } from "@/game/age-profile";
 import { AgePicker } from "./AgePicker.tsx";
 
 export interface AgeAskGateProps {

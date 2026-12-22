@@ -18,7 +18,7 @@ import {
   setReadAloudPref,
   type ReadAloudPref,
   type ReadAloudPrefOrUnset,
-} from "@/game/age-profile/read-aloud-pref";
+} from "@/game/age-profile";
 
 const OPTIONS: { value: ReadAloudPref; label: string; sub: string }[] = [
   { value: "always", label: "Always", sub: "Read every story to me" },

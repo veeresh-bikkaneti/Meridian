@@ -6,7 +6,7 @@
  * guess unlocks another" was false once all five clues were open.
  */
 import { numberWord } from "../../lib/number-words.ts";
-import type { GeoDetectiveConfig } from "../age-profile/difficulty.ts";
+import type { GeoDetectiveConfig } from "../age-profile/index.ts";
 
 export function detectiveRulesLine(config: GeoDetectiveConfig, tail: string): string {
   const start = config.startingClues;

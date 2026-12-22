@@ -171,6 +171,29 @@ describe("feature/public-entry", () => {
     assert.deepEqual(hits(messages, "feature/public-entry"), [], JSON.stringify(messages));
   });
 
+  it("fires on a deep import into src/game/age-profile/store.ts and stays quiet on the entry", () => {
+    const deep = lint(
+      'import { loadProfile } from "@/game/age-profile/store.ts";\nconsole.log(loadProfile);\n',
+      "src/components/play.tsx",
+    );
+    const found = hits(deep, "feature/public-entry");
+    assert.equal(found.length, 1, JSON.stringify(deep));
+    assert.equal(found[0].severity, 2, JSON.stringify(deep));
+    assert.match(
+      found[0].message,
+      /through its public entry \(src\/game\/age-profile\/index\.ts\), not src\/game\/age-profile\/store\.ts/,
+    );
+    const entry = lint(
+      'import { loadProfile } from "@/game/age-profile";\nconsole.log(loadProfile);\n',
+      "src/components/play.tsx",
+    );
+    assert.deepEqual(hits(entry, "feature/public-entry"), [], JSON.stringify(entry));
+    const relativeEntry = lint(
+      'import { loadProfile } from "../age-profile/index.ts";\nconsole.log(loadProfile);\n',
+      "src/game/run.ts",
+    );
+    assert.deepEqual(hits(relativeEntry, "feature/public-entry"), [], JSON.stringify(relativeEntry));
+  });
 
   it("fires on a deep import into Maths, quiet through its front door (TD-17.2c)", () => {
     const deep = lint(

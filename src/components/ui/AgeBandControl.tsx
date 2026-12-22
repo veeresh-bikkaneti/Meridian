@@ -38,7 +38,7 @@
 import { useEffect, useState } from "react";
 import type { AgeBandId, AgeProfile } from "@/game/age-profile";
 import { AGE_BANDS, AGE_BAND_IDS, loadProfile, onAgeProfileChanged } from "@/game/age-profile";
-import { setBand, saveBand } from "@/game/age-profile/store.ts";
+import { setBand, saveBand } from "@/game/age-profile";
 import { Button } from "@/components/ui/button";
 
 export interface AgeBandControlProps {

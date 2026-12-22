@@ -10,9 +10,7 @@ import {
   type LoopUnlimitedStore,
   type Octant,
 } from "./types.ts";
-import { maxGuessCap } from "../age-profile/difficulty.ts";
-import { getBandConfig, isBandRunConfig } from "../age-profile/run-config.ts";
-import { loadProfile } from "../age-profile/store.ts";
+import { getBandConfig, isBandRunConfig, loadProfile, maxGuessCap } from "../age-profile/index.ts";
 import { resolveLocal, type GameEnumerableStorageBackend } from "../storage-slot.ts";
 
 /**
