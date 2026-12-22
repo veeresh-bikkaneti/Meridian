@@ -1,10 +1,10 @@
 {
   "version": 3,
   "source": "manual",
-  "updatedAt": "2026-12-22T03:22:29.236Z",
+  "updatedAt": "2026-12-22T11:48:08.784Z",
   "counts": {
-    "done": 41,
-    "inProgress": 10,
+    "done": 43,
+    "inProgress": 8,
     "notStarted": 8,
     "total": 59
   },
@@ -19,7 +19,7 @@
           "name": "Holmes & Watson",
           "promise": "The detective pair who guide your child through every case.",
           "anim": "magnifier",
-          "done": 1,
+          "done": 2,
           "total": 3,
           "bonds": 1,
           "stories": [
@@ -32,7 +32,7 @@
             {
               "slug": "pair-art-sheets-and-endings",
               "title": "New drawings of Holmes & Watson, and how each case ends",
-              "status": "in-progress",
+              "status": "done",
               "line": "Painted pair on every screen, being checked"
             },
             {
@@ -438,7 +438,7 @@
           "name": "Map Games and Flags",
           "promise": "One home card for every map game, and more flags to learn.",
           "anim": "compass",
-          "done": 12,
+          "done": 13,
           "total": 14,
           "bonds": 0,
           "stories": [
@@ -517,8 +517,8 @@
             {
               "slug": "detective-live-e2e-fixes",
               "title": "GeoDetective live-play fixes — honest clue copy, steadier map tiles, a visible Listen cue, no false search miss, no speech backlog",
-              "status": "in-progress",
-              "line": "Still planning"
+              "status": "done",
+              "line": "Ready to play"
             },
             {
               "slug": "live-check-fixes-age-start-over-banner",

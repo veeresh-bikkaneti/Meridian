@@ -3073,10 +3073,10 @@
       "story": "arch-guardrails",
       "title": "Let other code reach Maths only through its front door",
       "lane": "architecture",
-      "col": "Backlog",
+      "col": "In progress",
       "phase": null,
       "prompt": null,
-      "owner": "unassigned",
+      "owner": "firefox",
       "owns": [],
       "ownsStatus": "partial",
       "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
@@ -3085,10 +3085,18 @@
       ],
       "blockedBy": null,
       "gate": null,
-      "prs": [],
+      "prs": [
+        {
+          "number": 953,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/953"
+        }
+      ],
       "issues": [],
-      "branches": [],
-      "evidence": "Not started.",
+      "branches": [
+        "refactor/td-17-2c-maths-front-door"
+      ],
+      "evidence": "Draft PR #953: shared subject-item contract in src/subjects/kit/subject-item.ts, eleven siblings repointed (incl. wildlife from #916), src/subjects/math enforced in feature/public-entry; gates in PR comment.",
       "v1": {
         "index": 48,
         "id": "maths-entry",
