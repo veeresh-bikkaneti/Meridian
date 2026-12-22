@@ -86,13 +86,12 @@ describe("pair guards", () => {
     const dock = play.slice(play.indexOf('data-testid="aim-dock"'), play.indexOf('data-testid="aim-dock"') + 400);
     assert.ok(dock.includes("calc(${pairStripH}px + max(6.5rem"), "aim dock driven by measured strip height, not fixed 284px");
     const host = read("./pair-host.tsx");
-    assert.ok(host.includes("key={`${displayMoment}-${speaking}`}"), "finite motion replays on moment/speaking change");
-    // Opera P2: replay key sits on the rigs inside the figure
-    // buttons, never on an ancestor of a button — a keyed ancestor
-    // remounts the focused mute/repeat button and drops keyboard
-    // focus to body on every speaking/moment change.
+    // Dialogue clip: keyed by moment+beat inside PairClip, plays
+    // once and holds; the key sits on the <video>, never on an
+    // ancestor of a button (opera P2 focus rule).
+    const clip = read("./pair-clip.tsx");
+    assert.ok(clip.includes("key={`${clipMoment}:${playKey}`}"), "clip replays once per beat key");
     assert.ok(!host.includes('className="pair-host-figures" key='), "figures wrapper unkeyed: buttons survive remount");
-    assert.equal(host.match(/key=\{`\$\{displayMoment\}-\$\{speaking\}`\}/g)?.length, 2, "both rigs keyed for replay");
   });
   it("finite-motion guard bites every known evasion (edge P1.2 sabotage)", () => {
     const evasions: [string, string][] = [
@@ -240,27 +239,30 @@ describe("pair guards", () => {
   });
   it("one voice via claimVoice, pref-gated auto-speech, self-gate", () => {
     const host = read("./pair-host.tsx");
-    assert.ok(host.includes("claimVoice"));
+    assert.ok(host.includes("PairClip"), "host renders the shared dialogue clip");
+    const clip = read("./pair-clip.tsx");
+    assert.ok(clip.includes('claimVoice("pair-clip"'), "clip claims the one voice");
+    assert.ok(!host.includes("speechSynthesis"), "clip dialogue replaces device TTS");
     assert.ok(host.includes('isEnabled("detectivePair")'), "PairHost self-gates");
     // TD-04.5: game-domain services are injected, never imported.
     assert.ok(!/from\s+["'][^"']*game\//.test(host), "pair-host imports no game code");
     assert.ok(!/from\s+["'][^"']*game\//.test(read("./pair-host-line.ts")),
       "pair-host-line imports no game code (no transitive cycle)");
-    assert.ok(host.includes("deps.prefAllowsAuto()"), "read-aloud pref honoured via deps");
+    assert.ok(clip.includes("deps.prefAllowsAuto()"), "read-aloud pref honoured via deps");
     // Shared wiring lives once in src/hooks/pair-host-deps.ts
     // (shared-ui; both feature areas may import it).
     const wiring = read("../../hooks/pair-host-deps.ts");
     assert.ok(wiring.includes("shouldAutoPlayReadAloud(getReadAloudPref(), true, isSoundEnabled())"),
       "shared wiring honours read-aloud pref");
-    assert.ok(wiring.includes("scripts: PAIR_SCRIPTS") && wiring.includes("claimVoice"),
-      "shared wiring composes catalogue + voice claim");
+    assert.ok(wiring.includes("claimVoice") && !wiring.includes("PAIR_SCRIPTS"),
+      "shared wiring composes voice claim; no per-surface script catalogue");
     for (const caller of ["../play-loaded.tsx", "../flags/pick-flag-screen.tsx"]) {
       const src = read(caller);
       assert.ok(src.includes('from "@/hooks/pair-host-deps"'),
         `${caller}: imports shared PairHost deps`);
       assert.ok(src.includes("deps={PAIR_HOST_DEPS}"), `${caller}: passes deps to PairHost`);
     }
-    assert.ok(host.includes("if (!claimRef.current) return;"), "cleanup only stops held claim");
+    assert.ok(clip.includes("claimRef.current?.release()"), "clip releases its voice claim");
     assert.ok(host.includes("aria-pressed={muted}")); assert.ok(!host.includes("setMuted(false); speak"));
   });
   it("complete motion film wired with captions, lazy preload", () => {

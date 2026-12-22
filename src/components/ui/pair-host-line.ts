@@ -1,17 +1,13 @@
 /** Pure PairHost decisions (FW-09.10), split out for unit tests.
- * Shared-UI presentation only: the script catalogue and the
- * voice/sound/read-aloud services are injected by the mounting
- * screen through PairHostDeps, so this module (and pair-host.tsx)
+ * Shared-UI presentation only: the voice/sound/read-aloud
+ * services are injected by the mounting screen through PairHostDeps, so this module (and pair-host.tsx)
  * import no game-domain code. */
 export type PairSurface = "flags" | "expedition" | "review-misses";
 export type PairMoment = "open" | "question" | "correct" | "wrong" | "finished" | "unsolved";
-export interface PairLine { who: "holmes" | "watson"; text: string; gesture: string }
-export type PairScripts = Record<PairSurface, Record<PairMoment, PairLine>>;
 /** One-voice claim handle: release() gives the channel back. */
 export interface PairVoiceClaim { release(): void }
 /** Game-domain services a mounting screen wires into PairHost. */
 export interface PairHostDeps {
-  scripts: PairScripts;
   claimVoice: (
     owner: string,
     stop: () => void,
@@ -56,21 +52,6 @@ export function pairMomentPoses(moment: PairMoment): {
   return { holmes: "ack", watson: "station-idle" };
 }
 
-/** The exact words spoken: catalogue line, plus shown question. */
-export function pairSpokenText(
-  scripts: PairScripts,
-  surface: PairSurface,
-  moment: PairMoment,
-  questionText?: string,
-): string {
-  const line = scripts[surface][moment].text;
-  return moment === "question" && questionText ? `${line} ${questionText}` : line;
-}
-
-/** Device-voice character per speaker (generated TTS, not clips). */
-export function pairVoiceParams(who: "holmes" | "watson"): { pitch: number; rate: number } {
-  return who === "holmes" ? { pitch: 0.8, rate: 0.95 } : { pitch: 1.15, rate: 1.0 };
-}
 
 
 /** Auto-speech gate (review cure): surface autoSpeak AND the kid's
@@ -113,13 +94,6 @@ export function pairClaimAutoLine(key: string): boolean {
 }
 export function pairResetAutoLinesForTest(): void { autoSpoken.clear(); }
 
-/** Watchdog for device speech: some headless/voiceless engines
- * never fire utterance end, which would hold the one-voice claim
- * forever and block every later line. Release after a generous
- * estimate of the spoken duration. */
-export function pairSpeechWatchdogMs(text: string): number {
-  return Math.min(20000, Math.max(4000, text.length * 110));
-}
 
 /** Continuous-motion budget per beat (WCAG 2.2.2, edge addendum
  * P1.1): greeting -> question chain and speaking remounts share

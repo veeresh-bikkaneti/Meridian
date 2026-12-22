@@ -613,12 +613,13 @@
         "firefox-builds.claim-741",
         "firefox-builds.claim-775",
         "firefox-builds.claim-913",
-        "firefox-builds.claim-bench-behind"
+        "firefox-builds.claim-bench-behind",
+        "firefox-builds.claim-pair-dialogue-clips"
       ],
       "rollup": {
         "col": "In progress",
         "done": 3,
-        "total": 4
+        "total": 5
       }
     }
   ],
@@ -5111,6 +5112,37 @@
         "index": 89,
         "id": "firefox-claim-bench-behind",
         "title": "firefox: bench behind the pair, mugs deleted (standing clear)",
+        "dep": ""
+      }
+    },
+    {
+      "id": "firefox-builds.claim-pair-dialogue-clips",
+      "num": "TD-24.5",
+      "story": "firefox-builds",
+      "title": "firefox: pair dialogue clips in cases, pair off home card",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": null,
+      "owner": "firefox",
+      "owns": [
+        "firefox"
+      ],
+      "ownsStatus": "owned",
+      "ownsNote": "[firefox] building (scrum pick/own, Liz board transparency)",
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word.",
+      "prs": [],
+      "issues": [],
+      "branches": [
+        "feat/firefox-pair-dialogue-clips"
+      ],
+      "evidence": "Claim card added 2026-12-22. Owner accept-all 2026-12-22: five transparent dialogue clips wired into cases (greet/question/celebrate/cheer-up/finished), pair figures + label removed from home Map Games card. Draft, ready for review only, not merge-ready.",
+      "v1": {
+        "index": 90,
+        "id": "firefox-claim-pair-dialogue-clips",
+        "title": "firefox: pair dialogue clips in cases, pair off home card",
         "dep": ""
       }
     }

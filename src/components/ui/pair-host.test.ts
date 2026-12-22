@@ -1,7 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { pairMomentPoses, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
-import { PAIR_SCRIPTS } from "../../game/loop/detective/pair-scripts.ts";
+import { pairMomentPoses } from "./pair-host-line.ts";
 
 describe("pair host", () => {
   it("celebrates correct/finished and cheers up wrong/unsolved", () => {
@@ -10,22 +9,9 @@ describe("pair host", () => {
     assert.equal(pairMomentPoses("wrong").holmes, "ack");
     assert.equal(pairMomentPoses("unsolved").watson, "station-idle");
   });
-  it("speaks catalogue line plus shown question only, never an answer", () => {
-    const spoken = pairSpokenText(PAIR_SCRIPTS, "flags", "question", "Which flag belongs to Japan?");
-    assert.equal(spoken, `${PAIR_SCRIPTS.flags.question.text} Which flag belongs to Japan?`);
-    // Non-question moments never append question/answer text.
-    assert.equal(pairSpokenText(PAIR_SCRIPTS, "flags", "correct", "Japan"), PAIR_SCRIPTS.flags.correct.text);
-    assert.equal(pairSpokenText(PAIR_SCRIPTS, "flags", "wrong"), PAIR_SCRIPTS.flags.wrong.text);
-  });
-  it("open lines greet kids and voices differ per speaker", () => {
-    for (const surface of Object.keys(PAIR_SCRIPTS) as Array<keyof typeof PAIR_SCRIPTS>) {
-      assert.match(PAIR_SCRIPTS[surface].open.text, /Hey kids/);
-    }
-    assert.notEqual(pairVoiceParams("holmes").pitch, pairVoiceParams("watson").pitch);
-  });
 });
 
-import { pairDisplayMoment, pairMomentMotion, pairShouldAutoSpeak, pairSpeechWatchdogMs, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets } from "./pair-host-line.ts";
+import { pairDisplayMoment, pairMomentMotion, pairShouldAutoSpeak, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets } from "./pair-host-line.ts";
 describe("pair host motion + greeting", () => {
   it("greets open on mount, then shows the real moment", () => {
     assert.equal(pairDisplayMoment(false, "question"), "open");
@@ -52,10 +38,6 @@ describe("pair host motion + greeting", () => {
     const gate = { prefAllowsAuto: true, soundOn: true, muted: true, connectionAllowsAuto: true, autoBeatsUsed: 0 };
     assert.equal(pairShouldAutoSpeak(true, "correct", gate), false);
     assert.equal(pairShouldAutoSpeak(true, "correct", { ...gate, muted: false }), true);
-  });
-  it("speech watchdog always releases the voice claim", () => {
-    assert.ok(pairSpeechWatchdogMs("Hey kids!") >= 4000);
-    assert.ok(pairSpeechWatchdogMs("x".repeat(500)) <= 20000);
   });
 });
 
@@ -205,14 +187,9 @@ function loadPairHost(): Promise<PairHostModule> {
   return pairModule;
 }
 
-const SURFACES: PairSurface[] = ["flags", "expedition", "review-misses"];
-const MOMENTS: PairMoment[] = ["open", "question", "correct", "wrong", "finished", "unsolved"];
 
 function fakeDeps(): PairHostDeps {
-  const scripts = Object.fromEntries(SURFACES.map((s) => [s,
-    Object.fromEntries(MOMENTS.map((m) => [m, { who: "holmes", text: "line", gesture: "talk" }]))])) as PairHostDeps["scripts"];
   return {
-    scripts,
     claimVoice: () => null,
     isSoundEnabled: () => false,
     prefAllowsAuto: () => false,
@@ -319,18 +296,5 @@ describe("pair host unmount-while-open (AC-4 behaviour)", () => {
             assert.ok(fakeDocument.activeElement === s.nextBtn,
       "focus hands to the next focusable after the host, not body");
     assert.equal(s.background.hasAttribute("inert"), false, "background un-inerted");
-  });
-});
-
-describe("pair surface/moment copies match the catalogue (nit)", () => {
-  it("pair-host-line types and pair-scripts keys are the same sets", () => {
-    // PairSurface/PairMoment are declared in both modules (the
-    // shared-ui copy must not import game code); this guard fails
-    // if either copy gains/loses a surface or moment alone.
-    assert.deepEqual(Object.keys(PAIR_SCRIPTS).sort(), [...SURFACES].sort());
-    for (const surface of SURFACES) {
-      assert.deepEqual(Object.keys(PAIR_SCRIPTS[surface]).sort(), [...MOMENTS].sort(),
-        `${surface} moments`);
-    }
   });
 });

@@ -728,3 +728,14 @@
 @media (prefers-reduced-motion: reduce) {
   .pair-figure { animation: none !important; }
 }
+
+/* Dialogue clips: 480x854 transparent frame, figures ~56% of
+   frame height. A 104x140 cover crop puts the figure at case
+   size (~128px); stage padding keeps edge hands clear of the
+   container edge. Display stays well under 300px. */
+.pair-clip { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; }
+.pair-clip-stage { padding: 8px; flex-shrink: 0; }
+.pair-clip-video { display: block; width: 104px; height: 140px; object-fit: cover; object-position: 50% 50%; background: transparent; }
+.pair-clip-painted { display: flex; align-items: flex-end; }
+.pair-clip .pair-host-hear:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+[data-testid="pair-strip"] .pair-clip { grid-column: 1 / -1; }

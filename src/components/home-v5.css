@@ -1860,36 +1860,7 @@ body:has(.home-v5) {
 }
 .home-v5 .mg-collage > img:nth-child(1) { object-position: 50% 15%; }
 .home-v5 .mg-collage > img:nth-child(3) { object-position: 72% 32%; }
-/* Middle cell: painted Holmes & Watson over the GeoDetective still,
-   feet on the cell floor, Watson shorter (shipped pair proportions). */
-.home-v5 .mg-pair-cell {
-  position: relative;
-  overflow: hidden;
-  min-height: 0;
-}
-.home-v5 .mg-pair-bg { object-position: 50% 28%; }
-.home-v5 .mg-collage .mg-pair-figure {
-  position: absolute;
-  bottom: 0;
-  width: 50%;
-  object-fit: contain;
-  object-position: bottom center;
-}
-.home-v5 .mg-pair-holmes { left: 0; height: 94%; }
-.home-v5 .mg-pair-watson { right: 0; height: 72%; }
-.home-v5 .mg-pair-label {
-  position: absolute;
-  left: 50%;
-  bottom: 6px;
-  transform: translateX(-50%);
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: rgb(20 16 8 / 72%);
-  color: #fff8ea;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-}
+.home-v5 .mg-collage > img:nth-child(2) { object-position: 50% 28%; }
 .home-v5 .hv5-grid2 .hv5-stack .hv5-pic {
   aspect-ratio: 21 / 10;
 }

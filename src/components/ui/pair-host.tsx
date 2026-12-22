@@ -1,26 +1,20 @@
 /**
  * PairHost — Holmes & Watson on surfaces without a detective host
  * (FW-09.10): flags, expeditions, review-misses (Home removed: owner clues-only ruling, no waiver; shelf greeting is the existing host).
- * Speaks the contextual catalogue (pair-scripts.ts) plus, on the
- * question moment, the question text exactly as shown — never the
- * answer (answer-blind: the host only ever receives shown text).
- *
- * Voice source, honestly: device speechSynthesis (generated on the
- * player's device, offline), NOT fixed recorded clips. Holmes and
- * Watson differ by pitch/rate only. GeoDetective/subject keep their existing recorded-clip voice;
- * capitals uses the flags host. No claim of a PairHost mount there.
- * One voice at a time via claimVoice(); auto lines wait their turn,
- * a tap on "Hear it" takes the channel. Caption always shows the
- * spoken words; mouth/body motion runs only while speaking, pulsed
- * by utterance boundary events (speechSynthesis exposes no audio
- * envelope to analyse). Reduced motion: stills (detective.css).
- * Motion cycles are finite (<5s, WCAG 2.2.2); figures remount on
- * moment/speaking change so a replayed line moves again.
- * In-flow block: never overlays clue/question text. No pipe, ever.
+ * Each moment plays the shared dialogue clip (pair-clip.tsx):
+ * greet/question/celebrate/cheer-up/finished, exact caption
+ * beside it, clip dialogue replacing device TTS for the moment.
+ * Question is answer-blind: the clip line only, never question
+ * or clue text. One voice via claimVoice(); auto sound only
+ * with sound/read-aloud prefs on after a user gesture, else
+ * muted + caption + tap-to-hear. Reduced motion / no VP9-alpha
+ * / Save-Data: painted pair + caption. In-flow block: never
+ * overlays clue/question text. No pipe, ever.
  */
 import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
 import { isEnabled, loadFlags } from "@/lib/flags.ts";
-import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams, type PairHostDeps, type PairMoment, type PairSurface, type PairVoiceClaim } from "./pair-host-line.ts";
+import { pairDisplayMoment, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, type PairHostDeps, type PairMoment, type PairSurface, type PairVoiceClaim } from "./pair-host-line.ts";
+import { PairClip } from "./pair-clip.tsx";
 import "@/assets/detective.css";
 
 
@@ -29,8 +23,8 @@ export interface PairHostProps {
   deps: PairHostDeps;
   surface: PairSurface;
   moment: PairMoment;
-  /** Question text exactly as shown on screen; spoken after the
-   * framing line on the question moment only. Never the answer. */
+  /** Kept for callers; never shown or spoken by the pair
+   * (answer-blind question clip only). */
   questionText?: string;
   /** Re-speak when this changes (new round / new moment). */
   speakKey: string;
@@ -45,7 +39,7 @@ export interface PairHostProps {
 let pairMutedThisSession = false;
 const PAIR_FILM_BASE = `${import.meta.env.BASE_URL}assets/detective/`;
 
-export function PairHost({ deps, surface, moment, questionText, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement | null {
+export function PairHost({ deps, surface, moment, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement | null {
   // Single moment state (fix round 3): greeting is the only local
   // state; the surface owns the real moment. A result moment
   // (correct/wrong/finished/unsolved) interrupts the greeting at
@@ -68,7 +62,6 @@ export function PairHost({ deps, surface, moment, questionText, speakKey, autoSp
     pairMutedThisSession = next;
     setMutedState(next);
   };
-  const autoBeatsRef = useRef(0);
   // Continuous-motion budget (WCAG 2.2.2): one 4.8s window covers
   // greeting -> question and speaking remounts; mute stills at once.
   const [motionLive, setMotionLive] = useState(true);
@@ -91,8 +84,6 @@ export function PairHost({ deps, surface, moment, questionText, speakKey, autoSp
     return () => clearTimeout(t);
   }, [greeted]);
   const displayMoment = pairDisplayMoment(greeted, moment);
-  const line = deps.scripts[surface][displayMoment];
-  const spoken = pairSpokenText(deps.scripts, surface, displayMoment, questionText);
   const [speaking, setSpeaking] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
   const [filmPlaying, setFilmPlaying] = useState(false);
@@ -109,8 +100,6 @@ export function PairHost({ deps, surface, moment, questionText, speakKey, autoSp
   const [seekPercent, setSeekPercent] = useState(0);
   const [filmElapsedSec, setFilmElapsedSec] = useState(0);
   const [filmDurationSec, setFilmDurationSec] = useState(0);
-  const [mouthPulse, setMouthPulse] = useState(0);
-  const claimRef = useRef<PairVoiceClaim | null>(null);
   const filmClaimRef = useRef<PairVoiceClaim | null>(null);
   const watchBtnRef = useRef<HTMLButtonElement | null>(null);
   const hostRef = useRef<HTMLDivElement | null>(null);
@@ -228,87 +217,6 @@ export function PairHost({ deps, surface, moment, questionText, speakKey, autoSp
     );
     (next ?? focusable[focusable.length - 1])?.focus();
   }, []);
-  const tokenRef = useRef(0);
-
-  const stop = useCallback(() => {
-    // One-voice cure: only cancel speech we actually hold a claim
-    // for — cleanup must never kill legitimate read-aloud.
-    if (!claimRef.current) return;
-    tokenRef.current += 1; // settle synchronously before cancel()
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    claimRef.current.release();
-    claimRef.current = null;
-    setSpeaking(false);
-  }, []);
-
-  const speak = useCallback(
-    (userInitiated: boolean) => {
-      if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-      if (userInitiated) resetMotionWindow();
-      if (!deps.isSoundEnabled() || pairMutedThisSession) return;
-      const synth = window.speechSynthesis;
-      const claim = deps.claimVoice("pair-host", stop, { userInitiated });
-      if (!claim) return; // someone else is speaking; caption still shows
-      claimRef.current = claim;
-      const token = ++tokenRef.current;
-      synth.cancel();
-      const utter = new SpeechSynthesisUtterance(spoken);
-      const params = pairVoiceParams(line.who);
-      utter.pitch = params.pitch;
-      utter.rate = params.rate;
-      const watchdog = setTimeout(() => end(), pairSpeechWatchdogMs(spoken));
-      const end = () => {
-        if (tokenRef.current !== token) return; // stale utterance
-        clearTimeout(watchdog);
-        claim.release();
-        if (claimRef.current === claim) claimRef.current = null;
-        setSpeaking(false);
-      };
-      utter.onstart = () => {
-        if (tokenRef.current === token) setSpeaking(true);
-      };
-      utter.onboundary = () => {
-        if (tokenRef.current === token) setMouthPulse((p) => p + 1);
-      };
-      utter.onend = end;
-      utter.onerror = end;
-      setSpeaking(true);
-      synth.speak(utter);
-    },
-    [deps, line.who, spoken, stop, resetMotionWindow],
-  );
-
-  useEffect(() => {
-    // No auto-speak behind the inert film modal (edge P2): the
-    // beat is not claimed while the film is open, so it speaks
-    // audibly on close instead of burning its dedup unheard.
-    if (!pairOn || filmOpen) return;
-    const connection = typeof navigator !== "undefined"
-      ? (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
-      : undefined;
-    const gate = {
-      prefAllowsAuto: deps.prefAllowsAuto(),
-      soundOn: deps.isSoundEnabled(),
-      muted,
-      connectionAllowsAuto: pairConnectionAllowsAuto(connection),
-      autoBeatsUsed: autoBeatsRef.current,
-    };
-    // Ending dedup ignores speakKey: reveal/results flips re-key the
-    // same ending line and must not speak it twice.
-    const dedupKey = displayMoment === "finished" || displayMoment === "unsolved"
-      ? `${surface}:${displayMoment}:${spoken}`
-      : `${surface}:${displayMoment}:${speakKey}:${spoken}`;
-    if (pairShouldAutoSpeak(autoSpeak, displayMoment, gate)
-      && pairClaimAutoLine(dedupKey)) {
-      autoBeatsRef.current += 1;
-      speak(false);
-    }
-    return stop;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [speakKey, surface, displayMoment, pairOn, muted, filmOpen]);
-
   const prevBeatRef = useRef({ moment: displayMoment, speakKey });
   useEffect(() => {
     const prev = prevBeatRef.current;
@@ -378,31 +286,28 @@ export function PairHost({ deps, surface, moment, questionText, speakKey, autoSp
       data-testid="pair-host"
       data-surface={surface}
       data-moment={displayMoment}
-      data-speaking={speaking ? line.who : ""}
+      data-speaking={speaking ? "pair" : ""}
       data-motion-live={motionLive && !muted && !filmOpen ? "true" : "false"}
     >
-      {/* Replay key on the rigs, not this wrapper: keying an
-          ancestor remounts the figure buttons and drops keyboard
-          focus to body on speaking/moment change (opera P2). */}
-      <div className="pair-host-figures">
-        <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => { if (!muted) stop(); else resetMotionWindow(); setMuted(!muted); }}>
-          <img key={`${displayMoment}-${speaking}`} className="pair-figure pair-figure-holmes" src={`${PAIR_FILM_BASE}pair-holmes.webp`} alt="" aria-hidden="true" draggable={false} />
-        </button>
-        <button type="button" className="pair-host-figure-btn" aria-label={muted ? "Watson is muted" : "Hear Watson say it again"} disabled={muted} onClick={() => speak(true)}>
-          <img key={`${displayMoment}-${speaking}`} className="pair-figure pair-figure-watson" src={`${PAIR_FILM_BASE}pair-watson.webp`} alt="" aria-hidden="true" draggable={false} />
-        </button>
-      </div>
-      {/* Caption is visible text only: the surface announcer is the ONE
-          live region (review cure — no double announcement). */}
-      <p className="pair-host-caption">
-        <strong>{line.who === "holmes" ? "Holmes" : "Watson"}:</strong> {spoken}
-      </p>
+      <PairClip
+        deps={deps}
+        moment={displayMoment}
+        playKey={displayMoment === "finished" || displayMoment === "unsolved"
+          ? `${surface}:${displayMoment}`
+          : `${surface}:${displayMoment}:${speakKey}`}
+        autoSpeak={autoSpeak && !filmOpen}
+        muted={muted}
+        onPlayingChange={setSpeaking}
+      />
+      <button type="button" className="pair-host-hear" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => { if (muted) resetMotionWindow(); setMuted(!muted); }}>
+        {muted ? "Unmute" : "Mute"}
+      </button>
       {/* Watch + overlay stay mounted while the film is open, even
           if the moment flips to question underneath: unmounting
           either would strand the inert background and drop focus
           to body with only Escape as recovery (edge P1.2). */}
       {displayMoment !== "question" || filmOpen ? (
-        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen ? undefined : false} onClick={() => { if (filmOpen) closeFilm(); else { preFilmFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; stop(); setFilmPlaying(false); setFilmAudible(!(muted || !deps.isSoundEnabled())); filmAutoUnmuteRef.current = muted && deps.isSoundEnabled(); setFilmOpen(true); } }}>
+        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen ? undefined : false} onClick={() => { if (filmOpen) closeFilm(); else { preFilmFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setFilmPlaying(false); setFilmAudible(!(muted || !deps.isSoundEnabled())); filmAutoUnmuteRef.current = muted && deps.isSoundEnabled(); setFilmOpen(true); } }}>
           {filmOpen ? "Hide film" : "Watch Holmes & Watson"}
         </button>
       ) : null}
@@ -414,7 +319,7 @@ export function PairHost({ deps, surface, moment, questionText, speakKey, autoSp
               pointer entry stranded Escape and keyboard users
               could not seek or unmute (opera/edge P1.1/P1.2).
               Captions stay always-on; no fullscreen/PiP/rate. */}
-          <video ref={videoRef} className="pair-host-film" tabIndex={-1} playsInline preload="none" muted={!filmAudible} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onClick={toggleFilmPlay} onLoadedMetadata={(e) => { const v = e.currentTarget; if (Number.isFinite(v.duration)) { setFilmDurationSec(Math.round(v.duration)); if (filmPositionRef.current > 0 && filmPositionRef.current < v.duration) v.currentTime = filmPositionRef.current; setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); setFilmElapsedSec(Math.floor(v.currentTime)); } }} onTimeUpdate={(e) => { const v = e.currentTarget; filmPositionRef.current = v.currentTime; setFilmElapsedSec((prev) => (Math.floor(v.currentTime) === prev ? prev : Math.floor(v.currentTime))); if (!scrubbingRef.current && document.activeElement !== seekRef.current && Number.isFinite(v.duration) && v.duration > 0) setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); }} onPlay={(e) => { const v = e.currentTarget; if (v.error) { setFilmPlaying(false); return; } setFilmPlaying(true); stop(); if (!filmAudible && filmAutoUnmuteRef.current) { filmAutoUnmuteRef.current = false; if (!claimFilmVoice()) { v.muted = true; return; } setFilmAudible(true); v.muted = false; return; } if (!filmAudible) { e.currentTarget.muted = true; return; } if (!claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } v.muted = false; }} onPause={() => { setFilmPlaying(false); releaseFilmClaim(); }} onEnded={() => { setFilmPlaying(false); filmPositionRef.current = 0; releaseFilmClaim(); }} onError={() => { videoRef.current?.pause(); setFilmPlaying(false); releaseFilmClaim(); }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted) { if (!v.paused && !filmClaimRef.current && !claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } if (!filmAudible) setFilmAudible(true); } else if (filmAudible) { setFilmAudible(false); releaseFilmClaim(); } }}>
+          <video ref={videoRef} className="pair-host-film" tabIndex={-1} playsInline preload="none" muted={!filmAudible} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onClick={toggleFilmPlay} onLoadedMetadata={(e) => { const v = e.currentTarget; if (Number.isFinite(v.duration)) { setFilmDurationSec(Math.round(v.duration)); if (filmPositionRef.current > 0 && filmPositionRef.current < v.duration) v.currentTime = filmPositionRef.current; setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); setFilmElapsedSec(Math.floor(v.currentTime)); } }} onTimeUpdate={(e) => { const v = e.currentTarget; filmPositionRef.current = v.currentTime; setFilmElapsedSec((prev) => (Math.floor(v.currentTime) === prev ? prev : Math.floor(v.currentTime))); if (!scrubbingRef.current && document.activeElement !== seekRef.current && Number.isFinite(v.duration) && v.duration > 0) setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); }} onPlay={(e) => { const v = e.currentTarget; if (v.error) { setFilmPlaying(false); return; } setFilmPlaying(true); if (!filmAudible && filmAutoUnmuteRef.current) { filmAutoUnmuteRef.current = false; if (!claimFilmVoice()) { v.muted = true; return; } setFilmAudible(true); v.muted = false; return; } if (!filmAudible) { e.currentTarget.muted = true; return; } if (!claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } v.muted = false; }} onPause={() => { setFilmPlaying(false); releaseFilmClaim(); }} onEnded={() => { setFilmPlaying(false); filmPositionRef.current = 0; releaseFilmClaim(); }} onError={() => { videoRef.current?.pause(); setFilmPlaying(false); releaseFilmClaim(); }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted) { if (!v.paused && !filmClaimRef.current && !claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } if (!filmAudible) setFilmAudible(true); } else if (filmAudible) { setFilmAudible(false); releaseFilmClaim(); } }}>
             <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" onError={() => { videoRef.current?.pause(); setFilmPlaying(false); releaseFilmClaim(); }} />
             <track kind="captions" src={`${PAIR_FILM_BASE}pair-film.vtt`} srcLang="en" label="English" default />
           </video>
@@ -424,15 +329,6 @@ export function PairHost({ deps, surface, moment, questionText, speakKey, autoSp
           <details className="pair-film-transcript"><summary>Film transcript</summary><p>Holmes and Watson sit on a bench with mugs, set the mugs down, stand, walk, and shake hands. Holmes: Hey kids! Which country has this flag? [Music plays; they jump, high-five, and clap.] Watson: Brilliant work! Holmes: Good try — let&apos;s look at the clues together.</p></details>
         </div>
       ) : null}
-      <button
-        type="button"
-        className="pair-host-hear"
-        disabled={muted && !speaking}
-        onClick={() => (speaking ? stop() : speak(true))}
-        aria-label={speaking ? "Stop Holmes and Watson" : muted ? "Holmes and Watson are muted" : "Hear Holmes and Watson"}
-      >
-        {speaking ? "Stop" : muted ? "Muted" : "Hear it"}
-      </button>
     </div>
   );
 }
