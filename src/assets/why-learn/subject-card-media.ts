@@ -68,17 +68,16 @@ import globeStillUrl from "../home-v5/globe-fallback.webp";
  * (src/subjects/shared/GkGlobeOverlay.tsx) — the same recipe the
  * home hero uses over its mountain painting.
  *
- * The five dark Envirothon stations carry films in the same
- * pattern, owner order 2026-12-20 ("The newly added cards dont
- * have motion animations like the others"): original line-craft
- * scenes rendered locally, each animating its own still with
- * visible periodic motion (a worm travels the soil layers, a
- * fish jumps the watershed, a rabbit hops the meadow),
- * 640x360, 4.0 s, audio stripped,
- * seamless by construction (every motion is periodic, so
- * the loop point needs no crossfade), 79-157 KB. Their
- * cards stay dark until each subject's release flip; the
- * media rides this lazy module, never the entry. Mental Math
+ * The five dark Envirothon stations carry expert films
+ * (owner-approved mockup + videos, 2026-12-22, replacing the
+ * 2026-12-20 line-craft loops): a cartoon child walks beside
+ * each station's domain expert. Loops are 4 s muted cuts of
+ * the narrated expert videos, 640x360, audio stripped,
+ * 118-160 KB; posters/stills are their own frames. The
+ * narrated cuts and transcripts live in expert-videos.ts
+ * beside this module, tap-to-load only. Their cards stay
+ * dark until each subject's release flip; the media rides
+ * this lazy module, never the entry. Mental Math
  * has no entry here: its "Coming soon" card is already visible
  * on prod, so its film/still land only in its flip PR — wiring
  * them now would leak dark work onto a live surface.
