@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { EXPERT_VIDEOS, ENVIROTHON_CERTIFICATE_POSTER } from "@/assets/why-learn/expert-videos";
-import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { EXPERT_VIDEOS, ENVIROTHON_CERTIFICATE_POSTER } from "../../assets/why-learn/expert-videos.ts";
+import { usePrefersReducedMotion } from "../../hooks/use-prefers-reduced-motion.ts";
 
 /**
  * Hear the expert (owner-approved mockup, 2026-12-22): a sibling
