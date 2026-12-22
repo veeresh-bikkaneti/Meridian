@@ -27,9 +27,10 @@
  */
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
 import rows from "../../../docs/scaling/physics/items.json" with { type: "json" };
-import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
+import type { SubjectItem, SubjectAnswer } from "../kit/subject-item.ts";
 
-export { SubjectItemSchema } from "../math/items.ts";
+export { SubjectItemSchema, toAnswerEntry, toUnitItem } from "../kit/subject-item.ts";
+import { toUnitItem } from "../kit/subject-item.ts";
 export type { SubjectItem, SubjectAnswer };
 
 /** The live slice: every curated row, in deal order per band (v2: 12 / 9 / 3). */
@@ -759,40 +760,6 @@ export const PHYSICS_RECORDS: SubjectItem[] = [
     "leadPolicy": "answer-not-in-lead"
   }
 ];
-
-/** Projection of a record to its UnitItem (contract I2) shape. */
-export function toUnitItem(record: SubjectItem): UnitItem {
-  return {
-    id: record.id,
-    group: record.group,
-    objective: record.objective,
-    standard:
-      record.standard === "UNVERIFIED"
-        ? "UNVERIFIED"
-        : { code: record.standard.code, source: record.standard.source },
-    why: record.why,
-    buildsOn: [...record.buildsOn],
-    useElsewhere: [...record.useElsewhere],
-  };
-}
-
-/** Projection of a record's answer to the shared answer shape. */
-export function toAnswerEntry(record: SubjectItem): SubjectAnswer {
-  return projectAnswer(record.answer);
-}
-
-function projectAnswer(answer: SubjectAnswer): SubjectAnswer {
-  const out: SubjectAnswer = {
-    prompt: answer.prompt,
-    choices: [...answer.choices],
-    correct: answer.correct,
-    derivation: answer.derivation,
-  };
-  if (answer.value !== undefined) out.value = answer.value;
-  if (answer.kind !== undefined) out.kind = answer.kind;
-  if (answer.followUp !== undefined) out.followUp = projectAnswer(answer.followUp);
-  return out;
-}
 
 /** The playable units for the subject module (contract I1 `units`). */
 export function physicsUnits(): UnitItem[] {

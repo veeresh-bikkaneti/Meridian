@@ -32,9 +32,10 @@
  * completes outright in its stage.
  */
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
-import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
+import type { SubjectItem, SubjectAnswer } from "../kit/subject-item.ts";
 
-export { SubjectItemSchema } from "../math/items.ts";
+export { SubjectItemSchema, toAnswerEntry, toUnitItem } from "../kit/subject-item.ts";
+import { toUnitItem } from "../kit/subject-item.ts";
 export type { SubjectItem, SubjectAnswer };
 
 /** The one item with a drag stage: the texture-triangle pin drop. */
@@ -320,40 +321,6 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     leadPolicy: "answer-not-in-lead",
   },
 ];
-
-/** Projection of a record to its UnitItem (contract I2) shape. */
-export function toUnitItem(record: SubjectItem): UnitItem {
-  return {
-    id: record.id,
-    group: record.group,
-    objective: record.objective,
-    standard:
-      record.standard === "UNVERIFIED"
-        ? "UNVERIFIED"
-        : { code: record.standard.code, source: record.standard.source },
-    why: record.why,
-    buildsOn: [...record.buildsOn],
-    useElsewhere: [...record.useElsewhere],
-  };
-}
-
-/** Projection of a record's answer to the shared answer shape. */
-export function toAnswerEntry(record: SubjectItem): SubjectAnswer {
-  return projectAnswer(record.answer);
-}
-
-function projectAnswer(answer: SubjectAnswer): SubjectAnswer {
-  const out: SubjectAnswer = {
-    prompt: answer.prompt,
-    choices: [...answer.choices],
-    correct: answer.correct,
-    derivation: answer.derivation,
-  };
-  if (answer.value !== undefined) out.value = answer.value;
-  if (answer.kind !== undefined) out.kind = answer.kind;
-  if (answer.followUp !== undefined) out.followUp = projectAnswer(answer.followUp);
-  return out;
-}
 
 /** The units for the subject module (contract I1 `units`). */
 export function soilLabUnits(): UnitItem[] {

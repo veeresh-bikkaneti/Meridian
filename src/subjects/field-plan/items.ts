@@ -4,9 +4,9 @@
  * competition test text is used.
  */
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
-import { toAnswerEntry, toUnitItem } from "../math/items.ts";
-import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
-export { SubjectItemSchema, toAnswerEntry, toUnitItem } from "../math/items.ts";
+import { toAnswerEntry, toUnitItem } from "../kit/subject-item.ts";
+import type { SubjectItem, SubjectAnswer } from "../kit/subject-item.ts";
+export { SubjectItemSchema, toAnswerEntry, toUnitItem } from "../kit/subject-item.ts";
 export type { SubjectItem, SubjectAnswer };
 export const FIELD_PLAN_RECORDS: SubjectItem[] = [
   {

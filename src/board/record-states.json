@@ -172,8 +172,8 @@
     "open": false
   },
   "745": {
-    "merged": false,
-    "open": true
+    "merged": true,
+    "open": false
   },
   "746": {
     "merged": true,
@@ -184,7 +184,7 @@
     "open": false
   },
   "913": {
-    "merged": false,
-    "open": true
+    "merged": true,
+    "open": false
   }
 }

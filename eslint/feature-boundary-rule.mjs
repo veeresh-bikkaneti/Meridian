@@ -6,7 +6,9 @@
  * breaking its neighbours (bounded contexts). ENFORCED_FEATURES is
  * the one list of areas the rule covers: it starts with the nine
  * slice-2a areas (the eight with zero deep imports on main plus
- * src/game/coldtrail), slice 2b added src/map, and the list may
+ * src/game/coldtrail), slice 2b added src/map, slice 2c added
+ * src/subjects/math (the shared subject-item contract moved down
+ * to src/subjects/kit/subject-item.ts), and the list may
  * only GROW as later slices land — a feature joins only when it has
  * zero violations, so CI stays green with nothing tolerated. There
  * is no baseline and no allowlist.
@@ -17,7 +19,7 @@
  *
  * Type queries (`typeof import("...")`) are checked like imports.
  *
- * Slices still to land (owner-ruled order, Dec 10, 2026): 2c math,
+ * Slices still to land (owner-ruled order, Dec 10, 2026):
  * 2d age-profile (moves to the shared layer with one public entry,
  * since it is shared vocabulary, rather than forcing 26 deep imports
  * through a feature index), 2e game loop last (the hub; may need
@@ -40,6 +42,7 @@ export const ENFORCED_FEATURES = [
   "src/subjects/chemistry",
   "src/subjects/general-knowledge",
   "src/subjects/journals",
+  "src/subjects/math",
   "src/subjects/mental-math",
   "src/subjects/physics",
   "src/subjects/social-studies",
