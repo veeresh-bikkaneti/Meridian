@@ -68,7 +68,7 @@ import { useHomeActions } from "@/routes/-game-app/use-home-actions";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { directionalHint } from "@/components/ui/hint-logic";
-import { canUseHint } from "@/game/age-profile/run-config.ts";
+import { canUseHint } from "@/game/age-profile";
 import { RunSummaryCard } from "@/components/run-summary";
 // Storyteller banner host (owner directive 2026-10-09): the Storyteller
 // sits IN THE BANNER beside the Meridian branding — always visible, mobile

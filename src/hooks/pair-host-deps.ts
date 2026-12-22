@@ -7,7 +7,7 @@
 import { PAIR_SCRIPTS } from "@/game/loop/detective/pair-scripts";
 import { claimVoice } from "@/game/audio/voice-channel";
 import { isSoundEnabled } from "@/game/audio/sfx";
-import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile/read-aloud-pref";
+import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile";
 import type { PairHostDeps } from "@/components/ui/pair-host-line";
 
 export const PAIR_HOST_DEPS: PairHostDeps = {

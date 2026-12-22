@@ -83,7 +83,7 @@ import {
 import {
   getReadAloudPref,
   shouldAutoPlayReadAloud,
-} from "../../age-profile/read-aloud-pref.ts";
+} from "../../age-profile/index.ts";
 import type { SpeakRef } from "./detective-state.ts";
 import type { SpeechMode } from "./detective-degradation.ts";
 

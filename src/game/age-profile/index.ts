@@ -2,11 +2,15 @@
  * age-profile/index.ts — the module's public facade.
  *
  * Game screens import from `@/game/age-profile` (this file) ONLY.
- * The store is deliberately NOT re-exported whole: screens get the
- * read-side (`resolveBand`, `loadProfile`, param getters) and the event
- * subscription, but mutations (setBand / saveBand / resetProfile)
- * stay inside the grown-up-gated UI. This keeps parent-control writes
- * behind the gate by construction.
+ * The store is deliberately NOT re-exported whole.
+ *
+ * Read-side exports are what game screens use. Parent-gated writes
+ * (`setBand`, `saveBand`, `resetProfile`) and the reset clear
+ * (`clearAgeProfileForReset`) are exported for the grown-up gate UI,
+ * the page band control, and reset-history only.
+ * `parent-gate-boundary.test.ts` pins that allowlist.
+ * Platform registration (`setAgeProfileStorageBackend`) is exported
+ * for `src/platform/storage/register.ts` only; the same test pins it.
  */
 
 export type {
@@ -63,9 +67,7 @@ export {
   type AgeProfileEventListener,
 } from "./events.ts";
 
-// Read-side store access. Parent-control mutations (setBand, saveBand,
-// resetProfile) are NOT re-exported: only the gate-walled settings UI
-// may call them.
+// Read-side store access.
 export {
   PROFILE_STORAGE_KEY,
   PROFILE_SCHEMA_VERSION,
@@ -78,3 +80,19 @@ export {
 // boundaries to fire a DEFERRED mid-run save's change event (the save
 // itself wrote immediately). It is a no-op unless a save is deferred.
 export { applyPendingAtBoundary } from "./store.ts";
+
+// Parent-gated writes. Kid game screens must not import these.
+export { setBand, saveBand, resetProfile, clearAgeProfileForReset } from "./store.ts";
+
+// Kid-set read-aloud preference. Not a parent-gate write.
+export {
+  getReadAloudPref,
+  setReadAloudPref,
+  shouldAskReadAloudPref,
+  shouldAutoPlayReadAloud,
+  type ReadAloudPref,
+  type ReadAloudPrefOrUnset,
+} from "./read-aloud-pref.ts";
+
+// Platform storage slot. Registered once, from above the domain.
+export { setAgeProfileStorageBackend } from "./storage-backend.ts";

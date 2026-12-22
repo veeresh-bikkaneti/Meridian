@@ -11,7 +11,7 @@
  * passing the deal-time snapshot band (never the live band).
  */
 
-import type { AgeBandId, LoopId } from "@/game/age-profile/types.ts";
+import type { AgeBandId, LoopId } from "@/game/age-profile";
 import { resolveLocal } from "../storage-slot.ts";
 
 export const PASSPORT_BADGES_KEY = "meridian.passport.badges.v1";

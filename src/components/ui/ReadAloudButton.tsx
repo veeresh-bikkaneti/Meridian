@@ -19,9 +19,8 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import type { AudioMode } from "@/game/age-profile";
-import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile/read-aloud-pref";
-import type { ReadAloudPrefOrUnset } from "@/game/age-profile/read-aloud-pref";
+import type { AudioMode, ReadAloudPrefOrUnset } from "@/game/age-profile";
+import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile";
 import { isSoundEnabled } from "@/game/audio/sfx";
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel";
 
