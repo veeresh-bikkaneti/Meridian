@@ -17,7 +17,14 @@
  * - activate: delete only caches from older VERSIONS, then claim clients
  *   (claiming does not reload pages).
  * - fetch:
- *   - navigations → network-first, fall back to cache, then offline.html
+ *   - navigations → cache-first from THIS version's shell cache, so a
+ *     waiting update cannot leak in through a reload/navigation before
+ *     the player taps "Update" (owner, 2026-12-22). Network only on a
+ *     shell-cache miss (first install, or after a chunk 404 evicted the
+ *     shell — see the static-asset handler), then offline.html.
+ *     Platform ceiling: if every tab closes, the browser activates the
+ *     waiting worker itself on next open — no page code can prevent
+ *     that lifecycle step; the tap gate covers every in-session path.
  *   - <BASE>flags.json → network-first with a small versioned cache,
  *     fall back to the cached flags only when the network fails. A remote
  *     kill decision must propagate immediately — never serve a stale
@@ -190,25 +197,39 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (!isSameOrigin(request.url)) return; // map tiles etc.: untouched
 
-  // Navigations: network-first so a new deploy is picked up; fall back to
-  // the cached shell, then the offline page. Never serve a stale shell
-  // when the network works.
+  // Navigations: cache-first from this version's shell cache. The old
+  // network-first rule leaked a new deploy's shell into any reload or
+  // navigation while its worker was still waiting for the player's tap
+  // (owner, 2026-12-22: "pwa update pill doesnt wait until user clicks").
+  // Serving only this version's precached shell keeps the running
+  // version pinned until SKIP_WAITING activates the waiting worker,
+  // whose own precached shell then serves the post-tap reload.
+  // Network is touched only on a shell-cache miss: first install before
+  // precache lands, or after the static-asset handler evicted the shell
+  // because a hashed chunk 404'd (chunk-recovery's reload must reach
+  // the current shell). A fresh network shell is cached under START_URL
+  // so later navigations pin to it again.
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((res) => {
-          // Only cache successful responses — a 404 shell must never
-          // become the offline fallback.
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(SHELL_CACHE).then((c) => c.put(START_URL, copy));
-          }
-          return res;
-        })
-        .catch(() =>
-          caches
-            .match(START_URL)
-            .then((cached) => cached || caches.match(OFFLINE_URL)),
+      caches
+        .open(SHELL_CACHE)
+        .then((cache) => cache.match(START_URL))
+        .then(
+          (cached) =>
+            cached ||
+            fetch(request)
+              .then((res) => {
+                // Only cache successful responses — a 404 shell must
+                // never become the offline fallback.
+                if (res.ok) {
+                  const copy = res.clone();
+                  caches
+                    .open(SHELL_CACHE)
+                    .then((c) => c.put(START_URL, copy));
+                }
+                return res;
+              })
+              .catch(() => caches.match(OFFLINE_URL)),
         ),
     );
     return;
@@ -263,6 +284,20 @@ self.addEventListener("fetch", (event) => {
             if (res.ok) {
               const copy = res.clone();
               caches.open(ASSET_CACHE).then((c) => c.put(request, copy));
+            } else if (
+              res.status === 404 &&
+              url.pathname.startsWith(`${BASE}assets/`)
+            ) {
+              // A hashed chunk the cached shell references is gone (a
+              // deploy rotated it): evict the pinned shell so
+              // chunk-recovery's reload misses the shell cache and
+              // fetches the current shell from the network. Without
+              // this, cache-first navigations would reload the same
+              // stale shell forever.
+              caches
+                .open(SHELL_CACHE)
+                .then((c) => c.delete(START_URL))
+                .catch(() => {});
             }
             return res;
           }),
