@@ -45,7 +45,7 @@ export type ReadMoreRef = {
 export type SubjectCaseConfig = {
   /** Optional coursework certificate on the end screen (slice B,
    * dark subjects only): name typed on-device, never stored. */
-  certificate?: { stationLabel: string; nextLabel: string };
+  certificate?: { stationLabel: string; nextLabel: string; expertCelebration?: boolean };
   /** Optional learner Read-more citation + tap-to-load video,
    * shown only after the answer (solved or lose reveal). */
   readMore?: ReadMoreRef;
