@@ -9,8 +9,9 @@
 import { useState } from "react";
 import type { ReadMoreRef } from "../kit/types.ts";
 import { certificateLines, videoWatchUrl } from "../kit/coursework-helpers.ts";
+import { ExpertCertificateCelebration } from "./HearExpert.tsx";
 
-export function Certificate({ stationLabel, nextLabel }: { stationLabel: string; nextLabel: string }) {
+export function Certificate({ stationLabel, nextLabel, expertCelebration }: { stationLabel: string; nextLabel: string; expertCelebration?: boolean }) {
   const [name, setName] = useState("");
   const lines = certificateLines(name, stationLabel);
   const save = () => {
@@ -41,7 +42,7 @@ export function Certificate({ stationLabel, nextLabel }: { stationLabel: string;
   };
   return (
     <section aria-label="Certificate" data-testid="coursework-certificate" className="mode-card mt-4 p-5 text-center">
-      <p className="text-4xl" aria-hidden="true">🏅</p>
+      {expertCelebration ? <ExpertCertificateCelebration /> : <p className="text-4xl" aria-hidden="true">🏅</p>}
       <h2 className="mode-title mt-2 text-2xl font-semibold text-fg">{lines[0]}</h2>
       <p className="mt-2 text-xl text-fg"><strong>{lines[1]}</strong></p>
       <p className="mt-1 text-fg">{lines[2]}</p>

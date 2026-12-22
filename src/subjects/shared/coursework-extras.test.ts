@@ -33,6 +33,7 @@ const HOOKS_SOURCE = [
   "    });",
   "    return { format: 'module', source: out.outputText, shortCircuit: true };",
   "  }",
+  "  if (/\\.(mp4|webp|png|jpg)$/.test(url)) return { format: 'module', source: 'export default ' + JSON.stringify(url) + ';', shortCircuit: true };",
   "  return nextLoad(url, context);",
   "}",
 ].join("\n");
@@ -53,6 +54,15 @@ describe("coursework extras render", () => {
     assert.ok(html.includes('data-testid="certificate-name"'));
     assert.ok(html.includes("stays on this device"));
     assert.ok(html.includes('data-testid="certificate-save"'));
+    assert.ok(!html.includes('data-testid="expert-certificate-celebration"'));
+  });
+
+  it("envirothon certificate renders expert celebration art", () => {
+    const html = renderToString(
+      createElement(Certificate, { stationLabel: "Wildlife", nextLabel: "Next station", expertCelebration: true }),
+    );
+    assert.ok(html.includes('data-testid="expert-certificate-celebration"'));
+    assert.ok(html.includes("five Envirothon domain experts"));
   });
 
   it("read-more card links citation and video externally, no iframe", () => {
