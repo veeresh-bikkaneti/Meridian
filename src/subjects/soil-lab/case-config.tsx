@@ -35,6 +35,7 @@
  */
 import { createElement } from "react";
 import type { SubjectCaseConfig } from "../kit/types.ts";
+import { courseworkFor } from "../kit/coursework.ts";
 import { ClueScene } from "@/components/ui/clue-scene/ClueScene";
 import { TEXTURE_DRAG_ITEM_ID, itemsForGroup } from "./items";
 import { answerFor } from "./answers";
@@ -45,6 +46,7 @@ import { SoilFilm, hasSoilFilmPlate } from "./film/SoilFilm";
 const soilLabCaseConfig: SubjectCaseConfig = {
   title: "Soil Lab",
   subjectId: "soil-lab",
+  ...courseworkFor("soil-lab"),
   itemsForGroup,
   answerFor,
   loseReveal: () => false,
