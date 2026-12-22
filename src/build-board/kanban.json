@@ -3096,7 +3096,7 @@
       "branches": [
         "refactor/td-17-2c-maths-front-door"
       ],
-      "evidence": "Draft PR #953: shared subject-item contract in src/subjects/kit/subject-item.ts, ten siblings repointed, src/subjects/math enforced in feature/public-entry; gates in PR comment.",
+      "evidence": "Draft PR #953: shared subject-item contract in src/subjects/kit/subject-item.ts, eleven siblings repointed (incl. wildlife from #916), src/subjects/math enforced in feature/public-entry; gates in PR comment.",
       "v1": {
         "index": 48,
         "id": "maths-entry",

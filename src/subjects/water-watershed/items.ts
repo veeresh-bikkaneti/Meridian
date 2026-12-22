@@ -151,7 +151,7 @@ export const WATER_WATERSHED_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A creek runs past a wood, a fertilised field, and a car park. Nitrate reads 1 mg/L after the wood, 9 mg/L after the field, and 9 mg/L after the car park. Which land use polluted the creek?",
-      choices: ["The fertilised field", "The wood", "The car park"],
+      choices: ["The wood", "The car park", "The fertilised field", "Both the field and the car park equally"],
       correct: "The fertilised field",
       derivation:
         "Nitrate climbs only after the field — fertiliser washes off fields into the creek. The wood and the car park sit where the reading is still low.",
@@ -172,7 +172,7 @@ export const WATER_WATERSHED_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A creek runs past a meadow, a road, and a wood. Conductivity reads 110 µS/cm after the meadow, 900 µS/cm after the road, and 900 µS/cm after the wood. Which land use polluted the creek?",
-      choices: ["The road", "The meadow", "The wood"],
+      choices: ["The meadow", "The wood", "Both the road and the wood equally", "The road"],
       correct: "The road",
       derivation:
         "Conductivity climbs only after the road — road salt washes off the road into the creek in winter. The meadow and the wood sit where the reading is still low.",
@@ -193,7 +193,7 @@ export const WATER_WATERSHED_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A stream of order 3 meets a stream of order 1. They join into one stream. What order is the joined stream?",
-      choices: ["Order 3", "Order 4", "Order 1"],
+      choices: ["Order 3", "Order 4", "Order 1", "Order 2"],
       correct: "Order 3",
       derivation:
         "When streams of different orders join, the joined stream keeps the higher order — the small stream does not raise it.",
@@ -214,7 +214,7 @@ export const WATER_WATERSHED_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "Headwater streams A, B, C, D and E are all order 1. A and B join, C and D join, then those two join, then E joins. What order is the stream at the outlet?",
-      choices: ["Order 3", "Order 4", "Order 2"],
+      choices: ["Order 2", "Order 3", "Order 4", "Order 5"],
       correct: "Order 3",
       derivation:
         "Two pairs make two order-2 streams; the pairs joining make order 3; E joining last does not raise it.",
@@ -235,7 +235,7 @@ export const WATER_WATERSHED_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "Rain falls on the ridge cell at the top of a height grid. Water always runs to the lowest neighbour. Which outlet does the rain reach — the west outlet or the east outlet?",
-      choices: ["The east outlet", "The west outlet", "It stays on the ridge"],
+      choices: ["The west outlet", "It stays on the ridge", "The east outlet", "It splits evenly to both outlets"],
       correct: "The east outlet",
       derivation:
         "Water runs downhill to the lowest neighbour at each step. From the ridge cell the lowest neighbour leads down the east side, so the rain reaches the east outlet.",
@@ -256,7 +256,7 @@ export const WATER_WATERSHED_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A creek sample reads pH 5. The pH scale runs from 0 to 14, with 7 in the middle. What is the sample?",
-      choices: ["Acidic", "Neutral", "Alkaline"],
+      choices: ["Neutral", "Alkaline", "Slightly alkaline", "Acidic"],
       correct: "Acidic",
       derivation:
         "Below 7 is acidic. Each step down the scale is ten times more acidic, so pH 5 is ten times more acidic than pH 6.",
@@ -277,7 +277,7 @@ export const WATER_WATERSHED_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A creek sample reads 1.5 mg/L of dissolved oxygen. The USGS calls water below 2 mg/L hypoxic. What is this sample?",
-      choices: ["Hypoxic", "Normal for summer water", "Frozen"],
+      choices: ["Hypoxic", "Normal for summer water", "Frozen", "Supersaturated with oxygen"],
       correct: "Hypoxic",
       derivation:
         "Dissolved oxygen below 2 mg/L is hypoxic — low in oxygen. This sample reads 1.5 mg/L, below the line.",
@@ -298,7 +298,7 @@ export const WATER_WATERSHED_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A creek runs past a wood, a bare construction slope, and a meadow. Turbidity reads 6 NTU after the wood, 80 NTU after the slope, and 80 NTU after the meadow. Which land use polluted the creek?",
-      choices: ["The construction slope", "The wood", "The meadow"],
+      choices: ["The meadow", "The construction slope", "The wood", "Both the slope and the meadow equally"],
       correct: "The construction slope",
       derivation:
         "Turbidity — cloudiness from stirred-up sediment — jumps only after the bare slope. Rain washes soil off the bare ground into the creek.",
@@ -319,7 +319,7 @@ export const WATER_WATERSHED_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A detention basin holds storm water for a while and lets it out slowly at a set rate. What does the creek downstream see after a storm?",
-      choices: ["A lower peak flow", "A higher peak flow", "No water at all"],
+      choices: ["A higher peak flow", "No water at all", "A lower peak flow", "The same peak flow, only later"],
       correct: "A lower peak flow",
       derivation:
         "Holding the water back and releasing it slowly spreads the storm out, so the highest flow the creek sees is lower.",
@@ -340,7 +340,7 @@ export const WATER_WATERSHED_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A strip of rough ground lies between a field and a creek bank. Rain runs across it toward the creek. What does the strip do?",
-      choices: ["Slows it down so sediment settles", "Speeds it up toward the creek", "Stops the rain from falling"],
+      choices: ["Speeds it up toward the creek", "Stops the rain from falling", "Traps all the rain so none reaches the creek", "Slows it down so sediment settles"],
       correct: "Slows it down so sediment settles",
       derivation:
         "Rough ground slows the runoff, and slow water drops the sediment it carries before it reaches the creek.",

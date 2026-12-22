@@ -50,7 +50,7 @@ function loadFilmRenderer(): (itemId: string, phase: "setup" | "solved") => stri
     platform: "node",
     format: "cjs",
     jsx: "automatic",
-    loader: { ".css": "empty", ".mp3": "empty" },
+    loader: { ".css": "empty", ".mp3": "empty", ".webp": "empty" },
     write: false,
     logLevel: "silent",
   });
