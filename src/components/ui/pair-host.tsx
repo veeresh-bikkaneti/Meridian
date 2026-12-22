@@ -19,20 +19,14 @@
  * In-flow block: never overlays clue/question text. No pipe, ever.
  */
 import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
-import {
-  PAIR_SCRIPTS,
-  type PairMoment,
-  type PairSurface,
-} from "@/game/loop/detective/pair-scripts.ts";
-import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel.ts";
-import { isSoundEnabled } from "@/game/audio/sfx.ts";
 import { isEnabled, loadFlags } from "@/lib/flags.ts";
-import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile/read-aloud-pref.ts";
-import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
+import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams, type PairHostDeps, type PairMoment, type PairSurface, type PairVoiceClaim } from "./pair-host-line.ts";
 import "@/game/loop/detective/detective.css";
 
 
 export interface PairHostProps {
+  /** Game-domain services wired by the mounting screen. */
+  deps: PairHostDeps;
   surface: PairSurface;
   moment: PairMoment;
   /** Question text exactly as shown on screen; spoken after the
@@ -51,7 +45,7 @@ export interface PairHostProps {
 let pairMutedThisSession = false;
 const PAIR_FILM_BASE = `${import.meta.env.BASE_URL}assets/detective/`;
 
-export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement | null {
+export function PairHost({ deps, surface, moment, questionText, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement | null {
   // Single moment state (fix round 3): greeting is the only local
   // state; the surface owns the real moment. A result moment
   // (correct/wrong/finished/unsolved) interrupts the greeting at
@@ -97,8 +91,8 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     return () => clearTimeout(t);
   }, [greeted]);
   const displayMoment = pairDisplayMoment(greeted, moment);
-  const line = PAIR_SCRIPTS[surface][displayMoment];
-  const spoken = pairSpokenText(surface, displayMoment, questionText);
+  const line = deps.scripts[surface][displayMoment];
+  const spoken = pairSpokenText(deps.scripts, surface, displayMoment, questionText);
   const [speaking, setSpeaking] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
   const [filmPlaying, setFilmPlaying] = useState(false);
@@ -116,8 +110,8 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const [filmElapsedSec, setFilmElapsedSec] = useState(0);
   const [filmDurationSec, setFilmDurationSec] = useState(0);
   const [mouthPulse, setMouthPulse] = useState(0);
-  const claimRef = useRef<VoiceClaim | null>(null);
-  const filmClaimRef = useRef<VoiceClaim | null>(null);
+  const claimRef = useRef<PairVoiceClaim | null>(null);
+  const filmClaimRef = useRef<PairVoiceClaim | null>(null);
   const watchBtnRef = useRef<HTMLButtonElement | null>(null);
   const hostRef = useRef<HTMLDivElement | null>(null);
   // Latest moment for the stable closeFilm: making closeFilm depend
@@ -134,6 +128,11 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const scrubbingRef = useRef(false);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const inertedRef = useRef<HTMLElement[]>([]);
+  // Focus restore if the host unmounts while the film is open:
+  // remember where focus was before Watch opened the modal.
+  const preFilmFocusRef = useRef<HTMLElement | null>(null);
+  const filmOpenRef = useRef(false);
+  filmOpenRef.current = filmOpen;
   const closeFilm = useCallback(() => {
     if (videoRef.current) filmPositionRef.current = videoRef.current.currentTime;
     videoRef.current?.pause();
@@ -190,6 +189,33 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     document.addEventListener("keydown", onKey, true);
     return () => { document.removeEventListener("keydown", onKey, true); for (const el of inerted) el.removeAttribute("inert"); inertedRef.current = []; };
   }, [filmOpen, closeFilm]);
+  // Unmount-while-open: never strand focus in a removed subtree
+  // or leave the background inert. Restore focus to the element
+  // that had it before the film opened (when it still exists
+  // outside this host); releasing claims keeps one-voice honest.
+  useEffect(() => () => {
+    if (!filmOpenRef.current) return;
+    for (const el of inertedRef.current) el.removeAttribute("inert");
+    inertedRef.current = [];
+    filmClaimRef.current?.release();
+    filmClaimRef.current = null;
+    const target = preFilmFocusRef.current;
+    if (target && target.isConnected && !hostRef.current?.contains(target)) {
+      target.focus();
+      return;
+    }
+    // Focus was on Watch (inside the host): hand it to the next
+    // focusable element after the host instead of dropping to body.
+    const host = hostRef.current;
+    if (!host) return;
+    const focusable = [...document.querySelectorAll<HTMLElement>(
+      "button:not([disabled]), [href], input:not([disabled]), summary, [tabindex]:not([tabindex='-1'])",
+    )].filter((el) => !host.contains(el) && !el.closest("[inert]"));
+    const next = focusable.find(
+      (el) => host.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    (next ?? focusable[focusable.length - 1])?.focus();
+  }, []);
   const tokenRef = useRef(0);
 
   const stop = useCallback(() => {
@@ -209,9 +235,9 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     (userInitiated: boolean) => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
       if (userInitiated) resetMotionWindow();
-      if (!isSoundEnabled() || pairMutedThisSession) return;
+      if (!deps.isSoundEnabled() || pairMutedThisSession) return;
       const synth = window.speechSynthesis;
-      const claim = claimVoice("pair-host", stop, { userInitiated });
+      const claim = deps.claimVoice("pair-host", stop, { userInitiated });
       if (!claim) return; // someone else is speaking; caption still shows
       claimRef.current = claim;
       const token = ++tokenRef.current;
@@ -239,7 +265,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       setSpeaking(true);
       synth.speak(utter);
     },
-    [line.who, spoken, stop, resetMotionWindow],
+    [deps, line.who, spoken, stop, resetMotionWindow],
   );
 
   useEffect(() => {
@@ -251,8 +277,8 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       ? (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
       : undefined;
     const gate = {
-      prefAllowsAuto: shouldAutoPlayReadAloud(getReadAloudPref(), true, isSoundEnabled()),
-      soundOn: isSoundEnabled(),
+      prefAllowsAuto: deps.prefAllowsAuto(),
+      soundOn: deps.isSoundEnabled(),
       muted,
       connectionAllowsAuto: pairConnectionAllowsAuto(connection),
       autoBeatsUsed: autoBeatsRef.current,
@@ -289,7 +315,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   };
   const claimFilmVoice = (): boolean => {
     if (filmClaimRef.current) return true;
-    const claim = claimVoice("pair-film", () => videoRef.current?.pause(), { userInitiated: true });
+    const claim = deps.claimVoice("pair-film", () => videoRef.current?.pause(), { userInitiated: true });
     if (!claim) return false;
     filmClaimRef.current = claim;
     return true;
@@ -364,7 +390,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
           either would strand the inert background and drop focus
           to body with only Escape as recovery (edge P1.2). */}
       {displayMoment !== "question" || filmOpen ? (
-        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { if (filmOpen) closeFilm(); else { stop(); setFilmPlaying(false); setFilmAudible(!(muted || !isSoundEnabled())); filmAutoUnmuteRef.current = muted && isSoundEnabled(); setFilmOpen(true); } }}>
+        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen ? undefined : false} onClick={() => { if (filmOpen) closeFilm(); else { preFilmFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; stop(); setFilmPlaying(false); setFilmAudible(!(muted || !deps.isSoundEnabled())); filmAutoUnmuteRef.current = muted && deps.isSoundEnabled(); setFilmOpen(true); } }}>
           {filmOpen ? "Hide film" : "Watch Holmes & Watson"}
         </button>
       ) : null}

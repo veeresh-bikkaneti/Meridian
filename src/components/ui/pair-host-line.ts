@@ -1,9 +1,26 @@
-/** Pure PairHost decisions (FW-09.10), split out for unit tests. */
-import {
-  PAIR_SCRIPTS,
-  type PairMoment,
-  type PairSurface,
-} from "../../game/loop/detective/pair-scripts.ts";
+/** Pure PairHost decisions (FW-09.10), split out for unit tests.
+ * Shared-UI presentation only: the script catalogue and the
+ * voice/sound/read-aloud services are injected by the mounting
+ * screen through PairHostDeps, so this module (and pair-host.tsx)
+ * import no game-domain code. */
+export type PairSurface = "flags" | "expedition" | "review-misses";
+export type PairMoment = "open" | "question" | "correct" | "wrong" | "finished" | "unsolved";
+export interface PairLine { who: "holmes" | "watson"; text: string; gesture: string }
+export type PairScripts = Record<PairSurface, Record<PairMoment, PairLine>>;
+/** One-voice claim handle: release() gives the channel back. */
+export interface PairVoiceClaim { release(): void }
+/** Game-domain services a mounting screen wires into PairHost. */
+export interface PairHostDeps {
+  scripts: PairScripts;
+  claimVoice: (
+    owner: string,
+    stop: () => void,
+    opts: { userInitiated: boolean },
+  ) => PairVoiceClaim | null;
+  isSoundEnabled: () => boolean;
+  /** Read-aloud pref allows auto-speech right now (effect-time). */
+  prefAllowsAuto: () => boolean;
+}
 
 /** Articulated motion per moment (detective.css pair-motion-*):
  * walk-in greeting, talking question, jump+clap celebrate,
@@ -41,11 +58,12 @@ export function pairMomentPoses(moment: PairMoment): {
 
 /** The exact words spoken: catalogue line, plus shown question. */
 export function pairSpokenText(
+  scripts: PairScripts,
   surface: PairSurface,
   moment: PairMoment,
   questionText?: string,
 ): string {
-  const line = PAIR_SCRIPTS[surface][moment].text;
+  const line = scripts[surface][moment].text;
   return moment === "question" && questionText ? `${line} ${questionText}` : line;
 }
 

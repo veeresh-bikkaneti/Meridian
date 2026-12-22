@@ -11,11 +11,11 @@ describe("pair host", () => {
     assert.equal(pairMomentPoses("unsolved").watson, "station-idle");
   });
   it("speaks catalogue line plus shown question only, never an answer", () => {
-    const spoken = pairSpokenText("flags", "question", "Which flag belongs to Japan?");
+    const spoken = pairSpokenText(PAIR_SCRIPTS, "flags", "question", "Which flag belongs to Japan?");
     assert.equal(spoken, `${PAIR_SCRIPTS.flags.question.text} Which flag belongs to Japan?`);
     // Non-question moments never append question/answer text.
-    assert.equal(pairSpokenText("flags", "correct", "Japan"), PAIR_SCRIPTS.flags.correct.text);
-    assert.equal(pairSpokenText("flags", "wrong"), PAIR_SCRIPTS.flags.wrong.text);
+    assert.equal(pairSpokenText(PAIR_SCRIPTS, "flags", "correct", "Japan"), PAIR_SCRIPTS.flags.correct.text);
+    assert.equal(pairSpokenText(PAIR_SCRIPTS, "flags", "wrong"), PAIR_SCRIPTS.flags.wrong.text);
   });
   it("open lines greet kids and voices differ per speaker", () => {
     for (const surface of Object.keys(PAIR_SCRIPTS) as Array<keyof typeof PAIR_SCRIPTS>) {
