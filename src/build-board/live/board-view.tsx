@@ -5,7 +5,7 @@ import{fetchBoard,parseSnapshot,RateLimitError,type Snapshot}from"./board-github
 import{dashboard}from"./board-charts";
 import{getRaw}from"@/platform/transport/browser-transport";
 import"./board.css";
-async function getJson(url:string){const r=await getRaw(url);if(r.status===429||(r.status===403&&JSON.stringify(r.json??"").toLowerCase().includes("rate limit")))throw new RateLimitError("GitHub hourly limit");if(r.status<200||r.status>=300)throw new Error(`GitHub ${r.status}`);return r.json}
+async function getJson(url:string){const r=await getRaw(url);const body=await r.json.catch(()=>null);const text=JSON.stringify(body??"").toLowerCase();if(r.status===429||(r.status===403&&text.includes("rate limit")))throw new RateLimitError("GitHub hourly limit");if(r.status<200||r.status>=300)throw new Error(`GitHub ${r.status}`);return body}
 const TABS=["Board","Taskboard","Story dashboard","Rules"]as const;
 function Card({s}:{s:Story}){
  const kids=[...s.tasks,...s.tests],done=kids.filter(k=>k.state==="closed").length;
