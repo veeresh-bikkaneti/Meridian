@@ -1343,6 +1343,14 @@ export default function DetectiveHost(
         `[detective] waypoint companion auto-killed (${killRef.current?.killReason ?? "unknown"}) — Holmes stays docked until the companion re-qualifies`,
       );
       setCompanionMode("killed");
+      // The kill must also leave SEARCH_AREA: exitToDock moves the
+      // body home, but the machine's placement stays "berth" until
+      // an event exits the phase — a killed companion reading as
+      // berthed (CI detective-berth recovery, 2026-12-21). A
+      // gestureStarted is the machine's own berth-cancel event.
+      dispatchRef.current({ type: "gestureStarted" });
+      if (pauseTimerRef.current) clearTimeout(pauseTimerRef.current);
+      pauseTimerRef.current = null;
       exitToDockRef.current(true);
     };
     const onRecover = () => {
@@ -1446,6 +1454,11 @@ export default function DetectiveHost(
       // enters (his entry walk's dock target is then superseded by
       // the berth below — he walks on to the berth instead).
       enterMapRef.current();
+      // Killed: never enter SEARCH_AREA at all. The ref is set the
+      // instant the latch fires, ahead of the mode render, so a
+      // pause timer racing the kill cannot dispatch a berth intent
+      // the docked body then contradicts.
+      if (companionKilledRef.current) return;
       pausePoint = point;
       dispatchRef.current({ type: "pointerPaused", point });
       if (companionModeRef.current !== "full") return; // dock-only/killed: he thinks at the dock
@@ -1515,6 +1528,7 @@ export default function DetectiveHost(
       if (viewRef.current.phase !== "SEARCH_IDLE") return;
       if (seenSheetRef.current) return; // the guess sheet is up: no thinking pause
       if (companionModeRef.current === "killed") return;
+      if (companionKilledRef.current) return; // latch fired, render pending
       const now = performance.now();
       const point = detector.check(now, now - lastMapActivity);
       if (point) {

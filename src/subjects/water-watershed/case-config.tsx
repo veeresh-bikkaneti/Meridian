@@ -48,7 +48,7 @@ const waterWatershedCaseConfig: SubjectCaseConfig = {
     if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;
     const description = clueSceneFor(item.id);
     if (!description) return null;
-    return <WaterFilm key={item.id} description={description} phase={phase} reduced={reduced} />;
+    return <WaterFilm key={item.id} description={description} itemId={item.id} phase={phase} reduced={reduced} />;
   },
   stage: (item, ctx) =>
     item.id === FLOW_TRACE_ITEM_ID ? (

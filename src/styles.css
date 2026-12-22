@@ -3906,6 +3906,37 @@ body:has(.why-learn-screen) {
   box-shadow: 0 1px 2px rgba(94, 76, 32, 0.05), 0 14px 34px -18px rgba(94, 76, 32, 0.28);
   padding: 24px;
 }
+/* Fold trim (owner UI/UX review 2026-12-21, Option D): the picture
+   is the exam object, so cap its height and crop rather than push
+   question + choices below the fold on phones; cards tighten on
+   small screens only. Subject case scope — detective untouched. */
+.subject-case-screen .subject-scene-cap {
+  max-height: 140px;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.subject-case-screen .subject-scene-cap > * {
+  max-height: 140px;
+}
+.subject-case-screen .subject-scene-cap img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  .subject-case-screen .subject-scene-cap,
+  .subject-case-screen .subject-scene-cap > * {
+    max-height: 200px;
+  }
+  .subject-case-screen .subject-scene-cap img {
+    height: 200px;
+  }
+}
+@media (max-width: 767.5px) {
+  .subject-case-screen .mode-card {
+    padding: 16px;
+  }
+}
 .subject-case-screen article[aria-label^="Clue"] > p:last-child {
   font-family: var(--font-atlas-display);
   font-size: 20px;

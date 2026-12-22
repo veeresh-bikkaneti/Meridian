@@ -130,7 +130,7 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     useElsewhere: ["math: parts that add to a whole"],
     answer: {
       prompt: "A soil mix is 50% sand, 20% silt, and 30% clay. Which texture class does the triangle give it?",
-      choices: ["Clay loam", "Sandy clay loam", "Sandy clay"],
+      choices: ["Clay loam", "Sandy clay loam", "Sandy loam", "Sandy clay"],
       correct: "Sandy clay loam",
       derivation:
         "Follow the three parts to their sides of the triangle: they meet in sandy clay loam.",
@@ -150,7 +150,7 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     useElsewhere: ["math: reading a point off a chart"],
     answer: {
       prompt: "A mix is 30% sand, 60% silt, and 10% clay. Which texture class does the triangle give it?",
-      choices: ["Silt loam", "Loam", "Silt"],
+      choices: ["Loam", "Silt", "Silt loam", "Silty clay loam"],
       correct: "Silt loam",
       derivation:
         "Mostly silt, little clay: the three parts meet in silt loam.",
@@ -170,7 +170,7 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: the layers under a field on the globe"],
     answer: {
       prompt: "Rain washes tiny bits down from the top layers. In which layer do the bits gather and settle?",
-      choices: ["Layer B", "Layer O", "Layer E"],
+      choices: ["Layer O", "Layer E", "Layer A", "Layer B"],
       correct: "Layer B",
       derivation:
         "B is the subsoil: material washed down from above gathers there, so it often looks browner or redder and feels denser.",
@@ -190,7 +190,7 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     useElsewhere: ["chemistry: the pH scale and what it counts", "math: ten times as much"],
     answer: {
       prompt: "One sample reads pH 5 and another reads pH 6. How much more acid is the pH 5 sample?",
-      choices: ["Ten times more acid", "Twice as acid", "Five times more acid"],
+      choices: ["Ten times more acid", "Twice as acid", "Five times more acid", "A hundred times more acid"],
       correct: "Ten times more acid",
       derivation: "Each whole-number step on the pH scale means ten times more: pH 5 is ten times more acid than pH 6.",
     },
@@ -209,7 +209,7 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     useElsewhere: ["physics: water finding its way down"],
     answer: {
       prompt: "Water pours onto sandy soil and onto clay soil. Which soil lets the water through faster?",
-      choices: ["The sandy soil", "The clay soil", "Both let it through the same"],
+      choices: ["Both let it through the same", "The sandy soil", "The clay soil", "Neither lets any water through"],
       correct: "The sandy soil",
       derivation:
         "Sand grains are big, so water finds wide paths between them and runs through fast. Clay grains are tiny and pack tight, so clay holds water back.",
@@ -229,7 +229,7 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: rain running downhill on the globe"],
     answer: {
       prompt: "Hard rain falls faster than the ground can soak it in. What happens to the extra water?",
-      choices: ["It runs off over the surface", "It soaks in all at once", "It disappears"],
+      choices: ["It soaks in all at once", "It disappears", "It runs off over the surface", "It evaporates before it can move"],
       correct: "It runs off over the surface",
       derivation:
         "When rain falls faster than the soil can take it in — or the soil is already soaked — the extra water flows over the ground as runoff, downhill toward streams.",
@@ -249,7 +249,7 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: fields on hillsides on the globe"],
     answer: {
       prompt: "A farmer plants rows across the slope instead of down it. What do the rows do to rainwater?",
-      choices: ["They hold it back so it sinks in", "They rush it straight downhill", "They change nothing"],
+      choices: ["They rush it straight downhill", "They change nothing", "They make rainwater soak in more slowly", "They hold it back so it sinks in"],
       correct: "They hold it back so it sinks in",
       derivation:
         "Rows across the slope turn runoff sideways around the hill instead of straight down, so water sinks in and soil stays put. Leaving last season's stubble and mulch on the ground helps the same way: cover takes the rain's hit.",
@@ -290,7 +290,7 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: reading the ground under a place on the globe"],
     answer: {
       prompt: "Which list names the layers from the top of the hole to the bottom?",
-      choices: ["O, A, E, B, C, R", "O, A, B, E, C, R", "R, C, B, E, A, O"],
+      choices: ["O, A, E, B, C, R", "O, A, B, E, C, R", "R, C, B, E, A, O", "O, E, A, B, C, R"],
       correct: "O, A, E, B, C, R",
       derivation:
         "Top to bottom: O, the loose dark top layer; A, the dark topsoil; E, the pale layer where material washed out; B, the subsoil where it gathers; C, broken rock bits; R, solid bedrock. Not every soil has an E layer.",
@@ -310,7 +310,7 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: stepped fields on hillsides on the globe"],
     answer: {
       prompt: "A long steep slope loses soil in every hard rain. Cutting the slope into short flat steps is called what?",
-      choices: ["Terraces", "Contour rows", "Flat fields"],
+      choices: ["Flat fields", "Terraces", "Contour rows", "Strip cropping"],
       correct: "Terraces",
       derivation:
         "Terraces cut one long slope into short level steps. Water moves slowly along each step instead of racing down, so the soil stays where it belongs.",
