@@ -29,7 +29,7 @@
  * these helpers never throw.
  */
 import { writeColdTrailOpen } from "../game/coldtrail/index.ts";
-import { writeLoopOpen } from "../game/loop/store.ts";
+import { writeLoopOpen } from "../game/loop/index.ts";
 import { resolveSession } from "../game/storage-slot.ts";
 
 const OPEN_WRITERS: Record<string, (open: boolean) => void> = {

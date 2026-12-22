@@ -63,7 +63,7 @@ import { removeSessionStorageItem } from "../platform/storage/browser-storage.ts
 import { STORAGE_KEYS } from "../platform/storage/keys.ts";
 import { SCORING_VERSION } from "@/game/scoring-version";
 import { REVIEW_DECK_REGION_ID } from "@/game/review-deck";
-import { writeLoopOpen } from "@/game/loop/store";
+import { writeLoopOpen } from "@/game/loop";
 import { writeColdTrailOpen } from "@/game/coldtrail";
 import { hashForScreen, isHomeSectionHash, popstateAction, screenForHash } from "@/lib/screen-hash";
 import type { PickerDifficulty } from "@/game/tier-filter";

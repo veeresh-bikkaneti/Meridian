@@ -41,14 +41,14 @@ import { ResetHistoryControl } from "@/components/ui/reset-history-control";
 import { GlobeChunkFallback } from "./globe-chunk-fallback";
 import { MAP_GAMES_LINE, SHELF_TITLE_ID } from "./map-games-shelf-title";
 import { geodetectiveConfig, isLoopLocked, type AgeBandId } from "@/game/age-profile";
-import { detectiveRulesLine } from "@/game/loop/rules-copy";
 import {
+  detectiveRulesLine,
   freshLoopUnlimitedStore,
   peekLoopProgress,
   readLoopStoreV2,
   setActiveDeck,
   writeLoopStoreV2,
-} from "@/game/loop/store";
+} from "@/game/loop";
 import { FIRST_PACK_ID, fetchLoopDeckSize } from "@/components/ui/pack-shelf-data";
 import {
   StorytellerBannerBoundary,

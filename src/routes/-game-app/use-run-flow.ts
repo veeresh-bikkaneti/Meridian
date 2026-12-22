@@ -42,7 +42,7 @@ import {
   type CelebrationSpec,
 } from "@/components/ui/celebration-copy";
 import { isLoopLocked, type AgeBandId } from "@/game/age-profile";
-import { writeLoopOpen } from "@/game/loop/store";
+import { writeLoopOpen } from "@/game/loop";
 import { STORAGE_KEYS } from "@/platform/storage/keys.ts";
 import { setSessionStorageItem } from "@/platform/storage/browser-storage.ts";
 

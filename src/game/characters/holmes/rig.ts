@@ -4,7 +4,7 @@
  * moves the hosts over and deletes it.
  */
 import type { CharacterRig } from "../contract.ts";
-import { HOLMES_POSES_3D } from "../../loop/detective/pair3d-poses.ts";
+import { HOLMES_POSES_3D } from "../../loop/index.ts";
 
 export const rig: CharacterRig = {
   poses: HOLMES_POSES_3D,

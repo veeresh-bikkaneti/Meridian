@@ -7,7 +7,7 @@ import { pairImportScan } from "./pair-guards-imports.test.ts";
 import { assertFiniteCss } from "./pair-guards-motion.test.ts";
 
 describe("pair guards dark payload", () => {
-  const css = read("../../game/loop/detective/detective.css");
+  const css = read("../../assets/detective.css");
   it("dark payload: whole-src import scan, lazy-only, no network surface", () => {
     const flags = read("../flags/pick-flag-screen.tsx");
     assert.ok(flags.includes('setPairOn(isEnabled("detectivePair"))'), "pick-flag reads flag before mounting PairHost");

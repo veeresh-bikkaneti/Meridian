@@ -164,7 +164,7 @@ const RESOLVES: Record<string, string> = {
   "@/game/shell-helpers": "helpers",
   "@/components/ui/celebration-copy": "celebration",
   "@/game/age-profile": "ageProfile",
-  "@/game/loop/store": "loopStore",
+  "@/game/loop": "loopStore",
   "@/platform/storage/keys.ts": "keys",
   "@/platform/storage/browser-storage.ts": "storage",
 };

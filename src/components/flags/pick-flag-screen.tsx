@@ -38,7 +38,7 @@ import {
 } from "@/game/flags/pick-flag";
 import { getStorageItem, setStorageItem } from "@/platform/storage/browser-storage";
 import { STORAGE_KEYS } from "@/platform/storage/keys";
-import { flagsPairMoment } from "@/game/loop/detective/pair-scripts";
+import { flagsPairMoment } from "@/game/loop";
 import { PAIR_HOST_DEPS } from "@/hooks/pair-host-deps";
 import { isEnabled, loadFlags } from "@/lib/flags";
 

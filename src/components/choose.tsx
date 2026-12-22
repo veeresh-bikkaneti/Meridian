@@ -45,7 +45,7 @@ import {
 import { JournalBoundary } from "./journal-boundary";
 import { type AgeBandId } from "@/game/age-profile";
 import { withChunkTimeout } from "@/lib/chunk-timeout";
-import { peekLoopProgress } from "@/game/loop/store";
+import { peekLoopProgress } from "@/game/loop";
 import { isHomeSectionHash } from "@/lib/screen-hash";
 import { AtlasBackdrop, HeroTrailOverlay, HeroTrekkerOverlay } from "./hero-overlays";
 
