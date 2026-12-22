@@ -16,8 +16,8 @@
  */
 
 import { useState } from "react";
-import { setReadAloudPref, shouldAskReadAloudPref } from "@/game/age-profile/read-aloud-pref";
-import type { ReadAloudPref } from "@/game/age-profile/read-aloud-pref";
+import { setReadAloudPref, shouldAskReadAloudPref } from "@/game/age-profile";
+import type { ReadAloudPref } from "@/game/age-profile";
 
 /** The sheet heading's id: the arrival modal names itself by it. */
 export const READ_ALOUD_PREF_HEADING_ID = "agep-pref-q";

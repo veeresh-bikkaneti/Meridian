@@ -5,7 +5,7 @@
 // (`meridian.loop.v1`) is never read, written, or deleted; it sits inert.
 import type { Octant } from "../geo.ts";
 export type { Octant };
-import type { BandRunConfig } from "../age-profile/run-config.ts";
+import type { BandRunConfig } from "../age-profile/index.ts";
 
 export interface LoopGuess {
   /** Display name as picked, e.g. "Springfield, Illinois, US". */

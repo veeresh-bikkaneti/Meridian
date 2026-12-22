@@ -40,8 +40,7 @@ import { SiteHeader } from "@/components/ui/site-header";
 import { ResetHistoryControl } from "@/components/ui/reset-history-control";
 import { GlobeChunkFallback } from "./globe-chunk-fallback";
 import { MAP_GAMES_LINE, SHELF_TITLE_ID } from "./map-games-shelf-title";
-import { isLoopLocked, type AgeBandId } from "@/game/age-profile";
-import { geodetectiveConfig } from "@/game/age-profile/difficulty";
+import { geodetectiveConfig, isLoopLocked, type AgeBandId } from "@/game/age-profile";
 import {
   detectiveRulesLine,
   freshLoopUnlimitedStore,

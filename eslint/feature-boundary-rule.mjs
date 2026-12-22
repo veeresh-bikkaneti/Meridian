@@ -1,15 +1,19 @@
 /**
- * Feature-boundary lint, slices 2a-2b (TD-LINT-2; `npm run lint:arch`).
+ * Feature-boundary lint, slices 2a-2e (TD-LINT-2; `npm run lint:arch`).
  *
  * A feature area is reachable from outside only through its public
  * entry file (`index.ts`), so each area can change inside without
  * breaking its neighbours (bounded contexts). ENFORCED_FEATURES is
  * the one list of areas the rule covers: it starts with the nine
  * slice-2a areas (the eight with zero deep imports on main plus
- * src/game/coldtrail), slice 2b added src/map, slice 2e added
- * src/game/loop, and the list may only GROW as later slices land — a
- * feature joins only when it has zero violations, so CI stays green
- * with nothing tolerated. There is no baseline and no allowlist.
+ * src/game/coldtrail), slice 2b added src/map, slice 2c added
+ * src/subjects/math (the shared subject-item contract moved down
+ * to src/subjects/kit/subject-item.ts), slice 2d added
+ * src/game/age-profile (its existing index.ts; it stays in the
+ * domain layer), slice 2e added src/game/loop, and the list may
+ * only GROW as later slices land — a feature joins only when it has
+ * zero violations, so CI stays green with nothing tolerated. There
+ * is no baseline and no allowlist.
  *
  * Test files (*.test.ts, *.test.tsx) are exempt, like the layer
  * rules. OWNER RULING (Dec 10, 2026): the test-file exemption is
@@ -17,10 +21,10 @@
  *
  * Type queries (`typeof import("...")`) are checked like imports.
  *
- * Slices still to land (owner-ruled order, Dec 10, 2026): 2c math,
- * 2d age-profile (moves to the shared layer with one public entry,
- * since it is shared vocabulary, rather than forcing 26 deep imports
- * through a feature index). 2e (the game loop) has joined.
+ * Slices still to land (owner-ruled order, Dec 10, 2026): none.
+ * 2c math has joined. 2d age-profile joined through its existing
+ * index.ts and stays in the domain layer. 2e (the game loop) has
+ * joined.
  */
 
 import { relPath, resolveImportTarget } from "./layer-rule.mjs";
@@ -35,10 +39,12 @@ export const ENFORCED_FEATURES = [
   "src/game/characters/holmes",
   "src/game/characters/watson",
   "src/game/coldtrail",
+  "src/game/age-profile",
   "src/map",
   "src/subjects/chemistry",
   "src/subjects/general-knowledge",
   "src/subjects/journals",
+  "src/subjects/math",
   "src/subjects/mental-math",
   "src/subjects/physics",
   "src/subjects/social-studies",

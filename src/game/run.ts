@@ -6,9 +6,9 @@ import { mintSeed } from "./trail.ts";
 import {
   getBandConfig,
   isBandRunConfig,
+  loadProfile,
   type BandRunConfig,
-} from "./age-profile/run-config.ts";
-import { loadProfile } from "./age-profile/store.ts";
+} from "./age-profile/index.ts";
 
 export type Edition = "state" | "country" | "globe";
 export type RunPhase = "aim" | "story" | "done" | "summary";

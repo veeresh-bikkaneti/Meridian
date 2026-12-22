@@ -39,6 +39,7 @@ import {
 import { getStorageItem, setStorageItem } from "@/platform/storage/browser-storage";
 import { STORAGE_KEYS } from "@/platform/storage/keys";
 import { flagsPairMoment } from "@/game/loop";
+import { PAIR_HOST_DEPS } from "@/hooks/pair-host-deps";
 import { isEnabled, loadFlags } from "@/lib/flags";
 
 export function PickFlagScreen({
@@ -97,7 +98,7 @@ export function PickFlagScreen({
         <h1 id="pick-flag-title" className="mode-title mt-1 text-4xl text-fg">
           Pick the flag
         </h1>
-        {pairOn ? <Suspense fallback={null}><PairHost surface="flags" moment="finished" greet={false} speakKey={`flags-finished-${state.finished}`} /></Suspense> : null}
+        {pairOn ? <Suspense fallback={null}><PairHost deps={PAIR_HOST_DEPS} surface="flags" moment="finished" greet={false} speakKey={`flags-finished-${state.finished}`} /></Suspense> : null}
         <SetEndScreen
           title="You finished the set!"
           resultLine={`You found all ${entries.length} flags in this set.`}
@@ -192,6 +193,7 @@ export function PickFlagScreen({
       {pairOn ? (
       <Suspense fallback={null}>
         <PairHost
+          deps={PAIR_HOST_DEPS}
           surface="flags"
           moment={flagsPairMoment(solved, misses, picked !== null)}
           questionText={`Which flag belongs to ${target.land}?`}

@@ -43,9 +43,10 @@ import greatLeaders from "../../../docs/scaling/journals/great-leaders/clips.jso
 import technology from "../../../docs/scaling/journals/technology/clips.json" with { type: "json" };
 import modernWorld from "../../../docs/scaling/journals/modern-world/clips.json" with { type: "json" };
 import peoplePlaces from "../../../docs/scaling/journals/people-places/clips.json" with { type: "json" };
-import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
+import type { SubjectItem, SubjectAnswer } from "../kit/subject-item.ts";
 
-export { SubjectItemSchema } from "../math/items.ts";
+export { SubjectItemSchema, toAnswerEntry, toUnitItem } from "../kit/subject-item.ts";
+import { toUnitItem } from "../kit/subject-item.ts";
 export type { SubjectItem, SubjectAnswer };
 
 /** The D1 slice, in deal order per band (the case flow walks this order). */
@@ -513,40 +514,6 @@ export const JOURNAL_RECORDS: SubjectItem[] = [
     "leadPolicy": "answer-not-in-lead"
   }
 ];
-
-/** Projection of a record to its UnitItem (contract I2) shape. */
-export function toUnitItem(record: SubjectItem): UnitItem {
-  return {
-    id: record.id,
-    group: record.group,
-    objective: record.objective,
-    standard:
-      record.standard === "UNVERIFIED"
-        ? "UNVERIFIED"
-        : { code: record.standard.code, source: record.standard.source },
-    why: record.why,
-    buildsOn: [...record.buildsOn],
-    useElsewhere: [...record.useElsewhere],
-  };
-}
-
-/** Projection of a record's answer to the shared answer shape. */
-export function toAnswerEntry(record: SubjectItem): SubjectAnswer {
-  return projectAnswer(record.answer);
-}
-
-function projectAnswer(answer: SubjectAnswer): SubjectAnswer {
-  const out: SubjectAnswer = {
-    prompt: answer.prompt,
-    choices: [...answer.choices],
-    correct: answer.correct,
-    derivation: answer.derivation,
-  };
-  if (answer.value !== undefined) out.value = answer.value;
-  if (answer.kind !== undefined) out.kind = answer.kind;
-  if (answer.followUp !== undefined) out.followUp = projectAnswer(answer.followUp);
-  return out;
-}
 
 /** The units of the D1 slice, in deal order. */
 export function journalUnits(): UnitItem[] {

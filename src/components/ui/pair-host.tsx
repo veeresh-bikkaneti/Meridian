@@ -19,20 +19,14 @@
  * In-flow block: never overlays clue/question text. No pipe, ever.
  */
 import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
-import {
-  PAIR_SCRIPTS,
-  type PairMoment,
-  type PairSurface,
-} from "@/game/loop";
-import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel.ts";
-import { isSoundEnabled } from "@/game/audio/sfx.ts";
 import { isEnabled, loadFlags } from "@/lib/flags.ts";
-import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile/read-aloud-pref.ts";
-import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams } from "./pair-host-line.ts";
+import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams, type PairHostDeps, type PairMoment, type PairSurface, type PairVoiceClaim } from "./pair-host-line.ts";
 import "@/assets/detective.css";
 
 
 export interface PairHostProps {
+  /** Game-domain services wired by the mounting screen. */
+  deps: PairHostDeps;
   surface: PairSurface;
   moment: PairMoment;
   /** Question text exactly as shown on screen; spoken after the
@@ -51,7 +45,7 @@ export interface PairHostProps {
 let pairMutedThisSession = false;
 const PAIR_FILM_BASE = `${import.meta.env.BASE_URL}assets/detective/`;
 
-export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement | null {
+export function PairHost({ deps, surface, moment, questionText, speakKey, autoSpeak = true, greet = true }: PairHostProps): ReactElement | null {
   // Single moment state (fix round 3): greeting is the only local
   // state; the surface owns the real moment. A result moment
   // (correct/wrong/finished/unsolved) interrupts the greeting at
@@ -97,8 +91,8 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     return () => clearTimeout(t);
   }, [greeted]);
   const displayMoment = pairDisplayMoment(greeted, moment);
-  const line = PAIR_SCRIPTS[surface][displayMoment];
-  const spoken = pairSpokenText(surface, displayMoment, questionText);
+  const line = deps.scripts[surface][displayMoment];
+  const spoken = pairSpokenText(deps.scripts, surface, displayMoment, questionText);
   const [speaking, setSpeaking] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
   const [filmPlaying, setFilmPlaying] = useState(false);
@@ -116,8 +110,8 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const [filmElapsedSec, setFilmElapsedSec] = useState(0);
   const [filmDurationSec, setFilmDurationSec] = useState(0);
   const [mouthPulse, setMouthPulse] = useState(0);
-  const claimRef = useRef<VoiceClaim | null>(null);
-  const filmClaimRef = useRef<VoiceClaim | null>(null);
+  const claimRef = useRef<PairVoiceClaim | null>(null);
+  const filmClaimRef = useRef<PairVoiceClaim | null>(null);
   const watchBtnRef = useRef<HTMLButtonElement | null>(null);
   const hostRef = useRef<HTMLDivElement | null>(null);
   // Latest moment for the stable closeFilm: making closeFilm depend
@@ -134,6 +128,19 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   const scrubbingRef = useRef(false);
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const inertedRef = useRef<HTMLElement[]>([]);
+  // Focus restore if the host unmounts while the film is open:
+  // remember where focus was before Watch opened the modal.
+  const preFilmFocusRef = useRef<HTMLElement | null>(null);
+  // Host element captured while mounted: refs are detached before
+  // passive cleanups run on unmount, so hostRef.current is null in
+  // the unmount-while-open cleanup below.
+  const hostElRef = useRef<HTMLDivElement | null>(null);
+  const hostCallbackRef = useCallback((el: HTMLDivElement | null) => {
+    hostRef.current = el;
+    if (el) hostElRef.current = el;
+  }, []);
+  const filmOpenRef = useRef(false);
+  filmOpenRef.current = filmOpen;
   const closeFilm = useCallback(() => {
     if (videoRef.current) filmPositionRef.current = videoRef.current.currentTime;
     videoRef.current?.pause();
@@ -188,8 +195,39 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
     document.addEventListener("keydown", onKey, true);
-    return () => { document.removeEventListener("keydown", onKey, true); for (const el of inerted) el.removeAttribute("inert"); inertedRef.current = []; };
+    // Un-inert is owned by closeFilm (close) and the
+    // unmount-while-open cleanup (unmount), not here: this
+    // cleanup also runs on unmount, before focus restore, and
+    // would mask a broken unmount un-inert.
+    return () => { document.removeEventListener("keydown", onKey, true); };
   }, [filmOpen, closeFilm]);
+  // Unmount-while-open: never strand focus in a removed subtree
+  // or leave the background inert. Restore focus to the element
+  // that had it before the film opened (when it still exists
+  // outside this host); releasing claims keeps one-voice honest.
+  useEffect(() => () => {
+    if (!filmOpenRef.current) return;
+    for (const el of inertedRef.current) el.removeAttribute("inert");
+    inertedRef.current = [];
+    filmClaimRef.current?.release();
+    filmClaimRef.current = null;
+    const target = preFilmFocusRef.current;
+    if (target && target.isConnected && !hostElRef.current?.contains(target)) {
+      target.focus();
+      return;
+    }
+    // Focus was on Watch (inside the host): hand it to the next
+    // focusable element after the host instead of dropping to body.
+    const host = hostElRef.current;
+    if (!host) return;
+    const focusable = [...document.querySelectorAll<HTMLElement>(
+      "button:not([disabled]), [href], input:not([disabled]), summary, [tabindex]:not([tabindex='-1'])",
+    )].filter((el) => !host.contains(el) && !el.closest("[inert]"));
+    const next = focusable.find(
+      (el) => host.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    (next ?? focusable[focusable.length - 1])?.focus();
+  }, []);
   const tokenRef = useRef(0);
 
   const stop = useCallback(() => {
@@ -209,9 +247,9 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
     (userInitiated: boolean) => {
       if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
       if (userInitiated) resetMotionWindow();
-      if (!isSoundEnabled() || pairMutedThisSession) return;
+      if (!deps.isSoundEnabled() || pairMutedThisSession) return;
       const synth = window.speechSynthesis;
-      const claim = claimVoice("pair-host", stop, { userInitiated });
+      const claim = deps.claimVoice("pair-host", stop, { userInitiated });
       if (!claim) return; // someone else is speaking; caption still shows
       claimRef.current = claim;
       const token = ++tokenRef.current;
@@ -239,7 +277,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       setSpeaking(true);
       synth.speak(utter);
     },
-    [line.who, spoken, stop, resetMotionWindow],
+    [deps, line.who, spoken, stop, resetMotionWindow],
   );
 
   useEffect(() => {
@@ -251,8 +289,8 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
       ? (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
       : undefined;
     const gate = {
-      prefAllowsAuto: shouldAutoPlayReadAloud(getReadAloudPref(), true, isSoundEnabled()),
-      soundOn: isSoundEnabled(),
+      prefAllowsAuto: deps.prefAllowsAuto(),
+      soundOn: deps.isSoundEnabled(),
       muted,
       connectionAllowsAuto: pairConnectionAllowsAuto(connection),
       autoBeatsUsed: autoBeatsRef.current,
@@ -289,7 +327,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   };
   const claimFilmVoice = (): boolean => {
     if (filmClaimRef.current) return true;
-    const claim = claimVoice("pair-film", () => videoRef.current?.pause(), { userInitiated: true });
+    const claim = deps.claimVoice("pair-film", () => videoRef.current?.pause(), { userInitiated: true });
     if (!claim) return false;
     filmClaimRef.current = claim;
     return true;
@@ -332,7 +370,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
   if (!pairOn) return null;
   return (
     <div
-      ref={hostRef}
+      ref={hostCallbackRef}
       role="group"
       tabIndex={-1}
       aria-label="Holmes and Watson"
@@ -364,7 +402,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
           either would strand the inert background and drop focus
           to body with only Escape as recovery (edge P1.2). */}
       {displayMoment !== "question" || filmOpen ? (
-        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen} onClick={() => { if (filmOpen) closeFilm(); else { stop(); setFilmPlaying(false); setFilmAudible(!(muted || !isSoundEnabled())); filmAutoUnmuteRef.current = muted && isSoundEnabled(); setFilmOpen(true); } }}>
+        <button ref={watchBtnRef} type="button" className="pair-host-hear" aria-expanded={filmOpen ? undefined : false} onClick={() => { if (filmOpen) closeFilm(); else { preFilmFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; stop(); setFilmPlaying(false); setFilmAudible(!(muted || !deps.isSoundEnabled())); filmAutoUnmuteRef.current = muted && deps.isSoundEnabled(); setFilmOpen(true); } }}>
           {filmOpen ? "Hide film" : "Watch Holmes & Watson"}
         </button>
       ) : null}
@@ -376,7 +414,7 @@ export function PairHost({ surface, moment, questionText, speakKey, autoSpeak = 
               pointer entry stranded Escape and keyboard users
               could not seek or unmute (opera/edge P1.1/P1.2).
               Captions stay always-on; no fullscreen/PiP/rate. */}
-          <video ref={videoRef} className="pair-host-film" playsInline preload="none" muted={!filmAudible} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onClick={toggleFilmPlay} onLoadedMetadata={(e) => { const v = e.currentTarget; if (Number.isFinite(v.duration)) { setFilmDurationSec(Math.round(v.duration)); if (filmPositionRef.current > 0 && filmPositionRef.current < v.duration) v.currentTime = filmPositionRef.current; setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); setFilmElapsedSec(Math.floor(v.currentTime)); } }} onTimeUpdate={(e) => { const v = e.currentTarget; filmPositionRef.current = v.currentTime; setFilmElapsedSec((prev) => (Math.floor(v.currentTime) === prev ? prev : Math.floor(v.currentTime))); if (!scrubbingRef.current && document.activeElement !== seekRef.current && Number.isFinite(v.duration) && v.duration > 0) setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); }} onPlay={(e) => { const v = e.currentTarget; if (v.error) { setFilmPlaying(false); return; } setFilmPlaying(true); stop(); if (!filmAudible && filmAutoUnmuteRef.current) { filmAutoUnmuteRef.current = false; if (!claimFilmVoice()) { v.muted = true; return; } setFilmAudible(true); v.muted = false; return; } if (!filmAudible) { e.currentTarget.muted = true; return; } if (!claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } v.muted = false; }} onPause={() => { setFilmPlaying(false); releaseFilmClaim(); }} onEnded={() => { setFilmPlaying(false); filmPositionRef.current = 0; releaseFilmClaim(); }} onError={() => { videoRef.current?.pause(); setFilmPlaying(false); releaseFilmClaim(); }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted) { if (!v.paused && !filmClaimRef.current && !claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } if (!filmAudible) setFilmAudible(true); } else if (filmAudible) { setFilmAudible(false); releaseFilmClaim(); } }}>
+          <video ref={videoRef} className="pair-host-film" tabIndex={-1} playsInline preload="none" muted={!filmAudible} poster={`${PAIR_FILM_BASE}pair-film-poster.jpg`} aria-label="Holmes and Watson complete motion film with spoken question, celebrate and cheer-up" onClick={toggleFilmPlay} onLoadedMetadata={(e) => { const v = e.currentTarget; if (Number.isFinite(v.duration)) { setFilmDurationSec(Math.round(v.duration)); if (filmPositionRef.current > 0 && filmPositionRef.current < v.duration) v.currentTime = filmPositionRef.current; setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); setFilmElapsedSec(Math.floor(v.currentTime)); } }} onTimeUpdate={(e) => { const v = e.currentTarget; filmPositionRef.current = v.currentTime; setFilmElapsedSec((prev) => (Math.floor(v.currentTime) === prev ? prev : Math.floor(v.currentTime))); if (!scrubbingRef.current && document.activeElement !== seekRef.current && Number.isFinite(v.duration) && v.duration > 0) setSeekPercent(Math.round((v.currentTime / v.duration) * 100)); }} onPlay={(e) => { const v = e.currentTarget; if (v.error) { setFilmPlaying(false); return; } setFilmPlaying(true); stop(); if (!filmAudible && filmAutoUnmuteRef.current) { filmAutoUnmuteRef.current = false; if (!claimFilmVoice()) { v.muted = true; return; } setFilmAudible(true); v.muted = false; return; } if (!filmAudible) { e.currentTarget.muted = true; return; } if (!claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } v.muted = false; }} onPause={() => { setFilmPlaying(false); releaseFilmClaim(); }} onEnded={() => { setFilmPlaying(false); filmPositionRef.current = 0; releaseFilmClaim(); }} onError={() => { videoRef.current?.pause(); setFilmPlaying(false); releaseFilmClaim(); }} onVolumeChange={(e) => { const v = e.currentTarget; if (!v.muted) { if (!v.paused && !filmClaimRef.current && !claimFilmVoice()) { v.muted = true; setFilmAudible(false); return; } if (!filmAudible) setFilmAudible(true); } else if (filmAudible) { setFilmAudible(false); releaseFilmClaim(); } }}>
             <source src={`${PAIR_FILM_BASE}pair-film.mp4`} type="video/mp4" onError={() => { videoRef.current?.pause(); setFilmPlaying(false); releaseFilmClaim(); }} />
             <track kind="captions" src={`${PAIR_FILM_BASE}pair-film.vtt`} srcLang="en" label="English" default />
           </video>

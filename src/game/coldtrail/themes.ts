@@ -1,4 +1,4 @@
-import type { AgeBandId } from "../age-profile/types.ts";
+import type { AgeBandId } from "../age-profile/index.ts";
 import { scoreBand, type ColdTrailVerdict } from "./engine.ts";
 import type { ColdTrailSighting } from "./types.ts";
 

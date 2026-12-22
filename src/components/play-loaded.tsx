@@ -83,13 +83,14 @@ import { QuestionBubble, type BubbleViewState } from "./question-bubble";
 import { HintPanel } from "./ui/hint-panel";
 import { HighContrastToggle } from "./high-contrast-toggle";
 import { directionalHint } from "./ui/hint-logic";
-import { canUseHint } from "@/game/age-profile/run-config.ts";
+import { canUseHint } from "@/game/age-profile";
 import { ResultCard } from "./result-card";
 const PairHost = lazy(() =>
   import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })),
 );
 import { RunSummaryCard } from "./run-summary";
 import { expeditionPairMoment } from "@/game/loop";
+import { PAIR_HOST_DEPS } from "@/hooks/pair-host-deps";
 import { ShareButton } from "./ui/share-button";
 import { ReviewComplete } from "./review-complete";
 import { ClearedCelebrationDialog, type ClearedInfo } from "./cleared-celebration";
@@ -2311,6 +2312,7 @@ export function PlayLoaded({
         <div ref={pairStripRef} data-testid="pair-strip" className="fixed inset-x-0 bottom-0 z-40 min-h-[176px] bg-[rgba(10,12,16,0.92)] px-3 text-white sm:min-h-[136px] [&_.pair-host]:mt-1 [&_.pair-drawing]:h-[96px] sm:[&_.pair-drawing]:h-[88px] [&_.pair-host-caption]:text-[13px] [&_.pair-host-caption]:leading-snug [&_.pair-host]:flex-nowrap [&_.pair-host-caption]:min-w-0 [&_.pair-host-hear]:shrink-0 [&_.pair-host-hear]:px-2 [&_.pair-host-hear]:text-sm">
           <Suspense fallback={null}>
             <PairHost
+              deps={PAIR_HOST_DEPS}
               surface={review ? "review-misses" : "expedition"}
               moment={expeditionPairMoment((run.phase === "story" || run.phase === "done") && !revealDone ? "aim" : run.phase, run.results[run.results.length - 1]?.hit, run.results.filter((r) => r.hit).length)}
               questionText={`Find ${questionLabel}.`}

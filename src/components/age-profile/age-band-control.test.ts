@@ -12,9 +12,9 @@
  * with one twist: the module hook points the "@/game/age-profile"
  * facade at a stub whose loadProfile returns the broken profile
  * (status "active", band null). The stub re-exports the REAL band
- * table, so the pills below carry the game's own labels. The
- * store import (setBand / saveBand) stays the real module; no
- * pick is tapped in these renders, so it is never called.
+ * table, so the pills below carry the game's own labels. The write
+ * calls (setBand / saveBand) are no-ops on the same stub: no pick is
+ * tapped in these renders, so they are never called.
  */
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -50,6 +50,8 @@ const STUB_SOURCE = [
   "export function onAgeProfileChanged() {",
   "  return () => {};",
   "}",
+  "export function setBand() {}",
+  "export function saveBand() {}",
 ].join("\n");
 const STUB_URL = "data:text/javascript," + encodeURIComponent(STUB_SOURCE);
 
