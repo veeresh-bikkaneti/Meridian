@@ -28,9 +28,9 @@
  * slice, in deal order per band.
  */
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
-import type { SubjectItem, SubjectAnswer } from "../math/items.ts";
+import type { SubjectItem, SubjectAnswer } from "../kit/subject-item.ts";
 
-export { SubjectItemSchema } from "../math/items.ts";
+export { SubjectItemSchema } from "../kit/subject-item.ts";
 export type { SubjectItem, SubjectAnswer };
 
 /** The live slice, in deal order per band (7-10: 4, 10-18: 7, 18+: 3). */
