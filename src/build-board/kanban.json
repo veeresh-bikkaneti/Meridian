@@ -3128,7 +3128,7 @@
         }
       ],
       "branches": [],
-      "evidence": "In progress on #945: production callers use the age-profile front door, the lint rule covers that folder, and the entry JS gzip is 320,752 B.",
+      "evidence": "In progress on #945: production callers use the age-profile front door, the lint rule covers that folder, and the entry JS gzip is 320,751 B.",
       "v1": {
         "index": 49,
         "id": "age-profile-entry",
