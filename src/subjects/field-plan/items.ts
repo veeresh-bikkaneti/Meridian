@@ -48,8 +48,8 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "Before fixing a pond bank, what should a team do first?",
       "choices": [
-        "Count and note what is there",
         "Start digging the bank",
+        "Count and note what is there",
         "Order plants before visiting"
       ],
       "correct": "Count and note what is there",
@@ -74,10 +74,9 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "In a team presentation, what earns the strongest teamwork mark?",
       "choices": [
-        "Every member presents a part",
         "The strongest speaker presents throughout",
-        "One voice reads every slide"
-      ,
+        "One voice reads every slide",
+        "Every member presents a part",
         "Members speak only if asked"
       ],
       "correct": "Every member presents a part",
@@ -102,11 +101,10 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "Which opening uses evidence best?",
       "choices": [
-        "Our counts showed bare banks along most of the creek",
         "Creeks like ours usually need help",
-        "Our team visited the creek twice"
-      ,
-        "Our plan has three parts"
+        "Our team visited the creek twice",
+        "Our plan has three parts",
+        "Our counts showed bare banks along most of the creek"
       ],
       "correct": "Our counts showed bare banks along most of the creek",
       "derivation": "Measured evidence makes a plan believable."
@@ -132,8 +130,7 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
       "choices": [
         "Costs and effects differ between fixes",
         "Two fixes always cost the same",
-        "Comparing fixes takes no extra time"
-      ,
+        "Comparing fixes takes no extra time",
         "The cheaper fix is always stronger"
       ],
       "correct": "Costs and effects differ between fixes",
@@ -158,10 +155,9 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "What must a planting plan name besides the plants?",
       "choices": [
-        "Who will care for them each season",
         "The exact weather on planting day",
-        "A fence around every plant"
-      ,
+        "Who will care for them each season",
+        "A fence around every plant",
         "How tall the plants grow in year one"
       ],
       "correct": "Who will care for them each season",
@@ -186,10 +182,9 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "A judge asks why your buffer width was chosen. Strongest reply?",
       "choices": [
-        "Cite the slope and runoff data behind it",
         "Say other teams used the same width",
-        "Offer to widen it immediately"
-      ,
+        "Offer to widen it immediately",
+        "Cite the slope and runoff data behind it",
         "Repeat the question back to the judge"
       ],
       "correct": "Cite the slope and runoff data behind it",
@@ -214,11 +209,10 @@ export const FIELD_PLAN_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "What should a closing slide honestly include?",
       "choices": [
-        "Limits and next steps",
         "A guarantee the fix will work",
-        "Only the successes so far"
-      ,
-        "Thanks, with no follow-up plan"
+        "Only the successes so far",
+        "Thanks, with no follow-up plan",
+        "Limits and next steps"
       ],
       "correct": "Limits and next steps",
       "derivation": "Honest limits and next steps build judge trust."

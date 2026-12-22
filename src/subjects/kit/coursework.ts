@@ -82,4 +82,4 @@ export function courseworkFor(subjectId: string): CourseworkExtras | Record<stri
   return COURSEWORK[subjectId] ?? {};
 }
 
-export { certificateLines, videoEmbedUrl } from "./coursework-helpers.ts";
+export { certificateLines, videoWatchUrl } from "./coursework-helpers.ts";

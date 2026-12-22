@@ -43,3 +43,5 @@ Rock is the reviewer for this feature (owner ruling 2026-12-21).
   equal main, no in-repo #936 card yet (issue #940 was the live
   board card, reverted with #839)
 - [ ] Flip: owner word only, one station first
+
+- Rock fixes cured: read-more video external link (no CSP widening), correct-choice positions varied + test, cost-share/monitor-first plates redrawn to scenes, certificate/read-more render test. Dark, educator gate stands.

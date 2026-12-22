@@ -9,8 +9,8 @@ export function certificateLines(name: string, stationLabel: string): string[] {
   return ["Certificate of completion", shown, `finished the ${stationLabel} station`, "Meridian — free for kids"];
 }
 
-/** Tap-to-load embed: nocookie host, captions on, no autoplay
- * until the tap that creates the iframe. */
-export function videoEmbedUrl(youtubeId: string): string {
-  return `https://www.youtube-nocookie.com/embed/${youtubeId}?cc_load_policy=1&rel=0`;
+/** External watch link: no iframe embed, so the CSP needs no
+ * youtube-nocookie frame-src widening (rock review, #936). */
+export function videoWatchUrl(youtubeId: string): string {
+  return `https://www.youtube.com/watch?v=${youtubeId}`;
 }

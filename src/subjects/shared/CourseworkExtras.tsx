@@ -8,7 +8,7 @@
  */
 import { useState } from "react";
 import type { ReadMoreRef } from "../kit/types.ts";
-import { certificateLines, videoEmbedUrl } from "../kit/coursework-helpers.ts";
+import { certificateLines, videoWatchUrl } from "../kit/coursework-helpers.ts";
 
 export function Certificate({ stationLabel, nextLabel }: { stationLabel: string; nextLabel: string }) {
   const [name, setName] = useState("");
@@ -71,7 +71,6 @@ export function Certificate({ stationLabel, nextLabel }: { stationLabel: string;
 }
 
 export function ReadMoreCard({ readMore }: { readMore: ReadMoreRef }) {
-  const [playing, setPlaying] = useState(false);
   return (
     <section aria-label="Read more" data-testid="coursework-read-more" className="mt-3 rounded-2xl border border-line p-4">
       <p className="font-semibold text-fg">📖 Read more</p>
@@ -81,25 +80,18 @@ export function ReadMoreCard({ readMore }: { readMore: ReadMoreRef }) {
         </a>
       </p>
       {readMore.video ? (
-        playing ? (
-          <iframe
-            title={readMore.video.title}
-            src={videoEmbedUrl(readMore.video.youtubeId)}
-            className="mt-3 aspect-video w-full rounded-xl"
-            allow="accelerometer; encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
-        ) : (
-          <button
-            type="button"
-            data-testid="coursework-video-play"
-            className="mt-3 min-h-[48px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-left text-fg"
-            onClick={() => setPlaying(true)}
-          >
+        <a
+          data-testid="coursework-video-link"
+          className="mt-3 flex min-h-[48px] w-full items-center rounded-xl border border-line bg-bg px-4 py-2 text-left text-fg"
+          href={videoWatchUrl(readMore.video.youtubeId)}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span>
             🎬 Watch: {readMore.video.title}
-            <span className="block text-sm">From {readMore.video.source}. Captions on. Loads only when you tap.</span>
-          </button>
-        )
+            <span className="block text-sm">From {readMore.video.source}. Opens YouTube in a new tab.</span>
+          </span>
+        </a>
       ) : null}
     </section>
   );

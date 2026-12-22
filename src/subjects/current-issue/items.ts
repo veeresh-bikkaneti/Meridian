@@ -48,8 +48,8 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "Which planting beside a creek best slows muddy runoff from a field?",
       "choices": [
-        "A wide grassy strip",
         "A mown lawn edge",
+        "A wide grassy strip",
         "A gravel path"
       ],
       "correct": "A wide grassy strip",
@@ -72,9 +72,9 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "Leaves cover a driveway above a storm drain. What is the kindest choice for the creek?",
       "choices": [
-        "Sweep them onto the lawn",
         "Hose them into the drain",
-        "Leave them to wash away"
+        "Leave them to wash away",
+        "Sweep them onto the lawn"
       ],
       "correct": "Sweep them onto the lawn",
       "derivation": "Leaves on lawn break down in place instead of loading the drain."
@@ -98,11 +98,10 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "Which is a nonpoint source of pollution?",
       "choices": [
-        "Runoff from many lawns and roads",
         "One factory pipe",
-        "One leaking tank"
-      ,
-        "One storm drain outfall"
+        "One leaking tank",
+        "One storm drain outfall",
+        "Runoff from many lawns and roads"
       ],
       "correct": "Runoff from many lawns and roads",
       "derivation": "Nonpoint pollution comes from many spread-out places, not one pipe."
@@ -128,8 +127,7 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
       "choices": [
         "After the storm passes",
         "Right before the storm, so rain waters it in",
-        "While the heaviest rain is falling"
-      ,
+        "While the heaviest rain is falling",
         "On the wet pavement just before the rain"
       ],
       "correct": "After the storm passes",
@@ -154,10 +152,9 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "What does a cover crop mainly protect between cash crops?",
       "choices": [
-        "Soil from erosion",
         "Soil from being planted at all",
-        "Weeds from ever returning"
-      ,
+        "Soil from erosion",
+        "Weeds from ever returning",
         "Water from reaching any roots"
       ],
       "correct": "Soil from erosion",
@@ -182,10 +179,9 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "How does a marsh help a lake downstream?",
       "choices": [
-        "It slows water and traps sediment",
         "It filters out every nutrient at once",
-        "It stores the water forever"
-      ,
+        "It stores the water forever",
+        "It slows water and traps sediment",
         "It sends water around the lake"
       ],
       "correct": "It slows water and traps sediment",
@@ -210,11 +206,10 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "A town wants cleaner creek water. What is the strongest first step?",
       "choices": [
-        "Measure where pollution enters",
         "Plant buffers on every bank first",
-        "Ask residents which fix they prefer"
-      ,
-        "Copy a neighbouring town's plan"
+        "Ask residents which fix they prefer",
+        "Copy a neighbouring town's plan",
+        "Measure where pollution enters"
       ],
       "correct": "Measure where pollution enters",
       "derivation": "Data shows which sources matter most before money is spent."
@@ -240,8 +235,7 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
       "choices": [
         "Buffers help everyone downstream, not only the farm",
         "Buffers raise only the farm's land value",
-        "Buffers replace all other farm income"
-      ,
+        "Buffers replace all other farm income",
         "Buffers remove the need for any other practice"
       ],
       "correct": "Buffers help everyone downstream, not only the farm",
@@ -266,10 +260,9 @@ export const CURRENT_ISSUE_RECORDS: SubjectItem[] = [
     "answer": {
       "prompt": "The upstream town paves its wetlands. What should the downstream town expect?",
       "choices": [
-        "Faster, dirtier flood water",
         "The same flow, arriving later",
-        "Less flooding, because pavement absorbs rain"
-      ,
+        "Faster, dirtier flood water",
+        "Less flooding, because pavement absorbs rain",
         "Cleaner water from faster runoff"
       ],
       "correct": "Faster, dirtier flood water",
