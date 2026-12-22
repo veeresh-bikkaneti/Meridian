@@ -1,0 +1,49 @@
+/**
+ * Option D collapsible pair strip (owner pick 2026-12-21: "lets do D").
+ * Subject puzzles only — the detective surface keeps its full pair.
+ * The pair is a companion, not the payload: collapsed it is one slim
+ * strip (mini figures + name + Show), expanded it is the full rigs.
+ * Size lives in one token so the strip height is a single knob.
+ */
+.subject-pair {
+  --subject-pair-mini-h: 36px;
+}
+.subject-pair-mini {
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+.subject-pair-mini .detective-host-figure svg,
+.subject-pair-mini .detective-host-figure .pair-drawing {
+  height: var(--subject-pair-mini-h);
+  width: auto;
+}
+/* detective.css pins Watson's box to 100px for the full-size layout;
+   the mini strip scales both figures by height instead. */
+.subject-pair-mini .detective-host-figure[data-detective="watson"] svg,
+.subject-pair-mini
+  .detective-host-figure[data-detective="watson"]
+  .pair-drawing {
+  width: auto;
+}
+.subject-pair-expanded {
+  animation: subject-pair-expand 240ms ease-out;
+}
+@keyframes subject-pair-expand {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subject-pair-expanded {
+    animation: none;
+  }
+}
+

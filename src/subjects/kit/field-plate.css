@@ -1,0 +1,11 @@
+/* FieldPlate settle — one shared copy for the soil, forest and
+   wildlife plates (their per-subject film.css files were identical
+   apart from the class prefix): a slow settle in the solved phase
+   only, never under reduced motion. The mental-math, field-maps
+   and water films keep their own film.css — their motion differs. */
+.slf-film, .fcf-film, .wf-film { display: block; width: 100%; height: auto; object-fit: cover; }
+.slf-film.slf-solved:not(.slf-reduced),
+.fcf-film.fcf-solved:not(.fcf-reduced),
+.wf-film.wf-solved:not(.wf-reduced) { animation: field-plate-settle 3.2s ease-in-out infinite alternate; }
+@keyframes field-plate-settle { from { transform: scale(1); } to { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .slf-film, .fcf-film, .wf-film { animation: none; } }
