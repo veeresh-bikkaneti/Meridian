@@ -7,10 +7,14 @@
  * the moment: sound runs through claimVoice() (one voice), auto
  * sound only when the sound/read-aloud prefs allow it AND the
  * page has had a user gesture; otherwise muted + caption +
- * tap-to-hear (>=44px). Reduced motion, no VP9-alpha playback
- * (Safari), or Save-Data render the painted WebP pair + caption
- * and never load the clip. preload="none": only the needed
- * moment's clip is fetched, on play.
+ * tap-to-hear (>=44px). Tap-to-hear never overrides the global
+ * sound toggle or the pair session mute. The clip runs 6-7s,
+ * so the Stop control shown while it plays is the WCAG 2.2.2
+ * pause/stop mechanism (no separate motion budget). Reduced
+ * motion, no VP9-alpha playback (Safari), or Save-Data render
+ * the painted WebP pair + caption and never load the clip.
+ * preload="none": only the needed moment's clip is fetched,
+ * on play.
  */
 import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion.ts";
@@ -19,6 +23,7 @@ import {
 } from "./pair-host-line.ts";
 import {
   PAIR_CLIPS, pairClipAutoSound, pairClipEligible, pairClipMomentFor,
+  pairClipTapSound,
 } from "./pair-clip-line.ts";
 import "@/assets/detective.css";
 
@@ -52,11 +57,17 @@ export interface PairClipProps {
   muted?: boolean;
   /** Host degradation (summary static mode): painted pair only. */
   forcePainted?: boolean;
+  /** Film overlay open: pause now and defer the beat unburned
+   * until it closes, instead of playing muted behind the film. */
+  deferred?: boolean;
   onPlayingChange?: (playing: boolean) => void;
+  /** Reports clip vs painted mode (host hides Mute when painted). */
+  onShowClipChange?: (showClip: boolean) => void;
 }
 
 export function PairClip({
-  deps, moment, playKey, autoSpeak = true, muted = false, forcePainted = false, onPlayingChange,
+  deps, moment, playKey, autoSpeak = true, muted = false,
+  forcePainted = false, deferred = false, onPlayingChange, onShowClipChange,
 }: PairClipProps): ReactElement {
   const clipMoment = pairClipMomentFor(moment);
   const clip = PAIR_CLIPS[clipMoment];
@@ -72,10 +83,18 @@ export function PairClip({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const claimRef = useRef<PairVoiceClaim | null>(null);
   const playedKeyRef = useRef<string | null>(null);
+  // Generation guard (Stop-resurrect cure): every play/stop bumps
+  // it synchronously, so a play() promise that settles after Stop
+  // (or after a newer play) can never restart the clip or flip
+  // the playing state of the generation that replaced it.
+  const generationRef = useRef(0);
+  const playingRef = useRef(false);
   const [playing, setPlayingState] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => deps.isSoundEnabled());
   const onPlayingChangeRef = useRef(onPlayingChange);
   onPlayingChangeRef.current = onPlayingChange;
   const setPlaying = useCallback((next: boolean) => {
+    playingRef.current = next;
     setPlayingState(next);
     onPlayingChangeRef.current?.(next);
   }, []);
@@ -85,16 +104,30 @@ export function PairClip({
     claimRef.current = null;
   }, []);
   const stop = useCallback(() => {
+    // Settle the guard FIRST, synchronously: a pending play()
+    // rejection (AbortError from this pause, or a late autoplay
+    // refusal) then reads as stale and cannot resurrect motion.
+    generationRef.current += 1;
     videoRef.current?.pause();
     releaseClaim();
     setPlaying(false);
   }, [releaseClaim, setPlaying]);
 
+  // Global sound toggle: label/state follow it live, and turning
+  // sound off stops an audible clip in the same event.
+  useEffect(() => deps.onSoundChanged((on) => {
+    setSoundOn(on);
+    if (!on && videoRef.current && !videoRef.current.muted) stop();
+  }), [deps, stop]);
+
+  useEffect(() => { onShowClipChange?.(showClip); }, [showClip, onShowClipChange]);
+
   const play = useCallback((userInitiated: boolean) => {
     const video = videoRef.current;
     if (!video) return;
+    const generation = ++generationRef.current;
     const wantSound = userInitiated
-      ? !muted
+      ? pairClipTapSound({ muted, soundOn: deps.isSoundEnabled() })
       : autoSpeak && pairClipAutoSound({
         soundOn: deps.isSoundEnabled(),
         prefAllowsAuto: deps.prefAllowsAuto(),
@@ -116,31 +149,49 @@ export function PairClip({
     video.muted = !audible;
     if (userInitiated) video.currentTime = 0;
     setPlaying(true);
-    void video.play().catch(() => {
-      // Autoplay-with-sound refused: fall back to muted motion.
-      if (audible) {
+    void video.play().catch((error: unknown) => {
+      // Stale generation (Stop or a newer play won): do nothing.
+      if (generation !== generationRef.current) return;
+      // Only an autoplay-with-sound refusal falls back to muted
+      // motion; any other failure stops honestly.
+      const refused = error instanceof Error && error.name === "NotAllowedError";
+      if (audible && refused) {
         releaseClaim();
         video.muted = true;
-        void video.play().catch(() => setPlaying(false));
+        void video.play().catch(() => {
+          if (generation === generationRef.current) setPlaying(false);
+        });
       } else {
+        releaseClaim();
         setPlaying(false);
       }
     });
   }, [autoSpeak, deps, muted, playKey, releaseClaim, setPlaying, stop]);
 
   // Play once per beat key; the final frame holds (no loop).
+  // While deferred (film open) the beat is neither played nor
+  // burned: it plays when the film closes. A clip caught
+  // mid-play by the film pauses and resumes from its position.
   useEffect(() => {
     if (!showClip) return;
     const key = `${clipMoment}:${playKey}`;
+    if (deferred) {
+      if (playingRef.current && playedKeyRef.current === key) {
+        playedKeyRef.current = null;
+      }
+      stop();
+      return;
+    }
     if (playedKeyRef.current === key) return;
     playedKeyRef.current = key;
     play(false);
-  }, [showClip, clipMoment, playKey, play]);
+  }, [showClip, deferred, clipMoment, playKey, play, stop]);
 
   useEffect(() => stop, [stop]);
   // Host mute is a real stop control, mid-clip included.
   useEffect(() => { if (muted) stop(); }, [muted, stop]);
 
+  const hearBlocked = muted || !soundOn;
   return (
     <div
       className="pair-clip"
@@ -160,7 +211,7 @@ export function PairClip({
             muted
             aria-label={`Holmes and Watson: ${clip.caption}`}
             onEnded={() => { releaseClaim(); setPlaying(false); }}
-            onPause={() => { releaseClaim(); setPlaying(false); }}
+            onPause={() => { if (videoRef.current && !videoRef.current.paused) return; releaseClaim(); setPlaying(false); }}
             onError={() => { releaseClaim(); setPlaying(false); }}
           />
         ) : (
@@ -175,11 +226,17 @@ export function PairClip({
         <button
           type="button"
           className="pair-host-hear"
-          disabled={muted && !playing}
-          aria-label={playing ? "Stop Holmes and Watson" : muted ? "Holmes and Watson are muted" : "Hear Holmes and Watson"}
+          disabled={hearBlocked && !playing}
+          aria-label={playing
+            ? "Stop Holmes and Watson"
+            : muted
+              ? "Holmes and Watson are muted"
+              : !soundOn
+                ? "Sound is off, so Holmes and Watson cannot be heard"
+                : "Hear Holmes and Watson"}
           onClick={() => (playing ? stop() : play(true))}
         >
-          {playing ? "Stop" : muted ? "Muted" : "Hear it"}
+          {playing ? "Stop" : muted ? "Muted" : !soundOn ? "Sound off" : "Hear it"}
         </button>
       ) : null}
     </div>

@@ -14,5 +14,9 @@ Home Map Games card: pair figures + "Holmes & Watson" label
 removed from the centre tile, GeoDetective still kept
 (owner ruling 2026-12-22).
 
-Status: building, draft PR, ready for review only — opera
-review + blackbox owed; merge is the owner's word.
+Status: building, draft PR #963, ready for review only — opera
+review + blackbox owed; merge is the owner's word. Cure round:
+Stop generation guard, film-open beat deferral, tap-to-hear
+global sound-off gate, honest motion rule (Stop = WCAG 2.2.2
+mechanism, no budget timer), dead auto-gate/poses/CSS deleted,
+questionText prop removed (answer-blind), audible e2e.

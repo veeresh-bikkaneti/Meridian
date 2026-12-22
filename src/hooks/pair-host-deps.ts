@@ -5,12 +5,13 @@
  * without a cross-feature import. PairHost itself stays pure
  * presentation with zero game-domain imports. */
 import { claimVoice } from "@/game/audio/voice-channel";
-import { isSoundEnabled } from "@/game/audio/sfx";
+import { isSoundEnabled, onSoundChanged } from "@/game/audio/sfx";
 import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile";
 import type { PairHostDeps } from "@/components/ui/pair-host-line";
 
 export const PAIR_HOST_DEPS: PairHostDeps = {
   claimVoice,
   isSoundEnabled,
+  onSoundChanged,
   prefAllowsAuto: () => shouldAutoPlayReadAloud(getReadAloudPref(), true, isSoundEnabled()),
 };

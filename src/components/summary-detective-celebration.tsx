@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 // Unit B — the game-end celebration on the run-summary screen, in EVERY
 // edition (State / Country / Globe / GeoDetective alike).
@@ -63,6 +63,9 @@ export function SummaryDetectiveCelebration(props: {
   // The celebration "plays" (and the narration yields) while the
   // finished dialogue clip plays; static mode never plays.
   const [playing, setPlaying] = useState(false);
+  // Unique per mount: the session auto-line dedup must not
+  // silence a later summary's finished clip.
+  const mountId = useId();
 
   /* The storyteller yield handshake — the celebration-overlay pattern
    * verbatim: announce on play, release on settle/unmount. The
@@ -86,7 +89,7 @@ export function SummaryDetectiveCelebration(props: {
       <PairClip
         deps={PAIR_HOST_DEPS}
         moment="finished"
-        playKey="summary-finished"
+        playKey={`summary-finished:${mountId}`}
         forcePainted={!animated}
         onPlayingChange={setPlaying}
       />

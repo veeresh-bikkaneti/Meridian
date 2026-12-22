@@ -160,7 +160,7 @@ describe("pair guards focus pin controls 2", () => {
       "@import escaping the scanned root fails closed");
     assert.ok(!close.includes("watchBtnRef.current?.focus()"),
       "no unconditional Watch focus that unmounts under it");
-    assert.ok(hostCode.includes("autoSpeak={autoSpeak && !filmOpen}"),
-      "clip auto-sound gated by filmOpen, dedup not burned unheard");
+    assert.ok(hostCode.includes("deferred={filmOpen}"),
+      "clip beat paused+deferred while filmOpen, playedKey not burned");
   });
 });

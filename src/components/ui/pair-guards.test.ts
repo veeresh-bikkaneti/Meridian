@@ -7,7 +7,7 @@ import { pairImportScan } from "./pair-guards-imports.test.ts";
 describe("pair guards", () => {
   const css = read("../../assets/detective.css");
   it("walk cycle bobs the painted figure, feet planted", () => {
-    for (const k of ["detective-walk-bob", "pair-host-walk-in"]) {
+    for (const k of ["detective-walk-bob"]) {
       assert.ok(css.includes(k), k);
     }
     assert.ok(css.includes(".pair-motion-walk .pair-figure { animation: detective-walk-bob"), "walk actually bobs the figure");
@@ -15,7 +15,8 @@ describe("pair guards", () => {
   });
   it("reduced motion stills pair and walk-in", () => {
     assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\.pair-drawing \.pair-figure \{ animation: none !important; \}/);
-    assert.ok(css.includes(".pair-host .pair-host-figures { animation: none !important; }"));
+    assert.ok(css.includes(".pair-figure { animation: none !important; }"), "reduced motion stills painted pair");
+    assert.ok(!css.includes(".pair-host-figures"), "dead figures CSS deleted");
   });
   it("speaking bobs the whole painted figure, no mouth part", () => {
     assert.ok(css.includes(".detective-speaking .pair-figure { animation: detective-speak-bob"), "speaking bob wired");
@@ -46,12 +47,10 @@ describe("pair guards", () => {
     // evade it (addendum P1.1 + P1.3).
     const rules = parseCssRules(css);
     const animated = assertFiniteCss(css);
-    // Floor 15 -> 14 (bench-behind cure, owner 2026-12-21): the
-    // three deleted bench animations (detective-bench-watch,
-    // detective-sip-holmes, detective-sip-watson) took the count
-    // 17 -> 14; the floor tracks the shipped count exactly, so
+    // Floor tracks the shipped count exactly (14 -> 13 when the
+    // dead pair-host walk-in CSS was deleted, PR #963 cure), so
     // the anti-vacuity bite is unchanged.
-    assert.ok(animated >= 14, `guard actually saw animations (${animated})`);
+    assert.ok(animated >= 13, `guard actually saw animations (${animated})`);
     // Clap: a clapping figure carries pair-motion-jump AND
     // detective-pose-clap; the winning animation declaration
     // (specificity, then source order) must be the clap bob, so
@@ -71,11 +70,18 @@ describe("pair guards", () => {
       }
     }
     assert.ok(clapWinner?.value.startsWith("detective-walk-bob"), `clap winning animation (${clapWinner?.value})`);
-    // Motion window + mute stop (addendum P1.1 chained paths).
+    // Honest motion rule: no budget timer that stills CSS while
+    // the 6-7s clip keeps moving. The clip Stop control is the
+    // WCAG 2.2.2 mechanism; data-motion-live tracks the clip
+    // actually playing; mute/film still the painted cycles.
     const hostSrc = read("./pair-host.tsx");
-    assert.ok(hostSrc.includes("PAIR_MOTION_BUDGET_MS"), "4.8s motion budget wired");
+    assert.ok(!hostSrc.includes("PAIR_MOTION_BUDGET"), "no hollow motion budget");
+    assert.ok(hostSrc.includes('data-motion-live={speaking && !filmOpen ? "true" : "false"}'),
+      "motion-live tracks actual clip playback");
     assert.ok(hostSrc.includes("pair-host-still"), "still class applied");
     assert.match(css, /\.pair-host-still \.pair-drawing[^}]*animation: none !important/);
+    const clipSrc = read("./pair-clip.tsx");
+    assert.ok(clipSrc.includes('playing ? "Stop"'), "Stop control while clip plays (WCAG 2.2.2)");
     // 320px strip reflow (addendum P1.2).
     assert.match(css, /@media \(max-width: 360px\) \{[\s\S]*?pair-strip[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/);
     assert.match(css, /pair-strip[^}]*\.pair-host-hear \{[^}]*white-space: normal/);
@@ -91,7 +97,7 @@ describe("pair guards", () => {
     // ancestor of a button (opera P2 focus rule).
     const clip = read("./pair-clip.tsx");
     assert.ok(clip.includes("key={`${clipMoment}:${playKey}`}"), "clip replays once per beat key");
-    assert.ok(!host.includes('className="pair-host-figures" key='), "figures wrapper unkeyed: buttons survive remount");
+    assert.ok(!host.includes("pair-host-figures"), "dead figures wrapper gone");
   });
   it("finite-motion guard bites every known evasion (edge P1.2 sabotage)", () => {
     const evasions: [string, string][] = [

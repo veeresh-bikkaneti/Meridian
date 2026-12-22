@@ -658,29 +658,18 @@
 
 /* --- PairHost (FW-09.10): in-flow, never over clue/question text --- */
 .pair-host { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; margin-top: 16px; }
-.pair-host-figures { display: flex; align-items: flex-end; }
 .pair-host-caption { flex: 1 1 220px; margin: 0; font-size: 15px; line-height: 1.45; }
 .pair-host-hear { min-width: 44px; min-height: 44px; padding: 8px 14px; border-radius: 999px; font-weight: 600; cursor: pointer; }
-/* Walk-in: body translates at stride speed (110px / 2.4s matches
-   the 0.72s leg cycle) — feet plant, no treadmill. */
-.pair-host-open .pair-host-figures { animation: pair-host-walk-in 2.4s linear; }
-@keyframes pair-host-walk-in { from { transform: translateX(-110px); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .pair-host .pair-host-figures { animation: none !important; }
-}
 /* Expedition/review reserved strip: one row, caption never clips. */
 [data-testid="pair-strip"] .pair-host { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; margin-top: 4px; align-items: end; }
-[data-testid="pair-strip"] .pair-host-figures { grid-row: 1 / span 2; }
 [data-testid="pair-strip"] .pair-host-hear { justify-self: start; }
 [data-testid="pair-strip"] .pair-host-caption { min-width: 0; }
 [data-testid="pair-strip"] .pair-host-hear { flex-shrink: 0; padding: 8px; font-size: 14px; }
-[data-testid="pair-strip"] .pair-host-figures { flex-shrink: 0; }
 /* Review cure: strip never swallows taps (Next/reveal/Zoom pass
    through); only the pair's own buttons take taps. */
 [data-testid="pair-strip"] { pointer-events: none; }
 [data-testid="pair-strip"] button { pointer-events: auto; }
-.pair-host-figure-btn { background: none; border: 0; padding: 0; cursor: pointer; min-width: 44px; min-height: 44px; }
-.pair-host:focus, .pair-host-figure-btn:focus-visible, .pair-host-hear:focus-visible, .pair-film-overlay input:focus-visible, .pair-film-transcript summary:focus-visible, .pair-host-film:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.pair-host:focus, .pair-host-hear:focus-visible, .pair-film-overlay input:focus-visible, .pair-film-transcript summary:focus-visible, .pair-host-film:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .pair-host-hear { border: 2px solid currentColor; background: transparent; color: inherit; }
 
 /* Watson dock spot: right of Holmes (12 + 70 + 8). */
@@ -696,12 +685,11 @@
 .pair-film-transcript summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .pair-film-transcript{max-width:560px;color:#fff;background:#222;padding:10px 14px;border-radius:12px}
 
-/* Motion window (edge addendum P1.1): PairHost adds
-   .pair-host-still when muted or once the 4.8s continuous-motion
-   budget for the beat is spent (greeting->question chain and
-   speaking remounts included) — mute is a real stop control. */
-.pair-host-still .pair-drawing .pair-figure, .pair-host-still .pair-host-figures { animation: none !important; }
-.pair-host-hear:disabled, .pair-host-figure-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+/* PairHost adds .pair-host-still when muted or the film is
+   open: painted-figure cycles still at once. The dialogue
+   clip's own Stop control is its WCAG 2.2.2 mechanism. */
+.pair-host-still .pair-drawing .pair-figure { animation: none !important; }
+.pair-host-hear:disabled { opacity: 0.55; cursor: not-allowed; }
 /* 320px reflow (edge addendum P1.2, WCAG 1.4.10/1.4.12): the
    caption/control column beside the figures is ~155px at 320 and
    "Watch Holmes & Watson" clips under text-spacing. Stack: figures,
@@ -711,7 +699,6 @@
 [data-testid="pair-strip"] .pair-host-hear { max-width: 100%; white-space: normal; overflow-wrap: break-word; }
 @media (max-width: 360px) {
   [data-testid="pair-strip"] .pair-host { grid-template-columns: minmax(0, 1fr); }
-  [data-testid="pair-strip"] .pair-host-figures { grid-row: auto; }
   [data-testid="pair-strip"] .pair-host-hear { justify-self: stretch; }
 }
 

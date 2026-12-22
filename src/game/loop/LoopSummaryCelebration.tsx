@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 // The game-end celebration on the GeoDetective session summary — a
 // SIBLING of src/components/summary-detective-celebration.tsx, not a
@@ -45,6 +45,9 @@ export default function LoopSummaryCelebration(props: {
   // The celebration "plays" (and any narration yields) while the
   // finished dialogue clip plays; static mode never plays.
   const [playing, setPlaying] = useState(false);
+  // Unique per mount: the session auto-line dedup must not
+  // silence a later summary's finished clip.
+  const mountId = useId();
 
   /* The yield handshake — the celebration-overlay pattern verbatim:
    * announce on play, release on settle/unmount. The
@@ -68,7 +71,7 @@ export default function LoopSummaryCelebration(props: {
       <PairClip
         deps={PAIR_HOST_DEPS}
         moment="finished"
-        playKey="summary-finished"
+        playKey={`summary-finished:${mountId}`}
         forcePainted={!animated}
         onPlayingChange={setPlaying}
       />

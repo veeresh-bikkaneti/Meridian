@@ -43,3 +43,11 @@ export function pairClipAutoSound(input: {
   return input.soundOn && input.prefAllowsAuto && !input.muted
     && input.hasUserActivation && !input.saveData;
 }
+
+/** Tap-to-hear is still gated by the pair session mute AND the
+ * global sound toggle: a tap never overrides sound-off. */
+export function pairClipTapSound(input: {
+  muted: boolean; soundOn: boolean;
+}): boolean {
+  return !input.muted && input.soundOn;
+}

@@ -13,7 +13,7 @@
  */
 import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
 import { isEnabled, loadFlags } from "@/lib/flags.ts";
-import { pairDisplayMoment, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, type PairHostDeps, type PairMoment, type PairSurface, type PairVoiceClaim } from "./pair-host-line.ts";
+import { pairDisplayMoment, type PairHostDeps, type PairMoment, type PairSurface, type PairVoiceClaim } from "./pair-host-line.ts";
 import { PairClip } from "./pair-clip.tsx";
 import "@/assets/detective.css";
 
@@ -23,9 +23,6 @@ export interface PairHostProps {
   deps: PairHostDeps;
   surface: PairSurface;
   moment: PairMoment;
-  /** Kept for callers; never shown or spoken by the pair
-   * (answer-blind question clip only). */
-  questionText?: string;
   /** Re-speak when this changes (new round / new moment). */
   speakKey: string;
   /** Auto-speak on mount/moment change (default true). Expedition
@@ -62,19 +59,13 @@ export function PairHost({ deps, surface, moment, speakKey, autoSpeak = true, gr
     pairMutedThisSession = next;
     setMutedState(next);
   };
-  // Continuous-motion budget (WCAG 2.2.2): one 4.8s window covers
-  // greeting -> question and speaking remounts; mute stills at once.
-  const [motionLive, setMotionLive] = useState(true);
-  const motionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const resetMotionWindow = useCallback(() => {
-    setMotionLive(true);
-    if (motionTimerRef.current) clearTimeout(motionTimerRef.current);
-    motionTimerRef.current = setTimeout(() => setMotionLive(false), PAIR_MOTION_BUDGET_MS);
-  }, []);
-  useEffect(() => {
-    resetMotionWindow();
-    return () => { if (motionTimerRef.current) clearTimeout(motionTimerRef.current); };
-  }, [resetMotionWindow]);
+  // Motion rule (WCAG 2.2.2, revised): the dialogue clip runs
+  // 6-7s and its Stop control (shown while playing) is the
+  // pause/stop mechanism; painted-figure CSS cycles are finite
+  // (<5s, guard-parsed). No motion-budget timer: it only stilled
+  // CSS while the clip kept moving, so its data attr lied.
+  // data-motion-live below tracks the clip actually playing.
+  const [clipShown, setClipShown] = useState(true);
   useEffect(() => {
     if (moment !== "question" && moment !== "open") setGreeted(true);
   }, [moment]);
@@ -217,14 +208,6 @@ export function PairHost({ deps, surface, moment, speakKey, autoSpeak = true, gr
     );
     (next ?? focusable[focusable.length - 1])?.focus();
   }, []);
-  const prevBeatRef = useRef({ moment: displayMoment, speakKey });
-  useEffect(() => {
-    const prev = prevBeatRef.current;
-    prevBeatRef.current = { moment: displayMoment, speakKey };
-    if (prev.speakKey !== speakKey || pairMotionWindowResets(prev.moment, displayMoment)) {
-      resetMotionWindow();
-    }
-  }, [displayMoment, speakKey, resetMotionWindow]);
   // One-voice invariant for the film: a voice claim is held iff
   // the film is playing AND audible. Every path that changes
   // playing/audible goes through these two helpers, so the claim
@@ -282,12 +265,12 @@ export function PairHost({ deps, surface, moment, speakKey, autoSpeak = true, gr
       role="group"
       tabIndex={-1}
       aria-label="Holmes and Watson"
-      className={`pair-host pair-host-${displayMoment}${muted || filmOpen || !motionLive ? " pair-host-still" : ""}`}
+      className={`pair-host pair-host-${displayMoment}${muted || filmOpen ? " pair-host-still" : ""}`}
       data-testid="pair-host"
       data-surface={surface}
       data-moment={displayMoment}
       data-speaking={speaking ? "pair" : ""}
-      data-motion-live={motionLive && !muted && !filmOpen ? "true" : "false"}
+      data-motion-live={speaking && !filmOpen ? "true" : "false"}
     >
       <PairClip
         deps={deps}
@@ -295,13 +278,17 @@ export function PairHost({ deps, surface, moment, speakKey, autoSpeak = true, gr
         playKey={displayMoment === "finished" || displayMoment === "unsolved"
           ? `${surface}:${displayMoment}`
           : `${surface}:${displayMoment}:${speakKey}`}
-        autoSpeak={autoSpeak && !filmOpen}
+        autoSpeak={autoSpeak}
         muted={muted}
+        deferred={filmOpen}
         onPlayingChange={setSpeaking}
+        onShowClipChange={setClipShown}
       />
-      <button type="button" className="pair-host-hear" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => { if (muted) resetMotionWindow(); setMuted(!muted); }}>
-        {muted ? "Unmute" : "Mute"}
-      </button>
+      {clipShown ? (
+        <button type="button" className="pair-host-hear" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => setMuted(!muted)}>
+          {muted ? "Unmute" : "Mute"}
+        </button>
+      ) : null}
       {/* Watch + overlay stay mounted while the film is open, even
           if the moment flips to question underneath: unmounting
           either would strand the inert background and drop focus
