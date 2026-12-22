@@ -5,7 +5,8 @@
  * only. Checks per record: (a) schema parse, (b) answer present,
  * (c) giveaway — the lead (why) must not contain the answer, including
  * any follow-up answer, (d) every media id exists, (e) no stored
- * current year in child-read text, (f) no two records share an id.
+ * current year in child-read text, (f) no two records share an id,
+ * (g) a numeric value agrees with the displayed correct answer.
  *
  * The giveaway and year checks mirror scripts/lint-subject-leads.mjs
  * (findGiveaway / findLiteralYear) exactly — same tokens, same stop list,
@@ -29,6 +30,36 @@ import type { SubjectItem } from "./items.ts";
 // The giveaway, year, media-registry and child-string checks live
 // in ../kit/validate-helpers.ts (one shared copy) and mirror
 // scripts/lint-subject-leads.mjs exactly — see that module.
+
+/**
+ * A round carrying a numeric value must display that value as its
+ * correct answer: a purely numeric correct equals it exactly
+ * (commas allowed), and a verdict correct (the digit-sum rounds,
+ * whose value is the digit sum) states it among its numbers. A
+ * correct edited without its value — or the reverse — fails here
+ * instead of shipping a self-contradicting record.
+ */
+function assertCorrectMatchesValue(
+  id: string,
+  answer: SubjectItem["answer"],
+  round: string,
+): void {
+  if (answer.value === undefined) return;
+  const numbers =
+    answer.correct
+      .replace(/(\d),(?=\d)/g, "$1")
+      .match(/\d+(?:\.\d+)?/g)
+      ?.map(Number) ?? [];
+  const numericOnly = /^[\d,]+(?:\.\d+)?$/.test(answer.correct.trim());
+  const ok = numericOnly
+    ? numbers.length === 1 && numbers[0] === answer.value
+    : numbers.includes(answer.value);
+  if (!ok) {
+    throw new Error(
+      `${id}: ${round} correct "${answer.correct}" does not match value ${answer.value}`,
+    );
+  }
+}
 
 /**
  * Validate records, throwing an Error naming the record id and the rule
@@ -66,6 +97,10 @@ export function validateMentalMathRecords(records: readonly unknown[]): void {
       throw new Error(`${id}: invalid record — ${detail}`);
     }
     assertNoFitNote(id, parsed.why);
+    assertCorrectMatchesValue(id, parsed.answer, "main");
+    if (parsed.answer.followUp) {
+      assertCorrectMatchesValue(id, parsed.answer.followUp, "followUp");
+    }
     const leaked = findGiveawayIn(parsed.why, parsed.answer);
     if (leaked) {
       throw new Error(
