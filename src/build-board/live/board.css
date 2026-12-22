@@ -100,7 +100,7 @@
   border: 1.5px solid var(--lb-brass); background: var(--lb-card); color: var(--lb-ink); font-weight: 600;
 }
 .lb-primary { background: #10222a; color: #f0e7d2; border-color: #10222a; }
-.lb-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.lb-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .lb-log { background: var(--lb-card); border: 1px solid var(--lb-line); border-radius: 12px; padding: 12px 16px; margin-top: 14px; }
 .lb-tb { display: grid; grid-template-columns: 260px repeat(3, minmax(230px, 1fr)); gap: 9px; align-items: start; }
 .lb-h { background: var(--lb-card); border-top: 4px solid var(--lb-brass2); border-radius: 10px; padding: 10px; font-weight: 700; font-family: var(--font-atlas-display); }
