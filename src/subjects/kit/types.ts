@@ -36,7 +36,19 @@ export type SubjectProps = {
  * it and the shell (SubjectPicker) builds the screen from it
  * (TD-04 PR B). The type lives here, in the layer-1 toolkit, so a
  * subject folder can name it without importing the screen. */
+export type ReadMoreRef = {
+  label: string;
+  url: string;
+  video?: { youtubeId: string; title: string; source: string; educatorVerify: boolean };
+};
+
 export type SubjectCaseConfig = {
+  /** Optional coursework certificate on the end screen (slice B,
+   * dark subjects only): name typed on-device, never stored. */
+  certificate?: { stationLabel: string; nextLabel: string };
+  /** Optional learner Read-more citation + tap-to-load video,
+   * shown only after the answer (solved or lose reveal). */
+  readMore?: ReadMoreRef;
   /** Subject title as kids see it ("Math", "Physics", …). */
   title: string;
   /** The registry subject id: the key progress is recorded under,

@@ -30,6 +30,7 @@
  */
 import { createElement } from "react";
 import type { SubjectCaseConfig } from "../kit/types.ts";
+import { courseworkFor } from "../kit/coursework.ts";
 import { itemsForGroup } from "./items";
 import { answerFor } from "./answers";
 import { TicketStage } from "./stage/TicketStage";
@@ -41,6 +42,7 @@ const TICKET_TO_TWELVE = "mental-math:tricks:ticket-to-twelve";
 const mentalMathCaseConfig: SubjectCaseConfig = {
   title: "Mental Math",
   subjectId: "mental-math",
+  ...courseworkFor("mental-math"),
   itemsForGroup,
   answerFor,
   loseReveal: () => false,

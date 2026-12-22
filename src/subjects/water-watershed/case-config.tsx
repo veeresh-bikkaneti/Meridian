@@ -32,6 +32,7 @@
  * next cell.
  */
 import type { SubjectCaseConfig } from "../kit/types.ts";
+import { courseworkFor } from "../kit/coursework.ts";
 import { FLOW_TRACE_ITEM_ID, itemsForGroup } from "./items";
 import { answerFor } from "./answers";
 import { clueSceneFor } from "./scenes";
@@ -41,6 +42,7 @@ import { WaterStage } from "./stage/WaterStage";
 const waterWatershedCaseConfig: SubjectCaseConfig = {
   title: "Water & Watershed",
   subjectId: "water-watershed",
+  ...courseworkFor("water-watershed"),
   itemsForGroup,
   answerFor,
   loseReveal: () => false,
