@@ -11,6 +11,8 @@ import { answerFor } from "./answers";
 import { CompassDial } from "./stage/CompassDial";
 import { DIAL_TARGET_AZIMUTH } from "./field-math";
 import { AZIMUTH_DIAL_ID } from "./expected";
+import { clueSceneFor } from "./scenes";
+import { FieldMapsFilm } from "./film/FieldMapsFilm";
 
 const fieldMapsCaseConfig: SubjectCaseConfig = {
   title: "Field Maps",
@@ -18,6 +20,12 @@ const fieldMapsCaseConfig: SubjectCaseConfig = {
   itemsForGroup,
   answerFor,
   loseReveal: () => false,
+  scene: (item, phase, reduced, band) => {
+    if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;
+    const description = clueSceneFor(item.id);
+    if (!description) return null;
+    return <FieldMapsFilm key={item.id} description={description} itemId={item.id} phase={phase} reduced={reduced} />;
+  },
   stage: (item, ctx) =>
     item.id === AZIMUTH_DIAL_ID
       ? createElement(CompassDial, {
