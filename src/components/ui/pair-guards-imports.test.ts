@@ -311,6 +311,7 @@ export function pairImportScan(rel: string, src: string): { violations: string[]
       if (calleeName === "importScripts" || calleeName === "createRequire"
         || calleeName === "eval" || calleeName === "Function"
         || (calleeName === "createObjectURL"
+          && ts.isPropertyAccessExpression(callee)
           && ts.isIdentifier(callee.expression) && callee.expression.text === "URL")) {
         violations.push(`${rel}: indirect loader ${calleeName}() (fail closed, dark guard)`);
       }
