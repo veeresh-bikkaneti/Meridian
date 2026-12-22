@@ -4,6 +4,7 @@
  * WildlifeFilm through this lazy chunk, never the entry.
  */
 import type { SubjectCaseConfig } from "../kit/types.ts";
+import { courseworkFor } from "../kit/coursework.ts";
 import { itemsForGroup } from "./items";
 import { answerFor } from "./answers";
 import { clueSceneFor } from "./scenes";
@@ -12,6 +13,7 @@ import { WildlifeFilm } from "./film/WildlifeFilm";
 const wildlifeCaseConfig: SubjectCaseConfig = {
   title: "Wildlife",
   subjectId: "wildlife",
+  ...courseworkFor("wildlife"),
   itemsForGroup,
   answerFor,
   loseReveal: () => false,

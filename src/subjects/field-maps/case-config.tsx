@@ -6,6 +6,7 @@
  */
 import { createElement } from "react";
 import type { SubjectCaseConfig } from "../kit/types.ts";
+import { courseworkFor } from "../kit/coursework.ts";
 import { itemsForGroup } from "./items";
 import { answerFor } from "./answers";
 import { CompassDial } from "./stage/CompassDial";
@@ -17,6 +18,7 @@ import { FieldMapsFilm } from "./film/FieldMapsFilm";
 const fieldMapsCaseConfig: SubjectCaseConfig = {
   title: "Field Maps",
   subjectId: "field-maps",
+  ...courseworkFor("field-maps"),
   itemsForGroup,
   answerFor,
   loseReveal: () => false,
