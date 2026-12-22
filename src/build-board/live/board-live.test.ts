@@ -1,6 +1,6 @@
 
 import{test}from"node:test";import assert from"node:assert/strict";
-import{buildStories,wipOver,escapeHtml,type Issue}from"./board-rules.ts";
+import{buildStories,wipOver,escapeHtml,parseRefs,developmentFor,pullStateLabel,type Issue,type Pull}from"./board-rules.ts";
 import{parseIssue,parsePull,fetchBoard,parseSnapshot,RateLimitError,ContractError}from"./board-github.ts";
 import{dashboard}from"./board-charts.ts";
 const iss=(n:number,labels:string[],o:Partial<Issue>={}):Issue=>({number:n,title:`t${n}`,state:"open",labels,assignees:[],htmlUrl:"https://x",createdAt:"2026-12-01T00:00:00Z",updatedAt:"2026-12-01T00:00:00Z",closedAt:null,parent:null,milestone:null,body:"",...o});
@@ -57,3 +57,63 @@ test("state:active label alone cannot jump; strict snapshot sabotage",()=>{
  assert.throws(()=>parseSnapshot({...base,fetchedAt:new Date(Date.now()+864e5).toISOString()}),ContractError);
  assert.throws(()=>parseSnapshot({...base,pulls:[{number:1,title:"t",draft:"yes",htmlUrl:"u",head:"h",labels:[]}]}),ContractError);
  assert.throws(()=>parseSnapshot({fetchedAt:base.fetchedAt,issues:base.issues}),ContractError);});
+
+const pull=(n:number,o:Partial<Pull>={}):Pull=>({number:n,title:`pr${n}`,draft:false,htmlUrl:"https://x",head:"abc12345",labels:[],state:"open",merged:false,branch:`feat/${n}`,updatedAt:"2026-12-21T00:00:00Z",closingRefs:[],refs:[],review:"UNKNOWN",ci:"UNKNOWN",...o});
+test("epic from parent epic issue only, never title-derived",()=>{
+ const withEpic=buildStories([iss(10,["epic"],{title:"E1 Live"}),iss(1,["story"],{parent:10,title:"FW-09 x"})]);
+ assert.deepEqual(withEpic[0].epic,{number:10,title:"E1 Live"});
+ // Sabotage: FW title but no parent -> UNKNOWN (null), not code-derived.
+ assert.equal(buildStories([iss(1,["story"],{title:"FW-09 x"})])[0].epic,null);
+ // Parent without epic label is not an epic.
+ assert.equal(buildStories([iss(10,["story"]),iss(1,["story"],{parent:10})]).find(s=>s.issue.number===1)!.epic,null);
+ // Parent number pointing at a missing issue -> null, no crash.
+ assert.equal(buildStories([iss(1,["story"],{parent:99})])[0].epic,null);});
+test("closing refs close, plain refs only reference, list closes first only",()=>{
+ assert.deepEqual(parseRefs("Closes #2\nRefs #1 and #3"),{closingRefs:[2],refs:[1,3]});
+ assert.deepEqual(parseRefs("Fixes #2, #3"),{closingRefs:[2],refs:[3]});
+ assert.deepEqual(parseRefs("resolves #4, closes #5"),{closingRefs:[4,5],refs:[]});
+ assert.deepEqual(parseRefs("no refs"),{closingRefs:[],refs:[]});});
+test("development maps via story/task refs, ignores unrelated PRs",()=>{
+ const story=buildStories([iss(1,["story"]),iss(2,["task"],{parent:1}),iss(3,["test"],{parent:1})])[0];
+ const dev=developmentFor(story,[
+  pull(20,{closingRefs:[2]}),
+  pull(21,{refs:[1],state:"closed",merged:true}),
+  pull(22,{closingRefs:[99],refs:[98]}),
+  pull(23,{refs:[3],draft:true})]);
+ assert.deepEqual(dev.map(d=>[d.pull.number,d.closing,d.via]),[[23,false,[3]],[20,true,[2]],[21,false,[1]]]);
+ assert.equal(pullStateLabel(dev[2].pull),"merged");
+ assert.equal(pullStateLabel(pull(9,{state:"closed"})),"closed (not merged)");});
+test("parsePull branch/merged/refs; drift throws",()=>{
+ const p=parsePull({number:7,title:"t",draft:false,html_url:"u",state:"closed",merged_at:"2026-12-21T00:00:00Z",updated_at:"2026-12-21T01:00:00Z",body:"Closes #2, see #1",head:{sha:"1234567890",ref:"feat/x"},labels:[]});
+ assert.equal(p.branch,"feat/x");assert.equal(p.merged,true);assert.equal(p.state,"closed");
+ assert.deepEqual(p.closingRefs,[2]);assert.deepEqual(p.refs,[1]);
+ assert.equal(p.review,"UNKNOWN");assert.equal(p.ci,"UNKNOWN");
+ assert.throws(()=>parsePull({number:7,title:"t",html_url:"u",labels:[]}),ContractError);});
+test("snapshot pull fields: old snapshot compat, new-field drift throws",()=>{
+ const base={fetchedAt:"2026-12-20T00:00:00Z",issues:[iss(1,["story"])]};
+ const old=parseSnapshot({...base,pulls:[{number:1,title:"t",draft:true,htmlUrl:"u",head:"h",labels:[]}]});
+ assert.equal(old.pulls[0].state,"open");assert.equal(old.pulls[0].merged,false);
+ assert.equal(old.pulls[0].branch,"UNKNOWN");assert.deepEqual(old.pulls[0].closingRefs,[]);
+ assert.equal(old.pulls[0].review,"UNKNOWN");
+ const good={...pull(2,{closingRefs:[1]})};
+ assert.equal(parseSnapshot({...base,pulls:[good]}).pulls[0].closingRefs[0],1);
+ for(const bad of[{...good,branch:7},{...good,state:"merged"},{...good,merged:"yes"},
+  {...good,closingRefs:["1"]},{...good,refs:"1"},{...good,review:3},{...good,ci:null}])
+  assert.throws(()=>parseSnapshot({...base,pulls:[bad]}),ContractError);});
+test("fetchBoard pulls state=all bounded, enriches referenced open only",async()=>{
+ const urls:string[]=[];
+ const rawPull=(n:number,body:string,state="open")=>({number:n,title:"t",draft:false,html_url:"u",state,merged_at:null,updated_at:"2026-12-21T00:00:00Z",body,head:{sha:"1234567890",ref:"feat/x"},labels:[]});
+ const fake=async(url:string)=>{urls.push(url);
+  if(url.includes("/issues?"))return url.includes("page=1")?[{number:1,title:"s",state:"open",labels:[{name:"story"}],assignees:[],html_url:"u",created_at:"c",updated_at:"u",closed_at:null,parent_issue_url:null,milestone:null,body:""}]:[];
+  if(url.includes("/pulls?")){assert.ok(url.includes("state=all"));return url.includes("page=1")?[rawPull(10,"Closes #1"),rawPull(11,"nothing"),rawPull(12,"Closes #1","closed")]:[]}
+  if(url.includes("/pulls/10/reviews"))return[{user:{login:"a"},state:"APPROVED"},{user:{login:"a"},state:"CHANGES_REQUESTED"},{user:{login:"b"},state:"COMMENTED"}];
+  if(url.includes("/check-runs"))return{check_runs:[{status:"completed",conclusion:"success"},{status:"completed",conclusion:"failure"}]};
+  throw new Error(`unexpected ${url}`)};
+ const d=await fetchBoard(fake as never);
+ const byNum=new Map(d.pulls.map(p=>[p.number,p]));
+ assert.equal(byNum.get(10)!.review,"CHANGES_REQUESTED ×1");
+ assert.equal(byNum.get(10)!.ci,"failing 1/2");
+ assert.equal(byNum.get(11)!.review,"UNKNOWN"); // unreferenced: not enriched
+ assert.equal(byNum.get(12)!.review,"UNKNOWN"); // closed: not enriched
+ assert.ok(!urls.some(u=>u.includes("/pulls/11/")||u.includes("/pulls/12/")));
+ assert.ok(urls.filter(u=>u.includes("/pulls?")).length<=3);});

@@ -1,5 +1,6 @@
 
-import type{Issue}from"./board-rules";
+import{parseRefs,type Issue,type Pull}from"./board-rules.ts";
+export type{Pull}from"./board-rules.ts";
 export const REPO="veeresh-bikkaneti/Meridian";
 export class RateLimitError extends Error{}
 export class ContractError extends Error{}
@@ -16,8 +17,44 @@ export function parseIssue(r:Raw):Issue{
  closedAt:typeof r.closed_at==="string"?r.closed_at:null,parent:m?Number(m[1]):null,
  milestone:ms?str(ms,"title"):null,body:typeof r.body==="string"?r.body:""};
 }
-export interface Pull{number:number;title:string;draft:boolean;htmlUrl:string;head:string;labels:string[]}
-export function parsePull(r:Raw):Pull{const h=r.head as Raw;return{number:r.number as number,title:str(r,"title"),draft:r.draft===true,htmlUrl:str(r,"html_url"),head:str(h,"sha").slice(0,8),labels:Array.isArray(r.labels)?(r.labels as Raw[]).map(l=>str(l,"name")):[]}}
+export function parsePull(r:Raw):Pull{
+ if(typeof r.number!=="number"||!r.head||typeof r.head!=="object")throw new ContractError("GitHub contract: pull shape drift");
+ const h=r.head as Raw;const{closingRefs,refs}=parseRefs(typeof r.body==="string"?r.body:"");
+ return{number:r.number,title:str(r,"title"),draft:r.draft===true,htmlUrl:str(r,"html_url"),
+ head:str(h,"sha").slice(0,8),branch:typeof h.ref==="string"?h.ref:"UNKNOWN",
+ labels:Array.isArray(r.labels)?(r.labels as Raw[]).map(l=>str(l,"name")):[],
+ state:r.state==="closed"?"closed":"open",merged:typeof r.merged_at==="string",
+ updatedAt:typeof r.updated_at==="string"?r.updated_at:"",closingRefs,refs,review:"UNKNOWN",ci:"UNKNOWN"};
+}
+// Review/CI enrichment is bounded: only open PRs referenced by a story or
+// its children, capped, because each PR costs two unauthenticated calls.
+// Anything not enriched stays UNKNOWN, never guessed.
+export const MAX_PULL_PAGES=3,MAX_ENRICH=6;
+async function enrich(get:GetJson,pulls:Pull[],issues:Issue[]){
+ const mine=new Set(issues.filter(i=>i.labels.includes("story")||i.parent!=null).map(i=>i.number));
+ const targets=pulls.filter(p=>p.state==="open"&&[...p.closingRefs,...p.refs].some(n=>mine.has(n))).slice(0,MAX_ENRICH);
+ await Promise.all(targets.map(async p=>{
+  try{
+   const reviews=await get(`https://api.github.com/repos/${REPO}/pulls/${p.number}/reviews?per_page=100`);
+   if(Array.isArray(reviews)){
+    const latest=new Map<string,string>();
+    for(const r of reviews as Raw[]){const u=(r.user as Raw|null)?.login;if(typeof u==="string"&&typeof r.state==="string"&&r.state!=="COMMENTED")latest.set(u,r.state)}
+    const counts=new Map<string,number>();for(const v of latest.values())counts.set(v,(counts.get(v)??0)+1);
+    p.review=counts.size?[...counts].map(([k,v])=>`${k} ×${v}`).join(" · "):"none yet";
+   }
+  }catch{/* stays UNKNOWN */}
+  try{
+   const d=await get(`https://api.github.com/repos/${REPO}/commits/${p.head}/check-runs?per_page=100`) as Raw;
+   const runs=Array.isArray(d?.check_runs)?d.check_runs as Raw[]:null;
+   if(runs){
+    if(!runs.length)p.ci="none reported";
+    else{const bad=runs.filter(r=>["failure","timed_out","cancelled","action_required"].includes(String(r.conclusion))).length;
+     const running=runs.filter(r=>r.status!=="completed").length;
+     p.ci=bad?`failing ${bad}/${runs.length}`:running?`running ${running}/${runs.length}`:`passing ${runs.length}/${runs.length}`;}
+   }
+  }catch{/* stays UNKNOWN */}
+ }));
+}
 
 export type GetJson=(url:string)=>Promise<unknown>;
 export async function fetchBoard(get:GetJson){
@@ -30,13 +67,16 @@ export async function fetchBoard(get:GetJson){
    for(const r of data as Raw[]){if(r.pull_request)continue;const i=parseIssue(r);if(!seen.has(i.number)){seen.add(i.number);issues.push(i)}}
    if(data.length<100)break;
  }
- const pulls:Pull[]=[];
- for(let page=1;;page++){
-  const pullsRaw=await get(`https://api.github.com/repos/${REPO}/pulls?state=open&per_page=100&page=${page}`);
+ // Pulls: all states, most recently updated first, bounded pages so the
+ // unauthenticated rate budget survives the 10-minute poll.
+ const pulls:Pull[]=[];const seenPulls=new Set<number>();
+ for(let page=1;page<=MAX_PULL_PAGES;page++){
+  const pullsRaw=await get(`https://api.github.com/repos/${REPO}/pulls?state=all&sort=updated&direction=desc&per_page=100&page=${page}`);
   if(!Array.isArray(pullsRaw))throw new ContractError("GitHub contract: pulls not array");
-  pulls.push(...(pullsRaw as Raw[]).map(parsePull));
+  for(const r of pullsRaw as Raw[]){const p=parsePull(r);if(!seenPulls.has(p.number)){seenPulls.add(p.number);pulls.push(p)}}
   if(pullsRaw.length<100)break;
  }
+ await enrich(get,pulls,issues);
  return{issues,pulls,fetchedAt:new Date().toISOString()};
 }
 export interface Snapshot{issues:Issue[];pulls:Pull[];fetchedAt:string}
@@ -48,7 +88,18 @@ function validIssue(v:unknown):Issue{
 function validPull(v:unknown):Pull{
  const p=v as Pull;
  if(!p||typeof p.draft!=="boolean"||typeof p.number!=="number"||typeof p.title!=="string"||typeof p.htmlUrl!=="string"||typeof p.head!=="string"||!Array.isArray(p.labels)||!p.labels.every(x=>typeof x==="string"))throw new ContractError("snapshot pull shape drift");
- return p;
+ // New Development fields: absent in old snapshots (defaults below, the old
+ // snapshot only ever held open PRs); present-but-wrong-type is drift.
+ const numArr=(x:unknown)=>x===undefined?[]:Array.isArray(x)&&x.every(n=>typeof n==="number")?x:null;
+ const closingRefs=numArr(p.closingRefs),refs=numArr(p.refs);
+ if(closingRefs===null||refs===null
+  ||(p.state!==undefined&&p.state!=="open"&&p.state!=="closed")
+  ||(p.merged!==undefined&&typeof p.merged!=="boolean")
+  ||(p.branch!==undefined&&typeof p.branch!=="string")
+  ||(p.updatedAt!==undefined&&typeof p.updatedAt!=="string")
+  ||(p.review!==undefined&&typeof p.review!=="string")
+  ||(p.ci!==undefined&&typeof p.ci!=="string"))throw new ContractError("snapshot pull shape drift");
+ return{...p,state:p.state??"open",merged:p.merged??false,branch:p.branch??"UNKNOWN",updatedAt:p.updatedAt??"",closingRefs,refs,review:p.review??"UNKNOWN",ci:p.ci??"UNKNOWN"};
 }
 export function parseSnapshot(data:unknown):Snapshot{
  const d=data as Raw;if(!d||!Array.isArray(d.issues)||!Array.isArray(d.pulls)||typeof d.fetchedAt!=="string"||Number.isNaN(Date.parse(d.fetchedAt))||Date.parse(d.fetchedAt)>Date.now()+300000)throw new ContractError("snapshot shape");
