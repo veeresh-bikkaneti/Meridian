@@ -28,7 +28,10 @@ Base: origin/main `f8c3db1e20b143bbd167aa1936e18cf53e89b2c8`
   case-insensitive CSS+HTML scan incl. public/, custom
   animate-*/arbitrary/split-string ban, camelCase inline
   timing ban, cross-selector pair rules scanned.
-- AC-4 a11y/focus: Watch no longer advertises `aria-expanded`
+- AC-4 a11y/focus: summary + video carry explicit
+  `:focus-visible` rings; video is `tabIndex={-1}` (ring, no
+  Tab stop — Play/seek/sound/transcript/Close are the cycle);
+  Watch no longer advertises `aria-expanded`
   while inert; unmount-while-open restores focus and un-inerts.
 - AC-5 cross-selector motion co-match: duration x count
   compounded across co-matching selectors bounded by the

@@ -79,8 +79,11 @@ describe("pair guards hardening (TD-04.6)", () => {
     assert.ok(css.includes(".pair-host-film:focus-visible"),
       "video focus-visible ring");
     const host = read("./pair-host.tsx");
-    assert.ok(host.includes('className="pair-host-film" tabIndex={0}'),
-      "video is keyboard-focusable");
+    // Ring without a Tab stop: Play/seek/sound/transcript/Close
+    // are the film controls; the video itself stays out of the
+    // Tab cycle (tabIndex -1, still focusable on click/programmatic).
+    assert.ok(host.includes('className="pair-host-film" tabIndex={-1}'),
+      "video keeps focus ring but no Tab stop");
     assert.ok(host.includes("aria-expanded={filmOpen ? undefined : false}"),
       "Watch does not advertise aria-expanded while inert");
     assert.ok(host.includes("filmOpenRef.current"),
