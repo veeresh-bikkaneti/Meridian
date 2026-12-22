@@ -36,7 +36,10 @@ Rock is the reviewer for this feature (owner ruling 2026-12-21).
   in coursework.ts — scripted check was SSL-blocked), sign off
   all UNVERIFIED records (Current Issue 10 + Field Plan 8 + the
   slice A 88), plate accuracy at full size
-- [ ] Board card deferred: owner dropped #839 focus 2026-12-21;
-  no board/kanban edit in this PR (migration conflict risk)
-- [ ] Flip: owner word only, one station first; merge #916 first,
-  then retarget this PR to main
+- [x] #916 merged 2026-12-21 (6f43f54b); this PR retargeted to
+  main and synced by merge after #943 reverted #839 (d9701ef3) —
+  sole conflict package.json union (slice-B validators kept,
+  live-board snapshot step dropped with the revert); board files
+  equal main, no in-repo #936 card yet (issue #940 was the live
+  board card, reverted with #839)
+- [ ] Flip: owner word only, one station first
