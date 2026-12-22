@@ -64,7 +64,7 @@ register("data:text/javascript," + encodeURIComponent(HOOKS_SOURCE));
 const { HolmesRig, WatsonRig, HOLMES_POSES, WATSON_POSES, HIGH_FIVE_CONTACT } =
   await import("../../src/components/ui/DetectivePair.tsx");
 
-const rigCss = readFileSync(join(REPO_ROOT, "src/game/loop/detective/detective.css"), "utf8");
+const rigCss = readFileSync(join(REPO_ROOT, "src/assets/detective.css"), "utf8");
 
 /* Satellite backdrop: crop a tile-only desert area out of the approved
  * frame grab — inside the map, away from both characters, labels,

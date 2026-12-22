@@ -44,7 +44,7 @@ import {
   loadDetectiveManifest,
   resolveDetectiveClip,
   type DetectiveManifest,
-} from "../../game/loop/detective/detective-audio.ts";
+} from "../../game/loop/index.ts";
 import { soundAudible } from "../../game/audio/play-guards.ts";
 import { isSoundEnabled, onSoundChanged } from "../../game/audio/sfx.ts";
 import { createVoice as createPortVoice } from "../../platform/audio/browser-voice.ts";

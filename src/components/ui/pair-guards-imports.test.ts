@@ -185,7 +185,7 @@ export function pairImportScan(rel: string, src: string): { violations: string[]
   // legitimate only from the known wiring surfaces; anywhere else
   // they pull pair code into a chunk the dark gate cannot see.
   const pairAdjacent: Record<string, string[]> = {
-    "pair-scripts": ["components/play-loaded.tsx", "components/flags/pick-flag-screen.tsx", "hooks/pair-host-deps.ts"],
+    "pair-scripts": ["components/play-loaded.tsx", "components/flags/pick-flag-screen.tsx", "hooks/pair-host-deps.ts", "game/loop/index.ts"],
     "pair-host-line": ["components/ui/pair-host.tsx", "components/ui/DetectivePair.tsx", "hooks/pair-host-deps.ts"],
     DetectivePair: ["components/summary-detective-celebration.tsx",
       "game/loop/LoopSummaryCelebration.tsx", "game/loop/detective/DetectiveHost.tsx",

@@ -1,5 +1,5 @@
 /**
- * Feature-boundary lint, slices 2a-2b (TD-LINT-2; `npm run lint:arch`).
+ * Feature-boundary lint, slices 2a-2e (TD-LINT-2; `npm run lint:arch`).
  *
  * A feature area is reachable from outside only through its public
  * entry file (`index.ts`), so each area can change inside without
@@ -10,7 +10,7 @@
  * src/subjects/math (the shared subject-item contract moved down
  * to src/subjects/kit/subject-item.ts), slice 2d added
  * src/game/age-profile (its existing index.ts; it stays in the
- * domain layer), and the list may
+ * domain layer), slice 2e added src/game/loop, and the list may
  * only GROW as later slices land — a feature joins only when it has
  * zero violations, so CI stays green with nothing tolerated. There
  * is no baseline and no allowlist.
@@ -21,10 +21,10 @@
  *
  * Type queries (`typeof import("...")`) are checked like imports.
  *
- * Slices still to land (owner-ruled order, Dec 10, 2026): 2e game
- * loop last (the hub; may need splitting). 2c math has joined.
- * 2d age-profile joined through its existing index.ts and stays in
- * the domain layer.
+ * Slices still to land (owner-ruled order, Dec 10, 2026): none.
+ * 2c math has joined. 2d age-profile joined through its existing
+ * index.ts and stays in the domain layer. 2e (the game loop) has
+ * joined.
  */
 
 import { relPath, resolveImportTarget } from "./layer-rule.mjs";
@@ -48,6 +48,7 @@ export const ENFORCED_FEATURES = [
   "src/subjects/mental-math",
   "src/subjects/physics",
   "src/subjects/social-studies",
+  "src/game/loop",
 ];
 
 const isTest = (p) => /\.test\.(ts|tsx)$/.test(p);

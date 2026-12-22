@@ -3150,11 +3150,13 @@
       "story": "arch-guardrails",
       "title": "Let other code reach the detective game loop only through its front door",
       "lane": "architecture",
-      "col": "Backlog",
+      "col": "In progress",
       "phase": null,
       "prompt": null,
-      "owner": "unassigned",
-      "owns": [],
+      "owner": "opera",
+      "owns": [
+        "src/game/loop/index.ts"
+      ],
       "ownsStatus": "partial",
       "ownsNote": "The public entry file for this area is created by this slice; imports from outside are then checked automatically.",
       "dependsOn": [
@@ -3162,10 +3164,18 @@
       ],
       "blockedBy": null,
       "gate": null,
-      "prs": [],
+      "prs": [
+        {
+          "number": 946,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/946"
+        }
+      ],
       "issues": [],
-      "branches": [],
-      "evidence": "Not started.",
+      "branches": [
+        "refactor/td-17-2e-game-loop-front-door"
+      ],
+      "evidence": "In progress on #946: outside code reaches the detective game loop only through src/game/loop/index.ts. The architecture lint rejects a deep import into the loop. Entry JS gzip 320,731 B (limit 323,865 B).",
       "v1": {
         "index": 50,
         "id": "detective-loop-entry",

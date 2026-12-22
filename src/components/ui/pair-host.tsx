@@ -21,7 +21,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
 import { isEnabled, loadFlags } from "@/lib/flags.ts";
 import { pairClaimAutoLine, pairConnectionAllowsAuto, pairDisplayMoment, PAIR_MOTION_BUDGET_MS, pairMotionWindowResets, pairShouldAutoSpeak, pairSpeechWatchdogMs, pairSpokenText, pairVoiceParams, type PairHostDeps, type PairMoment, type PairSurface, type PairVoiceClaim } from "./pair-host-line.ts";
-import "@/game/loop/detective/detective.css";
+import "@/assets/detective.css";
 
 
 export interface PairHostProps {
