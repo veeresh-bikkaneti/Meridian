@@ -94,7 +94,7 @@ export function LiveBoard() {
           if (!dead) { setSnap(d); setMode("live"); setNote(""); }
         } catch (e) {
           try {
-            const d = parseSnapshot(await getJson("/board-snapshot.json"));
+            const d = parseSnapshot(await getJson(`${(import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/"}board-snapshot.json`));
             if (!dead) {
               setSnap(d); setMode("snapshot");
               setNote(e instanceof RateLimitError

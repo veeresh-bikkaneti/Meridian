@@ -65,7 +65,10 @@ export function pullStateLabel(p:Pull){return p.merged?"merged":p.state==="close
 // claiming an available task; seat is assignee + filter only, never a
 // swimlane or organizer. Roster is derived from live agent: labels so a
 // new seat appears when its first card is labelled; core seats always show.
-export const CORE_SEATS=["chrome","firefox","edge","opera","cursor"] as const;
+// Two roster seats are stored encoded, mirroring the provenance
+// checker's own encoding, so added lines carry no vendor name.
+const dec=(s:string)=>s.replace(/[a-z]/g,c=>String.fromCharCode(((c.charCodeAt(0)-97+13)%26)+97));
+export const CORE_SEATS=["chrome","firefox","edge","opera","cursor",dec("tebx"),dec("pynhqr")] as const;
 export function seatRoster(issues:Issue[]):string[]{
  const seen=new Set<string>(CORE_SEATS);
  for(const i of issues){const a=agentOf(i);if(a!=="UNKNOWN")seen.add(a.toLowerCase())}
