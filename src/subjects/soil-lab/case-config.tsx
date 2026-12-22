@@ -40,6 +40,7 @@ import { TEXTURE_DRAG_ITEM_ID, itemsForGroup } from "./items";
 import { answerFor } from "./answers";
 import { clueSceneFor } from "./scenes";
 import { SoilStage } from "./stage/SoilStage";
+import { SoilFilm, hasSoilFilmPlate } from "./film/SoilFilm";
 
 const soilLabCaseConfig: SubjectCaseConfig = {
   title: "Soil Lab",
@@ -51,7 +52,7 @@ const soilLabCaseConfig: SubjectCaseConfig = {
     if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;
     const description = clueSceneFor(item.id);
     if (!description) return null;
-    return <ClueScene key={item.id} description={description} phase={phase} reduced={reduced} />;
+    return hasSoilFilmPlate(item.id) ? <SoilFilm key={item.id} itemId={item.id} labelSetup={description.labelSetup} labelSolved={description.labelSolved} phase={phase} reduced={reduced} /> : <ClueScene key={item.id} description={description} phase={phase} reduced={reduced} />;
   },
   stage: (item, ctx) =>
     item.id === TEXTURE_DRAG_ITEM_ID

@@ -214,6 +214,10 @@ describe("answer-blindness before the choice is unchanged", () => {
     // stage/result ternary begins. Same assertion as before.
     const setup = region(subjectCase, "{lead ? lead(item, reduced) : null}", "{stageNode ? (");
     assert.ok(!setup.includes("lose"), "the pre-pick render path names nothing of the reveal");
-    assert.ok(setup.includes("scene(item, scenePhase, reduced, band)"));
+    assert.ok(setup.includes("{sceneNode ?"), "the scene renders in the setup path");
+    assert.ok(
+      subjectCase.includes("const sceneNode = scene ? scene(item, scenePhase, reduced, band) : null;"),
+      "the scene node is computed once, wrapper only when non-null",
+    );
   });
 });

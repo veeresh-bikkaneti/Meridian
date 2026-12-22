@@ -19,6 +19,7 @@ import { itemsForGroup } from "./items";
 import { answerFor } from "./answers";
 import { clueSceneFor } from "./scenes";
 import { ClinometerStage } from "./stage/ClinometerStage";
+import { ForestFilm, hasForestFilmPlate } from "./film/ForestFilm";
 
 const CLINOMETER_ITEM = "forest-cruiser:height:clinometer-sightline";
 
@@ -31,7 +32,7 @@ const forestCruiserCaseConfig: SubjectCaseConfig = {
     if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;
     const description = clueSceneFor(item.id);
     if (!description) return null;
-    return <ClueScene key={item.id} description={description} phase={phase} reduced={reduced} />;
+    return hasForestFilmPlate(item.id) ? <ForestFilm key={item.id} itemId={item.id} labelSetup={description.labelSetup} labelSolved={description.labelSolved} phase={phase} reduced={reduced} /> : <ClueScene key={item.id} description={description} phase={phase} reduced={reduced} />;
   },
   stage: (item, ctx) =>
     item.id === CLINOMETER_ITEM

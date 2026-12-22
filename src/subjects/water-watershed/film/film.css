@@ -30,3 +30,5 @@
     animation: none;
   }
 }
+
+img.ww-film { object-fit: cover; }
