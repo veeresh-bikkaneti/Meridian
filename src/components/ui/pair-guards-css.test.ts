@@ -52,9 +52,14 @@ export function selectorText(sel: unknown): string {
       case "universal": return "*";
       case "nesting": return "&";
       case "attribute": {
+        // Operator + value are load-bearing (TD-04.6 item g):
+        // [class*=pair-host] must stay visible to pairSelector
+        // and suspect(), not collapse to a bare [class].
         const op = rec(o.operation);
-        return op.operator === "equal"
-          ? `[${escIdent(str(o.name))}="${escString(str(op.value))}"]`
+        const sym = { equal: "=", substring: "*=", includes: "~=",
+          "dash-match": "|=", prefix: "^=", suffix: "$=" }[str(op.operator)];
+        return sym
+          ? `[${escIdent(str(o.name))}${sym}"${escString(str(op.value))}"]`
           : `[${escIdent(str(o.name))}]`;
       }
       case "pseudo-class": {

@@ -14,9 +14,13 @@ import ts from "typescript";
  * is still parsed. The one provably-non-pair shape allowed is a
  * fixed directory prefix plus a fixed `.json` suffix only
  * (the legit `../data/${code}.json` glob imports: the
- * bundler glob cannot resolve them to a pair module). Residual,
- * ticketed TD-04.6 not claimed: indirect loaders (eval/Function/
- * blob URLs) and cross-selector co-match. */
+ * bundler glob cannot resolve them to a pair module).
+ * TD-04.6: non-import loaders (Worker/SharedWorker, importScripts,
+ * createRequire, module.require, aliased require, import-equals,
+ * eval/Function, blob URLs) fail closed, pair-adjacent modules
+ * (pair-scripts/pair-host-line/DetectivePair/detective.css) are
+ * allowlisted to their wiring surfaces, and production imports
+ * of *.test.* modules are banned. */
 export const pairSpecifier = (spec: string): string | null => {
   const clean = spec.split(/[?#]/)[0];
   const base = clean.split("/").pop() ?? "";
@@ -101,6 +105,46 @@ export function pairImportScan(rel: string, src: string): { violations: string[]
       }
       return out;
     }
+    // String-building forms a film/specifier string can hide in
+    // (TD-04.6 item d): String.raw`...`, ["pair","film"].join("-"),
+    // String.fromCharCode(...). All fold to a literal or fail null.
+    if (ts.isTaggedTemplateExpression(node)
+      && ts.isPropertyAccessExpression(node.tag)
+      && node.tag.name.text === "raw"
+      && ts.isIdentifier(node.tag.expression) && node.tag.expression.text === "String") {
+      const t = node.template;
+      if (ts.isNoSubstitutionTemplateLiteral(t)) return t.text;
+      let out = t.head.text;
+      for (const span of t.templateSpans) {
+        const v = evaluate(span.expression, ctx);
+        if (v === null) return null;
+        out += v + span.literal.text;
+      }
+      return out;
+    }
+    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)) {
+      const method = node.expression.name.text;
+      const obj = node.expression.expression;
+      if (method === "join" && ts.isArrayLiteralExpression(obj)) {
+        const sep = node.arguments.length ? evaluate(node.arguments[0], ctx) : ",";
+        if (sep === null) return null;
+        const parts: string[] = [];
+        for (const el of obj.elements) {
+          const v = evaluate(el, ctx);
+          if (v === null) return null;
+          parts.push(v);
+        }
+        return parts.join(sep);
+      }
+      if (method === "fromCharCode" && ts.isIdentifier(obj) && obj.text === "String") {
+        const codes: number[] = [];
+        for (const a of node.arguments) {
+          if (!ts.isNumericLiteral(a)) return null;
+          codes.push(Number(a.text));
+        }
+        return String.fromCharCode(...codes);
+      }
+    }
     return null;
   };
   const allowed = new Map([
@@ -137,6 +181,20 @@ export function pairImportScan(rel: string, src: string): { violations: string[]
     // data:/https: .json glob is not a bundler data glob (edge P1.2).
     return /^\.\.?\//.test(pre) && !pre.includes(":") && !/[?#]/.test(pre) && post === ".json";
   };
+  // Pair-adjacent modules (TD-04.6 item f): static imports are
+  // legitimate only from the known wiring surfaces; anywhere else
+  // they pull pair code into a chunk the dark gate cannot see.
+  const pairAdjacent: Record<string, string[]> = {
+    "pair-scripts": ["components/play-loaded.tsx", "components/flags/pick-flag-screen.tsx"],
+    "pair-host-line": ["components/ui/pair-host.tsx", "components/ui/DetectivePair.tsx"],
+    DetectivePair: ["components/summary-detective-celebration.tsx",
+      "game/loop/LoopSummaryCelebration.tsx", "game/loop/detective/DetectiveHost.tsx",
+      "subjects/shared/SubjectDetectiveHost.tsx"],
+    "detective.css": ["components/ui/pair-host.tsx", "game/loop/detective/DetectiveHost.tsx",
+      "subjects/shared/SubjectDetectiveHost.tsx",
+      "components/summary-detective-celebration.tsx",
+      "game/loop/LoopSummaryCelebration.tsx"],
+  };
   const check = (spec: string | null, dynamic: boolean, what: string, node?: ts.Node) => {
     if (spec === null) {
       if (node && !provablyNonPair(node)) {
@@ -147,12 +205,45 @@ export function pairImportScan(rel: string, src: string): { violations: string[]
     if (spec.includes("pair-film") && rel !== "components/ui/pair-host.tsx") {
       violations.push(`${rel}: pair-film ${what} "${spec}" outside pair-host (dark network)`);
     }
+    if (/\.test\.(ts|tsx|js|jsx|mjs|cjs)$/.test(spec.split(/[?#]/)[0])) {
+      violations.push(`${rel}: production import of test module "${spec}"`);
+      return;
+    }
+    const adjacent = Object.keys(pairAdjacent).find((name) =>
+      new RegExp(`(^|/)${name.replace(".", "\\.")}(\\.(ts|tsx|js|jsx|mjs|cjs|mts|cts))?$`)
+        .test(spec.split(/[?#]/)[0]));
+    if (adjacent && !pairAdjacent[adjacent].includes(rel)) {
+      violations.push(`${rel}: pair-adjacent ${what} "${spec}" outside allowlisted wiring`);
+      return;
+    }
     const pair = pairSpecifier(spec);
     if (!pair) return;
     if (!dynamic) violations.push(`${rel}: static pair import "${spec}" (dark chunk)`);
     else if (allowed.get(rel) !== pair) violations.push(`${rel}: non-allowlisted pair import "${spec}"`);
     else lazy += 1;
   };
+  // Aliased require (TD-04.6 item d): const r = require,
+  // const r = module.require, const { require: r } = module.
+  const requireAliases = new Set<string>();
+  const collectAliases = (node: ts.Node): void => {
+    if (ts.isVariableDeclaration(node) && node.initializer) {
+      const init = node.initializer;
+      const isRequireValue = (ts.isIdentifier(init) && init.text === "require")
+        || (ts.isPropertyAccessExpression(init) && init.name.text === "require"
+          && ts.isIdentifier(init.expression) && init.expression.text === "module");
+      if (isRequireValue && ts.isIdentifier(node.name)) requireAliases.add(node.name.text);
+      if (ts.isObjectBindingPattern(node.name)
+        && ts.isIdentifier(init) && init.text === "module") {
+        for (const el of node.name.elements) {
+          if (el.propertyName?.getText() === "require" && ts.isIdentifier(el.name)) {
+            requireAliases.add(el.name.text);
+          }
+        }
+      }
+    }
+    ts.forEachChild(node, collectAliases);
+  };
+  collectAliases(file);
   const visit = (node: ts.Node): void => {
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer
       && ts.isVariableDeclarationList(node.parent)
@@ -190,11 +281,49 @@ export function pairImportScan(rel: string, src: string): { violations: string[]
           && node.exportClause.elements.length > 0
           && node.exportClause.elements.every((e) => e.isTypeOnly));
       if (!typeOnly) check(node.moduleSpecifier.text, false, "re-export");
+    } else if (ts.isImportEqualsDeclaration(node)
+      && ts.isExternalModuleReference(node.moduleReference)) {
+      // import x = require("...") (TD-04.6 item d).
+      const spec = evaluate(node.moduleReference.expression);
+      check(spec, false, "import-equals", node.moduleReference.expression);
     } else if (ts.isCallExpression(node)) {
       const isImport = node.expression.kind === ts.SyntaxKind.ImportKeyword;
-      const isRequire = ts.isIdentifier(node.expression) && node.expression.text === "require";
-      if ((isImport || isRequire) && node.arguments.length > 0) {
+      const callee = node.expression;
+      const calleeName = ts.isIdentifier(callee) ? callee.text
+        : ts.isPropertyAccessExpression(callee) ? callee.name.text : "";
+      const isRequire = ts.isIdentifier(callee)
+        && (callee.text === "require" || requireAliases.has(callee.text));
+      const isModuleRequire = ts.isPropertyAccessExpression(callee)
+        && callee.name.text === "require"
+        && ts.isIdentifier(callee.expression) && callee.expression.text === "module";
+      if ((isImport || isRequire || isModuleRequire) && node.arguments.length > 0) {
         check(evaluate(node.arguments[0]), isImport, isImport ? "dynamic import" : "require", node.arguments[0]);
+      }
+      // Non-import loaders (TD-04.6 items b/d): no legitimate use
+      // in src today, so each fails closed wherever it appears —
+      // a Worker/importScripts/eval/Function/blob URL can load
+      // pair code the import scan cannot see.
+      const folded = evaluate(node);
+      if (folded !== null && folded.includes("pair-film")
+        && rel !== "components/ui/pair-host.tsx") {
+        violations.push(`${rel}: pair-film expression outside pair-host (dark network)`);
+      }
+      if (calleeName === "importScripts" || calleeName === "createRequire"
+        || calleeName === "eval" || calleeName === "Function"
+        || (calleeName === "createObjectURL"
+          && ts.isIdentifier(callee.expression) && callee.expression.text === "URL")) {
+        violations.push(`${rel}: indirect loader ${calleeName}() (fail closed, dark guard)`);
+      }
+    } else if (ts.isNewExpression(node)) {
+      const calleeName = ts.isIdentifier(node.expression) ? node.expression.text : "";
+      if (calleeName === "Worker" || calleeName === "SharedWorker"
+        || calleeName === "Function") {
+        violations.push(`${rel}: indirect loader new ${calleeName}() (fail closed, dark guard)`);
+      }
+    } else if (ts.isTaggedTemplateExpression(node)) {
+      const v = evaluate(node);
+      if (v !== null && v.includes("pair-film") && rel !== "components/ui/pair-host.tsx") {
+        violations.push(`${rel}: pair-film expression outside pair-host (dark network)`);
       }
     } else if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
       if (node.text.includes("pair-film") && rel !== "components/ui/pair-host.tsx") {

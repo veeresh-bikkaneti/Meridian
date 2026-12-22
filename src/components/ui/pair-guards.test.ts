@@ -284,7 +284,9 @@ describe("pair guards", () => {
     const vtt = read("../../../public/assets/detective/pair-film.vtt");
     const cues = [...vtt.matchAll(/(\d+):(\d+\.\d+) --> (\d+):(\d+\.\d+)/g)]
       .map((m) => [Number(m[1]) * 60 + Number(m[2]), Number(m[3]) * 60 + Number(m[4])] as const);
-    assert.ok(cues.length >= 5);
+    assert.equal(cues.length, 5, "caption cue count pinned");
+    assert.equal(cues[0][0], 0, "first caption cue starts at 0.000");
+    assert.equal(cues[cues.length - 1][1], 32.8, "last caption cue ends at 32.800");
     for (let i = 1; i < cues.length; i++) {
       assert.ok(cues[i][0] - cues[i - 1][1] <= 0.4 + 1e-9, `caption gap before cue ${i}`);
     }

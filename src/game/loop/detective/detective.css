@@ -680,7 +680,7 @@
 [data-testid="pair-strip"] { pointer-events: none; }
 [data-testid="pair-strip"] button { pointer-events: auto; }
 .pair-host-figure-btn { background: none; border: 0; padding: 0; cursor: pointer; min-width: 44px; min-height: 44px; }
-.pair-host:focus, .pair-host-figure-btn:focus-visible, .pair-host-hear:focus-visible, .pair-film-overlay input:focus-visible, .pair-film-transcript summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.pair-host:focus, .pair-host-figure-btn:focus-visible, .pair-host-hear:focus-visible, .pair-film-overlay input:focus-visible, .pair-film-transcript summary:focus-visible, .pair-host-film:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .pair-host-hear { border: 2px solid currentColor; background: transparent; color: inherit; }
 
 /* Watson dock spot: right of Holmes (12 + 70 + 8). */
