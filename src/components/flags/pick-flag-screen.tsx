@@ -38,17 +38,8 @@ import {
 } from "@/game/flags/pick-flag";
 import { getStorageItem, setStorageItem } from "@/platform/storage/browser-storage";
 import { STORAGE_KEYS } from "@/platform/storage/keys";
-import { flagsPairMoment, PAIR_SCRIPTS } from "@/game/loop/detective/pair-scripts";
-import { claimVoice } from "@/game/audio/voice-channel";
-import { isSoundEnabled } from "@/game/audio/sfx";
-import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile/read-aloud-pref";
-import type { PairHostDeps } from "@/components/ui/pair-host-line";
-const PAIR_HOST_DEPS: PairHostDeps = {
-  scripts: PAIR_SCRIPTS,
-  claimVoice,
-  isSoundEnabled,
-  prefAllowsAuto: () => shouldAutoPlayReadAloud(getReadAloudPref(), true, isSoundEnabled()),
-};
+import { flagsPairMoment } from "@/game/loop/detective/pair-scripts";
+import { PAIR_HOST_DEPS } from "@/hooks/pair-host-deps";
 import { isEnabled, loadFlags } from "@/lib/flags";
 
 export function PickFlagScreen({

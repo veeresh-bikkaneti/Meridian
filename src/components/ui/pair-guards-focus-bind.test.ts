@@ -80,7 +80,7 @@ export function makeBind(ctx: FocusCtx) {
       const tokens = v.split(/[\t\n\f\r ]+/).filter(Boolean);
       return tokens.includes("pair-host") && tokens.every((t) => hostClasses.has(t));
     });
-    return ref !== null && ts.isIdentifier(ref) && ref.text === "hostRef"
+    return ref !== null && ts.isIdentifier(ref) && (ref.text === "hostRef" || ref.text === "hostCallbackRef")
       && literal("role") === "group"
       && literal("aria-label") === "Holmes and Watson"
       && tab !== null && ts.isPrefixUnaryExpression(tab)

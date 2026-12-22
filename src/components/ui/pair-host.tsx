@@ -131,6 +131,14 @@ export function PairHost({ deps, surface, moment, questionText, speakKey, autoSp
   // Focus restore if the host unmounts while the film is open:
   // remember where focus was before Watch opened the modal.
   const preFilmFocusRef = useRef<HTMLElement | null>(null);
+  // Host element captured while mounted: refs are detached before
+  // passive cleanups run on unmount, so hostRef.current is null in
+  // the unmount-while-open cleanup below.
+  const hostElRef = useRef<HTMLDivElement | null>(null);
+  const hostCallbackRef = useCallback((el: HTMLDivElement | null) => {
+    hostRef.current = el;
+    if (el) hostElRef.current = el;
+  }, []);
   const filmOpenRef = useRef(false);
   filmOpenRef.current = filmOpen;
   const closeFilm = useCallback(() => {
@@ -187,7 +195,11 @@ export function PairHost({ deps, surface, moment, questionText, speakKey, autoSp
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
     document.addEventListener("keydown", onKey, true);
-    return () => { document.removeEventListener("keydown", onKey, true); for (const el of inerted) el.removeAttribute("inert"); inertedRef.current = []; };
+    // Un-inert is owned by closeFilm (close) and the
+    // unmount-while-open cleanup (unmount), not here: this
+    // cleanup also runs on unmount, before focus restore, and
+    // would mask a broken unmount un-inert.
+    return () => { document.removeEventListener("keydown", onKey, true); };
   }, [filmOpen, closeFilm]);
   // Unmount-while-open: never strand focus in a removed subtree
   // or leave the background inert. Restore focus to the element
@@ -200,13 +212,13 @@ export function PairHost({ deps, surface, moment, questionText, speakKey, autoSp
     filmClaimRef.current?.release();
     filmClaimRef.current = null;
     const target = preFilmFocusRef.current;
-    if (target && target.isConnected && !hostRef.current?.contains(target)) {
+    if (target && target.isConnected && !hostElRef.current?.contains(target)) {
       target.focus();
       return;
     }
     // Focus was on Watch (inside the host): hand it to the next
     // focusable element after the host instead of dropping to body.
-    const host = hostRef.current;
+    const host = hostElRef.current;
     if (!host) return;
     const focusable = [...document.querySelectorAll<HTMLElement>(
       "button:not([disabled]), [href], input:not([disabled]), summary, [tabindex]:not([tabindex='-1'])",
@@ -358,7 +370,7 @@ export function PairHost({ deps, surface, moment, questionText, speakKey, autoSp
   if (!pairOn) return null;
   return (
     <div
-      ref={hostRef}
+      ref={hostCallbackRef}
       role="group"
       tabIndex={-1}
       aria-label="Holmes and Watson"

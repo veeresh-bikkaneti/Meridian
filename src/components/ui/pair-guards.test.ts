@@ -247,10 +247,17 @@ describe("pair guards", () => {
     assert.ok(!/from\s+["'][^"']*game\//.test(read("./pair-host-line.ts")),
       "pair-host-line imports no game code (no transitive cycle)");
     assert.ok(host.includes("deps.prefAllowsAuto()"), "read-aloud pref honoured via deps");
+    // Shared wiring lives once in src/hooks/pair-host-deps.ts
+    // (shared-ui; both feature areas may import it).
+    const wiring = read("../../hooks/pair-host-deps.ts");
+    assert.ok(wiring.includes("shouldAutoPlayReadAloud(getReadAloudPref(), true, isSoundEnabled())"),
+      "shared wiring honours read-aloud pref");
+    assert.ok(wiring.includes("scripts: PAIR_SCRIPTS") && wiring.includes("claimVoice"),
+      "shared wiring composes catalogue + voice claim");
     for (const caller of ["../play-loaded.tsx", "../flags/pick-flag-screen.tsx"]) {
       const src = read(caller);
-      assert.ok(src.includes("shouldAutoPlayReadAloud(getReadAloudPref(), true, isSoundEnabled())"),
-        `${caller}: wires read-aloud pref into PairHost deps`);
+      assert.ok(src.includes('from "@/hooks/pair-host-deps"'),
+        `${caller}: imports shared PairHost deps`);
       assert.ok(src.includes("deps={PAIR_HOST_DEPS}"), `${caller}: passes deps to PairHost`);
     }
     assert.ok(host.includes("if (!claimRef.current) return;"), "cleanup only stops held claim");

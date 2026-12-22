@@ -89,16 +89,8 @@ const PairHost = lazy(() =>
   import("@/components/ui/pair-host").then((m) => ({ default: m.PairHost })),
 );
 import { RunSummaryCard } from "./run-summary";
-import { expeditionPairMoment, PAIR_SCRIPTS } from "@/game/loop/detective/pair-scripts";
-import { claimVoice } from "@/game/audio/voice-channel";
-import { getReadAloudPref, shouldAutoPlayReadAloud } from "@/game/age-profile/read-aloud-pref";
-import type { PairHostDeps } from "@/components/ui/pair-host-line";
-const PAIR_HOST_DEPS: PairHostDeps = {
-  scripts: PAIR_SCRIPTS,
-  claimVoice,
-  isSoundEnabled,
-  prefAllowsAuto: () => shouldAutoPlayReadAloud(getReadAloudPref(), true, isSoundEnabled()),
-};
+import { expeditionPairMoment } from "@/game/loop/detective/pair-scripts";
+import { PAIR_HOST_DEPS } from "@/hooks/pair-host-deps";
 import { ShareButton } from "./ui/share-button";
 import { ReviewComplete } from "./review-complete";
 import { ClearedCelebrationDialog, type ClearedInfo } from "./cleared-celebration";

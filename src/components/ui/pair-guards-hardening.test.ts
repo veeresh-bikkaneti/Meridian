@@ -86,11 +86,9 @@ describe("pair guards hardening (TD-04.6)", () => {
       "video keeps focus ring but no Tab stop");
     assert.ok(host.includes("aria-expanded={filmOpen ? undefined : false}"),
       "Watch does not advertise aria-expanded while inert");
-    assert.ok(host.includes("filmOpenRef.current"),
-      "unmount-while-open cleanup exists");
-    assert.ok(host.includes("preFilmFocusRef"),
-      "unmount-while-open restores pre-film focus");
-    assert.ok(host.includes('el.removeAttribute("inert")'),
-      "unmount-while-open un-inerts background");
+    // Unmount-while-open focus/inert is behavioural, not string
+    // pins: pair-host.test.ts renders PairHost, opens the film,
+    // unmounts, and asserts focus landing + inert cleared
+    // (mutation-proved against focus/fallback/un-inert removal).
   });
 });

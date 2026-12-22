@@ -37,6 +37,21 @@ describe("pair guards dark payload", () => {
       assert.ok(!/@import[^;]*pair|url\s*\([^)]*pair/i.test(src), `${rel}: pair @import/url pull`);
       assert.ok(!/<script[^>]+src\s*=[^>]*pair/i.test(src), `${rel}: pair script src pull`);
     };
+    // Sabotage fixtures (nit): uppercase/escaped shapes must
+    // bite on CSS/HTML surfaces, legal neighbours stay green.
+    for (const evil of [
+      '@IMPORT "pair-host.css";',
+      '@import "\\70 air-host.css";',
+      '.x { background: URL(pair-film.mp4); }',
+      '.x { background: url(\\70 air-film.mp4); }',
+      '<SCRIPT SRC="pair-host.js"></SCRIPT>',
+      '<script src="\\70 air-host.js"></script>',
+      'pair-film.MP4',
+    ]) {
+      assert.throws(() => scanTextSurface("evil.css", evil), evil);
+    }
+    scanTextSurface("ok.css", '@import "other.css"; .x { background: url(other.png); }');
+    scanTextSurface("ok.html", '<script src="app.js"></script>');
     let lazySeen = 0;
     for (const rel of readdirSync(srcRoot, { recursive: true }) as string[]) {
       if (/\.(css|html|htm)$/.test(rel)) {
@@ -105,6 +120,9 @@ describe("pair guards dark payload", () => {
     // Network surface: pair stylesheet pulls nothing, mount files
     // never fetch/preload pair assets, film itself preload=none.
     assert.ok(!/@import|url\s*\(/i.test(decodeEscapes(css)), "detective.css: no @import/url() network pull");
+    for (const evil of ['@IMPORT "x.css";', "@\\69 mport \"x.css\";", ".x{background:URL(x.png)}", ".x{background:u\\72 l(x.png)}"]) {
+      assert.ok(/@import|url\s*\(/i.test(decodeEscapes(evil)), `shipped-css scan bites: ${evil}`);
+    }
     for (const [name, src] of [["play-loaded", read("../play-loaded.tsx")], ["pick-flag", flags], ["subject", subject]] as const) {
       assert.ok(!/(fetch\s*\(|new Image|rel=["'](preload|prefetch))[^;]*pair/.test(src),
         `${name}: no fetch/preload of pair assets flag-off`);
