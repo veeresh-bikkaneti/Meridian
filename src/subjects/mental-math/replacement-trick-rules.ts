@@ -52,6 +52,7 @@ export function misconceptionAnswer(
       if (digits.length !== 2) throw new Error("middle-multiplied is a two-digit slip");
       return Number(`${digits[0]}${digits[0] * digits[1]}${digits[1]}`);
     }
+    if (slug === "middle-off-by-one") return a * 10 + a - 10;
     if (slug === "carry-dropped") {
       const sums = digits.slice(1).map((d, i) => (digits[i] + d) % 10);
       return Number([digits[0], ...sums, digits[digits.length - 1]].join(""));
@@ -66,6 +67,7 @@ export function misconceptionAnswer(
     const front = Math.floor(a / 10);
     if (slug === "same-digit") return front * front * 100 + 25;
     if (slug === "tail-short") return front * (front + 1) * 10 + 5;
+    if (slug === "neighbour-skipped") return front * (front + 2) * 100 + 25;
   }
   throw new Error(`unknown misconception ${kind}/${slug}`);
 }

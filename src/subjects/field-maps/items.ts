@@ -132,7 +132,7 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: the real length of a trail drawn on a quad"],
     answer: {
       prompt: "On a USGS topographic map at 1:24,000, how many feet on the ground is 3 inches on the map?",
-      choices: ["6,000 feet", "2,000 feet", "24,000 feet"],
+      choices: ["6,000 feet", "4,000 feet", "2,000 feet", "24,000 feet"],
       correct: "6,000 feet",
       value: 6000,
       derivation:
@@ -154,7 +154,7 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "Set the needle to the landmark, measured clockwise from north. Which azimuth is that heading?",
-      choices: ["120", "300", "60"],
+      choices: ["240", "120", "300", "60"],
       correct: "120",
       value: 120,
       derivation:
@@ -175,7 +175,7 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     useElsewhere: ["math: adding a half turn on a 360-degree circle"],
     answer: {
       prompt: "You walked on an azimuth of 270 degrees. What is the back-azimuth?",
-      choices: ["90", "180", "270"],
+      choices: ["270", "0", "90", "180"],
       correct: "90",
       value: 90,
       derivation:
@@ -196,13 +196,13 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     useElsewhere: ["physics: the rise in a slope, read off the map"],
     answer: {
       prompt: "You start on the 860-foot contour and stop on the 1,100-foot contour. How many feet did you gain?",
-      choices: ["240 feet", "40 feet", "860 feet"],
+      choices: ["40 feet", "200 feet", "860 feet", "240 feet"],
       correct: "240 feet",
       value: 240,
       derivation: "The climb is 1,100 feet minus 860 feet, which is 240 feet.",
       followUp: {
         prompt: "The contour interval on that map is 40 feet. How many contour steps is the climb?",
-        choices: ["6", "40", "240"],
+        choices: ["6", "5", "40", "240"],
         correct: "6",
         value: 6,
         derivation: "240 feet of gain divided by a 40-foot interval is 6 steps.",
@@ -223,7 +223,7 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: which way a stream runs between the height lines"],
     answer: {
       prompt: "Contour lines bend into a V where they cross a stream. Which way does the V point?",
-      choices: ["Upstream", "Downstream", "Straight across the slope"],
+      choices: ["Toward the nearest ridge", "Upstream", "Downstream", "Straight across the slope"],
       correct: "Upstream",
       derivation:
         "Where contours meet a stream they turn upstream, cross, and come back, so the V points upstream.",
@@ -243,7 +243,7 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     useElsewhere: ["math: a count times the length of one step you already measured"],
     answer: {
       prompt: "On level ground, one of your paces is 2.5 feet. You count 40 paces. How many feet did you walk?",
-      choices: ["100 feet", "42.5 feet", "80 feet"],
+      choices: ["80 feet", "90 feet", "100 feet", "42.5 feet"],
       correct: "100 feet",
       value: 100,
       derivation:
@@ -267,14 +267,14 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     useElsewhere: ["math: exact factors, with rounding only at the end"],
     answer: {
       prompt: "How many hectares is 1 acre? Round to four decimal places.",
-      choices: ["0.4047 hectares", "4.047 hectares", "1 hectare"],
+      choices: ["4.047 hectares", "2.471 hectares", "1 hectare", "0.4047 hectares"],
       correct: "0.4047 hectares",
       value: 0.4047,
       derivation:
         "One acre is 0.40468564224 hectare exactly. Rounded half away from zero to four decimal places, that is 0.4047 hectares.",
       followUp: {
         prompt: "A stream thermometer reads 68 degrees Fahrenheit. What is that in degrees Celsius?",
-        choices: ["20", "68", "32"],
+        choices: ["20", "36", "68", "32"],
         correct: "20",
         value: 20,
         derivation: "Celsius is (Fahrenheit minus 32) divided by 1.8. (68 − 32) / 1.8 is 20.",
@@ -296,7 +296,7 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "Two neighboring contours differ by 40 feet of elevation. The horizontal distance between them on the ground is 200 feet. What is the slope percent?",
-      choices: ["20", "40", "5"],
+      choices: ["10", "20", "40", "5"],
       correct: "20",
       value: 20,
       derivation:
@@ -320,14 +320,14 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: reporting a mapped trail in meters"],
     answer: {
       prompt: "A trail is 2 inches long on a 1:24,000 map. How many meters is that on the ground?",
-      choices: ["1,219.2 meters", "4,000 meters", "2,000 meters"],
+      choices: ["2,000 meters", "609.6 meters", "1,219.2 meters", "4,000 meters"],
       correct: "1,219.2 meters",
       value: 1219.2,
       derivation:
         "Two inches at 1:24,000 is 4,000 feet on the ground. Times 0.3048 meters per foot, that is 1,219.2 meters.",
       followUp: {
         prompt: "The same walk is signed as 2 miles by the road. How many kilometers is 2 miles?",
-        choices: ["3.2187 kilometers", "2 kilometers", "1.6093 kilometers"],
+        choices: ["2 kilometers", "4.828 kilometers", "1.6093 kilometers", "3.2187 kilometers"],
         correct: "3.2187 kilometers",
         value: 3.2187,
         derivation:
@@ -349,13 +349,13 @@ export const FIELD_MAPS_RECORDS: SubjectItem[] = [
     useElsewhere: ["math: a land unit that converts to feet by a fixed factor"],
     answer: {
       prompt: "How many feet are in 4 chains?",
-      choices: ["264 feet", "66 feet", "80 feet"],
+      choices: ["264 feet", "198 feet", "66 feet", "80 feet"],
       correct: "264 feet",
       value: 264,
       derivation: "One surveyor's chain is 66 feet, so 4 chains are 264 feet.",
       followUp: {
         prompt: "How many feet are in 80 chains?",
-        choices: ["5,280 feet", "80 feet", "660 feet"],
+        choices: ["2,640 feet", "5,280 feet", "80 feet", "660 feet"],
         correct: "5,280 feet",
         value: 5280,
         derivation:

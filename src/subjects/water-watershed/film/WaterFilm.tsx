@@ -21,6 +21,37 @@
  * entry.
  */
 import "./film.css";
+import { FieldPlate } from "../../kit/FieldPlate.tsx";
+import dividePlate from "./plates/watershed-divide.webp";
+import rainPathPlate from "./plates/rain-path.webp";
+import streamOrderFirstPlate from "./plates/stream-order-first.webp";
+import cloudyPlate from "./plates/cloudy.webp";
+import detectiveField from "./plates/detective-field.webp";
+import detectiveRoadPlate from "./plates/detective-road.webp";
+import streamOrderUnequalPlate from "./plates/stream-order-unequal.webp";
+import streamOrderThreeLevelPlate from "./plates/stream-order-three-level.webp";
+import twoOutletsPlate from "./plates/two-outlets.webp";
+import phPlate from "./plates/ph.webp";
+import oxygenPlate from "./plates/oxygen.webp";
+import detectiveConstructionPlate from "./plates/detective-construction.webp";
+import detentionPlate from "./plates/detention.webp";
+import bufferPlate from "./plates/buffer.webp";
+const PLATES: Record<string, string> = {
+  "water-watershed:watershed:divide": dividePlate,
+  "water-watershed:watershed:rain-path": rainPathPlate,
+  "water-watershed:stream-order:first": streamOrderFirstPlate,
+  "water-watershed:readings:cloudy": cloudyPlate,
+  "water-watershed:detective:field": detectiveField,
+  "water-watershed:detective:road": detectiveRoadPlate,
+  "water-watershed:stream-order:unequal": streamOrderUnequalPlate,
+  "water-watershed:stream-order:three-level": streamOrderThreeLevelPlate,
+  "water-watershed:watershed:two-outlets": twoOutletsPlate,
+  "water-watershed:readings:ph": phPlate,
+  "water-watershed:readings:oxygen": oxygenPlate,
+  "water-watershed:detective:construction": detectiveConstructionPlate,
+  "water-watershed:stewardship:detention": detentionPlate,
+  "water-watershed:stewardship:buffer": bufferPlate,
+};
 import type { WaterFilmDescription } from "../scenes.ts";
 
 const INK = "#22303c";
@@ -160,12 +191,22 @@ export function WaterFilm({
   description,
   phase,
   reduced,
+  itemId,
 }: {
   description: WaterFilmDescription;
   phase: "setup" | "solved";
   reduced: boolean;
+  itemId?: string;
 }): React.ReactElement {
   const label = phase === "solved" ? description.labelSolved : description.labelSetup;
+  const plate = itemId ? PLATES[itemId] : undefined;
+  if (plate) {
+    return (
+      <FieldPlate src={plate} labelSetup={description.labelSetup}
+        labelSolved={description.labelSolved} phase={phase}
+        reduced={reduced} classPrefix="ww" />
+    );
+  }
   const className = `ww-film${phase === "solved" ? " ww-solved" : ""}${reduced ? " ww-reduced" : ""}`;
   return (
     <svg viewBox="0 0 320 190" role="img" aria-label={label} className={className}>

@@ -33,6 +33,8 @@ import type { SubjectCaseConfig } from "../kit/types.ts";
 import { itemsForGroup } from "./items";
 import { answerFor } from "./answers";
 import { TicketStage } from "./stage/TicketStage";
+import { clueSceneFor } from "./scenes";
+import { MentalMathFilm } from "./film/MentalMathFilm";
 
 const TICKET_TO_TWELVE = "mental-math:tricks:ticket-to-twelve";
 
@@ -42,6 +44,12 @@ const mentalMathCaseConfig: SubjectCaseConfig = {
   itemsForGroup,
   answerFor,
   loseReveal: () => false,
+  scene: (item, phase, reduced, band) => {
+    if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;
+    const description = clueSceneFor(item.id);
+    if (!description) return null;
+    return <MentalMathFilm key={item.id} description={description} itemId={item.id} phase={phase} reduced={reduced} />;
+  },
   stage: (item, ctx) =>
     item.id === TICKET_TO_TWELVE
       ? createElement(TicketStage, {

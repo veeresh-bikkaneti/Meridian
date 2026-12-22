@@ -4726,7 +4726,7 @@
       "story": "edge-builds",
       "title": "edge: seat registry and issues/sub-issues migration",
       "lane": "tech-debt",
-      "col": "In progress",
+      "col": "Backlog",
       "phase": null,
       "prompt": null,
       "owner": "edge",
@@ -4739,21 +4739,11 @@
         "edge-builds.build-board"
       ],
       "blockedBy": null,
-      "gate": "Ready for review only: third-party [review] APPROVE + blackbox pass + council clear on exact head, CI terminal green; merge is owner word. Data waiver/backfill (lane/agent) is owner decision before merge.",
-      "prs": [
-        {
-          "number": 839,
-          "role": "closes",
-          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/839"
-        }
-      ],
-      "issues": [
-        773
-      ],
-      "branches": [
-        "feat/td223-live-kanban"
-      ],
-      "evidence": "Claimed edge, owner-approved 2026-12-20 pilot+labels+snapshot, live GitHub API contract ordered. Migration 26 stories/115 tasks to issues/sub-issues (#770-#774 pilot reconciled). PR #839 draft C:Edge curing opera rounds; card flips Done only when #839 merges.",
+      "gate": "Owner word on the registry shape before code.",
+      "prs": [],
+      "issues": [],
+      "branches": [],
+      "evidence": "Follow-up from project board phase 1: checked-in seat registry for every approved agent and story-to-issue / task-to-sub-issue migration preserving the project-board mapping. Also carded from phase-1 review: panel DOM weight — collapse, paginate or virtualise it without losing the move checker.",
       "v1": {
         "index": 85,
         "id": "seat-registry",
