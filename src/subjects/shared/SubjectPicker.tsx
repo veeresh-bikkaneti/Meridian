@@ -105,6 +105,7 @@ import { WhyLearnDrift } from "./WhyLearnDrift";
 import { WhyLearnWorld } from "./WhyLearnWorld";
 import { GkGlobeOverlay } from "./GkGlobeOverlay";
 import { MentalMathRiddle } from "./MentalMathRiddle";
+import { HearExpert } from "./HearExpert";
 
 /** Entrance cascade for the cards (the approved mock's uneven
  *  stagger on the shared atlas-rise), by row index. */
@@ -134,6 +135,11 @@ const SUBJECT_ONE_LINERS: Record<string, string> = {
   // on the way.") lives at the render site, picked by row state —
   // a released card must not promise what it already delivers.
   journals: "Field notes from real places",
+  "soil-lab": "Dig into layers under your feet",
+  "water-watershed": "Follow a drop to the stream",
+  "forest-cruiser": "Read a forest like a map",
+  wildlife: "Tracks, feathers and clues",
+  "field-maps": "Compass, map, find your way",
 };
 
 export default function SubjectPicker({
@@ -562,6 +568,7 @@ export default function SubjectPicker({
                   tap-to-hear works — while the card is still a
                   disabled "Coming soon" row, and after the flip. */}
               {row.id === "mental-math" ? <MentalMathRiddle /> : null}
+              <HearExpert subjectId={row.id} />
               {/* Per-stream Start over (Slice 3): a sibling of the
                   card's open button, never nested inside it, in an
                   in-flow action row at the card's foot — the old
