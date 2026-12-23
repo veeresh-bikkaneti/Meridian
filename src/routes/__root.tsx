@@ -113,7 +113,10 @@ function PwaUpdateToast() {
     });
   };
   return (
-    <div className="mx-4 mt-4 flex max-w-md items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4 text-sm text-fg shadow-lg sm:mx-auto" data-testid="pwa-update-banner">
+    <div
+      className="relative z-[1] mx-4 mt-4 flex max-w-md items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4 text-sm text-fg shadow-lg sm:mx-auto"
+      data-testid="pwa-update-banner"
+    >
       <p role="status">
         {deferred
           ? "This update will install as soon as this game ends."

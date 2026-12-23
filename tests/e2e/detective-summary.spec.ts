@@ -91,23 +91,6 @@ async function cardTotal(page: Page): Promise<string> {
   return (await el.textContent())?.trim() ?? "";
 }
 
-/** Sample the celebration's step attribute until it settles and the
- * yield releases (data-celebration removed). Returns the observed
- * step sequence in order, deduplicated. */
-async function observeSteps(page: Page): Promise<string[]> {
-  const frame = page.getByTestId("summary-detective-celebration");
-  const seen: string[] = [];
-  const deadline = Date.now() + 30_000;
-  while (Date.now() < deadline) {
-    const step = await frame.getAttribute("data-step");
-    if (step && seen[seen.length - 1] !== step) seen.push(step);
-    const yielding = await frame.getAttribute("data-celebration");
-    if (step === "settle" && yielding === null) break;
-    await page.waitForTimeout(100);
-  }
-  return seen;
-}
-
 async function expectCelebration(
   page: Page,
   audioRequests: string[],
@@ -123,16 +106,10 @@ async function expectCelebration(
   await expect(page.getByTestId("detective-host")).toHaveCount(0);
   await expect(page.getByTestId("detective-station")).toHaveCount(0);
   await expect(page.getByTestId("detective-celebrate")).toHaveCount(0);
-  await expect(frame.locator("[data-detective]")).toHaveCount(2);
-
-  // The choreography walks the shipped dwell chain in order.
-  const steps = await observeSteps(page);
-  const order = ["jump", "high-five", "clap", "settle"];
-  const indices = ["high-five", "clap", "settle"].map((s) => steps.indexOf(s));
-  expect(indices.every((i) => i >= 0)).toBe(true);
-  expect(indices).toEqual([...indices].sort((a, b) => a - b));
-  expect(steps[steps.length - 1]).toBe("settle");
-  expect(order).toContain(steps[0]);
+  // The finished dialogue clip with its exact caption.
+  await expect(frame.getByTestId("pair-clip")).toHaveAttribute("data-clip", "finished");
+  await expect(frame.getByTestId("pair-clip-caption")).toHaveText("Case solved. Well done!");
+  await expect(frame.locator("video")).toHaveCount(1);
 
   // The frame's total IS the card's total, and the per-edition split
   // for the played edition is in the frame too.
@@ -145,20 +122,15 @@ async function expectCelebration(
     editionLabel,
   );
 
-  // Path 2 speech: exactly one request for the fixed celebration
-  // line, and it played (the recorder saw it).
-  await expect
-    .poll(
-      () =>
-        audioRequests.filter((u) => u.includes("fixed/score-celebration.mp3"))
-          .length,
-      { timeout: 20_000 },
-    )
-    .toBe(1);
+  // Clip dialogue replaces the fixed celebration line: no
+  // score-celebration audio is requested or played.
+  expect(
+    audioRequests.filter((u) => u.includes("fixed/score-celebration.mp3")),
+  ).toEqual([]);
   const plays = await detectivePlays(page);
   expect(
-    plays.filter((u) => u.includes("fixed/score-celebration.mp3")).length,
-  ).toBe(1);
+    plays.filter((u) => u.includes("fixed/score-celebration.mp3")),
+  ).toEqual([]);
   expect(await watchdogSeeks(page)).toBe(0);
 }
 
