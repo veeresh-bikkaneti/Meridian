@@ -354,6 +354,7 @@ describe("loadSnapshot (schema v2)", () => {
         "firefox-builds.claim-775": "TD-24.2",
         "firefox-builds.claim-913": "TD-24.3",
         "firefox-builds.claim-bench-behind": "TD-24.4",
+        "range-builds.claim-05-range": "TD-25.1",
         "envirothon-scale.prompt-01-soil": "FW-11.1",
         "envirothon-scale.prompt-02-water": "FW-11.2",
         "envirothon-scale.prompt-03-forest": "FW-11.3",

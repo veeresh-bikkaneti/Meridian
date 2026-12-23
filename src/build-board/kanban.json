@@ -629,11 +629,13 @@
       "phase": null,
       "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the seat prefix and owner, so build ownership is visible on /kanban and /board. Claim story registers the range seat for the board rules (claim-before-build); seat identity/label lives on its PR, repo files name the role only (provenance).",
       "prompts": [],
-      "subtasks": [],
+      "subtasks": [
+        "range-builds.claim-05-range"
+      ],
       "rollup": {
-        "col": "Backlog",
+        "col": "In progress",
         "done": 0,
-        "total": 0
+        "total": 1
       }
     },
     {
@@ -5157,6 +5159,35 @@
         "index": 89,
         "id": "firefox-claim-bench-behind",
         "title": "firefox: bench behind the pair, mugs deleted (standing clear)",
+        "dep": ""
+      }
+    },
+    {
+      "id": "range-builds.claim-05-range",
+      "num": "TD-25.1",
+      "story": "range-builds",
+      "title": "range: build Envirothon prompt 05 Range station (FW-11.5)",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": "05",
+      "owner": "range",
+      "owns": [
+        "src/subjects/range/"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": "[range] building (scrum pick/own transparency); seat label on its PR.",
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: third-party review APPROVE on exact head + blackbox/visual + CI green; merge is owner word. Dark until educator sign-off.",
+      "prs": [],
+      "issues": [],
+      "branches": [],
+      "evidence": "Claim card registering the range seat (board-rules claim-before-build), added 2026-12-22 curing #964 CI: FW-11.5 Active without a registered owner seat. Repo files name the role only (provenance).",
+      "v1": {
+        "index": 97,
+        "id": "range-claim-05",
+        "title": "range: build Envirothon prompt 05 Range station (FW-11.5)",
         "dep": ""
       }
     },
