@@ -64,10 +64,10 @@ test("backlog default collapsed, expand to stories then tasks, collapse all", as
   await expect(epics.first().locator(".lb-roll")).toContainText(/stories closed · tasks \d+\/\d+/);
   await page.getByRole("button", { name: "Stories", exact: true }).click();
   await expect(page.locator('[data-testid="story-row"]')).toHaveCount(STORIES.length);
-  await expect(page.locator('[data-testid="task-card"]')).toHaveCount(0);
+  await expect(page.locator('#lb-panel-0 [data-testid="task-card"]')).toHaveCount(0);
   await page.getByRole("button", { name: "Tasks", exact: true }).click();
-  await expect(page.locator('[data-testid="task-card"]').first()).toBeVisible();
-  await expect(page.locator('[data-testid="task-card"] .lb-pill').first()).toContainText(/To do|Doing|Done/);
+  await expect(page.locator('#lb-panel-0 [data-testid="task-card"]').first()).toBeVisible();
+  await expect(page.locator('#lb-panel-0 [data-testid="task-card"] .lb-pill').first()).toContainText(/To do|Doing|Done/);
   await page.getByRole("button", { name: "Collapse all" }).click();
   await expect(page.locator('[data-testid="story-row"]')).toHaveCount(0);
   // Per-epic expand works on its own.
@@ -79,9 +79,9 @@ test("story board: four state columns, info-dense cards, annotation counts", asy
   await page.setViewportSize({ width: 1280, height: 800 });
   await openKanban(page);
   await page.getByRole("tab", { name: "Story board" }).click();
-  await expect(page.locator(".lb-col")).toHaveCount(4);
+  await expect(page.locator("#lb-panel-1 .lb-col")).toHaveCount(4);
   for (const state of ["New", "Active", "Resolved", "Closed"]) {
-    await expect(page.locator(".lb-colhead", { hasText: state })).toHaveCount(1);
+    await expect(page.locator("#lb-panel-1 .lb-colhead", { hasText: state })).toHaveCount(1);
   }
   await expect(page.locator('[data-testid="story-card"]')).toHaveCount(STORIES.length);
   await expect(page.locator('[data-testid="story-card"] .lb-anno').first()).toContainText(/tasks \d+\/\d+/);
