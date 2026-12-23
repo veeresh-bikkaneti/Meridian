@@ -10,6 +10,7 @@ import {
   clickNextPlace,
   dismissTileOverlayIfPresent,
   openMapGames,
+  seedAgeBand,
 } from "./helpers";
 
 /**
@@ -202,6 +203,96 @@ test("PWA: waiting update shows the toast but never reloads on its own", async (
   await page.getByRole("button", { name: "Later" }).click();
   await expect(updateToast(page)).toBeHidden();
   expect(await loadCount(page)).toBe(loads);
+});
+
+/**
+ * The banner paints above page backdrops and stays tappable. The Home
+ * backdrop is pointer-events-none, so a hit test alone cannot see it
+ * covering the banner; the stacking assert (positioned, z between the
+ * backdrop and the header) is what fails when the lift is removed,
+ * and the hit tests prove the banner and Later receive taps.
+ */
+async function expectBannerPainted(page: import("playwright/test").Page) {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  const readPainted = () =>
+    page.evaluate(() => {
+      const banner = document.querySelector('[data-testid="pwa-update-banner"]');
+      if (!banner) return { found: false };
+      const rect = banner.getBoundingClientRect();
+      const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      const style = getComputedStyle(banner);
+      const later = [...banner.querySelectorAll("button")].find(
+        (b) => b.textContent?.trim() === "Later",
+      );
+      const laterRect = later?.getBoundingClientRect();
+      const laterHit = laterRect
+        ? document.elementFromPoint(
+            laterRect.left + laterRect.width / 2,
+            laterRect.top + laterRect.height / 2,
+          )
+        : null;
+      return {
+        found: true,
+        painted: hit === banner || banner.contains(hit),
+        laterTappable: !!later && (laterHit === later || later.contains(laterHit)),
+        position: style.position,
+        zIndex: Number(style.zIndex),
+        scrollY: window.scrollY,
+      };
+    });
+  await expect.poll(async () => (await readPainted()).painted, { timeout: 15_000 }).toBe(true);
+  const painted = await readPainted();
+  expect(painted.found).toBe(true);
+  expect(painted.painted).toBe(true);
+  expect(painted.laterTappable).toBe(true);
+  expect(painted.position).toBe("relative");
+  expect(painted.zIndex).toBeGreaterThan(0);
+  expect(painted.zIndex).toBeLessThan(30);
+  expect(painted.scrollY).toBe(0);
+  await expect(page.getByRole("button", { name: "Later" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Update now" })).toBeVisible();
+}
+
+test("PWA: waiting update banner is painted on Home, not under the backdrop", async ({
+  page,
+  context,
+}, testInfo) => {
+  test.setTimeout(180_000);
+  await seedAgeBand(context);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(APP_URL);
+  await waitForControlled(page);
+  await triggerWaitingUpdate(page);
+
+  // Home draws a fixed opaque backdrop; the in-flow banner must paint
+  // above it at phone and desktop widths, page at scroll 0.
+  await expectBannerPainted(page);
+  await page.screenshot({ path: testInfo.outputPath("home-390.png") });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expectBannerPainted(page);
+  await page.screenshot({ path: testInfo.outputPath("home-1280.png") });
+
+  // The detective game has no such backdrop; the banner stays painted
+  // there at scroll top with the same copy and buttons.
+  await openMapGames(page);
+  await page.getByRole("button", { name: "GeoDetective: Solve a mystery" }).click();
+  await expect(page.getByTestId("loop-screen")).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(updateToast(page)).toBeVisible();
+  await expectBannerPainted(page);
+  await page.screenshot({ path: testInfo.outputPath("detective-top.png") });
+
+  // Root-level banner: painted and tappable on other pages too, and it
+  // waits for the player's tap — navigating never applies or dismisses it.
+  await page.getByRole("button", { name: "Meridian home", exact: true }).click();
+  await page
+    .getByRole("link", { name: /credits/i })
+    .first()
+    .click();
+  await expect(updateToast(page)).toBeVisible({ timeout: 30_000 });
+  await expectBannerPainted(page);
+  await page.screenshot({ path: testInfo.outputPath("credits.png") });
 });
 
 test("PWA: a deploy landing between sessions shows the pill on next boot (FW-09.21)", async ({
