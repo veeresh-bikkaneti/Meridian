@@ -434,7 +434,7 @@
       ],
       "rollup": {
         "col": "In progress",
-        "done": 18,
+        "done": 19,
         "total": 23
       }
     },
@@ -5159,7 +5159,7 @@
       "story": "prod-live",
       "title": "[firefox] FW-09.23 Update pill visible and tappable on Home and every page",
       "lane": "product",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "firefox",
@@ -5171,7 +5171,7 @@
       "ownsNote": null,
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "Ready for review only: opera [review] APPROVE + blackbox on exact head, CI green; merge is owner word.",
+      "gate": "Ready for review only: opera [review] APPROVE + blackbox on exact head, CI green; merge is owner word. Done: #966 merged (b509702b on main).",
       "prs": [
         {
           "number": 966,
@@ -5180,10 +5180,8 @@
         }
       ],
       "issues": [],
-      "branches": [
-        "firefox/pwa-pill-visible-on-home"
-      ],
-      "evidence": "Owner bug 2026-12-22: update pill shows in detective game, hidden on Home. Root banner in flow with no lift sat under Home fixed opaque backdrop (z 0). Fix relative z-1, footer pattern, in flow, waits for tap; wait half is #959. Painted+tappable e2e Home 390/1280, detective, credits; red without lift, green with; unit 42/42; entry 320698/323865."
+      "branches": [],
+      "evidence": "Owner bug 2026-12-22: update pill shows in detective game, hidden on Home. Root banner in flow with no lift sat under Home fixed opaque backdrop (z 0). Fix relative z-1, footer pattern, in flow, waits for tap; wait half is #959. Painted+tappable e2e Home 390/1280, detective, credits; red without lift, green with; unit 42/42; entry 320698/323865. Done sync 2026-12-23: #966 merged to main (b509702b); card moved In progress -> Done so the firefox seat is back at the Active WIP limit alongside TD-24.5 (#963, In progress)."
     }
   ]
 }
