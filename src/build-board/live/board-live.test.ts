@@ -1,7 +1,7 @@
 
 import{test}from"node:test";import assert from"node:assert/strict";
 import{buildStories,wipOver,escapeHtml,parseRefs,developmentFor,pullStateLabel,type Issue,type Pull}from"./board-rules.ts";
-import{parseIssue,parsePull,fetchBoard,parseSnapshot,RateLimitError,ContractError}from"./board-github.ts";
+import{parseIssue,parsePull,fetchBoard,parseSnapshot,reviewStatus,RateLimitError,ContractError}from"./board-github.ts";
 import{dashboard}from"./board-charts.ts";
 const iss=(n:number,labels:string[],o:Partial<Issue>={}):Issue=>({number:n,title:`t${n}`,state:"open",labels,assignees:[],htmlUrl:"https://x",createdAt:"2026-12-01T00:00:00Z",updatedAt:"2026-12-01T00:00:00Z",closedAt:null,parent:null,milestone:null,body:"",...o});
 test("closed story with open child stays Resolved flagged",()=>{
@@ -107,6 +107,7 @@ test("fetchBoard pulls state=all bounded, enriches referenced open only",async()
   if(url.includes("/issues?"))return url.includes("page=1")?[{number:1,title:"s",state:"open",labels:[{name:"story"}],assignees:[],html_url:"u",created_at:"c",updated_at:"u",closed_at:null,parent_issue_url:null,milestone:null,body:""}]:[];
   if(url.includes("/pulls?")){assert.ok(url.includes("state=all"));return url.includes("page=1")?[rawPull(10,"Closes #1"),rawPull(11,"nothing"),rawPull(12,"Closes #1","closed")]:[]}
   if(url.includes("/pulls/10/reviews"))return[{user:{login:"a"},state:"APPROVED"},{user:{login:"a"},state:"CHANGES_REQUESTED"},{user:{login:"b"},state:"COMMENTED"}];
+  if(url.includes("/issues/10/comments"))return[{body:"[build] ready for review"}];
   if(url.includes("/check-runs"))return{check_runs:[{status:"completed",conclusion:"success"},{status:"completed",conclusion:"failure"}]};
   throw new Error(`unexpected ${url}`)};
  const d=await fetchBoard(fake as never);
@@ -117,6 +118,13 @@ test("fetchBoard pulls state=all bounded, enriches referenced open only",async()
  assert.equal(byNum.get(12)!.review,"UNKNOWN"); // closed: not enriched
  assert.ok(!urls.some(u=>u.includes("/pulls/11/")||u.includes("/pulls/12/")));
  assert.ok(urls.filter(u=>u.includes("/pulls?")).length<=3);});
+test("review status: [review] comment verdict, no formal review",()=>{
+ // Meridian verdicts are [review] comments; formal reviews are absent.
+ assert.equal(reviewStatus([], [{body:"[build] ready"},{body:"[review] seat · REQUIRED FIXES (2)"}]),"REQUIRED FIXES");
+ assert.equal(reviewStatus([], [{body:"[review] REQUEST CHANGES"},{body:"[review] APPROVE exact head"}]),"APPROVE");
+ assert.equal(reviewStatus([], []),"none yet"); // comments loaded, truly none
+ assert.equal(reviewStatus([], null),"UNKNOWN"); // comments not loaded
+ assert.equal(reviewStatus(null, null),"UNKNOWN");});
 
 import{seatRoster,seatMark,claimPool}from"./board-rules.ts";
 test("seat roster core + live labels, marks distinct",()=>{

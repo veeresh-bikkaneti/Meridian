@@ -27,22 +27,38 @@ export function parsePull(r:Raw):Pull{
  updatedAt:typeof r.updated_at==="string"?r.updated_at:"",closingRefs,refs,review:"UNKNOWN",ci:"UNKNOWN"};
 }
 // Review/CI enrichment is bounded: only open PRs referenced by a story or
-// its children, capped, because each PR costs two unauthenticated calls.
-// Anything not enriched stays UNKNOWN, never guessed.
+// its children, capped, because each PR costs three unauthenticated calls.
+// Anything not enriched stays UNKNOWN, never guessed. Meridian verdicts
+// are [review] PR comments, not formal GitHub reviews, so the newest
+// [review] comment wins; formal reviews are the fallback, and "none yet"
+// is only claimed once comments actually loaded.
 export const MAX_PULL_PAGES=3,MAX_ENRICH=6;
+export function reviewStatus(reviews:unknown,comments:unknown):string{
+ if(Array.isArray(comments)){
+  const verdicts=(comments as Raw[]).filter(c=>typeof c.body==="string"&&c.body.startsWith("[review]"));
+  const newest=verdicts[verdicts.length-1];
+  if(newest){
+   const head=String(newest.body).split("\n")[0];
+   const m=head.match(/REQUIRED FIXES|REQUEST CHANGES|APPROVE|FAIL|PASS/);
+   return m?m[0]:"[review] posted";
+  }
+ }
+ if(Array.isArray(reviews)){
+  const latest=new Map<string,string>();
+  for(const r of reviews as Raw[]){const u=(r.user as Raw|null)?.login;if(typeof u==="string"&&typeof r.state==="string"&&r.state!=="COMMENTED")latest.set(u,r.state)}
+  const counts=new Map<string,number>();for(const v of latest.values())counts.set(v,(counts.get(v)??0)+1);
+  if(counts.size)return[...counts].map(([k,v])=>`${k} ×${v}`).join(" · ");
+ }
+ return Array.isArray(comments)?"none yet":"UNKNOWN";
+}
 async function enrich(get:GetJson,pulls:Pull[],issues:Issue[]){
  const mine=new Set(issues.filter(i=>i.labels.includes("story")||i.parent!=null).map(i=>i.number));
  const targets=pulls.filter(p=>p.state==="open"&&[...p.closingRefs,...p.refs].some(n=>mine.has(n))).slice(0,MAX_ENRICH);
  await Promise.all(targets.map(async p=>{
-  try{
-   const reviews=await get(`https://api.github.com/repos/${REPO}/pulls/${p.number}/reviews?per_page=100`);
-   if(Array.isArray(reviews)){
-    const latest=new Map<string,string>();
-    for(const r of reviews as Raw[]){const u=(r.user as Raw|null)?.login;if(typeof u==="string"&&typeof r.state==="string"&&r.state!=="COMMENTED")latest.set(u,r.state)}
-    const counts=new Map<string,number>();for(const v of latest.values())counts.set(v,(counts.get(v)??0)+1);
-    p.review=counts.size?[...counts].map(([k,v])=>`${k} ×${v}`).join(" · "):"none yet";
-   }
-  }catch{/* stays UNKNOWN */}
+  const load=async(url:string)=>{try{return await get(url)}catch{return null}};
+  const reviews=await load(`https://api.github.com/repos/${REPO}/pulls/${p.number}/reviews?per_page=100`);
+  const comments=await load(`https://api.github.com/repos/${REPO}/issues/${p.number}/comments?per_page=100`);
+  p.review=reviewStatus(reviews,comments);
   try{
    const d=await get(`https://api.github.com/repos/${REPO}/commits/${p.head}/check-runs?per_page=100`) as Raw;
    const runs=Array.isArray(d?.check_runs)?d.check_runs as Raw[]:null;

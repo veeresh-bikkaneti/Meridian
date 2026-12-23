@@ -26,10 +26,23 @@ const pulls=[];for(let p=1;p<=3;p++){const d=await get(`https://api.github.com/r
 // build-time token makes this cheap). Failures stay UNKNOWN.
 const mine=new Set([...seen.values()].filter(i=>i.labels.includes("story")||i.parent!=null).map(i=>i.number));
 for(const p of pulls.filter(p=>p.state==="open"&&[...p.closingRefs,...p.refs].some(n=>mine.has(n))).slice(0,12)){
- try{const reviews=await get(`https://api.github.com/repos/${repo}/pulls/${p.number}/reviews?per_page=100`);
+ // Verdicts are [review] PR comments, not formal reviews: newest
+ // [review] comment wins, formal reviews fallback, UNKNOWN when
+ // comments did not load (mirrors reviewStatus in board-github.ts).
+ const load=async(url)=>{try{return await get(url)}catch{return null}};
+ const reviews=await load(`https://api.github.com/repos/${repo}/pulls/${p.number}/reviews?per_page=100`);
+ const comments=await load(`https://api.github.com/repos/${repo}/issues/${p.number}/comments?per_page=100`);
+ if(Array.isArray(comments)){
+  const verdicts=comments.filter(c=>typeof c.body==="string"&&c.body.startsWith("[review]"));
+  const newest=verdicts[verdicts.length-1];
+  if(newest){const m=scrub(newest.body.split("\n")[0]).match(/REQUIRED FIXES|REQUEST CHANGES|APPROVE|FAIL|PASS/);p.review=m?m[0]:"[review] posted";}
+ }
+ if(p.review==="UNKNOWN"&&Array.isArray(reviews)){
   const latest=new Map();for(const r of reviews)if(r.user?.login&&r.state!=="COMMENTED")latest.set(r.user.login,r.state);
   const counts=new Map();for(const v of latest.values())counts.set(v,(counts.get(v)??0)+1);
-  p.review=counts.size?[...counts].map(([k,v])=>`${k} ×${v}`).join(" · "):"none yet";}catch{}
+  if(counts.size)p.review=[...counts].map(([k,v])=>`${k} ×${v}`).join(" · ");
+ }
+ if(p.review==="UNKNOWN"&&Array.isArray(comments))p.review="none yet";
  try{const d=await get(`https://api.github.com/repos/${repo}/commits/${p.head}/check-runs?per_page=100`);const runs=d.check_runs??[];
   const bad=runs.filter(r=>["failure","timed_out","cancelled","action_required"].includes(r.conclusion)).length;
   const running=runs.filter(r=>r.status!=="completed").length;
