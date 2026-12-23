@@ -2,7 +2,9 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  PAIR_CLIPS, pairClipAutoSound, pairClipEligible, pairClipMomentFor,
+  PAIR_CLIPS, pairClipAutoSound, pairClipClaimAutoPlay,
+  pairClipEligible, pairClipEngineAllowsAlpha, pairClipMomentFor,
+  pairClipResetAutoPlayedForTest,
 } from "./pair-clip-line.ts";
 
 describe("pair dialogue clips", () => {
@@ -29,6 +31,28 @@ describe("pair dialogue clips", () => {
     assert.equal(pairClipEligible({ ...ok, reducedMotion: true }), false);
     assert.equal(pairClipEligible({ ...ok, vp9Alpha: false }), false);
     assert.equal(pairClipEligible({ ...ok, saveData: true }), false);
+  });
+
+  it("Safari/WebKit takes the painted pair even if it claims VP9", () => {
+    const safari = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15";
+    const chromeIos = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/124.0 Mobile/15E148 Safari/604.1";
+    const chrome = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
+    const edge = `${chrome} Edg/124.0`;
+    const firefox = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:125.0) Gecko/20100101 Firefox/125.0";
+    assert.equal(pairClipEngineAllowsAlpha(safari), false);
+    assert.equal(pairClipEngineAllowsAlpha(chromeIos), false);
+    assert.equal(pairClipEngineAllowsAlpha(""), false);
+    assert.equal(pairClipEngineAllowsAlpha(chrome), true);
+    assert.equal(pairClipEngineAllowsAlpha(edge), true);
+    assert.equal(pairClipEngineAllowsAlpha(firefox), true);
+  });
+
+  it("a beat key auto-plays once per session across remounts", () => {
+    pairClipResetAutoPlayedForTest();
+    assert.equal(pairClipClaimAutoPlay("greet:subject:open:1"), true);
+    assert.equal(pairClipClaimAutoPlay("greet:subject:open:1"), false);
+    assert.equal(pairClipClaimAutoPlay("greet:subject:open:2"), true);
+    pairClipResetAutoPlayedForTest();
   });
 
   it("auto sound needs prefs on, unmuted, and a prior user gesture", () => {
@@ -140,10 +164,17 @@ class FakeVideo {
   }
 }
 
-function fakeClipDeps(state: { soundOn: boolean }) {
+function fakeClipDeps(
+  state: { soundOn: boolean },
+  claim: { grant?: boolean; releases?: number; stop?: (() => void) | null } = {},
+) {
   const listeners = new Set<(on: boolean) => void>();
   const deps: PairHostDeps = {
-    claimVoice: () => ({ release: () => {} }),
+    claimVoice: (_owner, stop) => {
+      claim.stop = stop;
+      if (claim.grant === false) return null;
+      return { release: () => { claim.releases = (claim.releases ?? 0) + 1; } };
+    },
     isSoundEnabled: () => state.soundOn,
     onSoundChanged: (listener) => {
       listeners.add(listener);
@@ -169,9 +200,27 @@ async function mountClip(
       matches: false, addEventListener: () => {}, removeEventListener: () => {},
     }),
   };
-  g.document = { createElement: () => ({ canPlayType: () => "probably" }) };
+  const visibilityListeners = new Set<() => void>();
+  const fakeDoc = {
+    hidden: false,
+    createElement: () => ({ canPlayType: () => "probably" }),
+    addEventListener: (type: string, fn: () => void) => {
+      if (type === "visibilitychange") visibilityListeners.add(fn);
+    },
+    removeEventListener: (type: string, fn: () => void) => {
+      if (type === "visibilitychange") visibilityListeners.delete(fn);
+    },
+  };
+  g.document = fakeDoc;
+  const setHidden = (hidden: boolean) => {
+    fakeDoc.hidden = hidden;
+    for (const fn of [...visibilityListeners]) fn();
+  };
   Object.defineProperty(globalThis, "navigator", {
-    value: { userActivation: { hasBeenActive: true } },
+    value: {
+      userActivation: { hasBeenActive: true },
+      userAgent: "Mozilla/5.0 Chrome/124.0 Safari/537.36",
+    },
     configurable: true,
   });
   g.IS_REACT_ACT_ENVIRONMENT = true;
@@ -190,7 +239,8 @@ async function mountClip(
       renderer.update(createElement(m.PairClip, next));
     });
   };
-  return { renderer, button, clipDiv, update };
+  const videoEl = () => renderer.root.findAllByType("video")[0];
+  return { renderer, button, clipDiv, update, setHidden, videoEl };
 }
 
 describe("pair clip behaviour (PR #963 cure)", () => {
@@ -257,5 +307,82 @@ describe("pair clip behaviour (PR #963 cure)", () => {
     await act(async () => { s.button().props.onClick(); }); // Hear
     assert.equal(video.muted, false, "tap hears once sound is on");
     await act(async () => { s.renderer.unmount(); });
+  });
+
+  it("painted flip mid-clip stops it and releases the voice claim", async () => {
+    pairClipResetAutoPlayedForTest();
+    const video = new FakeVideo();
+    const claim: { releases?: number } = {};
+    const { deps } = fakeClipDeps({ soundOn: true }, claim);
+    const base = { deps, moment: "question", playKey: "cure-flip-1" };
+    const s = await mountClip(base, video);
+    assert.equal(video.muted, false, "audible before flip");
+    await s.update({ ...base, forcePainted: true });
+    assert.ok(video.pauseCalls >= 1, "clip paused on flip");
+    assert.ok((claim.releases ?? 0) >= 1, "voice claim released");
+    assert.equal(s.clipDiv()?.props["data-playing"], "false");
+    await act(async () => { s.renderer.unmount(); });
+  });
+
+  it("hidden tab stops the clip and releases the claim, no resume", async () => {
+    pairClipResetAutoPlayedForTest();
+    const video = new FakeVideo();
+    const claim: { releases?: number } = {};
+    const { deps } = fakeClipDeps({ soundOn: true }, claim);
+    const s = await mountClip(
+      { deps, moment: "question", playKey: "cure-hidden-1" }, video,
+    );
+    assert.equal(video.playCalls, 1);
+    await act(async () => { s.setHidden(true); });
+    assert.ok(video.pauseCalls >= 1, "paused when hidden");
+    assert.ok((claim.releases ?? 0) >= 1, "claim released");
+    assert.equal(s.clipDiv()?.props["data-playing"], "false");
+    await act(async () => { s.setHidden(false); });
+    assert.equal(video.playCalls, 1, "no auto-resume on return");
+    await act(async () => { s.renderer.unmount(); });
+  });
+
+  it("one voice: denied claim stays muted; claim stop halts the clip", async () => {
+    pairClipResetAutoPlayedForTest();
+    const deniedVideo = new FakeVideo();
+    const denied = fakeClipDeps({ soundOn: true }, { grant: false });
+    const s1 = await mountClip(
+      { deps: denied.deps, moment: "question", playKey: "cure-voice-1" },
+      deniedVideo,
+    );
+    assert.equal(deniedVideo.muted, true, "denied claim never unmutes");
+    await act(async () => { s1.renderer.unmount(); });
+
+    pairClipResetAutoPlayedForTest();
+    const video = new FakeVideo();
+    const claim: { releases?: number; stop?: (() => void) | null } = {};
+    const { deps } = fakeClipDeps({ soundOn: true }, claim);
+    const s2 = await mountClip(
+      { deps, moment: "question", playKey: "cure-voice-2" }, video,
+    );
+    assert.equal(video.muted, false);
+    await act(async () => { claim.stop?.(); });
+    assert.ok(video.pauseCalls >= 1, "another voice stops this clip");
+    assert.equal(s2.clipDiv()?.props["data-playing"], "false");
+    await act(async () => { s2.renderer.unmount(); });
+  });
+
+  it("remount with the same beat key does not auto-replay; onEnded fires", async () => {
+    pairClipResetAutoPlayedForTest();
+    const video = new FakeVideo();
+    const { deps } = fakeClipDeps({ soundOn: true });
+    let ended = 0;
+    const props = {
+      deps, moment: "open", playKey: "cure-remount-1",
+      onEnded: () => { ended += 1; },
+    };
+    const s1 = await mountClip(props, video);
+    assert.equal(video.playCalls, 1);
+    await act(async () => { s1.videoEl().props.onEnded(); });
+    assert.equal(ended, 1, "host notified at natural end");
+    await act(async () => { s1.renderer.unmount(); });
+    const s2 = await mountClip(props, video);
+    assert.equal(video.playCalls, 1, "re-expand does not replay");
+    await act(async () => { s2.renderer.unmount(); });
   });
 });

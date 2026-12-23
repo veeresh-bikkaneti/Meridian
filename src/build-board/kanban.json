@@ -5133,7 +5133,13 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Ready for review only: third-party [review] APPROVE on exact head + blackbox/visual pass + CI green; merge is owner word.",
-      "prs": [],
+      "prs": [
+        {
+          "number": 963,
+          "role": "closes",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/963"
+        }
+      ],
       "issues": [],
       "branches": [
         "feat/firefox-pair-dialogue-clips"

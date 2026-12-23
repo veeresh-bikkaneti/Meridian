@@ -364,6 +364,14 @@ describe("loadSnapshot (schema v2)", () => {
       navCure?.prs.map((pr) => [pr.number, pr.role]),
       [[759, "closes"]],
     );
+    const clips = snap.subtasks.find(
+      (s) => s.id === "firefox-builds.claim-pair-dialogue-clips",
+    );
+    assert.equal(clips?.owner, "firefox");
+    assert.deepEqual(
+      clips?.prs.map((pr) => [pr.number, pr.role]),
+      [[963, "closes"]],
+    );
     const claim = snap.subtasks.find((s) => s.id === "edge-builds.claim-751");
     assert.equal(claim?.owner, "edge");
     assert.equal(claim?.col, "Done"); // #751 merged 2026-12-18

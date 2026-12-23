@@ -32,6 +32,28 @@ export function pairClipEligible(input: {
   return !input.reducedMotion && input.vp9Alpha && !input.saveData;
 }
 
+/** VP9-alpha engine guard: Safari/WebKit can claim VP9 in
+ * canPlayType yet drop the alpha channel (dark box), and every
+ * iOS browser is WebKit underneath. Only engines known to
+ * composite WebM alpha (Chromium, desktop Firefox) get the
+ * clip; everything else takes the painted pair. */
+export function pairClipEngineAllowsAlpha(userAgent: string): boolean {
+  if (/CriOS|FxiOS|EdgiOS|OPiOS/.test(userAgent)) return false;
+  return /Chrome\/|Chromium\/|Edg\/|OPR\/|Firefox\//.test(userAgent);
+}
+
+/** Session auto-play claim: a beat key auto-plays at most once
+ * per page session, even across unmount/remount (subject strip
+ * collapse + re-expand must not replay a finished clip). Tap
+ * replay bypasses via userInitiated. */
+const autoPlayed = new Set<string>();
+export function pairClipClaimAutoPlay(key: string): boolean {
+  if (autoPlayed.has(key)) return false;
+  autoPlayed.add(key);
+  return true;
+}
+export function pairClipResetAutoPlayedForTest(): void { autoPlayed.clear(); }
+
 /** Auto sound only with the sound pref on, the read-aloud auto
  * gate open, the pair unmuted, and a prior user gesture on the
  * page. Otherwise the clip plays muted with its caption and a

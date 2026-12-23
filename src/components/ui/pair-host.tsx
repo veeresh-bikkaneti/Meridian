@@ -13,7 +13,7 @@
  */
 import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
 import { isEnabled, loadFlags } from "@/lib/flags.ts";
-import { pairDisplayMoment, type PairHostDeps, type PairMoment, type PairSurface, type PairVoiceClaim } from "./pair-host-line.ts";
+import { pairDisplayMoment, pairGreetCapMs, type PairHostDeps, type PairMoment, type PairSurface, type PairVoiceClaim } from "./pair-host-line.ts";
 import { PairClip } from "./pair-clip.tsx";
 import "@/assets/detective.css";
 
@@ -69,11 +69,14 @@ export function PairHost({ deps, surface, moment, speakKey, autoSpeak = true, gr
   useEffect(() => {
     if (moment !== "question" && moment !== "open") setGreeted(true);
   }, [moment]);
+  // Greet beat advances when the greet clip ends (7s), capped
+  // as a fallback; the question UI is interactive throughout,
+  // only the question clip waits its turn.
   useEffect(() => {
     if (greeted) return;
-    const t = setTimeout(() => setGreeted(true), 2600);
+    const t = setTimeout(() => setGreeted(true), pairGreetCapMs(clipShown));
     return () => clearTimeout(t);
-  }, [greeted]);
+  }, [greeted, clipShown]);
   const displayMoment = pairDisplayMoment(greeted, moment);
   const [speaking, setSpeaking] = useState(false);
   const [filmOpen, setFilmOpen] = useState(false);
@@ -283,6 +286,7 @@ export function PairHost({ deps, surface, moment, speakKey, autoSpeak = true, gr
         deferred={filmOpen}
         onPlayingChange={setSpeaking}
         onShowClipChange={setClipShown}
+        onEnded={() => { if (!greeted) setGreeted(true); }}
       />
       {clipShown ? (
         <button type="button" className="pair-host-hear" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => setMuted(!muted)}>

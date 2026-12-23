@@ -31,6 +31,17 @@ export function pairDisplayMoment(greeted: boolean, moment: PairMoment): PairMom
   return greeted ? moment : "open";
 }
 
+/** Greet beat cap: the greet clip runs 7s, so the beat advances
+ * on clip end (PairClip onEnded) and this cap is only the
+ * fallback when no end fires (stopped/error). Painted mode has
+ * no clip to cut, so the caption beat stays short. The question
+ * UI is already visible and interactive during the greet; only
+ * the question clip waits, so the greet line is never cut
+ * mid-sentence and kids never wait to answer. */
+export function pairGreetCapMs(clipShown: boolean): number {
+  return clipShown ? 8000 : 2600;
+}
+
 /** Dedup: same surface+moment+words auto-speaks once per session
  * (ending lines x2 cure). Tap replay bypasses via userInitiated. */
 const autoSpoken = new Set<string>();

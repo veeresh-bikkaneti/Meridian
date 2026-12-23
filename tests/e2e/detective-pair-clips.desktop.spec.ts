@@ -109,13 +109,17 @@ test("flags case: question clip with exact caption, plays once, lazy", async ({ 
     preload: v.preload,
     loop: v.loop,
     muted: v.muted,
+    hasUserActivation: navigator.userActivation?.hasBeenActive === true,
     canPlayVp9: v.canPlayType('video/webm; codecs="vp9, opus"'),
   }));
   expect(state.src).toContain("pair-clip-question.webm");
   expect(state.preload).toBe("none");
   expect(state.loop).toBe(false);
-  // No user gesture yet on this page: auto sound must not fire.
-  expect(state.muted).toBe(true);
+  // Auto sound contract: audible only after a user gesture on
+  // the page (the greet clip now ends and releases its voice
+  // claim before the question clip, so a granted claim here is
+  // the one-voice handover working, not a second voice).
+  expect(state.muted).toBe(!state.hasUserActivation);
   expect(state.canPlayVp9).not.toBe("");
   await shot(page, "flags-question-clip-desktop");
 });

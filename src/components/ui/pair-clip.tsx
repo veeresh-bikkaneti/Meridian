@@ -22,7 +22,8 @@ import {
   pairClaimAutoLine, type PairHostDeps, type PairMoment, type PairVoiceClaim,
 } from "./pair-host-line.ts";
 import {
-  PAIR_CLIPS, pairClipAutoSound, pairClipEligible, pairClipMomentFor,
+  PAIR_CLIPS, pairClipAutoSound, pairClipClaimAutoPlay,
+  pairClipEligible, pairClipEngineAllowsAlpha, pairClipMomentFor,
   pairClipTapSound,
 } from "./pair-clip-line.ts";
 import "@/assets/detective.css";
@@ -39,8 +40,11 @@ function connectionSaveData(): boolean {
 
 function canPlayVp9Alpha(): boolean {
   if (typeof document === "undefined" || typeof document.createElement !== "function") return false;
-  // VP9-in-WebM is the alpha carrier; engines without it (Safari)
-  // answer "" and get the painted pair instead of a black box.
+  // VP9-in-WebM is the alpha carrier; engines without it answer
+  // "" and get the painted pair. Safari/WebKit may claim VP9 yet
+  // drop alpha (dark box), so the engine guard runs first.
+  if (typeof navigator !== "undefined"
+    && !pairClipEngineAllowsAlpha(navigator.userAgent ?? "")) return false;
   return document.createElement("video")
     .canPlayType('video/webm; codecs="vp9, opus"') !== "";
 }
@@ -61,6 +65,8 @@ export interface PairClipProps {
    * until it closes, instead of playing muted behind the film. */
   deferred?: boolean;
   onPlayingChange?: (playing: boolean) => void;
+  /** Clip reached its natural end (host advances the greet beat). */
+  onEnded?: () => void;
   /** Reports clip vs painted mode (host hides Mute when painted). */
   onShowClipChange?: (showClip: boolean) => void;
 }
@@ -68,6 +74,7 @@ export interface PairClipProps {
 export function PairClip({
   deps, moment, playKey, autoSpeak = true, muted = false,
   forcePainted = false, deferred = false, onPlayingChange, onShowClipChange,
+  onEnded,
 }: PairClipProps): ReactElement {
   const clipMoment = pairClipMomentFor(moment);
   const clip = PAIR_CLIPS[clipMoment];
@@ -83,6 +90,7 @@ export function PairClip({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const claimRef = useRef<PairVoiceClaim | null>(null);
   const playedKeyRef = useRef<string | null>(null);
+  const resumeRef = useRef(false);
   // Generation guard (Stop-resurrect cure): every play/stop bumps
   // it synchronously, so a play() promise that settles after Stop
   // (or after a newer play) can never restart the clip or flip
@@ -173,21 +181,42 @@ export function PairClip({
   // burned: it plays when the film closes. A clip caught
   // mid-play by the film pauses and resumes from its position.
   useEffect(() => {
-    if (!showClip) return;
+    if (!showClip) {
+      // Reduced-motion / forced-painted flip mid-clip: the video
+      // unmounts, so stop explicitly or the voice claim and
+      // playing state strand with no element left to end them.
+      if (playingRef.current) stop();
+      return;
+    }
     const key = `${clipMoment}:${playKey}`;
     if (deferred) {
       if (playingRef.current && playedKeyRef.current === key) {
         playedKeyRef.current = null;
+        resumeRef.current = true;
       }
       stop();
       return;
     }
     if (playedKeyRef.current === key) return;
     playedKeyRef.current = key;
+    // Session claim: remount with the same beat key (strip
+    // re-expand) never auto-replays; film-defer resume bypasses.
+    const firstPlay = pairClipClaimAutoPlay(key);
+    if (!firstPlay && !resumeRef.current) return;
+    resumeRef.current = false;
     play(false);
   }, [showClip, deferred, clipMoment, playKey, play, stop]);
 
   useEffect(() => stop, [stop]);
+  // Hidden tab: stop and release the claim; no auto-resume on
+  // return (caption + Hear it remain, beat not replayed).
+  useEffect(() => {
+    if (typeof document === "undefined"
+      || typeof document.addEventListener !== "function") return;
+    const onVisibility = () => { if (document.hidden) stop(); };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [stop]);
   // Host mute is a real stop control, mid-clip included.
   useEffect(() => { if (muted) stop(); }, [muted, stop]);
 
@@ -203,14 +232,14 @@ export function PairClip({
         {showClip ? (
           <video
             key={`${clipMoment}:${playKey}`}
-            ref={videoRef}
+            ref={(el) => { if (el) videoRef.current = el; }}
             className="pair-clip-video"
             src={`${PAIR_CLIP_BASE}${clip.file}`}
             preload="none"
             playsInline
             muted
             aria-label={`Holmes and Watson: ${clip.caption}`}
-            onEnded={() => { releaseClaim(); setPlaying(false); }}
+            onEnded={() => { releaseClaim(); setPlaying(false); onEnded?.(); }}
             onPause={() => { if (videoRef.current && !videoRef.current.paused) return; releaseClaim(); setPlaying(false); }}
             onError={() => { releaseClaim(); setPlaying(false); }}
           />
