@@ -619,7 +619,7 @@
       ],
       "rollup": {
         "col": "In progress",
-        "done": 3,
+        "done": 4,
         "total": 5
       }
     },
@@ -5170,7 +5170,7 @@
       "story": "firefox-builds",
       "title": "firefox: pair dialogue clips in cases, pair off home card",
       "lane": "tech-debt",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "firefox",
@@ -5193,7 +5193,7 @@
       "branches": [
         "feat/firefox-pair-dialogue-clips"
       ],
-      "evidence": "Claim card added 2026-12-22. Owner accept-all 2026-12-22: five transparent dialogue clips wired into cases (greet/question/celebrate/cheer-up/finished), pair figures + label removed from home Map Games card. Draft, ready for review only, not merge-ready.",
+      "evidence": "Claim card added 2026-12-22. Owner accept-all 2026-12-22: five transparent dialogue clips wired into cases (greet/question/celebrate/cheer-up/finished), pair figures + label removed from home Map Games card. Draft, ready for review only, not merge-ready. Done sync 2026-12-23: #963 merged to main (b652cea7); card moved In progress -> Done.",
       "v1": {
         "index": 90,
         "id": "firefox-claim-pair-dialogue-clips",
