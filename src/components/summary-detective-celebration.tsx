@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 
 // Unit B — the game-end celebration on the run-summary screen, in EVERY
 // edition (State / Country / Globe / GeoDetective alike).
@@ -33,6 +33,7 @@ import {
   resolveSummaryCelebrationMode,
 } from "@/game/loop";
 import { PairClip } from "@/components/ui/pair-clip";
+import { pairClipInstanceId } from "@/components/ui/pair-clip-line";
 import { PAIR_HOST_DEPS } from "@/hooks/pair-host-deps";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import {
@@ -65,7 +66,7 @@ export function SummaryDetectiveCelebration(props: {
   const [playing, setPlaying] = useState(false);
   // Unique per mount: the session auto-line dedup must not
   // silence a later summary's finished clip.
-  const mountId = useId();
+  const [mountId] = useState(pairClipInstanceId);
 
   /* The storyteller yield handshake — the celebration-overlay pattern
    * verbatim: announce on play, release on settle/unmount. The
