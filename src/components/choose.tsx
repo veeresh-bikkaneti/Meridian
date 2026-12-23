@@ -580,8 +580,9 @@ export function Choose({
             The chips are direct taps reusing the existing entry peeks —
             resume a case or review misses without opening the shelf —
             and render only when that state is real. Collage art is the
-            games' own stills (expedition mountain, Holmes & Watson,
-            Jolly in the snow). */}
+            games' own stills (expedition mountain, the GeoDetective
+            still, Jolly in the snow). The pair lives in the cases
+            only (owner ruling 2026-12-22), not on this card. */}
         <article
           className="hv5-card hv5-split hv5-stack hv5-case home-rise mg-umbrella"
           style={rise(5)}
@@ -591,28 +592,10 @@ export function Choose({
           <div
             className="mg-collage"
             role="img"
-            aria-label="Map Games collage: mountain expedition, Holmes and Watson, and Jolly in the snow"
+            aria-label="Map Games collage: mountain expedition, GeoDetective, and Jolly in the snow"
           >
             <img src={heroMountainUrl} alt="" />
-            {/* Painted pair over the GeoDetective still, so the art
-                matches the collage label (the still alone showed a
-                single detective). Same approved transparent poses
-                as every in-game surface; public assets, no bundle
-                cost beyond the two URLs. */}
-            <span className="mg-pair-cell">
-              <img className="mg-pair-bg" src={cardMedia.geodetectiveFilm.stillUrl} alt="" />
-              <img
-                className="mg-pair-figure mg-pair-holmes"
-                src={`${import.meta.env.BASE_URL}assets/detective/pair-holmes.webp`}
-                alt=""
-              />
-              <img
-                className="mg-pair-figure mg-pair-watson"
-                src={`${import.meta.env.BASE_URL}assets/detective/pair-watson.webp`}
-                alt=""
-              />
-              <span className="mg-pair-label">Holmes &amp; Watson</span>
-            </span>
+            <img src={cardMedia.geodetectiveFilm.stillUrl} alt="" />
             <img src={cardMedia.coldtrailMediaForBand(ageBand).stillUrl} alt="" />
           </div>
           <div className="hv5-txt">

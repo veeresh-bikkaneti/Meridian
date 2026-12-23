@@ -196,7 +196,6 @@ export function PickFlagScreen({
           deps={PAIR_HOST_DEPS}
           surface="flags"
           moment={flagsPairMoment(solved, misses, picked !== null)}
-          questionText={`Which flag belongs to ${target.land}?`}
           speakKey={`flags-${state.finished}-${solved}-${misses}-${picked?.land ?? ""}`}
         />
       </Suspense>
