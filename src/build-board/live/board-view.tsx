@@ -292,8 +292,8 @@ export function LiveBoard() {
 
       <section className="lb-toolbar" aria-label="Board toolbar">
         <div className="lb-toolrow">
-          <span className="lb-toollabel" id="lb-seat-label">Seat</span>
-          <div className="lb-seats" role="radiogroup" aria-labelledby="lb-seat-label" onKeyDown={onSeatKey}>
+          <span className="lb-toollabel">Seat</span>
+          <div className="lb-seats" role="radiogroup" aria-label="Filter by seat" onKeyDown={onSeatKey}>
             {seatOptions.map((s, i) => (
               <button key={s} type="button" role="radio" aria-checked={seat === s}
                 tabIndex={seat === s ? 0 : -1}

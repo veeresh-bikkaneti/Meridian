@@ -169,6 +169,6 @@ details.lb-dev summary { cursor: pointer; min-height: 44px; display: flex; align
 @media (max-width: 700px) {
   .lb-epicstories, .lb-storybody { padding-left: 10px; padding-right: 10px; }
   .lb-taskboard { grid-template-columns: repeat(3, minmax(84vw, 1fr)); }
-  .lb-bar-inline { display: none; }
+  .lb-bar-inline { width: 56px; }
   .lb-taskgrid { grid-template-columns: 1fr; }
 }
