@@ -26,12 +26,11 @@ test("collapsed by default, toggle is >=44px with aria wiring", () => {
   assert.match(host, /Hide ⌃/);
 });
 
-test("solve celebration auto-expands; speech ignores strip state", () => {
-  assert.match(host, /setExpanded\(props\.solved \|\| props\.finished\)/);
-  // The player enqueue path never reads `expanded`.
-  const enqueueLines = host.split("\n").filter((l) => l.includes("enqueue"));
-  assert.ok(enqueueLines.length > 0);
-  for (const line of enqueueLines) assert.ok(!line.includes("expanded"), line);
+test("result beats auto-expand to the dialogue clip; caption shows collapsed", () => {
+  assert.match(host, /setExpanded\(props\.solved \|\| props\.finished \|\| props\.wrongPick\)/);
+  assert.match(host, /PairClip/);
+  assert.match(host, /data-testid="pair-clip-caption"/);
+  assert.ok(!host.includes("createDetectiveSpeech"), "no recorded manifest lines");
 });
 
 test("mini strip token + reduced-motion stills the expand", () => {

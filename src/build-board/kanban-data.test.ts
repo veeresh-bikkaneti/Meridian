@@ -353,6 +353,7 @@ describe("loadSnapshot (schema v2)", () => {
         "firefox-builds.claim-775": "TD-24.2",
         "firefox-builds.claim-913": "TD-24.3",
         "firefox-builds.claim-bench-behind": "TD-24.4",
+        "firefox-builds.claim-pair-dialogue-clips": "TD-24.5",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
@@ -363,6 +364,14 @@ describe("loadSnapshot (schema v2)", () => {
     assert.deepEqual(
       navCure?.prs.map((pr) => [pr.number, pr.role]),
       [[759, "closes"]],
+    );
+    const clips = snap.subtasks.find(
+      (s) => s.id === "firefox-builds.claim-pair-dialogue-clips",
+    );
+    assert.equal(clips?.owner, "firefox");
+    assert.deepEqual(
+      clips?.prs.map((pr) => [pr.number, pr.role]),
+      [[963, "closes"]],
     );
     const claim = snap.subtasks.find((s) => s.id === "edge-builds.claim-751");
     assert.equal(claim?.owner, "edge");

@@ -34,7 +34,6 @@ export {
 } from "./types.ts";
 export type { TrailEvidenceMark, TrailEvidenceRing } from "./trail-evidence.ts";
 export {
-  PAIR_SCRIPTS,
   expeditionPairMoment,
   flagsPairMoment,
   type PairMoment,

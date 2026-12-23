@@ -55,12 +55,11 @@ import {
  *   load → the muted badge is up at first paint where the pair
  *   renders and no detective speech plays; turning sound on from
  *   the pair chip clears the badge.
- * - (i) The summary celebration line honours the sound gate: with
- *   sound preset off, the line never starts and the celebration
- *   frame still settles. The MID-LINE mute itself is unit-proven
- *   (summary-celebration-line.test.ts: gate re-check after the
- *   manifest await, mid-line pause + settle, dispose unsubscribes)
- *   because it cannot be staged on this page: the summary dialog
+ * - (i) The summary finished clip honours the sound gate: with
+ *   sound preset off, the clip stays muted, its exact caption
+ *   shows, and the celebration frame still settles. The MID-LINE
+ *   mute itself is unit-proven (pair-clip.test.ts) because it
+ *   cannot be staged on this page: the summary dialog
  *   is modal — it intercepts pointer events over the in-game
  *   toggle and focus is trapped inside the dialog (probe-verified
  *   in the cure round: 40 Tabs cycle only the dialog's controls),
@@ -75,9 +74,10 @@ import {
  *   other visible interactive element on the screen. Placement
  *   only — the behaviour is (a)'s.
  * - (k) #478: after the home narrator speaks on the way in, the first
- *   subject case plays Watson's open line ("let's find clues") exactly
- *   once, with no second gesture after the case opens, and the
- *   narrator is stopped rather than sounding over it. (Opening the
+ *   subject case's greet clip (exact caption in the collapsed
+ *   strip) plays exactly once audibly when the strip expands,
+ *   and the narrator is stopped rather than sounding over it.
+ *   The retired lets-find-clues line never plays. (Opening the
  *   picker pauses the narrator by design, so "speaks" is proven
  *   immediately before the picker opens, not at the row click.)
  *
@@ -727,15 +727,15 @@ test("(h) preset-off boot: badge at first paint, no speech; turning sound on cle
 });
 
 
-test("(i) summary celebration: sound preset off — the line never starts and the frame still settles", async ({
+test("(i) summary celebration: sound preset off — finished clip stays muted, caption exact, frame settles", async ({
   page,
   context,
 }) => {
-  // Preset OFF before load (the (h) pattern, on the summary path):
-  // the celebration's spoken line is gated at play time, so it
-  // never starts; the choreography still completes and the frame
-  // settles (the yield releases). The mid-line case is unit-proven
-  // — see this spec's header for why it cannot be staged here.
+  // Preset OFF before load (the (h) pattern, on the summary path).
+  // Clip contract (owner accept-all 2026-12-22): the finished
+  // dialogue clip replaces the recorded celebration line; with
+  // sound off it must never sound (muted), its exact caption
+  // shows, and the frame settles when the clip ends.
   await context.addInitScript(() => {
     localStorage.setItem("meridian.sound", "off");
   });
@@ -762,16 +762,46 @@ test("(i) summary celebration: sound preset off — the line never starts and th
   await expect(frame).toBeVisible({ timeout: 20_000 });
   await expect(frame).toHaveAttribute("data-mode", "animated");
 
-  // The frame settles (choreography completes, yield releases)…
-  await expect(frame).not.toHaveAttribute("data-celebration", "active", {
-    timeout: 20_000,
-  });
-  await expect(frame).toHaveAttribute("data-step", "settle");
-  // …and the celebration line was never even requested or played.
+  // Exact finished caption beside the clip.
+  await expect(frame.getByTestId("pair-clip")).toHaveAttribute("data-clip", "finished");
+  await expect(frame.getByTestId("pair-clip-caption")).toHaveText(
+    "Case solved. Well done!",
+  );
+  // Anchor on the clip actually playing first: data-celebration
+  // is absent before the clip starts, so a settle poll alone
+  // could pass pre-active without the clip ever running. The
+  // clip element is present, playing, and muted while active.
+  const video = frame.locator('[data-testid="pair-clip"] video');
+  await expect(video).toHaveCount(1);
+  await expect
+    .poll(
+      async () => ({
+        celebration: await frame.getAttribute("data-celebration"),
+        playing: await frame.getByTestId("pair-clip").getAttribute("data-playing"),
+        muted: await video.evaluate((v: HTMLVideoElement) => v.muted),
+        paused: await video.evaluate((v: HTMLVideoElement) => v.paused),
+      }),
+      { timeout: 20_000 },
+    )
+    .toEqual({
+      celebration: "active", playing: "true", muted: true, paused: false,
+    });
+  // Then it settles (clip ended, yield released) and never
+  // unmuted on the way.
+  await expect
+    .poll(
+      async () => {
+        expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+        return frame.getAttribute("data-celebration");
+      },
+      { timeout: 20_000 },
+    )
+    .toBeNull();
+  // The retired recorded celebration line never plays.
   const plays = await detectiveOnly(page);
   expect(countIn(plays, "score-celebration")).toBe(0);
   console.log(
-    `[sound-i] preset-off summary: frame settled with zero celebration-line plays; watchdogSeeks=${await watchdogSeeks(page)}`,
+    `[sound-i] preset-off summary: finished clip muted, caption exact, frame settled; watchdogSeeks=${await watchdogSeeks(page)}`,
   );
 });
 
@@ -866,7 +896,7 @@ test("(j) TrailScreen toggle placement at phone, tablet and desktop widths", asy
   }
 });
 
-test("(k) #478: Watson's open line sounds once on the first subject case while the home narrator speaks", async ({
+test("(k) #478: the greet clip sounds once on the first subject case while the home narrator speaks", async ({
   page,
   context,
 }) => {
@@ -1064,8 +1094,8 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
   });
   const card = page.getByTestId("home-card-why-learn");
   await expect(card).toBeVisible();
-  // Open the subject. The row click below is the last gesture before
-  // the host's player exists; no further gesture follows the case opening.
+  // Open the subject. The row click below opens the case; the only
+  // further gesture is expanding the pair strip.
   await card
     .getByRole("button", { name: "Why Do We Learn This?: Start exploring" })
     .click();
@@ -1079,12 +1109,35 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
   await expect(page.getByTestId("subject-detective-pair")).toBeVisible({
     timeout: 30_000,
   });
-  // The open line sounds exactly once, with no second gesture.
+  // Owner accept-all 2026-12-22: the shared dialogue clips replace
+  // the recorded lines, so the old lets-find-clues open line never
+  // plays. The subject strip is collapsed by default (Option D)
+  // with the greet clip's exact caption showing; expanding it is
+  // the gesture that plays the greet clip, exactly once, audibly —
+  // the #478 guarantee (the open line is not swallowed by the
+  // narrator) now rides claimVoice() inside PairClip.
+  await expect(page.getByTestId("pair-clip-caption")).toHaveText(
+    "Hello! Let's solve the case together!",
+  );
+  expect(countIn(await detectivePlays(page), "lets-find-clues")).toBe(0);
+  await page.getByTestId("subject-pair-toggle").click();
   await expect
-    .poll(async () => countIn(await detectivePlays(page), "lets-find-clues"), {
+    .poll(async () => countIn(await detectivePlays(page), "pair-clip-greet"), {
       timeout: 30_000,
     })
     .toBe(1);
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() => {
+          const video = document.querySelector<HTMLVideoElement>(
+            '[data-testid="pair-clip"] video',
+          );
+          return Boolean(video && !video.muted && !video.paused && !video.ended);
+        }),
+      { timeout: 10_000 },
+    )
+    .toBe(true);
   // The narrator was stopped, never sounding over Watson.
   await expect
     .poll(
@@ -1103,5 +1156,5 @@ test("(k) #478: Watson's open line sounds once on the first subject case while t
       { timeout: 10_000 },
     )
     .toBe(true);
-  console.log("[sound-k] #478 open line played once with narrator active");
+  console.log("[sound-k] #478 greet clip played once, audibly, with narrator active");
 });
