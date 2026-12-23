@@ -622,6 +622,21 @@
       }
     },
     {
+      "id": "range-builds",
+      "num": "TD-25",
+      "lane": "tech-debt",
+      "title": "range builds: who built what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the seat prefix and owner, so build ownership is visible on /kanban and /board. Claim story registers the range seat for the board rules (claim-before-build); seat identity/label lives on its PR, repo files name the role only (provenance).",
+      "prompts": [],
+      "subtasks": [],
+      "rollup": {
+        "col": "Backlog",
+        "done": 0,
+        "total": 0
+      }
+    },
+    {
       "id": "envirothon-scale",
       "num": "FW-11",
       "lane": "product",
@@ -5265,17 +5280,17 @@
       "id": "envirothon-scale.prompt-05-range",
       "num": "FW-11.5",
       "story": "envirothon-scale",
-      "title": "[grok] Envirothon prompt 05 Range station",
+      "title": "[range] Envirothon prompt 05 Range station",
       "lane": "product",
       "col": "In progress",
       "phase": null,
       "prompt": "05",
-      "owner": "grok",
+      "owner": "range",
       "owns": [
         "src/subjects/range/"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Range dir is created by grok in prompt 05; absent until then.",
+      "ownsNote": "Range dir is created by the range seat in prompt 05; absent until then.",
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
@@ -5286,7 +5301,7 @@
       "v1": {
         "index": 94,
         "id": "envirothon-prompt-05-range",
-        "title": "[grok] Envirothon prompt 05 Range station",
+        "title": "[range] Envirothon prompt 05 Range station",
         "dep": ""
       }
     },

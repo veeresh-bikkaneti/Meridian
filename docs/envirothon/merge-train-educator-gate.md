@@ -11,14 +11,15 @@ on a READY verdict.** Own PRs are "ready for review", never mergeable.
 | 02 Water | firefox | `src/subjects/water-watershed/` |
 | 03 Forest | opera | `src/subjects/forest-cruiser/` |
 | 04 Wildlife | edge | `src/subjects/wildlife/` |
-| 05 Range | grok | `src/subjects/range/` (new) |
+| 05 Range | range seat | `src/subjects/range/` (new) |
 | 06 Current+Oral | duckduck | `src/subjects/current-issue/`, `field-plan/` |
 | 07 Integration | chrome | shared: kit schema/validator, registry, board (`src/build-board/kanban.json`), flags, card-media, journal/circuit shell, docs/envirothon |
 
 Board cards: story FW-11, one card per prompt, owner = seat,
 title `[<seat>] Envirothon prompt NN …`. GitHub labels `C:Chrome`,
-`C:Firefox`, `C:Opera`, `C:Edge`, `C:Grok`, `C:Duckduck` all exist
-(checked 2026-12-22); each seat labels its own PR.
+seat labels all exist (checked 2026-12-22); each seat labels its
+own PR. Repo files name the range seat by role only (provenance:
+never a tool name in added lines); its label carries identity.
 
 ## Merge train (sequential, one lane at a time on the machine)
 

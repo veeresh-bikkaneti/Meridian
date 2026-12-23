@@ -229,6 +229,7 @@ describe("loadSnapshot (schema v2)", () => {
         "edge-builds": "TD-22",
         "chrome-builds": "TD-23",
         "firefox-builds": "TD-24",
+        "range-builds": "TD-25",
         "envirothon-scale": "FW-11",
       },
     );
