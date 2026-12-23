@@ -37,7 +37,7 @@ export function buildStories(issues:Issue[]):Story[]{
 export function wipOver(state:string,count:number){const lim=WIP[state];return lim!=null&&count>lim}
 export function taskColumn(t:Issue){return t.state==="closed"?"Done":has(t,"doing")?"Doing":"To do"}
 export function escapeHtml(s:string){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]!))}
-export interface Pull{number:number;title:string;draft:boolean;htmlUrl:string;head:string;labels:string[];state:"open"|"closed";merged:boolean;branch:string;updatedAt:string;closingRefs:number[];refs:number[];review:string;ci:string}
+export interface Pull{number:number;title:string;draft:boolean;htmlUrl:string;head:string;labels:string[];state:"open"|"closed";merged:boolean;mergedAt:string|null;branch:string;updatedAt:string;closingRefs:number[];refs:number[];review:string;ci:string;blackbox:string}
 export interface EpicRef{number:number;title:string}
 // Epic comes only from the parent issue carrying the epic label. Never
 // derived from the story title/code: no parent epic means UNKNOWN.
@@ -121,12 +121,15 @@ export function epicGroups(stories:Story[]):EpicGroup[]{
 }
 export function rollup(stories:Story[]){
  const kids=stories.flatMap(s=>[...s.tasks,...s.tests]);
+ const byState:Record<string,number>={};
+ for(const st of STATES)byState[st]=stories.filter(s=>s.state===st).length;
  return{stories:stories.length,storiesClosed:stories.filter(s=>s.state==="Closed"&&!s.flagged).length,
-  tasks:kids.length,tasksDone:kids.filter(k=>k.state==="closed").length};
+  tasks:kids.length,tasksDone:kids.filter(k=>k.state==="closed").length,byState};
 }
 export function annotation(s:Story){
  const kids=[...s.tasks,...s.tests];
  return{tasksDone:kids.filter(k=>k.state==="closed").length,tasksTotal:kids.length,
+  tasksDoing:kids.filter(k=>k.state==="open"&&has(k,"doing")).length,
   testsPassed:s.tests.filter(t=>testOutcome(t)==="passed").length,
   testsFailed:s.tests.filter(t=>testOutcome(t)==="failed").length,
   testsNotRun:s.tests.filter(t=>testOutcome(t)==="not run").length,
@@ -159,4 +162,62 @@ export function nextRadioIndex(current:number,key:string,count:number):number|nu
  if(key==="Home")return 0;
  if(key==="End")return count-1;
  return null;
+}
+
+// --- Opera FAIL cure: card truth, blocked, drift, WIP, trace ---
+// Acceptance criteria are the checkbox lines in the issue body. An
+// empty body (old snapshot) is UNKNOWN (null), never "no AC": the
+// board must not claim criteria are absent when it never saw them.
+export function acceptance(body:string){
+ if(!body.trim())return null;
+ const items:{done:boolean;text:string}[]=[];
+ for(const line of body.split("\n")){
+  const m=line.match(/^\s*[-*]\s*\[( |x|X)\]\s+(.+)$/);
+  if(m)items.push({done:m[1].toLowerCase()==="x",text:m[2].trim()});
+ }
+ return{items,done:items.filter(i=>i.done).length,total:items.length};
+}
+// Blocked detail: reason only from the body text, owner from the
+// agent label/assignee, age is last-updated age. Blocked-since needs
+// label events this fetch does not load, so it stays UNKNOWN.
+export function blockedInfo(i:Issue,now=Date.now()){
+ const m=i.body.match(/blocked(?:\s+(?:by|on))?\s*[:\-—]\s*(.+)/i);
+ return{reason:m?m[1].trim().slice(0,160):"UNKNOWN — no reason in issue body",
+  owner:agentOf(i),since:"UNKNOWN",
+  updatedAgeDays:Math.max(0,Math.floor((now-Date.parse(i.updatedAt))/864e5))};
+}
+export function blockedKids(s:Story){return[...s.tasks,...s.tests].filter(k=>k.state==="open"&&has(k,"blocked"))}
+export function wipBreaches(stories:Story[]){
+ return STATES.map(state=>({state,count:stories.filter(s=>s.state===state).length,limit:WIP[state]}))
+  .filter(b=>b.limit!=null&&b.count>b.limit)
+  .map(b=>({...b,over:b.count-(b.limit as number)}));
+}
+// Drift inside one fetched dataset: a merged PR that closes an issue
+// still shown open, or an open PR closing an issue already closed.
+// This cannot see merges after fetchedAt; staleness is labelled apart.
+export interface Drift{kind:string;pull:number;issue:number}
+export function driftCheck(issues:Issue[],pulls:Pull[]):Drift[]{
+ const byNum=new Map(issues.map(i=>[i.number,i]));
+ const out:Drift[]=[];
+ for(const p of pulls)for(const n of p.closingRefs){
+  const i=byNum.get(n);if(!i)continue;
+  if(p.merged&&i.state==="open")out.push({kind:"merged PR closes issue still open",pull:p.number,issue:n});
+  if(p.state==="open"&&i.state==="closed")out.push({kind:"open PR closes issue already closed",pull:p.number,issue:n});
+ }
+ return out.sort((a,b)=>a.issue-b.issue||a.pull-b.pull);
+}
+export function ageLabel(iso:string,now=Date.now()){
+ const mins=Math.max(0,Math.round((now-Date.parse(iso))/60000));
+ if(mins<60)return`${mins}m`;
+ const h=Math.floor(mins/60);
+ if(h<48)return`${h}h ${mins%60}m`;
+ return`${Math.floor(h/24)}d ${h%24}h`;
+}
+// Merged -> deployed -> live-visible trace. Only the merge is in this
+// data; deploy and live-visibility have no source here, so UNKNOWN.
+export function traceFor(dev:DevEntry[]){
+ const merged=dev.filter(d=>d.pull.merged);
+ const dates=merged.map(d=>d.pull.mergedAt).filter((d):d is string=>!!d).sort();
+ return{mergedCount:merged.length,latestMergedAt:dates.length?dates[dates.length-1]:null,
+  deployed:"UNKNOWN",liveVisible:"UNKNOWN"};
 }

@@ -172,3 +172,10 @@ details.lb-dev summary { cursor: pointer; min-height: 44px; display: flex; align
   .lb-bar-inline { width: 56px; }
   .lb-taskgrid { grid-template-columns: 1fr; }
 }
+
+/* Opera FAIL cure: breach/drift banners, rank, blackbox chips. */
+.lb-breach { background: #fbe9e4; border: 2px solid var(--lb-stamp); color: #6e1a10; border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; font-weight: 600; font-size: 13.5px; }
+.lb-rank { font-family: var(--font-atlas-mono); font-size: 12px; font-weight: 700; color: var(--lb-brass); flex: none; }
+.lb-bb { font-family: var(--font-atlas-mono); font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 9px; border: 1.5px solid var(--lb-line); color: var(--lb-muted); background: var(--lb-parch); white-space: nowrap; }
+.lb-bb-pass { color: #14532d; border-color: var(--lb-ok); background: #e3f2e6; }
+.lb-bb-fail { color: #6e1a10; border-color: var(--lb-stamp); background: #fbe9e4; }

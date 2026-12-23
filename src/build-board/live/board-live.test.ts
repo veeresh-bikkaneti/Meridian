@@ -41,9 +41,10 @@ test("state derives from kids, label cannot jump, all-done Resolved",()=>{
 test("missing agent UNKNOWN, task owner label readable",()=>{
  const s=buildStories([iss(1,["story"]),iss(2,["task","agent: opera"],{parent:1})]);
  assert.equal(s[0].agent,"UNKNOWN");assert.equal(s[0].tasks[0].labels.includes("agent: opera"),true);});
-test("parseSnapshot validates, strips body, drift throws",()=>{
- const snap=parseSnapshot({fetchedAt:"2026-12-20T00:00:00Z",issues:[iss(1,["story"],{body:"secret"})],pulls:[]});
- assert.equal(snap.issues[0].body,"");
+test("parseSnapshot validates, keeps body for AC/blocked, drift throws",()=>{
+ const snap=parseSnapshot({fetchedAt:"2026-12-20T00:00:00Z",issues:[iss(1,["story"],{body:"- [ ] ac"})],pulls:[]});
+ assert.equal(snap.issues[0].body,"- [ ] ac");
+ assert.throws(()=>parseSnapshot({fetchedAt:"2026-12-20T00:00:00Z",issues:[{...iss(1,["story"]),body:7}],pulls:[]}),ContractError);
  assert.throws(()=>parseSnapshot({fetchedAt:"2026-12-20T00:00:00Z",issues:[{number:1}],pulls:[]}),ContractError);});
 test("dashboard lead median even count, flagged not done in CFD",()=>{
  const mk=(n:number,c:string)=>iss(n,["story","lane: Game"],{state:"closed",closedAt:c});
@@ -59,7 +60,7 @@ test("state:active label alone cannot jump; strict snapshot sabotage",()=>{
  assert.throws(()=>parseSnapshot({...base,pulls:[{number:1,title:"t",draft:"yes",htmlUrl:"u",head:"h",labels:[]}]}),ContractError);
  assert.throws(()=>parseSnapshot({fetchedAt:base.fetchedAt,issues:base.issues}),ContractError);});
 
-const pull=(n:number,o:Partial<Pull>={}):Pull=>({number:n,title:`pr${n}`,draft:false,htmlUrl:"https://x",head:"abc12345",labels:[],state:"open",merged:false,branch:`feat/${n}`,updatedAt:"2026-12-21T00:00:00Z",closingRefs:[],refs:[],review:"UNKNOWN",ci:"UNKNOWN",...o});
+const pull=(n:number,o:Partial<Pull>={}):Pull=>({number:n,title:`pr${n}`,draft:false,htmlUrl:"https://x",head:"abc12345",labels:[],state:"open",merged:false,mergedAt:null,branch:`feat/${n}`,updatedAt:"2026-12-21T00:00:00Z",closingRefs:[],refs:[],review:"UNKNOWN",ci:"UNKNOWN",blackbox:"UNKNOWN",...o});
 test("epic from parent epic issue only, never title-derived",()=>{
  const withEpic=buildStories([iss(10,["epic"],{title:"E1 Live"}),iss(1,["story"],{parent:10,title:"FW-09 x"})]);
  assert.deepEqual(withEpic[0].epic,{number:10,title:"E1 Live"});
@@ -191,9 +192,9 @@ test("epic one container with rollup; annotation counts tasks and tests",()=>{
   iss(6,["test"],{parent:1}),iss(7,["task"],{parent:2,state:"closed"})]);
  const groups=epicGroups(stories);
  assert.deepEqual(groups.map(g=>[g.key,g.stories.length]),[["#10",2],["#11",1]]);
- assert.deepEqual(rollup(groups[0].stories),{stories:2,storiesClosed:1,tasks:4,tasksDone:3});
+ assert.deepEqual(rollup(groups[0].stories),{stories:2,storiesClosed:1,tasks:4,tasksDone:3,byState:{New:1,Active:0,Resolved:0,Closed:1}});
  const a=annotation(stories.find(s=>s.issue.number===1)!);
- assert.deepEqual(a,{tasksDone:2,tasksTotal:3,testsPassed:0,testsFailed:1,testsNotRun:1,testsTotal:2});});
+ assert.deepEqual(a,{tasksDone:2,tasksTotal:3,tasksDoing:0,testsPassed:0,testsFailed:1,testsNotRun:1,testsTotal:2});});
 test("seat/search filter keeps parents: matching task keeps its story",()=>{
  const stories=buildStories([
   iss(10,["epic"],{title:"E1"}),
@@ -226,3 +227,84 @@ test("dashboard delivered counts valid closes only, invalid excluded",()=>{
   iss(3,["story"],{state:"closed",closedAt:"2026-12-03T00:00:00Z"}),
   iss(4,["task"],{parent:3})]));
  assert.equal(d.closed,1);assert.equal(d.remaining,1);assert.equal(d.total,2);});
+
+import{acceptance,blockedInfo,wipBreaches,driftCheck,ageLabel,traceFor}from"./board-rules.ts";
+import{blackboxStatus,ciStatus}from"./board-github.ts";
+test("seat-tagged verdicts count, [build] never does, head-bound",()=>{
+ const head="88b4caaa";
+ assert.equal(reviewStatus([], [{body:"[opera] review: FAIL purpose-fit at head 88b4caaa"}],head),"FAIL @ 88b4caaa");
+ assert.equal(reviewStatus([], [{body:"[rock] REQUIRED FIXES head 88b4caaa"}],head),"REQUIRED FIXES @ 88b4caaa");
+ assert.match(reviewStatus([], [{body:"[opera] review: FAIL, no head named"}],head),/^UNKNOWN — verdict names no head/);
+ assert.equal(reviewStatus([], [{body:"[build] APPROVE everything"}],head),"none yet");
+ // Newest seat verdict wins over an older [review].
+ assert.equal(reviewStatus([], [
+  {body:"[review] APPROVE head 88b4caaa",created_at:"2026-12-23T10:00:00Z"},
+  {body:"[opera] review: FAIL head 88b4caaa",created_at:"2026-12-23T11:00:00Z"}],head),"FAIL @ 88b4caaa");});
+test("blackbox chip head-bound; a request is not a verdict",()=>{
+ assert.equal(blackboxStatus([{body:"[build] please run blackbox"}], "abc12345"),"none yet");
+ assert.equal(blackboxStatus([{body:"blackbox PASS @ abc12345"}], "abc12345"),"PASS @ abc12345");
+ assert.match(blackboxStatus([{body:"blackbox FAIL @ def67890"}], "abc12345"),/^UNKNOWN — blackbox bound to def67890/);
+ assert.match(blackboxStatus([{body:"FAIL blackbox"}], "abc12345"),/^UNKNOWN — blackbox names no head/);
+ assert.equal(blackboxStatus(null,"abc12345"),"UNKNOWN");});
+test("CI skipped is not passing",()=>{
+ const run=(conclusion:string)=>({status:"completed",conclusion});
+ assert.equal(ciStatus([run("success"),run("success"),run("skipped")]),"passing 2/2 · skipped 1");
+ assert.equal(ciStatus([run("success"),run("failure"),run("skipped")]),"failing 1/3 · skipped 1");
+ assert.equal(ciStatus([]),"none reported");});
+test("acceptance criteria from checkboxes; empty body is UNKNOWN",()=>{
+ assert.equal(acceptance(""),null);
+ assert.deepEqual(acceptance("intro\n- [x] one\n- [ ] two\ntext"),
+  {items:[{done:true,text:"one"},{done:false,text:"two"}],done:1,total:2});
+ assert.equal(acceptance("no boxes here")!.total,0);});
+test("blocked info: reason from body, owner, since UNKNOWN",()=>{
+ const b=blockedInfo(iss(2,["task","blocked","agent: opera"],{body:"Blocked: waiting on #9",updatedAt:"2026-12-20T00:00:00Z"}),Date.parse("2026-12-23T00:00:00Z"));
+ assert.equal(b.reason,"waiting on #9");assert.equal(b.owner,"opera");
+ assert.equal(b.since,"UNKNOWN");assert.equal(b.updatedAgeDays,3);
+ assert.match(blockedInfo(iss(3,["task","blocked"])).reason,/^UNKNOWN/);});
+test("WIP breaches unfiltered; drift merged-closes-open",()=>{
+ const stories=buildStories([iss(1,["story"]),iss(2,["story"]),iss(3,["story"]),iss(4,["story"]),iss(5,["story"]),
+  iss(11,["task","doing"],{parent:1}),iss(12,["task","doing"],{parent:2}),iss(13,["task","doing"],{parent:3}),
+  iss(14,["task","doing"],{parent:4}),iss(15,["task","doing"],{parent:5})]);
+ assert.deepEqual(wipBreaches(stories),[{state:"Active",count:5,limit:4,over:1}]);
+ const drift=driftCheck([iss(1,["story"]),iss(2,["story"],{state:"closed"})],
+  [pull(20,{state:"closed",merged:true,mergedAt:"2026-12-22T00:00:00Z",closingRefs:[1]}),
+   pull(21,{closingRefs:[2]}),pull(22,{refs:[1]})]);
+ assert.deepEqual(drift.map(d=>[d.pull,d.issue]),[[20,1],[21,2]]);});
+test("age label and merged trace with UNKNOWN deploy/live",()=>{
+ const now=Date.parse("2026-12-23T12:00:00Z");
+ assert.equal(ageLabel("2026-12-23T11:30:00Z",now),"30m");
+ assert.equal(ageLabel("2026-12-22T08:00:00Z",now),"28h 0m");
+ assert.equal(ageLabel("2026-12-20T00:00:00Z",now),"3d 12h");
+ const t=traceFor([{pull:pull(20,{state:"closed",merged:true,mergedAt:"2026-12-22T00:00:00Z"}),closing:true,via:[1]}]);
+ assert.deepEqual(t,{mergedCount:1,latestMergedAt:"2026-12-22T00:00:00Z",deployed:"UNKNOWN",liveVisible:"UNKNOWN"});});
+test("snapshot pull mergedAt/blackbox defaults and drift",()=>{
+ const base={fetchedAt:"2026-12-20T00:00:00Z",issues:[iss(1,["story"])]};
+ const old=parseSnapshot({...base,pulls:[{number:1,title:"t",draft:true,htmlUrl:"u",head:"h",labels:[]}]});
+ assert.equal(old.pulls[0].mergedAt,null);assert.equal(old.pulls[0].blackbox,"UNKNOWN");
+ const good=pull(2,{merged:true,mergedAt:"2026-12-22T00:00:00Z",blackbox:"PASS @ abc12345"});
+ assert.equal(parseSnapshot({...base,pulls:[good]}).pulls[0].blackbox,"PASS @ abc12345");
+ for(const bad of[{...good,mergedAt:7},{...good,blackbox:3}])
+  assert.throws(()=>parseSnapshot({...base,pulls:[bad]}),ContractError);});
+test("dashboard flow baseline: byState, throughput, blocked",()=>{
+ const now=new Date().toISOString();
+ const d=dashboard(buildStories([
+  iss(1,["story"],{state:"closed",closedAt:now}),iss(2,["task"],{parent:1,state:"closed",closedAt:now}),
+  iss(3,["story"]),iss(4,["task","doing","blocked"],{parent:3})]));
+ assert.equal(d.byState.Active,1);assert.equal(d.byState.Closed,1);
+ assert.equal(d.throughput.stories,1);assert.equal(d.throughput.tasks,1);
+ assert.equal(d.blockedOpen,1);});
+test("fetchBoard enriches referenced merged PRs, bounded",async()=>{
+ const rawPull=(n:number,state:string,mergedAt:string|null)=>({number:n,title:"t",draft:false,html_url:"u",state,merged_at:mergedAt,updated_at:"2026-12-21T00:00:00Z",body:"Closes #1",head:{sha:"1234567890",ref:"feat/x"},labels:[]});
+ const fake=async(url:string)=>{
+  if(url.includes("/issues?"))return url.includes("page=1")?[{number:1,title:"s",state:"open",labels:[{name:"story"}],assignees:[],html_url:"u",created_at:"c",updated_at:"u",closed_at:null,parent_issue_url:null,milestone:null,body:""}]:[];
+  if(url.includes("/pulls?"))return url.includes("page=1")?[rawPull(30,"closed","2026-12-22T00:00:00Z")]:[];
+  if(url.includes("/pulls/30/reviews"))return[];
+  if(url.includes("/issues/30/comments"))return[{body:"[opera] review: APPROVE head 12345678\nblackbox PASS @ 12345678"}];
+  if(url.includes("/check-runs"))return{check_runs:[{status:"completed",conclusion:"success"},{status:"completed",conclusion:"skipped"}]};
+  throw new Error(`unexpected ${url}`)};
+ const d=await fetchBoard(fake as never);
+ assert.equal(d.pulls[0].review,"APPROVE @ 12345678");
+ assert.equal(d.pulls[0].blackbox,"PASS @ 12345678");
+ assert.equal(d.pulls[0].ci,"passing 1/1 · skipped 1");
+ assert.equal(d.pulls[0].mergedAt,"2026-12-22T00:00:00Z");
+ assert.equal(d.enriched,1);});

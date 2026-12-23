@@ -3,6 +3,7 @@ import {
   STATES, WIP, DOD, buildStories, wipOver, taskColumn, testOutcome,
   agentOf, developmentFor, pullStateLabel, seatRoster, seatMark, claimPool,
   epicGroups, rollup, annotation, storyMatches, visibleKids, nextRadioIndex,
+  acceptance, blockedInfo, blockedKids, wipBreaches, driftCheck, ageLabel, traceFor,
   type Story, type DevEntry, type ClaimItem, type Issue,
 } from "./board-rules";
 import { fetchBoard, parseSnapshot, RateLimitError, type Snapshot } from "./board-github";
@@ -52,11 +53,11 @@ function Development({ dev }: { dev: DevEntry[] }) {
   const first = dev[0].pull;
   return (
     <details className="lb-dev">
-      <summary>Development · {dev.length} PR{dev.length === 1 ? "" : "s"} · latest #{first.number} {pullStateLabel(first)} · review: {first.review} · CI: {first.ci}</summary>
+      <summary>Development · {dev.length} PR{dev.length === 1 ? "" : "s"} · latest #{first.number} {pullStateLabel(first)} · review: {first.review} · CI: {first.ci} · <Blackbox value={first.blackbox} /></summary>
       <ul>{dev.slice(0, 10).map(({ pull, closing, via }) => (
         <li key={pull.number}>
           <a href={pull.htmlUrl}>PR #{pull.number}</a> {pull.title} — {pullStateLabel(pull)} · {closing ? "closes" : "references"} {via.map((n) => `#${n}`).join(" ")}
-          <br /><span className="lb-owner">{pull.branch} @ {pull.head} · review: {pull.review} · CI: {pull.ci} · updated {day(pull.updatedAt)}</span>
+          <br /><span className="lb-owner">{pull.branch} @ {pull.head} · review: {pull.review} · CI: {pull.ci} · updated {day(pull.updatedAt)}{pull.mergedAt ? ` · merged ${day(pull.mergedAt)}` : ""}</span> <Blackbox value={pull.blackbox} />
         </li>))}
         {dev.length > 10 && <li>+{dev.length - 10} more linked PRs</li>}
       </ul>
@@ -67,15 +68,42 @@ function Annotation({ s }: { s: Story }) {
   const a = annotation(s);
   return (
     <span className="lb-anno">
-      <span>☑ tasks {a.tasksDone}/{a.tasksTotal}</span>
+      <span>☑ tasks {a.tasksDone}/{a.tasksTotal} done · {a.tasksDoing} doing</span>
       <span>tests {a.testsPassed} passed{a.testsFailed ? ` · ${a.testsFailed} failed` : ""}{a.testsNotRun ? ` · ${a.testsNotRun} not run` : ""} / {a.testsTotal}</span>
     </span>
   );
 }
+function Blackbox({ value }: { value: string }) {
+  const cls = value.startsWith("PASS") ? "lb-bb-pass" : value.startsWith("FAIL") ? "lb-bb-fail" : "lb-bb-unknown";
+  return <span className={`lb-bb ${cls}`}>blackbox: {value}</span>;
+}
+function Acceptance({ s }: { s: Story }) {
+  const ac = acceptance(s.issue.body);
+  if (!ac) return <p className="lb-meta">Acceptance criteria: UNKNOWN — issue body not in this data source.</p>;
+  if (!ac.total) return <p className="lb-meta">Acceptance criteria: none listed in issue body (no checkbox lines).</p>;
+  return (
+    <details className="lb-dev">
+      <summary>Acceptance criteria · {ac.done}/{ac.total} checked</summary>
+      <ul>{ac.items.map((i, n) => <li key={n}>{i.done ? "☑" : "☐"} {i.text}</li>)}</ul>
+    </details>
+  );
+}
+function BlockedDetail({ issue }: { issue: Issue }) {
+  const b = blockedInfo(issue);
+  return <p className="lb-flag">⚠ Blocked — reason: {b.reason} · unblock owner: {b.owner} ·
+    blocked since: {b.since} · last updated {b.updatedAgeDays}d ago</p>;
+}
+function Trace({ dev }: { dev: DevEntry[] }) {
+  const t = traceFor(dev);
+  return <p className="lb-meta">Trace: {t.mergedCount
+    ? `${t.mergedCount} merged PR${t.mergedCount === 1 ? "" : "s"}${t.latestMergedAt ? `, latest merged ${day(t.latestMergedAt)}` : ""}`
+    : "no merged PR linked"} · deployed: {t.deployed} · live-visible: {t.liveVisible}</p>;
+}
 function TaskCard({ t, story, dev }: { t: Issue; story: Story; dev: DevEntry[] }) {
   const state = taskColumn(t);
   const isTest = t.labels.includes("test");
-  const pr = dev.find((d) => d.via.includes(t.number))?.pull;
+  const prEntry = dev.find((d) => d.via.includes(t.number));
+  const pr = prEntry?.pull;
   return (
     <article className={`lb-task lb-task-${state.replace(" ", "").toLowerCase()}`} data-testid="task-card">
       <div className="lb-taskhead">
@@ -86,10 +114,11 @@ function TaskCard({ t, story, dev }: { t: Issue; story: Story; dev: DevEntry[] }
       </div>
       <h4><span className="lb-id">#{t.number}</span> <a href={t.htmlUrl}>{t.title}</a></h4>
       <p className="lb-meta"><span>under #{story.issue.number} {story.issue.title}</span><Who seat={agentOf(t)} /></p>
+      {t.labels.includes("blocked") && t.state === "open" && <BlockedDetail issue={t} />}
       <Meta issue={t} />
       <Tags issue={t} />
       <p className="lb-meta">{pr
-        ? <span>PR <a href={pr.htmlUrl}>#{pr.number}</a> {pullStateLabel(pr)} @ {pr.head} · review: {pr.review} · CI: {pr.ci}</span>
+        ? <span>PR <a href={pr.htmlUrl}>#{pr.number}</a> {pullStateLabel(pr)} @ {pr.head} · {prEntry?.closing ? "closes" : "references"} #{t.number} · review: {pr.review} · CI: {pr.ci} <Blackbox value={pr.blackbox} /></span>
         : <span>PR: UNKNOWN — none linked in fetched PRs</span>}</p>
     </article>
   );
@@ -98,16 +127,18 @@ function StoryFlags({ s }: { s: Story }) {
   const kids = [...s.tasks, ...s.tests];
   return (<>
     {s.flagged && <p className="lb-flag">⚠ Invalid close — {kids.length ? "closed with open tasks" : "closed with no tasks"}; flagged, not Resolved</p>}
-    {s.blocked && <p className="lb-flag">⚠ Blocked</p>}
+    {s.issue.labels.includes("blocked") && s.state !== "Closed" && <BlockedDetail issue={s.issue} />}
+    {blockedKids(s).map((k) => <p key={k.number} className="lb-flag">⚠ Blocked child #{k.number} {k.title}</p>)}
     {s.expedite && <p className="lb-flag">P0 expedite</p>}
   </>);
 }
-function StoryCard({ s, dev }: { s: Story; dev: DevEntry[] }) {
+function StoryCard({ s, dev, rank }: { s: Story; dev: DevEntry[]; rank?: number }) {
   return (
     <article className="lb-story" data-testid="story-card">
       <div className="lb-taskhead">
         <span className="lb-type lb-type-story">Story</span>
         <span className={`lb-pill lb-pill-${s.state.toLowerCase()}`}>{s.state}</span>
+        {rank != null && <span className="lb-rank">rank #{rank}{s.expedite ? " · P0" : ""}</span>}
         <Who seat={s.agent} />
       </div>
       <h3><span className="lb-id">#{s.issue.number}</span> {s.issue.title}</h3>
@@ -116,6 +147,8 @@ function StoryCard({ s, dev }: { s: Story; dev: DevEntry[] }) {
       <p className="lb-meta"><Annotation s={s} /></p>
       <Meta issue={s.issue} />
       <Tags issue={s.issue} />
+      <Acceptance s={s} />
+      <Trace dev={dev} />
       <Development dev={dev} />
       <p className="lb-meta"><a href={s.issue.htmlUrl}>Open #{s.issue.number}</a></p>
     </article>
@@ -198,6 +231,11 @@ export function LiveBoard() {
   const ageMin = snap ? Math.round((now - Date.parse(snap.fetchedAt)) / 60000) : null;
   const openPulls = snap ? snap.pulls.filter((p) => p.state === "open").length : null;
   const claimSeat = seat === "All" ? "" : seat;
+  // Rank is the backlog order (P0 first, then issue number) over ALL
+  // stories, so filtering never renumbers the backlog.
+  const rankOf = useMemo(() => new Map(allStories.map((s, i) => [s.issue.number, i + 1])), [allStories]);
+  const breaches = useMemo(() => wipBreaches(allStories), [allStories]);
+  const drift = useMemo(() => (snap ? driftCheck(snap.issues, snap.pulls) : []), [snap]);
 
   const onTabKey = (e: React.KeyboardEvent) => {
     let n: number | null = null;
@@ -245,6 +283,7 @@ export function LiveBoard() {
         {item.story.epic ? ` · ${item.story.epic.title}` : " · Epic UNKNOWN"}</p>
       <h3>{item.task.title}</h3>
       <p className="lb-meta">Assigned: <Who seat={agentOf(item.task)} /></p>
+      {state === "blocked" && <BlockedDetail issue={item.task} />}
       <Meta issue={item.task} />
       <Tags issue={item.task} />
       {claimed[item.task.number]
@@ -285,10 +324,22 @@ export function LiveBoard() {
         <span>{known ? `${dash.closed}/${dash.total} stories delivered · ${dash.remaining} remaining` : "UNKNOWN delivered/remaining"}</span>
         <span>Claim pool {known ? pool.avail.length : "UNKNOWN"} available · {known ? pool.doing.length : "UNKNOWN"} doing · {known ? pool.blocked.length : "UNKNOWN"} blocked</span>
         <span>Open PRs {openPulls ?? "UNKNOWN"}</span>
+        <span>{known && snap
+          ? `query proof: ${snap.issues.length} issues · ${snap.pulls.length} PRs · enriched ${snap.enriched ?? "UNKNOWN"}${snap.enrichCap ? `/${snap.enrichCap} cap` : ""} · fetched ${snap.fetchedAt}`
+          : "query proof: UNKNOWN"}</span>
       </section>
       {note && <p className="lb-note lb-warn" role="status">{note}</p>}
-      {mode === "snapshot" && ageMin != null && ageMin > 10 &&
-        <p className="lb-note lb-warn">⚠ Stale — snapshot is {ageMin} minutes old, live data unavailable.</p>}
+      {mode === "snapshot" && snap && ageMin != null && ageMin > 10 &&
+        <p className="lb-note lb-warn">⚠ Stale — snapshot is {ageLabel(snap.fetchedAt, now)} old (fetched {snap.fetchedAt});
+          work merged or closed after that is invisible here and can contradict this board. Live data unavailable.</p>}
+      {known && breaches.length > 0 &&
+        <p className="lb-breach" role="alert">⚠ WIP breach (unfiltered totals — filters cannot hide this):{" "}
+          {breaches.map((b) => `${b.state} ${b.count}/${b.limit} (+${b.over} over)`).join(" · ")}.
+          Flag only: WIP enforcement policy is an owner decision, not invented here.</p>}
+      {known && drift.length > 0 &&
+        <div className="lb-breach" role="alert">⚠ Drift inside this data ({drift.length}):{" "}
+          {drift.slice(0, 8).map((d) => `PR #${d.pull} ${d.kind} #${d.issue}`).join(" · ")}
+          {drift.length > 8 ? ` · +${drift.length - 8} more` : ""}</div>}
 
       <section className="lb-toolbar" aria-label="Board toolbar">
         <div className="lb-toolrow">
@@ -338,7 +389,8 @@ export function LiveBoard() {
                   <span className="lb-chev" aria-hidden="true">{open ? "▾" : "▸"}</span>
                   <span className="lb-type lb-type-epic">Epic</span>
                   <span className="lb-epictitle">{g.epic ? `#${g.epic.number} ${g.epic.title}` : "Epic UNKNOWN"}</span>
-                  <span className="lb-roll">{r.storiesClosed}/{r.stories} stories closed · tasks {r.tasksDone}/{r.tasks}</span>
+                  <span className="lb-roll">{r.storiesClosed}/{r.stories} stories closed · tasks {r.tasksDone}/{r.tasks} ·{" "}
+                    {STATES.map((st) => `${st} ${r.byState[st]}`).join(" · ")}</span>
                   <span className="lb-bar lb-bar-inline" role="progressbar" aria-label="Epic tasks done"
                     aria-valuenow={r.tasks ? Math.round((r.tasksDone / r.tasks) * 100) : 0} aria-valuemin={0} aria-valuemax={100}>
                     <i style={{ width: `${r.tasks ? (r.tasksDone / r.tasks) * 100 : 0}%` }} />
@@ -356,7 +408,9 @@ export function LiveBoard() {
                             onClick={() => toggleStory(s.issue.number)}>
                             <span className="lb-chev" aria-hidden="true">{sOpen ? "▾" : "▸"}</span>
                             <span className="lb-type lb-type-story">Story</span>
+                            <span className="lb-rank">#{rankOf.get(s.issue.number)}{s.expedite ? " P0" : ""}</span>
                             <span className="lb-storytitle">#{s.issue.number} {s.issue.title}</span>
+                            {blockedKids(s).length > 0 && <span className="lb-flag">⚠ {blockedKids(s).length} blocked</span>}
                             <Annotation s={s} />
                             <Who seat={s.agent} />
                             <span className={`lb-pill lb-pill-${s.state.toLowerCase()}`}>{s.state}</span>
@@ -368,6 +422,8 @@ export function LiveBoard() {
                               <StoryFlags s={s} />
                               <Meta issue={s.issue} />
                               <Tags issue={s.issue} />
+                              <Acceptance s={s} />
+                              <Trace dev={dev} />
                               <Development dev={dev} />
                               <p className="lb-meta"><a href={s.issue.htmlUrl}>Open #{s.issue.number} on GitHub</a></p>
                               <div className="lb-taskgrid">
@@ -400,7 +456,7 @@ export function LiveBoard() {
                     <span className={wipOver(state, total) ? "lb-over" : "lb-wip"}>
                       {col.length}/{total}{WIP[state] != null ? ` · WIP ${WIP[state]}` : ""}</span></div>
                   <p className="lb-dod">{DOD[state]}</p>
-                  {col.map((s) => <StoryCard key={s.issue.number} s={s} dev={devOf.get(s.issue.number) ?? []} />)}
+                  {col.map((s) => <StoryCard key={s.issue.number} s={s} dev={devOf.get(s.issue.number) ?? []} rank={rankOf.get(s.issue.number)} />)}
                   {!col.length && <p className="lb-empty">No stories</p>}
                 </div>
               );
@@ -478,6 +534,13 @@ export function LiveBoard() {
             <p className="lb-note">Solid: stories created · dashed: stories done (valid closes only). Derived from
               created/closed timestamps — no persisted state history exists, so in-flight states are UNKNOWN.</p>
           </section>
+          <section className="lb-widget"><h3>Flow baseline (14 days)</h3>
+            <ul>
+              <li>WIP by state: {known ? STATES.map((st) => `${st} ${dash.byState[st]}`).join(" · ") : "UNKNOWN"}</li>
+              <li>Throughput: {known ? `${dash.throughput.stories} stories · ${dash.throughput.tasks} tasks closed` : "UNKNOWN"}</li>
+              <li>Blocked open: {known ? dash.blockedOpen : "UNKNOWN"}</li>
+              <li>Sprint: UNKNOWN — no sprint boundary in this data; sprint policy is an owner decision.</li>
+            </ul></section>
           <section className="lb-widget"><h3>Velocity</h3>
             <p className="lb-big">UNKNOWN</p>
             <p className="lb-note">No closed sprint baseline yet — velocity is not fabricated from migration history.
@@ -508,6 +571,14 @@ export function LiveBoard() {
           <section className="lb-widget"><h3>Claim</h3>
             <p className="lb-note">Durable claim = <code>doing</code> + <code>agent: &lt;seat&gt;</code> labels on
               GitHub. This page cannot write back, so in-page claims are previews that evaporate on reload.</p></section>
+          <section className="lb-widget"><h3>Owner decisions — not invented here</h3>
+            <ul>
+              <li>WIP enforcement: limits flag breaches; what happens over the limit is undecided.</li>
+              <li>swimlane classes (e.g. expedite / standard / parked): not shown until classes are ruled.</li>
+              <li>Sprint boundary and velocity baseline: no sprint in this data.</li>
+              <li>Drag-and-drop and claim persistence: no write-back exists; claims stay preview.</li>
+              <li>Feature level between Epic and Story: hierarchy stays Epic → Story → Task until ruled.</li>
+            </ul></section>
           <section className="lb-widget"><h3>Development &amp; data honesty</h3>
             <p className="lb-note">Development shows PRs referencing the story or its children, with title, branch,
               head, review and CI where fetched — UNKNOWN where not, never guessed. A review verdict only counts
