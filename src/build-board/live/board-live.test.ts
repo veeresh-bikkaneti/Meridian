@@ -124,7 +124,15 @@ test("review status: [review] comment verdict, no formal review",()=>{
  assert.equal(reviewStatus([], [{body:"[review] REQUEST CHANGES"},{body:"[review] APPROVE exact head"}]),"APPROVE");
  assert.equal(reviewStatus([], []),"none yet"); // comments loaded, truly none
  assert.equal(reviewStatus([], null),"UNKNOWN"); // comments not loaded
- assert.equal(reviewStatus(null, null),"UNKNOWN");});
+ assert.equal(reviewStatus(null, []),"UNKNOWN"); // reviews not loaded
+ assert.equal(reviewStatus(null, null),"UNKNOWN");
+ // Verdict posted as a COMMENTED PR review body, no issue comment.
+ assert.equal(reviewStatus([{state:"COMMENTED",body:"[review] rock · REQUIRED FIXES (2)",submitted_at:"2026-12-23T11:00:35Z",user:{login:"x"}}],[]),"REQUIRED FIXES");
+ // Newest wins across both sources, either direction.
+ assert.equal(reviewStatus([{state:"COMMENTED",body:"[review] APPROVE",submitted_at:"2026-12-23T12:00:00Z",user:{login:"x"}}],
+  [{body:"[review] REQUIRED FIXES",created_at:"2026-12-23T11:00:00Z"}]),"APPROVE");
+ assert.equal(reviewStatus([{state:"COMMENTED",body:"[review] APPROVE",submitted_at:"2026-12-23T11:00:00Z",user:{login:"x"}}],
+  [{body:"[review] REQUEST CHANGES",created_at:"2026-12-23T12:00:00Z"}]),"REQUEST CHANGES");});
 
 import{seatRoster,seatMark,claimPool}from"./board-rules.ts";
 test("seat roster core + live labels, marks distinct",()=>{

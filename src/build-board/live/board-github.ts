@@ -29,19 +29,24 @@ export function parsePull(r:Raw):Pull{
 // Review/CI enrichment is bounded: only open PRs referenced by a story or
 // its children, capped, because each PR costs three unauthenticated calls.
 // Anything not enriched stays UNKNOWN, never guessed. Meridian verdicts
-// are [review] PR comments, not formal GitHub reviews, so the newest
-// [review] comment wins; formal reviews are the fallback, and "none yet"
-// is only claimed once comments actually loaded.
+// are [review] posts — either PR issue comments or PR review bodies
+// (state COMMENTED) — so the newest [review] verdict across both wins;
+// formal review states are the fallback, and "none yet" is only claimed
+// once both sources actually loaded.
 export const MAX_PULL_PAGES=3,MAX_ENRICH=6;
 export function reviewStatus(reviews:unknown,comments:unknown):string{
- if(Array.isArray(comments)){
-  const verdicts=(comments as Raw[]).filter(c=>typeof c.body==="string"&&c.body.startsWith("[review]"));
-  const newest=verdicts[verdicts.length-1];
-  if(newest){
-   const head=String(newest.body).split("\n")[0];
-   const m=head.match(/REQUIRED FIXES|REQUEST CHANGES|APPROVE|FAIL|PASS/);
-   return m?m[0]:"[review] posted";
-  }
+ const verdicts:{body:string,at:string}[]=[];
+ if(Array.isArray(comments))for(const c of comments as Raw[])
+  if(typeof c.body==="string"&&c.body.startsWith("[review]"))
+   verdicts.push({body:c.body,at:typeof c.created_at==="string"?c.created_at:""});
+ if(Array.isArray(reviews))for(const r of reviews as Raw[])
+  if(typeof r.body==="string"&&r.body.startsWith("[review]"))
+   verdicts.push({body:r.body,at:typeof r.submitted_at==="string"?r.submitted_at:""});
+ verdicts.sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);
+ const newest=verdicts[verdicts.length-1];
+ if(newest){
+  const m=newest.body.split("\n")[0].match(/REQUIRED FIXES|REQUEST CHANGES|APPROVE|FAIL|PASS/);
+  return m?m[0]:"[review] posted";
  }
  if(Array.isArray(reviews)){
   const latest=new Map<string,string>();
@@ -49,7 +54,7 @@ export function reviewStatus(reviews:unknown,comments:unknown):string{
   const counts=new Map<string,number>();for(const v of latest.values())counts.set(v,(counts.get(v)??0)+1);
   if(counts.size)return[...counts].map(([k,v])=>`${k} ×${v}`).join(" · ");
  }
- return Array.isArray(comments)?"none yet":"UNKNOWN";
+ return Array.isArray(comments)&&Array.isArray(reviews)?"none yet":"UNKNOWN";
 }
 async function enrich(get:GetJson,pulls:Pull[],issues:Issue[]){
  const mine=new Set(issues.filter(i=>i.labels.includes("story")||i.parent!=null).map(i=>i.number));
