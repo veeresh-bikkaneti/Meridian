@@ -15,6 +15,7 @@ import { useCallback, useEffect, useRef, useState, type ReactElement } from "rea
 import { isEnabled, loadFlags } from "@/lib/flags.ts";
 import { pairDisplayMoment, pairGreetCapMs, type PairHostDeps, type PairMoment, type PairSurface, type PairVoiceClaim } from "./pair-host-line.ts";
 import { PairClip } from "./pair-clip.tsx";
+import { pairClipInstanceId } from "./pair-clip-line.ts";
 import "@/assets/detective.css";
 
 
@@ -43,6 +44,10 @@ export function PairHost({ deps, surface, moment, speakKey, autoSpeak = true, gr
   // once — celebrate/cheer-up never waits behind "Hey kids", and
   // no stale greeting carries into the next round.
   const [greeted, setGreeted] = useState(!greet || (moment !== "question" && moment !== "open"));
+  // Per-case instance token folded into every playKey: a later
+  // case with the same surface/moment/speakKey plays its clips
+  // instead of hitting the session claim from an earlier case.
+  const [instanceId] = useState(pairClipInstanceId);
   // Dark kill-switch (P0 cure): detectivePair off = PairHost never
   // mounts on any surface, zero behaviour change. Boot value after
   // the shared flags load, same pattern as SubjectDetectiveHost.
@@ -69,8 +74,9 @@ export function PairHost({ deps, surface, moment, speakKey, autoSpeak = true, gr
   useEffect(() => {
     if (moment !== "question" && moment !== "open") setGreeted(true);
   }, [moment]);
-  // Greet beat advances when the greet clip ends (7s), capped
-  // as a fallback; the question UI is interactive throughout,
+  // Greet beat advances when the greet clip ends (7s) or stops
+  // (Stop/error/hidden/mute, via onStopped), capped as a
+  // fallback; the question UI is interactive throughout,
   // only the question clip waits its turn.
   useEffect(() => {
     if (greeted) return;
@@ -279,14 +285,15 @@ export function PairHost({ deps, surface, moment, speakKey, autoSpeak = true, gr
         deps={deps}
         moment={displayMoment}
         playKey={displayMoment === "finished" || displayMoment === "unsolved"
-          ? `${surface}:${displayMoment}`
-          : `${surface}:${displayMoment}:${speakKey}`}
+          ? `${surface}:${instanceId}:${displayMoment}`
+          : `${surface}:${instanceId}:${displayMoment}:${speakKey}`}
         autoSpeak={autoSpeak}
         muted={muted}
         deferred={filmOpen}
         onPlayingChange={setSpeaking}
         onShowClipChange={setClipShown}
         onEnded={() => { if (!greeted) setGreeted(true); }}
+        onStopped={() => { if (!greeted) setGreeted(true); }}
       />
       {clipShown ? (
         <button type="button" className="pair-host-hear" aria-label={muted ? "Unmute Holmes and Watson" : "Mute Holmes and Watson"} aria-pressed={muted} onClick={() => setMuted(!muted)}>

@@ -90,6 +90,15 @@ test("home Map Games card: no pair figures or label, GeoDetective still kept", a
 });
 
 test("flags case: question clip with exact caption, plays once, lazy", async ({ page, context }) => {
+  // Read-aloud pref "never": the auto-sound gate is closed by
+  // pref, so the muted assert below is unconditional in any
+  // browser (user-activation state varies by harness).
+  await context.addInitScript(() => {
+    window.localStorage.setItem(
+      "meridian.readAloudPref.v1",
+      JSON.stringify({ schemaVersion: 1, value: "never", updatedAt: "" }),
+    );
+  });
   await openFlags(page, context);
   const host = page.getByTestId("pair-host");
   await expect(host).toBeVisible({ timeout: 20_000 });
@@ -109,17 +118,18 @@ test("flags case: question clip with exact caption, plays once, lazy", async ({ 
     preload: v.preload,
     loop: v.loop,
     muted: v.muted,
-    hasUserActivation: navigator.userActivation?.hasBeenActive === true,
     canPlayVp9: v.canPlayType('video/webm; codecs="vp9, opus"'),
   }));
   expect(state.src).toContain("pair-clip-question.webm");
   expect(state.preload).toBe("none");
   expect(state.loop).toBe(false);
-  // Auto sound contract: audible only after a user gesture on
-  // the page (the greet clip now ends and releases its voice
-  // claim before the question clip, so a granted claim here is
-  // the one-voice handover working, not a second voice).
-  expect(state.muted).toBe(!state.hasUserActivation);
+  // Auto sound contract, unconditional: the read-aloud pref
+  // seeded above closes the auto gate, so the auto clip must
+  // be muted — not merely muted-when-no-activation. (The greet
+  // clip ends and releases its voice claim before the question
+  // clip, so a granted claim here would be the one-voice
+  // handover working, not a second voice.)
+  expect(state.muted).toBe(true);
   expect(state.canPlayVp9).not.toBe("");
   await shot(page, "flags-question-clip-desktop");
 });

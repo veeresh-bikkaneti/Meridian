@@ -36,7 +36,9 @@
 import { useEffect, useRef, useState } from "react";
 import { HolmesRig, WatsonRig } from "@/components/ui/DetectivePair";
 import { PairClip } from "@/components/ui/pair-clip";
-import { PAIR_CLIPS, pairClipMomentFor } from "@/components/ui/pair-clip-line";
+import {
+  PAIR_CLIPS, pairClipInstanceId, pairClipMomentFor,
+} from "@/components/ui/pair-clip-line";
 import type { PairMoment } from "@/components/ui/pair-host-line";
 import { PAIR_HOST_DEPS } from "@/hooks/pair-host-deps";
 import { isEnabled, loadFlags } from "@/lib/flags";
@@ -62,6 +64,11 @@ export default function SubjectDetectiveHost(
   const [playing, setPlaying] = useState(false);
   const [lastSignal, setLastSignal] = useState<SubjectCaseSignal>("open");
   const [beat, setBeat] = useState(0);
+  // Per-case instance token folded into the playKey: stable
+  // across strip collapse/re-expand (this host stays mounted,
+  // so no replay), new on a fresh case mount, so a later case
+  // with the same signal/beat is not suppressed all session.
+  const [instanceId] = useState(pairClipInstanceId);
   // Option D: collapsed by default; result beats expand.
   const [expanded, setExpanded] = useState(false);
   const prevRef = useRef<SubjectDetectiveHostProps | null>(null);
@@ -148,7 +155,7 @@ export default function SubjectDetectiveHost(
           <PairClip
             deps={PAIR_HOST_DEPS}
             moment={moment}
-            playKey={`subject:${lastSignal}:${beat}`}
+            playKey={`subject:${instanceId}:${lastSignal}:${beat}`}
             onPlayingChange={setPlaying}
           />
         </div>

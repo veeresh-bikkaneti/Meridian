@@ -67,6 +67,11 @@ export interface PairClipProps {
   onPlayingChange?: (playing: boolean) => void;
   /** Clip reached its natural end (host advances the greet beat). */
   onEnded?: () => void;
+  /** Clip stopped before its end — Stop tap, error, hidden tab,
+   * mute/sound-off, another voice — so the host advances the
+   * greet beat at once instead of waiting out the greet cap.
+   * Film deferral and unmount do not fire it: that beat resumes. */
+  onStopped?: () => void;
   /** Reports clip vs painted mode (host hides Mute when painted). */
   onShowClipChange?: (showClip: boolean) => void;
 }
@@ -74,7 +79,7 @@ export interface PairClipProps {
 export function PairClip({
   deps, moment, playKey, autoSpeak = true, muted = false,
   forcePainted = false, deferred = false, onPlayingChange, onShowClipChange,
-  onEnded,
+  onEnded, onStopped,
 }: PairClipProps): ReactElement {
   const clipMoment = pairClipMomentFor(moment);
   const clip = PAIR_CLIPS[clipMoment];
@@ -101,6 +106,8 @@ export function PairClip({
   const [soundOn, setSoundOn] = useState(() => deps.isSoundEnabled());
   const onPlayingChangeRef = useRef(onPlayingChange);
   onPlayingChangeRef.current = onPlayingChange;
+  const onStoppedRef = useRef(onStopped);
+  onStoppedRef.current = onStopped;
   const setPlaying = useCallback((next: boolean) => {
     playingRef.current = next;
     setPlayingState(next);
@@ -120,13 +127,17 @@ export function PairClip({
     releaseClaim();
     setPlaying(false);
   }, [releaseClaim, setPlaying]);
+  const stopAndNotify = useCallback(() => {
+    stop();
+    onStoppedRef.current?.();
+  }, [stop]);
 
   // Global sound toggle: label/state follow it live, and turning
   // sound off stops an audible clip in the same event.
   useEffect(() => deps.onSoundChanged((on) => {
     setSoundOn(on);
-    if (!on && videoRef.current && !videoRef.current.muted) stop();
-  }), [deps, stop]);
+    if (!on && videoRef.current && !videoRef.current.muted) stopAndNotify();
+  }), [deps, stopAndNotify]);
 
   useEffect(() => { onShowClipChange?.(showClip); }, [showClip, onShowClipChange]);
 
@@ -148,7 +159,7 @@ export function PairClip({
     let audible = false;
     if (wantSound) {
       releaseClaim();
-      const claim = deps.claimVoice("pair-clip", stop, { userInitiated });
+      const claim = deps.claimVoice("pair-clip", stopAndNotify, { userInitiated });
       if (claim) {
         claimRef.current = claim;
         audible = true;
@@ -167,14 +178,18 @@ export function PairClip({
         releaseClaim();
         video.muted = true;
         void video.play().catch(() => {
-          if (generation === generationRef.current) setPlaying(false);
+          if (generation === generationRef.current) {
+            setPlaying(false);
+            onStoppedRef.current?.();
+          }
         });
       } else {
         releaseClaim();
         setPlaying(false);
+        onStoppedRef.current?.();
       }
     });
-  }, [autoSpeak, deps, muted, playKey, releaseClaim, setPlaying, stop]);
+  }, [autoSpeak, deps, muted, playKey, releaseClaim, setPlaying, stopAndNotify]);
 
   // Play once per beat key; the final frame holds (no loop).
   // While deferred (film open) the beat is neither played nor
@@ -213,12 +228,12 @@ export function PairClip({
   useEffect(() => {
     if (typeof document === "undefined"
       || typeof document.addEventListener !== "function") return;
-    const onVisibility = () => { if (document.hidden) stop(); };
+    const onVisibility = () => { if (document.hidden) stopAndNotify(); };
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, [stop]);
+  }, [stopAndNotify]);
   // Host mute is a real stop control, mid-clip included.
-  useEffect(() => { if (muted) stop(); }, [muted, stop]);
+  useEffect(() => { if (muted) stopAndNotify(); }, [muted, stopAndNotify]);
 
   const hearBlocked = muted || !soundOn;
   return (
@@ -241,7 +256,7 @@ export function PairClip({
             aria-label={`Holmes and Watson: ${clip.caption}`}
             onEnded={() => { releaseClaim(); setPlaying(false); onEnded?.(); }}
             onPause={() => { if (videoRef.current && !videoRef.current.paused) return; releaseClaim(); setPlaying(false); }}
-            onError={() => { releaseClaim(); setPlaying(false); }}
+            onError={() => { releaseClaim(); setPlaying(false); onStoppedRef.current?.(); }}
           />
         ) : (
           <span className="pair-clip-painted" aria-hidden="true">
@@ -263,7 +278,7 @@ export function PairClip({
               : !soundOn
                 ? "Sound is off, so Holmes and Watson cannot be heard"
                 : "Hear Holmes and Watson"}
-          onClick={() => (playing ? stop() : play(true))}
+          onClick={() => (playing ? stopAndNotify() : play(true))}
         >
           {playing ? "Stop" : muted ? "Muted" : !soundOn ? "Sound off" : "Hear it"}
         </button>

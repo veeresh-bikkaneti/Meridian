@@ -42,10 +42,25 @@ export function pairClipEngineAllowsAlpha(userAgent: string): boolean {
   return /Chrome\/|Chromium\/|Edg\/|OPR\/|Firefox\//.test(userAgent);
 }
 
+/** Per-case instance token: hosts fold one into every playKey.
+ * Stable for the host's whole mount (subject strip collapse +
+ * re-expand keeps it, so the claim below still blocks replay),
+ * new on every fresh mount, so a later case with the same beat
+ * key plays instead of being suppressed for the page session.
+ * A counter, not useId: useId repeats when a component remounts
+ * at the same tree position, which is exactly the repeat case. */
+let instanceSeq = 0;
+export function pairClipInstanceId(): number {
+  instanceSeq += 1;
+  return instanceSeq;
+}
+
 /** Session auto-play claim: a beat key auto-plays at most once
  * per page session, even across unmount/remount (subject strip
- * collapse + re-expand must not replay a finished clip). Tap
- * replay bypasses via userInitiated. */
+ * collapse + re-expand must not replay a finished clip). The
+ * key carries the host's instance token, so the claim scopes
+ * to one case mount, never the whole session. Tap replay
+ * bypasses via userInitiated. */
 const autoPlayed = new Set<string>();
 export function pairClipClaimAutoPlay(key: string): boolean {
   if (autoPlayed.has(key)) return false;

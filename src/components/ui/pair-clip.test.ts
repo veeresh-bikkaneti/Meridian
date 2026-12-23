@@ -386,3 +386,35 @@ describe("pair clip behaviour (PR #963 cure)", () => {
     await act(async () => { s2.renderer.unmount(); });
   });
 });
+
+describe("pair clip onStopped (greet beat advance)", () => {
+  it("fires on Stop tap, clip error, and hidden tab", async () => {
+    const { deps } = fakeClipDeps({ soundOn: false });
+    let stopped = 0;
+    const onStopped = () => { stopped += 1; };
+
+    const v1 = new FakeVideo();
+    const s1 = await mountClip(
+      { deps, moment: "open", playKey: "cure-stopped-1", onStopped }, v1,
+    );
+    await act(async () => { s1.button().props.onClick(); }); // Stop
+    assert.equal(stopped, 1, "Stop tap notifies");
+    await act(async () => { s1.renderer.unmount(); });
+
+    const v2 = new FakeVideo();
+    const s2 = await mountClip(
+      { deps, moment: "open", playKey: "cure-stopped-2", onStopped }, v2,
+    );
+    await act(async () => { s2.videoEl().props.onError(); });
+    assert.equal(stopped, 2, "clip error notifies");
+    await act(async () => { s2.renderer.unmount(); });
+
+    const v3 = new FakeVideo();
+    const s3 = await mountClip(
+      { deps, moment: "open", playKey: "cure-stopped-3", onStopped }, v3,
+    );
+    await act(async () => { s3.setHidden(true); });
+    assert.equal(stopped, 3, "hidden tab notifies");
+    await act(async () => { s3.renderer.unmount(); });
+  });
+});

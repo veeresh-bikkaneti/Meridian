@@ -767,21 +767,36 @@ test("(i) summary celebration: sound preset off — finished clip stays muted, c
   await expect(frame.getByTestId("pair-clip-caption")).toHaveText(
     "Case solved. Well done!",
   );
-  // The clip element, if present, is muted the whole time: poll
-  // until the frame settles (clip ended, yield released) while
-  // asserting it never unmutes.
+  // Anchor on the clip actually playing first: data-celebration
+  // is absent before the clip starts, so a settle poll alone
+  // could pass pre-active without the clip ever running. The
+  // clip element is present, playing, and muted while active.
   const video = frame.locator('[data-testid="pair-clip"] video');
+  await expect(video).toHaveCount(1);
+  await expect
+    .poll(
+      async () => ({
+        celebration: await frame.getAttribute("data-celebration"),
+        playing: await frame.getByTestId("pair-clip").getAttribute("data-playing"),
+        muted: await video.evaluate((v: HTMLVideoElement) => v.muted),
+        paused: await video.evaluate((v: HTMLVideoElement) => v.paused),
+      }),
+      { timeout: 20_000 },
+    )
+    .toEqual({
+      celebration: "active", playing: "true", muted: true, paused: false,
+    });
+  // Then it settles (clip ended, yield released) and never
+  // unmuted on the way.
   await expect
     .poll(
       async () => {
-        if ((await video.count()) > 0) {
-          expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
-        }
+        expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
         return frame.getAttribute("data-celebration");
       },
       { timeout: 20_000 },
     )
-    .not.toBe("active");
+    .toBeNull();
   // The retired recorded celebration line never plays.
   const plays = await detectiveOnly(page);
   expect(countIn(plays, "score-celebration")).toBe(0);

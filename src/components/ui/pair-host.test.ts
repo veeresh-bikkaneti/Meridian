@@ -59,6 +59,7 @@ class FakeElement {
   removeAttribute(name: string): void { this.attrs.delete(name); }
   hasAttribute(name: string): boolean { return this.attrs.has(name); }
   pause(): void {}
+  play(): Promise<void> { videoPlayCalls += 1; this.paused = false; return Promise.resolve(); }
   contains(el: FakeElement | null): boolean {
     for (let n: FakeElement | null = el; n; n = n.parentElement) if (n === this) return true;
     return false;
@@ -79,6 +80,7 @@ class FakeElement {
   }
 }
 
+let videoPlayCalls = 0;
 const fakeDocument = {
   body: new FakeElement("body", {}),
   activeElement: null as FakeElement | null,
@@ -243,5 +245,78 @@ describe("pair host unmount-while-open (AC-4 behaviour)", () => {
             assert.ok(fakeDocument.activeElement === s.nextBtn,
       "focus hands to the next focusable after the host, not body");
     assert.equal(s.background.hasAttribute("inert"), false, "background un-inerted");
+  });
+});
+
+/* Repeat-case + greet-stop behaviour (opera P1/P2 cure): render
+ * the real PairHost over a clip-capable fake DOM. A second case
+ * mount with the identical surface/moment/speakKey must play
+ * again (the session claim scopes to the case instance, not the
+ * page session), and stopping the greet clip advances to the
+ * question beat at once instead of waiting out the greet cap. */
+async function mountPairHost(props: {
+  moment: PairMoment; speakKey: string; greet?: boolean;
+}) {
+  const m = await loadPairHost();
+  const g = globalThis as Record<string, unknown>;
+  g.document = {
+    ...fakeDocument,
+    hidden: false,
+    createElement: () => ({ canPlayType: () => "probably" }),
+  };
+  g.window = {
+    matchMedia: () => ({
+      matches: false, addEventListener: () => {}, removeEventListener: () => {},
+    }),
+    addEventListener: () => {}, removeEventListener: () => {},
+  };
+  g.HTMLElement = FakeElement;
+  g.Node = { DOCUMENT_POSITION_FOLLOWING: 4 };
+  Object.defineProperty(globalThis, "navigator", {
+    value: {
+      userActivation: { hasBeenActive: false },
+      userAgent: "Mozilla/5.0 Chrome/124.0 Safari/537.36",
+    },
+    configurable: true,
+  });
+  g.IS_REACT_ACT_ENVIRONMENT = true;
+  let renderer!: ReturnType<typeof TestRenderer.create>;
+  await act(async () => {
+    renderer = TestRenderer.create(
+      createElement(m.PairHost, {
+        deps: fakeDeps(), surface: "flags", ...props,
+      }),
+      { createNodeMock: (el) => new FakeElement(el.type as string, el.props as Record<string, unknown>) },
+    );
+  });
+  await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+  const caption = () => renderer.root.findAllByType("p")
+    .find((el) => el.props["data-testid"] === "pair-clip-caption")?.props.children;
+  return { renderer, caption };
+}
+
+describe("pair host repeat case + greet stop (opera cure)", () => {
+  it("second case with the same beat key plays again", async () => {
+    const props = { moment: "finished" as PairMoment, speakKey: "repeat-case", greet: false };
+    const before = videoPlayCalls;
+    const first = await mountPairHost(props);
+    assert.equal(videoPlayCalls, before + 1, "first case finished clip plays");
+    await act(async () => { first.renderer.unmount(); });
+    const second = await mountPairHost(props);
+    assert.equal(videoPlayCalls, before + 2,
+      "second case same beat is not suppressed for the session");
+    await act(async () => { second.renderer.unmount(); });
+  });
+
+  it("stopping the greet clip advances to the question beat at once", async () => {
+    const s = await mountPairHost({ moment: "question", speakKey: "greet-stop" });
+    assert.equal(s.caption(), "Hello! Let's solve the case together!");
+    const stop = s.renderer.root.findAllByType("button")
+      .find((b) => b.props.children === "Stop");
+    assert.ok(stop, "greet clip playing with a Stop control");
+    await act(async () => { stop.props.onClick(); });
+    assert.equal(s.caption(), "Hmm... what do you think?",
+      "question beat starts on greet stop, no greet-cap wait");
+    await act(async () => { s.renderer.unmount(); });
   });
 });
