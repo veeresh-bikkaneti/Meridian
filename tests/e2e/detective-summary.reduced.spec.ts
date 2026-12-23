@@ -65,12 +65,13 @@ test("Unit B reduced-motion: static pair + score in frame, no audio requests", a
   const frame = page.getByTestId("summary-detective-celebration");
   await expect(frame).toBeVisible({ timeout: 20_000 });
   await expect(frame).toHaveAttribute("data-mode", "static");
-  // Frozen at the high-five: the step never advances, the pair is
-  // present, and the frame's total equals the card's total.
-  await expect(frame).toHaveAttribute("data-step", "high-five");
-  await expect(frame.locator("[data-detective]")).toHaveCount(2);
+  // Painted pair + exact caption, no clip video, and the
+  // frame's total equals the card's total.
+  await expect(frame.locator("video")).toHaveCount(0);
+  await expect(frame.locator('img[src*="pair-holmes.webp"]')).toHaveCount(1);
+  await expect(frame.getByTestId("pair-clip-caption")).toHaveText("Case solved. Well done!");
   await page.waitForTimeout(3000);
-  await expect(frame).toHaveAttribute("data-step", "high-five");
+  await expect(frame.locator("video")).toHaveCount(0);
   const frameTotal = (
     await page.getByTestId("celebration-total").textContent()
   )?.trim();
