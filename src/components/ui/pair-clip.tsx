@@ -18,8 +18,8 @@
  */
 import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion.ts";
-import {
-  pairClaimAutoLine, type PairHostDeps, type PairMoment, type PairVoiceClaim,
+import type {
+  PairHostDeps, PairMoment, PairVoiceClaim,
 } from "./pair-host-line.ts";
 import {
   PAIR_CLIPS, pairClipAutoSound, pairClipClaimAutoPlay,
@@ -103,6 +103,12 @@ export function PairClip({
   const generationRef = useRef(0);
   const playingRef = useRef(false);
   const [playing, setPlayingState] = useState(false);
+  // Beat shown as the painted pair instead of the clip: a
+  // remount whose autoplay was already claimed (strip Hide/Show)
+  // or a muted mount. Never a blank preload="none" video; Hear
+  // (or unmute, for a beat not yet claimed) swaps the clip in.
+  const [stillKey, setStillKey] = useState<string | null>(null);
+  const pendingPlayRef = useRef<boolean | null>(null);
   const [soundOn, setSoundOn] = useState(() => deps.isSoundEnabled());
   const onPlayingChangeRef = useRef(onPlayingChange);
   onPlayingChangeRef.current = onPlayingChange;
@@ -154,7 +160,7 @@ export function PairClip({
         hasUserActivation: typeof navigator !== "undefined"
           && navigator.userActivation?.hasBeenActive === true,
         saveData: connectionSaveData(),
-      }) && pairClaimAutoLine(`pair-clip:${playKey}`);
+      });
     // One voice: claim before unmuting; a denied claim stays muted.
     let audible = false;
     if (wantSound) {
@@ -214,13 +220,46 @@ export function PairClip({
     }
     if (playedKeyRef.current === key) return;
     playedKeyRef.current = key;
+    if (muted) {
+      // Muted mount never starts: painted pair + caption, greet
+      // beat advances at once. Autoplay stays unclaimed, so
+      // unmute can still play this beat (effect below).
+      setStillKey(key);
+      onStoppedRef.current?.();
+      return;
+    }
     // Session claim: remount with the same beat key (strip
     // re-expand) never auto-replays; film-defer resume bypasses.
+    // A claimed remount shows the painted pair until Hear it,
+    // never an empty preload="none" box beside the caption.
     const firstPlay = pairClipClaimAutoPlay(key);
-    if (!firstPlay && !resumeRef.current) return;
+    if (!firstPlay && !resumeRef.current) {
+      setStillKey(key);
+      onStoppedRef.current?.();
+      return;
+    }
     resumeRef.current = false;
+    setStillKey(null);
     play(false);
-  }, [showClip, deferred, clipMoment, playKey, play, stop]);
+  }, [showClip, deferred, muted, clipMoment, playKey, play, stop]);
+  // Unmute plays a muted beat that autoplay never claimed; a
+  // claimed remount stays painted until Hear it.
+  useEffect(() => {
+    if (muted || deferred || !showClip) return;
+    const key = `${clipMoment}:${playKey}`;
+    if (stillKey !== key) return;
+    if (!pairClipClaimAutoPlay(key)) return;
+    pendingPlayRef.current = false;
+    setStillKey(null);
+  }, [muted, deferred, showClip, stillKey, clipMoment, playKey]);
+  // Hear/unmute from the painted still: the video mounts on the
+  // stillKey clear, then this effect plays it (ref is set).
+  useEffect(() => {
+    if (stillKey !== null || pendingPlayRef.current === null) return;
+    const userInitiated = pendingPlayRef.current;
+    pendingPlayRef.current = null;
+    play(userInitiated);
+  }, [stillKey, play]);
 
   useEffect(() => stop, [stop]);
   // Hidden tab: stop and release the claim; no auto-resume on
@@ -232,8 +271,12 @@ export function PairClip({
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [stopAndNotify]);
-  // Host mute is a real stop control, mid-clip included.
-  useEffect(() => { if (muted) stopAndNotify(); }, [muted, stopAndNotify]);
+  // Host mute is a real stop control, mid-clip included. A
+  // muted mount is handled in the autoplay effect (painted,
+  // never started), so only a playing clip stops here.
+  useEffect(() => {
+    if (muted && playingRef.current) stopAndNotify();
+  }, [muted, stopAndNotify]);
 
   const hearBlocked = muted || !soundOn;
   return (
@@ -244,7 +287,7 @@ export function PairClip({
       data-playing={playing ? "true" : "false"}
     >
       <div className="pair-clip-stage">
-        {showClip ? (
+        {showClip && stillKey !== `${clipMoment}:${playKey}` ? (
           <video
             key={`${clipMoment}:${playKey}`}
             ref={(el) => { if (el) videoRef.current = el; }}
@@ -278,7 +321,15 @@ export function PairClip({
               : !soundOn
                 ? "Sound is off, so Holmes and Watson cannot be heard"
                 : "Hear Holmes and Watson"}
-          onClick={() => (playing ? stopAndNotify() : play(true))}
+          onClick={() => {
+            if (playing) { stopAndNotify(); return; }
+            if (stillKey !== null) {
+              pendingPlayRef.current = true;
+              setStillKey(null);
+              return;
+            }
+            play(true);
+          }}
         >
           {playing ? "Stop" : muted ? "Muted" : !soundOn ? "Sound off" : "Hear it"}
         </button>

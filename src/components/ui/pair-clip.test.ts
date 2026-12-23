@@ -240,7 +240,9 @@ async function mountClip(
     });
   };
   const videoEl = () => renderer.root.findAllByType("video")[0];
-  return { renderer, button, clipDiv, update, setHidden, videoEl };
+  const painted = () => renderer.root.findAllByType("img")
+    .filter((i) => String(i.props.src).includes("pair-holmes.webp"));
+  return { renderer, button, clipDiv, update, setHidden, videoEl, painted };
 }
 
 describe("pair clip behaviour (PR #963 cure)", () => {
@@ -416,5 +418,62 @@ describe("pair clip onStopped (greet beat advance)", () => {
     await act(async () => { s3.setHidden(true); });
     assert.equal(stopped, 3, "hidden tab notifies");
     await act(async () => { s3.renderer.unmount(); });
+  });
+});
+
+describe("pair clip rock cure (remount / muted / film resume)", () => {
+  it("remount same beat shows painted pair until Hear, never empty box", async () => {
+    pairClipResetAutoPlayedForTest();
+    const video = new FakeVideo();
+    const { deps } = fakeClipDeps({ soundOn: true });
+    const props = { deps, moment: "question", playKey: "rock-remount-1" };
+    const s1 = await mountClip(props, video);
+    assert.equal(video.playCalls, 1);
+    await act(async () => { s1.renderer.unmount(); });
+    const s2 = await mountClip(props, video);
+    assert.equal(video.playCalls, 1, "no auto-replay on remount");
+    assert.equal(s2.painted().length, 1, "painted pair shown, not blank video");
+    assert.equal(s2.videoEl(), undefined, "no empty preload=none video");
+    await act(async () => { s2.button().props.onClick(); }); // Hear it
+    assert.equal(video.playCalls, 2, "Hear plays the clip");
+    assert.equal(video.muted, false, "Hear is audible");
+    assert.equal(s2.painted().length, 0, "clip replaces painted pair");
+    await act(async () => { s2.renderer.unmount(); });
+  });
+
+  it("muted mount never starts, shows painted, unmute plays beat once", async () => {
+    pairClipResetAutoPlayedForTest();
+    const video = new FakeVideo();
+    const { deps } = fakeClipDeps({ soundOn: true });
+    let stopped = 0;
+    const base = {
+      deps, moment: "open", playKey: "rock-muted-1",
+      onStopped: () => { stopped += 1; },
+    };
+    const s = await mountClip({ ...base, muted: true }, video);
+    assert.equal(video.playCalls, 0, "muted mount does not start clip");
+    assert.equal(s.painted().length, 1, "painted pair while muted");
+    assert.equal(s.videoEl(), undefined);
+    assert.equal(stopped, 1, "greet beat advances once, not stranded");
+    assert.equal(s.button().props.children, "Muted");
+    await s.update({ ...base, muted: false });
+    assert.equal(video.playCalls, 1, "unmute plays the unclaimed beat");
+    assert.equal(video.muted, false, "unmuted beat audible");
+    await act(async () => { s.renderer.unmount(); });
+  });
+
+  it("film pause/resume keeps audible sound (no second dedup)", async () => {
+    pairClipResetAutoPlayedForTest();
+    const video = new FakeVideo();
+    const { deps } = fakeClipDeps({ soundOn: true });
+    const base = { deps, moment: "correct", playKey: "rock-film-1" };
+    const s = await mountClip(base, video);
+    assert.equal(video.playCalls, 1);
+    assert.equal(video.muted, false, "audible start");
+    await s.update({ ...base, deferred: true });
+    await s.update({ ...base, deferred: false });
+    assert.equal(video.playCalls, 2, "resumed after film");
+    assert.equal(video.muted, false, "resume stays audible");
+    await act(async () => { s.renderer.unmount(); });
   });
 });

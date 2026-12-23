@@ -1,8 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
-  pairClaimAutoLine, pairDisplayMoment, pairGreetCapMs,
-  pairResetAutoLinesForTest,
+  pairDisplayMoment, pairGreetCapMs,
 } from "./pair-host-line.ts";
 
 describe("pair host", () => {
@@ -14,12 +13,6 @@ describe("pair host", () => {
   it("greet cap never cuts the 7s greet clip; painted stays short", () => {
     assert.ok(pairGreetCapMs(true) > 7008, "cap past greet clip end");
     assert.equal(pairGreetCapMs(false), 2600);
-  });
-  it("auto line dedup: ending speaks once per beat key", () => {
-    pairResetAutoLinesForTest();
-    assert.equal(pairClaimAutoLine("flags:finished:x"), true);
-    assert.equal(pairClaimAutoLine("flags:finished:x"), false);
-    assert.equal(pairClaimAutoLine("flags:finished:y"), true);
   });
 });
 

@@ -42,12 +42,3 @@ export function pairGreetCapMs(clipShown: boolean): number {
   return clipShown ? 8000 : 2600;
 }
 
-/** Dedup: same surface+moment+words auto-speaks once per session
- * (ending lines x2 cure). Tap replay bypasses via userInitiated. */
-const autoSpoken = new Set<string>();
-export function pairClaimAutoLine(key: string): boolean {
-  if (autoSpoken.has(key)) return false;
-  autoSpoken.add(key);
-  return true;
-}
-export function pairResetAutoLinesForTest(): void { autoSpoken.clear(); }
