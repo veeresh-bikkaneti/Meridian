@@ -312,6 +312,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.skip-tour-rules-truth": "FW-09.19",
         "prod-live.scout-minzoom-crash": "FW-09.20",
         "prod-live.pwa-update-pill-discovery": "FW-09.21",
+        "prod-live.pwa-pill-visible-on-home": "FW-09.23",
         "opera-reviews.review-742": "TD-18.1",
         "opera-reviews.review-744": "TD-18.2",
         "opera-reviews.review-745": "TD-18.3",
