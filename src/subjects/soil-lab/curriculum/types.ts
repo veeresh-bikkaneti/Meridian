@@ -1,0 +1,32 @@
+/**
+ * Soil Lab curriculum types — Separation of Concerns (owner SOC
+ * standard): lesson content, quiz mapping, media scripts, progress
+ * rules and educator material are separate modules with one job
+ * each. Nothing here imports screens, storage, network or audio;
+ * progress persistence is an injected port (progress.ts), so no
+ * raw storage, no PII, no telemetry (COPPA) can creep in here.
+ */
+export type SoilTier = "beginner" | "explorer" | "field" | "master";
+
+export interface SoilLesson {
+  topicId: string;
+  title: string;
+  /** Explicit "What this lesson covers" checklist, shown before practice. */
+  covers: { concept: string; label: string }[];
+  story: string;
+  demo: string;
+  vocabulary: { term: string; plain: string }[];
+  workedExample: string;
+  guidedPractice: { prompt: string; hint: string; answer: string };
+  source: { label: string; url: string };
+}
+
+export interface QuizMapEntry {
+  itemId: string;
+  topicId: string;
+  tier: SoilTier;
+  lessonId: string;
+  taughtConcepts: string[];
+  soilHealth: boolean;
+  source: { label: string; url: string };
+}

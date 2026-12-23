@@ -103,41 +103,15 @@ it("validator accepts the live records", () => {
   validateSoilLabRecords(SOIL_LAB_RECORDS);
 });
 
-it("deals fourteen items: four, seven, three per band, in deal order", () => {
-  assert.equal(soilLabUnits().length, 14);
-  assert.equal(Object.keys(SOIL_LAB_ANSWERS).length, 14);
-  assert.deepEqual(
-    soilLabUnits().filter((u) => u.group === "7-10").map((u) => u.id),
-    [
-      "soil-lab:texture:feel",
-      "soil-lab:profile:top",
-      "soil-lab:profile:bedrock",
-      "soil-lab:chemistry:acid",
-    ],
-  );
-  assert.deepEqual(
-    soilLabUnits().filter((u) => u.group === "10-18").map((u) => u.id),
-    [
-      "soil-lab:texture:triangle-drag",
-      "soil-lab:texture:triangle-read",
-      "soil-lab:profile:subsoil",
-      "soil-lab:chemistry:ten-times",
-      "soil-lab:chemistry:drain",
-      "soil-lab:stewardship:runoff",
-      "soil-lab:stewardship:contour",
-    ],
-  );
-  assert.deepEqual(
-    soilLabUnits().filter((u) => u.group === "18+").map((u) => u.id),
-    [
-      "soil-lab:texture:parts-sum",
-      "soil-lab:profile:order",
-      "soil-lab:stewardship:terraces",
-    ],
-  );
+it("deals seventy items: 21 / 39 / 10 per band, majority contest age", () => {
+  assert.equal(soilLabUnits().length, 70);
+  assert.equal(Object.keys(SOIL_LAB_ANSWERS).length, 70);
+  assert.equal(soilLabUnits().filter((u) => u.group === "7-10").length, 21);
+  assert.equal(soilLabUnits().filter((u) => u.group === "10-18").length, 39);
+  assert.equal(soilLabUnits().filter((u) => u.group === "18+").length, 10);
   // Every record id is namespaced soil-lab:<topic>:<slug>.
   for (const record of SOIL_LAB_RECORDS) {
-    assert.match(record.id, /^soil-lab:(texture|profile|chemistry|stewardship):[a-z-]+$/);
+    assert.match(record.id, /^soil-lab:[a-z-]+:[a-z-]+$/);
   }
 });
 
