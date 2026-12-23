@@ -1,7 +1,7 @@
 
 import type{Story}from"./board-rules";
 export function dashboard(stories:Story[]){
- const total=stories.length,closed=stories.filter(s=>s.state==="Closed").length;
+ const total=stories.length,closed=stories.filter(s=>s.state==="Closed"&&!s.flagged).length;
  const tasks=stories.flatMap(s=>[...s.tasks,...s.tests]),done=tasks.filter(t=>t.state==="closed").length;
  const lead=stories.filter(s=>!s.flagged&&s.state==="Closed"&&s.issue.closedAt).map(s=>(Date.parse(s.issue.closedAt!)-Date.parse(s.issue.createdAt))/864e5).sort((a,b)=>a-b);
  const med=lead.length?(lead.length%2?lead[(lead.length-1)/2]:(lead[lead.length/2-1]+lead[lead.length/2])/2):null;

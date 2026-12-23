@@ -218,3 +218,11 @@ test("radio keyboard: arrows wrap, Home/End jump, other keys ignored",()=>{
  assert.equal(nextRadioIndex(2,"End",4),3);
  assert.equal(nextRadioIndex(2,"Tab",4),null);
  assert.equal(nextRadioIndex(0,"ArrowRight",0),null);});
+
+test("dashboard delivered counts valid closes only, invalid excluded",()=>{
+ const d=dashboard(buildStories([
+  iss(1,["story"],{state:"closed",closedAt:"2026-12-03T00:00:00Z"}),
+  iss(2,["task"],{parent:1,state:"closed"}),
+  iss(3,["story"],{state:"closed",closedAt:"2026-12-03T00:00:00Z"}),
+  iss(4,["task"],{parent:3})]));
+ assert.equal(d.closed,1);assert.equal(d.remaining,1);assert.equal(d.total,2);});
