@@ -89,8 +89,8 @@ describe("update banner: no overlap, Later sticks", () => {
 describe("board surfaces never start blank", () => {
   it("/kanban chunk load and pending check show skeleton cards", () => {
     assert.ok(read("..", "routes", "kanban.tsx").includes('data-testid="kanban-skeleton"'));
-    const view = read("..", "build-board", "kanban-view.tsx");
-    assert.ok(view.includes("kb-skeleton-card"));
+    const view = read("..", "build-board", "live", "board-view.tsx");
+    assert.ok(view.includes("counts UNKNOWN until live or snapshot data arrives"));
     assert.ok(!view.includes('<div className="kb-empty">Checking GitHub…</div>'));
   });
   it("/board load shows skeleton cards, not a lone line", () => {

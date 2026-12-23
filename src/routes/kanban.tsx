@@ -4,7 +4,7 @@ import { PageShell } from "@/components/ui/page-shell";
 import { isEnabled, loadFlags } from "@/lib/flags";
 
 const KanbanView = lazy(() =>
-  import("@/build-board/kanban-view").then((m) => ({ default: m.KanbanView })),
+  import("@/build-board/live/board-view").then((m) => ({ default: m.LiveBoard })),
 );
 
 /**

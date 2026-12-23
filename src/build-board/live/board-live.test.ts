@@ -1,0 +1,150 @@
+
+import{test}from"node:test";import assert from"node:assert/strict";
+import{buildStories,wipOver,escapeHtml,parseRefs,developmentFor,pullStateLabel,type Issue,type Pull}from"./board-rules.ts";
+import{parseIssue,parsePull,fetchBoard,parseSnapshot,reviewStatus,RateLimitError,ContractError}from"./board-github.ts";
+import{dashboard}from"./board-charts.ts";
+const iss=(n:number,labels:string[],o:Partial<Issue>={}):Issue=>({number:n,title:`t${n}`,state:"open",labels,assignees:[],htmlUrl:"https://x",createdAt:"2026-12-01T00:00:00Z",updatedAt:"2026-12-01T00:00:00Z",closedAt:null,parent:null,milestone:null,body:"",...o});
+test("closed story with open child stays Resolved flagged",()=>{
+ const s=buildStories([iss(1,["story","lane: Game","agent: edge"],{state:"closed"}),iss(2,["task"],{parent:1})]);
+ assert.equal(s[0].state,"Resolved");assert.equal(s[0].flagged,true);});
+test("agent order label>assignee>UNKNOWN, lane UNKNOWN quarantine",()=>{
+ const s=buildStories([iss(1,["story"],{assignees:["bob"]}),iss(2,["story","agent: opera","lane: Docs"])]);
+ assert.equal(s[0].agent,"bob");assert.equal(s[0].lane,"UNKNOWN");assert.equal(s[1].agent,"opera");});
+test("expedite only P0, WIP soft ends unlimited",()=>{
+ assert.equal(buildStories([iss(1,["story","P0"])])[0].expedite,true);
+ assert.equal(wipOver("Active",5),true);assert.equal(wipOver("New",99),false);assert.equal(wipOver("Closed",99),false);});
+test("escaping",()=>assert.equal(escapeHtml("<b>&"),"&lt;b&gt;&amp;"));
+test("contract parseIssue parent + drift throws",()=>{
+ const raw={number:5,title:"x",state:"open",labels:[{name:"task"}],assignees:[],html_url:"u",created_at:"c",updated_at:"u",closed_at:null,parent_issue_url:"https://api.github.com/repos/o/r/issues/3",milestone:null,body:""};
+ assert.equal(parseIssue(raw).parent,3);
+ assert.throws(()=>parseIssue({...raw,labels:"no"}),ContractError);});
+test("fetchBoard pagination, dedupe, rate limit",async()=>{
+ const mk=(n:number)=>({number:n,title:"x",state:"open",labels:[{name:"story"}],assignees:[],html_url:"u",created_at:"c",updated_at:"u",closed_at:null,parent_issue_url:null,milestone:null,body:""});
+ let calls=0;const fake=async(url:string)=>{calls++;
+  if(url.includes("/pulls"))return[];
+  assert.ok(!url.includes("labels="));return url.includes("page=1")?[mk(1),mk(1),{...mk(2),labels:[],parent_issue_url:"https://api.github.com/repos/o/r/issues/1"}]:[]};
+ const d=await fetchBoard(fake as never);assert.equal(d.issues.length,2);assert.equal(d.issues[1].parent,1);assert.ok(calls>=2);
+ const limited=async()=>{throw new RateLimitError("x")};
+ await assert.rejects(()=>fetchBoard(limited as never),RateLimitError);});
+test("parsePull head short",()=>assert.equal(parsePull({number:1,title:"t",draft:true,html_url:"u",head:{sha:"1234567890"},labels:[]}).head,"12345678"));
+
+test("state derives from kids, label cannot jump, all-done Resolved",()=>{
+ const jump=buildStories([iss(1,["story","state: resolved"]),iss(2,["task","doing"],{parent:1})]);
+ assert.equal(jump[0].state,"Active");
+ const done=buildStories([iss(1,["story"]),iss(2,["task"],{parent:1,state:"closed"})]);
+ assert.equal(done[0].state,"Resolved");
+ const emptyClosed=buildStories([iss(1,["story"],{state:"closed"})]);
+ assert.equal(emptyClosed[0].state,"Resolved");assert.equal(emptyClosed[0].flagged,true);
+ const unlabelled=buildStories([iss(1,["story"],{state:"closed"}),iss(2,[],{parent:1})]);
+ assert.equal(unlabelled[0].state,"Resolved");assert.equal(unlabelled[0].tasks.length,1);});
+test("missing agent UNKNOWN, task owner label readable",()=>{
+ const s=buildStories([iss(1,["story"]),iss(2,["task","agent: opera"],{parent:1})]);
+ assert.equal(s[0].agent,"UNKNOWN");assert.equal(s[0].tasks[0].labels.includes("agent: opera"),true);});
+test("parseSnapshot validates, strips body, drift throws",()=>{
+ const snap=parseSnapshot({fetchedAt:"2026-12-20T00:00:00Z",issues:[iss(1,["story"],{body:"secret"})],pulls:[]});
+ assert.equal(snap.issues[0].body,"");
+ assert.throws(()=>parseSnapshot({fetchedAt:"2026-12-20T00:00:00Z",issues:[{number:1}],pulls:[]}),ContractError);});
+test("dashboard lead median even count, flagged not done in CFD",()=>{
+ const mk=(n:number,c:string)=>iss(n,["story","lane: Game"],{state:"closed",closedAt:c});
+ const d=dashboard(buildStories([mk(1,"2026-12-03T00:00:00Z"),mk(2,"2026-12-05T00:00:00Z"),iss(3,["task"],{parent:1,state:"closed"}),iss(4,["task"],{parent:2,state:"closed"})]));
+ assert.equal(d.leadMedian,3);});
+
+test("state:active label alone cannot jump; strict snapshot sabotage",()=>{
+ assert.equal(buildStories([iss(1,["story","state: active"])])[0].state,"New");
+ const base={fetchedAt:"2026-12-20T00:00:00Z",issues:[iss(1,["story"])],pulls:[]};
+ assert.throws(()=>parseSnapshot({...base,issues:[{...iss(1,["story"]),assignees:[7]}]}),ContractError);
+ assert.throws(()=>parseSnapshot({...base,issues:[{...iss(1,["story"]),parent:"1"}]}),ContractError);
+ assert.throws(()=>parseSnapshot({...base,fetchedAt:new Date(Date.now()+864e5).toISOString()}),ContractError);
+ assert.throws(()=>parseSnapshot({...base,pulls:[{number:1,title:"t",draft:"yes",htmlUrl:"u",head:"h",labels:[]}]}),ContractError);
+ assert.throws(()=>parseSnapshot({fetchedAt:base.fetchedAt,issues:base.issues}),ContractError);});
+
+const pull=(n:number,o:Partial<Pull>={}):Pull=>({number:n,title:`pr${n}`,draft:false,htmlUrl:"https://x",head:"abc12345",labels:[],state:"open",merged:false,branch:`feat/${n}`,updatedAt:"2026-12-21T00:00:00Z",closingRefs:[],refs:[],review:"UNKNOWN",ci:"UNKNOWN",...o});
+test("epic from parent epic issue only, never title-derived",()=>{
+ const withEpic=buildStories([iss(10,["epic"],{title:"E1 Live"}),iss(1,["story"],{parent:10,title:"FW-09 x"})]);
+ assert.deepEqual(withEpic[0].epic,{number:10,title:"E1 Live"});
+ // Sabotage: FW title but no parent -> UNKNOWN (null), not code-derived.
+ assert.equal(buildStories([iss(1,["story"],{title:"FW-09 x"})])[0].epic,null);
+ // Parent without epic label is not an epic.
+ assert.equal(buildStories([iss(10,["story"]),iss(1,["story"],{parent:10})]).find(s=>s.issue.number===1)!.epic,null);
+ // Parent number pointing at a missing issue -> null, no crash.
+ assert.equal(buildStories([iss(1,["story"],{parent:99})])[0].epic,null);});
+test("closing refs close, plain refs only reference, list closes first only",()=>{
+ assert.deepEqual(parseRefs("Closes #2\nRefs #1 and #3"),{closingRefs:[2],refs:[1,3]});
+ assert.deepEqual(parseRefs("Fixes #2, #3"),{closingRefs:[2],refs:[3]});
+ assert.deepEqual(parseRefs("resolves #4, closes #5"),{closingRefs:[4,5],refs:[]});
+ assert.deepEqual(parseRefs("no refs"),{closingRefs:[],refs:[]});});
+test("development maps via story/task refs, ignores unrelated PRs",()=>{
+ const story=buildStories([iss(1,["story"]),iss(2,["task"],{parent:1}),iss(3,["test"],{parent:1})])[0];
+ const dev=developmentFor(story,[
+  pull(20,{closingRefs:[2]}),
+  pull(21,{refs:[1],state:"closed",merged:true}),
+  pull(22,{closingRefs:[99],refs:[98]}),
+  pull(23,{refs:[3],draft:true})]);
+ assert.deepEqual(dev.map(d=>[d.pull.number,d.closing,d.via]),[[23,false,[3]],[20,true,[2]],[21,false,[1]]]);
+ assert.equal(pullStateLabel(dev[2].pull),"merged");
+ assert.equal(pullStateLabel(pull(9,{state:"closed"})),"closed (not merged)");});
+test("parsePull branch/merged/refs; drift throws",()=>{
+ const p=parsePull({number:7,title:"t",draft:false,html_url:"u",state:"closed",merged_at:"2026-12-21T00:00:00Z",updated_at:"2026-12-21T01:00:00Z",body:"Closes #2, see #1",head:{sha:"1234567890",ref:"feat/x"},labels:[]});
+ assert.equal(p.branch,"feat/x");assert.equal(p.merged,true);assert.equal(p.state,"closed");
+ assert.deepEqual(p.closingRefs,[2]);assert.deepEqual(p.refs,[1]);
+ assert.equal(p.review,"UNKNOWN");assert.equal(p.ci,"UNKNOWN");
+ assert.throws(()=>parsePull({number:7,title:"t",html_url:"u",labels:[]}),ContractError);});
+test("snapshot pull fields: old snapshot compat, new-field drift throws",()=>{
+ const base={fetchedAt:"2026-12-20T00:00:00Z",issues:[iss(1,["story"])]};
+ const old=parseSnapshot({...base,pulls:[{number:1,title:"t",draft:true,htmlUrl:"u",head:"h",labels:[]}]});
+ assert.equal(old.pulls[0].state,"open");assert.equal(old.pulls[0].merged,false);
+ assert.equal(old.pulls[0].branch,"UNKNOWN");assert.deepEqual(old.pulls[0].closingRefs,[]);
+ assert.equal(old.pulls[0].review,"UNKNOWN");
+ const good={...pull(2,{closingRefs:[1]})};
+ assert.equal(parseSnapshot({...base,pulls:[good]}).pulls[0].closingRefs[0],1);
+ for(const bad of[{...good,branch:7},{...good,state:"merged"},{...good,merged:"yes"},
+  {...good,closingRefs:["1"]},{...good,refs:"1"},{...good,review:3},{...good,ci:null}])
+  assert.throws(()=>parseSnapshot({...base,pulls:[bad]}),ContractError);});
+test("fetchBoard pulls state=all bounded, enriches referenced open only",async()=>{
+ const urls:string[]=[];
+ const rawPull=(n:number,body:string,state="open")=>({number:n,title:"t",draft:false,html_url:"u",state,merged_at:null,updated_at:"2026-12-21T00:00:00Z",body,head:{sha:"1234567890",ref:"feat/x"},labels:[]});
+ const fake=async(url:string)=>{urls.push(url);
+  if(url.includes("/issues?"))return url.includes("page=1")?[{number:1,title:"s",state:"open",labels:[{name:"story"}],assignees:[],html_url:"u",created_at:"c",updated_at:"u",closed_at:null,parent_issue_url:null,milestone:null,body:""}]:[];
+  if(url.includes("/pulls?")){assert.ok(url.includes("state=all"));return url.includes("page=1")?[rawPull(10,"Closes #1"),rawPull(11,"nothing"),rawPull(12,"Closes #1","closed")]:[]}
+  if(url.includes("/pulls/10/reviews"))return[{user:{login:"a"},state:"APPROVED"},{user:{login:"a"},state:"CHANGES_REQUESTED"},{user:{login:"b"},state:"COMMENTED"}];
+  if(url.includes("/issues/10/comments"))return[{body:"[build] ready for review"}];
+  if(url.includes("/check-runs"))return{check_runs:[{status:"completed",conclusion:"success"},{status:"completed",conclusion:"failure"}]};
+  throw new Error(`unexpected ${url}`)};
+ const d=await fetchBoard(fake as never);
+ const byNum=new Map(d.pulls.map(p=>[p.number,p]));
+ assert.equal(byNum.get(10)!.review,"CHANGES_REQUESTED ×1");
+ assert.equal(byNum.get(10)!.ci,"failing 1/2");
+ assert.equal(byNum.get(11)!.review,"UNKNOWN"); // unreferenced: not enriched
+ assert.equal(byNum.get(12)!.review,"UNKNOWN"); // closed: not enriched
+ assert.ok(!urls.some(u=>u.includes("/pulls/11/")||u.includes("/pulls/12/")));
+ assert.ok(urls.filter(u=>u.includes("/pulls?")).length<=3);});
+test("review status: [review] comment verdict, no formal review",()=>{
+ // Meridian verdicts are [review] comments; formal reviews are absent.
+ assert.equal(reviewStatus([], [{body:"[build] ready"},{body:"[review] seat · REQUIRED FIXES (2)"}]),"REQUIRED FIXES");
+ assert.equal(reviewStatus([], [{body:"[review] REQUEST CHANGES"},{body:"[review] APPROVE exact head"}]),"APPROVE");
+ assert.equal(reviewStatus([], []),"none yet"); // comments loaded, truly none
+ assert.equal(reviewStatus([], null),"UNKNOWN"); // comments not loaded
+ assert.equal(reviewStatus(null, []),"UNKNOWN"); // reviews not loaded
+ assert.equal(reviewStatus(null, null),"UNKNOWN");
+ // Verdict posted as a COMMENTED PR review body, no issue comment.
+ assert.equal(reviewStatus([{state:"COMMENTED",body:"[review] rock · REQUIRED FIXES (2)",submitted_at:"2026-12-23T11:00:35Z",user:{login:"x"}}],[]),"REQUIRED FIXES");
+ // Newest wins across both sources, either direction.
+ assert.equal(reviewStatus([{state:"COMMENTED",body:"[review] APPROVE",submitted_at:"2026-12-23T12:00:00Z",user:{login:"x"}}],
+  [{body:"[review] REQUIRED FIXES",created_at:"2026-12-23T11:00:00Z"}]),"APPROVE");
+ assert.equal(reviewStatus([{state:"COMMENTED",body:"[review] APPROVE",submitted_at:"2026-12-23T11:00:00Z",user:{login:"x"}}],
+  [{body:"[review] REQUEST CHANGES",created_at:"2026-12-23T12:00:00Z"}]),"REQUEST CHANGES");});
+
+import{seatRoster,seatMark,claimPool}from"./board-rules.ts";
+test("seat roster core + live labels, marks distinct",()=>{
+ const r=seatRoster([iss(1,["story","agent: zeta"]),iss(2,["story"])]);
+ assert.ok(r.includes("edge")&&r.includes("opera")&&r.includes("zeta"));
+ assert.notEqual(seatMark("chrome").glyph,seatMark("firefox").glyph);
+ assert.deepEqual(seatMark("zeta"),seatMark("zeta"));});
+test("claim pool available/doing/blocked, closed story excluded",()=>{
+ const s=buildStories([iss(1,["story","lane: Game","agent: edge"]),
+  iss(2,["task"],{parent:1}),iss(3,["task","doing"],{parent:1}),
+  iss(4,["test","blocked"],{parent:1}),iss(5,["task"],{parent:1,state:"closed"})]);
+ const p=claimPool(s);
+ assert.deepEqual(p.avail.map(x=>x.task.number),[2]);
+ assert.deepEqual(p.doing.map(x=>x.task.number),[3]);
+ assert.deepEqual(p.blocked.map(x=>x.task.number),[4]);});
