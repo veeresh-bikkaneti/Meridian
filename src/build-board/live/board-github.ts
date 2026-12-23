@@ -34,7 +34,11 @@ export function parsePull(r:Raw):Pull{
 // formal review states are the fallback, and "none yet" is only claimed
 // once both sources actually loaded.
 export const MAX_PULL_PAGES=3,MAX_ENRICH=6;
-export function reviewStatus(reviews:unknown,comments:unknown):string{
+// A verdict only counts for the exact head it names. A [review] post
+// that names a different head is stale; one that names no head cannot
+// be bound, so it reads UNKNOWN for the current head rather than
+// current. Formal reviews bind through their commit_id the same way.
+export function reviewStatus(reviews:unknown,comments:unknown,head=""):string{
  const verdicts:{body:string,at:string}[]=[];
  if(Array.isArray(comments))for(const c of comments as Raw[])
   if(typeof c.body==="string"&&c.body.startsWith("[review]"))
@@ -46,13 +50,26 @@ export function reviewStatus(reviews:unknown,comments:unknown):string{
  const newest=verdicts[verdicts.length-1];
  if(newest){
   const m=newest.body.split("\n")[0].match(/REQUIRED FIXES|REQUEST CHANGES|APPROVE|FAIL|PASS/);
-  return m?m[0]:"[review] posted";
+  const verdict=m?m[0]:"[review] posted";
+  if(!head)return verdict;
+  const named=[...newest.body.matchAll(/\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/gi)].map(x=>x[0].toLowerCase());
+  if(named.some(n=>n.startsWith(head.toLowerCase())||head.toLowerCase().startsWith(n)))
+   return `${verdict} @ ${head}`;
+  if(named.length)return `UNKNOWN — verdict bound to ${named[0].slice(0,8)}, head moved to ${head}`;
+  return `UNKNOWN — verdict names no head, current head ${head}`;
  }
  if(Array.isArray(reviews)){
   const latest=new Map<string,string>();
-  for(const r of reviews as Raw[]){const u=(r.user as Raw|null)?.login;if(typeof u==="string"&&typeof r.state==="string"&&r.state!=="COMMENTED")latest.set(u,r.state)}
+  for(const r of reviews as Raw[]){const u=(r.user as Raw|null)?.login;
+   if(typeof u!=="string"||typeof r.state!=="string"||r.state==="COMMENTED")continue;
+   const cid=typeof r.commit_id==="string"?r.commit_id:"";
+   if(head&&cid&&!cid.toLowerCase().startsWith(head.toLowerCase()))continue;
+   if(head&&!cid)continue;
+   latest.set(u,r.state)}
   const counts=new Map<string,number>();for(const v of latest.values())counts.set(v,(counts.get(v)??0)+1);
-  if(counts.size)return[...counts].map(([k,v])=>`${k} ×${v}`).join(" · ");
+  if(counts.size)return[...counts].map(([k,v])=>`${k} ×${v}`).join(" · ")+(head?` @ ${head}`:"");
+  if(head&&reviews.some(r=>typeof (r as Raw).state==="string"&&(r as Raw).state!=="COMMENTED"))
+   return `UNKNOWN — no formal review bound to head ${head}`;
  }
  return Array.isArray(comments)&&Array.isArray(reviews)?"none yet":"UNKNOWN";
 }
@@ -63,7 +80,7 @@ async function enrich(get:GetJson,pulls:Pull[],issues:Issue[]){
   const load=async(url:string)=>{try{return await get(url)}catch{return null}};
   const reviews=await load(`https://api.github.com/repos/${REPO}/pulls/${p.number}/reviews?per_page=100`);
   const comments=await load(`https://api.github.com/repos/${REPO}/issues/${p.number}/comments?per_page=100`);
-  p.review=reviewStatus(reviews,comments);
+  p.review=reviewStatus(reviews,comments,p.head);
   try{
    const d=await get(`https://api.github.com/repos/${REPO}/commits/${p.head}/check-runs?per_page=100`) as Raw;
    const runs=Array.isArray(d?.check_runs)?d.check_runs as Raw[]:null;

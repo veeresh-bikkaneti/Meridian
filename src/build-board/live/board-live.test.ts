@@ -4,9 +4,9 @@ import{buildStories,wipOver,escapeHtml,parseRefs,developmentFor,pullStateLabel,t
 import{parseIssue,parsePull,fetchBoard,parseSnapshot,reviewStatus,RateLimitError,ContractError}from"./board-github.ts";
 import{dashboard}from"./board-charts.ts";
 const iss=(n:number,labels:string[],o:Partial<Issue>={}):Issue=>({number:n,title:`t${n}`,state:"open",labels,assignees:[],htmlUrl:"https://x",createdAt:"2026-12-01T00:00:00Z",updatedAt:"2026-12-01T00:00:00Z",closedAt:null,parent:null,milestone:null,body:"",...o});
-test("closed story with open child stays Resolved flagged",()=>{
+test("closed story with open child is Closed + invalid flag, never Resolved",()=>{
  const s=buildStories([iss(1,["story","lane: Game","agent: edge"],{state:"closed"}),iss(2,["task"],{parent:1})]);
- assert.equal(s[0].state,"Resolved");assert.equal(s[0].flagged,true);});
+ assert.equal(s[0].state,"Closed");assert.equal(s[0].flagged,true);});
 test("agent order label>assignee>UNKNOWN, lane UNKNOWN quarantine",()=>{
  const s=buildStories([iss(1,["story"],{assignees:["bob"]}),iss(2,["story","agent: opera","lane: Docs"])]);
  assert.equal(s[0].agent,"bob");assert.equal(s[0].lane,"UNKNOWN");assert.equal(s[1].agent,"opera");});
@@ -34,9 +34,10 @@ test("state derives from kids, label cannot jump, all-done Resolved",()=>{
  const done=buildStories([iss(1,["story"]),iss(2,["task"],{parent:1,state:"closed"})]);
  assert.equal(done[0].state,"Resolved");
  const emptyClosed=buildStories([iss(1,["story"],{state:"closed"})]);
- assert.equal(emptyClosed[0].state,"Resolved");assert.equal(emptyClosed[0].flagged,true);
+ assert.equal(emptyClosed[0].state,"Closed");assert.equal(emptyClosed[0].flagged,true);
  const unlabelled=buildStories([iss(1,["story"],{state:"closed"}),iss(2,[],{parent:1})]);
- assert.equal(unlabelled[0].state,"Resolved");assert.equal(unlabelled[0].tasks.length,1);});
+ assert.equal(unlabelled[0].state,"Closed");assert.equal(unlabelled[0].flagged,true);
+ assert.equal(unlabelled[0].tasks.length,1);});
 test("missing agent UNKNOWN, task owner label readable",()=>{
  const s=buildStories([iss(1,["story"]),iss(2,["task","agent: opera"],{parent:1})]);
  assert.equal(s[0].agent,"UNKNOWN");assert.equal(s[0].tasks[0].labels.includes("agent: opera"),true);});
@@ -106,13 +107,13 @@ test("fetchBoard pulls state=all bounded, enriches referenced open only",async()
  const fake=async(url:string)=>{urls.push(url);
   if(url.includes("/issues?"))return url.includes("page=1")?[{number:1,title:"s",state:"open",labels:[{name:"story"}],assignees:[],html_url:"u",created_at:"c",updated_at:"u",closed_at:null,parent_issue_url:null,milestone:null,body:""}]:[];
   if(url.includes("/pulls?")){assert.ok(url.includes("state=all"));return url.includes("page=1")?[rawPull(10,"Closes #1"),rawPull(11,"nothing"),rawPull(12,"Closes #1","closed")]:[]}
-  if(url.includes("/pulls/10/reviews"))return[{user:{login:"a"},state:"APPROVED"},{user:{login:"a"},state:"CHANGES_REQUESTED"},{user:{login:"b"},state:"COMMENTED"}];
+  if(url.includes("/pulls/10/reviews"))return[{user:{login:"a"},state:"APPROVED",commit_id:"1234567890abcdef"},{user:{login:"a"},state:"CHANGES_REQUESTED",commit_id:"1234567890abcdef"},{user:{login:"b"},state:"COMMENTED"}];
   if(url.includes("/issues/10/comments"))return[{body:"[build] ready for review"}];
   if(url.includes("/check-runs"))return{check_runs:[{status:"completed",conclusion:"success"},{status:"completed",conclusion:"failure"}]};
   throw new Error(`unexpected ${url}`)};
  const d=await fetchBoard(fake as never);
  const byNum=new Map(d.pulls.map(p=>[p.number,p]));
- assert.equal(byNum.get(10)!.review,"CHANGES_REQUESTED ×1");
+ assert.equal(byNum.get(10)!.review,"CHANGES_REQUESTED ×1 @ 12345678");
  assert.equal(byNum.get(10)!.ci,"failing 1/2");
  assert.equal(byNum.get(11)!.review,"UNKNOWN"); // unreferenced: not enriched
  assert.equal(byNum.get(12)!.review,"UNKNOWN"); // closed: not enriched
@@ -148,3 +149,72 @@ test("claim pool available/doing/blocked, closed story excluded",()=>{
  assert.deepEqual(p.avail.map(x=>x.task.number),[2]);
  assert.deepEqual(p.doing.map(x=>x.task.number),[3]);
  assert.deepEqual(p.blocked.map(x=>x.task.number),[4]);});
+
+import{deriveState,invalidClose,epicGroups,rollup,annotation,storyMatches,visibleKids,nextRadioIndex,taskColumn,testOutcome}from"./board-rules.ts";
+test("semantics: Active is doing only, Resolved awaiting acceptance only",()=>{
+ const story=iss(1,["story"]);
+ // Closed child alone is not Active (the old conflation).
+ assert.equal(deriveState(story,[iss(2,["task"],{parent:1,state:"closed"}),iss(3,["task"],{parent:1})]),"New");
+ // state: labels cannot manufacture Active or Resolved.
+ assert.equal(deriveState(iss(1,["story","state: active"]),[iss(2,["task"],{parent:1})]),"New");
+ assert.equal(deriveState(iss(1,["story","state: resolved"]),[iss(2,["task"],{parent:1})]),"New");
+ // Doing child is Active; doing label on a closed child is not.
+ assert.equal(deriveState(story,[iss(2,["task","doing"],{parent:1})]),"Active");
+ assert.equal(deriveState(story,[iss(2,["task","doing"],{parent:1,state:"closed"}),iss(3,["task"],{parent:1})]),"New");
+ // All children closed + story open = Resolved, never auto-Closed.
+ assert.equal(deriveState(story,[iss(2,["task"],{parent:1,state:"closed"})]),"Resolved");
+ // No children + open = New; closed-early = Closed + invalid.
+ assert.equal(deriveState(story,[]),"New");
+ assert.equal(invalidClose(iss(1,["story"],{state:"closed"}),[iss(2,["task"],{parent:1})]),true);
+ assert.equal(invalidClose(iss(1,["story"],{state:"closed"}),[iss(2,["task"],{parent:1,state:"closed"})]),false);
+ assert.equal(invalidClose(story,[iss(2,["task"],{parent:1})]),false);});
+test("task states To do/Doing/Done; failed test stays failed when closed",()=>{
+ assert.equal(taskColumn(iss(2,["task"])),"To do");
+ assert.equal(taskColumn(iss(2,["task","doing"])),"Doing");
+ assert.equal(taskColumn(iss(2,["task","doing"],{state:"closed"})),"Done");
+ assert.equal(testOutcome(iss(3,["test","test: failed"],{state:"closed"})),"failed");
+ assert.equal(testOutcome(iss(3,["test"],{state:"closed"})),"passed");
+ assert.equal(testOutcome(iss(3,["test"])),"not run");});
+test("review verdict bound to exact head; stale or unbound is UNKNOWN",()=>{
+ const head="abc12345";
+ assert.equal(reviewStatus([], [{body:"[review] APPROVE exact head abc12345"}],head),"APPROVE @ abc12345");
+ assert.match(reviewStatus([], [{body:"[review] APPROVE exact head def67890"}],head),/^UNKNOWN — verdict bound to def67890/);
+ assert.match(reviewStatus([], [{body:"[review] APPROVE"}],head),/^UNKNOWN — verdict names no head/);
+ // Formal review on an old commit does not read current.
+ assert.match(reviewStatus([{user:{login:"a"},state:"APPROVED",commit_id:"def67890aaaa"}],[],head),/^UNKNOWN/);
+ assert.equal(reviewStatus([{user:{login:"a"},state:"APPROVED",commit_id:"abc12345ffff"}],[],head),"APPROVED ×1 @ abc12345");});
+test("epic one container with rollup; annotation counts tasks and tests",()=>{
+ const stories=buildStories([
+  iss(10,["epic"],{title:"E1"}),iss(11,["epic"],{title:"E2"}),
+  iss(1,["story"],{parent:10}),iss(2,["story"],{parent:10,state:"closed"}),iss(3,["story"],{parent:11}),
+  iss(4,["task"],{parent:1,state:"closed"}),iss(5,["test","test: failed"],{parent:1,state:"closed"}),
+  iss(6,["test"],{parent:1}),iss(7,["task"],{parent:2,state:"closed"})]);
+ const groups=epicGroups(stories);
+ assert.deepEqual(groups.map(g=>[g.key,g.stories.length]),[["#10",2],["#11",1]]);
+ assert.deepEqual(rollup(groups[0].stories),{stories:2,storiesClosed:1,tasks:4,tasksDone:3});
+ const a=annotation(stories.find(s=>s.issue.number===1)!);
+ assert.deepEqual(a,{tasksDone:2,tasksTotal:3,testsPassed:0,testsFailed:1,testsNotRun:1,testsTotal:2});});
+test("seat/search filter keeps parents: matching task keeps its story",()=>{
+ const stories=buildStories([
+  iss(10,["epic"],{title:"E1"}),
+  iss(1,["story","agent: chrome"],{parent:10,title:"alpha"}),
+  iss(2,["task","agent: edge"],{parent:1,title:"needle work"}),
+  iss(3,["task","agent: chrome"],{parent:1,title:"other"})]);
+ const s=stories[0];
+ assert.equal(storyMatches(s,"edge",""),true);
+ assert.deepEqual(visibleKids(s,"edge","").map(k=>k.number),[2]);
+ assert.equal(storyMatches(s,"","needle"),true);
+ assert.deepEqual(visibleKids(s,"","needle").map(k=>k.number),[2]);
+ assert.equal(storyMatches(s,"opera",""),false);
+ // Story itself matching shows all its kids.
+ assert.deepEqual(visibleKids(s,"chrome","alpha").map(k=>k.number),[2,3]);});
+test("radio keyboard: arrows wrap, Home/End jump, other keys ignored",()=>{
+ assert.equal(nextRadioIndex(0,"ArrowRight",4),1);
+ assert.equal(nextRadioIndex(3,"ArrowRight",4),0);
+ assert.equal(nextRadioIndex(0,"ArrowLeft",4),3);
+ assert.equal(nextRadioIndex(2,"ArrowDown",4),3);
+ assert.equal(nextRadioIndex(2,"ArrowUp",4),1);
+ assert.equal(nextRadioIndex(2,"Home",4),0);
+ assert.equal(nextRadioIndex(2,"End",4),3);
+ assert.equal(nextRadioIndex(2,"Tab",4),null);
+ assert.equal(nextRadioIndex(0,"ArrowRight",0),null);});

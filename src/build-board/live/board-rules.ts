@@ -2,19 +2,28 @@
 export const LANES=["Game","Journal","Platform","Debt","Docs"] as const;
 export const STATES=["New","Active","Resolved","Closed"] as const;
 export const WIP:Record<string,number|null>={New:null,Active:4,Resolved:3,Closed:null};
-export const DOD:Record<string,string>={New:"Story labelled, lane and agent set, tasks listed.",Active:"Work claimed, tasks moving, CI watched.",Resolved:"All tasks/tests closed or flagged, awaiting review.",Closed:"Every task and test closed; owner merge word where code shipped."};
+export const DOD:Record<string,string>={New:"No task doing yet.",Active:"At least one task doing — nothing else counts as Active.",Resolved:"Every task/test closed, story open awaiting acceptance.",Closed:"Story closed with every task/test closed; closed-early is flagged invalid, never Resolved."};
 export interface Issue{number:number;title:string;state:"open"|"closed";labels:string[];assignees:string[];htmlUrl:string;createdAt:string;updatedAt:string;closedAt:string|null;parent:number|null;milestone:string|null;body:string}
 export interface Story{epic:EpicRef|null;issue:Issue;lane:string;agent:string;state:string;blocked:boolean;expedite:boolean;tasks:Issue[];tests:Issue[];flagged:boolean}
 export const has=(i:Issue,l:string)=>i.labels.includes(l);
 export function laneOf(i:Issue){const l=i.labels.find(x=>x.startsWith("lane: "));const v=l?.slice(6);return v&&(LANES as readonly string[]).includes(v)?v:"UNKNOWN"}
 export function agentOf(i:Issue){const l=i.labels.find(x=>x.startsWith("agent: "));return l?l.slice(7):i.assignees[0]??"UNKNOWN"}
-export function testOutcome(i:Issue){return i.state==="closed"?"passed":has(i,"test: failed")?"failed":"not run"}
+export function testOutcome(i:Issue){return has(i,"test: failed")?"failed":i.state==="closed"?"passed":"not run"}
+// State semantics: Active means work is doing right now (an open child
+// carrying the doing label) and nothing else — a closed child or a
+// state: label alone never makes a story Active. Resolved means every
+// child is closed and the story itself is still open awaiting
+// acceptance; tasks finishing never auto-closes the story. A story
+// closed early (open children, or no children) is Closed + invalid
+// flag, never Resolved.
 export function deriveState(s:Issue,kids:Issue[]){
- const open=kids.filter(k=>k.state==="open");
- if(s.state==="closed")return open.length||!kids.length?"Resolved":"Closed";
- if(kids.length&&!open.length)return "Resolved";
- if((has(s,"state: active")&&kids.length)||kids.some(k=>has(k,"doing")||k.state==="closed"))return "Active";
+ if(s.state==="closed")return "Closed";
+ if(kids.length&&kids.every(k=>k.state==="closed"))return "Resolved";
+ if(kids.some(k=>k.state==="open"&&has(k,"doing")))return "Active";
  return "New";
+}
+export function invalidClose(s:Issue,kids:Issue[]){
+ return s.state==="closed"&&(kids.some(k=>k.state==="open")||!kids.length);
 }
 export function buildStories(issues:Issue[]):Story[]{
  const stories=issues.filter(i=>has(i,"story"));
@@ -22,7 +31,7 @@ export function buildStories(issues:Issue[]):Story[]{
   const kids=issues.filter(i=>i.parent===s.number);
   const tests=kids.filter(i=>has(i,"test")),tasks=kids.filter(i=>!has(i,"test"));
   const state=deriveState(s,[...tasks,...tests]);
-  return{epic:epicOf(s,issues),issue:s,lane:laneOf(s),agent:agentOf(s),state,blocked:has(s,"blocked")||kids.some(k=>has(k,"blocked")),expedite:has(s,"P0"),tasks,tests,flagged:s.state==="closed"&&(kids.some(k=>k.state==="open")||!kids.length)};
+  return{epic:epicOf(s,issues),issue:s,lane:laneOf(s),agent:agentOf(s),state,blocked:has(s,"blocked")||kids.some(k=>has(k,"blocked")),expedite:has(s,"P0"),tasks,tests,flagged:invalidClose(s,[...tasks,...tests])};
  }).sort((a,b)=>Number(b.expedite)-Number(a.expedite)||a.issue.number-b.issue.number);
 }
 export function wipOver(state:string,count:number){const lim=WIP[state];return lim!=null&&count>lim}
@@ -97,4 +106,57 @@ export function claimPool(stories:Story[]){
     else avail.push(item);}}
  const byNum=(a:ClaimItem,b:ClaimItem)=>a.task.number-b.task.number;
  return{avail:avail.sort(byNum),doing:doing.sort(byNum),blocked:blocked.sort(byNum)};
+}
+
+// --- Backlog hierarchy + filter (parents stay visible) ---
+export interface EpicGroup{key:string;epic:EpicRef|null;stories:Story[]}
+export function epicGroups(stories:Story[]):EpicGroup[]{
+ const m=new Map<string,EpicGroup>();
+ for(const s of stories){
+  const key=s.epic?`#${s.epic.number}`:"UNKNOWN";
+  const g=m.get(key)??{key,epic:s.epic,stories:[]};
+  g.stories.push(s);m.set(key,g);
+ }
+ return[...m.values()].sort((a,b)=>(a.epic?.number??1e9)-(b.epic?.number??1e9));
+}
+export function rollup(stories:Story[]){
+ const kids=stories.flatMap(s=>[...s.tasks,...s.tests]);
+ return{stories:stories.length,storiesClosed:stories.filter(s=>s.state==="Closed"&&!s.flagged).length,
+  tasks:kids.length,tasksDone:kids.filter(k=>k.state==="closed").length};
+}
+export function annotation(s:Story){
+ const kids=[...s.tasks,...s.tests];
+ return{tasksDone:kids.filter(k=>k.state==="closed").length,tasksTotal:kids.length,
+  testsPassed:s.tests.filter(t=>testOutcome(t)==="passed").length,
+  testsFailed:s.tests.filter(t=>testOutcome(t)==="failed").length,
+  testsNotRun:s.tests.filter(t=>testOutcome(t)==="not run").length,
+  testsTotal:s.tests.length};
+}
+// A story matches when the story itself matches, or any child does —
+// filtering by seat/search never orphans a matching task from its
+// story/epic parents.
+export function storyMatches(s:Story,seat:string,query:string){
+ const q=query.trim().toLowerCase();
+ const seatOk=(i:Issue)=>!seat||seat==="All"||agentOf(i)===seat;
+ const queryOk=(i:Issue)=>!q||`${i.number} ${i.title}`.toLowerCase().includes(q);
+ if(seatOk(s.issue)&&queryOk(s.issue))return true;
+ return[...s.tasks,...s.tests].some(k=>seatOk(k)&&queryOk(k));
+}
+export function visibleKids(s:Story,seat:string,query:string){
+ const q=query.trim().toLowerCase();
+ const seatOk=(i:Issue)=>!seat||seat==="All"||agentOf(i)===seat;
+ const queryOk=(i:Issue)=>!q||`${i.number} ${i.title}`.toLowerCase().includes(q);
+ const kids=[...s.tasks,...s.tests];
+ if(seatOk(s.issue)&&queryOk(s.issue))return kids;
+ return kids.filter(k=>seatOk(k)&&queryOk(k));
+}
+// Roving-tabindex radiogroup keyboard: arrows move+select (wrap),
+// Home/End jump. Returns the next index, or null for other keys.
+export function nextRadioIndex(current:number,key:string,count:number):number|null{
+ if(count<1)return null;
+ if(key==="ArrowRight"||key==="ArrowDown")return(current+1)%count;
+ if(key==="ArrowLeft"||key==="ArrowUp")return(current+count-1)%count;
+ if(key==="Home")return 0;
+ if(key==="End")return count-1;
+ return null;
 }
