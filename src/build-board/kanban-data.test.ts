@@ -314,6 +314,7 @@ describe("loadSnapshot (schema v2)", () => {
         "prod-live.skip-tour-rules-truth": "FW-09.19",
         "prod-live.scout-minzoom-crash": "FW-09.20",
         "prod-live.pwa-update-pill-discovery": "FW-09.21",
+        "prod-live.pwa-pill-visible-on-home": "FW-09.23",
         "opera-reviews.review-742": "TD-18.1",
         "opera-reviews.review-744": "TD-18.2",
         "opera-reviews.review-745": "TD-18.3",
@@ -362,6 +363,7 @@ describe("loadSnapshot (schema v2)", () => {
         "envirothon-scale.prompt-05-range": "FW-11.5",
         "envirothon-scale.prompt-06-current-oral": "FW-11.6",
         "envirothon-scale.prompt-07-integration": "FW-11.7",
+        "firefox-builds.claim-pair-dialogue-clips": "TD-24.5",
       },
     );
     const nums = [...snap.stories, ...snap.subtasks].map((item) => item.num);
@@ -372,6 +374,14 @@ describe("loadSnapshot (schema v2)", () => {
     assert.deepEqual(
       navCure?.prs.map((pr) => [pr.number, pr.role]),
       [[759, "closes"]],
+    );
+    const clips = snap.subtasks.find(
+      (s) => s.id === "firefox-builds.claim-pair-dialogue-clips",
+    );
+    assert.equal(clips?.owner, "firefox");
+    assert.deepEqual(
+      clips?.prs.map((pr) => [pr.number, pr.role]),
+      [[963, "closes"]],
     );
     const claim = snap.subtasks.find((s) => s.id === "edge-builds.claim-751");
     assert.equal(claim?.owner, "edge");

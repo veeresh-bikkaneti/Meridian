@@ -2315,7 +2315,6 @@ export function PlayLoaded({
               deps={PAIR_HOST_DEPS}
               surface={review ? "review-misses" : "expedition"}
               moment={expeditionPairMoment((run.phase === "story" || run.phase === "done") && !revealDone ? "aim" : run.phase, run.results[run.results.length - 1]?.hit, run.results.filter((r) => r.hit).length)}
-              questionText={`Find ${questionLabel}.`}
               autoSpeak={(run.phase === "story" || run.phase === "done") && revealDone}
               greet={run.phase !== "summary"}
               speakKey={`${review ? "review" : "expedition"}-${place?.id ?? "summary"}-${run.phase}-${run.results.length}-${revealDone}`}
