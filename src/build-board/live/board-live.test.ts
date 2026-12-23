@@ -151,7 +151,7 @@ test("claim pool available/doing/blocked, closed story excluded",()=>{
  assert.deepEqual(p.doing.map(x=>x.task.number),[3]);
  assert.deepEqual(p.blocked.map(x=>x.task.number),[4]);});
 
-import{deriveState,invalidClose,epicGroups,rollup,annotation,storyMatches,visibleKids,nextRadioIndex,taskColumn,testOutcome}from"./board-rules.ts";
+import{deriveState,invalidClose,swimlaneOf,STATES,WIP,epicGroups,rollup,annotation,storyMatches,visibleKids,nextRadioIndex,taskColumn,testOutcome}from"./board-rules.ts";
 test("semantics: Active is doing only, Resolved awaiting acceptance only",()=>{
  const story=iss(1,["story"]);
  // Closed child alone is not Active (the old conflation).
@@ -192,7 +192,7 @@ test("epic one container with rollup; annotation counts tasks and tests",()=>{
   iss(6,["test"],{parent:1}),iss(7,["task"],{parent:2,state:"closed"})]);
  const groups=epicGroups(stories);
  assert.deepEqual(groups.map(g=>[g.key,g.stories.length]),[["#10",2],["#11",1]]);
- assert.deepEqual(rollup(groups[0].stories),{stories:2,storiesClosed:1,tasks:4,tasksDone:3,byState:{New:1,Active:0,Resolved:0,Closed:1}});
+ assert.deepEqual(rollup(groups[0].stories),{stories:2,storiesClosed:1,tasks:4,tasksDone:3,byState:{New:0,Active:0,Resolved:1,QA:0,Closed:1}});
  const a=annotation(stories.find(s=>s.issue.number===1)!);
  assert.deepEqual(a,{tasksDone:2,tasksTotal:3,tasksDoing:0,testsPassed:0,testsFailed:1,testsNotRun:1,testsTotal:2});});
 test("seat/search filter keeps parents: matching task keeps its story",()=>{
@@ -308,3 +308,20 @@ test("fetchBoard enriches referenced merged PRs, bounded",async()=>{
  assert.equal(d.pulls[0].ci,"passing 1/1 · skipped 1");
  assert.equal(d.pulls[0].mergedAt,"2026-12-22T00:00:00Z");
  assert.equal(d.enriched,1);});
+
+test("QA column: Resolved awaits pickup, QA needs verification signal",()=>{
+ const story=iss(1,["story"]),done=iss(2,["task"],{parent:1,state:"closed"});
+ assert.deepEqual([...STATES],["New","Active","Resolved","QA","Closed"]);
+ assert.equal(WIP.QA,3);
+ // Dev done, test not run: Resolved, not QA.
+ assert.equal(deriveState(story,[done,iss(3,["test"],{parent:1})]),"Resolved");
+ // Test doing: QA. All tests passed, story open: QA awaiting acceptance.
+ assert.equal(deriveState(story,[done,iss(3,["test","doing"],{parent:1})]),"QA");
+ assert.equal(deriveState(story,[done,iss(3,["test"],{parent:1,state:"closed"})]),"QA");
+ // Failed test is not QA-passed; qa label alone before dev done is not QA.
+ assert.equal(deriveState(story,[done,iss(3,["test","test: failed"],{parent:1,state:"closed"})]),"Resolved");
+ assert.equal(deriveState(iss(1,["story","qa"]),[iss(2,["task","doing"],{parent:1})]),"Active");
+ assert.equal(deriveState(iss(1,["story","qa"]),[done]),"QA");
+ // Swimlane is service class only.
+ assert.equal(swimlaneOf({expedite:true}),"expedite");
+ assert.equal(swimlaneOf({expedite:false}),"standard");});

@@ -4,6 +4,7 @@ import {
   agentOf, developmentFor, pullStateLabel, seatRoster, seatMark, claimPool,
   epicGroups, rollup, annotation, storyMatches, visibleKids, nextRadioIndex,
   acceptance, blockedInfo, blockedKids, wipBreaches, driftCheck, ageLabel, traceFor,
+  SWIMLANES, swimlaneOf,
   type Story, type DevEntry, type ClaimItem, type Issue,
 } from "./board-rules";
 import { fetchBoard, parseSnapshot, RateLimitError, type Snapshot } from "./board-github";
@@ -446,22 +447,29 @@ export function LiveBoard() {
 
       <section role="tabpanel" id="lb-panel-1" aria-labelledby="lb-tab-1" hidden={tab !== 1}>
         {!known ? unknownPanel : (
-          <div className="lb-scroll"><div className="lb-board">
-            {STATES.map((state) => {
-              const col = stories.filter((s) => s.state === state);
-              const total = allStories.filter((s) => s.state === state).length;
-              return (
-                <div key={state} className="lb-col">
-                  <div className="lb-colhead"><span>{state}</span>
-                    <span className={wipOver(state, total) ? "lb-over" : "lb-wip"}>
-                      {col.length}/{total}{WIP[state] != null ? ` · WIP ${WIP[state]}` : ""}</span></div>
-                  <p className="lb-dod">{DOD[state]}</p>
-                  {col.map((s) => <StoryCard key={s.issue.number} s={s} dev={devOf.get(s.issue.number) ?? []} rank={rankOf.get(s.issue.number)} />)}
-                  {!col.length && <p className="lb-empty">No stories</p>}
+          <div className="lb-scroll">
+            {SWIMLANES.map((lane) => (
+              <div key={lane.key} className="lb-swimlane" data-swimlane={lane.key}>
+                <h3 className="lb-swimhead">{lane.label}</h3>
+                <div className="lb-board">
+                  {STATES.map((state) => {
+                    const col = stories.filter((s) => s.state === state && swimlaneOf(s) === lane.key);
+                    const total = allStories.filter((s) => s.state === state).length;
+                    return (
+                      <div key={state} className="lb-col">
+                        <div className="lb-colhead"><span>{state}</span>
+                          <span className={wipOver(state, total) ? "lb-over" : "lb-wip"}>
+                            {col.length}/{total}{WIP[state] != null ? ` · WIP ${WIP[state]}` : ""}</span></div>
+                        <p className="lb-dod">{DOD[state]}</p>
+                        {col.map((s) => <StoryCard key={s.issue.number} s={s} dev={devOf.get(s.issue.number) ?? []} rank={rankOf.get(s.issue.number)} />)}
+                        {!col.length && <p className="lb-empty">No stories</p>}
+                      </div>
+                    );
+                  })}
                 </div>
-              );
-            })}
-          </div></div>
+              </div>
+            ))}
+          </div>
         )}
       </section>
 
@@ -566,15 +574,16 @@ export function LiveBoard() {
               Organization is Epic → Story → Task/test; columns are story state.</p></section>
           <section className="lb-widget"><h3>State semantics</h3>
             <p className="lb-note">Active means a task is doing right now — nothing else. Resolved means every
-              task/test is closed and the story awaits acceptance; finishing tasks never auto-closes a story.
-              A story closed early is Closed with an invalid flag, never Resolved. Tasks are To do / Doing / Done.</p></section>
+              task is closed and the story awaits QA pickup. QA means a test is doing, or every test
+              passed and acceptance is pending; the story stays open until accepted and closed.
+              A story closed early is Closed with an invalid flag, never Resolved or QA. Tasks are To do / Doing / Done.
+              Columns are workflow states with a WIP limit per column; swimlanes are service class — Expedite, then Standard.</p></section>
           <section className="lb-widget"><h3>Claim</h3>
             <p className="lb-note">Durable claim = <code>doing</code> + <code>agent: &lt;seat&gt;</code> labels on
               GitHub. This page cannot write back, so in-page claims are previews that evaporate on reload.</p></section>
           <section className="lb-widget"><h3>Owner decisions — not invented here</h3>
             <ul>
               <li>WIP enforcement: limits flag breaches; what happens over the limit is undecided.</li>
-              <li>swimlane classes (e.g. expedite / standard / parked): not shown until classes are ruled.</li>
               <li>Sprint boundary and velocity baseline: no sprint in this data.</li>
               <li>Drag-and-drop and claim persistence: no write-back exists; claims stay preview.</li>
               <li>Feature level between Epic and Story: hierarchy stays Epic → Story → Task until ruled.</li>

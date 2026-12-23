@@ -80,7 +80,7 @@ test("story board: four state columns, info-dense cards, annotation counts", asy
   await openKanban(page);
   await page.getByRole("tab", { name: "Story board" }).click();
   await expect(page.locator("#lb-panel-1 .lb-col")).toHaveCount(4);
-  for (const state of ["New", "Active", "Resolved", "Closed"]) {
+  for (const state of ["New", "Active", "Resolved", "QA", "Closed"]) {
     await expect(page.locator("#lb-panel-1 .lb-colhead", { hasText: state })).toHaveCount(1);
   }
   await expect(page.locator('[data-testid="story-card"]')).toHaveCount(STORIES.length);

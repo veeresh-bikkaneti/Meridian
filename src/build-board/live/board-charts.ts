@@ -14,7 +14,7 @@ export function dashboard(stories:Story[]){
  // (valid story closes + task closes) in the last 14 days, blocked
  // count. No sprint exists in this data, so no sprint velocity.
  const byState:Record<string,number>={};
- for(const st of["New","Active","Resolved","Closed"])byState[st]=stories.filter(s=>s.state===st).length;
+ for(const st of["New","Active","Resolved","QA","Closed"])byState[st]=stories.filter(s=>s.state===st).length;
  const since=Date.now()-14*864e5;
  const throughput={stories:stories.filter(s=>!s.flagged&&s.state==="Closed"&&s.issue.closedAt&&Date.parse(s.issue.closedAt)>=since).length,
   tasks:tasks.filter(t=>t.closedAt&&Date.parse(t.closedAt)>=since).length};

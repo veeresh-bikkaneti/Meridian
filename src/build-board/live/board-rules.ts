@@ -1,8 +1,13 @@
 
 export const LANES=["Game","Journal","Platform","Debt","Docs"] as const;
-export const STATES=["New","Active","Resolved","Closed"] as const;
-export const WIP:Record<string,number|null>={New:null,Active:4,Resolved:3,Closed:null};
-export const DOD:Record<string,string>={New:"No task doing yet.",Active:"At least one task doing — nothing else counts as Active.",Resolved:"Every task/test closed, story open awaiting acceptance.",Closed:"Story closed with every task/test closed; closed-early is flagged invalid, never Resolved."};
+export const STATES=["New","Active","Resolved","QA","Closed"] as const;
+export const WIP:Record<string,number|null>={New:null,Active:4,Resolved:3,QA:3,Closed:null};
+export const DOD:Record<string,string>={New:"No task doing yet.",Active:"At least one task doing — nothing else counts as Active.",Resolved:"Every task closed, story open, awaiting QA pickup — no test doing or passed yet.",QA:"In verification: a test is doing, or every test passed and acceptance is pending. Story still open.",Closed:"Story closed with every task/test closed; closed-early is flagged invalid, never Resolved or QA."};
+// Swimlanes are service-class rows, never assignee/seat: Expedite (P0)
+// on top, Standard below. Columns are workflow states; WIP limits are
+// per column, counted unfiltered.
+export const SWIMLANES=[{key:"expedite",label:"Expedite"},{key:"standard",label:"Standard"}] as const;
+export function swimlaneOf(s:{expedite:boolean}){return s.expedite?"expedite":"standard"}
 export interface Issue{number:number;title:string;state:"open"|"closed";labels:string[];assignees:string[];htmlUrl:string;createdAt:string;updatedAt:string;closedAt:string|null;parent:number|null;milestone:string|null;body:string}
 export interface Story{epic:EpicRef|null;issue:Issue;lane:string;agent:string;state:string;blocked:boolean;expedite:boolean;tasks:Issue[];tests:Issue[];flagged:boolean}
 export const has=(i:Issue,l:string)=>i.labels.includes(l);
@@ -13,13 +18,22 @@ export function testOutcome(i:Issue){return has(i,"test: failed")?"failed":i.sta
 // carrying the doing label) and nothing else — a closed child or a
 // state: label alone never makes a story Active. Resolved means every
 // child is closed and the story itself is still open awaiting
+// QA pickup; QA means verification is doing or passed awaiting
 // acceptance; tasks finishing never auto-closes the story. A story
 // closed early (open children, or no children) is Closed + invalid
 // flag, never Resolved.
 export function deriveState(s:Issue,kids:Issue[]){
  if(s.state==="closed")return "Closed";
- if(kids.length&&kids.every(k=>k.state==="closed"))return "Resolved";
- if(kids.some(k=>k.state==="open"&&has(k,"doing")))return "Active";
+ const tasks=kids.filter(k=>!has(k,"test")),tests=kids.filter(k=>has(k,"test"));
+ const devDone=tasks.length>0&&tasks.every(k=>k.state==="closed");
+ if(devDone){
+  // QA needs a real verification signal: a test doing, every test
+  // passed, or an explicit qa label. Without one the story is
+  // Resolved awaiting QA pickup — QA is never manufactured.
+  const inQa=has(s,"qa")||tests.some(k=>k.state==="open"&&has(k,"doing"))||(tests.length>0&&tests.every(k=>testOutcome(k)==="passed"));
+  return inQa?"QA":"Resolved";
+ }
+ if(kids.some(k=>k.state==="open"&&has(k,"doing")&&!has(k,"test")))return "Active";
  return "New";
 }
 export function invalidClose(s:Issue,kids:Issue[]){
