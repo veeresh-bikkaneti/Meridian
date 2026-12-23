@@ -120,3 +120,55 @@
   .lb-seat small { display: none; }
   .lb-tb { grid-template-columns: 200px repeat(3, minmax(72vw, 1fr)); }
 }
+
+/* One toolbar: seat radiogroup + epic filter + search. */
+.lb-toolbar { background: var(--lb-card); border: 2px solid var(--lb-brass); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; }
+.lb-toolrow { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.lb-toollabel { font-family: var(--font-atlas-mono); font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--lb-muted); margin-right: 2px; }
+.lb-toolbar .lb-seat { min-height: 44px; padding: 6px 14px 6px 8px; }
+.lb-toolbar .lb-note { margin: 0; }
+/* Backlog hierarchy: epic is one container, stories/tasks expand inside. */
+.lb-epic { background: var(--lb-card); border: 1px solid var(--lb-line); border-left: 6px solid var(--lb-brass); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+.lb-epichead-btn, .lb-storyhead-btn {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap; width: 100%; text-align: left;
+  font: inherit; color: var(--lb-ink); background: none; border: 0; cursor: pointer; min-height: 52px; padding: 10px 14px;
+}
+.lb-epichead-btn:hover, .lb-storyhead-btn:hover { background: rgba(232, 182, 76, 0.16); }
+.lb-chev { font-size: 18px; width: 20px; flex: none; text-align: center; }
+.lb-epictitle, .lb-storytitle { font-weight: 700; }
+.lb-storytitle { flex: 1 1 240px; }
+.lb-roll { color: var(--lb-muted); font-family: var(--font-atlas-mono); font-size: 12.5px; }
+.lb-bar-inline { display: inline-block; width: 110px; margin: 0; vertical-align: middle; }
+.lb-epicstories { padding: 0 14px 14px 30px; }
+.lb-storyrow { border: 1px solid var(--lb-line); border-radius: 12px; margin-top: 10px; background: #fffdf7; }
+.lb-storybody { padding: 0 14px 14px 30px; }
+.lb-taskgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin-top: 10px; }
+/* Type + state colour, shared by backlog, story board and taskboard. */
+.lb-type { font-family: var(--font-atlas-mono); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 7px; border-radius: 5px; color: #fff; flex: none; }
+.lb-type-epic { background: #8a5f16; }
+.lb-type-story { background: #46617c; }
+.lb-type-task { background: #7d5a8c; }
+.lb-type-test { background: #2e6b6b; }
+.lb-pill { font-family: var(--font-atlas-mono); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: #fff; flex: none; }
+.lb-pill-new, .lb-pill-todo { background: #46617c; }
+.lb-pill-active, .lb-pill-doing { background: #8a5f16; }
+.lb-pill-resolved, .lb-pill-done { background: #1e6b34; }
+.lb-pill-closed { background: #5c554b; }
+.lb-pill-outcome { background: #2e6b6b; }
+.lb-taskhead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.lb-task { background: var(--lb-card); border: 1px solid var(--lb-line); border-left: 5px solid #7d5a8c; border-radius: 12px; padding: 11px; margin: 0 8px 9px; box-shadow: 0 2px 8px rgba(27, 43, 49, 0.1); }
+.lb-taskgrid .lb-task { margin: 0; }
+.lb-task-done { border-left-color: #1e6b34; }
+.lb-task-doing { border-left-color: #8a5f16; }
+.lb-task h4 { margin: 0 0 4px; font-size: 15px; }
+.lb-anno { display: inline-flex; gap: 12px; flex-wrap: wrap; font-family: var(--font-atlas-mono); font-size: 12px; color: var(--lb-muted); }
+.lb-tags { display: inline-flex; gap: 5px; flex-wrap: wrap; margin: 4px 0; }
+.lb-tag { font-family: var(--font-atlas-mono); font-size: 11px; border: 1px solid var(--lb-line); border-radius: 999px; padding: 2px 8px; color: var(--lb-muted); background: var(--lb-parch); }
+details.lb-dev summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 13px; }
+.lb-taskboard { display: grid; grid-template-columns: repeat(3, minmax(300px, 1fr)); gap: 12px; align-items: start; }
+@media (max-width: 700px) {
+  .lb-epicstories, .lb-storybody { padding-left: 10px; padding-right: 10px; }
+  .lb-taskboard { grid-template-columns: repeat(3, minmax(84vw, 1fr)); }
+  .lb-bar-inline { display: none; }
+  .lb-taskgrid { grid-template-columns: 1fr; }
+}
