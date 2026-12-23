@@ -5,6 +5,12 @@
  * reaching into another subject's internals.
  */
 import { z } from "zod";
+import {
+  EducatorVerdictSchema,
+  LADDER_TIERS,
+  SourceCitationSchema,
+  TopicIdSchema,
+} from "./lesson-schema.ts";
 
 const GroupSchema = z.enum(["7-10", "10-18", "18+"]);
 
@@ -83,6 +89,17 @@ export const SubjectItemSchema = z.object({
   buildsOn: z.array(z.string()),
   useElsewhere: z.array(z.string()),
   answer: AnswerSchema,
+  // Envirothon schema v1 freeze (prompt 07): teach-first coverage
+  // fields. Optional here so pre-Envirothon subjects keep parsing;
+  // kit/coverage-validator.ts makes them required for Envirothon
+  // record sets. See docs/envirothon/schema-freeze.md.
+  topicId: TopicIdSchema.optional(),
+  tier: z.enum(LADDER_TIERS).optional(),
+  lessonId: z.string().min(1).optional(),
+  taughtConcepts: z.array(z.string().min(1)).min(1).optional(),
+  source: SourceCitationSchema.optional(),
+  educatorVerdict: EducatorVerdictSchema.optional(),
+  contentHash: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   provenance: ProvenanceSchema,
   media: MediaSchema,
   leadPolicy: z.literal("answer-not-in-lead"),
@@ -92,7 +109,18 @@ export type SubjectItem = z.infer<typeof SubjectItemSchema>;
 export type SubjectAnswer = z.infer<typeof AnswerSchema>;
 export type UnitItem = Omit<
   SubjectItem,
-  "answer" | "provenance" | "media" | "leadPolicy" | "released"
+  | "answer"
+  | "provenance"
+  | "media"
+  | "leadPolicy"
+  | "released"
+  | "topicId"
+  | "tier"
+  | "lessonId"
+  | "taughtConcepts"
+  | "source"
+  | "educatorVerdict"
+  | "contentHash"
 >;
 export type AgeGroup = SubjectItem["group"];
 
