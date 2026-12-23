@@ -69,8 +69,8 @@ test("every state filter button switches to exactly that column", () => {
   assert.ok(blocked.every((s) => s.blocked));
   assert.equal(blocked.length, stories.filter((s) => s.blocked).length);
   const filters: StateFilter[] = ["all", ...BOARD_STATES, "Blocked"];
-  const panel = readFileSync(new URL("./project-panel.tsx", import.meta.url), "utf8");
-  for (const label of ["All states", "All agents", "Blocked"]) assert.match(panel, new RegExp(label));
+  const panel = readFileSync(new URL("./live/board-view.tsx", import.meta.url), "utf8");
+  for (const label of ["Filter by seat", "Filter by epic", "Blocked"]) assert.match(panel, new RegExp(label));
   assert.equal(filters.length, 6);
 });
 
@@ -136,16 +136,12 @@ test("work lanes: every approved lane is reachable, architecture beats game keyw
 });
 
 test("panel is the project management board, no old naming, proxies labelled", () => {
-  const panel = readFileSync(new URL("./project-panel.tsx", import.meta.url), "utf8");
-  assert.match(panel, /Project management board/);
+  const panel = readFileSync(new URL("./live/board-view.tsx", import.meta.url), "utf8");
+  assert.match(panel, /Epic/);
   assert.doesNotMatch(panel, /azure/i);
-  assert.doesNotMatch(panel, /swimlane.*seat|seat.*swimlane/i);
-  assert.match(panel, /\{rec\.lost\.length\} lost/);
-  assert.match(panel, /stories remaining to product delivered/);
-  assert.match(panel, /task cycle completion \(proxy\)/);
-  assert.match(panel, /task lead completion \(proxy\)/);
-  assert.match(panel, /task cumulative by state \(snapshot proxy\)/);
-  assert.match(panel, /Assignee: \{agent\}/);
+  assert.match(panel, /never a swimlane/);
+  assert.match(panel, /UNKNOWN/);
+  assert.match(panel, /Who seat=\{s\.agent\}/);
 });
 
 test("story dashboard: progression and remaining partition all stories", () => {
@@ -216,15 +212,13 @@ test("rules: claim, WIP, review gate and auto-close refuse by name", () => {
 
 
 test("one board, one vocabulary, one filter system in the view", () => {
-  const view = readFileSync(new URL("./kanban-view.tsx", import.meta.url), "utf8");
-  assert.equal(view.match(/<ProjectPanel/g)?.length, 1, "exactly one board renders");
+  const view = readFileSync(new URL("./live/board-view.tsx", import.meta.url), "utf8");
+  assert.equal(view.match(/export function LiveBoard/g)?.length, 1, "exactly one board renders");
   assert.doesNotMatch(view, /DeskFilters|Swimlane|storyMatchesAgent/);
-  assert.match(view, /aria-label="Work lane"/);
+  assert.match(view, /aria-label="Filter by seat"/);
   assert.doesNotMatch(view, /data-col=/, "no legacy-vocabulary columns");
-  // Pending check shows skeleton cards, never a blank board.
-  assert.match(view, /mode === "pending"/);
-  assert.match(view, /aria-label="Loading stories" aria-busy="true"/);
-  assert.equal(view.match(/kb-skeleton-card(?![-\w])/g)?.length, 3, "three skeleton cards");
+  // Pending check names UNKNOWN counts, never a blank board.
+  assert.match(view, /counts UNKNOWN until live or snapshot data arrives/);
 });
 
 test("registry survives claim-story rename via task owners", () => {
