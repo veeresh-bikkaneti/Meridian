@@ -140,6 +140,14 @@ flowchart LR
 
 *Diagram in words: the player's browser runs the prerendered app, reads flags.json network-first through the service worker, and sends crash breadcrumbs at-most-once to the separate crash-report worker, which forwards events to Discord; GitHub is the source, Cloudflare serves it.*
 
+**PWA update gate (owner, 2026-12-22):** navigations serve the running
+version's precached shell cache-first, so a waiting update cannot leak in
+through a reload before the player taps "Update"; only the tap sends
+SKIP_WAITING. flags.json stays network-first (kill switch). A hashed chunk
+404 evicts the pinned shell so chunk-recovery's reload reaches the current
+shell. Ceiling: closing every tab lets the browser activate the waiting
+worker itself on next open — platform lifecycle, not page-controlled.
+
 Live check: fetch `https://meridian.knowledgetest.workers.dev/sw.js` and read the `meridian-<sha>` stamp — that is ground truth for which build is actually serving.
 
 ---
