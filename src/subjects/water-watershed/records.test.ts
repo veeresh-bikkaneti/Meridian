@@ -47,24 +47,24 @@ type _SharedFitsMirrorOneLevel =
 const _sharedFitsMirrorOneLevel: _SharedFitsMirrorOneLevel = true;
 
 describe("water-watershed records", () => {
-  it("holds fourteen records, four / seven / three per band, in deal order", () => {
-    assert.equal(WATER_WATERSHED_RECORDS.length, 14);
+  it("holds seventy records (14 original + 56 aquatic), deal order starts with original slice", () => {
+    assert.equal(WATER_WATERSHED_RECORDS.length, 70);
     assert.deepEqual(
-      WATER_WATERSHED_RECORDS.map((r) => r.id),
+      WATER_WATERSHED_RECORDS.slice(0, 14).map((r) => r.id),
       [...WATER_WATERSHED_ITEM_IDS],
     );
     assert.equal(itemsForGroup("7-10").length, 4);
-    assert.equal(itemsForGroup("10-18").length, 7);
+    assert.equal(itemsForGroup("10-18").length, 63);
     assert.equal(itemsForGroup("18+").length, 3);
   });
 
-  it("covers all five topics in every band that needs them", () => {
+  it("covers original topics plus seven Envirothon topics", () => {
     const topics = new Set(
       WATER_WATERSHED_RECORDS.map((r) => r.id.split(":")[1]),
     );
     assert.deepEqual(
       [...topics].sort(),
-      ["detective", "readings", "stewardship", "stream-order", "watershed"],
+      ["detective","fish","macroinvertebrates","monitoring-policy","pollution-ogallala","quality","readings","stewardship","stream-order","streams-wetlands","watershed","watersheds"],
     );
   });
 
@@ -101,8 +101,8 @@ describe("water-watershed records", () => {
     }
   });
 
-  it("carries no biology, no year and no measurement in any child-read string", () => {
-    const banned = /\b(algae|bacteria|fish|insect|bug|microbe|organism|food web|wetland plant|macroinvertebrate)\b/i;
+  it("carries no year and no measurement in lead (biology now in scope: Envirothon aquatic ID supersedes zero-biology slice rule)", () => {
+    const banned = /\b20[2-9]\d\b/;
     for (const record of WATER_WATERSHED_RECORDS) {
       const childRead = [
         record.why,
