@@ -229,6 +229,8 @@ describe("loadSnapshot (schema v2)", () => {
         "edge-builds": "TD-22",
         "chrome-builds": "TD-23",
         "firefox-builds": "TD-24",
+        "range-builds": "TD-25",
+        "envirothon-scale": "FW-11",
       },
     );
     assert.deepEqual(
@@ -353,6 +355,14 @@ describe("loadSnapshot (schema v2)", () => {
         "firefox-builds.claim-775": "TD-24.2",
         "firefox-builds.claim-913": "TD-24.3",
         "firefox-builds.claim-bench-behind": "TD-24.4",
+        "range-builds.claim-05-range": "TD-25.1",
+        "envirothon-scale.prompt-01-soil": "FW-11.1",
+        "envirothon-scale.prompt-02-water": "FW-11.2",
+        "envirothon-scale.prompt-03-forest": "FW-11.3",
+        "envirothon-scale.prompt-04-wildlife": "FW-11.4",
+        "envirothon-scale.prompt-05-range": "FW-11.5",
+        "envirothon-scale.prompt-06-current-oral": "FW-11.6",
+        "envirothon-scale.prompt-07-integration": "FW-11.7",
         "firefox-builds.claim-pair-dialogue-clips": "TD-24.5",
       },
     );

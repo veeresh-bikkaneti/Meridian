@@ -1,8 +1,8 @@
 /**
  * clue-scene-kinds-soil.tsx — the Soil Lab clue films:
  * "texture-jar", "texture-triangle", "profile-cut",
- * "ph-strip", "water-pour", "slope-rain" and
- * "terrace-steps", drawn live in the browser as ink
+ * "ph-strip", "water-pour", "slope-rain",
+ * "terrace-steps" and "soil-map", drawn live in the browser as ink
  * line-art on paper, in the same discipline as the other
  * clue-scene renderers. Each component returns an SVG
  * fragment only; the parent scene supplies the <svg>
@@ -520,6 +520,60 @@ function TerraceStepsScene({ phase }: { phase: ClueScenePhase }) {
   );
 }
 
+/* ── soil-map ─────────────────────────────────────────────
+   A survey map: coloured patches of land divided by ink
+   boundaries, a creek threading through, no words and no
+   digits. Setup shows the patches only; solved rings one
+   patch — the map unit the question asked the learner to
+   read. Which patch is a layout given, never an answer. */
+
+const MAP_PATCHES = [
+  { d: "M36,34 h104 v58 h-104 z", fill: "#e8d9a8" },
+  { d: "M140,34 h144 v44 h-144 z", fill: "#b7cf9e" },
+  { d: "M140,78 h144 v50 h-84 q-30,-18 -60,-24 z", fill: "#d9b48c" },
+  { d: "M36,92 h104 q30,6 60,24 v40 h-164 z", fill: "#a8c3a0" },
+  { d: "M200,128 h84 v28 h-84 z", fill: "#e3cfa0" },
+] as const;
+
+function SoilMapScene({ phase }: { phase: ClueScenePhase }) {
+  return (
+    <g>
+      {MAP_PATCHES.map((patch, i) => (
+        <path
+          key={patch.d}
+          className="cs-fade"
+          style={delay(i * 0.08)}
+          d={patch.d}
+          fill={patch.fill}
+          stroke={INK}
+          strokeWidth={1.6}
+          strokeLinejoin="round"
+        />
+      ))}
+      <path
+        className="cs-draw"
+        d="M52,156 q60,-34 118,-30 q58,4 98,-22"
+        fill="none"
+        stroke="#5f7a8a"
+        strokeWidth={3}
+        strokeLinecap="round"
+      />
+      {phase === "solved" && (
+        <rect
+          className="cs-ring"
+          x={146}
+          y={40}
+          width={132}
+          height={32}
+          fill="none"
+          stroke={INK}
+          strokeWidth={2}
+        />
+      )}
+    </g>
+  );
+}
+
 export function SoilScene({
   description,
   phase,
@@ -545,5 +599,7 @@ export function SoilScene({
       return <SlopeRainScene data={data} phase={phase} />;
     case "terrace-steps":
       return <TerraceStepsScene phase={phase} />;
+    case "soil-map":
+      return <SoilMapScene phase={phase} />;
   }
 }

@@ -36,6 +36,32 @@ import oxygenPlate from "./plates/oxygen.webp";
 import detectiveConstructionPlate from "./plates/detective-construction.webp";
 import detentionPlate from "./plates/detention.webp";
 import bufferPlate from "./plates/buffer.webp";
+import coverCropsPlate from "./plates/cover-crops.webp";
+import detentionWetlandPlate from "./plates/detention-wetland.webp";
+import fishBassPlate from "./plates/fish-bass.webp";
+import fishBluegillPlate from "./plates/fish-bluegill.webp";
+import fishCatfishPlate from "./plates/fish-catfish.webp";
+import fishPallidSturgeonPlate from "./plates/fish-pallid-sturgeon.webp";
+import fishTroutPlate from "./plates/fish-trout.webp";
+import groundwaterWellPlate from "./plates/groundwater-well.webp";
+import macroCaddisflyPlate from "./plates/macro-caddisfly.webp";
+import macroDragonflyPlate from "./plates/macro-dragonfly.webp";
+import macroKicknetPlate from "./plates/macro-kicknet.webp";
+import macroMayflyPlate from "./plates/macro-mayfly.webp";
+import macroSnailPlate from "./plates/macro-snail.webp";
+import macroStoneflyPlate from "./plates/macro-stonefly.webp";
+import ogallalaIrrigationPlate from "./plates/ogallala-irrigation.webp";
+import platteRiverPlate from "./plates/platte-river.webp";
+import probeTestingPlate from "./plates/probe-testing.webp";
+import rifflePoolPlate from "./plates/riffle-pool.webp";
+import riparianBufferPlate from "./plates/riparian-buffer.webp";
+import runoffRainPlate from "./plates/runoff-rain.webp";
+import sandhillsLakePlate from "./plates/sandhills-lake.webp";
+import streamBankErosionPlate from "./plates/stream-bank-erosion.webp";
+import turbidityJarPlate from "./plates/turbidity-jar.webp";
+import watershedAerialPlate from "./plates/watershed-aerial.webp";
+import wetlandCattailsPlate from "./plates/wetland-cattails.webp";
+import wetlandRainwaterBasinPlate from "./plates/wetland-rainwater-basin.webp";
 const PLATES: Record<string, string> = {
   "water-watershed:watershed:divide": dividePlate,
   "water-watershed:watershed:rain-path": rainPathPlate,
@@ -51,8 +77,45 @@ const PLATES: Record<string, string> = {
   "water-watershed:detective:construction": detectiveConstructionPlate,
   "water-watershed:stewardship:detention": detentionPlate,
   "water-watershed:stewardship:buffer": bufferPlate,
+  "water-watershed:pollution-ogallala:5": coverCropsPlate,
+  "water-watershed:streams-wetlands:1": detentionWetlandPlate,
+  "water-watershed:fish:1": fishBassPlate,
+  "water-watershed:fish:3": fishBluegillPlate,
+  "water-watershed:fish:2": fishCatfishPlate,
+  "water-watershed:fish:4": fishPallidSturgeonPlate,
+  "water-watershed:fish:5": fishTroutPlate,
+  "water-watershed:streams-wetlands:4": groundwaterWellPlate,
+  "water-watershed:macroinvertebrates:6": macroCaddisflyPlate,
+  "water-watershed:macroinvertebrates:7": macroDragonflyPlate,
+  "water-watershed:monitoring-policy:6": macroKicknetPlate,
+  "water-watershed:macroinvertebrates:1": macroMayflyPlate,
+  "water-watershed:macroinvertebrates:3": macroSnailPlate,
+  "water-watershed:macroinvertebrates:2": macroStoneflyPlate,
+  "water-watershed:pollution-ogallala:7": ogallalaIrrigationPlate,
+  "water-watershed:watersheds:4": platteRiverPlate,
+  "water-watershed:quality:4": probeTestingPlate,
+  "water-watershed:streams-wetlands:6": rifflePoolPlate,
+  "water-watershed:pollution-ogallala:6": riparianBufferPlate,
+  "water-watershed:watersheds:6": runoffRainPlate,
+  "water-watershed:watersheds:7": sandhillsLakePlate,
+  "water-watershed:streams-wetlands:7": streamBankErosionPlate,
+  "water-watershed:quality:5": turbidityJarPlate,
+  "water-watershed:watersheds:1": watershedAerialPlate,
+  "water-watershed:streams-wetlands:8": wetlandCattailsPlate,
+  "water-watershed:streams-wetlands:5": wetlandRainwaterBasinPlate,
 };
 import type { WaterFilmDescription } from "../scenes.ts";
+
+const SOLVED_ONLY_PLATES = new Set([
+  "water-watershed:fish:1",
+  "water-watershed:fish:2",
+  "water-watershed:fish:3",
+  "water-watershed:fish:4",
+  "water-watershed:fish:5",
+  "water-watershed:macroinvertebrates:1",
+  "water-watershed:macroinvertebrates:2",
+  "water-watershed:macroinvertebrates:6",
+]);
 
 const INK = "#22303c";
 const WATER = "#9fd3e8";
@@ -199,7 +262,10 @@ export function WaterFilm({
   itemId?: string;
 }): React.ReactElement {
   const label = phase === "solved" ? description.labelSolved : description.labelSetup;
-  const plate = itemId ? PLATES[itemId] : undefined;
+  // Identification plates picture the answer species/order, so
+  // they wait for the solved phase; setup draws the scene.
+  const solvedOnly = itemId !== undefined && SOLVED_ONLY_PLATES.has(itemId);
+  const plate = itemId && (!solvedOnly || phase === "solved") ? PLATES[itemId] : undefined;
   if (plate) {
     return (
       <FieldPlate src={plate} labelSetup={description.labelSetup}
