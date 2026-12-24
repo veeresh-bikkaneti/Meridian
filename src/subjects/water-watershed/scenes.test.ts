@@ -11,7 +11,7 @@
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { WATER_WATERSHED_RECORDS, itemsForGroup } from "./items.ts";
+import { WATER_WATERSHED_RECORDS, WATER_WATERSHED_ITEM_IDS, itemsForGroup } from "./items.ts";
 import { clueSceneFor, WATER_WATERSHED_FILMS } from "./scenes.ts";
 
 const GROUPS = ["7-10", "10-18", "18+"] as const;
@@ -44,6 +44,20 @@ describe("scene coverage", () => {
       [...kinds].sort(),
       ["basin", "buffer", "creek", "divide", "gauge", "join", "runoff"],
     );
+  });
+
+  it("gives the 56 aquatic scenes unique, non-generic setup labels", () => {
+    const originalIds = new Set(WATER_WATERSHED_ITEM_IDS);
+    const aquatic = WATER_WATERSHED_RECORDS.filter((r) => !originalIds.has(r.id));
+    assert.equal(aquatic.length, 56);
+    const labels = aquatic.map((r) => {
+      const scene = clueSceneFor(r.id);
+      assert.ok(scene);
+      assert.notEqual(scene.labelSetup, "A creek in the field", r.id);
+      assert.notEqual(scene.labelSolved, "The water flows on", r.id);
+      return scene.labelSetup;
+    });
+    assert.equal(new Set(labels).size, labels.length, "setup labels must be unique");
   });
 
   it("ships no narrated summary in this wave", () => {
