@@ -26,22 +26,29 @@
  * from the rule — is what keeps the answer, the stage
  * and the triangle in agreement.
  *
- * Deal order is the records order below, per band: four
- * ages 7-10 items, seven ages 10-18 items, three ages 18+
- * items. No record has a follow-up question; the drag item
- * completes outright in its stage.
+ * Deal order is the records order, per band. The station now
+ * carries 70 records (7 topics x 10, beginner-to-master ladder);
+ * the original 14 below plus 56 in content/. No record has a
+ * follow-up question; the drag item completes in its stage.
  */
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
 import type { SubjectItem, SubjectAnswer } from "../kit/subject-item.ts";
 
 export { SubjectItemSchema, toAnswerEntry, toUnitItem } from "../kit/subject-item.ts";
 import { toUnitItem } from "../kit/subject-item.ts";
+import { RECORDS_FORMATION_HORIZONS } from "./content/formation-horizons/items.ts";
+import { RECORDS_TEXTURE_FEEL } from "./content/texture-feel/items.ts";
+import { RECORDS_STRUCTURE_COLOR_DRAINAGE } from "./content/structure-color-drainage/items.ts";
+import { RECORDS_PH_NUTRIENTS_FERTILITY } from "./content/ph-nutrients-fertility/items.ts";
+import { RECORDS_EROSION_CONSERVATION } from "./content/erosion-conservation/items.ts";
+import { RECORDS_LAND_CAPABILITY_USE } from "./content/land-capability-use/items.ts";
+import { RECORDS_SURVEY_MAPS_SITE } from "./content/survey-maps-site/items.ts";
 export type { SubjectItem, SubjectAnswer };
 
 /** The one item with a drag stage: the texture-triangle pin drop. */
 export const TEXTURE_DRAG_ITEM_ID = "soil-lab:texture:triangle-drag";
 
-export const SOIL_LAB_RECORDS: SubjectItem[] = [
+const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:texture:feel",
     group: "7-10",
@@ -320,6 +327,22 @@ export const SOIL_LAB_RECORDS: SubjectItem[] = [
     media: [],
     leadPolicy: "answer-not-in-lead",
   },
+];
+
+/**
+ * All 70 records: the original 14 plus 56 new across 7 topics
+ * (content/, one module per topic — SOC). Teach-first mapping in
+ * curriculum/quiz-map.ts; still UNVERIFIED, still dark.
+ */
+export const SOIL_LAB_RECORDS: SubjectItem[] = [
+  ...SOIL_ORIGINAL_RECORDS,
+  ...RECORDS_FORMATION_HORIZONS,
+  ...RECORDS_TEXTURE_FEEL,
+  ...RECORDS_STRUCTURE_COLOR_DRAINAGE,
+  ...RECORDS_PH_NUTRIENTS_FERTILITY,
+  ...RECORDS_EROSION_CONSERVATION,
+  ...RECORDS_LAND_CAPABILITY_USE,
+  ...RECORDS_SURVEY_MAPS_SITE,
 ];
 
 /** The units for the subject module (contract I1 `units`). */
