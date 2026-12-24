@@ -1,8 +1,8 @@
 /**
  * Clinometer stage rules — the keyboard step grid, the percent
  * readout, and the wrong counting the shell contract needs:
- * first distinct wrong is feedback, second distinct wrong
- * carries the reveal, a repeat is feedback only. The component
+ * angle misses never reveal the height; the second distinct
+ * height miss carries the reveal; a repeat is feedback only. The component
  * is a thin shell over these rules; reduced motion stills its
  * travel in stage.css and the fc-still class.
  */
@@ -12,6 +12,13 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  DRAW_EYE_X,
+  DRAW_EYE_Y,
+  DRAW_SIGHT_LENGTH,
+  DRAW_TREE_TOP_X,
+  DRAW_TREE_TOP_Y,
+  DRAW_VIEW_H,
+  DRAW_VIEW_W,
   STAGE_HEIGHT_CHOICES,
   STAGE_HEIGHT_FT,
   STAGE_REVEAL_ANSWER,
@@ -19,6 +26,7 @@ import {
   clampAngle,
   heightOutcome,
   percentForAngle,
+  sightLineEnd,
   sightingOutcome,
 } from "./clinometer-data.ts";
 
@@ -44,36 +52,42 @@ it("the round's height and choices agree with the givens", () => {
   assert.equal(STAGE_REVEAL_ANSWER, "55 feet");
 });
 
-it("sighting landings: aligned, feedback, then reveal on the second distinct wrong", () => {
+it("a 45 degree sight line ends on the drawn tree top, inside the frame", () => {
+  const end = sightLineEnd(STAGE_TARGET_ANGLE_DEG);
+  assert.ok(Math.abs(end.x - DRAW_TREE_TOP_X) < 0.01);
+  assert.ok(Math.abs(end.y - DRAW_TREE_TOP_Y) < 0.01);
+  assert.equal(DRAW_TREE_TOP_X - DRAW_EYE_X, DRAW_EYE_Y - DRAW_TREE_TOP_Y);
+  assert.ok(end.x >= 0 && end.x <= DRAW_VIEW_W);
+  assert.ok(end.y >= 0 && end.y <= DRAW_VIEW_H);
+  assert.ok(DRAW_SIGHT_LENGTH > 0);
+});
+
+it("sighting landings never reveal the height, even on a second distinct miss", () => {
   assert.deepEqual(sightingOutcome(STAGE_TARGET_ANGLE_DEG, []), { kind: "aligned" });
   assert.deepEqual(sightingOutcome(30, []), { kind: "wrong", value: "30 degrees" });
-  // A repeat of the same wrong angle is feedback only.
   assert.deepEqual(sightingOutcome(30, ["30 degrees"]), {
     kind: "wrong",
     value: "30 degrees",
   });
-  // The second distinct wrong carries the reveal.
   assert.deepEqual(sightingOutcome(60, ["30 degrees"]), {
     kind: "wrong",
     value: "60 degrees",
-    revealAnswer: "55 feet",
   });
 });
 
-it("height landings share the same wrong counting", () => {
+it("height misses are counted apart from angle misses", () => {
   assert.deepEqual(heightOutcome(55, []), { kind: "correct" });
+  assert.deepEqual(heightOutcome(45, []), { kind: "wrong", value: "45 feet" });
+  // A wrong angle does not count toward the height reveal.
   assert.deepEqual(heightOutcome(45, []), { kind: "wrong", value: "45 feet" });
   assert.deepEqual(heightOutcome(60, ["45 feet"]), {
     kind: "wrong",
     value: "60 feet",
     revealAnswer: "55 feet",
   });
-  // A wrong sighting then a wrong height is also the second
-  // distinct wrong of the round.
-  assert.deepEqual(heightOutcome(45, ["30 degrees"]), {
+  assert.deepEqual(heightOutcome(45, ["45 feet"]), {
     kind: "wrong",
     value: "45 feet",
-    revealAnswer: "55 feet",
   });
 });
 

@@ -20,6 +20,13 @@
 import { useState } from "react";
 import "./stage.css";
 import {
+  DRAW_EYE_X,
+  DRAW_EYE_Y,
+  DRAW_SIGHT_LENGTH,
+  DRAW_TREE_TOP_X,
+  DRAW_TREE_TOP_Y,
+  DRAW_VIEW_H,
+  DRAW_VIEW_W,
   STAGE_ANGLE_STEP_DEG,
   STAGE_DISTANCE_FT,
   STAGE_EYE_HEIGHT_FT,
@@ -34,11 +41,14 @@ import {
   sightingOutcome,
 } from "./clinometer-data";
 
-/** Eye position and trunk position in the drawing, in SVG units. */
-const EYE_X = 40;
-const EYE_Y = 150;
-const TRUNK_X = 280;
+/** Ground line. The eye, the tree top and the sight-line length
+ * live in clinometer-data so a test can pin 45° to the tree top. */
 const GROUND_Y = 170;
+const EYE_X = DRAW_EYE_X;
+const EYE_Y = DRAW_EYE_Y;
+const TRUNK_X = DRAW_TREE_TOP_X;
+const TREE_TOP_Y = DRAW_TREE_TOP_Y;
+const SIGHT_END_X = EYE_X + DRAW_SIGHT_LENGTH;
 
 export function ClinometerStage({
   onCorrect,
@@ -51,17 +61,13 @@ export function ClinometerStage({
 }) {
   const [angle, setAngle] = useState(STAGE_START_ANGLE_DEG);
   const [aligned, setAligned] = useState(false);
-  const [wrongValues, setWrongValues] = useState<string[]>([]);
+  const [angleWrongs, setAngleWrongs] = useState<string[]>([]);
+  const [heightWrongs, setHeightWrongs] = useState<string[]>([]);
   const [hint, setHint] = useState("");
   const [won, setWon] = useState(false);
 
-  const reportWrong = (value: string, revealAnswer?: string) => {
-    setWrongValues((prior) => (prior.includes(value) ? prior : [...prior, value]));
-    onWrong(value, revealAnswer);
-  };
-
   const confirmSighting = () => {
-    const outcome = sightingOutcome(angle, wrongValues);
+    const outcome = sightingOutcome(angle, angleWrongs);
     if (outcome.kind === "aligned") {
       setAligned(true);
       setHint("Sight line set. Now work out the height.");
@@ -72,11 +78,12 @@ export function ClinometerStage({
         ? "That line falls short of the top. Tilt it up a little more."
         : "That line overshoots the top. Ease it down a little.",
     );
-    reportWrong(outcome.value, outcome.revealAnswer);
+    setAngleWrongs((prior) => (prior.includes(outcome.value) ? prior : [...prior, outcome.value]));
+    onWrong(outcome.value);
   };
 
   const pickHeight = (heightFt: number) => {
-    const outcome = heightOutcome(heightFt, wrongValues);
+    const outcome = heightOutcome(heightFt, heightWrongs);
     if (outcome.kind === "correct") {
       setWon(true);
       setHint("That is the height: the climb plus your eye height.");
@@ -84,7 +91,8 @@ export function ClinometerStage({
       return;
     }
     setHint("Not quite. The climb over the baseline, then add your eye height.");
-    reportWrong(outcome.value, outcome.revealAnswer);
+    setHeightWrongs((prior) => (prior.includes(outcome.value) ? prior : [...prior, outcome.value]));
+    onWrong(outcome.value, outcome.revealAnswer);
   };
 
   return (
@@ -96,20 +104,20 @@ export function ClinometerStage({
       </p>
       <svg
         className="fc-drawing"
-        viewBox="0 0 320 190"
+        viewBox={`0 0 ${DRAW_VIEW_W} ${DRAW_VIEW_H}`}
         role="img"
         aria-label={`Sight line at ${angle} degrees, ${percentForAngle(angle)} percent`}
       >
-        <line x1="0" y1={GROUND_Y} x2="320" y2={GROUND_Y} className="fc-ground" />
-        <rect x={TRUNK_X - 5} y="30" width="10" height={GROUND_Y - 30} className="fc-trunk" />
-        <circle cx={TRUNK_X} cy="24" r="20" className="fc-canopy" />
+        <line x1="0" y1={GROUND_Y} x2={DRAW_VIEW_W} y2={GROUND_Y} className="fc-ground" />
+        <rect x={TRUNK_X - 5} y={TREE_TOP_Y + 16} width="10" height={GROUND_Y - (TREE_TOP_Y + 16)} className="fc-trunk" />
+        <circle cx={TRUNK_X} cy={TREE_TOP_Y + 16} r="16" className="fc-canopy" />
         <circle cx={EYE_X} cy={EYE_Y - 14} r="7" className="fc-observer" />
         <line x1={EYE_X} y1={EYE_Y} x2={EYE_X} y2={GROUND_Y} className="fc-observer" />
         <g
           className={reduced ? "fc-sightline fc-still" : "fc-sightline"}
           style={{ transform: `rotate(${-angle}deg)`, transformOrigin: `${EYE_X}px ${EYE_Y}px` }}
         >
-          <line x1={EYE_X} y1={EYE_Y} x2="315" y2={EYE_Y} className="fc-sight" />
+          <line x1={EYE_X} y1={EYE_Y} x2={SIGHT_END_X} y2={EYE_Y} className="fc-sight" />
         </g>
         <line x1={EYE_X} y1={EYE_Y} x2={TRUNK_X} y2={EYE_Y} className="fc-baseline" />
       </svg>

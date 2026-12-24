@@ -213,3 +213,20 @@ it("validator rejects a graded follow-up string that disagrees with its stored v
   bad.answer.followUp.correct = "12 inches";
   rejects([bad], 'graded follow-up "12 inches" does not equal the stored value 20');
 });
+
+it("validator rejects a set whose every correct answer is first", () => {
+  const piled = FOREST_CRUISER_RECORDS.map((record) => {
+    const clone = structuredClone(record);
+    for (const part of [clone.answer, clone.answer.followUp]) {
+      if (!part || part.choices.length < 2) continue;
+      const rest = part.choices.filter((choice) => choice !== part.correct);
+      part.choices = [part.correct, ...rest];
+    }
+    return clone;
+  });
+  assert.throws(
+    () => validateForestCruiserRecords(piled),
+    (error: unknown) =>
+      error instanceof Error && error.message.includes("choice positions"),
+  );
+});

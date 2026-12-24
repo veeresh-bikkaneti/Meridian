@@ -59,7 +59,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "A tape wrapped around a trunk reads 31.4 inches. Use 3.14 for the circle number pi. How wide is the trunk straight across, in inches?",
-      choices: ["10 inches", "15.7 inches", "31.4 inches"],
+      choices: ["15.7 inches", "10 inches", "31.4 inches"],
       correct: "10 inches",
       value: 10,
       derivation:
@@ -67,7 +67,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "Another trunk's tape reads 62.8 inches. With pi as 3.14, how wide is that trunk across, in inches?",
-        choices: ["20 inches", "12 inches", "62.8 inches"],
+        choices: ["12 inches", "62.8 inches", "20 inches"],
         correct: "20 inches",
         value: 20,
         derivation: "62.8 divided by 3.14 is 20, so the trunk is 20 inches across.",
@@ -99,7 +99,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "A row 60 feet long has a tree every 10 feet, with a tree at each end. How many trees?",
-        choices: ["7", "6", "60"],
+        choices: ["6", "7", "60"],
         correct: "7",
         value: 7,
         derivation: "60 divided by 10 is 6 gaps, and 6 gaps need 7 trees to cap both ends.",
@@ -123,7 +123,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "Each tree gets a square of ground 10 feet by 10 feet. How many squares fit in a plot 40 feet long and 30 feet wide?",
-      choices: ["12", "7", "120"],
+      choices: ["7", "120", "12"],
       correct: "12",
       value: 12,
       derivation:
@@ -156,7 +156,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     answer: {
       prompt:
         "You stand 20 feet from a trunk and sight the top at a 45 degree angle, where the sight line climbs 1 foot for each foot forward. Your eyes are 4 feet above the ground. How tall is the tree, in feet?",
-      choices: ["24 feet", "20 feet", "40 feet"],
+      choices: ["20 feet", "24 feet", "40 feet"],
       correct: "24 feet",
       value: 24,
       derivation:
@@ -164,7 +164,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
       followUp: {
         prompt:
           "You stand 30 feet from a trunk, sight the top at 45 degrees, and your eyes are 4 feet above the ground. How tall is the tree, in feet?",
-        choices: ["34 feet", "30 feet", "60 feet"],
+        choices: ["30 feet", "60 feet", "34 feet"],
         correct: "34 feet",
         value: 34,
         derivation:
@@ -221,15 +221,15 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     ],
     answer: {
       prompt:
-        "You stand 80 feet from a trunk. The percent scale reads 60 percent to the top, and your eyes are 4 feet above the ground. How tall is the tree, in feet?",
-      choices: ["52 feet", "48 feet", "56 feet", "44 feet"],
+        "You stand on level ground, 80 feet from a trunk. The percent scale reads 60 percent to the top, and your eyes are 4 feet above the ground. How tall is the tree, in feet?",
+      choices: ["48 feet", "52 feet", "56 feet", "44 feet"],
       correct: "52 feet",
       value: 52,
       derivation:
         "A 60 percent reading climbs 60 feet per 100 feet of baseline, so over 80 feet it climbs 80 times 60 divided by 100, which is 48 feet. Add the 4 foot eye height: 52 feet.",
       followUp: {
         prompt:
-          "You stand 100 feet from a trunk, the percent scale reads 40 percent to the top, and your eyes are 5 feet above the ground. How tall is the tree, in feet?",
+          "You stand on level ground, 100 feet from a trunk, the percent scale reads 40 percent to the top, and your eyes are 5 feet above the ground. How tall is the tree, in feet?",
         choices: ["35 feet", "45 feet", "40 feet", "50 feet"],
         correct: "45 feet",
         value: 45,
@@ -418,7 +418,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
     ],
     answer: {
       prompt:
-        "Use the International quarter-inch log rule: each 4-foot section gives 0.904762 times (0.22 times D squared minus 0.71 times D) board feet, where D is that section's small-end diameter in inches, and D grows by 0.5 inch per section. A log with small-end diameter 14 inches and length 12 feet holds about how many board feet? Type the number.",
+        "Use the International quarter-inch log rule: each 4-foot section gives 0.904762 times (0.22 times D squared minus 0.71 times D) board feet, where D is that section's small-end diameter inside the bark, in inches, and D grows by 0.5 inch per section. A log with small-end diameter 14 inches and length 12 feet holds about how many board feet? Type the number.",
       choices: [],
       correct: "98",
       value: 98,
@@ -427,7 +427,7 @@ export const FOREST_CRUISER_RECORDS: SubjectItem[] = [
         "Three sections with D of 14, 14.5 and 15 inches give 0.904762 times (33.18 plus 35.96 plus 38.85), which is about 97.7, so about 98 board feet by the International quarter-inch rule.",
       followUp: {
         prompt:
-          "Same rule: a log with small-end diameter 10 inches and length 8 feet holds about how many board feet? Type the number.",
+          "Same rule: a log with small-end diameter inside the bark of 10 inches and length 8 feet holds about how many board feet? Type the number.",
         choices: [],
         correct: "29",
         value: 29,

@@ -133,6 +133,7 @@ export function validateForestCruiserRecords(records: readonly unknown[]): void 
       }
     }
   }
+  assertChoicePositions(records as readonly { id?: string; answer?: unknown }[]);
 }
 
 
@@ -204,6 +205,50 @@ const RECOMPUTED: Record<string, [number, number]> = {
 /** The recomputed [main, follow-up] values for an item, or null. */
 export function recomputedValues(itemId: string): [number, number] | null {
   return RECOMPUTED[itemId] ?? null;
+}
+
+
+/**
+ * Multiple-choice corrects must not share one slot. An all-first
+ * set (or any all-same set) is a position tell, and so is a set
+ * where half or more of the corrects sit in slot A. Four-choice
+ * answers must use every slot from A through D.
+ */
+function assertChoicePositions(records: readonly { id?: string; answer?: unknown }[]): void {
+  const slots: number[] = [];
+  const four: number[] = [];
+  for (const record of records) {
+    const id = typeof record.id === "string" ? record.id : "(missing id)";
+    const answer = record.answer;
+    if (answer === null || typeof answer !== "object") continue;
+    const parts = [answer as { choices?: unknown; correct?: unknown; followUp?: unknown }];
+    const follow = (answer as { followUp?: unknown }).followUp;
+    if (follow !== null && follow !== undefined) parts.push(follow as { choices?: unknown; correct?: unknown });
+    for (const part of parts) {
+      const choices = part.choices;
+      const correct = part.correct;
+      if (!Array.isArray(choices) || choices.length < 2 || typeof correct !== "string") continue;
+      const index = choices.indexOf(correct);
+      if (index < 0) {
+        throw new Error(`${id}: correct is not among choices`);
+      }
+      slots.push(index);
+      if (choices.length >= 4) four.push(index);
+    }
+  }
+  if (slots.length < 2) return;
+  if (new Set(slots).size < 2) {
+    throw new Error("choice positions: every multiple-choice correct sits in the same slot");
+  }
+  const atZero = slots.filter((index) => index === 0).length;
+  if (atZero * 2 >= slots.length) {
+    throw new Error(
+      `choice positions: ${atZero} of ${slots.length} multiple-choice corrects are first`,
+    );
+  }
+  if (four.length > 0 && new Set(four).size < 4) {
+    throw new Error("choice positions: four-choice corrects do not cover A through D");
+  }
 }
 
 const isMain =

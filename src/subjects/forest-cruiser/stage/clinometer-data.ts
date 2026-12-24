@@ -52,36 +52,57 @@ export function clampAngle(angleDeg: number): number {
   return Math.min(STAGE_MAX_ANGLE_DEG, Math.max(STAGE_MIN_ANGLE_DEG, stepped));
 }
 
+/** Drawing geometry, in SVG units. The tree top sits on the 45°
+ * sight line: the rise from the eye equals the run, and the sight
+ * line is exactly long enough to end on that point. */
+export const DRAW_EYE_X = 40;
+export const DRAW_EYE_Y = 150;
+export const DRAW_TREE_TOP_Y = 30;
+export const DRAW_TREE_TOP_X = DRAW_EYE_X + (DRAW_EYE_Y - DRAW_TREE_TOP_Y);
+export const DRAW_SIGHT_LENGTH = (DRAW_EYE_Y - DRAW_TREE_TOP_Y) * Math.SQRT2;
+export const DRAW_VIEW_W = 320;
+export const DRAW_VIEW_H = 190;
+
+/** Where a sight line of the stage's length ends, SVG units.
+ * y grows downward, so a positive angle climbs toward smaller y. */
+export function sightLineEnd(angleDeg: number): { x: number; y: number } {
+  const radians = (angleDeg * Math.PI) / 180;
+  return {
+    x: DRAW_EYE_X + DRAW_SIGHT_LENGTH * Math.cos(radians),
+    y: DRAW_EYE_Y - DRAW_SIGHT_LENGTH * Math.sin(radians),
+  };
+}
+
 export type WrongLanding = { kind: "wrong"; value: string; revealAnswer?: string };
 export type Landing = { kind: "aligned" } | WrongLanding;
 
 /**
- * Judge one confirmed sighting angle. A wrong angle is one
- * distinct wrong landing; the second distinct wrong landing of
- * the round carries the reveal answer, per the stage contract.
- * Repeating the same wrong angle is feedback only.
+ * Judge one confirmed sighting angle. Angle misses are counted
+ * on their own and never reveal the height: the height choices
+ * are not on screen yet. Repeating the same wrong angle is
+ * feedback only.
  */
 export function sightingOutcome(
   angleDeg: number,
-  priorWrongValues: readonly string[],
+  _priorAngleWrongs: readonly string[],
 ): Landing {
   if (angleDeg === STAGE_TARGET_ANGLE_DEG) return { kind: "aligned" };
-  return wrongLanding(`${angleDeg} degrees`, priorWrongValues);
+  // Angle misses stay feedback. The height is not on screen yet,
+  // so a second miss does not name it.
+  return { kind: "wrong", value: `${angleDeg} degrees` };
 }
 
-/** Judge one height pick after the sight line is set. */
+/** Judge one height pick after the sight line is set. Height
+ * misses are counted apart from angle misses. The second
+ * distinct wrong height carries the reveal. */
 export function heightOutcome(
   heightFt: number,
-  priorWrongValues: readonly string[],
+  priorHeightWrongs: readonly string[],
 ): WrongLanding | { kind: "correct" } {
   if (heightFt === STAGE_HEIGHT_FT) return { kind: "correct" };
-  return wrongLanding(`${heightFt} feet`, priorWrongValues);
-}
-
-function wrongLanding(value: string, priorWrongValues: readonly string[]): WrongLanding {
-  const distinct = new Set(priorWrongValues);
-  const isNew = !distinct.has(value);
-  if (isNew && distinct.size >= 1) {
+  const value = `${heightFt} feet`;
+  const distinct = new Set(priorHeightWrongs);
+  if (!distinct.has(value) && distinct.size >= 1) {
     return { kind: "wrong", value, revealAnswer: STAGE_REVEAL_ANSWER };
   }
   return { kind: "wrong", value };
