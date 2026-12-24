@@ -21,12 +21,15 @@
  *     route under its OWN URL, so a waiting update cannot leak in
  *     through a reload/navigation before the player taps "Update"
  *     (owner, 2026-12-22) and a deep link never receives the Home
- *     document (prod serves a different document per route). Network
- *     only on a shell-cache miss for that route (first visit to it, or
- *     after a chunk 404 evicted the pinned documents — see the
- *     static-asset handler), then offline.html. A route first visited
- *     while an update waits is fetched once and then pinned the same
- *     way; routes already visited stay pinned to the running version.
+ *     document (prod serves a different document per route). Every
+ *     known route document is precached at install, so even a route
+ *     first visited after a new deploy lands serves the running
+ *     version until the tap (rock review, 2026-12-24). Network only
+ *     on a shell-cache miss (unknown route, a route whose precache
+ *     failed, or after a chunk 404 evicted the pinned documents —
+ *     see the static-asset handler); offline, a miss falls back to
+ *     the cached Home shell (main's behavior), and to offline.html
+ *     only when no shell is cached.
  *     Platform ceiling: if every tab closes, the browser activates the
  *     waiting worker itself on next open — no page code can prevent
  *     that lifecycle step; the tap gate covers every in-session path.
@@ -90,6 +93,25 @@ const FLAGS_URL = `${BASE}flags.json`;
 
 const SHELL_URLS = [START_URL, OFFLINE_URL, `${BASE}manifest.webmanifest`];
 
+// Every known route document (src/routes/*.tsx minus the root/index,
+// which START_URL covers), precached at install into THIS version's
+// shell cache. Without this, only Home was pinned: the first load of
+// any other route while an update waited fetched the NEW deploy's
+// document before the player tapped "Update" (rock review,
+// 2026-12-24). Keep in step with src/routes/ — a route missing here
+// reopens that leak for its first visit. Each is added individually
+// and fail-soft, so one route failing to precache never blocks the
+// shell or the other routes; that route then falls back to network
+// online / the cached Home shell offline, as before.
+const ROUTE_URLS = [
+  "board",
+  "contact",
+  "credits",
+  "flags",
+  "kanban",
+  "privacy",
+].map((route) => `${BASE}${route}`);
+
 // Tiny loop bootstrap files precached at install so resume + search work
 // offline even before the loop screen is ever opened. Deliberately NOT the
 // whole <BASE>loop/ deck: clues (~1.5 MB) and names.v2.json (5.2 MB) are
@@ -111,11 +133,19 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(SHELL_URLS))
-      .catch(() => {
-        // A failed precache must never block installation; runtime caching
-        // still covers the shell on first visit.
-      })
+      .then((cache) =>
+        cache
+          .addAll(SHELL_URLS)
+          .catch(() => {
+            // A failed precache must never block installation; runtime
+            // caching still covers the shell on first visit.
+          })
+          .then(() =>
+            Promise.allSettled(
+              ROUTE_URLS.map((url) => cache.add(url).catch(() => {})),
+            ),
+          ),
+      )
       .then(() => caches.open(ASSET_CACHE))
       .then((cache) => cache.addAll(LOOP_PRECACHE_URLS))
       .catch(() => {
@@ -214,11 +244,15 @@ self.addEventListener("fetch", (event) => {
   // answering /privacy or /detective with the cached Home document
   // shows the wrong page. The query string is not part of the key —
   // the document for a route does not change with it.
-  // Network is touched only on a miss for that route: first visit to
-  // it, or after the static-asset handler evicted the pinned documents
-  // because a hashed chunk 404'd (chunk-recovery's reload must reach
-  // the current shell). A fresh network document is cached under its
-  // own pathname so later navigations to that route pin to it again.
+  // Network is touched only on a miss for that route: an unknown
+  // route, a route whose install precache failed, or after the
+  // static-asset handler evicted the pinned documents because a
+  // hashed chunk 404'd (chunk-recovery's reload must reach the
+  // current shell). A fresh network document is cached under its own
+  // pathname so later navigations to that route pin to it again.
+  // Offline, a miss serves the cached Home shell — the app boots and
+  // the client router can still render — matching main's fallback;
+  // offline.html is only for when no shell is cached at all.
   if (request.mode === "navigate") {
     const routeKey = url.pathname;
     event.respondWith(
@@ -240,7 +274,11 @@ self.addEventListener("fetch", (event) => {
                 }
                 return res;
               })
-              .catch(() => caches.match(OFFLINE_URL)),
+              .catch(() =>
+                caches
+                  .match(START_URL)
+                  .then((shell) => shell || caches.match(OFFLINE_URL)),
+              ),
         ),
     );
     return;

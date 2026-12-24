@@ -7,6 +7,10 @@
  * caches/fetch and assert observable fetch-event behavior:
  *  - navigation serves THIS version's cached shell, network untouched
  *  - deep links serve/cache under their OWN URL, never the Home doc
+ *  - known route documents precache at install, so a route first
+ *    visited after a new deploy lands still serves the running version
+ *  - offline unvisited/unknown route falls back to the cached Home
+ *    shell (main's behavior), offline.html only when no shell cached
  *  - flags.json stays network-first (kill switch)
  *  - a hashed chunk 404 evicts the pinned shell, so chunk-recovery's
  *    reload reaches the current shell
@@ -14,7 +18,7 @@
  *  - install never calls skipWaiting (tap-only activation)
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, it } from "node:test";
 import vm from "node:vm";
 
@@ -147,27 +151,67 @@ describe("sw wait-for-tap", () => {
     assert.deepEqual(sw.fetchCalls, []);
   });
 
-  it("deep link returns its own doc, not Home, then pins it pre-tap", async () => {
+  it("deep link returns its own doc, not Home, pre-tap", async () => {
     const network = new Map<string, FakeResponse | Error>([
       ["/", res("HOME doc")],
-      ["/privacy", res("PRIVACY doc")],
+      ["/privacy", res("NEW deploy privacy doc")],
     ]);
     const sw = loadSw(network);
     await sw.seedShell("HOME doc");
-    // Negative: cached Home must never answer /privacy (prod SSR docs differ).
+    // Negative: cached Home must never answer /privacy (prod SSR docs
+    // differ), and the new deploy on the network must not leak in on
+    // the route's first visit either — install precached the running
+    // version's own /privacy document.
     const first = await sw.dispatchFetch("/privacy", "navigate");
-    assert.equal(first?.body, "PRIVACY doc");
-    assert.deepEqual(sw.fetchCalls, ["/privacy"]);
-    // Cached under its own URL in the version shell cache: a newer deploy
-    // on the network must not leak in before the tap.
-    await new Promise((r) => setImmediate(r));
-    network.set("/privacy", res("NEW deploy privacy doc"));
-    const second = await sw.dispatchFetch("/privacy", "navigate");
-    assert.equal(second?.body, "PRIVACY doc");
-    assert.deepEqual(sw.fetchCalls, ["/privacy"]);
-    // Home still serves its own pinned doc, untouched.
+    assert.equal(first?.body, "precached:/privacy");
+    assert.deepEqual(sw.fetchCalls, []);
     const home = await sw.dispatchFetch("/", "navigate");
     assert.equal(home?.body, "HOME doc");
+  });
+
+  it("new deploy before a route's first load: running version still serves", async () => {
+    // Rock, 2026-12-24: only / was precached, so the first load of any
+    // other route fetched the NEW deploy before the tap. Install must
+    // precache every known route document of the running version.
+    const network = new Map<string, FakeResponse | Error>();
+    const sw = loadSw(network);
+    await sw.seedShell("RUNNING home");
+    // A new deploy lands after install, before /board is ever visited.
+    for (const route of ["/board", "/contact", "/credits", "/flags", "/kanban", "/privacy"]) {
+      network.set(route, res(`NEW deploy ${route}`));
+      const out = await sw.dispatchFetch(route, "navigate");
+      assert.equal(out?.body, `precached:${route}`, route);
+    }
+    assert.deepEqual(sw.fetchCalls, []);
+  });
+
+  it("offline unvisited route falls back to cached Home shell, not offline.html", async () => {
+    // Rock, 2026-12-24: main fell back to the cached Home shell; the
+    // per-route pin regressed that to offline.html.
+    const sw = loadSw(new Map());
+    await sw.seedShell("HOME shell");
+    // Simulate a route whose precache failed / an unknown route.
+    sw.stores.get(sw.shellCacheName())!.delete("/privacy");
+    const out = await sw.dispatchFetch("/privacy", "navigate");
+    assert.equal(out?.body, "HOME shell");
+    const unknown = await sw.dispatchFetch("/no-such-route", "navigate");
+    assert.equal(unknown?.body, "HOME shell");
+  });
+
+  it("install precaches every route in src/routes (no drift)", async () => {
+    // Sabotage guard: adding a route file without adding it to the
+    // SW precache list reopens the first-visit leak for that route.
+    const routeFiles = readdirSync(new URL("../routes/", import.meta.url))
+      .filter((f) => f.endsWith(".tsx"))
+      .map((f) => f.replace(/\.tsx$/, ""))
+      .filter((r) => !r.startsWith("-") && !r.startsWith("__") && r !== "index");
+    assert.ok(routeFiles.length > 0);
+    const sw = loadSw(new Map());
+    await sw.seedShell("HOME shell");
+    const cached = sw.stores.get(sw.shellCacheName())!;
+    for (const route of routeFiles) {
+      assert.equal(cached.get(`/${route}`)?.body, `precached:/${route}`, route);
+    }
   });
 
   it("flags.json stays network-first so a kill decision lands pre-tap", async () => {
