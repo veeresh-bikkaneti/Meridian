@@ -54,6 +54,34 @@ describe("soil teach-first coverage", () => {
     assert.ok(Math.max(...counts) - Math.min(...counts) <= 12, `positions ${counts}`);
   });
 
+  it("SABOTAGE: vocabulary term absent from lesson text fails the gate", () => {
+    const sabotaged = SOIL_LESSONS.map((l, i) =>
+      i === 0 ? { ...l, vocabulary: [{ term: "never-taught-term", plain: "x" }] } : l,
+    );
+    assert.throws(() => validateSoilCoverage(sabotaged, SOIL_QUIZ_MAP), /vocabulary term/);
+  });
+
+  it("answer-length cue: correct is not reliably the longest choice (56 new)", () => {
+    // Guard thresholds: chance for 4 choices is 25% only-longest;
+    // fail above 35% share, and fail any single item whose correct
+    // choice is >= 1.3x the longest distractor (wide-margin cue).
+    const topics = /soil-lab:(formation-horizons|texture-feel|structure-color-drainage|ph-nutrients-fertility|erosion-conservation|land-capability-use|survey-maps-site):/;
+    const fresh = SOIL_LAB_RECORDS.filter((r) => topics.test(r.id));
+    assert.equal(fresh.length, 56);
+    let onlyLongest = 0;
+    for (const record of fresh) {
+      const lens = record.answer.choices.map((c) => c.length);
+      const ci = record.answer.choices.indexOf(record.answer.correct);
+      const longestOther = Math.max(...lens.filter((_, i) => i !== ci));
+      if (lens[ci]! > longestOther) onlyLongest += 1;
+      assert.ok(
+        lens[ci]! < 1.3 * longestOther,
+        `${record.id}: correct ${lens[ci]} vs longest distractor ${longestOther}`,
+      );
+    }
+    assert.ok(onlyLongest / fresh.length <= 0.35, `only-longest ${onlyLongest}/56`);
+  });
+
   it("band rebalance: majority 10-18, contest-age weighted", () => {
     const bands = new Map<string, number>();
     for (const r of SOIL_LAB_RECORDS) bands.set(r.group, (bands.get(r.group) ?? 0) + 1);

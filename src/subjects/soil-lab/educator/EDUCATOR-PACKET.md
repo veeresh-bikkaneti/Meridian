@@ -1,5 +1,6 @@
 # Soil Lab educator packet — UNVERIFIED, dark, do not flip
 Status: educator sign-off owed (100%, ID/measurement 2 reviewers). 70 puzzles, 7 topics x 10, tiers beginner 21 / explorer 21 / field 14 / master 14. Bands 7-10:21, 10-18:39, 18+:10. Soil-health tagged: 22. Every question fresh-authored; facts sourced below; no competition material copied.
+Coverage gate note: the build-time validator checks every listed vocabulary term is actually used in its lesson's teach text, and that no new question's correct choice is a length cue (only-longest near chance, none wide-margin). Educator still verifies the plain definitions and facts — UNVERIFIED stands until sign-off.
 Plates: original 14 painted plates wired (film/plates/). 56 new records carry answer-blind drawn scenes; painted plates owed (~40) before flip — educator must verify each plate is answer-blind and lookalikes are distinguishable.
 
 ## Soil formation & horizons (`formation-horizons`)
@@ -123,7 +124,7 @@ Guided practice: Muddy water runs straight to a creek. What strip slows it befor
 | soil-lab:erosion-conservation:defend-prescription | master | Bare steep slope, rills, muddy creek below. Strongest defended plan? | **Cover plus contour on the slope, grass waterway, buffer at the creek — slow water at every step** — Layered defence slows water from slope top to stream, which is how erosion is actually beaten. | conservation-prescription, runoff-energy, cover-residue |
 
 ## Land capability & use (`land-capability-use`)
-Source: USDA NRCS Land Capability Classification — https://efotg.sc.egov.usda.gov/references/Delete/2004-3-27/landcap.htm
+Source: USDA NRCS Land Capability Classification — https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf
 Lesson covers: capability classes 1 to 8; subclass letters e w s c; the limiting factor rules; septic and building suitability; prime farmland idea; site, recommend, defend
 Story: A family must place a garden, a house, and a septic field on one parcel. The soil map votes on every spot.
 

@@ -182,8 +182,11 @@ is shipped in `curriculum/quiz-map.ts`.
   Practice Standard 330 (section 5) and Wisconsin Land
   Evaluation Handbook (section 5).
 - Land capability classes 1-8 and subclasses e/w/s/c:
-  USDA NRCS, *Land Capability Classification*.
-  `https://efotg.sc.egov.usda.gov/references/Delete/2004-3-27/landcap.htm`
+  USDA NRCS, *Wisconsin Soil Study and Land Evaluation
+  Handbook* (2015), Part III, Land Capability Classes
+  (stable NRCS-hosted PDF; replaces an efotg
+  `references/Delete/` URL that could vanish).
+  `https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf`
 - Soil survey, map units, suitability ratings: USDA
   NRCS Web Soil Survey. `https://websoilsurvey.nrcs.usda.gov/app/`
 - Pilot film keyframe: original generated image, no

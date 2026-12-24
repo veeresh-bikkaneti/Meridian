@@ -3,7 +3,9 @@
  * quiz, no untaught fact tested). Pure function over shipped data;
  * one job only. Fails on: question with no lesson, taught concept
  * not in that lesson's covers checklist, topic with quiz but no
- * lesson/practice, vocabulary term tested but not taught, wrong
+ * lesson/practice, vocabulary term listed but never used in the
+ * lesson's teach text (title/story/demo/worked example/covers/
+ * guided practice), wrong
  * topic/tier counts. Sabotage control lives in coverage.test.ts.
  */
 import type { QuizMapEntry, SoilLesson } from "./types.ts";
@@ -39,6 +41,16 @@ export function validateSoilCoverage(
     if (n !== 10) throw new Error(`${lesson.topicId}: expected 10 puzzles, found ${n}`);
     if (lesson.covers.length === 0) throw new Error(`${lesson.topicId}: empty covers checklist`);
     if (lesson.vocabulary.length === 0) throw new Error(`${lesson.topicId}: no vocabulary taught`);
+    const teachText = [
+      lesson.title, lesson.story, lesson.demo, lesson.workedExample,
+      lesson.guidedPractice.prompt, lesson.guidedPractice.hint, lesson.guidedPractice.answer,
+      ...lesson.covers.map((c) => c.label),
+    ].join(" ").toLowerCase();
+    for (const { term } of lesson.vocabulary) {
+      if (!teachText.includes(term.toLowerCase())) {
+        throw new Error(`${lesson.topicId}: vocabulary term "${term}" not used in lesson text`);
+      }
+    }
   }
   if (quizMap.length !== 70) throw new Error(`soil station: expected 70 puzzles, found ${quizMap.length}`);
   const seen = new Set<string>();

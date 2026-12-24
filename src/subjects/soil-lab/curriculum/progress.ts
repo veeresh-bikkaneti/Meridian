@@ -46,3 +46,8 @@ export function recordTierScore(
   const best = Math.max(progress.tierBest[tier] ?? 0, Math.min(1, Math.max(0, fraction)));
   return { ...progress, tierBest: { ...progress.tierBest, [tier]: best } };
 }
+
+/** One answered question: a correct pick extends the streak, a miss resets it. */
+export function recordAnswer(progress: TopicProgress, correct: boolean): TopicProgress {
+  return { ...progress, streak: correct ? progress.streak + 1 : 0 };
+}

@@ -26,7 +26,8 @@ export type SoilSceneData =
   | { scene: "ph-strip"; readings: number[] }
   | { scene: "water-pour" }
   | { scene: "slope-rain"; rows: "none" | "across" }
-  | { scene: "terrace-steps" };
+  | { scene: "terrace-steps" }
+  | { scene: "soil-map" };
 
 /** The texture triangle's corners in the 320x190 scene frame. */
 export const SOIL_SCENE_TRIANGLE = {
