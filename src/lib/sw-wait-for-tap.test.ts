@@ -6,6 +6,7 @@
  * These tests execute public/sw.js in a vm sandbox with mocked
  * caches/fetch and assert observable fetch-event behavior:
  *  - navigation serves THIS version's cached shell, network untouched
+ *  - deep links serve/cache under their OWN URL, never the Home doc
  *  - flags.json stays network-first (kill switch)
  *  - a hashed chunk 404 evicts the pinned shell, so chunk-recovery's
  *    reload reaches the current shell
@@ -56,6 +57,8 @@ function loadSw(network: Map<string, FakeResponse | Error>) {
         store.set(key(req), r);
       },
       delete: async (req: string | { url: string }) => store.delete(key(req)),
+      keys: async () =>
+        [...store.keys()].map((path) => ({ url: `${ORIGIN}${path}` })),
       addAll: async (urls: string[]) => {
         for (const u of urls) store.set(key(u), res(`precached:${u}`));
       },
@@ -139,9 +142,32 @@ describe("sw wait-for-tap", () => {
   it("navigation serves the pinned cached shell and never touches network", async () => {
     const sw = loadSw(new Map([["/", res("NEW deploy shell")]]));
     await sw.seedShell("RUNNING version shell");
-    const out = await sw.dispatchFetch("/some/route", "navigate");
+    const out = await sw.dispatchFetch("/", "navigate");
     assert.equal(out?.body, "RUNNING version shell");
     assert.deepEqual(sw.fetchCalls, []);
+  });
+
+  it("deep link returns its own doc, not Home, then pins it pre-tap", async () => {
+    const network = new Map<string, FakeResponse | Error>([
+      ["/", res("HOME doc")],
+      ["/privacy", res("PRIVACY doc")],
+    ]);
+    const sw = loadSw(network);
+    await sw.seedShell("HOME doc");
+    // Negative: cached Home must never answer /privacy (prod SSR docs differ).
+    const first = await sw.dispatchFetch("/privacy", "navigate");
+    assert.equal(first?.body, "PRIVACY doc");
+    assert.deepEqual(sw.fetchCalls, ["/privacy"]);
+    // Cached under its own URL in the version shell cache: a newer deploy
+    // on the network must not leak in before the tap.
+    await new Promise((r) => setImmediate(r));
+    network.set("/privacy", res("NEW deploy privacy doc"));
+    const second = await sw.dispatchFetch("/privacy", "navigate");
+    assert.equal(second?.body, "PRIVACY doc");
+    assert.deepEqual(sw.fetchCalls, ["/privacy"]);
+    // Home still serves its own pinned doc, untouched.
+    const home = await sw.dispatchFetch("/", "navigate");
+    assert.equal(home?.body, "HOME doc");
   });
 
   it("flags.json stays network-first so a kill decision lands pre-tap", async () => {

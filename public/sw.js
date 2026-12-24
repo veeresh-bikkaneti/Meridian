@@ -17,11 +17,16 @@
  * - activate: delete only caches from older VERSIONS, then claim clients
  *   (claiming does not reload pages).
  * - fetch:
- *   - navigations → cache-first from THIS version's shell cache, so a
- *     waiting update cannot leak in through a reload/navigation before
- *     the player taps "Update" (owner, 2026-12-22). Network only on a
- *     shell-cache miss (first install, or after a chunk 404 evicted the
- *     shell — see the static-asset handler), then offline.html.
+ *   - navigations → cache-first from THIS version's shell cache, each
+ *     route under its OWN URL, so a waiting update cannot leak in
+ *     through a reload/navigation before the player taps "Update"
+ *     (owner, 2026-12-22) and a deep link never receives the Home
+ *     document (prod serves a different document per route). Network
+ *     only on a shell-cache miss for that route (first visit to it, or
+ *     after a chunk 404 evicted the pinned documents — see the
+ *     static-asset handler), then offline.html. A route first visited
+ *     while an update waits is fetched once and then pinned the same
+ *     way; routes already visited stay pinned to the running version.
  *     Platform ceiling: if every tab closes, the browser activates the
  *     waiting worker itself on next open — no page code can prevent
  *     that lifecycle step; the tap gate covers every in-session path.
@@ -197,35 +202,41 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (!isSameOrigin(request.url)) return; // map tiles etc.: untouched
 
-  // Navigations: cache-first from this version's shell cache. The old
-  // network-first rule leaked a new deploy's shell into any reload or
-  // navigation while its worker was still waiting for the player's tap
-  // (owner, 2026-12-22: "pwa update pill doesnt wait until user clicks").
-  // Serving only this version's precached shell keeps the running
-  // version pinned until SKIP_WAITING activates the waiting worker,
-  // whose own precached shell then serves the post-tap reload.
-  // Network is touched only on a shell-cache miss: first install before
-  // precache lands, or after the static-asset handler evicted the shell
+  // Navigations: cache-first from this version's shell cache, keyed by
+  // the route's own pathname. The old network-first rule leaked a new
+  // deploy's shell into any reload or navigation while its worker was
+  // still waiting for the player's tap (owner, 2026-12-22: "pwa update
+  // pill doesnt wait until user clicks"). Serving only this version's
+  // cached document keeps the running version pinned until
+  // SKIP_WAITING activates the waiting worker, whose own shell cache
+  // then serves the post-tap reload. Keying by pathname (not the start
+  // URL) matters because prod serves a different document per route:
+  // answering /privacy or /detective with the cached Home document
+  // shows the wrong page. The query string is not part of the key —
+  // the document for a route does not change with it.
+  // Network is touched only on a miss for that route: first visit to
+  // it, or after the static-asset handler evicted the pinned documents
   // because a hashed chunk 404'd (chunk-recovery's reload must reach
-  // the current shell). A fresh network shell is cached under START_URL
-  // so later navigations pin to it again.
+  // the current shell). A fresh network document is cached under its
+  // own pathname so later navigations to that route pin to it again.
   if (request.mode === "navigate") {
+    const routeKey = url.pathname;
     event.respondWith(
       caches
         .open(SHELL_CACHE)
-        .then((cache) => cache.match(START_URL))
+        .then((cache) => cache.match(routeKey))
         .then(
           (cached) =>
             cached ||
             fetch(request)
               .then((res) => {
-                // Only cache successful responses — a 404 shell must
-                // never become the offline fallback.
+                // Only cache successful responses — a 404 document must
+                // never become the pinned copy for its route.
                 if (res.ok) {
                   const copy = res.clone();
                   caches
                     .open(SHELL_CACHE)
-                    .then((c) => c.put(START_URL, copy));
+                    .then((c) => c.put(routeKey, copy));
                 }
                 return res;
               })
@@ -288,15 +299,33 @@ self.addEventListener("fetch", (event) => {
               res.status === 404 &&
               url.pathname.startsWith(`${BASE}assets/`)
             ) {
-              // A hashed chunk the cached shell references is gone (a
-              // deploy rotated it): evict the pinned shell so
+              // A hashed chunk a cached document references is gone (a
+              // deploy rotated it): evict every pinned route document
+              // (the offline page and manifest stay) so
               // chunk-recovery's reload misses the shell cache and
-              // fetches the current shell from the network. Without
+              // fetches the current document from the network. Without
               // this, cache-first navigations would reload the same
-              // stale shell forever.
+              // stale document forever — on deep links too, not just
+              // Home, now that each route pins under its own URL.
               caches
                 .open(SHELL_CACHE)
-                .then((c) => c.delete(START_URL))
+                .then((c) =>
+                  c
+                    .keys()
+                    .then((keys) =>
+                      Promise.all(
+                        keys
+                          .filter((req) => {
+                            const path = new URL(req.url).pathname;
+                            return (
+                              path !== OFFLINE_URL &&
+                              path !== `${BASE}manifest.webmanifest`
+                            );
+                          })
+                          .map((req) => c.delete(req)),
+                      ),
+                    ),
+                )
                 .catch(() => {});
             }
             return res;
