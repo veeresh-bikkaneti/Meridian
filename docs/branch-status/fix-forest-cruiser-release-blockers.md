@@ -16,10 +16,10 @@ This is not a release flip.
 - Percent-slope prompts say the stand is on level ground. The
   eye-height add in `heightFromPercent` is documented as holding
   only in that case.
-- Angle misses and height misses are separate lists. Two wrong
-  angles do not reveal "55 feet". The second distinct wrong
-  height still does. The shell still serves the record's
-  follow-up after the stage reports correct.
+- Angle misses never reveal the height. The second distinct
+  wrong height on the same round does. The clinometer stage
+  plays the follow-up itself (40 ft, 45°, eye 5 ft, 45 ft)
+  before `onCorrect`. The shell does not ask it again.
 - Board-feet prompts say the diameter is inside the bark.
   SOURCES notes that 0.904762 gives about 97.7 and the
   corroborating page's 0.905 gives 97.7309. Both round to 98.
@@ -32,7 +32,7 @@ This is not a release flip.
 
 ## Checks
 
-`node --experimental-strip-types --test` on the Forest Cruiser
-records, answers, scenes, dark, and clinometer-data tests:
-37 passed, 0 failed. Full `npm test` was not run.
+After the rock cure: Forest Cruiser records, answers, scenes,
+dark, and clinometer-data tests, plus `kanban-data.test.ts`.
+122 passed, 0 failed. Full `npm test` was not run.
 

@@ -138,6 +138,7 @@ export const PR_NUMBER_MAP: readonly PrNumberMapping[] = [
   { pr: 706, ids: ["FW-10.6"], evidence: "kanban.json closes FW-10.6" },
   { pr: 713, ids: ["TD-17.2a"], evidence: "kanban.json closes TD-17.2a; the title carries TD-LINT-2, which the id pattern cannot see" },
   { pr: 715, ids: ["FW-10.8"], evidence: "kanban.json lists it on FW-10.8 (ref, hidden until released); the title carries ENV-FOREST-1, which the id pattern cannot see" },
+  { pr: 971, ids: ["FW-10.8"], evidence: "kanban.json lists it on FW-10.8 (ref, in progress); the title does not carry FW-10.8" },
   { pr: 716, ids: ["FW-10.9"], evidence: "kanban.json closes FW-10.9" },
   { pr: 717, ids: ["FW-10.13"], evidence: "kanban.json closes FW-10.13" },
   { pr: 720, ids: ["FW-10.13"], evidence: "kanban.json closes FW-10.13" },

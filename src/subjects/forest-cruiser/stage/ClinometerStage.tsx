@@ -1,9 +1,11 @@
 /**
- * Clinometer sightline stage (ages 10-18): tilt the sight line
- * from the observer's eye up to the top of the trunk, read the
- * angle, then answer the height. The shell owns the page,
- * header, progress and lose-reveal presentation; this stage
- * only reports landings through the callbacks.
+ * Clinometer sightline stage (ages 10-18): two rounds. Tilt the
+ * sight line to the top of the trunk, then pick the height. The
+ * second round is the record's follow-up. onCorrect fires only
+ * after that height is right — the shell completes the item
+ * there and does not ask the follow-up again. The shell owns
+ * the page, header, progress and lose-reveal presentation; this
+ * stage only reports landings through the callbacks.
  *
  * Keyboard path: the sight line is a slider, so arrow keys tilt
  * it and Enter on the confirm button sets it; height choices
@@ -28,17 +30,14 @@ import {
   DRAW_VIEW_H,
   DRAW_VIEW_W,
   STAGE_ANGLE_STEP_DEG,
-  STAGE_DISTANCE_FT,
-  STAGE_EYE_HEIGHT_FT,
-  STAGE_HEIGHT_CHOICES,
   STAGE_MAX_ANGLE_DEG,
   STAGE_MIN_ANGLE_DEG,
+  STAGE_ROUNDS,
   STAGE_START_ANGLE_DEG,
-  STAGE_TARGET_ANGLE_DEG,
+  applyStageStep,
   clampAngle,
-  heightOutcome,
+  initialStage,
   percentForAngle,
-  sightingOutcome,
 } from "./clinometer-data";
 
 /** Ground line. The eye, the tree top and the sight-line length
@@ -59,48 +58,54 @@ export function ClinometerStage({
   onWrong: (value: string, revealAnswer?: string) => void;
   reduced: boolean;
 }) {
+  const [step, setStep] = useState(initialStage);
   const [angle, setAngle] = useState(STAGE_START_ANGLE_DEG);
-  const [aligned, setAligned] = useState(false);
-  const [angleWrongs, setAngleWrongs] = useState<string[]>([]);
-  const [heightWrongs, setHeightWrongs] = useState<string[]>([]);
   const [hint, setHint] = useState("");
   const [won, setWon] = useState(false);
+  const round = STAGE_ROUNDS[step.roundIndex] ?? STAGE_ROUNDS[0];
+  const aligned = step.phase === "height";
 
   const confirmSighting = () => {
-    const outcome = sightingOutcome(angle, angleWrongs);
-    if (outcome.kind === "aligned") {
-      setAligned(true);
+    const outcome = applyStageStep(step, { type: "sight", angleDeg: angle });
+    setStep(outcome.state);
+    if (outcome.effect.kind === "aligned") {
       setHint("Sight line set. Now work out the height.");
       return;
     }
+    if (outcome.effect.kind !== "wrong") return;
     setHint(
-      angle < STAGE_TARGET_ANGLE_DEG
+      angle < round.angleDeg
         ? "That line falls short of the top. Tilt it up a little more."
         : "That line overshoots the top. Ease it down a little.",
     );
-    setAngleWrongs((prior) => (prior.includes(outcome.value) ? prior : [...prior, outcome.value]));
-    onWrong(outcome.value);
+    onWrong(outcome.effect.value);
   };
 
   const pickHeight = (heightFt: number) => {
-    const outcome = heightOutcome(heightFt, heightWrongs);
-    if (outcome.kind === "correct") {
+    const outcome = applyStageStep(step, { type: "height", heightFt });
+    setStep(outcome.state);
+    if (outcome.effect.kind === "done") {
       setWon(true);
       setHint("That is the height: the climb plus your eye height.");
       onCorrect();
       return;
     }
+    if (outcome.effect.kind === "next") {
+      setAngle(STAGE_START_ANGLE_DEG);
+      setHint("Right. Same angle, a new distance. Set the sight line again.");
+      return;
+    }
+    if (outcome.effect.kind !== "wrong") return;
     setHint("Not quite. The climb over the baseline, then add your eye height.");
-    setHeightWrongs((prior) => (prior.includes(outcome.value) ? prior : [...prior, outcome.value]));
-    onWrong(outcome.value, outcome.revealAnswer);
+    onWrong(outcome.effect.value, outcome.effect.revealAnswer);
   };
 
   return (
     <section className="fc-stage" aria-label="Clinometer sightline">
       <p className="fc-question">
-        You stand {STAGE_DISTANCE_FT} feet from a trunk and your eyes are{" "}
-        {STAGE_EYE_HEIGHT_FT} feet above the ground. Tilt the sight line to{" "}
-        {STAGE_TARGET_ANGLE_DEG} degrees, then work out how tall the tree is.
+        You stand {round.distanceFt} feet from a trunk and your eyes are{" "}
+        {round.eyeHeightFt} feet above the ground. Tilt the sight line to{" "}
+        {round.angleDeg} degrees, then work out how tall the tree is.
       </p>
       <svg
         className="fc-drawing"
@@ -161,7 +166,7 @@ export function ClinometerStage({
       )}
       {aligned && !won && (
         <div className="fc-controls" role="group" aria-label="How tall is the tree?">
-          {STAGE_HEIGHT_CHOICES.map((heightFt) => (
+          {round.choices.map((heightFt) => (
             <button
               key={heightFt}
               type="button"
