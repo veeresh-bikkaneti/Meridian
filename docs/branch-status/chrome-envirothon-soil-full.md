@@ -12,3 +12,7 @@ vocabulary gate enforced in coverage validator; streak transition
 recordAnswer added; deal order pinned for all 70; land-capability
 source moved off efotg references/Delete URL to stable NRCS handbook.
 Still dark, UNVERIFIED, educator gate stands.
+Cure round 2 (rock 2026-12-24): EDUCATOR-PACKET answer column
+regenerated from records (28 stale rows; string-match n=56) with a
+sync guard test; streak unlock scoped to the next tier only and
+earned unlocks never re-lock on a miss (progress.ts + tests).
