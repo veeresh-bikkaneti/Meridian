@@ -3,7 +3,7 @@ Status: UNVERIFIED, dark released:false, educator sign-off owed. Original questi
 
 ## Topic 1 item 1 [beginner]
 Q: A Nebraska creek gauge is the chosen outlet. Which land belongs to that creek's watershed?
-Options: Only land within 1 km of the gauge | All land that drains rainfall and streams to that gauge point | Only land that is currently wet | Only land owned by the same county
+Options: Only land within 1 km of the gauge | All land that drains rainfall and streams to that gauge point | Only land that is currently wet | Only land owned by the same county, wherever its rain drains to
 Answer: All land that drains rainfall and streams to that gauge point
 Why: A watershed is defined by drainage to a common outlet; changing the outlet changes the area.
 Taught: watershed, outlet, drainage area
@@ -27,8 +27,8 @@ Source: https://www.usgs.gov/water-science-school/science/water-science-glossary
 
 ## Topic 1 item 4 [explorer]
 Q: Why can a small tributary watershed also be part of the much larger Platte River watershed?
-Options: Watersheds cannot nest, so it cannot | Larger watersheds contain many smaller watersheds draining to points along the way | County lines define both | Groundwater ignores outlets
-Answer: Larger watersheds contain many smaller watersheds draining to points along the way
+Options: Watersheds cannot nest, so a tributary area can never sit inside a river area | Smaller watersheds drain into larger ones along the way | County lines define both | Groundwater ignores outlets
+Answer: Smaller watersheds drain into larger ones along the way
 Why: USGS: larger watersheds contain many smaller watersheds; it depends on the outflow point.
 Taught: nested watersheds, scale
 Source: https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins
@@ -43,7 +43,7 @@ Source: https://www.usgs.gov/water-science-school/science/watersheds-and-drainag
 
 ## Topic 1 item 6 [field]
 Q: Two identical grass plots get the same storm. Plot A had rain yesterday and its soil is saturated; Plot B was dry. Which produces more surface runoff, and why?
-Options: B, dry soil repels all water | A, saturated soil can absorb little more, like a wet sponge | Equal, antecedent moisture never matters | A, because saturation increases infiltration
+Options: B, dry soil repels all water | A, saturated soil can absorb little more, like a wet sponge | Equal, antecedent moisture never matters because storm size alone sets runoff | A, because saturation increases infiltration
 Answer: A, saturated soil can absorb little more, like a wet sponge
 Why: USGS uses the wet-sponge analogy: saturated soil cannot absorb much more, so more rainfall becomes runoff. Distinct from existing hard-vs-grass item.
 Taught: antecedent moisture, saturation, runoff
@@ -59,15 +59,15 @@ Source: https://extensionpubs.unl.edu/publication/g2150/na/html/view
 
 ## Topic 1 item 8 [master]
 Q: A team moves its study outlet from a tributary mouth to a point 20 km downstream on the main river, then compares 'watershed area' with last year's report. The sound conclusion is:
-Options: Areas must match; any difference is measurement error | Area should increase because more land drains to the downstream point; reports are not directly comparable without noting outlet change | Area should decrease downstream | Watershed area is fixed by the river name
-Answer: Area should increase because more land drains to the downstream point; reports are not directly comparable without noting outlet change
+Options: Areas must match; any difference is measurement error in the mapping method | Area grows downstream; reports differ unless the outlet change is noted | Area should decrease downstream | Watershed area is fixed by the river name
+Answer: Area grows downstream; reports differ unless the outlet change is noted
 Why: Watershed area is outlet-dependent. Comparing areas across different outlets without disclosure is a methods error.
 Taught: outlet dependence, comparability, methods
 Source: https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins
 
 ## Topic 2 item 1 [beginner]
 Q: A wetland beside a Nebraska creek fills during a flood and releases water slowly afterward. This best shows wetlands acting as:
-Options: Natural sponges that store floodwater and slow its release | Pipes that speed floodwater downstream | Barriers that stop all groundwater flow | Sources of precipitation
+Options: Natural sponges that store floodwater and slow its release | Pipes that speed floodwater downstream through a straightened channel | Barriers that stop all groundwater flow | Sources of precipitation
 Answer: Natural sponges that store floodwater and slow its release
 Why: EPA: wetlands trap and slowly release surface water, rain, snowmelt, groundwater and flood waters, lowering flood heights.
 Taught: wetland functions, flood storage
@@ -83,7 +83,7 @@ Source: https://md.water.usgs.gov/groundwater/definitions.html
 
 ## Topic 2 item 3 [beginner]
 Q: The water table is:
-Options: The top of the saturated zone in an unconfined aquifer | A layer of impermeable clay | The surface of a reservoir | The depth of a well casing
+Options: The top of the saturated zone in an unconfined aquifer | A layer of impermeable clay | The surface of a reservoir held behind a dam on the creek | The depth of a well casing
 Answer: The top of the saturated zone in an unconfined aquifer
 Why: In an unconfined aquifer the upper water surface (water table) is at atmospheric pressure and can rise and fall.
 Taught: water table, unconfined aquifer, saturated zone
@@ -99,31 +99,31 @@ Source: https://md.water.usgs.gov/groundwater/definitions.html
 
 ## Topic 2 item 5 [explorer]
 Q: South-central Nebraska's Rainwater Basin wetlands are best described as:
-Options: Deep mountain lakes | Shallow basins providing resting/feeding areas for millions of migrating birds | Tidal marshes | Irrigation canals
-Answer: Shallow basins providing resting/feeding areas for millions of migrating birds
+Options: Deep mountain lakes fed by snowmelt high above the plains | Shallow basins where migrating birds rest and feed | Tidal marshes | Irrigation canals
+Answer: Shallow basins where migrating birds rest and feed
 Why: USFWS: Rainwater Basin is a complex of shallow wetland basins used by millions of birds in spring/fall migration.
 Taught: Rainwater Basin, playa-like wetlands, migration stopover
 Source: https://www.fws.gov/locations/rainwater-basin-wetland-management-district/about-us
 
 ## Topic 2 item 6 [field]
 Q: A reach alternates shallow, fast, coarse-bed riffles with deeper, slower pools. Why does that sequence matter?
-Options: It makes habitat uniform | Riffles are turbulent/oxygenated with coarse sediment; pools are low-velocity refuges, so together they support diverse life-history needs | Pools always have higher dissolved oxygen than riffles | Riffles exist only in lakes
-Answer: Riffles are turbulent/oxygenated with coarse sediment; pools are low-velocity refuges, so together they support diverse life-history needs
+Options: It makes habitat uniform | Riffles oxygenate coarse beds; pools shelter life at low flow | Pools always have higher dissolved oxygen than riffles at every hour | Riffles exist only in lakes
+Answer: Riffles oxygenate coarse beds; pools shelter life at low flow
 Why: EPA CADDIS: most natural streams have riffle-pool sequences; pools are flow refugia, riffles turbulent and highly oxygenated.
 Taught: riffle-pool, habitat diversity, refugia
 Source: https://www.epa.gov/caddis/physical-habitat
 
 ## Topic 2 item 7 [field]
 Q: Cobbles in a riffle are half-buried in sand and silt, with few open spaces between them. This condition and its main effect are:
-Options: Embeddedness; less surface area/shelter/spawning space for macroinvertebrates and fish | Condensation; more oxygen | Stratification; warmer water | Recharge; higher base flow
-Answer: Embeddedness; less surface area/shelter/spawning space for macroinvertebrates and fish
+Options: Embeddedness; buried cobbles leave less shelter and spawning space | Condensation; more oxygen | Stratification; warmer water layers over colder water near the bed in summer | Recharge; higher base flow
+Answer: Embeddedness; buried cobbles leave less shelter and spawning space
 Why: EPA habitat assessment: embeddedness = rocks covered/sunken into silt/sand/mud, decreasing available surface area.
 Taught: embeddedness, sedimentation, substrate
 Source: https://archive.epa.gov/water/archive/web/html/ch05b.html
 
 ## Topic 2 item 8 [master]
 Q: Which trio is used to recognise a wetland site?
-Options: Sand, gravel, bedrock | Wetland hydrology, hydric soils, hydrophytic vegetation | Nitrate, pH, turbidity | Riffle, pool, run
+Options: Sand, gravel, bedrock | Wetland hydrology, hydric soils, hydrophytic vegetation | Nitrate, pH, turbidity readings from a single summer visit | Riffle, pool, run
 Answer: Wetland hydrology, hydric soils, hydrophytic vegetation
 Why: EPA: wetlands are characterised by hydrophytic vegetation, hydric soils and wetland hydrology (prolonged saturation).
 Taught: wetland delineation, hydric soil, hydrophytes
@@ -147,7 +147,7 @@ Source: https://www.epa.gov/sites/default/files/2021-03/documents/13a-data_analy
 
 ## Topic 3 item 3 [beginner]
 Q: A private drinking-water well tests at 12 mg/L nitrate (as nitrogen). Compared with EPA's drinking-water MCL, it is:
-Options: Below the 10 mg/L MCL | Above the 10 mg/L MCL; alternative water/treatment should be sought | Exactly at the MCL | Unregulated because nitrate has no MCL
+Options: Below the 10 mg/L MCL, so no action is needed for drinking at home today | Above the 10 mg/L MCL; alternative water/treatment should be sought | Exactly at the MCL | Unregulated because nitrate has no MCL
 Answer: Above the 10 mg/L MCL; alternative water/treatment should be sought
 Why: EPA MCL/MCLG for nitrate (as N) = 10 mg/L, set to protect infants from blue-baby syndrome. Note: drinking-water standard, not a stream standard.
 Taught: nitrate MCL, drinking water, methemoglobinemia
@@ -163,16 +163,16 @@ Source: https://pubs.usgs.gov/of/1981/0408/report.pdf
 
 ## Topic 3 item 5 [explorer]
 Q: Background turbidity upstream is 40 NTU; below a work site it is 70 NTU. The most defensible interpretation is:
-Options: 70 NTU is safe everywhere because NTU has one universal limit | Turbidity criteria are commonly background-relative; a +30 NTU rise is a large increase over background and needs checking against the applicable standard | Turbidity fell | NTU measures nitrate
-Answer: Turbidity criteria are commonly background-relative; a +30 NTU rise is a large increase over background and needs checking against the applicable standard
+Options: 70 NTU is safe everywhere because NTU has one universal limit for all waters | A rise well above background needs checking against the standard | Turbidity fell | NTU measures nitrate
+Answer: A rise well above background needs checking against the standard
 Why: EPA examples express turbidity limits as increase over background (e.g. +5 NTU when background ≤50 NTU in one cited criterion), not one universal NTU.
 Taught: turbidity, background, NTU
 Source: https://www.epa.gov/sites/default/files/2021-03/documents/13a-data_analysis_assessment_kate_pinkerton.pdf
 
 ## Topic 3 item 6 [field]
 Q: In a nutrient-rich pond, DO and pH climb by afternoon and fall before dawn. The main driver is:
-Options: Groundwater recharge at noon | Daytime photosynthesis producing O2 (and raising pH), night respiration/decomposition consuming O2 | Tides | Evaporation removing oxygen only at night
-Answer: Daytime photosynthesis producing O2 (and raising pH), night respiration/decomposition consuming O2
+Options: Groundwater recharge at noon | Photosynthesis by day, respiration and decay by night | Tides | Evaporation removing oxygen only at night while the pond cools down
+Answer: Photosynthesis by day, respiration and decay by night
 Why: EPA nutrient factsheet: algal photosynthesis/respiration drives diel DO and amplified daily pH variation; decay consumes oxygen.
 Taught: diel cycle, photosynthesis, respiration
 Source: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1012SVJ.txt
@@ -187,8 +187,8 @@ Source: https://www.epa.gov/system/files/documents/2022-07/should_your_lake_be_o
 
 ## Topic 3 item 8 [master]
 Q: Creek in August: 28°C, DO 5.5 mg/L at dawn, nitrate-N 8 mg/L. Best assessment?
-Options: Safe because nitrate is below the 10 mg/L drinking MCL and DO is above hypoxic 2 mg/L | Not hypoxic, but warm water holds less O2, dawn is the daily DO minimum, and 8 mg/L nitrate signals enrichment risk — drinking MCL is the wrong benchmark for stream ecology | Hypoxic by definition | pH must be acidic
-Answer: Not hypoxic, but warm water holds less O2, dawn is the daily DO minimum, and 8 mg/L nitrate signals enrichment risk — drinking MCL is the wrong benchmark for stream ecology
+Options: Safe because nitrate is below the 10 mg/L drinking MCL and DO is above hypoxic 2 mg/L | Warm, dawn-low oxygen and enrichment risk; wrong benchmark | Hypoxic by definition | pH must be acidic
+Answer: Warm, dawn-low oxygen and enrichment risk; wrong benchmark
 Why: Thresholds are context-specific: <2 mg/L defines hypoxia, but ecological stress and nutrient enrichment occur well above/below drinking-water lines.
 Taught: threshold context, dawn minimum, enrichment
 Source: https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water
@@ -219,7 +219,7 @@ Source: https://archive.epa.gov/water/archive/web/html/vms42.html
 
 ## Topic 4 item 4 [explorer]
 Q: EPT richness falls steadily as nutrient enrichment increases. EPT stands for:
-Options: Ephemeroptera, Plecoptera, Trichoptera (mayflies, stoneflies, caddisflies) | Eutrophic pond taxa | Every pollution-tolerant taxon | Ephemeral pool types
+Options: Ephemeroptera, Plecoptera, Trichoptera (mayflies, stoneflies, caddisflies) | Eutrophic pond taxa | Every pollution-tolerant taxon found in a streamside kick-net sample in spring | Ephemeral pool types
 Answer: Ephemeroptera, Plecoptera, Trichoptera (mayflies, stoneflies, caddisflies)
 Why: EPA CADDIS: EPT larvae often decrease with nutrient enrichment and other stressors.
 Taught: EPT index, nutrient response
@@ -227,8 +227,8 @@ Source: https://www.epa.gov/caddis/nutrients
 
 ## Topic 4 item 5 [explorer]
 Q: Why do some biosurveys split caddisflies into net-spinning vs non-net-spinning?
-Options: Net-spinners are fish | Non-net-spinning caddisflies are Group I sensitive, while net-spinning forms are Group II somewhat tolerant — family/habit matters | All caddisflies are equally tolerant | To count tails
-Answer: Non-net-spinning caddisflies are Group I sensitive, while net-spinning forms are Group II somewhat tolerant — family/habit matters
+Options: Net-spinners are fish | Net-spinning forms are somewhat tolerant; habit matters | All caddisflies are equally tolerant of every kind of pollution | To count tails
+Answer: Net-spinning forms are somewhat tolerant; habit matters
 Why: EPA Streamside Biosurvey separates caddisfly tolerance by net-spinning habit; order alone can mislead.
 Taught: Trichoptera, tolerance nuance, functional habit
 Source: https://archive.epa.gov/water/archive/web/html/vms42.html
@@ -243,8 +243,8 @@ Source: https://nepis.epa.gov/Exe/ZyPDF.cgi/20004GU6.PDF?Dockey=20004GU6.PDF
 
 ## Topic 4 item 7 [field]
 Q: Site X: 500 midges + 200 worms, 2 taxa total. Site Y: 12 taxa including mayflies/stoneflies/caddisflies, moderate counts. Stronger evidence of good quality is:
-Options: X, because abundance is highest | Y, because diversity plus sensitive taxa indicate better conditions; X shows tolerant dominance | Equal; counts are all that matters | Neither; macroinvertebrates cannot indicate quality
-Answer: Y, because diversity plus sensitive taxa indicate better conditions; X shows tolerant dominance
+Options: X, because abundance is highest and numbers alone prove quality | Y: diversity plus sensitive taxa beat tolerant dominance | Equal; counts are all that matters | Neither; macroinvertebrates cannot indicate quality
+Answer: Y: diversity plus sensitive taxa beat tolerant dominance
 Why: Macroinvertebrates integrate stress over time, are relatively stationary, and differ in tolerance; diversity + sensitive taxa matter, not raw abundance.
 Taught: diversity, tolerant dominance, indicator taxa
 Source: https://archive.epa.gov/water/archive/web/html/vms40.html
@@ -307,16 +307,16 @@ Source: https://www.epa.gov/caddis/physical-habitat
 
 ## Topic 5 item 7 [field]
 Q: Why do dams especially harm pallid sturgeon reproduction?
-Options: They make water too clear for all fish | They block upstream spawning migrations and drifting larvae may not reach feeding grounds | They increase sandbars | They stop evaporation
-Answer: They block upstream spawning migrations and drifting larvae may not reach feeding grounds
+Options: They make water too clear for all fish to find food or shelter | Dams block spawning runs and strand drifting larvae | They increase sandbars | They stop evaporation
+Answer: Dams block spawning runs and strand drifting larvae
 Why: USFWS: dams blocked access to spawning/feeding grounds; larvae drift with current and may fail to reach feeding areas.
 Taught: connectivity, migration barrier, larval drift
 Source: https://www.fws.gov/sites/default/files/documents/Fish-Need-to-Move-Pallid-sturgeon.pdf
 
 ## Topic 5 item 8 [master]
 Q: Reach assessment: channelised, uniform depth, embedded substrate, no snags/undercut banks/cover. Predicted biological effect?
-Options: Higher diversity and faster recovery | Monotonous habitat, lower diversity, reduced recovery potential after disturbance | No effect if chemistry is acceptable | More EPT taxa
-Answer: Monotonous habitat, lower diversity, reduced recovery potential after disturbance
+Options: Higher diversity and faster recovery | Uniform habitat lowers diversity and recovery potential | No effect if chemistry is acceptable on the day of sampling | More EPT taxa
+Answer: Uniform habitat lowers diversity and recovery potential
 Why: EPA habitat assessment: as cover variety/abundance decreases, habitat becomes monotonous, diversity and recovery potential decrease.
 Taught: habitat complexity, cover, recovery
 Source: https://archive.epa.gov/water/archive/web/html/ch05b.html
@@ -331,7 +331,7 @@ Source: https://www.epa.gov/npdes/npdes-permit-basics
 
 ## Topic 6 item 2 [beginner]
 Q: Excess nitrogen and phosphorus washing into a lake most directly risk:
-Options: Eutrophication: algal growth, then oxygen depletion as algae die/decay | Higher DO permanently | Lower pH to 0 | Freezing
+Options: Eutrophication: algal growth, then oxygen depletion as algae die/decay | Higher DO permanently because algae add oxygen day and night without pause | Lower pH to 0 | Freezing
 Answer: Eutrophication: algal growth, then oxygen depletion as algae die/decay
 Why: EPA: excess N/P causes eutrophication, algal blooms, DO depletion and reduced transparency.
 Taught: eutrophication, nutrient pollution
@@ -355,16 +355,16 @@ Source: https://www.usgs.gov/centers/colorado-water-science-center/science/nawqa
 
 ## Topic 6 item 5 [explorer]
 Q: Planting a cover crop after harvest mainly helps water quality by:
-Options: Increasing bare soil | Reducing erosion and nutrient loss (nitrate/phosphorus) while providing seasonal cover | Pumping groundwater faster | Replacing buffers in all cases
-Answer: Reducing erosion and nutrient loss (nitrate/phosphorus) while providing seasonal cover
+Options: Increasing bare soil | Less erosion and nutrient loss under seasonal cover | Pumping groundwater faster | Replacing buffers in all cases along every field edge
+Answer: Less erosion and nutrient loss under seasonal cover
 Why: USDA NRCS: cover crops reduce soil erosion, improve soil health and reduce nutrient loss.
 Taught: cover crops, BMP, nutrient loss
 Source: https://www.nrcs.usda.gov/sites/default/files/2022-10/WaterQualityPractices.pdf
 
 ## Topic 6 item 6 [field]
 Q: Why does controlling sediment erosion also cut much inorganic phosphorus loading?
-Options: Phosphorus is a gas | Nearly 90% of inorganic phosphorus is carried attached to soil particles/organic matter (NRCS buffer note) | Phosphorus dissolves only in groundwater | Sediment creates phosphorus
-Answer: Nearly 90% of inorganic phosphorus is carried attached to soil particles/organic matter (NRCS buffer note)
+Options: Phosphorus is a gas that escapes from fields into the open air above | Most inorganic phosphorus rides attached to soil particles | Phosphorus dissolves only in groundwater | Sediment creates phosphorus
+Answer: Most inorganic phosphorus rides attached to soil particles
 Why: NRCS: nearly 90% of inorganic P travels attached to particles, so reducing sediment transport reduces P loads. Distinct from existing buffer-slows-runoff item.
 Taught: particulate phosphorus, sediment-attached pollutants
 Source: https://www.nrcs.usda.gov/plantmaterials/idpmstn7248.pdf
@@ -443,13 +443,13 @@ Source: https://www.epa.gov/archive/epapages/newsroom_archive/newsreleases/79a81
 
 ## Topic 7 item 8 [master]
 Q: One midday chemistry grab sample looks fine, but macroinvertebrate community is tolerant-dominated. Why trust the biology as a warning?
-Options: Bugs are always right | Macroinvertebrates live in the water most of their life, are relatively stationary and integrate stressor effects over time, while a grab sample is a snapshot that can miss night/storm conditions | Chemistry is never useful | DO cannot be measured
-Answer: Macroinvertebrates live in the water most of their life, are relatively stationary and integrate stressor effects over time, while a grab sample is a snapshot that can miss night/storm conditions
+Options: Bugs are always right | They live in the water and integrate stress over time | Chemistry is never useful for judging a creek or a lake | DO cannot be measured
+Answer: They live in the water and integrate stress over time
 Why: EPA: macroinvertebrates are good indicators because they live in water, cannot escape pollution, differ in tolerance and integrate effects over time.
 Taught: bioindicators, temporal integration, snapshot vs chronic
 Source: https://archive.epa.gov/water/archive/web/html/vms40.html
 
 ## Honest ceiling
 - Films: 6 scripts + casting in film/SCRIPTS.md; pilot generation blocked by video daily budget 2026-12-23. No film claimed shipped.
-- Teach-first: lessons/coverage/validator data shipped; lesson-first UI flow/progress persistence is shared-shell integrator work, not in this fence.
-- [learn] Generic scene per new record keeps film coverage test honest; bespoke scenes owed before flip.
+- Teach-first: lessons carry teaching text, sources and distinct practice, exported through index.ts; lesson-first UI flow/progress persistence is owed before the release flip (shared-shell integrator work, not in this fence).
+- Scenes: each of the 56 aquatic records has its own scene labels; 26 plates wired into WaterFilm by item id.

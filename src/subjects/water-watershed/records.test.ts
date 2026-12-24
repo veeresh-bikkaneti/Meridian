@@ -101,8 +101,10 @@ describe("water-watershed records", () => {
     }
   });
 
-  it("carries no year and no measurement in lead (biology now in scope: Envirothon aquatic ID supersedes zero-biology slice rule)", () => {
+  it("carries no year in any record; biology ban retained on the original 14 only (Envirothon scope covers the 56)", () => {
     const banned = /\b20[2-9]\d\b/;
+    const biology = /algae|bacteria|fish|insect|bug|microbe|organism|food web|wetland plant|macroinvertebrate/i;
+    const originalIds = new Set(WATER_WATERSHED_ITEM_IDS);
     for (const record of WATER_WATERSHED_RECORDS) {
       const childRead = [
         record.why,
@@ -116,7 +118,37 @@ describe("water-watershed records", () => {
       }
       assert.doesNotMatch(record.why, /\d/, `${record.id} why has a digit`);
       assert.doesNotMatch(record.why, /20[2-9]\d/, `${record.id} why has a year`);
+      if (originalIds.has(record.id)) {
+        for (const text of childRead) {
+          assert.doesNotMatch(text, biology, `${record.id}: original slice keeps zero biology`);
+        }
+      }
     }
+  });
+
+  it("spreads correct answers across all four slots, none over 40 percent, correct longest in at most 40 percent", () => {
+    const aquatic = WATER_WATERSHED_RECORDS.slice(14);
+    assert.equal(aquatic.length, 56);
+    const slots = [0, 0, 0, 0];
+    let longest = 0;
+    for (const record of aquatic) {
+      slots[record.answer.choices.indexOf(record.answer.correct)] += 1;
+      if (record.answer.correct.length >= Math.max(...record.answer.choices.map((c) => c.length))) longest += 1;
+    }
+    for (const count of slots) {
+      assert.ok(count > 0, `slot counts ${slots}: no slot may be empty`);
+      assert.ok(count / aquatic.length <= 0.4, `slot counts ${slots}: no slot over 40 percent`);
+    }
+    assert.ok(longest / aquatic.length <= 0.4, `correct is longest in ${longest}/56, over 40 percent`);
+  });
+
+  it("gives every aquatic record a real, unique clue, never the placeholder", () => {
+    const aquatic = WATER_WATERSHED_RECORDS.slice(14);
+    for (const record of aquatic) {
+      assert.notEqual(record.why, "Field question. Choose carefully.", record.id);
+      assert.ok(record.why.length >= 40, `${record.id} clue too thin`);
+    }
+    assert.equal(new Set(aquatic.map((r) => r.why)).size, aquatic.length, "clues must be unique");
   });
 
   it("names no standard code and no educator sign-off", () => {
