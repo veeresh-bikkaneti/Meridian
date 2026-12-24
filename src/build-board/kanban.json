@@ -619,8 +619,56 @@
       ],
       "rollup": {
         "col": "In progress",
-        "done": 3,
+        "done": 4,
         "total": 5
+      }
+    },
+    {
+      "id": "range-builds",
+      "num": "TD-25",
+      "lane": "tech-debt",
+      "title": "range builds: who built what, on the board",
+      "phase": null,
+      "why": "Scrum transparency (owner, 2026-12-17): building tasks carry the seat prefix and owner, so build ownership is visible on /kanban and /board. Claim story registers the range seat for the board rules (claim-before-build); seat identity/label lives on its PR, repo files name the role only (provenance).",
+      "prompts": [],
+      "subtasks": [
+        "range-builds.claim-05-range"
+      ],
+      "rollup": {
+        "col": "In progress",
+        "done": 0,
+        "total": 1
+      }
+    },
+    {
+      "id": "envirothon-scale",
+      "num": "FW-11",
+      "lane": "product",
+      "title": "Envirothon scale-up: teach-first topics, lesson films, educator gate",
+      "phase": null,
+      "why": "~400 puzzles by topic, lesson before quiz, dark until educator sign-off.",
+      "prompts": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07"
+      ],
+      "subtasks": [
+        "envirothon-scale.prompt-01-soil",
+        "envirothon-scale.prompt-02-water",
+        "envirothon-scale.prompt-03-forest",
+        "envirothon-scale.prompt-04-wildlife",
+        "envirothon-scale.prompt-05-range",
+        "envirothon-scale.prompt-06-current-oral",
+        "envirothon-scale.prompt-07-integration"
+      ],
+      "rollup": {
+        "col": "In progress",
+        "done": 0,
+        "total": 7
       }
     }
   ],
@@ -5122,7 +5170,7 @@
       "story": "firefox-builds",
       "title": "firefox: pair dialogue clips in cases, pair off home card",
       "lane": "tech-debt",
-      "col": "In progress",
+      "col": "Done",
       "phase": null,
       "prompt": null,
       "owner": "firefox",
@@ -5145,7 +5193,7 @@
       "branches": [
         "feat/firefox-pair-dialogue-clips"
       ],
-      "evidence": "Claim card added 2026-12-22. Owner accept-all 2026-12-22: five transparent dialogue clips wired into cases (greet/question/celebrate/cheer-up/finished), pair figures + label removed from home Map Games card. Draft, ready for review only, not merge-ready.",
+      "evidence": "Claim card added 2026-12-22. Owner accept-all 2026-12-22: five transparent dialogue clips wired into cases (greet/question/celebrate/cheer-up/finished), pair figures + label removed from home Map Games card. Draft, ready for review only, not merge-ready. Done sync 2026-12-23: #963 merged to main (b652cea7); card moved In progress -> Done.",
       "v1": {
         "index": 90,
         "id": "firefox-claim-pair-dialogue-clips",
@@ -5182,6 +5230,251 @@
       "issues": [],
       "branches": [],
       "evidence": "Owner bug 2026-12-22: update pill shows in detective game, hidden on Home. Root banner in flow with no lift sat under Home fixed opaque backdrop (z 0). Fix relative z-1, footer pattern, in flow, waits for tap; wait half is #959. Painted+tappable e2e Home 390/1280, detective, credits; red without lift, green with; unit 42/42; entry 320698/323865. Done sync 2026-12-23: #966 merged to main (b509702b); card moved In progress -> Done so the firefox seat is back at the Active WIP limit alongside TD-24.5 (#963, In progress)."
+    },
+    {
+      "id": "range-builds.claim-05-range",
+      "num": "TD-25.1",
+      "story": "range-builds",
+      "title": "range: build Envirothon prompt 05 Range station (FW-11.5)",
+      "lane": "tech-debt",
+      "col": "In progress",
+      "phase": null,
+      "prompt": "05",
+      "owner": "range",
+      "owns": [
+        "src/subjects/range/"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": "[range] building (scrum pick/own transparency); seat label on its PR.",
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Ready for review only: third-party review APPROVE on exact head + blackbox/visual + CI green; merge is owner word. Dark until educator sign-off.",
+      "prs": [],
+      "issues": [],
+      "branches": [],
+      "evidence": "Claim card registering the range seat (board-rules claim-before-build), added 2026-12-22 curing #964 CI: FW-11.5 Active without a registered owner seat. Repo files name the role only (provenance).",
+      "v1": {
+        "index": 97,
+        "id": "range-claim-05",
+        "title": "range: build Envirothon prompt 05 Range station (FW-11.5)",
+        "dep": ""
+      }
+    },
+    {
+      "id": "envirothon-scale.prompt-01-soil",
+      "num": "FW-11.1",
+      "story": "envirothon-scale",
+      "title": "[chrome] Envirothon prompt 01 Soil station",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": "01",
+      "owner": "chrome",
+      "owns": [
+        "src/subjects/soil-lab/"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
+      "prs": [],
+      "issues": [],
+      "branches": [],
+      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/01-soil-station.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "v1": {
+        "index": 90,
+        "id": "envirothon-prompt-01-soil",
+        "title": "[chrome] Envirothon prompt 01 Soil station",
+        "dep": ""
+      }
+    },
+    {
+      "id": "envirothon-scale.prompt-02-water",
+      "num": "FW-11.2",
+      "story": "envirothon-scale",
+      "title": "[firefox] Envirothon prompt 02 Water station",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": "02",
+      "owner": "firefox",
+      "owns": [
+        "src/subjects/water-watershed/"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
+      "prs": [],
+      "issues": [],
+      "branches": [],
+      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/02-water-station.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "v1": {
+        "index": 91,
+        "id": "envirothon-prompt-02-water",
+        "title": "[firefox] Envirothon prompt 02 Water station",
+        "dep": ""
+      }
+    },
+    {
+      "id": "envirothon-scale.prompt-03-forest",
+      "num": "FW-11.3",
+      "story": "envirothon-scale",
+      "title": "[opera] Envirothon prompt 03 Forest station",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": "03",
+      "owner": "opera",
+      "owns": [
+        "src/subjects/forest-cruiser/"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
+      "prs": [],
+      "issues": [],
+      "branches": [],
+      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/03-forest-station.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "v1": {
+        "index": 92,
+        "id": "envirothon-prompt-03-forest",
+        "title": "[opera] Envirothon prompt 03 Forest station",
+        "dep": ""
+      }
+    },
+    {
+      "id": "envirothon-scale.prompt-04-wildlife",
+      "num": "FW-11.4",
+      "story": "envirothon-scale",
+      "title": "[edge] Envirothon prompt 04 Wildlife station",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": "04",
+      "owner": "edge",
+      "owns": [
+        "src/subjects/wildlife/"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
+      "prs": [],
+      "issues": [],
+      "branches": [],
+      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/04-wildlife-station.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "v1": {
+        "index": 93,
+        "id": "envirothon-prompt-04-wildlife",
+        "title": "[edge] Envirothon prompt 04 Wildlife station",
+        "dep": ""
+      }
+    },
+    {
+      "id": "envirothon-scale.prompt-05-range",
+      "num": "FW-11.5",
+      "story": "envirothon-scale",
+      "title": "[range] Envirothon prompt 05 Range station",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": "05",
+      "owner": "range",
+      "owns": [
+        "src/subjects/range/"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": "Range dir is created by the range seat in prompt 05; absent until then.",
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
+      "prs": [],
+      "issues": [],
+      "branches": [],
+      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/05-range-station.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "v1": {
+        "index": 94,
+        "id": "envirothon-prompt-05-range",
+        "title": "[range] Envirothon prompt 05 Range station",
+        "dep": ""
+      }
+    },
+    {
+      "id": "envirothon-scale.prompt-06-current-oral",
+      "num": "FW-11.6",
+      "story": "envirothon-scale",
+      "title": "[duckduck] Envirothon prompt 06 Current Issue + Oral",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": "06",
+      "owner": "duckduck",
+      "owns": [
+        "src/subjects/current-issue/"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
+      "prs": [],
+      "issues": [],
+      "branches": [],
+      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/06-current-issue-oral.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "v1": {
+        "index": 95,
+        "id": "envirothon-prompt-06-current-oral",
+        "title": "[duckduck] Envirothon prompt 06 Current Issue + Oral",
+        "dep": ""
+      }
+    },
+    {
+      "id": "envirothon-scale.prompt-07-integration",
+      "num": "FW-11.7",
+      "story": "envirothon-scale",
+      "title": "[chrome] Envirothon prompt 07 Integration + educator gate",
+      "lane": "product",
+      "col": "In progress",
+      "phase": null,
+      "prompt": "07",
+      "owner": "chrome",
+      "owns": [
+        "docs/envirothon/"
+      ],
+      "ownsStatus": "known",
+      "ownsNote": null,
+      "dependsOn": [],
+      "blockedBy": null,
+      "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
+      "prs": [
+        {
+          "number": 964,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/964"
+        }
+      ],
+      "issues": [],
+      "branches": [
+        {
+          "name": "chrome/envirothon-integration",
+          "role": "work",
+          "match": "exact",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chrome/envirothon-integration"
+        }
+      ],
+      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/07-integration-educator-flip.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "v1": {
+        "index": 96,
+        "id": "envirothon-prompt-07-integration",
+        "title": "[chrome] Envirothon prompt 07 Integration + educator gate",
+        "dep": ""
+      }
     }
   ]
 }
