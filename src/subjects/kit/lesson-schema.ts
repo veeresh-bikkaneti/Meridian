@@ -8,10 +8,15 @@
  * this module imports only zod, does no I/O, and is entry-neutral
  * (nothing eager-imports it — station chunks pull it in lazily).
  *
- * Security posture (owner SOC standard, 2026-12-22): schemas are
+ * Security posture (owner SOC standard, 2026-12-22): the lesson,
+ * source, vocabulary, film and shared SubjectItem schemas are
  * .strict(), so an untrusted record carrying extra fields — a child's
  * name, an email, a tracking id (COPPA) — is rejected, never stored.
- * Citations must be https; no http, no javascript: URLs reach a child.
+ * CoverageFieldsSchema is the one exception: it is parsed against a
+ * full record, so coverage-validator.ts enforces the unknown-key
+ * allowlist for Envirothon records instead. Citations must be https;
+ * no http, no javascript: URLs reach a child. Film captions and
+ * transcript are same-origin relative paths only (no CSP widening).
  */
 import { z } from "zod";
 
@@ -82,6 +87,25 @@ export const VocabularyTermSchema = z
   .strict();
 
 /**
+ * Same-origin relative path only: "/media/soil/captions.vtt" or
+ * "media/soil/captions.vtt". Any scheme (https:, javascript:, data:),
+ * protocol-relative "//host", backslash, whitespace/control character
+ * or ".." segment is rejected — a station record can never point a
+ * child's player at another origin or walk out of the media tree.
+ */
+export const SameOriginPathSchema = z
+  .string()
+  .min(1)
+  .refine(
+    (path) =>
+      !/[\s\\\u0000-\u001f\u007f]/.test(path) &&
+      !path.startsWith("//") &&
+      !/^[a-z][a-z0-9+.-]*:/i.test(path) &&
+      !path.split("/").includes(".."),
+    { message: "must be a same-origin relative path (no scheme, no //host, no backslash, no ..)" },
+  );
+
+/**
  * Lesson film descriptor (council verdict 2026-12-22): one film per
  * topic, 75-90s target, 120s hard cap, WebVTT captions + transcript
  * required, narrated file inside the lazy budget. Bytes are checked
@@ -91,8 +115,8 @@ export const LessonFilmSchema = z
   .object({
     durationSec: z.number().min(30).max(120),
     chapters: z.tuple([z.literal("wonder"), z.literal("discover"), z.literal("try-it")]),
-    captionsVtt: z.string().min(1),
-    transcript: z.string().min(1),
+    captionsVtt: SameOriginPathSchema,
+    transcript: SameOriginPathSchema,
     narratedBytes: z.number().int().positive().max(1_160_000),
     cardLoopBytes: z.number().int().positive().max(160_000),
   })
@@ -112,7 +136,7 @@ export const LessonSchema = z
     title: z.string().min(4),
     /** "What this lesson covers" — the only concepts its quiz may test. */
     covers: z.array(ConceptIdSchema).min(1),
-    vocabulary: z.array(VocabularyTermSchema).max(3),
+    vocabulary: z.array(VocabularyTermSchema).min(1).max(3),
     guidedPractice: z
       .object({
         workedExample: z.string().min(4),

@@ -8,3 +8,9 @@ on SubjectItem, lesson-film player spec + mockup captures (390/768/1280
 template, merge-train/educator-gate doc, board FW-11 seat cards 01-07.
 Pending: third-party review + blackbox/visual on exact head; station
 PRs 01-06 land dark; educator packets; flip ONE station on owner word.
+Cure round (rock review): live gate is fail-closed `released !== false`
+(absent = dealt) for puzzle AND lesson verdicts; taughtConcepts use
+ConceptIdSchema; vocabulary 1-3; film captions/transcript same-origin
+relative paths only; SubjectItem + nested schemas `.strict()` and the
+coverage validator rejects unknown record fields. Sabotage tests for
+each. Still dark, no flip, no merge.

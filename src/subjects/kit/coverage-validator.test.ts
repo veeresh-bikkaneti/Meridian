@@ -9,7 +9,7 @@ import { dirname, join } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { assertCoverage, coverageProblems, type CoverageRecord } from "./coverage-validator.ts";
-import { LessonSchema } from "./lesson-schema.ts";
+import { LessonFilmSchema, LessonSchema } from "./lesson-schema.ts";
 
 const SOURCE = {
   agency: "USDA NRCS",
@@ -32,6 +32,7 @@ const LESSON = {
   source: SOURCE,
   educatorVerdict: "UNVERIFIED",
 };
+const VERIFIED_LESSON = { ...LESSON, educatorVerdict: "VERIFIED" };
 function record(overrides: Partial<CoverageRecord> = {}): CoverageRecord {
   return {
     id: "soil-lab:texture:feel",
@@ -83,14 +84,89 @@ describe("coverage validator (teach-first gate)", () => {
     assert.ok(coverageProblems([http], [LESSON]).length > 0);
   });
 
-  it("SABOTAGE: released-but-UNVERIFIED fails; VERIFIED may release", () => {
+  it("SABOTAGE: released-but-UNVERIFIED fails; VERIFIED puzzle + lesson may release", () => {
     assert.match(
       coverageProblems([record({ released: true })], [LESSON]).join("\n"),
       /educator gate/,
     );
     assert.deepEqual(
-      coverageProblems([record({ released: true, educatorVerdict: "VERIFIED" })], [LESSON]),
+      coverageProblems(
+        [record({ released: true, educatorVerdict: "VERIFIED" })],
+        [VERIFIED_LESSON],
+      ),
       [],
+    );
+  });
+
+  it("SABOTAGE: missing released is live — UNVERIFIED and REJECTED both fail", () => {
+    // Absent released is dealt to a child (subject-item.ts), so the
+    // gate is released !== false, never released === true.
+    for (const educatorVerdict of ["UNVERIFIED", "REJECTED"]) {
+      assert.match(
+        coverageProblems(
+          [record({ released: undefined, educatorVerdict })],
+          [VERIFIED_LESSON],
+        ).join("\n"),
+        /live puzzle \(released !== false\)/,
+        educatorVerdict,
+      );
+    }
+    // Explicitly dark stays dark, whatever the verdict.
+    assert.deepEqual(
+      coverageProblems([record({ released: false, educatorVerdict: "REJECTED" })], [LESSON]),
+      [],
+    );
+    // Missing released + VERIFIED puzzle + VERIFIED lesson is live-clean.
+    assert.deepEqual(
+      coverageProblems(
+        [record({ released: undefined, educatorVerdict: "VERIFIED" })],
+        [VERIFIED_LESSON],
+      ),
+      [],
+    );
+  });
+
+  it("SABOTAGE: live puzzle on an UNVERIFIED or REJECTED lesson fails", () => {
+    for (const educatorVerdict of ["UNVERIFIED", "REJECTED"]) {
+      const lesson = { ...LESSON, educatorVerdict };
+      assert.match(
+        coverageProblems(
+          [record({ released: true, educatorVerdict: "VERIFIED" })],
+          [lesson],
+        ).join("\n"),
+        /lesson educator gate/,
+        educatorVerdict,
+      );
+      // Missing released is live here too.
+      assert.match(
+        coverageProblems(
+          [record({ released: undefined, educatorVerdict: "VERIFIED" })],
+          [lesson],
+        ).join("\n"),
+        /lesson educator gate/,
+        educatorVerdict,
+      );
+    }
+    // Dark puzzle on an unverified lesson is the normal pre-flip state.
+    assert.deepEqual(coverageProblems([record()], [LESSON]), []);
+  });
+
+  it("SABOTAGE: unknown fields are rejected, never stripped (COPPA)", () => {
+    const withChild = { ...record(), childName: "Ada" } as CoverageRecord;
+    assert.match(coverageProblems([withChild], [LESSON]).join("\n"), /unknown field "childName"/);
+    const nestedPlate = record({
+      plate: { alt: "a soil pit wall", bytes: 40_000, childName: "Ada" } as never,
+    });
+    assert.match(
+      coverageProblems([nestedPlate], [LESSON]).join("\n"),
+      /unknown field "plate\.childName"/,
+    );
+    const nestedAnswer = record({
+      answer: { choices: ["Sand"], correct: "Sand", childName: "Ada" } as never,
+    });
+    assert.match(
+      coverageProblems([nestedAnswer], [LESSON]).join("\n"),
+      /unknown field "answer\.childName"/,
     );
   });
 
@@ -123,6 +199,49 @@ describe("coverage validator (teach-first gate)", () => {
     // COPPA: strict schema rejects personal-data fields outright.
     assert.equal(
       LessonSchema.safeParse({ ...LESSON, childName: "Ada" }).success,
+      false,
+    );
+    // Vocabulary is taught before it is tested: 1-3 terms, never zero.
+    assert.equal(LessonSchema.safeParse({ ...LESSON, vocabulary: [] }).success, false);
+  });
+
+  it("SABOTAGE: film captions/transcript are same-origin relative paths only", () => {
+    const film = {
+      durationSec: 80,
+      chapters: ["wonder", "discover", "try-it"],
+      captionsVtt: "/media/soil/texture/captions.vtt",
+      transcript: "media/soil/texture/transcript.txt",
+      narratedBytes: 900_000,
+      cardLoopBytes: 120_000,
+    };
+    assert.equal(LessonFilmSchema.safeParse(film).success, true);
+    const evil = [
+      "https://evil.example/captions.vtt",
+      "http://evil.example/captions.vtt",
+      "//evil.example/captions.vtt",
+      "javascript:alert(1)",
+      "data:text/vtt;base64,AAAA",
+      "\\\\evil.example\\captions.vtt",
+      "../secret.vtt",
+      "media/../../secret.vtt",
+      "/media/soil/a b.vtt",
+      "",
+    ];
+    for (const field of ["captionsVtt", "transcript"] as const) {
+      for (const path of evil) {
+        assert.equal(
+          LessonFilmSchema.safeParse({ ...film, [field]: path }).success,
+          false,
+          `${field}: ${JSON.stringify(path)}`,
+        );
+      }
+    }
+    // And through the lesson record itself.
+    assert.equal(
+      LessonSchema.safeParse({
+        ...LESSON,
+        film: { ...film, captionsVtt: "https://evil.example/x.vtt" },
+      }).success,
       false,
     );
   });
