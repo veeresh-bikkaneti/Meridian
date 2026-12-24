@@ -29,6 +29,7 @@
  */
 import type { AgeGroup, UnitItem } from "../kit/types.ts";
 import type { SubjectItem, SubjectAnswer } from "../kit/subject-item.ts";
+import { AQUATIC_RECORDS } from "./aquatic/items.ts";
 
 export { SubjectItemSchema } from "../kit/subject-item.ts";
 export type { SubjectItem, SubjectAnswer };
@@ -54,7 +55,7 @@ export const WATER_WATERSHED_ITEM_IDS: readonly string[] = [
   "water-watershed:stewardship:buffer",
 ];
 
-export const WATER_WATERSHED_RECORDS: SubjectItem[] = [
+const BASE_RECORDS: SubjectItem[] = [
   {
     id: "water-watershed:watershed:divide",
     group: "7-10",
@@ -367,6 +368,9 @@ export const toUnitItem = (record: SubjectItem): UnitItem => ({
   buildsOn: [...record.buildsOn],
   useElsewhere: [...record.useElsewhere],
 });
+
+/** 14 original + 56 Envirothon aquatic = 70, dark. */
+export const WATER_WATERSHED_RECORDS: SubjectItem[] = [...BASE_RECORDS, ...AQUATIC_RECORDS];
 
 const projectAnswer = (answer: SubjectAnswer): SubjectAnswer => {
   const out: SubjectAnswer = {
