@@ -14,3 +14,5 @@ ConceptIdSchema; vocabulary 1-3; film captions/transcript same-origin
 relative paths only; SubjectItem + nested schemas `.strict()` and the
 coverage validator rejects unknown record fields. Sabotage tests for
 each. Still dark, no flip, no merge.
+Cure round 2 (rock nit 2026-12-24): FW-11.7 board card now links
+PR #964 (role ref) and branch chrome/envirothon-integration (work).

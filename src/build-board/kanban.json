@@ -5452,9 +5452,22 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
-      "prs": [],
+      "prs": [
+        {
+          "number": 964,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/964"
+        }
+      ],
       "issues": [],
-      "branches": [],
+      "branches": [
+        {
+          "name": "chrome/envirothon-integration",
+          "role": "work",
+          "match": "exact",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chrome/envirothon-integration"
+        }
+      ],
       "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/07-integration-educator-flip.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
       "v1": {
         "index": 96,
