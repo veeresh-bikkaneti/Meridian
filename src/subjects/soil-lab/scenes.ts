@@ -23,6 +23,7 @@ import type { ClueSceneDescription } from "../kit/clue-scene-types.ts";
 import { SOIL_SCENE_TRIANGLE } from "../kit/clue-scene-soil-types.ts";
 import { STAGE_MIX } from "./stage/soil-stage-data.ts";
 import { mixToPoint, type SoilMix } from "./texture.ts";
+import { SOIL_NEW_SCENES } from "./scenes-new.ts";
 
 function trianglePin(mix: SoilMix): { pinX: number; pinY: number } {
   const point = mixToPoint(mix, SOIL_SCENE_TRIANGLE);
@@ -125,5 +126,5 @@ export const SOIL_LAB_CLUE_SCENES: Record<string, ClueSceneDescription> = {
 };
 
 export function clueSceneFor(itemId: string): ClueSceneDescription | null {
-  return SOIL_LAB_CLUE_SCENES[itemId] ?? null;
+  return SOIL_LAB_CLUE_SCENES[itemId] ?? SOIL_NEW_SCENES[itemId] ?? null;
 }

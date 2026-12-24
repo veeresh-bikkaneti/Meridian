@@ -48,14 +48,14 @@ describe("scene coverage", () => {
     assert.equal(clueSceneFor("soil-lab:no-such-item"), null);
   });
 
-  it("uses all seven scene kinds", () => {
+  it("uses all eight scene kinds", () => {
     const kinds = new Set<string>();
     for (const record of SOIL_LAB_RECORDS) {
       const scene = clueSceneFor(record.id);
       assert.ok(scene && scene.kind === "soil-scene");
       kinds.add(scene.data.scene);
     }
-    assert.equal(kinds.size, 7);
+    assert.equal(kinds.size, 8);
   });
 
   it("ships no narrated summary in this wave", () => {
@@ -112,7 +112,13 @@ describe("scene data matches the question's givens", () => {
     }
   });
 
-  it("marks the strip at the prompt's pH readings", () => {
+  it("marks every strip at exactly the prompt's pH readings", () => {
+    for (const record of SOIL_LAB_RECORDS) {
+      const scene = clueSceneFor(record.id);
+      if (!scene || scene.kind !== "soil-scene" || scene.data.scene !== "ph-strip") continue;
+      const readings = [...new Set([...record.answer.prompt.matchAll(/pH (\d+)/g)].map((m) => Number(m[1])))];
+      assert.deepEqual([...scene.data.readings].sort(), [...readings].sort(), record.id);
+    }
     for (const id of ["soil-lab:chemistry:acid", "soil-lab:chemistry:ten-times"]) {
       const record = SOIL_LAB_RECORDS.find((r) => r.id === id);
       assert.ok(record);
@@ -150,5 +156,36 @@ describe("scene data matches the question's givens", () => {
     assert.equal(contour.data.rows, "across");
     const record = SOIL_LAB_RECORDS.find((r) => r.id === "soil-lab:stewardship:contour");
     assert.ok(record?.answer.prompt.includes("across"));
+  });
+  it("never draws contour rows the prompt did not give", () => {
+    for (const record of SOIL_LAB_RECORDS) {
+      const scene = clueSceneFor(record.id);
+      if (!scene || scene.kind !== "soil-scene" || scene.data.scene !== "slope-rain") continue;
+      if (scene.data.rows === "across") {
+        assert.ok(record.answer.prompt.includes("across"), `${record.id}: rows across without prompt given`);
+      }
+    }
+  });
+
+  it("survey and land-capability scenes match their topic", () => {
+    for (const record of SOIL_LAB_RECORDS) {
+      const scene = clueSceneFor(record.id);
+      assert.ok(scene && scene.kind === "soil-scene");
+      if (record.id.startsWith("soil-lab:survey-maps-site:")) {
+        assert.ok(
+          ["soil-map", "profile-cut", "slope-rain"].includes(scene.data.scene),
+          `${record.id}: survey scene ${scene.data.scene}`,
+        );
+        if (scene.data.scene === "slope-rain") assert.equal(scene.data.rows, "none");
+      }
+      if (record.id.startsWith("soil-lab:land-capability-use:") && scene.data.scene === "slope-rain") {
+        assert.equal(scene.data.rows, "none", `${record.id}: contour rows on a capability item`);
+      }
+    }
+    // The map items themselves must show the map, not a profile cut.
+    for (const slug of ["what-is-survey", "map-unit-meaning", "wss-lookup", "rating-very-limited", "map-vs-field", "policy-prime-paving", "scenario-chain-map", "defend-full-plan"]) {
+      const scene = clueSceneFor(`soil-lab:survey-maps-site:${slug}`);
+      assert.ok(scene && scene.kind === "soil-scene" && scene.data.scene === "soil-map", slug);
+    }
   });
 });
