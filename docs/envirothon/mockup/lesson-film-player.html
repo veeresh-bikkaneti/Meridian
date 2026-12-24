@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Lesson-film player MOCKUP (prompt 07): static, owner approval before any player code.
+     No network, no autoplay, no tracking. Poster is a CSS placeholder for the painted film still. -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson film player — mockup</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f6efe3;color:#2b2118}
+main{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2em 0}.sub{color:#6b5a44;margin:0 0 12px}
+.card{background:#fffdf7;border:2px solid #e3d3b8;border-radius:16px;padding:16px;margin:12px 0}
+.covers{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.covers li{background:#eef5e4;border-radius:10px;padding:10px 12px}
+.poster{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+ background:linear-gradient(180deg,#bfe3f2 0 45%,#8fbf6f 45% 75%,#6b4a2b 75%)}
+.poster .sun{position:absolute;top:8%;right:8%;width:64px;height:64px;border-radius:50%;background:#ffd95e}
+.poster .hill{position:absolute;bottom:22%;left:-10%;width:70%;height:45%;border-radius:50%;background:#7ab35c}
+.poster .pit{position:absolute;bottom:0;right:12%;width:34%;height:26%;background:repeating-linear-gradient(180deg,#4a3220 0 18%,#8a5a33 18% 36%,#c49a63 36% 54%,#9c9c9c 54% 72%,#5c5c5c 72%)}
+.play{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:0;
+ background:#fffdf7;font-size:30px;cursor:pointer;box-shadow:0 4px 18px #0004}
+.caption{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;background:#000c;color:#fff;
+ padding:6px 14px;border-radius:8px;font-size:1.05rem;max-width:92%;text-align:center}
+.caption b{color:#ffd95e}
+.chapters{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+button.ch,button.ctl{min-height:44px;min-width:44px;border-radius:999px;border:2px solid #c9a86a;
+ background:#fff;padding:8px 16px;font-size:1rem;cursor:pointer}
+button.ch[aria-current="true"]{background:#2e6b34;color:#fff;border-color:#2e6b34}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pause{background:#fff3d6;border:2px dashed #c9a86a;border-radius:12px;padding:12px;margin:12px 0}
+.cta{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:#2e6b34;
+ color:#fff;font-size:1.1rem;cursor:pointer;margin-top:12px}
+.skip{background:none;border:0;text-decoration:underline;min-height:44px;cursor:pointer}
+details{margin-top:12px}summary{min-height:44px;cursor:pointer;font-weight:600}
+@media(min-width:768px){.covers{grid-template-columns:1fr 1fr}h1{font-size:1.8rem}}
+</style></head><body><main>
+<p class="sub">🌱 Soil · Texture triangle · Beginner lesson</p>
+<h1>Reading the texture triangle</h1>
+<section class="card" aria-label="What this lesson covers">
+<h2>✅ What this lesson covers</h2>
+<ul class="covers">
+<li>🖐️ Tell sand, silt and clay apart by feel</li>
+<li>🎗️ Squeeze a clay <b>ribbon</b> and read its length</li>
+<li>🔺 Find a soil on the texture triangle</li>
+</ul></section>
+<section class="card" aria-label="Lesson film">
+<div class="poster" role="img" aria-label="Painted film still: a child explorer and the soil expert beside a soil pit">
+<div class="sun"></div><div class="hill"></div><div class="pit"></div>
+<button class="play" aria-label="Play lesson film, 85 seconds">▶</button>
+<p class="caption"><b>Expert:</b> Squeeze it — the <b>ribbon</b> tells us.</p></div>
+<nav class="chapters" aria-label="Chapters">
+<button class="ch" aria-current="true">🔍 Wonder</button>
+<button class="ch">🧪 Discover</button>
+<button class="ch">✋ Try It</button></nav>
+<div class="pause"><strong>⏸️ Your turn:</strong> Which pile will make the longest ribbon?
+<div class="controls"><button class="ctl">Sand</button><button class="ctl">Clay</button>
+<button class="ctl">▶ Keep watching</button></div></div>
+<div class="controls">
+<button class="ctl" aria-label="Pause">⏸️</button>
+<button class="ctl" aria-label="Captions on">CC ✓</button>
+<button class="ctl" aria-label="Speed">1×</button>
+<button class="ctl" aria-label="Replay chapter">↩ Replay</button>
+<button class="skip">Skip lesson → recap</button></div>
+<details><summary>📜 Transcript</summary>
+<p><b>Child:</b> Why does this pile stick together?<br>
+<b>Expert:</b> Squeeze it — the ribbon tells us how much clay is inside.</p></details>
+<button class="cta">✋ Guided practice → then Beginner puzzles</button>
+</section></main></body></html>
