@@ -157,3 +157,38 @@ the primary.
 - The E and C horizons have no dedicated question;
   they are taught through the order item and the
   profile-cut scene.
+
+## Full-station wave (70 records, 7 topics) — added sources
+
+All 56 new records are fresh-authored; facts only from
+USDA NRCS / USGS public sources below. Status remains
+UNVERIFIED pending educator sign-off. Per-record source
+is shipped in `curriculum/quiz-map.ts`.
+
+- Formation factors, horizons, texture by feel (ribbon),
+  Munsell hue/value/chroma: USDA NRCS, *New Hampshire
+  Soils Handbook*.
+  `https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf`
+- Texture triangle and classes: USDA NRCS, *Soil Survey
+  Manual* (section 1 above).
+- Drainage classes, depth, permeability, suitability
+  interpretations: USDA NRCS, *Basic Soils* curriculum.
+  `https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf`
+- pH, lime, fertility direction: NRCS Technical Note 8
+  (section 3 above). Soil-health principles (cover,
+  living roots, less disturbance, diversity) taught
+  qualitatively, no rates claimed.
+- Erosion types, contour, buffers, residue: NRCS
+  Practice Standard 330 (section 5) and Wisconsin Land
+  Evaluation Handbook (section 5).
+- Land capability classes 1-8 and subclasses e/w/s/c:
+  USDA NRCS, *Wisconsin Soil Study and Land Evaluation
+  Handbook* (2015), Part III, Land Capability Classes
+  (stable NRCS-hosted PDF; replaces an efotg
+  `references/Delete/` URL that could vanish).
+  `https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf`
+- Soil survey, map units, suitability ratings: USDA
+  NRCS Web Soil Survey. `https://websoilsurvey.nrcs.usda.gov/app/`
+- Pilot film keyframe: original generated image, no
+  text, no human likeness; narration facts from the
+  horizons source above.

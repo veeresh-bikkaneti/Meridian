@@ -99,12 +99,15 @@
  * (see decide()); the unrememberable stand-down above writes
  * nothing and signals nothing.
  *
- * Service-worker composition (public/sw.js, deliberately unmodified):
- * the SW serves same-origin /assets/ cache-first, but navigations are
- * network-first, so the reload fetches the CURRENT shell — whose chunk
- * URLs are new keys that miss the old cache and load from the network.
- * No skipWaiting, no cache clearing, no SW change is needed; with the
- * SW absent or killed (?nosw=1) plain reload semantics apply unchanged.
+ * Service-worker composition (public/sw.js): the SW serves same-origin
+ * /assets/ cache-first and navigations cache-first from the running
+ * version's shell cache, so a waiting update cannot leak in before the
+ * player taps "Update" (owner, 2026-12-22). The one escape hatch is
+ * here: when a hashed /assets/ chunk 404s, the SW evicts its pinned
+ * shell, so this reload misses the shell cache and fetches the CURRENT
+ * shell — whose chunk URLs are new keys that miss the old cache and
+ * load from the network. No skipWaiting is involved; with the SW
+ * absent or killed (?nosw=1) plain reload semantics apply unchanged.
  */
 
 import { resolveSession } from "../game/storage-slot.ts";
