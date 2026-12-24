@@ -106,6 +106,17 @@ const PLATES: Record<string, string> = {
 };
 import type { WaterFilmDescription } from "../scenes.ts";
 
+const SOLVED_ONLY_PLATES = new Set([
+  "water-watershed:fish:1",
+  "water-watershed:fish:2",
+  "water-watershed:fish:3",
+  "water-watershed:fish:4",
+  "water-watershed:fish:5",
+  "water-watershed:macroinvertebrates:1",
+  "water-watershed:macroinvertebrates:2",
+  "water-watershed:macroinvertebrates:6",
+]);
+
 const INK = "#22303c";
 const WATER = "#9fd3e8";
 const GROUND = "#d8c9a8";
@@ -251,7 +262,10 @@ export function WaterFilm({
   itemId?: string;
 }): React.ReactElement {
   const label = phase === "solved" ? description.labelSolved : description.labelSetup;
-  const plate = itemId ? PLATES[itemId] : undefined;
+  // Identification plates picture the answer species/order, so
+  // they wait for the solved phase; setup draws the scene.
+  const solvedOnly = itemId !== undefined && SOLVED_ONLY_PLATES.has(itemId);
+  const plate = itemId && (!solvedOnly || phase === "solved") ? PLATES[itemId] : undefined;
   if (plate) {
     return (
       <FieldPlate src={plate} labelSetup={description.labelSetup}

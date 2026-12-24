@@ -157,4 +157,19 @@ describe("water-watershed records", () => {
       assert.equal(record.provenance, "UNVERIFIED");
     }
   });
+
+  it("keeps the educator packet option order in sync with the records", async () => {
+    const { readFileSync } = await import("node:fs");
+    const packet = readFileSync(new URL("./EDUCATOR-PACKET.md", import.meta.url), "utf8");
+    const optionLines = packet.split("\n").filter((line) => line.startsWith("Options: "));
+    const aquatic = WATER_WATERSHED_RECORDS.slice(14);
+    assert.equal(optionLines.length, aquatic.length);
+    aquatic.forEach((record, index) => {
+      assert.equal(
+        optionLines[index],
+        `Options: ${record.answer.choices.join(" | ")}`,
+        `${record.id} packet options drifted from the record`,
+      );
+    });
+  });
 });

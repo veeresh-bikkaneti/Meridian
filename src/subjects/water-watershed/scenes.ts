@@ -10,7 +10,13 @@
  * phase. The solved beat only sets the water flowing — it
  * never adds the answer. No scene carries a narrated
  * summary in this wave: summaries and audio are owed to
- * the release flip, not to this dark landing.
+ * the release flip, not to this dark landing. Bespoke
+ * scenes are likewise owed before the flip for the 16
+ * aquatic items still drawing the generic creek:
+ * watersheds:3, streams-wetlands:2-3,
+ * macroinvertebrates:4-5, fish:6-8,
+ * pollution-ogallala:1 and :3, monitoring-policy:1, :2,
+ * :3, :5, :7 and :8 (rock re-review, 2026-12-24).
  *
  * The descriptions are module-owned (WaterFilmDescription):
  * nothing here touches the shared clue-scene renderer, the
@@ -140,11 +146,11 @@ export const WATER_WATERSHED_FILMS: Record<string, WaterFilmDescription> = {
   "water-watershed:quality:8": { scene: "gauge", reading: "oxygen", labelSetup: "A warm creek at first light", labelSolved: "Dawn shows the lowest reading" },
   "water-watershed:macroinvertebrates:1": { scene: "creek", labelSetup: "A three-tailed nymph under a stone", labelSolved: "Feathery gills line its belly" },
   "water-watershed:macroinvertebrates:2": { scene: "creek", labelSetup: "A two-tailed nymph on a cobble", labelSolved: "Strong claws grip the fast water" },
-  "water-watershed:macroinvertebrates:3": { scene: "creek", labelSetup: "A net full of worms and midges", labelSolved: "Only hardy kinds remain" },
+  "water-watershed:macroinvertebrates:3": { scene: "creek", labelSetup: "A snail among the creek stones", labelSolved: "Only hardy kinds remain" },
   "water-watershed:macroinvertebrates:4": { scene: "creek", labelSetup: "Three delicate orders in a tray", labelSolved: "The delicate kinds are counted together" },
   "water-watershed:macroinvertebrates:5": { scene: "creek", labelSetup: "Two case-building larvae side by side", labelSolved: "One kind spins a net, one does not" },
   "water-watershed:macroinvertebrates:6": { scene: "creek", labelSetup: "A hooked larva in a sand case", labelSolved: "No tails on this larva" },
-  "water-watershed:macroinvertebrates:7": { scene: "creek", labelSetup: "Two trays from two creek sites", labelSolved: "Variety tells the healthier story" },
+  "water-watershed:macroinvertebrates:7": { scene: "creek", labelSetup: "A dragonfly nymph from a creek sample", labelSolved: "Variety tells the healthier story" },
   "water-watershed:macroinvertebrates:8": { scene: "gauge", reading: "cloudy", labelSetup: "Delicate and hardy animals in one tray", labelSolved: "The scores are averaged fairly" },
   "water-watershed:fish:1": { scene: "creek", labelSetup: "Weeds swaying in a clear backwater", labelSolved: "An ambush hunter hangs in cover" },
   "water-watershed:fish:2": { scene: "creek", labelSetup: "A nest hollow in a clean river", labelSolved: "The male stands guard" },

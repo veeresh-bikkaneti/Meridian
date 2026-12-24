@@ -100,16 +100,28 @@ describe("water film renders", () => {
       "streams-wetlands:1", "streams-wetlands:4", "streams-wetlands:5",
       "streams-wetlands:6", "streams-wetlands:7", "streams-wetlands:8",
       "quality:4", "quality:5",
-      "macroinvertebrates:1", "macroinvertebrates:2", "macroinvertebrates:3",
-      "macroinvertebrates:6", "macroinvertebrates:7",
-      "fish:1", "fish:2", "fish:3", "fish:4", "fish:5",
+      "macroinvertebrates:3", "macroinvertebrates:7",
       "pollution-ogallala:5", "pollution-ogallala:6", "pollution-ogallala:7",
       "monitoring-policy:6",
     ];
-    assert.equal(plated.length, 26);
+    assert.equal(plated.length, 18);
     for (const suffix of plated) {
       const id = `water-watershed:${suffix}`;
       assert.ok(render(id, "setup", true).includes("<img"), `${id} draws its plate`);
+    }
+  });
+
+  it("keeps identification plates out of setup, shows them solved", () => {
+    // These plates picture the answer species/order, so setup
+    // must draw the answer-blind scene instead (rock re-review).
+    const idPlated = [
+      "macroinvertebrates:1", "macroinvertebrates:2", "macroinvertebrates:6",
+      "fish:1", "fish:2", "fish:3", "fish:4", "fish:5",
+    ];
+    for (const suffix of idPlated) {
+      const id = `water-watershed:${suffix}`;
+      assert.ok(!render(id, "setup", true).includes("<img"), `${id} setup hides its plate`);
+      assert.ok(render(id, "solved", true).includes("<img"), `${id} solved draws its plate`);
     }
   });
 
