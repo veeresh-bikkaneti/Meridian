@@ -25,3 +25,8 @@ Cure round (opera REQUEST CHANGES 2026-12-24): synced main df96d082
 merge-in; Water educator packet cells corrected to present/cut,
 UNVERIFIED, sign-off owed (packet landed in #970); FW-11.7 board
 card links #972. Still draft/dark, no flip, no merge.
+Cure round (rock REQUIRED FIXES 2026-12-24, head 1ab2d014): gap
+matrix restamped e716594b (#971 noted, Forest still 14/dark);
+FW-11.7 evidence stamp matched; Soil + Water Films cells note
+unverified external WVCA video (coursework.ts educatorVerify);
+Water packet cell reads cut for 56 of 70. Draft/dark, no merge.

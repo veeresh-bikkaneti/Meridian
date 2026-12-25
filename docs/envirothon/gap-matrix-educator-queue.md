@@ -2,17 +2,18 @@
 
 Status: **dark, UNVERIFIED, no flip.** Integrator-owned index; station
 dirs stay read-only here. Measured at main
-`df96d08221d1dcf00386c714527dae9bb7ddb266` (2026-12-24, Water 70
-merged dark in #970). Counts below are [measured] from the audit at
-that base unless marked [inferred]. Refresh this index (new SHA
+`e716594b04adb018ce27ab2ffb21229b87394a23` (2026-12-24, Water 70
+merged dark in #970; Forest Cruiser #971 merged after it —
+Forest still 14 records, still `released: false`). Counts below
+are [measured] from the audit at that base unless marked [inferred]. Refresh this index (new SHA
 stamp) whenever a station PR merges; never edit counts from memory.
 
 ## Gap matrix
 
 | Station | Seat | Records | Lessons | Educator packet | Films | Plates | Top blocker |
 |---|---|---|---|---|---|---|---|
-| Soil | chrome | 70 | 7 sidecar, not schema-v1 shape | present, UNVERIFIED | pilot keyframe+VTT, no motion | 14 wired, ~40 owed | educator sign-off, schema migration, 7 films |
-| Water | firefox | 70 merged dark (#970) | 7, UI wiring integrator-owed | present/cut, UNVERIFIED, sign-off owed | 6 scripts, script-only | 40 | educator sign-off, films |
+| Soil | chrome | 70 | 7 sidecar, not schema-v1 shape | present, UNVERIFIED | pilot keyframe+VTT, no motion; external video unverified | 14 wired, ~40 owed | educator sign-off, schema migration, 7 films |
+| Water | firefox | 70 merged dark (#970) | 7, UI wiring integrator-owed | present/cut for 56 of 70, UNVERIFIED, sign-off owed | 6 scripts, script-only; external video unverified | 40 | educator sign-off, films |
 | Forest | opera | 14 | none | none | external video unverified | present | 14→70, measurement ×2 sign |
 | Wildlife | edge | 14 | none | none | external video unverified | present | 14→70, ID ×2 sign |
 | Field Maps | — | 14 | none | none | none | present | relabel Field Skills; no schema-v1 identity |
