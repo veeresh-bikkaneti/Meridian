@@ -38,7 +38,10 @@ export const BASAL_AREA_FACTOR = 0.005454;
 /** Square feet in one acre. */
 export const SQFT_PER_ACRE = 43560;
 /** International quarter-inch log rule multiplier for a four-foot
- * section, as printed in the United States Forest Service bulletin. */
+ * section, as printed in the United States Forest Service bulletin
+ * (0.904762). The corroborating page prints 0.905 and 97.7309 board
+ * feet for the 14-inch, 12-foot example; this factor gives about
+ * 97.7. Both round to 98, the stored answer. */
 const LOG_RULE_FACTOR = 0.904762;
 /** Diameter growth allowed per four-foot log section, inches. */
 const TAPER_IN_PER_SECTION = 0.5;
@@ -86,9 +89,12 @@ export function heightFromAngle(
   return distanceFt * Math.tan((angleDeg * Math.PI) / 180) + eyeHeightFt;
 }
 
-/** Tree height in feet from a percent-slope sighting: a reading of
- * p percent climbs p feet per hundred feet of baseline, then the
- * observer's eye height is added. */
+/** Tree height in feet from a percent-slope sighting on level
+ * ground: a reading of p percent climbs p feet per hundred feet of
+ * baseline, then the observer's eye height is added. Adding eye
+ * height holds only while the ground is level, so the base reading
+ * is zero. On a slope, use a top reading and a base reading instead
+ * (SOURCES.md). */
 export function heightFromPercent(
   distanceFt: number,
   slopePercent: number,
@@ -143,7 +149,7 @@ export function cylinderVolume(radius: number, length: number): number {
 /** Board feet by the International quarter-inch log rule: the
  * printed four-foot-section formula, summed over the log's
  * sections with the standard taper allowance. Diameter is the
- * small-end diameter inside the outer layer, in inches; length
+ * small-end diameter inside the bark, in inches; length
  * must be a whole number of four-foot sections. */
 export function boardFeet(smallEndDiameterInches: number, lengthFt: number): number {
   positive("diameter", smallEndDiameterInches);
