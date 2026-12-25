@@ -5469,6 +5469,11 @@
           "number": 964,
           "role": "ref",
           "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/964"
+        },
+        {
+          "number": 972,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/972"
         }
       ],
       "issues": [],
@@ -5480,7 +5485,7 @@
           "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chrome/envirothon-integration"
         }
       ],
-      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/07-integration-educator-flip.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "evidence": "Owner seat split 2026-12-22. Prompt 07 integrator, shared files only. Slice A 2026-12-24: gap matrix + educator queue index docs/envirothon/gap-matrix-educator-queue.md SHA-stamped 311d942b, Water 70 merged dark #970, Forest Cruiser #971 noted (Forest still 14, dark), plate rebuild #960 noted (counts unchanged); dark UNVERIFIED, no flip; Slice B fence amendment owed.",
       "v1": {
         "index": 96,
         "id": "envirothon-prompt-07-integration",
