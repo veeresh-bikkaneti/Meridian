@@ -3,10 +3,13 @@
  * standard): lesson content, quiz mapping, media scripts, progress
  * rules and educator material are separate modules with one job
  * each. Nothing here imports screens, storage, network or audio;
- * progress persistence is an injected port (progress.ts), so no
+ * progress rules + persistence port live in src/game/envirothon/progression.ts, so no
  * raw storage, no PII, no telemetry (COPPA) can creep in here.
  */
-export type SoilTier = "beginner" | "explorer" | "field" | "master";
+import type { LadderTier } from "../../kit/lesson-schema.ts";
+
+/** Canonical ladder tier (schema v1); progression rules live in src/game/envirothon/. */
+export type SoilTier = LadderTier;
 
 export interface SoilLesson {
   topicId: string;

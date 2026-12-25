@@ -5474,6 +5474,11 @@
           "number": 972,
           "role": "ref",
           "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/972"
+        },
+        {
+          "number": 973,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/973"
         }
       ],
       "issues": [],
@@ -5483,9 +5488,15 @@
           "role": "work",
           "match": "exact",
           "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chrome/envirothon-integration"
+        },
+        {
+          "name": "chrome/envirothon-progression",
+          "role": "work",
+          "match": "exact",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chrome/envirothon-progression"
         }
       ],
-      "evidence": "Owner seat split 2026-12-22. Prompt 07 integrator, shared files only. Slice A 2026-12-24: gap matrix + educator queue index docs/envirothon/gap-matrix-educator-queue.md SHA-stamped 311d942b, Water 70 merged dark #970, Forest Cruiser #971 noted (Forest still 14, dark), plate rebuild #960 noted (counts unchanged); dark UNVERIFIED, no flip; Slice B fence amendment owed.",
+      "evidence": "Owner seat split 2026-12-22. Prompt 07 integrator, shared files only. Slice A merged #972: gap matrix + educator queue index docs/envirothon/gap-matrix-educator-queue.md SHA-stamped 311d942b, Water 70 merged dark #970, Forest Cruiser #971 noted (Forest still 14, dark), plate rebuild #960 noted (counts unchanged). Slice B 2026-12-24: shared Envirothon progression module + soil migration in draft PR #973 (chrome/envirothon-progression), dark, no flip; Master journal stamp cure + board link in cure push. Dark UNVERIFIED; educator packet + third-party review before any flip.",
       "v1": {
         "index": 96,
         "id": "envirothon-prompt-07-integration",
