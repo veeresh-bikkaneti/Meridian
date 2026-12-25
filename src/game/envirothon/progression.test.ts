@@ -116,6 +116,13 @@ describe("envirothon progression / mastery gates", () => {
     assert.equal(highestMasteredTier(p), "master");
   });
 
+  it("negative: Master stamp survives a later miss and another tier", () => {
+    let p = recordPlacement(taught(), "field-ready", 0.9);
+    p = recordAnswer(recordAnswer(recordAnswer(p, "master", true), "master", true), "master", true);
+    assert.equal(highestMasteredTier(recordAnswer(p, "master", false)), "master");
+    assert.equal(highestMasteredTier(recordAnswer(p, "beginner", true)), "master");
+  });
+
   it("revisit: lesson schedules +1d, success walks review intervals, miss resets", () => {
     const now = 1_700_000_000_000;
     let p = completeLesson(emptyProgress(), now);

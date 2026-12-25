@@ -5469,6 +5469,11 @@
           "number": 964,
           "role": "ref",
           "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/964"
+        },
+        {
+          "number": 973,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/973"
         }
       ],
       "issues": [],
@@ -5478,9 +5483,15 @@
           "role": "work",
           "match": "exact",
           "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chrome/envirothon-integration"
+        },
+        {
+          "name": "chrome/envirothon-progression",
+          "role": "work",
+          "match": "exact",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chrome/envirothon-progression"
         }
       ],
-      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/07-integration-educator-flip.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "evidence": "Owner seat split 2026-12-22. Prompt 07 integrator, shared files only. Slice B 2026-12-24: shared Envirothon progression module + soil migration in draft PR #973 (chrome/envirothon-progression), dark, no flip; Master journal stamp cure + board link in cure push. Dark UNVERIFIED; educator packet + third-party review before any flip.",
       "v1": {
         "index": 96,
         "id": "envirothon-prompt-07-integration",

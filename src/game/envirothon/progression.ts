@@ -143,10 +143,12 @@ export function recordAnswer(
   if (!tierUnlocked(progress, tier)) return progress;
   if (!correct) return { ...progress, streak: 0, streakTier: tier };
   const streak = progress.streakTier === tier ? progress.streak + 1 : 1;
-  const next = TIER_ORDER[TIER_ORDER.indexOf(tier) + 1];
+  // Master has no next tier: its 3-streak earns the Master stamp
+  // itself, recorded append-only so a later miss never drops it.
+  const earnedTier = TIER_ORDER[TIER_ORDER.indexOf(tier) + 1] ?? tier;
   const earned =
-    streak >= STREAK_UNLOCK && next && !progress.earnedUnlocks.includes(next)
-      ? [...progress.earnedUnlocks, next]
+    streak >= STREAK_UNLOCK && !progress.earnedUnlocks.includes(earnedTier)
+      ? [...progress.earnedUnlocks, earnedTier]
       : progress.earnedUnlocks;
   return { ...progress, streak, streakTier: tier, earnedUnlocks: earned };
 }
@@ -160,7 +162,7 @@ export function highestMasteredTier(progress: TopicProgress): LadderTier | null 
     const mastered =
       (progress.tierBest[tier] ?? 0) >= MASTERY_FRACTION ||
       (next !== undefined && progress.earnedUnlocks.includes(next)) ||
-      (tier === "master" && progress.streakTier === "master" && progress.streak >= STREAK_UNLOCK);
+      (tier === "master" && progress.earnedUnlocks.includes("master"));
     if (mastered) stamp = tier;
   }
   return stamp;
