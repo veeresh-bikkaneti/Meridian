@@ -3416,11 +3416,23 @@
           "number": 715,
           "role": "ref",
           "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/715"
+        },
+        {
+          "number": 971,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/971"
         }
       ],
       "issues": [],
-      "branches": [],
-      "evidence": "Built and merged 2026-12-13, hidden until released: players cannot open it yet.",
+      "branches": [
+        {
+          "name": "fix/forest-cruiser-release-blockers",
+          "role": "ref",
+          "match": "exact",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/fix/forest-cruiser-release-blockers"
+        }
+      ],
+      "evidence": "Hidden until released. #715 merged 2026-12-13. #971 (fix/forest-cruiser-release-blockers) cures the open review: choice slots, 45° aim, level ground, inside-bark, and the clinometer follow-up played inside the stage.",
       "v1": {
         "index": 55,
         "id": "forest-cruiser",

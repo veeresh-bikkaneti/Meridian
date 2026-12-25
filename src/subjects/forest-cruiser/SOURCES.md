@@ -29,6 +29,11 @@ Notes for the educator review owed before the release flip:
 - Only one log rule is taught (International quarter-inch),
   named in the item derivation, so its constants are never
   mixed with the Doyle or Scribner rules.
+- The stored board-foot answers use the bulletin factor
+  0.904762. For the 14-inch, 12-foot example that factor
+  gives about 97.7 board feet. The corroborating page prints
+  the rounded factor 0.905 and the worked value 97.7309.
+  Both round to 98, which is the stored answer.
 - The metric basal-area item uses the plain circle-area
   formula; no constant is needed once diameter is in metres.
 - No standard code is claimed for any item; records carry
