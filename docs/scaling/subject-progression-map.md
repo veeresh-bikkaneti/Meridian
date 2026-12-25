@@ -34,6 +34,10 @@ MATH ──► PHYSICS ──► CHEMISTRY
   └──────────┴──── ENVIRONMENTAL STUDIES   (the thread, shown on the globe)
 ```
 
+> **SUPERSEDED.** Biology is not blocked (owner, 2026-12-25: "We are not blocking biology that decision was long taken"). The two
+> notes below are history. Religion, mythology and contested politics rules
+> are unchanged.
+
 **No biology (owner, final, 2026-11-10).** The owner first named biology in the
 chain, then removed it: "just remove bilogy all together ... no bilogy." The
 chain ends at chemistry. Environment links stay on earth, water, weather,

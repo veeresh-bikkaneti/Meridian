@@ -7,6 +7,10 @@ ruling D2: no religion, no sexuality or gender identity topics, no current or
 contested politics. Also applied: no biology and no mythology (owner,
 2026-11-10), and the three age groups of §1.
 
+**Biology (supersedes the "no biology" note above and row H25's reason):**
+Biology is not blocked (owner, 2026-12-25: "We are not blocking biology that decision was long taken").
+Row H25 needs a fresh screen before it is built.
+
 **Owner decisions (2026-11-10) applied here:** current affairs (P11) closed
 and removed; the constitution picker cut and removed; the third P8 category
 from the voice call folded into Great leaders; school-rules civics for ages
