@@ -3,9 +3,8 @@
 > **Status on `main` (2026-12-25).** This page is research, not a description
 > of the game. The Biology card and the items it reports as authored live on
 > `research/us-education-curriculum` and are not in `main`. The pack records
-> a 2026-11-26 decision to add Biology; `docs/scaling/subject-progression-map.md`
-> on `main` still says no biology (2026-11-10, lifted 2026-12-12 for Wildlife
-> only). The owner has not reconciled the two.
+> a 2026-11-26 decision to add Biology. The owner confirmed on 2026-12-25 that
+> Biology is not blocked (see `docs/scaling/subject-progression-map.md`).
 
 Summary of the dual-cohort curriculum research commissioned for
 Meridian's Why Learn page. The immutable pack lives in

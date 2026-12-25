@@ -12,20 +12,27 @@ into `main` from `origin/research/us-education-curriculum` (`39383bfd`).
 
 - Subject code and items, including the Biology card.
 - `docs/INTERACTIVE_3D_PLAN.md` and the research branch's status file.
-- Its edits to `docs/scaling/` (they mark "no biology" as superseded).
+- Its edits to `docs/scaling/`; this branch records the ruling itself.
+
+## Owner decision
+
+Biology is not blocked (owner, 2026-12-25: "We are not blocking biology that decision was long taken"). Recorded in the
+progression map, K-12 standard, plan review, agent instructions and screened
+topics. Older text is kept as history.
 
 ## Open questions (owner)
 
-- Does Biology get its own card? `docs/scaling/subject-progression-map.md`
-  says no biology (2026-11-10; lifted 2026-12-12 for Wildlife only). The pack
-  records a 2026-11-26 decision to add it. Merging this branch decides nothing.
+- `AGENTS.md` lists "biology" in card content rule 6 (place cards). Lift it
+  there too? Not edited: changes to that file need their own review.
 
 ## Next step
 
 Owner review. Then small item PRs for Physics, Chemistry, Social Studies and
-the General Knowledge safety and riddle items.
+the General Knowledge safety and riddle items, then the Biology card.
 
 ## Graph
 
 - Add node: `raw/us-education-curriculum/CURRICULUM-DESIGN.md` (research),
   documented by `wiki/sources/us-education-curriculum.md`.
+- Add decision node: Biology is not blocked (owner, 2026-12-25: "We are not blocking biology that decision was long taken"); supersedes the
+  "no bilogy" decision node.

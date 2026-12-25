@@ -1,5 +1,7 @@
 # K-12 Learning Design Standard — the bar every scaling spec meets
 
+**Biology (supersedes every "no biology" line below):** Biology is not blocked (owner, 2026-12-25: "We are not blocking biology that decision was long taken").
+
 **Status:** PROPOSED (merged to main by the owner, 2026-11-10). Owner approval is
 the per-PR merge word. Nothing here reverses an owner decision already made:
 religion, pilgrimage and mythology stay out; no biology anywhere except NCF-Envirothon Wildlife (reconfirmed
