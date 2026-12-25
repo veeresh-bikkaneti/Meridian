@@ -36,6 +36,8 @@ import { childStrings, findGiveawayIn, findLiteralYear, loadClipIds, loadStillId
 import { WATER_WATERSHED_RECORDS, SubjectItemSchema } from "./items.ts";
 import type { SubjectItem } from "./items.ts";
 import { computedAnswerFor } from "./answers.ts";
+import { WATER_COVERAGE, WATER_LESSONS } from "./lessons.ts";
+import type { CoverageRow, WaterLesson } from "./lessons.ts";
 
 
 // The giveaway, year, media-registry and child-string checks live
@@ -128,3 +130,35 @@ if (isMain) {
     process.exitCode = 1;
   }
 }
+
+
+/** Teach-first coverage: every record mapped, taught subset of lesson covers, vocab taught. */
+export const validateWaterCoverage = (
+  records: readonly { id: string }[],
+  coverage: Record<string, CoverageRow> = WATER_COVERAGE,
+  lessons: readonly WaterLesson[] = WATER_LESSONS,
+): void => {
+  const byId = new Map(lessons.map((l) => [l.id, l]));
+  for (const lesson of lessons) {
+    if (lesson.covers.length === 0 || lesson.vocabulary.length === 0 || !lesson.practice || lesson.teach.length === 0 || lesson.teach.some((t) => !t.trim()) || lesson.sources.length === 0) {
+      throw new Error(`${lesson.id}: section needs teaching text, sources, vocabulary and practice before quiz`);
+    }
+    for (const v of lesson.vocabulary) {
+      if (!lesson.covers.some((c) => c.toLowerCase().includes(v.term.toLowerCase().split(" ")[0]))) {
+        throw new Error(`${lesson.id}: vocabulary "${v.term}" not in covers checklist`);
+      }
+    }
+  }
+  for (const record of records) {
+    const row = coverage[record.id];
+    if (!row) throw new Error(`${record.id}: no lessonId/coverage row (quiz before lesson)`);
+    const lesson = byId.get(row.lessonId);
+    if (!lesson) throw new Error(`${record.id}: unknown lesson ${row.lessonId}`);
+    if (lesson.topic !== row.topicId) throw new Error(`${record.id}: topic/lesson mismatch`);
+    for (const concept of row.taughtConcepts) {
+      if (!lesson.covers.includes(concept)) {
+        throw new Error(`${record.id}: untaught concept "${concept}" not in ${lesson.id} covers`);
+      }
+    }
+  }
+};

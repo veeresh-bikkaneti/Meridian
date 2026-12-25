@@ -24,3 +24,7 @@ const waterWatershedModule: SubjectModule = {
 };
 
 export default waterWatershedModule;
+
+/** Teach-first lessons for the integrator: lesson-first UI wiring is owed before the release flip (see lessons.ts). */
+export { WATER_LESSONS, WATER_COVERAGE } from "./lessons.ts";
+export type { WaterLesson, CoverageRow } from "./lessons.ts";
