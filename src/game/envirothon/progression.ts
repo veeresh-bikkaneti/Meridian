@@ -1,0 +1,184 @@
+/**
+ * Envirothon progression — pure state transitions, one job only.
+ * Teach-first ladder (owner voice 2026-12-22): lesson complete
+ * unlocks Beginner; >=80% at a tier, or 3 correct in a row AT
+ * that tier, unlocks the next tier only; an earned unlock never
+ * re-locks; skip-ahead placement after the lesson; practice after
+ * the lesson and never feeds streak/best; watch-time never gates;
+ * no speed mastery, no leaderboard. Persistence is an injected
+ * port owned by the platform layer — this module never touches
+ * storage, network or identity (COPPA: on-device only, and no
+ * PII field exists in this shape). Spaced revisit reuses the
+ * review deck's intervals; there is no second schedule.
+ */
+import type { LadderTier } from "../../subjects/kit/lesson-schema.ts";
+import { REVIEW_INTERVALS_DAYS } from "../review-deck.ts";
+
+export type { LadderTier };
+
+export interface TopicProgress {
+  lessonDone: boolean;
+  practiceDone: boolean;
+  /** Best score fraction per tier, 0..1. */
+  tierBest: Partial<Record<LadderTier, number>>;
+  /** Current correct streak, scoped to streakTier only. */
+  streak: number;
+  /** Tier the current streak was earned in; null before any answer. */
+  streakTier: LadderTier | null;
+  /** Tiers earned by streak or placement. Append-only: never re-locks. */
+  earnedUnlocks: LadderTier[];
+  /** Index into REVIEW_INTERVALS_DAYS for the next revisit. */
+  revisitStep: number;
+  /** Epoch ms the topic is due for revisit; null until scheduled. */
+  revisitDueAt: number | null;
+}
+
+/**
+ * Persistence port. topicId must be "<station>:<slug>" (kit schema
+ * v1) so stations cannot collide in one store; bare station-local
+ * slugs are mapped by the adapter, never stored as-is. The store
+ * key is reserved here; the adapter + reset wiring land with the
+ * first consumer (no speculative storage code).
+ */
+export const ENVIROTHON_PROGRESS_KEY = "meridian.envirothon-progress.v1";
+export interface ProgressPort {
+  load(topicId: string): TopicProgress | null;
+  save(topicId: string, progress: TopicProgress): void;
+}
+
+export const TIER_ORDER: readonly LadderTier[] = ["beginner", "explorer", "field-ready", "master"];
+export const MASTERY_FRACTION = 0.8;
+export const STREAK_UNLOCK = 3;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export function emptyProgress(): TopicProgress {
+  return {
+    lessonDone: false,
+    practiceDone: false,
+    tierBest: {},
+    streak: 0,
+    streakTier: null,
+    earnedUnlocks: [],
+    revisitStep: 0,
+    revisitDueAt: null,
+  };
+}
+
+export function completeLesson(progress: TopicProgress, nowMs?: number): TopicProgress {
+  const clock = nowMs !== undefined && Number.isFinite(nowMs) ? nowMs : null;
+  if (progress.lessonDone && (progress.revisitDueAt !== null || clock === null)) return progress;
+  const revisitDueAt = progress.revisitDueAt ?? (clock === null ? null : clock + REVIEW_INTERVALS_DAYS[1] * DAY_MS);
+  return { ...progress, lessonDone: true, revisitStep: Math.max(progress.revisitStep, 1), revisitDueAt };
+}
+
+export function practiceUnlocked(progress: TopicProgress): boolean {
+  return progress.lessonDone;
+}
+
+export function completePractice(progress: TopicProgress): TopicProgress {
+  if (!progress.lessonDone || progress.practiceDone) return progress;
+  return { ...progress, practiceDone: true };
+}
+
+export function tierUnlocked(progress: TopicProgress, tier: LadderTier): boolean {
+  if (!progress.lessonDone) return false;
+  const idx = TIER_ORDER.indexOf(tier);
+  if (idx === 0) return true;
+  const prev = TIER_ORDER[idx - 1]!;
+  return (progress.tierBest[prev] ?? 0) >= MASTERY_FRACTION || progress.earnedUnlocks.includes(tier);
+}
+
+function clampFraction(fraction: number): number | null {
+  return Number.isFinite(fraction) ? Math.min(1, Math.max(0, fraction)) : null;
+}
+
+function withBest(progress: TopicProgress, tier: LadderTier, fraction: number): TopicProgress {
+  const best = Math.max(progress.tierBest[tier] ?? 0, fraction);
+  return { ...progress, tierBest: { ...progress.tierBest, [tier]: best } };
+}
+
+export function recordTierScore(
+  progress: TopicProgress,
+  tier: LadderTier,
+  fraction: number,
+): TopicProgress {
+  const clamped = clampFraction(fraction);
+  if (clamped === null || !tierUnlocked(progress, tier)) return progress;
+  return withBest(progress, tier, clamped);
+}
+
+/**
+ * Skip-ahead placement check, after the lesson only: passing at a
+ * tier earns that tier and records the score (so the next tier
+ * unlocks by the usual 80% rule); failing earns nothing and never
+ * re-locks Beginner.
+ */
+export function recordPlacement(
+  progress: TopicProgress,
+  tier: LadderTier,
+  fraction: number,
+): TopicProgress {
+  const clamped = clampFraction(fraction);
+  if (clamped === null || !progress.lessonDone || clamped < MASTERY_FRACTION) return progress;
+  // Passing at a tier proves every tier up to it: earn them all,
+  // so no locked tier ever sits below an unlocked one.
+  const earned = [
+    ...new Set([...progress.earnedUnlocks, ...TIER_ORDER.slice(0, TIER_ORDER.indexOf(tier) + 1)]),
+  ];
+  return withBest({ ...progress, earnedUnlocks: earned }, tier, clamped);
+}
+
+/**
+ * One answered quiz question at an unlocked tier: a correct pick
+ * extends that tier's streak (switching tier starts fresh — a
+ * Beginner streak must never unlock Field-ready), a miss resets
+ * the streak but keeps every unlock earned. Practice answers are
+ * never recorded here.
+ */
+export function recordAnswer(
+  progress: TopicProgress,
+  tier: LadderTier,
+  correct: boolean,
+): TopicProgress {
+  if (!tierUnlocked(progress, tier)) return progress;
+  if (!correct) return { ...progress, streak: 0, streakTier: tier };
+  const streak = progress.streakTier === tier ? progress.streak + 1 : 1;
+  const next = TIER_ORDER[TIER_ORDER.indexOf(tier) + 1];
+  const earned =
+    streak >= STREAK_UNLOCK && next && !progress.earnedUnlocks.includes(next)
+      ? [...progress.earnedUnlocks, next]
+      : progress.earnedUnlocks;
+  return { ...progress, streak, streakTier: tier, earnedUnlocks: earned };
+}
+
+/** Field Journal stamp: highest mastered tier, derived, never stored. */
+export function highestMasteredTier(progress: TopicProgress): LadderTier | null {
+  if (!progress.lessonDone) return null;
+  let stamp: LadderTier | null = null;
+  for (const tier of TIER_ORDER) {
+    const next = TIER_ORDER[TIER_ORDER.indexOf(tier) + 1];
+    const mastered =
+      (progress.tierBest[tier] ?? 0) >= MASTERY_FRACTION ||
+      (next !== undefined && progress.earnedUnlocks.includes(next)) ||
+      (tier === "master" && progress.streakTier === "master" && progress.streak >= STREAK_UNLOCK);
+    if (mastered) stamp = tier;
+  }
+  return stamp;
+}
+
+export function revisitDue(progress: TopicProgress, nowMs: number): boolean {
+  return progress.revisitDueAt !== null && nowMs >= progress.revisitDueAt;
+}
+
+/** Spaced revisit outcome, mirroring the review deck's scheduling. */
+export function recordRevisit(
+  progress: TopicProgress,
+  success: boolean,
+  nowMs: number,
+): TopicProgress {
+  if (!progress.lessonDone || !Number.isFinite(nowMs) || !revisitDue(progress, nowMs)) return progress;
+  const step = success
+    ? Math.min(progress.revisitStep + 1, REVIEW_INTERVALS_DAYS.length - 1)
+    : 0;
+  return { ...progress, revisitStep: step, revisitDueAt: nowMs + REVIEW_INTERVALS_DAYS[step] * DAY_MS };
+}

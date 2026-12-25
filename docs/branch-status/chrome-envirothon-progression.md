@@ -1,0 +1,9 @@
+# chrome/envirothon-progression
+
+Integration Slice B (FW-11.7, owner chrome, In progress): one pure
+Envirothon progression module at `src/game/envirothon/progression.ts`
+(teach-first ladder, placement, journal stamp, spaced revisit on the
+review-deck intervals), soil migrated onto it same PR (soil
+`curriculum/progress.ts` deleted, `SoilTier` = canonical `LadderTier`,
+quiz-map `field` → `field-ready`). Dark, no UI, no flip. Persistence
+is a port + reserved key; adapter/reset land with first consumer.
