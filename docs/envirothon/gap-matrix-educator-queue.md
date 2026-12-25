@@ -2,9 +2,11 @@
 
 Status: **dark, UNVERIFIED, no flip.** Integrator-owned index; station
 dirs stay read-only here. Measured at main
-`e716594b04adb018ce27ab2ffb21229b87394a23` (2026-12-24, Water 70
+`311d942b532590f3cba32a1ffb01884be144f19a` (2026-12-24, Water 70
 merged dark in #970; Forest Cruiser #971 merged after it —
-Forest still 14 records, still `released: false`). Counts below
+Forest still 14 records, still `released: false`; plate rebuild
+#960 merged after that — 26 plates repainted, counts unchanged,
+still dark/UNVERIFIED). Counts below
 are [measured] from the audit at that base unless marked [inferred]. Refresh this index (new SHA
 stamp) whenever a station PR merges; never edit counts from memory.
 

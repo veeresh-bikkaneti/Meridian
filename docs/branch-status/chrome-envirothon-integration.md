@@ -30,3 +30,7 @@ matrix restamped e716594b (#971 noted, Forest still 14/dark);
 FW-11.7 evidence stamp matched; Soil + Water Films cells note
 unverified external WVCA video (coursework.ts educatorVerify);
 Water packet cell reads cut for 56 of 70. Draft/dark, no merge.
+
+Sync (2026-12-24): merged main 311d942b (#960 plates) merge-in;
+gap matrix + FW-11.7 evidence restamped 311d942b, counts unchanged.
+Draft/dark, no flip, no merge.
