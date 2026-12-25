@@ -7,3 +7,6 @@ review-deck intervals), soil migrated onto it same PR (soil
 `curriculum/progress.ts` deleted, `SoilTier` = canonical `LadderTier`,
 quiz-map `field` → `field-ready`). Dark, no UI, no flip. Persistence
 is a port + reserved key; adapter/reset land with first consumer.
+
+Sync (2026-12-24): merged main 311d942b (#970/#971/#960) merge-in,
+zero conflicts. Draft/dark, no flip, no merge.
