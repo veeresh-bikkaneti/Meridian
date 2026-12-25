@@ -26,7 +26,7 @@ import { clueSceneFor } from "./scenes.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-function loadFilmRenderer(): (itemId: string, phase: "setup" | "solved") => string {
+function loadFilmRenderer(): (itemId: string, phase: "setup" | "solved", withPlate?: boolean) => string {
   const out = join(mkdtempSync(join(tmpdir(), "water-scenes-")), "render.cjs");
   const result = buildSync({
     stdin: {
@@ -35,11 +35,11 @@ function loadFilmRenderer(): (itemId: string, phase: "setup" | "solved") => stri
         import { renderToStaticMarkup } from "react-dom/server";
         import { WaterFilm } from "./film/WaterFilm.tsx";
         import { clueSceneFor } from "./scenes.ts";
-        export const render = (itemId, phase) => {
+        export const render = (itemId, phase, withPlate) => {
           const description = clueSceneFor(itemId);
           if (!description) throw new Error("no scene for " + itemId);
           return renderToStaticMarkup(
-            createElement(WaterFilm, { description, phase, reduced: false }),
+            createElement(WaterFilm, { description, phase, reduced: false, itemId: withPlate ? itemId : undefined }),
           );
         };
       `,
@@ -50,13 +50,13 @@ function loadFilmRenderer(): (itemId: string, phase: "setup" | "solved") => stri
     platform: "node",
     format: "cjs",
     jsx: "automatic",
-    loader: { ".css": "empty", ".mp3": "empty", ".webp": "empty" },
+    loader: { ".css": "empty", ".mp3": "empty", ".webp": "dataurl" },
     write: false,
     logLevel: "silent",
   });
   writeFileSync(out, result.outputFiles[0].text);
   const mod = createRequire(import.meta.url)(out) as {
-    render: (itemId: string, phase: "setup" | "solved") => string;
+    render: (itemId: string, phase: "setup" | "solved", withPlate?: boolean) => string;
   };
   return mod.render;
 }
@@ -91,6 +91,37 @@ describe("water film renders", () => {
           );
         }
       }
+    }
+  });
+
+  it("draws a plate image for the 26 aquatic items with plates", () => {
+    const plated = [
+      "watersheds:1", "watersheds:4", "watersheds:6", "watersheds:7",
+      "streams-wetlands:1", "streams-wetlands:4", "streams-wetlands:5",
+      "streams-wetlands:6", "streams-wetlands:7", "streams-wetlands:8",
+      "quality:4", "quality:5",
+      "macroinvertebrates:3", "macroinvertebrates:7",
+      "pollution-ogallala:5", "pollution-ogallala:6", "pollution-ogallala:7",
+      "monitoring-policy:6",
+    ];
+    assert.equal(plated.length, 18);
+    for (const suffix of plated) {
+      const id = `water-watershed:${suffix}`;
+      assert.ok(render(id, "setup", true).includes("<img"), `${id} draws its plate`);
+    }
+  });
+
+  it("keeps identification plates out of setup, shows them solved", () => {
+    // These plates picture the answer species/order, so setup
+    // must draw the answer-blind scene instead (rock re-review).
+    const idPlated = [
+      "macroinvertebrates:1", "macroinvertebrates:2", "macroinvertebrates:6",
+      "fish:1", "fish:2", "fish:3", "fish:4", "fish:5",
+    ];
+    for (const suffix of idPlated) {
+      const id = `water-watershed:${suffix}`;
+      assert.ok(!render(id, "setup", true).includes("<img"), `${id} setup hides its plate`);
+      assert.ok(render(id, "solved", true).includes("<img"), `${id} solved draws its plate`);
     }
   });
 

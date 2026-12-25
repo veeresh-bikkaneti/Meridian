@@ -47,24 +47,24 @@ type _SharedFitsMirrorOneLevel =
 const _sharedFitsMirrorOneLevel: _SharedFitsMirrorOneLevel = true;
 
 describe("water-watershed records", () => {
-  it("holds fourteen records, four / seven / three per band, in deal order", () => {
-    assert.equal(WATER_WATERSHED_RECORDS.length, 14);
+  it("holds seventy records (14 original + 56 aquatic), deal order starts with original slice", () => {
+    assert.equal(WATER_WATERSHED_RECORDS.length, 70);
     assert.deepEqual(
-      WATER_WATERSHED_RECORDS.map((r) => r.id),
+      WATER_WATERSHED_RECORDS.slice(0, 14).map((r) => r.id),
       [...WATER_WATERSHED_ITEM_IDS],
     );
     assert.equal(itemsForGroup("7-10").length, 4);
-    assert.equal(itemsForGroup("10-18").length, 7);
+    assert.equal(itemsForGroup("10-18").length, 63);
     assert.equal(itemsForGroup("18+").length, 3);
   });
 
-  it("covers all five topics in every band that needs them", () => {
+  it("covers original topics plus seven Envirothon topics", () => {
     const topics = new Set(
       WATER_WATERSHED_RECORDS.map((r) => r.id.split(":")[1]),
     );
     assert.deepEqual(
       [...topics].sort(),
-      ["detective", "readings", "stewardship", "stream-order", "watershed"],
+      ["detective","fish","macroinvertebrates","monitoring-policy","pollution-ogallala","quality","readings","stewardship","stream-order","streams-wetlands","watershed","watersheds"],
     );
   });
 
@@ -101,8 +101,10 @@ describe("water-watershed records", () => {
     }
   });
 
-  it("carries no biology, no year and no measurement in any child-read string", () => {
-    const banned = /\b(algae|bacteria|fish|insect|bug|microbe|organism|food web|wetland plant|macroinvertebrate)\b/i;
+  it("carries no year in any record; biology ban retained on the original 14 only (Envirothon scope covers the 56)", () => {
+    const banned = /\b20[2-9]\d\b/;
+    const biology = /algae|bacteria|fish|insect|bug|microbe|organism|food web|wetland plant|macroinvertebrate/i;
+    const originalIds = new Set(WATER_WATERSHED_ITEM_IDS);
     for (const record of WATER_WATERSHED_RECORDS) {
       const childRead = [
         record.why,
@@ -116,7 +118,37 @@ describe("water-watershed records", () => {
       }
       assert.doesNotMatch(record.why, /\d/, `${record.id} why has a digit`);
       assert.doesNotMatch(record.why, /20[2-9]\d/, `${record.id} why has a year`);
+      if (originalIds.has(record.id)) {
+        for (const text of childRead) {
+          assert.doesNotMatch(text, biology, `${record.id}: original slice keeps zero biology`);
+        }
+      }
     }
+  });
+
+  it("spreads correct answers across all four slots, none over 40 percent, correct longest in at most 40 percent", () => {
+    const aquatic = WATER_WATERSHED_RECORDS.slice(14);
+    assert.equal(aquatic.length, 56);
+    const slots = [0, 0, 0, 0];
+    let longest = 0;
+    for (const record of aquatic) {
+      slots[record.answer.choices.indexOf(record.answer.correct)] += 1;
+      if (record.answer.correct.length >= Math.max(...record.answer.choices.map((c) => c.length))) longest += 1;
+    }
+    for (const count of slots) {
+      assert.ok(count > 0, `slot counts ${slots}: no slot may be empty`);
+      assert.ok(count / aquatic.length <= 0.4, `slot counts ${slots}: no slot over 40 percent`);
+    }
+    assert.ok(longest / aquatic.length <= 0.4, `correct is longest in ${longest}/56, over 40 percent`);
+  });
+
+  it("gives every aquatic record a real, unique clue, never the placeholder", () => {
+    const aquatic = WATER_WATERSHED_RECORDS.slice(14);
+    for (const record of aquatic) {
+      assert.notEqual(record.why, "Field question. Choose carefully.", record.id);
+      assert.ok(record.why.length >= 40, `${record.id} clue too thin`);
+    }
+    assert.equal(new Set(aquatic.map((r) => r.why)).size, aquatic.length, "clues must be unique");
   });
 
   it("names no standard code and no educator sign-off", () => {
@@ -124,5 +156,20 @@ describe("water-watershed records", () => {
       assert.equal(record.standard, "UNVERIFIED");
       assert.equal(record.provenance, "UNVERIFIED");
     }
+  });
+
+  it("keeps the educator packet option order in sync with the records", async () => {
+    const { readFileSync } = await import("node:fs");
+    const packet = readFileSync(new URL("./EDUCATOR-PACKET.md", import.meta.url), "utf8");
+    const optionLines = packet.split("\n").filter((line) => line.startsWith("Options: "));
+    const aquatic = WATER_WATERSHED_RECORDS.slice(14);
+    assert.equal(optionLines.length, aquatic.length);
+    aquatic.forEach((record, index) => {
+      assert.equal(
+        optionLines[index],
+        `Options: ${record.answer.choices.join(" | ")}`,
+        `${record.id} packet options drifted from the record`,
+      );
+    });
   });
 });

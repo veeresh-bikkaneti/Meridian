@@ -36,6 +36,9 @@ const forestCruiserCaseConfig: SubjectCaseConfig = {
     if (!description) return null;
     return hasForestFilmPlate(item.id) ? <ForestFilm key={item.id} itemId={item.id} labelSetup={description.labelSetup} labelSolved={description.labelSolved} phase={phase} reduced={reduced} /> : <ClueScene key={item.id} description={description} phase={phase} reduced={reduced} />;
   },
+  // Both rounds live in the stage. onCorrect fires only after
+  // the follow-up height is right. The shell then sets the item
+  // done and does not ask that follow-up again.
   stage: (item, ctx) =>
     item.id === CLINOMETER_ITEM
       ? createElement(ClinometerStage, {
