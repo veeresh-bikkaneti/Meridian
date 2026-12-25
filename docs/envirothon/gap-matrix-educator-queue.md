@@ -2,19 +2,17 @@
 
 Status: **dark, UNVERIFIED, no flip.** Integrator-owned index; station
 dirs stay read-only here. Measured at main
-`fb99c5b925c34984065a31951b39c9b202b01d35` (2026-12-24), plus one
-read-only API note after that base: Water 70 merged dark in #970,
-merge `df96d08221d1dcf00386c714527dae9bb7ddb266` (2026-12-24
-15:53 CST). Counts below are [measured] from the audit at that base
-unless marked [inferred]. Refresh this index (new SHA stamp) whenever
-a station PR merges; never edit counts from memory.
+`df96d08221d1dcf00386c714527dae9bb7ddb266` (2026-12-24, Water 70
+merged dark in #970). Counts below are [measured] from the audit at
+that base unless marked [inferred]. Refresh this index (new SHA
+stamp) whenever a station PR merges; never edit counts from memory.
 
 ## Gap matrix
 
 | Station | Seat | Records | Lessons | Educator packet | Films | Plates | Top blocker |
 |---|---|---|---|---|---|---|---|
 | Soil | chrome | 70 | 7 sidecar, not schema-v1 shape | present, UNVERIFIED | pilot keyframe+VTT, no motion | 14 wired, ~40 owed | educator sign-off, schema migration, 7 films |
-| Water | firefox | 70 merged dark (#970) | 7, UI wiring integrator-owed | owed, UNVERIFIED | 6 scripts, script-only | 40 | educator packet + sign-off, films |
+| Water | firefox | 70 merged dark (#970) | 7, UI wiring integrator-owed | present/cut, UNVERIFIED, sign-off owed | 6 scripts, script-only | 40 | educator sign-off, films |
 | Forest | opera | 14 | none | none | external video unverified | present | 14→70, measurement ×2 sign |
 | Wildlife | edge | 14 | none | none | external video unverified | present | 14→70, ID ×2 sign |
 | Field Maps | — | 14 | none | none | none | present | relabel Field Skills; no schema-v1 identity |
@@ -41,7 +39,7 @@ station-specific].
 | Station | 100% queue | ×2 queue | Packet state | Flip gate |
 |---|---|---|---|---|
 | Soil | 70 | tagged in packet | cut, UNVERIFIED | queue zero + plates/films + schema migration |
-| Water | 70 | tagged in packet | owed | packet cut, then queue zero + films |
+| Water | 70 | tagged in packet | cut, UNVERIFIED | queue zero + films |
 | Forest | 14 now, 70 target | measurement items | none | 14→70 first |
 | Wildlife | 14 now, 70 target | ID items | none | 14→70 first |
 | Field Maps | 14 | tagged in packet | none | Field Skills relabel + schema identity |

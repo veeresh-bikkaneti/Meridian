@@ -18,6 +18,10 @@ Cure round 2 (rock nit 2026-12-24): FW-11.7 board card now links
 PR #964 (role ref) and branch chrome/envirothon-integration (work).
 Slice A (2026-12-24): gap matrix + educator queue index
 (`docs/envirothon/gap-matrix-educator-queue.md`), SHA-stamped
-fb99c5b9 + Water #970 merge note df96d082. Docs only, dark,
+df96d082 (Water #970 merged). Docs only, dark,
 UNVERIFIED, no flip. Slice B progression deferred pending fence
 amendment; circuit after mockup.
+Cure round (opera REQUEST CHANGES 2026-12-24): synced main df96d082
+merge-in; Water educator packet cells corrected to present/cut,
+UNVERIFIED, sign-off owed (packet landed in #970); FW-11.7 board
+card links #972. Still draft/dark, no flip, no merge.
