@@ -4,7 +4,7 @@
  * tier quizzes. Lazy component inside the Water folder with
  * injected ports; the shared shell hook is an integrator request
  * (FW-11.7), so this mounts in tests and, later, the shell.
- * Dark: never rendered in production while released is false.
+ * Dark: shell wiring is FW-11.7; released stays false until flip.
  */
 import { useMemo, useRef, useState } from "react";
 import {
@@ -26,7 +26,7 @@ export interface WaterLessonFlowProps {
   speechPort?: SpeechPort | null;
   films?: Record<string, LessonFilm | null>;
   reduced?: boolean;
-  /** Test-only mount starts at a lesson; production never mounts this. */
+  /** Starting lesson for the flow; defaults to lesson 1. */
   initialLessonId?: string;
 }
 
@@ -265,5 +265,3 @@ export function WaterLessonFlow(props: WaterLessonFlowProps): React.ReactElement
   );
 }
 
-/** Test-only mount export; production shell wiring is FW-11.7. */
-export const WaterLessonFlowTestMount = WaterLessonFlow;
