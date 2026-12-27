@@ -5402,14 +5402,16 @@
         "src/subjects/range/"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Range dir is created by the range seat in prompt 05; absent until then.",
+      "ownsNote": "Range dir is the range seat station. Still dark.",
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
       "prs": [],
       "issues": [],
-      "branches": [],
-      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/05-range-station.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "branches": [
+        "range/envirothon-range-beta"
+      ],
+      "evidence": "Dark Range station on range/envirothon-range-beta: 70 records, 7 lessons, 70 plates, film scripts only (motion owed), narration falls back to a local US voice. released stays false. educatorVerdict stays UNVERIFIED.",
       "v1": {
         "index": 94,
         "id": "envirothon-prompt-05-range",

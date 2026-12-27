@@ -167,3 +167,8 @@ standards posture (techniques, nearest content named),
 educator-review queue Q7-Q10. Updated [[us-education-curriculum]]
 and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md)
+
+## [2026-12-27] ingest | Range station
+
+Added the Range station snapshot and the entity page [[entities/range-station]]. The station is dark, with 7 lessons and 70 records. Films are still owed. (source: raw/envirothon-range/README.md)
+
