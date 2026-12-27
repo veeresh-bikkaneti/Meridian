@@ -147,7 +147,7 @@ export function recordAnswer(
   progress: TopicProgress,
   tier: LadderTier,
   correct: boolean,
-  options?: { entryTier?: boolean },
+  options?: { entryTier?: boolean; streakUnlock?: number },
 ): TopicProgress {
   if (!correct) return { ...progress, streak: 0, streakTier: tier };
   const recordable =
@@ -157,8 +157,12 @@ export function recordAnswer(
   // Master has no next tier: its 3-streak earns the Master stamp
   // itself, recorded append-only so a later miss never drops it.
   const earnedTier = TIER_ORDER[TIER_ORDER.indexOf(tier) + 1] ?? tier;
+  // A tier whose dealt pool is smaller than STREAK_UNLOCK (Soil
+  // field-ready deals 2) passes its pool size, so a perfect tier
+  // can always earn the next one — never an unreachable unlock.
+  const needed = Math.max(1, Math.min(STREAK_UNLOCK, options?.streakUnlock ?? STREAK_UNLOCK));
   const earned =
-    streak >= STREAK_UNLOCK && !progress.earnedUnlocks.includes(earnedTier)
+    streak >= needed && !progress.earnedUnlocks.includes(earnedTier)
       ? [...progress.earnedUnlocks, earnedTier]
       : progress.earnedUnlocks;
   return { ...progress, streak, streakTier: tier, earnedUnlocks: earned };

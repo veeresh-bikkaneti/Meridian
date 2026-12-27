@@ -7,7 +7,10 @@ import { SOIL_LAB_RECORDS } from "./items.ts";
 import { SOIL_LESSONS } from "./curriculum/topics.ts";
 import { SOIL_LESSON_RECORDS } from "./curriculum/lessons.ts";
 import { soilSchemaProblems, untaughtTermProblems, learnerTextProblems } from "./curriculum/coverage.ts";
-import { SOIL_DIAGRAMS } from "./lesson/diagrams.ts";
+import { SOIL_DIAGRAMS, diagramStepForSentence } from "./lesson/diagrams.ts";
+import { SOIL_LESSON_FILMS } from "./media/lesson-films.ts";
+import { soilFilmPreview } from "./media/pilot-transcript.ts";
+import { resetHistory } from "../../game/reset-history.ts";
 import { SOIL_FILM_MANIFEST } from "./media/lesson-films.ts";
 import { SOIL_PLATE_REUSE } from "./film/plate-map.ts";
 import { createEnvirothonProgressStore } from "../../platform/storage/envirothon-progress.ts";
@@ -33,8 +36,12 @@ describe("soil beta", () => {
     assert.equal(soilLabModule.released, false);
   });
 
-  it("AC-1 learner text carries no audit tags or raw URLs", () => {
-    const learner = JSON.stringify([SOIL_LAB_RECORDS.map((r) => [r.why, r.answer]), SOIL_LESSONS.map((l) => [l.story, l.demo, l.workedExample, l.guidedPractice])]);
+  it("AC-1 learner text carries no audit tags or raw URLs (teach + vocab included)", () => {
+    // One gate for every learner-facing lesson field — title,
+    // story, demo, teach, worked example, guided practice, covers
+    // labels and vocabulary — plus the record why/answer text.
+    assert.deepEqual(learnerTextProblems(SOIL_LESSONS, SOIL_LAB_RECORDS), []);
+    const learner = JSON.stringify(SOIL_LAB_RECORDS.map((r) => [r.why, r.answer]));
     assert.ok(!/https?:\/\//.test(learner));
     assert.ok(!/\[(High|Moderate|Low|Inferred|Tested)/.test(learner));
   });
@@ -79,10 +86,17 @@ describe("soil beta", () => {
     assert.ok(store.storageNotice());
   });
 
-  it("AC-3 films pending honestly, no fake descriptor", () => {
+  it("AC-3 films pending honestly, pilot preview wired, no fake descriptor", () => {
     assert.equal(SOIL_FILM_MANIFEST.length, 7);
     assert.ok(SOIL_FILM_MANIFEST.every((f) => f.status === "pending"));
     assert.ok(SOIL_LESSON_RECORDS.every((l) => l.film === undefined));
+    // The 24s pilot segment is shown as a preview for its topic
+    // only; every other topic has no preview and stays pending.
+    const preview = soilFilmPreview("soil:formation-horizons");
+    assert.ok(preview && preview.status === "segment" && preview.seconds === 24);
+    for (const lesson of SOIL_LESSONS)
+      if (lesson.topicId !== "soil:formation-horizons")
+        assert.equal(soilFilmPreview(lesson.topicId), null, lesson.topicId);
   });
 
   it("AC-4 narration: local voice only, manifest validation, sentences", () => {
@@ -144,7 +158,18 @@ describe("soil beta", () => {
       assert.equal(createHash("sha256").update(JSON.stringify(canon(lesson))).digest("hex"), row.contentHash, lesson.topicId);
     }
     assert.ok(sidecar.diagrams.length >= 7 && sidecar.films.length === 7);
-    for (const row of [...sidecar.diagrams, ...sidecar.films]) assert.match(row.contentHash, /^[a-f0-9]{64}$/);
+    // Recompute, never just shape-check: a diagram or film script
+    // changed after verification must fail here.
+    for (const [topicId, diagrams] of Object.entries(SOIL_DIAGRAMS))
+      for (const diagram of diagrams) {
+        const row = sidecar.diagrams.find((d: { id: string }) => d.id === diagram.id);
+        assert.equal(row.topicId, topicId, diagram.id);
+        assert.equal(createHash("sha256").update(JSON.stringify(canon(diagram))).digest("hex"), row.contentHash, diagram.id);
+      }
+    for (const film of SOIL_LESSON_FILMS) {
+      const row = sidecar.films.find((f: { topicId: string }) => f.topicId === `soil:${film.topicId}`);
+      assert.equal(createHash("sha256").update(JSON.stringify(canon(film))).digest("hex"), row.contentHash, film.topicId);
+    }
   });
 
   it("SABOTAGE: untaught concept, audit tag and answer leak are caught", () => {
@@ -158,5 +183,46 @@ describe("soil beta", () => {
     const untaughtTerm = SOIL_LESSONS.map((l) => l.topicId === "soil:erosion-conservation"
       ? { ...l, teach: l.teach.map((x) => x.replaceAll(/[Ss]heet erosion/g, "thin loss")) } : l);
     assert.ok(untaughtTermProblems(untaughtTerm).some((x) => x.includes("sheet erosion")));
+    const vocabTagged = SOIL_LESSONS.map((l, i) => i === 0
+      ? { ...l, vocabulary: l.vocabulary.map((v, j) => j === 0 ? { ...v, plain: "[High 1/1] secret" } : v) } : l);
+    assert.ok(learnerTextProblems(vocabTagged, SOIL_LAB_RECORDS).some((x) => x.includes("audit tag")),
+      "vocabulary is inside the learner-text gate");
+  });
+
+  it("AC-4 diagram step follows what the sentence teaches, not its position", () => {
+    const horizons = SOIL_DIAGRAMS["soil:formation-horizons"]![0]!;
+    assert.equal(
+      diagramStepForSentence("Rain carries tiny bits down, leaving a pale band in some soils.", horizons),
+      1,
+    );
+    assert.equal(
+      diagramStepForSentence("Solid bedrock is the bottom of the pit.", horizons),
+      4,
+    );
+    assert.equal(diagramStepForSentence("Welcome to the lesson, explorers!", horizons), undefined);
+    assert.equal(diagramStepForSentence(undefined, horizons), undefined);
+  });
+
+  it("AC-2 global reset clears the cached store; a later save never resurrects it", () => {
+    const backing = new Map<string, string>();
+    const backend = {
+      getItem: (k: string) => backing.get(k) ?? null,
+      setItem: (k: string, v: string) => { backing.set(k, v); },
+      removeItem: (k: string) => { backing.delete(k); },
+      get length() { return backing.size; },
+      key: (i: number) => [...backing.keys()][i] ?? null,
+    };
+    const store = createEnvirothonProgressStore(backend);
+    store.save("soil:texture-feel", completeLesson(emptyProgress(), 1000));
+    assert.ok(store.load("soil:texture-feel"));
+    // The real global Start-over reset, same page, same backend.
+    const result = resetHistory(backend, backend);
+    assert.ok(result.cleared.includes("preferences"), JSON.stringify(result));
+    assert.equal(backing.has("meridian.envirothon-progress.v1"), false);
+    assert.equal(store.load("soil:texture-feel"), null, "cache cleared with the key");
+    store.save("soil:erosion-conservation", completeLesson(emptyProgress(), 2000));
+    const reloaded = createEnvirothonProgressStore(backend);
+    assert.equal(reloaded.load("soil:texture-feel"), null, "cleared progress stays cleared");
+    assert.ok(reloaded.load("soil:erosion-conservation"), "new progress still saves");
   });
 });

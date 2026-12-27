@@ -67,8 +67,17 @@ export type SubjectCaseConfig = {
   /** The subject's answer lookup, keyed by item id. */
   answerFor: AnswerFor;
   /** Optional card shown above the question (Journals: the clip's
-   * caption text). Absent for every other subject: no change. */
-  lead?: (item: UnitItem, reduced: boolean) => ReactNode;
+   * caption text; Soil: the teach-first lesson). The band and a
+   * change callback ride along so a lesson lead can tell the shell
+   * its gate state changed. Absent: no change. */
+  lead?: (item: UnitItem, reduced: boolean, band: AgeGroup, onLeadChange: () => void) => ReactNode;
+  /** Teach-first gate: true blocks the quiz (scene, stage, clue and
+   * answer card hidden) until the lead reports completion through
+   * onLeadChange and this returns false. Absent: never blocked. */
+  quizGate?: (item: UnitItem, band: AgeGroup) => boolean;
+  /** Optional end-of-set line replacing "You solved all …" when
+   * locked tiers remain. Return null for the default line. */
+  endLine?: (band: AgeGroup) => string | null;
   /** Optional live scene above the clue card (Math pilot,
    * feat/clue-scene-pilot: a short drawn film for the item's clue).
    * Answer-blind by construction, like the detective host: the

@@ -74,3 +74,23 @@ Items 3-4: progression enforced in gameplay (locked tiers never
 deal; miss/reveal resets the streak; 3 consecutive first-try
 picks unlock) and a flipped-harness black-box spec plays the
 lesson at 390/768/1280. The flip itself is never committed.
+
+## Round-2 cure 2026-12-27 (rock required-fix 3, films)
+
+Pilot preview wired: SoilFilmPlayer (now lazy-loaded by the lesson
+panel) shows the 24s formation segment with WebVTT captions on by
+default, labelled a preview, plus the muted card loop (never under
+reduced motion). The manifest stays pending for all 7 — a preview
+is not a film.
+
+Full-film attempt, measured this round: the free Wan 2.2 space
+(authenticated, the one registered space) now completes — one
+texture-feel keyframe clip generated in ~40s: 832x480, 49 frames,
+2.04s, true motion verified from extracted frames (hand/ribbon
+move, characters consistent). At 2.04s per clip an 84s film needs
+~42 chained clips; 7 films need ~294 clips plus narration,
+captions, casting/ear QA per film, against an unknown ZeroGPU
+quota. That is a production run, not a cure-window task, and no
+slideshow/pan-zoom was shipped as a substitute. Films remain
+pending honestly until that run is scheduled; the route is proven
+and priced above.

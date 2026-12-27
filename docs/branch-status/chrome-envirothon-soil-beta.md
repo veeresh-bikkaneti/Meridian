@@ -1,3 +1,4 @@
 # chrome/envirothon-soil-beta
 FW-11.1 Soil beta, dark, UNVERIFIED. Base 192c8416. Films/plates/recorded narration pending; flip needs owner word + validator change.
 Chunk2 cure: storybook texture/pH plates + bespoke ph-nutrients plate, all plates 10-80KB; progression gated in gameplay (locked tiers never deal, miss/reveal resets streak, 3 consecutive first-try unlocks); flipped-harness blackbox spec (env-gated, flip never committed). Films still pending: no video tool in seat, free Wan quota exhausted, no slideshow fake.
+Round2 cure: quiz blocked until lesson (quizGate), pool-capped streak makes Master reachable 10-18, honest blocked-save note, latest-store lesson saves, global-reset cache sync, narration paused-seek + delayed-voice cancel, sticky synced diagram scene over plate, lazy film player with pilot preview wired, deterministic narration e2e stub, diagram/film hashes recomputed, curation formatting restored. Films: 7 full still pending, no fake.

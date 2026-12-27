@@ -100,7 +100,7 @@
  * records the solve (see onCorrect).
  */
 import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
-import type { AgeGroup, SubjectCaseConfig, SubjectProps, UnitItem } from "../kit/types.ts";
+import type { SubjectCaseConfig, SubjectProps } from "../kit/types.ts";
 import { getAgeGroup } from "@/game/age-profile";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { ClueCard } from "@/components/ui/clue-card";
@@ -131,6 +131,7 @@ import {
   recordUnitComplete,
 } from "./subject-progress";
 import { isBandComplete, nextCaseOutcome } from "./next-case";
+import { useQuizGate, useResultExtra } from "./use-case-outcome";
 import { BandStartOverControl } from "./BandStartOverControl";
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel";
 import { createVoice } from "../../platform/audio/browser-voice.ts";
@@ -165,7 +166,9 @@ export function SubjectCase({
   subjectId,
   itemsForGroup,
   answerFor,
-  lead,
+  lead: leadHook,
+  quizGate,
+  endLine,
   scene,
   resultExtra: resultExtraHook,
   loseReveal,
@@ -352,6 +355,13 @@ export function SubjectCase({
 
   const item = items[index] ?? null;
   const answer = item ? answerFor(item.id) : null;
+  const { quizBlocked, onLeadChange } = useQuizGate(quizGate, item, band);
+  // Bind band + gate callback into the lead hook once, so the
+  // render below keeps the plain lead(item, reduced) call shape.
+  const lead = leadHook
+    ? (leadItem: typeof item, leadReduced: boolean) =>
+        leadItem ? leadHook(leadItem, leadReduced, band, onLeadChange) : null
+    : undefined;
   // PT-2: the whole band solved (this solve finished the set,
   // unless the set was already complete at deal time — replay).
   // Read from the store at render, the same source nextCase
@@ -531,6 +541,7 @@ export function SubjectCase({
 
   const pick = (choice: string) => {
     if (solved || loseRevealed) return;
+    if (quizBlocked) return;
     if (choice === active.correct) {
       onCorrect();
     } else {
@@ -540,6 +551,7 @@ export function SubjectCase({
 
   const checkNumber = (value: number | null, raw: string) => {
     if (solved || loseRevealed) return;
+    if (quizBlocked) return;
     // A number entry carries its value; an unparseable typed answer
     // is wrong the same way a wrong pick is.
     if (value === null || active.value === undefined || value !== active.value) {
@@ -573,7 +585,7 @@ export function SubjectCase({
   // win). The lose reveal still replaces the stage, exactly as
   // it replaces the answer card.
   const stageNode =
-    stage && !loseRevealed
+    stage && !loseRevealed && !quizBlocked
       ? stage(item, {
           onCorrect: onStageCorrect,
           onWrong: onStageWrong,
@@ -615,22 +627,9 @@ export function SubjectCase({
   };
 
   const wrongCount = wrongKeysRef.current.size + stageWrongRef.current;
-  // Bind how the case ended into the resultExtra hook once, here,
-  // so the solved result and lose-reveal sections below render it
-  // through the plain post-solve call shape — the standing-text
-  // contract every subject's act 3 relies on — while the hook
-  // still receives the outcome: solved with the wrong count, or
-  // revealed after the second distinct wrong answer. A correct
-  // pick never sets loseRevealed, so the two sections each get
-  // their own kind. The drag-stage branch, which sits above both
-  // sections, calls the hook directly with its solved outcome.
-  const resultExtra = resultExtraHook
-    ? (extraItem: UnitItem, extraReduced: boolean, extraBand: AgeGroup) =>
-        resultExtraHook(extraItem, extraReduced, extraBand, {
-          kind: loseRevealed ? "revealed" : "solved",
-          wrongCount,
-        })
-    : undefined;
+  // Outcome binding lives in use-case-outcome.ts; the drag-stage
+  // branch below calls the hook directly with its solved outcome.
+  const resultExtra = useResultExtra(resultExtraHook, loseRevealed, wrongCount);
 
   return (
     <section
@@ -676,9 +675,10 @@ export function SubjectCase({
         <SetEndScreen
           title="You finished the set!"
           resultLine={
-            items.length === 1
+            endLine?.(band) ??
+            (items.length === 1
               ? `You solved the ${title} puzzle!`
-              : `You solved all ${items.length} ${title} puzzles!`
+              : `You solved all ${items.length} ${title} puzzles!`)
           }
           onPlayAgain={playAgain}
           backLabel={onSaveAndExit ? "Back to subjects" : "Back"}
@@ -710,7 +710,7 @@ export function SubjectCase({
         ) : null}
         {lead ? lead(item, reduced) : null}
         {sceneNode ? <div className="subject-scene-cap">{sceneNode}</div> : null}
-        {stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
+        {quizBlocked ? null : stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
         {stageNode ? (
           solved ? (
             <>
@@ -792,6 +792,11 @@ export function SubjectCase({
               ) : null}
               <EndOfFlowHome onHome={onExit} testId="home-button-end" variant="secondary" className="w-full rounded-xl" />
             </div>
+          </section>
+        ) : quizBlocked ? (
+          <section aria-label="Lesson first" className="loop-reveal mode-surface rounded-2xl border p-4"
+            data-testid={`${subjectId}-quiz-blocked`}>
+            <p className="mt-2 text-fg">📖 Finish the lesson above first — then this puzzle opens. Closing the lesson keeps it locked.</p>
           </section>
         ) : (
           <AnswerCard

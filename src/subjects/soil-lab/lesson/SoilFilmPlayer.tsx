@@ -18,6 +18,11 @@ import {
   soilLessonFilm,
 } from "../media/lesson-films.ts";
 import { SOIL_PLATE_ASSETS } from "../film/SoilFilm.tsx";
+import { PILOT_SEGMENT_LINES, soilFilmPreview } from "../media/pilot-transcript.ts";
+
+/** Public-media path under the app base (GitHub Pages subpath). */
+const mediaUrl = (path: string): string =>
+  `${import.meta.env.BASE_URL ?? "/"}${path.replace(/^\//, "")}`;
 
 const btn = {
   minWidth: 44, minHeight: 44, borderRadius: 999, border: "2px solid #7c4a21",
@@ -43,6 +48,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
 
   const poster = SOIL_PLATE_ASSETS[SOIL_FILM_KEYFRAME[film.topicId] ?? ""];
   const ready = Boolean(filmSrc && captionsSrc);
+  const preview = ready ? null : soilFilmPreview(`soil:${film.topicId}`);
   const transcript = [film.hook, film.story, film.demo, film.recap];
 
   const seek = (seconds: number) => {
@@ -110,6 +116,29 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
               </select>
             </label>
           </div>
+        </>
+      ) : preview ? (
+        <>
+          <p><strong>Preview:</strong> the first {preview.seconds} seconds of this
+            lesson film. The full film is still being made — this preview is
+            real motion from it, not the finished film.</p>
+          <video controls preload="none" poster={poster}
+            width={640} height={360} data-testid="soil-film-preview"
+            style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
+            <source src={mediaUrl(preview.filmSrc)} />
+            <track kind="captions" src={mediaUrl(preview.captionsSrc)} srcLang="en" label="English" default />
+          </video>
+          {!reduced ? (
+            <video autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
+              width={320} height={180}
+              style={{ width: "50%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
+              <source src={mediaUrl(preview.cardLoopSrc)} />
+            </video>
+          ) : null}
+          {PILOT_SEGMENT_LINES.map((line) => (
+            <p key={line.text}><strong>{line.speaker}:</strong> {line.text}</p>
+          ))}
+          <p>Chapters still to come: {SOIL_FILM_CHAPTERS.map((c) => c.label).join(" → ")}.</p>
         </>
       ) : (
         <>

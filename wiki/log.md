@@ -182,3 +182,12 @@ pending honestly. Updated [[entities/envirothon-soil]].
 ## [2026-12-27] update | Soil pilot film segment
 
 Formation-horizons pilot segment (24s true motion, narration, VTT) + card loop shipped dark on #975; full films pending. Updated [[entities/envirothon-soil]]. (source: raw/envirothon-soil/soil-beta-snapshot.md)
+
+## [2026-12-27] update | Soil round-2 cure
+
+Quiz blocked until lesson, Master reachable at 10-18, blocked-save
+honesty, stale-lesson overwrite and global-reset cache fixed,
+narration paused-seek/delayed-voice fixed, diagram scene + sync,
+pilot preview wired; 7 full films still pending honestly.
+Updated [[entities/envirothon-soil]].
+(source: raw/envirothon-soil/soil-beta-snapshot.md)

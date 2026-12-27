@@ -13,3 +13,10 @@ export const PILOT_SEGMENT = {
   captionsSrc: "/media/soil/formation-horizons-pilot-cut1.vtt",
   seconds: 24,
 } as const;
+
+/** Preview segment for a topic, or null: only formation-horizons
+ * has one today. A preview is never the full film — the manifest
+ * stays pending and the player labels it a preview. */
+export function soilFilmPreview(topicId: string): typeof PILOT_SEGMENT | null {
+  return topicId === PILOT_SEGMENT.topicId ? PILOT_SEGMENT : null;
+}

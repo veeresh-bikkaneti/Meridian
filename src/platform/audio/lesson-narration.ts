@@ -69,7 +69,7 @@ export function splitSentences(text: string): string[] {
   return sentences;
 }
 
-export type NarrationState = "idle" | "playing" | "paused" | "stopped" | "ended" | "unavailable";
+export type NarrationState = "idle" | "waiting" | "playing" | "paused" | "stopped" | "ended" | "unavailable";
 export interface NarrationHandle {
   play(fromSentence?: number): void; pause(): void; resume(): void; stop(): void;
   seek(sentence: number): void;
@@ -84,28 +84,46 @@ export function createLessonNarration(
   let current = 0;
   let paused = false;
   let started = false;
+  let seekedWhilePaused = false;
+  let pendingRetry: (() => void) | null = null;
   const synth = () => (typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null);
+  const cancelPending = () => {
+    if (!pendingRetry) return;
+    synth()?.removeEventListener?.("voiceschanged", pendingRetry);
+    pendingRetry = null;
+  };
   const speakFrom = (index: number) => {
     const s = synth();
     if (!s || !isSoundEnabled()) { onState("unavailable"); return; }
     const voice = pickLocalVoice(s.getVoices());
     if (!voice) {
-      // Voices often load late: wait once for voiceschanged.
+      // Voices often load late: wait for voiceschanged, but the
+      // wait is cancellable — Stop/Pause/unmount must never let a
+      // delayed voice start speaking afterwards.
       if (s.getVoices().length === 0) {
-        const retry = () => { s.removeEventListener?.("voiceschanged", retry); speakFrom(index); };
+        cancelPending();
+        const gen = generation;
+        started = true; paused = false; current = index;
+        const retry = () => {
+          cancelPending();
+          if (gen !== generation || paused || !started) return;
+          speakFrom(index);
+        };
+        pendingRetry = retry;
         s.addEventListener?.("voiceschanged", retry);
-        onState("unavailable");
+        onState("waiting");
         return;
       }
       onState("unavailable"); return;
     }
+    cancelPending();
     const gen = ++generation;
     // Settle the guard synchronously before cancel(): Chrome fires the
     // cancelled utterance's end event synchronously from cancel().
     s.cancel();
     claim?.release();
-    claim = claimVoice("soil-lesson-narration", () => { generation++; s.cancel(); onState("stopped"); }, { userInitiated: true });
-    current = index; paused = false; started = true;
+    claim = claimVoice("soil-lesson-narration", () => { generation++; cancelPending(); s.cancel(); onState("stopped"); }, { userInitiated: true });
+    current = index; paused = false; started = true; seekedWhilePaused = false;
     const speakNext = (i: number) => {
       if (gen !== generation) return;
       if (i >= sentences.length) { claim?.release(); started = false; onSentence(-1); onState("ended"); return; }
@@ -123,12 +141,31 @@ export function createLessonNarration(
   };
   return {
     play: (from = 0) => speakFrom(from),
-    pause: () => { if (!started || paused) return; synth()?.pause(); paused = true; onState("paused"); },
-    resume: () => { if (!started || !paused) return; paused = false; synth()?.resume(); onState("playing"); },
-    stop: () => { generation++; started = false; paused = false; synth()?.cancel(); claim?.release(); onSentence(-1); onState("stopped"); },
+    pause: () => {
+      if (!started || paused) return;
+      cancelPending();
+      synth()?.pause(); paused = true; onState("paused");
+    },
+    resume: () => {
+      if (!started || !paused) return;
+      paused = false;
+      // A seek while paused moved the highlight only; the engine
+      // still holds the old utterance, so speak the selected
+      // sentence fresh instead of resuming the previous one.
+      if (seekedWhilePaused) { seekedWhilePaused = false; speakFrom(current); return; }
+      synth()?.resume(); onState("playing");
+    },
+    stop: () => {
+      generation++; cancelPending();
+      started = false; paused = false; seekedWhilePaused = false;
+      synth()?.cancel(); claim?.release(); onSentence(-1); onState("stopped");
+    },
     seek: (sentence) => {
       const target = Math.max(0, Math.min(sentence, sentences.length - 1));
-      if (paused) { current = target; onSentence(target); onState("paused"); return; }
+      if (paused) {
+        current = target; seekedWhilePaused = true;
+        onSentence(target); onState("paused"); return;
+      }
       speakFrom(target);
     },
   };

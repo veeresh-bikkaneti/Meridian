@@ -97,8 +97,10 @@ export function learnerTextProblems(
 ): string[] {
   const problems: string[] = [];
   for (const lesson of lessons) {
-    const all = [lesson.story, lesson.demo, ...lesson.teach, lesson.workedExample,
-      lesson.guidedPractice.prompt, lesson.guidedPractice.hint].join(" ");
+    const all = [lesson.title, lesson.story, lesson.demo, ...lesson.teach, lesson.workedExample,
+      lesson.guidedPractice.prompt, lesson.guidedPractice.hint, lesson.guidedPractice.answer,
+      ...lesson.covers.map((c) => c.label),
+      ...lesson.vocabulary.flatMap((v) => [v.term, v.plain])].join(" ");
     if (/https?:\/\//.test(all)) problems.push(`${lesson.topicId}: raw URL in learner text`);
     if (/\[(High|Moderate|Low|Inferred|Tested)/.test(all)) problems.push(`${lesson.topicId}: audit tag in learner text`);
     const examples = `${lesson.workedExample} ${lesson.guidedPractice.prompt}`.toLowerCase();

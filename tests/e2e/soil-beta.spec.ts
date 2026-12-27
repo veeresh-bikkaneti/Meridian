@@ -21,9 +21,12 @@ test("soil beta is unreachable in the shipped dark build", async ({ page, contex
  * SOIL_FLIPPED_HARNESS=1 so the shipped dark build's CI run skips
  * it; run it after building with the flip applied locally:
  *   SOIL_FLIPPED_HARNESS=1 npx playwright test --project=soil-beta
- * Covers lesson, keyboard, narration, diagram under reduced
- * motion, gated dealing, streak reset on lose reveal, and
- * persistence across reload at 390/768/1280. */
+ * Covers quiz blocked before the lesson, keyboard, deterministic
+ * stubbed narration (listen/pause/seek/resume/stop), diagram under
+ * reduced motion, gated dealing, streak reset on lose reveal, and
+ * persistence across reload at 390/768/1280. Master reachability
+ * and the global-reset cache are proved in gameplay/beta unit
+ * tests (a full Master walk is 39 answers — too long for e2e). */
 const FLIPPED = process.env.SOIL_FLIPPED_HARNESS === "1";
 
 for (const viewport of [
@@ -36,6 +39,25 @@ for (const viewport of [
     test.setTimeout(120_000);
     await serveBuiltArtifact(context);
     await context.addInitScript(() => {
+      // Deterministic local voice: narration must prove itself,
+      // never pass on "no voice available".
+      const spoken: string[] = [];
+      (window as unknown as { __spoken: string[] }).__spoken = spoken;
+      class StubUtterance {
+        lang = ""; rate = 1; pitch = 1; voice: unknown = null;
+        onend: (() => void) | null = null;
+        onerror: (() => void) | null = null;
+        constructor(public text: string) {}
+      }
+      (window as unknown as { SpeechSynthesisUtterance: unknown }).SpeechSynthesisUtterance = StubUtterance;
+      Object.defineProperty(window, "speechSynthesis", {
+        value: {
+          getVoices: () => [{ name: "Stub Local", lang: "en-US", localService: true }],
+          speak: (u: StubUtterance) => { spoken.push(u.text); },
+          pause: () => {}, resume: () => {}, cancel: () => {},
+          addEventListener: () => {}, removeEventListener: () => {},
+        },
+      });
       window.localStorage.setItem(
         "meridian.ageProfile.v1",
         JSON.stringify({
@@ -65,12 +87,35 @@ for (const viewport of [
     // Gated dealing: fresh 10-18 progress deals explorer entry tier.
     await expect(soilCase).toHaveAttribute("data-item", "soil-lab:profile:subsoil");
 
+    // Quiz blocked until the lesson is done: no answer card, no
+    // answer buttons, a locked notice instead.
+    await expect(page.getByTestId("soil-lab-quiz-blocked")).toBeVisible();
+    await expect(page.getByTestId("soil-lab-answer-card")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Layer B" })).toHaveCount(0);
+    // Closing the lesson does not open the quiz.
+    await page.getByRole("button", { name: "Close lesson (puzzle stays locked)" }).click();
+    await expect(page.getByTestId("soil-lab-quiz-blocked")).toBeVisible();
+    await expect(page.getByTestId("soil-lab-answer-card")).toHaveCount(0);
+    await page.getByRole("button", { name: /Learn first:/ }).click();
+
     // Lesson first: covers, diagram (reduced motion = full static
-    // scene), narration controls.
+    // scene), narration controls with the deterministic stub voice.
     await expect(page.getByRole("heading", { name: "What this lesson covers" })).toBeVisible();
     await expect(page.getByText(/Step \d+ of \d+:/)).toBeVisible();
     await page.getByRole("button", { name: "▶ Listen" }).click();
-    await expect(page.getByText(/Listening…|No on-device voice is available/)).toBeVisible();
+    await expect(page.getByText("Listening…")).toBeVisible();
+    await page.getByRole("button", { name: "⏸ Pause" }).click();
+    await expect(page.getByText("Paused.")).toBeVisible();
+    await page.getByRole("button", { name: "Sentence →" }).click();
+    await page.getByRole("button", { name: "▶ Resume" }).click();
+    await expect(page.getByText("Listening…")).toBeVisible();
+    const spoken = await page.evaluate(
+      () => (window as unknown as { __spoken: string[] }).__spoken,
+    );
+    expect(spoken.length).toBeGreaterThanOrEqual(2);
+    expect(spoken[1]).not.toBe(spoken[0]);
+    await page.getByRole("button", { name: "⏹ Stop" }).click();
+    await expect(page.getByText("Listening…")).toHaveCount(0);
 
     // Keyboard: focus the lesson-complete button and press Enter.
     const lessonDone = page.getByRole("button", { name: "✅ I read the lesson" });
@@ -79,6 +124,8 @@ for (const viewport of [
     await page.keyboard.press("Enter");
     await expect(page.getByRole("button", { name: "✅ Lesson done" })).toBeDisabled();
     await page.getByRole("button", { name: "Back to questions" }).click();
+    await expect(page.getByTestId("soil-lab-quiz-blocked")).toHaveCount(0);
+    await expect(page.getByTestId("soil-lab-answer-card")).toBeVisible();
 
     // First-try solve extends the streak.
     await page.getByTestId("soil-lab-answer-card").getByRole("button", { name: "Layer B" }).click();

@@ -472,6 +472,8 @@ export function soilDealOrder(records: readonly SubjectItem[]): SubjectItem[] {
     TOPIC_ORDER.indexOf(a.topicId ?? "") - TOPIC_ORDER.indexOf(b.topicId ?? "") ||
     TIER_ORDER.indexOf(a.tier ?? "") - TIER_ORDER.indexOf(b.tier ?? ""));
 }
+/** Roster projection for coverage tests only — gameplay deals
+ * through gatedItemsForGroup (gameplay.ts), never this list. */
 export function itemsForGroup(group: AgeGroup): UnitItem[] {
   return soilDealOrder(SOIL_LAB_RECORDS.filter((r) => r.group === group)).map(toUnitItem);
 }

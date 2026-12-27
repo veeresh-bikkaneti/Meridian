@@ -49,10 +49,7 @@
               "sourceId": "detective-core/pair-art-sheets-and-endings",
               "slug": "pair-art-sheets-and-endings",
               "title": "New drawings of Holmes & Watson, and how each case ends",
-              "records": [
-                741,
-                913
-              ],
+              "records": [741, 913],
               "carriedStatus": "in-progress",
               "phase": "Painted pair on every screen, being checked",
               "lineOverride": "Painted pair on every screen, being checked"
@@ -110,7 +107,7 @@
             {
               "sourceId": "detective-core/age-groups-7-10-10-18-18-in-code",
               "slug": "age-groups-7-10-10-18-18-in-code",
-              "title": "Capitals games for ages 7\u201310, 10\u201318 and grown-ups",
+              "title": "Capitals games for ages 7–10, 10–18 and grown-ups",
               "records": [
                 393,
                 414
@@ -190,7 +187,7 @@
             {
               "sourceId": "math/number-strand-spec",
               "slug": "number-strand-spec",
-              "title": "Number games \u2014 counting, ordering and patterns",
+              "title": "Number games — counting, ordering and patterns",
               "records": [
                 395
               ],
@@ -199,7 +196,7 @@
             {
               "sourceId": "math/applied-strand-spec",
               "slug": "applied-strand-spec",
-              "title": "Everyday maths games \u2014 measuring, money and time",
+              "title": "Everyday maths games — measuring, money and time",
               "records": [
                 405
               ],
@@ -231,7 +228,7 @@
             {
               "sourceId": "math/mental-math-tricks",
               "slug": "mental-math-tricks",
-              "title": "Mental Math tricks \u2014 clever shortcuts for sums",
+              "title": "Mental Math tricks — clever shortcuts for sums",
               "records": [],
               "carriedStatus": "in-progress",
               "lineOverride": "Coming soon"
@@ -241,13 +238,13 @@
         {
           "id": "science",
           "name": "Physics & Chemistry",
-          "promise": "Predict first \u2014 then see what really happens.",
+          "promise": "Predict first — then see what really happens.",
           "anim": "flask",
           "stories": [
             {
               "sourceId": "physics-and-chemistry/physics-spec",
               "slug": "physics-spec",
-              "title": "Physics games \u2014 how things move, fall and roll",
+              "title": "Physics games — how things move, fall and roll",
               "records": [
                 398
               ],
@@ -256,7 +253,7 @@
             {
               "sourceId": "physics-and-chemistry/chemistry-spec",
               "slug": "chemistry-spec",
-              "title": "Chemistry games \u2014 what things are made of",
+              "title": "Chemistry games — what things are made of",
               "records": [
                 400
               ],
@@ -282,7 +279,7 @@
             {
               "sourceId": "physics-and-chemistry/predict-and-see-scene-engine-code",
               "slug": "predict-and-see-scene-engine",
-              "title": "Predict-and-see scenes \u2014 guess first, then watch",
+              "title": "Predict-and-see scenes — guess first, then watch",
               "records": [],
               "carriedStatus": "not-started"
             },
@@ -303,10 +300,8 @@
             {
               "sourceId": "physics-and-chemistry/soil-lab",
               "slug": "soil-lab",
-              "title": "Soil Lab \u2014 a hands-on soil game for the nature competition",
-              "records": [
-                975
-              ],
+              "title": "Soil Lab — a hands-on soil game for the nature competition",
+              "records": [975],
               "carriedStatus": "in-progress",
               "lineOverride": "Coming soon"
             }
@@ -321,7 +316,7 @@
             {
               "sourceId": "social-studies-and-gk/social-studies-economics-civics-spec",
               "slug": "social-studies-economics-civics-spec",
-              "title": "Social studies games \u2014 people, places and how communities work",
+              "title": "Social studies games — people, places and how communities work",
               "records": [
                 397
               ],
@@ -370,7 +365,7 @@
             {
               "sourceId": "progress/your-progress-dashboard",
               "slug": "your-progress-dashboard",
-              "title": "Your progress dashboard \u2014 see what you have solved",
+              "title": "Your progress dashboard — see what you have solved",
               "records": [
                 697,
                 698,
@@ -396,7 +391,7 @@
             {
               "sourceId": "journals/7-journal-specs-people-and-places-technology-ww2-monuments-world-wars-modern-world-great-leaders-freedom-fighters",
               "slug": "7-journal-specs-people-and-places-technology-ww2-monuments-world-wars-modern-world-great-leaders-freedom-fighters",
-              "title": "Seven story collections \u2014 people and places, inventions, monuments, great leaders and freedom fighters",
+              "title": "Seven story collections — people and places, inventions, monuments, great leaders and freedom fighters",
               "records": [
                 402,
                 401,
@@ -453,13 +448,13 @@
         {
           "id": "voice",
           "name": "Voices & Sound",
-          "promise": "One clear voice at a time \u2014 never talking over.",
+          "promise": "One clear voice at a time — never talking over.",
           "anim": "mic",
           "stories": [
             {
               "sourceId": "audio-and-clips/shared-voice-channel-one-speaker-at-a-time",
               "slug": "shared-voice-channel-one-speaker-at-a-time",
-              "title": "One clear voice at a time \u2014 voices never talk over each other",
+              "title": "One clear voice at a time — voices never talk over each other",
               "records": [
                 430
               ],
@@ -498,7 +493,7 @@
             {
               "sourceId": "nature-competition/forest-cruiser",
               "slug": "forest-cruiser",
-              "title": "Forest Cruiser \u2014 measure trees and forests for the nature competition",
+              "title": "Forest Cruiser — measure trees and forests for the nature competition",
               "records": [],
               "carriedStatus": "in-progress",
               "lineOverride": "Coming soon"
@@ -506,7 +501,7 @@
             {
               "sourceId": "nature-competition/field-instruments-and-maps",
               "slug": "field-instruments-and-maps",
-              "title": "Field Instruments and Maps \u2014 read maps and use field tools",
+              "title": "Field Instruments and Maps — read maps and use field tools",
               "records": [],
               "carriedStatus": "in-progress",
               "lineOverride": "Coming soon"
@@ -514,7 +509,7 @@
             {
               "sourceId": "nature-competition/water-and-watershed",
               "slug": "water-and-watershed",
-              "title": "Water and Watershed \u2014 follow how rain flows across land",
+              "title": "Water and Watershed — follow how rain flows across land",
               "records": [],
               "carriedStatus": "in-progress",
               "lineOverride": "Coming soon"
@@ -522,7 +517,7 @@
             {
               "sourceId": "nature-competition/wildlife",
               "slug": "wildlife",
-              "title": "Wildlife \u2014 a hands-on game about animals and where they live",
+              "title": "Wildlife — a hands-on game about animals and where they live",
               "records": [],
               "carriedStatus": "not-started"
             }
@@ -537,7 +532,7 @@
             {
               "sourceId": "home/map-games-card",
               "slug": "map-games-on-the-home-page",
-              "title": "Map Games on the home page \u2014 one card that opens every map game",
+              "title": "Map Games on the home page — one card that opens every map game",
               "records": [
                 718,
                 721
@@ -557,7 +552,7 @@
             {
               "sourceId": "packs/pick-the-flag",
               "slug": "pick-the-flag-cards",
-              "title": "Pick the flag \u2014 the Capitals & Flags card game",
+              "title": "Pick the flag — the Capitals & Flags card game",
               "records": [
                 725
               ],
@@ -566,98 +561,78 @@
             {
               "sourceId": "play-test/geodetective-pointing",
               "slug": "geodetective-pointing-fix",
-              "title": "GeoDetective pointing fix \u2014 the pin lands where you tap and the direction matches the flat map",
-              "records": [
-                731
-              ],
+              "title": "GeoDetective pointing fix — the pin lands where you tap and the direction matches the flat map",
+              "records": [731],
               "carriedStatus": "done"
             },
             {
               "sourceId": "play-test/section-back-and-end",
               "slug": "back-to-section-and-end-screens",
               "title": "A way back to the section and a clear end screen in every game",
-              "records": [
-                733
-              ],
+              "records": [733],
               "carriedStatus": "done"
             },
             {
               "sourceId": "play-test/geography-under-map-games",
               "slug": "geography-under-map-games",
-              "title": "All geography under Map Games \u2014 Pick the flag and Capitals & Flags as their own cards",
-              "records": [
-                732
-              ],
+              "title": "All geography under Map Games — Pick the flag and Capitals & Flags as their own cards",
+              "records": [732],
               "carriedStatus": "done"
             },
             {
               "sourceId": "play-test/overlay-rule",
               "slug": "one-prompt-at-a-time",
               "title": "One welcome prompt at a time, and pop-ups that never cover headings or controls",
-              "records": [
-                734
-              ],
+              "records": [734],
               "carriedStatus": "done"
             },
             {
               "sourceId": "play-test/pt2-tidy-up",
               "slug": "shared-fit-check-and-behaviour-tests",
-              "title": "Tidy up \u2014 one shared Fit-note check and behaviour tests for the section back link",
-              "records": [
-                746
-              ],
+              "title": "Tidy up — one shared Fit-note check and behaviour tests for the section back link",
+              "records": [746],
               "carriedStatus": "not-started"
             },
             {
               "sourceId": "play-test/bench-cups",
               "slug": "bench-cups-left-on-the-bench",
-              "title": "One mug each while seated, no cups left on the bench \u2014 Holmes never looks like he is carrying two mugs",
-              "records": [
-                738
-              ],
+              "title": "One mug each while seated, no cups left on the bench — Holmes never looks like he is carrying two mugs",
+              "records": [738],
               "carriedStatus": "done"
             },
             {
               "sourceId": "play-test/nav-mega-menu",
               "slug": "every-game-under-one-play-menu",
               "title": "Every game and puzzle under one PLAY menu in the header, with grown-up links grouped together",
-              "records": [
-                739
-              ],
+              "records": [739],
               "carriedStatus": "in-progress"
             },
             {
               "sourceId": "play-test/extra-clue-after-hard-cases",
               "slug": "extra-clue-after-hard-cases",
-              "title": "Pity Clues \u2014 Watson offers an extra clue card after two lost cases, never auto-solve",
-              "records": [
-                743
-              ],
+              "title": "Pity Clues — Watson offers an extra clue card after two lost cases, never auto-solve",
+              "records": [743],
               "carriedStatus": "in-progress"
             },
             {
               "sourceId": "play-test/pity-narrow-the-field",
               "slug": "pity-narrow-the-field",
-              "title": "Narrow the field \u2014 after two misses, an optional hint shows where the answer could be in every game and subject, never the answer itself (highest priority)",
+              "title": "Narrow the field — after two misses, an optional hint shows where the answer could be in every game and subject, never the answer itself (highest priority)",
               "records": [],
               "carriedStatus": "not-started"
             },
             {
               "sourceId": "play-test/detective-live-e2e-fixes",
               "slug": "detective-live-e2e-fixes",
-              "title": "GeoDetective live-play fixes \u2014 honest clue copy, steadier map tiles, a visible Listen cue, no false search miss, no speech backlog",
-              "records": [
-                745
-              ],
+              "title": "GeoDetective live-play fixes — honest clue copy, steadier map tiles, a visible Listen cue, no false search miss, no speech backlog",
+              "records": [745],
               "carriedStatus": "in-progress"
             },
             {
               "sourceId": "play-test/blackbox-nav-shell",
               "slug": "live-check-fixes-age-start-over-banner",
-              "title": "Live-check fixes \u2014 age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
-              "records": [
-                747
-              ],
+              "title": "Live-check fixes — age band reads the same everywhere, Start over is fully fresh, update banner never covers the page, boards load with skeleton cards",
+              "records": [747],
               "carriedStatus": "in-progress"
             }
           ]

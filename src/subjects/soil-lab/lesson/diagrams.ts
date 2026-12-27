@@ -49,3 +49,31 @@ export const SOIL_DIAGRAMS: Record<string, SoilDiagramData[]> = {
     { from: "Check ratings", to: "Auger one spot", label: "field-check the map", explanation: "A field check at the exact spot beats the county-scale map." },
   ]}],
 };
+
+const STOP = new Set(["the", "and", "with", "into", "from", "that", "this", "soil", "water", "then", "than", "over", "under", "each", "more", "most", "some", "what", "when", "where", "which", "while", "about", "after", "before", "because", "through", "between", "their", "there", "these", "those", "would", "could", "should"]);
+const words = (text: string): Set<string> =>
+  new Set(text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/)
+    .filter((w) => w.length > 3 && !STOP.has(w)));
+
+/**
+ * Diagram step a narrated sentence actually teaches: best word
+ * overlap with the step's nodes/label/explanation, or undefined
+ * when the sentence teaches none of them (never a proportional
+ * guess across the whole lesson).
+ */
+export function diagramStepForSentence(
+  sentence: string | undefined,
+  data: SoilDiagramData | undefined,
+): number | undefined {
+  if (!sentence || !data) return undefined;
+  const said = words(sentence);
+  let best: number | undefined;
+  let bestScore = 0;
+  data.steps.forEach((step, i) => {
+    const taught = words(`${step.from} ${step.to} ${step.label} ${step.explanation}`);
+    let score = 0;
+    for (const w of said) if (taught.has(w)) score++;
+    if (score > bestScore) { bestScore = score; best = i; }
+  });
+  return bestScore >= 2 ? best : undefined;
+}

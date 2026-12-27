@@ -2,7 +2,12 @@
  * progress. Strict parse at the boundary; corrupt entries drop one by
  * one, valid neighbours survive; blocked/quota storage keeps the
  * session playable in memory and reports `storageNotice`. On-device
- * only: canonical topicIds + progress values, no identity fields. */
+ * only: canonical topicIds + progress values, no identity fields.
+ * The cache re-reads the backing key whenever it changes under us,
+ * so the global Start-over reset (which removes the key in the
+ * same page) can never be undone by a later save resurrecting the
+ * cleared progress; the browser singleton also drops its cache on
+ * the history-reset event. */
 import { z } from "zod";
 import {
   ENVIROTHON_PROGRESS_KEY,
@@ -35,42 +40,54 @@ export interface EnvirothonProgressStore extends ProgressPort {
 export function createEnvirothonProgressStore(backend?: StorageBackend): EnvirothonProgressStore {
   let memory: Record<string, TopicProgress> = {};
   let notice = false;
-  let loaded = false;
-  const loadAll = (): Record<string, TopicProgress> => {
-    if (loaded) return memory;
-    loaded = true;
+  let lastRaw: string | null | undefined; // undefined = never read
+  const parse = (raw: string | null): Record<string, TopicProgress> => {
+    const next: Record<string, TopicProgress> = {};
+    if (!raw) return next;
+    const parsed = StoreSchema.safeParse(JSON.parse(raw));
+    if (!parsed.success) { notice = true; return next; }
+    for (const [topicId, value] of Object.entries(parsed.data)) {
+      // One unknown station entry drops alone; neighbours survive.
+      if (!TOPIC_ID.test(topicId)) { notice = true; continue; }
+      const entry = TopicProgressSchema.safeParse(value);
+      if (entry.success) next[topicId] = entry.data;
+      else notice = true;
+    }
+    return next;
+  };
+  // Sync with the backing key before every read/write: an external
+  // removal (global reset) or write replaces the cache wholesale.
+  // Blocked storage keeps the in-memory session and says so.
+  const sync = (): Record<string, TopicProgress> => {
     if (!backend) return memory;
     try {
       const raw = backend.getItem(ENVIROTHON_PROGRESS_KEY);
-      if (!raw) return memory;
-      const parsed = StoreSchema.safeParse(JSON.parse(raw));
-      if (!parsed.success) { notice = true; return memory; }
-      for (const [topicId, value] of Object.entries(parsed.data)) {
-        // One unknown station entry drops alone; neighbours survive.
-        if (!TOPIC_ID.test(topicId)) { notice = true; continue; }
-        const entry = TopicProgressSchema.safeParse(value);
-        if (entry.success) memory[topicId] = entry.data;
-        else notice = true;
+      if (raw !== lastRaw) {
+        lastRaw = raw;
+        memory = parse(raw);
       }
     } catch { notice = true; }
     return memory;
   };
   const persist = () => {
     if (!backend) { notice = true; return; }
-    try { backend.setItem(ENVIROTHON_PROGRESS_KEY, JSON.stringify(memory)); }
-    catch { notice = true; }
+    try {
+      const raw = JSON.stringify(memory);
+      backend.setItem(ENVIROTHON_PROGRESS_KEY, raw);
+      lastRaw = raw;
+    } catch { notice = true; }
   };
   return {
-    load: (topicId) => loadAll()[topicId] ?? null,
-    save: (topicId, progress) => { loadAll(); memory = { ...memory, [topicId]: progress }; persist(); },
+    load: (topicId) => sync()[topicId] ?? null,
+    save: (topicId, progress) => { sync(); memory = { ...memory, [topicId]: progress }; persist(); },
     storageNotice: () => notice,
     clearStation: (station) => {
-      loadAll();
+      sync();
       memory = Object.fromEntries(Object.entries(memory).filter(([id]) => !id.startsWith(`${station}:`)));
       persist();
     },
     clearAll: () => {
-      memory = {}; loaded = true;
+      memory = {}; lastRaw = null;
       if (!backend) return;
       try { backend.removeItem(ENVIROTHON_PROGRESS_KEY); } catch { notice = true; }
     },
@@ -86,5 +103,10 @@ export function browserEnvirothonProgressStore(): EnvirothonProgressStore {
   let backend: StorageBackend | undefined;
   try { backend = window.localStorage; } catch { backend = undefined; }
   browserStore = createEnvirothonProgressStore(backend);
+  // Global Start-over: drop the cached progress with the key, in
+  // the same page, so nothing cleared can be written back.
+  try {
+    window.addEventListener("meridian:history-reset", () => browserStore?.clearAll());
+  } catch { /* no window: the backing-key sync still guards saves */ }
   return browserStore;
 }
