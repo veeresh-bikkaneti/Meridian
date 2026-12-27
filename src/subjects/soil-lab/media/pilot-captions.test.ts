@@ -5,7 +5,7 @@ import { PILOT_SEGMENT, PILOT_SEGMENT_LINES } from "./pilot-transcript.ts";
 
 describe("soil pilot segment captions", () => {
   it("WebVTT matches transcript word for word", () => {
-    const vtt = readFileSync("public/media/soil/formation-horizons-pilot-cut3.vtt", "utf8");
+    const vtt = readFileSync("public/media/soil/formation-horizons-pilot-cut4.vtt", "utf8");
     const spoken = vtt.split("\n").filter((l) => /^(CHILD|EXPERT):/.test(l))
       .map((l) => l.replace(/^(CHILD|EXPERT): /, "")).join(" ");
     assert.equal(spoken, PILOT_SEGMENT_LINES.map((l) => l.text).join(" "));

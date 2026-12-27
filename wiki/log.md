@@ -199,3 +199,7 @@ Formation-horizons pilot cut2 (52s true motion, captions attached, exact transcr
 ## [2026-12-27] update | Soil pilot film cut3
 
 Formation-horizons pilot cut3 (79s full-length preview, rain/roots + water-travel segments muxed, captions word-for-word, chapters/pauses/speeds in preview player) + 6 topic generation briefs shipped dark on #975; manifest pending panel + human ear. Updated [[entities/envirothon-soil]]. (source: raw/envirothon-soil/soil-beta-snapshot.md)
+
+## [2026-12-27] update | Soil pilot film cut4
+
+Formation-horizons pilot cut4 (79s preview, defect segments re-rendered clean, narration/captions unchanged) shipped dark on #975; manifest pending panel + human ear. Updated [[entities/envirothon-soil]]. (source: raw/envirothon-soil/soil-beta-snapshot.md)

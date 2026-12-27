@@ -115,3 +115,11 @@ retimed word-for-word (test), chapters/pauses/speeds wired in
 preview player. Still preview, manifest pending: panel + human ear
 owed; boy water line transcribed by local vosk ("So the bands are a
 story water wrote?") — ear must confirm exact words. No music.
+
+## Cut 4 2026-12-27 (Liz: cut3 needs fixing, re-render defects first)
+79s preview shipped dark: rain/roots segment (mouth open, giant
+worm, melted faces) and water-travel segment (boy cropped, melted
+close-up) replaced with re-rendered clean segments (mouths closed,
+clean faces/fingers, small worm, both in frame); narration audio,
+captions, transcript, chapters/pauses unchanged. 854x480, ~1.09MB,
+faststart. Still preview, manifest pending panel + human ear. No music.

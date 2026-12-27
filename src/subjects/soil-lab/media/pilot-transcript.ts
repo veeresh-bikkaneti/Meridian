@@ -1,5 +1,5 @@
 /** Pilot segment transcript — must match the shipped WebVTT word for
- * word (proved in pilot-captions.test.ts). Cut 3 (hook+story+rain/roots+demo+water-travel+recap+closing,
+ * word (proved in pilot-captions.test.ts). Cut 4 (hook+story+rain/roots+demo+water-travel+recap+closing,
  * 79s). Full length, still a preview: manifest stays pending until
  * panel + human ear pass. */
 export const PILOT_SEGMENT_LINES = [
@@ -18,9 +18,9 @@ export const PILOT_SEGMENT_LINES = [
 export const PILOT_SEGMENT = {
   topicId: "soil:formation-horizons",
   status: "segment",
-  filmSrc: "/media/soil/formation-horizons-pilot-cut3.mp4",
+  filmSrc: "/media/soil/formation-horizons-pilot-cut4.mp4",
   cardLoopSrc: "/media/soil/formation-horizons-card-loop-cut1.mp4",
-  captionsSrc: "/media/soil/formation-horizons-pilot-cut3.vtt",
+  captionsSrc: "/media/soil/formation-horizons-pilot-cut4.vtt",
   seconds: 79,
 } as const;
 
@@ -31,7 +31,7 @@ export function soilFilmPreview(topicId: string): typeof PILOT_SEGMENT | null {
   return topicId === PILOT_SEGMENT.topicId ? PILOT_SEGMENT : null;
 }
 
-/** Cut-3-aligned chapters/pauses (generic template timings land
+/** Cut-4-aligned chapters/pauses (generic template timings land
  * mid-sentence on this cut). */
 export const PILOT_CHAPTERS = [
   { label: "Wonder", startSeconds: 0 },
