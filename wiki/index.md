@@ -55,7 +55,3 @@ None yet. (source: raw/README.md)
 - [[why-learn-tiers]] — The 4-tier Why Learn structure and its
   collapse onto the current 3 age bands.
   (source: raw/us-education-curriculum/CURRICULUM-DESIGN.md)
-
-## Analyses
-
-None yet. (source: raw/README.md)
