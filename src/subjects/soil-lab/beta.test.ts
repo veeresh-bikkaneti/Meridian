@@ -7,11 +7,11 @@ import { SOIL_LAB_RECORDS } from "./items.ts";
 import { SOIL_LESSONS } from "./curriculum/topics.ts";
 import { SOIL_LESSON_RECORDS } from "./curriculum/lessons.ts";
 import { soilSchemaProblems, untaughtTermProblems, learnerTextProblems } from "./curriculum/coverage.ts";
-import { SOIL_DIAGRAMS } from "./lesson/diagrams.ts";
-import { SOIL_FILM_MANIFEST } from "./media/lesson-films.ts";
+import { SOIL_DIAGRAMS, diagramStepForSentence } from "./lesson/diagrams.ts";
+import { SOIL_FILM_MANIFEST, SOIL_LESSON_FILMS } from "./media/lesson-films.ts";
 import { SOIL_PLATE_REUSE } from "./film/plate-map.ts";
 import { createEnvirothonProgressStore } from "../../platform/storage/envirothon-progress.ts";
-import { pickLocalVoice, splitSentences, validNarrationManifest } from "../../platform/audio/lesson-narration.ts";
+import { createLessonNarration, pickLocalVoice, splitSentences, validNarrationManifest } from "../../platform/audio/lesson-narration.ts";
 import { completeLesson, emptyProgress, recordAnswer } from "../../game/envirothon/progression.ts";
 import soilLabModule from "./index.ts";
 import { itemsForGroup, soilDealOrder } from "./items.ts";
@@ -144,7 +144,71 @@ describe("soil beta", () => {
       assert.equal(createHash("sha256").update(JSON.stringify(canon(lesson))).digest("hex"), row.contentHash, lesson.topicId);
     }
     assert.ok(sidecar.diagrams.length >= 7 && sidecar.films.length === 7);
-    for (const row of [...sidecar.diagrams, ...sidecar.films]) assert.match(row.contentHash, /^[a-f0-9]{64}$/);
+    for (const row of sidecar.diagrams) {
+      const diagram = (SOIL_DIAGRAMS[row.topicId] ?? []).find((d) => d.id === row.id);
+      assert.ok(diagram, row.id);
+      assert.equal(createHash("sha256").update(JSON.stringify(canon(diagram))).digest("hex"), row.contentHash, row.id);
+    }
+    for (const row of sidecar.films) {
+      const film = SOIL_LESSON_FILMS.find((f) => `soil:${f.topicId}` === row.topicId);
+      assert.ok(film, row.topicId);
+      assert.equal(createHash("sha256").update(JSON.stringify(canon(film))).digest("hex"), row.contentHash, row.topicId);
+    }
+  });
+
+  it("AC-2 global Start over (key removed same page) is not resurrected by the cache", () => {
+    const backing = new Map<string, string>();
+    const backend = { getItem: (k: string) => backing.get(k) ?? null, setItem: (k: string, v: string) => { backing.set(k, v); }, removeItem: (k: string) => { backing.delete(k); } };
+    const store = createEnvirothonProgressStore(backend);
+    store.save("soil:texture-feel", completeLesson(emptyProgress(), 1));
+    backend.removeItem("meridian.envirothon-progress.v1"); // global reset, same page
+    assert.equal(store.load("soil:texture-feel"), null, "cleared progress stays cleared");
+    store.save("soil:erosion-conservation", completeLesson(emptyProgress(), 2));
+    const reloaded = createEnvirothonProgressStore(backend);
+    assert.equal(reloaded.load("soil:texture-feel"), null, "old topic not written back");
+    assert.ok(reloaded.load("soil:erosion-conservation"));
+  });
+
+  it("AC-4 narration: paused seek resumes at the seeked sentence; Stop cancels a pending voice retry", () => {
+    const spoken: string[] = [];
+    let voices: { name: string; lang: string; localService: boolean }[] = [];
+    const listeners = new Set<() => void>();
+    const synth = {
+      getVoices: () => voices,
+      speak: (u: { text: string }) => { spoken.push(u.text); },
+      cancel: () => {}, pause: () => {}, resume: () => {},
+      addEventListener: (_t: string, fn: () => void) => { listeners.add(fn); },
+      removeEventListener: (_t: string, fn: () => void) => { listeners.delete(fn); },
+    };
+    const g = globalThis as Record<string, unknown>;
+    const prevWindow = g.window; const prevUtterance = g.SpeechSynthesisUtterance;
+    g.window = { speechSynthesis: synth };
+    g.SpeechSynthesisUtterance = class { text: string; constructor(text: string) { this.text = text; } };
+    try {
+      const heard: number[] = [];
+      const narration = createLessonNarration(["One.", "Two.", "Three."], (i) => heard.push(i), () => {});
+      narration.play(0); // no voices yet: retry pending
+      narration.stop(); // must cancel the pending retry
+      voices = [{ name: "Local", lang: "en-US", localService: true }];
+      for (const fn of [...listeners]) fn();
+      assert.deepEqual(spoken, [], "voices loading after Stop speaks nothing");
+      narration.play(0);
+      assert.deepEqual(spoken, ["One."]);
+      narration.pause();
+      narration.seek(2);
+      narration.resume();
+      assert.equal(spoken.at(-1), "Three.", "resume speaks the seeked sentence");
+      narration.stop();
+    } finally {
+      g.window = prevWindow; g.SpeechSynthesisUtterance = prevUtterance;
+    }
+  });
+
+  it("AC-5 diagram step follows the sentence content, not its position", () => {
+    const horizons = SOIL_DIAGRAMS["soil:formation-horizons"]![0]!;
+    assert.equal(diagramStepForSentence(horizons, "R is solid bedrock at the bottom."), 4);
+    assert.equal(diagramStepForSentence(horizons, "Fallen leaves darken the top layer."), 0);
+    assert.equal(diagramStepForSentence(horizons, "Rain washes tiny bits down into a pale band."), 1);
   });
 
   it("SABOTAGE: untaught concept, audit tag and answer leak are caught", () => {

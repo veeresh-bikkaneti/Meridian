@@ -69,6 +69,16 @@ export type SubjectCaseConfig = {
   /** Optional card shown above the question (Journals: the clip's
    * caption text). Absent for every other subject: no change. */
   lead?: (item: UnitItem, reduced: boolean) => ReactNode;
+  /** Optional teach-first gate (Envirothon stations): renders
+   * above the question like `lead`, and the host hides the scene,
+   * clue and answer card until the gate reports the topic's
+   * lesson complete; reporting false (a reset) re-locks it. The gate stays mounted after
+   * unlocking so the lesson can be reopened. Absent: no change. */
+  lessonGate?: (item: UnitItem, reduced: boolean, onGateChange: (unlocked: boolean) => void) => ReactNode;
+  /** Optional: true while locked content remains for this band,
+   * so the end screen says more can be earned instead of claiming
+   * every puzzle was solved. Absent: no change. */
+  hasMoreToEarn?: (band: AgeGroup) => boolean;
   /** Optional live scene above the clue card (Math pilot,
    * feat/clue-scene-pilot: a short drawn film for the item's clue).
    * Answer-blind by construction, like the detective host: the

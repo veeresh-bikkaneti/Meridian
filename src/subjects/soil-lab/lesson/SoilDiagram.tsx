@@ -10,6 +10,17 @@ export const DIAGRAM_MOVE_MS = 700;
 const btn = { minWidth: 44, minHeight: 44, borderRadius: 999, border: "2px solid #7c4a21", background: "#fff7e6", color: "#4a2c14", fontWeight: 700, cursor: "pointer" } as const;
 const BANDS = ["#65a30d", "#92400e", "#b45309", "#d6d3d1", "#78716c"];
 
+/** Wrap a node label to at most two lines that fit the chip at
+ * 390px — never truncated, never overflowing the chip. */
+function wrapLabel(node: string): string[] {
+  if (node.length <= 20) return [node];
+  const words = node.split(" ");
+  let first = "";
+  while (words.length > 1 && (first + " " + words[0]).trim().length <= 18)
+    first = (first + " " + words.shift()).trim();
+  return [first || words.shift()!, words.join(" ")];
+}
+
 export function SoilDiagram({ data, reduced, activeStep }: {
   data: SoilDiagramData; reduced: boolean; activeStep?: number;
 }) {
@@ -45,24 +56,29 @@ export function SoilDiagram({ data, reduced, activeStep }: {
           </linearGradient>
         </defs>
         <rect width="420" height={120 + nodes.length * 44} fill={`url(#sky-${data.id})`} />
-        <circle cx="372" cy="38" r="24" fill="#fbbf24" stroke="#d97706" strokeWidth="3" />
+        <circle cx="386" cy="34" r="22" fill="#fbbf24" stroke="#d97706" strokeWidth="3" />
         {nodes.map((node, i) => {
           const y = 84 + i * 44;
+          const labelLines = wrapLabel(node);
           const visible = reduced || i <= shown;
           return (
             <g key={`${i}-${node}`} opacity={visible ? 1 : 0.18}>
               <path d={`M0 ${y} Q 105 ${y - 16} 210 ${y} T 420 ${y} L420 ${y + 44} L0 ${y + 44} Z`}
                 fill={BANDS[i % BANDS.length]} opacity={0.55 + i * 0.08} />
-              <ellipse cx="86" cy={y + 16} rx="52" ry="17" fill={i === shown && !reduced ? "#fde68a" : "#fff7e6"}
+              <rect x="6" y={y - 2} width="176" height="38" rx="19" fill={i === shown && !reduced ? "#fde68a" : "#fff7e6"}
                 stroke="#7c4a21" strokeWidth={i === shown && !reduced ? 3.5 : 2} />
-              <text x="86" y={y + 21} textAnchor="middle" fontSize="13" fontWeight="700" fill="#4a2c14">{node}</text>
+              <text x="94" y={y + (labelLines.length > 1 ? 13 : 22)} textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#4a2c14">
+                {labelLines.map((line, li) => (
+                  <tspan key={line} x="94" dy={li === 0 ? 0 : 15}>{line}</tspan>
+                ))}
+              </text>
               {i > 0 && visible ? (
                 <g>
-                  <path d={`M86 ${y - 26} q 10 12 0 24`} fill="none" stroke="#0284c7" strokeWidth="3.5" strokeLinecap="round">
+                  <path d={`M94 ${y - 26} q 10 12 0 24`} fill="none" stroke="#0284c7" strokeWidth="3.5" strokeLinecap="round">
                     {!reduced && i === shown ? <animate attributeName="stroke-dashoffset" from="30" to="0" dur={`${DIAGRAM_MOVE_MS}ms`} fill="freeze" /> : null}
                   </path>
-                  <circle cx="86" cy={y - 4} r="5" fill="#38bdf8" />
-                  <text x="150" y={y + 2} fontSize="12" fill="#7c4a21">{data.steps[i - 1]!.label}</text>
+                  <circle cx="94" cy={y - 4} r="5" fill="#38bdf8" />
+                  <text x="192" y={y + 4} fontSize="13" fontWeight="600" fill="#7c4a21">{data.steps[i - 1]!.label}</text>
                 </g>
               ) : null}
               <path d={`M330 ${y + 8} q -8 14 -18 20 M330 ${y + 8} q 2 16 -4 24 M330 ${y + 8} q 10 12 18 18`}

@@ -11,13 +11,18 @@ import {
   tierUnlocked, TIER_ORDER, type TopicProgress,
 } from "../../../game/envirothon/progression.ts";
 import { SOIL_LESSONS } from "../curriculum/topics.ts";
-import { SOIL_DIAGRAMS } from "./diagrams.ts";
+import { SOIL_DIAGRAMS, diagramStepForSentence } from "./diagrams.ts";
 import { SoilDiagram } from "./SoilDiagram.tsx";
 import { SoilFilmPlayer } from "./SoilFilmPlayer.tsx";
 
 const btn = { minWidth: 44, minHeight: 44, borderRadius: 999, border: "2px solid #7c4a21", background: "#fff7e6", color: "#4a2c14", fontWeight: 700, cursor: "pointer", padding: "8px 14px" } as const;
 
-export function SoilLessonPanel({ topicId, reduced }: { topicId: string; reduced: boolean }) {
+export function SoilLessonPanel({ topicId, reduced, onGateChange }: {
+  topicId: string; reduced: boolean;
+  /** Teach-first gate: called with whether this topic's lesson is done,
+   * which is what unlocks the question in the host. */
+  onGateChange?: (unlocked: boolean) => void;
+}) {
   const lesson = SOIL_LESSONS.find((l) => l.topicId === topicId) ?? SOIL_LESSONS[0]!;
   const paragraphs = useMemo(
     () => [lesson.story, lesson.demo, ...lesson.teach, lesson.workedExample], [lesson]);
@@ -26,7 +31,6 @@ export function SoilLessonPanel({ topicId, reduced }: { topicId: string; reduced
   const [progress, setProgress] = useState<TopicProgress>(
     () => store.load(lesson.topicId) ?? emptyProgress());
   const [open, setOpen] = useState(() => !progress.lessonDone);
-  const [skipped, setSkipped] = useState(false);
   const [sentence, setSentence] = useState(-1);
   const [state, setState] = useState<NarrationState>("idle");
   const [notice, setNotice] = useState(() => store.storageNotice());
@@ -34,12 +38,22 @@ export function SoilLessonPanel({ topicId, reduced }: { topicId: string; reduced
   const narration = useRef<ReturnType<typeof createLessonNarration> | null>(null);
   const sentenceRefs = useRef<(HTMLSpanElement | null)[]>([]);
   useEffect(() => () => narration.current?.stop(), []);
+  // Reopening refreshes from the store: quiz results saved while
+  // the panel was closed must show, and lesson buttons must apply
+  // to that latest progress, never a mount-time snapshot.
+  useEffect(() => {
+    if (open) setProgress(store.load(lesson.topicId) ?? emptyProgress());
+  }, [open, store, lesson.topicId]);
+  useEffect(() => {
+    onGateChange?.(progress.lessonDone);
+  }, [progress.lessonDone, onGateChange]);
   useEffect(() => {
     if (sentence >= 0) sentenceRefs.current[sentence]?.scrollIntoView(
       { block: "center", behavior: reduced ? "auto" : "smooth" });
   }, [sentence, reduced]);
   const getNarration = () => (narration.current ??= createLessonNarration(sentences, setSentence, setState));
-  const save = (next: TopicProgress) => {
+  const save = (update: (latest: TopicProgress) => TopicProgress) => {
+    const next = update(store.load(lesson.topicId) ?? emptyProgress());
     store.save(lesson.topicId, next);
     setProgress(next);
     setNotice(store.storageNotice());
@@ -51,21 +65,23 @@ export function SoilLessonPanel({ topicId, reduced }: { topicId: string; reduced
   };
   const diagrams = SOIL_DIAGRAMS[lesson.topicId] ?? [];
   const diagramStep = sentence < 0 || diagrams.length === 0 ? undefined
-    : Math.min(diagrams[0]!.steps.length - 1,
-      Math.floor((sentence / Math.max(1, sentences.length)) * diagrams[0]!.steps.length));
+    : diagramStepForSentence(diagrams[0]!, sentences[sentence] ?? "");
   const unlocked = TIER_ORDER.filter((tier) => tierUnlocked(progress, tier));
   const stamp = highestMasteredTier(progress);
-  if (!open) return (
-    <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "8px 0" }}>
-      <button type="button" style={btn} onClick={() => setOpen(true)}>📖 Learn first: {lesson.title}</button>
-      <button type="button" style={btn} onClick={() => setSkipped(true)}>Skip lesson</button>
-      {progress.lessonDone ? (
-        <p role="status">Saved progress: lesson done{progress.practiceDone ? ", practice done" : ""};
-          unlocked {unlocked.join(", ") || "none yet"}{stamp ? `; stamp ${stamp}` : ""}.</p>
-      ) : null}
-      {skipped ? <p role="status">Quick recap: {lesson.covers.map((c) => c.label).join("; ")}. You can open the lesson any time.</p> : null}
-    </div>
-  );
+  if (!open) {
+    const latest = store.load(lesson.topicId) ?? emptyProgress();
+    const latestUnlocked = TIER_ORDER.filter((tier) => tierUnlocked(latest, tier));
+    const latestStamp = highestMasteredTier(latest);
+    return (
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "8px 0" }}>
+        <button type="button" style={btn} onClick={() => setOpen(true)}>📖 Learn first: {lesson.title}</button>
+        {latest.lessonDone ? (
+          <p role="status">Saved progress: lesson done{latest.practiceDone ? ", practice done" : ""};
+            unlocked {latestUnlocked.join(", ") || "none yet"}{latestStamp ? `; stamp ${latestStamp}` : ""}.</p>
+        ) : null}
+      </div>
+    );
+  }
   let cursor = 0;
   return (
     <section aria-label={`Lesson: ${lesson.title}`}
@@ -80,6 +96,11 @@ export function SoilLessonPanel({ topicId, reduced }: { topicId: string; reduced
       <h4>What this lesson covers</h4>
       <ul>{lesson.covers.map((c) => <li key={c.concept}>✅ {c.label}</li>)}</ul>
       <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
+      {/* Sticky so the diagram step stays in view while the
+          narration highlight moves through the text below. */}
+      <div style={{ position: "sticky", top: 8, zIndex: 2, maxHeight: "52vh", overflowY: "auto", borderRadius: 20 }}>
+        {diagrams.map((d) => <SoilDiagram key={d.id} data={d} reduced={reduced} activeStep={diagramStep} />)}
+      </div>
       {paragraphs.map((paragraph, pIndex) => {
         const parts = splitSentences(paragraph);
         const start = cursor; cursor += parts.length;
@@ -109,7 +130,6 @@ export function SoilLessonPanel({ topicId, reduced }: { topicId: string; reduced
       <p aria-live="polite">{state === "unavailable" ? "No on-device voice is available here, so please read along — the words are all yours." : state === "playing" ? "Listening…" : state === "paused" ? "Paused." : ""}</p>
       <h4>Words to know</h4>
       <ul>{lesson.vocabulary.map((v) => <li key={v.term}><strong>{v.term}</strong> — {v.plain}</li>)}</ul>
-      {diagrams.map((d) => <SoilDiagram key={d.id} data={d} reduced={reduced} activeStep={diagramStep} />)}
       <h4>Try it with hints</h4>
       <p>{lesson.guidedPractice.prompt}</p>
       <p>Hint: {lesson.guidedPractice.hint}</p>
@@ -118,14 +138,17 @@ export function SoilLessonPanel({ topicId, reduced }: { topicId: string; reduced
       </details>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button type="button" style={btn} disabled={progress.lessonDone}
-          onClick={() => save(completeLesson(progress, Date.now()))}>
+          onClick={() => save((latest) => completeLesson(latest, Date.now()))}>
           {progress.lessonDone ? "✅ Lesson done" : "✅ I read the lesson"}
         </button>
         <button type="button" style={btn} disabled={!progress.lessonDone || !practiceRevealed || progress.practiceDone}
-          onClick={() => save(completePractice(progress))}>
+          onClick={() => save((latest) => completePractice(latest))}>
           {progress.practiceDone ? "✅ Practice done" : "✅ Practice done — start Beginner"}
         </button>
-        <button type="button" style={btn} onClick={() => setOpen(false)}>Back to questions</button>
+        {progress.lessonDone ? (
+          <button type="button" style={btn}
+            onClick={() => { narration.current?.stop(); setOpen(false); }}>Back to questions</button>
+        ) : null}
         <button type="button" style={btn} onClick={resetSoil}>Start Soil over</button>
       </div>
       {progress.lessonDone && !notice ? (

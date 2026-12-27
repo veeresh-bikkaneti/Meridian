@@ -69,6 +69,41 @@ describe("soil gameplay", () => {
     assert.equal(progress.streak, 1);
   });
 
+  it("walk: perfect 10-18 deal reaches every Master question; a miss earns via replay", () => {
+    const store = new Map<string, TopicProgress>();
+    const progressFor = (topicId: string) => store.get(topicId) ?? null;
+    for (const topicId of new Set(SOIL_LAB_RECORDS.map((r) => r.topicId!)))
+      store.set(topicId, completeLesson(emptyProgress()));
+    // Answer every dealt question first-try, re-dealing after each
+    // so newly unlocked tiers join the set, until nothing new deals.
+    const answered = new Set<string>();
+    for (let guard = 0; guard < 200; guard++) {
+      const next = gatedItemsForGroup("10-18", progressFor).find((i) => !answered.has(i.id));
+      if (!next) break;
+      answered.add(next.id);
+      const topicId = topicOf.get(next.id)!;
+      store.set(topicId, recordSoilOutcome(store.get(topicId)!, tierOf.get(next.id)!, "10-18", solved(0), topicId));
+    }
+    const masterIds = SOIL_LAB_RECORDS.filter((r) => r.group === "10-18" && r.tier === "master").map((r) => r.id);
+    assert.equal(masterIds.length, 4);
+    for (const id of masterIds) assert.ok(answered.has(id), `master dealt and answered: ${id}`);
+    // One miss in 3 Explorer: 2/3 first-try is under 80%, so no
+    // unlock yet; replaying first-try picks lifts the tier score
+    // to 80% and Field-ready deals without a fresh 3-streak.
+    let progress = completeLesson(emptyProgress());
+    progress = recordSoilOutcome(progress, "explorer", "10-18", solved(1), "soil:texture-feel");
+    progress = recordSoilOutcome(progress, "explorer", "10-18", solved(0), "soil:texture-feel");
+    progress = recordSoilOutcome(progress, "explorer", "10-18", solved(0), "soil:texture-feel");
+    store.set("soil:texture-feel", progress);
+    assert.ok(gatedItemsForGroup("10-18", progressFor).every(
+      (i) => tierOf.get(i.id) !== "field-ready" || topicOf.get(i.id) !== "soil:texture-feel"), "2/3 stays locked");
+    progress = recordSoilOutcome(progress, "explorer", "10-18", solved(0), "soil:texture-feel");
+    progress = recordSoilOutcome(progress, "explorer", "10-18", solved(0), "soil:texture-feel");
+    store.set("soil:texture-feel", progress);
+    assert.ok(gatedItemsForGroup("10-18", progressFor).some(
+      (i) => tierOf.get(i.id) === "field-ready" && topicOf.get(i.id) === "soil:texture-feel"), "80% replay earns field-ready");
+  });
+
   it("negative: pre-lesson first-try picks earn no streak", () => {
     let progress = emptyProgress();
     for (let i = 0; i < 3; i++)

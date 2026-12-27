@@ -18,6 +18,7 @@ import {
   soilLessonFilm,
 } from "../media/lesson-films.ts";
 import { SOIL_PLATE_ASSETS } from "../film/SoilFilm.tsx";
+import { PILOT_SEGMENT } from "../media/pilot-transcript.ts";
 
 const btn = {
   minWidth: 44, minHeight: 44, borderRadius: 999, border: "2px solid #7c4a21",
@@ -43,6 +44,11 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
 
   const poster = SOIL_PLATE_ASSETS[SOIL_FILM_KEYFRAME[film.topicId] ?? ""];
   const ready = Boolean(filmSrc && captionsSrc);
+  // Pilot preview: the one real motion segment that exists today,
+  // labelled as a preview — the full film stays pending.
+  const pilot = !ready && PILOT_SEGMENT.topicId === `soil:${film.topicId}` ? PILOT_SEGMENT : null;
+  const base = import.meta.env.BASE_URL ?? "/";
+  const withBase = (path: string) => `${base.endsWith("/") ? base : `${base}/`}${path.replace(/^\//, "")}`;
   const transcript = [film.hook, film.story, film.demo, film.recap];
 
   const seek = (seconds: number) => {
@@ -118,9 +124,22 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
               alt={`Storybook picture for ${film.title}`}
               style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }} />
           ) : null}
-          <p><strong>Lesson film coming soon.</strong> The animated film for
-            this topic is still being made, so here is its story to read
-            instead. No pretend film, promise.</p>
+          {pilot ? (
+            <>
+              <video controls preload="none" poster={poster}
+                width={640} height={360}
+                style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
+                <source src={withBase(pilot.filmSrc)} />
+                <track kind="captions" src={withBase(pilot.captionsSrc)} srcLang="en" label="English" default />
+              </video>
+              <p><strong>Preview:</strong> the first {pilot.seconds} seconds of this
+                lesson film. The full film is still being made.</p>
+            </>
+          ) : (
+            <p><strong>Lesson film coming soon.</strong> The animated film for
+              this topic is still being made, so here is its story to read
+              instead. No pretend film, promise.</p>
+          )}
           <p>Chapters: {SOIL_FILM_CHAPTERS.map((c) => c.label).join(" → ")}.
             {" "}Pause and think: {SOIL_FILM_PAUSES.map((p) => p.label.toLowerCase()).join("; ")}.</p>
         </>

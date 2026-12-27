@@ -166,6 +166,8 @@ export function SubjectCase({
   itemsForGroup,
   answerFor,
   lead,
+  lessonGate,
+  hasMoreToEarn,
   scene,
   resultExtra: resultExtraHook,
   loseReveal,
@@ -351,6 +353,10 @@ export function SubjectCase({
   }, [loseRevealed]);
 
   const item = items[index] ?? null;
+  // Teach-first gate: the question stays hidden until the gate
+  // reports this item's lesson complete (kit/types lessonGate).
+  const [gateOpenFor, setGateOpenFor] = useState<string | null>(null);
+  const gated = Boolean(lessonGate && item && gateOpenFor !== item.id);
   const answer = item ? answerFor(item.id) : null;
   // PT-2: the whole band solved (this solve finished the set,
   // unless the set was already complete at deal time — replay).
@@ -676,9 +682,11 @@ export function SubjectCase({
         <SetEndScreen
           title="You finished the set!"
           resultLine={
-            items.length === 1
-              ? `You solved the ${title} puzzle!`
-              : `You solved all ${items.length} ${title} puzzles!`
+            hasMoreToEarn?.(band)
+              ? `You finished these ${title} puzzles — earn the next tier to unlock more!`
+              : items.length === 1
+                ? `You solved the ${title} puzzle!`
+                : `You solved all ${items.length} ${title} puzzles!`
           }
           onPlayAgain={playAgain}
           backLabel={onSaveAndExit ? "Back to subjects" : "Back"}
@@ -708,10 +716,12 @@ export function SubjectCase({
           </Suspense>
         </div>
         ) : null}
-        {lead ? lead(item, reduced) : null}
-        {sceneNode ? <div className="subject-scene-cap">{sceneNode}</div> : null}
-        {stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
-        {stageNode ? (
+        {lessonGate ? lessonGate(item, reduced, (unlocked) => setGateOpenFor(unlocked ? item.id : null)) : lead ? lead(item, reduced) : null}
+        {!gated && sceneNode ? <div className="subject-scene-cap">{sceneNode}</div> : null}
+        {gated ? (
+          <p role="status">📖 Learn the lesson first — the puzzle unlocks when it is done.</p>
+        ) : stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
+        {gated ? null : stageNode ? (
           solved ? (
             <>
               {resultExtraHook ? resultExtraHook(item, reduced, band, { kind: "solved", wrongCount }) : null}

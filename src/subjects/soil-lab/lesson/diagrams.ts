@@ -49,3 +49,23 @@ export const SOIL_DIAGRAMS: Record<string, SoilDiagramData[]> = {
     { from: "Check ratings", to: "Auger one spot", label: "field-check the map", explanation: "A field check at the exact spot beats the county-scale map." },
   ]}],
 };
+
+const STOP_WORDS = new Set(["the", "and", "for", "with", "into", "from", "that", "this", "soil", "water", "are", "its", "then", "than"]);
+const wordsOf = (text: string): Set<string> =>
+  new Set(text.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(" ")
+    .filter((w) => w.length > 2 && !STOP_WORDS.has(w))
+    .map((w) => w.replace(/s$/, "")));
+
+/** Which diagram step a narration sentence is about, by word
+ * overlap with each step's labels and explanation — never by the
+ * sentence's position in the lesson. No overlap keeps step 0. */
+export function diagramStepForSentence(diagram: SoilDiagramData, sentence: string): number {
+  const spoken = wordsOf(sentence);
+  let best = 0; let bestScore = 0;
+  diagram.steps.forEach((step, i) => {
+    const score = [...wordsOf(`${step.from} ${step.to} ${step.label} ${step.explanation}`)]
+      .filter((w) => spoken.has(w)).length;
+    if (score > bestScore) { bestScore = score; best = i; }
+  });
+  return best;
+}

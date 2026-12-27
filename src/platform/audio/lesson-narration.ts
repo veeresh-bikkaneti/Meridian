@@ -84,6 +84,8 @@ export function createLessonNarration(
   let current = 0;
   let paused = false;
   let started = false;
+  let seekedWhilePaused = false;
+  let cancelRetry: (() => void) | null = null;
   const synth = () => (typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null);
   const speakFrom = (index: number) => {
     const s = synth();
@@ -92,7 +94,9 @@ export function createLessonNarration(
     if (!voice) {
       // Voices often load late: wait once for voiceschanged.
       if (s.getVoices().length === 0) {
-        const retry = () => { s.removeEventListener?.("voiceschanged", retry); speakFrom(index); };
+        const retry = () => { cancelRetry = null; s.removeEventListener?.("voiceschanged", retry); speakFrom(index); };
+        cancelRetry?.();
+        cancelRetry = () => s.removeEventListener?.("voiceschanged", retry);
         s.addEventListener?.("voiceschanged", retry);
         onState("unavailable");
         return;
@@ -105,7 +109,7 @@ export function createLessonNarration(
     s.cancel();
     claim?.release();
     claim = claimVoice("soil-lesson-narration", () => { generation++; s.cancel(); onState("stopped"); }, { userInitiated: true });
-    current = index; paused = false; started = true;
+    current = index; paused = false; started = true; seekedWhilePaused = false;
     const speakNext = (i: number) => {
       if (gen !== generation) return;
       if (i >= sentences.length) { claim?.release(); started = false; onSentence(-1); onState("ended"); return; }
@@ -123,12 +127,27 @@ export function createLessonNarration(
   };
   return {
     play: (from = 0) => speakFrom(from),
-    pause: () => { if (!started || paused) return; synth()?.pause(); paused = true; onState("paused"); },
-    resume: () => { if (!started || !paused) return; paused = false; synth()?.resume(); onState("playing"); },
-    stop: () => { generation++; started = false; paused = false; synth()?.cancel(); claim?.release(); onSentence(-1); onState("stopped"); },
+    pause: () => {
+      cancelRetry?.(); cancelRetry = null;
+      if (!started || paused) return;
+      synth()?.pause(); paused = true; onState("paused");
+    },
+    resume: () => {
+      if (!started || !paused) return;
+      // A seek while paused moved the highlight only; resume must
+      // start speaking at the seeked sentence, not continue the
+      // utterance that was paused.
+      if (seekedWhilePaused) { seekedWhilePaused = false; speakFrom(current); return; }
+      paused = false; synth()?.resume(); onState("playing");
+    },
+    stop: () => {
+      cancelRetry?.(); cancelRetry = null;
+      generation++; started = false; paused = false; seekedWhilePaused = false;
+      synth()?.cancel(); claim?.release(); onSentence(-1); onState("stopped");
+    },
     seek: (sentence) => {
       const target = Math.max(0, Math.min(sentence, sentences.length - 1));
-      if (paused) { current = target; onSentence(target); onState("paused"); return; }
+      if (paused) { current = target; seekedWhilePaused = true; onSentence(target); onState("paused"); return; }
       speakFrom(target);
     },
   };

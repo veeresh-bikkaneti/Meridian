@@ -36,12 +36,12 @@
  * second distinct wrong region is the shell's reveal,
  * naming that round's answer.
  */
-import { createElement, useEffect, useRef } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
 import type { AgeGroup, ResultOutcome, SubjectCaseConfig } from "../kit/types.ts";
 import { courseworkFor } from "../kit/coursework.ts";
 import { ClueScene } from "@/components/ui/clue-scene/ClueScene";
 import { TEXTURE_DRAG_ITEM_ID } from "./items";
-import { gatedItemsForGroup, recordSoilOutcome, unlockedTiersFor } from "./gameplay";
+import { gatedItemsForGroup, recordSoilOutcome, soilHasLockedTiers, unlockedTiersFor } from "./gameplay";
 import { answerFor } from "./answers";
 import { clueSceneFor } from "./scenes";
 import { SoilStage } from "./stage/SoilStage";
@@ -59,26 +59,30 @@ function SoilProgressNote({ itemId, band, outcome }: {
 }) {
   const record = SOIL_LAB_RECORDS.find((r) => r.id === itemId);
   const recorded = useRef(false);
+  const [note, setNote] = useState<string | null>(null);
   useEffect(() => {
     if (!record?.topicId || !record.tier || recorded.current) return;
     recorded.current = true;
     const store = browserEnvirothonProgressStore();
     const current = store.load(record.topicId) ?? emptyProgress();
-    store.save(record.topicId, recordSoilOutcome(current, record.tier, band, outcome));
+    const next = recordSoilOutcome(current, record.tier, band, outcome, record.topicId);
+    store.save(record.topicId, next);
+    // The message comes from what actually happened: whether the
+    // lesson was done (pre-lesson picks earn no streak) and
+    // whether storage accepted the write.
+    const firstTry = outcome.kind === "solved" && outcome.wrongCount === 0;
+    const streakLine = !current.lessonDone
+      ? "Finish the lesson first — this pick does not count toward a streak yet."
+      : firstTry
+        ? "First-try pick — streak grows; 3 in a row (or 80% of the tier) earns the next tier."
+        : "That one resets the streak — 3 first-try picks in a row (or 80% of the tier) earn the next tier.";
+    const savedLine = store.storageNotice()
+      ? "This device would not save progress, so it is kept for this visit only."
+      : "🌱 Soil progress saved on this device.";
+    setNote(`${savedLine} ${streakLine} Unlocked tiers: ${unlockedTiersFor(next, band).join(", ")}.`);
   }, [record, band, outcome]);
   if (!record?.topicId) return null;
-  const progress = browserEnvirothonProgressStore().load(record.topicId) ?? emptyProgress();
-  const unlocked = unlockedTiersFor(progress, band);
-  const firstTry = outcome.kind === "solved" && outcome.wrongCount === 0;
-  return (
-    <p role="status">
-      🌱 Soil progress saved on this device.{" "}
-      {firstTry
-        ? "First-try pick — streak grows; 3 in a row earns the next tier."
-        : "That one resets the streak — 3 first-try picks in a row earn the next tier."}{" "}
-      Unlocked tiers: {unlocked.join(", ")}.
-    </p>
-  );
+  return <p role="status">{note ?? "🌱 Saving your Soil progress…"}</p>;
 }
 
 const soilLabCaseConfig: SubjectCaseConfig = {
@@ -88,10 +92,14 @@ const soilLabCaseConfig: SubjectCaseConfig = {
   itemsForGroup: (group) =>
     gatedItemsForGroup(group, (topicId) => browserEnvirothonProgressStore().load(topicId)),
   answerFor,
-  lead: (item, reduced) => {
+  lessonGate: (item, reduced, onGateChange) => {
     const record = SOIL_LAB_RECORDS.find((r) => r.id === item.id);
-    return record?.topicId ? <SoilLessonPanel key={record.topicId} topicId={record.topicId} reduced={reduced} /> : null;
+    return record?.topicId
+      ? <SoilLessonPanel key={record.topicId} topicId={record.topicId} reduced={reduced} onGateChange={onGateChange} />
+      : null;
   },
+  hasMoreToEarn: (band) =>
+    soilHasLockedTiers(band, (topicId) => browserEnvirothonProgressStore().load(topicId)),
   loseReveal: () => false,
   resultExtra: (item, _reduced, band, outcome) => (
     <SoilProgressNote key={item.id} itemId={item.id} band={band} outcome={outcome} />

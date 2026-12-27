@@ -1,6 +1,10 @@
 import { test, expect } from "playwright/test";
 import { serveBuiltArtifact } from "./helpers";
 
+declare global {
+  interface Window { __spoken: string[] }
+}
+
 /** Soil beta black-box: shipped build stays dark (AC-7). Play proof
  * runs against a locally flipped build only, never committed. */
 test("soil beta is unreachable in the shipped dark build", async ({ page, context }) => {
@@ -36,6 +40,23 @@ for (const viewport of [
     test.setTimeout(120_000);
     await serveBuiltArtifact(context);
     await context.addInitScript(() => {
+      // Deterministic on-device voice: narration is proved, never
+      // accepted as "Listening… OR no voice". Utterances never end
+      // on their own, so pause/seek/resume are observable.
+      const spoken: string[] = [];
+      window.__spoken = spoken;
+      class FakeUtterance {
+        text: string; lang = ""; rate = 1; pitch = 1; voice: unknown = null;
+        onend: (() => void) | null = null; onerror: (() => void) | null = null;
+        constructor(text: string) { this.text = text; }
+      }
+      Object.defineProperty(window, "SpeechSynthesisUtterance", { value: FakeUtterance });
+      Object.defineProperty(window, "speechSynthesis", { value: {
+        getVoices: () => [{ name: "Local Test Voice", lang: "en-US", localService: true, default: true }],
+        speak: (u: { text: string }) => { spoken.push(u.text); },
+        cancel: () => {}, pause: () => {}, resume: () => {},
+        addEventListener: () => {}, removeEventListener: () => {},
+      } });
       window.localStorage.setItem(
         "meridian.ageProfile.v1",
         JSON.stringify({
@@ -65,12 +86,29 @@ for (const viewport of [
     // Gated dealing: fresh 10-18 progress deals explorer entry tier.
     await expect(soilCase).toHaveAttribute("data-item", "soil-lab:profile:subsoil");
 
-    // Lesson first: covers, diagram (reduced motion = full static
-    // scene), narration controls.
+    // Lesson first, question gated: no answer card, no skip, no
+    // Back until the lesson is done.
     await expect(page.getByRole("heading", { name: "What this lesson covers" })).toBeVisible();
     await expect(page.getByText(/Step \d+ of \d+:/)).toBeVisible();
+    await expect(page.getByTestId("soil-lab-answer-card")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Skip lesson" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Back to questions" })).toHaveCount(0);
+    // Pilot preview is labelled, not passed off as the full film.
+    await expect(page.getByText(/Preview:/)).toBeVisible();
+    // Narration proved with the local-voice stub: play, pause,
+    // seek twice while paused, resume speaks the seeked sentence.
     await page.getByRole("button", { name: "▶ Listen" }).click();
-    await expect(page.getByText(/Listening…|No on-device voice is available/)).toBeVisible();
+    await expect(page.getByText("Listening…")).toBeVisible();
+    await page.getByRole("button", { name: "⏸ Pause" }).click();
+    await expect(page.getByText("Paused.")).toBeVisible();
+    await page.getByRole("button", { name: "Sentence →" }).click();
+    await page.getByRole("button", { name: "Sentence →" }).click();
+    await page.getByRole("button", { name: "▶ Resume" }).click();
+    const spoken = await page.evaluate(() =>
+      window.__spoken);
+    expect(spoken[0]).toContain("Nebraska prairie pit");
+    expect(spoken.at(-1)).toContain("expert points top to bottom");
+    await page.getByRole("button", { name: "⏹ Stop" }).click();
 
     // Keyboard: focus the lesson-complete button and press Enter.
     const lessonDone = page.getByRole("button", { name: "✅ I read the lesson" });
@@ -120,5 +158,48 @@ for (const viewport of [
     await soilRowAgain.click();
     await expect(page.getByTestId("soil-lab-case")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/Saved progress: lesson done/)).toBeVisible();
+
+    // Reset re-locks the gate: Start Soil over clears the lesson,
+    // so the answer card disappears until it is done again.
+    await page.getByRole("button", { name: /Learn first:/ }).click();
+    page.once("dialog", (dialog) => void dialog.accept());
+    await page.getByRole("button", { name: "Start Soil over" }).click();
+    await expect(page.getByRole("button", { name: "✅ I read the lesson" })).toBeVisible();
+    await expect(page.getByTestId("soil-lab-answer-card")).toHaveCount(0);
   });
 }
+
+test("soil flipped harness: earned Master tier is observable, not locked away", async ({ page, context }) => {
+  test.skip(!FLIPPED, "needs a locally flipped build; flip is never committed");
+  test.setTimeout(120_000);
+  await serveBuiltArtifact(context);
+  await context.addInitScript(() => {
+    window.localStorage.setItem("meridian.ageProfile.v1", JSON.stringify({
+      status: "active", band: "10-18", updatedAt: new Date().toISOString(),
+      changeCount: 0, schemaVersion: 2,
+    }));
+    // Every topic taught, field-ready and master earned.
+    const topics = ["formation-horizons", "texture-feel", "structure-color-drainage",
+      "ph-nutrients-fertility", "erosion-conservation", "land-capability-use", "survey-maps-site"];
+    const progress = Object.fromEntries(topics.map((t) => [`soil:${t}`, {
+      lessonDone: true, practiceDone: true, tierBest: {}, streak: 0, streakTier: null,
+      earnedUnlocks: ["field-ready", "master"], revisitStep: 1, revisitDueAt: null,
+    }]));
+    window.localStorage.setItem("meridian.envirothon-progress.v1", JSON.stringify(progress));
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("http://127.0.0.1:4123/Meridian/?idle-ms=3600000");
+  const whyLearn = page.getByTestId("home-card-why-learn");
+  await expect(whyLearn).toBeVisible({ timeout: 30_000 });
+  await whyLearn.scrollIntoViewIfNeeded();
+  await whyLearn.getByRole("button", { name: "Why Do We Learn This?: Start exploring" }).click();
+  const soilRow = page.getByTestId("subject-row-soil-lab");
+  await soilRow.scrollIntoViewIfNeeded();
+  await soilRow.click();
+  const soilCase = page.getByTestId("soil-lab-case");
+  await expect(soilCase).toBeVisible({ timeout: 30_000 });
+  // Lesson done: gate open, question answerable, Master unlocked.
+  await expect(page.getByTestId("soil-lab-answer-card")).toBeVisible();
+  await expect(page.getByText(/unlocked field-ready, master/)).toBeVisible();
+  await expect(page.getByText(/Puzzle 1 of 39/)).toBeVisible();
+});

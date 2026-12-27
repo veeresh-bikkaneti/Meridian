@@ -16,6 +16,9 @@ const TopicProgressSchema = z.object({
   lessonDone: z.boolean(),
   practiceDone: z.boolean(),
   tierBest: z.partialRecord(Tier, z.number().min(0).max(1)),
+  tierAttempts: z.partialRecord(Tier, z.object({
+    seen: z.number().int().min(0), firstTry: z.number().int().min(0),
+  }).strict()).optional(),
   streak: z.number().int().min(0),
   streakTier: Tier.nullable(),
   earnedUnlocks: z.array(Tier),
@@ -36,13 +39,29 @@ export function createEnvirothonProgressStore(backend?: StorageBackend): Envirot
   let memory: Record<string, TopicProgress> = {};
   let notice = false;
   let loaded = false;
+  // True once a stored value was read or written. The global
+  // Start over removes the key directly, same page; without this
+  // check the cached memory would write cleared progress back.
+  // Blocked storage never sets it, so the in-memory fallback for
+  // a refused write is never mistaken for an external clear.
+  let sawStored = false;
   const loadAll = (): Record<string, TopicProgress> => {
-    if (loaded) return memory;
+    if (loaded) {
+      if (backend && sawStored) {
+        try {
+          if (backend.getItem(ENVIROTHON_PROGRESS_KEY) === null) {
+            memory = {}; sawStored = false;
+          }
+        } catch { notice = true; }
+      }
+      return memory;
+    }
     loaded = true;
     if (!backend) return memory;
     try {
       const raw = backend.getItem(ENVIROTHON_PROGRESS_KEY);
       if (!raw) return memory;
+      sawStored = true;
       const parsed = StoreSchema.safeParse(JSON.parse(raw));
       if (!parsed.success) { notice = true; return memory; }
       for (const [topicId, value] of Object.entries(parsed.data)) {
@@ -57,7 +76,7 @@ export function createEnvirothonProgressStore(backend?: StorageBackend): Envirot
   };
   const persist = () => {
     if (!backend) { notice = true; return; }
-    try { backend.setItem(ENVIROTHON_PROGRESS_KEY, JSON.stringify(memory)); }
+    try { backend.setItem(ENVIROTHON_PROGRESS_KEY, JSON.stringify(memory)); sawStored = true; }
     catch { notice = true; }
   };
   return {
@@ -70,7 +89,7 @@ export function createEnvirothonProgressStore(backend?: StorageBackend): Envirot
       persist();
     },
     clearAll: () => {
-      memory = {}; loaded = true;
+      memory = {}; loaded = true; sawStored = false;
       if (!backend) return;
       try { backend.removeItem(ENVIROTHON_PROGRESS_KEY); } catch { notice = true; }
     },

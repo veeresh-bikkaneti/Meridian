@@ -6,8 +6,9 @@
  *
  * Bands are tier-segregated (7-10 beginner, 10-18 explorer and up,
  * 18+ master), so each band's lowest tier is its entry tier: always
- * dealt, because the teach-first lesson panel rides above the
- * first dealt item and a fully gated band could never reach it.
+ * dealt, because the teach-first lesson gate rides on the first
+ * dealt item and a fully gated band could never reach it — the
+ * host hides the question until that topic's lesson is done.
  * Every higher tier is dealt only once tierUnlocked says the
  * player earned it in that topic — locked tiers never deal.
  *
@@ -65,9 +66,30 @@ export function recordSoilOutcome(
   tier: LadderTier,
   group: AgeGroup,
   outcome: ResultOutcome,
+  topicId?: string,
 ): TopicProgress {
   const firstTry = outcome.kind === "solved" && outcome.wrongCount === 0;
+  // The topic's question count at this tier caps the streak and
+  // arms the 80% tier score (2 field-ready questions can still
+  // earn Master; see progression.recordAnswer).
+  const tierTotal = topicId
+    ? SOIL_LAB_RECORDS.filter((r) => r.topicId === topicId && r.tier === tier && r.group === group).length
+    : undefined;
   return recordAnswer(progress, tier, firstTry, {
     entryTier: tier === SOIL_ENTRY_TIER[group],
+    tierTotal: tierTotal !== undefined && tierTotal > 0 ? tierTotal : undefined,
+  });
+}
+
+/** True while some dealt tier for this band is still locked, so
+ * the end screen must not claim the whole set is solved. */
+export function soilHasLockedTiers(
+  group: AgeGroup,
+  progressFor: (topicId: string) => TopicProgress | null,
+): boolean {
+  return SOIL_LAB_RECORDS.some((record) => {
+    if (record.group !== group || !record.topicId || !record.tier) return false;
+    if (record.tier === SOIL_ENTRY_TIER[group]) return false;
+    return !tierUnlocked(progressFor(record.topicId) ?? emptyProgress(), record.tier);
   });
 }
