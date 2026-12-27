@@ -677,6 +677,13 @@ export default defineConfig({
       testMatch: /pity-clues\.spec\.ts/,
       use: { viewport: { width: 390, height: 844 } },
     },
+    {
+      // FW-11.1 Soil beta: dark-build unreachability. The spec drives
+      // its own 390/768/1280 viewports.
+      name: "soil-beta",
+      testMatch: /soil-beta\.spec\.ts/,
+      use: { viewport: { width: 390, height: 844 } },
+    },
     ...privateBrowsingProjects(),
   ],
   reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],

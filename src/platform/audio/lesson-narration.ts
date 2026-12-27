@@ -37,7 +37,15 @@ export function pickLocalVoice(voices: readonly VoiceLike[]): VoiceLike | null {
 }
 
 export function splitSentences(text: string): string[] {
-  return text.split(/(?<=[.!?…])\s+/).map((s) => s.trim()).filter(Boolean);
+  // No regex lookbehind (Safari 15 floor): capture the ending mark and
+  // re-attach it to the sentence it closes.
+  const parts = text.split(/([.!?…])\s+/);
+  const sentences: string[] = [];
+  for (let i = 0; i < parts.length; i += 2) {
+    const sentence = (parts[i] + (parts[i + 1] ?? "")).trim();
+    if (sentence) sentences.push(sentence);
+  }
+  return sentences;
 }
 
 export type NarrationState = "idle" | "playing" | "paused" | "stopped" | "ended" | "unavailable";
