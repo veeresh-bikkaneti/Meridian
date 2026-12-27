@@ -94,3 +94,14 @@ quota. That is a production run, not a cure-window task, and no
 slideshow/pan-zoom was shipped as a substitute. Films remain
 pending honestly until that run is scheduled; the route is proven
 and priced above.
+
+## Cut 2 2026-12-27 (Liz continue)
+52s preview shipped dark: hook+story (dead air trimmed: 4.1s lead-in
+and 4.1s tail removed) + demo pointing segment + recap segment +
+closing segment, chained Muse-video true motion, ffmpeg concat,
+854x480, 948KB, faststart. Captions attached in player (track
+default on + toggle), transcript exact spoken lines, word-for-word
+test. Still NOT the 75-90s ready film: two more segments (rain/
+roots story, water-travel demo) blocked in this seat by
+scheduled-video restriction on the generation tool; 6 topic films
+pending same route. Ear UNVERIFIED (human ear owed). No music.

@@ -122,12 +122,15 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
           <p><strong>Preview:</strong> the first {preview.seconds} seconds of this
             lesson film. The full film is still being made — this preview is
             real motion from it, not the finished film.</p>
-          <video controls preload="none" poster={poster}
+          <video ref={video} controls preload="none" poster={poster}
             width={640} height={360} data-testid="soil-film-preview"
             style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
             <source src={mediaUrl(preview.filmSrc)} />
             <track kind="captions" src={mediaUrl(preview.captionsSrc)} srcLang="en" label="English" default />
           </video>
+          <button type="button" style={btn} aria-pressed={captionsOn} onClick={toggleCaptions}>
+            Captions {captionsOn ? "on" : "off"}
+          </button>
           {!reduced ? (
             <video autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
               width={320} height={180}

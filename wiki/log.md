@@ -191,3 +191,7 @@ narration paused-seek/delayed-voice fixed, diagram scene + sync,
 pilot preview wired; 7 full films still pending honestly.
 Updated [[entities/envirothon-soil]].
 (source: raw/envirothon-soil/soil-beta-snapshot.md)
+
+## [2026-12-27] update | Soil pilot film cut2
+
+Formation-horizons pilot cut2 (52s true motion, captions attached, exact transcript) + 7 topic film scripts shipped dark on #975; full films pending. Updated [[entities/envirothon-soil]]. (source: raw/envirothon-soil/soil-beta-snapshot.md)
