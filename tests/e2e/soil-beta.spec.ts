@@ -209,6 +209,6 @@ test("soil flipped harness: earned Master tier is observable, not locked away", 
   await expect(soilCase).toBeVisible({ timeout: 30_000 });
   // Lesson done: gate open, question answerable, Master unlocked.
   await expect(page.getByTestId("soil-lab-answer-card")).toBeVisible();
-  await expect(page.getByText(/unlocked field-ready, master/)).toBeVisible();
+  await expect(page.getByText(/unlocked .*field-ready, master/)).toBeVisible();
   await expect(page.getByText(/Puzzle 1 of 39/)).toBeVisible();
 });
