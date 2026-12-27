@@ -175,3 +175,10 @@ Recorded the Water & Watershed station summary [[entities/envirothon-water]]:
 with owner beta waiver, educatorVerdict UNVERIFIED, released false,
 film slots owed. Updated [[index]].
 (source: src/subjects/water-watershed/EDUCATOR-PACKET.md)
+
+## [2026-12-27] update | Envirothon Water ready for review (FW-11.2)
+
+PR 979 cycles 1-4 landed: schema v1, packet, lesson flow, diagrams,
+narration, film slots with honest fallback. Board card In review.
+Updated [[entities/envirothon-water]] status remains dark UNVERIFIED.
+(source: src/subjects/water-watershed/EDUCATOR-PACKET.md)

@@ -5307,7 +5307,7 @@
       "story": "envirothon-scale",
       "title": "[firefox] Water and Watershed station — dark beta lessons and questions",
       "lane": "product",
-      "col": "In progress",
+      "col": "In review",
       "phase": null,
       "prompt": "02",
       "owner": "firefox",
@@ -5326,7 +5326,7 @@
       "branches": [
         "firefox/envirothon-water-beta"
       ],
-      "evidence": "FW-11.2 PR 979 cycles 1-3: schema v1, packet 70/70, lesson flow, diagrams, narration, film slots honest fallback. Dark UNVERIFIED.",
+      "evidence": "FW-11.2 PR 979 ready for review: 70 schema-v1 records, 7 lessons, packet 70/70 waiver recorded, lesson flow/diagrams/narration/film slots, CI build green. Films owed, dark UNVERIFIED.",
       "v1": {
         "index": 91,
         "id": "envirothon-prompt-02-water",
