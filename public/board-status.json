@@ -1,11 +1,11 @@
 {
   "version": 3,
   "source": "generated",
-  "updatedAt": "2026-12-23T11:08:34.198Z",
+  "updatedAt": "2026-12-27T13:37:46.727Z",
   "counts": {
     "done": 43,
-    "inProgress": 8,
-    "notStarted": 8,
+    "inProgress": 9,
+    "notStarted": 7,
     "total": 59
   },
   "epics": [
@@ -428,8 +428,8 @@
             {
               "slug": "wildlife",
               "title": "Wildlife — a hands-on game about animals and where they live",
-              "status": "not-started",
-              "line": "Not started yet"
+              "status": "in-progress",
+              "line": "Still planning"
             }
           ]
         },

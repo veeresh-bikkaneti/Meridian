@@ -167,3 +167,13 @@ standards posture (techniques, nearest content named),
 educator-review queue Q7-Q10. Updated [[us-education-curriculum]]
 and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md)
+
+## [2026-12-27] ingest | Wildlife station beta (FW-11.4)
+
+Recorded the Wildlife beta: 70 puzzles and 7 teach-first
+lessons across habitat, signs, identification, food webs,
+populations, migration and management; educator packet with
+background verification under the owner beta waiver; films
+missing; station dark. Added [[entities/envirothon-wildlife]]
+and updated [[index]].
+(source: raw/envirothon-wildlife/BETA-NOTE.md)

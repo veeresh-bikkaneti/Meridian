@@ -518,7 +518,9 @@
               "sourceId": "nature-competition/wildlife",
               "slug": "wildlife",
               "title": "Wildlife — a hands-on game about animals and where they live",
-              "records": [],
+              "records": [
+              976
+            ],
               "carriedStatus": "not-started"
             }
           ]

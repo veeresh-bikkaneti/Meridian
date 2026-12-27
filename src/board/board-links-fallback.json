@@ -264,7 +264,9 @@
       "lineOverride": "Coming soon"
     },
     "wildlife": {
-      "records": [],
+      "records": [
+        976
+      ],
       "carried": "not-started"
     },
     "map-games-on-the-home-page": {

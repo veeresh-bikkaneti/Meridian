@@ -700,8 +700,10 @@
         }
       ],
       "issues": [],
-      "branches": [],
-      "evidence": "pack-shelf-data still at src/components/ (plus ui shim). Shim count not verifiable by grep: unknown.",
+      "branches": [
+        "edge/envirothon-wildlife-beta"
+      ],
+      "evidence": "Draft PR #976: Wildlife beta dark — 70 puzzles, 7 teach-first lessons, educator packet under owner beta waiver; films missing, R13 test decision owed.",
       "v1": {
         "index": 0,
         "id": "573-follow-ups-move-pack-shelf-data-to-src-lib-delete-9-re-export-shims",
@@ -5363,7 +5365,7 @@
       "id": "envirothon-scale.prompt-04-wildlife",
       "num": "FW-11.4",
       "story": "envirothon-scale",
-      "title": "[edge] Envirothon prompt 04 Wildlife station",
+      "title": "Wildlife: learn about animals, habitats, and conservation",
       "lane": "product",
       "col": "In progress",
       "phase": null,
