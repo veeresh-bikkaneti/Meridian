@@ -26,7 +26,8 @@ agent; no vendor or model is assumed.
 ## Owner decisions you must not reverse
 
 1. Religion, pilgrimage and mythology are out of the plan entirely.
-2. No biology, except the NCF-Envirothon Wildlife subject (owner, 2026-11-10;
+2. Biology is not blocked (owner, 2026-12-25: "We are not blocking biology that decision was long taken").
+   This supersedes the rest of this item, kept as history: No biology, except the NCF-Envirothon Wildlife subject (owner, 2026-11-10;
    lifted for Wildlife by the owner, 2026-12-12). Outside Wildlife: no biology
    units, items, clips or life-science codes, including inside environment links.
    Wildlife may carry wildlife and life-science content like the other four

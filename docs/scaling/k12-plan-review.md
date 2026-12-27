@@ -7,6 +7,8 @@
 > before it teaches the skill.
 
 **Date:** 2026-11-10 · **Branch:** reviewed on `claude/k12-plan-review`, merged to `main` on the owner's word
+**Biology (supersedes D8 and every "no biology" line below):** Biology is not blocked (owner, 2026-12-25: "We are not blocking biology that decision was long taken").
+
 **Status:** PROPOSED for owner review. Docs only; no feature code. Nothing here
 reverses an owner decision (religion, pilgrimage and mythology removed;
 no biology anywhere except NCF-Envirothon Wildlife (reconfirmed 2026-11-10; lifted for Wildlife by the owner 2026-12-12); scientist seat = disclosed Spatial Data Scientist; educator gate on
