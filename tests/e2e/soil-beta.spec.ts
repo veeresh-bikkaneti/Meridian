@@ -14,3 +14,111 @@ test("soil beta is unreachable in the shipped dark build", async ({ page, contex
     }
   }
 });
+
+/** Flipped-harness black-box (Chunk2 cure): plays the real game
+ * against a locally flipped build (released:true in a throwaway
+ * build only — the flip is never committed). Gated by
+ * SOIL_FLIPPED_HARNESS=1 so the shipped dark build's CI run skips
+ * it; run it after building with the flip applied locally:
+ *   SOIL_FLIPPED_HARNESS=1 npx playwright test --project=soil-beta
+ * Covers lesson, keyboard, narration, diagram under reduced
+ * motion, gated dealing, streak reset on lose reveal, and
+ * persistence across reload at 390/768/1280. */
+const FLIPPED = process.env.SOIL_FLIPPED_HARNESS === "1";
+
+for (const viewport of [
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 1280, height: 800 },
+]) {
+  test(`soil flipped harness plays at ${viewport.width}px`, async ({ page, context }) => {
+    test.skip(!FLIPPED, "needs a locally flipped build; flip is never committed");
+    test.setTimeout(120_000);
+    await serveBuiltArtifact(context);
+    await context.addInitScript(() => {
+      window.localStorage.setItem(
+        "meridian.ageProfile.v1",
+        JSON.stringify({
+          status: "active",
+          band: "10-18",
+          updatedAt: new Date().toISOString(),
+          changeCount: 0,
+          schemaVersion: 2,
+        }),
+      );
+    });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize(viewport);
+    await page.goto("http://127.0.0.1:4123/Meridian/?idle-ms=3600000");
+    const whyLearn = page.getByTestId("home-card-why-learn");
+    await expect(whyLearn).toBeVisible({ timeout: 30_000 });
+    await whyLearn.scrollIntoViewIfNeeded();
+    await whyLearn.getByRole("button", { name: "Why Do We Learn This?: Start exploring" }).click();
+    await expect(page.getByTestId("subject-picker")).toBeVisible();
+    const soilRow = page.getByTestId("subject-row-soil-lab");
+    await soilRow.scrollIntoViewIfNeeded();
+    await soilRow.click();
+
+    const soilCase = page.getByTestId("soil-lab-case");
+    await expect(soilCase).toBeVisible({ timeout: 30_000 });
+    await expect(soilCase).toHaveAttribute("data-band", "10-18");
+    // Gated dealing: fresh 10-18 progress deals explorer entry tier.
+    await expect(soilCase).toHaveAttribute("data-item", "soil-lab:profile:subsoil");
+
+    // Lesson first: covers, diagram (reduced motion = full static
+    // scene), narration controls.
+    await expect(page.getByRole("heading", { name: "What this lesson covers" })).toBeVisible();
+    await expect(page.getByText(/Step \d+ of \d+:/)).toBeVisible();
+    await page.getByRole("button", { name: "▶ Listen" }).click();
+    await expect(page.getByText(/Listening…|No on-device voice is available/)).toBeVisible();
+
+    // Keyboard: focus the lesson-complete button and press Enter.
+    const lessonDone = page.getByRole("button", { name: "✅ I read the lesson" });
+    await lessonDone.scrollIntoViewIfNeeded();
+    await lessonDone.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("button", { name: "✅ Lesson done" })).toBeDisabled();
+    await page.getByRole("button", { name: "Back to questions" }).click();
+
+    // First-try solve extends the streak.
+    await page.getByTestId("soil-lab-answer-card").getByRole("button", { name: "Layer B" }).click();
+    await expect(page.getByTestId("soil-lab-result")).toBeVisible();
+    await expect(page.getByText(/First-try pick — streak grows/)).toBeVisible();
+    const streakAfterSolve = await page.evaluate(() => {
+      const raw = localStorage.getItem("meridian.envirothon-progress.v1");
+      return raw ? JSON.parse(raw)["soil:formation-horizons"]?.streak : null;
+    });
+    expect(streakAfterSolve).toBe(1);
+
+    // Two distinct misses reveal and reset the streak. The first
+    // win raises the celebration overlay; close it like a player.
+    const celebration = page.getByTestId("celebration-overlay");
+    if (await celebration.count()) {
+      await celebration.getByRole("button", { name: "Close celebration" }).click();
+      await expect(celebration).toHaveCount(0);
+    }
+    const nextPuzzle = page.getByRole("button", { name: "🔎 Next puzzle" });
+    await nextPuzzle.focus();
+    await page.keyboard.press("Enter");
+    const answerCard = page.getByTestId("soil-lab-answer-card");
+    await answerCard.getByRole("button", { name: "Layer R" }).click();
+    await answerCard.getByRole("button", { name: "Layer O" }).click();
+    await expect(page.getByTestId("soil-lab-lose-reveal")).toBeVisible();
+    await expect(page.getByText(/resets the streak/)).toBeVisible();
+    const streakAfterReveal = await page.evaluate(() => {
+      const raw = localStorage.getItem("meridian.envirothon-progress.v1");
+      return raw ? JSON.parse(raw)["soil:formation-horizons"]?.streak : null;
+    });
+    expect(streakAfterReveal).toBe(0);
+
+    // Persistence: reload lands back on the picker; reopen Soil
+    // and the lesson progress survives.
+    await page.reload();
+    await expect(page.getByTestId("subject-picker")).toBeVisible({ timeout: 30_000 });
+    const soilRowAgain = page.getByTestId("subject-row-soil-lab");
+    await soilRowAgain.scrollIntoViewIfNeeded();
+    await soilRowAgain.click();
+    await expect(page.getByTestId("soil-lab-case")).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText(/Saved progress: lesson done/)).toBeVisible();
+  });
+}

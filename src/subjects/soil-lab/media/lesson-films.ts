@@ -31,7 +31,7 @@ export const SOIL_FILM_KEYFRAME: Record<string, string> = {
   "formation-horizons": "formation-horizons",
   "texture-feel": "texture-feel",
   "structure-color-drainage": "structure-drainage",
-  "ph-nutrients-fertility": "chemistry-acid",
+  "ph-nutrients-fertility": "ph-nutrients",
   "erosion-conservation": "erosion-conservation",
   "land-capability-use": "land-capability",
   "survey-maps-site": "survey-maps",

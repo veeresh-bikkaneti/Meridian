@@ -233,6 +233,9 @@ export function SubjectCase({
   // unparseable typed answer under one shared key). The reveal
   // fires when this set reaches LOSE_REVEAL_AFTER_WRONG.
   const wrongKeysRef = useRef<Set<string>>(new Set());
+  // Wrong landings on a drag stage, counted for the resultExtra
+  // outcome: a stage solve after a wrong landing is not first-try.
+  const stageWrongRef = useRef(0);
   // "main" asks the entry; "followUp" asks its follow-up; "done"
   // shows the result with both answers.
   const [phase, setPhase] = useState<CasePhase>("main");
@@ -385,6 +388,7 @@ export function SubjectCase({
     setShowEnd(false);
     setReplay(false);
     wrongKeysRef.current.clear();
+    stageWrongRef.current = 0;
     setPhase("main");
   };
 
@@ -402,6 +406,7 @@ export function SubjectCase({
     setShowEnd(false);
     setReplay(true);
     wrongKeysRef.current.clear();
+    stageWrongRef.current = 0;
     setPhase("main");
   };
 
@@ -554,6 +559,7 @@ export function SubjectCase({
   // or the item record's anchor answer.
   const onStageWrong = (value: string, revealAnswer?: string) => {
     setPicked(value);
+    stageWrongRef.current += 1;
     if (revealAnswer && phase === "main" && loseReveal) {
       setStageRevealAnswer(revealAnswer);
       setLoseRevealed(true);
@@ -604,8 +610,11 @@ export function SubjectCase({
     setStageRevealAnswer(null);
     setSupportHeard(false);
     wrongKeysRef.current.clear();
+    stageWrongRef.current = 0;
     setPhase("main");
   };
+
+  const wrongCount = wrongKeysRef.current.size + stageWrongRef.current;
 
   return (
     <section
@@ -687,7 +696,10 @@ export function SubjectCase({
         {sceneNode ? <div className="subject-scene-cap">{sceneNode}</div> : null}
         {stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
         {stageNode ? (
-          solved && (items.length > 1 || setFinished) ? (
+          solved ? (
+            <>
+              {resultExtra ? resultExtra(item, reduced, band, { kind: "solved", wrongCount }) : null}
+              {items.length > 1 || setFinished ? (
             <button
               type="button"
               className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
@@ -696,6 +708,8 @@ export function SubjectCase({
             >
               🔎 Next puzzle
             </button>
+              ) : null}
+            </>
           ) : null
         ) : solved ? (
           <section
@@ -713,7 +727,7 @@ export function SubjectCase({
                 {answer.followUp.derivation}
               </p>
             ) : null}
-            {resultExtra ? resultExtra(item, reduced, band) : null}
+            {resultExtra ? resultExtra(item, reduced, band, { kind: "solved", wrongCount }) : null}
             <p className="mt-3 text-fg" data-testid={`${subjectId}-used-in`}>
               {usedInLine(item.useElsewhere)}
             </p>
@@ -745,7 +759,7 @@ export function SubjectCase({
             <p className="mt-2 text-fg" data-testid={`${subjectId}-lose-answer`}>
               The answer is <strong>{stageRevealAnswer ?? answer.correct}</strong> — here's how.
             </p>
-            {resultExtra ? resultExtra(item, reduced, band) : null}
+            {resultExtra ? resultExtra(item, reduced, band, { kind: "revealed", wrongCount }) : null}
             <p className="mt-3 text-fg" data-testid={`${subjectId}-used-in`}>
               {usedInLine(item.useElsewhere)}
             </p>

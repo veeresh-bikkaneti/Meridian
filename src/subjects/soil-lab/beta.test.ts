@@ -2,7 +2,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { SOIL_LAB_RECORDS } from "./items.ts";
 import { SOIL_LESSONS } from "./curriculum/topics.ts";
 import { SOIL_LESSON_RECORDS } from "./curriculum/lessons.ts";
@@ -102,8 +102,15 @@ describe("soil beta", () => {
     assert.equal(SOIL_DIAGRAMS["soil:erosion-conservation"]!.length, 2);
   });
 
-  it("AC-6 every record maps to a painted plate", () => {
+  it("AC-6 every record maps to a painted plate, 10-80KB each", () => {
     for (const r of SOIL_LAB_RECORDS) assert.ok(SOIL_PLATE_REUSE[r.id], r.id);
+    for (const slug of new Set(Object.values(SOIL_PLATE_REUSE))) {
+      const bytes = statSync(new URL(`./film/plates/${slug}.webp`, import.meta.url)).size;
+      assert.ok(bytes >= 10_000 && bytes <= 80_000, `${slug}.webp is ${bytes}B`);
+    }
+    // Bespoke coverage: the pH topic does not reuse the strip plate.
+    assert.equal(SOIL_PLATE_REUSE["soil-lab:ph-nutrients-fertility:lime-lifts"], "ph-nutrients");
+    assert.equal(SOIL_PLATE_REUSE["soil-lab:chemistry:acid"], "chemistry-acid");
   });
 
   it("AC-1 lessons teach every key term; linear beginner-to-master deal", () => {

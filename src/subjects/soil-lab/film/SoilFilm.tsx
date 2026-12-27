@@ -16,6 +16,7 @@ import profileBedrock from "./plates/profile-bedrock.webp";
 import profileSubsoil from "./plates/profile-subsoil.webp";
 import profileOrder from "./plates/profile-order.webp";
 import chemistryAcid from "./plates/chemistry-acid.webp";
+import phNutrients from "./plates/ph-nutrients.webp";
 import chemistryTenTimes from "./plates/chemistry-ten-times.webp";
 import chemistryDrain from "./plates/chemistry-drain.webp";
 import stewardshipRunoff from "./plates/stewardship-runoff.webp";
@@ -40,6 +41,7 @@ export const SOIL_PLATE_ASSETS: Record<string, string> = {
   "profile-subsoil": profileSubsoil,
   "profile-order": profileOrder,
   "chemistry-acid": chemistryAcid,
+  "ph-nutrients": phNutrients,
   "chemistry-ten-times": chemistryTenTimes,
   "chemistry-drain": chemistryDrain,
   "stewardship-runoff": stewardshipRunoff,

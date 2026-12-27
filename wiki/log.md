@@ -171,3 +171,10 @@ and [[index]].
 ## [2026-12-27] ingest | Envirothon Soil beta
 
 Soil station beta build: schema v1, persistence, lesson/diagram/narration, waiver recorded, films/plates pending. Updated [[entities/envirothon-soil]] and [[index]]. (source: raw/envirothon-soil/soil-beta-snapshot.md)
+
+## [2026-12-27] update | Envirothon Soil beta Chunk2 cure
+
+Storybook texture/pH plates + bespoke pH plate (10-80KB), gameplay
+progression enforced, flipped-harness black-box spec; films remain
+pending honestly. Updated [[entities/envirothon-soil]].
+(source: raw/envirothon-soil/soil-beta-snapshot.md)

@@ -11,8 +11,11 @@
  * live-drawn film above its clue card; every item
  * carries one. The hook is answer-blind — SubjectCase
  * hands it the phase from the case's own state, never
- * the answer. No resultExtra: no scene carries a
- * narrated summary in this wave.
+ * the answer. resultExtra records the case outcome into
+ * shared progression (gameplay.ts): only a first-try solve
+ * extends the streak; a miss-then-solve or a lose reveal
+ * resets it. Dealing is gated the same way: entry tier plus
+ * earned tiers per topic, locked tiers never deal.
  *
  * The texture triangle drag stage: the stage hook
  * returns the SoilStage board for the one stage item
@@ -34,10 +37,11 @@
  * naming that round's answer.
  */
 import { createElement, useEffect, useRef } from "react";
-import type { SubjectCaseConfig } from "../kit/types.ts";
+import type { AgeGroup, ResultOutcome, SubjectCaseConfig } from "../kit/types.ts";
 import { courseworkFor } from "../kit/coursework.ts";
 import { ClueScene } from "@/components/ui/clue-scene/ClueScene";
-import { TEXTURE_DRAG_ITEM_ID, itemsForGroup } from "./items";
+import { TEXTURE_DRAG_ITEM_ID } from "./items";
+import { gatedItemsForGroup, recordSoilOutcome, unlockedTiersFor } from "./gameplay";
 import { answerFor } from "./answers";
 import { clueSceneFor } from "./scenes";
 import { SoilStage } from "./stage/SoilStage";
@@ -45,11 +49,14 @@ import { SoilFilm, hasSoilFilmPlate } from "./film/SoilFilm";
 import { SoilLessonPanel } from "./lesson/SoilLessonPanel";
 import { SOIL_LAB_RECORDS } from "./items";
 import { browserEnvirothonProgressStore } from "../../platform/storage/envirothon-progress.ts";
-import { emptyProgress, recordAnswer, tierUnlocked, TIER_ORDER } from "../../game/envirothon/progression.ts";
+import { emptyProgress } from "../../game/envirothon/progression.ts";
 
-/** Post-solve: record the correct answer into shared progression
- * (streak unlocks the next tier) and show what is now unlocked. */
-function SoilProgressNote({ itemId }: { itemId: string }) {
+/** Post-case: record the outcome into shared progression and show
+ * what is now unlocked. A first-try solve extends the streak
+ * (3 in a row earns the next tier); any miss resets it. */
+function SoilProgressNote({ itemId, band, outcome }: {
+  itemId: string; band: AgeGroup; outcome: ResultOutcome;
+}) {
   const record = SOIL_LAB_RECORDS.find((r) => r.id === itemId);
   const recorded = useRef(false);
   useEffect(() => {
@@ -57,26 +64,38 @@ function SoilProgressNote({ itemId }: { itemId: string }) {
     recorded.current = true;
     const store = browserEnvirothonProgressStore();
     const current = store.load(record.topicId) ?? emptyProgress();
-    store.save(record.topicId, recordAnswer(current, record.tier, true));
-  }, [record]);
+    store.save(record.topicId, recordSoilOutcome(current, record.tier, band, outcome));
+  }, [record, band, outcome]);
   if (!record?.topicId) return null;
   const progress = browserEnvirothonProgressStore().load(record.topicId) ?? emptyProgress();
-  const unlocked = TIER_ORDER.filter((tier) => tierUnlocked(progress, tier));
-  return <p role="status">🌱 Soil progress saved on this device. Unlocked tiers: {unlocked.join(", ") || "finish the lesson first"}.</p>;
+  const unlocked = unlockedTiersFor(progress, band);
+  const firstTry = outcome.kind === "solved" && outcome.wrongCount === 0;
+  return (
+    <p role="status">
+      🌱 Soil progress saved on this device.{" "}
+      {firstTry
+        ? "First-try pick — streak grows; 3 in a row earns the next tier."
+        : "That one resets the streak — 3 first-try picks in a row earn the next tier."}{" "}
+      Unlocked tiers: {unlocked.join(", ")}.
+    </p>
+  );
 }
 
 const soilLabCaseConfig: SubjectCaseConfig = {
   title: "Soil Lab",
   subjectId: "soil-lab",
   ...courseworkFor("soil-lab"),
-  itemsForGroup,
+  itemsForGroup: (group) =>
+    gatedItemsForGroup(group, (topicId) => browserEnvirothonProgressStore().load(topicId)),
   answerFor,
   lead: (item, reduced) => {
     const record = SOIL_LAB_RECORDS.find((r) => r.id === item.id);
     return record?.topicId ? <SoilLessonPanel key={record.topicId} topicId={record.topicId} reduced={reduced} /> : null;
   },
   loseReveal: () => false,
-  resultExtra: (item) => <SoilProgressNote key={item.id} itemId={item.id} />,
+  resultExtra: (item, _reduced, band, outcome) => (
+    <SoilProgressNote key={item.id} itemId={item.id} band={band} outcome={outcome} />
+  ),
   scene: (item, phase, reduced, band) => {
     if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;
     const description = clueSceneFor(item.id);

@@ -129,19 +129,30 @@ export function recordPlacement(
 }
 
 /**
- * One answered quiz question at an unlocked tier: a correct pick
+ * One answered quiz question: a correct pick at an unlocked tier
  * extends that tier's streak (switching tier starts fresh — a
- * Beginner streak must never unlock Field-ready), a miss resets
- * the streak but keeps every unlock earned. Practice answers are
+ * Beginner streak must never unlock Field-ready), so the unlock
+ * needs 3 consecutive first-try picks, never 3 cumulative solves.
+ * A miss always resets the streak — even at a tier the player has
+ * not unlocked yet, or a miss-then-solve would still extend it —
+ * but keeps every unlock earned. A correct pick at a locked tier
+ * earns nothing, with one exception: `entryTier` marks the tier
+ * the player's age band starts at (bands are tier-segregated, so
+ * a 10-18 player starts at Explorer without a Beginner streak);
+ * after the lesson that entry tier records like an unlocked one,
+ * so its streak can earn the next tier. Practice answers are
  * never recorded here.
  */
 export function recordAnswer(
   progress: TopicProgress,
   tier: LadderTier,
   correct: boolean,
+  options?: { entryTier?: boolean },
 ): TopicProgress {
-  if (!tierUnlocked(progress, tier)) return progress;
   if (!correct) return { ...progress, streak: 0, streakTier: tier };
+  const recordable =
+    tierUnlocked(progress, tier) || (options?.entryTier === true && progress.lessonDone);
+  if (!recordable) return progress;
   const streak = progress.streakTier === tier ? progress.streak + 1 : 1;
   // Master has no next tier: its 3-streak earns the Master stamp
   // itself, recorded append-only so a later miss never drops it.

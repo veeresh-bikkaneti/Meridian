@@ -1,8 +1,9 @@
 /** Plate map: every one of the 70 records points at a plate slug in
  * ./plates (answer-blind, no text/digits). Warm Pixar-style 3D
- * storybook plates cover formation, structure/drainage, erosion,
- * land capability and survey topics (2026-12-27 cure); texture and
- * pH topics reuse their field plates until Pixar replacements land.
+ * storybook plates cover every topic (2026-12-27 cure): texture
+ * feel and the pH test-strip plate are storybook replacements for
+ * the old photo plates, and the pH/nutrients topic carries its own
+ * bespoke garden-beds plate instead of reusing the strip plate.
  * SoilFilm resolves slug -> asset, so no record falls back to the
  * flat scene. Alt text comes from scene labels via FieldPlate. */
 export const SOIL_PLATE_REUSE: Record<string, string> = {
@@ -41,14 +42,14 @@ export const SOIL_PLATE_REUSE: Record<string, string> = {
   "soil-lab:structure-color-drainage:permeability-clay": "structure-drainage",
   "soil-lab:structure-color-drainage:structure-compacted": "structure-drainage",
   "soil-lab:structure-color-drainage:site-drainage-call": "structure-drainage",
-  "soil-lab:ph-nutrients-fertility:ph-basic": "chemistry-acid",
-  "soil-lab:ph-nutrients-fertility:lime-lifts": "chemistry-acid",
-  "soil-lab:ph-nutrients-fertility:ph-hundred": "chemistry-acid",
-  "soil-lab:ph-nutrients-fertility:acid-locks-nutrients": "chemistry-acid",
-  "soil-lab:ph-nutrients-fertility:dark-fertile": "chemistry-acid",
-  "soil-lab:ph-nutrients-fertility:cover-roots-health": "chemistry-acid",
-  "soil-lab:ph-nutrients-fertility:fertility-plan": "chemistry-acid",
-  "soil-lab:ph-nutrients-fertility:defend-fertility": "chemistry-acid",
+  "soil-lab:ph-nutrients-fertility:ph-basic": "ph-nutrients",
+  "soil-lab:ph-nutrients-fertility:lime-lifts": "ph-nutrients",
+  "soil-lab:ph-nutrients-fertility:ph-hundred": "ph-nutrients",
+  "soil-lab:ph-nutrients-fertility:acid-locks-nutrients": "ph-nutrients",
+  "soil-lab:ph-nutrients-fertility:dark-fertile": "ph-nutrients",
+  "soil-lab:ph-nutrients-fertility:cover-roots-health": "ph-nutrients",
+  "soil-lab:ph-nutrients-fertility:fertility-plan": "ph-nutrients",
+  "soil-lab:ph-nutrients-fertility:defend-fertility": "ph-nutrients",
   "soil-lab:erosion-conservation:sheet-erosion": "erosion-conservation",
   "soil-lab:erosion-conservation:rill-gully": "erosion-conservation",
   "soil-lab:erosion-conservation:cover-armour": "erosion-conservation",

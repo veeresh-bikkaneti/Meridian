@@ -48,3 +48,28 @@ points, WebVTT captions, speeds and reduced-motion handling that
 renders the honest pending state until a real film file lands.
 Texture and pH topics still reuse field plates; Pixar replacements
 for those two are the remaining plate debt.
+
+## Chunk2 cure 2026-12-27 (reviewer REJECT items 1-4)
+
+Item 1, 7 true-motion films: still blocked, honestly. [measured]
+This seat exposes no video-generation tool, and the one free Wan
+space already returned quota-exhausted on generate in the prior
+lane (above); per standing rule there is no domain-hopping for a
+new space and no slideshow shipped as a film. All 7 films stay
+`pending` in the manifest until a real motion route (owner video
+skill quota reset, or the same free space when its quota resets)
+produces chained 75-90s clips with casting/ear QA.
+
+Item 2, plates: done. Texture-feel and chemistry/pH photo plates
+replaced with warm storybook plates (child explorer + soil
+scientist, Nebraska prairie, no text/digits, answer-blind, viewed
+first-hand); the pH/nutrients topic now carries its own bespoke
+garden-beds plate (`ph-nutrients.webp`) instead of reusing the
+test-strip plate. Erosion-conservation, structure-drainage and
+land-capability plates recompressed; every plate in film/plates
+now sits at 10-80KB, guarded by beta.test.ts AC-6.
+
+Items 3-4: progression enforced in gameplay (locked tiers never
+deal; miss/reveal resets the streak; 3 consecutive first-try
+picks unlock) and a flipped-harness black-box spec plays the
+lesson at 390/768/1280. The flip itself is never committed.
