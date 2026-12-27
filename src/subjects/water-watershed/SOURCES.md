@@ -156,3 +156,14 @@ the branch-status doc).
   never presented as a universal threshold for
   organisms, and no organism is named anywhere in the
   subject.
+
+## Verification update 2026-12-27 (background audit)
+
+- pH 6.5-9.0 is Nebraska Title 117 Ch.4 003.01A aquatic-life
+  criteria (unless natural conditions), not only an EPA example.
+  https://dwee.nebraska.gov/sites/default/files/titles/Title%20117%20Effective%2006-24-2019.pdf
+- Turbidity background numbers are example criteria from another
+  jurisdiction; Nebraska Title 117 has no numeric NTU criterion.
+- Educator verdict remains UNVERIFIED. Owner beta waiver
+  (Dec 27, 2026) waives human sign-off for beta only; see
+  EDUCATOR-PACKET.md. No human verification is claimed.
