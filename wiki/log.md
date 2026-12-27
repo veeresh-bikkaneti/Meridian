@@ -195,3 +195,7 @@ Updated [[entities/envirothon-soil]].
 ## [2026-12-27] update | Soil pilot film cut2
 
 Formation-horizons pilot cut2 (52s true motion, captions attached, exact transcript) + 7 topic film scripts shipped dark on #975; full films pending. Updated [[entities/envirothon-soil]]. (source: raw/envirothon-soil/soil-beta-snapshot.md)
+
+## [2026-12-27] update | Soil pilot film cut3
+
+Formation-horizons pilot cut3 (79s full-length preview, rain/roots + water-travel segments muxed, captions word-for-word, chapters/pauses/speeds in preview player) + 6 topic generation briefs shipped dark on #975; manifest pending panel + human ear. Updated [[entities/envirothon-soil]]. (source: raw/envirothon-soil/soil-beta-snapshot.md)

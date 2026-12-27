@@ -5289,7 +5289,7 @@
       "ownsNote": null,
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "Dark UNVERIFIED beta waiver 2026-12-27; 7 full films pending (pilot preview wired); owner flip word + validator change before any flip.",
+      "gate": "Dark UNVERIFIED beta waiver 2026-12-27; pilot cut3 79s preview wired, 6 topic films pending panel+ear; owner flip word + validator change before any flip.",
       "prs": [
         {
           "number": 975,
@@ -5306,7 +5306,7 @@
           "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chrome/envirothon-soil-beta"
         }
       ],
-      "evidence": "Soil beta build 2026-12-27: 70 schema-v1 records + 7 lessons dark, persistence, lesson/diagram/narration, verification sidecar. Storybook plates for every topic incl. bespoke pH plate (10-80KB); pilot film segment shipped as preview; 7 full films pending. Round-2 cure: quiz blocked until lesson, Master reachable at 10-18, reset-cache + narration seek/stop fixed.",
+      "evidence": "Soil beta build 2026-12-27: 70 schema-v1 records + 7 lessons dark, persistence, lesson/diagram/narration, verification sidecar. Storybook plates for every topic incl. bespoke pH plate (10-80KB); pilot film segment shipped as preview; 7 full films pending. Round-2 cure: quiz blocked until lesson, Master reachable at 10-18, reset-cache + narration seek/stop fixed. Cut3: pilot 79s full-length preview (rain/roots + water-travel muxed, captions word-for-word, chapters/pauses/speeds), 6 generation briefs ready; manifest pending panel+human ear.",
       "v1": {
         "index": 90,
         "id": "envirothon-prompt-01-soil",

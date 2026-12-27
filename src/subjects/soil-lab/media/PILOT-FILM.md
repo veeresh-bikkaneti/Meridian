@@ -105,3 +105,13 @@ test. Still NOT the 75-90s ready film: two more segments (rain/
 roots story, water-travel demo) blocked in this seat by
 scheduled-video restriction on the generation tool; 6 topic films
 pending same route. Ear UNVERIFIED (human ear owed). No music.
+
+## Cut 3 2026-12-27 (Liz generate-from-main)
+79s full-length preview shipped dark: cut2 + rain/roots segment
+(13s, narration muxed, clip sound ducked) inserted after story +
+water-travel segment (13.4s, scientist+boy narration muxed)
+inserted after demo pointing. 854x480, 1.14MB, faststart, captions
+retimed word-for-word (test), chapters/pauses/speeds wired in
+preview player. Still preview, manifest pending: panel + human ear
+owed; boy water line transcribed by local vosk ("So the bands are a
+story water wrote?") — ear must confirm exact words. No music.

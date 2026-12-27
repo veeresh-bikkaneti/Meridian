@@ -18,7 +18,7 @@ import {
   soilLessonFilm,
 } from "../media/lesson-films.ts";
 import { SOIL_PLATE_ASSETS } from "../film/SoilFilm.tsx";
-import { PILOT_SEGMENT_LINES, soilFilmPreview } from "../media/pilot-transcript.ts";
+import { PILOT_CHAPTERS, PILOT_PAUSES, PILOT_SEGMENT_LINES, soilFilmPreview } from "../media/pilot-transcript.ts";
 
 /** Public-media path under the app base (GitHub Pages subpath). */
 const mediaUrl = (path: string): string =>
@@ -60,7 +60,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
   const onTimeUpdate = () => {
     const el = video.current;
     if (!el || el.paused) return;
-    const hit = SOIL_FILM_PAUSES.find(
+    const hit = (preview ? PILOT_PAUSES : SOIL_FILM_PAUSES).find(
       (p) => el.currentTime >= p.atSeconds && !firedPauses.current.has(p.atSeconds),
     );
     if (hit) {
@@ -119,18 +119,36 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
         </>
       ) : preview ? (
         <>
-          <p><strong>Preview:</strong> the first {preview.seconds} seconds of this
-            lesson film. The full film is still being made — this preview is
-            real motion from it, not the finished film.</p>
+          <p><strong>Preview:</strong> a {preview.seconds}-second cut of this
+            lesson film. It is real motion, still being checked — not the
+            finished film yet.</p>
           <video ref={video} controls preload="none" poster={poster}
-            width={640} height={360} data-testid="soil-film-preview"
+            width={640} height={360} data-testid="soil-film-preview" onTimeUpdate={onTimeUpdate}
             style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
             <source src={mediaUrl(preview.filmSrc)} />
             <track kind="captions" src={mediaUrl(preview.captionsSrc)} srcLang="en" label="English" default />
           </video>
-          <button type="button" style={btn} aria-pressed={captionsOn} onClick={toggleCaptions}>
-            Captions {captionsOn ? "on" : "off"}
-          </button>
+          {pausedAt ? (
+            <p role="status">⏸ {pausedAt}.{" "}
+              <button type="button" style={btn} onClick={resume}>Keep watching</button>
+            </p>
+          ) : null}
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} aria-label="Film chapters">
+            {PILOT_CHAPTERS.map((chapter) => (
+              <button key={chapter.label} type="button" style={btn}
+                onClick={() => seek(chapter.startSeconds)}>{chapter.label}</button>
+            ))}
+            <button type="button" style={btn} aria-pressed={captionsOn} onClick={toggleCaptions}>
+              Captions {captionsOn ? "on" : "off"}
+            </button>
+            <label style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44 }}>
+              Speed
+              <select aria-label="Playback speed" value={speed} style={{ minHeight: 44 }}
+                onChange={(e) => changeSpeed(Number(e.target.value))}>
+                {SOIL_FILM_SPEEDS.map((sp) => <option key={sp} value={sp}>{sp}×</option>)}
+              </select>
+            </label>
+          </div>
           {!reduced ? (
             <video autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
               width={320} height={180}
@@ -138,10 +156,6 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
               <source src={mediaUrl(preview.cardLoopSrc)} />
             </video>
           ) : null}
-          {PILOT_SEGMENT_LINES.map((line) => (
-            <p key={line.text}><strong>{line.speaker}:</strong> {line.text}</p>
-          ))}
-          <p>Chapters still to come: {SOIL_FILM_CHAPTERS.map((c) => c.label).join(" → ")}.</p>
         </>
       ) : (
         <>
@@ -160,7 +174,11 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
       {reduced ? <p>Reduced motion is on: nothing moves or plays by itself here.</p> : null}
       <details>
         <summary style={{ minHeight: 44 }}>Read the film transcript</summary>
-        {transcript.map((line) => <p key={line}>{line}</p>)}
+        {preview
+          ? PILOT_SEGMENT_LINES.map((line) => (
+              <p key={line.text}><strong>{line.speaker}:</strong> {line.text}</p>
+            ))
+          : transcript.map((line) => <p key={line}>{line}</p>)}
       </details>
     </div>
   );

@@ -90,10 +90,10 @@ describe("soil beta", () => {
     assert.equal(SOIL_FILM_MANIFEST.length, 7);
     assert.ok(SOIL_FILM_MANIFEST.every((f) => f.status === "pending"));
     assert.ok(SOIL_LESSON_RECORDS.every((l) => l.film === undefined));
-    // The 52s pilot segment is shown as a preview for its topic
+    // The 79s pilot preview is shown as a preview for its topic
     // only; every other topic has no preview and stays pending.
     const preview = soilFilmPreview("soil:formation-horizons");
-    assert.ok(preview && preview.status === "segment" && preview.seconds === 52);
+    assert.ok(preview && preview.status === "segment" && preview.seconds === 79);
     for (const lesson of SOIL_LESSONS)
       if (lesson.topicId !== "soil:formation-horizons")
         assert.equal(soilFilmPreview(lesson.topicId), null, lesson.topicId);
