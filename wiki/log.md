@@ -177,3 +177,8 @@ background verification under the owner beta waiver; films
 missing; station dark. Added [[entities/envirothon-wildlife]]
 and updated [[index]].
 (source: raw/envirothon-wildlife/BETA-NOTE.md)
+
+## [2026-12-27] ingest | Wildlife R13 inventory update
+
+Owner approved updating the stale 14-record inventory assertions to the 70-record beta (bands 28/35/7, structured provenance); board card corrected to FW-11.4 In review. Station remains dark; films still missing.
+(source: raw/envirothon-wildlife/BETA-NOTE.md)
