@@ -611,3 +611,12 @@ export function challengeRecordedSummaryKeyDef(seed: number): StorageKeyDef<stri
     encoding: "raw",
   };
 }
+
+/** Envirothon topic progress (Soil beta first consumer). Strict shape
+ * lives with the adapter; this pins the reserved key string. */
+export const ENVIROTHON_PROGRESS_STORAGE_KEY = "meridian.envirothon-progress.v1";
+export const envirothonProgressKeyDef: StorageKeyDef<unknown> = {
+  key: ENVIROTHON_PROGRESS_STORAGE_KEY,
+  schema: z.unknown(),
+  fallback: null,
+};
