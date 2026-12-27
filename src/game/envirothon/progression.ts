@@ -21,6 +21,9 @@ export interface TopicProgress {
   practiceDone: boolean;
   /** Best score fraction per tier, 0..1. */
   tierBest: Partial<Record<LadderTier, number>>;
+  /** Answered/first-try counts per tier, for the 80% tier score.
+   * Optional so progress saved before this field still parses. */
+  tierAttempts?: Partial<Record<LadderTier, { seen: number; firstTry: number }>>;
   /** Current correct streak, scoped to streakTier only. */
   streak: number;
   /** Tier the current streak was earned in; null before any answer. */
@@ -147,11 +150,25 @@ export function recordAnswer(
   progress: TopicProgress,
   tier: LadderTier,
   correct: boolean,
-  options?: { entryTier?: boolean; streakUnlock?: number },
+  options?: { entryTier?: boolean; streakUnlock?: number; tierTotal?: number },
 ): TopicProgress {
-  if (!correct) return { ...progress, streak: 0, streakTier: tier };
   const recordable =
     tierUnlocked(progress, tier) || (options?.entryTier === true && progress.lessonDone);
+  // Tier score: once the player has answered the tier's whole
+  // question set, the first-try fraction feeds tierBest, so the
+  // 80% rule can earn the next tier even where the set is smaller
+  // than the 3-streak. Counts are cumulative across replays: a
+  // miss, then first-try replay picks, lifts it back to 80%.
+  let next = progress;
+  const total = options?.tierTotal;
+  if (recordable && total !== undefined && total > 0) {
+    const prev = progress.tierAttempts?.[tier] ?? { seen: 0, firstTry: 0 };
+    const attempts = { seen: prev.seen + 1, firstTry: prev.firstTry + (correct ? 1 : 0) };
+    next = { ...progress, tierAttempts: { ...progress.tierAttempts, [tier]: attempts } };
+    if (attempts.seen >= total)
+      next = withBest(next, tier, attempts.firstTry / attempts.seen);
+  }
+  if (!correct) return { ...next, streak: 0, streakTier: tier };
   if (!recordable) return progress;
   const streak = progress.streakTier === tier ? progress.streak + 1 : 1;
   // Master has no next tier: its 3-streak earns the Master stamp
@@ -165,7 +182,7 @@ export function recordAnswer(
     streak >= needed && !progress.earnedUnlocks.includes(earnedTier)
       ? [...progress.earnedUnlocks, earnedTier]
       : progress.earnedUnlocks;
-  return { ...progress, streak, streakTier: tier, earnedUnlocks: earned };
+  return { ...next, streak, streakTier: tier, earnedUnlocks: earned };
 }
 
 /** Field Journal stamp: highest mastered tier, derived, never stored. */

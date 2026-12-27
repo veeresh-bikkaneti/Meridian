@@ -21,6 +21,9 @@ const TopicProgressSchema = z.object({
   lessonDone: z.boolean(),
   practiceDone: z.boolean(),
   tierBest: z.partialRecord(Tier, z.number().min(0).max(1)),
+  tierAttempts: z.partialRecord(Tier, z.object({
+    seen: z.number().int().min(0), firstTry: z.number().int().min(0),
+  }).strict()).optional(),
   streak: z.number().int().min(0),
   streakTier: Tier.nullable(),
   earnedUnlocks: z.array(Tier),

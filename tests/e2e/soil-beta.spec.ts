@@ -167,5 +167,48 @@ for (const viewport of [
     await soilRowAgain.click();
     await expect(page.getByTestId("soil-lab-case")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText(/Saved progress: lesson done/)).toBeVisible();
+
+    // Reset re-locks the gate: Start Soil over clears the lesson,
+    // so the answer card disappears until it is done again.
+    await page.getByRole("button", { name: /Learn first:/ }).click();
+    page.once("dialog", (dialog) => void dialog.accept());
+    await page.getByRole("button", { name: "Start Soil over" }).click();
+    await expect(page.getByRole("button", { name: "✅ I read the lesson" })).toBeVisible();
+    await expect(page.getByTestId("soil-lab-answer-card")).toHaveCount(0);
+    await expect(page.getByTestId("soil-lab-quiz-blocked")).toBeVisible();
   });
 }
+test("soil flipped harness: earned Master tier is observable, not locked away", async ({ page, context }) => {
+  test.skip(!FLIPPED, "needs a locally flipped build; flip is never committed");
+  test.setTimeout(120_000);
+  await serveBuiltArtifact(context);
+  await context.addInitScript(() => {
+    window.localStorage.setItem("meridian.ageProfile.v1", JSON.stringify({
+      status: "active", band: "10-18", updatedAt: new Date().toISOString(),
+      changeCount: 0, schemaVersion: 2,
+    }));
+    // Every topic taught, field-ready and master earned.
+    const topics = ["formation-horizons", "texture-feel", "structure-color-drainage",
+      "ph-nutrients-fertility", "erosion-conservation", "land-capability-use", "survey-maps-site"];
+    const progress = Object.fromEntries(topics.map((t) => [`soil:${t}`, {
+      lessonDone: true, practiceDone: true, tierBest: {}, streak: 0, streakTier: null,
+      earnedUnlocks: ["field-ready", "master"], revisitStep: 1, revisitDueAt: null,
+    }]));
+    window.localStorage.setItem("meridian.envirothon-progress.v1", JSON.stringify(progress));
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("http://127.0.0.1:4123/Meridian/?idle-ms=3600000");
+  const whyLearn = page.getByTestId("home-card-why-learn");
+  await expect(whyLearn).toBeVisible({ timeout: 30_000 });
+  await whyLearn.scrollIntoViewIfNeeded();
+  await whyLearn.getByRole("button", { name: "Why Do We Learn This?: Start exploring" }).click();
+  const soilRow = page.getByTestId("subject-row-soil-lab");
+  await soilRow.scrollIntoViewIfNeeded();
+  await soilRow.click();
+  const soilCase = page.getByTestId("soil-lab-case");
+  await expect(soilCase).toBeVisible({ timeout: 30_000 });
+  // Lesson done: gate open, question answerable, Master unlocked.
+  await expect(page.getByTestId("soil-lab-answer-card")).toBeVisible();
+  await expect(page.getByText(/unlocked field-ready, master/)).toBeVisible();
+  await expect(page.getByText(/Puzzle 1 of 39/)).toBeVisible();
+});

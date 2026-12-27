@@ -123,6 +123,7 @@ export function recordSoilOutcome(
   return recordAnswer(progress, tier, firstTry, {
     entryTier: tier === SOIL_ENTRY_TIER[group],
     streakUnlock: topicId ? streakNeededFor(topicId, tier, group) : STREAK_UNLOCK,
+    tierTotal: topicId ? soilTierPoolSize(topicId, tier, group) || undefined : undefined,
   });
 }
 
