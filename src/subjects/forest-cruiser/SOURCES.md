@@ -12,7 +12,7 @@ supports the method and the last step is plain geometry.
 | Diameter measuring height | 4.5 ft (1.37 m) above the ground; the chapter prints it twice: basal area of a tree is measured 4.5 ft (1.37 m) above the ground, and diameter is conventionally measured at exactly 4.5 ft (1.37 m) above the ground surface (HOW TO MEASURE DBH, p. HT-28) | https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf | high |
 | Diameter from a circumference tape | diameter = circumference / pi; worked example 46.5 in around is about 14.8 in across | https://www.fs.usda.gov/nrs/local-resources/downloads/i-tree-learning-lab-v042109.pdf | high |
 | Basal area factor | 0.005454 square feet per squared inch of diameter; the handbook form is basal area = trees per acre x quadratic mean diameter squared x 0.005454 | https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf | high |
-| Basal area factor, derivation | pi / (4 x 144) = 0.005454, the circle-area factor with square inches turned into square feet | http://www3.maine.gov/dacf/mfs/policy_management/woodswise/downloads/landowner_101/2022/01312022/Landowner%20101%20Terms.pdf | high |
+| Basal area factor, derivation | pi / (4 x 144) = 0.005454, the circle-area factor with square inches turned into square feet | https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf | high |
 | Square feet in one acre | 43,560 | https://pubs.usgs.gov/ds/340/section.html | high |
 | Trees per acre from square spacing | trees per acre = 43,560 / spacing squared, spacing in feet | https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf | high |
 | Percent-slope height | read the percent scale to the top and to the base; height is baseline times the top reading over 100, with the base reading added back when it is negative (HOW TO MEASURE PLANT HEIGHT, equation HT-1, p. HT-26: height from the percent-slope readings to top and bottom over the horizontal distance) | https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf | high |
@@ -41,3 +41,12 @@ Notes for the educator review owed before the release flip:
 - This subject is practice material. It is not a replacement
   for any official study material, and its copy never claims
   to prepare a player for a contest.
+
+## Beta expansion sources (2026-12-27)
+
+Forest ecology, succession and prescribed-fire claims cite USDA
+Forest Service pages opened and read for this beta: the Bitterroot
+glossary (canopy and understory), Natural forest succession and
+fire history (succession stages), and the prescribed-fire case
+histories (surface-fuel reduction). Confidence per claim is in
+verification-audit.json; the educator packet states the beta waiver.

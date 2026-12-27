@@ -1,0 +1,533 @@
+{
+ "station": "forest",
+ "waiver": "human educator sign-off waived for beta 2026-12-27; pending later human review",
+ "records": {
+  "forest-cruiser:meet-the-forest:roots-drink": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "verdict": "VERIFIED",
+   "contentHash": "9ae81c51f0759ff835f40fccb5670641ee11b0060af0772640cf5cec2255bb93",
+   "measurementX2": false
+  },
+  "forest-cruiser:meet-the-forest:canopy-roof": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "verdict": "VERIFIED",
+   "contentHash": "620a420ab82608de39a8f776fccb9d33c2d500bc9134dd19cae53eb752c0fe43",
+   "measurementX2": false
+  },
+  "forest-cruiser:meet-the-forest:floor-shade": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "verdict": "VERIFIED",
+   "contentHash": "06b947690375971caf37e10b6b1ccfb0982271a5e1fa0bf9037cdf6a59531427",
+   "measurementX2": false
+  },
+  "forest-cruiser:meet-the-forest:understory-home": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "verdict": "VERIFIED",
+   "contentHash": "baa4b17a969ddea85b8e74d7d779187d4dad2af2de3658bff1c71f9490960987",
+   "measurementX2": false
+  },
+  "forest-cruiser:meet-the-forest:leaf-food": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "verdict": "VERIFIED",
+   "contentHash": "61b0356a99dc7825a1c4b59a8af679007050356b3b9c1274bb65a0a924b67c34",
+   "measurementX2": false
+  },
+  "forest-cruiser:meet-the-forest:habitat-needs": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "verdict": "VERIFIED",
+   "contentHash": "802cf0bcf32ffdceb592af7ef108d37b83af100dbf7fa32870b41fc9020d9084",
+   "measurementX2": false
+  },
+  "forest-cruiser:meet-the-forest:sun-loving-seedling": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "verdict": "VERIFIED",
+   "contentHash": "a13501d23e6305aa71223e11a8c5aee9fec97cdc56188d508859f4a4d8943544",
+   "measurementX2": false
+  },
+  "forest-cruiser:meet-the-forest:layer-change": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "verdict": "VERIFIED",
+   "contentHash": "2eb65ba7a327d261453a164afa40c2daa41f9849902e0aa6cae669d889af02b1",
+   "measurementX2": false
+  },
+  "forest-cruiser:meet-the-forest:plan-habitat": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "verdict": "VERIFIED",
+   "contentHash": "86be90717d5511a32c9a4d2307dd4028df144f40a0090c49dfd3cb2cd1108cc9",
+   "measurementX2": false
+  },
+  "forest-cruiser:meet-the-forest:shade-tolerant-choice": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "verdict": "VERIFIED",
+   "contentHash": "072cfdadff661029cc68641d8f8cae4aaed78d092abe6a4160bf8f1e20281e7c",
+   "measurementX2": false
+  },
+  "forest-cruiser:dbh:tape-around-trunk": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/nrs/local-resources/downloads/i-tree-learning-lab-v042109.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "36a55c9295ff91e3481aad78a20fe383f9f369c4a9c34bf1c82786cf249c2e80",
+   "measurementX2": true
+  },
+  "forest-cruiser:trunk-diameter:around-vs-across": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "a8ddbccec0b492987a105037c25939347f6d2a2550ee6e8c657d32572eb6664d",
+   "measurementX2": true
+  },
+  "forest-cruiser:trunk-diameter:dbh-place": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "75fb42ed59d52d3befa71308c32e9b17dacccb9678bc51eee58ab303bb1191b9",
+   "measurementX2": true
+  },
+  "forest-cruiser:dbh:tape-reading": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "a0d2ca72d435efa2fcc9949d568913f1a8ef6117aa9213f6b8ad2ebb28b5e73b",
+   "measurementX2": true
+  },
+  "forest-cruiser:trunk-diameter:tape-job": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "136381366507ba1457f4928cb5fd63edc50df73f712ea272599ff11e14b4f57f",
+   "measurementX2": true
+  },
+  "forest-cruiser:trunk-diameter:circ-to-diam": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "3d561215e72636a3f82666443a2159a59a6920c26e54dd7126eb89fcc8ccae1f",
+   "measurementX2": true
+  },
+  "forest-cruiser:trunk-diameter:biltmore-align": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "d2913413ed8b3a0bdd11e35f4e95599803dee068bdde39d87750b6d6406fd45b",
+   "measurementX2": true
+  },
+  "forest-cruiser:trunk-diameter:slope-dbh": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "282874347683d7d197fa8460f635d7ece958f43c73f41779c75c29273c0d6b2f",
+   "measurementX2": true
+  },
+  "forest-cruiser:trunk-diameter:uneven-trunk": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "94bada7c277fc74372d96ade39b8259a0adb771313aa0f030c1dec16e3c0824e",
+   "measurementX2": true
+  },
+  "forest-cruiser:trunk-diameter:biltmore-vs-tape": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "1bd2c0b78655af4cf0e558bb0be83014141f1677a6a74b414f8bf8f088191e8f",
+   "measurementX2": true
+  },
+  "forest-cruiser:height:look-up-triangle": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "6285cf0ccdfc0c213753e820d5d9b239b09343c05c53dd75c61e0b7b03f894eb",
+   "measurementX2": true
+  },
+  "forest-cruiser:tree-height:triangle-climb": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "a78b84c08929de2a55dac442a24cf8e0cf36c2dc837717c32d1e404fafe975ee",
+   "measurementX2": true
+  },
+  "forest-cruiser:tree-height:add-eyes": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "75dc88041af305d64e4d67f434335668a3de9f7091dfac53d649242dd55337f6",
+   "measurementX2": true
+  },
+  "forest-cruiser:height:clinometer-sightline": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "12f36eaaf86754c6659295deebc2253dedecaf9df26d21e1822aa02581708756",
+   "measurementX2": true
+  },
+  "forest-cruiser:tree-height:angle-bigger": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "89fe99e29f19b595410f84757dcd13ed85458a2f053dcda5ccb6295ebb950487",
+   "measurementX2": true
+  },
+  "forest-cruiser:tree-height:percent-meaning": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "83cb82ee0a5f9e921a459488106ade37f63a5d757f9a5fd5eb333404b66d87f3",
+   "measurementX2": true
+  },
+  "forest-cruiser:height:percent-slope": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "a34cbd5de135c362e9f067046897144c0d6f9fad54574b9249026350d5730690",
+   "measurementX2": true
+  },
+  "forest-cruiser:tree-height:percent-height": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "ecf6ce968b79d4d90d0ad6643a3019aa7dc88136b2ac85e4f913ddbdff3cea47",
+   "measurementX2": true
+  },
+  "forest-cruiser:tree-height:slope-signs": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "021e0257996e74ac606184f4e2c436324f484f1daadcd864e71c5af1b6243c4c",
+   "measurementX2": true
+  },
+  "forest-cruiser:tree-height:slope-distance": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "33407fb7923c5eb6570b79f4a89bf03a81691bb7271fd792fc0e7636ca8396da",
+   "measurementX2": true
+  },
+  "forest-cruiser:succession:disturbance-example": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "verdict": "VERIFIED",
+   "contentHash": "5ee6dc0a22f01274209ecd97e468fa2df7f8256440e816fc0f5fb55659faef85",
+   "measurementX2": false
+  },
+  "forest-cruiser:succession:first-plants": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "verdict": "VERIFIED",
+   "contentHash": "2af3fe323e812954cbc6ee7cf96e044c3db8ec180fc5ef23d869863646000412",
+   "measurementX2": false
+  },
+  "forest-cruiser:succession:soil-remains": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "verdict": "VERIFIED",
+   "contentHash": "c6f3440813bd5db574ace0dd13b19a0c531ede659e6d7fc415622dc3f601d58e",
+   "measurementX2": false
+  },
+  "forest-cruiser:succession:stage-order": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "verdict": "VERIFIED",
+   "contentHash": "85460f89a3618133e4c887ac34a71601f3f2621e41aa792676eb8f035798e18c",
+   "measurementX2": false
+  },
+  "forest-cruiser:succession:bare-rock": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "verdict": "VERIFIED",
+   "contentHash": "52654347fea75e151bce7e92e3cd4413ed2b715f90f69e827787e0c8dbe4d79d",
+   "measurementX2": false
+  },
+  "forest-cruiser:succession:shade-later": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "verdict": "VERIFIED",
+   "contentHash": "7cd6b108892b2ecf5e0266f24f990d68e9b9a1bbe742cde282c6eb305ff03a04",
+   "measurementX2": false
+  },
+  "forest-cruiser:succession:faster-secondary": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "verdict": "VERIFIED",
+   "contentHash": "630c99660ccd2cf2c46236cbd8e5951985a08a056a6856ac282593fb180947d1",
+   "measurementX2": false
+  },
+  "forest-cruiser:succession:path-varies": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "verdict": "VERIFIED",
+   "contentHash": "e875b213e366c3ac4cb724372c724a342681a2510f5ee3399a2ab94b7f27349d",
+   "measurementX2": false
+  },
+  "forest-cruiser:succession:predict-check": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "verdict": "VERIFIED",
+   "contentHash": "1d292f5ee1ca2969bd61f1d3df01b2b8e0b5649de3ade06a81736b062438da28",
+   "measurementX2": false
+  },
+  "forest-cruiser:succession:new-disturbance": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "verdict": "VERIFIED",
+   "contentHash": "7a0050f9d30461f808a73aa2d94aa89067cfefd321db0010b834ad22b6468691",
+   "measurementX2": false
+  },
+  "forest-cruiser:spacing:row-of-trees": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "577243c4030ecede234ed909c94f3564bb63b7c78375c4a7a48025c8e16add1d",
+   "measurementX2": true
+  },
+  "forest-cruiser:spacing:square-spaces": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "0dbdb51dbc734115942b9e9fe7c76d4e7693216ea532cec00d2f652d492e0a1a",
+   "measurementX2": true
+  },
+  "forest-cruiser:spacing-and-plots:acre-size": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "43946b43d8da74620a3176f6023a68e5a2e7ee52f0b0b2408eab7ca379e13c3e",
+   "measurementX2": true
+  },
+  "forest-cruiser:spacing:trees-per-acre": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "841c36ef42cb5f49ffdf99f16029d01e556ea2d23a152d4b6915b6e0c097f118",
+   "measurementX2": true
+  },
+  "forest-cruiser:spacing-and-plots:closer-spacing": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "0aeb633a6cdde224ed39954f69b0ae26a4c692f93443e6944fbab705f8204cc0",
+   "measurementX2": true
+  },
+  "forest-cruiser:spacing-and-plots:plot-why": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "f6f1126499eac96171324662b1bb7c8a36b5e28d6adb04224e0979791ec5ba80",
+   "measurementX2": true
+  },
+  "forest-cruiser:spacing-and-plots:expand-tenth": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "b8f7aa8f6b07c35fb61bd009f05d12a926b87704aae4db352f9a9d1b5cfec69b",
+   "measurementX2": true
+  },
+  "forest-cruiser:spacing-and-plots:factor-size": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "60f29d56fe642877d07e6649d9e800a56a7efd5de44a457db06f0d8b6f37d7a0",
+   "measurementX2": true
+  },
+  "forest-cruiser:spacing:plot-expansion": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/documents/gtr-174/gtr-174-cover.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "45e9a3f7f8f03d6b171472e49dded8d2a2da0d9b05cb64256c5af59ddf54a7ea",
+   "measurementX2": true
+  },
+  "forest-cruiser:spacing-and-plots:fair-plots": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "e9c0e237de327f6eaaee5aceb7b85ea36eac281626587ca7d30d277139b8561e",
+   "measurementX2": true
+  },
+  "forest-cruiser:basal-area-and-volume:basal-meaning": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "d9f377286a17c1dd6fed78af8a818ba9ca918f8ff092f41b13f62dccc3f4560f",
+   "measurementX2": true
+  },
+  "forest-cruiser:basal-area-and-volume:thick-counts": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "ff12ed196cc2fbef36f01806266f764f3ff3e04c072c0424d82136988ead37d6",
+   "measurementX2": true
+  },
+  "forest-cruiser:basal-area-and-volume:board-foot": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "0b14a20a7b0f0207eaa9afa82f60da5d128a9a3b75eede2e2c09ac0419c2d1ea",
+   "measurementX2": true
+  },
+  "forest-cruiser:basal-area:one-trunk": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "217580327a8c002f4f75ac3e2d77922855d06e9c824875130dfa9f523a73154a",
+   "measurementX2": true
+  },
+  "forest-cruiser:volume:log-cylinder": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/ne/newtown_square/publications/resource_bulletins/pdfs/2004/ne_rb161.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "305ebcd502cd67cdc1ada7c6cc8f3e393a9ff8ed232eb22cd2392bd7c2518d3a",
+   "measurementX2": true
+  },
+  "forest-cruiser:basal-area-and-volume:basal-calc": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "728e0f5b255159dd72a9e3847322bc74e48c98eecdc760cd7f9a957d1116a5cc",
+   "measurementX2": true
+  },
+  "forest-cruiser:basal-area:metric-trunk": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "499420ab20a4ac3a14bdd6eb7ad02eea20c33e9885186c879a8fd505f76188ef",
+   "measurementX2": true
+  },
+  "forest-cruiser:basal-area-and-volume:per-acre-basal": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "12c6d56f01ecebcd56a4ea678b60f9a3040bd8be78a2325c46220c8f80f22f07",
+   "measurementX2": true
+  },
+  "forest-cruiser:volume:board-feet-rule": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/ne/newtown_square/publications/resource_bulletins/pdfs/2004/ne_rb161.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "84aa4d58967f6595cbfab405caa07be169dbcad1b860be147a7da3b2ee37bc82",
+   "measurementX2": true
+  },
+  "forest-cruiser:basal-area:per-acre": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "83dfc1b4d8d608a0ada187762b388bcd6bb095c0d42ca683e1684af73d25761f",
+   "measurementX2": true
+  },
+  "forest-cruiser:fire-and-stewardship:prescribed-meaning": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "22298d3bfc7dfa1cb89d6659cd51a6634720e81396c78384691a9821b50dbcb2",
+   "measurementX2": false
+  },
+  "forest-cruiser:fire-and-stewardship:surface-fuel": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "7eaba923298b2871db854f1b9429cc2f5b55e26e61cc157da601a531ba60a812",
+   "measurementX2": false
+  },
+  "forest-cruiser:fire-and-stewardship:seedling-light": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "770b0b320789b1e741673c067c9b339182e386f4e9f0c2a7e67e360654ed9c00",
+   "measurementX2": false
+  },
+  "forest-cruiser:fire-and-stewardship:low-fire-effect": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "2a6a75bc036c4d8a0d557794c7d097a2be05df33b7c7f4e4eb939a5c8c4fd389",
+   "measurementX2": false
+  },
+  "forest-cruiser:fire-and-stewardship:canopy-not-always": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "9d4e42d9286b59c6f097349c3d261be55fd27e6e98426b3657a80cf808cbc4d3",
+   "measurementX2": false
+  },
+  "forest-cruiser:fire-and-stewardship:regrowth-watch": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "8b34388c5f0135b48a564b502c68f48964f6f32cbfb72ddeeb071e1c6e353f6b",
+   "measurementX2": false
+  },
+  "forest-cruiser:fire-and-stewardship:goal-first": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "9a439d0cfea7007b2f9d1263a693585fd3d0f2fc9a871f695cb8d0e860fe150a",
+   "measurementX2": false
+  },
+  "forest-cruiser:fire-and-stewardship:fuel-and-seedlings": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "c958139c5894f94a63d94e48117cec4fada1cf03773304c430cf4c09bebd66fc",
+   "measurementX2": false
+  },
+  "forest-cruiser:fire-and-stewardship:site-plan": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "2c257502d4c9e424b9fba4def3796493e59b2042d5ac47eab5358da9663548fe",
+   "measurementX2": false
+  },
+  "forest-cruiser:fire-and-stewardship:full-plan": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "verdict": "VERIFIED",
+   "contentHash": "5eddda6254028590e4f0a92f28d0e7b1f666cc01466883842f0a608e014d0d54",
+   "measurementX2": false
+  }
+ },
+ "lessons": {
+  "forest-lesson-meet-the-forest": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "verdict": "VERIFIED"
+  },
+  "forest-lesson-trunk-diameter": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED"
+  },
+  "forest-lesson-tree-height": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "verdict": "VERIFIED"
+  },
+  "forest-lesson-succession": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "verdict": "VERIFIED"
+  },
+  "forest-lesson-spacing-and-plots": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "verdict": "VERIFIED"
+  },
+  "forest-lesson-basal-area-and-volume": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf",
+   "verdict": "VERIFIED"
+  },
+  "forest-lesson-fire-and-stewardship": {
+   "confidence": "[Moderate 1/1]",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "verdict": "VERIFIED"
+  }
+ }
+}

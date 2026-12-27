@@ -167,3 +167,5 @@ standards posture (techniques, nearest content named),
 educator-review queue Q7-Q10. Updated [[us-education-curriculum]]
 and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md)
+
+- 2026-12-27 — Added [[envirothon-forest]] entity for the Forest beta build (FW-11.3).

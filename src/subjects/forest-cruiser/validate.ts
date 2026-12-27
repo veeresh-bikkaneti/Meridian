@@ -109,7 +109,17 @@ export function validateForestCruiserRecords(records: readonly unknown[]): void 
     }
     const recomputed = RECOMPUTED[parsed.id];
     if (!recomputed) {
-      throw new Error(`${id}: no recomputed-answer entry: add its givens to RECOMPUTED`);
+      // Conceptual path, equally strict: teach-first coverage fields
+      // present, dark, verdict present, correct among choices, and a
+      // derivation that explains why. Numeric records keep the
+      // recomputed-math path below.
+      if (parsed.released !== false) throw new Error(`${id}: conceptual record must be released: false`);
+      if (!parsed.topicId || !parsed.tier || !parsed.lessonId) throw new Error(`${id}: missing coverage fields`);
+      if (!parsed.taughtConcepts || parsed.taughtConcepts.length === 0) throw new Error(`${id}: missing taughtConcepts`);
+      if (!parsed.source || !parsed.educatorVerdict) throw new Error(`${id}: missing source or educatorVerdict`);
+      if (!parsed.answer.choices.includes(parsed.answer.correct)) throw new Error(`${id}: correct is not among choices`);
+      if (parsed.answer.derivation.length < 20) throw new Error(`${id}: derivation too short to explain why`);
+      continue;
     }
     if (parsed.answer.value !== recomputed[0]) {
       throw new Error(

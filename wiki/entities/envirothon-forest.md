@@ -1,0 +1,23 @@
+# Envirothon Forest
+
+Forest Cruiser beta station: 70 records across 7 ordered teach-first
+topics (Meet the Forest, Trunk Diameter, Tree Height, Succession,
+Spacing and Plots, Basal Area and Volume, Fire and Stewardship),
+10 records and one lesson per topic, tiers beginner to master.
+
+- Progression: shared Envirothon progression module; lesson unlocks
+  beginner, 80% or a 3-streak unlocks the next tier, earned unlocks
+  never re-lock, next topic opens after the previous is mastered.
+- Media: storybook plate per record; animated cause-and-effect flow
+  and click-to-play narration per lesson; film scripts and
+  storyboards written, true-motion films still open.
+- Beta waiver: human educator sign-off waived for the beta
+  (2026-12-27); background verification against official sources;
+  human review pending later.
+- Status: dark, `released: false` on the station and every record.
+- Open integrator items: shared lesson-film player, pre-generated
+  narration audio, R13 records.test.ts inventory decision.
+
+Sources: `src/subjects/forest-cruiser/EDUCATOR-PACKET.md`,
+`src/subjects/forest-cruiser/SOURCES.md`,
+`src/subjects/forest-cruiser/curriculum/lessons.ts`.
