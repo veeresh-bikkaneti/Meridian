@@ -1,91 +1,572 @@
-/** Teach-first lessons + coverage map. Quiz tests only taught concepts; validator enforces.
- * Each lesson carries real teaching text (beginner to master), distinct
- * practice and source links copied from SOURCES.md / EDUCATOR-PACKET.md.
- * Content stays UNVERIFIED until an educator signs the rubric, and
- * lesson-first UI wiring (teach screen before quiz, progress) is owed
- * before the release flip: lessons are exported through index.ts for
- * the integrator, but no player can reach them yet. */
-export type Tier = "beginner" | "explorer" | "field" | "master";
-export interface WaterLesson { id: string; topic: number; title: string; covers: string[]; vocabulary: { term: string; meaning: string }[]; teach: string[]; sources: string[]; practice: string; film: string }
+/**
+ * Water lessons — schema v1 records plus teaching prose (separate
+ * structure, lesson schema is strict). Teach-first: checklist,
+ * vocabulary and guided practice before any quiz. Content stays
+ * UNVERIFIED and dark; educator sign-off is waived for beta only
+ * (packet), never marked human-verified. Film slots are honest
+ * unavailable states until true-motion films land (film/SCRIPTS.md).
+ */
+import type { Lesson } from "../kit/lesson-schema.ts";
+import { WATER_WATERSHED_RECORDS } from "./items.ts";
+
+export type Tier = "beginner" | "explorer" | "field-ready" | "master";
+export interface WaterLesson extends Lesson {
+  topic: number;
+  teach: string[];
+  sources: string[];
+  practice: string;
+  filmSlug: string;
+  released: false;
+  vocabulary: { conceptId: string; term: string; plainMeaning: string; meaning: string }[];
+}
 export const WATER_LESSONS: WaterLesson[] = [
-  { id: "water-lesson-1", topic: 1, title: "Watersheds & hydrologic cycle", covers: ["watershed", "outlet", "drainage area", "evapotranspiration", "water cycle fluxes", "condensation", "phase change", "nested watersheds", "scale", "water budget", "storage", "mass balance", "antecedent moisture", "saturation", "runoff", "infiltration", "Sand Hills", "soil texture", "outlet dependence", "comparability", "methods"], vocabulary: [{ term: "watershed", meaning: "land draining to one outlet" }, { term: "evapotranspiration", meaning: "evaporation plus plant water loss" }, { term: "infiltration", meaning: "water soaking into soil" }], teach: ["Beginner: a watershed is all the land that drains to one chosen outlet, such as a creek gauge. Move the outlet and the watershed changes, so small watersheds nest inside larger ones, like a tributary valley inside the Platte River basin.", "Explorer: rain leaves land by evapotranspiration (evaporation plus plant transpiration), by streamflow, or into storage. A water budget balances those fluxes: what comes in must leave or be stored. Condensation is vapour turning back to liquid droplets.", "Field and master: soil that is already saturated sheds rain like a wet sponge, while dry sandy soil, as in the Sand Hills, soaks rain in. Comparing watershed areas only makes sense when the outlet is the same; note any outlet change before comparing reports."], sources: ["https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins", "https://www.usgs.gov/water-science-school/water-cycle"], practice: "Trace a raindrop from a ridge to an outlet on a map, then balance a simple water budget with hints; feedback explains each step. Revisitable mid-quiz without losing progress.", film: "watershed-drop-journey" },
-  { id: "water-lesson-2", topic: 2, title: "Streams, wetlands, groundwater", covers: ["wetland functions", "flood storage", "base flow", "groundwater discharge", "water table", "unconfined aquifer", "saturated zone", "confined aquifer", "artesian pressure", "Rainwater Basin", "playa-like wetlands", "migration stopover", "riffle-pool", "habitat diversity", "refugia", "embeddedness", "sedimentation", "substrate", "wetland delineation", "hydric soil", "hydrophytes", "stream order"], vocabulary: [{ term: "base flow", meaning: "groundwater feeding a stream between rains" }, { term: "hydric soil", meaning: "soil formed under wet conditions" }, { term: "embeddedness", meaning: "stones buried by fine sediment" }], teach: ["Beginner: wetlands act as natural sponges, storing floodwater and releasing it slowly. Streams keep flowing between rains because groundwater discharges into them as base flow.", "Explorer: the water table is the top of the saturated zone in an unconfined aquifer. An aquifer squeezed between impermeable layers is confined, and its water rises in a well under pressure. Nebraska's Rainwater Basin holds shallow wetlands where migrating birds rest and feed.", "Field and master: riffles are shallow, fast and oxygenated over coarse beds; pools are deeper, slower refuges, and the sequence supports diverse life. Cobbles buried in silt (embeddedness) lose shelter space. A wetland site is recognised by wetland hydrology, hydric soils and hydrophytic vegetation together."], sources: ["https://www.epa.gov/wetlands/why-are-wetlands-important", "https://www.fws.gov/locations/rainwater-basin-wetland-management-district/about-us", "https://md.water.usgs.gov/groundwater/definitions.html"], practice: "Sort field photos into wetland, riffle, pool and well scenes, then explain what each does for floodwater and base flow; feedback explains why. Revisitable mid-quiz without losing progress.", film: "watershed-drop-journey" },
-  { id: "water-lesson-3", topic: 3, title: "Water quality & chemistry", covers: ["DO solubility", "temperature", "pH", "alkaline", "aquatic-life range", "nitrate MCL", "drinking water", "methemoglobinemia", "percent saturation", "DO", "temperature correction", "turbidity", "background", "NTU", "diel cycle", "photosynthesis", "respiration", "limiting nutrient", "phosphorus", "eutrophication", "threshold context", "dawn minimum", "enrichment", "dissolved oxygen", "hypoxia"], vocabulary: [{ term: "dissolved oxygen", meaning: "oxygen gas dissolved in water" }, { term: "MCL", meaning: "legal drinking-water limit" }, { term: "eutrophication", meaning: "nutrient enrichment fuelling excess growth" }], teach: ["Beginner: cold water holds more dissolved oxygen than warm water. A pH reading on the basic side can still sit inside the general freshwater aquatic-life range. Drinking-water limits, such as the nitrate MCL, protect people at the tap.", "Explorer: percent saturation compares a reading with what water at that temperature can hold, so warm water can read supersaturated. Turbidity is judged against background levels upstream, not one universal number.", "Field and master: photosynthesis raises oxygen and pH by day while respiration and decay pull them down at night, so dawn is the daily oxygen minimum. Phosphorus most often limits algal growth in freshwater lakes, and enrichment risks eutrophication. A drinking-water MCL is the wrong benchmark for stream ecology."], sources: ["https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water", "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations", "https://www.epa.gov/caddis/nutrients"], practice: "Read probe cards for oxygen, pH and turbidity at dawn and afternoon, then judge each against its benchmark; feedback explains why. Revisitable mid-quiz without losing progress.", film: "do-ph-probe" },
-  { id: "water-lesson-4", topic: 4, title: "Macroinvertebrates & bioindicators", covers: ["mayfly ID", "Ephemeroptera", "stonefly ID", "Plecoptera", "sensitive taxa", "tolerance groups", "bioassessment", "EPT index", "nutrient response", "Trichoptera", "tolerance nuance", "functional habit", "caddisfly ID", "diversity", "tolerant dominance", "indicator taxa", "Hilsenhoff", "weighted mean", "tolerance value"], vocabulary: [{ term: "Ephemeroptera", meaning: "mayfly order" }, { term: "EPT", meaning: "mayfly, stonefly and caddisfly groups" }, { term: "Hilsenhoff value", meaning: "weighted pollution-tolerance score" }], teach: ["Beginner: mayfly nymphs carry plate or feathery gills and three hair-like tails; stonefly nymphs have two tails, long antennae and strong claws. Caddisfly larvae have three pairs of legs, rear hooks and no tails.", "Explorer: biosurveys sort animals into tolerance groups, from sensitive Group I to tolerant Group III. EPT richness counts the mayfly, stonefly and caddisfly orders (Ephemeroptera, Plecoptera, Trichoptera) and falls as enrichment rises.", "Field and master: habit matters inside a group: net-spinning caddisflies are somewhat tolerant while non-net-spinning forms are sensitive. Diversity plus sensitive taxa beat raw abundance, and a Hilsenhoff score is the abundance-weighted mean of tolerance values."], sources: ["https://archive.epa.gov/water/archive/web/html/vms40.html", "https://www.epa.gov/n-steps-online/n-steps-online-overview"], practice: "Key out tray specimens by tails, gills and cases, then score a sample by its tolerance groups; feedback explains each ID. Revisitable mid-quiz without losing progress.", film: "kick-net-sampling" },
-  { id: "water-lesson-5", topic: 5, title: "Fish & aquatic habitat", covers: ["largemouth bass", "vegetated habitat", "ambush predator", "channel catfish", "spawning", "parental care", "bluegill", "pond habitat", "pallid sturgeon", "endangered", "large river", "rainbow trout", "coldwater fish", "pool refugia", "low flow", "lithophilic spawning", "connectivity", "migration barrier", "larval drift", "habitat complexity", "cover", "recovery"], vocabulary: [{ term: "lithophilic", meaning: "spawning on gravel or rock" }, { term: "refugia", meaning: "shelter places during stress" }, { term: "connectivity", meaning: "open paths for movement" }], teach: ["Beginner: largemouth bass ambush prey from vegetated backwaters, bluegill use quiet ponds with weed beds, and channel catfish spawn in bottom cavities where the male guards the eggs.", "Explorer: pallid sturgeon are pale, bottom-oriented fish of large rivers and are federally endangered; rainbow trout need cold, well-oxygenated water and fail in warm ponds.", "Field and master: deep pools are flow and depth refugia during low flow, while gravel riffles serve lithophilic spawners. Dams block spawning migrations and strand drifting larvae, and uniform channelised reaches with embedded substrate and no cover lower diversity and recovery potential."], sources: ["https://fws.gov/sites/default/files/documents/largemouth-bass.pdf", "https://www.fws.gov/sites/default/files/documents/channel-catfish.pdf", "https://www.fws.gov/media/bluegill-8", "https://www.fws.gov/sites/default/files/documents/Fish-Need-to-Move-Pallid-sturgeon.pdf"], practice: "Match each fish to its habitat card (weedy backwater, guarded nest, quiet pond, great river, cold raceway), then explain the match; feedback explains why. Revisitable mid-quiz without losing progress.", film: "kick-net-sampling" },
-  { id: "water-lesson-6", topic: 6, title: "Pollution, runoff, Ogallala", covers: ["point vs nonpoint", "CWA definitions", "eutrophication", "nutrient pollution", "Ogallala", "High Plains aquifer", "recharge rate", "dune sand", "spatial variability", "cover crops", "BMP", "nutrient loss", "particulate phosphorus", "sediment-attached pollutants", "groundwater depletion", "saturated thickness", "irrigation", "nutrient management", "4R", "nonpoint source", "runoff", "conductivity", "turbidity", "riparian buffer"], vocabulary: [{ term: "nonpoint source", meaning: "diffuse pollution from land runoff" }, { term: "recharge", meaning: "water refilling an aquifer" }, { term: "saturated thickness", meaning: "water-filled aquifer thickness" }], teach: ["Beginner: pollution from one pipe is a point source; pollution washing off land is nonpoint. Excess nitrogen and phosphorus risk eutrophication: algal growth, then oxygen depletion as algae decay.", "Explorer: Nebraska's Ogallala is part of the High Plains aquifer, mostly sand and gravel under parts of eight states. Recharge from precipitation varies hugely, fastest in dune sand. Cover crops reduce erosion and nutrient loss under seasonal cover.", "Field and master: most inorganic phosphorus rides attached to soil particles, so erosion control cuts phosphorus loading too. Heavy pumping has dropped water levels by well over a hundred feet in places, shrinking saturated thickness. The 4R framework manages fertiliser rate, source, placement and timing."], sources: ["https://www.usgs.gov/centers/colorado-water-science-center/science/nawqa-high-plains-regional-groundwater-study", "https://www.nrcs.usda.gov/sites/default/files/2022-10/WaterQualityPractices.pdf", "https://www.epa.gov/caddis/nutrients"], practice: "Follow a storm off a field and mark where cover crops, buffers and nutrient timing each cut the load; feedback explains why. Revisitable mid-quiz without losing progress.", film: "ogallala-groundwater" },
-  { id: "water-lesson-7", topic: 7, title: "Monitoring, policy, stewardship", covers: ["303(d)", "impaired waters", "designated uses", "NPDES", "point source permit", "taxonomic resolution", "biosurvey methods", "TMDL", "load allocation", "Integrated Report", "305(b)", "sampling design", "composite sample", "kick net", "beneficial uses", "Nebraska", "bioindicators", "temporal integration", "snapshot vs chronic", "stormwater", "detention"], vocabulary: [{ term: "impaired waters", meaning: "waters not meeting standards" }, { term: "TMDL", meaning: "maximum pollutant load budget" }, { term: "designated use", meaning: "protected use such as aquatic life" }], teach: ["Beginner: a stream that does not meet standards for its designated uses goes on the Clean Water Act impaired-waters list. Discharging from a point source generally requires a permit with limits, monitoring and reporting.", "Explorer: volunteer biosurveys identify animals to order level in the field; laboratory work with microscopes goes to family. Nebraska's biennial Integrated Report combines the impaired list with the statewide water-quality report.", "Field and master: a TMDL calculates the maximum pollutant load a waterbody can receive and still meet goals, split into allocations. Designated uses include recreation, agricultural supply and healthy aquatic life. Macroinvertebrates integrate stress over time, so a tolerant-dominated community warns even when one midday chemistry sample looks fine."], sources: ["https://dwee.nebraska.gov/aid/water-quality-planning/impaired-waters-and-total-maximum-daily-loads-tmdls", "https://www.epa.gov/npdes/npdes-permit-basics", "https://archive.epa.gov/water/archive/web/html/vms40.html"], practice: "Walk a creek through listing, permitting and budgeting decisions, then design a composite biosurvey sample; feedback explains each step. Revisitable mid-quiz without losing progress.", film: "nonpoint-runoff" },
+ {
+  "id": "water-lesson-1",
+  "station": "water",
+  "topicId": "water:watersheds",
+  "title": "Watersheds & hydrologic cycle",
+  "covers": [
+   "watershed",
+   "outlet",
+   "drainage-area",
+   "evapotranspiration",
+   "water-cycle-fluxes",
+   "condensation",
+   "phase-change",
+   "nested-watersheds",
+   "scale",
+   "water-budget",
+   "storage",
+   "mass-balance",
+   "antecedent-moisture",
+   "saturation",
+   "runoff",
+   "infiltration",
+   "sand-hills",
+   "soil-texture",
+   "outlet-dependence",
+   "comparability",
+   "methods"
+  ],
+  "vocabulary": [
+   {
+    "conceptId": "watershed",
+    "term": "watershed",
+    "plainMeaning": "land draining to one outlet",
+    "meaning": "land draining to one outlet"
+   },
+   {
+    "conceptId": "evapotranspiration",
+    "term": "evapotranspiration",
+    "plainMeaning": "evaporation plus plant water loss",
+    "meaning": "evaporation plus plant water loss"
+   },
+   {
+    "conceptId": "infiltration",
+    "term": "infiltration",
+    "plainMeaning": "water soaking into soil",
+    "meaning": "water soaking into soil"
+   }
+  ],
+  "guidedPractice": {
+   "workedExample": "Worked example: Trace a raindrop from a ridge to an outlet on a map, then balance a simple water budget with hints; feedback explains each step. Revisitable mid-quiz without losing progress.",
+   "tryWithHints": "Now you try, with hints if you want them: Trace a raindrop from a ridge to an outlet on a map, then balance a simple water budget with hints; feedback explains each step. Revisitable mid-quiz without losing progress."
+  },
+  "source": {
+   "agency": "USGS",
+   "title": "watersheds and drainage basins",
+   "url": "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins"
+  },
+  "educatorVerdict": "UNVERIFIED",
+  "topic": 1,
+  "teach": [
+   "Beginner: a watershed is all the land that drains to one chosen outlet, such as a creek gauge. Move the outlet and the watershed changes, so small watersheds nest inside larger ones, like a tributary valley inside the Platte River basin.",
+   "Explorer: rain leaves land by evapotranspiration (evaporation plus plant transpiration), by streamflow, or into storage. A water budget balances those fluxes: what comes in must leave or be stored. Condensation is vapour turning back to liquid droplets.",
+   "Field and master: soil that is already saturated sheds rain like a wet sponge, while dry sandy soil, as in the Sand Hills, soaks rain in. Comparing watershed areas only makes sense when the outlet is the same; note any outlet change before comparing reports."
+  ],
+  "sources": [
+   "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins",
+   "https://www.usgs.gov/water-science-school/water-cycle"
+  ],
+  "practice": "Trace a raindrop from a ridge to an outlet on a map, then balance a simple water budget with hints; feedback explains each step. Revisitable mid-quiz without losing progress.",
+  "filmSlug": "watershed-drop-journey",
+  "released": false
+ },
+ {
+  "id": "water-lesson-2",
+  "station": "water",
+  "topicId": "water:streams-wetlands",
+  "title": "Streams, wetlands, groundwater",
+  "covers": [
+   "wetland-functions",
+   "flood-storage",
+   "base-flow",
+   "groundwater-discharge",
+   "water-table",
+   "unconfined-aquifer",
+   "saturated-zone",
+   "confined-aquifer",
+   "artesian-pressure",
+   "rainwater-basin",
+   "playa-like-wetlands",
+   "migration-stopover",
+   "riffle-pool",
+   "habitat-diversity",
+   "refugia",
+   "embeddedness",
+   "sedimentation",
+   "substrate",
+   "wetland-delineation",
+   "hydric-soil",
+   "hydrophytes",
+   "stream-order"
+  ],
+  "vocabulary": [
+   {
+    "conceptId": "base-flow",
+    "term": "base flow",
+    "plainMeaning": "groundwater feeding a stream between rains",
+    "meaning": "groundwater feeding a stream between rains"
+   },
+   {
+    "conceptId": "hydric-soil",
+    "term": "hydric soil",
+    "plainMeaning": "soil formed under wet conditions",
+    "meaning": "soil formed under wet conditions"
+   },
+   {
+    "conceptId": "embeddedness",
+    "term": "embeddedness",
+    "plainMeaning": "stones buried by fine sediment",
+    "meaning": "stones buried by fine sediment"
+   }
+  ],
+  "guidedPractice": {
+   "workedExample": "Worked example: Sort field photos into wetland, riffle, pool and well scenes, then explain what each does for floodwater and base flow; feedback explains why. Revisitable mid-quiz without losing progress.",
+   "tryWithHints": "Now you try, with hints if you want them: Sort field photos into wetland, riffle, pool and well scenes, then explain what each does for floodwater and base flow; feedback explains why. Revisitable mid-quiz without losing progress."
+  },
+  "source": {
+   "agency": "EPA",
+   "title": "why are wetlands important",
+   "url": "https://www.epa.gov/wetlands/why-are-wetlands-important"
+  },
+  "educatorVerdict": "UNVERIFIED",
+  "topic": 2,
+  "teach": [
+   "Beginner: wetlands act as natural sponges, storing floodwater and releasing it slowly. Streams keep flowing between rains because groundwater discharges into them as base flow.",
+   "Explorer: the water table is the top of the saturated zone in an unconfined aquifer. An aquifer squeezed between impermeable layers is confined, and its water rises in a well under pressure. Nebraska's Rainwater Basin holds shallow wetlands where migrating birds rest and feed.",
+   "Field and master: riffles are shallow, fast and oxygenated over coarse beds; pools are deeper, slower refuges, and the sequence supports diverse life. Cobbles buried in silt (embeddedness) lose shelter space. A wetland site is recognised by wetland hydrology, hydric soils and hydrophytic vegetation together. Stream order counts how streams join: a headwater with no tributaries is order 1; when two streams of the same order join, the stream below is the next order; when different orders join, the stream keeps the higher order. So two order-1 streams make order 2, but an order-1 joining an order-2 stays order 2."
+  ],
+  "sources": [
+   "https://www.epa.gov/wetlands/why-are-wetlands-important",
+   "https://www.fws.gov/locations/rainwater-basin-wetland-management-district/about-us",
+   "https://md.water.usgs.gov/groundwater/definitions.html"
+  ],
+  "practice": "Sort field photos into wetland, riffle, pool and well scenes, then explain what each does for floodwater and base flow; feedback explains why. Revisitable mid-quiz without losing progress.",
+  "filmSlug": "watershed-drop-journey",
+  "released": false
+ },
+ {
+  "id": "water-lesson-3",
+  "station": "water",
+  "topicId": "water:quality",
+  "title": "Water quality & chemistry",
+  "covers": [
+   "do-solubility",
+   "temperature",
+   "ph",
+   "alkaline",
+   "aquatic-life-range",
+   "nitrate-mcl",
+   "drinking-water",
+   "methemoglobinemia",
+   "percent-saturation",
+   "do",
+   "temperature-correction",
+   "turbidity",
+   "background",
+   "ntu",
+   "diel-cycle",
+   "photosynthesis",
+   "respiration",
+   "limiting-nutrient",
+   "phosphorus",
+   "eutrophication",
+   "threshold-context",
+   "dawn-minimum",
+   "enrichment",
+   "dissolved-oxygen",
+   "hypoxia",
+   "mcl"
+  ],
+  "vocabulary": [
+   {
+    "conceptId": "dissolved-oxygen",
+    "term": "dissolved oxygen",
+    "plainMeaning": "oxygen gas dissolved in water",
+    "meaning": "oxygen gas dissolved in water"
+   },
+   {
+    "conceptId": "mcl",
+    "term": "MCL",
+    "plainMeaning": "legal drinking-water limit",
+    "meaning": "legal drinking-water limit"
+   },
+   {
+    "conceptId": "eutrophication",
+    "term": "eutrophication",
+    "plainMeaning": "nutrient enrichment fuelling excess growth",
+    "meaning": "nutrient enrichment fuelling excess growth"
+   }
+  ],
+  "guidedPractice": {
+   "workedExample": "Worked example: Read probe cards for oxygen, pH and turbidity at dawn and afternoon, then judge each against its benchmark; feedback explains why. Revisitable mid-quiz without losing progress.",
+   "tryWithHints": "Now you try, with hints if you want them: Read probe cards for oxygen, pH and turbidity at dawn and afternoon, then judge each against its benchmark; feedback explains why. Revisitable mid-quiz without losing progress."
+  },
+  "source": {
+   "agency": "USGS",
+   "title": "dissolved oxygen and water",
+   "url": "https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water"
+  },
+  "educatorVerdict": "UNVERIFIED",
+  "topic": 3,
+  "teach": [
+   "Beginner: cold water holds more dissolved oxygen than warm water. Nebraska water-quality standards keep pH between 6.5 and 9.0 for aquatic life, unless natural conditions push it outside that range, so a reading on the basic side can still be inside the range. Drinking-water limits, such as the nitrate MCL, protect people at the tap.",
+   "Explorer: percent saturation compares a reading with what water at that temperature can hold, so warm water can read supersaturated. Turbidity is judged against background levels upstream, not one universal number.",
+   "Field and master: photosynthesis raises oxygen and pH by day while respiration and decay pull them down at night, so dawn is the daily oxygen minimum. Phosphorus most often limits algal growth in freshwater lakes, and enrichment risks eutrophication. A drinking-water MCL is the wrong benchmark for stream ecology. Water with dissolved oxygen below about 2 mg/L is called hypoxic — too little oxygen for most aquatic life. The pH scale runs 0 to 14 with 7 neutral; below 7 is acidic and above 7 is alkaline, and each step is ten times the one before."
+  ],
+  "sources": [
+   "https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water",
+   "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
+   "https://www.epa.gov/caddis/nutrients"
+  ],
+  "practice": "Read probe cards for oxygen, pH and turbidity at dawn and afternoon, then judge each against its benchmark; feedback explains why. Revisitable mid-quiz without losing progress.",
+  "filmSlug": "do-ph-probe",
+  "released": false
+ },
+ {
+  "id": "water-lesson-4",
+  "station": "water",
+  "topicId": "water:macroinvertebrates",
+  "title": "Macroinvertebrates & bioindicators",
+  "covers": [
+   "mayfly-id",
+   "ephemeroptera",
+   "stonefly-id",
+   "plecoptera",
+   "sensitive-taxa",
+   "tolerance-groups",
+   "bioassessment",
+   "ept-index",
+   "nutrient-response",
+   "trichoptera",
+   "tolerance-nuance",
+   "functional-habit",
+   "caddisfly-id",
+   "diversity",
+   "tolerant-dominance",
+   "indicator-taxa",
+   "hilsenhoff",
+   "weighted-mean",
+   "tolerance-value",
+   "ept",
+   "hilsenhoff-value"
+  ],
+  "vocabulary": [
+   {
+    "conceptId": "ephemeroptera",
+    "term": "Ephemeroptera",
+    "plainMeaning": "mayfly order",
+    "meaning": "mayfly order"
+   },
+   {
+    "conceptId": "ept",
+    "term": "EPT",
+    "plainMeaning": "mayfly, stonefly and caddisfly groups",
+    "meaning": "mayfly, stonefly and caddisfly groups"
+   },
+   {
+    "conceptId": "hilsenhoff-value",
+    "term": "Hilsenhoff value",
+    "plainMeaning": "weighted pollution-tolerance score",
+    "meaning": "weighted pollution-tolerance score"
+   }
+  ],
+  "guidedPractice": {
+   "workedExample": "Worked example: Key out tray specimens by tails, gills and cases, then score a sample by its tolerance groups; feedback explains each ID. Revisitable mid-quiz without losing progress.",
+   "tryWithHints": "Now you try, with hints if you want them: Key out tray specimens by tails, gills and cases, then score a sample by its tolerance groups; feedback explains each ID. Revisitable mid-quiz without losing progress."
+  },
+  "source": {
+   "agency": "EPA",
+   "title": "vms40",
+   "url": "https://archive.epa.gov/water/archive/web/html/vms40.html"
+  },
+  "educatorVerdict": "UNVERIFIED",
+  "topic": 4,
+  "teach": [
+   "Beginner: mayfly nymphs carry plate or feathery gills and three hair-like tails; stonefly nymphs have two tails, long antennae and strong claws. Caddisfly larvae have three pairs of legs, rear hooks and no tails.",
+   "Explorer: biosurveys sort animals into tolerance groups, from sensitive Group I to tolerant Group III. EPT richness counts the mayfly, stonefly and caddisfly orders (Ephemeroptera, Plecoptera, Trichoptera) and falls as enrichment rises.",
+   "Field and master: habit matters inside a group: net-spinning caddisflies are somewhat tolerant while non-net-spinning forms are sensitive. Diversity plus sensitive taxa beat raw abundance, and a Hilsenhoff score is the abundance-weighted mean of tolerance values."
+  ],
+  "sources": [
+   "https://archive.epa.gov/water/archive/web/html/vms40.html",
+   "https://www.epa.gov/n-steps-online/n-steps-online-overview"
+  ],
+  "practice": "Key out tray specimens by tails, gills and cases, then score a sample by its tolerance groups; feedback explains each ID. Revisitable mid-quiz without losing progress.",
+  "filmSlug": "kick-net-sampling",
+  "released": false
+ },
+ {
+  "id": "water-lesson-5",
+  "station": "water",
+  "topicId": "water:fish",
+  "title": "Fish & aquatic habitat",
+  "covers": [
+   "largemouth-bass",
+   "vegetated-habitat",
+   "ambush-predator",
+   "channel-catfish",
+   "spawning",
+   "parental-care",
+   "bluegill",
+   "pond-habitat",
+   "pallid-sturgeon",
+   "endangered",
+   "large-river",
+   "rainbow-trout",
+   "coldwater-fish",
+   "pool-refugia",
+   "refugia",
+   "low-flow",
+   "lithophilic-spawning",
+   "lithophilic",
+   "connectivity",
+   "migration-barrier",
+   "larval-drift",
+   "habitat-complexity",
+   "cover",
+   "recovery"
+  ],
+  "vocabulary": [
+   {
+    "conceptId": "lithophilic",
+    "term": "lithophilic",
+    "plainMeaning": "spawning on gravel or rock",
+    "meaning": "spawning on gravel or rock"
+   },
+   {
+    "conceptId": "refugia",
+    "term": "refugia",
+    "plainMeaning": "shelter places during stress",
+    "meaning": "shelter places during stress"
+   },
+   {
+    "conceptId": "connectivity",
+    "term": "connectivity",
+    "plainMeaning": "open paths for movement",
+    "meaning": "open paths for movement"
+   }
+  ],
+  "guidedPractice": {
+   "workedExample": "Worked example: Match each fish to its habitat card (weedy backwater, guarded nest, quiet pond, great river, cold raceway), then explain the match; feedback explains why. Revisitable mid-quiz without losing progress.",
+   "tryWithHints": "Now you try, with hints if you want them: Match each fish to its habitat card (weedy backwater, guarded nest, quiet pond, great river, cold raceway), then explain the match; feedback explains why. Revisitable mid-quiz without losing progress."
+  },
+  "source": {
+   "agency": "USFWS",
+   "title": "largemouth bass",
+   "url": "https://fws.gov/sites/default/files/documents/largemouth-bass.pdf"
+  },
+  "educatorVerdict": "UNVERIFIED",
+  "topic": 5,
+  "teach": [
+   "Beginner: largemouth bass ambush prey from vegetated backwaters, bluegill use quiet ponds with weed beds, and channel catfish spawn in bottom cavities where the male guards the eggs.",
+   "Explorer: pallid sturgeon are pale, bottom-oriented fish of large rivers and are federally endangered; rainbow trout need cold, well-oxygenated water and fail in warm ponds.",
+   "Field and master: deep pools are flow and depth refugia during low flow, while gravel riffles serve lithophilic spawners. Dams block spawning migrations and strand drifting larvae, and uniform channelised reaches with embedded substrate and no cover lower diversity and recovery potential."
+  ],
+  "sources": [
+   "https://fws.gov/sites/default/files/documents/largemouth-bass.pdf",
+   "https://www.fws.gov/sites/default/files/documents/channel-catfish.pdf",
+   "https://www.fws.gov/media/bluegill-8",
+   "https://www.fws.gov/sites/default/files/documents/Fish-Need-to-Move-Pallid-sturgeon.pdf"
+  ],
+  "practice": "Match each fish to its habitat card (weedy backwater, guarded nest, quiet pond, great river, cold raceway), then explain the match; feedback explains why. Revisitable mid-quiz without losing progress.",
+  "filmSlug": "kick-net-sampling",
+  "released": false
+ },
+ {
+  "id": "water-lesson-6",
+  "station": "water",
+  "topicId": "water:pollution-ogallala",
+  "title": "Pollution, runoff, Ogallala",
+  "covers": [
+   "point-vs-nonpoint",
+   "cwa-definitions",
+   "eutrophication",
+   "nutrient-pollution",
+   "ogallala",
+   "high-plains-aquifer",
+   "recharge-rate",
+   "dune-sand",
+   "spatial-variability",
+   "cover-crops",
+   "bmp",
+   "nutrient-loss",
+   "particulate-phosphorus",
+   "sediment-attached-pollutants",
+   "groundwater-depletion",
+   "saturated-thickness",
+   "irrigation",
+   "nutrient-management",
+   "4r",
+   "nonpoint-source",
+   "runoff",
+   "conductivity",
+   "turbidity",
+   "riparian-buffer",
+   "recharge"
+  ],
+  "vocabulary": [
+   {
+    "conceptId": "nonpoint-source",
+    "term": "nonpoint source",
+    "plainMeaning": "diffuse pollution from land runoff",
+    "meaning": "diffuse pollution from land runoff"
+   },
+   {
+    "conceptId": "recharge",
+    "term": "recharge",
+    "plainMeaning": "water refilling an aquifer",
+    "meaning": "water refilling an aquifer"
+   },
+   {
+    "conceptId": "saturated-thickness",
+    "term": "saturated thickness",
+    "plainMeaning": "water-filled aquifer thickness",
+    "meaning": "water-filled aquifer thickness"
+   }
+  ],
+  "guidedPractice": {
+   "workedExample": "Worked example: Follow a storm off a field and mark where cover crops, buffers and nutrient timing each cut the load; feedback explains why. Revisitable mid-quiz without losing progress.",
+   "tryWithHints": "Now you try, with hints if you want them: Follow a storm off a field and mark where cover crops, buffers and nutrient timing each cut the load; feedback explains why. Revisitable mid-quiz without losing progress."
+  },
+  "source": {
+   "agency": "USGS",
+   "title": "nawqa high plains regional groundwater study",
+   "url": "https://www.usgs.gov/centers/colorado-water-science-center/science/nawqa-high-plains-regional-groundwater-study"
+  },
+  "educatorVerdict": "UNVERIFIED",
+  "topic": 6,
+  "teach": [
+   "Beginner: pollution from one pipe is a point source; pollution washing off land is nonpoint. Excess nitrogen and phosphorus risk eutrophication: algal growth, then oxygen depletion as algae decay.",
+   "Explorer: Nebraska's Ogallala is part of the High Plains aquifer, mostly sand and gravel under parts of eight states. Recharge from precipitation varies hugely, fastest in dune sand. Cover crops reduce erosion and nutrient loss under seasonal cover.",
+   "Field and master: most inorganic phosphorus rides attached to soil particles, so erosion control cuts phosphorus loading too. Heavy pumping has dropped water levels by well over a hundred feet in places, shrinking saturated thickness. The 4R framework manages fertiliser rate, source, placement and timing. Conductivity measures how well water carries an electric current, which rises with dissolved salts such as road salt. A riparian buffer — rough, vegetated ground beside a creek — slows runoff so sediment settles before reaching the water."
+  ],
+  "sources": [
+   "https://www.usgs.gov/centers/colorado-water-science-center/science/nawqa-high-plains-regional-groundwater-study",
+   "https://www.nrcs.usda.gov/sites/default/files/2022-10/WaterQualityPractices.pdf",
+   "https://www.epa.gov/caddis/nutrients"
+  ],
+  "practice": "Follow a storm off a field and mark where cover crops, buffers and nutrient timing each cut the load; feedback explains why. Revisitable mid-quiz without losing progress.",
+  "filmSlug": "ogallala-groundwater",
+  "released": false
+ },
+ {
+  "id": "water-lesson-7",
+  "station": "water",
+  "topicId": "water:monitoring-policy",
+  "title": "Monitoring, policy, stewardship",
+  "covers": [
+   "303-d",
+   "impaired-waters",
+   "designated-uses",
+   "npdes",
+   "point-source-permit",
+   "taxonomic-resolution",
+   "biosurvey-methods",
+   "tmdl",
+   "load-allocation",
+   "integrated-report",
+   "305-b",
+   "sampling-design",
+   "composite-sample",
+   "kick-net",
+   "beneficial-uses",
+   "nebraska",
+   "bioindicators",
+   "temporal-integration",
+   "snapshot-vs-chronic",
+   "stormwater",
+   "detention",
+   "designated-use"
+  ],
+  "vocabulary": [
+   {
+    "conceptId": "impaired-waters",
+    "term": "impaired waters",
+    "plainMeaning": "waters not meeting standards",
+    "meaning": "waters not meeting standards"
+   },
+   {
+    "conceptId": "tmdl",
+    "term": "TMDL",
+    "plainMeaning": "maximum pollutant load budget",
+    "meaning": "maximum pollutant load budget"
+   },
+   {
+    "conceptId": "designated-use",
+    "term": "designated use",
+    "plainMeaning": "protected use such as aquatic life",
+    "meaning": "protected use such as aquatic life"
+   }
+  ],
+  "guidedPractice": {
+   "workedExample": "Worked example: Walk a creek through listing, permitting and budgeting decisions, then design a composite biosurvey sample; feedback explains each step. Revisitable mid-quiz without losing progress.",
+   "tryWithHints": "Now you try, with hints if you want them: Walk a creek through listing, permitting and budgeting decisions, then design a composite biosurvey sample; feedback explains each step. Revisitable mid-quiz without losing progress."
+  },
+  "source": {
+   "agency": "Nebraska DWEE",
+   "title": "impaired waters and total maximum daily loads tmdls",
+   "url": "https://dwee.nebraska.gov/aid/water-quality-planning/impaired-waters-and-total-maximum-daily-loads-tmdls"
+  },
+  "educatorVerdict": "UNVERIFIED",
+  "topic": 7,
+  "teach": [
+   "Beginner: a stream that does not meet standards for its designated uses goes on the Clean Water Act impaired-waters list. Discharging from a point source generally requires a permit with limits, monitoring and reporting.",
+   "Explorer: volunteer biosurveys identify animals to order level in the field; laboratory work with microscopes goes to family. Nebraska's biennial Integrated Report combines the impaired list with the statewide water-quality report.",
+   "Field and master: a TMDL calculates the maximum pollutant load a waterbody can receive and still meet goals, split into allocations. Designated uses include recreation, agricultural supply and healthy aquatic life. Macroinvertebrates integrate stress over time, so a tolerant-dominated community warns even when one midday chemistry sample looks fine. Stormwater detention basins hold rain runoff for a while and release it slowly, so a storm does not send one fast pulse downstream."
+  ],
+  "sources": [
+   "https://dwee.nebraska.gov/aid/water-quality-planning/impaired-waters-and-total-maximum-daily-loads-tmdls",
+   "https://www.epa.gov/npdes/npdes-permit-basics",
+   "https://archive.epa.gov/water/archive/web/html/vms40.html"
+  ],
+  "practice": "Walk a creek through listing, permitting and budgeting decisions, then design a composite biosurvey sample; feedback explains each step. Revisitable mid-quiz without losing progress.",
+  "filmSlug": "nonpoint-runoff",
+  "released": false
+ }
 ];
-export interface CoverageRow { topicId: number; tier: Tier; lessonId: string; taughtConcepts: string[] }
-export const WATER_COVERAGE: Record<string, CoverageRow> = {
-  "water-watershed:watersheds:1": { topicId: 1, tier: "beginner", lessonId: "water-lesson-1", taughtConcepts: ["watershed", "outlet", "drainage area"] },
-  "water-watershed:watersheds:2": { topicId: 1, tier: "beginner", lessonId: "water-lesson-1", taughtConcepts: ["evapotranspiration", "water cycle fluxes"] },
-  "water-watershed:watersheds:3": { topicId: 1, tier: "beginner", lessonId: "water-lesson-1", taughtConcepts: ["condensation", "phase change"] },
-  "water-watershed:watersheds:4": { topicId: 1, tier: "explorer", lessonId: "water-lesson-1", taughtConcepts: ["nested watersheds", "scale"] },
-  "water-watershed:watersheds:5": { topicId: 1, tier: "explorer", lessonId: "water-lesson-1", taughtConcepts: ["water budget", "storage", "mass balance"] },
-  "water-watershed:watersheds:6": { topicId: 1, tier: "field", lessonId: "water-lesson-1", taughtConcepts: ["antecedent moisture", "saturation", "runoff"] },
-  "water-watershed:watersheds:7": { topicId: 1, tier: "field", lessonId: "water-lesson-1", taughtConcepts: ["infiltration", "Sand Hills", "soil texture"] },
-  "water-watershed:watersheds:8": { topicId: 1, tier: "master", lessonId: "water-lesson-1", taughtConcepts: ["outlet dependence", "comparability", "methods"] },
-  "water-watershed:streams-wetlands:1": { topicId: 2, tier: "beginner", lessonId: "water-lesson-2", taughtConcepts: ["wetland functions", "flood storage"] },
-  "water-watershed:streams-wetlands:2": { topicId: 2, tier: "beginner", lessonId: "water-lesson-2", taughtConcepts: ["base flow", "groundwater discharge"] },
-  "water-watershed:streams-wetlands:3": { topicId: 2, tier: "beginner", lessonId: "water-lesson-2", taughtConcepts: ["water table", "unconfined aquifer", "saturated zone"] },
-  "water-watershed:streams-wetlands:4": { topicId: 2, tier: "explorer", lessonId: "water-lesson-2", taughtConcepts: ["confined aquifer", "artesian pressure"] },
-  "water-watershed:streams-wetlands:5": { topicId: 2, tier: "explorer", lessonId: "water-lesson-2", taughtConcepts: ["Rainwater Basin", "playa-like wetlands", "migration stopover"] },
-  "water-watershed:streams-wetlands:6": { topicId: 2, tier: "field", lessonId: "water-lesson-2", taughtConcepts: ["riffle-pool", "habitat diversity", "refugia"] },
-  "water-watershed:streams-wetlands:7": { topicId: 2, tier: "field", lessonId: "water-lesson-2", taughtConcepts: ["embeddedness", "sedimentation", "substrate"] },
-  "water-watershed:streams-wetlands:8": { topicId: 2, tier: "master", lessonId: "water-lesson-2", taughtConcepts: ["wetland delineation", "hydric soil", "hydrophytes"] },
-  "water-watershed:quality:1": { topicId: 3, tier: "beginner", lessonId: "water-lesson-3", taughtConcepts: ["DO solubility", "temperature"] },
-  "water-watershed:quality:2": { topicId: 3, tier: "beginner", lessonId: "water-lesson-3", taughtConcepts: ["pH", "alkaline", "aquatic-life range"] },
-  "water-watershed:quality:3": { topicId: 3, tier: "beginner", lessonId: "water-lesson-3", taughtConcepts: ["nitrate MCL", "drinking water", "methemoglobinemia"] },
-  "water-watershed:quality:4": { topicId: 3, tier: "explorer", lessonId: "water-lesson-3", taughtConcepts: ["percent saturation", "DO", "temperature correction"] },
-  "water-watershed:quality:5": { topicId: 3, tier: "explorer", lessonId: "water-lesson-3", taughtConcepts: ["turbidity", "background", "NTU"] },
-  "water-watershed:quality:6": { topicId: 3, tier: "field", lessonId: "water-lesson-3", taughtConcepts: ["diel cycle", "photosynthesis", "respiration"] },
-  "water-watershed:quality:7": { topicId: 3, tier: "field", lessonId: "water-lesson-3", taughtConcepts: ["limiting nutrient", "phosphorus", "eutrophication"] },
-  "water-watershed:quality:8": { topicId: 3, tier: "master", lessonId: "water-lesson-3", taughtConcepts: ["threshold context", "dawn minimum", "enrichment"] },
-  "water-watershed:macroinvertebrates:1": { topicId: 4, tier: "beginner", lessonId: "water-lesson-4", taughtConcepts: ["mayfly ID", "Ephemeroptera"] },
-  "water-watershed:macroinvertebrates:2": { topicId: 4, tier: "beginner", lessonId: "water-lesson-4", taughtConcepts: ["stonefly ID", "Plecoptera", "sensitive taxa"] },
-  "water-watershed:macroinvertebrates:3": { topicId: 4, tier: "beginner", lessonId: "water-lesson-4", taughtConcepts: ["tolerance groups", "bioassessment"] },
-  "water-watershed:macroinvertebrates:4": { topicId: 4, tier: "explorer", lessonId: "water-lesson-4", taughtConcepts: ["EPT index", "nutrient response"] },
-  "water-watershed:macroinvertebrates:5": { topicId: 4, tier: "explorer", lessonId: "water-lesson-4", taughtConcepts: ["Trichoptera", "tolerance nuance", "functional habit"] },
-  "water-watershed:macroinvertebrates:6": { topicId: 4, tier: "field", lessonId: "water-lesson-4", taughtConcepts: ["caddisfly ID", "Trichoptera"] },
-  "water-watershed:macroinvertebrates:7": { topicId: 4, tier: "field", lessonId: "water-lesson-4", taughtConcepts: ["diversity", "tolerant dominance", "indicator taxa"] },
-  "water-watershed:macroinvertebrates:8": { topicId: 4, tier: "master", lessonId: "water-lesson-4", taughtConcepts: ["Hilsenhoff", "weighted mean", "tolerance value"] },
-  "water-watershed:fish:1": { topicId: 5, tier: "beginner", lessonId: "water-lesson-5", taughtConcepts: ["largemouth bass", "vegetated habitat", "ambush predator"] },
-  "water-watershed:fish:2": { topicId: 5, tier: "beginner", lessonId: "water-lesson-5", taughtConcepts: ["channel catfish", "spawning", "parental care"] },
-  "water-watershed:fish:3": { topicId: 5, tier: "beginner", lessonId: "water-lesson-5", taughtConcepts: ["bluegill", "pond habitat"] },
-  "water-watershed:fish:4": { topicId: 5, tier: "explorer", lessonId: "water-lesson-5", taughtConcepts: ["pallid sturgeon", "endangered", "large river"] },
-  "water-watershed:fish:5": { topicId: 5, tier: "explorer", lessonId: "water-lesson-5", taughtConcepts: ["rainbow trout", "coldwater fish"] },
-  "water-watershed:fish:6": { topicId: 5, tier: "field", lessonId: "water-lesson-5", taughtConcepts: ["pool refugia", "low flow", "lithophilic spawning"] },
-  "water-watershed:fish:7": { topicId: 5, tier: "field", lessonId: "water-lesson-5", taughtConcepts: ["connectivity", "migration barrier", "larval drift"] },
-  "water-watershed:fish:8": { topicId: 5, tier: "master", lessonId: "water-lesson-5", taughtConcepts: ["habitat complexity", "cover", "recovery"] },
-  "water-watershed:pollution-ogallala:1": { topicId: 6, tier: "beginner", lessonId: "water-lesson-6", taughtConcepts: ["point vs nonpoint", "CWA definitions"] },
-  "water-watershed:pollution-ogallala:2": { topicId: 6, tier: "beginner", lessonId: "water-lesson-6", taughtConcepts: ["eutrophication", "nutrient pollution"] },
-  "water-watershed:pollution-ogallala:3": { topicId: 6, tier: "beginner", lessonId: "water-lesson-6", taughtConcepts: ["Ogallala", "High Plains aquifer"] },
-  "water-watershed:pollution-ogallala:4": { topicId: 6, tier: "explorer", lessonId: "water-lesson-6", taughtConcepts: ["recharge rate", "dune sand", "spatial variability"] },
-  "water-watershed:pollution-ogallala:5": { topicId: 6, tier: "explorer", lessonId: "water-lesson-6", taughtConcepts: ["cover crops", "BMP", "nutrient loss"] },
-  "water-watershed:pollution-ogallala:6": { topicId: 6, tier: "field", lessonId: "water-lesson-6", taughtConcepts: ["particulate phosphorus", "sediment-attached pollutants"] },
-  "water-watershed:pollution-ogallala:7": { topicId: 6, tier: "field", lessonId: "water-lesson-6", taughtConcepts: ["groundwater depletion", "saturated thickness", "irrigation"] },
-  "water-watershed:pollution-ogallala:8": { topicId: 6, tier: "master", lessonId: "water-lesson-6", taughtConcepts: ["nutrient management", "4R", "BMP"] },
-  "water-watershed:monitoring-policy:1": { topicId: 7, tier: "beginner", lessonId: "water-lesson-7", taughtConcepts: ["303(d)", "impaired waters", "designated uses"] },
-  "water-watershed:monitoring-policy:2": { topicId: 7, tier: "beginner", lessonId: "water-lesson-7", taughtConcepts: ["NPDES", "point source permit"] },
-  "water-watershed:monitoring-policy:3": { topicId: 7, tier: "beginner", lessonId: "water-lesson-7", taughtConcepts: ["taxonomic resolution", "biosurvey methods"] },
-  "water-watershed:monitoring-policy:4": { topicId: 7, tier: "explorer", lessonId: "water-lesson-7", taughtConcepts: ["TMDL", "load allocation"] },
-  "water-watershed:monitoring-policy:5": { topicId: 7, tier: "explorer", lessonId: "water-lesson-7", taughtConcepts: ["Integrated Report", "305(b)", "303(d)"] },
-  "water-watershed:monitoring-policy:6": { topicId: 7, tier: "field", lessonId: "water-lesson-7", taughtConcepts: ["sampling design", "composite sample", "kick net"] },
-  "water-watershed:monitoring-policy:7": { topicId: 7, tier: "field", lessonId: "water-lesson-7", taughtConcepts: ["designated uses", "beneficial uses", "Nebraska"] },
-  "water-watershed:monitoring-policy:8": { topicId: 7, tier: "master", lessonId: "water-lesson-7", taughtConcepts: ["bioindicators", "temporal integration", "snapshot vs chronic"] },
-  "water-watershed:watershed:divide": { topicId: 1, tier: "beginner", lessonId: "water-lesson-1", taughtConcepts: ["watershed", "outlet"] },
-  "water-watershed:watershed:rain-path": { topicId: 1, tier: "beginner", lessonId: "water-lesson-1", taughtConcepts: ["runoff", "infiltration"] },
-  "water-watershed:stream-order:first": { topicId: 2, tier: "beginner", lessonId: "water-lesson-2", taughtConcepts: ["stream order"] },
-  "water-watershed:readings:cloudy": { topicId: 3, tier: "beginner", lessonId: "water-lesson-3", taughtConcepts: ["turbidity"] },
-  "water-watershed:detective:field": { topicId: 6, tier: "explorer", lessonId: "water-lesson-6", taughtConcepts: ["nonpoint source", "runoff"] },
-  "water-watershed:detective:road": { topicId: 6, tier: "explorer", lessonId: "water-lesson-6", taughtConcepts: ["runoff", "conductivity"] },
-  "water-watershed:stream-order:unequal": { topicId: 2, tier: "explorer", lessonId: "water-lesson-2", taughtConcepts: ["stream order"] },
-  "water-watershed:stream-order:three-level": { topicId: 2, tier: "field", lessonId: "water-lesson-2", taughtConcepts: ["stream order"] },
-  "water-watershed:watershed:two-outlets": { topicId: 1, tier: "field", lessonId: "water-lesson-1", taughtConcepts: ["watershed", "outlet", "drainage area"] },
-  "water-watershed:readings:ph": { topicId: 3, tier: "explorer", lessonId: "water-lesson-3", taughtConcepts: ["pH"] },
-  "water-watershed:readings:oxygen": { topicId: 3, tier: "explorer", lessonId: "water-lesson-3", taughtConcepts: ["dissolved oxygen", "hypoxia"] },
-  "water-watershed:detective:construction": { topicId: 6, tier: "field", lessonId: "water-lesson-6", taughtConcepts: ["turbidity", "runoff"] },
-  "water-watershed:stewardship:detention": { topicId: 7, tier: "field", lessonId: "water-lesson-7", taughtConcepts: ["stormwater", "detention"] },
-  "water-watershed:stewardship:buffer": { topicId: 6, tier: "master", lessonId: "water-lesson-6", taughtConcepts: ["riparian buffer", "runoff"] },
-};
+
+/** Schema-v1 lesson records (strict LessonSchema shape only). */
+export const WATER_LESSON_RECORDS: Lesson[] = WATER_LESSONS.map((l) => ({
+  id: l.id, station: l.station, topicId: l.topicId, title: l.title,
+  covers: l.covers,
+  vocabulary: l.vocabulary.map((v) => ({ conceptId: v.conceptId, term: v.term, plainMeaning: v.plainMeaning })),
+  guidedPractice: l.guidedPractice, source: l.source, educatorVerdict: l.educatorVerdict,
+}));
+
+/** Film slot per lesson: script exists, motion film owed — never a slideshow stand-in. */
+export const WATER_FILM_SLOTS = WATER_LESSONS.map((l) => ({
+  lessonId: l.id, slug: l.filmSlug, status: "unavailable" as const,
+  fallback: "illustrated-lesson" as const,
+}));
+
+
+/** Derived view only — records are the one source of truth. */
+export interface CoverageRow { topicId: string; topic: number; tier: Tier; lessonId: string; taughtConcepts: string[] }
+export const WATER_COVERAGE: Record<string, CoverageRow> = Object.fromEntries(
+  WATER_WATERSHED_RECORDS.map((r) => [r.id, {
+    topicId: r.topicId ?? "", topic: WATER_LESSONS.find((l) => l.id === r.lessonId)?.topic ?? 0,
+    tier: (r.tier ?? "beginner") as Tier, lessonId: r.lessonId ?? "",
+    taughtConcepts: r.taughtConcepts ?? [],
+  }]),
+);

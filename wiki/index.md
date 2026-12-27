@@ -48,7 +48,7 @@ ingest. `[[wikilinks]]` are relative to `wiki/`.
 
 ## Entities
 
-None yet. (source: raw/README.md)
+- [[entities/envirothon-water]] — Water & Watershed dark beta station: 7 teach-first topics, 70 records, educator UNVERIFIED with beta waiver. (source: src/subjects/water-watershed/EDUCATOR-PACKET.md)
 
 ## Concepts
 

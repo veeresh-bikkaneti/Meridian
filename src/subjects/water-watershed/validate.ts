@@ -36,7 +36,8 @@ import { childStrings, findGiveawayIn, findLiteralYear, loadClipIds, loadStillId
 import { WATER_WATERSHED_RECORDS, SubjectItemSchema } from "./items.ts";
 import type { SubjectItem } from "./items.ts";
 import { computedAnswerFor } from "./answers.ts";
-import { WATER_COVERAGE, WATER_LESSONS } from "./lessons.ts";
+import { WATER_COVERAGE, WATER_LESSONS, WATER_LESSON_RECORDS } from "./lessons.ts";
+import { assertCoverage } from "../kit/coverage-validator.ts";
 import type { CoverageRow, WaterLesson } from "./lessons.ts";
 
 
@@ -117,19 +118,6 @@ export const validateWaterWatershedRecords = (records: readonly unknown[]): void
   }
 };
 
-const isMain =
-  process.argv[1] !== undefined &&
-  resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-
-if (isMain) {
-  try {
-    validateWaterWatershedRecords(WATER_WATERSHED_RECORDS);
-    console.log(`water-watershed records: ${WATER_WATERSHED_RECORDS.length} valid`);
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-  }
-}
 
 
 /** Teach-first coverage: every record mapped, taught subset of lesson covers, vocab taught. */
@@ -144,7 +132,7 @@ export const validateWaterCoverage = (
       throw new Error(`${lesson.id}: section needs teaching text, sources, vocabulary and practice before quiz`);
     }
     for (const v of lesson.vocabulary) {
-      if (!lesson.covers.some((c) => c.toLowerCase().includes(v.term.toLowerCase().split(" ")[0]))) {
+      if (!lesson.covers.includes(v.conceptId)) {
         throw new Error(`${lesson.id}: vocabulary "${v.term}" not in covers checklist`);
       }
     }
@@ -154,7 +142,7 @@ export const validateWaterCoverage = (
     if (!row) throw new Error(`${record.id}: no lessonId/coverage row (quiz before lesson)`);
     const lesson = byId.get(row.lessonId);
     if (!lesson) throw new Error(`${record.id}: unknown lesson ${row.lessonId}`);
-    if (lesson.topic !== row.topicId) throw new Error(`${record.id}: topic/lesson mismatch`);
+    if (lesson.topicId !== row.topicId) throw new Error(`${record.id}: topic/lesson mismatch`);
     for (const concept of row.taughtConcepts) {
       if (!lesson.covers.includes(concept)) {
         throw new Error(`${record.id}: untaught concept "${concept}" not in ${lesson.id} covers`);
@@ -162,3 +150,19 @@ export const validateWaterCoverage = (
     }
   }
 };
+
+const isMain =
+  process.argv[1] !== undefined &&
+  resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMain) {
+  try {
+    validateWaterWatershedRecords(WATER_WATERSHED_RECORDS);
+    validateWaterCoverage(WATER_WATERSHED_RECORDS);
+    assertCoverage(WATER_WATERSHED_RECORDS, WATER_LESSON_RECORDS);
+    console.log(`water-watershed records: ${WATER_WATERSHED_RECORDS.length} valid`);
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exitCode = 1;
+  }
+}

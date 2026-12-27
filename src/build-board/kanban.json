@@ -5305,7 +5305,7 @@
       "id": "envirothon-scale.prompt-02-water",
       "num": "FW-11.2",
       "story": "envirothon-scale",
-      "title": "[firefox] Envirothon prompt 02 Water station",
+      "title": "[firefox] Water and Watershed station — dark beta lessons and questions",
       "lane": "product",
       "col": "In progress",
       "phase": null,
@@ -5321,8 +5321,10 @@
       "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
       "prs": [],
       "issues": [],
-      "branches": [],
-      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/02-water-station.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "branches": [
+        "firefox/envirothon-water-beta"
+      ],
+      "evidence": "FW-11.2 cycle 1: 70 records schema v1, 7 teach-first lessons, educator packet 70/70 with beta waiver, 40 plates in budget. Dark UNVERIFIED, released false.",
       "v1": {
         "index": 91,
         "id": "envirothon-prompt-02-water",

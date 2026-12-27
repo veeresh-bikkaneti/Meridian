@@ -167,3 +167,11 @@ standards posture (techniques, nearest content named),
 educator-review queue Q7-Q10. Updated [[us-education-curriculum]]
 and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md)
+
+## [2026-12-27] update | Envirothon Water dark beta (FW-11.2)
+
+Recorded the Water & Watershed station summary [[entities/envirothon-water]]:
+7 teach-first topics, 70 schema-v1 records, educator packet complete
+with owner beta waiver, educatorVerdict UNVERIFIED, released false,
+film slots owed. Updated [[index]].
+(source: src/subjects/water-watershed/EDUCATOR-PACKET.md)
