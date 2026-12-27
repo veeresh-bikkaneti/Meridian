@@ -1,12 +1,11 @@
 /** Forest beta walk: one linear teach-first path across seven topics.
- * Lesson checklist, story, animated cause-and-effect flow, click-to-play
- * narration with sentence highlighting, guided practice, then tiered
- * quiz driven only by the shared progression module. Progress persists
- * on device through the platform storage port under the reserved
- * Envirothon key. No film field exists yet, so the written lesson and
- * storyboard stand in honestly; nothing autoplays. */
+ * Lesson, topic flow scene, sentence-highlighted narration,
+ * interactive guided practice, then tiered quiz with plates,
+ * numeric input, follow-ups and the clinometer stage. Progress
+ * persists on device through the platform storage port. No film
+ * file exists yet: script, captions plan and transcript are shown
+ * honestly as Open; nothing autoplays, nothing is faked. */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { z } from "zod";
 import {
   completeLesson, completePractice, emptyProgress, recordAnswer, recordTierScore,
   tierUnlocked, TIER_ORDER, ENVIROTHON_PROGRESS_KEY,
@@ -17,40 +16,40 @@ import { claimVoice } from "../../../game/audio/voice-channel.ts";
 import { FOREST_LESSONS } from "../lessons.ts";
 import { FOREST_LESSON_PROSE } from "../lesson-prose.ts";
 import { FOREST_CRUISER_RECORDS } from "../items.ts";
-import { expandSpoken, pickUsVoice, sentenceChunks } from "./narration.ts";
+import { clueSceneFor } from "../scenes.ts";
+import { ForestFilm } from "../film/ForestFilm.tsx";
+import { ClinometerStage } from "../stage/ClinometerStage.tsx";
+import { expandSpoken, pickUsVoice, sentences } from "./narration.ts";
+import { FOREST_PRACTICE, GenerationGuard, ProgressStoreSchema, endOfTierMessage, numericAnswerMatches } from "./walk-logic.ts";
+import { FlowScene } from "./FlowScene.tsx";
 import "./forest.css";
 
-const ProgressSchema = z.record(z.string(), z.object({
-  lessonDone: z.boolean(), practiceDone: z.boolean(),
-  tierBest: z.record(z.string(), z.number()), streak: z.number(),
-  streakTier: z.string().nullable(), earnedUnlocks: z.array(z.string()),
-  revisitStep: z.number(), revisitDueAt: z.number().nullable(),
-}));
-const progressKey = { key: ENVIROTHON_PROGRESS_KEY, schema: ProgressSchema, fallback: {} as Record<string, TopicProgress> };
-
-function loadAll(): Record<string, TopicProgress> {
-  return getStorageItem(progressKey) as Record<string, TopicProgress>;
-}
+const progressKey = { key: ENVIROTHON_PROGRESS_KEY, schema: ProgressStoreSchema, fallback: {} as Record<string, TopicProgress> };
+const CLINOMETER_ID = "forest-cruiser:height:clinometer-sightline";
 
 export function ForestBeta({ reduced }: { reduced: boolean }) {
-  const [all, setAll] = useState<Record<string, TopicProgress>>(loadAll);
+  const [all, setAll] = useState<Record<string, TopicProgress>>(() => getStorageItem(progressKey));
   const [topicIdx, setTopicIdx] = useState(0);
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [tier, setTier] = useState<LadderTier>("beginner");
   const [qIdx, setQIdx] = useState(0);
+  const [phase, setPhase] = useState<"main" | "follow">("main");
   const [picked, setPicked] = useState<string | null>(null);
+  const [typed, setTyped] = useState("");
   const [score, setScore] = useState({ right: 0, total: 0 });
-  const [speakIdx, setSpeakIdx] = useState(-1);
+  const [speakAt, setSpeakAt] = useState<{ para: number; sent: number } | null>(null);
   const [speed, setSpeed] = useState(1);
   const [note, setNote] = useState("");
+  const [practicePicked, setPracticePicked] = useState<string | null>(null);
   const claimRef = useRef<{ release: () => void } | null>(null);
+  const guardRef = useRef(new GenerationGuard());
 
   const lesson = FOREST_LESSONS[topicIdx]!;
   const prose = FOREST_LESSON_PROSE[lesson.id]!;
   const progress = all[lesson.topicId] ?? emptyProgress();
-  const prevMastered = topicIdx === 0 || (() => {
-    const prev = all[FOREST_LESSONS[topicIdx - 1]!.topicId];
+  const topicUnlocked = (i: number) => i === 0 || (() => {
+    const prev = all[FOREST_LESSONS[i - 1]!.topicId];
     return !!prev && tierUnlocked(prev, "master") && (prev.tierBest.master ?? 0) >= 0.8;
   })();
   const questions = useMemo(
@@ -58,18 +57,20 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
     [lesson.topicId, tier],
   );
   const paragraphs = [prose.hook, prose.story, prose.demo, prose.recap];
+  const practice = FOREST_PRACTICE[lesson.topicId]!;
+  const question = questions[qIdx];
+  const part = question ? (phase === "follow" && question.answer.followUp ? question.answer.followUp : question.answer) : null;
 
   const save = (next: TopicProgress) => {
     const updated = { ...all, [lesson.topicId]: next };
-    setAll(updated);
-    setStorageItem(progressKey, updated);
+    setAll(updated); setStorageItem(progressKey, updated);
   };
   const stopSpeech = () => {
+    guardRef.current.stop();
     if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
-    claimRef.current?.release(); claimRef.current = null; setSpeakIdx(-1);
+    claimRef.current?.release(); claimRef.current = null; setSpeakAt(null);
   };
   useEffect(() => stopSpeech, [topicIdx]);
-
   useEffect(() => {
     if (!playing || reduced) return;
     const id = window.setInterval(() => {
@@ -78,49 +79,74 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
     return () => window.clearInterval(id);
   }, [playing, reduced, prose.flow.length]);
 
-  const speak = (from = 0) => {
+  const speak = (fromPara = 0) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
       setNote("The words are right here — read along with me."); return;
     }
     const voice = pickUsVoice(window.speechSynthesis.getVoices());
     if (!voice) { setNote("No on-device US voice here — the words are right here to read along."); return; }
     stopSpeech();
+    const gen = guardRef.current.next();
     claimRef.current = claimVoice("forest-lesson", () => window.speechSynthesis.cancel(), { userInitiated: true });
-    let started = false;
-    paragraphs.slice(from).forEach((para, i) => {
-      for (const chunk of sentenceChunks(expandSpoken(para))) {
-        const utter = new SpeechSynthesisUtterance(chunk);
+    let started = false; let utterCount = 0; let ended = 0;
+    paragraphs.slice(fromPara).forEach((para, pi) => {
+      sentences(expandSpoken(para)).forEach((sent, si) => {
+        utterCount += 1;
+        const utter = new SpeechSynthesisUtterance(sent);
         utter.voice = voice as SpeechSynthesisVoice; utter.lang = "en-US"; utter.rate = speed;
-        utter.onstart = () => { started = true; setSpeakIdx(from + i); };
-        utter.onend = () => { if (from + i === paragraphs.length - 1) stopSpeech(); };
+        utter.onstart = () => {
+          if (!guardRef.current.isCurrent(gen)) return;
+          started = true; setSpeakAt({ para: fromPara + pi, sent: si });
+          // Narration drives the flow scene while the demo is read.
+          if (fromPara + pi === 2) setStep(Math.min(si, prose.flow.length - 1));
+        };
+        utter.onend = () => {
+          if (!guardRef.current.isCurrent(gen)) return;
+          ended += 1; if (ended >= utterCount) stopSpeech();
+        };
         window.speechSynthesis.speak(utter);
-      }
+      });
     });
-    window.setTimeout(() => { if (!started) { stopSpeech(); setNote("The words are right here — read along with me."); } }, 5000);
+    window.setTimeout(() => {
+      if (guardRef.current.isCurrent(gen) && !started) { stopSpeech(); setNote("The words are right here — read along with me."); }
+    }, 5000);
   };
 
+  const resetQuiz = (nextTier: LadderTier) => {
+    setTier(nextTier); setQIdx(0); setPhase("main"); setPicked(null); setTyped(""); setScore({ right: 0, total: 0 });
+  };
   const answer = (choice: string) => {
-    const q = questions[qIdx]; if (!q || picked) return;
-    const right = choice === q.answer.correct;
+    if (!question || !part || picked) return;
+    const right = part.kind === "number" ? numericAnswerMatches(choice, part.correct) : choice === part.correct;
     setPicked(choice);
-    const nextScore = { right: score.right + (right ? 1 : 0), total: score.total + 1 };
-    setScore(nextScore);
-    let next = recordAnswer(progress, tier, right);
-    if (nextScore.total >= questions.length) next = recordTierScore(next, tier, nextScore.right / questions.length);
-    save(next);
+    if (phase === "main") {
+      const nextScore = { right: score.right + (right ? 1 : 0), total: score.total + 1 };
+      setScore(nextScore);
+      let next = recordAnswer(progress, tier, right);
+      if (nextScore.total >= questions.length) next = recordTierScore(next, tier, nextScore.right / questions.length);
+      save(next);
+    }
   };
-
-  if (!prevMastered) return <section className="forest-beta"><h2>🌲 {lesson.title}</h2><p>Master the topic before this one to open this part of the walk.</p></section>;
+  const advance = () => {
+    if (phase === "main" && question?.answer.followUp && question.id !== CLINOMETER_ID) {
+      setPhase("follow"); setPicked(null); setTyped(""); return;
+    }
+    setPhase("main"); setPicked(null); setTyped(""); setQIdx(qIdx + 1);
+  };
+  const scene = question ? clueSceneFor(question.id) : undefined;
+  const finished = qIdx >= questions.length && questions.length > 0;
 
   return (
     <section className="forest-beta" aria-label="Forest walk lesson">
       <div aria-label="Forest topics" className="forest-topics">
         {FOREST_LESSONS.map((l, i) => (
-          <button key={l.id} type="button" aria-current={i === topicIdx} onClick={() => { setTopicIdx(i); setStep(0); setQIdx(0); setPicked(null); setScore({ right: 0, total: 0 }); }}>
-            {i + 1}. {l.title}
+          <button key={l.id} type="button" aria-current={i === topicIdx} disabled={!topicUnlocked(i)}
+            onClick={() => { setTopicIdx(i); setStep(0); setPracticePicked(null); resetQuiz("beginner"); }}>
+            {i + 1}. {l.title}{topicUnlocked(i) ? "" : " 🔒"}
           </button>
         ))}
       </div>
+      {!topicUnlocked(topicIdx) && <p>Master the topic before this one to open this part of the walk. Pick an open topic above.</p>}
       <h2>🌲 {lesson.title}</h2>
       <h3>What this lesson covers</h3>
       <ul>{prose.checklist.map((c) => <li key={c}>✅ {c}</li>)}</ul>
@@ -134,16 +160,21 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         </select></label>
         {note && <p role="status">{note}</p>}
       </div>
-      {paragraphs.map((p, i) => (
-        <p key={i} className={i === speakIdx ? "forest-speaking" : undefined} aria-current={i === speakIdx || undefined}>{p}</p>
+      {paragraphs.map((p, pi) => (
+        <p key={pi}>
+          {sentences(p).map((sent, si) => (
+            <span key={si} className={speakAt?.para === pi && speakAt.sent === si ? "forest-speaking" : undefined}>
+              <button type="button" className="forest-sentence" aria-label={`Listen from: ${sent.slice(0, 60)}`}
+                onClick={() => speak(pi)}>{sent}</button>{" "}
+            </span>
+          ))}
+        </p>
       ))}
       <h3>Words to know</h3>
       <ul>{lesson.vocabulary.map((v) => <li key={v.conceptId}><strong>{v.term}</strong> — {v.plainMeaning}</li>)}</ul>
       <div className="forest-flow" aria-label={`${lesson.title} animated flow`}>
         <h3>{prose.flow[step]!.title}</h3>
-        <div className="forest-flow-track" aria-hidden="true">
-          {prose.flow.map((f, i) => <span key={f.title} className={i <= step ? "forest-dot forest-dot-on" : "forest-dot"}>🌳</span>)}
-        </div>
+        <FlowScene topicId={lesson.topicId} step={step} total={prose.flow.length} reduced={reduced} />
         <p>Step {step + 1} of {prose.flow.length}: {prose.flow[step]!.caption}</p>
         <ol className="sr-only">{prose.flow.map((f) => <li key={f.title}>{f.title}: {f.caption}</li>)}</ol>
         <div className="forest-controls">
@@ -155,34 +186,73 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           {prose.flow.map((f, i) => <button key={f.title} type="button" aria-label={`Go to step ${i + 1}: ${f.title}`} onClick={() => setStep(i)}>{i + 1}</button>)}
         </div>
       </div>
-      <details><summary>Film storyboard (film coming later)</summary>
+      <details><summary>Lesson film: script, captions plan and transcript (true-motion film coming later)</summary>
+        <p>The film is not produced yet, so there is no player to fake. When it lands it will carry default captions, this transcript, chapters, pause-and-try moments and playback speeds.</p>
+        <ol>{prose.filmScript.map((s) => <li key={s.chapter}><strong>{s.chapter}:</strong> {s.script}</li>)}</ol>
         <ol>{prose.storyboard.map((s) => <li key={s}>{s}</li>)}</ol>
       </details>
       <p>{lesson.guidedPractice.workedExample}</p>
       <p>{lesson.guidedPractice.tryWithHints}</p>
-      {!progress.lessonDone && <button type="button" onClick={() => save(completePractice(completeLesson(progress, Date.now())))}>I finished the lesson and practice</button>}
-      {progress.lessonDone && (
+      {!progress.lessonDone && (
+        <button type="button" onClick={() => save(completeLesson(progress, Date.now()))}>I finished the lesson</button>
+      )}
+      {progress.lessonDone && !progress.practiceDone && (
+        <div className="forest-practice">
+          <h3>Guided practice</h3><p>{practice.prompt}</p>
+          <div className="forest-controls">
+            {practice.choices.map((c) => (
+              <button key={c} type="button" aria-pressed={practicePicked === c} onClick={() => setPracticePicked(c)}>{c}</button>
+            ))}
+          </div>
+          {practicePicked && practicePicked !== practice.correct && <p role="status">🌱 Kind hint: {practice.hint}</p>}
+          {practicePicked === practice.correct && (
+            <><p role="status">✅ Practice complete.</p>
+            <button type="button" onClick={() => save(completePractice(progress))}>Start the trail questions</button></>
+          )}
+        </div>
+      )}
+      {progress.lessonDone && progress.practiceDone && (
         <div className="forest-quiz">
-          <div className="forest-controls" role="tablist" aria-label="Difficulty tiers">
+          <div className="forest-controls" role="group" aria-label="Difficulty tiers">
             {TIER_ORDER.map((t) => (
-              <button key={t} type="button" disabled={!tierUnlocked(progress, t)}
-                onClick={() => { setTier(t); setQIdx(0); setPicked(null); setScore({ right: 0, total: 0 }); }}>
+              <button key={t} type="button" aria-pressed={tier === t} disabled={!tierUnlocked(progress, t)}
+                onClick={() => resetQuiz(t)}>
                 {t}{tierUnlocked(progress, t) ? "" : " 🔒"}
               </button>
             ))}
           </div>
           <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}>Back to the lesson</button>
-          {questions[qIdx] ? (
+          {question && part ? (
             <>
-              <p>{questions[qIdx]!.answer.prompt}</p>
-              <div className="forest-controls">
-                {questions[qIdx]!.answer.choices.map((c) => (
-                  <button key={c} type="button" disabled={!!picked} onClick={() => answer(c)}>{c}</button>
-                ))}
-              </div>
-              {picked && <p role="status">{picked === questions[qIdx]!.answer.correct ? "✅ " : "🌱 Kind hint: "}{questions[qIdx]!.answer.derivation}</p>}
-              {picked && qIdx < questions.length - 1 && <button type="button" onClick={() => { setQIdx(qIdx + 1); setPicked(null); }}>Next question</button>}
-              {picked && qIdx >= questions.length - 1 && <p>Trail score: {score.right} of {questions.length}. Earn 80% or 3 in a row to open the next tier.</p>}
+              {scene && <ForestFilm itemId={question.id} labelSetup={scene.labelSetup} labelSolved={scene.labelSolved}
+                phase={picked ? "solved" : "setup"} reduced={reduced} />}
+              <p>{phase === "follow" ? "Follow-up: " : ""}{part.prompt}</p>
+              {question.id === CLINOMETER_ID && phase === "main" ? (
+                <ClinometerStage key={question.id} reduced={reduced}
+                  onCorrect={() => answer(question.answer.correct)}
+                  onWrong={(value) => answer(value)} />
+              ) : part.kind === "number" ? (
+                <form onSubmit={(e) => { e.preventDefault(); answer(typed); }}>
+                  <label>Your number <input inputMode="decimal" autoComplete="off" value={typed}
+                    disabled={!!picked} onChange={(e) => setTyped(e.target.value)} /></label>
+                  <button type="submit" disabled={!!picked || typed.trim() === ""}>Check</button>
+                </form>
+              ) : (
+                <div className="forest-controls">
+                  {part.choices.map((c) => (
+                    <button key={c} type="button" disabled={!!picked} onClick={() => answer(c)}>{c}</button>
+                  ))}
+                </div>
+              )}
+              {picked && <p role="status">{(part.kind === "number" ? numericAnswerMatches(picked, part.correct) : picked === part.correct) ? "✅ " : "🌱 Kind hint: "}{part.derivation}</p>}
+              {picked && <button type="button" onClick={advance}>
+                {phase === "main" && question.answer.followUp && question.id !== CLINOMETER_ID ? "Follow-up question" : qIdx < questions.length - 1 ? "Next question" : "See trail score"}
+              </button>}
+            </>
+          ) : finished ? (
+            <>
+              <p>{endOfTierMessage(tier, score.right, questions.length)}</p>
+              <button type="button" onClick={() => resetQuiz(tier)}>Try this tier again</button>
             </>
           ) : <p>No questions at this tier yet.</p>}
         </div>

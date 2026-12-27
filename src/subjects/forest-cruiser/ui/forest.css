@@ -10,3 +10,7 @@
 .forest-dot-on{opacity:1;filter:none;transform:scale(1.25)}
 @media (prefers-reduced-motion:reduce){.forest-dot{transition:none;transform:none}}
 @media (max-width:480px){.forest-beta{padding:12px}.forest-beta button{flex:1 1 auto}}
+.forest-flow-svg{width:100%;height:auto;display:block}
+.forest-beta input{min-height:44px;border:2px solid #2e7d32;border-radius:12px;padding:8px 12px;font-size:1rem;margin:0 8px}
+.forest-beta .forest-sentence{min-height:0;min-width:0;border:none;background:none;padding:0;border-radius:4px;font-weight:400;text-align:left}
+.forest-beta img{max-width:100%;height:auto;border-radius:14px}

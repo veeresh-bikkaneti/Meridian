@@ -50,3 +50,5 @@ glossary (canopy and understory), Natural forest succession and
 fire history (succession stages), and the prescribed-fire case
 histories (surface-fuel reduction). Confidence per claim is in
 verification-audit.json; the educator packet states the beta waiver.
+
+| Biltmore stick sighting | Hold the stick at breast height a set distance from the eye, align its zero edge with one side of the trunk, then without moving your head read where the other side crosses the marks | https://extension.usu.edu/forestry/rural-forests/forest-management/measuring-stick | high |

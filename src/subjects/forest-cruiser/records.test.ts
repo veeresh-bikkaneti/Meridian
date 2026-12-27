@@ -91,6 +91,11 @@ it("every stored answer equals the pure math on its givens", () => {
       assert.equal(record.answer.value, recomputed[0], record.id);
       assert.ok(record.answer.followUp, `${record.id} carries a follow-up`);
       assert.equal(record.answer.followUp.value, recomputed[1], record.id);
+    } else if (recomputed) {
+      // New calculation record: graded number equals recomputed math.
+      const graded = Number(record.answer.correct.replace(/,/g, "").match(/-?[0-9]+(?:\.[0-9]+)?/)?.[0]);
+      assert.equal(graded, recomputed[0], record.id);
+      assert.ok(record.answer.choices.includes(record.answer.correct), record.id);
     } else {
       // Conceptual record: no numeric recomputation, strict answer shape.
       assert.equal(recomputed, null, `${record.id} is conceptual, not numeric`);
@@ -279,4 +284,19 @@ it("validator rejects a set whose every correct answer is first", () => {
     (error: unknown) =>
       error instanceof Error && error.message.includes("choice positions"),
   );
+});
+
+it("validator rejects a wrong new calculation answer (basal-calc sabotage)", () => {
+  const bad = structuredClone(FOREST_CRUISER_RECORDS.find((r) => r.id === "forest-cruiser:basal-area-and-volume:basal-calc")!);
+  bad.answer.correct = "5.5 square feet";
+  bad.answer.choices = bad.answer.choices.map((c) => c === "0.55 square feet" ? "5.5 square feet" : c);
+  assert.throws(() => validateForestCruiserRecords([bad]), /does not equal the recomputed 0.55/);
+});
+it("every record is answerable: choices or a numeric kind, follow-ups too", () => {
+  for (const r of FOREST_CRUISER_RECORDS) {
+    for (const part of [r.answer, r.answer.followUp]) {
+      if (!part) continue;
+      assert.ok(part.choices.length >= 2 || part.kind === "number", r.id);
+    }
+  }
 });

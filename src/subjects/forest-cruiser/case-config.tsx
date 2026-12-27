@@ -23,13 +23,21 @@ import { ClinometerStage } from "./stage/ClinometerStage";
 import { ForestFilm, hasForestFilmPlate } from "./film/ForestFilm";
 
 const CLINOMETER_ITEM = "forest-cruiser:height:clinometer-sightline";
+const LEAD_ITEMS = new Set([
+  "forest-cruiser:meet-the-forest:roots-drink",
+  "forest-cruiser:meet-the-forest:understory-home",
+  "forest-cruiser:meet-the-forest:plan-habitat",
+]);
 
 const forestCruiserCaseConfig: SubjectCaseConfig = {
   title: "Forest Cruiser",
   subjectId: "forest-cruiser",
   certificate: { stationLabel: "Forest Cruiser", nextLabel: "Next station: Wildlife", expertCelebration: true },
+  // Teach-first walk mounts on the first item of every age band.
+  // Gating the outer shell question behind the lesson needs the
+  // shared pre-lesson hook (integrator, FW-11.7) — Open.
   lead: (item, reduced) =>
-    item.id === "forest-cruiser:meet-the-forest:roots-drink" ? <ForestBeta reduced={reduced} /> : null,
+    LEAD_ITEMS.has(item.id) ? <ForestBeta reduced={reduced} /> : null,
   itemsForGroup,
   answerFor,
   scene: (item, phase, reduced, band) => {

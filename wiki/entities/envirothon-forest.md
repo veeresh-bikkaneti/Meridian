@@ -8,9 +8,11 @@ Spacing and Plots, Basal Area and Volume, Fire and Stewardship),
 - Progression: shared Envirothon progression module; lesson unlocks
   beginner, 80% or a 3-streak unlocks the next tier, earned unlocks
   never re-lock, next topic opens after the previous is mastered.
-- Media: storybook plate per record; animated cause-and-effect flow
-  and click-to-play narration per lesson; film scripts and
-  storyboards written, true-motion films still open.
+- Media: distinct illustrated plate per record shown in the quiz;
+  topic-specific animated cause-and-effect flow and click-to-play
+  narration with sentence highlighting per lesson; film scripts,
+  captions plan and transcripts written, true-motion films still
+  open (never faked).
 - Beta waiver: human educator sign-off waived for the beta
   (2026-12-27); background verification against official sources;
   human review pending later.
@@ -21,4 +23,4 @@ Spacing and Plots, Basal Area and Volume, Fire and Stewardship),
 
 Sources: `src/subjects/forest-cruiser/EDUCATOR-PACKET.md`,
 `src/subjects/forest-cruiser/SOURCES.md`,
-`src/subjects/forest-cruiser/curriculum/lessons.ts`.
+`src/subjects/forest-cruiser/lessons.ts`.

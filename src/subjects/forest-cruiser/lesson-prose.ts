@@ -10,7 +10,7 @@ export const FOREST_LESSON_PROSE: Record<string, ForestLessonProse> = {
  "forest-lesson-meet-the-forest": {
   "hook": "Maya the explorer and Ranger Fern step under tall trees. Sunlight sparkles through the leaves like gold coins.",
   "story": "Fern points up: the canopy is the leafy roof. Below it, smaller trees and shrubs grow in the understory. Fallen leaves cover the forest floor, where tiny creatures hide. Roots drink water underground, the trunk holds the tree up, branches spread the leaves to catch sunlight, and leaves make food for the tree.",
-  "demo": "Touch each part in the picture: roots, trunk, branches, leaves. Then look for the three layers: canopy, understory and forest floor. Notice where sunlight lands and where shade keeps the ground cool and damp.",
+  "demo": "Look at the plate with each question and touch each part: roots, trunk, branches, leaves. Then look for the three layers: canopy, understory and forest floor. Notice where sunlight lands and where shade keeps the ground cool and damp.",
   "recap": "Explorer recap: shade-tolerant plants can grow with little light, while sun-loving plants need bright openings. Field-ready recap: a habitat must supply food, water, shelter and space. Master recap: changing one layer, such as removing canopy trees, changes light, water and homes in the layers below.",
   "checklist": [
    "parts of a tree",
@@ -107,7 +107,7 @@ export const FOREST_LESSON_PROSE: Record<string, ForestLessonProse> = {
  },
  "forest-lesson-tree-height": {
   "hook": "The treetop is far above Maya's head. Ranger Fern unrolls a tape on level ground: triangles will do the climbing.",
-  "story": "Stand on level ground and measure the horizontal distance to the trunk. Sight the top: the sight line, the ground and the trunk form a right triangle. At a 45 degree angle the sight line climbs one foot for each foot forward, so height above your eyes equals your distance. A clinometer reads that angle. Its percent scale reads rise per hundred feet of horizontal distance: height above eye level equals distance times percent divided by 100. Always add your eye height at the end.",
+  "story": "Stand on level ground and measure the horizontal distance to the trunk. Sight the top: the sight line, the ground and the trunk form a right triangle. At a 45 degree angle the sight line climbs one foot for each foot forward, so height above your eyes equals your distance. A clinometer reads that angle. Its percent scale reads rise per hundred feet of horizontal distance: height above eye level equals distance times percent divided by 100. On level ground only, add your eye height at the end. The tangent of an angle is how much the sight line climbs for each foot forward, so height above your eyes is distance times that tangent.",
   "demo": "Walk back until the treetop sights at 45 degrees on level ground. Your horizontal distance plus eye height estimates the tree height. Then read the percent scale to the top and to the base.",
   "recap": "Explorer recap: bigger angle at the same distance means a taller tree. Field-ready recap: keep signs \u2014 a base reading below eye level is negative and adds height. Master recap: on a slope, height equals horizontal distance times top percent minus base percent, divided by 100.",
   "checklist": [
@@ -135,7 +135,7 @@ export const FOREST_LESSON_PROSE: Record<string, ForestLessonProse> = {
    },
    {
     "title": "On a slope",
-    "caption": "Use signed top and base percents: distance times their difference over 100."
+    "caption": "Use signed top and base percents: distance times their difference over 100, and do not add eye height again."
    }
   ],
   "filmScript": [

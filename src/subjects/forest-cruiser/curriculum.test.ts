@@ -86,3 +86,11 @@ it("progression: lesson unlocks beginner, 80% or streak unlocks next, never re-l
   s = recordAnswer(s, "explorer", false);
   assert.equal(tierUnlocked(s, "explorer"), true);
 });
+
+it("plate alts are distinct and never leak the correct answer", () => {
+  const alts = FOREST_CRUISER_RECORDS.map((r) => FOREST_PLATES[r.id]!.alt);
+  assert.ok(new Set(alts).size >= 8, "topic-distinct alts");
+  for (const r of FOREST_CRUISER_RECORDS) {
+    assert.ok(!FOREST_PLATES[r.id]!.alt.toLowerCase().includes(r.answer.correct.toLowerCase()), r.id);
+  }
+});

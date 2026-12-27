@@ -71,8 +71,8 @@ export const FOREST_LESSONS: Lesson[] = [
    }
   ],
   "guidedPractice": {
-   "workedExample": "Worked example: a tape around a trunk reads 31.4 inches around, so the diameter is 31.4 divided by 3.14, which is 10 inches.",
-   "tryWithHints": "Try it: a trunk measures 62.8 inches around. About how wide is it across? Hint: divide by 3.14."
+   "workedExample": "Worked example: a tape around a trunk reads 25.12 inches around, so the diameter is 25.12 divided by 3.14, which is 8 inches.",
+   "tryWithHints": "Try it: a trunk measures 37.68 inches around. About how wide is it across? Hint: divide by 3.14."
   },
   "source": {
    "agency": "USDA Forest Service",
@@ -110,8 +110,8 @@ export const FOREST_LESSONS: Lesson[] = [
    }
   ],
   "guidedPractice": {
-   "workedExample": "Worked example: on level ground, 50 feet away, a 45 degree sighting and 5-foot eye height give 50 plus 5, which is 55 feet.",
-   "tryWithHints": "Try it: on level ground you stand 40 feet away, sight 45 degrees, eyes at 5 feet. How tall? Hint: distance plus eye height."
+   "workedExample": "Worked example: on level ground, 25 feet away, a 45 degree sighting and 4-foot eye height give 25 plus 4, which is 29 feet.",
+   "tryWithHints": "Try it: on level ground you stand 35 feet away, sight 45 degrees, eyes at 5 feet. How tall? Hint: distance plus eye height."
   },
   "source": {
    "agency": "USDA Forest Service",
@@ -188,8 +188,8 @@ export const FOREST_LESSONS: Lesson[] = [
    }
   ],
   "guidedPractice": {
-   "workedExample": "Worked example: 12 trees counted on a tenth-acre plot expand to about 120 trees per acre.",
-   "tryWithHints": "Try it: 9 trees on a tenth-acre plot estimate how many per acre? Hint: multiply by 10."
+   "workedExample": "Worked example: 8 trees counted on a tenth-acre plot expand to about 80 trees per acre.",
+   "tryWithHints": "Try it: 6 trees on a tenth-acre plot estimate how many per acre? Hint: multiply by 10."
   },
   "source": {
    "agency": "USDA Natural Resources Conservation Service",
@@ -227,8 +227,8 @@ export const FOREST_LESSONS: Lesson[] = [
    }
   ],
   "guidedPractice": {
-   "workedExample": "Worked example: a 10-inch diameter trunk has basal area about 0.005454 times 100, about 0.55 square feet.",
-   "tryWithHints": "Try it: about how much basal area does a 20-inch trunk have? Hint: 0.005454 times 400."
+   "workedExample": "Worked example: a 12-inch diameter trunk has basal area about 0.005454 times 144, about 0.79 square feet.",
+   "tryWithHints": "Try it: about how much basal area does a 16-inch trunk have? Hint: 0.005454 times 256."
   },
   "source": {
    "agency": "USDA Forest Service",
@@ -277,12 +277,4 @@ export const FOREST_LESSONS: Lesson[] = [
   "educatorVerdict": "VERIFIED"
  }
 ];
-export const FOREST_TOPIC_ORDER = [
- "forest:meet-the-forest",
- "forest:trunk-diameter",
- "forest:tree-height",
- "forest:succession",
- "forest:spacing-and-plots",
- "forest:basal-area-and-volume",
- "forest:fire-and-stewardship"
-] as const;
+export { FOREST_TOPIC_ORDER } from "./items.ts";
