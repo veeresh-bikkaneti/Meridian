@@ -118,16 +118,16 @@ export function WaterLessonFlow(props: WaterLessonFlowProps): React.ReactElement
   };
 
   return (
-    <main className="ww-lesson" aria-label="Water and Watershed lessons">
+    <section className="ww-lesson" aria-label="Water and Watershed lessons">
       <h2>💧 Water &amp; Watershed</h2>
-      <nav aria-label="Lessons">
+      <div aria-label="Lessons" role="group">
         {WATER_LESSONS.map((l) => (
           <button key={l.id} type="button" className="ww-lesson-btn"
             aria-pressed={l.id === lesson.id} onClick={() => openLesson(l.id)}>
             {l.topic}. {l.title}
           </button>
         ))}
-      </nav>
+      </div>
       <p>
         Lesson {progress.lessonDone ? "done ✓" : "not done yet"} · Practice{" "}
         {progress.practiceDone ? "done ✓" : "not done yet"}
@@ -193,7 +193,7 @@ export function WaterLessonFlow(props: WaterLessonFlowProps): React.ReactElement
           {lesson.teach.map((para, i) => (
             <p key={para.slice(0, 24)}
               className={`ww-lesson-para${i === activePara ? " ww-lesson-para-active" : ""}`}>
-              {para}{" "}
+              {para.replace(/^(Beginner|Explorer|Field and master): /, "").replace(/^./, (c) => c.toUpperCase())}{" "}
               {props.speechPort ? (
                 <button type="button" className="ww-lesson-btn"
                   aria-label={`Listen from paragraph ${i + 1}`} onClick={() => listen(i)}>
@@ -261,7 +261,7 @@ export function WaterLessonFlow(props: WaterLessonFlowProps): React.ReactElement
           ) : <p>No questions at this tier yet.</p>}
         </section>
       ) : null}
-    </main>
+    </section>
   );
 }
 

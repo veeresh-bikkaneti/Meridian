@@ -8,6 +8,18 @@ import { useEffect, useRef, useState } from "react";
 import { edgeKey, type FlowDiagram as Diagram } from "./diagrams.ts";
 
 const STEP_MS = 2600;
+const LABEL_LINE_CHARS = 16;
+function wrapLabel(label: string): string[] {
+  const lines: string[] = [];
+  let current = "";
+  for (const word of label.split(" ")) {
+    if (current && current.length + word.length + 1 > LABEL_LINE_CHARS) {
+      lines.push(current); current = word;
+    } else { current = current ? `${current} ${word}` : word; }
+  }
+  if (current) lines.push(current);
+  return lines.slice(0, 3);
+}
 
 export function FlowDiagram(props: { diagram: Diagram; reduced: boolean }): React.ReactElement {
   const { diagram, reduced } = props;
@@ -32,7 +44,7 @@ export function FlowDiagram(props: { diagram: Diagram; reduced: boolean }): Reac
   return (
     <section className="ww-diagram" aria-label={diagram.title}>
       <h3>🌊 {diagram.title}</h3>
-      <svg viewBox="0 0 500 200" role="img" aria-label={`${diagram.title}: ${current.caption}`}
+      <svg viewBox="0 0 500 230" role="img" aria-label={`${diagram.title}: ${current.caption}`}
         style={{ width: "100%", height: "auto" }}>
         {diagram.edges.map((edge) => {
           const a = nodeById.get(edge.from); const b = nodeById.get(edge.to);
@@ -50,10 +62,12 @@ export function FlowDiagram(props: { diagram: Diagram; reduced: boolean }): Reac
             <g key={node.id} className="ww-diagram-node"
               opacity={shown ? 1 : 0.25}
               transform={`translate(${node.x} ${node.y})`}>
-              <circle r="26" fill="#fffdf5" stroke="#0b5563" strokeWidth="2" />
-              <text textAnchor="middle" dy="-2" fontSize="18">{node.icon}</text>
-              <text textAnchor="middle" dy="40" fontSize="10" fill="#17303f">
-                {node.label.length > 26 ? `${node.label.slice(0, 25)}…` : node.label}
+              <circle r="36" fill="#fffdf5" stroke="#0b5563" strokeWidth="2" />
+              <text textAnchor="middle" dy="2" fontSize="26">{node.icon}</text>
+              <text textAnchor="middle" fontSize="12" fontWeight="700" fill="#17303f">
+                {wrapLabel(node.label).map((line, i) => (
+                  <tspan key={line} x="0" dy={i === 0 ? 54 : 15}>{line}</tspan>
+                ))}
               </text>
             </g>
           );
