@@ -167,7 +167,7 @@ export function SubjectCase({
   answerFor,
   lead,
   scene,
-  resultExtra,
+  resultExtra: resultExtraHook,
   loseReveal,
   stage,
   certificate,
@@ -615,6 +615,22 @@ export function SubjectCase({
   };
 
   const wrongCount = wrongKeysRef.current.size + stageWrongRef.current;
+  // Bind how the case ended into the resultExtra hook once, here,
+  // so the solved result and lose-reveal sections below render it
+  // through the plain post-solve call shape — the standing-text
+  // contract every subject's act 3 relies on — while the hook
+  // still receives the outcome: solved with the wrong count, or
+  // revealed after the second distinct wrong answer. A correct
+  // pick never sets loseRevealed, so the two sections each get
+  // their own kind. The drag-stage branch, which sits above both
+  // sections, calls the hook directly with its solved outcome.
+  const resultExtra = resultExtraHook
+    ? (extraItem: UnitItem, extraReduced: boolean, extraBand: AgeGroup) =>
+        resultExtraHook(extraItem, extraReduced, extraBand, {
+          kind: loseRevealed ? "revealed" : "solved",
+          wrongCount,
+        })
+    : undefined;
 
   return (
     <section
@@ -698,7 +714,7 @@ export function SubjectCase({
         {stageNode ? (
           solved ? (
             <>
-              {resultExtra ? resultExtra(item, reduced, band, { kind: "solved", wrongCount }) : null}
+              {resultExtraHook ? resultExtraHook(item, reduced, band, { kind: "solved", wrongCount }) : null}
               {items.length > 1 || setFinished ? (
             <button
               type="button"
@@ -727,7 +743,7 @@ export function SubjectCase({
                 {answer.followUp.derivation}
               </p>
             ) : null}
-            {resultExtra ? resultExtra(item, reduced, band, { kind: "solved", wrongCount }) : null}
+            {resultExtra ? resultExtra(item, reduced, band) : null}
             <p className="mt-3 text-fg" data-testid={`${subjectId}-used-in`}>
               {usedInLine(item.useElsewhere)}
             </p>
@@ -759,7 +775,7 @@ export function SubjectCase({
             <p className="mt-2 text-fg" data-testid={`${subjectId}-lose-answer`}>
               The answer is <strong>{stageRevealAnswer ?? answer.correct}</strong> — here's how.
             </p>
-            {resultExtra ? resultExtra(item, reduced, band, { kind: "revealed", wrongCount }) : null}
+            {resultExtra ? resultExtra(item, reduced, band) : null}
             <p className="mt-3 text-fg" data-testid={`${subjectId}-used-in`}>
               {usedInLine(item.useElsewhere)}
             </p>
