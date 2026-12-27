@@ -11,6 +11,7 @@
  */
 
 import { z } from "zod";
+import { ENVIROTHON_PROGRESS_KEY } from "../../game/envirothon/progression.ts";
 
 import type { ReadAloudPrefOrUnset } from "../../game/age-profile/index.ts";
 import type { StorageKeyDef } from "./storage.ts";
@@ -614,7 +615,7 @@ export function challengeRecordedSummaryKeyDef(seed: number): StorageKeyDef<stri
 
 /** Envirothon topic progress (Soil beta first consumer). Strict shape
  * lives with the adapter; this pins the reserved key string. */
-export const ENVIROTHON_PROGRESS_STORAGE_KEY = "meridian.envirothon-progress.v1";
+export const ENVIROTHON_PROGRESS_STORAGE_KEY = ENVIROTHON_PROGRESS_KEY;
 export const envirothonProgressKeyDef: StorageKeyDef<unknown> = {
   key: ENVIROTHON_PROGRESS_STORAGE_KEY,
   schema: z.unknown(),

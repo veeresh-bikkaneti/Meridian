@@ -462,7 +462,16 @@ export function soilLabUnits(): UnitItem[] {
   return SOIL_LAB_RECORDS.map(toUnitItem);
 }
 
-/** Items for one age band, in deal order. */
+const TOPIC_ORDER = ["soil:formation-horizons", "soil:texture-feel", "soil:structure-color-drainage",
+  "soil:ph-nutrients-fertility", "soil:erosion-conservation", "soil:land-capability-use", "soil:survey-maps-site"];
+const TIER_ORDER = ["beginner", "explorer", "field-ready", "master"];
+/** Linear teach-first deal: topic by topic, beginner to master,
+ * inside each age band. Never field-ready before explorer. */
+export function soilDealOrder(records: readonly SubjectItem[]): SubjectItem[] {
+  return [...records].sort((a, b) =>
+    TOPIC_ORDER.indexOf(a.topicId ?? "") - TOPIC_ORDER.indexOf(b.topicId ?? "") ||
+    TIER_ORDER.indexOf(a.tier ?? "") - TIER_ORDER.indexOf(b.tier ?? ""));
+}
 export function itemsForGroup(group: AgeGroup): UnitItem[] {
-  return soilLabUnits().filter((item) => item.group === group);
+  return soilDealOrder(SOIL_LAB_RECORDS.filter((r) => r.group === group)).map(toUnitItem);
 }

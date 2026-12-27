@@ -18,6 +18,8 @@ export interface SoilLesson {
   covers: { concept: string; label: string }[];
   story: string;
   demo: string;
+  /** Plain teach-first paragraphs: every tested fact, before quiz. */
+  teach: string[];
   vocabulary: { term: string; plain: string }[];
   workedExample: string;
   guidedPractice: { prompt: string; hint: string; answer: string };

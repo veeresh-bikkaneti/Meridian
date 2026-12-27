@@ -31,3 +31,20 @@ Chapters: Wonder / Discover / Try It. Captions: WebVTT on by
 default, speaker-labelled (`pilot-formation-horizons.vtt`).
 Reduced motion: keyframe storyboard + transcript (this file).
 Source: USDA NRCS New Hampshire Soils Handbook (see SOURCES.md).
+
+## Cure lane 2026-12-27 (rock required-fix 3, media)
+[measured] True motion for 7 films still blocked in this seat: no
+video-generation tool is exposed here, and the free Wan space above
+returned quota-exhausted on generate. Seven 84s films also need
+last-frame chaining + casting/ear QA per film, which cannot be done
+honestly inside one cure window. No slideshow was shipped as a film.
+Shipped instead: warm Pixar-style 3D storybook plates for formation,
+structure/drainage, erosion, land capability and survey topics
+(film/plates/*.webp, answer-blind, viewed first-hand), plate-map
+wiring so all 70 records resolve to a plate in SoilFilm (previously
+only 14 did; 56 fell back to the flat scene), and
+lesson/SoilFilmPlayer.tsx — lazy player with chapters, pause
+points, WebVTT captions, speeds and reduced-motion handling that
+renders the honest pending state until a real film file lands.
+Texture and pH topics still reuse field plates; Pixar replacements
+for those two are the remaining plate debt.

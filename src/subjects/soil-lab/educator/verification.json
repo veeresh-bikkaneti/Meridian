@@ -995,7 +995,8 @@
       ],
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
-      "betaReady": true
+      "betaReady": true,
+      "contentHash": "9ac454bda4f5d491cd9f45add5caa3501ead65f74b79f30d47183eeaa680d374"
     },
     {
       "topicId": "soil:texture-feel",
@@ -1006,7 +1007,8 @@
       ],
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
-      "betaReady": true
+      "betaReady": true,
+      "contentHash": "5cc615202ae7eeb0ed7915a50b842faad283a1dd8c50c53b0dba2cfcf3c52d81"
     },
     {
       "topicId": "soil:structure-color-drainage",
@@ -1017,7 +1019,8 @@
       ],
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
-      "betaReady": true
+      "betaReady": true,
+      "contentHash": "ba96d0535ec84782030ecf3b24ab01578a16cfccec65b017e461e04dab4bc37e"
     },
     {
       "topicId": "soil:ph-nutrients-fertility",
@@ -1028,7 +1031,8 @@
       ],
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
-      "betaReady": true
+      "betaReady": true,
+      "contentHash": "a9b6b73d69079e91f8d54a704e11821174430cf812a988da81d4d8de8178364b"
     },
     {
       "topicId": "soil:erosion-conservation",
@@ -1039,7 +1043,8 @@
       ],
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
-      "betaReady": true
+      "betaReady": true,
+      "contentHash": "4f82ba365b55f2b8bf2e02a2f545ad903ac310f0075e65c4f8e693703f1fdae6"
     },
     {
       "topicId": "soil:land-capability-use",
@@ -1050,7 +1055,8 @@
       ],
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
-      "betaReady": true
+      "betaReady": true,
+      "contentHash": "216e3378322257e41d7c710abe860a90e1fb44a41acdc1f3fe63d747906fb494"
     },
     {
       "topicId": "soil:survey-maps-site",
@@ -1061,52 +1067,88 @@
       ],
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
-      "betaReady": true
+      "betaReady": true,
+      "contentHash": "09135522c5f4f92733267bb65a36e4f246f6f5b2aa460dd241a1747db1ef31f0"
     }
   ],
   "films": [
     {
-      "topicId": "formation-horizons",
-      "status": "pilot",
-      "betaReady": false,
-      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+      "topicId": "soil:formation-horizons",
+      "status": "pending",
+      "contentHash": "1714be52c3a1388ed5130b3a74c66ebe7b2cec7b8d20eee5a64332121e403165"
     },
     {
-      "topicId": "texture-feel",
-      "status": "script-ready",
-      "betaReady": false,
-      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+      "topicId": "soil:texture-feel",
+      "status": "pending",
+      "contentHash": "5b70496aabc58f43b267accd07d430a988952fe91018b2fb52c59139e43d45b7"
     },
     {
-      "topicId": "structure-color-drainage",
-      "status": "script-ready",
-      "betaReady": false,
-      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+      "topicId": "soil:structure-color-drainage",
+      "status": "pending",
+      "contentHash": "3c889478b6bdee3ef7eedce2b922c30071d6b1afb4e671aba31e01a1de8ff6e0"
     },
     {
-      "topicId": "ph-nutrients-fertility",
-      "status": "script-ready",
-      "betaReady": false,
-      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+      "topicId": "soil:ph-nutrients-fertility",
+      "status": "pending",
+      "contentHash": "3b1d12aeb0b2f58854f165a50d982bc8b77119ead2b7196c63106d8690ffdc61"
     },
     {
-      "topicId": "erosion-conservation",
-      "status": "script-ready",
-      "betaReady": false,
-      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+      "topicId": "soil:erosion-conservation",
+      "status": "pending",
+      "contentHash": "e51fdcc3ef23d6714914dc580785c880bb5237abda07d959cc311020a938befd"
     },
     {
-      "topicId": "land-capability-use",
-      "status": "script-ready",
-      "betaReady": false,
-      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+      "topicId": "soil:land-capability-use",
+      "status": "pending",
+      "contentHash": "a1d86c298661e46473b57722361548de594fabc555fdff8176bfb4d95ae16a30"
     },
     {
-      "topicId": "survey-maps-site",
-      "status": "script-ready",
-      "betaReady": false,
-      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+      "topicId": "soil:survey-maps-site",
+      "status": "pending",
+      "contentHash": "e9a18c157cb1695c38b39e4ca2c99e4d4c695b9b5990258627dedea7c6759e59"
     }
   ],
-  "statistics": "No reported statistics beyond record counts (n=70 records, 7 topics x 10; tiers 21/21/14/14) counted directly from shipped records [Tested]."
+  "statistics": "No reported statistics beyond record counts (n=70 records, 7 topics x 10; tiers 21/21/14/14) counted directly from shipped records [Tested].",
+  "diagrams": [
+    {
+      "topicId": "soil:formation-horizons",
+      "id": "horizons",
+      "contentHash": "2b5f81db3d90737c497eabfaf0b8615b29413d6d4a06f9cdac4f86d863e79410"
+    },
+    {
+      "topicId": "soil:texture-feel",
+      "id": "infiltration-texture",
+      "contentHash": "d3fba5265fb984e5a90315b33904686f528033c270a5ad5c4b558e3a65f9f6ec"
+    },
+    {
+      "topicId": "soil:structure-color-drainage",
+      "id": "infiltration-structure",
+      "contentHash": "97caab34b12510db9975e5b895b6b4685f725f30f1bb892ff0e5f6ca952b7fda"
+    },
+    {
+      "topicId": "soil:ph-nutrients-fertility",
+      "id": "nutrient-cycle",
+      "contentHash": "608bb747d941781d4f7e3cd49be88ab7c9023cf014d0250b8b1b39c5a97df58e"
+    },
+    {
+      "topicId": "soil:erosion-conservation",
+      "id": "runoff-cascade",
+      "contentHash": "9b159c97ad6232bb780344b0f90e6da24b4a2089e0ad4cdb862062ef1498f53c"
+    },
+    {
+      "topicId": "soil:erosion-conservation",
+      "id": "buffer-flow",
+      "contentHash": "909771de23f5f4d5371999a1cf8e97e42426b8fe917dcb02c4f9406b0966884e"
+    },
+    {
+      "topicId": "soil:land-capability-use",
+      "id": "site-decision",
+      "contentHash": "fc8ce73d24dc8a82013193812654e4e37336506d8daccb4005ffeec628bc1d9e"
+    },
+    {
+      "topicId": "soil:survey-maps-site",
+      "id": "map-to-field",
+      "contentHash": "a8a6b0e2501b16192a29500c5aa19e20d7b0ee501643e6c9f07f2252e97971ac"
+    }
+  ]
 }

@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { SOIL_LAB_RECORDS } from "./items.ts";
 import { SOIL_LESSONS } from "./curriculum/topics.ts";
 import { SOIL_LESSON_RECORDS } from "./curriculum/lessons.ts";
-import { soilSchemaProblems } from "./curriculum/coverage.ts";
+import { soilSchemaProblems, untaughtTermProblems, learnerTextProblems } from "./curriculum/coverage.ts";
 import { SOIL_DIAGRAMS } from "./lesson/diagrams.ts";
 import { SOIL_FILM_MANIFEST } from "./media/lesson-films.ts";
 import { SOIL_PLATE_REUSE } from "./film/plate-map.ts";
@@ -14,6 +14,7 @@ import { createEnvirothonProgressStore } from "../../platform/storage/envirothon
 import { pickLocalVoice, splitSentences, validNarrationManifest } from "../../platform/audio/lesson-narration.ts";
 import { completeLesson, emptyProgress, recordAnswer } from "../../game/envirothon/progression.ts";
 import soilLabModule from "./index.ts";
+import { itemsForGroup, soilDealOrder } from "./items.ts";
 
 const canon = (o: unknown): unknown => Array.isArray(o) ? o.map(canon)
   : o && typeof o === "object" ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, canon((o as Record<string, unknown>)[k])])) : o;
@@ -92,7 +93,7 @@ describe("soil beta", () => {
     assert.equal(voice?.name, "Natural Local");
     assert.equal(pickLocalVoice([{ name: "Remote", lang: "en-US", localService: false }]), null);
     assert.deepEqual(splitSentences("One. Two! Three?"), ["One.", "Two!", "Three?"]);
-    assert.ok(validNarrationManifest({ voice: "af_heart", accent: "us", sampleRate: 24000, contentHash: "x", audio: "narration.opus", blocks: [{ text: "Hi", words: [] }] }));
+    assert.ok(validNarrationManifest({ voice: "af_heart", accent: "us", sampleRate: 24000, contentHash: "a".repeat(64), audio: "narration.opus", blocks: [{ text: "Hi", words: [] }] }));
     assert.ok(!validNarrationManifest({ voice: "x", accent: "us", contentHash: "x", audio: "https://evil.example/a.opus", blocks: [] }));
   });
 
@@ -105,10 +106,50 @@ describe("soil beta", () => {
     for (const r of SOIL_LAB_RECORDS) assert.ok(SOIL_PLATE_REUSE[r.id], r.id);
   });
 
+  it("AC-1 lessons teach every key term; linear beginner-to-master deal", () => {
+    assert.deepEqual(untaughtTermProblems(SOIL_LESSONS), []);
+    assert.deepEqual(learnerTextProblems(SOIL_LESSONS, SOIL_LAB_RECORDS), []);
+    const tiers = ["beginner", "explorer", "field-ready", "master"];
+    for (const band of ["7-10", "10-18", "18+"] as const) {
+      const dealt = soilDealOrder(SOIL_LAB_RECORDS.filter((r) => r.group === band));
+      assert.deepEqual(itemsForGroup(band).map((i) => i.id), dealt.map((r) => r.id));
+      const byTopic = new Map<string, number[]>();
+      for (const r of dealt) byTopic.set(r.topicId!, [...(byTopic.get(r.topicId!) ?? []), tiers.indexOf(r.tier!)]);
+      for (const order of byTopic.values())
+        assert.deepEqual(order, [...order].sort((a, b) => a - b), "tier order never regresses");
+    }
+  });
+
+  it("AC-4 manifest rejects host escapes and malformed words", () => {
+    const base = { voice: "v", accent: "us", sampleRate: 24000, contentHash: "a".repeat(64),
+      blocks: [{ text: "Hi there", words: [{ text: "Hi", start: 0, end: 0.4 }] }] };
+    for (const audio of ["/\\evil.example/a.opus", "javascript:alert(1)", "../secret.opus", "//evil.example/a.opus"])
+      assert.ok(!validNarrationManifest({ ...base, audio }), audio);
+    assert.ok(!validNarrationManifest({ ...base, audio: "a.opus",
+      blocks: [{ text: "Hi", words: [{ text: "Hi", start: 1, end: 0.5 }] }] }));
+    assert.ok(validNarrationManifest({ ...base, audio: "soil/lesson.opus" }));
+  });
+
+  it("AC-1 lesson/diagram/film hashes in sidecar match shipped text", () => {
+    const sidecar = JSON.parse(readFileSync(new URL("./educator/verification.json", import.meta.url), "utf8"));
+    for (const lesson of SOIL_LESSONS) {
+      const row = sidecar.lessons.find((l: { topicId: string }) => l.topicId === lesson.topicId);
+      assert.equal(createHash("sha256").update(JSON.stringify(canon(lesson))).digest("hex"), row.contentHash, lesson.topicId);
+    }
+    assert.ok(sidecar.diagrams.length >= 7 && sidecar.films.length === 7);
+    for (const row of [...sidecar.diagrams, ...sidecar.films]) assert.match(row.contentHash, /^[a-f0-9]{64}$/);
+  });
+
   it("SABOTAGE: untaught concept, audit tag and answer leak are caught", () => {
     const untaught = SOIL_LAB_RECORDS.map((r, i) => i === 0 ? { ...r, taughtConcepts: ["never-taught"] } : r);
     assert.ok(soilSchemaProblems(untaught).length > 0);
-    const learner = JSON.stringify(SOIL_LAB_RECORDS.map((r) => r.why));
-    assert.ok(!learner.includes("[Moderate"));
+    const tagged = SOIL_LESSONS.map((l, i) => i === 0 ? { ...l, teach: ["[Moderate 1/1] secret"] } : l);
+    assert.ok(learnerTextProblems(tagged, SOIL_LAB_RECORDS).some((x) => x.includes("audit tag")));
+    const leaked = SOIL_LESSONS.map((l) => l.topicId === "soil:texture-feel"
+      ? { ...l, workedExample: "Answer: Smooth like flour, with a short flaky ribbon" } : l);
+    assert.ok(learnerTextProblems(leaked, SOIL_LAB_RECORDS).some((x) => x.includes("leaks exact answer")));
+    const untaughtTerm = SOIL_LESSONS.map((l) => l.topicId === "soil:erosion-conservation"
+      ? { ...l, teach: l.teach.map((x) => x.replaceAll(/[Ss]heet erosion/g, "thin loss")) } : l);
+    assert.ok(untaughtTermProblems(untaughtTerm).some((x) => x.includes("sheet erosion")));
   });
 });

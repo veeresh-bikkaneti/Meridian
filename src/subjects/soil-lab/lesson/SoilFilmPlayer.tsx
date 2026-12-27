@@ -1,0 +1,135 @@
+/**
+ * SoilFilmPlayer — lazy lesson-film player (one 75-90s film per
+ * topic). Honest states only:
+ * - pending (all seven today): storybook keyframe poster, chapter
+ *   and pause-point plan, full transcript. No pretend film, no
+ *   slideshow, no fake descriptor attached to the lesson.
+ * - ready (filmSrc + captionsSrc supplied by the integrator once a
+ *   true-motion file lands): native <video preload="none"> so
+ *   nothing downloads until play, WebVTT captions on by default,
+ *   chapter seek buttons, interactive pause points that stop the
+ *   film once and wait for the learner, and playback speeds.
+ * Reduced motion: poster + transcript, film never autoplays.
+ * Parent lazy-loads this module; keep it out of the entry chunk.
+ */
+import { useRef, useState } from "react";
+import {
+  SOIL_FILM_CHAPTERS, SOIL_FILM_KEYFRAME, SOIL_FILM_PAUSES, SOIL_FILM_SPEEDS,
+  soilLessonFilm,
+} from "../media/lesson-films.ts";
+import { SOIL_PLATE_ASSETS } from "../film/SoilFilm.tsx";
+
+const btn = {
+  minWidth: 44, minHeight: 44, borderRadius: 999, border: "2px solid #7c4a21",
+  background: "#fff7e6", color: "#4a2c14", fontWeight: 700, cursor: "pointer",
+  padding: "8px 14px",
+} as const;
+
+export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
+  topicId: string;
+  reduced: boolean;
+  /** Real motion file URL. Omit while pending — never a slideshow. */
+  filmSrc?: string;
+  /** WebVTT captions URL, required alongside filmSrc. */
+  captionsSrc?: string;
+}): React.ReactElement | null {
+  const film = soilLessonFilm(topicId);
+  const video = useRef<HTMLVideoElement | null>(null);
+  const firedPauses = useRef<Set<number>>(new Set());
+  const [pausedAt, setPausedAt] = useState<string | null>(null);
+  const [captionsOn, setCaptionsOn] = useState(true);
+  const [speed, setSpeed] = useState(1);
+  if (!film) return null;
+
+  const poster = SOIL_PLATE_ASSETS[SOIL_FILM_KEYFRAME[film.topicId] ?? ""];
+  const ready = Boolean(filmSrc && captionsSrc);
+  const transcript = [film.hook, film.story, film.demo, film.recap];
+
+  const seek = (seconds: number) => {
+    const el = video.current;
+    if (!el) return;
+    el.currentTime = seconds;
+    setPausedAt(null);
+  };
+  const onTimeUpdate = () => {
+    const el = video.current;
+    if (!el || el.paused) return;
+    const hit = SOIL_FILM_PAUSES.find(
+      (p) => el.currentTime >= p.atSeconds && !firedPauses.current.has(p.atSeconds),
+    );
+    if (hit) {
+      firedPauses.current.add(hit.atSeconds);
+      el.pause();
+      setPausedAt(hit.label);
+    }
+  };
+  const resume = () => {
+    setPausedAt(null);
+    void video.current?.play();
+  };
+  const toggleCaptions = () => {
+    const track = video.current?.textTracks[0];
+    if (track) track.mode = captionsOn ? "hidden" : "showing";
+    setCaptionsOn(!captionsOn);
+  };
+  const changeSpeed = (next: number) => {
+    setSpeed(next);
+    if (video.current) video.current.playbackRate = next;
+  };
+
+  return (
+    <div aria-label={`Lesson film: ${film.title}`}
+      style={{ background: "#451a03", color: "#fef3c7", borderRadius: 16, padding: 16 }}>
+      <strong>🎬 {film.title}</strong>
+      {ready ? (
+        <>
+          <video ref={video} controls preload="none" poster={poster}
+            width={640} height={360} onTimeUpdate={onTimeUpdate}
+            style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
+            <source src={filmSrc} />
+            <track kind="captions" src={captionsSrc} srcLang="en" label="English" default />
+          </video>
+          {pausedAt ? (
+            <p role="status">⏸ {pausedAt}.{" "}
+              <button type="button" style={btn} onClick={resume}>Keep watching</button>
+            </p>
+          ) : null}
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} aria-label="Film chapters">
+            {SOIL_FILM_CHAPTERS.map((chapter) => (
+              <button key={chapter.label} type="button" style={btn}
+                onClick={() => seek(chapter.startSeconds)}>{chapter.label}</button>
+            ))}
+            <button type="button" style={btn} aria-pressed={captionsOn} onClick={toggleCaptions}>
+              Captions {captionsOn ? "on" : "off"}
+            </button>
+            <label style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 44 }}>
+              Speed
+              <select aria-label="Playback speed" value={speed} style={{ minHeight: 44 }}
+                onChange={(e) => changeSpeed(Number(e.target.value))}>
+                {SOIL_FILM_SPEEDS.map((s) => <option key={s} value={s}>{s}×</option>)}
+              </select>
+            </label>
+          </div>
+        </>
+      ) : (
+        <>
+          {poster ? (
+            <img src={poster} width={640} height={360} loading="lazy"
+              alt={`Storybook picture for ${film.title}`}
+              style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }} />
+          ) : null}
+          <p><strong>Lesson film coming soon.</strong> The animated film for
+            this topic is still being made, so here is its story to read
+            instead. No pretend film, promise.</p>
+          <p>Chapters: {SOIL_FILM_CHAPTERS.map((c) => c.label).join(" → ")}.
+            {" "}Pause and think: {SOIL_FILM_PAUSES.map((p) => p.label.toLowerCase()).join("; ")}.</p>
+        </>
+      )}
+      {reduced ? <p>Reduced motion is on: nothing moves or plays by itself here.</p> : null}
+      <details>
+        <summary style={{ minHeight: 44 }}>Read the film transcript</summary>
+        {transcript.map((line) => <p key={line}>{line}</p>)}
+      </details>
+    </div>
+  );
+}

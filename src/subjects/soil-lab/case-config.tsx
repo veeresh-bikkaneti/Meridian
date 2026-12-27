@@ -33,7 +33,7 @@
  * second distinct wrong region is the shell's reveal,
  * naming that round's answer.
  */
-import { createElement } from "react";
+import { createElement, useEffect, useRef } from "react";
 import type { SubjectCaseConfig } from "../kit/types.ts";
 import { courseworkFor } from "../kit/coursework.ts";
 import { ClueScene } from "@/components/ui/clue-scene/ClueScene";
@@ -44,6 +44,26 @@ import { SoilStage } from "./stage/SoilStage";
 import { SoilFilm, hasSoilFilmPlate } from "./film/SoilFilm";
 import { SoilLessonPanel } from "./lesson/SoilLessonPanel";
 import { SOIL_LAB_RECORDS } from "./items";
+import { browserEnvirothonProgressStore } from "../../platform/storage/envirothon-progress.ts";
+import { emptyProgress, recordAnswer, tierUnlocked, TIER_ORDER } from "../../game/envirothon/progression.ts";
+
+/** Post-solve: record the correct answer into shared progression
+ * (streak unlocks the next tier) and show what is now unlocked. */
+function SoilProgressNote({ itemId }: { itemId: string }) {
+  const record = SOIL_LAB_RECORDS.find((r) => r.id === itemId);
+  const recorded = useRef(false);
+  useEffect(() => {
+    if (!record?.topicId || !record.tier || recorded.current) return;
+    recorded.current = true;
+    const store = browserEnvirothonProgressStore();
+    const current = store.load(record.topicId) ?? emptyProgress();
+    store.save(record.topicId, recordAnswer(current, record.tier, true));
+  }, [record]);
+  if (!record?.topicId) return null;
+  const progress = browserEnvirothonProgressStore().load(record.topicId) ?? emptyProgress();
+  const unlocked = TIER_ORDER.filter((tier) => tierUnlocked(progress, tier));
+  return <p role="status">🌱 Soil progress saved on this device. Unlocked tiers: {unlocked.join(", ") || "finish the lesson first"}.</p>;
+}
 
 const soilLabCaseConfig: SubjectCaseConfig = {
   title: "Soil Lab",
@@ -56,6 +76,7 @@ const soilLabCaseConfig: SubjectCaseConfig = {
     return record?.topicId ? <SoilLessonPanel key={record.topicId} topicId={record.topicId} reduced={reduced} /> : null;
   },
   loseReveal: () => false,
+  resultExtra: (item) => <SoilProgressNote key={item.id} itemId={item.id} />,
   scene: (item, phase, reduced, band) => {
     if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;
     const description = clueSceneFor(item.id);

@@ -10,13 +10,34 @@ export interface NarrationManifest {
   voice: string; accent: string; sampleRate: number; contentHash: string;
   audio: string; blocks: { text: string; words: NarrationWord[] }[];
 }
+/** Same-origin relative media only: no scheme, no host, no
+ * backslash, no parent escape. Words must be finite, ordered,
+ * non-overlapping timings with text. */
 export function validNarrationManifest(value: unknown): value is NarrationManifest {
   if (!value || typeof value !== "object") return false;
   const m = value as Record<string, unknown>;
-  return typeof m.voice === "string" && m.accent === "us" && typeof m.contentHash === "string"
-    && typeof m.audio === "string" && !/^(https?:)?\/\//.test(m.audio) && Array.isArray(m.blocks)
-    && m.blocks.every((b) => b && typeof b === "object" && typeof (b as { text?: unknown }).text === "string"
-      && Array.isArray((b as { words?: unknown }).words));
+  const audioOk = typeof m.audio === "string" && /^[a-z0-9][a-z0-9/_.-]*\.(opus|mp3|m4a|ogg)$/i.test(m.audio)
+    && !m.audio.includes("..") && !m.audio.includes("\\");
+  return typeof m.voice === "string" && m.voice.length > 0 && m.accent === "us"
+    && typeof m.sampleRate === "number" && Number.isFinite(m.sampleRate) && m.sampleRate > 0
+    && typeof m.contentHash === "string" && /^[a-f0-9]{64}$/.test(m.contentHash)
+    && audioOk && Array.isArray(m.blocks) && m.blocks.length > 0
+    && m.blocks.every((b) => {
+      if (!b || typeof b !== "object") return false;
+      const block = b as { text?: unknown; words?: unknown };
+      if (typeof block.text !== "string" || !block.text || !Array.isArray(block.words)) return false;
+      let prevEnd = 0;
+      return block.words.every((w) => {
+        if (!w || typeof w !== "object") return false;
+        const word = w as { text?: unknown; start?: unknown; end?: unknown };
+        const ok = typeof word.text === "string" && word.text.length > 0
+          && typeof word.start === "number" && typeof word.end === "number"
+          && Number.isFinite(word.start) && Number.isFinite(word.end)
+          && word.start >= prevEnd && word.end > word.start;
+        if (ok) prevEnd = word.end as number;
+        return ok;
+      });
+    });
 }
 
 export interface VoiceLike { name: string; lang: string; localService: boolean; default?: boolean }
@@ -61,22 +82,33 @@ export function createLessonNarration(
   let claim: VoiceClaim | null = null;
   let generation = 0;
   let current = 0;
+  let paused = false;
+  let started = false;
   const synth = () => (typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null);
   const speakFrom = (index: number) => {
     const s = synth();
     if (!s || !isSoundEnabled()) { onState("unavailable"); return; }
     const voice = pickLocalVoice(s.getVoices());
-    if (!voice) { onState("unavailable"); return; }
+    if (!voice) {
+      // Voices often load late: wait once for voiceschanged.
+      if (s.getVoices().length === 0) {
+        const retry = () => { s.removeEventListener?.("voiceschanged", retry); speakFrom(index); };
+        s.addEventListener?.("voiceschanged", retry);
+        onState("unavailable");
+        return;
+      }
+      onState("unavailable"); return;
+    }
     const gen = ++generation;
     // Settle the guard synchronously before cancel(): Chrome fires the
     // cancelled utterance's end event synchronously from cancel().
     s.cancel();
     claim?.release();
     claim = claimVoice("soil-lesson-narration", () => { generation++; s.cancel(); onState("stopped"); }, { userInitiated: true });
-    current = index;
+    current = index; paused = false; started = true;
     const speakNext = (i: number) => {
       if (gen !== generation) return;
-      if (i >= sentences.length) { claim?.release(); onState("ended"); return; }
+      if (i >= sentences.length) { claim?.release(); started = false; onSentence(-1); onState("ended"); return; }
       current = i; onSentence(i);
       const utterance = new SpeechSynthesisUtterance(sentences[i]);
       utterance.lang = "en-US"; utterance.rate = 1; utterance.pitch = 1;
@@ -91,9 +123,13 @@ export function createLessonNarration(
   };
   return {
     play: (from = 0) => speakFrom(from),
-    pause: () => { synth()?.pause(); onState("paused"); },
-    resume: () => { synth()?.resume(); onState("playing"); },
-    stop: () => { generation++; synth()?.cancel(); claim?.release(); onState("stopped"); },
-    seek: (sentence) => speakFrom(Math.max(0, Math.min(sentence, sentences.length - 1))),
+    pause: () => { if (!started || paused) return; synth()?.pause(); paused = true; onState("paused"); },
+    resume: () => { if (!started || !paused) return; paused = false; synth()?.resume(); onState("playing"); },
+    stop: () => { generation++; started = false; paused = false; synth()?.cancel(); claim?.release(); onSentence(-1); onState("stopped"); },
+    seek: (sentence) => {
+      const target = Math.max(0, Math.min(sentence, sentences.length - 1));
+      if (paused) { current = target; onSentence(target); onState("paused"); return; }
+      speakFrom(target);
+    },
   };
 }

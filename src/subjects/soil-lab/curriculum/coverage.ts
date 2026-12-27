@@ -31,7 +31,7 @@ export function validateSoilCoverage(
     if (n !== 10) throw new Error(`${lesson.topicId}: expected 10 puzzles, found ${n}`);
     if (lesson.covers.length === 0) throw new Error(`${lesson.topicId}: empty covers checklist`);
     if (lesson.vocabulary.length === 0) throw new Error(`${lesson.topicId}: no vocabulary taught`);
-    const teachText = [lesson.title, lesson.story, lesson.demo, lesson.workedExample,
+    const teachText = [lesson.title, lesson.story, lesson.demo, ...lesson.teach, lesson.workedExample,
       lesson.guidedPractice.prompt, lesson.guidedPractice.hint, lesson.guidedPractice.answer,
       ...lesson.covers.map((c) => c.label)].join(" ").toLowerCase();
     for (const { term } of lesson.vocabulary) {
@@ -54,4 +54,59 @@ export function soilSchemaProblems(
   lessons: readonly Lesson[] = SOIL_LESSON_RECORDS,
 ): string[] {
   return coverageProblems(records, lessons);
+}
+
+/** Key terms each concept must actually teach in plain words. A lesson
+ * that only lists a concept id without teaching its term fails. */
+export const CONCEPT_TERMS: Record<string, string[]> = {
+  "formation-factors": ["climate", "parent material", "time"],
+  "horizon-order": ["topsoil", "bedrock"],
+  "landscape-position": ["hilltop", "hollow"],
+  "particle-sizes": ["gritty", "ribbon"],
+  "triangle-reading": ["triangle"],
+  "parts-sum": ["100"],
+  "permeability": ["permeability"],
+  "mottles": ["mottles"],
+  "drainage-classes": ["poorly drained"],
+  "ph-steps": ["ten times"],
+  "lime": ["lime"],
+  "erosion-types": ["sheet erosion", "gullies"],
+  "contour-terraces": ["terraces", "contour"],
+  "buffer-strips": ["buffer"],
+  "subclass-letters": ["erosion is the main hazard", "water in or on the soil"],
+  "suitability": ["septic"],
+  "prime-farmland": ["prime farmland"],
+  "web-soil-survey": ["web soil survey"],
+  "site-evaluation": ["auger"],
+};
+export function untaughtTermProblems(lessons: readonly SoilLesson[]): string[] {
+  const problems: string[] = [];
+  for (const lesson of lessons) {
+    const text = [lesson.story, lesson.demo, ...lesson.teach].join(" ").toLowerCase();
+    for (const { concept } of lesson.covers)
+      for (const term of CONCEPT_TERMS[concept] ?? [])
+        if (!text.includes(term)) problems.push(`${lesson.topicId}: concept ${concept} never teaches "${term}"`);
+  }
+  return problems;
+}
+/** Learner-facing leak gate: audit tags, raw URLs, or an exact quiz
+ * answer copied into a lesson example/practice all fail. */
+export function learnerTextProblems(
+  lessons: readonly SoilLesson[],
+  records: readonly SubjectItem[],
+): string[] {
+  const problems: string[] = [];
+  for (const lesson of lessons) {
+    const all = [lesson.story, lesson.demo, ...lesson.teach, lesson.workedExample,
+      lesson.guidedPractice.prompt, lesson.guidedPractice.hint].join(" ");
+    if (/https?:\/\//.test(all)) problems.push(`${lesson.topicId}: raw URL in learner text`);
+    if (/\[(High|Moderate|Low|Inferred|Tested)/.test(all)) problems.push(`${lesson.topicId}: audit tag in learner text`);
+    const examples = `${lesson.workedExample} ${lesson.guidedPractice.prompt}`.toLowerCase();
+    for (const r of records.filter((x) => x.topicId === lesson.topicId)) {
+      const answer = r.answer.correct.toLowerCase();
+      if (answer.length > 12 && examples.includes(answer))
+        problems.push(`${lesson.topicId}: example leaks exact answer for ${r.id}`);
+    }
+  }
+  return problems;
 }

@@ -9,3 +9,34 @@ export const SOIL_LESSON_FILMS = [{"topicId": "formation-horizons", "title": "So
 export type SoilFilmStatus = "pending" | "ready";
 export const SOIL_FILM_MANIFEST: readonly { topicId: string; status: SoilFilmStatus }[] =
   SOIL_LESSON_FILMS.map((film) => ({ topicId: `soil:${film.topicId}`, status: "pending" as const }));
+
+/** Player timing shared by all seven films (84s target): chapter
+ * starts and interactive pause points, in seconds. The player reads
+ * these; a film only becomes "ready" when a real motion file and its
+ * WebVTT land beside this module — never a slideshow stand-in. */
+export const SOIL_FILM_CHAPTERS: readonly { label: string; startSeconds: number }[] = [
+  { label: "Wonder", startSeconds: 0 },
+  { label: "Discover", startSeconds: 25 },
+  { label: "Try It", startSeconds: 60 },
+];
+export const SOIL_FILM_PAUSES: readonly { label: string; atSeconds: number }[] = [
+  { label: "Predict before the reveal", atSeconds: 35 },
+  { label: "Choose what to check next", atSeconds: 70 },
+];
+export const SOIL_FILM_SPEEDS: readonly number[] = [0.75, 1, 1.25];
+
+/** Storybook keyframe plate slug per topic (film/plates), shown as
+ * the honest pending poster and as the ready film's poster. */
+export const SOIL_FILM_KEYFRAME: Record<string, string> = {
+  "formation-horizons": "formation-horizons",
+  "texture-feel": "texture-feel",
+  "structure-color-drainage": "structure-drainage",
+  "ph-nutrients-fertility": "chemistry-acid",
+  "erosion-conservation": "erosion-conservation",
+  "land-capability-use": "land-capability",
+  "survey-maps-site": "survey-maps",
+};
+
+export type SoilLessonFilm = (typeof SOIL_LESSON_FILMS)[number];
+export const soilLessonFilm = (topicId: string): SoilLessonFilm | undefined =>
+  SOIL_LESSON_FILMS.find((film) => film.topicId === topicId.replace(/^soil:/, ""));

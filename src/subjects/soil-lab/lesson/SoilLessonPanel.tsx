@@ -1,70 +1,97 @@
-/** Soil lesson: covers checklist → film (pending, honest) → diagram →
- * narration → guided practice. Warm storybook style, ≥44px controls,
- * one voice at a time, progress saved on-device. Dark until flip. */
+/** Soil lesson, in rendered order: covers checklist → film →
+ * story/teach paragraphs with narration → vocabulary → diagram →
+ * guided practice → lesson/practice completion. Progress restores
+ * on mount from the one session store; blocked storage keeps the
+ * in-memory fallback and never claims a save that failed. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createLessonNarration, splitSentences, type NarrationState } from "../../../platform/audio/lesson-narration.ts";
 import { browserEnvirothonProgressStore } from "../../../platform/storage/envirothon-progress.ts";
-import { completeLesson, completePractice, emptyProgress } from "../../../game/envirothon/progression.ts";
+import {
+  completeLesson, completePractice, emptyProgress, highestMasteredTier,
+  tierUnlocked, TIER_ORDER, type TopicProgress,
+} from "../../../game/envirothon/progression.ts";
 import { SOIL_LESSONS } from "../curriculum/topics.ts";
 import { SOIL_DIAGRAMS } from "./diagrams.ts";
 import { SoilDiagram } from "./SoilDiagram.tsx";
+import { SoilFilmPlayer } from "./SoilFilmPlayer.tsx";
 
 const btn = { minWidth: 44, minHeight: 44, borderRadius: 999, border: "2px solid #7c4a21", background: "#fff7e6", color: "#4a2c14", fontWeight: 700, cursor: "pointer", padding: "8px 14px" } as const;
 
 export function SoilLessonPanel({ topicId, reduced }: { topicId: string; reduced: boolean }) {
   const lesson = SOIL_LESSONS.find((l) => l.topicId === topicId) ?? SOIL_LESSONS[0]!;
-  const paragraphs = useMemo(() => [lesson.story, lesson.demo, lesson.workedExample], [lesson]);
+  const paragraphs = useMemo(
+    () => [lesson.story, lesson.demo, ...lesson.teach, lesson.workedExample], [lesson]);
   const sentences = useMemo(() => paragraphs.flatMap(splitSentences), [paragraphs]);
-  const [open, setOpen] = useState(false);
+  const store = useMemo(() => browserEnvirothonProgressStore(), []);
+  const [progress, setProgress] = useState<TopicProgress>(
+    () => store.load(lesson.topicId) ?? emptyProgress());
+  const [open, setOpen] = useState(() => !progress.lessonDone);
   const [skipped, setSkipped] = useState(false);
   const [sentence, setSentence] = useState(-1);
   const [state, setState] = useState<NarrationState>("idle");
-  const [notice, setNotice] = useState(false);
-  const [done, setDone] = useState(false);
+  const [notice, setNotice] = useState(() => store.storageNotice());
+  const [practiceRevealed, setPracticeRevealed] = useState(false);
   const narration = useRef<ReturnType<typeof createLessonNarration> | null>(null);
+  const sentenceRefs = useRef<(HTMLSpanElement | null)[]>([]);
   useEffect(() => () => narration.current?.stop(), []);
+  useEffect(() => {
+    if (sentence >= 0) sentenceRefs.current[sentence]?.scrollIntoView(
+      { block: "center", behavior: reduced ? "auto" : "smooth" });
+  }, [sentence, reduced]);
   const getNarration = () => (narration.current ??= createLessonNarration(sentences, setSentence, setState));
-  const finish = (practice: boolean) => {
-    const store = browserEnvirothonProgressStore();
-    const current = store.load(lesson.topicId) ?? emptyProgress();
-    const next = practice ? completePractice(completeLesson(current, Date.now())) : completeLesson(current, Date.now());
+  const save = (next: TopicProgress) => {
     store.save(lesson.topicId, next);
+    setProgress(next);
     setNotice(store.storageNotice());
-    setDone(true);
   };
   const resetSoil = () => {
     if (!window.confirm("Start Soil over? This clears only your Soil progress on this device.")) return;
-    const store = browserEnvirothonProgressStore();
     store.clearStation("soil");
-    setDone(false); setNotice(store.storageNotice());
+    setProgress(emptyProgress()); setNotice(store.storageNotice());
   };
+  const diagrams = SOIL_DIAGRAMS[lesson.topicId] ?? [];
+  const diagramStep = sentence < 0 || diagrams.length === 0 ? undefined
+    : Math.min(diagrams[0]!.steps.length - 1,
+      Math.floor((sentence / Math.max(1, sentences.length)) * diagrams[0]!.steps.length));
+  const unlocked = TIER_ORDER.filter((tier) => tierUnlocked(progress, tier));
+  const stamp = highestMasteredTier(progress);
   if (!open) return (
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "8px 0" }}>
       <button type="button" style={btn} onClick={() => setOpen(true)}>📖 Learn first: {lesson.title}</button>
       <button type="button" style={btn} onClick={() => setSkipped(true)}>Skip lesson</button>
+      {progress.lessonDone ? (
+        <p role="status">Saved progress: lesson done{progress.practiceDone ? ", practice done" : ""};
+          unlocked {unlocked.join(", ") || "none yet"}{stamp ? `; stamp ${stamp}` : ""}.</p>
+      ) : null}
       {skipped ? <p role="status">Quick recap: {lesson.covers.map((c) => c.label).join("; ")}. You can open the lesson any time.</p> : null}
     </div>
   );
   let cursor = 0;
   return (
-    <section aria-label={`Lesson: ${lesson.title}`} style={{ background: "linear-gradient(180deg,#fffbeb,#fef3c7)", border: "3px solid #d97706", borderRadius: 24, padding: 18, color: "#4a2c14" }}>
+    <section aria-label={`Lesson: ${lesson.title}`}
+      onKeyDown={(e) => {
+        const target = e.target as HTMLElement;
+        if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT") return;
+        if (e.key === "ArrowRight") getNarration().seek(sentence + 1);
+        if (e.key === "ArrowLeft") getNarration().seek(Math.max(0, sentence - 1));
+      }}
+      style={{ background: "linear-gradient(180deg,#fffbeb,#fef3c7)", border: "3px solid #d97706", borderRadius: 24, padding: 18, color: "#4a2c14" }}>
       <h3 style={{ marginTop: 0 }}>🌻 {lesson.title}</h3>
       <h4>What this lesson covers</h4>
       <ul>{lesson.covers.map((c) => <li key={c.concept}>✅ {c.label}</li>)}</ul>
-      <div aria-label="Lesson film" style={{ background: "#451a03", color: "#fef3c7", borderRadius: 16, padding: 16 }}>
-        <strong>🎬 Lesson film coming soon.</strong>
-        <p>Wonder → Discover → Try It. The animated film for this topic is still being made, so here is the story to read and hear instead. No pretend film, promise.</p>
-        <p>Transcript: {paragraphs.join(" ")}</p>
-      </div>
-      {paragraphs.map((paragraph) => {
+      <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
+      {paragraphs.map((paragraph, pIndex) => {
         const parts = splitSentences(paragraph);
         const start = cursor; cursor += parts.length;
         return (
-          <p key={paragraph} style={{ fontSize: 18, lineHeight: 1.6 }}>
+          <p key={`${pIndex}-${paragraph.slice(0, 24)}`} style={{ fontSize: 18, lineHeight: 1.6 }}>
+            <button type="button" style={{ ...btn, minHeight: 44 }} aria-label={`Read paragraph ${pIndex + 1} aloud`}
+              onClick={() => getNarration().play(start)}>🔊</button>{" "}
             {parts.map((part, i) => (
-              <span key={part} style={sentence === start + i ? { background: "#fde0478c", textDecoration: "underline", borderRadius: 4 } : undefined}>
+              <span key={`${start + i}-${part.slice(0, 16)}`}
+                ref={(el) => { sentenceRefs.current[start + i] = el; }}
+                style={sentence === start + i ? { background: "#fde0478c", textDecoration: "underline", borderRadius: 4 } : undefined}>
                 {part}{" "}
-                <button type="button" style={{ ...btn, minHeight: 44 }} aria-label={`Read from: ${part}`} onClick={() => getNarration().play(start + i)}>🔊</button>{" "}
               </span>
             ))}
           </p>
@@ -82,17 +109,29 @@ export function SoilLessonPanel({ topicId, reduced }: { topicId: string; reduced
       <p aria-live="polite">{state === "unavailable" ? "No on-device voice is available here, so please read along — the words are all yours." : state === "playing" ? "Listening…" : state === "paused" ? "Paused." : ""}</p>
       <h4>Words to know</h4>
       <ul>{lesson.vocabulary.map((v) => <li key={v.term}><strong>{v.term}</strong> — {v.plain}</li>)}</ul>
-      {(SOIL_DIAGRAMS[lesson.topicId] ?? []).map((d) => <SoilDiagram key={d.id} data={d} reduced={reduced} />)}
+      {diagrams.map((d) => <SoilDiagram key={d.id} data={d} reduced={reduced} activeStep={diagramStep} />)}
       <h4>Try it with hints</h4>
       <p>{lesson.guidedPractice.prompt}</p>
       <p>Hint: {lesson.guidedPractice.hint}</p>
-      <details><summary style={{ minHeight: 44 }}>Show the answer</summary><p>{lesson.guidedPractice.answer}</p></details>
+      <details onToggle={(e) => setPracticeRevealed((e.target as HTMLDetailsElement).open)}>
+        <summary style={{ minHeight: 44 }}>Show the answer</summary><p>{lesson.guidedPractice.answer}</p>
+      </details>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <button type="button" style={btn} onClick={() => finish(true)}>✅ Lesson done — start Beginner</button>
+        <button type="button" style={btn} disabled={progress.lessonDone}
+          onClick={() => save(completeLesson(progress, Date.now()))}>
+          {progress.lessonDone ? "✅ Lesson done" : "✅ I read the lesson"}
+        </button>
+        <button type="button" style={btn} disabled={!progress.lessonDone || !practiceRevealed || progress.practiceDone}
+          onClick={() => save(completePractice(progress))}>
+          {progress.practiceDone ? "✅ Practice done" : "✅ Practice done — start Beginner"}
+        </button>
         <button type="button" style={btn} onClick={() => setOpen(false)}>Back to questions</button>
         <button type="button" style={btn} onClick={resetSoil}>Start Soil over</button>
       </div>
-      {done ? <p role="status">Saved on this device. Beginner puzzles are unlocked; mastery unlocks the next tier.</p> : null}
+      {progress.lessonDone && !notice ? (
+        <p role="status">Saved on this device. Unlocked: {unlocked.join(", ")}.
+          Answer Beginner puzzles to earn the next tier{stamp ? `; stamp ${stamp}` : ""}.</p>
+      ) : null}
       {notice ? <p role="status">This device would not save progress, so it is kept for this visit only.</p> : null}
     </section>
   );

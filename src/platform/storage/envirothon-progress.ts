@@ -22,7 +22,8 @@ const TopicProgressSchema = z.object({
   revisitStep: z.number().int().min(0),
   revisitDueAt: z.number().nullable(),
 }).strict();
-const StoreSchema = z.record(z.string().regex(/^(soil|water|forest|wildlife|range|current-issue):[a-z0-9-]+$/), z.unknown());
+const StoreSchema = z.record(z.string(), z.unknown());
+const TOPIC_ID = /^(soil|water|forest|wildlife|range|current-issue):[a-z0-9-]+$/;
 
 export interface EnvirothonProgressStore extends ProgressPort {
   /** True when storage refused a write/read; UI shows a friendly notice. */
@@ -45,6 +46,8 @@ export function createEnvirothonProgressStore(backend?: StorageBackend): Envirot
       const parsed = StoreSchema.safeParse(JSON.parse(raw));
       if (!parsed.success) { notice = true; return memory; }
       for (const [topicId, value] of Object.entries(parsed.data)) {
+        // One unknown station entry drops alone; neighbours survive.
+        if (!TOPIC_ID.test(topicId)) { notice = true; continue; }
         const entry = TopicProgressSchema.safeParse(value);
         if (entry.success) memory[topicId] = entry.data;
         else notice = true;
@@ -74,9 +77,14 @@ export function createEnvirothonProgressStore(backend?: StorageBackend): Envirot
   };
 }
 
-/** Browser store over localStorage when present (same-origin only). */
+/** Browser store over localStorage when present (same-origin only).
+ * One session singleton: the blocked-storage in-memory fallback
+ * must survive between clicks, never reset per call. */
+let browserStore: EnvirothonProgressStore | null = null;
 export function browserEnvirothonProgressStore(): EnvirothonProgressStore {
+  if (browserStore) return browserStore;
   let backend: StorageBackend | undefined;
   try { backend = window.localStorage; } catch { backend = undefined; }
-  return createEnvirothonProgressStore(backend);
+  browserStore = createEnvirothonProgressStore(backend);
+  return browserStore;
 }

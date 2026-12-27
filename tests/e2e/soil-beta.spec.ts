@@ -7,7 +7,10 @@ test("soil beta is unreachable in the shipped dark build", async ({ page, contex
   await serveBuiltArtifact(context);
   for (const viewport of [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1280, height: 800 }]) {
     await page.setViewportSize(viewport);
-    await page.goto("http://127.0.0.1:4123/Meridian/?idle-ms=3600000");
-    await expect(page.getByText("Soil Lab", { exact: true })).toHaveCount(0);
+    for (const path of ["", "?subject=soil-lab", "?subject=soil-lab&group=10-18", "subjects/soil-lab", "soil-lab"]) {
+      await page.goto(`http://127.0.0.1:4123/Meridian/${path}${path.includes("?") ? "&" : "?"}idle-ms=3600000`);
+      await expect(page.getByText("Soil Lab", { exact: true })).toHaveCount(0);
+      await expect(page.getByText(/Learn first:/)).toHaveCount(0);
+    }
   }
 });

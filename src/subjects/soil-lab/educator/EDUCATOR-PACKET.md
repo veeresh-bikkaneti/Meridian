@@ -5,9 +5,8 @@ Human signature: ______________________ (unsigned — waived for beta, not imper
 Flip dependency (open): the frozen validator blocks any live puzzle whose record or lesson is not VERIFIED. The future flip needs a separate, reviewed integrator change that lets only fully verified beta content go live under this waiver, while still blocking rejected, missing, or stale-hash content. Owner flip word still required. Films are not waived: 7 motion films pending (scripts only + 1 pilot keyframe/VTT).
 Plates: 14 painted plates wired; 56 records use answer-blind drawn scenes mapped to the painted set in `film/plate-map.ts`; painted coverage for the remaining scenes is still owed before flip (see Open in PR).
 
-Status: educator sign-off owed (100%, ID/measurement 2 reviewers). 70 puzzles, 7 topics x 10, tiers beginner 21 / explorer 21 / field-ready 14 / master 14. Bands 7-10:21, 10-18:39, 18+:10. Soil-health tagged: 22. Every question fresh-authored; facts sourced below; no competition material copied.
+Status: human educator sign-off waived for beta by owner 2026-12-27 (later human review still owed; ID/measurement subset needs 2 reviewers then). 70 puzzles, 7 topics x 10, tiers beginner 21 / explorer 21 / field-ready 14 / master 14. Bands 7-10:21, 10-18:39, 18+:10. Soil-health tagged: 22. Every question fresh-authored; facts sourced below; no competition material copied.
 Coverage gate note: the build-time validator checks every listed vocabulary term is actually used in its lesson's teach text, and that no new question's correct choice is a length cue (only-longest near chance, none wide-margin). Educator still verifies the plain definitions and facts — UNVERIFIED stands until sign-off.
-Plates: original 14 painted plates wired (film/plates/). 56 new records carry answer-blind drawn scenes; painted plates owed (~40) before flip — educator must verify each plate is answer-blind and lookalikes are distinguishable.
 
 ## Soil formation & horizons (`formation-horizons`)
 Source: USDA NRCS New Hampshire Soils Handbook — https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf
