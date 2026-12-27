@@ -5436,7 +5436,13 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
-      "prs": [],
+      "prs": [
+        {
+          "number": 980,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/980"
+        }
+      ],
       "issues": [],
       "branches": [
         "duckduck/envirothon-current-oral-beta"
