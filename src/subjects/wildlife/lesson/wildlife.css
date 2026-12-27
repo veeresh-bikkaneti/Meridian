@@ -1,0 +1,93 @@
+/* Wildlife trail — warm storybook style, one palette across
+   topics. Touch targets >= 44px, contrast >= 4.5:1 on text,
+   reduced motion removes transitions. */
+.wl-trail {
+  --wl-ink: #2e2a1e;
+  --wl-paper: #fff8e6;
+  --wl-leaf: #2f6f4f;
+  --wl-leaf-soft: #e3f2df;
+  --wl-sun: #ffd93d;
+  --wl-berry: #b23a48;
+  background: var(--wl-paper);
+  color: var(--wl-ink);
+  border: 3px solid var(--wl-leaf);
+  border-radius: 20px;
+  padding: 16px;
+  margin: 12px 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.wl-trail h3 { margin: 4px 0 8px; font-size: 1.35rem; }
+.wl-trail h4 { margin: 16px 0 6px; color: var(--wl-leaf); }
+.wl-note { color: #4a4433; }
+.wl-hook { font-size: 1.1rem; font-weight: 600; }
+.wl-topics { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.wl-topic-card {
+  display: flex; gap: 12px; align-items: center; width: 100%;
+  min-height: 56px; padding: 12px 14px; text-align: left;
+  background: #fff; color: var(--wl-ink);
+  border: 2px solid var(--wl-leaf); border-radius: 16px;
+  font: inherit; cursor: pointer;
+}
+.wl-topic-card:disabled { opacity: 0.55; cursor: not-allowed; }
+.wl-topic-num {
+  background: var(--wl-sun); border-radius: 50%; width: 36px; height: 36px;
+  display: grid; place-items: center; font-weight: 700; flex: none;
+}
+.wl-topic-title { font-weight: 700; flex: 1; }
+.wl-topic-state { color: #4a4433; font-size: 0.9rem; }
+.wl-covers { columns: 2; padding-left: 18px; }
+.wl-film-missing, .wl-recap {
+  background: var(--wl-leaf-soft); border: 2px dashed var(--wl-leaf);
+  border-radius: 14px; padding: 12px; margin: 12px 0;
+}
+.wl-btn {
+  min-height: 44px; min-width: 44px; padding: 8px 14px;
+  background: #fff; color: var(--wl-ink); font: inherit;
+  border: 2px solid var(--wl-leaf); border-radius: 999px; cursor: pointer;
+}
+.wl-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.wl-btn:focus-visible, .wl-choice:focus-visible, .wl-topic-card:focus-visible {
+  outline: 3px solid var(--wl-berry); outline-offset: 2px;
+}
+.wl-btn-big { background: var(--wl-leaf); color: #fff; font-weight: 700; }
+.wl-btn-active { background: var(--wl-sun); font-weight: 700; }
+.wl-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.wl-speed select { min-height: 44px; font: inherit; margin-left: 6px; }
+.wl-sentence-active { background: rgba(253, 224, 71, 0.55); border-radius: 4px; }
+.wl-vocab dt { font-weight: 700; color: var(--wl-leaf); }
+.wl-vocab dd { margin: 0 0 8px; }
+.wl-diagram { margin: 8px 0; }
+.wl-diagram-scene {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch;
+  background: linear-gradient(#cfe8ff, #e3f2df);
+  border-radius: 16px; padding: 14px;
+}
+.wl-node {
+  display: grid; place-items: center; gap: 2px; padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.65); border: 2px solid transparent;
+  border-radius: 14px; opacity: 0.45; min-width: 72px;
+}
+.wl-node-active { opacity: 1; border-color: var(--wl-leaf); background: #fff; }
+.wl-node-icon { font-size: 1.7rem; }
+.wl-node-label { font-size: 0.82rem; font-weight: 600; text-transform: capitalize; }
+.wl-diagram-caption { margin-top: 8px; }
+.wl-quiz-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
+.wl-tiers { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.wl-prompt { font-size: 1.12rem; font-weight: 600; }
+.wl-choices { display: grid; gap: 10px; }
+.wl-choice {
+  min-height: 52px; padding: 10px 14px; text-align: left; font: inherit;
+  background: #fff; color: var(--wl-ink);
+  border: 2px solid var(--wl-leaf); border-radius: 14px; cursor: pointer;
+}
+.wl-choice:disabled { opacity: 0.65; cursor: default; }
+.wl-feedback { background: var(--wl-leaf-soft); border-radius: 14px; padding: 12px; margin-top: 12px; }
+.wl-plate-alt { color: #4a4433; font-style: italic; }
+@media (max-width: 520px) {
+  .wl-covers { columns: 1; }
+  .wl-topic-card { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-trail * { transition: none !important; animation: none !important; }
+}

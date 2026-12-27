@@ -1,34 +1,15 @@
 # Wildlife — sources
 
-Provenance: **UNVERIFIED** — no educator sign-off yet; flip must not
-land without it. Questions are original; no Envirothon test, guide
-or curriculum text is copied. Topic areas follow the published
-station list (wildlife identification, ecology, management) as
-facts; facts below are general field natural history.
+Full audit lives in `EDUCATOR-PACKET.md` (per-record official
+source, confidence, ×2 subset, packet hash). This file is the
+pointer, not a second copy.
 
-- Habitat needs (food, water, shelter, space), edge effect,
-  carrying capacity, succession: standard wildlife-management
-  concepts taught by state conservation agencies and US Fish &
-  Wildlife Service education materials (fws.gov). Confidence: high.
-- Track/sign identification (raccoon hand-like print, deer pellets,
-  rubs/scrapes, claw marks in canid vs felid tracks): state
-  wildlife agency track guides. Confidence: high.
-- Dichotomous key method, teeth/diet reading, invasive-species
-  enemy-release, riparian buffers: USDA NRCS / USFWS guidance.
-  Confidence: high for concepts, medium for wording.
-- Competition format context (five stations, oral presentation):
-  NCF-Envirothon rules, envirothon.org — cited as format facts
-  only, never as content.
-
-## Primary source URLs (verified reachable 2026-12-21)
-
-- US Fish & Wildlife Service — habitat, endangered vs threatened,
-  conservation: https://www.fws.gov/ and
-  https://www.fws.gov/program/endangered-species
-- USDA Forest Service — forest/wildlife habitat, succession,
-  riparian buffers: https://www.fs.usda.gov/
-- NCF-Envirothon — competition format/objectives context only,
-  never copied content: https://envirothon.org/
-- USDA-NRCS (nrcs.usda.gov) and USGS (usgs.gov) — soils/water/
-  track-and-sign guidance; bot-blocked to scripted checks
-  (HTTP 403), cited by domain pending educator URL pinning.
+- Background verification: official primary sources only
+  (USFWS, USGS, USDA Forest Service/NRCS, state wildlife
+  agencies), opened and cited per claim, 2026-12-27.
+- Human educator sign-off waived for beta by owner
+  2026-12-27; future human review pending. Nothing here is
+  released; every record and the module stay dark.
+- Questions are original; no competition test, guide or
+  curriculum text is copied. Topic scope follows the
+  published station areas as facts only.
