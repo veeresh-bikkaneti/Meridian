@@ -124,7 +124,7 @@ export function WildlifeTrail({
 
   if (phase === "topics" || !lesson || !prose || !progress) {
     return (
-      <section className="wl-trail" aria-label="Wildlife lesson trail">
+      <section className="wl-lesson" aria-label="Wildlife lesson trail">
         <h3>🦉 Wildlife Trail</h3>
         <p className="wl-note">
           Learn first, then play. Topics open one at a time, in order.
@@ -163,7 +163,7 @@ export function WildlifeTrail({
     const media = mediaForLesson(lesson.id);
     const lessonText = `${prose.hook} ${prose.story} ${prose.demo} ${prose.recap}`;
     return (
-      <section className="wl-trail" aria-label={lesson.title}>
+      <section className="wl-lesson" aria-label={lesson.title}>
         <button type="button" className="wl-btn" onClick={() => setPhase("topics")}>
           ← All topics
         </button>
@@ -233,7 +233,7 @@ export function WildlifeTrail({
 
   // Quiz phase
   return (
-    <section className="wl-trail" aria-label={`${lesson.title} puzzles`}>
+    <section className="wl-lesson" aria-label={`${lesson.title} puzzles`}>
       <div className="wl-quiz-head">
         <h3>{lesson.title}</h3>
         <button type="button" className="wl-btn" onClick={() => setPhase("lesson")}>

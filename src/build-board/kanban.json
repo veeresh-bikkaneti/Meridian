@@ -666,7 +666,7 @@
         "envirothon-scale.prompt-07-integration"
       ],
       "rollup": {
-        "col": "In review",
+        "col": "In progress",
         "done": 0,
         "total": 7
       }
@@ -700,10 +700,8 @@
         }
       ],
       "issues": [],
-      "branches": [
-        "edge/envirothon-wildlife-beta"
-      ],
-      "evidence": "Draft PR #976: Wildlife beta dark — 70 puzzles, 7 teach-first lessons, educator packet under owner beta waiver; films missing, R13 test decision owed.",
+      "branches": [],
+      "evidence": "pack-shelf-data still at src/components/ (plus ui shim). Shim count not verifiable by grep: unknown.",
       "v1": {
         "index": 0,
         "id": "573-follow-ups-move-pack-shelf-data-to-src-lib-delete-9-re-export-shims",
@@ -5367,7 +5365,7 @@
       "story": "envirothon-scale",
       "title": "Wildlife: learn about animals, habitats, and conservation",
       "lane": "product",
-      "col": "In progress",
+      "col": "In review",
       "phase": null,
       "prompt": "04",
       "owner": "edge",
@@ -5379,10 +5377,23 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
-      "prs": [],
+      "prs": [
+        {
+          "number": 976,
+          "role": "ref",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/976"
+        }
+      ],
       "issues": [],
-      "branches": [],
-      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/04-wildlife-station.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "branches": [
+        {
+          "name": "edge/envirothon-wildlife-beta",
+          "role": "work",
+          "match": "exact",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/edge/envirothon-wildlife-beta"
+        }
+      ],
+      "evidence": "Draft PR #976: Wildlife beta dark — 70 puzzles, 7 teach-first lessons, educator packet under owner beta waiver; films missing, R13 assertions updated per rock approval 2026-12-27.",
       "v1": {
         "index": 93,
         "id": "envirothon-prompt-04-wildlife",

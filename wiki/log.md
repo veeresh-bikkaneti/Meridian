@@ -177,3 +177,13 @@ background verification under the owner beta waiver; films
 missing; station dark. Added [[entities/envirothon-wildlife]]
 and updated [[index]].
 (source: raw/envirothon-wildlife/BETA-NOTE.md)
+
+## [2026-12-27] update | Wildlife CI cure (FW-11.4)
+
+Cured the review items on draft PR #976: Safari 15-safe
+sentence splitting, readable flow-diagram nodes, board card
+FW-11.4 in review with the parent rollup back in progress,
+and the approved records-test update to the 70-record beta
+shape. Station stays dark; films and human educator sign-off
+still owed.
+(source: raw/envirothon-wildlife/BETA-NOTE.md)

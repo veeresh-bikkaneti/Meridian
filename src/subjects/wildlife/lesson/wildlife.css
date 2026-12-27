@@ -1,7 +1,7 @@
 /* Wildlife trail — warm storybook style, one palette across
    topics. Touch targets >= 44px, contrast >= 4.5:1 on text,
    reduced motion removes transitions. */
-.wl-trail {
+.wl-lesson {
   --wl-ink: #2e2a1e;
   --wl-paper: #fff8e6;
   --wl-leaf: #2f6f4f;
@@ -17,8 +17,8 @@
   font-size: 1rem;
   line-height: 1.5;
 }
-.wl-trail h3 { margin: 4px 0 8px; font-size: 1.35rem; }
-.wl-trail h4 { margin: 16px 0 6px; color: var(--wl-leaf); }
+.wl-lesson h3 { margin: 4px 0 8px; font-size: 1.35rem; }
+.wl-lesson h4 { margin: 16px 0 6px; color: var(--wl-leaf); }
 .wl-note { color: #4a4433; }
 .wl-hook { font-size: 1.1rem; font-weight: 600; }
 .wl-topics { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
@@ -66,7 +66,7 @@
 .wl-node {
   display: grid; place-items: center; gap: 2px; padding: 8px 10px;
   background: rgba(255, 255, 255, 0.65); border: 2px solid transparent;
-  border-radius: 14px; opacity: 0.45; min-width: 72px;
+  border-radius: 14px; opacity: 1; min-width: 72px;
 }
 .wl-node-active { opacity: 1; border-color: var(--wl-leaf); background: #fff; }
 .wl-node-icon { font-size: 1.7rem; }
@@ -89,5 +89,5 @@
   .wl-topic-card { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wl-trail * { transition: none !important; animation: none !important; }
+  .wl-lesson * { transition: none !important; animation: none !important; }
 }
