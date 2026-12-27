@@ -7,7 +7,7 @@ true-motion segments 12-15s each (Muse video first, HF Wan 2.2
 fallback) -> narration one audio file per line (child voice = boy,
 adult female = expert, exact FILM-SCRIPTS.md lines) -> ffmpeg mux
 duck clip sound, concat, captions VTT word-for-word, compress
-<=1.16MB, 4s muted card loop <=160KB. Target 75-90s. No music.
+<=3MB (owner-raised cap, lazy tap-to-load), 4s muted card loop <=160KB. Target 75-90s. No music.
 Segment beats every topic: 1 hook+story, 2 story-visual, 3 demo,
 4 demo-visual + child try + expert exactly, 5 recap+closing.
 Prompts below name the visual action per segment; narration lines are
@@ -55,3 +55,11 @@ recap, closing) split across segments 1/2/3/4/4/5/5.
 3. Scientist draws an area on tablet, then augers one spot, soil core spirals up; boy checks texture.
 4. Auger core wet and sticky; boy shakes head, they move to a drier spot and auger again.
 5. Map patch and mud agree; boy gives thumbs up, auger and tablet side by side at sunset.
+
+## Generation queue (main-chat, in order)
+1. texture-feel 2. structure-color-drainage 3. ph-nutrients-fertility
+4. erosion-conservation 5. land-capability-use 6. survey-maps-site
+Each: keyframe first (same cast, mouths closed), 5 segments above,
+narration lines FILM-SCRIPTS.md in order, letter/term teaching
+before recap, captions phrase-split word-for-word, <=3MB narrated
++ <=160KB card loop, panel + human ear before manifest ready.

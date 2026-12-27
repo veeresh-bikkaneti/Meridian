@@ -1,6 +1,6 @@
 /** Pilot segment transcript — must match the shipped WebVTT word for
- * word (proved in pilot-captions.test.ts). Cut 4 (hook+story+rain/roots+demo+water-travel+recap+closing,
- * 79s). Full length, still a preview: manifest stays pending until
+ * word (proved in pilot-captions.test.ts). Cut 5 (hook+story+rain/roots+demo+water-travel+letter-band
+ * teaching+recap+closing, 89s, rebuilt from raw segments). Full length, still a preview: manifest stays pending until
  * panel + human ear pass. */
 export const PILOT_SEGMENT_LINES = [
   { speaker: "CHILD", text: "Who stacked the stripes under the prairie?" },
@@ -11,6 +11,7 @@ export const PILOT_SEGMENT_LINES = [
   { speaker: "CHILD", text: "So the bands are a story water wrote?" },
   { speaker: "CHILD", text: "So the pale one is where things washed away?" },
   { speaker: "EXPERT", text: "Exactly." },
+  { speaker: "EXPERT", text: "Scientists name each band with a letter. O, loose dark top. A, dark topsoil. E, pale washed band. B, browner band. C, broken rock — parent material, what soil forms from. R, solid bedrock." },
   { speaker: "CHILD", text: "Top to bottom: O, A, E, B, C, R — and not every soil has every layer." },
   { speaker: "EXPERT", text: "Ready to read a pit yourself?" },
   { speaker: "CHILD", text: "Let's dig in!" },
@@ -18,10 +19,10 @@ export const PILOT_SEGMENT_LINES = [
 export const PILOT_SEGMENT = {
   topicId: "soil:formation-horizons",
   status: "segment",
-  filmSrc: "/media/soil/formation-horizons-pilot-cut4.mp4",
+  filmSrc: "/media/soil/formation-horizons-pilot-cut5.mp4",
   cardLoopSrc: "/media/soil/formation-horizons-card-loop-cut1.mp4",
-  captionsSrc: "/media/soil/formation-horizons-pilot-cut4.vtt",
-  seconds: 79,
+  captionsSrc: "/media/soil/formation-horizons-pilot-cut5.vtt",
+  seconds: 89,
 } as const;
 
 /** Preview segment for a topic, or null: only formation-horizons
@@ -31,14 +32,14 @@ export function soilFilmPreview(topicId: string): typeof PILOT_SEGMENT | null {
   return topicId === PILOT_SEGMENT.topicId ? PILOT_SEGMENT : null;
 }
 
-/** Cut-4-aligned chapters/pauses (generic template timings land
+/** Cut-5-aligned chapters/pauses (generic template timings land
  * mid-sentence on this cut). */
 export const PILOT_CHAPTERS = [
   { label: "Wonder", startSeconds: 0 },
   { label: "Discover", startSeconds: 27 },
-  { label: "Try It", startSeconds: 61 },
+  { label: "Try It", startSeconds: 75 },
 ] as const;
 export const PILOT_PAUSES = [
   { label: "Predict where the water carries the bits", atSeconds: 41 },
-  { label: "Choose what to check next", atSeconds: 73.5 },
+  { label: "Choose what to check next", atSeconds: 85 },
 ] as const;

@@ -20,6 +20,10 @@ Source: USDA NRCS New Hampshire Soils Handbook.
   Then bedrock — solid rock. Digging stops."
 - CHILD: "So the pale one is where things washed away?"
 - EXPERT: "Exactly."
+- EXPERT: "Scientists name each band with a letter. O, loose dark
+  top. A, dark topsoil. E, pale washed band. B, browner band.
+  C, broken rock — parent material, what soil forms from.
+  R, solid bedrock."
 - CHILD: "Top to bottom: O, A, E, B, C, R — and not every soil
   has every layer."
 - EXPERT: "Ready to read a pit yourself?"

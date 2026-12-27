@@ -123,3 +123,14 @@ close-up) replaced with re-rendered clean segments (mouths closed,
 clean faces/fingers, small worm, both in frame); narration audio,
 captions, transcript, chapters/pauses unchanged. 854x480, ~1.09MB,
 faststart. Still preview, manifest pending panel + human ear. No music.
+
+## Cut 5 2026-12-27 (Liz: raise cap + letter-band teaching)
+89s preview shipped dark: rebuilt from raw 1280x720 segments (not
+the smeared cut4 encode) at ~198kbps video under owner-raised
+~3MB lazy tap-to-load cap (card loop unchanged); letter-band
+teaching beat inserted before recap — expert narration names
+O/A/E/B/C/R against each band with on-screen letters, parent
+material explained ("what soil forms from"); captions phrase-split
+word-for-word (test), chapters/pauses retimed. Horizon letter
+order per USDA NRCS soil horizon designations (O/A/E/B/C/R).
+Still preview, manifest pending panel + human ear. No music.
