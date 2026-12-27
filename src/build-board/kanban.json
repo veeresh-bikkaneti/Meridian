@@ -5290,7 +5290,13 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Dark UNVERIFIED beta waiver 2026-12-27; films/plates pending; owner flip word + validator change before any flip.",
-      "prs": [],
+      "prs": [
+        {
+          "number": 975,
+          "role": "work",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/975"
+        }
+      ],
       "issues": [],
       "branches": [
         {
