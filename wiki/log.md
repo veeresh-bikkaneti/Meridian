@@ -191,3 +191,21 @@ still owed.
 
 Owner approved updating the stale 14-record inventory assertions to the 70-record beta (bands 28/35/7, structured provenance); board card corrected to FW-11.4 In review. Station remains dark; films still missing.
 (source: raw/envirothon-wildlife/BETA-NOTE.md)
+
+## [2026-12-27] update | Wildlife Chunk-2 cure (FW-11.4)
+
+Cured rock's REQUIRED FIXES on draft PR #976 in-fence:
+revisit preserves tier/question/answers with no repeat
+streak credit; progress persists on-device under the
+reserved Envirothon key via the platform storage port
+(validated, corrupt/blocked fallback, resume); trail is
+the only play surface via the stage slot; quiz renders
+the actual plate; flyways, population density and
+threatened taught before quizzing, flyways/endangered
+citations fixed; narration through an injected voice
+port (no raw browser speech, speed handled); tracks,
+skull-teeth and otter/kelp plates redrawn diagnostic.
+Still owed, honestly: 7 films (0/7, AC-3 incomplete),
+distinct plates for the remaining 67, platform speech
+adapter + storage-key registration (integrator), human
+educator sign-off. Station stays dark.

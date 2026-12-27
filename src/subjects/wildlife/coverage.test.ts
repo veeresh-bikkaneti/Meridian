@@ -57,7 +57,7 @@ describe("wildlife beta shape", () => {
         WILDLIFE_RECORDS.map((r) => r.contentHash!),
         WILDLIFE_LESSONS,
       ),
-      "5f59f01cac469168227af5f05e214039eedb1b7834253bc794d91984d9c177ca",
+      "27d3b59c971bf738f5ad5acebba4c0bcd81588909a55d4a7fb5bbcde910bd182",
     );
   });
 

@@ -86,7 +86,7 @@ export const WILDLIFE_FILMS: Record<string, WildlifeFilmDescription> = {
     "labelSetup": "A muddy hand-like print with five long toes beside a stream",
     "labelSolved": "The storybook scene rests in warm light",
     "alt": "A muddy hand-like print with five long toes beside a stream",
-    "bytes": 39202
+    "bytes": 23279
   },
   "wildlife:signs:scat-and-pellets": {
     "scene": "scat-and-pellets-signs",
@@ -191,7 +191,7 @@ export const WILDLIFE_FILMS: Record<string, WildlifeFilmDescription> = {
     "labelSetup": "A pale animal skull with flat back teeth on a shelf",
     "labelSolved": "The storybook scene rests in warm light",
     "alt": "A pale animal skull with flat back teeth on a shelf",
-    "bytes": 39394
+    "bytes": 19943
   },
   "wildlife:id:eyes-forward": {
     "scene": "eyes-forward-id",
@@ -282,7 +282,7 @@ export const WILDLIFE_FILMS: Record<string, WildlifeFilmDescription> = {
     "labelSetup": "Kelp fronds swaying in blue coastal water",
     "labelSolved": "The storybook scene rests in warm light",
     "alt": "Kelp fronds swaying in blue coastal water",
-    "bytes": 40700
+    "bytes": 25908
   },
   "wildlife:food-webs:manage-web": {
     "scene": "manage-web-food-webs",

@@ -1851,18 +1851,18 @@ export const WILDLIFE_RECORDS: SubjectItem[] = [
     "lessonId": "wildlife-lesson-migration",
     "taughtConcepts": ["flyways", "migration"],
     "source": {
-      "agency": "USDA Forest Service",
-      "title": "Natural forest succession and fire history",
-      "url": "https://research.fs.usda.gov/treesearch/28680"
+      "agency": "US Fish & Wildlife Service",
+      "title": "Migratory Bird Program Administrative Flyways",
+      "url": "https://www.fws.gov/partner/migratory-bird-program-administrative-flyways?page=18"
     },
     "educatorVerdict": "UNVERIFIED",
     "provenance": {
-      "source": "USDA Forest Service — Natural forest succession and fire history",
+      "source": "US Fish & Wildlife Service — Migratory Bird Program Administrative Flyways",
       "verifiedOn": "2026-12-27"
     },
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "9fc48753df2fc1cf0a262ef65cc423453ef953fb1300cf023b75957385f4b897"
+    "contentHash": "956620d6cd2c27a92ec3670283d3770449e0a9b0ff97c65d549c7d70645afbdc"
   },
   {
     "id": "wildlife:migration:fragmentation",
@@ -2215,17 +2215,17 @@ export const WILDLIFE_RECORDS: SubjectItem[] = [
     "taughtConcepts": ["endangered-threatened"],
     "source": {
       "agency": "US Fish & Wildlife Service",
-      "title": "Invasive Species — What We Do",
-      "url": "https://www.fws.gov/program/invasive-species/what-we-do"
+      "title": "Listing and Classification",
+      "url": "https://www.fws.gov/program/listing-and-classification/about-us"
     },
     "educatorVerdict": "UNVERIFIED",
     "provenance": {
-      "source": "US Fish & Wildlife Service — Invasive Species — What We Do",
+      "source": "US Fish & Wildlife Service — Listing and Classification",
       "verifiedOn": "2026-12-27"
     },
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "09d54530d51784259e9f58b52965c35c75e3303d4fb19b2f2b74e3ced877ff3d"
+    "contentHash": "5a76470038d965687d92cdd96e05873078705f1a833e2a17bf6a0e53346a976f"
   },
   {
     "id": "wildlife:management:monitor-evidence",

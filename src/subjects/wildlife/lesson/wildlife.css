@@ -83,7 +83,8 @@
 }
 .wl-choice:disabled { opacity: 0.65; cursor: default; }
 .wl-feedback { background: var(--wl-leaf-soft); border-radius: 14px; padding: 12px; margin-top: 12px; }
-.wl-plate-alt { color: #4a4433; font-style: italic; }
+.wl-plate { margin: 8px 0; }
+.wl-plate img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 16px; border: 2px solid var(--wl-leaf); }
 @media (max-width: 520px) {
   .wl-covers { columns: 1; }
   .wl-topic-card { flex-wrap: wrap; }

@@ -3,9 +3,14 @@
  * lesson, keyed by lesson id. The frozen LessonFilmSchema
  * stores captions/transcript paths but no video path, so
  * video paths belong here once films exist. Today every
- * film is honestly MISSING: the player hook renders a
- * storyboard fallback and the packet marks AC-3 incomplete.
- * The beta waiver covers educator sign-off only, not films.
+ * film is honestly MISSING (0 of 7): the lesson renders an
+ * honest still-being-made note with the story, diagram and
+ * text standing on their own — no fake player, no slideshow
+ * passed off as a film, nothing locked behind the film.
+ * The beta waiver covers educator sign-off only, not films;
+ * AC-3 stays incomplete until each topic's animated film
+ * (Wonder / Discover / Try It, two untimed pauses, captions,
+ * matching transcript) is produced and wired here.
  */
 export interface LessonMedia {
   film: "missing";
@@ -13,7 +18,8 @@ export interface LessonMedia {
   videoPath: string | null;
   captionsVtt: string | null;
   transcript: string | null;
-  narration: "browser-voice-fallback";
+  /** Narration runs through the injected voice port; see voice-port.ts. */
+  narration: "voice-port";
 }
 
 const MISSING: LessonMedia = {
@@ -21,7 +27,7 @@ const MISSING: LessonMedia = {
   videoPath: null,
   captionsVtt: null,
   transcript: null,
-  narration: "browser-voice-fallback",
+  narration: "voice-port",
 };
 
 export const WILDLIFE_MEDIA: Record<string, LessonMedia> = {
@@ -33,6 +39,10 @@ export const WILDLIFE_MEDIA: Record<string, LessonMedia> = {
   "wildlife-lesson-migration": MISSING,
   "wildlife-lesson-management": MISSING,
 };
+
+/** Films delivered / owed, for the packet and board — never player copy. */
+export const WILDLIFE_FILMS_DELIVERED = 0;
+export const WILDLIFE_FILMS_OWED = Object.keys(WILDLIFE_MEDIA).length;
 
 export function mediaForLesson(lessonId: string): LessonMedia {
   return WILDLIFE_MEDIA[lessonId] ?? MISSING;

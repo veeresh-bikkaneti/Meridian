@@ -2,14 +2,16 @@
 
 ## Packet header
 
-- Station: Wildlife · Records: 70 · Lessons: 7 · Films: 0 of 7 (missing, hooks only)
-- Packet content hash (sha256, records+lessons): `5f59f01cac469168227af5f05e214039eedb1b7834253bc794d91984d9c177ca`
+- Station: Wildlife · Records: 70 · Lessons: 7 · Films: 0 of 7 (**missing — owed, not waived**; honest still-being-made note only, no fake player or slideshow; AC-3 incomplete)
+- Packet content hash (sha256, records+lessons): `27d3b59c971bf738f5ad5acebba4c0bcd81588909a55d4a7fb5bbcde910bd182`
 - Record contentHash: sha256 of canonical record JSON (sorted keys, no spaces), excluding the hash field itself.
 - Reviewers: expert ____ · HS teacher ____ · Dates: ____ (signature fields blank — never forged)
 - Human educator sign-off: **waived for beta by owner, 2026-12-27; future human review pending.**
 - Background verification: every record/lesson below checked against the cited official primary source on 2026-12-27; result recorded per question as **beta fact-check passed under owner waiver**. `educatorVerdict` remains `UNVERIFIED` in code because no human educator has signed.
 - Confidence: all topic claims Moderate [Moderate 1/1] or better per topic (single opened primary per claim; no claim reached High 3/3). Qualifications applied: edge habitat is species-dependent, not always most species-rich; pellet shape alone is weak evidence; claw marks vary with substrate; carrying capacity varies with resources/season; introduced is not automatically invasive; succession paths vary by region.
 - Safe-observation note: keep-distance/no-approach verified [Moderate 1/1] (USDA Forest Service wildlife safety). "Do not handle scat" was not verified on an opened agency page: **Data not available.** Kept as a precautionary instruction, not an agency-cited claim.
+- Narration: routed through an injected voice port; the platform text-to-speech adapter is **owed by the integrator** (raw browser speech does not live in this station), so narration is honestly unavailable until it is injected. Progress persists on-device under the reserved Envirothon progress key via the platform storage port; key registration + envelope ratification are integrator requests.
+- Plates: tracks, skull-teeth and otter/kelp plates redrawn to show their diagnostic features (five long toes; flat ridged molars, no fangs; kelp in coastal water). The remaining plates are still flat, near-identical meadow scenes — distinct Pixar 3D-style plates for all 70 remain **owed**; AC-4 is not complete.
 - Integrator note: the shared coverage validator requires `VERIFIED` verdicts on live records/lessons. The later flip PR must reconcile the beta waiver with that gate; this PR does not change the shared validator and releases nothing.
 
 ## ×2 reviewer subset (18 items)
@@ -179,7 +181,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:signs:tracks` — beginner · 7-10
 
-- Plate: `film/plates/tracks-signs.svg` · alt: "A muddy hand-like print with five long toes beside a stream" · 39202 bytes
+- Plate: `film/plates/tracks-signs.svg` · alt: "A muddy hand-like print with five long toes beside a stream" · 23279 bytes
 - Question: A muddy print looks like a tiny human hand with five long toes. Which animal left it?
 - Choices: Deer | Rabbit | Raccoon
 - Answer: Raccoon — feedback: Raccoons leave hand-like prints with five long toes on front and back feet.
@@ -370,7 +372,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:id:skulls-teeth` — explorer · 10-18
 
-- Plate: `film/plates/skulls-teeth-id.svg` · alt: "A pale animal skull with flat back teeth on a shelf" · 39394 bytes
+- Plate: `film/plates/skulls-teeth-id.svg` · alt: "A pale animal skull with flat back teeth on a shelf" · 19943 bytes
 - Question: A skull has flat, ridged back teeth and no sharp fangs. What did this animal mostly eat?
 - Choices: Fish | Insects | Other animals | Plants
 - Answer: Plants — feedback: Flat grinding molars crush plant material; meat eaters carry shearing teeth and fangs.
@@ -537,7 +539,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:food-webs:otter` — master · 10-18
 
-- Plate: `film/plates/otter-food-webs.svg` · alt: "Kelp fronds swaying in blue coastal water" · 40700 bytes
+- Plate: `film/plates/otter-food-webs.svg` · alt: "Kelp fronds swaying in blue coastal water" · 25908 bytes
 - Question: Sea otters eat sea urchins, and urchins graze kelp. If otters vanish, kelp most likely…
 - Choices: Grows thicker at once | Shrinks as urchins multiply | Turns into coral | Is unaffected
 - Answer: Shrinks as urchins multiply — feedback: Without otters, urchins boom and overgraze kelp — a classic trophic cascade.
@@ -768,9 +770,9 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - Choices: North, South, East and West | River, Lake, Coast and Mountain | Atlantic, Mississippi, Central and Pacific | Spring, Summer, Autumn and Winter
 - Answer: Atlantic, Mississippi, Central and Pacific — feedback: Migratory birds are managed along the Atlantic, Mississippi, Central and Pacific flyways.
 - Taught concepts: flyways, migration
-- Official source: USDA Forest Service — Natural forest succession and fire history (https://research.fs.usda.gov/treesearch/28680) [Moderate 1/1]
+- Official source: US Fish & Wildlife Service — Migratory Bird Program Administrative Flyways (https://www.fws.gov/partner/migratory-bird-program-administrative-flyways?page=18) [Moderate 1/1]
 - ID/measurement (×2 reviewers): no
-- contentHash: `9fc48753df2fc1cf0a262ef65cc423453ef953fb1300cf023b75957385f4b897`
+- contentHash: `956620d6cd2c27a92ec3670283d3770449e0a9b0ff97c65d549c7d70645afbdc`
 - Verification: beta fact-check passed under owner waiver; educatorVerdict UNVERIFIED (human review pending).
 
 ### `wildlife:migration:fragmentation` — field-ready · 10-18
@@ -911,9 +913,9 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - Choices: Is likely to become endangered in the foreseeable future | Is already extinct | Is common everywhere | Needs no protection
 - Answer: Is likely to become endangered in the foreseeable future — feedback: Endangered means in danger of extinction now; threatened means likely to become endangered soon.
 - Taught concepts: endangered-threatened
-- Official source: US Fish & Wildlife Service — Invasive Species — What We Do (https://www.fws.gov/program/invasive-species/what-we-do) [Moderate 1/1]
+- Official source: US Fish & Wildlife Service — Listing and Classification (https://www.fws.gov/program/listing-and-classification/about-us) [Moderate 1/1]
 - ID/measurement (×2 reviewers): no
-- contentHash: `09d54530d51784259e9f58b52965c35c75e3303d4fb19b2f2b74e3ced877ff3d`
+- contentHash: `5a76470038d965687d92cdd96e05873078705f1a833e2a17bf6a0e53346a976f`
 - Verification: beta fact-check passed under owner waiver; educatorVerdict UNVERIFIED (human review pending).
 
 ### `wildlife:management:monitor-evidence` — field-ready · 10-18

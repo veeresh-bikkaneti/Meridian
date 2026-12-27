@@ -1,17 +1,27 @@
 /**
- * Wildlife case flow. The scene hook gives every puzzle its
- * storybook plate; the lead hook offers the teach-first
- * lesson trail. The shared coursework read-more (external
- * link + unverified external video) is deliberately omitted:
- * no external media reaches a child from this station.
- * Everything here rides the lazy chunk, never the entry.
+ * Wildlife case flow. The teach-first lesson trail is the
+ * ONLY Wildlife play surface: it rides the `stage` slot,
+ * which replaces the shared case screen's clue card, answer
+ * card and result band, so no shell puzzle (with a plate
+ * from a different question) ever shows under or before the
+ * lesson. The trail never reports a shell correct/wrong —
+ * its own ladder owns progression — so the shell never
+ * advances to a next shell puzzle. The shared coursework
+ * read-more (external link + unverified external video) is
+ * deliberately omitted: no external media reaches a child
+ * from this station. Everything here rides the lazy chunk,
+ * never the entry.
+ *
+ * Integrator note: the shell header still prints its own
+ * "Puzzle n of N · Ages band" line above the stage. Hiding
+ * that count for stage-owned stations needs a shell hook
+ * (out of this station's fence); no shell question, clue,
+ * plate or answer renders.
  */
 import type { SubjectCaseConfig } from "../kit/types.ts";
 import { courseworkFor } from "../kit/coursework.ts";
 import { itemsForGroup } from "./items";
 import { answerFor } from "./answers";
-import { clueSceneFor } from "./scenes";
-import { WildlifeFilm } from "./film/WildlifeFilm";
 import { WildlifeTrail } from "./lesson/WildlifeTrail";
 
 const coursework = courseworkFor("wildlife");
@@ -25,12 +35,6 @@ const wildlifeCaseConfig: SubjectCaseConfig = {
   itemsForGroup,
   answerFor,
   loseReveal: () => false,
-  lead: (_item, reduced) => <WildlifeTrail reduced={reduced} />,
-  scene: (item, phase, reduced, band) => {
-    if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;
-    const description = clueSceneFor(item.id);
-    if (!description) return null;
-    return <WildlifeFilm key={item.id} description={description} phase={phase} reduced={reduced} />;
-  },
+  stage: (_item, ctx) => <WildlifeTrail reduced={ctx.reduced} />,
 };
 export default wildlifeCaseConfig;

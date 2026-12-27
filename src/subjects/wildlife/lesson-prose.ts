@@ -169,8 +169,8 @@ export const WILDLIFE_LESSON_PROSE: Record<string, LessonProse> = {
   "wildlife-lesson-populations": {
     "hook": "No meadow feeds an endless herd; every population meets its limit.",
     "story": "Year by year the deer herd grows, until the winter browse is stripped bare. The meadow has not changed its mind — it simply cannot carry more. Scientists call that ceiling carrying capacity, and it moves with the seasons.",
-    "demo": "List what could limit a population: food, water, shelter, disease, predators, weather. Then ask which one bites first, and in which season.",
-    "recap": "Populations are held by limiting factors. Carrying capacity changes with resources and season. Surveys — counts, sign and mark-recapture — estimate numbers honestly.",
+    "demo": "List what could limit a population: food, water, shelter, disease, predators, weather. Then ask which one bites first, and in which season. Scientists also measure population density — how many animals live in a given area. Ten frogs in one small pond are crowded; ten frogs spread over a whole marsh are not, even though the count is the same.",
+    "recap": "Populations are held by limiting factors. Population density means how many animals live in a given area, so crowding depends on space as well as count. Carrying capacity changes with resources and season. Surveys — counts, sign and mark-recapture — estimate numbers honestly.",
     "tiers": {
       "beginner": "Recognise a population and one thing that limits it.",
       "explorer": "Compare limits and explain why capacity changes with season.",
@@ -207,12 +207,12 @@ export const WILDLIFE_LESSON_PROSE: Record<string, LessonProse> = {
   },
   "wildlife-lesson-migration": {
     "hook": "Twice a year, the sky becomes a highway with rest stops.",
-    "story": "At dawn the marsh empties upward: hundreds of birds bound along an ancient flyway. They will rest at wetlands strung like beads, breed in the north, and return when the light changes. An old field below slowly turns to forest as they pass.",
+    "story": "At dawn the marsh empties upward: hundreds of birds bound along an ancient flyway. They will rest at wetlands strung like beads, breed in the north, and return when the light changes. North America has four great flyways — the Atlantic, Mississippi, Central and Pacific — and each bird follows one of these sky-roads. An old field below slowly turns to forest as they pass.",
     "demo": "Trace the journey: breeding habitat, stopover sites, wintering habitat. Then cut the chain with a road, and mend it with a corridor.",
-    "recap": "Migration links breeding, stopover and wintering habitat along flyways. Fragmentation breaks the chain; corridors reconnect it. Succession slowly remakes habitat over years.",
+    "recap": "Migration links breeding, stopover and wintering habitat along the four flyways: Atlantic, Mississippi, Central and Pacific. Fragmentation breaks the chain; corridors reconnect it. Succession slowly remakes habitat over years.",
     "tiers": {
       "beginner": "Recognise migration and why animals travel with the seasons.",
-      "explorer": "Name flyways and stopovers, and order succession stages.",
+      "explorer": "Name the four flyways — Atlantic, Mississippi, Central and Pacific — and their stopovers, and order succession stages.",
       "field-ready": "Interpret a broken journey: which link failed, and what would mend it?",
       "master": "Weigh corridor and habitat choices across a whole landscape."
     },
@@ -247,8 +247,8 @@ export const WILDLIFE_LESSON_PROSE: Record<string, LessonProse> = {
   "wildlife-lesson-management": {
     "hook": "Good wildlife work starts with a walk, a map and honest notes.",
     "story": "The landowner wants wildlife and a working farm, both. So first she walks: creek, brush line, wet corner. Then she plants a buffer, watches what returns, and adjusts. Inventory, action, monitoring — the manager's loop.",
-    "demo": "Follow the loop: inventory what exists, protect the best, restore what is missing, monitor results, and adapt the plan.",
-    "recap": "Inventory first, buffers guard streams, invasive means introduced and harmful, endangered and threatened are legal risk levels, and monitoring drives adaptive management.",
+    "demo": "Follow the loop: inventory what exists, protect the best, restore what is missing, monitor results, and adapt the plan. Some species need legal protection: under the Endangered Species Act, an endangered species is in danger of extinction now, while a threatened species is likely to become endangered in the foreseeable future — threatened is the earlier warning level.",
+    "recap": "Inventory first, buffers guard streams, invasive means introduced and harmful, endangered means in danger of extinction now and threatened means likely to become endangered in the foreseeable future, and monitoring drives adaptive management.",
     "tiers": {
       "beginner": "Recognise helpful actions: buffers, planting, leaving habitat standing.",
       "explorer": "Separate invasive from merely introduced, and endangered from threatened.",

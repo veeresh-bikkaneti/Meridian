@@ -1,15 +1,20 @@
 /**
  * WildlifeTrail — the teach-first linear path: topic card →
  * "What this lesson covers" checklist → film hook (missing:
- * storyboard fallback, skip shows a recap card) → guided
- * practice → flow diagram → tier puzzles. Lesson completion
- * unlocks beginner; the shared progression engine owns the
- * ladder (≥80% or 3-in-a-row unlocks the next tier, earned
- * unlocks never re-lock, practice never counts, watch time
- * never gates). The next topic opens after the previous
- * lesson + beginner mastery. Revisit the lesson mid-quiz in
- * one tap without losing progress. Dark station: this trail
- * is reachable only through the lazy case config lead hook.
+ * honest note, skip shows a recap card) → guided practice →
+ * flow diagram → tier puzzles with their storybook plates.
+ * Lesson completion unlocks beginner; the shared progression
+ * engine owns the ladder (≥80% or 3-in-a-row unlocks the
+ * next tier, earned unlocks never re-lock, practice never
+ * counts, watch time never gates). The next topic opens
+ * after the previous lesson + beginner mastery. Progress
+ * persists on-device (progress.ts), so a reload resumes at
+ * the learner's topic and tier. Revisit the lesson mid-quiz
+ * in one tap: tier, question and answers are preserved, and
+ * a repeat answer never earns streak credit twice
+ * (quiz-session.ts). Dark station: this trail is the only
+ * play surface, reachable through the case config stage
+ * slot in the lazy chunk.
  */
 import { useMemo, useState } from "react";
 import {
@@ -25,14 +30,26 @@ import { WILDLIFE_RECORDS } from "../items.ts";
 import { WILDLIFE_LESSONS, lessonForTopic } from "../lessons.ts";
 import { WILDLIFE_LESSON_PROSE } from "../lesson-prose.ts";
 import { clueSceneFor } from "../scenes.ts";
+import { WildlifeFilm } from "../film/WildlifeFilm.tsx";
 import {
-  inMemoryProgressPort,
+  persistentProgressPort,
   progressFor,
+  resumeTier,
   topicUnlocked,
-  type ProgressPort,
+  type WildlifeProgressPort,
 } from "./progress.ts";
+import {
+  advance,
+  answerQuestion,
+  startSession,
+  switchTier,
+  tierFraction,
+  type QuizQuestion,
+  type QuizSession,
+} from "./quiz-session.ts";
 import { mediaForLesson } from "./media.ts";
 import { Narration } from "./Narration.tsx";
+import type { NarrationVoicePort } from "./voice-port.ts";
 import { FlowDiagram } from "./FlowDiagram.tsx";
 import "./wildlife.css";
 
@@ -45,19 +62,25 @@ const TIER_LABEL: Record<LadderTier, string> = {
   master: "🏆 Master",
 };
 
+function questionsFor(topicId: string, tier: LadderTier): QuizQuestion[] {
+  return WILDLIFE_RECORDS.filter(
+    (r) => r.topicId === topicId && r.tier === tier,
+  ).map((r) => ({ id: r.id, tier, correct: r.answer.correct }));
+}
+
 export function WildlifeTrail({
   reduced,
-  port = inMemoryProgressPort,
+  port = persistentProgressPort,
+  voice = null,
 }: {
   reduced: boolean;
-  port?: ProgressPort;
+  port?: WildlifeProgressPort;
+  voice?: NarrationVoicePort | null;
 }) {
   const [phase, setPhase] = useState<Phase>("topics");
   const [topicId, setTopicId] = useState<string | null>(null);
-  const [tier, setTier] = useState<LadderTier>("beginner");
-  const [qIndex, setQIndex] = useState(0);
-  const [picked, setPicked] = useState<string | null>(null);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [session, setSession] = useState<QuizSession | null>(null);
+  const [revisiting, setRevisiting] = useState(false);
   const [skippedFilm, setSkippedFilm] = useState(false);
   const [showRecap, setShowRecap] = useState(false);
   const [, setTick] = useState(0);
@@ -66,7 +89,8 @@ export function WildlifeTrail({
   const lesson = topicId ? lessonForTopic(topicId) : null;
   const prose = lesson ? WILDLIFE_LESSON_PROSE[lesson.id] : null;
   const progress = topicId ? progressFor(port, topicId) : null;
-  const questions = useMemo(
+  const tier = session?.tier ?? "beginner";
+  const records = useMemo(
     () =>
       topicId
         ? WILDLIFE_RECORDS.filter(
@@ -75,51 +99,94 @@ export function WildlifeTrail({
         : [],
     [topicId, tier],
   );
-  const question = questions[qIndex] ?? null;
+  const question = session ? (records[session.qIndex] ?? null) : null;
+  const picked =
+    session && question ? (session.answers[question.id] ?? null) : null;
 
   const openTopic = (id: string) => {
+    const saved = progressFor(port, id);
     setTopicId(id);
-    setPhase("lesson");
     setSkippedFilm(false);
     setShowRecap(false);
+    setRevisiting(false);
+    if (saved.lessonDone) {
+      // Resume where the learner left off: their tier, their
+      // first unanswered question, answers intact.
+      const resume = resumeTier(saved);
+      setSession(
+        startSession(id, resume, questionsFor(id, resume), port.loadAnswered(id)),
+      );
+      setPhase("quiz");
+    } else {
+      setSession(null);
+      setPhase("lesson");
+    }
   };
 
   const finishLesson = () => {
     if (!topicId || !progress) return;
+    if (revisiting && session) {
+      // Back to the quiz exactly as it was left: same tier,
+      // same question, same answers. Nothing resets.
+      setRevisiting(false);
+      setPhase("quiz");
+      return;
+    }
     port.save(topicId, completePractice(completeLesson(progress, Date.now())));
     refresh();
-    setTier("beginner");
-    setQIndex(0);
-    setPicked(null);
-    setCorrectCount(0);
+    const resume = resumeTier(progressFor(port, topicId));
+    setSession(
+      startSession(
+        topicId,
+        resume,
+        questionsFor(topicId, resume),
+        port.loadAnswered(topicId),
+      ),
+    );
     setPhase("quiz");
   };
 
+  const revisitLesson = () => {
+    setRevisiting(true);
+    setPhase("lesson");
+  };
+
   const answer = (choice: string) => {
-    if (!topicId || !question || picked !== null) return;
-    const right = choice === question.answer.correct;
-    setPicked(choice);
-    if (right) setCorrectCount((c) => c + 1);
-    const current = progressFor(port, topicId);
-    port.save(topicId, recordAnswer(current, tier, right));
-    refresh();
+    if (!topicId || !question || !session || picked !== null) return;
+    const outcome = answerQuestion(
+      session,
+      { id: question.id, tier, correct: question.answer.correct },
+      choice,
+    );
+    setSession(outcome.session);
+    if (outcome.recorded) {
+      port.saveAnswered(topicId, outcome.session.answers);
+      port.save(
+        topicId,
+        recordAnswer(progressFor(port, topicId), tier, outcome.right),
+      );
+      refresh();
+    }
   };
 
   const nextQuestion = () => {
-    if (!topicId) return;
-    if (qIndex + 1 < questions.length) {
-      setQIndex(qIndex + 1);
-      setPicked(null);
+    if (!topicId || !session) return;
+    if (session.qIndex + 1 < records.length) {
+      setSession(advance(session, questionsFor(topicId, tier)));
       return;
     }
-    const fraction = questions.length ? correctCount / questions.length : 0;
     port.save(
       topicId,
-      recordTierScore(progressFor(port, topicId), tier, fraction),
+      recordTierScore(
+        progressFor(port, topicId),
+        tier,
+        tierFraction(session, questionsFor(topicId, tier)),
+      ),
     );
     refresh();
     setPhase("topics");
     setTopicId(null);
+    setSession(null);
   };
 
   if (phase === "topics" || !lesson || !prose || !progress) {
@@ -128,6 +195,7 @@ export function WildlifeTrail({
         <h3>🦉 Wildlife Trail</h3>
         <p className="wl-note">
           Learn first, then play. Topics open one at a time, in order.
+          Your place is saved on this device.
         </p>
         <ol className="wl-topics">
           {WILDLIFE_LESSONS.map((l, i) => {
@@ -147,7 +215,7 @@ export function WildlifeTrail({
                     {!unlocked
                       ? "🔒 Finish the topic before this one"
                       : p.lessonDone
-                        ? "✓ Lesson done — play or revisit"
+                        ? `✓ Lesson done — continue at ${TIER_LABEL[resumeTier(p)]}`
                         : "▶ Start the lesson"}
                   </span>
                 </button>
@@ -179,7 +247,7 @@ export function WildlifeTrail({
           <div className="wl-film-missing" role="note">
             <p>
               🎬 The animated film for this topic is still being made. Enjoy
-              the story, diagram and narration below — nothing is locked
+              the story, diagram and words below — nothing is locked
               behind the film.
             </p>
             <button
@@ -201,7 +269,7 @@ export function WildlifeTrail({
             <strong>Quick recap:</strong> {prose.recap}
           </div>
         )}
-        <Narration text={lessonText} label={`${lesson.title} narration`} />
+        <Narration text={lessonText} label={`${lesson.title} narration`} voice={voice} />
         <h4>Words to know</h4>
         <dl className="wl-vocab">
           {lesson.vocabulary.map((term) => (
@@ -225,18 +293,21 @@ export function WildlifeTrail({
           is never punished.
         </p>
         <button type="button" className="wl-btn wl-btn-big" onClick={finishLesson}>
-          🌱 Start Beginner puzzles
+          {revisiting
+            ? "↩ Back to your puzzles"
+            : `${TIER_LABEL[resumeTier(progress)]} puzzles`}
         </button>
       </section>
     );
   }
 
   // Quiz phase
+  const plate = question ? clueSceneFor(question.id) : null;
   return (
     <section className="wl-lesson" aria-label={`${lesson.title} puzzles`}>
       <div className="wl-quiz-head">
         <h3>{lesson.title}</h3>
-        <button type="button" className="wl-btn" onClick={() => setPhase("lesson")}>
+        <button type="button" className="wl-btn" onClick={revisitLesson}>
           📖 Revisit lesson
         </button>
       </div>
@@ -250,10 +321,9 @@ export function WildlifeTrail({
               className={t === tier ? "wl-btn wl-btn-active" : "wl-btn"}
               disabled={!unlocked}
               onClick={() => {
-                setTier(t);
-                setQIndex(0);
-                setPicked(null);
-                setCorrectCount(0);
+                if (session && topicId) {
+                  setSession(switchTier(session, t, questionsFor(topicId, t)));
+                }
               }}
             >
               {TIER_LABEL[t]}
@@ -263,15 +333,19 @@ export function WildlifeTrail({
         })}
       </div>
       <p className="wl-note">{prose.tiers[tier]}</p>
-      {question ? (
+      {question && session ? (
         <div className="wl-question">
           <p className="wl-note">
-            Puzzle {qIndex + 1} of {questions.length}
+            Puzzle {session.qIndex + 1} of {records.length}
           </p>
-          {clueSceneFor(question.id) && (
-            <p className="wl-plate-alt">
-              🖼️ {clueSceneFor(question.id)!.alt}
-            </p>
+          {plate && (
+            <div className="wl-plate">
+              <WildlifeFilm
+                description={plate}
+                phase={picked !== null ? "solved" : "setup"}
+                reduced={reduced}
+              />
+            </div>
           )}
           <p className="wl-prompt">{question.answer.prompt}</p>
           <div className="wl-choices">
@@ -296,7 +370,7 @@ export function WildlifeTrail({
                 {question.answer.derivation}
               </p>
               <button type="button" className="wl-btn wl-btn-big" onClick={nextQuestion}>
-                {qIndex + 1 < questions.length ? "Next puzzle →" : "Finish tier ✓"}
+                {session.qIndex + 1 < records.length ? "Next puzzle →" : "Finish tier ✓"}
               </button>
             </div>
           )}
