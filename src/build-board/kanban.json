@@ -5289,11 +5289,18 @@
       "ownsNote": null,
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
+      "gate": "Dark UNVERIFIED beta waiver 2026-12-27; films/plates pending; owner flip word + validator change before any flip.",
       "prs": [],
       "issues": [],
-      "branches": [],
-      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/01-soil-station.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "branches": [
+        {
+          "name": "chrome/envirothon-soil-beta",
+          "role": "work",
+          "match": "exact",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chrome/envirothon-soil-beta"
+        }
+      ],
+      "evidence": "Soil beta build 2026-12-27: 70 schema-v1 records + 7 lessons dark, persistence, lesson/diagram/narration, verification sidecar. Films pending, bespoke plates owed.",
       "v1": {
         "index": 90,
         "id": "envirothon-prompt-01-soil",

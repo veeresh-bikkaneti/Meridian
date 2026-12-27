@@ -42,6 +42,8 @@ import { answerFor } from "./answers";
 import { clueSceneFor } from "./scenes";
 import { SoilStage } from "./stage/SoilStage";
 import { SoilFilm, hasSoilFilmPlate } from "./film/SoilFilm";
+import { SoilLessonPanel } from "./lesson/SoilLessonPanel";
+import { SOIL_LAB_RECORDS } from "./items";
 
 const soilLabCaseConfig: SubjectCaseConfig = {
   title: "Soil Lab",
@@ -49,6 +51,10 @@ const soilLabCaseConfig: SubjectCaseConfig = {
   ...courseworkFor("soil-lab"),
   itemsForGroup,
   answerFor,
+  lead: (item, reduced) => {
+    const record = SOIL_LAB_RECORDS.find((r) => r.id === item.id);
+    return record?.topicId ? <SoilLessonPanel key={record.topicId} topicId={record.topicId} reduced={reduced} /> : null;
+  },
   loseReveal: () => false,
   scene: (item, phase, reduced, band) => {
     if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;

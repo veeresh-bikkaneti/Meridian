@@ -21,7 +21,7 @@ export interface SoilLesson {
   vocabulary: { term: string; plain: string }[];
   workedExample: string;
   guidedPractice: { prompt: string; hint: string; answer: string };
-  source: { label: string; url: string };
+  source: { agency: string; title: string; url: string };
 }
 
 export interface QuizMapEntry {
@@ -31,5 +31,5 @@ export interface QuizMapEntry {
   lessonId: string;
   taughtConcepts: string[];
   soilHealth: boolean;
-  source: { label: string; url: string };
+  source: { agency: string; title: string; url: string };
 }

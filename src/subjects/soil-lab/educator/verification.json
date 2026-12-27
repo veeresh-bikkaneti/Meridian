@@ -1,0 +1,1112 @@
+{
+  "waiver": "Human educator sign-off waived for beta by owner, 2026-12-27; primary-source verification recorded below.",
+  "humanSignature": null,
+  "educatorVerdict": "UNVERIFIED",
+  "flipDependency": "Frozen validator blocks live UNVERIFIED content; flip needs separate reviewed integrator change allowing only fully verified beta content under waiver, blocking rejected/missing/stale-hash. Owner flip word still required. Films not waived.",
+  "records": [
+    {
+      "id": "soil-lab:texture:feel",
+      "topicId": "soil:texture-feel",
+      "tier": "beginner",
+      "contentHash": "fd7623f09e91e99a3d2d98ab9fd64a60f868d6d8b31ff709b7fa6190e6ec668e",
+      "claim": "Sand feels gritty, silt feels smooth like flour, and clay feels sticky.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/NH%20Soil-judging-guide-2018.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:profile:top",
+      "topicId": "soil:formation-horizons",
+      "tier": "beginner",
+      "contentHash": "b12c886595ba30a77403b7ec341f2633e864def9dabdedbbf23f69138b7380cf",
+      "claim": "O is the loose dark top layer.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2023-03/Soils2023_Day1_BasicSoilProperties.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:profile:bedrock",
+      "topicId": "soil:formation-horizons",
+      "tier": "beginner",
+      "contentHash": "85e6cd9c2290190e6c87bced93b1d814fb49594424987f1f3b1f0a8007f32019",
+      "claim": "R is solid bedrock — hard rock, not soil. Digging by hand stops there.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2023-03/Soils2023_Day1_BasicSoilProperties.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:chemistry:acid",
+      "topicId": "soil:ph-nutrients-fertility",
+      "tier": "beginner",
+      "contentHash": "eb24b2042f02ed8a74529dc090e4c5ff740f0ea887f927277632f9ab80c598c3",
+      "claim": "The pH scale runs 0 to 14. Below 7 is acid, 7 is neutral, and above 7 is basic — so pH 3 is acid. Farmers spread lime on acid soil to lift its pH back toward neutral.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Soil%20PH.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:texture:triangle-drag",
+      "topicId": "soil:texture-feel",
+      "tier": "field-ready",
+      "contentHash": "0571a50cf0d8cca5b07745fbad5333aad5c4e4f49cd8ddec1e2b2d75e8731dec",
+      "claim": "Follow the three parts to their sides of the triangle: they meet in sandy clay loam.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/NH%20Soil-judging-guide-2018.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:texture:triangle-read",
+      "topicId": "soil:texture-feel",
+      "tier": "explorer",
+      "contentHash": "d348aafbb641864344e94aeb353abbdc19f43fa6f0f9c757f6af2a297711893e",
+      "claim": "Mostly silt, little clay: the three parts meet in silt loam.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/NH%20Soil-judging-guide-2018.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:profile:subsoil",
+      "topicId": "soil:formation-horizons",
+      "tier": "explorer",
+      "contentHash": "c2a6b5a8437c42f491727f37ee5f1e86ef198f23bd69b7f46f61da46b0cadf94",
+      "claim": "B is the subsoil: material washed down from above gathers there, so it often looks browner or redder and feels denser.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2023-03/Soils2023_Day1_BasicSoilProperties.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:chemistry:ten-times",
+      "topicId": "soil:ph-nutrients-fertility",
+      "tier": "explorer",
+      "contentHash": "9259a14282aa924c4decfae3551046346b5dc38af0beec131214054bdb10d76b",
+      "claim": "Each whole-number step on the pH scale means ten times more: pH 5 is ten times more acid than pH 6.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Soil%20PH.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:chemistry:drain",
+      "topicId": "soil:structure-color-drainage",
+      "tier": "explorer",
+      "contentHash": "0f75f4ac285064d0972bd86ead3eee0903e27792fb84ec643c09d763c6827bb9",
+      "claim": "Sand grains are big, so water finds wide paths between them and runs through fast. Clay grains are tiny and pack tight, so clay holds water back.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:stewardship:runoff",
+      "topicId": "soil:erosion-conservation",
+      "tier": "explorer",
+      "contentHash": "793a4aa09cce44235d0be688a742950f1fadd3add6635aaa79a4430d3308e4e2",
+      "claim": "When rain falls faster than the soil can take it in — or the soil is already soaked — the extra water flows over the ground as runoff, downhill toward streams.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:stewardship:contour",
+      "topicId": "soil:erosion-conservation",
+      "tier": "field-ready",
+      "contentHash": "ef989b10121dba7de8de2d909ad3a16db7d5913502c1600e6364c04bb26626df",
+      "claim": "Rows across the slope turn runoff sideways around the hill instead of straight down, so water sinks in and soil stays put. Leaving last season's stubble and mulch on the ground helps the same way: cover takes the rain's hit.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:texture:parts-sum",
+      "topicId": "soil:texture-feel",
+      "tier": "master",
+      "contentHash": "a016ff5a10166db599d2f8bb5145d71da72bd431f4d0c35d642b7de4dbbb02bd",
+      "claim": "The parts must add to the whole: 100 − 25 − 45 = 30. The clay part is 30%.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/NH%20Soil-judging-guide-2018.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:profile:order",
+      "topicId": "soil:formation-horizons",
+      "tier": "master",
+      "contentHash": "85d8d3e1b33297498731f2acdb1a365cd794705f733196d8d7ca56b8ac1beb51",
+      "claim": "Top to bottom: O, the loose dark top layer; A, the dark topsoil; E, the pale layer where material washed out; B, the subsoil where it gathers; C, broken rock bits; R, solid bedrock. Not every soil has an E layer.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2023-03/Soils2023_Day1_BasicSoilProperties.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:stewardship:terraces",
+      "topicId": "soil:erosion-conservation",
+      "tier": "master",
+      "contentHash": "6f7111890e4d9f42731f0d101666e5c5d96d6efab627cecaa9944b8fe77ece07",
+      "claim": "Terraces cut one long slope into short level steps. Water moves slowly along each step instead of racing down, so the soil stays where it belongs.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:formation-horizons:formation-five",
+      "topicId": "soil:formation-horizons",
+      "tier": "beginner",
+      "contentHash": "8a9284ba64935a21b480fef215e7e373c0616eb949e09480f2bc1635dd92190c",
+      "claim": "Soil forms from climate, organisms, relief (land shape), parent material, and time — all five together.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2023-03/Soils2023_Day1_BasicSoilProperties.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:formation-horizons:a-horizon-dark",
+      "topicId": "soil:formation-horizons",
+      "tier": "field-ready",
+      "contentHash": "82fd70babe9ab6abd302856c1112d52bdd58b1d9010c36c4f3c08802e0557d3d",
+      "claim": "Decayed plant material darkens the A horizon, the mineral topsoil where most roots feed.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2023-03/Soils2023_Day1_BasicSoilProperties.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:formation-horizons:e-horizon-pale",
+      "topicId": "soil:formation-horizons",
+      "tier": "explorer",
+      "contentHash": "52216cf1247c88996a60afe42f86825f195a0d56cab467fa795622a49f2f447c",
+      "claim": "E is the pale layer material has washed out of, leaving light colours behind.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2023-03/Soils2023_Day1_BasicSoilProperties.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:formation-horizons:c-horizon-parent",
+      "topicId": "soil:formation-horizons",
+      "tier": "explorer",
+      "contentHash": "8dba95f8536db7369d461b9c50e69532d0f8af092fab19ef787bb778ddc331bd",
+      "claim": "C is substratum: weathered parent material above bedrock, little affected by surface processes.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2023-03/Soils2023_Day1_BasicSoilProperties.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:formation-horizons:hilltop-vs-hollow",
+      "topicId": "soil:formation-horizons",
+      "tier": "field-ready",
+      "contentHash": "7de4c271771b1be1fd2f36091a02c3e709ced2a5429bf3a57b768da2c4eaa5c8",
+      "claim": "Crests shed water and lose material, so soils stay thinner; hollows collect water and sediment.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2023-03/Soils2023_Day1_BasicSoilProperties.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:formation-horizons:profile-defend",
+      "topicId": "soil:formation-horizons",
+      "tier": "master",
+      "contentHash": "59bf85e3340030a0ca2b6913b6a241f69b238d36a03e757c3c8ef2c5d57a05d1",
+      "claim": "Thick dark A plus a developed B over C shows long formation in place; a missing E is normal in many soils.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2023-03/Soils2023_Day1_BasicSoilProperties.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:texture-feel:ribbon-long",
+      "topicId": "soil:texture-feel",
+      "tier": "beginner",
+      "contentHash": "12068dd09fcad670f5dae24c4bc94e575684949fac66ed398f0476d905ca1eb8",
+      "claim": "Long sticky ribbons are the clay signal; sand makes no ribbon and silt only a short flaky one.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/NH%20Soil-judging-guide-2018.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:texture-feel:ball-crumbles",
+      "topicId": "soil:texture-feel",
+      "tier": "beginner",
+      "contentHash": "cb10a37e842025b91808d5db9ca91328fdee80a1aaaaf1c54eb6feb87c559ad2",
+      "claim": "Sand feels gritty, is not sticky, and does not hold a ball or ribbon.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/NH%20Soil-judging-guide-2018.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:texture-feel:silt-flour",
+      "topicId": "soil:texture-feel",
+      "tier": "explorer",
+      "contentHash": "d341d33e13fb69c57b237d1a849be106077f6f3b6c93bacdf4a7c8a95f4cd8c1",
+      "claim": "Silt feels smooth like flour and may make a short ribbon with a flaky surface.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/NH%20Soil-judging-guide-2018.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:texture-feel:triangle-loam",
+      "topicId": "soil:texture-feel",
+      "tier": "explorer",
+      "contentHash": "f1ab8f8cb230dd836a98a10fe0e1a95d668a7d4a65ef53dcd9a86d58f2b23f64",
+      "claim": "Balanced parts with moderate clay meet in loam, the middle of the triangle.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/NH%20Soil-judging-guide-2018.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:texture-feel:triangle-clayloam",
+      "topicId": "soil:texture-feel",
+      "tier": "field-ready",
+      "contentHash": "2865631d365880370a0026c9de1fcbe88a16c3cf0123e0a7bc1503659d9e5827",
+      "claim": "Parts add to 100, so silt is 35%; that mix meets in clay loam.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/NH%20Soil-judging-guide-2018.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:texture-feel:feel-vs-lab",
+      "topicId": "soil:texture-feel",
+      "tier": "master",
+      "contentHash": "04e116384442429bf8312f5485d72afb7906275d5fdc891c3dc9353ea5561dd9",
+      "claim": "Texture by feel is fast and useful, but measured sand, silt and clay percentages settle close calls.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/NH%20Soil-judging-guide-2018.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:structure-color-drainage:crumb-structure",
+      "topicId": "soil:structure-color-drainage",
+      "tier": "beginner",
+      "contentHash": "d3a30aceafb0b420da1eb16dc2b6121e06adf87ad88b3b852f3f769fc8d41548",
+      "claim": "Granular structure — crumbs with pore space — lets air, water and roots move well.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:structure-color-drainage:munsell-parts",
+      "topicId": "soil:structure-color-drainage",
+      "tier": "beginner",
+      "contentHash": "a01777731e83abe4f4b8a14eccf24203fbe74a655ed9788f91e88a7723b4a07e",
+      "claim": "Munsell notation is hue value/chroma: 10YR is hue, 3 is value (dark), 1 is chroma (weak).",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:structure-color-drainage:dark-means-matter",
+      "topicId": "soil:structure-color-drainage",
+      "tier": "beginner",
+      "contentHash": "d8c3d874b8d4e8e9d148a1cf2d5d749862b47eb34d41bdd2a8cb102232131e40",
+      "claim": "Dark colours in topsoil come mostly from organic matter; pale topsoil holds less.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:structure-color-drainage:grey-wet",
+      "topicId": "soil:structure-color-drainage",
+      "tier": "explorer",
+      "contentHash": "a846bb9cb2843173fe05438c5e01421a459b46bc89e9f8bb368f7c61932c0877",
+      "claim": "Long wetness strips iron colours away, leaving grey, low-chroma colours.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:structure-color-drainage:mottles-rusty",
+      "topicId": "soil:structure-color-drainage",
+      "tier": "explorer",
+      "contentHash": "696463a97b1a07d985ec997d6eb1cb0306e6a627fe0556a7a7edb1cf604dbdbe",
+      "claim": "Mottles form where wetting and drying alternate: iron rusts orange in air, greys when soaked.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:structure-color-drainage:drainage-order",
+      "topicId": "soil:structure-color-drainage",
+      "tier": "master",
+      "contentHash": "77d9c1beca74cbe3d14241338337ff0588431664f30c71aca60e76c79062997c",
+      "claim": "Natural drainage class describes how wet soil stays: poorly drained is wettest, excessively drained driest.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:structure-color-drainage:permeability-clay",
+      "topicId": "soil:structure-color-drainage",
+      "tier": "field-ready",
+      "contentHash": "7be5ac1203f9a846b7eb4cfe2e4e19f76f5fb969a23539587bc141ded9d403f1",
+      "claim": "Permeability is how fast water moves through soil; clay is slow, sand is fast.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:structure-color-drainage:structure-compacted",
+      "topicId": "soil:structure-color-drainage",
+      "tier": "field-ready",
+      "contentHash": "7e5bcb2bb700e99145435990df78807de329b7e6476c8d2191343988824d65cd",
+      "claim": "Compaction destroys crumb structure and pore space, slowing infiltration and root growth.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:structure-color-drainage:site-drainage-call",
+      "topicId": "soil:structure-color-drainage",
+      "tier": "master",
+      "contentHash": "59549f554b0bb34036130ae611cc7203d2aee1dd030806e03ad3bda510130288",
+      "claim": "Shallow grey plus mottles plus seepage is the classic wet-soil signature.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:ph-nutrients-fertility:ph-basic",
+      "topicId": "soil:ph-nutrients-fertility",
+      "tier": "beginner",
+      "contentHash": "a01d145a7db7f71ebd2630097793a3ef1ac6507c948d0cbc172454d81612ec61",
+      "claim": "Above 7 is basic (alkaline), 7 is neutral, below 7 is acid.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Soil%20PH.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:ph-nutrients-fertility:lime-lifts",
+      "topicId": "soil:ph-nutrients-fertility",
+      "tier": "beginner",
+      "contentHash": "d2e68a7998475758383187d218fc2e89ac08e4bff2cb05c8904b581ba51c224d",
+      "claim": "Lime neutralises acidity and raises pH toward neutral, helping nutrients become available.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Soil%20PH.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:ph-nutrients-fertility:ph-hundred",
+      "topicId": "soil:ph-nutrients-fertility",
+      "tier": "explorer",
+      "contentHash": "666da0d09a2ec69b03342f97f60bf9b6b6141def630d2a64a1276ef6f8809e4e",
+      "claim": "Each step is ten times: two steps down means 10 x 10 = a hundred times.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Soil%20PH.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:ph-nutrients-fertility:acid-locks-nutrients",
+      "topicId": "soil:ph-nutrients-fertility",
+      "tier": "explorer",
+      "contentHash": "b7e9d2fed1f953e72b3d7e14281729437c26b1f52bbc62b2817beeef8eb8459d",
+      "claim": "pH controls nutrient availability; very acid soil locks up food and can release harmful metals.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Soil%20PH.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:ph-nutrients-fertility:dark-fertile",
+      "topicId": "soil:ph-nutrients-fertility",
+      "tier": "master",
+      "contentHash": "7845f2e0695652431e4aa15a263ad316fdeef3294d7f2ee8b4a74d4cafd9f29a",
+      "claim": "Organic matter is the pantry and sponge of soil: nutrients, water holding and structure.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Soil%20PH.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:ph-nutrients-fertility:cover-roots-health",
+      "topicId": "soil:ph-nutrients-fertility",
+      "tier": "field-ready",
+      "contentHash": "f3d0657a12db4a354998509cc289556aaf7276c9b9bd07bee15052aeb4d3bb55",
+      "claim": "Soil-health basics: keep soil covered, keep living roots, disturb less, grow diversity.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Soil%20PH.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:ph-nutrients-fertility:fertility-plan",
+      "topicId": "soil:ph-nutrients-fertility",
+      "tier": "field-ready",
+      "contentHash": "d17c4dcf6bacf2aab3df5ad3e164e6956a586eff2c16c10d16fd0774105dae9e",
+      "claim": "Fix pH and organic matter first; nutrient additions work better once soil can hold them.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Soil%20PH.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:ph-nutrients-fertility:defend-fertility",
+      "topicId": "soil:ph-nutrients-fertility",
+      "tier": "master",
+      "contentHash": "d4c3a60205f9e4cdcce9a7c4c7451c2a8349b295d5802c3d35b75449a421d4f3",
+      "claim": "Two pH steps below neutral is 10 x 10: a hundredfold difference worth correcting.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Soil%20PH.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:erosion-conservation:sheet-erosion",
+      "topicId": "soil:erosion-conservation",
+      "tier": "beginner",
+      "contentHash": "d78ad4f5995b0d754a2216a5025288cad67da49cefec0f9a2714f7ce3e6354d9",
+      "claim": "Sheet erosion removes a thin layer broadly; rills are small channels, gullies are large ones.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:erosion-conservation:rill-gully",
+      "topicId": "soil:erosion-conservation",
+      "tier": "beginner",
+      "contentHash": "a6bdab56744e84a8d28d5d779b1d86accef72be0f1899809a775fff45e018564",
+      "claim": "Rill erosion cuts small channels; unchecked, they grow into gullies.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:erosion-conservation:cover-armour",
+      "topicId": "soil:erosion-conservation",
+      "tier": "beginner",
+      "contentHash": "bfb87480dce5566333801520390aa3b61ae27744775b60ca48398000cab893fe",
+      "claim": "Residue and living cover armour soil: drops hit cover, water slows, soil stays.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:erosion-conservation:fast-water-carries",
+      "topicId": "soil:erosion-conservation",
+      "tier": "explorer",
+      "contentHash": "a52b60d3add0d02fabed28a09ca6c950f430f07a25548a90afdfcc47953ab95c",
+      "claim": "Runoff energy rises steeply with speed, so slowing water is the core of conservation.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:erosion-conservation:buffer-strip",
+      "topicId": "soil:erosion-conservation",
+      "tier": "explorer",
+      "contentHash": "598ca78c4ed1bf31af5b27943e360053a4781ded4ccb4173b3e255517592ccfa",
+      "claim": "Buffers slow water, drop sediment, and protect banks and water quality.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:erosion-conservation:policy-cost-share",
+      "topicId": "soil:erosion-conservation",
+      "tier": "field-ready",
+      "contentHash": "b11d630b2eaa4a5755e6495c48c90e354762942b813ede1927ba779343e158ae",
+      "claim": "Policy item: conservation with public benefits is often cost-shared because gains are shared.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:erosion-conservation:defend-prescription",
+      "topicId": "soil:erosion-conservation",
+      "tier": "master",
+      "contentHash": "7af0b316bcc952056af1ef1a0ac04be2dfcdcd57aaa4a3f65e30d024cf8aa6fb",
+      "claim": "Layered defence slows water from slope top to stream, which is how erosion is actually beaten.",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:land-capability-use:class-one-best",
+      "topicId": "soil:land-capability-use",
+      "tier": "beginner",
+      "contentHash": "9a5730cf3673ea7b46361ebcff01dec3a98cfad883164a5d80946893f81e1d8a",
+      "claim": "Class 1 soils have slight limitations; numbers rise as limits grow to class 8.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf",
+        "https://directives.nrcs.usda.gov/sites/default/files2/1712931955/15755.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:land-capability-use:class-eight",
+      "topicId": "soil:land-capability-use",
+      "tier": "beginner",
+      "contentHash": "9521621884bfa00419aa05c8c87a6a356a385005a245341aef4189e0a8cbf059",
+      "claim": "Class 8 limits preclude commercial plant production; protect it for other uses.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf",
+        "https://directives.nrcs.usda.gov/sites/default/files2/1712931955/15755.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:land-capability-use:limiting-factor-rules",
+      "topicId": "soil:land-capability-use",
+      "tier": "beginner",
+      "contentHash": "9c10d6d2518a822de149b9f966939cdc6f81544eecf6c9d2d6aaede1c0918ae7",
+      "claim": "Capability follows the worst limitation, not the average of good and bad traits.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf",
+        "https://directives.nrcs.usda.gov/sites/default/files2/1712931955/15755.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:land-capability-use:subclass-e",
+      "topicId": "soil:land-capability-use",
+      "tier": "explorer",
+      "contentHash": "0acbbc0d7f6813a8d13ce85342893d8c3ee89eb14bb77bcf87bc87ff63b23152",
+      "claim": "Subclasses: e erosion, w wetness, s soil limits like shallow or stony, c climate.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf",
+        "https://directives.nrcs.usda.gov/sites/default/files2/1712931955/15755.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:land-capability-use:subclass-w",
+      "topicId": "soil:land-capability-use",
+      "tier": "explorer",
+      "contentHash": "613aa0e72be865ce3ed44c60b6895b5382c4a54b01d55f85c95f5d7779b9353b",
+      "claim": "The w subclass means wetness interferes with growth or cultivation.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf",
+        "https://directives.nrcs.usda.gov/sites/default/files2/1712931955/15755.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:land-capability-use:classes-five-seven",
+      "topicId": "soil:land-capability-use",
+      "tier": "explorer",
+      "contentHash": "a8aa63f9ad0f9a3a2982104900cc3381b20d927aab41baf6201e515d08ec7793",
+      "claim": "Severe limits make classes 5-7 generally unsuitable for cultivation; perennial cover fits.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf",
+        "https://directives.nrcs.usda.gov/sites/default/files2/1712931955/15755.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:land-capability-use:septic-suitability",
+      "topicId": "soil:land-capability-use",
+      "tier": "field-ready",
+      "contentHash": "cd26f93f4655ffa99bcbdd1b7441dacdb80ca3b5490585a2f7d588a8b0a3acf5",
+      "claim": "Septic fields need moderate permeability, depth, and separation from water table and rock.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf",
+        "https://directives.nrcs.usda.gov/sites/default/files2/1712931955/15755.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:land-capability-use:building-suitability",
+      "topicId": "soil:land-capability-use",
+      "tier": "field-ready",
+      "contentHash": "5a35dc5fabdfc70da92d788c1701ec5069ea240b4c13a48752aeba55b956e67a",
+      "claim": "Wetness, shrink-swell clay and flooding are severe building limitations.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf",
+        "https://directives.nrcs.usda.gov/sites/default/files2/1712931955/15755.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:land-capability-use:prime-farmland",
+      "topicId": "soil:land-capability-use",
+      "tier": "master",
+      "contentHash": "cbdacdd87bacb69cbffcab9739e8da8067bb06d22f1d5f5b357a40d25df6cd9b",
+      "claim": "Prime farmland combines good soil, water and climate for sustained crop production.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf",
+        "https://directives.nrcs.usda.gov/sites/default/files2/1712931955/15755.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:land-capability-use:site-recommend-defend",
+      "topicId": "soil:land-capability-use",
+      "tier": "master",
+      "contentHash": "6c508cba655948da30c2e95d6f083b9ab5a6a387ed0ad7597110924e7c2a1505",
+      "claim": "Match use to capability: farm the capable land, protect wet and steep land with perennial cover.",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf",
+        "https://directives.nrcs.usda.gov/sites/default/files2/1712931955/15755.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:survey-maps-site:what-is-survey",
+      "topicId": "soil:survey-maps-site",
+      "tier": "beginner",
+      "contentHash": "e8ff043b7f87ca1abb2d00483ba5addb288ce7784d8b51b749a7f30a9ccace01",
+      "claim": "Soil surveys map soil areas and describe properties and suitabilities for each.",
+      "sources": [
+        "https://websoilsurvey.nrcs.usda.gov/app/",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:survey-maps-site:map-unit-meaning",
+      "topicId": "soil:survey-maps-site",
+      "tier": "beginner",
+      "contentHash": "07ae90486170ab0b9e5d1b89e0abcb5925ac23061698fd5f5840fe4a389f629d",
+      "claim": "Map units group similar soils; boundaries are useful but not inch-exact.",
+      "sources": [
+        "https://websoilsurvey.nrcs.usda.gov/app/",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:survey-maps-site:wss-lookup",
+      "topicId": "soil:survey-maps-site",
+      "tier": "beginner",
+      "contentHash": "ad178c8641d1f3561ae80d4de67f9109547a9cced56b7f2cf69988fe33950a5d",
+      "claim": "Web Soil Survey gives official soil maps, descriptions and suitability ratings.",
+      "sources": [
+        "https://websoilsurvey.nrcs.usda.gov/app/",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:survey-maps-site:rating-very-limited",
+      "topicId": "soil:survey-maps-site",
+      "tier": "explorer",
+      "contentHash": "af0310914b0ccdb4ab522786a022a505485aee4e5f989f6d5563bfe2e84b2076",
+      "claim": "Very limited means limitations generally cannot be overcome without major work.",
+      "sources": [
+        "https://websoilsurvey.nrcs.usda.gov/app/",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:survey-maps-site:map-vs-field",
+      "topicId": "soil:survey-maps-site",
+      "tier": "explorer",
+      "contentHash": "5b272da7bcd5271d1e02308b30eb469de32218cfcde52ad42df6ec7a7e25c753",
+      "claim": "Survey maps guide, field verification decides at a specific site.",
+      "sources": [
+        "https://websoilsurvey.nrcs.usda.gov/app/",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:survey-maps-site:auger-checks",
+      "topicId": "soil:survey-maps-site",
+      "tier": "explorer",
+      "contentHash": "224cf107097e4267a95cfd529b924c08cb3ad103e3435be47f0fdf9a97775ea7",
+      "claim": "Augering verifies texture, drainage signs, depth and restrictive layers.",
+      "sources": [
+        "https://websoilsurvey.nrcs.usda.gov/app/",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:survey-maps-site:health-plan-site",
+      "topicId": "soil:survey-maps-site",
+      "tier": "field-ready",
+      "contentHash": "6abf10235c705fce630b27a26b8eb0b55c23dee546c9702ca72d8ec112e1bf97",
+      "claim": "Soil-health planning follows principles: cover, roots, diversity, less disturbance.",
+      "sources": [
+        "https://websoilsurvey.nrcs.usda.gov/app/",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:survey-maps-site:policy-prime-paving",
+      "topicId": "soil:survey-maps-site",
+      "tier": "field-ready",
+      "contentHash": "d99872487ae3a2731b6a219f3ce6c4aee37e78fa16455b82d272e823c3950df0",
+      "claim": "Policy item: development pressure targets flat prime land, so protection is a public choice.",
+      "sources": [
+        "https://websoilsurvey.nrcs.usda.gov/app/",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:survey-maps-site:scenario-chain-map",
+      "topicId": "soil:survey-maps-site",
+      "tier": "master",
+      "contentHash": "522c12b2e09dc90ab8765185a4f612ef6ef38571b5dab55e076f8b799a84431c",
+      "claim": "Survey, site check, then a defended recommendation is the professional chain.",
+      "sources": [
+        "https://websoilsurvey.nrcs.usda.gov/app/",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "id": "soil-lab:survey-maps-site:defend-full-plan",
+      "topicId": "soil:survey-maps-site",
+      "tier": "master",
+      "contentHash": "813e5a4a7abd1ec3290d81d635bc22f668cf58872af9c785108b3a57fb0c9f42",
+      "claim": "Strong plans match use to soil, protect water, admit trade-offs, and verify on site.",
+      "sources": [
+        "https://websoilsurvey.nrcs.usda.gov/app/",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    }
+  ],
+  "lessons": [
+    {
+      "topicId": "soil:formation-horizons",
+      "title": "Soil formation & horizons",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2023-03/Soils2023_Day1_BasicSoilProperties.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "topicId": "soil:texture-feel",
+      "title": "Texture & feel",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/NH%20Soil-judging-guide-2018.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "topicId": "soil:structure-color-drainage",
+      "title": "Structure, colour & drainage",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "topicId": "soil:ph-nutrients-fertility",
+      "title": "pH, nutrients & fertility",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Soil%20PH.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "topicId": "soil:erosion-conservation",
+      "title": "Erosion & conservation",
+      "sources": [
+        "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf",
+        "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "topicId": "soil:land-capability-use",
+      "title": "Land capability & use",
+      "sources": [
+        "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf",
+        "https://directives.nrcs.usda.gov/sites/default/files2/1712931955/15755.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    },
+    {
+      "topicId": "soil:survey-maps-site",
+      "title": "Soil survey, maps & site evaluation",
+      "sources": [
+        "https://websoilsurvey.nrcs.usda.gov/app/",
+        "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"
+      ],
+      "confidence": "[Moderate 2/2]",
+      "label": "[Inferred]",
+      "betaReady": true
+    }
+  ],
+  "films": [
+    {
+      "topicId": "formation-horizons",
+      "status": "pilot",
+      "betaReady": false,
+      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+    },
+    {
+      "topicId": "texture-feel",
+      "status": "script-ready",
+      "betaReady": false,
+      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+    },
+    {
+      "topicId": "structure-color-drainage",
+      "status": "script-ready",
+      "betaReady": false,
+      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+    },
+    {
+      "topicId": "ph-nutrients-fertility",
+      "status": "script-ready",
+      "betaReady": false,
+      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+    },
+    {
+      "topicId": "erosion-conservation",
+      "status": "script-ready",
+      "betaReady": false,
+      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+    },
+    {
+      "topicId": "land-capability-use",
+      "status": "script-ready",
+      "betaReady": false,
+      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+    },
+    {
+      "topicId": "survey-maps-site",
+      "status": "script-ready",
+      "betaReady": false,
+      "note": "Script verified against lesson source; motion film pending, not presented as finished."
+    }
+  ],
+  "statistics": "No reported statistics beyond record counts (n=70 records, 7 topics x 10; tiers 21/21/14/14) counted directly from shipped records [Tested]."
+}

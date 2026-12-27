@@ -167,3 +167,7 @@ standards posture (techniques, nearest content named),
 educator-review queue Q7-Q10. Updated [[us-education-curriculum]]
 and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md)
+
+## [2026-12-27] ingest | Envirothon Soil beta
+
+Soil station beta build: schema v1, persistence, lesson/diagram/narration, waiver recorded, films/plates pending. Updated [[entities/envirothon-soil]] and [[index]]. (source: raw/envirothon-soil/soil-beta-snapshot.md)
