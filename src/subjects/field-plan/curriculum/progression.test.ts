@@ -1,10 +1,13 @@
 import { it } from "node:test";
 import assert from "node:assert/strict";
+import { TOPIC_ORDER } from "./progression.ts";
 import {
-  answerTier, emptyProgress, finishLesson, finishPractice,
-  loadProgress, scoreTier, tierUnlocked, TOPIC_ORDER,
+  answerTier, finishLesson, finishPractice, loadProgress, scoreTier,
+} from "../../../game/envirothon/progress-port.ts";
+import {
+  emptyProgress, tierUnlocked,
   type ProgressPort, type TopicProgress,
-} from "./progression.ts";
+} from "../../../game/envirothon/progression.ts";
 
 function fakePort(): ProgressPort & { store: Map<string, TopicProgress> } {
   const store = new Map<string, TopicProgress>();

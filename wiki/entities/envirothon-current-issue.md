@@ -10,4 +10,8 @@ Educator packet in station folder; human sign-off waived for beta
 by owner, verdict UNVERIFIED. Films: hooks/scripts only, produced
 films open. Integrator dependencies: narration platform adapter,
 progress persistence adapter, unique plates.
+Rock review 2026-12-27: shared progress-port helpers; R13 band
+counts 8/12/8; expired verification deals no questions and shows
+no scene. Still open: lesson-before-quiz shell hook, matched
+plates, 14 films, synced narration (integrator / Chunk 2).
 (source: raw/envirothon-current-oral/2026-12-27-chunk1-snapshot.md)

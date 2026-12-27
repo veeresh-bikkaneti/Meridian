@@ -10,4 +10,7 @@ Educator packet in station folder; human sign-off waived for beta
 by owner, verdict UNVERIFIED. Films: hooks/scripts only.
 Integrator dependencies: field-plan in shared station schema
 (AC-2 blocked), narration adapter, progress adapter, unique plates.
+Rock review 2026-12-27: shared progress-port helpers; R13 band
+counts 7/13/8. Still open: shared schema (Chrome), lesson-
+before-quiz shell hook, matched plates, films, synced narration.
 (source: raw/envirothon-current-oral/2026-12-27-chunk1-snapshot.md)

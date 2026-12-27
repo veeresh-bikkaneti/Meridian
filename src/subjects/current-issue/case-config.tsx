@@ -7,7 +7,7 @@ import { CurrentIssueFilm } from "./film/CurrentIssueFilm";
 import { CURRENT_ISSUE_TOPICS } from "./curriculum/topics.ts";
 
 import { LessonCard } from "./curriculum/lesson-card.tsx";
-import { currentIssueAvailable, EXPIRED_MESSAGE } from "./curriculum/expiry.ts";
+import { currentIssueAvailable, EXPIRED_MESSAGE, gatedItems } from "./curriculum/expiry.ts";
 
 function topicAndTier(itemId: string) {
   const record = CURRENT_ISSUE_RECORDS.find((r) => r.id === itemId); return record?.topicId && record.tier ? { topicId: record.topicId, tier: record.tier } : null;
@@ -19,7 +19,7 @@ const config: SubjectCaseConfig = {
   ...courseworkFor("current-issue"),
   // Learner surfaces carry no source URLs (pack rule 10).
   readMore: undefined,
-  itemsForGroup,
+  itemsForGroup: (group) => gatedItems(itemsForGroup(group)),
   answerFor,
   loseReveal: () => false,
   lead: (item, reduced) => {
@@ -30,6 +30,7 @@ const config: SubjectCaseConfig = {
     return <LessonCard key={item.id} topic={topic} tier={found.tier} reduced={reduced} />;
   },
   scene: (item, phase, reduced) => {
+    if (!currentIssueAvailable()) return null;
     const description = clueSceneFor(item.id);
     if (!description) return null;
     return <CurrentIssueFilm key={item.id} itemId={item.id} description={description} phase={phase} reduced={reduced} />;

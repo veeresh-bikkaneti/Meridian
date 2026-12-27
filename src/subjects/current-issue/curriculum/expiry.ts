@@ -50,3 +50,8 @@ export const EXPIRED_MESSAGE = "This adventure is being updated. Come back soon!
 export function currentIssueAvailable(now: Date = new Date()): boolean {
   return !isVerificationExpired(CURRENT_ISSUE_VERIFICATION, now);
 }
+
+/** Fail-closed dealing gate: expired verification deals nothing. */
+export function gatedItems<T>(items: readonly T[], now: Date = new Date()): T[] {
+  return currentIssueAvailable(now) ? [...items] : [];
+}

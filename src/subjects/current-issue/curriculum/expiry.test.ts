@@ -1,6 +1,6 @@
 import { it } from "node:test";
 import assert from "node:assert/strict";
-import { isVerificationExpired, parseDateOnly } from "./expiry.ts";
+import { gatedItems, isVerificationExpired, parseDateOnly } from "./expiry.ts";
 
 const record = { expiresOn: "2027-12-27" };
 it("day before ok, expiry day and after fail closed", () => {
@@ -15,4 +15,9 @@ it("leap day and malformed/missing fail closed", () => {
   assert.equal(isVerificationExpired({ expiresOn: "soon" }, new Date()), true);
   assert.equal(isVerificationExpired(null, new Date()), true);
   assert.equal(isVerificationExpired({}, new Date()), true);
+});
+it("expired verification deals no questions; before expiry deals", () => {
+  const items = ["q1", "q2"];
+  assert.deepEqual(gatedItems(items, new Date(Date.UTC(2027, 11, 26))), items);
+  assert.deepEqual(gatedItems(items, new Date(Date.UTC(2027, 11, 27))), []);
 });
