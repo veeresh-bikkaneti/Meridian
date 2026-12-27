@@ -1,0 +1,14 @@
+{
+  "competitionYear": 2027,
+  "host": "Maryland",
+  "theme": "Soil Health Management: Agricultural Principles and Stewardship",
+  "themeVariantNote": "Official Part A cover reads 'Agriculture Principles'; most listings read 'Agricultural Principles'.",
+  "annualGuide": "NCF-Envirothon 2027 Current Issue Part A study guide",
+  "verifiedOn": "2026-12-27",
+  "expiresOn": "2027-12-27",
+  "sources": [
+    "https://envirothon.org/2027-maryland/study-resources/",
+    "https://envirothon.org/wp-content/uploads/2026/09/2027_CurrentIssuePart-A.pdf"
+  ],
+  "onExpiredOrMissing": "fail-closed: friendly updating message, progress never deleted"
+}

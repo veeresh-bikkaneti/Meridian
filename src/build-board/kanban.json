@@ -5421,14 +5421,15 @@
       "id": "envirothon-scale.prompt-06-current-oral",
       "num": "FW-11.6",
       "story": "envirothon-scale",
-      "title": "[duckduck] Envirothon prompt 06 Current Issue + Oral",
+      "title": "[duckduck] FW-11.6 Current Issue + Field Plan (oral practice) dark beta",
       "lane": "product",
       "col": "In progress",
       "phase": null,
       "prompt": "06",
       "owner": "duckduck",
       "owns": [
-        "src/subjects/current-issue/"
+        "src/subjects/current-issue/",
+        "src/subjects/field-plan/"
       ],
       "ownsStatus": "known",
       "ownsNote": null,
@@ -5437,8 +5438,10 @@
       "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
       "prs": [],
       "issues": [],
-      "branches": [],
-      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/06-current-issue-oral.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "branches": [
+        "duckduck/envirothon-current-oral-beta"
+      ],
+      "evidence": "Chunk 1 build 2026-12-27: both stations 7 topics x 4 tiers = 28 records dark, teach-first lessons, educator packets, wiki. Blocked: field-plan shared schema (integrator), R13 count assertions (architect). Films hooks only.",
       "v1": {
         "index": 95,
         "id": "envirothon-prompt-06-current-oral",

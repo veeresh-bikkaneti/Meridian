@@ -167,3 +167,17 @@ standards posture (techniques, nearest content named),
 educator-review queue Q7-Q10. Updated [[us-education-curriculum]]
 and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md)
+
+## [2026-12-27] ingest | Envirothon Current Issue station
+
+Chunk 1 dark beta: 7 topics x 4 tiers, annual theme verified,
+expiry fail-closed. Updated [[entities/envirothon-current-issue]]
+and [[index]].
+(source: raw/envirothon-current-oral/2026-12-27-chunk1-snapshot.md)
+
+## [2026-12-27] ingest | Envirothon Field Plan station
+
+Chunk 1 dark beta oral practice substitute: 7 topics x 4 tiers,
+no recording, schema integrator request open. Updated
+[[entities/envirothon-field-plan]] and [[index]].
+(source: raw/envirothon-current-oral/2026-12-27-chunk1-snapshot.md)
