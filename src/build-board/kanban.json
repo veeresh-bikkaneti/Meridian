@@ -5406,12 +5406,12 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
-      "prs": [],
+      "prs": ["https://github.com/veeresh-bikkaneti/Meridian/pull/978"],
       "issues": [],
       "branches": [
         "range/envirothon-range-beta"
       ],
-      "evidence": "Dark Range station on range/envirothon-range-beta: 70 records, 7 lessons, 70 plates, film scripts only (motion owed), narration falls back to a local US voice. released stays false. educatorVerdict stays UNVERIFIED.",
+      "evidence": "Dark Range station on range/envirothon-range-beta: 70 records, 7 lessons, 70 plates, film scripts only (motion owed), narration falls back to a local US voice. released stays false. educatorVerdict stays UNVERIFIED. Draft PR https://github.com/veeresh-bikkaneti/Meridian/pull/978.",
       "v1": {
         "index": 94,
         "id": "envirothon-prompt-05-range",

@@ -170,5 +170,5 @@ and [[index]].
 
 ## [2026-12-27] ingest | Range station
 
-Added the Range station snapshot and the entity page [[entities/range-station]]. The station is dark, with 7 lessons and 70 records. Films are still owed. (source: raw/envirothon-range/README.md)
+Added the Range station snapshot and the entity page [[entities/range-station]]. The station is dark, with 7 lessons and 70 records. Films are still owed. Draft PR 978 is open and unmerged. (source: raw/envirothon-range/README.md)
 
