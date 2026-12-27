@@ -5348,7 +5348,12 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Dark released:false; beta waiver; third-party review + owner word before any flip.",
-      "prs": [],
+      "prs": [
+        {
+          "num": 977,
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/977"
+        }
+      ],
       "issues": [],
       "branches": [
         {
@@ -5356,7 +5361,7 @@
           "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/opera/envirothon-forest-beta"
         }
       ],
-      "evidence": "Forest beta built dark: 70 records, 7 teach-first lessons, plates, flows, narration; educator packet under beta waiver; R13 test decision owed; draft PR, not merged.",
+      "evidence": "Forest beta built dark: 70 records, 7 teach-first lessons, plates, flows, narration; educator packet under beta waiver; R13 approved and cured on draft PR #977, awaiting Chunk 2 review; not merged.",
       "v1": {
         "index": 92,
         "id": "envirothon-prompt-03-forest",

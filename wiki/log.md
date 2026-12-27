@@ -169,3 +169,4 @@ and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md)
 
 - 2026-12-27 — Added [[envirothon-forest]] entity for the Forest beta build (FW-11.3).
+- 2026-12-27 — [[envirothon-forest]] R13 cure on draft PR #977: records.test.ts updated to 70 records / bands 21-35-14, pair-guards opacity fixed; still dark, awaiting Chunk 2 review.

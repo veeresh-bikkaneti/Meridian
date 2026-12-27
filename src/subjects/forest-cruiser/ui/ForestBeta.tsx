@@ -145,7 +145,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           {prose.flow.map((f, i) => <span key={f.title} className={i <= step ? "forest-dot forest-dot-on" : "forest-dot"}>🌳</span>)}
         </div>
         <p>Step {step + 1} of {prose.flow.length}: {prose.flow[step]!.caption}</p>
-        <ol className="forest-sr">{prose.flow.map((f) => <li key={f.title}>{f.title}: {f.caption}</li>)}</ol>
+        <ol className="sr-only">{prose.flow.map((f) => <li key={f.title}>{f.title}: {f.caption}</li>)}</ol>
         <div className="forest-controls">
           <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Previous</button>
           <button type="button" disabled={step >= prose.flow.length - 1} onClick={() => setStep(step + 1)}>Next</button>

@@ -1,13 +1,12 @@
 .forest-beta{background:linear-gradient(180deg,#fff8e1,#e8f5e9);color:#1b3a24;border:3px solid #2e7d32;border-radius:20px;padding:16px;margin:12px 0;font-size:1rem;line-height:1.5}
 .forest-beta button,.forest-beta select{min-height:44px;min-width:44px;border-radius:999px;border:2px solid #2e7d32;background:#fff;color:#1b3a24;padding:8px 14px;font-weight:700;cursor:pointer}
 .forest-beta button:focus-visible,.forest-beta select:focus-visible{outline:4px solid #f9a825;outline-offset:2px}
-.forest-beta button:disabled{opacity:.45;cursor:not-allowed}
+.forest-beta button:disabled{opacity:1;background:#e8f5e9;border-style:dashed;color:#4a6350;cursor:not-allowed}
 .forest-topics,.forest-controls,.forest-narration{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .forest-speaking{background:#fff59d;text-decoration:underline;text-decoration-thickness:3px;border-radius:8px;padding:4px}
 .forest-flow{background:#f1f8e9;border:2px dashed #66bb6a;border-radius:16px;padding:12px}
 .forest-flow-track{display:flex;gap:10px;font-size:1.6rem}
-.forest-dot{opacity:.3;transition:transform .4s,opacity .4s}
-.forest-dot-on{opacity:1;transform:scale(1.25)}
-.forest-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.forest-dot{opacity:1;filter:grayscale(1);transition:transform .4s,filter .4s}
+.forest-dot-on{opacity:1;filter:none;transform:scale(1.25)}
 @media (prefers-reduced-motion:reduce){.forest-dot{transition:none;transform:none}}
 @media (max-width:480px){.forest-beta{padding:12px}.forest-beta button{flex:1 1 auto}}

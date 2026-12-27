@@ -16,7 +16,8 @@ Spacing and Plots, Basal Area and Volume, Fire and Stewardship),
   human review pending later.
 - Status: dark, `released: false` on the station and every record.
 - Open integrator items: shared lesson-film player, pre-generated
-  narration audio, R13 records.test.ts inventory decision.
+  narration audio. R13 inventory assertions updated to the
+  70-record shape after rock approval (2026-12-27).
 
 Sources: `src/subjects/forest-cruiser/EDUCATOR-PACKET.md`,
 `src/subjects/forest-cruiser/SOURCES.md`,
