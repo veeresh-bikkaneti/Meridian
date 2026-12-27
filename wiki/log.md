@@ -186,4 +186,8 @@ FW-11.4 in review with the parent rollup back in progress,
 and the approved records-test update to the 70-record beta
 shape. Station stays dark; films and human educator sign-off
 still owed.
+
+## [2026-12-27] ingest | Wildlife R13 inventory update
+
+Owner approved updating the stale 14-record inventory assertions to the 70-record beta (bands 28/35/7, structured provenance); board card corrected to FW-11.4 In review. Station remains dark; films still missing.
 (source: raw/envirothon-wildlife/BETA-NOTE.md)
