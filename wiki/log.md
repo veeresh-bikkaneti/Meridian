@@ -178,3 +178,7 @@ Storybook texture/pH plates + bespoke pH plate (10-80KB), gameplay
 progression enforced, flipped-harness black-box spec; films remain
 pending honestly. Updated [[entities/envirothon-soil]].
 (source: raw/envirothon-soil/soil-beta-snapshot.md)
+
+## [2026-12-27] update | Soil pilot film segment
+
+Formation-horizons pilot segment (24s true motion, narration, VTT) + card loop shipped dark on #975; full films pending. Updated [[entities/envirothon-soil]]. (source: raw/envirothon-soil/soil-beta-snapshot.md)
