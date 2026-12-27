@@ -178,3 +178,49 @@
 - [ ] Captions speaker-labelled (`DR. MARA:` / `KAI:`) and diffed word-for-word against this file
 - [ ] Exactly 3 term cards per film, each term also spoken; 2 pause prompts per film with freeze + silence
 - [ ] Facts re-checked against cited USGS/EPA/USDA sources at generation time; no copied text, images, or music
+
+---
+
+## Film 7 — Streams, Wetlands and Groundwater (lesson 2 slot: streams-wetlands-groundwater)
+**Terms shown + spoken (3):** base flow · water table · stream order
+**Visual arc:** Rainwater Basin wetland at dawn → creek riffle and pool → well cross-section → two headwaters joining.
+**[0–7s HOOK]** *Mist over a shallow wetland; birds lift off.*
+> **KAI:** "It has not rained for weeks. Why is the creek still flowing?"
+**[7–25s STORY]** *Dr. Mara points from wetland to creek bank, mouths closed.*
+> **DR. MARA:** "Wetlands store floodwater and release it slowly. Underground, the water table is the top of the saturated zone, and groundwater leaking into the creek between rains is base flow."
+**[25–60s DEMO]** *Animated joins: two thin streams merge, then a thin stream meets a wider one.*
+> **DR. MARA:** "Stream order counts joins. A headwater is order one. Two order-one streams make order two. An order-one joining an order-two stays order two — the higher number wins."
+> ⏸ **PAUSE & PREDICT:** "Two order-two streams join. What order is the stream below?"
+**[60–90s RECAP]** *Wetland, creek and well in one frame.*
+> **KAI:** "Wetlands hold water, groundwater feeds the creek, and order counts the joins."
+**Sources:** EPA wetlands; USGS groundwater definitions. Original script.
+
+## Film 8 — Fish and Aquatic Habitat (lesson 5 slot: fish-aquatic-habitat)
+**Terms shown + spoken (3):** refugia · connectivity · lithophilic
+**Visual arc:** weedy backwater bass → guarded catfish nest → great-river sturgeon → cold trout raceway → dam.
+**[0–7s HOOK]** *A bass bursts from weed cover at a lure-free ripple.*
+> **KAI:** "Every fish here picked a different home. Why?"
+**[7–25s STORY]**
+> **DR. MARA:** "Habitat is the address plus the groceries. Bass ambush from weeds, bluegill use quiet ponds, and a male channel catfish guards eggs in a bottom cavity."
+**[25–60s DEMO]** *Pool, gravel riffle, then a dam wall across the channel.*
+> **DR. MARA:** "Deep pools are refugia in low flow. Lithophilic fish spawn on gravel. Connectivity is the open path between them — a dam can block spawning trips and strand drifting larvae."
+> ⏸ **PAUSE & RECORD:** "Name one refuge and one barrier in this scene."
+**[60–90s RECAP]**
+> **KAI:** "Right home, open path, safe refuge — that is fish habitat."
+**Sources:** USFWS species fact sheets cited in the packet. Original script.
+
+## Film 9 — Monitoring, Policy and Stewardship (lesson 7 slot: monitoring-policy-stewardship)
+**Terms shown + spoken (3):** impaired waters · TMDL · designated use
+**Visual arc:** probe and kick net → report card → load budget scale → buffer planting.
+**[0–7s HOOK]** *A probe beeps; the tray beside it is full of tolerant snails.*
+> **KAI:** "The water looks clear. Can it still be in trouble?"
+**[7–25s STORY]**
+> **DR. MARA:** "Yes. We judge a creek by its designated uses — swimming, farm supply, healthy aquatic life. Waters not meeting standards join the impaired waters list."
+**[25–60s DEMO]** *A balance scale: pollutant load on one side, creek capacity on the other.*
+> **DR. MARA:** "A TMDL is the maximum pollutant load the water can receive and still meet its goals, split into allocations. Permits, buffers and detention basins cut the load."
+> ⏸ **PAUSE & PREDICT:** "Which cut helps most here: a buffer, a permit limit, or both?"
+**[60–90s RECAP]**
+> **KAI:** "Measure, list, budget, act — then measure again."
+**Sources:** Nebraska DWEE impaired waters and TMDLs; EPA NPDES basics. Original script.
+
+**Film status:** 9 scripts cover 7 lesson slots (lessons 6-7 also reuse the Ogallala and nonpoint scripts as supporting scenes). No motion film is rendered yet; every slot falls back honestly to the illustrated lesson. Generation needs script approval; captions must match final audio word for word, speaker-labelled DR. MARA / KAI, mouths closed, voice gender and age matching each character.

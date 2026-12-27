@@ -196,6 +196,134 @@
   - Explorer: rain leaves land by evapotranspiration (evaporation plus plant transpiration), by streamflow, or into storage. A water budget balances those fluxes: what comes in must leave or be stored. Condensation is vapour turning back to liquid droplets.
   - Field and master: soil that is already saturated sheds rain like a wet sponge, while dry sandy soil, as in the Sand Hills, soaks rain in. Comparing watershed areas only makes sense when the outlet is the same; note any outlet change before comparing reports.
 
+### water-watershed:watersheds:1
+
+Options: All land that drains rainfall and streams to that gauge point | Only land within 1 km of the gauge | Only land that is currently wet | Only land owned by the same county, wherever its rain drains to
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:watersheds:1 / beginner / 10-18 |
+| Plate | watershed-aerial.webp · alt: Fields and hills around a creek gauge · 78640 bytes |
+| Question + choices | A Nebraska creek gauge is the chosen outlet. Which land belongs to that creek's watershed? Choices: All land that drains rainfall and streams to that gauge point | Only land within 1 km of the gauge | Only land that is currently wet | Only land owned by the same county, wherever its rain drains to |
+| Answer + why-feedback | All land that drains rainfall and streams to that gauge point — A watershed is defined by drainage to a common outlet; changing the outlet changes the area. |
+| Taught concepts | watershed, outlet, drainage-area |
+| Official source | USGS, watersheds and drainage basins, https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins |
+| ID/measurement? | no |
+| contentHash | e3c15ca1fd9cbdabe64d14cfb4c225153a1ebe63bbc775016e22668e625c067f |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:watersheds:2
+
+Options: Condensation | Evapotranspiration | Infiltration | Precipitation
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:watersheds:2 / beginner / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | Water leaves a cornfield both by evaporation from soil and by plant transpiration. The combined flux is called: Choices: Condensation | Evapotranspiration | Infiltration | Precipitation |
+| Answer + why-feedback | Evapotranspiration — USGS describes evapotranspiration as the main way water moves from land surface to atmosphere. |
+| Taught concepts | evapotranspiration, water-cycle-fluxes |
+| Official source | USGS, water cycle, https://www.usgs.gov/water-science-school/water-cycle |
+| ID/measurement? | no |
+| contentHash | e3cffefa9ac5f1c59f3557531b588e4e6043b84af794ea6e807108023441b3b8 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:watersheds:3
+
+Options: Evaporation | Runoff | Condensation | Recharge
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:watersheds:3 / beginner / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | On a cool morning, invisible water vapour in air forms tiny liquid cloud droplets. This is: Choices: Evaporation | Runoff | Condensation | Recharge |
+| Answer + why-feedback | Condensation — Condensation is vapour turning to liquid; evaporation is the reverse. |
+| Taught concepts | condensation, phase-change |
+| Official source | USGS, water science glossary, https://www.usgs.gov/water-science-school/science/water-science-glossary |
+| ID/measurement? | no |
+| contentHash | 93ae92506850ce7b25cd193895fa8a7450522455ea939fb917b7e8bdd7b2a7c9 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:watersheds:4
+
+Options: Watersheds cannot nest, so a tributary area can never sit inside a river area | County lines define both | Groundwater ignores outlets | Smaller watersheds drain into larger ones along the way
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:watersheds:4 / explorer / 10-18 |
+| Plate | platte-river.webp · alt: A small valley inside a great river valley · 76736 bytes |
+| Question + choices | Why can a small tributary watershed also be part of the much larger Platte River watershed? Choices: Watersheds cannot nest, so a tributary area can never sit inside a river area | County lines define both | Groundwater ignores outlets | Smaller watersheds drain into larger ones along the way |
+| Answer + why-feedback | Smaller watersheds drain into larger ones along the way — USGS: larger watersheds contain many smaller watersheds; it depends on the outflow point. |
+| Taught concepts | nested-watersheds, scale |
+| Official source | USGS, watersheds and drainage basins, https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins |
+| ID/measurement? | no |
+| contentHash | b2b1618357b5a428fd39ffa8b841126b83122487b48e816a8b51465c2ded64d0 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:watersheds:5
+
+Options: +5 cm | -5 cm | 0 cm | +18 cm
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:watersheds:5 / explorer / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | Annual water budget: precipitation 60 cm, evapotranspiration 42 cm, streamflow out 13 cm. Assuming no other fluxes, storage change is: Choices: +5 cm | -5 cm | 0 cm | +18 cm |
+| Answer + why-feedback | +5 cm — 60 = 42 + 13 + Δstorage, so Δstorage = +5 cm. A water budget relates inflow to evaporation, recharge and streamflow out. |
+| Taught concepts | water-budget, storage, mass-balance |
+| Official source | USGS, watersheds and drainage basins, https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins |
+| ID/measurement? | yes (2 reviewers) |
+| contentHash | c733cc72a10558c2c8e64182545c3f94830e27022a4a43bf22b5a1ff0e14b284 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:watersheds:6
+
+Options: B, dry soil repels all water | A, saturated soil can absorb little more, like a wet sponge | Equal, antecedent moisture never matters because storm size alone sets runoff | A, because saturation increases infiltration
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:watersheds:6 / field-ready / 10-18 |
+| Plate | runoff-rain.webp · alt: Two grass plots under one storm · 79838 bytes |
+| Question + choices | Two identical grass plots get the same storm. Plot A had rain yesterday and its soil is saturated; Plot B was dry. Which produces more surface runoff, and why? Choices: B, dry soil repels all water | A, saturated soil can absorb little more, like a wet sponge | Equal, antecedent moisture never matters because storm size alone sets runoff | A, because saturation increases infiltration |
+| Answer + why-feedback | A, saturated soil can absorb little more, like a wet sponge — USGS uses the wet-sponge analogy: saturated soil cannot absorb much more, so more rainfall becomes runoff. Distinct from existing hard-vs-grass item. |
+| Taught concepts | antecedent-moisture, saturation, runoff |
+| Official source | USGS, watersheds and drainage basins, https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins |
+| ID/measurement? | no |
+| contentHash | 9a49ac0f11ef5f6d12222b19ff75122cdf4067d2591ec380f6fa48769c6e2456 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:watersheds:7
+
+Options: Precipitation never falls there | The water table is always at the surface | Sandy soil readily infiltrates precipitation | Streams are all lined with clay
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:watersheds:7 / field-ready / 10-18 |
+| Plate | sandhills-lake.webp · alt: Rolling sand hills after rain · 71964 bytes |
+| Question + choices | In Nebraska's Sand Hills, runoff rarely occurs mainly because: Choices: Precipitation never falls there | The water table is always at the surface | Sandy soil readily infiltrates precipitation | Streams are all lined with clay |
+| Answer + why-feedback | Sandy soil readily infiltrates precipitation — UNL Extension: Sand Hills runoff rarely occurs because precipitation readily infiltrates sandy soil. |
+| Taught concepts | infiltration, sand-hills, soil-texture |
+| Official source | University of Nebraska Extension, view, https://extensionpubs.unl.edu/publication/g2150/na/html/view |
+| ID/measurement? | yes (2 reviewers) |
+| contentHash | 5fe3e4a5f502bb0122049f7fa178bef9a2479844cf33bc951d821d6a62405080 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:watersheds:8
+
+Options: Areas must match; any difference is measurement error in the mapping method | Area should decrease downstream | Watershed area is fixed by the river name | Area grows downstream; reports differ unless the outlet change is noted
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:watersheds:8 / master / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | A team moves its study outlet from a tributary mouth to a point 20 km downstream on the main river, then compares 'watershed area' with last year's report. The sound conclusion is: Choices: Areas must match; any difference is measurement error in the mapping method | Area should decrease downstream | Watershed area is fixed by the river name | Area grows downstream; reports differ unless the outlet change is noted |
+| Answer + why-feedback | Area grows downstream; reports differ unless the outlet change is noted — Watershed area is outlet-dependent. Comparing areas across different outlets without disclosure is a methods error. |
+| Taught concepts | outlet-dependence, comparability, methods |
+| Official source | USGS, watersheds and drainage basins, https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins |
+| ID/measurement? | no |
+| contentHash | bd8f8be25d54a475c9818a17382cf5107a8145b463809d6e8f471a911f2ecadb |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
 ### water-watershed:watershed:divide
 
 | Field | Value |
@@ -238,118 +366,6 @@
 | contentHash | 204964f386859a41e6a3e75c32890608b1724710eef461fd6a98a32f6c927ca4 |
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
-### water-watershed:watersheds:1
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:watersheds:1 / beginner / 10-18 |
-| Plate | watershed-aerial.webp · alt: Fields and hills around a creek gauge · 78640 bytes |
-| Question + choices | A Nebraska creek gauge is the chosen outlet. Which land belongs to that creek's watershed? Choices: All land that drains rainfall and streams to that gauge point | Only land within 1 km of the gauge | Only land that is currently wet | Only land owned by the same county, wherever its rain drains to |
-| Answer + why-feedback | All land that drains rainfall and streams to that gauge point — A watershed is defined by drainage to a common outlet; changing the outlet changes the area. |
-| Taught concepts | watershed, outlet, drainage-area |
-| Official source | USGS, watersheds and drainage basins, https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins |
-| ID/measurement? | no |
-| contentHash | e3c15ca1fd9cbdabe64d14cfb4c225153a1ebe63bbc775016e22668e625c067f |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:watersheds:2
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:watersheds:2 / beginner / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | Water leaves a cornfield both by evaporation from soil and by plant transpiration. The combined flux is called: Choices: Condensation | Evapotranspiration | Infiltration | Precipitation |
-| Answer + why-feedback | Evapotranspiration — USGS describes evapotranspiration as the main way water moves from land surface to atmosphere. |
-| Taught concepts | evapotranspiration, water-cycle-fluxes |
-| Official source | USGS, water cycle, https://www.usgs.gov/water-science-school/water-cycle |
-| ID/measurement? | no |
-| contentHash | e3cffefa9ac5f1c59f3557531b588e4e6043b84af794ea6e807108023441b3b8 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:watersheds:3
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:watersheds:3 / beginner / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | On a cool morning, invisible water vapour in air forms tiny liquid cloud droplets. This is: Choices: Evaporation | Runoff | Condensation | Recharge |
-| Answer + why-feedback | Condensation — Condensation is vapour turning to liquid; evaporation is the reverse. |
-| Taught concepts | condensation, phase-change |
-| Official source | USGS, water science glossary, https://www.usgs.gov/water-science-school/science/water-science-glossary |
-| ID/measurement? | no |
-| contentHash | 93ae92506850ce7b25cd193895fa8a7450522455ea939fb917b7e8bdd7b2a7c9 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:watersheds:4
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:watersheds:4 / explorer / 10-18 |
-| Plate | platte-river.webp · alt: A small valley inside a great river valley · 76736 bytes |
-| Question + choices | Why can a small tributary watershed also be part of the much larger Platte River watershed? Choices: Watersheds cannot nest, so a tributary area can never sit inside a river area | County lines define both | Groundwater ignores outlets | Smaller watersheds drain into larger ones along the way |
-| Answer + why-feedback | Smaller watersheds drain into larger ones along the way — USGS: larger watersheds contain many smaller watersheds; it depends on the outflow point. |
-| Taught concepts | nested-watersheds, scale |
-| Official source | USGS, watersheds and drainage basins, https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins |
-| ID/measurement? | no |
-| contentHash | b2b1618357b5a428fd39ffa8b841126b83122487b48e816a8b51465c2ded64d0 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:watersheds:5
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:watersheds:5 / explorer / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | Annual water budget: precipitation 60 cm, evapotranspiration 42 cm, streamflow out 13 cm. Assuming no other fluxes, storage change is: Choices: +5 cm | -5 cm | 0 cm | +18 cm |
-| Answer + why-feedback | +5 cm — 60 = 42 + 13 + Δstorage, so Δstorage = +5 cm. A water budget relates inflow to evaporation, recharge and streamflow out. |
-| Taught concepts | water-budget, storage, mass-balance |
-| Official source | USGS, watersheds and drainage basins, https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins |
-| ID/measurement? | yes (2 reviewers) |
-| contentHash | c733cc72a10558c2c8e64182545c3f94830e27022a4a43bf22b5a1ff0e14b284 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:watersheds:6
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:watersheds:6 / field-ready / 10-18 |
-| Plate | runoff-rain.webp · alt: Two grass plots under one storm · 79838 bytes |
-| Question + choices | Two identical grass plots get the same storm. Plot A had rain yesterday and its soil is saturated; Plot B was dry. Which produces more surface runoff, and why? Choices: B, dry soil repels all water | A, saturated soil can absorb little more, like a wet sponge | Equal, antecedent moisture never matters because storm size alone sets runoff | A, because saturation increases infiltration |
-| Answer + why-feedback | A, saturated soil can absorb little more, like a wet sponge — USGS uses the wet-sponge analogy: saturated soil cannot absorb much more, so more rainfall becomes runoff. Distinct from existing hard-vs-grass item. |
-| Taught concepts | antecedent-moisture, saturation, runoff |
-| Official source | USGS, watersheds and drainage basins, https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins |
-| ID/measurement? | no |
-| contentHash | 9a49ac0f11ef5f6d12222b19ff75122cdf4067d2591ec380f6fa48769c6e2456 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:watersheds:7
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:watersheds:7 / field-ready / 10-18 |
-| Plate | sandhills-lake.webp · alt: Rolling sand hills after rain · 71964 bytes |
-| Question + choices | In Nebraska's Sand Hills, runoff rarely occurs mainly because: Choices: Precipitation never falls there | The water table is always at the surface | Sandy soil readily infiltrates precipitation | Streams are all lined with clay |
-| Answer + why-feedback | Sandy soil readily infiltrates precipitation — UNL Extension: Sand Hills runoff rarely occurs because precipitation readily infiltrates sandy soil. |
-| Taught concepts | infiltration, sand-hills, soil-texture |
-| Official source | University of Nebraska Extension, view, https://extensionpubs.unl.edu/publication/g2150/na/html/view |
-| ID/measurement? | yes (2 reviewers) |
-| contentHash | 5fe3e4a5f502bb0122049f7fa178bef9a2479844cf33bc951d821d6a62405080 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:watersheds:8
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:watersheds:8 / master / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | A team moves its study outlet from a tributary mouth to a point 20 km downstream on the main river, then compares 'watershed area' with last year's report. The sound conclusion is: Choices: Areas must match; any difference is measurement error in the mapping method | Area should decrease downstream | Watershed area is fixed by the river name | Area grows downstream; reports differ unless the outlet change is noted |
-| Answer + why-feedback | Area grows downstream; reports differ unless the outlet change is noted — Watershed area is outlet-dependent. Comparing areas across different outlets without disclosure is a methods error. |
-| Taught concepts | outlet-dependence, comparability, methods |
-| Official source | USGS, watersheds and drainage basins, https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins |
-| ID/measurement? | no |
-| contentHash | bd8f8be25d54a475c9818a17382cf5107a8145b463809d6e8f471a911f2ecadb |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
 ## Topic: water:streams-wetlands — Streams, wetlands, groundwater
 
 - Lesson: water-lesson-2 · tier counts beginner 4 · explorer 3 · field-ready 3 · master 1
@@ -357,11 +373,139 @@
 - Vocabulary: base flow — groundwater feeding a stream between rains; hydric soil — soil formed under wet conditions; embeddedness — stones buried by fine sediment
 - Guided practice worked example: Worked example: Sort field photos into wetland, riffle, pool and well scenes, then explain what each does for floodwater and base flow; feedback explains why. Revisitable mid-quiz without losing progress.
 - Guided practice try with hints: Now you try, with hints if you want them: Sort field photos into wetland, riffle, pool and well scenes, then explain what each does for floodwater and base flow; feedback explains why. Revisitable mid-quiz without losing progress.
-- Film: slot watershed-drop-journey, status unavailable (script in film/SCRIPTS.md; illustrated lesson fallback; no slideshow claimed as film)
+- Film: slot streams-wetlands-groundwater, status unavailable (script in film/SCRIPTS.md; illustrated lesson fallback; no slideshow claimed as film)
 - Lesson script (teach prose):
   - Beginner: wetlands act as natural sponges, storing floodwater and releasing it slowly. Streams keep flowing between rains because groundwater discharges into them as base flow.
   - Explorer: the water table is the top of the saturated zone in an unconfined aquifer. An aquifer squeezed between impermeable layers is confined, and its water rises in a well under pressure. Nebraska's Rainwater Basin holds shallow wetlands where migrating birds rest and feed.
   - Field and master: riffles are shallow, fast and oxygenated over coarse beds; pools are deeper, slower refuges, and the sequence supports diverse life. Cobbles buried in silt (embeddedness) lose shelter space. A wetland site is recognised by wetland hydrology, hydric soils and hydrophytic vegetation together. Stream order counts how streams join: a headwater with no tributaries is order 1; when two streams of the same order join, the stream below is the next order; when different orders join, the stream keeps the higher order. So two order-1 streams make order 2, but an order-1 joining an order-2 stays order 2.
+
+### water-watershed:streams-wetlands:1
+
+Options: Natural sponges that store floodwater and slow its release | Pipes that speed floodwater downstream through a straightened channel | Barriers that stop all groundwater flow | Sources of precipitation
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:streams-wetlands:1 / beginner / 10-18 |
+| Plate | detention-wetland.webp · alt: A marsh beside a flooding creek · 75854 bytes |
+| Question + choices | A wetland beside a Nebraska creek fills during a flood and releases water slowly afterward. This best shows wetlands acting as: Choices: Natural sponges that store floodwater and slow its release | Pipes that speed floodwater downstream through a straightened channel | Barriers that stop all groundwater flow | Sources of precipitation |
+| Answer + why-feedback | Natural sponges that store floodwater and slow its release — EPA: wetlands trap and slowly release surface water, rain, snowmelt, groundwater and flood waters, lowering flood heights. |
+| Taught concepts | wetland-functions, flood-storage |
+| Official source | EPA, why are wetlands important, https://www.epa.gov/wetlands/why-are-wetlands-important |
+| ID/measurement? | no |
+| contentHash | 0230d49b1e759606cc85b9b868dd30cbb17f400f1bee2cef157ab5bd6ff95b6c |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:streams-wetlands:2
+
+Options: Peak flow | Base flow | Sheet flow only | Condensation
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:streams-wetlands:2 / beginner / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | A stream keeps flowing weeks after the last rain, with no direct runoff. That sustained flow, largely from groundwater discharge, is: Choices: Peak flow | Base flow | Sheet flow only | Condensation |
+| Answer + why-feedback | Base flow — USGS glossary: base flow is sustained streamflow in absence of direct runoff, largely groundwater discharge. |
+| Taught concepts | base-flow, groundwater-discharge |
+| Official source | USGS, definitions, https://md.water.usgs.gov/groundwater/definitions.html |
+| ID/measurement? | no |
+| contentHash | d6e5b6eb76f25661c814ddd8914de90fbc11a6aa2417f7cd0cb8901e2cda664d |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:streams-wetlands:3
+
+Options: A layer of impermeable clay | The surface of a reservoir held behind a dam on the creek | The top of the saturated zone in an unconfined aquifer | The depth of a well casing
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:streams-wetlands:3 / beginner / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | The water table is: Choices: A layer of impermeable clay | The surface of a reservoir held behind a dam on the creek | The top of the saturated zone in an unconfined aquifer | The depth of a well casing |
+| Answer + why-feedback | The top of the saturated zone in an unconfined aquifer — In an unconfined aquifer the upper water surface (water table) is at atmospheric pressure and can rise and fall. |
+| Taught concepts | water-table, unconfined-aquifer, saturated-zone |
+| Official source | USGS, definitions, https://md.water.usgs.gov/groundwater/definitions.html |
+| ID/measurement? | no |
+| contentHash | 0686aac2170a578c172e83c84fe72f050ed7468792e39b598900a07ac82891ca |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:streams-wetlands:4
+
+Options: Unconfined | A wetland | Perched precipitation | Confined (under pressure)
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:streams-wetlands:4 / explorer / 10-18 |
+| Plate | groundwater-well.webp · alt: A well through tight rock layers · 73762 bytes |
+| Question + choices | A well taps an aquifer sandwiched between impermeable layers; water rises in the well above the top of the aquifer. The aquifer is: Choices: Unconfined | A wetland | Perched precipitation | Confined (under pressure) |
+| Answer + why-feedback | Confined (under pressure) — USGS definition of confined aquifer: impermeable layers above/below, under pressure, water rises above aquifer top when penetrated. |
+| Taught concepts | confined-aquifer, artesian-pressure |
+| Official source | USGS, definitions, https://md.water.usgs.gov/groundwater/definitions.html |
+| ID/measurement? | no |
+| contentHash | 09aea06c7f5cbe112d7bbaa66349657b4e4c5cd07ccc1e68cc692aabedd385c6 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:streams-wetlands:5
+
+Options: Shallow basins where migrating birds rest and feed | Deep mountain lakes fed by snowmelt high above the plains | Tidal marshes | Irrigation canals
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:streams-wetlands:5 / explorer / 10-18 |
+| Plate | wetland-rainwater-basin.webp · alt: Shallow basins on the spring plains · 65094 bytes |
+| Question + choices | South-central Nebraska's Rainwater Basin wetlands are best described as: Choices: Shallow basins where migrating birds rest and feed | Deep mountain lakes fed by snowmelt high above the plains | Tidal marshes | Irrigation canals |
+| Answer + why-feedback | Shallow basins where migrating birds rest and feed — USFWS: Rainwater Basin is a complex of shallow wetland basins used by millions of birds in spring/fall migration. |
+| Taught concepts | rainwater-basin, playa-like-wetlands, migration-stopover |
+| Official source | USFWS, about us, https://www.fws.gov/locations/rainwater-basin-wetland-management-district/about-us |
+| ID/measurement? | no |
+| contentHash | 17366725985a45fe591898626eba4faca06addd07cf37bd2e76a25694c33f57f |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:streams-wetlands:6
+
+Options: It makes habitat uniform | Riffles oxygenate coarse beds; pools shelter life at low flow | Pools always have higher dissolved oxygen than riffles at every hour | Riffles exist only in lakes
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:streams-wetlands:6 / field-ready / 10-18 |
+| Plate | riffle-pool.webp · alt: Fast shallows, then a deep bend · 71176 bytes |
+| Question + choices | A reach alternates shallow, fast, coarse-bed riffles with deeper, slower pools. Why does that sequence matter? Choices: It makes habitat uniform | Riffles oxygenate coarse beds; pools shelter life at low flow | Pools always have higher dissolved oxygen than riffles at every hour | Riffles exist only in lakes |
+| Answer + why-feedback | Riffles oxygenate coarse beds; pools shelter life at low flow — EPA CADDIS: most natural streams have riffle-pool sequences; pools are flow refugia, riffles turbulent and highly oxygenated. |
+| Taught concepts | riffle-pool, habitat-diversity, refugia |
+| Official source | EPA, physical habitat, https://www.epa.gov/caddis/physical-habitat |
+| ID/measurement? | no |
+| contentHash | f805ee5a07e6e811cae3f2ec5b9f5e937b5897ed400708ce3ef7100dee97b2b7 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:streams-wetlands:7
+
+Options: Condensation; more oxygen | Stratification; warmer water layers over colder water near the bed in summer | Embeddedness; buried cobbles leave less shelter and spawning space | Recharge; higher base flow
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:streams-wetlands:7 / field-ready / 10-18 |
+| Plate | stream-bank-erosion.webp · alt: Cobbles half-buried in silt · 71542 bytes |
+| Question + choices | Cobbles in a riffle are half-buried in sand and silt, with few open spaces between them. This condition and its main effect are: Choices: Condensation; more oxygen | Stratification; warmer water layers over colder water near the bed in summer | Embeddedness; buried cobbles leave less shelter and spawning space | Recharge; higher base flow |
+| Answer + why-feedback | Embeddedness; buried cobbles leave less shelter and spawning space — EPA habitat assessment: embeddedness = rocks covered/sunken into silt/sand/mud, decreasing available surface area. |
+| Taught concepts | embeddedness, sedimentation, substrate |
+| Official source | EPA, ch05b, https://archive.epa.gov/water/archive/web/html/ch05b.html |
+| ID/measurement? | no |
+| contentHash | 2ea317e2a86158be790453ac3f474bee175db781f750fd01bc07c86ccab0228f |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:streams-wetlands:8
+
+Options: Sand, gravel, bedrock | Nitrate, pH, turbidity readings from a single summer visit | Riffle, pool, run | Wetland hydrology, hydric soils, hydrophytic vegetation
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:streams-wetlands:8 / master / 10-18 |
+| Plate | wetland-cattails.webp · alt: A soggy site under survey · 74436 bytes |
+| Question + choices | Which trio is used to recognise a wetland site? Choices: Sand, gravel, bedrock | Nitrate, pH, turbidity readings from a single summer visit | Riffle, pool, run | Wetland hydrology, hydric soils, hydrophytic vegetation |
+| Answer + why-feedback | Wetland hydrology, hydric soils, hydrophytic vegetation — EPA: wetlands are characterised by hydrophytic vegetation, hydric soils and wetland hydrology (prolonged saturation). |
+| Taught concepts | wetland-delineation, hydric-soil, hydrophytes |
+| Official source | EPA, wetlands, https://www.epa.gov/wetlands |
+| ID/measurement? | no |
+| contentHash | 5cb06cc9515e5fd232cd6585f1c975fac27bd61e7cfe422d86ae70978476dcc5 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:stream-order:first
 
@@ -405,118 +549,6 @@
 | contentHash | 7602473e40017108d9161c4410b796bf92fc2908d28c50f2c95f14f0440f26a6 |
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
-### water-watershed:streams-wetlands:1
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:streams-wetlands:1 / beginner / 10-18 |
-| Plate | detention-wetland.webp · alt: A marsh beside a flooding creek · 75854 bytes |
-| Question + choices | A wetland beside a Nebraska creek fills during a flood and releases water slowly afterward. This best shows wetlands acting as: Choices: Natural sponges that store floodwater and slow its release | Pipes that speed floodwater downstream through a straightened channel | Barriers that stop all groundwater flow | Sources of precipitation |
-| Answer + why-feedback | Natural sponges that store floodwater and slow its release — EPA: wetlands trap and slowly release surface water, rain, snowmelt, groundwater and flood waters, lowering flood heights. |
-| Taught concepts | wetland-functions, flood-storage |
-| Official source | EPA, why are wetlands important, https://www.epa.gov/wetlands/why-are-wetlands-important |
-| ID/measurement? | no |
-| contentHash | 0230d49b1e759606cc85b9b868dd30cbb17f400f1bee2cef157ab5bd6ff95b6c |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:streams-wetlands:2
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:streams-wetlands:2 / beginner / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | A stream keeps flowing weeks after the last rain, with no direct runoff. That sustained flow, largely from groundwater discharge, is: Choices: Peak flow | Base flow | Sheet flow only | Condensation |
-| Answer + why-feedback | Base flow — USGS glossary: base flow is sustained streamflow in absence of direct runoff, largely groundwater discharge. |
-| Taught concepts | base-flow, groundwater-discharge |
-| Official source | USGS, definitions, https://md.water.usgs.gov/groundwater/definitions.html |
-| ID/measurement? | no |
-| contentHash | d6e5b6eb76f25661c814ddd8914de90fbc11a6aa2417f7cd0cb8901e2cda664d |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:streams-wetlands:3
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:streams-wetlands:3 / beginner / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | The water table is: Choices: A layer of impermeable clay | The surface of a reservoir held behind a dam on the creek | The top of the saturated zone in an unconfined aquifer | The depth of a well casing |
-| Answer + why-feedback | The top of the saturated zone in an unconfined aquifer — In an unconfined aquifer the upper water surface (water table) is at atmospheric pressure and can rise and fall. |
-| Taught concepts | water-table, unconfined-aquifer, saturated-zone |
-| Official source | USGS, definitions, https://md.water.usgs.gov/groundwater/definitions.html |
-| ID/measurement? | no |
-| contentHash | 0686aac2170a578c172e83c84fe72f050ed7468792e39b598900a07ac82891ca |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:streams-wetlands:4
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:streams-wetlands:4 / explorer / 10-18 |
-| Plate | groundwater-well.webp · alt: A well through tight rock layers · 73762 bytes |
-| Question + choices | A well taps an aquifer sandwiched between impermeable layers; water rises in the well above the top of the aquifer. The aquifer is: Choices: Unconfined | A wetland | Perched precipitation | Confined (under pressure) |
-| Answer + why-feedback | Confined (under pressure) — USGS definition of confined aquifer: impermeable layers above/below, under pressure, water rises above aquifer top when penetrated. |
-| Taught concepts | confined-aquifer, artesian-pressure |
-| Official source | USGS, definitions, https://md.water.usgs.gov/groundwater/definitions.html |
-| ID/measurement? | no |
-| contentHash | 09aea06c7f5cbe112d7bbaa66349657b4e4c5cd07ccc1e68cc692aabedd385c6 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:streams-wetlands:5
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:streams-wetlands:5 / explorer / 10-18 |
-| Plate | wetland-rainwater-basin.webp · alt: Shallow basins on the spring plains · 65094 bytes |
-| Question + choices | South-central Nebraska's Rainwater Basin wetlands are best described as: Choices: Shallow basins where migrating birds rest and feed | Deep mountain lakes fed by snowmelt high above the plains | Tidal marshes | Irrigation canals |
-| Answer + why-feedback | Shallow basins where migrating birds rest and feed — USFWS: Rainwater Basin is a complex of shallow wetland basins used by millions of birds in spring/fall migration. |
-| Taught concepts | rainwater-basin, playa-like-wetlands, migration-stopover |
-| Official source | USFWS, about us, https://www.fws.gov/locations/rainwater-basin-wetland-management-district/about-us |
-| ID/measurement? | no |
-| contentHash | 17366725985a45fe591898626eba4faca06addd07cf37bd2e76a25694c33f57f |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:streams-wetlands:6
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:streams-wetlands:6 / field-ready / 10-18 |
-| Plate | riffle-pool.webp · alt: Fast shallows, then a deep bend · 71176 bytes |
-| Question + choices | A reach alternates shallow, fast, coarse-bed riffles with deeper, slower pools. Why does that sequence matter? Choices: It makes habitat uniform | Riffles oxygenate coarse beds; pools shelter life at low flow | Pools always have higher dissolved oxygen than riffles at every hour | Riffles exist only in lakes |
-| Answer + why-feedback | Riffles oxygenate coarse beds; pools shelter life at low flow — EPA CADDIS: most natural streams have riffle-pool sequences; pools are flow refugia, riffles turbulent and highly oxygenated. |
-| Taught concepts | riffle-pool, habitat-diversity, refugia |
-| Official source | EPA, physical habitat, https://www.epa.gov/caddis/physical-habitat |
-| ID/measurement? | no |
-| contentHash | f805ee5a07e6e811cae3f2ec5b9f5e937b5897ed400708ce3ef7100dee97b2b7 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:streams-wetlands:7
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:streams-wetlands:7 / field-ready / 10-18 |
-| Plate | stream-bank-erosion.webp · alt: Cobbles half-buried in silt · 71542 bytes |
-| Question + choices | Cobbles in a riffle are half-buried in sand and silt, with few open spaces between them. This condition and its main effect are: Choices: Condensation; more oxygen | Stratification; warmer water layers over colder water near the bed in summer | Embeddedness; buried cobbles leave less shelter and spawning space | Recharge; higher base flow |
-| Answer + why-feedback | Embeddedness; buried cobbles leave less shelter and spawning space — EPA habitat assessment: embeddedness = rocks covered/sunken into silt/sand/mud, decreasing available surface area. |
-| Taught concepts | embeddedness, sedimentation, substrate |
-| Official source | EPA, ch05b, https://archive.epa.gov/water/archive/web/html/ch05b.html |
-| ID/measurement? | no |
-| contentHash | 2ea317e2a86158be790453ac3f474bee175db781f750fd01bc07c86ccab0228f |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:streams-wetlands:8
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:streams-wetlands:8 / master / 10-18 |
-| Plate | wetland-cattails.webp · alt: A soggy site under survey · 74436 bytes |
-| Question + choices | Which trio is used to recognise a wetland site? Choices: Sand, gravel, bedrock | Nitrate, pH, turbidity readings from a single summer visit | Riffle, pool, run | Wetland hydrology, hydric soils, hydrophytic vegetation |
-| Answer + why-feedback | Wetland hydrology, hydric soils, hydrophytic vegetation — EPA: wetlands are characterised by hydrophytic vegetation, hydric soils and wetland hydrology (prolonged saturation). |
-| Taught concepts | wetland-delineation, hydric-soil, hydrophytes |
-| Official source | EPA, wetlands, https://www.epa.gov/wetlands |
-| ID/measurement? | no |
-| contentHash | 5cb06cc9515e5fd232cd6585f1c975fac27bd61e7cfe422d86ae70978476dcc5 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
 ## Topic: water:quality — Water quality & chemistry
 
 - Lesson: water-lesson-3 · tier counts beginner 4 · explorer 4 · field-ready 2 · master 1
@@ -529,6 +561,134 @@
   - Beginner: cold water holds more dissolved oxygen than warm water. Nebraska water-quality standards keep pH between 6.5 and 9.0 for aquatic life, unless natural conditions push it outside that range, so a reading on the basic side can still be inside the range. Drinking-water limits, such as the nitrate MCL, protect people at the tap.
   - Explorer: percent saturation compares a reading with what water at that temperature can hold, so warm water can read supersaturated. Turbidity is judged against background levels upstream, not one universal number.
   - Field and master: photosynthesis raises oxygen and pH by day while respiration and decay pull them down at night, so dawn is the daily oxygen minimum. Phosphorus most often limits algal growth in freshwater lakes, and enrichment risks eutrophication. A drinking-water MCL is the wrong benchmark for stream ecology. Water with dissolved oxygen below about 2 mg/L is called hypoxic — too little oxygen for most aquatic life. The pH scale runs 0 to 14 with 7 neutral; below 7 is acidic and above 7 is alkaline, and each step is ten times the one before.
+
+### water-watershed:quality:1
+
+Options: Cold winter/spring water | Warm summer water | Water at boiling point | Salty warm water
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:quality:1 / beginner / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | All else equal, which water can hold more dissolved oxygen at saturation? Choices: Cold winter/spring water | Warm summer water | Water at boiling point | Salty warm water |
+| Answer + why-feedback | Cold winter/spring water — USGS: cold water can hold more dissolved oxygen than warm water; DO is inversely related to temperature. |
+| Taught concepts | do-solubility, temperature |
+| Official source | USGS, dissolved oxygen and water, https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water |
+| ID/measurement? | no |
+| contentHash | a73e4396bd5fe61ab665a1e8dba6bd4735bbdfa2c2f341ef026a7548e823ee45 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:quality:2
+
+Options: Acidic and below range | Alkaline but within the general range | Neutral | Above the general range
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:quality:2 / beginner / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | A creek reads pH 8.2. Using the general freshwater aquatic-life range 6.5–9.0 cited by EPA, this reading is: Choices: Acidic and below range | Alkaline but within the general range | Neutral | Above the general range |
+| Answer + why-feedback | Alkaline but within the general range — pH >7 is alkaline; 8.2 lies inside 6.5–9.0. Distinct from existing pH 5 item. |
+| Taught concepts | ph, alkaline, aquatic-life-range |
+| Official source | Nebraska DWEE, Title 117 water quality standards, https://dwee.nebraska.gov/sites/default/files/titles/Title%20117%20Effective%2006-24-2019.pdf |
+| ID/measurement? | no |
+| contentHash | 4088d4f3ce8e49e9698fecfdd58c3a4f486f320889d6ad93a91270737025f6b3 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:quality:3
+
+Options: Below the 10 mg/L MCL, so no action is needed for drinking at home today | Exactly at the MCL | Above the 10 mg/L MCL; alternative water/treatment should be sought | Unregulated because nitrate has no MCL
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:quality:3 / beginner / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | A private drinking-water well tests at 12 mg/L nitrate (as nitrogen). Compared with EPA's drinking-water MCL, it is: Choices: Below the 10 mg/L MCL, so no action is needed for drinking at home today | Exactly at the MCL | Above the 10 mg/L MCL; alternative water/treatment should be sought | Unregulated because nitrate has no MCL |
+| Answer + why-feedback | Above the 10 mg/L MCL; alternative water/treatment should be sought — EPA MCL/MCLG for nitrate (as N) = 10 mg/L, set to protect infants from blue-baby syndrome. Note: drinking-water standard, not a stream standard. |
+| Taught concepts | nitrate-mcl, drinking-water, methemoglobinemia |
+| Official source | EPA, national primary drinking water regulations, https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations |
+| ID/measurement? | no |
+| contentHash | f0707c583a8750f91497b858456c8006175076e090fa82b095cbe8260a27a645 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:quality:4
+
+Options: Hypoxic | About 50% saturated | Impossible to interpret without pH | Supersaturated relative to 30°C saturation
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:quality:4 / explorer / 10-18 |
+| Plate | probe-testing.webp · alt: A probe in warm dock water · 76746 bytes |
+| Question + choices | Saturation DO is about 11.3 mg/L at 10°C and about 7.6 mg/L at 30°C. A 30°C sample reading 9.0 mg/L is best described as: Choices: Hypoxic | About 50% saturated | Impossible to interpret without pH | Supersaturated relative to 30°C saturation |
+| Answer + why-feedback | Supersaturated relative to 30°C saturation — 9.0 > 7.6, so >100% saturation at that temperature (photosynthesis can supersaturate daytime water). Values are approximate, pressure-dependent. |
+| Taught concepts | percent-saturation, do, temperature-correction |
+| Official source | USGS, report, https://pubs.usgs.gov/of/1981/0408/report.pdf |
+| ID/measurement? | yes (2 reviewers) |
+| contentHash | 9d4518a77f309eac51217db534c92dcd4f491e63321d1319a91be4a9455d2e70 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:quality:5
+
+Options: A rise well above background needs checking against the standard | 70 NTU is safe everywhere because NTU has one universal limit for all waters | Turbidity fell | NTU measures nitrate
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:quality:5 / explorer / 10-18 |
+| Plate | turbidity-jar.webp · alt: Clear water above, cloudy below · 76998 bytes |
+| Question + choices | Background turbidity upstream is 40 NTU; below a work site it is 70 NTU. The most defensible interpretation is: Choices: A rise well above background needs checking against the standard | 70 NTU is safe everywhere because NTU has one universal limit for all waters | Turbidity fell | NTU measures nitrate |
+| Answer + why-feedback | A rise well above background needs checking against the standard — EPA examples express turbidity limits as increase over background (e.g. +5 NTU when background ≤50 NTU in one cited criterion), not one universal NTU. |
+| Taught concepts | turbidity, background, ntu |
+| Official source | EPA, 13a data analysis assessment kate pinkerton, https://www.epa.gov/sites/default/files/2021-03/documents/13a-data_analysis_assessment_kate_pinkerton.pdf |
+| ID/measurement? | yes (2 reviewers) |
+| contentHash | c99106990ff089dd84734333da0433a95c9f998b9a60b8339389fe69e3774155 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:quality:6
+
+Options: Groundwater recharge at noon | Photosynthesis by day, respiration and decay by night | Tides | Evaporation removing oxygen only at night while the pond cools down
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:quality:6 / field-ready / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | In a nutrient-rich pond, DO and pH climb by afternoon and fall before dawn. The main driver is: Choices: Groundwater recharge at noon | Photosynthesis by day, respiration and decay by night | Tides | Evaporation removing oxygen only at night while the pond cools down |
+| Answer + why-feedback | Photosynthesis by day, respiration and decay by night — EPA nutrient factsheet: algal photosynthesis/respiration drives diel DO and amplified daily pH variation; decay consumes oxygen. |
+| Taught concepts | diel-cycle, photosynthesis, respiration |
+| Official source | EPA, ZyPURL.cgi?Dockey=P1012SVJ.txt, https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1012SVJ.txt |
+| ID/measurement? | yes (2 reviewers) |
+| contentHash | 7f683c2fa64bd56e2915ee4a2358d1a2f9de6d5813fec6bfb6a44ccabeffceb4 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:quality:7
+
+Options: Sodium | Silica in all lakes | Phosphorus | Oxygen
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:quality:7 / field-ready / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | In many freshwater lakes, which nutrient most often limits algal growth, so controlling it is a key lever? Choices: Sodium | Silica in all lakes | Phosphorus | Oxygen |
+| Answer + why-feedback | Phosphorus — EPA National Lakes Assessment: in many lakes phosphorus is the limiting nutrient controlling pace of algal production. |
+| Taught concepts | limiting-nutrient, phosphorus, eutrophication |
+| Official source | EPA, should your lake be on a diet 2017 7%2918 22, https://www.epa.gov/system/files/documents/2022-07/should_your_lake_be_on_a_diet_2017_7%2918_22.pdf |
+| ID/measurement? | no |
+| contentHash | 1071ed33a1185ce4d7a0d46b78e7e66f79c7592bafb2b15ecd1ebe5c301a99db |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:quality:8
+
+Options: Safe because nitrate is below the 10 mg/L drinking MCL and DO is above hypoxic 2 mg/L | Hypoxic by definition | pH must be acidic | Warm, dawn-low oxygen and enrichment risk; wrong benchmark
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:quality:8 / master / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | Creek in August: 28°C, DO 5.5 mg/L at dawn, nitrate-N 8 mg/L. Best assessment? Choices: Safe because nitrate is below the 10 mg/L drinking MCL and DO is above hypoxic 2 mg/L | Hypoxic by definition | pH must be acidic | Warm, dawn-low oxygen and enrichment risk; wrong benchmark |
+| Answer + why-feedback | Warm, dawn-low oxygen and enrichment risk; wrong benchmark — Thresholds are context-specific: <2 mg/L defines hypoxia, but ecological stress and nutrient enrichment occur well above/below drinking-water lines. |
+| Taught concepts | threshold-context, dawn-minimum, enrichment |
+| Official source | USGS, dissolved oxygen and water, https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water |
+| ID/measurement? | no |
+| contentHash | c00e47f5950daea06588b234f40ca94f59f6684317c1c1fb05ebd48b668551e7 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:readings:cloudy
 
@@ -572,118 +732,6 @@
 | contentHash | 535ac51800d38282a2456be31fb1e9858706bb064d0b7d87869504fb527369a7 |
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
-### water-watershed:quality:1
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:quality:1 / beginner / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | All else equal, which water can hold more dissolved oxygen at saturation? Choices: Cold winter/spring water | Warm summer water | Water at boiling point | Salty warm water |
-| Answer + why-feedback | Cold winter/spring water — USGS: cold water can hold more dissolved oxygen than warm water; DO is inversely related to temperature. |
-| Taught concepts | do-solubility, temperature |
-| Official source | USGS, dissolved oxygen and water, https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water |
-| ID/measurement? | no |
-| contentHash | a73e4396bd5fe61ab665a1e8dba6bd4735bbdfa2c2f341ef026a7548e823ee45 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:quality:2
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:quality:2 / beginner / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | A creek reads pH 8.2. Using the general freshwater aquatic-life range 6.5–9.0 cited by EPA, this reading is: Choices: Acidic and below range | Alkaline but within the general range | Neutral | Above the general range |
-| Answer + why-feedback | Alkaline but within the general range — pH >7 is alkaline; 8.2 lies inside 6.5–9.0. Distinct from existing pH 5 item. |
-| Taught concepts | ph, alkaline, aquatic-life-range |
-| Official source | Nebraska DWEE, Title 117 water quality standards, https://dwee.nebraska.gov/sites/default/files/titles/Title%20117%20Effective%2006-24-2019.pdf |
-| ID/measurement? | no |
-| contentHash | 4088d4f3ce8e49e9698fecfdd58c3a4f486f320889d6ad93a91270737025f6b3 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:quality:3
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:quality:3 / beginner / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | A private drinking-water well tests at 12 mg/L nitrate (as nitrogen). Compared with EPA's drinking-water MCL, it is: Choices: Below the 10 mg/L MCL, so no action is needed for drinking at home today | Exactly at the MCL | Above the 10 mg/L MCL; alternative water/treatment should be sought | Unregulated because nitrate has no MCL |
-| Answer + why-feedback | Above the 10 mg/L MCL; alternative water/treatment should be sought — EPA MCL/MCLG for nitrate (as N) = 10 mg/L, set to protect infants from blue-baby syndrome. Note: drinking-water standard, not a stream standard. |
-| Taught concepts | nitrate-mcl, drinking-water, methemoglobinemia |
-| Official source | EPA, national primary drinking water regulations, https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations |
-| ID/measurement? | no |
-| contentHash | f0707c583a8750f91497b858456c8006175076e090fa82b095cbe8260a27a645 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:quality:4
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:quality:4 / explorer / 10-18 |
-| Plate | probe-testing.webp · alt: A probe in warm dock water · 76746 bytes |
-| Question + choices | Saturation DO is about 11.3 mg/L at 10°C and about 7.6 mg/L at 30°C. A 30°C sample reading 9.0 mg/L is best described as: Choices: Hypoxic | About 50% saturated | Impossible to interpret without pH | Supersaturated relative to 30°C saturation |
-| Answer + why-feedback | Supersaturated relative to 30°C saturation — 9.0 > 7.6, so >100% saturation at that temperature (photosynthesis can supersaturate daytime water). Values are approximate, pressure-dependent. |
-| Taught concepts | percent-saturation, do, temperature-correction |
-| Official source | USGS, report, https://pubs.usgs.gov/of/1981/0408/report.pdf |
-| ID/measurement? | yes (2 reviewers) |
-| contentHash | 9d4518a77f309eac51217db534c92dcd4f491e63321d1319a91be4a9455d2e70 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:quality:5
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:quality:5 / explorer / 10-18 |
-| Plate | turbidity-jar.webp · alt: Clear water above, cloudy below · 76998 bytes |
-| Question + choices | Background turbidity upstream is 40 NTU; below a work site it is 70 NTU. The most defensible interpretation is: Choices: A rise well above background needs checking against the standard | 70 NTU is safe everywhere because NTU has one universal limit for all waters | Turbidity fell | NTU measures nitrate |
-| Answer + why-feedback | A rise well above background needs checking against the standard — EPA examples express turbidity limits as increase over background (e.g. +5 NTU when background ≤50 NTU in one cited criterion), not one universal NTU. |
-| Taught concepts | turbidity, background, ntu |
-| Official source | EPA, 13a data analysis assessment kate pinkerton, https://www.epa.gov/sites/default/files/2021-03/documents/13a-data_analysis_assessment_kate_pinkerton.pdf |
-| ID/measurement? | yes (2 reviewers) |
-| contentHash | c99106990ff089dd84734333da0433a95c9f998b9a60b8339389fe69e3774155 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:quality:6
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:quality:6 / field-ready / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | In a nutrient-rich pond, DO and pH climb by afternoon and fall before dawn. The main driver is: Choices: Groundwater recharge at noon | Photosynthesis by day, respiration and decay by night | Tides | Evaporation removing oxygen only at night while the pond cools down |
-| Answer + why-feedback | Photosynthesis by day, respiration and decay by night — EPA nutrient factsheet: algal photosynthesis/respiration drives diel DO and amplified daily pH variation; decay consumes oxygen. |
-| Taught concepts | diel-cycle, photosynthesis, respiration |
-| Official source | EPA, ZyPURL.cgi?Dockey=P1012SVJ.txt, https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1012SVJ.txt |
-| ID/measurement? | yes (2 reviewers) |
-| contentHash | 7f683c2fa64bd56e2915ee4a2358d1a2f9de6d5813fec6bfb6a44ccabeffceb4 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:quality:7
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:quality:7 / field-ready / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | In many freshwater lakes, which nutrient most often limits algal growth, so controlling it is a key lever? Choices: Sodium | Silica in all lakes | Phosphorus | Oxygen |
-| Answer + why-feedback | Phosphorus — EPA National Lakes Assessment: in many lakes phosphorus is the limiting nutrient controlling pace of algal production. |
-| Taught concepts | limiting-nutrient, phosphorus, eutrophication |
-| Official source | EPA, should your lake be on a diet 2017 7%2918 22, https://www.epa.gov/system/files/documents/2022-07/should_your_lake_be_on_a_diet_2017_7%2918_22.pdf |
-| ID/measurement? | no |
-| contentHash | 1071ed33a1185ce4d7a0d46b78e7e66f79c7592bafb2b15ecd1ebe5c301a99db |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:quality:8
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:quality:8 / master / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | Creek in August: 28°C, DO 5.5 mg/L at dawn, nitrate-N 8 mg/L. Best assessment? Choices: Safe because nitrate is below the 10 mg/L drinking MCL and DO is above hypoxic 2 mg/L | Hypoxic by definition | pH must be acidic | Warm, dawn-low oxygen and enrichment risk; wrong benchmark |
-| Answer + why-feedback | Warm, dawn-low oxygen and enrichment risk; wrong benchmark — Thresholds are context-specific: <2 mg/L defines hypoxia, but ecological stress and nutrient enrichment occur well above/below drinking-water lines. |
-| Taught concepts | threshold-context, dawn-minimum, enrichment |
-| Official source | USGS, dissolved oxygen and water, https://www.usgs.gov/water-science-school/science/dissolved-oxygen-and-water |
-| ID/measurement? | no |
-| contentHash | c00e47f5950daea06588b234f40ca94f59f6684317c1c1fb05ebd48b668551e7 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
 ## Topic: water:macroinvertebrates — Macroinvertebrates & bioindicators
 
 - Lesson: water-lesson-4 · tier counts beginner 3 · explorer 2 · field-ready 2 · master 1
@@ -699,6 +747,8 @@
 
 ### water-watershed:macroinvertebrates:1
 
+Options: Mayfly (Ephemeroptera) | Stonefly (Plecoptera) | Midge (Diptera) | Leech
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:macroinvertebrates:1 / beginner / 10-18 |
@@ -712,6 +762,8 @@
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:macroinvertebrates:2
+
+Options: Mayfly | Stonefly | Caddisfly | Sowbug
 
 | Field | Value |
 |---|---|
@@ -727,6 +779,8 @@
 
 ### water-watershed:macroinvertebrates:3
 
+Options: Group I sensitive / good quality | Group II somewhat tolerant / fair | Group III tolerant / poor quality | EPT group
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:macroinvertebrates:3 / beginner / 10-18 |
@@ -740,6 +794,8 @@
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:macroinvertebrates:4
+
+Options: Eutrophic pond taxa | Every pollution-tolerant taxon found in a streamside kick-net sample in spring | Ephemeral pool types | Ephemeroptera, Plecoptera, Trichoptera (mayflies, stoneflies, caddisflies)
 
 | Field | Value |
 |---|---|
@@ -755,6 +811,8 @@
 
 ### water-watershed:macroinvertebrates:5
 
+Options: Net-spinning forms are somewhat tolerant; habit matters | Net-spinners are fish | All caddisflies are equally tolerant of every kind of pollution | To count tails
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:macroinvertebrates:5 / explorer / 10-18 |
@@ -768,6 +826,8 @@
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:macroinvertebrates:6
+
+Options: Mayfly | Caddisfly | Stonefly | Dobsonfly
 
 | Field | Value |
 |---|---|
@@ -783,6 +843,8 @@
 
 ### water-watershed:macroinvertebrates:7
 
+Options: X, because abundance is highest and numbers alone prove quality | Equal; counts are all that matters | Y: diversity plus sensitive taxa beat tolerant dominance | Neither; macroinvertebrates cannot indicate quality
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:macroinvertebrates:7 / field-ready / 10-18 |
@@ -796,6 +858,8 @@
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:macroinvertebrates:8
+
+Options: 5.0 | 8.0 | 2.5 | 6.5
 
 | Field | Value |
 |---|---|
@@ -816,13 +880,15 @@
 - Vocabulary: lithophilic — spawning on gravel or rock; refugia — shelter places during stress; connectivity — open paths for movement
 - Guided practice worked example: Worked example: Match each fish to its habitat card (weedy backwater, guarded nest, quiet pond, great river, cold raceway), then explain the match; feedback explains why. Revisitable mid-quiz without losing progress.
 - Guided practice try with hints: Now you try, with hints if you want them: Match each fish to its habitat card (weedy backwater, guarded nest, quiet pond, great river, cold raceway), then explain the match; feedback explains why. Revisitable mid-quiz without losing progress.
-- Film: slot kick-net-sampling, status unavailable (script in film/SCRIPTS.md; illustrated lesson fallback; no slideshow claimed as film)
+- Film: slot fish-aquatic-habitat, status unavailable (script in film/SCRIPTS.md; illustrated lesson fallback; no slideshow claimed as film)
 - Lesson script (teach prose):
   - Beginner: largemouth bass ambush prey from vegetated backwaters, bluegill use quiet ponds with weed beds, and channel catfish spawn in bottom cavities where the male guards the eggs.
   - Explorer: pallid sturgeon are pale, bottom-oriented fish of large rivers and are federally endangered; rainbow trout need cold, well-oxygenated water and fail in warm ponds.
   - Field and master: deep pools are flow and depth refugia during low flow, while gravel riffles serve lithophilic spawners. Dams block spawning migrations and strand drifting larvae, and uniform channelised reaches with embedded substrate and no cover lower diversity and recovery potential.
 
 ### water-watershed:fish:1
+
+Options: Largemouth bass | Pallid sturgeon | Rainbow trout | Channel catfish only
 
 | Field | Value |
 |---|---|
@@ -838,6 +904,8 @@
 
 ### water-watershed:fish:2
 
+Options: Bluegill | Channel catfish | Largemouth bass | Pallid sturgeon
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:fish:2 / beginner / 10-18 |
@@ -851,6 +919,8 @@
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:fish:3
+
+Options: Pallid sturgeon | Stonefly | Bluegill | Rainbow trout
 
 | Field | Value |
 |---|---|
@@ -866,6 +936,8 @@
 
 ### water-watershed:fish:4
 
+Options: Channel catfish | Largemouth bass | Bluegill | Pallid sturgeon
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:fish:4 / explorer / 10-18 |
@@ -879,6 +951,8 @@
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:fish:5
+
+Options: Rainbow trout | Bluegill | Largemouth bass | Channel catfish
 
 | Field | Value |
 |---|---|
@@ -894,6 +968,8 @@
 
 ### water-watershed:fish:6
 
+Options: Spawning gravel | Flow/depth refugia | Barriers | Recharge zones only
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:fish:6 / field-ready / 10-18 |
@@ -908,6 +984,8 @@
 
 ### water-watershed:fish:7
 
+Options: They make water too clear for all fish to find food or shelter | They increase sandbars | Dams block spawning runs and strand drifting larvae | They stop evaporation
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:fish:7 / field-ready / 10-18 |
@@ -921,6 +999,8 @@
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:fish:8
+
+Options: Higher diversity and faster recovery | No effect if chemistry is acceptable on the day of sampling | More EPT taxa | Uniform habitat lowers diversity and recovery potential
 
 | Field | Value |
 |---|---|
@@ -946,6 +1026,134 @@
   - Beginner: pollution from one pipe is a point source; pollution washing off land is nonpoint. Excess nitrogen and phosphorus risk eutrophication: algal growth, then oxygen depletion as algae decay.
   - Explorer: Nebraska's Ogallala is part of the High Plains aquifer, mostly sand and gravel under parts of eight states. Recharge from precipitation varies hugely, fastest in dune sand. Cover crops reduce erosion and nutrient loss under seasonal cover.
   - Field and master: most inorganic phosphorus rides attached to soil particles, so erosion control cuts phosphorus loading too. Heavy pumping has dropped water levels by well over a hundred feet in places, shrinking saturated thickness. The 4R framework manages fertiliser rate, source, placement and timing. Conductivity measures how well water carries an electric current, which rises with dissolved salts such as road salt. A riparian buffer — rough, vegetated ground beside a creek — slows runoff so sediment settles before reaching the water.
+
+### water-watershed:pollution-ogallala:1
+
+Options: Point source | Nonpoint source | Atmospheric deposition | Base flow
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:pollution-ogallala:1 / beginner / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | Effluent leaving a factory through a single pipe into a creek is legally a: Choices: Point source | Nonpoint source | Atmospheric deposition | Base flow |
+| Answer + why-feedback | Point source — Clean Water Act point source = discernible, confined, discrete conveyance such as a pipe. |
+| Taught concepts | point-vs-nonpoint, cwa-definitions |
+| Official source | EPA, npdes permit basics, https://www.epa.gov/npdes/npdes-permit-basics |
+| ID/measurement? | no |
+| contentHash | 9e2977bca83aa15388c93c7c5476282d07e42619e128e3aefbeb95afa456bfb6 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:pollution-ogallala:2
+
+Options: Higher DO permanently because algae add oxygen day and night without pause | Eutrophication: algal growth, then oxygen depletion as algae die/decay | Lower pH to 0 | Freezing
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:pollution-ogallala:2 / beginner / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | Excess nitrogen and phosphorus washing into a lake most directly risk: Choices: Higher DO permanently because algae add oxygen day and night without pause | Eutrophication: algal growth, then oxygen depletion as algae die/decay | Lower pH to 0 | Freezing |
+| Answer + why-feedback | Eutrophication: algal growth, then oxygen depletion as algae die/decay — EPA: excess N/P causes eutrophication, algal blooms, DO depletion and reduced transparency. |
+| Taught concepts | eutrophication, nutrient-pollution |
+| Official source | EPA, n steps online overview, https://www.epa.gov/n-steps-online/n-steps-online-overview |
+| ID/measurement? | no |
+| contentHash | 776cc6f4cc75ab550859a5141f3857fbe0e57631e342e31662aad2350b034795 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:pollution-ogallala:3
+
+Options: Floridan aquifer | Great Lakes aquifer | High Plains aquifer | Rio Grande alluvium only
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:pollution-ogallala:3 / beginner / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | Nebraska's Ogallala is part of which larger aquifer system, underlying parts of eight states and composed mainly of sand/gravel with silt/clay? Choices: Floridan aquifer | Great Lakes aquifer | High Plains aquifer | Rio Grande alluvium only |
+| Answer + why-feedback | High Plains aquifer — USGS: High Plains aquifer underlies ~175,000 sq mi in 8 states incl. Nebraska; Ogallala Formation is principal unit (~80%). |
+| Taught concepts | ogallala, high-plains-aquifer |
+| Official source | USGS, nawqa high plains regional groundwater study, https://www.usgs.gov/centers/colorado-water-science-center/science/nawqa-high-plains-regional-groundwater-study |
+| ID/measurement? | no |
+| contentHash | edbad89f7173118100b0d307fed857bce2aa30f954aa66883dc60517c655b8de |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:pollution-ogallala:4
+
+Options: 0.06 in/yr | 0.6 in/yr | 60 in/yr | 6 in/yr
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:pollution-ogallala:4 / explorer / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | Recharge to the High Plains aquifer comes principally from precipitation, but rates vary hugely. USGS estimates range from 0.024 in/yr in parts of Texas to about ___ in dune-sand areas of Kansas/Nebraska. Choices: 0.06 in/yr | 0.6 in/yr | 60 in/yr | 6 in/yr |
+| Answer + why-feedback | 6 in/yr — USGS High Plains study gives that 0.024 to 6 in/yr range. |
+| Taught concepts | recharge-rate, dune-sand, spatial-variability |
+| Official source | USGS, nawqa high plains regional groundwater study, https://www.usgs.gov/centers/colorado-water-science-center/science/nawqa-high-plains-regional-groundwater-study |
+| ID/measurement? | no |
+| contentHash | f626db93f5ac266fd1a67ca78d9796714b805402e6360bd6cc488a787c9fcc2b |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:pollution-ogallala:5
+
+Options: Less erosion and nutrient loss under seasonal cover | Increasing bare soil | Pumping groundwater faster | Replacing buffers in all cases along every field edge
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:pollution-ogallala:5 / explorer / 10-18 |
+| Plate | cover-crops.webp · alt: A living blanket over bare ground · 75166 bytes |
+| Question + choices | Planting a cover crop after harvest mainly helps water quality by: Choices: Less erosion and nutrient loss under seasonal cover | Increasing bare soil | Pumping groundwater faster | Replacing buffers in all cases along every field edge |
+| Answer + why-feedback | Less erosion and nutrient loss under seasonal cover — USDA NRCS: cover crops reduce soil erosion, improve soil health and reduce nutrient loss. |
+| Taught concepts | cover-crops, bmp, nutrient-loss |
+| Official source | USDA NRCS, WaterQualityPractices, https://www.nrcs.usda.gov/sites/default/files/2022-10/WaterQualityPractices.pdf |
+| ID/measurement? | no |
+| contentHash | 9c629ad65259f711128c6efdaa2b1de4d9365963bf4e7e1c96bd3994b97a0674 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:pollution-ogallala:6
+
+Options: Phosphorus is a gas that escapes from fields into the open air above | Most inorganic phosphorus rides attached to soil particles | Phosphorus dissolves only in groundwater | Sediment creates phosphorus
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:pollution-ogallala:6 / field-ready / 10-18 |
+| Plate | riparian-buffer.webp · alt: Muddy runoff leaving a field · 71802 bytes |
+| Question + choices | Why does controlling sediment erosion also cut much inorganic phosphorus loading? Choices: Phosphorus is a gas that escapes from fields into the open air above | Most inorganic phosphorus rides attached to soil particles | Phosphorus dissolves only in groundwater | Sediment creates phosphorus |
+| Answer + why-feedback | Most inorganic phosphorus rides attached to soil particles — NRCS: nearly 90% of inorganic P travels attached to particles, so reducing sediment transport reduces P loads. Distinct from existing buffer-slows-runoff item. |
+| Taught concepts | particulate-phosphorus, sediment-attached-pollutants |
+| Official source | USDA NRCS, idpmstn7248, https://www.nrcs.usda.gov/plantmaterials/idpmstn7248.pdf |
+| ID/measurement? | no |
+| contentHash | 9421523d70b76ec0d1d895f778f5bfca92eddbd824af69b6362436ea72929aac |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:pollution-ogallala:7
+
+Options: 1.5 feet | 15 feet | 150 feet | 1,500 feet
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:pollution-ogallala:7 / field-ready / 10-18 |
+| Plate | ogallala-irrigation.webp · alt: Irrigation pumps over deep wells · 72524 bytes |
+| Question + choices | Heavy irrigation pumping since the 1940s has, in some parts of the High Plains aquifer, caused water-level declines of nearly: Choices: 1.5 feet | 15 feet | 150 feet | 1,500 feet |
+| Answer + why-feedback | 150 feet — USGS: substantial pumping since 1940s caused declines of nearly 150 ft in some parts; ~30% of US irrigation groundwater is pumped from High Plains. |
+| Taught concepts | groundwater-depletion, saturated-thickness, irrigation |
+| Official source | USGS, nawqa high plains regional groundwater study, https://www.usgs.gov/centers/colorado-water-science-center/science/nawqa-high-plains-regional-groundwater-study |
+| ID/measurement? | no |
+| contentHash | e56cc3c7e49ac6bd9eab3df2240db44414f38b7e27ac4145ea97222615e21381 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:pollution-ogallala:8
+
+Options: Detention | NPDES permitting | Stream ordering | The 4R nutrient stewardship framework as described by NRCS
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:pollution-ogallala:8 / master / 10-18 |
+| Plate | none — generic creek scene owed bespoke plate |
+| Question + choices | A nutrient-management plan that manages amount (rate), source, placement and timing of fertiliser is applying: Choices: Detention | NPDES permitting | Stream ordering | The 4R nutrient stewardship framework as described by NRCS |
+| Answer + why-feedback | The 4R nutrient stewardship framework as described by NRCS — USDA NRCS nutrient management: managing rate, source, placement and timing reduces unused nutrient loss. |
+| Taught concepts | nutrient-management, 4r, bmp |
+| Official source | USDA NRCS, WaterQualityPractices, https://www.nrcs.usda.gov/sites/default/files/2022-10/WaterQualityPractices.pdf |
+| ID/measurement? | no |
+| contentHash | 9ef438018f7a173a4ef96785054c5b049b5ef6312b3fc5f4f924d4e750411f86 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:detective:field
 
@@ -1003,118 +1211,6 @@
 | contentHash | 6ea9b59e1e9f493ea7baa77da74a2fd2ca32f10841f495450b02f52653586a3e |
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
-### water-watershed:pollution-ogallala:1
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:pollution-ogallala:1 / beginner / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | Effluent leaving a factory through a single pipe into a creek is legally a: Choices: Point source | Nonpoint source | Atmospheric deposition | Base flow |
-| Answer + why-feedback | Point source — Clean Water Act point source = discernible, confined, discrete conveyance such as a pipe. |
-| Taught concepts | point-vs-nonpoint, cwa-definitions |
-| Official source | EPA, npdes permit basics, https://www.epa.gov/npdes/npdes-permit-basics |
-| ID/measurement? | no |
-| contentHash | 9e2977bca83aa15388c93c7c5476282d07e42619e128e3aefbeb95afa456bfb6 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:pollution-ogallala:2
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:pollution-ogallala:2 / beginner / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | Excess nitrogen and phosphorus washing into a lake most directly risk: Choices: Higher DO permanently because algae add oxygen day and night without pause | Eutrophication: algal growth, then oxygen depletion as algae die/decay | Lower pH to 0 | Freezing |
-| Answer + why-feedback | Eutrophication: algal growth, then oxygen depletion as algae die/decay — EPA: excess N/P causes eutrophication, algal blooms, DO depletion and reduced transparency. |
-| Taught concepts | eutrophication, nutrient-pollution |
-| Official source | EPA, n steps online overview, https://www.epa.gov/n-steps-online/n-steps-online-overview |
-| ID/measurement? | no |
-| contentHash | 776cc6f4cc75ab550859a5141f3857fbe0e57631e342e31662aad2350b034795 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:pollution-ogallala:3
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:pollution-ogallala:3 / beginner / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | Nebraska's Ogallala is part of which larger aquifer system, underlying parts of eight states and composed mainly of sand/gravel with silt/clay? Choices: Floridan aquifer | Great Lakes aquifer | High Plains aquifer | Rio Grande alluvium only |
-| Answer + why-feedback | High Plains aquifer — USGS: High Plains aquifer underlies ~175,000 sq mi in 8 states incl. Nebraska; Ogallala Formation is principal unit (~80%). |
-| Taught concepts | ogallala, high-plains-aquifer |
-| Official source | USGS, nawqa high plains regional groundwater study, https://www.usgs.gov/centers/colorado-water-science-center/science/nawqa-high-plains-regional-groundwater-study |
-| ID/measurement? | no |
-| contentHash | edbad89f7173118100b0d307fed857bce2aa30f954aa66883dc60517c655b8de |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:pollution-ogallala:4
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:pollution-ogallala:4 / explorer / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | Recharge to the High Plains aquifer comes principally from precipitation, but rates vary hugely. USGS estimates range from 0.024 in/yr in parts of Texas to about ___ in dune-sand areas of Kansas/Nebraska. Choices: 0.06 in/yr | 0.6 in/yr | 60 in/yr | 6 in/yr |
-| Answer + why-feedback | 6 in/yr — USGS High Plains study gives that 0.024 to 6 in/yr range. |
-| Taught concepts | recharge-rate, dune-sand, spatial-variability |
-| Official source | USGS, nawqa high plains regional groundwater study, https://www.usgs.gov/centers/colorado-water-science-center/science/nawqa-high-plains-regional-groundwater-study |
-| ID/measurement? | no |
-| contentHash | f626db93f5ac266fd1a67ca78d9796714b805402e6360bd6cc488a787c9fcc2b |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:pollution-ogallala:5
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:pollution-ogallala:5 / explorer / 10-18 |
-| Plate | cover-crops.webp · alt: A living blanket over bare ground · 75166 bytes |
-| Question + choices | Planting a cover crop after harvest mainly helps water quality by: Choices: Less erosion and nutrient loss under seasonal cover | Increasing bare soil | Pumping groundwater faster | Replacing buffers in all cases along every field edge |
-| Answer + why-feedback | Less erosion and nutrient loss under seasonal cover — USDA NRCS: cover crops reduce soil erosion, improve soil health and reduce nutrient loss. |
-| Taught concepts | cover-crops, bmp, nutrient-loss |
-| Official source | USDA NRCS, WaterQualityPractices, https://www.nrcs.usda.gov/sites/default/files/2022-10/WaterQualityPractices.pdf |
-| ID/measurement? | no |
-| contentHash | 9c629ad65259f711128c6efdaa2b1de4d9365963bf4e7e1c96bd3994b97a0674 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:pollution-ogallala:6
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:pollution-ogallala:6 / field-ready / 10-18 |
-| Plate | riparian-buffer.webp · alt: Muddy runoff leaving a field · 71802 bytes |
-| Question + choices | Why does controlling sediment erosion also cut much inorganic phosphorus loading? Choices: Phosphorus is a gas that escapes from fields into the open air above | Most inorganic phosphorus rides attached to soil particles | Phosphorus dissolves only in groundwater | Sediment creates phosphorus |
-| Answer + why-feedback | Most inorganic phosphorus rides attached to soil particles — NRCS: nearly 90% of inorganic P travels attached to particles, so reducing sediment transport reduces P loads. Distinct from existing buffer-slows-runoff item. |
-| Taught concepts | particulate-phosphorus, sediment-attached-pollutants |
-| Official source | USDA NRCS, idpmstn7248, https://www.nrcs.usda.gov/plantmaterials/idpmstn7248.pdf |
-| ID/measurement? | no |
-| contentHash | 9421523d70b76ec0d1d895f778f5bfca92eddbd824af69b6362436ea72929aac |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:pollution-ogallala:7
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:pollution-ogallala:7 / field-ready / 10-18 |
-| Plate | ogallala-irrigation.webp · alt: Irrigation pumps over deep wells · 72524 bytes |
-| Question + choices | Heavy irrigation pumping since the 1940s has, in some parts of the High Plains aquifer, caused water-level declines of nearly: Choices: 1.5 feet | 15 feet | 150 feet | 1,500 feet |
-| Answer + why-feedback | 150 feet — USGS: substantial pumping since 1940s caused declines of nearly 150 ft in some parts; ~30% of US irrigation groundwater is pumped from High Plains. |
-| Taught concepts | groundwater-depletion, saturated-thickness, irrigation |
-| Official source | USGS, nawqa high plains regional groundwater study, https://www.usgs.gov/centers/colorado-water-science-center/science/nawqa-high-plains-regional-groundwater-study |
-| ID/measurement? | no |
-| contentHash | e56cc3c7e49ac6bd9eab3df2240db44414f38b7e27ac4145ea97222615e21381 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
-### water-watershed:pollution-ogallala:8
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:pollution-ogallala:8 / master / 10-18 |
-| Plate | none — generic creek scene owed bespoke plate |
-| Question + choices | A nutrient-management plan that manages amount (rate), source, placement and timing of fertiliser is applying: Choices: Detention | NPDES permitting | Stream ordering | The 4R nutrient stewardship framework as described by NRCS |
-| Answer + why-feedback | The 4R nutrient stewardship framework as described by NRCS — USDA NRCS nutrient management: managing rate, source, placement and timing reduces unused nutrient loss. |
-| Taught concepts | nutrient-management, 4r, bmp |
-| Official source | USDA NRCS, WaterQualityPractices, https://www.nrcs.usda.gov/sites/default/files/2022-10/WaterQualityPractices.pdf |
-| ID/measurement? | no |
-| contentHash | 9ef438018f7a173a4ef96785054c5b049b5ef6312b3fc5f4f924d4e750411f86 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
 ## Topic: water:monitoring-policy — Monitoring, policy, stewardship
 
 - Lesson: water-lesson-7 · tier counts beginner 3 · explorer 2 · field-ready 3 · master 1
@@ -1122,27 +1218,15 @@
 - Vocabulary: impaired waters — waters not meeting standards; TMDL — maximum pollutant load budget; designated use — protected use such as aquatic life
 - Guided practice worked example: Worked example: Walk a creek through listing, permitting and budgeting decisions, then design a composite biosurvey sample; feedback explains each step. Revisitable mid-quiz without losing progress.
 - Guided practice try with hints: Now you try, with hints if you want them: Walk a creek through listing, permitting and budgeting decisions, then design a composite biosurvey sample; feedback explains each step. Revisitable mid-quiz without losing progress.
-- Film: slot nonpoint-runoff, status unavailable (script in film/SCRIPTS.md; illustrated lesson fallback; no slideshow claimed as film)
+- Film: slot monitoring-policy-stewardship, status unavailable (script in film/SCRIPTS.md; illustrated lesson fallback; no slideshow claimed as film)
 - Lesson script (teach prose):
   - Beginner: a stream that does not meet standards for its designated uses goes on the Clean Water Act impaired-waters list. Discharging from a point source generally requires a permit with limits, monitoring and reporting.
   - Explorer: volunteer biosurveys identify animals to order level in the field; laboratory work with microscopes goes to family. Nebraska's biennial Integrated Report combines the impaired list with the statewide water-quality report.
   - Field and master: a TMDL calculates the maximum pollutant load a waterbody can receive and still meet goals, split into allocations. Designated uses include recreation, agricultural supply and healthy aquatic life. Macroinvertebrates integrate stress over time, so a tolerant-dominated community warns even when one midday chemistry sample looks fine. Stormwater detention basins hold rain runoff for a while and release it slowly, so a storm does not send one fast pulse downstream.
 
-### water-watershed:stewardship:detention
-
-| Field | Value |
-|---|---|
-| id / tier / band | water-watershed:stewardship:detention / field-ready / 18+ |
-| Plate | detention.webp · alt: A wide hollow beside the creek · 51030 bytes |
-| Question + choices | A detention basin holds storm water for a while and lets it out slowly at a set rate. What does the creek downstream see after a storm? Choices: A higher peak flow | No water at all | A lower peak flow | The same peak flow, only later |
-| Answer + why-feedback | A lower peak flow — Holding the water back and releasing it slowly spreads the storm out, so the highest flow the creek sees is lower. |
-| Taught concepts | stormwater, detention |
-| Official source | EPA, nps ordinanceuments grandtra, https://www.epa.gov/sites/default/files/2015-12/documents/nps-ordinanceuments-grandtra.pdf |
-| ID/measurement? | no |
-| contentHash | 030527217194a580260d878f3756ddddc348da26436d8c72adf1d03ce60c0e55 |
-| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
-
 ### water-watershed:monitoring-policy:1
+
+Options: Section 303(d) impaired-waters list | NPDES permit list | Endangered species list | Section 404 dredge list only
 
 | Field | Value |
 |---|---|
@@ -1158,6 +1242,8 @@
 
 ### water-watershed:monitoring-policy:2
 
+Options: No permit if diluted | An NPDES permit with limits, monitoring and reporting | Only a fishing licence | A TMDL written by the discharger
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:monitoring-policy:2 / beginner / 10-18 |
@@ -1171,6 +1257,8 @@
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:monitoring-policy:3
+
+Options: Family; order | Species; genus | Order; family | Phylum; class only
 
 | Field | Value |
 |---|---|
@@ -1186,6 +1274,8 @@
 
 ### water-watershed:monitoring-policy:4
 
+Options: A fishing limit | A dam design | A groundwater pumping cap only | Calculation of maximum pollutant amount the waterbody can receive and still achieve water-quality goals
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:monitoring-policy:4 / explorer / 10-18 |
@@ -1199,6 +1289,8 @@
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:monitoring-policy:5
+
+Options: 303(d) impaired list + 305(b) water-quality report | NPDES permits + fishing regulations | Ogallala levels + crop yields | Wetland permits + highway plans
 
 | Field | Value |
 |---|---|
@@ -1214,6 +1306,8 @@
 
 ### water-watershed:monitoring-policy:6
 
+Options: One grab only | Three samples composited | Ten samples kept separate always | No sample; visual only
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:monitoring-policy:6 / field-ready / 10-18 |
@@ -1227,6 +1321,8 @@
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ### water-watershed:monitoring-policy:7
+
+Options: Only drinking water | Only navigation | Human recreation, agricultural water supply, and maintaining healthy aquatic life (among others) | Only irrigation
 
 | Field | Value |
 |---|---|
@@ -1242,6 +1338,8 @@
 
 ### water-watershed:monitoring-policy:8
 
+Options: Bugs are always right | Chemistry is never useful for judging a creek or a lake | DO cannot be measured | They live in the water and integrate stress over time
+
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:monitoring-policy:8 / master / 10-18 |
@@ -1252,6 +1350,20 @@
 | Official source | EPA, vms40, https://archive.epa.gov/water/archive/web/html/vms40.html |
 | ID/measurement? | no |
 | contentHash | 993e1117cf084d48160caf51195d45e13be2dc8cb7e3eaa56db23200da0a74d0 |
+| Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
+
+### water-watershed:stewardship:detention
+
+| Field | Value |
+|---|---|
+| id / tier / band | water-watershed:stewardship:detention / field-ready / 18+ |
+| Plate | detention.webp · alt: A wide hollow beside the creek · 51030 bytes |
+| Question + choices | A detention basin holds storm water for a while and lets it out slowly at a set rate. What does the creek downstream see after a storm? Choices: A higher peak flow | No water at all | A lower peak flow | The same peak flow, only later |
+| Answer + why-feedback | A lower peak flow — Holding the water back and releasing it slowly spreads the storm out, so the highest flow the creek sees is lower. |
+| Taught concepts | stormwater, detention |
+| Official source | EPA, nps ordinanceuments grandtra, https://www.epa.gov/sites/default/files/2015-12/documents/nps-ordinanceuments-grandtra.pdf |
+| ID/measurement? | no |
+| contentHash | 030527217194a580260d878f3756ddddc348da26436d8c72adf1d03ce60c0e55 |
 | Verdict | UNVERIFIED (beta-eligible under owner waiver; not human-verified) |
 
 ## Sign-off

@@ -5319,12 +5319,14 @@
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
-      "prs": [],
+      "prs": [
+        979
+      ],
       "issues": [],
       "branches": [
         "firefox/envirothon-water-beta"
       ],
-      "evidence": "FW-11.2 cycle 1: 70 records schema v1, 7 teach-first lessons, educator packet 70/70 with beta waiver, 40 plates in budget. Dark UNVERIFIED, released false.",
+      "evidence": "FW-11.2 PR 979 cycles 1-3: schema v1, packet 70/70, lesson flow, diagrams, narration, film slots honest fallback. Dark UNVERIFIED.",
       "v1": {
         "index": 91,
         "id": "envirothon-prompt-02-water",

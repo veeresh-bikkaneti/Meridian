@@ -163,7 +163,7 @@ export const WATER_LESSONS: WaterLesson[] = [
    "https://md.water.usgs.gov/groundwater/definitions.html"
   ],
   "practice": "Sort field photos into wetland, riffle, pool and well scenes, then explain what each does for floodwater and base flow; feedback explains why. Revisitable mid-quiz without losing progress.",
-  "filmSlug": "watershed-drop-journey",
+  "filmSlug": "streams-wetlands-groundwater",
   "released": false
  },
  {
@@ -390,7 +390,7 @@ export const WATER_LESSONS: WaterLesson[] = [
    "https://www.fws.gov/sites/default/files/documents/Fish-Need-to-Move-Pallid-sturgeon.pdf"
   ],
   "practice": "Match each fish to its habitat card (weedy backwater, guarded nest, quiet pond, great river, cold raceway), then explain the match; feedback explains why. Revisitable mid-quiz without losing progress.",
-  "filmSlug": "kick-net-sampling",
+  "filmSlug": "fish-aquatic-habitat",
   "released": false
  },
  {
@@ -541,7 +541,7 @@ export const WATER_LESSONS: WaterLesson[] = [
    "https://archive.epa.gov/water/archive/web/html/vms40.html"
   ],
   "practice": "Walk a creek through listing, permitting and budgeting decisions, then design a composite biosurvey sample; feedback explains each step. Revisitable mid-quiz without losing progress.",
-  "filmSlug": "nonpoint-runoff",
+  "filmSlug": "monitoring-policy-stewardship",
   "released": false
  }
 ];

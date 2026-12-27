@@ -1,0 +1,26 @@
+/* Water lesson flow — warm storybook creek palette, rounded shapes. */
+.ww-lesson { font-family: inherit; color: #17303f; background: linear-gradient(180deg, #e8f6fd, #fdf6e3); border-radius: 24px; padding: 20px; }
+.ww-lesson h2 { color: #0b5563; }
+.ww-lesson-card { background: #fffdf5; border: 2px solid #bfe3ee; border-radius: 20px; padding: 16px; margin: 14px 0; box-shadow: 0 3px 0 #bfe3ee; }
+.ww-lesson-btn { min-width: 44px; min-height: 44px; border-radius: 999px; border: 2px solid #0b5563; background: #ffffff; color: #0b5563; padding: 8px 16px; font-weight: 700; cursor: pointer; margin: 4px; }
+.ww-lesson-btn[aria-pressed="true"] { background: #0b5563; color: #ffffff; }
+.ww-lesson-btn:focus-visible, .ww-lesson a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.ww-lesson-checklist { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ww-lesson-checklist li { background: #e0f2fe; border-radius: 999px; padding: 6px 12px; }
+.ww-lesson-para { border-radius: 12px; padding: 8px; line-height: 1.55; }
+.ww-lesson-para-active { background: #fef9c3; }
+.ww-lesson-word-active { background: rgba(253, 224, 71, 0.55); text-decoration: underline; border-radius: 4px; }
+.ww-diagram { background: linear-gradient(180deg, #e0f2fe, #ecfccb); border-radius: 20px; padding: 12px; }
+.ww-diagram-node { transition: opacity 0.6s ease, transform 0.6s ease; }
+.ww-diagram-edge-active { stroke-dasharray: 6 6; animation: ww-flow-dash 1.2s linear infinite; }
+@keyframes ww-flow-dash { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) {
+  .ww-diagram-node { transition: none; }
+  .ww-diagram-edge-active { animation: none; stroke-dasharray: none; }
+}
+.ww-lesson-film { background: #17303f; color: #fdf6e3; border-radius: 20px; padding: 16px; margin: 14px 0; }
+.ww-lesson-film video { width: 100%; border-radius: 14px; }
+.ww-lesson-film-badge { font-weight: 800; }
+.ww-lesson-controls { display: flex; flex-wrap: wrap; gap: 4px; }
+.ww-lesson-choice { display: block; width: 100%; text-align: left; margin: 6px 0; }
+.ww-lesson-feedback { background: #ecfccb; border-radius: 14px; padding: 12px; }
