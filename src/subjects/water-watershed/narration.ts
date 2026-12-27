@@ -54,6 +54,17 @@ export function manifestMatchesText(manifest: NarrationManifest, paragraphs: rea
   return manifest.blocks.every((b, i) => normalize(b.text) === normalize(paragraphs[i]));
 }
 
+/** Strip the hidden tier prefix: the words shown are the words spoken. */
+export function cleanTeachText(para: string): string {
+  const cleaned = para.replace(/^(Beginner|Explorer|Field and master): /, "");
+  return cleaned.replace(/^./, (c) => c.toUpperCase());
+}
+
+/** Sentences of a paragraph, in order, for spoken highlighting. */
+export function sentencesOf(text: string): string[] {
+  return (text.match(/[^.!?]+[.!?]+["']?\s*|[^.!?]+$/g) ?? [text]).map((s) => s.trim()).filter(Boolean);
+}
+
 /** Expand symbols for speech while keeping display text untouched. */
 export function speechText(display: string): string {
   return display

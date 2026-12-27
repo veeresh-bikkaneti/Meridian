@@ -23,11 +23,16 @@ next tier, earned unlocks never re-lock, progress stays on device.
 
 ## Components
 
-Lesson-first flow with checklist, illustrated lesson, guided
-practice, narration highlighting, animated flow diagrams and quiz,
-built inside the Water folder as a lazy component. Film slots exist
-for all seven lessons with scripts; rendered motion films are still
-owed and the slot falls back honestly to the illustrated lesson.
+Lesson-first flow with checklist, illustrated lesson (storybook
+plate per lesson), guided practice, narration with sentence
+highlighting, animated flow diagrams and quiz with clue scenes,
+plates and the two-outlets height grid, built inside the Water
+folder as a lazy component. Lessons unlock in order; skipping
+previews practice without marking a lesson done; phase and tier
+persist on device so a reload resumes. Film slots exist for all
+seven lessons with scripts; all 7 rendered motion films are still
+owed (no slideshow stand-in) and the slot falls back honestly to
+the illustrated lesson.
 (source: src/subjects/water-watershed/film/SCRIPTS.md)
 
 ## Verification and beta waiver

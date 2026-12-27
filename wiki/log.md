@@ -182,3 +182,13 @@ PR 979 cycles 1-4 landed: schema v1, packet, lesson flow, diagrams,
 narration, film slots with honest fallback. Board card In review.
 Updated [[entities/envirothon-water]] status remains dark UNVERIFIED.
 (source: src/subjects/water-watershed/EDUCATOR-PACKET.md)
+
+## [2026-12-27] update | Envirothon Water rock fixes (FW-11.2)
+
+PR 979 rock required fixes cured: linear lesson lock, skip is
+preview-only, reload resumes phase/tier, corrupt store never
+overwritten, cleaned narration with sentence highlight, quiz clue
+grid/plates, kid-friendly feedback, real guided practice, readable
+diagrams with lesson plates, curation row linked to PR 979. Films
+still owed (7), dark UNVERIFIED, re-review requested.
+(source: src/subjects/water-watershed/EDUCATOR-PACKET.md)

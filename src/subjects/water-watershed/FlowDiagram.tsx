@@ -46,6 +46,21 @@ export function FlowDiagram(props: { diagram: Diagram; reduced: boolean }): Reac
       <h3>🌊 {diagram.title}</h3>
       <svg viewBox="0 0 500 230" role="img" aria-label={`${diagram.title}: ${current.caption}`}
         style={{ width: "100%", height: "auto" }}>
+        <defs>
+          <linearGradient id="ww-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#bae6fd" />
+            <stop offset="70%" stopColor="#fef3c7" />
+            <stop offset="100%" stopColor="#d9f99d" />
+          </linearGradient>
+          <radialGradient id="ww-node-warm" cx="0.35" cy="0.3" r="0.9">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#fde68a" />
+          </radialGradient>
+        </defs>
+        <rect x="0" y="0" width="500" height="230" rx="18" fill="url(#ww-sky)" />
+        <circle cx="452" cy="36" r="20" fill="#fbbf24" opacity="0.9" />
+        <path d="M0 205 Q 90 175 190 200 T 380 198 T 500 205 V230 H0 Z" fill="#86efac" opacity="0.65" />
+        <path d="M0 218 Q 120 198 250 216 T 500 216 V230 H0 Z" fill="#38bdf8" opacity="0.45" />
         {diagram.edges.map((edge) => {
           const a = nodeById.get(edge.from); const b = nodeById.get(edge.to);
           if (!a || !b) return null;
@@ -60,11 +75,11 @@ export function FlowDiagram(props: { diagram: Diagram; reduced: boolean }): Reac
           const shown = current.nodes.includes(node.id);
           return (
             <g key={node.id} className="ww-diagram-node"
-              opacity={shown ? 1 : 0.25}
+              opacity={shown ? 1 : 0.55}
               transform={`translate(${node.x} ${node.y})`}>
-              <circle r="36" fill="#fffdf5" stroke="#0b5563" strokeWidth="2" />
+              <circle r="37" fill={shown ? "url(#ww-node-warm)" : "#fffdf5"} stroke="#0b5563" strokeWidth={shown ? 3 : 2} />
               <text textAnchor="middle" dy="2" fontSize="26">{node.icon}</text>
-              <text textAnchor="middle" fontSize="12" fontWeight="700" fill="#17303f">
+              <text textAnchor="middle" fontSize="13" fontWeight="800" fill="#17303f">
                 {wrapLabel(node.label).map((line, i) => (
                   <tspan key={line} x="0" dy={i === 0 ? 54 : 15}>{line}</tspan>
                 ))}

@@ -24,3 +24,11 @@
 .ww-lesson-controls { display: flex; flex-wrap: wrap; gap: 4px; }
 .ww-lesson-choice { display: block; width: 100%; text-align: left; margin: 6px 0; }
 .ww-lesson-feedback { background: #ecfccb; border-radius: 14px; padding: 12px; }
+
+.ww-lesson-plate { margin: 12px 0; }
+.ww-lesson-plate img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 18px; border: 3px solid #fde68a; box-shadow: 0 4px 0 #bfe3ee; }
+.ww-outlet-grid { border-collapse: collapse; margin: 12px 0; background: #fffdf5; }
+.ww-outlet-grid caption { text-align: left; font-weight: 700; padding: 6px 0; }
+.ww-outlet-grid td { border: 2px solid #0b5563; padding: 10px 12px; text-align: center; font-weight: 800; min-width: 44px; }
+.ww-outlet-start { background: #fef9c3; }
+.ww-lesson-btn:disabled { opacity: 0.55; cursor: not-allowed; }

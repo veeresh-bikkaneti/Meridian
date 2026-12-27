@@ -69,8 +69,8 @@ export const WATER_LESSONS: WaterLesson[] = [
    }
   ],
   "guidedPractice": {
-   "workedExample": "Worked example: Trace a raindrop from a ridge to an outlet on a map, then balance a simple water budget with hints; feedback explains each step. Revisitable mid-quiz without losing progress.",
-   "tryWithHints": "Now you try, with hints if you want them: Trace a raindrop from a ridge to an outlet on a map, then balance a simple water budget with hints; feedback explains each step. Revisitable mid-quiz without losing progress."
+   "workedExample": "Worked example: Rain falls on a ridge above a creek gauge. Step 1: pick the outlet — the gauge. Step 2: follow the slope downhill; every drop that ends at the gauge is inside this watershed, and drops over the ridge are not. Step 3: budget it — 60 cm of rain came in, 42 cm left by evapotranspiration and 13 cm ran off, so storage grew by 60 − 42 − 13 = 5 cm.",
+   "tryWithHints": "Now you try: A smaller gauge sits halfway up the same creek. Is its watershed bigger or smaller than the first one, and why? Hint: move the outlet in your head and ask which land still drains past it. Then budget a dry month: 20 cm in, 18 cm evapotranspiration, 1 cm runoff — how much did storage change?"
   },
   "source": {
    "agency": "USGS",
@@ -88,7 +88,7 @@ export const WATER_LESSONS: WaterLesson[] = [
    "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins",
    "https://www.usgs.gov/water-science-school/water-cycle"
   ],
-  "practice": "Trace a raindrop from a ridge to an outlet on a map, then balance a simple water budget with hints; feedback explains each step. Revisitable mid-quiz without losing progress.",
+  "practice": "Now you try: A smaller gauge sits halfway up the same creek. Is its watershed bigger or smaller than the first one, and why? Hint: move the outlet in your head and ask which land still drains past it. Then budget a dry month: 20 cm in, 18 cm evapotranspiration, 1 cm runoff — how much did storage change?",
   "filmSlug": "watershed-drop-journey",
   "released": false
  },
@@ -142,8 +142,8 @@ export const WATER_LESSONS: WaterLesson[] = [
    }
   ],
   "guidedPractice": {
-   "workedExample": "Worked example: Sort field photos into wetland, riffle, pool and well scenes, then explain what each does for floodwater and base flow; feedback explains why. Revisitable mid-quiz without losing progress.",
-   "tryWithHints": "Now you try, with hints if you want them: Sort field photos into wetland, riffle, pool and well scenes, then explain what each does for floodwater and base flow; feedback explains why. Revisitable mid-quiz without losing progress."
+   "workedExample": "Worked example: A storm drops rain on a wetland and on a parking lot. The wetland soaks water up like a sponge and lets it out slowly, so the creek rises gently. A week later, with no rain, the creek still flows: groundwater is discharging into it as base flow.",
+   "tryWithHints": "Now you try: Two wells are drilled — one into an unconfined aquifer, one into a confined aquifer squeezed between tight layers. In which well does water rise above the top of the aquifer, and why? Hint: think about which water is under pressure."
   },
   "source": {
    "agency": "EPA",
@@ -162,7 +162,7 @@ export const WATER_LESSONS: WaterLesson[] = [
    "https://www.fws.gov/locations/rainwater-basin-wetland-management-district/about-us",
    "https://md.water.usgs.gov/groundwater/definitions.html"
   ],
-  "practice": "Sort field photos into wetland, riffle, pool and well scenes, then explain what each does for floodwater and base flow; feedback explains why. Revisitable mid-quiz without losing progress.",
+  "practice": "Now you try: Two wells are drilled — one into an unconfined aquifer, one into a confined aquifer squeezed between tight layers. In which well does water rise above the top of the aquifer, and why? Hint: think about which water is under pressure.",
   "filmSlug": "streams-wetlands-groundwater",
   "released": false
  },
@@ -220,8 +220,8 @@ export const WATER_LESSONS: WaterLesson[] = [
    }
   ],
   "guidedPractice": {
-   "workedExample": "Worked example: Read probe cards for oxygen, pH and turbidity at dawn and afternoon, then judge each against its benchmark; feedback explains why. Revisitable mid-quiz without losing progress.",
-   "tryWithHints": "Now you try, with hints if you want them: Read probe cards for oxygen, pH and turbidity at dawn and afternoon, then judge each against its benchmark; feedback explains why. Revisitable mid-quiz without losing progress."
+   "workedExample": "Worked example: A probe reads pH 8.2 at dawn. Step 1: above 7 means the water is on the basic side. Step 2: Nebraska's aquatic-life range is 6.5 to 9.0, and 8.2 sits inside it. So the reading is basic but still within the range — not automatically a problem.",
+   "tryWithHints": "Now you try: The same creek reads dissolved oxygen of 9.0 mg/L in the afternoon, but water that warm can only hold about 7.6 mg/L. Is the creek over or under 100 percent saturation? Hint: compare the reading with what the water can hold, and think about what algae do in sunlight."
   },
   "source": {
    "agency": "USGS",
@@ -240,7 +240,7 @@ export const WATER_LESSONS: WaterLesson[] = [
    "https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations",
    "https://www.epa.gov/caddis/nutrients"
   ],
-  "practice": "Read probe cards for oxygen, pH and turbidity at dawn and afternoon, then judge each against its benchmark; feedback explains why. Revisitable mid-quiz without losing progress.",
+  "practice": "Now you try: The same creek reads dissolved oxygen of 9.0 mg/L in the afternoon, but water that warm can only hold about 7.6 mg/L. Is the creek over or under 100 percent saturation? Hint: compare the reading with what the water can hold, and think about what algae do in sunlight.",
   "filmSlug": "do-ph-probe",
   "released": false
  },
@@ -293,8 +293,8 @@ export const WATER_LESSONS: WaterLesson[] = [
    }
   ],
   "guidedPractice": {
-   "workedExample": "Worked example: Key out tray specimens by tails, gills and cases, then score a sample by its tolerance groups; feedback explains each ID. Revisitable mid-quiz without losing progress.",
-   "tryWithHints": "Now you try, with hints if you want them: Key out tray specimens by tails, gills and cases, then score a sample by its tolerance groups; feedback explains each ID. Revisitable mid-quiz without losing progress."
+   "workedExample": "Worked example: A tray holds a nymph with feathery gills along its belly and three hair-like tails. Three tails plus plate-like gills point to a mayfly — a sensitive Group I animal, good news for the creek.",
+   "tryWithHints": "Now you try: The next animal has two tails, long antennae and strong claws; another has six legs, rear hooks and no tails. Name each one. Hint: count tails first, then look for hooks. Which group would a tray full of worms and midges suggest?"
   },
   "source": {
    "agency": "EPA",
@@ -312,7 +312,7 @@ export const WATER_LESSONS: WaterLesson[] = [
    "https://archive.epa.gov/water/archive/web/html/vms40.html",
    "https://www.epa.gov/n-steps-online/n-steps-online-overview"
   ],
-  "practice": "Key out tray specimens by tails, gills and cases, then score a sample by its tolerance groups; feedback explains each ID. Revisitable mid-quiz without losing progress.",
+  "practice": "Now you try: The next animal has two tails, long antennae and strong claws; another has six legs, rear hooks and no tails. Name each one. Hint: count tails first, then look for hooks. Which group would a tray full of worms and midges suggest?",
   "filmSlug": "kick-net-sampling",
   "released": false
  },
@@ -368,8 +368,8 @@ export const WATER_LESSONS: WaterLesson[] = [
    }
   ],
   "guidedPractice": {
-   "workedExample": "Worked example: Match each fish to its habitat card (weedy backwater, guarded nest, quiet pond, great river, cold raceway), then explain the match; feedback explains why. Revisitable mid-quiz without losing progress.",
-   "tryWithHints": "Now you try, with hints if you want them: Match each fish to its habitat card (weedy backwater, guarded nest, quiet pond, great river, cold raceway), then explain the match; feedback explains why. Revisitable mid-quiz without losing progress."
+   "workedExample": "Worked example: A quiet, weedy backwater with lily pads is largemouth bass country: the bass hides in the plants and ambushes prey that swims past. Match the fish to the water it needs, not just the water it is found in.",
+   "tryWithHints": "Now you try: A farmer stocks rainbow trout in a warm, shallow pond and they struggle all summer. What two things does the trout need that the pond cannot give? Hint: think temperature and oxygen. Where would a channel catfish choose to spawn instead?"
   },
   "source": {
    "agency": "USFWS",
@@ -389,7 +389,7 @@ export const WATER_LESSONS: WaterLesson[] = [
    "https://www.fws.gov/media/bluegill-8",
    "https://www.fws.gov/sites/default/files/documents/Fish-Need-to-Move-Pallid-sturgeon.pdf"
   ],
-  "practice": "Match each fish to its habitat card (weedy backwater, guarded nest, quiet pond, great river, cold raceway), then explain the match; feedback explains why. Revisitable mid-quiz without losing progress.",
+  "practice": "Now you try: A farmer stocks rainbow trout in a warm, shallow pond and they struggle all summer. What two things does the trout need that the pond cannot give? Hint: think temperature and oxygen. Where would a channel catfish choose to spawn instead?",
   "filmSlug": "fish-aquatic-habitat",
   "released": false
  },
@@ -446,8 +446,8 @@ export const WATER_LESSONS: WaterLesson[] = [
    }
   ],
   "guidedPractice": {
-   "workedExample": "Worked example: Follow a storm off a field and mark where cover crops, buffers and nutrient timing each cut the load; feedback explains why. Revisitable mid-quiz without losing progress.",
-   "tryWithHints": "Now you try, with hints if you want them: Follow a storm off a field and mark where cover crops, buffers and nutrient timing each cut the load; feedback explains why. Revisitable mid-quiz without losing progress."
+   "workedExample": "Worked example: A storm crosses a bare field. Rain that cannot soak in runs off, carrying soil — and most inorganic phosphorus rides attached to those soil particles. A grass buffer strip slows the runoff, drops the soil, and cuts the phosphorus load with it.",
+   "tryWithHints": "Now you try: Two farms get the same storm: one bare, one under cover crops. Which sends more sediment to the creek, and what else rides along with that sediment? Hint: follow the soil particles. Is the field's runoff a point source or nonpoint pollution?"
   },
   "source": {
    "agency": "USGS",
@@ -466,7 +466,7 @@ export const WATER_LESSONS: WaterLesson[] = [
    "https://www.nrcs.usda.gov/sites/default/files/2022-10/WaterQualityPractices.pdf",
    "https://www.epa.gov/caddis/nutrients"
   ],
-  "practice": "Follow a storm off a field and mark where cover crops, buffers and nutrient timing each cut the load; feedback explains why. Revisitable mid-quiz without losing progress.",
+  "practice": "Now you try: Two farms get the same storm: one bare, one under cover crops. Which sends more sediment to the creek, and what else rides along with that sediment? Hint: follow the soil particles. Is the field's runoff a point source or nonpoint pollution?",
   "filmSlug": "ogallala-groundwater",
   "released": false
  },
@@ -520,8 +520,8 @@ export const WATER_LESSONS: WaterLesson[] = [
    }
   ],
   "guidedPractice": {
-   "workedExample": "Worked example: Walk a creek through listing, permitting and budgeting decisions, then design a composite biosurvey sample; feedback explains each step. Revisitable mid-quiz without losing progress.",
-   "tryWithHints": "Now you try, with hints if you want them: Walk a creek through listing, permitting and budgeting decisions, then design a composite biosurvey sample; feedback explains each step. Revisitable mid-quiz without losing progress."
+   "workedExample": "Worked example: A creek fails its water-quality standards, so it goes on the impaired-waters list. A factory pipe discharging into it needs a permit that sets limits and requires monitoring — the list says what is wrong, the permit controls one source of it.",
+   "tryWithHints": "Now you try: Your class samples the creek and sorts animals to order level in the field. A lab later uses microscopes to go to family level. Which survey is which, and why does the lab go finer? Hint: think about what eyes alone can tell apart."
   },
   "source": {
    "agency": "Nebraska DWEE",
@@ -540,7 +540,7 @@ export const WATER_LESSONS: WaterLesson[] = [
    "https://www.epa.gov/npdes/npdes-permit-basics",
    "https://archive.epa.gov/water/archive/web/html/vms40.html"
   ],
-  "practice": "Walk a creek through listing, permitting and budgeting decisions, then design a composite biosurvey sample; feedback explains each step. Revisitable mid-quiz without losing progress.",
+  "practice": "Now you try: Your class samples the creek and sorts animals to order level in the field. A lab later uses microscopes to go to family level. Which survey is which, and why does the lab go finer? Hint: think about what eyes alone can tell apart.",
   "filmSlug": "monitoring-policy-stewardship",
   "released": false
  }
