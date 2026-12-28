@@ -1,14 +1,14 @@
 /** Progressive flow diagrams, one per topic (erosion has two
  * scenarios). Typed steps only; rendering in SoilDiagram.tsx. */
-export interface DiagramStep { from: string; to: string; label: string; explanation: string }
+export interface DiagramStep { from: string; to: string; label: string; explanation: string; cues?: string[] }
 export interface SoilDiagramData { id: string; title: string; steps: DiagramStep[] }
 export const SOIL_DIAGRAMS: Record<string, SoilDiagramData[]> = {
   "soil:formation-horizons": [{ id: "horizons", title: "How soil layers form", steps: [
-    { from: "Leaves fall", to: "Dark top (O and A)", label: "plant bits gather", explanation: "Fallen leaves and roots darken the top layer." },
-    { from: "Dark top (O and A)", to: "Pale washed band (E)", label: "rain washes down", explanation: "Rain carries tiny bits down, leaving a pale band in some soils." },
-    { from: "Pale washed band (E)", to: "Browner band (B)", label: "bits gather", explanation: "Washed-down bits gather in the browner subsoil." },
-    { from: "Browner band (B)", to: "Broken rock (C)", label: "rock breaks up", explanation: "Broken parent material sits below the subsoil." },
-    { from: "Broken rock (C)", to: "Solid rock (R)", label: "hard bedrock", explanation: "Solid bedrock is the bottom. Not every soil has every layer." },
+    { from: "Leaves fall", to: "Dark top (O and A)", label: "plant bits gather", explanation: "Fallen leaves and roots darken the top layer.", cues: ["o is","a is","fresh leaves","dark topsoil","topsoil","litter","organic matter","leaves fall"] },
+    { from: "Dark top (O and A)", to: "Pale washed band (E)", label: "rain washes down", explanation: "Rain carries tiny bits down, leaving a pale band in some soils.", cues: ["e is","pale","washed","eluviation"] },
+    { from: "Pale washed band (E)", to: "Browner band (B)", label: "bits gather", explanation: "Washed-down bits gather in the browner subsoil.", cues: ["b is","browner","subsoil","gather in"] },
+    { from: "Browner band (B)", to: "Broken rock (C)", label: "rock breaks up", explanation: "Broken parent material sits below the subsoil.", cues: ["c is","broken rock","parent material"] },
+    { from: "Broken rock (C)", to: "Solid rock (R)", label: "hard bedrock", explanation: "Solid bedrock is the bottom. Not every soil has every layer.", cues: ["r is","solid rock","bedrock"] },
   ]}],
   "soil:texture-feel": [{ id: "infiltration-texture", title: "Water through sand, silt and clay", steps: [
     { from: "Rain lands", to: "Sand: wide paths", label: "big grains", explanation: "Sand grains are big, so water finds wide paths and moves fast." },
@@ -66,9 +66,17 @@ export function diagramStepForSentence(
   data: SoilDiagramData | undefined,
 ): number | undefined {
   if (!sentence || !data) return undefined;
+  const lower = ` ${sentence.toLowerCase()} `;
+  // Explicit taught cues win: a sentence naming a layer/step maps
+  // to that step even when generic words overlap another step.
+  let cueBest: number | undefined; let cueScore = 0;
+  data.steps.forEach((step, i) => {
+    const score = (step.cues ?? []).filter((c) => lower.includes(c)).length;
+    if (score > cueScore) { cueScore = score; cueBest = i; }
+  });
+  if (cueBest !== undefined) return cueBest;
   const said = words(sentence);
-  let best: number | undefined;
-  let bestScore = 0;
+  let best: number | undefined; let bestScore = 0;
   data.steps.forEach((step, i) => {
     const taught = words(`${step.from} ${step.to} ${step.label} ${step.explanation}`);
     let score = 0;

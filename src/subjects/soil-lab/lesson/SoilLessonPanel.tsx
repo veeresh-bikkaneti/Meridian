@@ -73,7 +73,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
   const diagramStep = diagramStepForSentence(
     sentence >= 0 ? sentences[sentence] : undefined, diagrams[0]);
   const plateSrc = SOIL_PLATE_ASSETS[SOIL_FILM_KEYFRAME[lesson.topicId.replace(/^soil:/, "")] ?? ""];
-  const unlocked = TIER_ORDER.filter((tier) => tierUnlocked(progress, tier));
+  const unlocked = TIER_ORDER.filter((tier) => TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf(SOIL_ENTRY_TIER[band]) && tierUnlocked(progress, tier));
   const stamp = highestMasteredTier(progress);
   const entryLabel = soilTierLabel(SOIL_ENTRY_TIER[band]);
   const notice = store.storageNotice();
@@ -105,7 +105,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
         <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
       </Suspense>
       {/* Diagram stays in view while narration scrolls the text. */}
-      <div style={{ position: "sticky", top: 8, zIndex: 2, maxHeight: "54vh", overflowY: "auto", borderRadius: 20, margin: "12px 0" }}>
+      <div style={{ position: "sticky", top: 8, zIndex: 2, borderRadius: 20, margin: "12px 0" }}>
         {diagrams.map((d, i) => (
           <SoilDiagram key={d.id} data={d} reduced={reduced} plateSrc={plateSrc}
             activeStep={i === 0 ? diagramStep : undefined} />
@@ -121,7 +121,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
             {parts.map((part, i) => (
               <span key={`${start + i}-${part.slice(0, 16)}`}
                 ref={(el) => { sentenceRefs.current[start + i] = el; }}
-                style={{ scrollMarginTop: 360, ...(sentence === start + i ? { background: "#fde0478c", textDecoration: "underline", borderRadius: 4 } : {}) }}>
+                style={{ scrollMarginTop: 430, ...(sentence === start + i ? { background: "#fde0478c", textDecoration: "underline", borderRadius: 4 } : {}) }}>
                 {part}{" "}
               </span>
             ))}

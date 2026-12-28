@@ -199,6 +199,13 @@ describe("soil beta", () => {
       diagramStepForSentence("Solid bedrock is the bottom of the pit.", horizons),
       4,
     );
+    assert.equal(diagramStepForSentence("O is fresh leaves and litter.", horizons), 0);
+    assert.equal(diagramStepForSentence("A is dark topsoil.", horizons), 0);
+    assert.equal(diagramStepForSentence("E is the pale washed band.", horizons), 1);
+    assert.equal(diagramStepForSentence("B is the browner subsoil.", horizons), 2);
+    assert.equal(diagramStepForSentence("C is broken parent material.", horizons), 3);
+    assert.equal(diagramStepForSentence("R is solid bedrock.", horizons), 4);
+    assert.notEqual(diagramStepForSentence("Five helpers make soil together.", horizons), 3);
     assert.equal(diagramStepForSentence("Welcome to the lesson, explorers!", horizons), undefined);
     assert.equal(diagramStepForSentence(undefined, horizons), undefined);
   });

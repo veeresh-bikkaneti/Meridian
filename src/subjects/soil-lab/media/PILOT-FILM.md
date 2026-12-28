@@ -1,7 +1,7 @@
 # Pilot lesson film — Soil formation & horizons (75-90s)
 
 Status: **pilot segment shipped dark (hook+story, 24s); full 84s film pending demo+recap motion.**
-Segment: `public/media/soil/formation-horizons-pilot-cut1.mp4` (1280x720, 24s, ~1.1MB, narration voiceover, mouths closed) + card loop `formation-horizons-card-loop-cut1.mp4` (4s muted, ~80KB) + `formation-horizons-pilot-cut1.vtt` (word-for-word test). Route: Muse image keyframe -> Muse video 3 chained true-motion clips -> ffmpeg compress. HF Wan 2.2 space authenticated and queued (event 51d69b14) but result stream unreadable via connector helper (SSE/binary); Kokoro af_heart voice not in local cache and HF resolve redirect host not allowlisted — narration recorded via Muse audio, Kokoro pending host approval. No music (none approved by name).
+Superseded pilot cuts 1-4 removed 2026-12-27 (rock Round 3); only cut5 preview + card loop ship.
 [measured] Muse video tool unavailable in this seat; Wan 2.2 free HF
 space `mdtbmw/mdtbmw-wan22` upload succeeded, generate returned SSE
 error immediately (anonymous quota exhausted, consistent with prior

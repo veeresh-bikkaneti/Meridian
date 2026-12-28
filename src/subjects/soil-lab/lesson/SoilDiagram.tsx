@@ -10,18 +10,6 @@ export const DIAGRAM_STEP_MS = 1800;
 export const DIAGRAM_MOVE_MS = 700;
 const btn = { minWidth: 44, minHeight: 44, borderRadius: 999, border: "2px solid #7c4a21", background: "#fff7e6", color: "#4a2c14", fontWeight: 700, cursor: "pointer" } as const;
 
-/** Split a label into at most two balanced lines for its pill. */
-export function wrapLabel(label: string): string[] {
-  if (label.length <= 16) return [label];
-  const parts = label.split(" ");
-  let first = "";
-  for (const part of parts) {
-    if (first && (first + " " + part).length > Math.ceil(label.length / 2)) break;
-    first = first ? `${first} ${part}` : part;
-  }
-  return [first, label.slice(first.length).trim()];
-}
-
 export function SoilDiagram({ data, reduced, activeStep, plateSrc }: {
   data: SoilDiagramData; reduced: boolean; activeStep?: number; plateSrc?: string;
 }) {
@@ -63,7 +51,7 @@ export function SoilDiagram({ data, reduced, activeStep, plateSrc }: {
       <h4 style={{ margin: "0 0 8px", color: "#4a2c14" }}>🌱 {data.title}</h4>
       <svg viewBox="0 0 420 248" role="img"
         aria-label={`${data.title}: ${data.steps.map((s) => s.explanation).join(" ")}`}
-        style={{ width: "100%", maxWidth: 560, display: "block", borderRadius: 16 }}>
+        style={{ width: "100%", maxWidth: 560, maxHeight: 230, display: "block", borderRadius: 16 }}>
         <defs>
           <linearGradient id={`sky-${data.id}`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#bae6fd" /><stop offset="1" stopColor="#fef9c3" />
@@ -101,21 +89,12 @@ export function SoilDiagram({ data, reduced, activeStep, plateSrc }: {
           {nodes.map((node, i) => {
             const { x, y } = pos[i]!;
             const visible = reduced || i <= shown;
-            const lines = wrapLabel(node);
-            const pillW = Math.max(74, Math.max(...lines.map((l) => l.length)) * 7.4 + 18);
-            const pillX = Math.max(4, Math.min(420 - pillW - 4, x - pillW / 2));
-            const pillY = y < 120 ? y - 52 : y + 18;
+            
             return (
               <g key={`${i}-${node}`} opacity={visible ? 1 : 0.25}>
                 <circle cx={x} cy={y} r={i === shown && !reduced ? 13 : 10}
                   fill={i === shown && !reduced ? "#fde68a" : "#fff7e6"} stroke="#7c4a21" strokeWidth="3" />
                 <text x={x} y={y + 5} textAnchor="middle" fontSize="13" fontWeight="800" fill="#4a2c14">{i + 1}</text>
-                <rect x={pillX} y={pillY} width={pillW} height={lines.length > 1 ? 36 : 24} rx="12"
-                  fill="#fff7e6" stroke="#7c4a21" strokeWidth={i === shown && !reduced ? 3 : 1.8} />
-                {lines.map((line, li) => (
-                  <text key={li} x={pillX + pillW / 2} y={pillY + (lines.length > 1 ? 15 + li * 15 : 17)}
-                    textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#4a2c14">{line}</text>
-                ))}
                 {i > 0 && visible && i === shown ? (
                   <text x={(pos[i - 1]!.x + x) / 2} y={(pos[i - 1]!.y + y) / 2 - 10}
                     textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#075985"
@@ -126,14 +105,25 @@ export function SoilDiagram({ data, reduced, activeStep, plateSrc }: {
           })}
           {/* Explorer + scientist walk the path to the current step */}
           <g style={{ transform: `translate(${walker.x - 330}px, ${walker.y - 196}px)`, transition: reduced ? undefined : `transform ${DIAGRAM_MOVE_MS}ms ease` }}>
-            <circle cx="322" cy="176" r="9" fill="#fda4af" stroke="#7c4a21" strokeWidth="2" />
-            <path d="M322 185 l0 14 M322 190 l-10 8 M322 190 l10 8 M322 199 l-8 12 M322 199 l8 12" stroke="#1d4ed8" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-            <circle cx="344" cy="170" r="10" fill="#fcd9b8" stroke="#7c4a21" strokeWidth="2" />
-            <path d="M334 164 q10 -10 20 0" fill="#f59e0b" stroke="#7c4a21" strokeWidth="2" />
-            <path d="M344 180 l0 18 M344 186 l12 -6 M344 198 l-8 13 M344 198 l8 13" stroke="#047857" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+            <circle cx="322" cy="172" r="10" fill="#fda4af" stroke="#7c4a21" strokeWidth="2" />
+            <path d="M311 166 q11 -12 22 0 l0 4 l-22 0 Z" fill="#dc2626" />
+            <rect x="312" y="182" width="20" height="24" rx="9" fill="#2563eb" />
+            <rect x="314" y="204" width="7" height="14" rx="3" fill="#1e3a8a" /><rect x="324" y="204" width="7" height="14" rx="3" fill="#1e3a8a" />
+            <circle cx="348" cy="168" r="11" fill="#fcd9b8" stroke="#7c4a21" strokeWidth="2" />
+            <path d="M336 162 q12 -12 24 0 l3 5 l-30 0 Z" fill="#f59e0b" stroke="#7c4a21" strokeWidth="2" />
+            <rect x="337" y="179" width="22" height="27" rx="10" fill="#059669" />
+            <rect x="340" y="204" width="7" height="14" rx="3" fill="#065f46" /><rect x="350" y="204" width="7" height="14" rx="3" fill="#065f46" />
           </g>
         </g>
       </svg>
+      <ol style={{ display: "flex", flexWrap: "wrap", gap: 6, listStyle: "none", margin: "8px 0 0", padding: 0 }}>
+        {nodes.map((node, i) => (
+          <li key={`${i}-${node}`} aria-current={i === shown && !reduced ? "step" : undefined}
+            style={{ background: i === shown && !reduced ? "#fde68a" : "#fff7e6", border: "2px solid #7c4a21", borderRadius: 999, padding: "4px 10px", fontSize: 14, fontWeight: 700, color: "#4a2c14", opacity: reduced || i <= shown ? 1 : 0.45 }}>
+            {i + 1}. {node}
+          </li>
+        ))}
+      </ol>
       <p aria-live="polite" style={{ color: "#4a2c14", margin: "8px 0" }}>
         Step {shown} of {data.steps.length}: {data.steps[shown - 1]!.explanation}
       </p>
