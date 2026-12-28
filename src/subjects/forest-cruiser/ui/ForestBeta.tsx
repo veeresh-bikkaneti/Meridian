@@ -18,6 +18,7 @@ import { FOREST_LESSON_PROSE } from "../lesson-prose.ts";
 import { FOREST_CRUISER_RECORDS } from "../items.ts";
 import { clueSceneFor } from "../scenes.ts";
 import { ForestFilm } from "../film/ForestFilm.tsx";
+import { FOREST_TOPIC_PLATES } from "../film/topic-plates.ts";
 import { ClinometerStage } from "../stage/ClinometerStage.tsx";
 import { expandSpoken, sentences } from "./narration.ts";
 import { cancelLessonSpeech, speakLessonSentences, type LessonSpeechHandle } from "../../../platform/audio/lesson-speech.ts";
@@ -139,6 +140,10 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
       </div>
       {!topicUnlocked(topicIdx) && <p>Master the topic before this one to open this part of the walk. Pick an open topic above.</p>}
       <h2>🌲 {lesson.title}</h2>
+      {FOREST_TOPIC_PLATES[lesson.id] && (
+        <img src={FOREST_TOPIC_PLATES[lesson.id]!.src} alt={FOREST_TOPIC_PLATES[lesson.id]!.alt}
+          width={800} height={450} loading="lazy" />
+      )}
       <h3>What this lesson covers</h3>
       <ul>{prose.checklist.map((c) => <li key={c}>✅ {c}</li>)}</ul>
       <div className="forest-narration">
@@ -178,7 +183,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         </div>
       </div>
       <details><summary>Lesson film: script, captions plan and transcript (true-motion film coming later)</summary>
-        <p>The film is not produced yet, so there is no player to fake. When it lands it will carry default captions, this transcript, chapters, pause-and-try moments and playback speeds.</p>
+        <p>The film is not produced yet, so there is no player to fake. Its script, draft captions and transcript are ready; when it lands it will carry default captions, chapters, pause-and-try moments and playback speeds.</p>
         <ol>{prose.filmScript.map((s) => <li key={s.chapter}><strong>{s.chapter}:</strong> {s.script}</li>)}</ol>
         <ol>{prose.storyboard.map((s) => <li key={s}>{s}</li>)}</ol>
       </details>

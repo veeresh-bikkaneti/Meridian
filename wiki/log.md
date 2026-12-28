@@ -170,3 +170,5 @@ and [[index]].
 
 - 2026-12-27 — Added [[envirothon-forest]] entity for the Forest beta build (FW-11.3).
 - 2026-12-27 — [[envirothon-forest]] R13 cure on draft PR #977: records.test.ts updated to 70 records / bands 21-35-14, pair-guards opacity fixed; still dark, awaiting Chunk 2 review.
+
+- 2026-12-28 — [[envirothon-forest]] media round on draft PR #977: 7 storybook 3D topic plates, draft captions + transcripts for 7 lesson films; films and recorded narration still missing, no waiver claimed, still dark.
