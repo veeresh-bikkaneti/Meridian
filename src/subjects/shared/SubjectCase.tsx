@@ -709,7 +709,7 @@ export function SubjectCase({
         </div>
         ) : null}
         {lead ? lead(item, reduced) : null}
-        {quizBlocked ? null : sceneNode ? <div className="subject-scene-cap">{sceneNode}</div> : null}
+        {sceneNode ? (quizBlocked ? null : <div className="subject-scene-cap">{sceneNode}</div>) : null}
         {quizBlocked ? null : stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
         {stageNode ? (
           solved ? (
