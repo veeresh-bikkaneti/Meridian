@@ -214,3 +214,15 @@ manifest pushed to public/assets/water/. True-motion films still
 owed for all 7 slugs; slots stay honest unavailable, dark
 UNVERIFIED, released false.
 (source: src/subjects/water-watershed/film/SCRIPTS.md)
+
+## [2026-12-28] update | Envirothon Water kick-net film wired (FW-11.2)
+
+PR 979: kick-net-sampling true-motion film compressed and wired
+(public/assets/water/kick-net-sampling.mp4, 15s, 902664 bytes,
+audible audio verified; muted 4s loop 133593 bytes). Narration
+stays 7/7 pushed. The other 6 films are still needed (generation
+hit the per-request video limit / 503); their slots stay honest
+unavailable. Casting conflict note stands (US male narrator vs
+locked Dr. Mara female / Kai youth voices). Dark UNVERIFIED,
+released false.
+(source: src/subjects/water-watershed/film/SCRIPTS.md)

@@ -33,8 +33,9 @@ persist on device so a reload resumes. Film slots exist for all
 seven lessons with scripts; narration audio (natural-tone US male
 narrator voiceover, mouths closed), WebVTT captions, transcripts and
 a word-timing manifest for synced highlighting are pushed under
-public/assets/water/; all 7 rendered true-motion films are still
-owed (no slideshow stand-in) and the slot falls back honestly to
+public/assets/water/; one rendered true-motion film is wired
+(kick-net-sampling, 15s + muted 4s loop) and the other 6 are still
+owed (no slideshow stand-in), their slots falling back honestly to
 the illustrated lesson.
 (source: src/subjects/water-watershed/film/SCRIPTS.md)
 

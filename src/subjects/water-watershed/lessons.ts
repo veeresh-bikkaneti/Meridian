@@ -556,14 +556,25 @@ export const WATER_LESSON_RECORDS: Lesson[] = WATER_LESSONS.map((l) => ({
 
 /**
  * Film slot per lesson: narration audio, captions and transcript are
- * pushed (public/assets/water/, manifest.json there carries word
- * timings for synced highlighting); the true-motion film itself is
- * still owed — never a slideshow stand-in. Narrator is a natural-tone
- * US male voiceover per owner spec; Dr. Mara and Kai stay mouths
- * closed on screen, so no voice is matched to a speaking mouth.
+ * pushed for all 7 (public/assets/water/, manifest.json there carries
+ * word timings for synced highlighting). One true-motion film is
+ * rendered and wired: kick-net-sampling (15s, plus a muted 4s loop).
+ * The other 6 films are still owed — honest unavailable, never a
+ * slideshow stand-in. Narrator is a natural-tone US male voiceover
+ * per owner spec; Dr. Mara and Kai stay mouths closed on screen, so
+ * no voice is matched to a speaking mouth.
  */
+const WATER_FILMS_READY: Record<string, { src: string; loop: string; durationSec: number }> = {
+  "kick-net-sampling": {
+    src: "assets/water/kick-net-sampling.mp4",
+    loop: "assets/water/kick-net-sampling-loop.mp4",
+    durationSec: 15,
+  },
+};
 export const WATER_FILM_SLOTS = WATER_LESSONS.map((l) => ({
-  lessonId: l.id, slug: l.filmSlug, status: "unavailable" as const,
+  lessonId: l.id, slug: l.filmSlug,
+  status: (l.filmSlug in WATER_FILMS_READY ? "ready" : "unavailable") as "ready" | "unavailable",
+  film: WATER_FILMS_READY[l.filmSlug] ?? null,
   fallback: "illustrated-lesson" as const,
   narration: {
     status: "ready" as const,

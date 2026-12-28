@@ -1,6 +1,6 @@
 # Water/Aquatic educator packet — UNVERIFIED
 
-- Station / seat / prompt: Water & Watershed / firefox / FW-11.2 · Records: 70 · Lessons: 7 · Films: 0 rendered (7 slots, scripts in film/SCRIPTS.md, honest unavailable fallback)
+- Station / seat / prompt: Water & Watershed / firefox / FW-11.2 · Records: 70 · Lessons: 7 · Films: 1 rendered (kick-net-sampling, 15s + 4s loop, public/assets/water/); 6 slots honest unavailable fallback (scripts in film/SCRIPTS.md)
 - Content hash (sha256 of canonical records, keys sorted, contentHash excluded): cf549787771e1d9e81684546ba8963d4f959410387d11a0dbf85b1a050d85d6f
 - Hashing rule: per-record contentHash = sha256 of JSON.stringify of the record with object keys sorted recursively and the contentHash field itself excluded. Packet hash = same rule over the array of all 70 records in WATER_WATERSHED_RECORDS order.
 - Reviewers: expert ____ · HS teacher ____ · Dates: ____
@@ -739,7 +739,7 @@ Options: Safe because nitrate is below the 10 mg/L drinking MCL and DO is above 
 - Vocabulary: Ephemeroptera — mayfly order; EPT — mayfly, stonefly and caddisfly groups; Hilsenhoff value — weighted pollution-tolerance score
 - Guided practice worked example: Worked example: A tray holds a nymph with feathery gills along its belly and three hair-like tails. Three tails plus plate-like gills point to a mayfly — a sensitive Group I animal, good news for the creek.
 - Guided practice try with hints: Now you try: The next animal has two tails, long antennae and strong claws; another has six legs, rear hooks and no tails. Name each one. Hint: count tails first, then look for hooks. Which group would a tray full of worms and midges suggest?
-- Film: slot kick-net-sampling, status unavailable (script in film/SCRIPTS.md; illustrated lesson fallback; no slideshow claimed as film)
+- Film: slot kick-net-sampling, status ready (true-motion 15s film + muted 4s loop in public/assets/water/; narration/captions/transcript pushed; script in film/SCRIPTS.md)
 - Lesson script (teach prose):
   - Beginner: mayfly nymphs carry plate or feathery gills and three hair-like tails; stonefly nymphs have two tails, long antennae and strong claws. Caddisfly larvae have three pairs of legs, rear hooks and no tails.
   - Explorer: biosurveys sort animals into tolerance groups, from sensitive Group I to tolerant Group III. EPT richness counts the mayfly, stonefly and caddisfly orders (Ephemeroptera, Plecoptera, Trichoptera) and falls as enrichment rises.

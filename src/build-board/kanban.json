@@ -5326,7 +5326,7 @@
       "branches": [
         "firefox/envirothon-water-beta"
       ],
-      "evidence": "FW-11.2 PR 979 in review: 70 schema-v1 records, 7 teach-first lessons, resume, synced narration, packet 70/70 waiver. Rock rounds 1-2 cured. Narration pushed 2026-12-28: 7 natural-tone US male narrator opus + WebVTT captions + transcripts + word-timing manifest (public/assets/water/); 7 true-motion films still owed for rock generation, slots honest unavailable, dark UNVERIFIED.",
+      "evidence": "FW-11.2 PR 979 in review: 70 schema-v1 records, 7 teach-first lessons, resume, synced narration, packet 70/70 waiver. Rock rounds 1-2 cured. Narration pushed 2026-12-28: 7 natural-tone US male narrator opus + WebVTT captions + transcripts + word-timing manifest (public/assets/water/); 1 true-motion film wired 2026-12-28 (kick-net-sampling 15s 902664B + 4s loop 133593B, public/assets/water/); 6 films still owed (generation limit/503), slots honest unavailable, dark UNVERIFIED, released false.",
       "v1": {
         "index": 91,
         "id": "envirothon-prompt-02-water",

@@ -2614,8 +2614,8 @@
    "audio": "kick-net-sampling.opus",
    "captions": "kick-net-sampling.vtt",
    "transcript": "kick-net-sampling.transcript.txt",
-   "video": null,
-   "videoStatus": "still-needed",
+   "video": "kick-net-sampling.mp4",
+   "videoStatus": "ready",
    "durationSec": 90.62,
    "bytes": 342731,
    "contentHash": "2a2ed21b6db95202",
@@ -3665,7 +3665,11 @@
       }
      ]
     }
-   ]
+   ],
+   "videoLoop": "kick-net-sampling-loop.mp4",
+   "videoDurationSec": 15,
+   "videoBytes": 902664,
+   "videoLoopBytes": 133593
   },
   {
    "slug": "fish-aquatic-habitat",

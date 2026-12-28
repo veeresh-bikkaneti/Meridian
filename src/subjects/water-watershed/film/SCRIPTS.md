@@ -223,4 +223,4 @@
 > **KAI:** "Measure, list, budget, act — then measure again."
 **Sources:** Nebraska DWEE impaired waters and TMDLs; EPA NPDES basics. Original script.
 
-**Film status:** 9 scripts cover 7 lesson slots (lessons 6-7 also reuse the Ogallala and nonpoint scripts as supporting scenes). No motion film is rendered yet; every slot falls back honestly to the illustrated lesson. Generation needs script approval; captions must match final audio word for word, speaker-labelled DR. MARA / KAI, mouths closed, voice gender and age matching each character.
+**Film status:** 9 scripts cover 7 lesson slots (lessons 6-7 also reuse the Ogallala and nonpoint scripts as supporting scenes). One true-motion film is rendered and wired: kick-net-sampling (15s + muted 4s loop, public/assets/water/). The other 6 slots still fall back honestly to the illustrated lesson; their films are still needed (generation hit the per-request video limit / 503). Generation needs script approval; captions must match final audio word for word, speaker-labelled DR. MARA / KAI, mouths closed, voice gender and age matching each character.

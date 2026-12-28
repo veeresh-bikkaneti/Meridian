@@ -59,10 +59,21 @@ describe("water packet and schema v1", () => {
     const total = steps.reduce((n, s) => n + s.questionIds.length, 0);
     assert.equal(total, 70);
   });
-  it("seven film slots, honest unavailable fallback, narration pushed", () => {
+  it("seven film slots, one film wired, six honest unavailable, narration pushed", () => {
     assert.equal(WATER_FILM_SLOTS.length, 7);
     assert.equal(new Set(WATER_FILM_SLOTS.map((f) => f.slug)).size, 7);
-    assert.ok(WATER_FILM_SLOTS.every((f) => f.status === "unavailable"));
+    const ready = WATER_FILM_SLOTS.filter((f) => f.status === "ready");
+    assert.deepEqual(ready.map((f) => f.slug), ["kick-net-sampling"]);
+    assert.equal(ready[0].film?.src, "assets/water/kick-net-sampling.mp4");
+    assert.equal(ready[0].film?.loop, "assets/water/kick-net-sampling-loop.mp4");
+    const filmBytes = readFileSync(join(here, "..", "..", "..", "public", ready[0].film!.src));
+    assert.ok(filmBytes.length > 100_000 && filmBytes.length <= 1_160_000, "film size budget");
+    const loopBytes = readFileSync(join(here, "..", "..", "..", "public", ready[0].film!.loop));
+    assert.ok(loopBytes.length > 10_000 && loopBytes.length <= 160_000, "loop size budget");
+    for (const slot of WATER_FILM_SLOTS.filter((f) => f.status !== "ready")) {
+      assert.equal(slot.status, "unavailable", slot.slug);
+      assert.equal(slot.film, null, slot.slug);
+    }
     for (const slot of WATER_FILM_SLOTS) {
       assert.equal(slot.narration.status, "ready");
       assert.equal(slot.narration.audio, `assets/water/${slot.slug}.opus`);
@@ -77,7 +88,14 @@ describe("water packet and schema v1", () => {
     assert.equal(manifest.accent, "en-US");
     assert.equal(manifest.films.length, 7);
     for (const film of manifest.films) {
-      assert.equal(film.video, null);
+      if (film.slug === "kick-net-sampling") {
+        assert.equal(film.video, "kick-net-sampling.mp4");
+        assert.equal(film.videoStatus, "ready");
+        assert.equal(film.videoLoop, "kick-net-sampling-loop.mp4");
+      } else {
+        assert.equal(film.video, null, film.slug);
+        assert.equal(film.videoStatus, "still-needed", film.slug);
+      }
       assert.ok(film.blocks.length > 0);
       assert.ok(film.blocks.every((b: { words: unknown[] }) => b.words.length > 0));
     }
