@@ -192,3 +192,14 @@ grid/plates, kid-friendly feedback, real guided practice, readable
 diagrams with lesson plates, curation row linked to PR 979. Films
 still owed (7), dark UNVERIFIED, re-review requested.
 (source: src/subjects/water-watershed/EDUCATOR-PACKET.md)
+
+## [2026-12-27] update | Envirothon Water rock round 2 fixes (FW-11.2)
+
+PR 979 rock round 2 cured: quiz resume persists question index,
+answered choice and correct count (reload cannot re-answer or farm
+the streak), flow diagrams are warm illustrated SVG scene cards
+with non-overlapping label pills, lesson 7 plate alt matches the
+picture and packet. All 7 films still owed, honest fallback kept;
+owner OK needed to merge the dark beta with films owed. Dark
+UNVERIFIED, re-review requested.
+(source: src/subjects/water-watershed/EDUCATOR-PACKET.md)

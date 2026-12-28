@@ -1160,7 +1160,7 @@ Options: Detention | NPDES permitting | Stream ordering | The 4R nutrient stewar
 | Field | Value |
 |---|---|
 | id / tier / band | water-watershed:detective:field / explorer / 10-18 |
-| Plate | detective-field.webp · alt: A creek past three stretches · 56092 bytes |
+| Plate | detective-field.webp · alt: Clear creek water rushing over mossy rocks, a stonefly nymph on a stone · 56092 bytes |
 | Question + choices | A creek runs past a wood, a fertilised field, and a car park. Nitrate reads 1 mg/L after the wood, 9 mg/L after the field, and 9 mg/L after the car park. Which land use polluted the creek? Choices: The wood | The car park | The fertilised field | Both the field and the car park equally |
 | Answer + why-feedback | The fertilised field — Nitrate climbs only after the field — fertiliser washes off fields into the creek. The wood and the car park sit where the reading is still low. |
 | Taught concepts | nonpoint-source, runoff |

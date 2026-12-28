@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { WATER_WATERSHED_RECORDS } from "./items.ts";
 import { WATER_LESSONS } from "./lessons.ts";
+import { questionsFor } from "./course.ts";
 import { createWaterProgressPort, ENVIROTHON_PROGRESS_KEY } from "./progress-store.ts";
 import { emptyProgress, type TopicProgress } from "../../game/envirothon/progression.ts";
 
@@ -126,6 +127,60 @@ describe("water lesson flow rendered behavior", () => {
     assert.match(textOf(root), /questions/, "resumes in the quiz, not the checklist");
     assert.equal(buttonByText(root, "Explorer")?.props["aria-pressed"], true);
     assert.doesNotMatch(textOf(root), /What this lesson covers/);
+  });
+
+  it("reload mid-quiz cannot re-answer a scored question or farm the streak", () => {
+    const storage = fakeStorage();
+    const questions = questionsFor("water-lesson-1", "beginner");
+    assert.ok(questions.length >= 3, "beginner tier has at least 3 questions");
+    const play = () => harness.render({ progressPort: createWaterProgressPort(storage) });
+    const port = createWaterProgressPort(storage);
+    port.save("water:watersheds", doneProgress());
+    port.saveResume("water:watersheds",
+      { phase: "quiz", tier: "beginner", updatedAt: 1, qIndex: 0, picked: null, correctCount: 0 });
+    let { root } = play();
+    click(root, questions[0].answer.correct);
+    click(root, "Next question");
+    assert.match(textOf(root), new RegExp(questions[1].answer.prompt.slice(0, 24)));
+    click(root, questions[1].answer.correct);
+    assert.equal(createWaterProgressPort(storage).load("water:watersheds")?.streak, 2);
+    // Reload while Q2 feedback shows: same question, already answered.
+    ({ root } = play());
+    assert.match(textOf(root), /Correct!/, "answered feedback restored");
+    for (const choice of questions[1].answer.choices) {
+      assert.equal(buttonByText(root, choice)?.props.disabled, true,
+        `choice "${choice}" locked after reload`);
+    }
+    assert.equal(createWaterProgressPort(storage).load("water:watersheds")?.streak, 2,
+      "streak not farmed by reload");
+    assert.equal(buttonByText(root, "Explorer")?.props.disabled, true,
+      "Explorer still locked at streak 2");
+    // Advance, reload again: lands on Q3, never back on Q1.
+    click(root, "Next question");
+    ({ root } = play());
+    assert.match(textOf(root), new RegExp(questions[2].answer.prompt.slice(0, 24)),
+      "resumes at question 3");
+    assert.doesNotMatch(textOf(root), /Correct!/, "Q3 not pre-answered");
+    assert.equal(createWaterProgressPort(storage).load("water:watersheds")?.streak, 2);
+    const resume = createWaterProgressPort(storage).loadResume("water:watersheds");
+    assert.equal(resume?.qIndex, 2);
+    assert.equal(resume?.picked, null);
+    assert.equal(resume?.correctCount, 2);
+  });
+
+  it("diagram nodes are illustrated scenes, never emoji in circles", () => {
+    const port = createWaterProgressPort(fakeStorage());
+    const { root } = harness.render({ progressPort: port });
+    click(root, "Start the lesson");
+    const nodes = findAll(root, (n) => n.props.className === "ww-diagram-node");
+    assert.ok(nodes.length >= 4, "diagram scene cards rendered");
+    for (const node of nodes) {
+      assert.ok(node.props["data-art"], "node carries an illustrated art kind");
+      assert.doesNotMatch(textOf(node),
+        /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u, "no emoji node art");
+    }
+    assert.ok(findAll(root, (n) => n.type === "path").length >= nodes.length * 3,
+      "scene shapes drawn per node");
   });
 
   it("narration speaks cleaned text and highlights the spoken sentence", () => {

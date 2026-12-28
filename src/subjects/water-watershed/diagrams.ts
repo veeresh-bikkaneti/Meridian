@@ -5,7 +5,13 @@
  * the same chain for reduced motion and screen readers.
  */
 
-export interface DiagramNode { id: string; label: string; icon: string; x: number; y: number }
+/** Illustrated scene kinds drawn by FlowDiagram (no emoji nodes). */
+export type DiagramArt =
+  | "rain" | "divide" | "drop" | "gauge" | "sprout" | "stream" | "leaf"
+  | "runoff" | "cloudy" | "bubbles" | "mayfly" | "riffle" | "net" | "tray"
+  | "clipboard" | "fish" | "dam" | "eggs" | "wheat" | "bloom" | "fallleaf"
+  | "microbes" | "flask" | "scale";
+export interface DiagramNode { id: string; label: string; art: DiagramArt; x: number; y: number }
 export interface DiagramEdge { from: string; to: string }
 export interface DiagramStep { title: string; caption: string; nodes: string[]; edges: string[] }
 export interface FlowDiagram {
@@ -20,10 +26,10 @@ export const WATER_DIAGRAMS: FlowDiagram[] = [
   {
     lessonId: "water-lesson-1", title: "One drop's journey",
     nodes: [
-      { id: "rain", label: "Rain on high ground", icon: "🌧️", x: 60, y: 40 },
-      { id: "divide", label: "Divide splits the flow", icon: "⛰️", x: 180, y: 40 },
-      { id: "creek", label: "Creek gathers runoff", icon: "💧", x: 300, y: 40 },
-      { id: "outlet", label: "Outlet: the gauge", icon: "🎯", x: 420, y: 40 },
+      { id: "rain", label: "Rain on high ground", art: "rain", x: 70, y: 66 },
+      { id: "divide", label: "Divide splits the flow", art: "divide", x: 190, y: 66 },
+      { id: "creek", label: "Creek gathers runoff", art: "drop", x: 310, y: 66 },
+      { id: "outlet", label: "Outlet: the gauge", art: "gauge", x: 430, y: 66 },
     ],
     edges: [{ from: "rain", to: "divide" }, { from: "divide", to: "creek" }, { from: "creek", to: "outlet" }],
     steps: [
@@ -36,11 +42,11 @@ export const WATER_DIAGRAMS: FlowDiagram[] = [
   {
     lessonId: "water-lesson-2", title: "Stream order: how streams join",
     nodes: [
-      { id: "a", label: "Headwater, order 1", icon: "🌱", x: 60, y: 30 },
-      { id: "b", label: "Headwater, order 1", icon: "🌱", x: 60, y: 110 },
-      { id: "c", label: "Joined stream, order 2", icon: "💧", x: 240, y: 70 },
-      { id: "d", label: "Small order 1 joins", icon: "🌿", x: 240, y: 150 },
-      { id: "e", label: "Still order 2", icon: "🌊", x: 420, y: 110 },
+      { id: "a", label: "Headwater, order 1", art: "sprout", x: 70, y: 58 },
+      { id: "b", label: "Headwater, order 1", art: "sprout", x: 70, y: 192 },
+      { id: "c", label: "Joined stream, order 2", art: "stream", x: 250, y: 92 },
+      { id: "d", label: "Small order 1 joins", art: "leaf", x: 250, y: 206 },
+      { id: "e", label: "Still order 2", art: "stream", x: 430, y: 140 },
     ],
     edges: [{ from: "a", to: "c" }, { from: "b", to: "c" }, { from: "c", to: "e" }, { from: "d", to: "e" }],
     steps: [
@@ -52,12 +58,12 @@ export const WATER_DIAGRAMS: FlowDiagram[] = [
   {
     lessonId: "water-lesson-3", title: "Runoff, oxygen and stream life",
     nodes: [
-      { id: "rain", label: "Rain on bare or paved land", icon: "🌧️", x: 60, y: 40 },
-      { id: "runoff", label: "Runoff carries soil and nutrients", icon: "🟤", x: 200, y: 40 },
-      { id: "cloudy", label: "Cloudy water and sediment", icon: "☁️", x: 340, y: 40 },
-      { id: "oxygen", label: "Decay and warmth lower oxygen", icon: "🫧", x: 340, y: 140 },
-      { id: "life", label: "Sensitive mayflies decline", icon: "🪰", x: 200, y: 140 },
-      { id: "buffer", label: "Vegetated buffer slows runoff", icon: "🌿", x: 60, y: 140 },
+      { id: "rain", label: "Rain on bare or paved land", art: "rain", x: 70, y: 58 },
+      { id: "runoff", label: "Runoff carries soil and nutrients", art: "runoff", x: 250, y: 58 },
+      { id: "cloudy", label: "Cloudy water and sediment", art: "cloudy", x: 430, y: 58 },
+      { id: "oxygen", label: "Decay and warmth lower oxygen", art: "bubbles", x: 430, y: 192 },
+      { id: "life", label: "Sensitive mayflies decline", art: "mayfly", x: 250, y: 192 },
+      { id: "buffer", label: "Vegetated buffer slows runoff", art: "leaf", x: 70, y: 192 },
     ],
     edges: [
       { from: "rain", to: "runoff" }, { from: "runoff", to: "cloudy" },
@@ -75,10 +81,10 @@ export const WATER_DIAGRAMS: FlowDiagram[] = [
   {
     lessonId: "water-lesson-4", title: "Kick-net detectives",
     nodes: [
-      { id: "riffle", label: "Shallow riffle", icon: "🪨", x: 60, y: 70 },
-      { id: "net", label: "Kick net downstream", icon: "🥅", x: 200, y: 70 },
-      { id: "tray", label: "Sorting tray", icon: "🔍", x: 340, y: 70 },
-      { id: "score", label: "Tolerance groups tell the story", icon: "📋", x: 340, y: 150 },
+      { id: "riffle", label: "Shallow riffle", art: "riffle", x: 70, y: 66 },
+      { id: "net", label: "Kick net downstream", art: "net", x: 250, y: 66 },
+      { id: "tray", label: "Sorting tray", art: "tray", x: 430, y: 66 },
+      { id: "score", label: "Tolerance groups tell the story", art: "clipboard", x: 430, y: 196 },
     ],
     edges: [{ from: "riffle", to: "net" }, { from: "net", to: "tray" }, { from: "tray", to: "score" }],
     steps: [
@@ -91,10 +97,10 @@ export const WATER_DIAGRAMS: FlowDiagram[] = [
   {
     lessonId: "water-lesson-5", title: "Fish need connected homes",
     nodes: [
-      { id: "pool", label: "Deep pool refuge", icon: "🐟", x: 60, y: 70 },
-      { id: "riffle", label: "Gravel riffle to spawn", icon: "🪨", x: 220, y: 70 },
-      { id: "dam", label: "Dam blocks the path", icon: "🧱", x: 380, y: 70 },
-      { id: "larvae", label: "Larvae drift downstream", icon: "🥚", x: 220, y: 150 },
+      { id: "pool", label: "Deep pool refuge", art: "fish", x: 70, y: 66 },
+      { id: "riffle", label: "Gravel riffle to spawn", art: "riffle", x: 250, y: 66 },
+      { id: "dam", label: "Dam blocks the path", art: "dam", x: 430, y: 66 },
+      { id: "larvae", label: "Larvae drift downstream", art: "eggs", x: 250, y: 196 },
     ],
     edges: [{ from: "pool", to: "riffle" }, { from: "riffle", to: "dam" }, { from: "riffle", to: "larvae" }],
     steps: [
@@ -106,11 +112,11 @@ export const WATER_DIAGRAMS: FlowDiagram[] = [
   {
     lessonId: "water-lesson-6", title: "Too much of a good thing: eutrophication",
     nodes: [
-      { id: "nutrients", label: "Extra nitrogen and phosphorus", icon: "🌾", x: 60, y: 40 },
-      { id: "bloom", label: "Algal bloom grows", icon: "🟢", x: 220, y: 40 },
-      { id: "die", label: "Algae die and sink", icon: "🍂", x: 380, y: 40 },
-      { id: "decay", label: "Decomposers use oxygen", icon: "🦠", x: 380, y: 140 },
-      { id: "fish", label: "Low oxygen harms fish", icon: "🐠", x: 220, y: 140 },
+      { id: "nutrients", label: "Extra nitrogen and phosphorus", art: "wheat", x: 70, y: 58 },
+      { id: "bloom", label: "Algal bloom grows", art: "bloom", x: 250, y: 58 },
+      { id: "die", label: "Algae die and sink", art: "fallleaf", x: 430, y: 58 },
+      { id: "decay", label: "Decomposers use oxygen", art: "microbes", x: 430, y: 192 },
+      { id: "fish", label: "Low oxygen harms fish", art: "fish", x: 250, y: 192 },
     ],
     edges: [
       { from: "nutrients", to: "bloom" }, { from: "bloom", to: "die" },
@@ -127,10 +133,10 @@ export const WATER_DIAGRAMS: FlowDiagram[] = [
   {
     lessonId: "water-lesson-7", title: "From sample to stewardship",
     nodes: [
-      { id: "sample", label: "Sample the creek", icon: "🧪", x: 60, y: 70 },
-      { id: "list", label: "Impaired list if standards fail", icon: "📋", x: 220, y: 70 },
-      { id: "budget", label: "Pollutant budget (TMDL)", icon: "⚖️", x: 380, y: 70 },
-      { id: "act", label: "Buffers and permits cut loads", icon: "🌿", x: 220, y: 150 },
+      { id: "sample", label: "Sample the creek", art: "flask", x: 70, y: 66 },
+      { id: "list", label: "Impaired list if standards fail", art: "clipboard", x: 250, y: 66 },
+      { id: "budget", label: "Pollutant budget (TMDL)", art: "scale", x: 430, y: 66 },
+      { id: "act", label: "Buffers and permits cut loads", art: "leaf", x: 250, y: 196 },
     ],
     edges: [{ from: "sample", to: "list" }, { from: "list", to: "budget" }, { from: "budget", to: "act" }],
     steps: [

@@ -29,6 +29,12 @@ export interface WaterResume {
   phase: "checklist" | "lesson" | "practice" | "quiz" | "recap";
   tier: Tier;
   updatedAt: number;
+  /** Quiz position, so a reload cannot re-answer a scored question
+   *  and farm the streak. picked = the choice already answered at
+   *  qIndex (feedback showing), or null when qIndex is unanswered. */
+  qIndex?: number;
+  picked?: string | null;
+  correctCount?: number;
 }
 
 export interface WaterProgressPort extends ProgressPort {
@@ -77,11 +83,21 @@ function parseResume(raw: unknown): WaterResume | null {
   const r = raw as Record<string, unknown>;
   const tier = migrateTier(r.tier);
   if (!tier || !PHASES.includes(r.phase as WaterResume["phase"])) return null;
-  return {
+  const count = (v: unknown) =>
+    typeof v === "number" && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0;
+  const resume: WaterResume = {
     phase: r.phase as WaterResume["phase"],
     tier,
     updatedAt: typeof r.updatedAt === "number" && Number.isFinite(r.updatedAt) ? r.updatedAt : 0,
   };
+  // Quiz position rides along when present; resumes saved before it
+  // existed keep their old shape and start the tier at question 1.
+  if ("qIndex" in r || "picked" in r || "correctCount" in r) {
+    resume.qIndex = count(r.qIndex);
+    resume.picked = typeof r.picked === "string" && r.picked ? r.picked : null;
+    resume.correctCount = Math.min(count(r.correctCount), resume.qIndex + 1);
+  }
+  return resume;
 }
 
 type StoreShape = Record<string, unknown>;

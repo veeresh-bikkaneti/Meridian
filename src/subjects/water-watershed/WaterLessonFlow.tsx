@@ -2,8 +2,10 @@
  * Water lesson-first flow — checklist, film slot, illustrated
  * lesson with narration and flow diagram, guided practice, then
  * tier quizzes. Lessons unlock in order (teach-first linear play);
- * skipping previews practice but never marks a lesson done. Phase
- * and tier persist through the progress port so a reload resumes.
+ * skipping previews practice but never marks a lesson done. Phase,
+ * tier and quiz position (question index, answered choice, correct
+ * count) persist through the progress port so a reload resumes
+ * without letting a scored question be answered again.
  * Lazy component inside the Water folder with injected ports; the
  * shared shell hook is an integrator request (FW-11.7).
  * Dark: shell wiring is FW-11.7; released stays false until flip.
@@ -42,7 +44,7 @@ const LESSON_PLATES: Record<string, { src: string; alt: string }> = {
   "water-lesson-4": { src: lessonPlate4, alt: "A mayfly nymph under a creek stone" },
   "water-lesson-5": { src: lessonPlate5, alt: "The wide Platte River winding through Nebraska" },
   "water-lesson-6": { src: lessonPlate6, alt: "Irrigation watering a green field above the Ogallala" },
-  "water-lesson-7": { src: lessonPlate7, alt: "A young creek detective testing water by a field" },
+  "water-lesson-7": { src: lessonPlate7, alt: "Clear creek water rushing over mossy rocks, a stonefly nymph on a stone" },
 };
 
 export interface WaterLessonFlowProps {
@@ -67,7 +69,11 @@ export function lessonUnlocked(index: number, all: Map<string, TopicProgress>): 
   return Boolean(prev?.lessonDone && prev?.practiceDone);
 }
 
-interface StartSpot { lesson: WaterLesson; phase: Phase; tier: Tier }
+interface StartSpot {
+  lesson: WaterLesson; phase: Phase; tier: Tier;
+  qIndex: number; picked: string | null; correctCount: number;
+}
+const freshQuiz = { qIndex: 0, picked: null, correctCount: 0 };
 
 function startSpot(props: WaterLessonFlowProps, all: Map<string, TopicProgress>): StartSpot {
   const port = props.progressPort;
@@ -83,17 +89,24 @@ function startSpot(props: WaterLessonFlowProps, all: Map<string, TopicProgress>)
       // A quiz resume only counts once practice really unlocked it.
       const phase = resume.phase === "quiz" && !progress.practiceDone ? "checklist" : resume.phase;
       if (phase !== "checklist" && (!best || resume.updatedAt > best.updatedAt)) {
-        best = { lesson, phase, tier: resume.tier, updatedAt: resume.updatedAt };
+        const total = questionsFor(lesson.id, resume.tier).length;
+        const qIndex = Math.min(resume.qIndex ?? 0, Math.max(0, total - 1));
+        best = {
+          lesson, phase, tier: resume.tier, updatedAt: resume.updatedAt,
+          qIndex,
+          picked: phase === "quiz" ? resume.picked ?? null : null,
+          correctCount: Math.min(resume.correctCount ?? 0, qIndex + 1),
+        };
       }
     } else if (!port.loadResume && progress.practiceDone) {
       // Ports without resume storage still resume at the quiz.
       const tier = [...TIER_ORDER].reverse().find((t) => tierUnlocked(progress, t)) ?? "beginner";
-      if (!best) best = { lesson, phase: "quiz", tier, updatedAt: 0 };
+      if (!best) best = { lesson, phase: "quiz", tier, updatedAt: 0, ...freshQuiz };
     }
   }
   if (best) return best;
   const firstOpen = WATER_LESSONS.find((l, i) => candidates.includes(l) && lessonUnlocked(i, all));
-  return { lesson: firstOpen ?? WATER_LESSONS[0], phase: "checklist", tier: "beginner" };
+  return { lesson: firstOpen ?? WATER_LESSONS[0], phase: "checklist", tier: "beginner", ...freshQuiz };
 }
 
 /** The two-outlets height grid, answer-blind: heights, the rain's
@@ -133,9 +146,9 @@ export function WaterLessonFlow(props: WaterLessonFlowProps): React.ReactElement
   const progress = allProgress.get(lesson.topicId) ?? emptyProgress();
   const [phase, setPhase] = useState<Phase>(start.phase);
   const [tier, setTier] = useState<Tier>(start.tier);
-  const [qIndex, setQIndex] = useState(0);
-  const [picked, setPicked] = useState<string | null>(null);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [qIndex, setQIndex] = useState(start.qIndex);
+  const [picked, setPicked] = useState<string | null>(start.picked);
+  const [correctCount, setCorrectCount] = useState(start.correctCount);
   const [activePara, setActivePara] = useState(-1);
   const [activeSentence, setActiveSentence] = useState(-1);
   const [listening, setListening] = useState(false);
@@ -151,10 +164,18 @@ export function WaterLessonFlow(props: WaterLessonFlowProps): React.ReactElement
     setAllProgress((all) => new Map(all).set(lesson.topicId, next));
     props.progressPort.save(lesson.topicId, next);
   };
-  const goPhase = (next: Phase, nextTier: Tier = tier, forLesson: WaterLesson = lesson) => {
-    setPhase(next);
+  const saveResume = (next: Phase, nextTier: Tier, quiz = { qIndex, picked, correctCount },
+    forLesson: WaterLesson = lesson) => {
     props.progressPort.saveResume?.(forLesson.topicId,
-      { phase: next, tier: nextTier, updatedAt: Date.now() });
+      { phase: next, tier: nextTier, updatedAt: Date.now(), ...quiz });
+  };
+  const goPhase = (next: Phase, nextTier: Tier = tier, forLesson: WaterLesson = lesson,
+    quiz?: { qIndex: number; picked: string | null; correctCount: number }) => {
+    setPhase(next);
+    // Leaving the quiz keeps its position for the return trip; a
+    // tier or lesson change starts fresh at question 1.
+    saveResume(next, nextTier,
+      quiz ?? (nextTier === tier && forLesson === lesson ? undefined : freshQuiz), forLesson);
   };
   const openLesson = (id: string) => {
     const index = WATER_LESSONS.findIndex((l) => l.id === id);
@@ -163,7 +184,7 @@ export function WaterLessonFlow(props: WaterLessonFlowProps): React.ReactElement
     const next = WATER_LESSONS[index] ?? WATER_LESSONS[0];
     setLessonId(next.id);
     setQIndex(0); setPicked(null); setCorrectCount(0);
-    goPhase("checklist", "beginner", next);
+    goPhase("checklist", "beginner", next, freshQuiz);
     setTier("beginner");
   };
   const finishLesson = () => { save(completeLesson(progress, Date.now())); goPhase("practice"); };
@@ -220,15 +241,24 @@ export function WaterLessonFlow(props: WaterLessonFlowProps): React.ReactElement
     if (!question || picked !== null) return;
     setPicked(choice);
     const correct = choice === question.answer.correct;
-    if (correct) setCorrectCount(correctCount + 1);
+    const nextCorrect = correctCount + (correct ? 1 : 0);
+    if (correct) setCorrectCount(nextCorrect);
     save(recordAnswer(progress, tier, correct));
+    // Persist the answered state with the score, so a reload shows
+    // this feedback instead of offering the question again.
+    saveResume("quiz", tier, { qIndex, picked: choice, correctCount: nextCorrect });
   };
   const nextQuestion = () => {
     setPicked(null);
-    if (qIndex + 1 < questions.length) { setQIndex(qIndex + 1); return; }
+    if (qIndex + 1 < questions.length) {
+      setQIndex(qIndex + 1);
+      saveResume("quiz", tier, { qIndex: qIndex + 1, picked: null, correctCount });
+      return;
+    }
     const fraction = questions.length ? correctCount / questions.length : 0;
     save(recordTierScore(progress, tier, fraction));
     setQIndex(0); setCorrectCount(0);
+    saveResume("quiz", tier, freshQuiz);
   };
 
   return (
@@ -347,7 +377,7 @@ export function WaterLessonFlow(props: WaterLessonFlowProps): React.ReactElement
           <p>{lesson.guidedPractice.tryWithHints}</p>
           {progress.lessonDone ? (
             <button type="button" className="ww-lesson-btn" onClick={() => {
-              save(completePractice(progress)); goPhase("quiz", "beginner"); setTier("beginner");
+              save(completePractice(progress)); goPhase("quiz", "beginner", lesson, freshQuiz); setTier("beginner"); setQIndex(0); setPicked(null); setCorrectCount(0);
             }}>Practice done — start Beginner questions</button>
           ) : (
             <button type="button" className="ww-lesson-btn" onClick={() => goPhase("lesson")}>
@@ -369,7 +399,7 @@ export function WaterLessonFlow(props: WaterLessonFlowProps): React.ReactElement
                 disabled={!tierUnlocked(progress, t)} aria-pressed={tier === t}
                 onClick={() => {
                   setTier(t); setQIndex(0); setPicked(null); setCorrectCount(0);
-                  goPhase("quiz", t);
+                  goPhase("quiz", t, lesson, freshQuiz);
                 }}>
                 {TIER_LABELS[t]}{tierUnlocked(progress, t) ? "" : " 🔒"}
               </button>

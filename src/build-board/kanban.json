@@ -5326,7 +5326,7 @@
       "branches": [
         "firefox/envirothon-water-beta"
       ],
-      "evidence": "FW-11.2 PR 979 in review: 70 schema-v1 records, 7 teach-first lessons with linear unlock, resume, synced narration, clue grid/plates in quiz, packet 70/70 waiver recorded. Rock required fixes cured, re-review requested. 7 films owed, dark UNVERIFIED.",
+      "evidence": "FW-11.2 PR 979 in review: 70 schema-v1 records, 7 teach-first lessons with linear unlock, resume, synced narration, clue grid/plates in quiz, packet 70/70 waiver recorded. Rock round 1 + round 2 required fixes cured (quiz-position resume, illustrated scene diagrams, plate alt), re-review requested. 7 films owed — owner OK needed to merge dark beta with films owed; dark UNVERIFIED.",
       "v1": {
         "index": 91,
         "id": "envirothon-prompt-02-water",
