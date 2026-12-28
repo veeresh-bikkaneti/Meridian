@@ -1,0 +1,24 @@
+{
+ "slug": "cover-crops-tillage",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 37.8,
+ "timingMethod": "block-measured",
+ "blocks": [
+  {
+   "text": "After harvest, Ben helped sow rye across an empty field while the next field was plowed bare. Weeks later the rye field was green and soft, and the bare field had crusty ridges. Farmer Jo asked Ben to guess which soil would greet spring better.",
+   "start": 0.0,
+   "end": 16.8
+  },
+  {
+   "text": "Plant fast seeds in one tray and leave another tray bare, then water both. Compare splashing, crusting, and how moist each tray stays.",
+   "start": 17.2,
+   "end": 26.88
+  },
+  {
+   "text": "Cover crops protect soil, crowd weeds, and keep roots feeding soil life. Less tillage protects crumbs, though some fields still need careful, limited digging.",
+   "start": 27.28,
+   "end": 37.8
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "slug": "soil-principles",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 34.68,
+ "timingMethod": "block-measured",
+ "blocks": [
+  {
+   "text": "Priya walked two fields with Farmer Jo: one bare and freshly plowed, one green with mixed plants. The green field felt soft and smelled earthy under her boots. They listed the habits that made the two fields so different.",
+   "start": 0.0,
+   "end": 14.52
+  },
+  {
+   "text": "Compare a covered garden bed with a bare one after rain. Notice which surface is protected and which shows splashed, crusted soil.",
+   "start": 14.92,
+   "end": 24.0
+  },
+  {
+   "text": "Healthy soil habits are simple: cover it, keep roots alive, disturb it less, and grow many kinds of plants. Grazing animals can help when they are moved with care.",
+   "start": 24.4,
+   "end": 34.68
+  }
+ ]
+}

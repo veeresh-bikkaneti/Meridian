@@ -1,0 +1,24 @@
+{
+ "slug": "gather-evidence",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 30.04,
+ "timingMethod": "block-measured",
+ "blocks": [
+  {
+   "text": "Leo's team counts seedlings in sunny and shady beds while Dr. Priya shows them how to measure soil dampness with a simple probe. They check each bed twice so one odd reading does not fool them.",
+   "start": 0.0,
+   "end": 13.68
+  },
+  {
+   "text": "Dr. Priya compares a guess, a photo, and a measured reading side by side. The team picks the reading they can check again.",
+   "start": 14.08,
+   "end": 22.24
+  },
+  {
+   "text": "Good evidence is observed carefully, measured simply, and checked more than once. It must fit the claim you are making.",
+   "start": 22.64,
+   "end": 30.04
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "slug": "test-measure-improve",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 33.76,
+ "timingMethod": "block-measured",
+ "blocks": [
+  {
+   "text": "Theo scooped soil from spots all across the field and mixed them in a clean bucket. Scientist Ana explained that fair samples tell a truer story than one scoop by the gate. They labeled the bag and wrote the field name in a notebook.",
+   "start": 0.0,
+   "end": 15.6
+  },
+  {
+   "text": "Take small scoops from several spots in a garden bed and mix them together. Compare that mixed sample with a single scoop from one corner.",
+   "start": 16.0,
+   "end": 24.76
+  },
+  {
+   "text": "Fair samples and soil tests show what plants need and what soil lacks. Records and repeat tests show whether changes are helping.",
+   "start": 25.16,
+   "end": 33.76
+  }
+ ]
+}

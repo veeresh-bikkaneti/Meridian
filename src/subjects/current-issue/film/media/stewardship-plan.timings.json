@@ -1,0 +1,24 @@
+{
+ "slug": "stewardship-plan",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 33.32,
+ "timingMethod": "block-measured",
+ "blocks": [
+  {
+   "text": "Nora spread a farm map on the table and marked the creek, the steep hill, and the flat fields. Farmer Jo helped her match each spot with a caring practice. Their plan had to protect soil and still grow enough food.",
+   "start": 0.0,
+   "end": 13.28
+  },
+  {
+   "text": "Draw a simple map of a garden or schoolyard and mark sunny, shady, and wet spots. Match each spot with a plant or practice that fits it.",
+   "start": 13.68,
+   "end": 23.2
+  },
+  {
+   "text": "A stewardship plan starts with goals and a map, then matches practices to each place. Checking results helps the farmer adjust the plan over time.",
+   "start": 23.6,
+   "end": 33.32
+  }
+ ]
+}

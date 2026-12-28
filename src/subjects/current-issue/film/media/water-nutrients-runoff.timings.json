@@ -1,0 +1,24 @@
+{
+ "slug": "water-nutrients-runoff",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 32.44,
+ "timingMethod": "block-measured",
+ "blocks": [
+  {
+   "text": "After a hard rain, Sam saw muddy water rushing off a bare slope toward the creek. Farmer Jo showed him a grassy strip where the water slowed and soaked in. They followed the two paths to see where the soil ended up.",
+   "start": 0.0,
+   "end": 12.96
+  },
+  {
+   "text": "Pour water slowly on bare soil and on soil covered with grass or leaves. Watch which one soaks in and which one runs off carrying mud.",
+   "start": 13.36,
+   "end": 23.0
+  },
+  {
+   "text": "When rain soaks in, soil and nutrients stay for plants. When water rushes over bare ground, it can carry soil and plant food away.",
+   "start": 23.4,
+   "end": 32.44
+  }
+ ]
+}
