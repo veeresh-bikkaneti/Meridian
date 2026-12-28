@@ -207,3 +207,11 @@ Formation-horizons pilot cut4 (79s preview, defect segments re-rendered clean, n
 ## [2026-12-27] update | Soil pilot film cut5
 
 Formation-horizons pilot cut5 (89s preview, rebuilt from raw segments under owner-raised ~3MB cap, letter-band O/A/E/B/C/R teaching beat + parent material explained, captions phrase-split) shipped dark on #975; 6-topic generation queue staged; manifest pending panel + human ear. Updated [[entities/envirothon-soil]]. (source: raw/envirothon-soil/soil-beta-snapshot.md)
+
+## [2026-12-28] update | Soil finalized videos pushed
+
+Formation-horizons pilot cut5 (89s preview, kept) + texture-feel 20s
+code-cartoon science insert preview (captions word-for-word, 60KB card
+loop) shipped dark on #975; superseded cuts 1-4 already removed;
+manifest pending panel + human ear, 5 topic films pending.
+(source: raw/envirothon-soil/soil-beta-snapshot.md)

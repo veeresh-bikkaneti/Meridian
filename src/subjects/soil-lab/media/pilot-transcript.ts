@@ -25,11 +25,51 @@ export const PILOT_SEGMENT = {
   seconds: 89,
 } as const;
 
-/** Preview segment for a topic, or null: only formation-horizons
- * has one today. A preview is never the full film — the manifest
- * stays pending and the player labels it a preview. */
-export function soilFilmPreview(topicId: string): typeof PILOT_SEGMENT | null {
-  return topicId === PILOT_SEGMENT.topicId ? PILOT_SEGMENT : null;
+/** Texture-feel insert lines — must match the shipped WebVTT word
+ * for word. 20s code-cartoon science insert, labelled a preview;
+ * the full 75-90s film stays pending. */
+export const TEXTURE_SEGMENT_LINES = [
+  { speaker: "CHILD", text: "Can your fingers read soil like a book?" },
+  { speaker: "EXPERT", text: "They can. Soil is a mix of sand, silt, and clay. Sand feels gritty. Silt feels smooth, like flour. Clay sticks." },
+  { speaker: "EXPERT", text: "Wet a pinch. Roll a ball. Squeeze a ribbon between thumb and finger. A longer ribbon means more clay." },
+  { speaker: "CHILD", text: "This one ribbons and ribbons — lots of clay?" },
+  { speaker: "EXPERT", text: "Exactly. Then the triangle plots your mix." },
+  { speaker: "CHILD", text: "Half sand, some silt, some clay — sandy clay loam!" },
+  { speaker: "EXPERT", text: "Your fingers just read the soil." },
+] as const;
+export const TEXTURE_SEGMENT = {
+  topicId: "soil:texture-feel",
+  status: "segment",
+  filmSrc: "/media/soil/texture-feel-insert-cut2.mp4",
+  cardLoopSrc: "/media/soil/texture-feel-card-loop-cut2.mp4",
+  captionsSrc: "/media/soil/texture-feel-insert-cut2.vtt",
+  seconds: 20,
+} as const;
+export const TEXTURE_CHAPTERS = [
+  { label: "Wonder", startSeconds: 0 },
+  { label: "Discover", startSeconds: 7 },
+  { label: "Try It", startSeconds: 13 },
+] as const;
+export const TEXTURE_PAUSES = [
+  { label: "Predict which pinch ribbons longest", atSeconds: 11 },
+] as const;
+
+export type SoilFilmPreview = {
+  segment: typeof PILOT_SEGMENT | typeof TEXTURE_SEGMENT;
+  lines: readonly { speaker: string; text: string }[];
+  chapters: readonly { label: string; startSeconds: number }[];
+  pauses: readonly { label: string; atSeconds: number }[];
+};
+
+/** Preview segment for a topic, or null. A preview is never the
+ * full film — the manifest stays pending and the player labels it
+ * a preview. */
+export function soilFilmPreview(topicId: string): SoilFilmPreview | null {
+  if (topicId === PILOT_SEGMENT.topicId)
+    return { segment: PILOT_SEGMENT, lines: PILOT_SEGMENT_LINES, chapters: PILOT_CHAPTERS, pauses: PILOT_PAUSES };
+  if (topicId === TEXTURE_SEGMENT.topicId)
+    return { segment: TEXTURE_SEGMENT, lines: TEXTURE_SEGMENT_LINES, chapters: TEXTURE_CHAPTERS, pauses: TEXTURE_PAUSES };
+  return null;
 }
 
 /** Cut-5-aligned chapters/pauses (generic template timings land

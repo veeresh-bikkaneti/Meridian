@@ -18,7 +18,7 @@ import {
   soilLessonFilm,
 } from "../media/lesson-films.ts";
 import { SOIL_PLATE_ASSETS } from "../film/SoilFilm.tsx";
-import { PILOT_CHAPTERS, PILOT_PAUSES, PILOT_SEGMENT_LINES, soilFilmPreview } from "../media/pilot-transcript.ts";
+import { soilFilmPreview } from "../media/pilot-transcript.ts";
 
 /** Public-media path under the app base (GitHub Pages subpath). */
 const mediaUrl = (path: string): string =>
@@ -60,7 +60,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
   const onTimeUpdate = () => {
     const el = video.current;
     if (!el || el.paused) return;
-    const hit = (preview ? PILOT_PAUSES : SOIL_FILM_PAUSES).find(
+    const hit = (preview ? preview.pauses : SOIL_FILM_PAUSES).find(
       (p) => el.currentTime >= p.atSeconds && !firedPauses.current.has(p.atSeconds),
     );
     if (hit) {
@@ -119,14 +119,14 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
         </>
       ) : preview ? (
         <>
-          <p><strong>Preview:</strong> a {preview.seconds}-second cut of this
+          <p><strong>Preview:</strong> a {preview.segment.seconds}-second cut of this
             lesson film. It is real motion, still being checked — not the
             finished film yet.</p>
           <video ref={video} controls preload="none" poster={poster}
             width={640} height={360} data-testid="soil-film-preview" onTimeUpdate={onTimeUpdate}
             style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
-            <source src={mediaUrl(preview.filmSrc)} />
-            <track kind="captions" src={mediaUrl(preview.captionsSrc)} srcLang="en" label="English" default />
+            <source src={mediaUrl(preview.segment.filmSrc)} />
+            <track kind="captions" src={mediaUrl(preview.segment.captionsSrc)} srcLang="en" label="English" default />
           </video>
           {pausedAt ? (
             <p role="status">⏸ {pausedAt}.{" "}
@@ -134,7 +134,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
             </p>
           ) : null}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} aria-label="Film chapters">
-            {PILOT_CHAPTERS.map((chapter) => (
+            {preview.chapters.map((chapter) => (
               <button key={chapter.label} type="button" style={btn}
                 onClick={() => seek(chapter.startSeconds)}>{chapter.label}</button>
             ))}
@@ -153,7 +153,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
             <video autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
               width={320} height={180}
               style={{ width: "50%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
-              <source src={mediaUrl(preview.cardLoopSrc)} />
+              <source src={mediaUrl(preview.segment.cardLoopSrc)} />
             </video>
           ) : null}
         </>
@@ -175,7 +175,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
       <details>
         <summary style={{ minHeight: 44 }}>Read the film transcript</summary>
         {preview
-          ? PILOT_SEGMENT_LINES.map((line) => (
+          ? preview.lines.map((line) => (
               <p key={line.text}><strong>{line.speaker}:</strong> {line.text}</p>
             ))
           : transcript.map((line) => <p key={line}>{line}</p>)}
