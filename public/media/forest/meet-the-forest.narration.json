@@ -4,700 +4,615 @@
  "duration": 75.0,
  "blocks": [
   {
-   "text": "Why does the forest feel like a tall green house with many floors?",
+   "text": "Maya the explorer and Ranger Fern step under tall trees.",
    "start": 0.5,
-   "end": 5.7,
+   "end": 5.58,
    "words": [
     {
-     "text": "Why",
+     "text": "Maya",
      "start": 0.5,
-     "end": 0.81
-    },
-    {
-     "text": "does",
-     "start": 0.81,
-     "end": 1.199
+     "end": 0.946
     },
     {
      "text": "the",
-     "start": 1.199,
-     "end": 1.509
+     "start": 0.946,
+     "end": 1.302
     },
     {
-     "text": "forest",
-     "start": 1.509,
-     "end": 2.052
+     "text": "explorer",
+     "start": 1.302,
+     "end": 2.104
     },
     {
-     "text": "feel",
-     "start": 2.052,
-     "end": 2.44
+     "text": "and",
+     "start": 2.104,
+     "end": 2.461
     },
     {
-     "text": "like",
-     "start": 2.44,
-     "end": 2.828
+     "text": "Ranger",
+     "start": 2.461,
+     "end": 3.085
     },
     {
-     "text": "a",
-     "start": 2.828,
-     "end": 2.984
+     "text": "Fern",
+     "start": 3.085,
+     "end": 3.53
+    },
+    {
+     "text": "step",
+     "start": 3.53,
+     "end": 3.976
+    },
+    {
+     "text": "under",
+     "start": 3.976,
+     "end": 4.511
     },
     {
      "text": "tall",
-     "start": 2.984,
-     "end": 3.372
+     "start": 4.511,
+     "end": 4.956
     },
     {
-     "text": "green",
-     "start": 3.372,
-     "end": 3.837
-    },
-    {
-     "text": "house",
-     "start": 3.837,
-     "end": 4.303
-    },
-    {
-     "text": "with",
-     "start": 4.303,
-     "end": 4.691
-    },
-    {
-     "text": "many",
-     "start": 4.691,
-     "end": 5.079
-    },
-    {
-     "text": "floors?",
-     "start": 5.079,
-     "end": 5.7
+     "text": "trees.",
+     "start": 4.956,
+     "end": 5.58
     }
    ]
   },
   {
-   "text": "Look up. The canopy is the leafy roof, where sunlight first lands.",
+   "text": "Sunlight sparkles through the leaves like gold coins.",
    "start": 8.0,
-   "end": 13.4,
+   "end": 12.52,
    "words": [
     {
-     "text": "Look",
+     "text": "Sunlight",
      "start": 8.0,
-     "end": 8.403
+     "end": 8.753
     },
     {
-     "text": "up.",
-     "start": 8.403,
-     "end": 8.725
+     "text": "sparkles",
+     "start": 8.753,
+     "end": 9.507
     },
     {
-     "text": "The",
-     "start": 8.725,
-     "end": 9.048
-    },
-    {
-     "text": "canopy",
-     "start": 9.048,
-     "end": 9.612
-    },
-    {
-     "text": "is",
-     "start": 9.612,
-     "end": 9.854
-    },
-    {
-     "text": "the",
-     "start": 9.854,
+     "text": "through",
+     "start": 9.507,
      "end": 10.176
     },
     {
-     "text": "leafy",
+     "text": "the",
      "start": 10.176,
-     "end": 10.66
-    },
-    {
-     "text": "roof,",
-     "start": 10.66,
-     "end": 11.143
-    },
-    {
-     "text": "where",
-     "start": 11.143,
-     "end": 11.627
-    },
-    {
-     "text": "sunlight",
-     "start": 11.627,
-     "end": 12.352
-    },
-    {
-     "text": "first",
-     "start": 12.352,
-     "end": 12.836
-    },
-    {
-     "text": "lands.",
-     "start": 12.836,
-     "end": 13.4
-    }
-   ]
-  },
-  {
-   "text": "Below it, smaller trees and shrubs grow in the understory, in cool green shade.",
-   "start": 16.0,
-   "end": 22.16,
-   "words": [
-    {
-     "text": "Below",
-     "start": 16.0,
-     "end": 16.462
-    },
-    {
-     "text": "it,",
-     "start": 16.462,
-     "end": 16.77
-    },
-    {
-     "text": "smaller",
-     "start": 16.77,
-     "end": 17.386
-    },
-    {
-     "text": "trees",
-     "start": 17.386,
-     "end": 17.848
-    },
-    {
-     "text": "and",
-     "start": 17.848,
-     "end": 18.156
-    },
-    {
-     "text": "shrubs",
-     "start": 18.156,
-     "end": 18.695
-    },
-    {
-     "text": "grow",
-     "start": 18.695,
-     "end": 19.08
-    },
-    {
-     "text": "in",
-     "start": 19.08,
-     "end": 19.311
-    },
-    {
-     "text": "the",
-     "start": 19.311,
-     "end": 19.619
-    },
-    {
-     "text": "understory,",
-     "start": 19.619,
-     "end": 20.543
-    },
-    {
-     "text": "in",
-     "start": 20.543,
-     "end": 20.774
-    },
-    {
-     "text": "cool",
-     "start": 20.774,
-     "end": 21.159
-    },
-    {
-     "text": "green",
-     "start": 21.159,
-     "end": 21.621
-    },
-    {
-     "text": "shade.",
-     "start": 21.621,
-     "end": 22.16
-    }
-   ]
-  },
-  {
-   "text": "Fallen leaves cover the forest floor, where tiny creatures hide and hunt.",
-   "start": 24.0,
-   "end": 29.24,
-   "words": [
-    {
-     "text": "Fallen",
-     "start": 24.0,
-     "end": 24.496
+     "end": 10.511
     },
     {
      "text": "leaves",
-     "start": 24.496,
-     "end": 24.991
+     "start": 10.511,
+     "end": 11.097
     },
     {
-     "text": "cover",
-     "start": 24.991,
-     "end": 25.416
+     "text": "like",
+     "start": 11.097,
+     "end": 11.516
     },
     {
-     "text": "the",
-     "start": 25.416,
-     "end": 25.699
+     "text": "gold",
+     "start": 11.516,
+     "end": 11.934
     },
     {
-     "text": "forest",
-     "start": 25.699,
-     "end": 26.195
-    },
-    {
-     "text": "floor,",
-     "start": 26.195,
-     "end": 26.691
-    },
-    {
-     "text": "where",
-     "start": 26.691,
-     "end": 27.116
-    },
-    {
-     "text": "tiny",
-     "start": 27.116,
-     "end": 27.47
-    },
-    {
-     "text": "creatures",
-     "start": 27.47,
-     "end": 28.178
-    },
-    {
-     "text": "hide",
-     "start": 28.178,
-     "end": 28.532
-    },
-    {
-     "text": "and",
-     "start": 28.532,
-     "end": 28.815
-    },
-    {
-     "text": "hunt.",
-     "start": 28.815,
-     "end": 29.24
+     "text": "coins.",
+     "start": 11.934,
+     "end": 12.52
     }
    ]
   },
   {
-   "text": "Roots drink water underground. The trunk holds the tree up. Branches spread the leaves to catch sunlight, and leaves make food for the tree.",
-   "start": 32.0,
-   "end": 40.96,
+   "text": "Fern points up: the canopy is the leafy roof.",
+   "start": 15.0,
+   "end": 19.0,
    "words": [
     {
-     "text": "Roots",
-     "start": 32.0,
-     "end": 32.381
+     "text": "Fern",
+     "start": 15.0,
+     "end": 15.435
     },
     {
-     "text": "drink",
-     "start": 32.381,
-     "end": 32.763
+     "text": "points",
+     "start": 15.435,
+     "end": 16.043
     },
     {
-     "text": "water",
-     "start": 32.763,
-     "end": 33.144
-    },
-    {
-     "text": "underground.",
-     "start": 33.144,
-     "end": 33.97
-    },
-    {
-     "text": "The",
-     "start": 33.97,
-     "end": 34.224
-    },
-    {
-     "text": "trunk",
-     "start": 34.224,
-     "end": 34.605
-    },
-    {
-     "text": "holds",
-     "start": 34.605,
-     "end": 34.987
+     "text": "up:",
+     "start": 16.043,
+     "end": 16.391
     },
     {
      "text": "the",
-     "start": 34.987,
-     "end": 35.241
+     "start": 16.391,
+     "end": 16.739
     },
     {
-     "text": "tree",
-     "start": 35.241,
-     "end": 35.559
-    },
-    {
-     "text": "up.",
-     "start": 35.559,
-     "end": 35.813
-    },
-    {
-     "text": "Branches",
-     "start": 35.813,
-     "end": 36.385
-    },
-    {
-     "text": "spread",
-     "start": 36.385,
-     "end": 36.83
-    },
-    {
-     "text": "the",
-     "start": 36.83,
-     "end": 37.084
-    },
-    {
-     "text": "leaves",
-     "start": 37.084,
-     "end": 37.529
-    },
-    {
-     "text": "to",
-     "start": 37.529,
-     "end": 37.719
-    },
-    {
-     "text": "catch",
-     "start": 37.719,
-     "end": 38.1
-    },
-    {
-     "text": "sunlight,",
-     "start": 38.1,
-     "end": 38.736
-    },
-    {
-     "text": "and",
-     "start": 38.736,
-     "end": 38.99
-    },
-    {
-     "text": "leaves",
-     "start": 38.99,
-     "end": 39.435
-    },
-    {
-     "text": "make",
-     "start": 39.435,
-     "end": 39.753
-    },
-    {
-     "text": "food",
-     "start": 39.753,
-     "end": 40.07
-    },
-    {
-     "text": "for",
-     "start": 40.07,
-     "end": 40.325
-    },
-    {
-     "text": "the",
-     "start": 40.325,
-     "end": 40.579
-    },
-    {
-     "text": "tree.",
-     "start": 40.579,
-     "end": 40.96
-    }
-   ]
-  },
-  {
-   "text": "Every layer is a home. A habitat must supply food, water, shelter, and space.",
-   "start": 43.0,
-   "end": 49.72,
-   "words": [
-    {
-     "text": "Every",
-     "start": 43.0,
-     "end": 43.517
-    },
-    {
-     "text": "layer",
-     "start": 43.517,
-     "end": 44.034
+     "text": "canopy",
+     "start": 16.739,
+     "end": 17.348
     },
     {
      "text": "is",
-     "start": 44.034,
-     "end": 44.292
-    },
-    {
-     "text": "a",
-     "start": 44.292,
-     "end": 44.465
-    },
-    {
-     "text": "home.",
-     "start": 44.465,
-     "end": 44.982
-    },
-    {
-     "text": "A",
-     "start": 44.982,
-     "end": 45.154
-    },
-    {
-     "text": "habitat",
-     "start": 45.154,
-     "end": 45.843
-    },
-    {
-     "text": "must",
-     "start": 45.843,
-     "end": 46.274
-    },
-    {
-     "text": "supply",
-     "start": 46.274,
-     "end": 46.877
-    },
-    {
-     "text": "food,",
-     "start": 46.877,
-     "end": 47.394
-    },
-    {
-     "text": "water,",
-     "start": 47.394,
-     "end": 47.997
-    },
-    {
-     "text": "shelter,",
-     "start": 47.997,
-     "end": 48.772
-    },
-    {
-     "text": "and",
-     "start": 48.772,
-     "end": 49.117
-    },
-    {
-     "text": "space.",
-     "start": 49.117,
-     "end": 49.72
-    }
-   ]
-  },
-  {
-   "text": "Pause and point: where would you look for a nesting bird?",
-   "start": 52.0,
-   "end": 56.08,
-   "words": [
-    {
-     "text": "Pause",
-     "start": 52.0,
-     "end": 52.422
-    },
-    {
-     "text": "and",
-     "start": 52.422,
-     "end": 52.703
-    },
-    {
-     "text": "point:",
-     "start": 52.703,
-     "end": 53.196
-    },
-    {
-     "text": "where",
-     "start": 53.196,
-     "end": 53.618
-    },
-    {
-     "text": "would",
-     "start": 53.618,
-     "end": 54.04
-    },
-    {
-     "text": "you",
-     "start": 54.04,
-     "end": 54.321
-    },
-    {
-     "text": "look",
-     "start": 54.321,
-     "end": 54.673
-    },
-    {
-     "text": "for",
-     "start": 54.673,
-     "end": 54.954
-    },
-    {
-     "text": "a",
-     "start": 54.954,
-     "end": 55.095
-    },
-    {
-     "text": "nesting",
-     "start": 55.095,
-     "end": 55.658
-    },
-    {
-     "text": "bird?",
-     "start": 55.658,
-     "end": 56.08
-    }
-   ]
-  },
-  {
-   "text": "Sun-loving plants need bright openings. Shade-tolerant plants grow with little light.",
-   "start": 59.0,
-   "end": 64.88,
-   "words": [
-    {
-     "text": "Sun-loving",
-     "start": 59.0,
-     "end": 59.752
-    },
-    {
-     "text": "plants",
-     "start": 59.752,
-     "end": 60.231
-    },
-    {
-     "text": "need",
-     "start": 60.231,
-     "end": 60.573
-    },
-    {
-     "text": "bright",
-     "start": 60.573,
-     "end": 61.051
-    },
-    {
-     "text": "openings.",
-     "start": 61.051,
-     "end": 61.735
-    },
-    {
-     "text": "Shade-tolerant",
-     "start": 61.735,
-     "end": 62.76
-    },
-    {
-     "text": "plants",
-     "start": 62.76,
-     "end": 63.239
-    },
-    {
-     "text": "grow",
-     "start": 63.239,
-     "end": 63.581
-    },
-    {
-     "text": "with",
-     "start": 63.581,
-     "end": 63.923
-    },
-    {
-     "text": "little",
-     "start": 63.923,
-     "end": 64.401
-    },
-    {
-     "text": "light.",
-     "start": 64.401,
-     "end": 64.88
-    }
-   ]
-  },
-  {
-   "text": "Change one layer, and light, water, and homes change below. Ready to explore the forest house?",
-   "start": 67.0,
-   "end": 73.84,
-   "words": [
-    {
-     "text": "Change",
-     "start": 67.0,
-     "end": 67.504
-    },
-    {
-     "text": "one",
-     "start": 67.504,
-     "end": 67.792
-    },
-    {
-     "text": "layer,",
-     "start": 67.792,
-     "end": 68.296
-    },
-    {
-     "text": "and",
-     "start": 68.296,
-     "end": 68.584
-    },
-    {
-     "text": "light,",
-     "start": 68.584,
-     "end": 69.088
-    },
-    {
-     "text": "water,",
-     "start": 69.088,
-     "end": 69.592
-    },
-    {
-     "text": "and",
-     "start": 69.592,
-     "end": 69.88
-    },
-    {
-     "text": "homes",
-     "start": 69.88,
-     "end": 70.312
-    },
-    {
-     "text": "change",
-     "start": 70.312,
-     "end": 70.816
-    },
-    {
-     "text": "below.",
-     "start": 70.816,
-     "end": 71.32
-    },
-    {
-     "text": "Ready",
-     "start": 71.32,
-     "end": 71.752
-    },
-    {
-     "text": "to",
-     "start": 71.752,
-     "end": 71.968
-    },
-    {
-     "text": "explore",
-     "start": 71.968,
-     "end": 72.544
+     "start": 17.348,
+     "end": 17.609
     },
     {
      "text": "the",
-     "start": 72.544,
-     "end": 72.832
+     "start": 17.609,
+     "end": 17.957
+    },
+    {
+     "text": "leafy",
+     "start": 17.957,
+     "end": 18.478
+    },
+    {
+     "text": "roof.",
+     "start": 18.478,
+     "end": 19.0
+    }
+   ]
+  },
+  {
+   "text": "Below it, smaller trees and shrubs grow in the understory.",
+   "start": 22.0,
+   "end": 26.56,
+   "words": [
+    {
+     "text": "Below",
+     "start": 22.0,
+     "end": 22.464
+    },
+    {
+     "text": "it,",
+     "start": 22.464,
+     "end": 22.773
+    },
+    {
+     "text": "smaller",
+     "start": 22.773,
+     "end": 23.391
+    },
+    {
+     "text": "trees",
+     "start": 23.391,
+     "end": 23.855
+    },
+    {
+     "text": "and",
+     "start": 23.855,
+     "end": 24.164
+    },
+    {
+     "text": "shrubs",
+     "start": 24.164,
+     "end": 24.705
+    },
+    {
+     "text": "grow",
+     "start": 24.705,
+     "end": 25.092
+    },
+    {
+     "text": "in",
+     "start": 25.092,
+     "end": 25.323
+    },
+    {
+     "text": "the",
+     "start": 25.323,
+     "end": 25.633
+    },
+    {
+     "text": "understory.",
+     "start": 25.633,
+     "end": 26.56
+    }
+   ]
+  },
+  {
+   "text": "Fallen leaves cover the forest floor, where tiny creatures hide.",
+   "start": 29.0,
+   "end": 33.48,
+   "words": [
+    {
+     "text": "Fallen",
+     "start": 29.0,
+     "end": 29.482
+    },
+    {
+     "text": "leaves",
+     "start": 29.482,
+     "end": 29.965
+    },
+    {
+     "text": "cover",
+     "start": 29.965,
+     "end": 30.378
+    },
+    {
+     "text": "the",
+     "start": 30.378,
+     "end": 30.654
     },
     {
      "text": "forest",
-     "start": 72.832,
-     "end": 73.336
+     "start": 30.654,
+     "end": 31.137
     },
     {
-     "text": "house?",
-     "start": 73.336,
-     "end": 73.84
+     "text": "floor,",
+     "start": 31.137,
+     "end": 31.619
+    },
+    {
+     "text": "where",
+     "start": 31.619,
+     "end": 32.033
+    },
+    {
+     "text": "tiny",
+     "start": 32.033,
+     "end": 32.377
+    },
+    {
+     "text": "creatures",
+     "start": 32.377,
+     "end": 33.066
+    },
+    {
+     "text": "hide.",
+     "start": 33.066,
+     "end": 33.48
+    }
+   ]
+  },
+  {
+   "text": "Roots drink water underground, the trunk holds the tree up, branches spread the leaves to catch sunlight, and leaves make food for the tree.",
+   "start": 37.0,
+   "end": 46.36,
+   "words": [
+    {
+     "text": "Roots",
+     "start": 37.0,
+     "end": 37.398
+    },
+    {
+     "text": "drink",
+     "start": 37.398,
+     "end": 37.797
+    },
+    {
+     "text": "water",
+     "start": 37.797,
+     "end": 38.195
+    },
+    {
+     "text": "underground,",
+     "start": 38.195,
+     "end": 39.058
+    },
+    {
+     "text": "the",
+     "start": 39.058,
+     "end": 39.323
+    },
+    {
+     "text": "trunk",
+     "start": 39.323,
+     "end": 39.722
+    },
+    {
+     "text": "holds",
+     "start": 39.722,
+     "end": 40.12
+    },
+    {
+     "text": "the",
+     "start": 40.12,
+     "end": 40.386
+    },
+    {
+     "text": "tree",
+     "start": 40.386,
+     "end": 40.717
+    },
+    {
+     "text": "up,",
+     "start": 40.717,
+     "end": 40.983
+    },
+    {
+     "text": "branches",
+     "start": 40.983,
+     "end": 41.58
+    },
+    {
+     "text": "spread",
+     "start": 41.58,
+     "end": 42.045
+    },
+    {
+     "text": "the",
+     "start": 42.045,
+     "end": 42.311
+    },
+    {
+     "text": "leaves",
+     "start": 42.311,
+     "end": 42.775
+    },
+    {
+     "text": "to",
+     "start": 42.775,
+     "end": 42.974
+    },
+    {
+     "text": "catch",
+     "start": 42.974,
+     "end": 43.373
+    },
+    {
+     "text": "sunlight,",
+     "start": 43.373,
+     "end": 44.037
+    },
+    {
+     "text": "and",
+     "start": 44.037,
+     "end": 44.302
+    },
+    {
+     "text": "leaves",
+     "start": 44.302,
+     "end": 44.767
+    },
+    {
+     "text": "make",
+     "start": 44.767,
+     "end": 45.099
+    },
+    {
+     "text": "food",
+     "start": 45.099,
+     "end": 45.431
+    },
+    {
+     "text": "for",
+     "start": 45.431,
+     "end": 45.696
+    },
+    {
+     "text": "the",
+     "start": 45.696,
+     "end": 45.962
+    },
+    {
+     "text": "tree.",
+     "start": 45.962,
+     "end": 46.36
+    }
+   ]
+  },
+  {
+   "text": "Look at the plate with each question and touch each part: roots, trunk, branches, leaves.",
+   "start": 49.0,
+   "end": 55.72,
+   "words": [
+    {
+     "text": "Look",
+     "start": 49.0,
+     "end": 49.373
+    },
+    {
+     "text": "at",
+     "start": 49.373,
+     "end": 49.597
+    },
+    {
+     "text": "the",
+     "start": 49.597,
+     "end": 49.896
+    },
+    {
+     "text": "plate",
+     "start": 49.896,
+     "end": 50.344
+    },
+    {
+     "text": "with",
+     "start": 50.344,
+     "end": 50.717
+    },
+    {
+     "text": "each",
+     "start": 50.717,
+     "end": 51.091
+    },
+    {
+     "text": "question",
+     "start": 51.091,
+     "end": 51.763
+    },
+    {
+     "text": "and",
+     "start": 51.763,
+     "end": 52.061
+    },
+    {
+     "text": "touch",
+     "start": 52.061,
+     "end": 52.509
+    },
+    {
+     "text": "each",
+     "start": 52.509,
+     "end": 52.883
+    },
+    {
+     "text": "part:",
+     "start": 52.883,
+     "end": 53.331
+    },
+    {
+     "text": "roots,",
+     "start": 53.331,
+     "end": 53.853
+    },
+    {
+     "text": "trunk,",
+     "start": 53.853,
+     "end": 54.376
+    },
+    {
+     "text": "branches,",
+     "start": 54.376,
+     "end": 55.123
+    },
+    {
+     "text": "leaves.",
+     "start": 55.123,
+     "end": 55.72
+    }
+   ]
+  },
+  {
+   "text": "Then look for the three layers: canopy, understory and forest floor.",
+   "start": 58.0,
+   "end": 63.72,
+   "words": [
+    {
+     "text": "Then",
+     "start": 58.0,
+     "end": 58.414
+    },
+    {
+     "text": "look",
+     "start": 58.414,
+     "end": 58.829
+    },
+    {
+     "text": "for",
+     "start": 58.829,
+     "end": 59.161
+    },
+    {
+     "text": "the",
+     "start": 59.161,
+     "end": 59.492
+    },
+    {
+     "text": "three",
+     "start": 59.492,
+     "end": 59.99
+    },
+    {
+     "text": "layers:",
+     "start": 59.99,
+     "end": 60.653
+    },
+    {
+     "text": "canopy,",
+     "start": 60.653,
+     "end": 61.316
+    },
+    {
+     "text": "understory",
+     "start": 61.316,
+     "end": 62.228
+    },
+    {
+     "text": "and",
+     "start": 62.228,
+     "end": 62.559
+    },
+    {
+     "text": "forest",
+     "start": 62.559,
+     "end": 63.14
+    },
+    {
+     "text": "floor.",
+     "start": 63.14,
+     "end": 63.72
+    }
+   ]
+  },
+  {
+   "text": "Notice where sunlight lands and where shade keeps the ground cool and damp.",
+   "start": 66.0,
+   "end": 71.24,
+   "words": [
+    {
+     "text": "Notice",
+     "start": 66.0,
+     "end": 66.483
+    },
+    {
+     "text": "where",
+     "start": 66.483,
+     "end": 66.896
+    },
+    {
+     "text": "sunlight",
+     "start": 66.896,
+     "end": 67.517
+    },
+    {
+     "text": "lands",
+     "start": 67.517,
+     "end": 67.931
+    },
+    {
+     "text": "and",
+     "start": 67.931,
+     "end": 68.206
+    },
+    {
+     "text": "where",
+     "start": 68.206,
+     "end": 68.62
+    },
+    {
+     "text": "shade",
+     "start": 68.62,
+     "end": 69.034
+    },
+    {
+     "text": "keeps",
+     "start": 69.034,
+     "end": 69.447
+    },
+    {
+     "text": "the",
+     "start": 69.447,
+     "end": 69.723
+    },
+    {
+     "text": "ground",
+     "start": 69.723,
+     "end": 70.206
+    },
+    {
+     "text": "cool",
+     "start": 70.206,
+     "end": 70.551
+    },
+    {
+     "text": "and",
+     "start": 70.551,
+     "end": 70.826
+    },
+    {
+     "text": "damp.",
+     "start": 70.826,
+     "end": 71.24
     }
    ]
   }
