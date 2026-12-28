@@ -206,3 +206,31 @@ export function resumeTier(progress: TopicProgress): LadderTier {
   }
   return "master";
 }
+
+/**
+ * A tier counts as mastered when its best score clears the
+ * ladder bar or the next tier was earned by streak (Master:
+ * its own stamp). A mastered tier is never cleared for retry.
+ */
+export function tierMastered(progress: TopicProgress, tier: LadderTier): boolean {
+  const next = TIER_ORDER[TIER_ORDER.indexOf(tier) + 1];
+  return (
+    (progress.tierBest[tier] ?? 0) >= 0.8 ||
+    (next !== undefined && progress.earnedUnlocks.includes(next)) ||
+    (tier === "master" && progress.earnedUnlocks.includes("master"))
+  );
+}
+
+/**
+ * Starting a fresh attempt at a failed tier resets that
+ * tier's streak, so credit from the failed run cannot carry
+ * into the retry. Unlocks and best scores never re-lock; a
+ * streak earned at another tier is untouched.
+ */
+export function resetStreakForRetry(
+  progress: TopicProgress,
+  tier: LadderTier,
+): TopicProgress {
+  if (progress.streakTier !== tier || progress.streak === 0) return progress;
+  return { ...progress, streak: 0 };
+}

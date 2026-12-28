@@ -50,7 +50,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:habitat:needs` — beginner · 7-10
 
-- Plate: `film/plates/needs-habitat.svg` · alt: "A pond beside a meadow with trees and tall grass in warm light" · 40698 bytes
+- Plate: `film/plates/needs-habitat.svg` · alt: "A pond beside a meadow with trees and tall grass in warm light" · 42878 bytes
 - Question: Which set lists what every wild animal needs from the place it lives?
 - Choices: Food and toys | Food, water, shelter and space | Only water
 - Answer: Food, water, shelter and space — feedback: Habitat must supply food, water, shelter or cover, and enough space.
@@ -62,7 +62,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:habitat:edge` — beginner · 7-10
 
-- Plate: `film/plates/edge-habitat.svg` · alt: "A sunny meadow meeting a green forest along a winding border" · 39600 bytes
+- Plate: `film/plates/edge-habitat.svg` · alt: "A sunny meadow meeting a green forest along a winding border" · 29984 bytes
 - Question: Where are field and forest both close enough to use in one short trip?
 - Choices: In the middle of a bare field | On a paved lot | Where field meets forest
 - Answer: Where field meets forest — feedback: An edge puts open-ground food next to tree cover, so many species feed and hide there. Edges do not always hold the most species, but they are busy places.
@@ -74,7 +74,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:habitat:shelter` — beginner · 7-10
 
-- Plate: `film/plates/shelter-habitat.svg` · alt: "A tangled brush pile in tall grass under a wide blue sky" · 39655 bytes
+- Plate: `film/plates/shelter-habitat.svg` · alt: "A tangled brush pile in tall grass under a wide blue sky" · 39227 bytes
 - Question: A mouse sees a hawk's shadow. Where is it safest?
 - Choices: Under a brush pile | In the middle of short grass | On top of a fence post
 - Answer: Under a brush pile — feedback: Brush piles are cover: they hide small animals from hunters and weather.
@@ -86,7 +86,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:habitat:water` — explorer · 7-10
 
-- Plate: `film/plates/water-habitat.svg` · alt: "A small creek winding through grass with muddy banks" · 40710 bytes
+- Plate: `film/plates/water-habitat.svg` · alt: "A small creek winding through grass with muddy banks" · 36228 bytes
 - Question: In a dry month, why do so many animals visit the creek?
 - Choices: They like wet feet | They need drinking water | Water makes them invisible
 - Answer: They need drinking water — feedback: Every animal needs water, so in dry weather they travel to where water remains.
@@ -98,7 +98,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:habitat:arrangement` — explorer · 10-18
 
-- Plate: `film/plates/arrangement-habitat.svg` · alt: "Two green meadows divided by a path, one with a pond and brush" · 39616 bytes
+- Plate: `film/plates/arrangement-habitat.svg` · alt: "Two green meadows divided by a path, one with a pond and brush" · 43217 bytes
 - Question: Meadow A has food, water, shelter and space side by side. Meadow B has the same four, miles apart. Which is better habitat for a rabbit?
 - Choices: Meadow B, because rabbits like long trips | They are equal, because the list is the same | Neither, rabbits need no shelter | Meadow A, because the needs are close together
 - Answer: Meadow A, because the needs are close together — feedback: Arrangement matters: needs close together mean less travel and less danger between them.
@@ -110,7 +110,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:habitat:home-range` — explorer · 10-18
 
-- Plate: `film/plates/home-range-habitat.svg` · alt: "Rolling fields and woods with a winding animal path" · 39617 bytes
+- Plate: `film/plates/home-range-habitat.svg` · alt: "Rolling fields and woods with a winding animal path" · 31712 bytes
 - Question: What is an animal's home range?
 - Choices: The whole area it travels to live | The den where it sleeps | Only the part it defends | The place it was born
 - Answer: The whole area it travels to live — feedback: A home range is the full area an animal uses for food, water, shelter and mates.
@@ -122,7 +122,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:habitat:territory` — field-ready · 10-18
 
-- Plate: `film/plates/territory-habitat.svg` · alt: "A wooden fence across a meadow with trees behind it" · 38787 bytes
+- Plate: `film/plates/territory-habitat.svg` · alt: "A wooden fence across a meadow with trees behind it" · 37561 bytes
 - Question: A bird chases rivals away from one corner of the area it travels. That defended corner is its…
 - Choices: Home range | Territory | Habitat | Migration route
 - Answer: Territory — feedback: A territory is the defended part of a home range; the home range is the whole travelled area.
@@ -134,7 +134,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:habitat:missing-need` — field-ready · 10-18
 
-- Plate: `film/plates/missing-need-habitat.svg` · alt: "A dry golden field with brush piles and cracked earth" · 39608 bytes
+- Plate: `film/plates/missing-need-habitat.svg` · alt: "A dry golden field with brush piles and cracked earth" · 33859 bytes
 - Question: A field has food, brush shelter and plenty of space, yet rabbits keep leaving in summer. What is most likely missing?
 - Choices: More space | Taller grass | Water | More brush
 - Answer: Water — feedback: Check the four needs: food, shelter and space are present, so water is the missing need.
@@ -146,7 +146,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:habitat:edge-tradeoff` — master · 10-18
 
-- Plate: `film/plates/edge-tradeoff-habitat.svg` · alt: "A sunlit path cutting through tall green forest" · 38766 bytes
+- Plate: `film/plates/edge-tradeoff-habitat.svg` · alt: "A sunlit path cutting through tall green forest" · 28266 bytes
 - Question: Cutting a wide path through deep forest creates new edge. Who may lose out?
 - Choices: Animals that feed along edges | Plants that like sunlight | No animal is affected | Animals that need deep, quiet forest interior
 - Answer: Animals that need deep, quiet forest interior — feedback: Edge helps edge species but shrinks interior habitat; forest-interior animals can lose.
@@ -158,7 +158,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:habitat:plan-tradeoff` — master · 18+
 
-- Plate: `film/plates/plan-tradeoff-habitat.svg` · alt: "A farm corner with a creek, grass and brush beside fields" · 39604 bytes
+- Plate: `film/plates/plan-tradeoff-habitat.svg` · alt: "A farm corner with a creek, grass and brush beside fields" · 42799 bytes
 - Question: A landowner can restore one corner: a pond far from cover, or brush and grass beside the existing creek. Which better serves the most wildlife, and why?
 - Choices: Brush and grass by the creek, because needs sit close together | The far pond, because water alone is enough | Either, arrangement does not matter | Neither, farms cannot help wildlife
 - Answer: Brush and grass by the creek, because needs sit close together — feedback: Needs arranged close together serve more species; a lone pond far from cover leaves shelter and food distant.
@@ -181,7 +181,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:signs:tracks` — beginner · 7-10
 
-- Plate: `film/plates/tracks-signs.svg` · alt: "A muddy hand-like print with five long toes beside a stream" · 23279 bytes
+- Plate: `film/plates/tracks-signs.svg` · alt: "A muddy hand-like print with five long toes beside a stream" · 34158 bytes
 - Question: A muddy print looks like a tiny human hand with five long toes. Which animal left it?
 - Choices: Deer | Rabbit | Raccoon
 - Answer: Raccoon — feedback: Raccoons leave hand-like prints with five long toes on front and back feet.
@@ -193,7 +193,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:signs:scat-and-pellets` — beginner · 7-10
 
-- Plate: `film/plates/scat-and-pellets-signs.svg` · alt: "Small round pellets scattered on a forest trail among leaves" · 39644 bytes
+- Plate: `film/plates/scat-and-pellets-signs.svg` · alt: "Small round pellets scattered on a forest trail among leaves" · 34493 bytes
 - Question: You find a scatter of small round pellets on a forest trail. Which animal most likely left them?
 - Choices: Deer | Fox | Owl
 - Answer: Deer — feedback: Deer often leave small round pellets in a loose scatter. Pellet shape alone is weak evidence, so trackers look for tracks or beds nearby too.
@@ -205,7 +205,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:signs:bed` — beginner · 7-10
 
-- Plate: `film/plates/bed-signs.svg` · alt: "An oval of flattened grass in a green meadow" · 39640 bytes
+- Plate: `film/plates/bed-signs.svg` · alt: "An oval of flattened grass in a green meadow" · 36734 bytes
 - Question: An oval patch of grass is pressed flat where something rested. This is an example of…
 - Choices: A nest of eggs | Animal sign | A burrow entrance
 - Answer: Animal sign — feedback: Beds — flattened resting spots — are sign: evidence an animal was there.
@@ -217,7 +217,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:signs:safe-look` — explorer · 7-10
 
-- Plate: `film/plates/safe-look-signs.svg` · alt: "A forest trail with leaves and soft morning light" · 38780 bytes
+- Plate: `film/plates/safe-look-signs.svg` · alt: "A forest trail with leaves and soft morning light" · 34144 bytes
 - Question: You find droppings on a trail. What is the safe way to study them?
 - Choices: Pick them up to check the shape | Carry them home in a pocket | Look closely without touching
 - Answer: Look closely without touching — feedback: Scat can carry germs. Look, sketch or photograph, and leave it where it lies.
@@ -229,7 +229,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:signs:rub-and-scrape` — explorer · 10-18
 
-- Plate: `film/plates/rub-and-scrape-signs.svg` · alt: "A young sapling with rubbed bark and bare earth beneath" · 39638 bytes
+- Plate: `film/plates/rub-and-scrape-signs.svg` · alt: "A young sapling with rubbed bark and bare earth beneath" · 28887 bytes
 - Question: A sapling with bark rubbed off and bare earth pawed beneath it is sign of what?
 - Choices: A beaver cutting wood | A buck deer marking the area | A bear climbing | A porcupine gnawing the bark
 - Answer: A buck deer marking the area — feedback: Bucks rub antlers on saplings and paw scrapes to leave scent and sign.
@@ -241,7 +241,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:signs:feeding` — explorer · 10-18
 
-- Plate: `film/plates/feeding-signs.svg` · alt: "Cut stems and muddy prints at the edge of a pond" · 40724 bytes
+- Plate: `film/plates/feeding-signs.svg` · alt: "Cut stems and muddy prints at the edge of a pond" · 33626 bytes
 - Question: Stems are cut at an angle near a pond, with wide flat tracks in the mud. The best next step is…
 - Choices: Name the animal from the stems alone | Ignore the tracks | Check both clues together before naming the animal | Wait to grab the animal
 - Answer: Check both clues together before naming the animal — feedback: Two clues together — feeding sign plus tracks — name the maker more surely than either alone.
@@ -253,7 +253,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:signs:trail` — field-ready · 10-18
 
-- Plate: `film/plates/trail-signs.svg` · alt: "A narrow worn path threading through green brush" · 39631 bytes
+- Plate: `film/plates/trail-signs.svg` · alt: "A narrow worn path threading through green brush" · 44203 bytes
 - Question: Why do many animals use the same narrow trail through brush?
 - Choices: Trails are built by people for animals | Animals cannot make new paths | The trail hides their smell completely | It is the easiest, safest route between needs
 - Answer: It is the easiest, safest route between needs — feedback: Trails link food, water and shelter by the easiest route, so many species share them.
@@ -265,7 +265,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:signs:two-clues` — master · 10-18
 
-- Plate: `film/plates/two-clues-signs.svg` · alt: "A hard dry trail with scattered pellets and stones" · 38778 bytes
+- Plate: `film/plates/two-clues-signs.svg` · alt: "A hard dry trail with scattered pellets and stones" · 22021 bytes
 - Question: Round pellets are the only sign, with no tracks nearby. How sure can you be a deer left them?
 - Choices: Only fairly sure; pellet shape alone is weak evidence | Completely sure | Not at all; pellets mean nothing | Sure it was a rabbit
 - Answer: Only fairly sure; pellet shape alone is weak evidence — feedback: Pellet shape alone is weak evidence. A second clue, like tracks or a bed, makes the call surer.
@@ -277,7 +277,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:signs:order` — field-ready · 10-18
 
-- Plate: `film/plates/order-signs.svg` · alt: "Two sets of animal prints crossing in wet mud" · 39203 bytes
+- Plate: `film/plates/order-signs.svg` · alt: "Two sets of animal prints crossing in wet mud" · 25956 bytes
 - Question: Rabbit prints are pressed on top of fox prints in wet mud. Which animal passed later?
 - Choices: The fox | The rabbit | Both at once | You can never tell
 - Answer: The rabbit — feedback: The print on top was made last, so the rabbit crossed after the fox.
@@ -289,7 +289,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:signs:survey-plan` — master · 18+
 
-- Plate: `film/plates/survey-plan-signs.svg` · alt: "A quiet woodland path with dappled sunlight" · 38757 bytes
+- Plate: `film/plates/survey-plan-signs.svg` · alt: "A quiet woodland path with dappled sunlight" · 31855 bytes
 - Question: Which plan best surveys wildlife sign without disturbing animals?
 - Choices: Collect scat samples by hand | Bait trails with food to draw animals in | Walk set routes, record sign with photos, touch nothing | Follow fresh tracks until you find the animal
 - Answer: Walk set routes, record sign with photos, touch nothing — feedback: Set routes, photo records and no handling give evidence while keeping animals and students safe.
@@ -312,7 +312,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:id:beak` — beginner · 7-10
 
-- Plate: `film/plates/beak-id.svg` · alt: "A mudflat at low tide with shallow pools and reeds" · 40289 bytes
+- Plate: `film/plates/beak-id.svg` · alt: "A mudflat at low tide with shallow pools and reeds" · 22843 bytes
 - Question: A bird with a long, thin bill probes deep in mud. Its bill is shaped for…
 - Choices: Cracking big seeds | Tearing meat | Finding food hidden in mud
 - Answer: Finding food hidden in mud — feedback: Long thin bills probe mud for hidden invertebrates; shape matches the job.
@@ -324,7 +324,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:id:camouflage` — beginner · 7-10
 
-- Plate: `film/plates/camouflage-id.svg` · alt: "Brown bark and leaf litter in soft forest light" · 39614 bytes
+- Plate: `film/plates/camouflage-id.svg` · alt: "Brown bark and leaf litter in soft forest light" · 31075 bytes
 - Question: A brown moth rests on brown bark and vanishes. This hiding trick is called…
 - Choices: Camouflage | Migration | Hibernation
 - Answer: Camouflage — feedback: Camouflage blends an animal with its background so hunters overlook it.
@@ -336,7 +336,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:id:webbed-feet` — beginner · 7-10
 
-- Plate: `film/plates/webbed-feet-id.svg` · alt: "A calm pond with ripples and lily pads at dawn" · 40708 bytes
+- Plate: `film/plates/webbed-feet-id.svg` · alt: "A calm pond with ripples and lily pads at dawn" · 34456 bytes
 - Question: Which feet belong to a strong swimmer?
 - Choices: Sharp talons | Webbed feet | Long running toes
 - Answer: Webbed feet — feedback: Webbing pushes water like a paddle, so webbed feet suit swimming birds.
@@ -348,7 +348,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:id:big-eyes` — explorer · 7-10
 
-- Plate: `film/plates/big-eyes-id.svg` · alt: "Woods at dusk with a pale evening sky" · 39595 bytes
+- Plate: `film/plates/big-eyes-id.svg` · alt: "Woods at dusk with a pale evening sky" · 32208 bytes
 - Question: An owl's very large eyes help it most by…
 - Choices: Seeing colours at noon | Spotting things behind it | Gathering light to hunt at night
 - Answer: Gathering light to hunt at night — feedback: Large eyes gather scarce light, an adaptation for nocturnal hunting.
@@ -360,7 +360,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:id:tracks-claws` — explorer · 10-18
 
-- Plate: `film/plates/tracks-claws-id.svg` · alt: "A four-toed print with claw marks in pale dust" · 39197 bytes
+- Plate: `film/plates/tracks-claws-id.svg` · alt: "A four-toed print with claw marks in pale dust" · 18856 bytes
 - Question: A four-toed print in dust shows clear claw marks ahead of the toes. Which family left it?
 - Choices: Deer family | Weasel family | Dog family | Cat family
 - Answer: Dog family — feedback: Dogs, coyotes and foxes walk with claws out, so claw marks often show; cats retract claws and usually leave none. Soft or deep ground can change what registers, so check more prints.
@@ -372,7 +372,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:id:skulls-teeth` — explorer · 10-18
 
-- Plate: `film/plates/skulls-teeth-id.svg` · alt: "A pale animal skull with flat back teeth on a shelf" · 19943 bytes
+- Plate: `film/plates/skulls-teeth-id.svg` · alt: "A pale animal skull with flat back teeth on a shelf" · 19433 bytes
 - Question: A skull has flat, ridged back teeth and no sharp fangs. What did this animal mostly eat?
 - Choices: Fish | Insects | Other animals | Plants
 - Answer: Plants — feedback: Flat grinding molars crush plant material; meat eaters carry shearing teeth and fangs.
@@ -384,7 +384,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:id:eyes-forward` — field-ready · 10-18
 
-- Plate: `film/plates/eyes-forward-id.svg` · alt: "Sunlit forest clearing with ferns and tall trees" · 39579 bytes
+- Plate: `film/plates/eyes-forward-id.svg` · alt: "Sunlit forest clearing with ferns and tall trees" · 43238 bytes
 - Question: Forward-facing eyes, like an owl's or a fox's, mainly help a hunter by…
 - Choices: Judging distance to prey | Watching for danger on all sides | Seeing in bright sun | Finding plants
 - Answer: Judging distance to prey — feedback: Eyes facing forward overlap their view, giving depth judgement for striking prey. Prey animals often have side eyes for a wide warning view.
@@ -396,7 +396,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:id:key-step` — field-ready · 10-18
 
-- Plate: `film/plates/key-step-id.svg` · alt: "A marsh with tall reeds and still shallow water" · 40732 bytes
+- Plate: `film/plates/key-step-id.svg` · alt: "A marsh with tall reeds and still shallow water" · 31678 bytes
 - Question: Your key asks: legs long and bill pointed, or legs short and bill flat? The bird has long legs and a pointed bill. You should…
 - Choices: Start the key over | Follow the long-legs choice to the next pair | Pick the name you like best | Skip to the last page
 - Answer: Follow the long-legs choice to the next pair — feedback: Each key step is a paired choice; your answer sends you to the next pair until one name remains.
@@ -408,7 +408,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:id:conflicting` — master · 10-18
 
-- Plate: `film/plates/conflicting-id.svg` · alt: "Soft wet mud with a round four-toed print" · 39155 bytes
+- Plate: `film/plates/conflicting-id.svg` · alt: "Soft wet mud with a round four-toed print" · 28508 bytes
 - Question: A round four-toed print in soft mud shows faint claw dots. The careful conclusion is…
 - Choices: It must be a cat | It must be a dog | Check more prints; soft ground can register claws or hide them | Tracks cannot be identified
 - Answer: Check more prints; soft ground can register claws or hide them — feedback: Claw marks vary with substrate. Several prints on firmer ground give a surer family call.
@@ -420,7 +420,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:id:key-work` — master · 18+
 
-- Plate: `film/plates/key-work-id.svg` · alt: "A marsh path forking in two among tall reeds" · 39615 bytes
+- Plate: `film/plates/key-work-id.svg` · alt: "A marsh path forking in two among tall reeds" · 43363 bytes
 - Question: In a dichotomous key, what does each step ask you to do?
 - Choices: Count every feather | Compare the specimen with every species picture at once | Guess the name first | Choose between two opposite statements about the specimen
 - Answer: Choose between two opposite statements about the specimen — feedback: A dichotomous key offers paired choices; each answer sends you to the next pair until one name remains.
@@ -443,7 +443,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:food-webs:producer` — beginner · 7-10
 
-- Plate: `film/plates/producer-food-webs.svg` · alt: "A sunny meadow of green shoots and wildflowers" · 39583 bytes
+- Plate: `film/plates/producer-food-webs.svg` · alt: "A sunny meadow of green shoots and wildflowers" · 40330 bytes
 - Question: Which living thing makes its own food from sunlight?
 - Choices: Grass | Mouse | Owl
 - Answer: Grass — feedback: Plants are producers: they build food from sunlight, water and air.
@@ -455,7 +455,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:food-webs:chain-order` — beginner · 7-10
 
-- Plate: `film/plates/chain-order-food-webs.svg` · alt: "A meadow at dusk with tall grass and a barn silhouette" · 39613 bytes
+- Plate: `film/plates/chain-order-food-webs.svg` · alt: "A meadow at dusk with tall grass and a barn silhouette" · 30914 bytes
 - Question: Which order shows energy moving through a meadow?
 - Choices: Owl, then mouse, then grass | Grass, then mouse, then owl | Mouse, then grass, then owl
 - Answer: Grass, then mouse, then owl — feedback: Energy flows from food to eater: grass to mouse to owl.
@@ -467,7 +467,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:food-webs:decomposer` — beginner · 7-10
 
-- Plate: `film/plates/decomposer-food-webs.svg` · alt: "A mossy fallen log in green forest shade" · 39596 bytes
+- Plate: `film/plates/decomposer-food-webs.svg` · alt: "A mossy fallen log in green forest shade" · 29906 bytes
 - Question: Fungi on a rotting log are decomposers because they…
 - Choices: Hunt mice at night | Make seeds | Break down dead material into soil nutrients
 - Answer: Break down dead material into soil nutrients — feedback: Decomposers recycle dead plants and animals into nutrients plants can use again.
@@ -479,7 +479,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:food-webs:herbivore` — explorer · 7-10
 
-- Plate: `film/plates/herbivore-food-webs.svg` · alt: "A patch of clover and grass at a field edge" · 39601 bytes
+- Plate: `film/plates/herbivore-food-webs.svg` · alt: "A patch of clover and grass at a field edge" · 39609 bytes
 - Question: A rabbit eating clover is a…
 - Choices: Consumer that eats producers | Producer | Decomposer
 - Answer: Consumer that eats producers — feedback: Animals that eat plants are consumers; the plants they eat are producers.
@@ -491,7 +491,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:ecology:food-web` — explorer · 10-18
 
-- Plate: `film/plates/food-web-food-webs.svg` · alt: "An owl flying away over a grassy meadow at dusk" · 39622 bytes
+- Plate: `film/plates/food-web-food-webs.svg` · alt: "An owl flying away over a grassy meadow at dusk" · 33434 bytes
 - Question: If the owls leave a meadow, what most likely happens first to the mice?
 - Choices: Mouse numbers fall | Mouse numbers rise | Grass grows taller because mice eat less | Nothing changes
 - Answer: Mouse numbers rise — feedback: With fewer predators, more mice survive and breed, until food or another limit checks them.
@@ -503,7 +503,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:food-webs:arrow` — explorer · 10-18
 
-- Plate: `film/plates/arrow-food-webs.svg` · alt: "A meadow scene with grass, seeds and evening light" · 39625 bytes
+- Plate: `film/plates/arrow-food-webs.svg` · alt: "A meadow scene with grass, seeds and evening light" · 32951 bytes
 - Question: In a food-web diagram, an arrow from mouse to owl means…
 - Choices: The mouse eats the owl | The mouse chases the owl | Energy flows from mouse to owl; the owl eats the mouse | They are friends
 - Answer: Energy flows from mouse to owl; the owl eats the mouse — feedback: Arrows point from food to consumer, the direction energy moves.
@@ -515,7 +515,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:food-webs:web-vs-chain` — field-ready · 10-18
 
-- Plate: `film/plates/web-vs-chain-food-webs.svg` · alt: "A rich meadow with flowers, grass and a pond edge" · 39586 bytes
+- Plate: `film/plates/web-vs-chain-food-webs.svg` · alt: "A rich meadow with flowers, grass and a pond edge" · 41374 bytes
 - Question: Why is a food web a truer picture than one food chain?
 - Choices: Chains are always wrong | Webs have no predators | Only plants belong in webs | Most animals eat and are eaten by several species
 - Answer: Most animals eat and are eaten by several species — feedback: Real feeding links branch and cross; a web shows those many connections.
@@ -527,7 +527,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:food-webs:cascade` — field-ready · 10-18
 
-- Plate: `film/plates/cascade-food-webs.svg` · alt: "A meadow heavy with grass seed heads in late light" · 39623 bytes
+- Plate: `film/plates/cascade-food-webs.svg` · alt: "A meadow heavy with grass seed heads in late light" · 37386 bytes
 - Question: Owls leave, mice multiply, and seed-eating pressure rises. What is the likely next change?
 - Choices: Fewer grass seeds survive to grow new plants | Grass grows thicker at once | Foxes stop eating mice | Decomposers disappear
 - Answer: Fewer grass seeds survive to grow new plants — feedback: A cascade ripples down: fewer predators, more prey, harder pressure on plants.
@@ -539,7 +539,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:food-webs:otter` — master · 10-18
 
-- Plate: `film/plates/otter-food-webs.svg` · alt: "Kelp fronds swaying in blue coastal water" · 25908 bytes
+- Plate: `film/plates/otter-food-webs.svg` · alt: "Kelp fronds swaying in blue coastal water" · 23601 bytes
 - Question: Sea otters eat sea urchins, and urchins graze kelp. If otters vanish, kelp most likely…
 - Choices: Grows thicker at once | Shrinks as urchins multiply | Turns into coral | Is unaffected
 - Answer: Shrinks as urchins multiply — feedback: Without otters, urchins boom and overgraze kelp — a classic trophic cascade.
@@ -551,7 +551,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:food-webs:manage-web` — master · 18+
 
-- Plate: `film/plates/manage-web-food-webs.svg` · alt: "Deer grazing at the edge of a misty meadow" · 39611 bytes
+- Plate: `film/plates/manage-web-food-webs.svg` · alt: "Deer grazing at the edge of a misty meadow" · 29821 bytes
 - Question: Removing coyotes to boost deer most risks which web effect?
 - Choices: Deer stop eating plants | Plants grow without limit | Deer overbrowse plants, then face food shortage and disease | Nothing else changes
 - Answer: Deer overbrowse plants, then face food shortage and disease — feedback: Predators check prey numbers; removing them can trigger overbrowsing and a later crash.
@@ -574,7 +574,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:populations:what-is` — beginner · 7-10
 
-- Plate: `film/plates/what-is-populations.svg` · alt: "A meadow at dawn with grass and wildflowers" · 39595 bytes
+- Plate: `film/plates/what-is-populations.svg` · alt: "A meadow at dawn with grass and wildflowers" · 35581 bytes
 - Question: All the rabbits living in one meadow make up a…
 - Choices: Species everywhere | Food web | Population
 - Answer: Population — feedback: A population is all the animals of one species in one area.
@@ -586,7 +586,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:populations:limit-food` — beginner · 7-10
 
-- Plate: `film/plates/limit-food-populations.svg` · alt: "Short winter grass under a pale sky" · 39612 bytes
+- Plate: `film/plates/limit-food-populations.svg` · alt: "Short winter grass under a pale sky" · 15993 bytes
 - Question: Rabbits stop increasing when winter grass runs out. The grass is a…
 - Choices: Limiting factor | Producer only | Territory
 - Answer: Limiting factor — feedback: Whatever holds a population back — here, winter food — is a limiting factor.
@@ -598,7 +598,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:populations:more-deer` — beginner · 7-10
 
-- Plate: `film/plates/more-deer-populations.svg` · alt: "A green spring meadow with fresh shoots" · 39563 bytes
+- Plate: `film/plates/more-deer-populations.svg` · alt: "A green spring meadow with fresh shoots" · 38487 bytes
 - Question: After a gentle winter with plenty of food, a deer herd will most likely…
 - Choices: Shrink to nothing | Grow | Stop eating
 - Answer: Grow — feedback: With limits eased, more young survive and the population grows — until a limit bites again.
@@ -610,7 +610,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:populations:count-sign` — explorer · 7-10
 
-- Plate: `film/plates/count-sign-populations.svg` · alt: "A snowy field crossed by animal tracks" · 39589 bytes
+- Plate: `film/plates/count-sign-populations.svg` · alt: "A snowy field crossed by animal tracks" · 22693 bytes
 - Question: How can scientists estimate deer numbers without seeing every deer?
 - Choices: Guess a round number | Count only the biggest deer | Count tracks and other sign on set routes
 - Answer: Count tracks and other sign on set routes — feedback: Sign surveys on set routes estimate numbers and trends when animals hide.
@@ -622,7 +622,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:ecology:carrying-capacity` — explorer · 10-18
 
-- Plate: `film/plates/carrying-capacity-populations.svg` · alt: "Many deer in a snowy meadow with little food left" · 39601 bytes
+- Plate: `film/plates/carrying-capacity-populations.svg` · alt: "Many deer in a snowy meadow with little food left" · 26432 bytes
 - Question: A deer herd outgrows its winter food and many animals weaken. What limit has the herd passed?
 - Choices: Migration route | Home range | Population density | Carrying capacity
 - Answer: Carrying capacity — feedback: Carrying capacity is the number the habitat can support through the hardest season — and it changes as food and weather change.
@@ -634,7 +634,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:populations:seasonal` — explorer · 10-18
 
-- Plate: `film/plates/seasonal-populations.svg` · alt: "Woods with green summer leaves and bare branches" · 39592 bytes
+- Plate: `film/plates/seasonal-populations.svg` · alt: "Woods with green summer leaves and bare branches" · 18060 bytes
 - Question: Why can the same habitat carry more deer in summer than in winter?
 - Choices: Food and shelter change with the season | Deer shrink in winter | Capacity is fixed forever | Winter has no limiting factors
 - Answer: Food and shelter change with the season — feedback: Capacity tracks resources: summer growth feeds more animals than winter scarcity.
@@ -646,7 +646,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:populations:density` — field-ready · 10-18
 
-- Plate: `film/plates/density-populations.svg` · alt: "A pond with lily pads and reeds in summer" · 40710 bytes
+- Plate: `film/plates/density-populations.svg` · alt: "A pond with lily pads and reeds in summer" · 36128 bytes
 - Question: Population density means…
 - Choices: How heavy each animal is | How many animals live in a given area | How far animals migrate | How many species exist
 - Answer: How many animals live in a given area — feedback: Density is numbers per area, which is why crowding depends on space as well as count.
@@ -658,7 +658,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:populations:mark-recapture` — field-ready · 10-18
 
-- Plate: `film/plates/mark-recapture-populations.svg` · alt: "A calm lake with reeds and a wooden dock" · 40722 bytes
+- Plate: `film/plates/mark-recapture-populations.svg` · alt: "A calm lake with reeds and a wooden dock" · 33273 bytes
 - Question: Scientists tag and release fish, then later catch a sample with some tagged. This estimates population size because…
 - Choices: Tagged fish are easier to catch | Every fish gets caught twice | The tagged share of the sample mirrors the tagged share of the lake | Tags attract other fish
 - Answer: The tagged share of the sample mirrors the tagged share of the lake — feedback: Mark-recapture uses the tagged fraction in a later sample to estimate the whole population.
@@ -670,7 +670,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:populations:survey-limits` — master · 10-18
 
-- Plate: `film/plates/survey-limits-populations.svg` · alt: "A snowy woodland route with tracks and pines" · 38763 bytes
+- Plate: `film/plates/survey-limits-populations.svg` · alt: "A snowy woodland route with tracks and pines" · 19636 bytes
 - Question: Track counts on set routes rise three winters running. The careful conclusion is…
 - Choices: Exactly that many deer exist | Deer have stopped hiding | The habitat has no limits | The population is likely growing; tracks show trend, not exact count
 - Answer: The population is likely growing; tracks show trend, not exact count — feedback: Sign surveys track trend and distribution; detection varies, so exact counts need more evidence.
@@ -682,7 +682,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:populations:manage-herd` — master · 18+
 
-- Plate: `film/plates/manage-herd-populations.svg` · alt: "Woods with a browse line on shrubs and young trees" · 39612 bytes
+- Plate: `film/plates/manage-herd-populations.svg` · alt: "Woods with a browse line on shrubs and young trees" · 34588 bytes
 - Question: Deer exceed winter capacity and seedlings are browsed away. The soundest response weighs…
 - Choices: Reducing pressure or improving habitat, guided by survey evidence | Feeding deer all winter without limit | Ignoring seedlings | Removing all predators
 - Answer: Reducing pressure or improving habitat, guided by survey evidence — feedback: Over-capacity herds damage their own habitat; evidence-led action protects both herd and woods.
@@ -705,7 +705,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:migration:why-travel` — beginner · 7-10
 
-- Plate: `film/plates/why-travel-migration.svg` · alt: "A marsh at dawn with birds rising over reeds" · 40708 bytes
+- Plate: `film/plates/why-travel-migration.svg` · alt: "A marsh at dawn with birds rising over reeds" · 33938 bytes
 - Question: Why do many birds fly south before winter?
 - Choices: Food and warmth are easier to find there | They dislike snowflakes | The north disappears
 - Answer: Food and warmth are easier to find there — feedback: Migration follows food and milder weather between breeding and wintering areas.
@@ -717,7 +717,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:migration:stopover-rest` — beginner · 7-10
 
-- Plate: `film/plates/stopover-rest-migration.svg` · alt: "A quiet wetland with reeds and shallow water" · 40724 bytes
+- Plate: `film/plates/stopover-rest-migration.svg` · alt: "A quiet wetland with reeds and shallow water" · 31766 bytes
 - Question: A stopover wetland helps migrating birds by giving them…
 - Choices: A place to build winter nests | Rest, food and shelter on the journey | Permanent homes
 - Answer: Rest, food and shelter on the journey — feedback: Stopovers are refuelling stations: rest, food and shelter between long flights.
@@ -729,7 +729,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:migration:seasons-return` — beginner · 7-10
 
-- Plate: `film/plates/seasons-return-migration.svg` · alt: "Spring fields with fresh green growth" · 39586 bytes
+- Plate: `film/plates/seasons-return-migration.svg` · alt: "Spring fields with fresh green growth" · 37306 bytes
 - Question: Birds that flew south for winter usually…
 - Choices: Stay south forever | Fly to the moon | Return north to breed in spring
 - Answer: Return north to breed in spring — feedback: Migration is seasonal and round-trip: south for winter, north to breed.
@@ -741,7 +741,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:migration:old-field` — explorer · 7-10
 
-- Plate: `film/plates/old-field-migration.svg` · alt: "An old field with grasses, shrubs and young trees" · 39574 bytes
+- Plate: `film/plates/old-field-migration.svg` · alt: "An old field with grasses, shrubs and young trees" · 48450 bytes
 - Question: An old field left alone for many years will most likely become…
 - Choices: Shrubs and young trees, then forest | A desert | A pond at once
 - Answer: Shrubs and young trees, then forest — feedback: Succession moves old fields through shrubs and young trees toward forest, at a pace set by region and soil.
@@ -753,7 +753,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:ecology:succession` — explorer · 10-18
 
-- Plate: `film/plates/succession-migration.svg` · alt: "An old field changing into young forest over years" · 39601 bytes
+- Plate: `film/plates/succession-migration.svg` · alt: "An old field changing into young forest over years" · 29273 bytes
 - Question: An old field is left alone for decades. What is the usual order of change?
 - Choices: Forest first, then grasses | Grasses, then shrubs, then young trees, then forest | Shrubs, then grasses, then young trees, then forest | Shrubs, then bare rock
 - Answer: Grasses, then shrubs, then young trees, then forest — feedback: Succession often moves from grasses and wildflowers to shrubs, then pioneer trees, then mature forest — though paths and pace vary by region.
@@ -765,7 +765,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:migration:flyways` — explorer · 10-18
 
-- Plate: `film/plates/flyways-migration.svg` · alt: "A wide sky over wetlands and distant hills" · 38769 bytes
+- Plate: `film/plates/flyways-migration.svg` · alt: "A wide sky over wetlands and distant hills" · 32443 bytes
 - Question: North America's four administrative flyways are…
 - Choices: North, South, East and West | River, Lake, Coast and Mountain | Atlantic, Mississippi, Central and Pacific | Spring, Summer, Autumn and Winter
 - Answer: Atlantic, Mississippi, Central and Pacific — feedback: Migratory birds are managed along the Atlantic, Mississippi, Central and Pacific flyways.
@@ -777,7 +777,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:migration:fragmentation` — field-ready · 10-18
 
-- Plate: `film/plates/fragmentation-migration.svg` · alt: "A road cutting between a wetland and woods" · 38786 bytes
+- Plate: `film/plates/fragmentation-migration.svg` · alt: "A road cutting between a wetland and woods" · 36297 bytes
 - Question: Habitat fragmentation means…
 - Choices: Habitat grows larger | Animals migrate faster | Forest turns to grassland overnight | Habitat is split into smaller, separated pieces
 - Answer: Habitat is split into smaller, separated pieces — feedback: Fragmentation breaks connected habitat into isolated pieces, raising travel risk.
@@ -789,7 +789,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:migration:broken-chain` — field-ready · 10-18
 
-- Plate: `film/plates/broken-chain-migration.svg` · alt: "A dry wetland basin under a wide sky" · 39658 bytes
+- Plate: `film/plates/broken-chain-migration.svg` · alt: "A dry wetland basin under a wide sky" · 20101 bytes
 - Question: Breeding and wintering grounds are protected, but migrants arrive exhausted. The likely failed link is…
 - Choices: Stopover habitat lost along the route | Birds forgot the way | Winter became summer | Flyways moved
 - Answer: Stopover habitat lost along the route — feedback: Migration needs the whole chain; losing stopovers raises the journey's energy cost.
@@ -801,7 +801,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:migration:corridor-fix` — master · 10-18
 
-- Plate: `film/plates/corridor-fix-migration.svg` · alt: "A green corridor of grass and shrubs linking pond and woods" · 38744 bytes
+- Plate: `film/plates/corridor-fix-migration.svg` · alt: "A green corridor of grass and shrubs linking pond and woods" · 43881 bytes
 - Question: Which change best reconnects a pond and woods split by a road?
 - Choices: A taller fence along the road | A vegetated corridor with a safe crossing | Draining the pond | Paving the woods
 - Answer: A vegetated corridor with a safe crossing — feedback: Corridors and safe crossings restore movement between split habitats.
@@ -813,7 +813,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:migration:landscape-plan` — master · 18+
 
-- Plate: `film/plates/landscape-plan-migration.svg` · alt: "Fields, wetland and woods in one wide landscape" · 39624 bytes
+- Plate: `film/plates/landscape-plan-migration.svg` · alt: "Fields, wetland and woods in one wide landscape" · 34786 bytes
 - Question: A county can fund one project: protect a stopover wetland, plant a corridor, or let an old field succeed to forest. The soundest first step is…
 - Choices: Always plant trees first | Fund the prettiest site | Survey which link in the migration chain is weakest, then fund that | Split funds evenly without evidence
 - Answer: Survey which link in the migration chain is weakest, then fund that — feedback: Landscape choices need evidence about the weakest link; each option helps a different stage.
@@ -836,7 +836,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:management:buffer-help` — beginner · 7-10
 
-- Plate: `film/plates/buffer-help-management.svg` · alt: "A stream with grass and trees along its bank" · 40678 bytes
+- Plate: `film/plates/buffer-help-management.svg` · alt: "A stream with grass and trees along its bank" · 39103 bytes
 - Question: Which change helps stream wildlife most?
 - Choices: Mow right to the water | Plant grass and trees along the bank | Straighten the stream
 - Answer: Plant grass and trees along the bank — feedback: A vegetated buffer shades water, traps soil and gives cover and food along the bank.
@@ -848,7 +848,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:management:leave-brush` — beginner · 7-10
 
-- Plate: `film/plates/leave-brush-management.svg` · alt: "A brushy field corner full of shrubs and grass" · 39649 bytes
+- Plate: `film/plates/leave-brush-management.svg` · alt: "A brushy field corner full of shrubs and grass" · 37541 bytes
 - Question: A brushy corner already shelters many birds. The best first move is…
 - Choices: Clear it for lawn | Burn it to start fresh | Leave it standing and watch who uses it
 - Answer: Leave it standing and watch who uses it — feedback: Existing habitat is valuable now; inventory and protect before replacing.
@@ -860,7 +860,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:management:new-plant` — beginner · 7-10
 
-- Plate: `film/plates/new-plant-management.svg` · alt: "A prairie with one spreading plant among native flowers" · 39625 bytes
+- Plate: `film/plates/new-plant-management.svg` · alt: "A prairie with one spreading plant among native flowers" · 42596 bytes
 - Question: A plant from far away spreads fast and crowds out native flowers. It is behaving as…
 - Choices: An invasive species | A producer only | A decomposer
 - Answer: An invasive species — feedback: A non-native species that thrives and causes harm is invasive.
@@ -872,7 +872,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:management:watch-return` — explorer · 7-10
 
-- Plate: `film/plates/watch-return-management.svg` · alt: "Young trees and grass planted along a creek" · 40701 bytes
+- Plate: `film/plates/watch-return-management.svg` · alt: "Young trees and grass planted along a creek" · 32531 bytes
 - Question: After planting a buffer, why return each season to look?
 - Choices: To count fence posts | To see whether wildlife uses it and what to adjust | Plants need applause
 - Answer: To see whether wildlife uses it and what to adjust — feedback: Monitoring checks whether actions work, so plans can adapt.
@@ -884,7 +884,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:management:buffers` — explorer · 10-18
 
-- Plate: `film/plates/buffers-management.svg` · alt: "A wide strip of grass and trees along a stream bank" · 40693 bytes
+- Plate: `film/plates/buffers-management.svg` · alt: "A wide strip of grass and trees along a stream bank" · 52590 bytes
 - Question: Which change helps stream wildlife most?
 - Choices: Straighten the stream | Plant a narrow strip of mown grass along the bank | Plant a wide strip of grass and trees along the bank | Mow right to the water
 - Answer: Plant a wide strip of grass and trees along the bank — feedback: A wide vegetated buffer shades water, traps soil and gives cover and food along the bank.
@@ -896,7 +896,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:management:invasives` — explorer · 10-18
 
-- Plate: `film/plates/invasives-management.svg` · alt: "One new plant spreading seeds across a prairie" · 39594 bytes
+- Plate: `film/plates/invasives-management.svg` · alt: "One new plant spreading seeds across a prairie" · 39496 bytes
 - Question: Why can an introduced plant take over a prairie?
 - Choices: Native plants stop growing | It can only grow in rich, fertilised soil | It is always taller | It may arrive without the insects and diseases that checked it at home
 - Answer: It may arrive without the insects and diseases that checked it at home — feedback: Without its old enemies, an introduced species can spread unchecked and crowd out natives — but not every introduced species becomes invasive.
@@ -908,7 +908,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:management:endangered` — field-ready · 10-18
 
-- Plate: `film/plates/endangered-management.svg` · alt: "A wetland and meadow in soft evening light" · 39606 bytes
+- Plate: `film/plates/endangered-management.svg` · alt: "A wetland and meadow in soft evening light" · 39389 bytes
 - Question: Under the Endangered Species Act, a threatened species is one that…
 - Choices: Is likely to become endangered in the foreseeable future | Is already extinct | Is common everywhere | Needs no protection
 - Answer: Is likely to become endangered in the foreseeable future — feedback: Endangered means in danger of extinction now; threatened means likely to become endangered soon.
@@ -920,7 +920,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:management:monitor-evidence` — field-ready · 10-18
 
-- Plate: `film/plates/monitor-evidence-management.svg` · alt: "A field edge with shrubs and tall grass" · 39600 bytes
+- Plate: `film/plates/monitor-evidence-management.svg` · alt: "A field edge with shrubs and tall grass" · 36664 bytes
 - Question: Buffer plantings survive, but bird counts stay flat while a neighbour's unmown field gains birds. The adaptive next step is…
 - Choices: Declare buffers useless forever | Compare habitats, adjust management, keep monitoring | Stop counting | Mow everything
 - Answer: Compare habitats, adjust management, keep monitoring — feedback: Adaptive management uses monitoring evidence to adjust actions, not abandon learning.
@@ -932,7 +932,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:management:introduced-not-invasive` — master · 10-18
 
-- Plate: `film/plates/introduced-not-invasive-management.svg` · alt: "A garden fence with flowers and grass" · 38773 bytes
+- Plate: `film/plates/introduced-not-invasive-management.svg` · alt: "A garden fence with flowers and grass" · 37170 bytes
 - Question: A non-native garden plant survives by a fence but never spreads or harms natives. It is…
 - Choices: Invasive by definition | Native | Introduced, but not invasive | Endangered
 - Answer: Introduced, but not invasive — feedback: Invasive requires thriving and harm; introduced alone does not make a species invasive.
@@ -944,7 +944,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 
 ### `wildlife:management:plan-order` — master · 18+
 
-- Plate: `film/plates/plan-order-management.svg` · alt: "A farm seen from above with fields, creek and woods" · 39599 bytes
+- Plate: `film/plates/plan-order-management.svg` · alt: "A farm seen from above with fields, creek and woods" · 11094 bytes
 - Question: What is the sound first step in a habitat plan for a farm?
 - Choices: Release animals first | Choose which animals to attract before mapping the land | Buy plants first | Walk the land and map what habitat already exists
 - Answer: Walk the land and map what habitat already exists — feedback: Inventory first: existing habitat, soils and water decide what to protect, plant or change — then monitor and adapt.

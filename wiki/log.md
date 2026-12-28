@@ -209,3 +209,26 @@ Still owed, honestly: 7 films (0/7, AC-3 incomplete),
 distinct plates for the remaining 67, platform speech
 adapter + storage-key registration (integrator), human
 educator sign-off. Station stays dark.
+
+## [2026-12-28] update | Wildlife round-2 cure (FW-11.4)
+
+Cured the round-2 REQUIRED FIXES on draft PR #976 in-fence:
+a failed tier now retries fresh on return or reload (only
+that tier's answers clear, its streak resets, other tiers
+and topics keep theirs; mid-tier revisit/reload still keeps
+answers with no repeat credit; sabotage-verified);
+narration speaks again through an in-fence device speech
+adapter on the shared voice channel (en-US voice, sentence
+highlight, speed, cancel/stale-callback guard; moving it to
+the platform layer is an integrator follow-up);
+items.ts split by topic into seven files under 1,000 lines
+with records, order and hashes unchanged; all 70 plates
+redrawn as distinct layered storybook SVG scenes matching
+their alt text, identification features large (toes, teeth,
+beak, webbed feet, claw marks), distinctness pinned by test
+with a sabotage check, contact sheet viewed at 390/1280.
+Still owed, honestly: 7 films (0/7, AC-3 partial; lesson
+scripts in the packet, captions/transcript with the films),
+shell header count hook, storage-key registration and the
+platform speech adapter (integrator), human educator
+sign-off. Station stays dark, card In review.

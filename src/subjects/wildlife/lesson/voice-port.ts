@@ -1,19 +1,17 @@
 /**
  * Wildlife narration voice port — the injected seam between
- * the lesson UI and whoever owns speech. Raw browser speech
- * belongs in src/platform (house rule: no raw audio outside
- * the platform ports), and the platform voice port today
- * plays recorded audio files only; there is no platform
- * text-to-speech adapter yet.
+ * the lesson UI and whoever owns speech. The platform voice
+ * port today plays recorded audio files only, so the station
+ * ships an in-fence device adapter (device-voice.ts, the
+ * read-aloud precedent: device speech synthesis through the
+ * claimVoice channel) and the case config injects it, so
+ * narration speaks on any device that offers speech and is
+ * honestly unavailable only where the device cannot speak.
  *
- * Integrator request (out of this station's fence): add a
- * platform speech adapter (e.g. src/platform/audio/speech.ts)
- * implementing this port — local en-US voice choice, cancel,
- * stale-callback and one-voice-channel handling in one place
- * — and inject it where WildlifeTrail renders Narration.
- * Until then narration is honestly unavailable and the
- * lesson text stands on its own; nothing here touches the
- * browser speech API directly.
+ * Integrator follow-up (out of this station's fence): move
+ * the device adapter into src/platform/audio beside
+ * browser-voice.ts so every station shares one speech
+ * adapter, then inject it from there instead.
  */
 export interface NarrationVoiceHandle {
   pause(): void;

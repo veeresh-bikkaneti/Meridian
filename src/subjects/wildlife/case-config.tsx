@@ -12,6 +12,10 @@
  * from this station. Everything here rides the lazy chunk,
  * never the entry.
  *
+ * Narration speaks through the in-fence device adapter
+ * (lesson/device-voice.ts, claimVoice channel); moving that
+ * adapter into src/platform/audio is an integrator follow-up.
+ *
  * Integrator note: the shell header still prints its own
  * "Puzzle n of N · Ages band" line above the stage. Hiding
  * that count for stage-owned stations needs a shell hook
@@ -23,6 +27,7 @@ import { courseworkFor } from "../kit/coursework.ts";
 import { itemsForGroup } from "./items";
 import { answerFor } from "./answers";
 import { WildlifeTrail } from "./lesson/WildlifeTrail";
+import { deviceNarrationVoice } from "./lesson/device-voice.ts";
 
 const coursework = courseworkFor("wildlife");
 const certificate =
@@ -35,6 +40,8 @@ const wildlifeCaseConfig: SubjectCaseConfig = {
   itemsForGroup,
   answerFor,
   loseReveal: () => false,
-  stage: (_item, ctx) => <WildlifeTrail reduced={ctx.reduced} />,
+  stage: (_item, ctx) => (
+    <WildlifeTrail reduced={ctx.reduced} voice={deviceNarrationVoice} />
+  ),
 };
 export default wildlifeCaseConfig;

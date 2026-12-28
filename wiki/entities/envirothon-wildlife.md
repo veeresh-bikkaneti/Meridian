@@ -12,8 +12,10 @@ puzzles on a beginner-to-master ladder
   corridors and succession; management from inventory through
   monitoring (source: raw/envirothon-wildlife/BETA-NOTE.md).
 - Beta shape: 70 original puzzles (10 per topic, tiers
-  3/3/2/2), 7 lessons, painted storybook plates, narration
-  fallback and flow diagrams
+  3/3/2/2), 7 lessons, 70 distinct layered storybook SVG
+  plates matched to their alt text, spoken narration with
+  sentence highlight, and flow diagrams; a failed tier
+  retries fresh without losing other progress
   (source: raw/envirothon-wildlife/BETA-NOTE.md).
 - Status: dark. Background fact-check passed under the owner
   beta waiver of 2026-12-27; human educator sign-off and the

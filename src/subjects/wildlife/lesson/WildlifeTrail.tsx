@@ -12,7 +12,9 @@
  * the learner's topic and tier. Revisit the lesson mid-quiz
  * in one tap: tier, question and answers are preserved, and
  * a repeat answer never earns streak credit twice
- * (quiz-session.ts). Dark station: this trail is the only
+ * (quiz-session.ts). A finished tier below mastery retries
+ * fresh on return — only that tier's answers clear and its
+ * streak resets; other tiers/topics keep theirs. Dark station: this trail is the only
  * play surface, reachable through the case config stage
  * slot in the lazy chunk.
  */
@@ -34,15 +36,19 @@ import { WildlifeFilm } from "../film/WildlifeFilm.tsx";
 import {
   persistentProgressPort,
   progressFor,
+  resetStreakForRetry,
   resumeTier,
+  tierMastered,
   topicUnlocked,
   type WildlifeProgressPort,
 } from "./progress.ts";
 import {
   advance,
   answerQuestion,
-  startSession,
+  prepareTierAttempt,
+  retryTier,
   switchTier,
+  tierNeedsRetry,
   tierFraction,
   type QuizQuestion,
   type QuizSession,
@@ -86,6 +92,27 @@ export function WildlifeTrail({
   const [, setTick] = useState(0);
   const refresh = () => setTick((t) => t + 1);
 
+  // Enter a tier from saved answers. A failed finished tier
+  // starts a fresh attempt: persist its cleared answers and
+  // reset its streak, so a reload cannot resurrect the dead
+  // end or carry failed-run credit into the retry.
+  const enterTier = (id: string, resume: LadderTier) => {
+    const saved = progressFor(port, id);
+    const prepared = prepareTierAttempt(
+      id,
+      resume,
+      questionsFor(id, resume),
+      port.loadAnswered(id),
+      tierMastered(saved, resume),
+    );
+    if (prepared.retried) {
+      port.saveAnswered(id, prepared.session.answers);
+      port.save(id, resetStreakForRetry(saved, resume));
+      refresh();
+    }
+    setSession(prepared.session);
+  };
+
   const lesson = topicId ? lessonForTopic(topicId) : null;
   const prose = lesson ? WILDLIFE_LESSON_PROSE[lesson.id] : null;
   const progress = topicId ? progressFor(port, topicId) : null;
@@ -112,10 +139,7 @@ export function WildlifeTrail({
     if (saved.lessonDone) {
       // Resume where the learner left off: their tier, their
       // first unanswered question, answers intact.
-      const resume = resumeTier(saved);
-      setSession(
-        startSession(id, resume, questionsFor(id, resume), port.loadAnswered(id)),
-      );
+      enterTier(id, resumeTier(saved));
       setPhase("quiz");
     } else {
       setSession(null);
@@ -134,16 +158,22 @@ export function WildlifeTrail({
     }
     port.save(topicId, completePractice(completeLesson(progress, Date.now())));
     refresh();
-    const resume = resumeTier(progressFor(port, topicId));
-    setSession(
-      startSession(
-        topicId,
-        resume,
-        questionsFor(topicId, resume),
-        port.loadAnswered(topicId),
-      ),
-    );
+    enterTier(topicId, resumeTier(progressFor(port, topicId)));
     setPhase("quiz");
+  };
+
+  const retryNow = () => {
+    if (!topicId || !session) return;
+    const prepared = retryTier(
+      session,
+      questionsFor(topicId, tier),
+      tierMastered(progressFor(port, topicId), tier),
+    );
+    if (!prepared.retried) return;
+    port.saveAnswered(topicId, prepared.session.answers);
+    port.save(topicId, resetStreakForRetry(progressFor(port, topicId), tier));
+    setSession(prepared.session);
+    refresh();
   };
 
   const revisitLesson = () => {
@@ -322,7 +352,23 @@ export function WildlifeTrail({
               disabled={!unlocked}
               onClick={() => {
                 if (session && topicId) {
-                  setSession(switchTier(session, t, questionsFor(topicId, t)));
+                  const next = switchTier(
+                    session,
+                    t,
+                    questionsFor(topicId, t),
+                    tierMastered(progressFor(port, topicId), t),
+                  );
+                  if (next.answers !== session.answers) {
+                    // Landed on a failed finished tier: its fresh
+                    // attempt cleared only that tier's answers.
+                    port.saveAnswered(topicId, next.answers);
+                    port.save(
+                      topicId,
+                      resetStreakForRetry(progressFor(port, topicId), t),
+                    );
+                    refresh();
+                  }
+                  setSession(next);
                 }
               }}
             >
@@ -372,6 +418,22 @@ export function WildlifeTrail({
               <button type="button" className="wl-btn wl-btn-big" onClick={nextQuestion}>
                 {session.qIndex + 1 < records.length ? "Next puzzle →" : "Finish tier ✓"}
               </button>
+              {session.qIndex + 1 >= records.length &&
+                tierNeedsRetry(
+                  questionsFor(session.topicId, tier),
+                  session.answers,
+                  tierMastered(progress, tier),
+                ) && (
+                  <>
+                    <p className="wl-note">
+                      This tier needs a little more practice — try it again
+                      whenever you are ready. Your other topics stay saved.
+                    </p>
+                    <button type="button" className="wl-btn wl-btn-big" onClick={retryNow}>
+                      ↻ Try this tier again
+                    </button>
+                  </>
+                )}
             </div>
           )}
         </div>

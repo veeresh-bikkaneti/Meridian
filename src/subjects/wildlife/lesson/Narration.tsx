@@ -1,9 +1,9 @@
 /**
  * Wildlife narration — click-to-play only, never autoplay.
  * Speech goes through the injected NarrationVoicePort (see
- * voice-port.ts): no raw browser speech in this station.
- * Until the platform speech adapter is injected, narration
- * is honestly unavailable and the lesson text stands alone.
+ * voice-port.ts); the case config injects the device speech
+ * adapter, so narration speaks wherever the device can and
+ * is honestly unavailable only where it cannot.
  * Sentences highlight as they are read; Stop sits beside
  * Play/Pause/Resume; speed applies from the next sentence,
  * or restarts the paused sentence on resume.
