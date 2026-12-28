@@ -598,7 +598,7 @@ export function SubjectCase({
   // The scene node itself: a scene hook may return null for an
   // item, and then no cap wrapper renders at all — an empty
   // grid row would still take its gap.
-  const sceneNode = scene && !quizBlocked ? scene(item, scenePhase, reduced, band) : null;
+  const sceneNode = scene ? scene(item, scenePhase, reduced, band) : null;
 
   const nextCase = () => {
     stopSupportPlayback();
@@ -709,7 +709,7 @@ export function SubjectCase({
         </div>
         ) : null}
         {lead ? lead(item, reduced) : null}
-        {sceneNode ? <div className="subject-scene-cap">{sceneNode}</div> : null}
+        {sceneNode && !quizBlocked ? <div className="subject-scene-cap">{sceneNode}</div> : null}
         {quizBlocked ? null : stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
         {stageNode ? (
           solved ? (
