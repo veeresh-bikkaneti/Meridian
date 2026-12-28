@@ -1,0 +1,109 @@
+/** Canonical Envirothon progress store (rock ruling): unified
+ * { topics: { "<station>:<slug>": progress } } shape, legacy flat
+ * shape migrates non-destructively, field-plan is a valid station,
+ * corrupt entries drop alone and never take neighbours with them. */
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
+import { createEnvirothonProgressStore } from "./envirothon-progress.ts";
+import { completeLesson, emptyProgress } from "../../game/envirothon/progression.ts";
+
+const KEY = "meridian.envirothon-progress.v1";
+function backend(seed?: string) {
+  const backing = new Map<string, string>();
+  if (seed !== undefined) backing.set(KEY, seed);
+  return {
+    backing,
+    getItem: (k: string) => backing.get(k) ?? null,
+    setItem: (k: string, v: string) => { backing.set(k, v); },
+    removeItem: (k: string) => { backing.delete(k); },
+  };
+}
+const done = () => completeLesson(emptyProgress(), 1000);
+
+describe("envirothon progress canonical shape", () => {
+  it("persists the unified { topics } shape and reloads it", () => {
+    const be = backend();
+    const store = createEnvirothonProgressStore(be);
+    store.save("soil:texture-feel", done());
+    const stored = JSON.parse(be.backing.get(KEY) ?? "{}") as Record<string, unknown>;
+    assert.deepEqual(Object.keys(stored), ["topics"]);
+    assert.ok((stored.topics as Record<string, unknown>)["soil:texture-feel"]);
+    assert.deepEqual(createEnvirothonProgressStore(be).load("soil:texture-feel"), done());
+  });
+
+  it("legacy flat shape reads and migrates on next write, other stations preserved", () => {
+    const be = backend(JSON.stringify({
+      "soil:texture-feel": done(),
+      "forest:meet-the-forest": done(),
+      "field-plan:site-map": done(),
+    }));
+    const store = createEnvirothonProgressStore(be);
+    assert.deepEqual(store.load("soil:texture-feel"), done());
+    assert.deepEqual(store.load("forest:meet-the-forest"), done());
+    store.save("soil:erosion-conservation", done());
+    const stored = JSON.parse(be.backing.get(KEY) ?? "{}") as { topics: Record<string, unknown> };
+    assert.deepEqual(Object.keys(stored.topics).sort(), [
+      "field-plan:site-map", "forest:meet-the-forest",
+      "soil:erosion-conservation", "soil:texture-feel",
+    ]);
+    const reloaded = createEnvirothonProgressStore(be);
+    assert.ok(reloaded.load("forest:meet-the-forest"), "other station survives migration");
+    assert.ok(reloaded.load("field-plan:site-map"), "field-plan survives migration");
+  });
+
+  it("field-plan topicIds save and load (validator alignment)", () => {
+    const be = backend();
+    const store = createEnvirothonProgressStore(be);
+    store.save("field-plan:site-map", done());
+    assert.deepEqual(createEnvirothonProgressStore(be).load("field-plan:site-map"), done());
+  });
+
+  it("corrupt entries drop alone; neighbours and legacy half survive", () => {
+    const be = backend(JSON.stringify({
+      "water:streams": done(),
+      topics: {
+        "soil:texture-feel": done(),
+        "soil:bad": { nope: 1 },
+        "mars:olympus": done(),
+      },
+      junk: true,
+    }));
+    const store = createEnvirothonProgressStore(be);
+    assert.ok(store.load("soil:texture-feel"));
+    assert.ok(store.load("water:streams"), "legacy half of a hybrid record survives");
+    assert.equal(store.load("soil:bad"), null);
+    assert.equal(store.load("mars:olympus"), null);
+    assert.ok(store.storageNotice());
+  });
+
+  it("corrupt JSON and non-record topics never throw and keep legacy entries", () => {
+    const broken = createEnvirothonProgressStore(backend("{not json"));
+    assert.equal(broken.load("soil:texture-feel"), null);
+    assert.ok(broken.storageNotice());
+    const be = backend(JSON.stringify({ "soil:texture-feel": done(), topics: "nope" }));
+    const store = createEnvirothonProgressStore(be);
+    assert.ok(store.load("soil:texture-feel"), "legacy entry survives corrupt topics");
+    assert.ok(store.storageNotice());
+  });
+
+  it("save refuses a topicId outside the canonical station set", () => {
+    const be = backend();
+    const store = createEnvirothonProgressStore(be);
+    store.save("mars:olympus", done());
+    store.save("bare-slug", done());
+    assert.equal(store.load("mars:olympus"), null);
+    assert.equal(be.backing.has(KEY), false, "nothing persisted for refused ids");
+    assert.ok(store.storageNotice());
+  });
+
+  it("clearStation removes only that station from the unified store", () => {
+    const be = backend();
+    const store = createEnvirothonProgressStore(be);
+    store.save("soil:texture-feel", done());
+    store.save("field-plan:site-map", done());
+    store.clearStation("soil");
+    const reloaded = createEnvirothonProgressStore(be);
+    assert.equal(reloaded.load("soil:texture-feel"), null);
+    assert.ok(reloaded.load("field-plan:site-map"));
+  });
+});

@@ -5306,7 +5306,7 @@
           "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chrome/envirothon-soil-beta"
         }
       ],
-      "evidence": "Soil beta build 2026-12-27: 70 schema-v1 records + 7 lessons dark, persistence, lesson/diagram/narration, verification sidecar. Storybook plates for every topic incl. bespoke pH plate (10-80KB); pilot film segment shipped as preview; 7 full films pending. Round-2 cure: quiz blocked until lesson, Master reachable at 10-18, reset-cache + narration seek/stop fixed. Cut3: pilot 79s full-length preview (rain/roots + water-travel muxed, captions word-for-word, chapters/pauses/speeds), 6 generation briefs ready; manifest pending panel+human ear.",
+      "evidence": "Soil beta build 2026-12-27: 70 schema-v1 records + 7 lessons dark, persistence, lesson/diagram/narration, verification sidecar. Storybook plates for every topic incl. bespoke pH plate (10-80KB); pilot film segment shipped as preview; 7 full films pending. Round-2 cure: quiz blocked until lesson, Master reachable at 10-18, reset-cache + narration seek/stop fixed. Cut3: pilot 79s full-length preview (rain/roots + water-travel muxed, captions word-for-word, chapters/pauses/speeds), 6 generation briefs ready; manifest pending panel+human ear. Canonical ruling cure 2026-12-28: platform progress store persists unified {topics:{\"<station>:<slug>\":progress}}, legacy flat shape migrates non-destructively, field-plan added to topic-id validator; narration canonical unchanged.",
       "v1": {
         "index": 90,
         "id": "envirothon-prompt-01-soil",

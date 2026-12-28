@@ -1,5 +1,8 @@
 /** Envirothon ProgressPort adapter — the only storage touch for topic
- * progress. Strict parse at the boundary; corrupt entries drop one by
+ * progress, canonical home for every station. Stored shape is
+ * { topics: { "<station>:<slug>": progress } }; the pre-ruling flat
+ * shape still reads and migrates on the next write. Strict parse at
+ * the boundary; corrupt entries drop one by
  * one, valid neighbours survive; blocked/quota storage keeps the
  * session playable in memory and reports `storageNotice`. On-device
  * only: canonical topicIds + progress values, no identity fields.
@@ -31,7 +34,7 @@ const TopicProgressSchema = z.object({
   revisitDueAt: z.number().nullable(),
 }).strict();
 const StoreSchema = z.record(z.string(), z.unknown());
-const TOPIC_ID = /^(soil|water|forest|wildlife|range|current-issue):[a-z0-9-]+$/;
+const TOPIC_ID = /^(soil|water|forest|wildlife|range|current-issue|field-plan):[a-z0-9-]+$/;
 
 export interface EnvirothonProgressStore extends ProgressPort {
   /** True when storage refused a write/read; UI shows a friendly notice. */
@@ -47,13 +50,29 @@ export function createEnvirothonProgressStore(backend?: StorageBackend): Envirot
   const parse = (raw: string | null): Record<string, TopicProgress> => {
     const next: Record<string, TopicProgress> = {};
     if (!raw) return next;
-    const parsed = StoreSchema.safeParse(JSON.parse(raw));
+    let decoded: unknown;
+    try { decoded = JSON.parse(raw); } catch { notice = true; return next; }
+    const parsed = StoreSchema.safeParse(decoded);
     if (!parsed.success) { notice = true; return next; }
-    for (const [topicId, value] of Object.entries(parsed.data)) {
-      // One unknown station entry drops alone; neighbours survive.
-      if (!TOPIC_ID.test(topicId)) { notice = true; continue; }
-      const entry = TopicProgressSchema.safeParse(value);
-      if (entry.success) next[topicId] = entry.data;
+    // Canonical stored shape (rock ruling): { topics: { "<station>:<slug>": progress } }
+    // so all stations share one non-destructive store. The legacy
+    // flat shape { "<station>:<slug>": progress } written before the
+    // ruling still reads, and a hybrid record keeps both halves —
+    // migration happens on the next persist, never by dropping data.
+    const collect = (entries: Record<string, unknown>) => {
+      for (const [topicId, value] of Object.entries(entries)) {
+        // One unknown station entry drops alone; neighbours survive.
+        if (!TOPIC_ID.test(topicId)) { notice = true; continue; }
+        const entry = TopicProgressSchema.safeParse(value);
+        if (entry.success) next[topicId] = entry.data;
+        else notice = true;
+      }
+    };
+    const { topics, ...legacy } = parsed.data;
+    collect(legacy);
+    if (topics !== undefined) {
+      const nested = StoreSchema.safeParse(topics);
+      if (nested.success) collect(nested.data);
       else notice = true;
     }
     return next;
@@ -75,14 +94,19 @@ export function createEnvirothonProgressStore(backend?: StorageBackend): Envirot
   const persist = () => {
     if (!backend) { notice = true; return; }
     try {
-      const raw = JSON.stringify(memory);
+      const raw = JSON.stringify({ topics: memory });
       backend.setItem(ENVIROTHON_PROGRESS_KEY, raw);
       lastRaw = raw;
     } catch { notice = true; }
   };
   return {
     load: (topicId) => sync()[topicId] ?? null,
-    save: (topicId, progress) => { sync(); memory = { ...memory, [topicId]: progress }; persist(); },
+    save: (topicId, progress) => {
+      // A topicId outside the canonical station set never enters
+      // the shared store; it would only drop again on next read.
+      if (!TOPIC_ID.test(topicId)) { notice = true; return; }
+      sync(); memory = { ...memory, [topicId]: progress }; persist();
+    },
     storageNotice: () => notice,
     clearStation: (station) => {
       sync();

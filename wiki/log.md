@@ -232,3 +232,7 @@ Texture-feel Wan seg4-5 B-roll preview (3.375s each, mouths closed)
 shipped dark on #975 labelled B-roll, not finished film; ribbon
 unclear, narration/panel/ear owed, hero pending Muse quota.
 (source: raw/envirothon-soil/soil-beta-snapshot.md)
+
+## [2026-12-28] update | Soil canonical progress alignment
+
+Rock canonical ruling cure on #975: platform progress store now persists unified {topics:{"<station>:<slug>":progress}} for all stations, legacy flat shape reads and migrates non-destructively on next write, field-plan added to the topic-id validator; narration canonical module unchanged. Dark, released:false.
