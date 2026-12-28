@@ -8,3 +8,4 @@
   with integrator FW-11.7.
 - Next: third-party re-review on the exact head; no merge, no flip
   without the owner's word.
+Canonical ruling alignment 2026-12-28: {topics} progress contract aligned; parser/lesson-speech retirement onto #975 platform modules pending #975 merge; dark.

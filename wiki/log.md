@@ -179,3 +179,7 @@ manifest shipped dark on #977; true-motion film still pending (Muse
 video weekly limit), manifest pending panel + owner eye/ear.
 - 2026-12-28 — [[envirothon-forest]] media round on draft PR #977: 7 storybook 3D topic plates, draft captions + transcripts for 7 lesson films; films and recorded narration still missing, no waiver claimed, still dark.
 - 2026-12-28 — Meet-the-forest narration re-voiced female (owner correction: character is female, blend voice to female): one natural US female voice matching Ranger Fern, captions/word timings re-timed, shipped dark on #977; true-motion film still quota-blocked, manifest pending.
+
+## [2026-12-28] update | Forest canonical progress alignment
+
+Rock canonical ruling alignment on #977: Forest progress now reads/writes the unified {topics:{"<station>:<slug>":progress}} contract (legacy flat and hybrid records still read, other stations preserved). Station-local progress parser and lesson-speech retire onto #975 platform modules (envirothon-progress + lesson-narration) once #975 merges first in the kanban merge order; no rival copy made. Dark, released:false.

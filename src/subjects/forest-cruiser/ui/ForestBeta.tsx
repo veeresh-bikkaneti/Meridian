@@ -27,11 +27,14 @@ import { FOREST_PRACTICE, GenerationGuard, ProgressStoreSchema, endOfTierMessage
 import { FlowScene } from "./FlowScene.tsx";
 import "./forest.css";
 
-const progressKey = { key: ENVIROTHON_PROGRESS_KEY, schema: ProgressStoreSchema, fallback: {} as Record<string, TopicProgress> };
+// Canonical { topics: { "<station>:<slug>": progress } } contract
+// (rock ruling); station-local parser retires onto #975's platform
+// progress module once #975 merges first — see walk-logic.ts.
+const progressKey = { key: ENVIROTHON_PROGRESS_KEY, schema: ProgressStoreSchema, fallback: { topics: {} as Record<string, TopicProgress> } };
 const CLINOMETER_ID = "forest-cruiser:height:clinometer-sightline";
 
 export function ForestBeta({ reduced }: { reduced: boolean }) {
-  const [all, setAll] = useState<Record<string, TopicProgress>>(() => getStorageItem(progressKey));
+  const [all, setAll] = useState<Record<string, TopicProgress>>(() => getStorageItem(progressKey).topics);
   const [topicIdx, setTopicIdx] = useState(0);
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -67,7 +70,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
 
   const save = (next: TopicProgress) => {
     const updated = { ...all, [lesson.topicId]: next };
-    setAll(updated); setStorageItem(progressKey, updated);
+    setAll(updated); setStorageItem(progressKey, { topics: updated });
   };
   const stopSpeech = () => {
     guardRef.current.stop();

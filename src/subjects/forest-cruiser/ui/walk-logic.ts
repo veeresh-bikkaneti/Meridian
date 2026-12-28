@@ -21,20 +21,40 @@ const TierSchema = z.enum(["beginner", "explorer", "field-ready", "master"]);
 export const TopicProgressSchema = z.object({
   lessonDone: z.boolean(), practiceDone: z.boolean(),
   tierBest: z.partialRecord(TierSchema, z.number().min(0).max(1)),
+  tierAttempts: z.partialRecord(TierSchema, z.object({
+    seen: z.number().int().min(0), firstTry: z.number().int().min(0),
+  })).optional(),
   streak: z.number().int().min(0).max(999),
   streakTier: TierSchema.nullable(),
   earnedUnlocks: z.array(TierSchema),
   revisitStep: z.number().int().min(0).max(99),
   revisitDueAt: z.number().nullable(),
 });
-export const ProgressStoreSchema = z.unknown().transform((v) => parseProgress(v));
-/** Per-topic recovery: one corrupt station never discards others. */
+/** Canonical stored shape (rock ruling): { topics: { "<station>:<slug>": progress } }.
+ * Forest aligns to that contract now; the station-local parser and
+ * lesson-speech retire onto #975's platform modules
+ * (src/platform/storage/envirothon-progress.ts +
+ * src/platform/audio/lesson-narration.ts) once #975 merges first
+ * in the kanban merge order — no rival copy is made here. */
+export const ProgressStoreSchema = z.unknown().transform(
+  (v) => ({ topics: parseProgress(v) }),
+);
+/** Per-topic recovery: one corrupt station never discards others.
+ * Reads the canonical { topics } shape, the legacy flat shape, and
+ * a hybrid of both, preserving every station's valid entries. */
 export function parseProgress(raw: unknown): Record<string, TopicProgress> {
   if (raw === null || typeof raw !== "object" || Array.isArray(raw)) return {};
   const out: Record<string, TopicProgress> = {};
-  for (const [key, value] of Object.entries(raw)) {
-    const parsed = TopicProgressSchema.safeParse(value);
-    if (parsed.success) out[key] = parsed.data;
+  const collect = (entries: Record<string, unknown>) => {
+    for (const [key, value] of Object.entries(entries)) {
+      const parsed = TopicProgressSchema.safeParse(value);
+      if (parsed.success) out[key] = parsed.data;
+    }
+  };
+  const { topics, ...legacy } = raw as Record<string, unknown>;
+  collect(legacy);
+  if (topics !== null && typeof topics === "object" && !Array.isArray(topics)) {
+    collect(topics as Record<string, unknown>);
   }
   return out;
 }
