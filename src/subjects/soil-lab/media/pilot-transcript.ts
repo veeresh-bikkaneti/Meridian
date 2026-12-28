@@ -1,5 +1,5 @@
 /** Pilot segment transcript — must match the shipped WebVTT word for
- * word (proved in pilot-captions.test.ts). Cut 5 true-motion video re-voiced 2026-12-28 with one natural US male narrator (owner spec), word-timing manifest beside it. Full length, still a preview candidate: manifest stays pending until panel + owner eye/ear pass; letter side-column + masonry bedrock defects from cut5 remain open. */
+ * word (proved in pilot-captions.test.ts). Cut 5 true-motion video re-voiced 2026-12-28 with one natural US female voice matching the female soil scientist (owner correction 2026-12-28), word-timing manifest beside it. Full length, still a preview candidate: manifest stays pending until panel + owner eye/ear pass; letter side-column + masonry bedrock defects from cut5 remain open. */
 export const PILOT_SEGMENT_LINES = [
   { speaker: "NARRATOR", text: "Who stacked the stripes under the prairie?" },
   { speaker: "NARRATOR", text: "Time did, with help. Climate, living things, land shape, parent material, and time make soil, layer by layer. Each band is a horizon." },

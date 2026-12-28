@@ -224,3 +224,4 @@ highlighting, narration opus + card loop shipped dark on #975;
 manifest pending panel + owner eye/ear, cut5 letter side-column and
 masonry bedrock defects still open, Muse video weekly limit blocked
 regeneration. (source: raw/envirothon-soil/soil-beta-snapshot.md)
+- 2026-12-28 — Formation-horizons pilot re-voiced female (owner correction: character is female, blend voice to female): one natural US female voice matching the soil scientist, captions/word timings re-timed, mp4 audio re-muxed, shipped dark on #975; manifest pending, quota-blocked regeneration defects still open.
