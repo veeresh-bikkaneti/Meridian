@@ -92,3 +92,5 @@
 @media (prefers-reduced-motion: reduce) {
   .wl-lesson * { transition: none !important; animation: none !important; }
 }
+.wl-film { display: block; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; height: auto; border-radius: 16px; border: 2px solid var(--wl-leaf); margin: 12px 0; background: #000; }
+.wl-audio { display: block; width: 100%; max-width: 640px; min-height: 44px; margin: 10px 0; }

@@ -2,53 +2,80 @@
  * Wildlife media sidecar — film and narration status per
  * lesson, keyed by lesson id. The frozen LessonFilmSchema
  * stores captions/transcript paths but no video path, so
- * video paths belong here once films exist. Today every
- * film is honestly MISSING (0 of 7): the lesson renders an
- * honest still-being-made note with the story, diagram and
- * text standing on their own — no fake player, no slideshow
- * passed off as a film, nothing locked behind the film.
- * The beta waiver covers educator sign-off only, not films;
- * AC-3 stays incomplete until each topic's animated film
- * (Wonder / Discover / Try It, two untimed pauses, captions,
- * matching transcript) is produced and wired here.
+ * video paths belong here.
+ *
+ * Honest state (2026-12-28): recorded narration is 7 of 7 —
+ * natural-tone US male voiceover (Kokoro am_michael, en-US)
+ * rendered locally from the lesson prose, with WebVTT
+ * captions, a transcript, and word timings for follow-along
+ * highlighting in assets/wildlife/manifest.json. Films are
+ * 2 of 7: habitat (12 s) and populations (15 s) true-motion
+ * clips are wired below with silent 4 s card loops; the
+ * other five topics hit the generation limit (6 videos per
+ * request / model overloaded) and stay honestly MISSING —
+ * no fake player, no slideshow passed off as a film, nothing
+ * locked behind a film. The two clips are opening beats,
+ * not the full 75–90 s Wonder/Discover/Try It films, so
+ * AC-3 stays incomplete. The beta waiver covers educator
+ * sign-off only, not films. Everything loads on tap only.
  */
 export interface LessonMedia {
-  film: "missing";
+  film: "present" | "missing";
   /** Same-origin relative video path once produced. */
   videoPath: string | null;
-  captionsVtt: string | null;
-  transcript: string | null;
-  /** Narration runs through the injected voice port; see voice-port.ts. */
-  narration: "voice-port";
+  /** Silent 4 s card loop beside the film, once produced. */
+  cardPath: string | null;
+  captionsVtt: string;
+  transcript: string;
+  /** Recorded narration audio (Opus), all 7 topics. */
+  narrationPath: string;
+  narration: "recorded";
+  /** Word-timing manifest shared by every topic. */
+  manifest: string;
 }
 
-const MISSING: LessonMedia = {
-  film: "missing",
-  videoPath: null,
-  captionsVtt: null,
-  transcript: null,
-  narration: "voice-port",
-};
+const MANIFEST = "assets/wildlife/manifest.json";
+const FILMS_PRESENT = new Set([
+  "wildlife-lesson-habitat",
+  "wildlife-lesson-populations",
+]);
+
+function mediaFor(slug: string): LessonMedia {
+  const present = FILMS_PRESENT.has(slug);
+  return {
+    film: present ? "present" : "missing",
+    videoPath: present ? `assets/wildlife/${slug}.mp4` : null,
+    cardPath: present ? `assets/wildlife/${slug}-card.mp4` : null,
+    captionsVtt: `assets/wildlife/${slug}.vtt`,
+    transcript: `assets/wildlife/${slug}.transcript.txt`,
+    narrationPath: `assets/wildlife/${slug}.opus`,
+    narration: "recorded",
+    manifest: MANIFEST,
+  };
+}
 
 export const WILDLIFE_MEDIA: Record<string, LessonMedia> = {
-  "wildlife-lesson-habitat": MISSING,
-  "wildlife-lesson-signs": MISSING,
-  "wildlife-lesson-id": MISSING,
-  "wildlife-lesson-food-webs": MISSING,
-  "wildlife-lesson-populations": MISSING,
-  "wildlife-lesson-migration": MISSING,
-  "wildlife-lesson-management": MISSING,
+  "wildlife-lesson-habitat": mediaFor("wildlife-lesson-habitat"),
+  "wildlife-lesson-signs": mediaFor("wildlife-lesson-signs"),
+  "wildlife-lesson-id": mediaFor("wildlife-lesson-id"),
+  "wildlife-lesson-food-webs": mediaFor("wildlife-lesson-food-webs"),
+  "wildlife-lesson-populations": mediaFor("wildlife-lesson-populations"),
+  "wildlife-lesson-migration": mediaFor("wildlife-lesson-migration"),
+  "wildlife-lesson-management": mediaFor("wildlife-lesson-management"),
 };
 
-/** Films delivered / owed, for the packet and board — never player copy. */
-export const WILDLIFE_FILMS_DELIVERED = 0;
-export const WILDLIFE_FILMS_OWED = Object.keys(WILDLIFE_MEDIA).length;
+/** Films delivered / still owed, for the packet and board — never player copy. */
+export const WILDLIFE_FILMS_DELIVERED = FILMS_PRESENT.size;
+export const WILDLIFE_FILMS_OWED =
+  Object.keys(WILDLIFE_MEDIA).length - WILDLIFE_FILMS_DELIVERED;
+/** Recorded narration topics delivered (of 7). */
+export const WILDLIFE_NARRATION_DELIVERED = Object.keys(WILDLIFE_MEDIA).length;
 
 export function mediaForLesson(lessonId: string): LessonMedia {
-  return WILDLIFE_MEDIA[lessonId] ?? MISSING;
+  return WILDLIFE_MEDIA[lessonId] ?? mediaFor(lessonId);
 }
 
-/** Same-origin relative path guard for future media assets. */
+/** Same-origin relative path guard for media assets. */
 export function isSameOriginPath(path: string): boolean {
   return (
     path.length > 0 &&

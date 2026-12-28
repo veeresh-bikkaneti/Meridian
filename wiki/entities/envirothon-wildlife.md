@@ -19,5 +19,8 @@ puzzles on a beginner-to-master ladder
   (source: raw/envirothon-wildlife/BETA-NOTE.md).
 - Status: dark. Background fact-check passed under the owner
   beta waiver of 2026-12-27; human educator sign-off and the
-  seven lesson films are still owed before any release
+  five of seven lesson films are still owed before any
+  release (habitat + populations clips and recorded
+  narration for all seven wired 2026-12-28; AC-3 still
+  incomplete)
   (source: raw/envirothon-wildlife/BETA-NOTE.md).

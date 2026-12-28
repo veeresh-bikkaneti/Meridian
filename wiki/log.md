@@ -232,3 +232,18 @@ scripts in the packet, captions/transcript with the films),
 shell header count hook, storage-key registration and the
 platform speech adapter (integrator), human educator
 sign-off. Station stays dark, card In review.
+
+## [2026-12-28] update | Wildlife films + narration (FW-11.4)
+
+Wired 2 of 7 true-motion lesson clips on draft PR #976
+(habitat 12 s, populations 15 s; compressed under the
+1.16 MB cap with silent 4 s card loops under 160 KB,
+tap-to-play only) and recorded narration for all 7 topics
+(natural-tone US male Kokoro am_michael voiceover from the
+lesson prose, Opus + WebVTT captions + transcript +
+word-timing manifest, follow-along highlighting).
+Still owed, honestly: 5 films (signs, id, food-webs,
+migration, management — generation hit the 6-video/request
+limit and model overload), full-length films for the two
+clipped topics, human educator sign-off. AC-3 incomplete,
+station stays dark, card In review.

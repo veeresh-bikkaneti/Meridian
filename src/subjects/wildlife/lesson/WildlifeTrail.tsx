@@ -55,6 +55,7 @@ import {
 } from "./quiz-session.ts";
 import { mediaForLesson } from "./media.ts";
 import { Narration } from "./Narration.tsx";
+import { RecordedNarration } from "./RecordedNarration.tsx";
 import type { NarrationVoicePort } from "./voice-port.ts";
 import { FlowDiagram } from "./FlowDiagram.tsx";
 import "./wildlife.css";
@@ -89,6 +90,8 @@ export function WildlifeTrail({
   const [revisiting, setRevisiting] = useState(false);
   const [skippedFilm, setSkippedFilm] = useState(false);
   const [showRecap, setShowRecap] = useState(false);
+  const [showFilm, setShowFilm] = useState(false);
+  const [narrationFallback, setNarrationFallback] = useState(false);
   const [, setTick] = useState(0);
   const refresh = () => setTick((t) => t + 1);
 
@@ -135,6 +138,8 @@ export function WildlifeTrail({
     setTopicId(id);
     setSkippedFilm(false);
     setShowRecap(false);
+    setShowFilm(false);
+    setNarrationFallback(false);
     setRevisiting(false);
     if (saved.lessonDone) {
       // Resume where the learner left off: their tier, their
@@ -273,6 +278,27 @@ export function WildlifeTrail({
           ))}
         </ul>
         <p className="wl-hook">{prose.hook}</p>
+        {media.film === "present" && media.videoPath && !showFilm && (
+          <div className="wl-film-missing" role="note">
+            <p>🎬 Watch this topic come alive, then read and listen below.</p>
+            <button type="button" className="wl-btn" onClick={() => setShowFilm(true)}>
+              ▶ Watch the film
+            </button>
+          </div>
+        )}
+        {media.film === "present" && media.videoPath && showFilm && (
+          <video
+            className="wl-film"
+            controls
+            autoPlay
+            playsInline
+            preload="none"
+            src={media.videoPath}
+            aria-label={`${lesson.title} film`}
+          >
+            <track kind="captions" src={media.captionsVtt} srcLang="en" label="English" default />
+          </video>
+        )}
         {media.film === "missing" && !showRecap && (
           <div className="wl-film-missing" role="note">
             <p>
@@ -299,7 +325,16 @@ export function WildlifeTrail({
             <strong>Quick recap:</strong> {prose.recap}
           </div>
         )}
-        <Narration text={lessonText} label={`${lesson.title} narration`} voice={voice} />
+        {narrationFallback ? (
+          <Narration text={lessonText} label={`${lesson.title} narration`} voice={voice} />
+        ) : (
+          <RecordedNarration
+            text={lessonText}
+            label={`${lesson.title} narration`}
+            media={media}
+            onUnavailable={() => setNarrationFallback(true)}
+          />
+        )}
         <h4>Words to know</h4>
         <dl className="wl-vocab">
           {lesson.vocabulary.map((term) => (

@@ -1,7 +1,8 @@
 /**
  * Wildlife lessons — one teach-first lesson per topic, frozen
- * LessonSchema shape. Films are missing (see media.ts); the
- * lesson record therefore carries no film descriptor yet.
+ * LessonSchema shape. Film/narration paths live in media.ts
+ * (2 of 7 clips present, narration 7 of 7); the lesson
+ * record itself carries no film descriptor.
  * educatorVerdict stays UNVERIFIED under the owner beta waiver
  * until a human educator signs (EDUCATOR-PACKET.md).
  */

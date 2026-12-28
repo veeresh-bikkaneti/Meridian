@@ -2,7 +2,7 @@
 
 ## Packet header
 
-- Station: Wildlife · Records: 70 · Lessons: 7 · Films: 0 of 7 (**missing — owed, not waived**; honest still-being-made note only, no fake player or slideshow; AC-3 incomplete)
+- Station: Wildlife · Records: 70 · Lessons: 7 · Films: 2 of 7 clips wired (habitat 12 s, populations 15 s true-motion opening beats + silent 4 s card loops; **5 still missing — owed, not waived**, generation limit hit; clips are not the full 75–90 s Wonder/Discover/Try It films, so AC-3 incomplete; honest still-being-made note on missing topics, no fake player or slideshow)
 - Packet content hash (sha256, records+lessons): `27d3b59c971bf738f5ad5acebba4c0bcd81588909a55d4a7fb5bbcde910bd182`
 - Record contentHash: sha256 of canonical record JSON (sorted keys, no spaces), excluding the hash field itself.
 - Reviewers: expert ____ · HS teacher ____ · Dates: ____ (signature fields blank — never forged)
@@ -10,7 +10,7 @@
 - Background verification: every record/lesson below checked against the cited official primary source on 2026-12-27; result recorded per question as **beta fact-check passed under owner waiver**. `educatorVerdict` remains `UNVERIFIED` in code because no human educator has signed.
 - Confidence: all topic claims Moderate [Moderate 1/1] or better per topic (single opened primary per claim; no claim reached High 3/3). Qualifications applied: edge habitat is species-dependent, not always most species-rich; pellet shape alone is weak evidence; claw marks vary with substrate; carrying capacity varies with resources/season; introduced is not automatically invasive; succession paths vary by region.
 - Safe-observation note: keep-distance/no-approach verified [Moderate 1/1] (USDA Forest Service wildlife safety). "Do not handle scat" was not verified on an opened agency page: **Data not available.** Kept as a precautionary instruction, not an agency-cited claim.
-- Narration: routed through an injected voice port; the platform text-to-speech adapter is **owed by the integrator** (raw browser speech does not live in this station), so narration is honestly unavailable until it is injected. Progress persists on-device under the reserved Envirothon progress key via the platform storage port; key registration + envelope ratification are integrator requests.
+- Narration: recorded 7 of 7 — natural-tone US male voiceover (Kokoro am_michael, en-US) rendered locally from the lesson prose, tap-to-play with WebVTT captions, transcript and word-timing manifest (`public/assets/wildlife/`), follow-along sentence highlighting; device-voice narration remains the fallback if a recording cannot play. Progress persists on-device under the reserved Envirothon progress key via the platform storage port; key registration + envelope ratification are integrator requests.
 - Plates: tracks, skull-teeth and otter/kelp plates redrawn to show their diagnostic features (five long toes; flat ridged molars, no fangs; kelp in coastal water). The remaining plates are still flat, near-identical meadow scenes — distinct Pixar 3D-style plates for all 70 remain **owed**; AC-4 is not complete.
 - Integrator note: the shared coverage validator requires `VERIFIED` verdicts on live records/lessons. The later flip PR must reconcile the beta waiver with that gate; this PR does not change the shared validator and releases nothing.
 
@@ -45,7 +45,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - What this lesson covers: habitat-needs, food, water, shelter-cover, space, home-range, territory, edge, habitat-vs-home, arrangement
 - Vocabulary: habitat — the place that gives an animal food, water, shelter and space; shelter (cover) — a safe place to hide, rest and raise young; edge — where two kinds of habitat meet, like field and forest
 - Coverage map: wildlife:habitat:needs [habitat-needs, food, water, shelter-cover, space]; wildlife:habitat:edge [edge, food, shelter-cover]; wildlife:habitat:shelter [shelter-cover]; wildlife:habitat:water [water, habitat-needs]; wildlife:habitat:arrangement [arrangement, habitat-needs]; wildlife:habitat:home-range [home-range, space]; wildlife:habitat:territory [territory, home-range]; wildlife:habitat:missing-need [habitat-needs, water, arrangement]; wildlife:habitat:edge-tradeoff [edge, shelter-cover]; wildlife:habitat:plan-tradeoff [arrangement, edge, habitat-needs]
-- Film: **missing** — no narrated film produced; player hook + storyboard fallback only. Captions/transcript owed with the film. AC-3 not complete.
+- Film: **present (clip)** — `public/assets/wildlife/wildlife-lesson-habitat.mp4` (12 s true-motion opening beat) + `-card.mp4` loop; narration `.opus`, captions `.vtt`, transcript wired. Full 75–90 s film still owed; AC-3 not complete.
 - Lesson source: US Fish & Wildlife Service — What We Do — Stone Lakes National Wildlife Refuge (https://www.fws.gov/locations/stone-lakes-national-wildlife-refuge/what-we-do) [Moderate 1/1]
 
 ### `wildlife:habitat:needs` — beginner · 7-10
@@ -176,7 +176,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - What this lesson covers: tracks, scat-pellets, rubs-scrapes, feeding-sign, beds, safe-observing, sign-vs-sighting, trails
 - Vocabulary: track — a footprint an animal leaves in mud, dust or snow; scat — animal droppings; pellets are small round droppings; rub and scrape — marks a deer makes by rubbing antlers and pawing earth
 - Coverage map: wildlife:signs:tracks [tracks]; wildlife:signs:scat-and-pellets [scat-pellets]; wildlife:signs:bed [beds, sign-vs-sighting]; wildlife:signs:safe-look [safe-observing, scat-pellets]; wildlife:signs:rub-and-scrape [rubs-scrapes]; wildlife:signs:feeding [feeding-sign, tracks]; wildlife:signs:trail [trails, sign-vs-sighting]; wildlife:signs:two-clues [tracks, scat-pellets, sign-vs-sighting]; wildlife:signs:order [tracks, trails]; wildlife:signs:survey-plan [sign-vs-sighting, safe-observing, trails]
-- Film: **missing** — no narrated film produced; player hook + storyboard fallback only. Captions/transcript owed with the film. AC-3 not complete.
+- Film: **missing** — generation limit hit (6 videos per request / model overloaded); honest still-being-made note only. Recorded narration, captions and transcript are wired; the film itself is still owed. AC-3 not complete.
 - Lesson source: Missouri Department of Conservation — Raccoon (field guide) (https://mdc.mo.gov/discover-nature/field-guide/raccoon) [Moderate 1/1]
 
 ### `wildlife:signs:tracks` — beginner · 7-10
@@ -307,7 +307,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - What this lesson covers: field-marks, dichotomous-key, skull-teeth, adaptations, camouflage, nocturnal, track-families, beaks-feet
 - Vocabulary: dichotomous key — a tool of paired choices that leads to a name; adaptation — a body feature or behaviour that helps survival; field marks — visible features used to identify a species
 - Coverage map: wildlife:id:beak [beaks-feet, adaptations]; wildlife:id:camouflage [camouflage, adaptations]; wildlife:id:webbed-feet [beaks-feet, adaptations]; wildlife:id:big-eyes [nocturnal, adaptations]; wildlife:id:tracks-claws [track-families, field-marks]; wildlife:id:skulls-teeth [skull-teeth, adaptations]; wildlife:id:eyes-forward [adaptations, field-marks]; wildlife:id:key-step [dichotomous-key, field-marks]; wildlife:id:conflicting [track-families, field-marks]; wildlife:id:key-work [dichotomous-key]
-- Film: **missing** — no narrated film produced; player hook + storyboard fallback only. Captions/transcript owed with the film. AC-3 not complete.
+- Film: **missing** — generation limit hit (6 videos per request / model overloaded); honest still-being-made note only. Recorded narration, captions and transcript are wired; the film itself is still owed. AC-3 not complete.
 - Lesson source: Missouri Department of Conservation — Mountain Lion Signs (https://mdc.mo.gov/wildlife/report-wildlife-sightings/mountain-lion-reports/mountain-lion-signs) [Moderate 1/1]
 
 ### `wildlife:id:beak` — beginner · 7-10
@@ -438,7 +438,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - What this lesson covers: producers, consumers, decomposers, food-chain, food-web, energy-flow, predator-prey, trophic-cascade
 - Vocabulary: producer — a plant that makes food from sunlight; consumer — an animal that eats plants or other animals; decomposer — a living thing that breaks down dead material
 - Coverage map: wildlife:food-webs:producer [producers, energy-flow]; wildlife:food-webs:chain-order [food-chain, consumers]; wildlife:food-webs:decomposer [decomposers]; wildlife:food-webs:herbivore [consumers, producers]; wildlife:ecology:food-web [food-web, predator-prey]; wildlife:food-webs:arrow [energy-flow, food-chain]; wildlife:food-webs:web-vs-chain [food-web, food-chain]; wildlife:food-webs:cascade [trophic-cascade, predator-prey]; wildlife:food-webs:otter [trophic-cascade, food-web]; wildlife:food-webs:manage-web [trophic-cascade, food-web, predator-prey]
-- Film: **missing** — no narrated film produced; player hook + storyboard fallback only. Captions/transcript owed with the film. AC-3 not complete.
+- Film: **missing** — generation limit hit (6 videos per request / model overloaded); honest still-being-made note only. Recorded narration, captions and transcript are wired; the film itself is still owed. AC-3 not complete.
 - Lesson source: USGS — The Fragile Fringe — Glossary (https://www.usgs.gov/educational-resources/fragile-fringe-glossary) [Moderate 1/1]
 
 ### `wildlife:food-webs:producer` — beginner · 7-10
@@ -569,7 +569,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - What this lesson covers: population, limiting-factors, carrying-capacity, surveys, mark-recapture, density, seasonal-change
 - Vocabulary: population — all the animals of one species in one area; limiting factor — something that holds a population back, like winter food; carrying capacity — the number a habitat can support through hard times
 - Coverage map: wildlife:populations:what-is [population]; wildlife:populations:limit-food [limiting-factors, population]; wildlife:populations:more-deer [population, limiting-factors]; wildlife:populations:count-sign [surveys]; wildlife:ecology:carrying-capacity [carrying-capacity, limiting-factors]; wildlife:populations:seasonal [carrying-capacity, seasonal-change]; wildlife:populations:density [density, population]; wildlife:populations:mark-recapture [mark-recapture, surveys]; wildlife:populations:survey-limits [surveys, density]; wildlife:populations:manage-herd [carrying-capacity, limiting-factors, surveys]
-- Film: **missing** — no narrated film produced; player hook + storyboard fallback only. Captions/transcript owed with the film. AC-3 not complete.
+- Film: **present (clip)** — `public/assets/wildlife/wildlife-lesson-populations.mp4` (15 s true-motion opening beat) + `-card.mp4` loop; narration `.opus`, captions `.vtt`, transcript wired. Full 75–90 s film still owed; AC-3 not complete.
 - Lesson source: California Department of Fish and Game — Deer Book, part 2 (https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=83536) [Moderate 1/1]
 
 ### `wildlife:populations:what-is` — beginner · 7-10
@@ -700,7 +700,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - What this lesson covers: migration, flyways, stopover, fragmentation, corridors, succession
 - Vocabulary: migration — seasonal travel between breeding and wintering areas; stopover habitat — a resting and feeding place along a migration route; corridor — a connected strip of habitat animals travel through
 - Coverage map: wildlife:migration:why-travel [migration]; wildlife:migration:stopover-rest [stopover, migration]; wildlife:migration:seasons-return [migration]; wildlife:migration:old-field [succession]; wildlife:ecology:succession [succession]; wildlife:migration:flyways [flyways, migration]; wildlife:migration:fragmentation [fragmentation, corridors]; wildlife:migration:broken-chain [stopover, fragmentation, migration]; wildlife:migration:corridor-fix [corridors, fragmentation]; wildlife:migration:landscape-plan [corridors, stopover, succession]
-- Film: **missing** — no narrated film produced; player hook + storyboard fallback only. Captions/transcript owed with the film. AC-3 not complete.
+- Film: **missing** — generation limit hit (6 videos per request / model overloaded); honest still-being-made note only. Recorded narration, captions and transcript are wired; the film itself is still owed. AC-3 not complete.
 - Lesson source: US Fish & Wildlife Service — Migratory Bird Program Administrative Flyways (https://www.fws.gov/partner/migratory-bird-program-administrative-flyways?page=18) [Moderate 1/1]
 
 ### `wildlife:migration:why-travel` — beginner · 7-10
@@ -831,7 +831,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - What this lesson covers: inventory, riparian-buffers, invasive-species, endangered-threatened, monitoring, adaptive-management
 - Vocabulary: inventory — a survey of what habitat and wildlife already exist; invasive species — a non-native species that thrives and causes harm; monitoring — repeated checks over time to see if a plan works
 - Coverage map: wildlife:management:buffer-help [riparian-buffers]; wildlife:management:leave-brush [inventory, monitoring]; wildlife:management:new-plant [invasive-species]; wildlife:management:watch-return [monitoring]; wildlife:management:buffers [riparian-buffers]; wildlife:management:invasives [invasive-species]; wildlife:management:endangered [endangered-threatened]; wildlife:management:monitor-evidence [monitoring, adaptive-management]; wildlife:management:introduced-not-invasive [invasive-species]; wildlife:management:plan-order [inventory, adaptive-management, monitoring]
-- Film: **missing** — no narrated film produced; player hook + storyboard fallback only. Captions/transcript owed with the film. AC-3 not complete.
+- Film: **missing** — generation limit hit (6 videos per request / model overloaded); honest still-being-made note only. Recorded narration, captions and transcript are wired; the film itself is still owed. AC-3 not complete.
 - Lesson source: US Fish & Wildlife Service — Inventory and Monitoring Plan, Washita and Optima NWR (https://iris.fws.gov/APPS/ServCat/DownloadFile/53131) [Moderate 1/1]
 
 ### `wildlife:management:buffer-help` — beginner · 7-10

@@ -1,0 +1,4643 @@
+{
+ "voice": "am_michael",
+ "accent": "en-US",
+ "narrator": "natural-tone US male narrator (voiceover; characters mouths closed)",
+ "timingNote": "Sentence spans measured from rendered audio; word timings allocated proportionally within each sentence for follow-along highlighting.",
+ "films": [
+  {
+   "slug": "wildlife-lesson-habitat",
+   "audio": "wildlife-lesson-habitat.opus",
+   "captions": "wildlife-lesson-habitat.vtt",
+   "transcript": "wildlife-lesson-habitat.transcript.txt",
+   "video": "wildlife-lesson-habitat.mp4",
+   "cardLoop": "wildlife-lesson-habitat-card.mp4",
+   "videoStatus": "present",
+   "videoDurationSec": 12,
+   "durationSec": 51.97,
+   "bytes": 191414,
+   "contentHash": "7ff04b38c72fc77f",
+   "blocks": [
+    {
+     "chapter": "Wonder",
+     "text": "Every wild animal carries a shopping list it can never put down.",
+     "words": [
+      {
+       "text": "Every",
+       "start": 0.0,
+       "end": 0.404
+      },
+      {
+       "text": "wild",
+       "start": 0.404,
+       "end": 0.74
+      },
+      {
+       "text": "animal",
+       "start": 0.74,
+       "end": 1.211
+      },
+      {
+       "text": "carries",
+       "start": 1.211,
+       "end": 1.749
+      },
+      {
+       "text": "a",
+       "start": 1.749,
+       "end": 1.884
+      },
+      {
+       "text": "shopping",
+       "start": 1.884,
+       "end": 2.489
+      },
+      {
+       "text": "list",
+       "start": 2.489,
+       "end": 2.826
+      },
+      {
+       "text": "it",
+       "start": 2.826,
+       "end": 3.028
+      },
+      {
+       "text": "can",
+       "start": 3.028,
+       "end": 3.297
+      },
+      {
+       "text": "never",
+       "start": 3.297,
+       "end": 3.701
+      },
+      {
+       "text": "put",
+       "start": 3.701,
+       "end": 3.97
+      },
+      {
+       "text": "down.",
+       "start": 3.97,
+       "end": 4.373
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "What do you think is on Mina's list?",
+     "words": []
+    },
+    {
+     "chapter": "Discover",
+     "text": "Mina the field mouse wakes under a brush pile.",
+     "words": [
+      {
+       "text": "Mina",
+       "start": 7.623,
+       "end": 7.943
+      },
+      {
+       "text": "the",
+       "start": 7.943,
+       "end": 8.199
+      },
+      {
+       "text": "field",
+       "start": 8.199,
+       "end": 8.583
+      },
+      {
+       "text": "mouse",
+       "start": 8.583,
+       "end": 8.967
+      },
+      {
+       "text": "wakes",
+       "start": 8.967,
+       "end": 9.351
+      },
+      {
+       "text": "under",
+       "start": 9.351,
+       "end": 9.735
+      },
+      {
+       "text": "a",
+       "start": 9.735,
+       "end": 9.863
+      },
+      {
+       "text": "brush",
+       "start": 9.863,
+       "end": 10.247
+      },
+      {
+       "text": "pile.",
+       "start": 10.247,
+       "end": 10.631
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Breakfast is seeds in the meadow.",
+     "words": [
+      {
+       "text": "Breakfast",
+       "start": 10.881,
+       "end": 11.465
+      },
+      {
+       "text": "is",
+       "start": 11.465,
+       "end": 11.64
+      },
+      {
+       "text": "seeds",
+       "start": 11.64,
+       "end": 11.99
+      },
+      {
+       "text": "in",
+       "start": 11.99,
+       "end": 12.165
+      },
+      {
+       "text": "the",
+       "start": 12.165,
+       "end": 12.399
+      },
+      {
+       "text": "meadow.",
+       "start": 12.399,
+       "end": 12.865
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "A drink waits at the creek.",
+     "words": [
+      {
+       "text": "A",
+       "start": 13.115,
+       "end": 13.243
+      },
+      {
+       "text": "drink",
+       "start": 13.243,
+       "end": 13.627
+      },
+      {
+       "text": "waits",
+       "start": 13.627,
+       "end": 14.011
+      },
+      {
+       "text": "at",
+       "start": 14.011,
+       "end": 14.203
+      },
+      {
+       "text": "the",
+       "start": 14.203,
+       "end": 14.459
+      },
+      {
+       "text": "creek.",
+       "start": 14.459,
+       "end": 14.907
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "When a shadow passes overhead, the brush pile hides her.",
+     "words": [
+      {
+       "text": "When",
+       "start": 15.157,
+       "end": 15.47
+      },
+      {
+       "text": "a",
+       "start": 15.47,
+       "end": 15.595
+      },
+      {
+       "text": "shadow",
+       "start": 15.595,
+       "end": 16.032
+      },
+      {
+       "text": "passes",
+       "start": 16.032,
+       "end": 16.47
+      },
+      {
+       "text": "overhead,",
+       "start": 16.47,
+       "end": 17.095
+      },
+      {
+       "text": "the",
+       "start": 17.095,
+       "end": 17.345
+      },
+      {
+       "text": "brush",
+       "start": 17.345,
+       "end": 17.72
+      },
+      {
+       "text": "pile",
+       "start": 17.72,
+       "end": 18.032
+      },
+      {
+       "text": "hides",
+       "start": 18.032,
+       "end": 18.407
+      },
+      {
+       "text": "her.",
+       "start": 18.407,
+       "end": 18.72
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Her whole world — food, water, shelter and space close together — is her habitat.",
+     "words": [
+      {
+       "text": "Her",
+       "start": 18.97,
+       "end": 19.209
+      },
+      {
+       "text": "whole",
+       "start": 19.209,
+       "end": 19.568
+      },
+      {
+       "text": "world",
+       "start": 19.568,
+       "end": 19.927
+      },
+      {
+       "text": "—",
+       "start": 19.927,
+       "end": 20.047
+      },
+      {
+       "text": "food,",
+       "start": 20.047,
+       "end": 20.406
+      },
+      {
+       "text": "water,",
+       "start": 20.406,
+       "end": 20.825
+      },
+      {
+       "text": "shelter",
+       "start": 20.825,
+       "end": 21.304
+      },
+      {
+       "text": "and",
+       "start": 21.304,
+       "end": 21.543
+      },
+      {
+       "text": "space",
+       "start": 21.543,
+       "end": 21.902
+      },
+      {
+       "text": "close",
+       "start": 21.902,
+       "end": 22.261
+      },
+      {
+       "text": "together",
+       "start": 22.261,
+       "end": 22.8
+      },
+      {
+       "text": "—",
+       "start": 22.8,
+       "end": 22.919
+      },
+      {
+       "text": "is",
+       "start": 22.919,
+       "end": 23.099
+      },
+      {
+       "text": "her",
+       "start": 23.099,
+       "end": 23.338
+      },
+      {
+       "text": "habitat.",
+       "start": 23.338,
+       "end": 23.877
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Walk a trail in your mind and check the four needs one by one.",
+     "words": [
+      {
+       "text": "Walk",
+       "start": 24.127,
+       "end": 24.431
+      },
+      {
+       "text": "a",
+       "start": 24.431,
+       "end": 24.553
+      },
+      {
+       "text": "trail",
+       "start": 24.553,
+       "end": 24.919
+      },
+      {
+       "text": "in",
+       "start": 24.919,
+       "end": 25.102
+      },
+      {
+       "text": "your",
+       "start": 25.102,
+       "end": 25.407
+      },
+      {
+       "text": "mind",
+       "start": 25.407,
+       "end": 25.711
+      },
+      {
+       "text": "and",
+       "start": 25.711,
+       "end": 25.955
+      },
+      {
+       "text": "check",
+       "start": 25.955,
+       "end": 26.321
+      },
+      {
+       "text": "the",
+       "start": 26.321,
+       "end": 26.565
+      },
+      {
+       "text": "four",
+       "start": 26.565,
+       "end": 26.87
+      },
+      {
+       "text": "needs",
+       "start": 26.87,
+       "end": 27.235
+      },
+      {
+       "text": "one",
+       "start": 27.235,
+       "end": 27.479
+      },
+      {
+       "text": "by",
+       "start": 27.479,
+       "end": 27.662
+      },
+      {
+       "text": "one.",
+       "start": 27.662,
+       "end": 27.967
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Where food, water, shelter and space sit close together, animals can live.",
+     "words": [
+      {
+       "text": "Where",
+       "start": 28.217,
+       "end": 28.597
+      },
+      {
+       "text": "food,",
+       "start": 28.597,
+       "end": 28.978
+      },
+      {
+       "text": "water,",
+       "start": 28.978,
+       "end": 29.422
+      },
+      {
+       "text": "shelter",
+       "start": 29.422,
+       "end": 29.929
+      },
+      {
+       "text": "and",
+       "start": 29.929,
+       "end": 30.183
+      },
+      {
+       "text": "space",
+       "start": 30.183,
+       "end": 30.564
+      },
+      {
+       "text": "sit",
+       "start": 30.564,
+       "end": 30.817
+      },
+      {
+       "text": "close",
+       "start": 30.817,
+       "end": 31.198
+      },
+      {
+       "text": "together,",
+       "start": 31.198,
+       "end": 31.832
+      },
+      {
+       "text": "animals",
+       "start": 31.832,
+       "end": 32.34
+      },
+      {
+       "text": "can",
+       "start": 32.34,
+       "end": 32.593
+      },
+      {
+       "text": "live.",
+       "start": 32.593,
+       "end": 32.974
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Where one is missing, they must travel or leave.",
+     "words": [
+      {
+       "text": "Where",
+       "start": 33.224,
+       "end": 33.571
+      },
+      {
+       "text": "one",
+       "start": 33.571,
+       "end": 33.803
+      },
+      {
+       "text": "is",
+       "start": 33.803,
+       "end": 33.977
+      },
+      {
+       "text": "missing,",
+       "start": 33.977,
+       "end": 34.498
+      },
+      {
+       "text": "they",
+       "start": 34.498,
+       "end": 34.787
+      },
+      {
+       "text": "must",
+       "start": 34.787,
+       "end": 35.077
+      },
+      {
+       "text": "travel",
+       "start": 35.077,
+       "end": 35.482
+      },
+      {
+       "text": "or",
+       "start": 35.482,
+       "end": 35.656
+      },
+      {
+       "text": "leave.",
+       "start": 35.656,
+       "end": 36.061
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "Your turn: name the rabbit's food, water, shelter and space.",
+     "words": []
+    },
+    {
+     "chapter": "Recap",
+     "text": "Habitat means food, water, shelter and space together.",
+     "words": [
+      {
+       "text": "Habitat",
+       "start": 39.311,
+       "end": 39.851
+      },
+      {
+       "text": "means",
+       "start": 39.851,
+       "end": 40.256
+      },
+      {
+       "text": "food,",
+       "start": 40.256,
+       "end": 40.661
+      },
+      {
+       "text": "water,",
+       "start": 40.661,
+       "end": 41.134
+      },
+      {
+       "text": "shelter",
+       "start": 41.134,
+       "end": 41.674
+      },
+      {
+       "text": "and",
+       "start": 41.674,
+       "end": 41.943
+      },
+      {
+       "text": "space",
+       "start": 41.943,
+       "end": 42.348
+      },
+      {
+       "text": "together.",
+       "start": 42.348,
+       "end": 43.023
+      }
+     ]
+    },
+    {
+     "chapter": "Recap",
+     "text": "An edge is where two habitats meet.",
+     "words": [
+      {
+       "text": "An",
+       "start": 43.273,
+       "end": 43.464
+      },
+      {
+       "text": "edge",
+       "start": 43.464,
+       "end": 43.781
+      },
+      {
+       "text": "is",
+       "start": 43.781,
+       "end": 43.971
+      },
+      {
+       "text": "where",
+       "start": 43.971,
+       "end": 44.351
+      },
+      {
+       "text": "two",
+       "start": 44.351,
+       "end": 44.605
+      },
+      {
+       "text": "habitats",
+       "start": 44.605,
+       "end": 45.176
+      },
+      {
+       "text": "meet.",
+       "start": 45.176,
+       "end": 45.556
+      }
+     ]
+    },
+    {
+     "chapter": "Recap",
+     "text": "A home range is the area an animal travels; a territory is the part it defends.",
+     "words": [
+      {
+       "text": "A",
+       "start": 45.806,
+       "end": 45.954
+      },
+      {
+       "text": "home",
+       "start": 45.954,
+       "end": 46.323
+      },
+      {
+       "text": "range",
+       "start": 46.323,
+       "end": 46.766
+      },
+      {
+       "text": "is",
+       "start": 46.766,
+       "end": 46.988
+      },
+      {
+       "text": "the",
+       "start": 46.988,
+       "end": 47.283
+      },
+      {
+       "text": "area",
+       "start": 47.283,
+       "end": 47.653
+      },
+      {
+       "text": "an",
+       "start": 47.653,
+       "end": 47.874
+      },
+      {
+       "text": "animal",
+       "start": 47.874,
+       "end": 48.391
+      },
+      {
+       "text": "travels;",
+       "start": 48.391,
+       "end": 49.056
+      },
+      {
+       "text": "a",
+       "start": 49.056,
+       "end": 49.204
+      },
+      {
+       "text": "territory",
+       "start": 49.204,
+       "end": 49.943
+      },
+      {
+       "text": "is",
+       "start": 49.943,
+       "end": 50.164
+      },
+      {
+       "text": "the",
+       "start": 50.164,
+       "end": 50.46
+      },
+      {
+       "text": "part",
+       "start": 50.46,
+       "end": 50.829
+      },
+      {
+       "text": "it",
+       "start": 50.829,
+       "end": 51.051
+      },
+      {
+       "text": "defends.",
+       "start": 51.051,
+       "end": 51.715
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "wildlife-lesson-signs",
+   "audio": "wildlife-lesson-signs.opus",
+   "captions": "wildlife-lesson-signs.vtt",
+   "transcript": "wildlife-lesson-signs.transcript.txt",
+   "video": null,
+   "cardLoop": null,
+   "videoStatus": "still-needed",
+   "videoDurationSec": null,
+   "durationSec": 39.79,
+   "bytes": 143921,
+   "contentHash": "6d56983f56f513d9",
+   "blocks": [
+    {
+     "chapter": "Wonder",
+     "text": "Animals write their diary on the ground, if you know how to read it.",
+     "words": [
+      {
+       "text": "Animals",
+       "start": 0.0,
+       "end": 0.48
+      },
+      {
+       "text": "write",
+       "start": 0.48,
+       "end": 0.84
+      },
+      {
+       "text": "their",
+       "start": 0.84,
+       "end": 1.2
+      },
+      {
+       "text": "diary",
+       "start": 1.2,
+       "end": 1.559
+      },
+      {
+       "text": "on",
+       "start": 1.559,
+       "end": 1.739
+      },
+      {
+       "text": "the",
+       "start": 1.739,
+       "end": 1.979
+      },
+      {
+       "text": "ground,",
+       "start": 1.979,
+       "end": 2.459
+      },
+      {
+       "text": "if",
+       "start": 2.459,
+       "end": 2.639
+      },
+      {
+       "text": "you",
+       "start": 2.639,
+       "end": 2.879
+      },
+      {
+       "text": "know",
+       "start": 2.879,
+       "end": 3.179
+      },
+      {
+       "text": "how",
+       "start": 3.179,
+       "end": 3.419
+      },
+      {
+       "text": "to",
+       "start": 3.419,
+       "end": 3.599
+      },
+      {
+       "text": "read",
+       "start": 3.599,
+       "end": 3.899
+      },
+      {
+       "text": "it.",
+       "start": 3.899,
+       "end": 4.139
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "Who walked here last night?",
+     "words": []
+    },
+    {
+     "chapter": "Discover",
+     "text": "After rain, the trail is a storybook.",
+     "words": [
+      {
+       "text": "After",
+       "start": 7.389,
+       "end": 7.779
+      },
+      {
+       "text": "rain,",
+       "start": 7.779,
+       "end": 8.17
+      },
+      {
+       "text": "the",
+       "start": 8.17,
+       "end": 8.431
+      },
+      {
+       "text": "trail",
+       "start": 8.431,
+       "end": 8.821
+      },
+      {
+       "text": "is",
+       "start": 8.821,
+       "end": 9.017
+      },
+      {
+       "text": "a",
+       "start": 9.017,
+       "end": 9.147
+      },
+      {
+       "text": "storybook.",
+       "start": 9.147,
+       "end": 9.863
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Hand-like prints by the creek, pellets under the oak, a rubbed sapling at the bend.",
+     "words": [
+      {
+       "text": "Hand-like",
+       "start": 10.113,
+       "end": 10.738
+      },
+      {
+       "text": "prints",
+       "start": 10.738,
+       "end": 11.175
+      },
+      {
+       "text": "by",
+       "start": 11.175,
+       "end": 11.363
+      },
+      {
+       "text": "the",
+       "start": 11.363,
+       "end": 11.613
+      },
+      {
+       "text": "creek,",
+       "start": 11.613,
+       "end": 12.05
+      },
+      {
+       "text": "pellets",
+       "start": 12.05,
+       "end": 12.55
+      },
+      {
+       "text": "under",
+       "start": 12.55,
+       "end": 12.925
+      },
+      {
+       "text": "the",
+       "start": 12.925,
+       "end": 13.175
+      },
+      {
+       "text": "oak,",
+       "start": 13.175,
+       "end": 13.487
+      },
+      {
+       "text": "a",
+       "start": 13.487,
+       "end": 13.612
+      },
+      {
+       "text": "rubbed",
+       "start": 13.612,
+       "end": 14.049
+      },
+      {
+       "text": "sapling",
+       "start": 14.049,
+       "end": 14.549
+      },
+      {
+       "text": "at",
+       "start": 14.549,
+       "end": 14.737
+      },
+      {
+       "text": "the",
+       "start": 14.737,
+       "end": 14.986
+      },
+      {
+       "text": "bend.",
+       "start": 14.986,
+       "end": 15.361
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Nobody saw the animals, yet the whole night is written there.",
+     "words": [
+      {
+       "text": "Nobody",
+       "start": 15.611,
+       "end": 16.026
+      },
+      {
+       "text": "saw",
+       "start": 16.026,
+       "end": 16.262
+      },
+      {
+       "text": "the",
+       "start": 16.262,
+       "end": 16.499
+      },
+      {
+       "text": "animals,",
+       "start": 16.499,
+       "end": 17.032
+      },
+      {
+       "text": "yet",
+       "start": 17.032,
+       "end": 17.268
+      },
+      {
+       "text": "the",
+       "start": 17.268,
+       "end": 17.505
+      },
+      {
+       "text": "whole",
+       "start": 17.505,
+       "end": 17.86
+      },
+      {
+       "text": "night",
+       "start": 17.86,
+       "end": 18.215
+      },
+      {
+       "text": "is",
+       "start": 18.215,
+       "end": 18.393
+      },
+      {
+       "text": "written",
+       "start": 18.393,
+       "end": 18.866
+      },
+      {
+       "text": "there.",
+       "start": 18.866,
+       "end": 19.281
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Good trackers check three things: shape, size and pattern.",
+     "words": [
+      {
+       "text": "Good",
+       "start": 19.531,
+       "end": 19.847
+      },
+      {
+       "text": "trackers",
+       "start": 19.847,
+       "end": 20.417
+      },
+      {
+       "text": "check",
+       "start": 20.417,
+       "end": 20.796
+      },
+      {
+       "text": "three",
+       "start": 20.796,
+       "end": 21.176
+      },
+      {
+       "text": "things:",
+       "start": 21.176,
+       "end": 21.682
+      },
+      {
+       "text": "shape,",
+       "start": 21.682,
+       "end": 22.125
+      },
+      {
+       "text": "size",
+       "start": 22.125,
+       "end": 22.441
+      },
+      {
+       "text": "and",
+       "start": 22.441,
+       "end": 22.695
+      },
+      {
+       "text": "pattern.",
+       "start": 22.695,
+       "end": 23.264
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Then they look for a second clue nearby before naming the maker.",
+     "words": [
+      {
+       "text": "Then",
+       "start": 23.514,
+       "end": 23.793
+      },
+      {
+       "text": "they",
+       "start": 23.793,
+       "end": 24.072
+      },
+      {
+       "text": "look",
+       "start": 24.072,
+       "end": 24.351
+      },
+      {
+       "text": "for",
+       "start": 24.351,
+       "end": 24.574
+      },
+      {
+       "text": "a",
+       "start": 24.574,
+       "end": 24.686
+      },
+      {
+       "text": "second",
+       "start": 24.686,
+       "end": 25.076
+      },
+      {
+       "text": "clue",
+       "start": 25.076,
+       "end": 25.355
+      },
+      {
+       "text": "nearby",
+       "start": 25.355,
+       "end": 25.746
+      },
+      {
+       "text": "before",
+       "start": 25.746,
+       "end": 26.136
+      },
+      {
+       "text": "naming",
+       "start": 26.136,
+       "end": 26.527
+      },
+      {
+       "text": "the",
+       "start": 26.527,
+       "end": 26.75
+      },
+      {
+       "text": "maker.",
+       "start": 26.75,
+       "end": 27.141
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "Two clues, one visitor. Who was here — and how sure are you?",
+     "words": []
+    },
+    {
+     "chapter": "Recap",
+     "text": "Tracks, scat, pellets, rubs, scrapes, beds and feeding sign all tell who was here.",
+     "words": [
+      {
+       "text": "Tracks,",
+       "start": 30.391,
+       "end": 30.903
+      },
+      {
+       "text": "scat,",
+       "start": 30.903,
+       "end": 31.287
+      },
+      {
+       "text": "pellets,",
+       "start": 31.287,
+       "end": 31.863
+      },
+      {
+       "text": "rubs,",
+       "start": 31.863,
+       "end": 32.247
+      },
+      {
+       "text": "scrapes,",
+       "start": 32.247,
+       "end": 32.823
+      },
+      {
+       "text": "beds",
+       "start": 32.823,
+       "end": 33.143
+      },
+      {
+       "text": "and",
+       "start": 33.143,
+       "end": 33.399
+      },
+      {
+       "text": "feeding",
+       "start": 33.399,
+       "end": 33.911
+      },
+      {
+       "text": "sign",
+       "start": 33.911,
+       "end": 34.231
+      },
+      {
+       "text": "all",
+       "start": 34.231,
+       "end": 34.487
+      },
+      {
+       "text": "tell",
+       "start": 34.487,
+       "end": 34.807
+      },
+      {
+       "text": "who",
+       "start": 34.807,
+       "end": 35.063
+      },
+      {
+       "text": "was",
+       "start": 35.063,
+       "end": 35.319
+      },
+      {
+       "text": "here.",
+       "start": 35.319,
+       "end": 35.703
+      }
+     ]
+    },
+    {
+     "chapter": "Recap",
+     "text": "Look with your eyes, keep your distance, and never handle scat.",
+     "words": [
+      {
+       "text": "Look",
+       "start": 35.953,
+       "end": 36.233
+      },
+      {
+       "text": "with",
+       "start": 36.233,
+       "end": 36.513
+      },
+      {
+       "text": "your",
+       "start": 36.513,
+       "end": 36.793
+      },
+      {
+       "text": "eyes,",
+       "start": 36.793,
+       "end": 37.129
+      },
+      {
+       "text": "keep",
+       "start": 37.129,
+       "end": 37.409
+      },
+      {
+       "text": "your",
+       "start": 37.409,
+       "end": 37.689
+      },
+      {
+       "text": "distance,",
+       "start": 37.689,
+       "end": 38.249
+      },
+      {
+       "text": "and",
+       "start": 38.249,
+       "end": 38.473
+      },
+      {
+       "text": "never",
+       "start": 38.473,
+       "end": 38.809
+      },
+      {
+       "text": "handle",
+       "start": 38.809,
+       "end": 39.201
+      },
+      {
+       "text": "scat.",
+       "start": 39.201,
+       "end": 39.537
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "wildlife-lesson-id",
+   "audio": "wildlife-lesson-id.opus",
+   "captions": "wildlife-lesson-id.vtt",
+   "transcript": "wildlife-lesson-id.transcript.txt",
+   "video": null,
+   "cardLoop": null,
+   "videoStatus": "still-needed",
+   "videoDurationSec": null,
+   "durationSec": 41.01,
+   "bytes": 148655,
+   "contentHash": "dd647a0bd510f635",
+   "blocks": [
+    {
+     "chapter": "Wonder",
+     "text": "Every animal carries its name tag in its teeth, toes and feathers.",
+     "words": [
+      {
+       "text": "Every",
+       "start": 0.0,
+       "end": 0.392
+      },
+      {
+       "text": "animal",
+       "start": 0.392,
+       "end": 0.849
+      },
+      {
+       "text": "carries",
+       "start": 0.849,
+       "end": 1.371
+      },
+      {
+       "text": "its",
+       "start": 1.371,
+       "end": 1.632
+      },
+      {
+       "text": "name",
+       "start": 1.632,
+       "end": 1.958
+      },
+      {
+       "text": "tag",
+       "start": 1.958,
+       "end": 2.219
+      },
+      {
+       "text": "in",
+       "start": 2.219,
+       "end": 2.415
+      },
+      {
+       "text": "its",
+       "start": 2.415,
+       "end": 2.676
+      },
+      {
+       "text": "teeth,",
+       "start": 2.676,
+       "end": 3.133
+      },
+      {
+       "text": "toes",
+       "start": 3.133,
+       "end": 3.46
+      },
+      {
+       "text": "and",
+       "start": 3.46,
+       "end": 3.721
+      },
+      {
+       "text": "feathers.",
+       "start": 3.721,
+       "end": 4.373
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "Plant-eater or meat-eater — how can teeth tell?",
+     "words": []
+    },
+    {
+     "chapter": "Discover",
+     "text": "On the nature shelf sit a skull, a feather and a plaster track.",
+     "words": [
+      {
+       "text": "On",
+       "start": 7.623,
+       "end": 7.795
+      },
+      {
+       "text": "the",
+       "start": 7.795,
+       "end": 8.025
+      },
+      {
+       "text": "nature",
+       "start": 8.025,
+       "end": 8.426
+      },
+      {
+       "text": "shelf",
+       "start": 8.426,
+       "end": 8.77
+      },
+      {
+       "text": "sit",
+       "start": 8.77,
+       "end": 8.999
+      },
+      {
+       "text": "a",
+       "start": 8.999,
+       "end": 9.114
+      },
+      {
+       "text": "skull,",
+       "start": 9.114,
+       "end": 9.515
+      },
+      {
+       "text": "a",
+       "start": 9.515,
+       "end": 9.63
+      },
+      {
+       "text": "feather",
+       "start": 9.63,
+       "end": 10.089
+      },
+      {
+       "text": "and",
+       "start": 10.089,
+       "end": 10.318
+      },
+      {
+       "text": "a",
+       "start": 10.318,
+       "end": 10.433
+      },
+      {
+       "text": "plaster",
+       "start": 10.433,
+       "end": 10.891
+      },
+      {
+       "text": "track.",
+       "start": 10.891,
+       "end": 11.293
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Each one is a name tag.",
+     "words": [
+      {
+       "text": "Each",
+       "start": 11.543,
+       "end": 11.925
+      },
+      {
+       "text": "one",
+       "start": 11.925,
+       "end": 12.231
+      },
+      {
+       "text": "is",
+       "start": 12.231,
+       "end": 12.46
+      },
+      {
+       "text": "a",
+       "start": 12.46,
+       "end": 12.613
+      },
+      {
+       "text": "name",
+       "start": 12.613,
+       "end": 12.995
+      },
+      {
+       "text": "tag.",
+       "start": 12.995,
+       "end": 13.377
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Read the teeth, count the toes, note the marks — and the unknown animal steps forward.",
+     "words": [
+      {
+       "text": "Read",
+       "start": 13.627,
+       "end": 13.958
+      },
+      {
+       "text": "the",
+       "start": 13.958,
+       "end": 14.223
+      },
+      {
+       "text": "teeth,",
+       "start": 14.223,
+       "end": 14.687
+      },
+      {
+       "text": "count",
+       "start": 14.687,
+       "end": 15.084
+      },
+      {
+       "text": "the",
+       "start": 15.084,
+       "end": 15.349
+      },
+      {
+       "text": "toes,",
+       "start": 15.349,
+       "end": 15.746
+      },
+      {
+       "text": "note",
+       "start": 15.746,
+       "end": 16.077
+      },
+      {
+       "text": "the",
+       "start": 16.077,
+       "end": 16.342
+      },
+      {
+       "text": "marks",
+       "start": 16.342,
+       "end": 16.739
+      },
+      {
+       "text": "—",
+       "start": 16.739,
+       "end": 16.871
+      },
+      {
+       "text": "and",
+       "start": 16.871,
+       "end": 17.136
+      },
+      {
+       "text": "the",
+       "start": 17.136,
+       "end": 17.401
+      },
+      {
+       "text": "unknown",
+       "start": 17.401,
+       "end": 17.931
+      },
+      {
+       "text": "animal",
+       "start": 17.931,
+       "end": 18.394
+      },
+      {
+       "text": "steps",
+       "start": 18.394,
+       "end": 18.791
+      },
+      {
+       "text": "forward.",
+       "start": 18.791,
+       "end": 19.387
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Identifiers list field marks first, then use a key: two opposite choices at each step, until one name remains.",
+     "words": [
+      {
+       "text": "Identifiers",
+       "start": 19.637,
+       "end": 20.525
+      },
+      {
+       "text": "list",
+       "start": 20.525,
+       "end": 20.895
+      },
+      {
+       "text": "field",
+       "start": 20.895,
+       "end": 21.339
+      },
+      {
+       "text": "marks",
+       "start": 21.339,
+       "end": 21.783
+      },
+      {
+       "text": "first,",
+       "start": 21.783,
+       "end": 22.301
+      },
+      {
+       "text": "then",
+       "start": 22.301,
+       "end": 22.671
+      },
+      {
+       "text": "use",
+       "start": 22.671,
+       "end": 22.967
+      },
+      {
+       "text": "a",
+       "start": 22.967,
+       "end": 23.115
+      },
+      {
+       "text": "key:",
+       "start": 23.115,
+       "end": 23.485
+      },
+      {
+       "text": "two",
+       "start": 23.485,
+       "end": 23.781
+      },
+      {
+       "text": "opposite",
+       "start": 23.781,
+       "end": 24.447
+      },
+      {
+       "text": "choices",
+       "start": 24.447,
+       "end": 25.039
+      },
+      {
+       "text": "at",
+       "start": 25.039,
+       "end": 25.261
+      },
+      {
+       "text": "each",
+       "start": 25.261,
+       "end": 25.631
+      },
+      {
+       "text": "step,",
+       "start": 25.631,
+       "end": 26.075
+      },
+      {
+       "text": "until",
+       "start": 26.075,
+       "end": 26.519
+      },
+      {
+       "text": "one",
+       "start": 26.519,
+       "end": 26.815
+      },
+      {
+       "text": "name",
+       "start": 26.815,
+       "end": 27.185
+      },
+      {
+       "text": "remains.",
+       "start": 27.185,
+       "end": 27.851
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "Your turn: which marks do you see first?",
+     "words": []
+    },
+    {
+     "chapter": "Recap",
+     "text": "Field marks plus a dichotomous key name a species.",
+     "words": [
+      {
+       "text": "Field",
+       "start": 31.101,
+       "end": 31.48
+      },
+      {
+       "text": "marks",
+       "start": 31.48,
+       "end": 31.859
+      },
+      {
+       "text": "plus",
+       "start": 31.859,
+       "end": 32.174
+      },
+      {
+       "text": "a",
+       "start": 32.174,
+       "end": 32.301
+      },
+      {
+       "text": "dichotomous",
+       "start": 32.301,
+       "end": 33.059
+      },
+      {
+       "text": "key",
+       "start": 33.059,
+       "end": 33.311
+      },
+      {
+       "text": "name",
+       "start": 33.311,
+       "end": 33.627
+      },
+      {
+       "text": "a",
+       "start": 33.627,
+       "end": 33.754
+      },
+      {
+       "text": "species.",
+       "start": 33.754,
+       "end": 34.322
+      }
+     ]
+    },
+    {
+     "chapter": "Recap",
+     "text": "Teeth reveal diet, tracks reveal family, and adaptations explain how an animal lives.",
+     "words": [
+      {
+       "text": "Teeth",
+       "start": 34.572,
+       "end": 35.004
+      },
+      {
+       "text": "reveal",
+       "start": 35.004,
+       "end": 35.507
+      },
+      {
+       "text": "diet,",
+       "start": 35.507,
+       "end": 35.939
+      },
+      {
+       "text": "tracks",
+       "start": 35.939,
+       "end": 36.442
+      },
+      {
+       "text": "reveal",
+       "start": 36.442,
+       "end": 36.946
+      },
+      {
+       "text": "family,",
+       "start": 36.946,
+       "end": 37.521
+      },
+      {
+       "text": "and",
+       "start": 37.521,
+       "end": 37.809
+      },
+      {
+       "text": "adaptations",
+       "start": 37.809,
+       "end": 38.672
+      },
+      {
+       "text": "explain",
+       "start": 38.672,
+       "end": 39.248
+      },
+      {
+       "text": "how",
+       "start": 39.248,
+       "end": 39.536
+      },
+      {
+       "text": "an",
+       "start": 39.536,
+       "end": 39.752
+      },
+      {
+       "text": "animal",
+       "start": 39.752,
+       "end": 40.255
+      },
+      {
+       "text": "lives.",
+       "start": 40.255,
+       "end": 40.759
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "wildlife-lesson-food-webs",
+   "audio": "wildlife-lesson-food-webs.opus",
+   "captions": "wildlife-lesson-food-webs.vtt",
+   "transcript": "wildlife-lesson-food-webs.transcript.txt",
+   "video": null,
+   "cardLoop": null,
+   "videoStatus": "still-needed",
+   "videoDurationSec": null,
+   "durationSec": 42.58,
+   "bytes": 155302,
+   "contentHash": "ac4f4f1e5f5af0b4",
+   "blocks": [
+    {
+     "chapter": "Wonder",
+     "text": "Every meadow is a web of dinners, and every thread pulls on another.",
+     "words": [
+      {
+       "text": "Every",
+       "start": 0.0,
+       "end": 0.367
+      },
+      {
+       "text": "meadow",
+       "start": 0.367,
+       "end": 0.796
+      },
+      {
+       "text": "is",
+       "start": 0.796,
+       "end": 0.979
+      },
+      {
+       "text": "a",
+       "start": 0.979,
+       "end": 1.102
+      },
+      {
+       "text": "web",
+       "start": 1.102,
+       "end": 1.347
+      },
+      {
+       "text": "of",
+       "start": 1.347,
+       "end": 1.53
+      },
+      {
+       "text": "dinners,",
+       "start": 1.53,
+       "end": 2.081
+      },
+      {
+       "text": "and",
+       "start": 2.081,
+       "end": 2.326
+      },
+      {
+       "text": "every",
+       "start": 2.326,
+       "end": 2.694
+      },
+      {
+       "text": "thread",
+       "start": 2.694,
+       "end": 3.122
+      },
+      {
+       "text": "pulls",
+       "start": 3.122,
+       "end": 3.489
+      },
+      {
+       "text": "on",
+       "start": 3.489,
+       "end": 3.673
+      },
+      {
+       "text": "another.",
+       "start": 3.673,
+       "end": 4.224
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "If the owl leaves, what changes first?",
+     "words": []
+    },
+    {
+     "chapter": "Discover",
+     "text": "At dusk the owl leaves the barn.",
+     "words": [
+      {
+       "text": "At",
+       "start": 7.474,
+       "end": 7.662
+      },
+      {
+       "text": "dusk",
+       "start": 7.662,
+       "end": 7.976
+      },
+      {
+       "text": "the",
+       "start": 7.976,
+       "end": 8.226
+      },
+      {
+       "text": "owl",
+       "start": 8.226,
+       "end": 8.477
+      },
+      {
+       "text": "leaves",
+       "start": 8.477,
+       "end": 8.916
+      },
+      {
+       "text": "the",
+       "start": 8.916,
+       "end": 9.167
+      },
+      {
+       "text": "barn.",
+       "start": 9.167,
+       "end": 9.543
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Below, mice nibble seeds, grass drinks sunlight, and fungi quietly recycle last year's leaves.",
+     "words": [
+      {
+       "text": "Below,",
+       "start": 9.793,
+       "end": 10.262
+      },
+      {
+       "text": "mice",
+       "start": 10.262,
+       "end": 10.596
+      },
+      {
+       "text": "nibble",
+       "start": 10.596,
+       "end": 11.065
+      },
+      {
+       "text": "seeds,",
+       "start": 11.065,
+       "end": 11.533
+      },
+      {
+       "text": "grass",
+       "start": 11.533,
+       "end": 11.935
+      },
+      {
+       "text": "drinks",
+       "start": 11.935,
+       "end": 12.403
+      },
+      {
+       "text": "sunlight,",
+       "start": 12.403,
+       "end": 13.072
+      },
+      {
+       "text": "and",
+       "start": 13.072,
+       "end": 13.34
+      },
+      {
+       "text": "fungi",
+       "start": 13.34,
+       "end": 13.742
+      },
+      {
+       "text": "quietly",
+       "start": 13.742,
+       "end": 14.277
+      },
+      {
+       "text": "recycle",
+       "start": 14.277,
+       "end": 14.812
+      },
+      {
+       "text": "last",
+       "start": 14.812,
+       "end": 15.147
+      },
+      {
+       "text": "year's",
+       "start": 15.147,
+       "end": 15.615
+      },
+      {
+       "text": "leaves.",
+       "start": 15.615,
+       "end": 16.151
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Pull one thread — the owl — and the whole web trembles.",
+     "words": [
+      {
+       "text": "Pull",
+       "start": 16.401,
+       "end": 16.66
+      },
+      {
+       "text": "one",
+       "start": 16.66,
+       "end": 16.867
+      },
+      {
+       "text": "thread",
+       "start": 16.867,
+       "end": 17.23
+      },
+      {
+       "text": "—",
+       "start": 17.23,
+       "end": 17.333
+      },
+      {
+       "text": "the",
+       "start": 17.333,
+       "end": 17.54
+      },
+      {
+       "text": "owl",
+       "start": 17.54,
+       "end": 17.748
+      },
+      {
+       "text": "—",
+       "start": 17.748,
+       "end": 17.851
+      },
+      {
+       "text": "and",
+       "start": 17.851,
+       "end": 18.059
+      },
+      {
+       "text": "the",
+       "start": 18.059,
+       "end": 18.266
+      },
+      {
+       "text": "whole",
+       "start": 18.266,
+       "end": 18.577
+      },
+      {
+       "text": "web",
+       "start": 18.577,
+       "end": 18.784
+      },
+      {
+       "text": "trembles.",
+       "start": 18.784,
+       "end": 19.302
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Draw energy arrows from food to consumer.",
+     "words": [
+      {
+       "text": "Draw",
+       "start": 19.552,
+       "end": 19.859
+      },
+      {
+       "text": "energy",
+       "start": 19.859,
+       "end": 20.29
+      },
+      {
+       "text": "arrows",
+       "start": 20.29,
+       "end": 20.72
+      },
+      {
+       "text": "from",
+       "start": 20.72,
+       "end": 21.027
+      },
+      {
+       "text": "food",
+       "start": 21.027,
+       "end": 21.334
+      },
+      {
+       "text": "to",
+       "start": 21.334,
+       "end": 21.519
+      },
+      {
+       "text": "consumer.",
+       "start": 21.519,
+       "end": 22.133
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Sun to plants, plants to mice, mice to owls, and decomposers returning nutrients to the soil.",
+     "words": [
+      {
+       "text": "Sun",
+       "start": 22.383,
+       "end": 22.667
+      },
+      {
+       "text": "to",
+       "start": 22.667,
+       "end": 22.879
+      },
+      {
+       "text": "plants,",
+       "start": 22.879,
+       "end": 23.445
+      },
+      {
+       "text": "plants",
+       "start": 23.445,
+       "end": 23.941
+      },
+      {
+       "text": "to",
+       "start": 23.941,
+       "end": 24.154
+      },
+      {
+       "text": "mice,",
+       "start": 24.154,
+       "end": 24.578
+      },
+      {
+       "text": "mice",
+       "start": 24.578,
+       "end": 24.932
+      },
+      {
+       "text": "to",
+       "start": 24.932,
+       "end": 25.145
+      },
+      {
+       "text": "owls,",
+       "start": 25.145,
+       "end": 25.57
+      },
+      {
+       "text": "and",
+       "start": 25.57,
+       "end": 25.853
+      },
+      {
+       "text": "decomposers",
+       "start": 25.853,
+       "end": 26.703
+      },
+      {
+       "text": "returning",
+       "start": 26.703,
+       "end": 27.411
+      },
+      {
+       "text": "nutrients",
+       "start": 27.411,
+       "end": 28.119
+      },
+      {
+       "text": "to",
+       "start": 28.119,
+       "end": 28.331
+      },
+      {
+       "text": "the",
+       "start": 28.331,
+       "end": 28.614
+      },
+      {
+       "text": "soil.",
+       "start": 28.614,
+       "end": 29.039
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "Pull one thread. Predict the first knock-on effect.",
+     "words": []
+    },
+    {
+     "chapter": "Recap",
+     "text": "Producers make food, consumers eat, decomposers recycle.",
+     "words": [
+      {
+       "text": "Producers",
+       "start": 32.289,
+       "end": 33.03
+      },
+      {
+       "text": "make",
+       "start": 33.03,
+       "end": 33.401
+      },
+      {
+       "text": "food,",
+       "start": 33.401,
+       "end": 33.846
+      },
+      {
+       "text": "consumers",
+       "start": 33.846,
+       "end": 34.587
+      },
+      {
+       "text": "eat,",
+       "start": 34.587,
+       "end": 34.957
+      },
+      {
+       "text": "decomposers",
+       "start": 34.957,
+       "end": 35.846
+      },
+      {
+       "text": "recycle.",
+       "start": 35.846,
+       "end": 36.513
+      }
+     ]
+    },
+    {
+     "chapter": "Recap",
+     "text": "A food web links many chains, so removing one species can cascade through the rest.",
+     "words": [
+      {
+       "text": "A",
+       "start": 36.763,
+       "end": 36.896
+      },
+      {
+       "text": "food",
+       "start": 36.896,
+       "end": 37.227
+      },
+      {
+       "text": "web",
+       "start": 37.227,
+       "end": 37.492
+      },
+      {
+       "text": "links",
+       "start": 37.492,
+       "end": 37.89
+      },
+      {
+       "text": "many",
+       "start": 37.89,
+       "end": 38.222
+      },
+      {
+       "text": "chains,",
+       "start": 38.222,
+       "end": 38.752
+      },
+      {
+       "text": "so",
+       "start": 38.752,
+       "end": 38.951
+      },
+      {
+       "text": "removing",
+       "start": 38.951,
+       "end": 39.547
+      },
+      {
+       "text": "one",
+       "start": 39.547,
+       "end": 39.812
+      },
+      {
+       "text": "species",
+       "start": 39.812,
+       "end": 40.343
+      },
+      {
+       "text": "can",
+       "start": 40.343,
+       "end": 40.608
+      },
+      {
+       "text": "cascade",
+       "start": 40.608,
+       "end": 41.138
+      },
+      {
+       "text": "through",
+       "start": 41.138,
+       "end": 41.668
+      },
+      {
+       "text": "the",
+       "start": 41.668,
+       "end": 41.934
+      },
+      {
+       "text": "rest.",
+       "start": 41.934,
+       "end": 42.331
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "wildlife-lesson-populations",
+   "audio": "wildlife-lesson-populations.opus",
+   "captions": "wildlife-lesson-populations.vtt",
+   "transcript": "wildlife-lesson-populations.transcript.txt",
+   "video": "wildlife-lesson-populations.mp4",
+   "cardLoop": "wildlife-lesson-populations-card.mp4",
+   "videoStatus": "present",
+   "videoDurationSec": 15,
+   "durationSec": 68.46,
+   "bytes": 258828,
+   "contentHash": "7f8f8238bef26357",
+   "blocks": [
+    {
+     "chapter": "Wonder",
+     "text": "No meadow feeds an endless herd; every population meets its limit.",
+     "words": [
+      {
+       "text": "No",
+       "start": 0.0,
+       "end": 0.205
+      },
+      {
+       "text": "meadow",
+       "start": 0.205,
+       "end": 0.685
+      },
+      {
+       "text": "feeds",
+       "start": 0.685,
+       "end": 1.095
+      },
+      {
+       "text": "an",
+       "start": 1.095,
+       "end": 1.301
+      },
+      {
+       "text": "endless",
+       "start": 1.301,
+       "end": 1.848
+      },
+      {
+       "text": "herd;",
+       "start": 1.848,
+       "end": 2.259
+      },
+      {
+       "text": "every",
+       "start": 2.259,
+       "end": 2.67
+      },
+      {
+       "text": "population",
+       "start": 2.67,
+       "end": 3.423
+      },
+      {
+       "text": "meets",
+       "start": 3.423,
+       "end": 3.834
+      },
+      {
+       "text": "its",
+       "start": 3.834,
+       "end": 4.107
+      },
+      {
+       "text": "limit.",
+       "start": 4.107,
+       "end": 4.587
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "What will stop the growth?",
+     "words": []
+    },
+    {
+     "chapter": "Discover",
+     "text": "Year by year the deer herd grows, until the winter browse is stripped bare.",
+     "words": [
+      {
+       "text": "Year",
+       "start": 7.837,
+       "end": 8.137
+      },
+      {
+       "text": "by",
+       "start": 8.137,
+       "end": 8.317
+      },
+      {
+       "text": "year",
+       "start": 8.317,
+       "end": 8.618
+      },
+      {
+       "text": "the",
+       "start": 8.618,
+       "end": 8.858
+      },
+      {
+       "text": "deer",
+       "start": 8.858,
+       "end": 9.158
+      },
+      {
+       "text": "herd",
+       "start": 9.158,
+       "end": 9.459
+      },
+      {
+       "text": "grows,",
+       "start": 9.459,
+       "end": 9.879
+      },
+      {
+       "text": "until",
+       "start": 9.879,
+       "end": 10.239
+      },
+      {
+       "text": "the",
+       "start": 10.239,
+       "end": 10.48
+      },
+      {
+       "text": "winter",
+       "start": 10.48,
+       "end": 10.9
+      },
+      {
+       "text": "browse",
+       "start": 10.9,
+       "end": 11.321
+      },
+      {
+       "text": "is",
+       "start": 11.321,
+       "end": 11.501
+      },
+      {
+       "text": "stripped",
+       "start": 11.501,
+       "end": 12.042
+      },
+      {
+       "text": "bare.",
+       "start": 12.042,
+       "end": 12.402
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "The meadow has not changed its mind — it simply cannot carry more.",
+     "words": [
+      {
+       "text": "The",
+       "start": 12.652,
+       "end": 12.9
+      },
+      {
+       "text": "meadow",
+       "start": 12.9,
+       "end": 13.335
+      },
+      {
+       "text": "has",
+       "start": 13.335,
+       "end": 13.583
+      },
+      {
+       "text": "not",
+       "start": 13.583,
+       "end": 13.832
+      },
+      {
+       "text": "changed",
+       "start": 13.832,
+       "end": 14.328
+      },
+      {
+       "text": "its",
+       "start": 14.328,
+       "end": 14.577
+      },
+      {
+       "text": "mind",
+       "start": 14.577,
+       "end": 14.887
+      },
+      {
+       "text": "—",
+       "start": 14.887,
+       "end": 15.011
+      },
+      {
+       "text": "it",
+       "start": 15.011,
+       "end": 15.198
+      },
+      {
+       "text": "simply",
+       "start": 15.198,
+       "end": 15.632
+      },
+      {
+       "text": "cannot",
+       "start": 15.632,
+       "end": 16.067
+      },
+      {
+       "text": "carry",
+       "start": 16.067,
+       "end": 16.439
+      },
+      {
+       "text": "more.",
+       "start": 16.439,
+       "end": 16.812
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Scientists call that ceiling carrying capacity, and it moves with the seasons.",
+     "words": [
+      {
+       "text": "Scientists",
+       "start": 17.062,
+       "end": 17.739
+      },
+      {
+       "text": "call",
+       "start": 17.739,
+       "end": 18.047
+      },
+      {
+       "text": "that",
+       "start": 18.047,
+       "end": 18.355
+      },
+      {
+       "text": "ceiling",
+       "start": 18.355,
+       "end": 18.848
+      },
+      {
+       "text": "carrying",
+       "start": 18.848,
+       "end": 19.402
+      },
+      {
+       "text": "capacity,",
+       "start": 19.402,
+       "end": 20.017
+      },
+      {
+       "text": "and",
+       "start": 20.017,
+       "end": 20.264
+      },
+      {
+       "text": "it",
+       "start": 20.264,
+       "end": 20.448
+      },
+      {
+       "text": "moves",
+       "start": 20.448,
+       "end": 20.818
+      },
+      {
+       "text": "with",
+       "start": 20.818,
+       "end": 21.126
+      },
+      {
+       "text": "the",
+       "start": 21.126,
+       "end": 21.372
+      },
+      {
+       "text": "seasons.",
+       "start": 21.372,
+       "end": 21.926
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "List what could limit a population: food, water, shelter, disease, predators, weather.",
+     "words": [
+      {
+       "text": "List",
+       "start": 22.176,
+       "end": 22.5
+      },
+      {
+       "text": "what",
+       "start": 22.5,
+       "end": 22.823
+      },
+      {
+       "text": "could",
+       "start": 22.823,
+       "end": 23.212
+      },
+      {
+       "text": "limit",
+       "start": 23.212,
+       "end": 23.6
+      },
+      {
+       "text": "a",
+       "start": 23.6,
+       "end": 23.73
+      },
+      {
+       "text": "population:",
+       "start": 23.73,
+       "end": 24.506
+      },
+      {
+       "text": "food,",
+       "start": 24.506,
+       "end": 24.895
+      },
+      {
+       "text": "water,",
+       "start": 24.895,
+       "end": 25.348
+      },
+      {
+       "text": "shelter,",
+       "start": 25.348,
+       "end": 25.931
+      },
+      {
+       "text": "disease,",
+       "start": 25.931,
+       "end": 26.513
+      },
+      {
+       "text": "predators,",
+       "start": 26.513,
+       "end": 27.225
+      },
+      {
+       "text": "weather.",
+       "start": 27.225,
+       "end": 27.808
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Then ask which one bites first, and in which season.",
+     "words": [
+      {
+       "text": "Then",
+       "start": 28.058,
+       "end": 28.37
+      },
+      {
+       "text": "ask",
+       "start": 28.37,
+       "end": 28.62
+      },
+      {
+       "text": "which",
+       "start": 28.62,
+       "end": 28.994
+      },
+      {
+       "text": "one",
+       "start": 28.994,
+       "end": 29.243
+      },
+      {
+       "text": "bites",
+       "start": 29.243,
+       "end": 29.618
+      },
+      {
+       "text": "first,",
+       "start": 29.618,
+       "end": 30.054
+      },
+      {
+       "text": "and",
+       "start": 30.054,
+       "end": 30.304
+      },
+      {
+       "text": "in",
+       "start": 30.304,
+       "end": 30.491
+      },
+      {
+       "text": "which",
+       "start": 30.491,
+       "end": 30.866
+      },
+      {
+       "text": "season.",
+       "start": 30.866,
+       "end": 31.365
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Scientists also measure population density — how many animals live in a given area.",
+     "words": [
+      {
+       "text": "Scientists",
+       "start": 31.615,
+       "end": 32.361
+      },
+      {
+       "text": "also",
+       "start": 32.361,
+       "end": 32.7
+      },
+      {
+       "text": "measure",
+       "start": 32.7,
+       "end": 33.242
+      },
+      {
+       "text": "population",
+       "start": 33.242,
+       "end": 33.988
+      },
+      {
+       "text": "density",
+       "start": 33.988,
+       "end": 34.53
+      },
+      {
+       "text": "—",
+       "start": 34.53,
+       "end": 34.666
+      },
+      {
+       "text": "how",
+       "start": 34.666,
+       "end": 34.937
+      },
+      {
+       "text": "many",
+       "start": 34.937,
+       "end": 35.276
+      },
+      {
+       "text": "animals",
+       "start": 35.276,
+       "end": 35.819
+      },
+      {
+       "text": "live",
+       "start": 35.819,
+       "end": 36.158
+      },
+      {
+       "text": "in",
+       "start": 36.158,
+       "end": 36.361
+      },
+      {
+       "text": "a",
+       "start": 36.361,
+       "end": 36.497
+      },
+      {
+       "text": "given",
+       "start": 36.497,
+       "end": 36.904
+      },
+      {
+       "text": "area.",
+       "start": 36.904,
+       "end": 37.311
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Ten frogs in one small pond are crowded; ten frogs spread over a whole marsh are not, even though the count is the same.",
+     "words": [
+      {
+       "text": "Ten",
+       "start": 37.561,
+       "end": 37.835
+      },
+      {
+       "text": "frogs",
+       "start": 37.835,
+       "end": 38.247
+      },
+      {
+       "text": "in",
+       "start": 38.247,
+       "end": 38.452
+      },
+      {
+       "text": "one",
+       "start": 38.452,
+       "end": 38.727
+      },
+      {
+       "text": "small",
+       "start": 38.727,
+       "end": 39.138
+      },
+      {
+       "text": "pond",
+       "start": 39.138,
+       "end": 39.481
+      },
+      {
+       "text": "are",
+       "start": 39.481,
+       "end": 39.755
+      },
+      {
+       "text": "crowded;",
+       "start": 39.755,
+       "end": 40.373
+      },
+      {
+       "text": "ten",
+       "start": 40.373,
+       "end": 40.647
+      },
+      {
+       "text": "frogs",
+       "start": 40.647,
+       "end": 41.058
+      },
+      {
+       "text": "spread",
+       "start": 41.058,
+       "end": 41.539
+      },
+      {
+       "text": "over",
+       "start": 41.539,
+       "end": 41.881
+      },
+      {
+       "text": "a",
+       "start": 41.881,
+       "end": 42.019
+      },
+      {
+       "text": "whole",
+       "start": 42.019,
+       "end": 42.43
+      },
+      {
+       "text": "marsh",
+       "start": 42.43,
+       "end": 42.842
+      },
+      {
+       "text": "are",
+       "start": 42.842,
+       "end": 43.116
+      },
+      {
+       "text": "not,",
+       "start": 43.116,
+       "end": 43.459
+      },
+      {
+       "text": "even",
+       "start": 43.459,
+       "end": 43.802
+      },
+      {
+       "text": "though",
+       "start": 43.802,
+       "end": 44.282
+      },
+      {
+       "text": "the",
+       "start": 44.282,
+       "end": 44.556
+      },
+      {
+       "text": "count",
+       "start": 44.556,
+       "end": 44.968
+      },
+      {
+       "text": "is",
+       "start": 44.968,
+       "end": 45.173
+      },
+      {
+       "text": "the",
+       "start": 45.173,
+       "end": 45.448
+      },
+      {
+       "text": "same.",
+       "start": 45.448,
+       "end": 45.859
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "Same number — same crowding? Decide, and say why.",
+     "words": []
+    },
+    {
+     "chapter": "Recap",
+     "text": "Populations are held by limiting factors.",
+     "words": [
+      {
+       "text": "Populations",
+       "start": 49.109,
+       "end": 49.902
+      },
+      {
+       "text": "are",
+       "start": 49.902,
+       "end": 50.166
+      },
+      {
+       "text": "held",
+       "start": 50.166,
+       "end": 50.496
+      },
+      {
+       "text": "by",
+       "start": 50.496,
+       "end": 50.694
+      },
+      {
+       "text": "limiting",
+       "start": 50.694,
+       "end": 51.288
+      },
+      {
+       "text": "factors.",
+       "start": 51.288,
+       "end": 51.883
+      }
+     ]
+    },
+    {
+     "chapter": "Recap",
+     "text": "Population density means how many animals live in a given area, so crowding depends on space as well as count.",
+     "words": [
+      {
+       "text": "Population",
+       "start": 52.133,
+       "end": 52.862
+      },
+      {
+       "text": "density",
+       "start": 52.862,
+       "end": 53.392
+      },
+      {
+       "text": "means",
+       "start": 53.392,
+       "end": 53.79
+      },
+      {
+       "text": "how",
+       "start": 53.79,
+       "end": 54.056
+      },
+      {
+       "text": "many",
+       "start": 54.056,
+       "end": 54.387
+      },
+      {
+       "text": "animals",
+       "start": 54.387,
+       "end": 54.918
+      },
+      {
+       "text": "live",
+       "start": 54.918,
+       "end": 55.249
+      },
+      {
+       "text": "in",
+       "start": 55.249,
+       "end": 55.448
+      },
+      {
+       "text": "a",
+       "start": 55.448,
+       "end": 55.581
+      },
+      {
+       "text": "given",
+       "start": 55.581,
+       "end": 55.978
+      },
+      {
+       "text": "area,",
+       "start": 55.978,
+       "end": 56.376
+      },
+      {
+       "text": "so",
+       "start": 56.376,
+       "end": 56.575
+      },
+      {
+       "text": "crowding",
+       "start": 56.575,
+       "end": 57.172
+      },
+      {
+       "text": "depends",
+       "start": 57.172,
+       "end": 57.702
+      },
+      {
+       "text": "on",
+       "start": 57.702,
+       "end": 57.901
+      },
+      {
+       "text": "space",
+       "start": 57.901,
+       "end": 58.299
+      },
+      {
+       "text": "as",
+       "start": 58.299,
+       "end": 58.498
+      },
+      {
+       "text": "well",
+       "start": 58.498,
+       "end": 58.83
+      },
+      {
+       "text": "as",
+       "start": 58.83,
+       "end": 59.029
+      },
+      {
+       "text": "count.",
+       "start": 59.029,
+       "end": 59.493
+      }
+     ]
+    },
+    {
+     "chapter": "Recap",
+     "text": "Carrying capacity changes with resources and season.",
+     "words": [
+      {
+       "text": "Carrying",
+       "start": 59.743,
+       "end": 60.337
+      },
+      {
+       "text": "capacity",
+       "start": 60.337,
+       "end": 60.931
+      },
+      {
+       "text": "changes",
+       "start": 60.931,
+       "end": 61.459
+      },
+      {
+       "text": "with",
+       "start": 61.459,
+       "end": 61.789
+      },
+      {
+       "text": "resources",
+       "start": 61.789,
+       "end": 62.449
+      },
+      {
+       "text": "and",
+       "start": 62.449,
+       "end": 62.713
+      },
+      {
+       "text": "season.",
+       "start": 62.713,
+       "end": 63.241
+      }
+     ]
+    },
+    {
+     "chapter": "Recap",
+     "text": "Surveys — counts, sign and mark-recapture — estimate numbers honestly.",
+     "words": [
+      {
+       "text": "Surveys",
+       "start": 63.491,
+       "end": 64.023
+      },
+      {
+       "text": "—",
+       "start": 64.023,
+       "end": 64.155
+      },
+      {
+       "text": "counts,",
+       "start": 64.155,
+       "end": 64.687
+      },
+      {
+       "text": "sign",
+       "start": 64.687,
+       "end": 65.019
+      },
+      {
+       "text": "and",
+       "start": 65.019,
+       "end": 65.284
+      },
+      {
+       "text": "mark-recapture",
+       "start": 65.284,
+       "end": 66.28
+      },
+      {
+       "text": "—",
+       "start": 66.28,
+       "end": 66.413
+      },
+      {
+       "text": "estimate",
+       "start": 66.413,
+       "end": 67.011
+      },
+      {
+       "text": "numbers",
+       "start": 67.011,
+       "end": 67.542
+      },
+      {
+       "text": "honestly.",
+       "start": 67.542,
+       "end": 68.206
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "wildlife-lesson-migration",
+   "audio": "wildlife-lesson-migration.opus",
+   "captions": "wildlife-lesson-migration.vtt",
+   "transcript": "wildlife-lesson-migration.transcript.txt",
+   "video": null,
+   "cardLoop": null,
+   "videoStatus": "still-needed",
+   "videoDurationSec": null,
+   "durationSec": 61.21,
+   "bytes": 229874,
+   "contentHash": "8c78c8b05d9c6190",
+   "blocks": [
+    {
+     "chapter": "Wonder",
+     "text": "Twice a year, the sky becomes a highway with rest stops.",
+     "words": [
+      {
+       "text": "Twice",
+       "start": 0.0,
+       "end": 0.373
+      },
+      {
+       "text": "a",
+       "start": 0.373,
+       "end": 0.497
+      },
+      {
+       "text": "year,",
+       "start": 0.497,
+       "end": 0.87
+      },
+      {
+       "text": "the",
+       "start": 0.87,
+       "end": 1.118
+      },
+      {
+       "text": "sky",
+       "start": 1.118,
+       "end": 1.367
+      },
+      {
+       "text": "becomes",
+       "start": 1.367,
+       "end": 1.864
+      },
+      {
+       "text": "a",
+       "start": 1.864,
+       "end": 1.988
+      },
+      {
+       "text": "highway",
+       "start": 1.988,
+       "end": 2.485
+      },
+      {
+       "text": "with",
+       "start": 2.485,
+       "end": 2.796
+      },
+      {
+       "text": "rest",
+       "start": 2.796,
+       "end": 3.106
+      },
+      {
+       "text": "stops.",
+       "start": 3.106,
+       "end": 3.541
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "Where do travellers rest and refuel?",
+     "words": []
+    },
+    {
+     "chapter": "Discover",
+     "text": "At dawn the marsh empties upward: hundreds of birds bound along an ancient flyway.",
+     "words": [
+      {
+       "text": "At",
+       "start": 6.791,
+       "end": 7.002
+      },
+      {
+       "text": "dawn",
+       "start": 7.002,
+       "end": 7.353
+      },
+      {
+       "text": "the",
+       "start": 7.353,
+       "end": 7.633
+      },
+      {
+       "text": "marsh",
+       "start": 7.633,
+       "end": 8.054
+      },
+      {
+       "text": "empties",
+       "start": 8.054,
+       "end": 8.616
+      },
+      {
+       "text": "upward:",
+       "start": 8.616,
+       "end": 9.177
+      },
+      {
+       "text": "hundreds",
+       "start": 9.177,
+       "end": 9.809
+      },
+      {
+       "text": "of",
+       "start": 9.809,
+       "end": 10.019
+      },
+      {
+       "text": "birds",
+       "start": 10.019,
+       "end": 10.44
+      },
+      {
+       "text": "bound",
+       "start": 10.44,
+       "end": 10.861
+      },
+      {
+       "text": "along",
+       "start": 10.861,
+       "end": 11.282
+      },
+      {
+       "text": "an",
+       "start": 11.282,
+       "end": 11.493
+      },
+      {
+       "text": "ancient",
+       "start": 11.493,
+       "end": 12.054
+      },
+      {
+       "text": "flyway.",
+       "start": 12.054,
+       "end": 12.615
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "They will rest at wetlands strung like beads, breed in the north, and return when the light changes.",
+     "words": [
+      {
+       "text": "They",
+       "start": 12.865,
+       "end": 13.176
+      },
+      {
+       "text": "will",
+       "start": 13.176,
+       "end": 13.486
+      },
+      {
+       "text": "rest",
+       "start": 13.486,
+       "end": 13.797
+      },
+      {
+       "text": "at",
+       "start": 13.797,
+       "end": 13.983
+      },
+      {
+       "text": "wetlands",
+       "start": 13.983,
+       "end": 14.542
+      },
+      {
+       "text": "strung",
+       "start": 14.542,
+       "end": 14.977
+      },
+      {
+       "text": "like",
+       "start": 14.977,
+       "end": 15.287
+      },
+      {
+       "text": "beads,",
+       "start": 15.287,
+       "end": 15.722
+      },
+      {
+       "text": "breed",
+       "start": 15.722,
+       "end": 16.094
+      },
+      {
+       "text": "in",
+       "start": 16.094,
+       "end": 16.281
+      },
+      {
+       "text": "the",
+       "start": 16.281,
+       "end": 16.529
+      },
+      {
+       "text": "north,",
+       "start": 16.529,
+       "end": 16.964
+      },
+      {
+       "text": "and",
+       "start": 16.964,
+       "end": 17.212
+      },
+      {
+       "text": "return",
+       "start": 17.212,
+       "end": 17.647
+      },
+      {
+       "text": "when",
+       "start": 17.647,
+       "end": 17.957
+      },
+      {
+       "text": "the",
+       "start": 17.957,
+       "end": 18.206
+      },
+      {
+       "text": "light",
+       "start": 18.206,
+       "end": 18.578
+      },
+      {
+       "text": "changes.",
+       "start": 18.578,
+       "end": 19.137
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "North America has four great flyways — the Atlantic, Mississippi, Central and Pacific — and each bird follows one of these sky-roads.",
+     "words": [
+      {
+       "text": "North",
+       "start": 19.387,
+       "end": 19.815
+      },
+      {
+       "text": "America",
+       "start": 19.815,
+       "end": 20.386
+      },
+      {
+       "text": "has",
+       "start": 20.386,
+       "end": 20.671
+      },
+      {
+       "text": "four",
+       "start": 20.671,
+       "end": 21.028
+      },
+      {
+       "text": "great",
+       "start": 21.028,
+       "end": 21.456
+      },
+      {
+       "text": "flyways",
+       "start": 21.456,
+       "end": 22.026
+      },
+      {
+       "text": "—",
+       "start": 22.026,
+       "end": 22.169
+      },
+      {
+       "text": "the",
+       "start": 22.169,
+       "end": 22.454
+      },
+      {
+       "text": "Atlantic,",
+       "start": 22.454,
+       "end": 23.167
+      },
+      {
+       "text": "Mississippi,",
+       "start": 23.167,
+       "end": 24.095
+      },
+      {
+       "text": "Central",
+       "start": 24.095,
+       "end": 24.665
+      },
+      {
+       "text": "and",
+       "start": 24.665,
+       "end": 24.951
+      },
+      {
+       "text": "Pacific",
+       "start": 24.951,
+       "end": 25.521
+      },
+      {
+       "text": "—",
+       "start": 25.521,
+       "end": 25.664
+      },
+      {
+       "text": "and",
+       "start": 25.664,
+       "end": 25.949
+      },
+      {
+       "text": "each",
+       "start": 25.949,
+       "end": 26.306
+      },
+      {
+       "text": "bird",
+       "start": 26.306,
+       "end": 26.662
+      },
+      {
+       "text": "follows",
+       "start": 26.662,
+       "end": 27.233
+      },
+      {
+       "text": "one",
+       "start": 27.233,
+       "end": 27.518
+      },
+      {
+       "text": "of",
+       "start": 27.518,
+       "end": 27.732
+      },
+      {
+       "text": "these",
+       "start": 27.732,
+       "end": 28.16
+      },
+      {
+       "text": "sky-roads.",
+       "start": 28.16,
+       "end": 28.945
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "An old field below slowly turns to forest as they pass.",
+     "words": [
+      {
+       "text": "An",
+       "start": 29.195,
+       "end": 29.404
+      },
+      {
+       "text": "old",
+       "start": 29.404,
+       "end": 29.683
+      },
+      {
+       "text": "field",
+       "start": 29.683,
+       "end": 30.101
+      },
+      {
+       "text": "below",
+       "start": 30.101,
+       "end": 30.519
+      },
+      {
+       "text": "slowly",
+       "start": 30.519,
+       "end": 31.007
+      },
+      {
+       "text": "turns",
+       "start": 31.007,
+       "end": 31.426
+      },
+      {
+       "text": "to",
+       "start": 31.426,
+       "end": 31.635
+      },
+      {
+       "text": "forest",
+       "start": 31.635,
+       "end": 32.123
+      },
+      {
+       "text": "as",
+       "start": 32.123,
+       "end": 32.332
+      },
+      {
+       "text": "they",
+       "start": 32.332,
+       "end": 32.68
+      },
+      {
+       "text": "pass.",
+       "start": 32.68,
+       "end": 33.099
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Trace the journey: breeding habitat, stopover sites, wintering habitat.",
+     "words": [
+      {
+       "text": "Trace",
+       "start": 33.349,
+       "end": 33.743
+      },
+      {
+       "text": "the",
+       "start": 33.743,
+       "end": 34.006
+      },
+      {
+       "text": "journey:",
+       "start": 34.006,
+       "end": 34.598
+      },
+      {
+       "text": "breeding",
+       "start": 34.598,
+       "end": 35.19
+      },
+      {
+       "text": "habitat,",
+       "start": 35.19,
+       "end": 35.782
+      },
+      {
+       "text": "stopover",
+       "start": 35.782,
+       "end": 36.374
+      },
+      {
+       "text": "sites,",
+       "start": 36.374,
+       "end": 36.835
+      },
+      {
+       "text": "wintering",
+       "start": 36.835,
+       "end": 37.493
+      },
+      {
+       "text": "habitat.",
+       "start": 37.493,
+       "end": 38.085
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Then cut the chain with a road, and mend it with a corridor.",
+     "words": [
+      {
+       "text": "Then",
+       "start": 38.335,
+       "end": 38.628
+      },
+      {
+       "text": "cut",
+       "start": 38.628,
+       "end": 38.863
+      },
+      {
+       "text": "the",
+       "start": 38.863,
+       "end": 39.098
+      },
+      {
+       "text": "chain",
+       "start": 39.098,
+       "end": 39.451
+      },
+      {
+       "text": "with",
+       "start": 39.451,
+       "end": 39.745
+      },
+      {
+       "text": "a",
+       "start": 39.745,
+       "end": 39.862
+      },
+      {
+       "text": "road,",
+       "start": 39.862,
+       "end": 40.215
+      },
+      {
+       "text": "and",
+       "start": 40.215,
+       "end": 40.45
+      },
+      {
+       "text": "mend",
+       "start": 40.45,
+       "end": 40.744
+      },
+      {
+       "text": "it",
+       "start": 40.744,
+       "end": 40.92
+      },
+      {
+       "text": "with",
+       "start": 40.92,
+       "end": 41.214
+      },
+      {
+       "text": "a",
+       "start": 41.214,
+       "end": 41.331
+      },
+      {
+       "text": "corridor.",
+       "start": 41.331,
+       "end": 41.919
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "Your turn: which broken link would you mend first?",
+     "words": []
+    },
+    {
+     "chapter": "Recap",
+     "text": "Migration links breeding, stopover and wintering habitat along the four flyways: Atlantic, Mississippi, Central and Pacific.",
+     "words": [
+      {
+       "text": "Migration",
+       "start": 45.169,
+       "end": 45.874
+      },
+      {
+       "text": "links",
+       "start": 45.874,
+       "end": 46.296
+      },
+      {
+       "text": "breeding,",
+       "start": 46.296,
+       "end": 47.001
+      },
+      {
+       "text": "stopover",
+       "start": 47.001,
+       "end": 47.636
+      },
+      {
+       "text": "and",
+       "start": 47.636,
+       "end": 47.918
+      },
+      {
+       "text": "wintering",
+       "start": 47.918,
+       "end": 48.622
+      },
+      {
+       "text": "habitat",
+       "start": 48.622,
+       "end": 49.186
+      },
+      {
+       "text": "along",
+       "start": 49.186,
+       "end": 49.609
+      },
+      {
+       "text": "the",
+       "start": 49.609,
+       "end": 49.891
+      },
+      {
+       "text": "four",
+       "start": 49.891,
+       "end": 50.244
+      },
+      {
+       "text": "flyways:",
+       "start": 50.244,
+       "end": 50.878
+      },
+      {
+       "text": "Atlantic,",
+       "start": 50.878,
+       "end": 51.583
+      },
+      {
+       "text": "Mississippi,",
+       "start": 51.583,
+       "end": 52.499
+      },
+      {
+       "text": "Central",
+       "start": 52.499,
+       "end": 53.063
+      },
+      {
+       "text": "and",
+       "start": 53.063,
+       "end": 53.345
+      },
+      {
+       "text": "Pacific.",
+       "start": 53.345,
+       "end": 53.979
+      }
+     ]
+    },
+    {
+     "chapter": "Recap",
+     "text": "Fragmentation breaks the chain; corridors reconnect it.",
+     "words": [
+      {
+       "text": "Fragmentation",
+       "start": 54.229,
+       "end": 55.136
+      },
+      {
+       "text": "breaks",
+       "start": 55.136,
+       "end": 55.589
+      },
+      {
+       "text": "the",
+       "start": 55.589,
+       "end": 55.848
+      },
+      {
+       "text": "chain;",
+       "start": 55.848,
+       "end": 56.302
+      },
+      {
+       "text": "corridors",
+       "start": 56.302,
+       "end": 56.949
+      },
+      {
+       "text": "reconnect",
+       "start": 56.949,
+       "end": 57.597
+      },
+      {
+       "text": "it.",
+       "start": 57.597,
+       "end": 57.856
+      }
+     ]
+    },
+    {
+     "chapter": "Recap",
+     "text": "Succession slowly remakes habitat over years.",
+     "words": [
+      {
+       "text": "Succession",
+       "start": 58.106,
+       "end": 58.79
+      },
+      {
+       "text": "slowly",
+       "start": 58.79,
+       "end": 59.225
+      },
+      {
+       "text": "remakes",
+       "start": 59.225,
+       "end": 59.722
+      },
+      {
+       "text": "habitat",
+       "start": 59.722,
+       "end": 60.219
+      },
+      {
+       "text": "over",
+       "start": 60.219,
+       "end": 60.53
+      },
+      {
+       "text": "years.",
+       "start": 60.53,
+       "end": 60.965
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "wildlife-lesson-management",
+   "audio": "wildlife-lesson-management.opus",
+   "captions": "wildlife-lesson-management.vtt",
+   "transcript": "wildlife-lesson-management.transcript.txt",
+   "video": null,
+   "cardLoop": null,
+   "videoStatus": "still-needed",
+   "videoDurationSec": null,
+   "durationSec": 67.69,
+   "bytes": 256682,
+   "contentHash": "20008b6ccb3c5c83",
+   "blocks": [
+    {
+     "chapter": "Wonder",
+     "text": "Good wildlife work starts with a walk, a map and honest notes.",
+     "words": [
+      {
+       "text": "Good",
+       "start": 0.0,
+       "end": 0.337
+      },
+      {
+       "text": "wildlife",
+       "start": 0.337,
+       "end": 0.943
+      },
+      {
+       "text": "work",
+       "start": 0.943,
+       "end": 1.28
+      },
+      {
+       "text": "starts",
+       "start": 1.28,
+       "end": 1.752
+      },
+      {
+       "text": "with",
+       "start": 1.752,
+       "end": 2.089
+      },
+      {
+       "text": "a",
+       "start": 2.089,
+       "end": 2.224
+      },
+      {
+       "text": "walk,",
+       "start": 2.224,
+       "end": 2.628
+      },
+      {
+       "text": "a",
+       "start": 2.628,
+       "end": 2.763
+      },
+      {
+       "text": "map",
+       "start": 2.763,
+       "end": 3.032
+      },
+      {
+       "text": "and",
+       "start": 3.032,
+       "end": 3.302
+      },
+      {
+       "text": "honest",
+       "start": 3.302,
+       "end": 3.774
+      },
+      {
+       "text": "notes.",
+       "start": 3.774,
+       "end": 4.245
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "Before planting anything, what should they record?",
+     "words": []
+    },
+    {
+     "chapter": "Discover",
+     "text": "The landowner wants wildlife and a working farm, both.",
+     "words": [
+      {
+       "text": "The",
+       "start": 7.495,
+       "end": 7.742
+      },
+      {
+       "text": "landowner",
+       "start": 7.742,
+       "end": 8.359
+      },
+      {
+       "text": "wants",
+       "start": 8.359,
+       "end": 8.729
+      },
+      {
+       "text": "wildlife",
+       "start": 8.729,
+       "end": 9.284
+      },
+      {
+       "text": "and",
+       "start": 9.284,
+       "end": 9.531
+      },
+      {
+       "text": "a",
+       "start": 9.531,
+       "end": 9.654
+      },
+      {
+       "text": "working",
+       "start": 9.654,
+       "end": 10.147
+      },
+      {
+       "text": "farm,",
+       "start": 10.147,
+       "end": 10.517
+      },
+      {
+       "text": "both.",
+       "start": 10.517,
+       "end": 10.887
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "So first she walks: creek, brush line, wet corner.",
+     "words": [
+      {
+       "text": "So",
+       "start": 11.137,
+       "end": 11.339
+      },
+      {
+       "text": "first",
+       "start": 11.339,
+       "end": 11.743
+      },
+      {
+       "text": "she",
+       "start": 11.743,
+       "end": 12.013
+      },
+      {
+       "text": "walks:",
+       "start": 12.013,
+       "end": 12.484
+      },
+      {
+       "text": "creek,",
+       "start": 12.484,
+       "end": 12.956
+      },
+      {
+       "text": "brush",
+       "start": 12.956,
+       "end": 13.36
+      },
+      {
+       "text": "line,",
+       "start": 13.36,
+       "end": 13.764
+      },
+      {
+       "text": "wet",
+       "start": 13.764,
+       "end": 14.033
+      },
+      {
+       "text": "corner.",
+       "start": 14.033,
+       "end": 14.572
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Then she plants a buffer, watches what returns, and adjusts.",
+     "words": [
+      {
+       "text": "Then",
+       "start": 14.822,
+       "end": 15.118
+      },
+      {
+       "text": "she",
+       "start": 15.118,
+       "end": 15.354
+      },
+      {
+       "text": "plants",
+       "start": 15.354,
+       "end": 15.768
+      },
+      {
+       "text": "a",
+       "start": 15.768,
+       "end": 15.886
+      },
+      {
+       "text": "buffer,",
+       "start": 15.886,
+       "end": 16.359
+      },
+      {
+       "text": "watches",
+       "start": 16.359,
+       "end": 16.832
+      },
+      {
+       "text": "what",
+       "start": 16.832,
+       "end": 17.127
+      },
+      {
+       "text": "returns,",
+       "start": 17.127,
+       "end": 17.659
+      },
+      {
+       "text": "and",
+       "start": 17.659,
+       "end": 17.895
+      },
+      {
+       "text": "adjusts.",
+       "start": 17.895,
+       "end": 18.427
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Inventory, action, monitoring — the manager's loop.",
+     "words": [
+      {
+       "text": "Inventory,",
+       "start": 18.677,
+       "end": 19.359
+      },
+      {
+       "text": "action,",
+       "start": 19.359,
+       "end": 19.854
+      },
+      {
+       "text": "monitoring",
+       "start": 19.854,
+       "end": 20.536
+      },
+      {
+       "text": "—",
+       "start": 20.536,
+       "end": 20.66
+      },
+      {
+       "text": "the",
+       "start": 20.66,
+       "end": 20.907
+      },
+      {
+       "text": "manager's",
+       "start": 20.907,
+       "end": 21.527
+      },
+      {
+       "text": "loop.",
+       "start": 21.527,
+       "end": 21.899
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Follow the loop: inventory what exists, protect the best, restore what is missing, monitor results, and adapt the plan.",
+     "words": [
+      {
+       "text": "Follow",
+       "start": 22.149,
+       "end": 22.61
+      },
+      {
+       "text": "the",
+       "start": 22.61,
+       "end": 22.874
+      },
+      {
+       "text": "loop:",
+       "start": 22.874,
+       "end": 23.27
+      },
+      {
+       "text": "inventory",
+       "start": 23.27,
+       "end": 23.929
+      },
+      {
+       "text": "what",
+       "start": 23.929,
+       "end": 24.259
+      },
+      {
+       "text": "exists,",
+       "start": 24.259,
+       "end": 24.787
+      },
+      {
+       "text": "protect",
+       "start": 24.787,
+       "end": 25.315
+      },
+      {
+       "text": "the",
+       "start": 25.315,
+       "end": 25.578
+      },
+      {
+       "text": "best,",
+       "start": 25.578,
+       "end": 25.974
+      },
+      {
+       "text": "restore",
+       "start": 25.974,
+       "end": 26.502
+      },
+      {
+       "text": "what",
+       "start": 26.502,
+       "end": 26.832
+      },
+      {
+       "text": "is",
+       "start": 26.832,
+       "end": 27.029
+      },
+      {
+       "text": "missing,",
+       "start": 27.029,
+       "end": 27.623
+      },
+      {
+       "text": "monitor",
+       "start": 27.623,
+       "end": 28.151
+      },
+      {
+       "text": "results,",
+       "start": 28.151,
+       "end": 28.744
+      },
+      {
+       "text": "and",
+       "start": 28.744,
+       "end": 29.008
+      },
+      {
+       "text": "adapt",
+       "start": 29.008,
+       "end": 29.404
+      },
+      {
+       "text": "the",
+       "start": 29.404,
+       "end": 29.668
+      },
+      {
+       "text": "plan.",
+       "start": 29.668,
+       "end": 30.063
+      }
+     ]
+    },
+    {
+     "chapter": "Discover",
+     "text": "Some species need legal protection: under the Endangered Species Act, an endangered species is in danger of extinction now, while a threatened species is likely to become endangered in the foreseeable future — threatened is the earlier warning level.",
+     "words": [
+      {
+       "text": "Some",
+       "start": 30.313,
+       "end": 30.648
+      },
+      {
+       "text": "species",
+       "start": 30.648,
+       "end": 31.184
+      },
+      {
+       "text": "need",
+       "start": 31.184,
+       "end": 31.519
+      },
+      {
+       "text": "legal",
+       "start": 31.519,
+       "end": 31.921
+      },
+      {
+       "text": "protection:",
+       "start": 31.921,
+       "end": 32.724
+      },
+      {
+       "text": "under",
+       "start": 32.724,
+       "end": 33.126
+      },
+      {
+       "text": "the",
+       "start": 33.126,
+       "end": 33.394
+      },
+      {
+       "text": "Endangered",
+       "start": 33.394,
+       "end": 34.131
+      },
+      {
+       "text": "Species",
+       "start": 34.131,
+       "end": 34.667
+      },
+      {
+       "text": "Act,",
+       "start": 34.667,
+       "end": 35.002
+      },
+      {
+       "text": "an",
+       "start": 35.002,
+       "end": 35.202
+      },
+      {
+       "text": "endangered",
+       "start": 35.202,
+       "end": 35.939
+      },
+      {
+       "text": "species",
+       "start": 35.939,
+       "end": 36.475
+      },
+      {
+       "text": "is",
+       "start": 36.475,
+       "end": 36.676
+      },
+      {
+       "text": "in",
+       "start": 36.676,
+       "end": 36.877
+      },
+      {
+       "text": "danger",
+       "start": 36.877,
+       "end": 37.346
+      },
+      {
+       "text": "of",
+       "start": 37.346,
+       "end": 37.547
+      },
+      {
+       "text": "extinction",
+       "start": 37.547,
+       "end": 38.283
+      },
+      {
+       "text": "now,",
+       "start": 38.283,
+       "end": 38.618
+      },
+      {
+       "text": "while",
+       "start": 38.618,
+       "end": 39.02
+      },
+      {
+       "text": "a",
+       "start": 39.02,
+       "end": 39.154
+      },
+      {
+       "text": "threatened",
+       "start": 39.154,
+       "end": 39.891
+      },
+      {
+       "text": "species",
+       "start": 39.891,
+       "end": 40.427
+      },
+      {
+       "text": "is",
+       "start": 40.427,
+       "end": 40.627
+      },
+      {
+       "text": "likely",
+       "start": 40.627,
+       "end": 41.096
+      },
+      {
+       "text": "to",
+       "start": 41.096,
+       "end": 41.297
+      },
+      {
+       "text": "become",
+       "start": 41.297,
+       "end": 41.766
+      },
+      {
+       "text": "endangered",
+       "start": 41.766,
+       "end": 42.503
+      },
+      {
+       "text": "in",
+       "start": 42.503,
+       "end": 42.704
+      },
+      {
+       "text": "the",
+       "start": 42.704,
+       "end": 42.972
+      },
+      {
+       "text": "foreseeable",
+       "start": 42.972,
+       "end": 43.775
+      },
+      {
+       "text": "future",
+       "start": 43.775,
+       "end": 44.244
+      },
+      {
+       "text": "—",
+       "start": 44.244,
+       "end": 44.378
+      },
+      {
+       "text": "threatened",
+       "start": 44.378,
+       "end": 45.115
+      },
+      {
+       "text": "is",
+       "start": 45.115,
+       "end": 45.316
+      },
+      {
+       "text": "the",
+       "start": 45.316,
+       "end": 45.584
+      },
+      {
+       "text": "earlier",
+       "start": 45.584,
+       "end": 46.119
+      },
+      {
+       "text": "warning",
+       "start": 46.119,
+       "end": 46.655
+      },
+      {
+       "text": "level.",
+       "start": 46.655,
+       "end": 47.124
+      }
+     ]
+    },
+    {
+     "chapter": "Pause",
+     "text": "One change only — what helps its wildlife most?",
+     "words": []
+    },
+    {
+     "chapter": "Recap",
+     "text": "Inventory first, buffers guard streams, invasive means introduced and harmful, endangered means in danger of extinction now and threatened means likely to become endangered in the foreseeable future, and monitoring drives adaptive management.",
+     "words": [
+      {
+       "text": "Inventory",
+       "start": 50.374,
+       "end": 51.076
+      },
+      {
+       "text": "first,",
+       "start": 51.076,
+       "end": 51.568
+      },
+      {
+       "text": "buffers",
+       "start": 51.568,
+       "end": 52.13
+      },
+      {
+       "text": "guard",
+       "start": 52.13,
+       "end": 52.551
+      },
+      {
+       "text": "streams,",
+       "start": 52.551,
+       "end": 53.183
+      },
+      {
+       "text": "invasive",
+       "start": 53.183,
+       "end": 53.815
+      },
+      {
+       "text": "means",
+       "start": 53.815,
+       "end": 54.237
+      },
+      {
+       "text": "introduced",
+       "start": 54.237,
+       "end": 55.009
+      },
+      {
+       "text": "and",
+       "start": 55.009,
+       "end": 55.29
+      },
+      {
+       "text": "harmful,",
+       "start": 55.29,
+       "end": 55.922
+      },
+      {
+       "text": "endangered",
+       "start": 55.922,
+       "end": 56.695
+      },
+      {
+       "text": "means",
+       "start": 56.695,
+       "end": 57.116
+      },
+      {
+       "text": "in",
+       "start": 57.116,
+       "end": 57.327
+      },
+      {
+       "text": "danger",
+       "start": 57.327,
+       "end": 57.819
+      },
+      {
+       "text": "of",
+       "start": 57.819,
+       "end": 58.029
+      },
+      {
+       "text": "extinction",
+       "start": 58.029,
+       "end": 58.802
+      },
+      {
+       "text": "now",
+       "start": 58.802,
+       "end": 59.083
+      },
+      {
+       "text": "and",
+       "start": 59.083,
+       "end": 59.364
+      },
+      {
+       "text": "threatened",
+       "start": 59.364,
+       "end": 60.136
+      },
+      {
+       "text": "means",
+       "start": 60.136,
+       "end": 60.558
+      },
+      {
+       "text": "likely",
+       "start": 60.558,
+       "end": 61.049
+      },
+      {
+       "text": "to",
+       "start": 61.049,
+       "end": 61.26
+      },
+      {
+       "text": "become",
+       "start": 61.26,
+       "end": 61.752
+      },
+      {
+       "text": "endangered",
+       "start": 61.752,
+       "end": 62.524
+      },
+      {
+       "text": "in",
+       "start": 62.524,
+       "end": 62.735
+      },
+      {
+       "text": "the",
+       "start": 62.735,
+       "end": 63.016
+      },
+      {
+       "text": "foreseeable",
+       "start": 63.016,
+       "end": 63.859
+      },
+      {
+       "text": "future,",
+       "start": 63.859,
+       "end": 64.421
+      },
+      {
+       "text": "and",
+       "start": 64.421,
+       "end": 64.702
+      },
+      {
+       "text": "monitoring",
+       "start": 64.702,
+       "end": 65.474
+      },
+      {
+       "text": "drives",
+       "start": 65.474,
+       "end": 65.966
+      },
+      {
+       "text": "adaptive",
+       "start": 65.966,
+       "end": 66.598
+      },
+      {
+       "text": "management.",
+       "start": 66.598,
+       "end": 67.441
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

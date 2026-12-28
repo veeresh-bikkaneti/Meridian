@@ -41,7 +41,15 @@ import {
 } from "./progress.ts";
 import { NarrationController } from "./narration-controller.ts";
 import type { NarrationVoicePort } from "./voice-port.ts";
-import { WILDLIFE_MEDIA, WILDLIFE_FILMS_DELIVERED, WILDLIFE_FILMS_OWED } from "./media.ts";
+import {
+  WILDLIFE_MEDIA,
+  WILDLIFE_FILMS_DELIVERED,
+  WILDLIFE_FILMS_OWED,
+  WILDLIFE_NARRATION_DELIVERED,
+  isSameOriginPath,
+} from "./media.ts";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { WILDLIFE_LESSON_PROSE } from "../lesson-prose.ts";
 import { WILDLIFE_RECORDS } from "../items.ts";
 
@@ -260,12 +268,37 @@ describe("taught before tested, citations match, films honest", () => {
     assert.match(endangered.source!.url, /listing-and-classification/);
   });
 
-  it("films are honestly 0 of 7, owed not waived", () => {
-    assert.equal(WILDLIFE_FILMS_DELIVERED, 0);
-    assert.equal(WILDLIFE_FILMS_OWED, 7);
-    for (const media of Object.values(WILDLIFE_MEDIA)) {
-      assert.equal(media.film, "missing");
-      assert.equal(media.videoPath, null);
+  it("films are honestly 2 of 7, narration 7 of 7, owed not waived", () => {
+    assert.equal(WILDLIFE_FILMS_DELIVERED, 2);
+    assert.equal(WILDLIFE_FILMS_OWED, 5);
+    assert.equal(WILDLIFE_NARRATION_DELIVERED, 7);
+    const root = join(process.cwd(), "public");
+    for (const [slug, media] of Object.entries(WILDLIFE_MEDIA)) {
+      // Recorded narration, captions and transcript exist for every topic.
+      for (const path of [media.narrationPath, media.captionsVtt, media.transcript, media.manifest]) {
+        assert.ok(isSameOriginPath(path), path);
+        assert.ok(existsSync(join(root, path)), path);
+      }
+      assert.ok(statSync(join(root, media.narrationPath)).size > 10_000, slug);
+      assert.match(readFileSync(join(root, media.captionsVtt), "utf8"), /^WEBVTT/);
+      if (media.film === "present") {
+        assert.ok(media.videoPath && media.cardPath, slug);
+        assert.ok(statSync(join(root, media.videoPath)).size <= 1_160_000, slug);
+        assert.ok(statSync(join(root, media.cardPath)).size <= 160_000, slug);
+      } else {
+        assert.equal(media.videoPath, null, slug);
+        assert.equal(media.cardPath, null, slug);
+        assert.ok(!existsSync(join(root, `assets/wildlife/${slug}.mp4`)), slug);
+      }
+    }
+    const manifest = JSON.parse(
+      readFileSync(join(root, "assets/wildlife/manifest.json"), "utf8"),
+    ) as { voice: string; films: { slug: string; videoStatus: string; blocks: { words: unknown[] }[] }[] };
+    assert.equal(manifest.voice, "am_michael");
+    assert.equal(manifest.films.length, 7);
+    assert.equal(manifest.films.filter((f) => f.videoStatus === "present").length, 2);
+    for (const film of manifest.films) {
+      assert.ok(film.blocks.some((b) => b.words.length > 0), film.slug);
     }
   });
 });

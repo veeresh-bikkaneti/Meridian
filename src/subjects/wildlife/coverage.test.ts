@@ -40,7 +40,14 @@ describe("wildlife beta shape", () => {
     }
     for (const l of WILDLIFE_LESSONS) {
       assert.equal(l.educatorVerdict, "UNVERIFIED", l.id);
-      assert.equal(mediaForLesson(l.id).film, "missing", l.id);
+      const film = mediaForLesson(l.id).film;
+      assert.equal(
+        film,
+        l.id === "wildlife-lesson-habitat" || l.id === "wildlife-lesson-populations"
+          ? "present"
+          : "missing",
+        l.id,
+      );
     }
   });
 
