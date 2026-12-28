@@ -268,9 +268,9 @@ describe("taught before tested, citations match, films honest", () => {
     assert.match(endangered.source!.url, /listing-and-classification/);
   });
 
-  it("films are honestly 2 of 7, narration 7 of 7, owed not waived", () => {
-    assert.equal(WILDLIFE_FILMS_DELIVERED, 2);
-    assert.equal(WILDLIFE_FILMS_OWED, 5);
+  it("films are honestly 7 of 7 clips, narration 7 of 7, full-length owed not waived", () => {
+    assert.equal(WILDLIFE_FILMS_DELIVERED, 7);
+    assert.equal(WILDLIFE_FILMS_OWED, 0);
     assert.equal(WILDLIFE_NARRATION_DELIVERED, 7);
     const root = join(process.cwd(), "public");
     for (const [slug, media] of Object.entries(WILDLIFE_MEDIA)) {
@@ -296,7 +296,7 @@ describe("taught before tested, citations match, films honest", () => {
     ) as { voice: string; films: { slug: string; videoStatus: string; blocks: { words: unknown[] }[] }[] };
     assert.equal(manifest.voice, "am_michael");
     assert.equal(manifest.films.length, 7);
-    assert.equal(manifest.films.filter((f) => f.videoStatus === "present").length, 2);
+    assert.equal(manifest.films.filter((f) => f.videoStatus === "present").length, 7);
     for (const film of manifest.films) {
       assert.ok(film.blocks.some((b) => b.words.length > 0), film.slug);
     }

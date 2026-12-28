@@ -2,7 +2,7 @@
 
 ## Packet header
 
-- Station: Wildlife · Records: 70 · Lessons: 7 · Films: 2 of 7 clips wired (habitat 12 s, populations 15 s true-motion opening beats + silent 4 s card loops; **5 still missing — owed, not waived**, generation limit hit; clips are not the full 75–90 s Wonder/Discover/Try It films, so AC-3 incomplete; honest still-being-made note on missing topics, no fake player or slideshow)
+- Station: Wildlife · Records: 70 · Lessons: 7 · Films: 7 of 7 clips wired (12–15 s true-motion opening beats + silent 4 s card loops, all ≤1.16 MB / loops ≤160 KB, ffprobe + volumedetect verified audible, frames viewed, mouths closed, no text in frame; clips are not yet the full 75–90 s Wonder/Discover/Try It films, so AC-3 stays partial on length; no fake player or slideshow)
 - Packet content hash (sha256, records+lessons): `27d3b59c971bf738f5ad5acebba4c0bcd81588909a55d4a7fb5bbcde910bd182`
 - Record contentHash: sha256 of canonical record JSON (sorted keys, no spaces), excluding the hash field itself.
 - Reviewers: expert ____ · HS teacher ____ · Dates: ____ (signature fields blank — never forged)

@@ -9,12 +9,10 @@
  * rendered locally from the lesson prose, with WebVTT
  * captions, a transcript, and word timings for follow-along
  * highlighting in assets/wildlife/manifest.json. Films are
- * 2 of 7: habitat (12 s) and populations (15 s) true-motion
- * clips are wired below with silent 4 s card loops; the
- * other five topics hit the generation limit (6 videos per
- * request / model overloaded) and stay honestly MISSING —
- * no fake player, no slideshow passed off as a film, nothing
- * locked behind a film. The two clips are opening beats,
+ * 7 of 7: every topic has a true-motion clip (12-15 s) wired
+ * below with a silent 4 s card loop; no fake player, no
+ * slideshow passed off as a film, nothing locked behind a
+ * film. The clips are opening beats,
  * not the full 75–90 s Wonder/Discover/Try It films, so
  * AC-3 stays incomplete. The beta waiver covers educator
  * sign-off only, not films. Everything loads on tap only.
@@ -37,7 +35,12 @@ export interface LessonMedia {
 const MANIFEST = "assets/wildlife/manifest.json";
 const FILMS_PRESENT = new Set([
   "wildlife-lesson-habitat",
+  "wildlife-lesson-signs",
+  "wildlife-lesson-id",
+  "wildlife-lesson-food-webs",
   "wildlife-lesson-populations",
+  "wildlife-lesson-migration",
+  "wildlife-lesson-management",
 ]);
 
 function mediaFor(slug: string): LessonMedia {

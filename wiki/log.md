@@ -247,3 +247,12 @@ migration, management — generation hit the 6-video/request
 limit and model overload), full-length films for the two
 clipped topics, human educator sign-off. AC-3 incomplete,
 station stays dark, card In review.
+
+## 2026-12-28 — Wildlife films 7/7 clips (FW-11.4, PR #976)
+Generated the five missing true-motion lesson clips (signs, id,
+food-webs, migration, management; 14 s each, mouths closed, no
+text in frame), compressed to ≤1.16 MB with silent 4 s card loops
+≤160 KB, ffprobe + volumedetect verified audible, frames viewed.
+Manifest/media/test/packet/board updated in the same push.
+Clips are opening beats, not full 75-90 s films; AC-3 partial on
+length. Dark, released:false, educator UNVERIFIED.
