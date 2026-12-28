@@ -17,6 +17,7 @@ import { FIELD_PLAN_TOPICS } from "./curriculum/topics.ts";
 import { FIELD_PLAN_COVERAGE } from "./curriculum/coverage-map.ts";
 import { ORAL_SUBSTITUTE_LABEL } from "./curriculum/oral-label.ts";
 import { LessonStage } from "../../components/ui/envirothon-lesson-stage.tsx";
+import { PILOT_FILM_MEDIA } from "./film/pilot-media.ts";
 import type { LadderTier } from "../../game/envirothon/progression.ts";
 
 function topicAndTier(itemId: string) {
@@ -46,6 +47,7 @@ const config: SubjectCaseConfig = {
     return createElement(LessonStage, {
       key: item.id,
       topic,
+      filmMedia: PILOT_FILM_MEDIA[topic.slug ?? ""],
       topicId: found.topicId,
       tier: found.tier,
       answer,

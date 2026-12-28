@@ -11,7 +11,7 @@
  * question, and progress is neither read for dealing nor erased.
  */
 import { useState } from "react";
-import { LessonCard, type LessonTopic } from "./envirothon-lesson-card.tsx";
+import { LessonCard, type LessonFilmMedia, type LessonTopic } from "./envirothon-lesson-card.tsx";
 import { answerTier, finishLesson, loadProgress } from "../../game/envirothon/progress-port.ts";
 import { envirothonProgressPort } from "../../game/envirothon/progress-store.ts";
 import type { LadderTier, ProgressPort, TopicProgress } from "../../game/envirothon/progression.ts";
@@ -30,8 +30,10 @@ export function stagePhase(progress: TopicProgress): "lesson" | "question" {
 
 const btn = { minHeight: 44, minWidth: 44, padding: "8px 14px", borderRadius: 999 } as const;
 
-export function LessonStage({ topic, topicId, tier, answer, why, reduced, solved, onCorrect, onWrong, banner, expiredMessage, port }: {
+export function LessonStage({ topic, topicId, tier, answer, why, reduced, solved, onCorrect, onWrong, banner, expiredMessage, port, filmMedia }: {
   topic: LessonTopic;
+  /** Produced film for this topic, when one exists (pilot topics). */
+  filmMedia?: LessonFilmMedia;
   topicId: string;
   tier: LadderTier;
   answer: StageAnswer;
@@ -61,7 +63,7 @@ export function LessonStage({ topic, topicId, tier, answer, why, reduced, solved
   if (phase === "lesson") {
     return (
       <div style={{ textAlign: "left" }}>
-        <LessonCard topic={topic} tier={tier} reduced={reduced} banner={banner} />
+        <LessonCard topic={topic} tier={tier} reduced={reduced} banner={banner} filmMedia={filmMedia} />
         <button
           type="button"
           style={{ ...btn, marginTop: 12 }}

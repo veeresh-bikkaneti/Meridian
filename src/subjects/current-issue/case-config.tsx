@@ -24,6 +24,7 @@ import {
   dealItems,
 } from "./curriculum/expiry.ts";
 import { LessonStage } from "../../components/ui/envirothon-lesson-stage.tsx";
+import { PILOT_FILM_MEDIA } from "./film/pilot-media.ts";
 
 function topicAndTier(itemId: string) {
   const record = CURRENT_ISSUE_RECORDS.find((r) => r.id === itemId);
@@ -71,6 +72,7 @@ const config: SubjectCaseConfig = {
     return createElement(LessonStage, {
       key: item.id,
       topic,
+      filmMedia: PILOT_FILM_MEDIA[topic.slug ?? ""],
       topicId: found.topicId,
       tier: found.tier,
       answer,

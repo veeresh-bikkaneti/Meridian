@@ -4,12 +4,11 @@
  * area the stations may not import across):
  * what the lesson covers, the story steps with a token that moves
  * along the path as steps advance, click-to-play on-device
- * narration with pause/stop, the coming-soon film script, and
- * guided practice. Reduced motion: static steps, same captions,
- * manual controls, no auto-advance. Controls are at least 44px;
- * text carries every fact. The film itself and recorded narration
- * are still owed — the card labels the script as coming soon and
- * never claims a film is playing.
+ * narration with pause/stop, the lesson film when one is produced
+ * (captions on, block-level follow-along highlighting; otherwise
+ * the coming-soon script), and guided practice. Reduced motion:
+ * static steps, same captions, manual controls, no auto-advance.
+ * Controls are at least 44px; text carries every fact.
  */
 import { useEffect, useRef, useState } from "react";
 import type { LadderTier } from "../../game/envirothon/progression.ts";
@@ -20,8 +19,17 @@ import {
   type NarratorPort,
 } from "../../game/envirothon/narrator.ts";
 
+/** A produced lesson film: video, captions, measured block timings. */
+export interface LessonFilmMedia {
+  videoUrl: string;
+  captionsUrl: string;
+  /** Measured narration blocks; highlighting is block-level only. */
+  blocks: { start: number; end: number }[];
+}
+
 /** The lesson shape both stations' topic sidecars already carry. */
 export interface LessonTopic {
+  slug?: string;
   title: string;
   covers: { concept: string; label: string }[];
   story: string;
@@ -37,7 +45,7 @@ export interface LessonTopic {
 const STEP_MS = 1800;
 const btn = { minHeight: 44, minWidth: 44, padding: "8px 14px", borderRadius: 999 } as const;
 
-export function LessonCard({ topic, tier, reduced, banner, narrator }: {
+export function LessonCard({ topic, tier, reduced, banner, narrator, filmMedia }: {
   topic: LessonTopic;
   tier: LadderTier;
   reduced: boolean;
@@ -45,6 +53,8 @@ export function LessonCard({ topic, tier, reduced, banner, narrator }: {
   banner?: string;
   /** Injected in tests; defaults to the on-device narrator. */
   narrator?: NarratorPort | null;
+  /** Produced film for this topic, when one exists (pilot topics). */
+  filmMedia?: LessonFilmMedia;
 }) {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -142,10 +152,28 @@ export function LessonCard({ topic, tier, reduced, banner, narrator }: {
         <button type="button" style={btn} onClick={() => { setStep(0); setPlaying(false); }}>Replay</button>
       </div>
       <p>{topic.recap}</p>
-      <p>
-        <strong>Film coming soon — the script:</strong> Wonder — {topic.film.hook}{" "}
-        Discover — {topic.film.discover} Try It — {topic.film.tryIt}
-      </p>
+      {filmMedia ? (
+        <video
+          controls
+          playsInline
+          preload="none"
+          src={filmMedia.videoUrl}
+          aria-label={`Lesson film: ${topic.title}`}
+          style={{ width: "100%", maxWidth: 640, borderRadius: 12 }}
+          onTimeUpdate={(e) => {
+            const t = e.currentTarget.currentTime;
+            setBlock(filmMedia.blocks.findIndex((b) => t >= b.start && t < b.end));
+          }}
+          onEnded={() => setBlock(-1)}
+        >
+          <track kind="captions" src={filmMedia.captionsUrl} srcLang="en" label="English" default />
+        </video>
+      ) : (
+        <p>
+          <strong>Film coming soon — the script:</strong> Wonder — {topic.film.hook}{" "}
+          Discover — {topic.film.discover} Try It — {topic.film.tryIt}
+        </p>
+      )}
       <button type="button" style={btn} onClick={() => setShowAnswer(!showAnswer)}>
         {showAnswer ? "Hide practice answer" : "Show practice answer"}
       </button>
