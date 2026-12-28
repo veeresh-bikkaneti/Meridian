@@ -55,3 +55,40 @@ export function currentIssueAvailable(now: Date = new Date()): boolean {
 export function gatedItems<T>(items: readonly T[], now: Date = new Date()): T[] {
   return currentIssueAvailable(now) ? [...items] : [];
 }
+
+/**
+ * The expired sentinel: one placeholder item dealt instead of any
+ * question, so the shell renders the stage (which shows
+ * EXPIRED_MESSAGE) instead of its empty-band line. The placeholder
+ * answer exists only so the shell's item+answer check passes; the
+ * stage never renders it. Saved progress is untouched.
+ */
+export const EXPIRED_ITEM_ID = "current-issue:expired";
+
+export function expiredSentinel(group: "7-10" | "10-18" | "18+") {
+  return {
+    id: EXPIRED_ITEM_ID,
+    group,
+    objective: "Station updating",
+    standard: "UNVERIFIED" as const,
+    why: EXPIRED_MESSAGE,
+    buildsOn: [] as string[],
+    useElsewhere: [] as string[],
+  };
+}
+
+export const EXPIRED_ANSWER = {
+  prompt: EXPIRED_MESSAGE,
+  choices: [EXPIRED_MESSAGE],
+  correct: EXPIRED_MESSAGE,
+  derivation: EXPIRED_MESSAGE,
+};
+
+/** Deal questions while verified; deal only the sentinel once expired. */
+export function dealItems<T extends { group: "7-10" | "10-18" | "18+" }>(
+  items: readonly T[],
+  group: "7-10" | "10-18" | "18+",
+  now: Date = new Date(),
+): (T | ReturnType<typeof expiredSentinel>)[] {
+  return currentIssueAvailable(now) ? [...items] : [expiredSentinel(group)];
+}
