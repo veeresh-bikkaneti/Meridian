@@ -236,3 +236,11 @@ unclear, narration/panel/ear owed, hero pending Muse quota.
 ## [2026-12-28] update | Soil canonical progress alignment
 
 Rock canonical ruling cure on #975: platform progress store now persists unified {topics:{"<station>:<slug>":progress}} for all stations, legacy flat shape reads and migrates non-destructively on next write, field-plan added to the topic-id validator; narration canonical module unchanged. Dark, released:false.
+
+## [2026-12-28] update | Soil texture 3D HD media verified
+
+Rock media ticket: texture-feel insert replaced with Pixar-style 3D HD
+20s 1280x720 H.264+AAC film + 4s silent HD card loop, exact-duplicate
+formation-horizons-card-loop-cut1 removed (zero references); builder
+ffprobe/captions/wiring verified, shipped dark on #975, manifest
+pending panel + owner eye/ear. (source: raw/envirothon-soil/soil-beta-snapshot.md)

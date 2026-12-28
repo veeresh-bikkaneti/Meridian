@@ -5,3 +5,4 @@ Round2 cure: quiz blocked until lesson (quizGate), pool-capped streak makes Mast
 Cut4: pilot defect segments re-rendered clean (rain/roots + water-travel), 79s preview, narration/captions unchanged; panel FAIL (compression smear at size cap, letter-band mapping, caption reading speed), human ear owed; manifest pending, dark.
 Cut5: pilot rebuilt from raw segments, 89s/2.98MB under owner-raised ~3MB cap, letter-band teaching beat inserted, captions phrase-split; 6-topic queue staged; panel + human ear owed; manifest pending, dark.
 Canonical ruling cure 2026-12-28: unified {topics} progress shape + legacy migration + field-plan validator; narration unchanged; dark.
+Rock media ticket 2026-12-28: texture-feel 20s Pixar 3D HD 1280x720 insert + 4s HD card loop verified (ffprobe/captions/wiring, zero duplicate refs); duplicate formation card-loop-cut1 removed; manifest pending, dark.

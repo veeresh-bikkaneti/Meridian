@@ -5289,7 +5289,7 @@
       "ownsNote": null,
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "Dark UNVERIFIED beta waiver 2026-12-27; pilot cut5 89.3s preview wired (panel FAIL preview-only: masonry bedrock, side-column letters), texture-feel 20s insert preview wired, texture Wan B-roll seg4-5 preview pushed (not finished film), 5 topic films pending panel+ear; superseded cuts 1-4 removed; owner flip word + validator change before any flip.",
+      "gate": "Dark UNVERIFIED beta waiver 2026-12-27; pilot cut5 89.3s preview wired (panel FAIL preview-only: masonry bedrock, side-column letters), texture-feel 20s Pixar 3D HD insert (1280x720) + 4s HD card loop wired, duplicate formation card-loop-cut1 removed, 5 topic films pending panel+ear; superseded cuts 1-4 removed; owner flip word + validator change before any flip.",
       "prs": [
         {
           "number": 975,

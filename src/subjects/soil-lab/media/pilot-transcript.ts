@@ -21,7 +21,8 @@ export const PILOT_SEGMENT = {
 } as const;
 
 /** Texture-feel insert lines — must match the shipped WebVTT word
- * for word. 20s code-cartoon science insert, labelled a preview;
+ * for word. 20s Pixar-style 3D HD insert (1280x720, rock media
+ * ticket 2026-12-28) + 4s HD card loop, labelled a preview;
  * the full 75-90s film stays pending. */
 export const TEXTURE_SEGMENT_LINES = [
   { speaker: "CHILD", text: "Can your fingers read soil like a book?" },
