@@ -1,0 +1,540 @@
+{
+ "slug": "healthy-soil",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 36.2,
+ "timingMethod": "block-measured, word-interpolated",
+ "blocks": [
+  {
+   "text": "Maya squeezed a handful of garden soil and it held together like a soft cookie, then broke into crumbs. Farmer Jo smiled and said that crumbly feel was a clue the soil was healthy. Together they dug a little deeper to see how far the roots could travel.",
+   "start": 0,
+   "end": 15.64,
+   "words": [
+    {
+     "text": "Maya",
+     "start": 0,
+     "end": 0.308
+    },
+    {
+     "text": "squeezed",
+     "start": 0.308,
+     "end": 0.862
+    },
+    {
+     "text": "a",
+     "start": 0.862,
+     "end": 0.985
+    },
+    {
+     "text": "handful",
+     "start": 0.985,
+     "end": 1.478
+    },
+    {
+     "text": "of",
+     "start": 1.478,
+     "end": 1.663
+    },
+    {
+     "text": "garden",
+     "start": 1.663,
+     "end": 2.094
+    },
+    {
+     "text": "soil",
+     "start": 2.094,
+     "end": 2.401
+    },
+    {
+     "text": "and",
+     "start": 2.401,
+     "end": 2.648
+    },
+    {
+     "text": "it",
+     "start": 2.648,
+     "end": 2.832
+    },
+    {
+     "text": "held",
+     "start": 2.832,
+     "end": 3.14
+    },
+    {
+     "text": "together",
+     "start": 3.14,
+     "end": 3.694
+    },
+    {
+     "text": "like",
+     "start": 3.694,
+     "end": 4.002
+    },
+    {
+     "text": "a",
+     "start": 4.002,
+     "end": 4.126
+    },
+    {
+     "text": "soft",
+     "start": 4.126,
+     "end": 4.433
+    },
+    {
+     "text": "cookie,",
+     "start": 4.433,
+     "end": 4.926
+    },
+    {
+     "text": "then",
+     "start": 4.926,
+     "end": 5.234
+    },
+    {
+     "text": "broke",
+     "start": 5.234,
+     "end": 5.603
+    },
+    {
+     "text": "into",
+     "start": 5.603,
+     "end": 5.911
+    },
+    {
+     "text": "crumbs.",
+     "start": 5.911,
+     "end": 6.404
+    },
+    {
+     "text": "Farmer",
+     "start": 6.404,
+     "end": 6.835
+    },
+    {
+     "text": "Jo",
+     "start": 6.835,
+     "end": 7.02
+    },
+    {
+     "text": "smiled",
+     "start": 7.02,
+     "end": 7.451
+    },
+    {
+     "text": "and",
+     "start": 7.451,
+     "end": 7.697
+    },
+    {
+     "text": "said",
+     "start": 7.697,
+     "end": 8.005
+    },
+    {
+     "text": "that",
+     "start": 8.005,
+     "end": 8.313
+    },
+    {
+     "text": "crumbly",
+     "start": 8.313,
+     "end": 8.805
+    },
+    {
+     "text": "feel",
+     "start": 8.805,
+     "end": 9.113
+    },
+    {
+     "text": "was",
+     "start": 9.113,
+     "end": 9.359
+    },
+    {
+     "text": "a",
+     "start": 9.359,
+     "end": 9.483
+    },
+    {
+     "text": "clue",
+     "start": 9.483,
+     "end": 9.79
+    },
+    {
+     "text": "the",
+     "start": 9.79,
+     "end": 10.037
+    },
+    {
+     "text": "soil",
+     "start": 10.037,
+     "end": 10.345
+    },
+    {
+     "text": "was",
+     "start": 10.345,
+     "end": 10.591
+    },
+    {
+     "text": "healthy.",
+     "start": 10.591,
+     "end": 11.145
+    },
+    {
+     "text": "Together",
+     "start": 11.145,
+     "end": 11.699
+    },
+    {
+     "text": "they",
+     "start": 11.699,
+     "end": 12.007
+    },
+    {
+     "text": "dug",
+     "start": 12.007,
+     "end": 12.253
+    },
+    {
+     "text": "a",
+     "start": 12.253,
+     "end": 12.377
+    },
+    {
+     "text": "little",
+     "start": 12.377,
+     "end": 12.808
+    },
+    {
+     "text": "deeper",
+     "start": 12.808,
+     "end": 13.239
+    },
+    {
+     "text": "to",
+     "start": 13.239,
+     "end": 13.423
+    },
+    {
+     "text": "see",
+     "start": 13.423,
+     "end": 13.67
+    },
+    {
+     "text": "how",
+     "start": 13.67,
+     "end": 13.916
+    },
+    {
+     "text": "far",
+     "start": 13.916,
+     "end": 14.162
+    },
+    {
+     "text": "the",
+     "start": 14.162,
+     "end": 14.409
+    },
+    {
+     "text": "roots",
+     "start": 14.409,
+     "end": 14.778
+    },
+    {
+     "text": "could",
+     "start": 14.778,
+     "end": 15.147
+    },
+    {
+     "text": "travel.",
+     "start": 15.147,
+     "end": 15.64
+    }
+   ]
+  },
+  {
+   "text": "Squeeze moist soil gently in your hand, then poke it with a finger. Healthy soil forms a soft ball that crumbles apart instead of staying hard or falling to dust.",
+   "start": 16.04,
+   "end": 26.8,
+   "words": [
+    {
+     "text": "Squeeze",
+     "start": 16.04,
+     "end": 16.568
+    },
+    {
+     "text": "moist",
+     "start": 16.568,
+     "end": 16.964
+    },
+    {
+     "text": "soil",
+     "start": 16.964,
+     "end": 17.294
+    },
+    {
+     "text": "gently",
+     "start": 17.294,
+     "end": 17.756
+    },
+    {
+     "text": "in",
+     "start": 17.756,
+     "end": 17.954
+    },
+    {
+     "text": "your",
+     "start": 17.954,
+     "end": 18.284
+    },
+    {
+     "text": "hand,",
+     "start": 18.284,
+     "end": 18.68
+    },
+    {
+     "text": "then",
+     "start": 18.68,
+     "end": 19.011
+    },
+    {
+     "text": "poke",
+     "start": 19.011,
+     "end": 19.341
+    },
+    {
+     "text": "it",
+     "start": 19.341,
+     "end": 19.539
+    },
+    {
+     "text": "with",
+     "start": 19.539,
+     "end": 19.869
+    },
+    {
+     "text": "a",
+     "start": 19.869,
+     "end": 20.001
+    },
+    {
+     "text": "finger.",
+     "start": 20.001,
+     "end": 20.529
+    },
+    {
+     "text": "Healthy",
+     "start": 20.529,
+     "end": 21.057
+    },
+    {
+     "text": "soil",
+     "start": 21.057,
+     "end": 21.387
+    },
+    {
+     "text": "forms",
+     "start": 21.387,
+     "end": 21.783
+    },
+    {
+     "text": "a",
+     "start": 21.783,
+     "end": 21.915
+    },
+    {
+     "text": "soft",
+     "start": 21.915,
+     "end": 22.245
+    },
+    {
+     "text": "ball",
+     "start": 22.245,
+     "end": 22.575
+    },
+    {
+     "text": "that",
+     "start": 22.575,
+     "end": 22.905
+    },
+    {
+     "text": "crumbles",
+     "start": 22.905,
+     "end": 23.499
+    },
+    {
+     "text": "apart",
+     "start": 23.499,
+     "end": 23.895
+    },
+    {
+     "text": "instead",
+     "start": 23.895,
+     "end": 24.424
+    },
+    {
+     "text": "of",
+     "start": 24.424,
+     "end": 24.622
+    },
+    {
+     "text": "staying",
+     "start": 24.622,
+     "end": 25.15
+    },
+    {
+     "text": "hard",
+     "start": 25.15,
+     "end": 25.48
+    },
+    {
+     "text": "or",
+     "start": 25.48,
+     "end": 25.678
+    },
+    {
+     "text": "falling",
+     "start": 25.678,
+     "end": 26.206
+    },
+    {
+     "text": "to",
+     "start": 26.206,
+     "end": 26.404
+    },
+    {
+     "text": "dust.",
+     "start": 26.404,
+     "end": 26.8
+    }
+   ]
+  },
+  {
+   "text": "Healthy soil is crumbly, dark, and full of tiny air and water spaces. Roots can push through it easily to find food and drink.",
+   "start": 27.2,
+   "end": 36.2,
+   "words": [
+    {
+     "text": "Healthy",
+     "start": 27.2,
+     "end": 27.767
+    },
+    {
+     "text": "soil",
+     "start": 27.767,
+     "end": 28.121
+    },
+    {
+     "text": "is",
+     "start": 28.121,
+     "end": 28.334
+    },
+    {
+     "text": "crumbly,",
+     "start": 28.334,
+     "end": 28.972
+    },
+    {
+     "text": "dark,",
+     "start": 28.972,
+     "end": 29.397
+    },
+    {
+     "text": "and",
+     "start": 29.397,
+     "end": 29.68
+    },
+    {
+     "text": "full",
+     "start": 29.68,
+     "end": 30.035
+    },
+    {
+     "text": "of",
+     "start": 30.035,
+     "end": 30.247
+    },
+    {
+     "text": "tiny",
+     "start": 30.247,
+     "end": 30.602
+    },
+    {
+     "text": "air",
+     "start": 30.602,
+     "end": 30.885
+    },
+    {
+     "text": "and",
+     "start": 30.885,
+     "end": 31.169
+    },
+    {
+     "text": "water",
+     "start": 31.169,
+     "end": 31.594
+    },
+    {
+     "text": "spaces.",
+     "start": 31.594,
+     "end": 32.161
+    },
+    {
+     "text": "Roots",
+     "start": 32.161,
+     "end": 32.586
+    },
+    {
+     "text": "can",
+     "start": 32.586,
+     "end": 32.869
+    },
+    {
+     "text": "push",
+     "start": 32.869,
+     "end": 33.224
+    },
+    {
+     "text": "through",
+     "start": 33.224,
+     "end": 33.791
+    },
+    {
+     "text": "it",
+     "start": 33.791,
+     "end": 34.003
+    },
+    {
+     "text": "easily",
+     "start": 34.003,
+     "end": 34.499
+    },
+    {
+     "text": "to",
+     "start": 34.499,
+     "end": 34.712
+    },
+    {
+     "text": "find",
+     "start": 34.712,
+     "end": 35.066
+    },
+    {
+     "text": "food",
+     "start": 35.066,
+     "end": 35.42
+    },
+    {
+     "text": "and",
+     "start": 35.42,
+     "end": 35.704
+    },
+    {
+     "text": "drink.",
+     "start": 35.704,
+     "end": 36.2
+    }
+   ]
+  }
+ ]
+}
