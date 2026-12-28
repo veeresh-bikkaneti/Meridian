@@ -63,3 +63,12 @@ Each: keyframe first (same cast, mouths closed), 5 segments above,
 narration lines FILM-SCRIPTS.md in order, letter/term teaching
 before recap, captions phrase-split word-for-word, <=3MB narrated
 + <=160KB card loop, panel + human ear before manifest ready.
+
+## Texture-feel Wan B-roll seg4-5 (2026-12-28, preview only)
+
+`public/media/soil/texture-feel-broll-seg4-wan.mp4` +
+`texture-feel-broll-seg5-wan.mp4` — Wan 2.2 B-roll, 3.375s each,
+832x480, mouths closed, true motion. Labelled B-roll preview, NOT a
+finished film: ribbon/triangle/jars not clearly visible, seg5 ribbon
+reads as clod. Narration, captions, panel, human ear still owed;
+hero moments pending Muse quota. Dark, released:false, UNVERIFIED.

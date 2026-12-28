@@ -225,3 +225,10 @@ manifest pending panel + owner eye/ear, cut5 letter side-column and
 masonry bedrock defects still open, Muse video weekly limit blocked
 regeneration. (source: raw/envirothon-soil/soil-beta-snapshot.md)
 - 2026-12-28 — Formation-horizons pilot re-voiced female (owner correction: character is female, blend voice to female): one natural US female voice matching the soil scientist, captions/word timings re-timed, mp4 audio re-muxed, shipped dark on #975; manifest pending, quota-blocked regeneration defects still open.
+
+## [2026-12-28] update | Soil texture Wan B-roll seg4-5 pushed
+
+Texture-feel Wan seg4-5 B-roll preview (3.375s each, mouths closed)
+shipped dark on #975 labelled B-roll, not finished film; ribbon
+unclear, narration/panel/ear owed, hero pending Muse quota.
+(source: raw/envirothon-soil/soil-beta-snapshot.md)
