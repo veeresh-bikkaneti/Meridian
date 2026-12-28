@@ -19,6 +19,7 @@ import { FOREST_LESSON_MEDIA } from "../media/lesson-media.ts";
 import { FOREST_CRUISER_RECORDS } from "../items.ts";
 import { clueSceneFor } from "../scenes.ts";
 import { ForestFilm } from "../film/ForestFilm.tsx";
+import { FOREST_TOPIC_PLATES } from "../film/topic-plates.ts";
 import { ClinometerStage } from "../stage/ClinometerStage.tsx";
 import { expandSpoken, sentences } from "./narration.ts";
 import { cancelLessonSpeech, speakLessonSentences, type LessonSpeechHandle } from "../../../platform/audio/lesson-speech.ts";
@@ -140,6 +141,10 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
       </div>
       {!topicUnlocked(topicIdx) && <p>Master the topic before this one to open this part of the walk. Pick an open topic above.</p>}
       <h2>🌲 {lesson.title}</h2>
+      {FOREST_TOPIC_PLATES[lesson.id] && (
+        <img src={FOREST_TOPIC_PLATES[lesson.id]!.src} alt={FOREST_TOPIC_PLATES[lesson.id]!.alt}
+          width={800} height={450} loading="lazy" />
+      )}
       <h3>What this lesson covers</h3>
       <ul>{prose.checklist.map((c) => <li key={c}>✅ {c}</li>)}</ul>
       <div className="forest-narration">

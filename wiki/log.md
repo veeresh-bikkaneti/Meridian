@@ -177,3 +177,4 @@ Meet-the-forest keyframe (Maya + Ranger Fern, mouths closed), one
 natural US male narrator audio, captions word-for-word and word-timing
 manifest shipped dark on #977; true-motion film still pending (Muse
 video weekly limit), manifest pending panel + owner eye/ear.
+- 2026-12-28 — [[envirothon-forest]] media round on draft PR #977: 7 storybook 3D topic plates, draft captions + transcripts for 7 lesson films; films and recorded narration still missing, no waiver claimed, still dark.

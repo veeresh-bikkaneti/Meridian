@@ -1,0 +1,10 @@
+# opera/envirothon-forest-beta — FW-11.3 Forest beta (PR #977, draft, dark)
+
+- 70 records, 7 teach-first lessons, released: false everywhere.
+- Media round: 7 storybook 3D topic plates wired into the lesson walk;
+  film scripts, draft captions and transcripts committed for all 7 topics.
+- Still open: true-motion lesson films + recorded narration (no waiver
+  claimed), 70 per-question plates still flat, outer-question gating
+  with integrator FW-11.7.
+- Next: third-party re-review on the exact head; no merge, no flip
+  without the owner's word.

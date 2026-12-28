@@ -5,7 +5,8 @@
 - Beta waiver: Veeresh waived real human educator sign-off for the full beta on 2026-12-27. Human reviewers: waived for beta; pending later human review. No signature is claimed.
 - VERIFIED here means background verification against official sources under the owner's beta waiver, not human sign-off.
 - Station and every record: released: false. Standard: UNVERIFIED (no verified standard code).
-- Films: scripts and storyboards written for all 7 topics; no true-motion film produced yet, film field absent. Open for integrator/owner.
+- Films: scripts, storyboards, draft WebVTT captions and transcripts committed for all 7 topics (film/captions/, film/TRANSCRIPTS.md, film/film-package.ts); no true-motion film or recorded narration produced yet, film field absent, no waiver claimed. Open for integrator/owner.
+- Topic plates: one storybook 3D plate per lesson (film/topic-plates/, 800×450, each under 80 KB, answer-blind alt). The 70 per-question plates remain flat illustration — still open.
 - ID/measurement ×2 subset: 40 records (listed at the end).
 
 
