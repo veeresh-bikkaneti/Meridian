@@ -59,10 +59,28 @@ describe("water packet and schema v1", () => {
     const total = steps.reduce((n, s) => n + s.questionIds.length, 0);
     assert.equal(total, 70);
   });
-  it("seven film slots, honest unavailable fallback", () => {
+  it("seven film slots, honest unavailable fallback, narration pushed", () => {
     assert.equal(WATER_FILM_SLOTS.length, 7);
     assert.equal(new Set(WATER_FILM_SLOTS.map((f) => f.slug)).size, 7);
     assert.ok(WATER_FILM_SLOTS.every((f) => f.status === "unavailable"));
+    for (const slot of WATER_FILM_SLOTS) {
+      assert.equal(slot.narration.status, "ready");
+      assert.equal(slot.narration.audio, `assets/water/${slot.slug}.opus`);
+      assert.equal(slot.narration.captions, `assets/water/${slot.slug}.vtt`);
+      const opus = readFileSync(join(here, "..", "..", "..", "public", slot.narration.audio));
+      assert.ok(opus.length > 10_000 && opus.length <= 1_160_000, slot.slug);
+      const vtt = readFileSync(join(here, "..", "..", "..", "public", slot.narration.captions), "utf8");
+      assert.ok(vtt.startsWith("WEBVTT") && vtt.includes("-->"), slot.slug);
+    }
+    const manifest = JSON.parse(readFileSync(
+      join(here, "..", "..", "..", "public", "assets", "water", "manifest.json"), "utf8"));
+    assert.equal(manifest.accent, "en-US");
+    assert.equal(manifest.films.length, 7);
+    for (const film of manifest.films) {
+      assert.equal(film.video, null);
+      assert.ok(film.blocks.length > 0);
+      assert.ok(film.blocks.every((b: { words: unknown[] }) => b.words.length > 0));
+    }
   });
 });
 

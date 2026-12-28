@@ -203,3 +203,14 @@ picture and packet. All 7 films still owed, honest fallback kept;
 owner OK needed to merge the dark beta with films owed. Dark
 UNVERIFIED, re-review requested.
 (source: src/subjects/water-watershed/EDUCATOR-PACKET.md)
+
+## [2026-12-28] update | Envirothon Water narration pushed (FW-11.2)
+
+PR 979: 7 narration opus files (natural-tone US male narrator
+voiceover over mouths-closed characters; casting conflict with the
+locked Dr. Mara female / Kai youth voices recorded on the PR),
+speaker-labelled WebVTT captions, transcripts and word-timing
+manifest pushed to public/assets/water/. True-motion films still
+owed for all 7 slugs; slots stay honest unavailable, dark
+UNVERIFIED, released false.
+(source: src/subjects/water-watershed/film/SCRIPTS.md)

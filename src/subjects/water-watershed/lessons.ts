@@ -554,10 +554,24 @@ export const WATER_LESSON_RECORDS: Lesson[] = WATER_LESSONS.map((l) => ({
   guidedPractice: l.guidedPractice, source: l.source, educatorVerdict: l.educatorVerdict,
 }));
 
-/** Film slot per lesson: script exists, motion film owed — never a slideshow stand-in. */
+/**
+ * Film slot per lesson: narration audio, captions and transcript are
+ * pushed (public/assets/water/, manifest.json there carries word
+ * timings for synced highlighting); the true-motion film itself is
+ * still owed — never a slideshow stand-in. Narrator is a natural-tone
+ * US male voiceover per owner spec; Dr. Mara and Kai stay mouths
+ * closed on screen, so no voice is matched to a speaking mouth.
+ */
 export const WATER_FILM_SLOTS = WATER_LESSONS.map((l) => ({
   lessonId: l.id, slug: l.filmSlug, status: "unavailable" as const,
   fallback: "illustrated-lesson" as const,
+  narration: {
+    status: "ready" as const,
+    audio: `assets/water/${l.filmSlug}.opus`,
+    captions: `assets/water/${l.filmSlug}.vtt`,
+    transcript: `assets/water/${l.filmSlug}.transcript.txt`,
+    manifest: "assets/water/manifest.json",
+  },
 }));
 
 

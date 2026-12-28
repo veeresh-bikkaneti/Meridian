@@ -1,0 +1,5 @@
+KAI: It has not rained for weeks. Why is the creek still flowing?
+DR. MARA: Wetlands store floodwater and release it slowly. Underground, the water table is the top of the saturated zone, and groundwater leaking into the creek between rains is base flow.
+DR. MARA: Stream order counts joins. A headwater is order one. Two order-one streams make order two. An order-one joining an order-two stays order two — the higher number wins.
+[Pause: Two order-two streams join. What order is the stream below?]
+KAI: Wetlands hold water, groundwater feeds the creek, and order counts the joins.

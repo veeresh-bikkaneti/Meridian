@@ -1,0 +1,6585 @@
+{
+ "voice": "am_michael",
+ "accent": "en-US",
+ "narrator": "natural-tone US male narrator (voiceover; characters mouths closed)",
+ "films": [
+  {
+   "slug": "watershed-drop-journey",
+   "scriptFilms": [
+    1
+   ],
+   "audio": "watershed-drop-journey.opus",
+   "captions": "watershed-drop-journey.vtt",
+   "transcript": "watershed-drop-journey.transcript.txt",
+   "video": null,
+   "videoStatus": "still-needed",
+   "durationSec": 87.31,
+   "bytes": 328069,
+   "contentHash": "c3af91fff1595223",
+   "blocks": [
+    {
+     "text": "KAI: One raindrop lands here. Can it really end up in a river miles away?",
+     "words": [
+      {
+       "text": "One",
+       "start": 0.0,
+       "end": 0.276
+      },
+      {
+       "text": "raindrop",
+       "start": 0.276,
+       "end": 0.899
+      },
+      {
+       "text": "lands",
+       "start": 0.899,
+       "end": 1.313
+      },
+      {
+       "text": "here.",
+       "start": 1.313,
+       "end": 1.728
+      },
+      {
+       "text": "Can",
+       "start": 1.978,
+       "end": 2.213
+      },
+      {
+       "text": "it",
+       "start": 2.213,
+       "end": 2.389
+      },
+      {
+       "text": "really",
+       "start": 2.389,
+       "end": 2.799
+      },
+      {
+       "text": "end",
+       "start": 2.799,
+       "end": 3.034
+      },
+      {
+       "text": "up",
+       "start": 3.034,
+       "end": 3.21
+      },
+      {
+       "text": "in",
+       "start": 3.21,
+       "end": 3.386
+      },
+      {
+       "text": "a",
+       "start": 3.386,
+       "end": 3.503
+      },
+      {
+       "text": "river",
+       "start": 3.503,
+       "end": 3.855
+      },
+      {
+       "text": "miles",
+       "start": 3.855,
+       "end": 4.207
+      },
+      {
+       "text": "away?",
+       "start": 4.207,
+       "end": 4.559
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Yes \u2014 if we follow the land. A watershed is all the land that drains to one place: a creek, a river, or a lake. Rain that falls inside that boundary eventually flows to the same outlet. This high ridge is a divide. Drops on our side flow to Miller Creek. Drops on the far side belong to a different watershed entirely.",
+     "words": [
+      {
+       "text": "Yes",
+       "start": 4.809,
+       "end": 5.045
+      },
+      {
+       "text": "\u2014",
+       "start": 5.045,
+       "end": 5.162
+      },
+      {
+       "text": "if",
+       "start": 5.162,
+       "end": 5.339
+      },
+      {
+       "text": "we",
+       "start": 5.339,
+       "end": 5.516
+      },
+      {
+       "text": "follow",
+       "start": 5.516,
+       "end": 5.927
+      },
+      {
+       "text": "the",
+       "start": 5.927,
+       "end": 6.163
+      },
+      {
+       "text": "land.",
+       "start": 6.163,
+       "end": 6.516
+      },
+      {
+       "text": "A",
+       "start": 6.766,
+       "end": 6.905
+      },
+      {
+       "text": "watershed",
+       "start": 6.905,
+       "end": 7.599
+      },
+      {
+       "text": "is",
+       "start": 7.599,
+       "end": 7.807
+      },
+      {
+       "text": "all",
+       "start": 7.807,
+       "end": 8.085
+      },
+      {
+       "text": "the",
+       "start": 8.085,
+       "end": 8.362
+      },
+      {
+       "text": "land",
+       "start": 8.362,
+       "end": 8.709
+      },
+      {
+       "text": "that",
+       "start": 8.709,
+       "end": 9.056
+      },
+      {
+       "text": "drains",
+       "start": 9.056,
+       "end": 9.542
+      },
+      {
+       "text": "to",
+       "start": 9.542,
+       "end": 9.75
+      },
+      {
+       "text": "one",
+       "start": 9.75,
+       "end": 10.028
+      },
+      {
+       "text": "place:",
+       "start": 10.028,
+       "end": 10.513
+      },
+      {
+       "text": "a",
+       "start": 10.513,
+       "end": 10.652
+      },
+      {
+       "text": "creek,",
+       "start": 10.652,
+       "end": 11.138
+      },
+      {
+       "text": "a",
+       "start": 11.138,
+       "end": 11.277
+      },
+      {
+       "text": "river,",
+       "start": 11.277,
+       "end": 11.763
+      },
+      {
+       "text": "or",
+       "start": 11.763,
+       "end": 11.971
+      },
+      {
+       "text": "a",
+       "start": 11.971,
+       "end": 12.11
+      },
+      {
+       "text": "lake.",
+       "start": 12.11,
+       "end": 12.526
+      },
+      {
+       "text": "Rain",
+       "start": 12.776,
+       "end": 13.116
+      },
+      {
+       "text": "that",
+       "start": 13.116,
+       "end": 13.456
+      },
+      {
+       "text": "falls",
+       "start": 13.456,
+       "end": 13.865
+      },
+      {
+       "text": "inside",
+       "start": 13.865,
+       "end": 14.341
+      },
+      {
+       "text": "that",
+       "start": 14.341,
+       "end": 14.681
+      },
+      {
+       "text": "boundary",
+       "start": 14.681,
+       "end": 15.293
+      },
+      {
+       "text": "eventually",
+       "start": 15.293,
+       "end": 16.042
+      },
+      {
+       "text": "flows",
+       "start": 16.042,
+       "end": 16.45
+      },
+      {
+       "text": "to",
+       "start": 16.45,
+       "end": 16.654
+      },
+      {
+       "text": "the",
+       "start": 16.654,
+       "end": 16.926
+      },
+      {
+       "text": "same",
+       "start": 16.926,
+       "end": 17.266
+      },
+      {
+       "text": "outlet.",
+       "start": 17.266,
+       "end": 17.811
+      },
+      {
+       "text": "This",
+       "start": 18.061,
+       "end": 18.388
+      },
+      {
+       "text": "high",
+       "start": 18.388,
+       "end": 18.715
+      },
+      {
+       "text": "ridge",
+       "start": 18.715,
+       "end": 19.108
+      },
+      {
+       "text": "is",
+       "start": 19.108,
+       "end": 19.305
+      },
+      {
+       "text": "a",
+       "start": 19.305,
+       "end": 19.436
+      },
+      {
+       "text": "divide.",
+       "start": 19.436,
+       "end": 19.959
+      },
+      {
+       "text": "Drops",
+       "start": 20.209,
+       "end": 20.577
+      },
+      {
+       "text": "on",
+       "start": 20.577,
+       "end": 20.761
+      },
+      {
+       "text": "our",
+       "start": 20.761,
+       "end": 21.007
+      },
+      {
+       "text": "side",
+       "start": 21.007,
+       "end": 21.313
+      },
+      {
+       "text": "flow",
+       "start": 21.313,
+       "end": 21.62
+      },
+      {
+       "text": "to",
+       "start": 21.62,
+       "end": 21.804
+      },
+      {
+       "text": "Miller",
+       "start": 21.804,
+       "end": 22.233
+      },
+      {
+       "text": "Creek.",
+       "start": 22.233,
+       "end": 22.663
+      },
+      {
+       "text": "Drops",
+       "start": 22.913,
+       "end": 23.299
+      },
+      {
+       "text": "on",
+       "start": 23.299,
+       "end": 23.492
+      },
+      {
+       "text": "the",
+       "start": 23.492,
+       "end": 23.749
+      },
+      {
+       "text": "far",
+       "start": 23.749,
+       "end": 24.006
+      },
+      {
+       "text": "side",
+       "start": 24.006,
+       "end": 24.328
+      },
+      {
+       "text": "belong",
+       "start": 24.328,
+       "end": 24.778
+      },
+      {
+       "text": "to",
+       "start": 24.778,
+       "end": 24.971
+      },
+      {
+       "text": "a",
+       "start": 24.971,
+       "end": 25.1
+      },
+      {
+       "text": "different",
+       "start": 25.1,
+       "end": 25.743
+      },
+      {
+       "text": "watershed",
+       "start": 25.743,
+       "end": 26.387
+      },
+      {
+       "text": "entirely.",
+       "start": 26.387,
+       "end": 27.03
+      }
+     ]
+    },
+    {
+     "text": "KAI: So the boundary is not the water. It is the land around it?",
+     "words": [
+      {
+       "text": "So",
+       "start": 27.28,
+       "end": 27.483
+      },
+      {
+       "text": "the",
+       "start": 27.483,
+       "end": 27.754
+      },
+      {
+       "text": "boundary",
+       "start": 27.754,
+       "end": 28.364
+      },
+      {
+       "text": "is",
+       "start": 28.364,
+       "end": 28.568
+      },
+      {
+       "text": "not",
+       "start": 28.568,
+       "end": 28.839
+      },
+      {
+       "text": "the",
+       "start": 28.839,
+       "end": 29.11
+      },
+      {
+       "text": "water.",
+       "start": 29.11,
+       "end": 29.584
+      },
+      {
+       "text": "It",
+       "start": 29.834,
+       "end": 30.033
+      },
+      {
+       "text": "is",
+       "start": 30.033,
+       "end": 30.233
+      },
+      {
+       "text": "the",
+       "start": 30.233,
+       "end": 30.499
+      },
+      {
+       "text": "land",
+       "start": 30.499,
+       "end": 30.831
+      },
+      {
+       "text": "around",
+       "start": 30.831,
+       "end": 31.296
+      },
+      {
+       "text": "it?",
+       "start": 31.296,
+       "end": 31.562
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Exactly. Watch our drop. Some rain soaks into soil. The rest runs downhill, gathers into a rivulet, then a creek. When Miller Creek joins the bigger river, Miller Creek is a tributary \u2014 a stream that flows into a larger one. Every field, roof, and forest inside this watershed can affect that river downstream.",
+     "words": [
+      {
+       "text": "Exactly.",
+       "start": 31.812,
+       "end": 32.836
+      },
+      {
+       "text": "Watch",
+       "start": 33.086,
+       "end": 33.582
+      },
+      {
+       "text": "our",
+       "start": 33.582,
+       "end": 33.913
+      },
+      {
+       "text": "drop.",
+       "start": 33.913,
+       "end": 34.409
+      },
+      {
+       "text": "Some",
+       "start": 34.659,
+       "end": 35.018
+      },
+      {
+       "text": "rain",
+       "start": 35.018,
+       "end": 35.378
+      },
+      {
+       "text": "soaks",
+       "start": 35.378,
+       "end": 35.809
+      },
+      {
+       "text": "into",
+       "start": 35.809,
+       "end": 36.169
+      },
+      {
+       "text": "soil.",
+       "start": 36.169,
+       "end": 36.6
+      },
+      {
+       "text": "The",
+       "start": 36.85,
+       "end": 37.096
+      },
+      {
+       "text": "rest",
+       "start": 37.096,
+       "end": 37.404
+      },
+      {
+       "text": "runs",
+       "start": 37.404,
+       "end": 37.712
+      },
+      {
+       "text": "downhill,",
+       "start": 37.712,
+       "end": 38.328
+      },
+      {
+       "text": "gathers",
+       "start": 38.328,
+       "end": 38.821
+      },
+      {
+       "text": "into",
+       "start": 38.821,
+       "end": 39.129
+      },
+      {
+       "text": "a",
+       "start": 39.129,
+       "end": 39.252
+      },
+      {
+       "text": "rivulet,",
+       "start": 39.252,
+       "end": 39.806
+      },
+      {
+       "text": "then",
+       "start": 39.806,
+       "end": 40.114
+      },
+      {
+       "text": "a",
+       "start": 40.114,
+       "end": 40.238
+      },
+      {
+       "text": "creek.",
+       "start": 40.238,
+       "end": 40.669
+      },
+      {
+       "text": "When",
+       "start": 40.919,
+       "end": 41.245
+      },
+      {
+       "text": "Miller",
+       "start": 41.245,
+       "end": 41.703
+      },
+      {
+       "text": "Creek",
+       "start": 41.703,
+       "end": 42.095
+      },
+      {
+       "text": "joins",
+       "start": 42.095,
+       "end": 42.487
+      },
+      {
+       "text": "the",
+       "start": 42.487,
+       "end": 42.748
+      },
+      {
+       "text": "bigger",
+       "start": 42.748,
+       "end": 43.206
+      },
+      {
+       "text": "river,",
+       "start": 43.206,
+       "end": 43.663
+      },
+      {
+       "text": "Miller",
+       "start": 43.663,
+       "end": 44.121
+      },
+      {
+       "text": "Creek",
+       "start": 44.121,
+       "end": 44.513
+      },
+      {
+       "text": "is",
+       "start": 44.513,
+       "end": 44.709
+      },
+      {
+       "text": "a",
+       "start": 44.709,
+       "end": 44.839
+      },
+      {
+       "text": "tributary",
+       "start": 44.839,
+       "end": 45.493
+      },
+      {
+       "text": "\u2014",
+       "start": 45.493,
+       "end": 45.624
+      },
+      {
+       "text": "a",
+       "start": 45.624,
+       "end": 45.754
+      },
+      {
+       "text": "stream",
+       "start": 45.754,
+       "end": 46.212
+      },
+      {
+       "text": "that",
+       "start": 46.212,
+       "end": 46.538
+      },
+      {
+       "text": "flows",
+       "start": 46.538,
+       "end": 46.93
+      },
+      {
+       "text": "into",
+       "start": 46.93,
+       "end": 47.257
+      },
+      {
+       "text": "a",
+       "start": 47.257,
+       "end": 47.388
+      },
+      {
+       "text": "larger",
+       "start": 47.388,
+       "end": 47.845
+      },
+      {
+       "text": "one.",
+       "start": 47.845,
+       "end": 48.172
+      },
+      {
+       "text": "Every",
+       "start": 48.422,
+       "end": 48.827
+      },
+      {
+       "text": "field,",
+       "start": 48.827,
+       "end": 49.299
+      },
+      {
+       "text": "roof,",
+       "start": 49.299,
+       "end": 49.704
+      },
+      {
+       "text": "and",
+       "start": 49.704,
+       "end": 49.974
+      },
+      {
+       "text": "forest",
+       "start": 49.974,
+       "end": 50.446
+      },
+      {
+       "text": "inside",
+       "start": 50.446,
+       "end": 50.918
+      },
+      {
+       "text": "this",
+       "start": 50.918,
+       "end": 51.256
+      },
+      {
+       "text": "watershed",
+       "start": 51.256,
+       "end": 51.931
+      },
+      {
+       "text": "can",
+       "start": 51.931,
+       "end": 52.2
+      },
+      {
+       "text": "affect",
+       "start": 52.2,
+       "end": 52.673
+      },
+      {
+       "text": "that",
+       "start": 52.673,
+       "end": 53.01
+      },
+      {
+       "text": "river",
+       "start": 53.01,
+       "end": 53.415
+      },
+      {
+       "text": "downstream.",
+       "start": 53.415,
+       "end": 54.225
+      }
+     ]
+    },
+    {
+     "text": "KAI: And everything upstream is connected, even places we cannot see from the river.",
+     "words": [
+      {
+       "text": "And",
+       "start": 57.475,
+       "end": 57.726
+      },
+      {
+       "text": "everything",
+       "start": 57.726,
+       "end": 58.419
+      },
+      {
+       "text": "upstream",
+       "start": 58.419,
+       "end": 58.985
+      },
+      {
+       "text": "is",
+       "start": 58.985,
+       "end": 59.174
+      },
+      {
+       "text": "connected,",
+       "start": 59.174,
+       "end": 59.866
+      },
+      {
+       "text": "even",
+       "start": 59.866,
+       "end": 60.181
+      },
+      {
+       "text": "places",
+       "start": 60.181,
+       "end": 60.621
+      },
+      {
+       "text": "we",
+       "start": 60.621,
+       "end": 60.81
+      },
+      {
+       "text": "cannot",
+       "start": 60.81,
+       "end": 61.251
+      },
+      {
+       "text": "see",
+       "start": 61.251,
+       "end": 61.502
+      },
+      {
+       "text": "from",
+       "start": 61.502,
+       "end": 61.817
+      },
+      {
+       "text": "the",
+       "start": 61.817,
+       "end": 62.069
+      },
+      {
+       "text": "river.",
+       "start": 62.069,
+       "end": 62.509
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Recap. One: a watershed is land draining to a common outlet. Two: a divide separates one watershed from the next. Three: a tributary feeds a larger stream. Protecting a river starts on the land, long before water reaches the bank.",
+     "words": [
+      {
+       "text": "Recap.",
+       "start": 62.759,
+       "end": 63.613
+      },
+      {
+       "text": "One:",
+       "start": 63.863,
+       "end": 64.191
+      },
+      {
+       "text": "a",
+       "start": 64.191,
+       "end": 64.322
+      },
+      {
+       "text": "watershed",
+       "start": 64.322,
+       "end": 64.978
+      },
+      {
+       "text": "is",
+       "start": 64.978,
+       "end": 65.174
+      },
+      {
+       "text": "land",
+       "start": 65.174,
+       "end": 65.502
+      },
+      {
+       "text": "draining",
+       "start": 65.502,
+       "end": 66.092
+      },
+      {
+       "text": "to",
+       "start": 66.092,
+       "end": 66.289
+      },
+      {
+       "text": "a",
+       "start": 66.289,
+       "end": 66.42
+      },
+      {
+       "text": "common",
+       "start": 66.42,
+       "end": 66.879
+      },
+      {
+       "text": "outlet.",
+       "start": 66.879,
+       "end": 67.404
+      },
+      {
+       "text": "Two:",
+       "start": 67.654,
+       "end": 67.982
+      },
+      {
+       "text": "a",
+       "start": 67.982,
+       "end": 68.113
+      },
+      {
+       "text": "divide",
+       "start": 68.113,
+       "end": 68.573
+      },
+      {
+       "text": "separates",
+       "start": 68.573,
+       "end": 69.229
+      },
+      {
+       "text": "one",
+       "start": 69.229,
+       "end": 69.491
+      },
+      {
+       "text": "watershed",
+       "start": 69.491,
+       "end": 70.147
+      },
+      {
+       "text": "from",
+       "start": 70.147,
+       "end": 70.475
+      },
+      {
+       "text": "the",
+       "start": 70.475,
+       "end": 70.738
+      },
+      {
+       "text": "next.",
+       "start": 70.738,
+       "end": 71.131
+      },
+      {
+       "text": "Three:",
+       "start": 71.381,
+       "end": 71.865
+      },
+      {
+       "text": "a",
+       "start": 71.865,
+       "end": 72.003
+      },
+      {
+       "text": "tributary",
+       "start": 72.003,
+       "end": 72.694
+      },
+      {
+       "text": "feeds",
+       "start": 72.694,
+       "end": 73.108
+      },
+      {
+       "text": "a",
+       "start": 73.108,
+       "end": 73.246
+      },
+      {
+       "text": "larger",
+       "start": 73.246,
+       "end": 73.73
+      },
+      {
+       "text": "stream.",
+       "start": 73.73,
+       "end": 74.283
+      },
+      {
+       "text": "Protecting",
+       "start": 74.533,
+       "end": 75.209
+      },
+      {
+       "text": "a",
+       "start": 75.209,
+       "end": 75.331
+      },
+      {
+       "text": "river",
+       "start": 75.331,
+       "end": 75.7
+      },
+      {
+       "text": "starts",
+       "start": 75.7,
+       "end": 76.13
+      },
+      {
+       "text": "on",
+       "start": 76.13,
+       "end": 76.314
+      },
+      {
+       "text": "the",
+       "start": 76.314,
+       "end": 76.56
+      },
+      {
+       "text": "land,",
+       "start": 76.56,
+       "end": 76.929
+      },
+      {
+       "text": "long",
+       "start": 76.929,
+       "end": 77.236
+      },
+      {
+       "text": "before",
+       "start": 77.236,
+       "end": 77.666
+      },
+      {
+       "text": "water",
+       "start": 77.666,
+       "end": 78.035
+      },
+      {
+       "text": "reaches",
+       "start": 78.035,
+       "end": 78.526
+      },
+      {
+       "text": "the",
+       "start": 78.526,
+       "end": 78.772
+      },
+      {
+       "text": "bank.",
+       "start": 78.772,
+       "end": 79.141
+      }
+     ]
+    },
+    {
+     "text": "KAI: One drop, one whole landscape. I will never look at rain the same way.",
+     "words": [
+      {
+       "text": "One",
+       "start": 82.391,
+       "end": 82.669
+      },
+      {
+       "text": "drop,",
+       "start": 82.669,
+       "end": 83.086
+      },
+      {
+       "text": "one",
+       "start": 83.086,
+       "end": 83.364
+      },
+      {
+       "text": "whole",
+       "start": 83.364,
+       "end": 83.781
+      },
+      {
+       "text": "landscape.",
+       "start": 83.781,
+       "end": 84.545
+      },
+      {
+       "text": "I",
+       "start": 84.795,
+       "end": 84.908
+      },
+      {
+       "text": "will",
+       "start": 84.908,
+       "end": 85.191
+      },
+      {
+       "text": "never",
+       "start": 85.191,
+       "end": 85.53
+      },
+      {
+       "text": "look",
+       "start": 85.53,
+       "end": 85.813
+      },
+      {
+       "text": "at",
+       "start": 85.813,
+       "end": 85.983
+      },
+      {
+       "text": "rain",
+       "start": 85.983,
+       "end": 86.265
+      },
+      {
+       "text": "the",
+       "start": 86.265,
+       "end": 86.491
+      },
+      {
+       "text": "same",
+       "start": 86.491,
+       "end": 86.774
+      },
+      {
+       "text": "way.",
+       "start": 86.774,
+       "end": 87.057
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "streams-wetlands-groundwater",
+   "scriptFilms": [
+    7
+   ],
+   "audio": "streams-wetlands-groundwater.opus",
+   "captions": "streams-wetlands-groundwater.vtt",
+   "transcript": "streams-wetlands-groundwater.transcript.txt",
+   "video": null,
+   "videoStatus": "still-needed",
+   "durationSec": 37.06,
+   "bytes": 139056,
+   "contentHash": "704e71dd7e5b954e",
+   "blocks": [
+    {
+     "text": "KAI: It has not rained for weeks. Why is the creek still flowing?",
+     "words": [
+      {
+       "text": "It",
+       "start": 0.0,
+       "end": 0.192
+      },
+      {
+       "text": "has",
+       "start": 0.192,
+       "end": 0.448
+      },
+      {
+       "text": "not",
+       "start": 0.448,
+       "end": 0.704
+      },
+      {
+       "text": "rained",
+       "start": 0.704,
+       "end": 1.152
+      },
+      {
+       "text": "for",
+       "start": 1.152,
+       "end": 1.408
+      },
+      {
+       "text": "weeks.",
+       "start": 1.408,
+       "end": 1.856
+      },
+      {
+       "text": "Why",
+       "start": 2.106,
+       "end": 2.351
+      },
+      {
+       "text": "is",
+       "start": 2.351,
+       "end": 2.535
+      },
+      {
+       "text": "the",
+       "start": 2.535,
+       "end": 2.781
+      },
+      {
+       "text": "creek",
+       "start": 2.781,
+       "end": 3.149
+      },
+      {
+       "text": "still",
+       "start": 3.149,
+       "end": 3.517
+      },
+      {
+       "text": "flowing?",
+       "start": 3.517,
+       "end": 4.069
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Wetlands store floodwater and release it slowly. Underground, the water table is the top of the saturated zone, and groundwater leaking into the creek between rains is base flow.",
+     "words": [
+      {
+       "text": "Wetlands",
+       "start": 4.319,
+       "end": 4.871
+      },
+      {
+       "text": "store",
+       "start": 4.871,
+       "end": 5.239
+      },
+      {
+       "text": "floodwater",
+       "start": 5.239,
+       "end": 5.915
+      },
+      {
+       "text": "and",
+       "start": 5.915,
+       "end": 6.16
+      },
+      {
+       "text": "release",
+       "start": 6.16,
+       "end": 6.651
+      },
+      {
+       "text": "it",
+       "start": 6.651,
+       "end": 6.836
+      },
+      {
+       "text": "slowly.",
+       "start": 6.836,
+       "end": 7.327
+      },
+      {
+       "text": "Underground,",
+       "start": 7.577,
+       "end": 8.475
+      },
+      {
+       "text": "the",
+       "start": 8.475,
+       "end": 8.751
+      },
+      {
+       "text": "water",
+       "start": 8.751,
+       "end": 9.166
+      },
+      {
+       "text": "table",
+       "start": 9.166,
+       "end": 9.58
+      },
+      {
+       "text": "is",
+       "start": 9.58,
+       "end": 9.787
+      },
+      {
+       "text": "the",
+       "start": 9.787,
+       "end": 10.064
+      },
+      {
+       "text": "top",
+       "start": 10.064,
+       "end": 10.34
+      },
+      {
+       "text": "of",
+       "start": 10.34,
+       "end": 10.547
+      },
+      {
+       "text": "the",
+       "start": 10.547,
+       "end": 10.824
+      },
+      {
+       "text": "saturated",
+       "start": 10.824,
+       "end": 11.515
+      },
+      {
+       "text": "zone,",
+       "start": 11.515,
+       "end": 11.929
+      },
+      {
+       "text": "and",
+       "start": 11.929,
+       "end": 12.206
+      },
+      {
+       "text": "groundwater",
+       "start": 12.206,
+       "end": 13.035
+      },
+      {
+       "text": "leaking",
+       "start": 13.035,
+       "end": 13.587
+      },
+      {
+       "text": "into",
+       "start": 13.587,
+       "end": 13.933
+      },
+      {
+       "text": "the",
+       "start": 13.933,
+       "end": 14.209
+      },
+      {
+       "text": "creek",
+       "start": 14.209,
+       "end": 14.624
+      },
+      {
+       "text": "between",
+       "start": 14.624,
+       "end": 15.176
+      },
+      {
+       "text": "rains",
+       "start": 15.176,
+       "end": 15.591
+      },
+      {
+       "text": "is",
+       "start": 15.591,
+       "end": 15.798
+      },
+      {
+       "text": "base",
+       "start": 15.798,
+       "end": 16.143
+      },
+      {
+       "text": "flow.",
+       "start": 16.143,
+       "end": 16.558
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Stream order counts joins. A headwater is order one. Two order-one streams make order two. An order-one joining an order-two stays order two \u2014 the higher number wins.",
+     "words": [
+      {
+       "text": "Stream",
+       "start": 16.808,
+       "end": 17.289
+      },
+      {
+       "text": "order",
+       "start": 17.289,
+       "end": 17.702
+      },
+      {
+       "text": "counts",
+       "start": 17.702,
+       "end": 18.183
+      },
+      {
+       "text": "joins.",
+       "start": 18.183,
+       "end": 18.664
+      },
+      {
+       "text": "A",
+       "start": 18.914,
+       "end": 19.057
+      },
+      {
+       "text": "headwater",
+       "start": 19.057,
+       "end": 19.771
+      },
+      {
+       "text": "is",
+       "start": 19.771,
+       "end": 19.985
+      },
+      {
+       "text": "order",
+       "start": 19.985,
+       "end": 20.413
+      },
+      {
+       "text": "one.",
+       "start": 20.413,
+       "end": 20.77
+      },
+      {
+       "text": "Two",
+       "start": 21.02,
+       "end": 21.26
+      },
+      {
+       "text": "order-one",
+       "start": 21.26,
+       "end": 21.861
+      },
+      {
+       "text": "streams",
+       "start": 21.861,
+       "end": 22.342
+      },
+      {
+       "text": "make",
+       "start": 22.342,
+       "end": 22.642
+      },
+      {
+       "text": "order",
+       "start": 22.642,
+       "end": 23.002
+      },
+      {
+       "text": "two.",
+       "start": 23.002,
+       "end": 23.303
+      },
+      {
+       "text": "An",
+       "start": 23.553,
+       "end": 23.744
+      },
+      {
+       "text": "order-one",
+       "start": 23.744,
+       "end": 24.381
+      },
+      {
+       "text": "joining",
+       "start": 24.381,
+       "end": 24.891
+      },
+      {
+       "text": "an",
+       "start": 24.891,
+       "end": 25.082
+      },
+      {
+       "text": "order-two",
+       "start": 25.082,
+       "end": 25.719
+      },
+      {
+       "text": "stays",
+       "start": 25.719,
+       "end": 26.101
+      },
+      {
+       "text": "order",
+       "start": 26.101,
+       "end": 26.484
+      },
+      {
+       "text": "two",
+       "start": 26.484,
+       "end": 26.739
+      },
+      {
+       "text": "\u2014",
+       "start": 26.739,
+       "end": 26.866
+      },
+      {
+       "text": "the",
+       "start": 26.866,
+       "end": 27.121
+      },
+      {
+       "text": "higher",
+       "start": 27.121,
+       "end": 27.567
+      },
+      {
+       "text": "number",
+       "start": 27.567,
+       "end": 28.013
+      },
+      {
+       "text": "wins.",
+       "start": 28.013,
+       "end": 28.395
+      }
+     ]
+    },
+    {
+     "text": "KAI: Wetlands hold water, groundwater feeds the creek, and order counts the joins.",
+     "words": [
+      {
+       "text": "Wetlands",
+       "start": 31.645,
+       "end": 32.241
+      },
+      {
+       "text": "hold",
+       "start": 32.241,
+       "end": 32.572
+      },
+      {
+       "text": "water,",
+       "start": 32.572,
+       "end": 33.035
+      },
+      {
+       "text": "groundwater",
+       "start": 33.035,
+       "end": 33.83
+      },
+      {
+       "text": "feeds",
+       "start": 33.83,
+       "end": 34.227
+      },
+      {
+       "text": "the",
+       "start": 34.227,
+       "end": 34.491
+      },
+      {
+       "text": "creek,",
+       "start": 34.491,
+       "end": 34.955
+      },
+      {
+       "text": "and",
+       "start": 34.955,
+       "end": 35.219
+      },
+      {
+       "text": "order",
+       "start": 35.219,
+       "end": 35.617
+      },
+      {
+       "text": "counts",
+       "start": 35.617,
+       "end": 36.08
+      },
+      {
+       "text": "the",
+       "start": 36.08,
+       "end": 36.345
+      },
+      {
+       "text": "joins.",
+       "start": 36.345,
+       "end": 36.808
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "do-ph-probe",
+   "scriptFilms": [
+    3
+   ],
+   "audio": "do-ph-probe.opus",
+   "captions": "do-ph-probe.vtt",
+   "transcript": "do-ph-probe.transcript.txt",
+   "video": null,
+   "videoStatus": "still-needed",
+   "durationSec": 92.74,
+   "bytes": 352604,
+   "contentHash": "55a01377969594e2",
+   "blocks": [
+    {
+     "text": "KAI: Fish breathe air from water? And a probe can measure it?",
+     "words": [
+      {
+       "text": "Fish",
+       "start": 0.0,
+       "end": 0.316
+      },
+      {
+       "text": "breathe",
+       "start": 0.316,
+       "end": 0.822
+      },
+      {
+       "text": "air",
+       "start": 0.822,
+       "end": 1.075
+      },
+      {
+       "text": "from",
+       "start": 1.075,
+       "end": 1.392
+      },
+      {
+       "text": "water?",
+       "start": 1.392,
+       "end": 1.835
+      },
+      {
+       "text": "And",
+       "start": 2.085,
+       "end": 2.316
+      },
+      {
+       "text": "a",
+       "start": 2.316,
+       "end": 2.432
+      },
+      {
+       "text": "probe",
+       "start": 2.432,
+       "end": 2.78
+      },
+      {
+       "text": "can",
+       "start": 2.78,
+       "end": 3.011
+      },
+      {
+       "text": "measure",
+       "start": 3.011,
+       "end": 3.474
+      },
+      {
+       "text": "it?",
+       "start": 3.474,
+       "end": 3.706
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Fish use dissolved oxygen: oxygen gas mixed into water, measured in milligrams per litre. It enters from the air, especially where water tumbles over rocks, and plants and algae release it during photosynthesis. Warm water holds less of it than cold water, which is one reason shade matters.",
+     "words": [
+      {
+       "text": "Fish",
+       "start": 3.956,
+       "end": 4.334
+      },
+      {
+       "text": "use",
+       "start": 4.334,
+       "end": 4.637
+      },
+      {
+       "text": "dissolved",
+       "start": 4.637,
+       "end": 5.393
+      },
+      {
+       "text": "oxygen:",
+       "start": 5.393,
+       "end": 5.998
+      },
+      {
+       "text": "oxygen",
+       "start": 5.998,
+       "end": 6.527
+      },
+      {
+       "text": "gas",
+       "start": 6.527,
+       "end": 6.829
+      },
+      {
+       "text": "mixed",
+       "start": 6.829,
+       "end": 7.283
+      },
+      {
+       "text": "into",
+       "start": 7.283,
+       "end": 7.661
+      },
+      {
+       "text": "water,",
+       "start": 7.661,
+       "end": 8.19
+      },
+      {
+       "text": "measured",
+       "start": 8.19,
+       "end": 8.871
+      },
+      {
+       "text": "in",
+       "start": 8.871,
+       "end": 9.098
+      },
+      {
+       "text": "milligrams",
+       "start": 9.098,
+       "end": 9.93
+      },
+      {
+       "text": "per",
+       "start": 9.93,
+       "end": 10.232
+      },
+      {
+       "text": "litre.",
+       "start": 10.232,
+       "end": 10.761
+      },
+      {
+       "text": "It",
+       "start": 11.011,
+       "end": 11.206
+      },
+      {
+       "text": "enters",
+       "start": 11.206,
+       "end": 11.66
+      },
+      {
+       "text": "from",
+       "start": 11.66,
+       "end": 11.984
+      },
+      {
+       "text": "the",
+       "start": 11.984,
+       "end": 12.244
+      },
+      {
+       "text": "air,",
+       "start": 12.244,
+       "end": 12.568
+      },
+      {
+       "text": "especially",
+       "start": 12.568,
+       "end": 13.282
+      },
+      {
+       "text": "where",
+       "start": 13.282,
+       "end": 13.671
+      },
+      {
+       "text": "water",
+       "start": 13.671,
+       "end": 14.06
+      },
+      {
+       "text": "tumbles",
+       "start": 14.06,
+       "end": 14.579
+      },
+      {
+       "text": "over",
+       "start": 14.579,
+       "end": 14.904
+      },
+      {
+       "text": "rocks,",
+       "start": 14.904,
+       "end": 15.358
+      },
+      {
+       "text": "and",
+       "start": 15.358,
+       "end": 15.617
+      },
+      {
+       "text": "plants",
+       "start": 15.617,
+       "end": 16.072
+      },
+      {
+       "text": "and",
+       "start": 16.072,
+       "end": 16.331
+      },
+      {
+       "text": "algae",
+       "start": 16.331,
+       "end": 16.72
+      },
+      {
+       "text": "release",
+       "start": 16.72,
+       "end": 17.239
+      },
+      {
+       "text": "it",
+       "start": 17.239,
+       "end": 17.434
+      },
+      {
+       "text": "during",
+       "start": 17.434,
+       "end": 17.888
+      },
+      {
+       "text": "photosynthesis.",
+       "start": 17.888,
+       "end": 18.926
+      },
+      {
+       "text": "Warm",
+       "start": 19.176,
+       "end": 19.508
+      },
+      {
+       "text": "water",
+       "start": 19.508,
+       "end": 19.906
+      },
+      {
+       "text": "holds",
+       "start": 19.906,
+       "end": 20.305
+      },
+      {
+       "text": "less",
+       "start": 20.305,
+       "end": 20.637
+      },
+      {
+       "text": "of",
+       "start": 20.637,
+       "end": 20.836
+      },
+      {
+       "text": "it",
+       "start": 20.836,
+       "end": 21.035
+      },
+      {
+       "text": "than",
+       "start": 21.035,
+       "end": 21.367
+      },
+      {
+       "text": "cold",
+       "start": 21.367,
+       "end": 21.699
+      },
+      {
+       "text": "water,",
+       "start": 21.699,
+       "end": 22.164
+      },
+      {
+       "text": "which",
+       "start": 22.164,
+       "end": 22.562
+      },
+      {
+       "text": "is",
+       "start": 22.562,
+       "end": 22.762
+      },
+      {
+       "text": "one",
+       "start": 22.762,
+       "end": 23.027
+      },
+      {
+       "text": "reason",
+       "start": 23.027,
+       "end": 23.492
+      },
+      {
+       "text": "shade",
+       "start": 23.492,
+       "end": 23.89
+      },
+      {
+       "text": "matters.",
+       "start": 23.89,
+       "end": 24.488
+      }
+     ]
+    },
+    {
+     "text": "KAI: So a sunny, still pool and a shady riffle could read very differently?",
+     "words": [
+      {
+       "text": "So",
+       "start": 24.738,
+       "end": 24.934
+      },
+      {
+       "text": "a",
+       "start": 24.934,
+       "end": 25.064
+      },
+      {
+       "text": "sunny,",
+       "start": 25.064,
+       "end": 25.52
+      },
+      {
+       "text": "still",
+       "start": 25.52,
+       "end": 25.912
+      },
+      {
+       "text": "pool",
+       "start": 25.912,
+       "end": 26.238
+      },
+      {
+       "text": "and",
+       "start": 26.238,
+       "end": 26.498
+      },
+      {
+       "text": "a",
+       "start": 26.498,
+       "end": 26.629
+      },
+      {
+       "text": "shady",
+       "start": 26.629,
+       "end": 27.02
+      },
+      {
+       "text": "riffle",
+       "start": 27.02,
+       "end": 27.476
+      },
+      {
+       "text": "could",
+       "start": 27.476,
+       "end": 27.868
+      },
+      {
+       "text": "read",
+       "start": 27.868,
+       "end": 28.194
+      },
+      {
+       "text": "very",
+       "start": 28.194,
+       "end": 28.52
+      },
+      {
+       "text": "differently?",
+       "start": 28.52,
+       "end": 29.367
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Let's measure properly. First, calibration: checking the probe against a known standard, so we can trust the reading. Rinse, lower the probe below the surface, keep it moving gently, and wait for a stable number. This riffle reads higher than the still pool. The same probe measures pH, how acidic or basic water is, on a scale from zero to fourteen. Seven is neutral. Most aquatic life does best near neutral, roughly six point five to eight point five.",
+     "words": [
+      {
+       "text": "Let's",
+       "start": 29.617,
+       "end": 29.996
+      },
+      {
+       "text": "measure",
+       "start": 29.996,
+       "end": 30.501
+      },
+      {
+       "text": "properly.",
+       "start": 30.501,
+       "end": 31.132
+      },
+      {
+       "text": "First,",
+       "start": 31.382,
+       "end": 31.814
+      },
+      {
+       "text": "calibration:",
+       "start": 31.814,
+       "end": 32.617
+      },
+      {
+       "text": "checking",
+       "start": 32.617,
+       "end": 33.172
+      },
+      {
+       "text": "the",
+       "start": 33.172,
+       "end": 33.419
+      },
+      {
+       "text": "probe",
+       "start": 33.419,
+       "end": 33.789
+      },
+      {
+       "text": "against",
+       "start": 33.789,
+       "end": 34.283
+      },
+      {
+       "text": "a",
+       "start": 34.283,
+       "end": 34.407
+      },
+      {
+       "text": "known",
+       "start": 34.407,
+       "end": 34.777
+      },
+      {
+       "text": "standard,",
+       "start": 34.777,
+       "end": 35.394
+      },
+      {
+       "text": "so",
+       "start": 35.394,
+       "end": 35.58
+      },
+      {
+       "text": "we",
+       "start": 35.58,
+       "end": 35.765
+      },
+      {
+       "text": "can",
+       "start": 35.765,
+       "end": 36.012
+      },
+      {
+       "text": "trust",
+       "start": 36.012,
+       "end": 36.382
+      },
+      {
+       "text": "the",
+       "start": 36.382,
+       "end": 36.629
+      },
+      {
+       "text": "reading.",
+       "start": 36.629,
+       "end": 37.185
+      },
+      {
+       "text": "Rinse,",
+       "start": 37.435,
+       "end": 37.891
+      },
+      {
+       "text": "lower",
+       "start": 37.891,
+       "end": 38.281
+      },
+      {
+       "text": "the",
+       "start": 38.281,
+       "end": 38.542
+      },
+      {
+       "text": "probe",
+       "start": 38.542,
+       "end": 38.932
+      },
+      {
+       "text": "below",
+       "start": 38.932,
+       "end": 39.323
+      },
+      {
+       "text": "the",
+       "start": 39.323,
+       "end": 39.584
+      },
+      {
+       "text": "surface,",
+       "start": 39.584,
+       "end": 40.17
+      },
+      {
+       "text": "keep",
+       "start": 40.17,
+       "end": 40.495
+      },
+      {
+       "text": "it",
+       "start": 40.495,
+       "end": 40.691
+      },
+      {
+       "text": "moving",
+       "start": 40.691,
+       "end": 41.147
+      },
+      {
+       "text": "gently,",
+       "start": 41.147,
+       "end": 41.668
+      },
+      {
+       "text": "and",
+       "start": 41.668,
+       "end": 41.928
+      },
+      {
+       "text": "wait",
+       "start": 41.928,
+       "end": 42.254
+      },
+      {
+       "text": "for",
+       "start": 42.254,
+       "end": 42.514
+      },
+      {
+       "text": "a",
+       "start": 42.514,
+       "end": 42.644
+      },
+      {
+       "text": "stable",
+       "start": 42.644,
+       "end": 43.1
+      },
+      {
+       "text": "number.",
+       "start": 43.1,
+       "end": 43.621
+      },
+      {
+       "text": "This",
+       "start": 43.871,
+       "end": 44.131
+      },
+      {
+       "text": "riffle",
+       "start": 44.131,
+       "end": 44.495
+      },
+      {
+       "text": "reads",
+       "start": 44.495,
+       "end": 44.806
+      },
+      {
+       "text": "higher",
+       "start": 44.806,
+       "end": 45.17
+      },
+      {
+       "text": "than",
+       "start": 45.17,
+       "end": 45.43
+      },
+      {
+       "text": "the",
+       "start": 45.43,
+       "end": 45.637
+      },
+      {
+       "text": "still",
+       "start": 45.637,
+       "end": 45.949
+      },
+      {
+       "text": "pool.",
+       "start": 45.949,
+       "end": 46.261
+      },
+      {
+       "text": "The",
+       "start": 46.511,
+       "end": 46.815
+      },
+      {
+       "text": "same",
+       "start": 46.815,
+       "end": 47.195
+      },
+      {
+       "text": "probe",
+       "start": 47.195,
+       "end": 47.652
+      },
+      {
+       "text": "measures",
+       "start": 47.652,
+       "end": 48.336
+      },
+      {
+       "text": "pH,",
+       "start": 48.336,
+       "end": 48.64
+      },
+      {
+       "text": "how",
+       "start": 48.64,
+       "end": 48.945
+      },
+      {
+       "text": "acidic",
+       "start": 48.945,
+       "end": 49.477
+      },
+      {
+       "text": "or",
+       "start": 49.477,
+       "end": 49.705
+      },
+      {
+       "text": "basic",
+       "start": 49.705,
+       "end": 50.161
+      },
+      {
+       "text": "water",
+       "start": 50.161,
+       "end": 50.618
+      },
+      {
+       "text": "is,",
+       "start": 50.618,
+       "end": 50.922
+      },
+      {
+       "text": "on",
+       "start": 50.922,
+       "end": 51.15
+      },
+      {
+       "text": "a",
+       "start": 51.15,
+       "end": 51.302
+      },
+      {
+       "text": "scale",
+       "start": 51.302,
+       "end": 51.759
+      },
+      {
+       "text": "from",
+       "start": 51.759,
+       "end": 52.139
+      },
+      {
+       "text": "zero",
+       "start": 52.139,
+       "end": 52.519
+      },
+      {
+       "text": "to",
+       "start": 52.519,
+       "end": 52.747
+      },
+      {
+       "text": "fourteen.",
+       "start": 52.747,
+       "end": 53.508
+      },
+      {
+       "text": "Seven",
+       "start": 53.758,
+       "end": 54.192
+      },
+      {
+       "text": "is",
+       "start": 54.192,
+       "end": 54.409
+      },
+      {
+       "text": "neutral.",
+       "start": 54.409,
+       "end": 55.059
+      },
+      {
+       "text": "Most",
+       "start": 55.309,
+       "end": 55.639
+      },
+      {
+       "text": "aquatic",
+       "start": 55.639,
+       "end": 56.167
+      },
+      {
+       "text": "life",
+       "start": 56.167,
+       "end": 56.497
+      },
+      {
+       "text": "does",
+       "start": 56.497,
+       "end": 56.827
+      },
+      {
+       "text": "best",
+       "start": 56.827,
+       "end": 57.157
+      },
+      {
+       "text": "near",
+       "start": 57.157,
+       "end": 57.487
+      },
+      {
+       "text": "neutral,",
+       "start": 57.487,
+       "end": 58.081
+      },
+      {
+       "text": "roughly",
+       "start": 58.081,
+       "end": 58.609
+      },
+      {
+       "text": "six",
+       "start": 58.609,
+       "end": 58.872
+      },
+      {
+       "text": "point",
+       "start": 58.872,
+       "end": 59.268
+      },
+      {
+       "text": "five",
+       "start": 59.268,
+       "end": 59.598
+      },
+      {
+       "text": "to",
+       "start": 59.598,
+       "end": 59.796
+      },
+      {
+       "text": "eight",
+       "start": 59.796,
+       "end": 60.192
+      },
+      {
+       "text": "point",
+       "start": 60.192,
+       "end": 60.588
+      },
+      {
+       "text": "five.",
+       "start": 60.588,
+       "end": 60.984
+      }
+     ]
+    },
+    {
+     "text": "KAI: One reading is not a verdict. Time of day and temperature matter too.",
+     "words": [
+      {
+       "text": "One",
+       "start": 64.234,
+       "end": 64.504
+      },
+      {
+       "text": "reading",
+       "start": 64.504,
+       "end": 65.045
+      },
+      {
+       "text": "is",
+       "start": 65.045,
+       "end": 65.247
+      },
+      {
+       "text": "not",
+       "start": 65.247,
+       "end": 65.518
+      },
+      {
+       "text": "a",
+       "start": 65.518,
+       "end": 65.653
+      },
+      {
+       "text": "verdict.",
+       "start": 65.653,
+       "end": 66.261
+      },
+      {
+       "text": "Time",
+       "start": 66.511,
+       "end": 66.796
+      },
+      {
+       "text": "of",
+       "start": 66.796,
+       "end": 66.967
+      },
+      {
+       "text": "day",
+       "start": 66.967,
+       "end": 67.195
+      },
+      {
+       "text": "and",
+       "start": 67.195,
+       "end": 67.424
+      },
+      {
+       "text": "temperature",
+       "start": 67.424,
+       "end": 68.109
+      },
+      {
+       "text": "matter",
+       "start": 68.109,
+       "end": 68.508
+      },
+      {
+       "text": "too.",
+       "start": 68.508,
+       "end": 68.793
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Recap. Dissolved oxygen is oxygen available to aquatic life. pH measures acidity or basicity. Calibration makes both readings trustworthy. Measure carefully, record conditions, and repeat before you conclude.",
+     "words": [
+      {
+       "text": "Recap.",
+       "start": 69.043,
+       "end": 69.897
+      },
+      {
+       "text": "Dissolved",
+       "start": 70.147,
+       "end": 70.976
+      },
+      {
+       "text": "oxygen",
+       "start": 70.976,
+       "end": 71.557
+      },
+      {
+       "text": "is",
+       "start": 71.557,
+       "end": 71.806
+      },
+      {
+       "text": "oxygen",
+       "start": 71.806,
+       "end": 72.387
+      },
+      {
+       "text": "available",
+       "start": 72.387,
+       "end": 73.216
+      },
+      {
+       "text": "to",
+       "start": 73.216,
+       "end": 73.465
+      },
+      {
+       "text": "aquatic",
+       "start": 73.465,
+       "end": 74.129
+      },
+      {
+       "text": "life.",
+       "start": 74.129,
+       "end": 74.627
+      },
+      {
+       "text": "pH",
+       "start": 74.877,
+       "end": 75.131
+      },
+      {
+       "text": "measures",
+       "start": 75.131,
+       "end": 75.893
+      },
+      {
+       "text": "acidity",
+       "start": 75.893,
+       "end": 76.57
+      },
+      {
+       "text": "or",
+       "start": 76.57,
+       "end": 76.824
+      },
+      {
+       "text": "basicity.",
+       "start": 76.824,
+       "end": 77.671
+      },
+      {
+       "text": "Calibration",
+       "start": 77.921,
+       "end": 78.655
+      },
+      {
+       "text": "makes",
+       "start": 78.655,
+       "end": 79.022
+      },
+      {
+       "text": "both",
+       "start": 79.022,
+       "end": 79.328
+      },
+      {
+       "text": "readings",
+       "start": 79.328,
+       "end": 79.878
+      },
+      {
+       "text": "trustworthy.",
+       "start": 79.878,
+       "end": 80.673
+      },
+      {
+       "text": "Measure",
+       "start": 80.923,
+       "end": 81.411
+      },
+      {
+       "text": "carefully,",
+       "start": 81.411,
+       "end": 82.081
+      },
+      {
+       "text": "record",
+       "start": 82.081,
+       "end": 82.508
+      },
+      {
+       "text": "conditions,",
+       "start": 82.508,
+       "end": 83.24
+      },
+      {
+       "text": "and",
+       "start": 83.24,
+       "end": 83.483
+      },
+      {
+       "text": "repeat",
+       "start": 83.483,
+       "end": 83.91
+      },
+      {
+       "text": "before",
+       "start": 83.91,
+       "end": 84.337
+      },
+      {
+       "text": "you",
+       "start": 84.337,
+       "end": 84.58
+      },
+      {
+       "text": "conclude.",
+       "start": 84.58,
+       "end": 85.19
+      }
+     ]
+    },
+    {
+     "text": "KAI: Numbers with context. That is how a probe becomes evidence.",
+     "words": [
+      {
+       "text": "Numbers",
+       "start": 88.44,
+       "end": 89.037
+      },
+      {
+       "text": "with",
+       "start": 89.037,
+       "end": 89.411
+      },
+      {
+       "text": "context.",
+       "start": 89.411,
+       "end": 90.083
+      },
+      {
+       "text": "That",
+       "start": 90.333,
+       "end": 90.616
+      },
+      {
+       "text": "is",
+       "start": 90.616,
+       "end": 90.786
+      },
+      {
+       "text": "how",
+       "start": 90.786,
+       "end": 91.013
+      },
+      {
+       "text": "a",
+       "start": 91.013,
+       "end": 91.126
+      },
+      {
+       "text": "probe",
+       "start": 91.126,
+       "end": 91.467
+      },
+      {
+       "text": "becomes",
+       "start": 91.467,
+       "end": 91.92
+      },
+      {
+       "text": "evidence.",
+       "start": 91.92,
+       "end": 92.487
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "kick-net-sampling",
+   "scriptFilms": [
+    2
+   ],
+   "audio": "kick-net-sampling.opus",
+   "captions": "kick-net-sampling.vtt",
+   "transcript": "kick-net-sampling.transcript.txt",
+   "video": null,
+   "videoStatus": "still-needed",
+   "durationSec": 90.62,
+   "bytes": 342731,
+   "contentHash": "2a2ed21b6db95202",
+   "blocks": [
+    {
+     "text": "KAI: The tray is moving! Are those baby insects \u2014 and why do they matter?",
+     "words": [
+      {
+       "text": "The",
+       "start": 0.0,
+       "end": 0.265
+      },
+      {
+       "text": "tray",
+       "start": 0.265,
+       "end": 0.595
+      },
+      {
+       "text": "is",
+       "start": 0.595,
+       "end": 0.794
+      },
+      {
+       "text": "moving!",
+       "start": 0.794,
+       "end": 1.323
+      },
+      {
+       "text": "Are",
+       "start": 1.573,
+       "end": 1.808
+      },
+      {
+       "text": "those",
+       "start": 1.808,
+       "end": 2.16
+      },
+      {
+       "text": "baby",
+       "start": 2.16,
+       "end": 2.454
+      },
+      {
+       "text": "insects",
+       "start": 2.454,
+       "end": 2.925
+      },
+      {
+       "text": "\u2014",
+       "start": 2.925,
+       "end": 3.042
+      },
+      {
+       "text": "and",
+       "start": 3.042,
+       "end": 3.277
+      },
+      {
+       "text": "why",
+       "start": 3.277,
+       "end": 3.512
+      },
+      {
+       "text": "do",
+       "start": 3.512,
+       "end": 3.689
+      },
+      {
+       "text": "they",
+       "start": 3.689,
+       "end": 3.982
+      },
+      {
+       "text": "matter?",
+       "start": 3.982,
+       "end": 4.453
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: They are macroinvertebrates: animals without backbones, big enough to see without a microscope. Many are young aquatic insects. Because they live in this creek for months, they record its conditions over time. That makes them a bioindicator \u2014 a living sign of water quality.",
+     "words": [
+      {
+       "text": "They",
+       "start": 4.703,
+       "end": 5.03
+      },
+      {
+       "text": "are",
+       "start": 5.03,
+       "end": 5.293
+      },
+      {
+       "text": "macroinvertebrates:",
+       "start": 5.293,
+       "end": 6.604
+      },
+      {
+       "text": "animals",
+       "start": 6.604,
+       "end": 7.128
+      },
+      {
+       "text": "without",
+       "start": 7.128,
+       "end": 7.653
+      },
+      {
+       "text": "backbones,",
+       "start": 7.653,
+       "end": 8.374
+      },
+      {
+       "text": "big",
+       "start": 8.374,
+       "end": 8.636
+      },
+      {
+       "text": "enough",
+       "start": 8.636,
+       "end": 9.095
+      },
+      {
+       "text": "to",
+       "start": 9.095,
+       "end": 9.292
+      },
+      {
+       "text": "see",
+       "start": 9.292,
+       "end": 9.554
+      },
+      {
+       "text": "without",
+       "start": 9.554,
+       "end": 10.078
+      },
+      {
+       "text": "a",
+       "start": 10.078,
+       "end": 10.209
+      },
+      {
+       "text": "microscope.",
+       "start": 10.209,
+       "end": 10.996
+      },
+      {
+       "text": "Many",
+       "start": 11.246,
+       "end": 11.583
+      },
+      {
+       "text": "are",
+       "start": 11.583,
+       "end": 11.852
+      },
+      {
+       "text": "young",
+       "start": 11.852,
+       "end": 12.256
+      },
+      {
+       "text": "aquatic",
+       "start": 12.256,
+       "end": 12.795
+      },
+      {
+       "text": "insects.",
+       "start": 12.795,
+       "end": 13.401
+      },
+      {
+       "text": "Because",
+       "start": 13.651,
+       "end": 14.119
+      },
+      {
+       "text": "they",
+       "start": 14.119,
+       "end": 14.412
+      },
+      {
+       "text": "live",
+       "start": 14.412,
+       "end": 14.704
+      },
+      {
+       "text": "in",
+       "start": 14.704,
+       "end": 14.88
+      },
+      {
+       "text": "this",
+       "start": 14.88,
+       "end": 15.173
+      },
+      {
+       "text": "creek",
+       "start": 15.173,
+       "end": 15.524
+      },
+      {
+       "text": "for",
+       "start": 15.524,
+       "end": 15.758
+      },
+      {
+       "text": "months,",
+       "start": 15.758,
+       "end": 16.226
+      },
+      {
+       "text": "they",
+       "start": 16.226,
+       "end": 16.519
+      },
+      {
+       "text": "record",
+       "start": 16.519,
+       "end": 16.929
+      },
+      {
+       "text": "its",
+       "start": 16.929,
+       "end": 17.163
+      },
+      {
+       "text": "conditions",
+       "start": 17.163,
+       "end": 17.807
+      },
+      {
+       "text": "over",
+       "start": 17.807,
+       "end": 18.099
+      },
+      {
+       "text": "time.",
+       "start": 18.099,
+       "end": 18.451
+      },
+      {
+       "text": "That",
+       "start": 18.701,
+       "end": 19.017
+      },
+      {
+       "text": "makes",
+       "start": 19.017,
+       "end": 19.397
+      },
+      {
+       "text": "them",
+       "start": 19.397,
+       "end": 19.714
+      },
+      {
+       "text": "a",
+       "start": 19.714,
+       "end": 19.841
+      },
+      {
+       "text": "bioindicator",
+       "start": 19.841,
+       "end": 20.664
+      },
+      {
+       "text": "\u2014",
+       "start": 20.664,
+       "end": 20.791
+      },
+      {
+       "text": "a",
+       "start": 20.791,
+       "end": 20.918
+      },
+      {
+       "text": "living",
+       "start": 20.918,
+       "end": 21.361
+      },
+      {
+       "text": "sign",
+       "start": 21.361,
+       "end": 21.678
+      },
+      {
+       "text": "of",
+       "start": 21.678,
+       "end": 21.868
+      },
+      {
+       "text": "water",
+       "start": 21.868,
+       "end": 22.248
+      },
+      {
+       "text": "quality.",
+       "start": 22.248,
+       "end": 22.818
+      }
+     ]
+    },
+    {
+     "text": "KAI: So one water test is a snapshot, but these animals are the whole movie?",
+     "words": [
+      {
+       "text": "So",
+       "start": 23.068,
+       "end": 23.262
+      },
+      {
+       "text": "one",
+       "start": 23.262,
+       "end": 23.52
+      },
+      {
+       "text": "water",
+       "start": 23.52,
+       "end": 23.908
+      },
+      {
+       "text": "test",
+       "start": 23.908,
+       "end": 24.231
+      },
+      {
+       "text": "is",
+       "start": 24.231,
+       "end": 24.424
+      },
+      {
+       "text": "a",
+       "start": 24.424,
+       "end": 24.554
+      },
+      {
+       "text": "snapshot,",
+       "start": 24.554,
+       "end": 25.2
+      },
+      {
+       "text": "but",
+       "start": 25.2,
+       "end": 25.458
+      },
+      {
+       "text": "these",
+       "start": 25.458,
+       "end": 25.845
+      },
+      {
+       "text": "animals",
+       "start": 25.845,
+       "end": 26.362
+      },
+      {
+       "text": "are",
+       "start": 26.362,
+       "end": 26.621
+      },
+      {
+       "text": "the",
+       "start": 26.621,
+       "end": 26.879
+      },
+      {
+       "text": "whole",
+       "start": 26.879,
+       "end": 27.267
+      },
+      {
+       "text": "movie?",
+       "start": 27.267,
+       "end": 27.719
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: That is the idea. We sample with a kick-net: hold the net on the creek bed, facing upstream, then gently shuffle the gravel just above it. The current carries dislodged animals into the net. Now we sort, count kinds, and release everything where we found it. Stonefly and mayfly nymphs need clean, oxygen-rich water. Finding many kinds of them is encouraging. Finding only pollution-tolerant worms and midges is a warning.",
+     "words": [
+      {
+       "text": "That",
+       "start": 27.969,
+       "end": 28.324
+      },
+      {
+       "text": "is",
+       "start": 28.324,
+       "end": 28.538
+      },
+      {
+       "text": "the",
+       "start": 28.538,
+       "end": 28.822
+      },
+      {
+       "text": "idea.",
+       "start": 28.822,
+       "end": 29.249
+      },
+      {
+       "text": "We",
+       "start": 29.499,
+       "end": 29.692
+      },
+      {
+       "text": "sample",
+       "start": 29.692,
+       "end": 30.142
+      },
+      {
+       "text": "with",
+       "start": 30.142,
+       "end": 30.464
+      },
+      {
+       "text": "a",
+       "start": 30.464,
+       "end": 30.593
+      },
+      {
+       "text": "kick-net:",
+       "start": 30.593,
+       "end": 31.236
+      },
+      {
+       "text": "hold",
+       "start": 31.236,
+       "end": 31.558
+      },
+      {
+       "text": "the",
+       "start": 31.558,
+       "end": 31.815
+      },
+      {
+       "text": "net",
+       "start": 31.815,
+       "end": 32.073
+      },
+      {
+       "text": "on",
+       "start": 32.073,
+       "end": 32.266
+      },
+      {
+       "text": "the",
+       "start": 32.266,
+       "end": 32.523
+      },
+      {
+       "text": "creek",
+       "start": 32.523,
+       "end": 32.909
+      },
+      {
+       "text": "bed,",
+       "start": 32.909,
+       "end": 33.231
+      },
+      {
+       "text": "facing",
+       "start": 33.231,
+       "end": 33.682
+      },
+      {
+       "text": "upstream,",
+       "start": 33.682,
+       "end": 34.325
+      },
+      {
+       "text": "then",
+       "start": 34.325,
+       "end": 34.647
+      },
+      {
+       "text": "gently",
+       "start": 34.647,
+       "end": 35.097
+      },
+      {
+       "text": "shuffle",
+       "start": 35.097,
+       "end": 35.612
+      },
+      {
+       "text": "the",
+       "start": 35.612,
+       "end": 35.87
+      },
+      {
+       "text": "gravel",
+       "start": 35.87,
+       "end": 36.32
+      },
+      {
+       "text": "just",
+       "start": 36.32,
+       "end": 36.642
+      },
+      {
+       "text": "above",
+       "start": 36.642,
+       "end": 37.028
+      },
+      {
+       "text": "it.",
+       "start": 37.028,
+       "end": 37.285
+      },
+      {
+       "text": "The",
+       "start": 37.535,
+       "end": 37.768
+      },
+      {
+       "text": "current",
+       "start": 37.768,
+       "end": 38.234
+      },
+      {
+       "text": "carries",
+       "start": 38.234,
+       "end": 38.7
+      },
+      {
+       "text": "dislodged",
+       "start": 38.7,
+       "end": 39.283
+      },
+      {
+       "text": "animals",
+       "start": 39.283,
+       "end": 39.749
+      },
+      {
+       "text": "into",
+       "start": 39.749,
+       "end": 40.04
+      },
+      {
+       "text": "the",
+       "start": 40.04,
+       "end": 40.273
+      },
+      {
+       "text": "net.",
+       "start": 40.273,
+       "end": 40.565
+      },
+      {
+       "text": "Now",
+       "start": 40.815,
+       "end": 41.069
+      },
+      {
+       "text": "we",
+       "start": 41.069,
+       "end": 41.26
+      },
+      {
+       "text": "sort,",
+       "start": 41.26,
+       "end": 41.643
+      },
+      {
+       "text": "count",
+       "start": 41.643,
+       "end": 42.025
+      },
+      {
+       "text": "kinds,",
+       "start": 42.025,
+       "end": 42.471
+      },
+      {
+       "text": "and",
+       "start": 42.471,
+       "end": 42.725
+      },
+      {
+       "text": "release",
+       "start": 42.725,
+       "end": 43.235
+      },
+      {
+       "text": "everything",
+       "start": 43.235,
+       "end": 43.935
+      },
+      {
+       "text": "where",
+       "start": 43.935,
+       "end": 44.317
+      },
+      {
+       "text": "we",
+       "start": 44.317,
+       "end": 44.508
+      },
+      {
+       "text": "found",
+       "start": 44.508,
+       "end": 44.891
+      },
+      {
+       "text": "it.",
+       "start": 44.891,
+       "end": 45.145
+      },
+      {
+       "text": "Stonefly",
+       "start": 45.395,
+       "end": 46.051
+      },
+      {
+       "text": "and",
+       "start": 46.051,
+       "end": 46.342
+      },
+      {
+       "text": "mayfly",
+       "start": 46.342,
+       "end": 46.852
+      },
+      {
+       "text": "nymphs",
+       "start": 46.852,
+       "end": 47.362
+      },
+      {
+       "text": "need",
+       "start": 47.362,
+       "end": 47.726
+      },
+      {
+       "text": "clean,",
+       "start": 47.726,
+       "end": 48.236
+      },
+      {
+       "text": "oxygen-rich",
+       "start": 48.236,
+       "end": 49.11
+      },
+      {
+       "text": "water.",
+       "start": 49.11,
+       "end": 49.619
+      },
+      {
+       "text": "Finding",
+       "start": 49.869,
+       "end": 50.361
+      },
+      {
+       "text": "many",
+       "start": 50.361,
+       "end": 50.669
+      },
+      {
+       "text": "kinds",
+       "start": 50.669,
+       "end": 51.038
+      },
+      {
+       "text": "of",
+       "start": 51.038,
+       "end": 51.223
+      },
+      {
+       "text": "them",
+       "start": 51.223,
+       "end": 51.53
+      },
+      {
+       "text": "is",
+       "start": 51.53,
+       "end": 51.715
+      },
+      {
+       "text": "encouraging.",
+       "start": 51.715,
+       "end": 52.515
+      },
+      {
+       "text": "Finding",
+       "start": 52.765,
+       "end": 53.323
+      },
+      {
+       "text": "only",
+       "start": 53.323,
+       "end": 53.672
+      },
+      {
+       "text": "pollution-tolerant",
+       "start": 53.672,
+       "end": 54.997
+      },
+      {
+       "text": "worms",
+       "start": 54.997,
+       "end": 55.415
+      },
+      {
+       "text": "and",
+       "start": 55.415,
+       "end": 55.694
+      },
+      {
+       "text": "midges",
+       "start": 55.694,
+       "end": 56.183
+      },
+      {
+       "text": "is",
+       "start": 56.183,
+       "end": 56.392
+      },
+      {
+       "text": "a",
+       "start": 56.392,
+       "end": 56.532
+      },
+      {
+       "text": "warning.",
+       "start": 56.532,
+       "end": 57.159
+      }
+     ]
+    },
+    {
+     "text": "KAI: We count kinds, not just total animals. Diversity is the clue.",
+     "words": [
+      {
+       "text": "We",
+       "start": 60.409,
+       "end": 60.627
+      },
+      {
+       "text": "count",
+       "start": 60.627,
+       "end": 61.062
+      },
+      {
+       "text": "kinds,",
+       "start": 61.062,
+       "end": 61.57
+      },
+      {
+       "text": "not",
+       "start": 61.57,
+       "end": 61.86
+      },
+      {
+       "text": "just",
+       "start": 61.86,
+       "end": 62.223
+      },
+      {
+       "text": "total",
+       "start": 62.223,
+       "end": 62.658
+      },
+      {
+       "text": "animals.",
+       "start": 62.658,
+       "end": 63.311
+      },
+      {
+       "text": "Diversity",
+       "start": 63.561,
+       "end": 64.275
+      },
+      {
+       "text": "is",
+       "start": 64.275,
+       "end": 64.489
+      },
+      {
+       "text": "the",
+       "start": 64.489,
+       "end": 64.775
+      },
+      {
+       "text": "clue.",
+       "start": 64.775,
+       "end": 65.203
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Recap. A macroinvertebrate is a visible animal without a backbone. As a bioindicator, its presence or absence signals stream health. A kick-net samples them without removing them for good. Always return them, and wash your hands after.",
+     "words": [
+      {
+       "text": "Recap.",
+       "start": 65.453,
+       "end": 66.307
+      },
+      {
+       "text": "A",
+       "start": 66.557,
+       "end": 66.694
+      },
+      {
+       "text": "macroinvertebrate",
+       "start": 66.694,
+       "end": 67.929
+      },
+      {
+       "text": "is",
+       "start": 67.929,
+       "end": 68.135
+      },
+      {
+       "text": "a",
+       "start": 68.135,
+       "end": 68.272
+      },
+      {
+       "text": "visible",
+       "start": 68.272,
+       "end": 68.821
+      },
+      {
+       "text": "animal",
+       "start": 68.821,
+       "end": 69.302
+      },
+      {
+       "text": "without",
+       "start": 69.302,
+       "end": 69.851
+      },
+      {
+       "text": "a",
+       "start": 69.851,
+       "end": 69.988
+      },
+      {
+       "text": "backbone.",
+       "start": 69.988,
+       "end": 70.674
+      },
+      {
+       "text": "As",
+       "start": 70.924,
+       "end": 71.122
+      },
+      {
+       "text": "a",
+       "start": 71.122,
+       "end": 71.254
+      },
+      {
+       "text": "bioindicator,",
+       "start": 71.254,
+       "end": 72.177
+      },
+      {
+       "text": "its",
+       "start": 72.177,
+       "end": 72.441
+      },
+      {
+       "text": "presence",
+       "start": 72.441,
+       "end": 73.034
+      },
+      {
+       "text": "or",
+       "start": 73.034,
+       "end": 73.232
+      },
+      {
+       "text": "absence",
+       "start": 73.232,
+       "end": 73.759
+      },
+      {
+       "text": "signals",
+       "start": 73.759,
+       "end": 74.287
+      },
+      {
+       "text": "stream",
+       "start": 74.287,
+       "end": 74.748
+      },
+      {
+       "text": "health.",
+       "start": 74.748,
+       "end": 75.276
+      },
+      {
+       "text": "A",
+       "start": 75.526,
+       "end": 75.647
+      },
+      {
+       "text": "kick-net",
+       "start": 75.647,
+       "end": 76.192
+      },
+      {
+       "text": "samples",
+       "start": 76.192,
+       "end": 76.677
+      },
+      {
+       "text": "them",
+       "start": 76.677,
+       "end": 76.98
+      },
+      {
+       "text": "without",
+       "start": 76.98,
+       "end": 77.464
+      },
+      {
+       "text": "removing",
+       "start": 77.464,
+       "end": 78.009
+      },
+      {
+       "text": "them",
+       "start": 78.009,
+       "end": 78.312
+      },
+      {
+       "text": "for",
+       "start": 78.312,
+       "end": 78.555
+      },
+      {
+       "text": "good.",
+       "start": 78.555,
+       "end": 78.918
+      },
+      {
+       "text": "Always",
+       "start": 79.168,
+       "end": 79.632
+      },
+      {
+       "text": "return",
+       "start": 79.632,
+       "end": 80.096
+      },
+      {
+       "text": "them,",
+       "start": 80.096,
+       "end": 80.493
+      },
+      {
+       "text": "and",
+       "start": 80.493,
+       "end": 80.758
+      },
+      {
+       "text": "wash",
+       "start": 80.758,
+       "end": 81.09
+      },
+      {
+       "text": "your",
+       "start": 81.09,
+       "end": 81.421
+      },
+      {
+       "text": "hands",
+       "start": 81.421,
+       "end": 81.819
+      },
+      {
+       "text": "after.",
+       "start": 81.819,
+       "end": 82.283
+      }
+     ]
+    },
+    {
+     "text": "KAI: Small animals, big evidence. The creek has been keeping records all along.",
+     "words": [
+      {
+       "text": "Small",
+       "start": 85.533,
+       "end": 85.952
+      },
+      {
+       "text": "animals,",
+       "start": 85.952,
+       "end": 86.581
+      },
+      {
+       "text": "big",
+       "start": 86.581,
+       "end": 86.86
+      },
+      {
+       "text": "evidence.",
+       "start": 86.86,
+       "end": 87.559
+      },
+      {
+       "text": "The",
+       "start": 87.809,
+       "end": 88.032
+      },
+      {
+       "text": "creek",
+       "start": 88.032,
+       "end": 88.366
+      },
+      {
+       "text": "has",
+       "start": 88.366,
+       "end": 88.588
+      },
+      {
+       "text": "been",
+       "start": 88.588,
+       "end": 88.867
+      },
+      {
+       "text": "keeping",
+       "start": 88.867,
+       "end": 89.312
+      },
+      {
+       "text": "records",
+       "start": 89.312,
+       "end": 89.757
+      },
+      {
+       "text": "all",
+       "start": 89.757,
+       "end": 89.98
+      },
+      {
+       "text": "along.",
+       "start": 89.98,
+       "end": 90.369
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "fish-aquatic-habitat",
+   "scriptFilms": [
+    8
+   ],
+   "audio": "fish-aquatic-habitat.opus",
+   "captions": "fish-aquatic-habitat.vtt",
+   "transcript": "fish-aquatic-habitat.transcript.txt",
+   "video": null,
+   "videoStatus": "still-needed",
+   "durationSec": 34.55,
+   "bytes": 129038,
+   "contentHash": "f9a8cce05eeeb6c0",
+   "blocks": [
+    {
+     "text": "KAI: Every fish here picked a different home. Why?",
+     "words": [
+      {
+       "text": "Every",
+       "start": 0.0,
+       "end": 0.34
+      },
+      {
+       "text": "fish",
+       "start": 0.34,
+       "end": 0.624
+      },
+      {
+       "text": "here",
+       "start": 0.624,
+       "end": 0.907
+      },
+      {
+       "text": "picked",
+       "start": 0.907,
+       "end": 1.304
+      },
+      {
+       "text": "a",
+       "start": 1.304,
+       "end": 1.418
+      },
+      {
+       "text": "different",
+       "start": 1.418,
+       "end": 1.985
+      },
+      {
+       "text": "home.",
+       "start": 1.985,
+       "end": 2.325
+      },
+      {
+       "text": "Why?",
+       "start": 2.575,
+       "end": 3.279
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Habitat is the address plus the groceries. Bass ambush from weeds, bluegill use quiet ponds, and a male channel catfish guards eggs in a bottom cavity.",
+     "words": [
+      {
+       "text": "Habitat",
+       "start": 3.529,
+       "end": 4.014
+      },
+      {
+       "text": "is",
+       "start": 4.014,
+       "end": 4.195
+      },
+      {
+       "text": "the",
+       "start": 4.195,
+       "end": 4.437
+      },
+      {
+       "text": "address",
+       "start": 4.437,
+       "end": 4.921
+      },
+      {
+       "text": "plus",
+       "start": 4.921,
+       "end": 5.224
+      },
+      {
+       "text": "the",
+       "start": 5.224,
+       "end": 5.466
+      },
+      {
+       "text": "groceries.",
+       "start": 5.466,
+       "end": 6.132
+      },
+      {
+       "text": "Bass",
+       "start": 6.382,
+       "end": 6.742
+      },
+      {
+       "text": "ambush",
+       "start": 6.742,
+       "end": 7.246
+      },
+      {
+       "text": "from",
+       "start": 7.246,
+       "end": 7.606
+      },
+      {
+       "text": "weeds,",
+       "start": 7.606,
+       "end": 8.111
+      },
+      {
+       "text": "bluegill",
+       "start": 8.111,
+       "end": 8.759
+      },
+      {
+       "text": "use",
+       "start": 8.759,
+       "end": 9.047
+      },
+      {
+       "text": "quiet",
+       "start": 9.047,
+       "end": 9.479
+      },
+      {
+       "text": "ponds,",
+       "start": 9.479,
+       "end": 9.983
+      },
+      {
+       "text": "and",
+       "start": 9.983,
+       "end": 10.271
+      },
+      {
+       "text": "a",
+       "start": 10.271,
+       "end": 10.415
+      },
+      {
+       "text": "male",
+       "start": 10.415,
+       "end": 10.775
+      },
+      {
+       "text": "channel",
+       "start": 10.775,
+       "end": 11.352
+      },
+      {
+       "text": "catfish",
+       "start": 11.352,
+       "end": 11.928
+      },
+      {
+       "text": "guards",
+       "start": 11.928,
+       "end": 12.432
+      },
+      {
+       "text": "eggs",
+       "start": 12.432,
+       "end": 12.792
+      },
+      {
+       "text": "in",
+       "start": 12.792,
+       "end": 13.008
+      },
+      {
+       "text": "a",
+       "start": 13.008,
+       "end": 13.152
+      },
+      {
+       "text": "bottom",
+       "start": 13.152,
+       "end": 13.656
+      },
+      {
+       "text": "cavity.",
+       "start": 13.656,
+       "end": 14.233
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Deep pools are refugia in low flow. Lithophilic fish spawn on gravel. Connectivity is the open path between them \u2014 a dam can block spawning trips and strand drifting larvae.",
+     "words": [
+      {
+       "text": "Deep",
+       "start": 14.483,
+       "end": 14.853
+      },
+      {
+       "text": "pools",
+       "start": 14.853,
+       "end": 15.297
+      },
+      {
+       "text": "are",
+       "start": 15.297,
+       "end": 15.594
+      },
+      {
+       "text": "refugia",
+       "start": 15.594,
+       "end": 16.186
+      },
+      {
+       "text": "in",
+       "start": 16.186,
+       "end": 16.409
+      },
+      {
+       "text": "low",
+       "start": 16.409,
+       "end": 16.705
+      },
+      {
+       "text": "flow.",
+       "start": 16.705,
+       "end": 17.149
+      },
+      {
+       "text": "Lithophilic",
+       "start": 17.399,
+       "end": 18.22
+      },
+      {
+       "text": "fish",
+       "start": 18.22,
+       "end": 18.562
+      },
+      {
+       "text": "spawn",
+       "start": 18.562,
+       "end": 18.972
+      },
+      {
+       "text": "on",
+       "start": 18.972,
+       "end": 19.178
+      },
+      {
+       "text": "gravel.",
+       "start": 19.178,
+       "end": 19.725
+      },
+      {
+       "text": "Connectivity",
+       "start": 19.975,
+       "end": 20.841
+      },
+      {
+       "text": "is",
+       "start": 20.841,
+       "end": 21.041
+      },
+      {
+       "text": "the",
+       "start": 21.041,
+       "end": 21.308
+      },
+      {
+       "text": "open",
+       "start": 21.308,
+       "end": 21.641
+      },
+      {
+       "text": "path",
+       "start": 21.641,
+       "end": 21.975
+      },
+      {
+       "text": "between",
+       "start": 21.975,
+       "end": 22.508
+      },
+      {
+       "text": "them",
+       "start": 22.508,
+       "end": 22.841
+      },
+      {
+       "text": "\u2014",
+       "start": 22.841,
+       "end": 22.975
+      },
+      {
+       "text": "a",
+       "start": 22.975,
+       "end": 23.108
+      },
+      {
+       "text": "dam",
+       "start": 23.108,
+       "end": 23.375
+      },
+      {
+       "text": "can",
+       "start": 23.375,
+       "end": 23.641
+      },
+      {
+       "text": "block",
+       "start": 23.641,
+       "end": 24.041
+      },
+      {
+       "text": "spawning",
+       "start": 24.041,
+       "end": 24.641
+      },
+      {
+       "text": "trips",
+       "start": 24.641,
+       "end": 25.041
+      },
+      {
+       "text": "and",
+       "start": 25.041,
+       "end": 25.308
+      },
+      {
+       "text": "strand",
+       "start": 25.308,
+       "end": 25.775
+      },
+      {
+       "text": "drifting",
+       "start": 25.775,
+       "end": 26.375
+      },
+      {
+       "text": "larvae.",
+       "start": 26.375,
+       "end": 26.908
+      }
+     ]
+    },
+    {
+     "text": "KAI: Right home, open path, safe refuge \u2014 that is fish habitat.",
+     "words": [
+      {
+       "text": "Right",
+       "start": 30.158,
+       "end": 30.579
+      },
+      {
+       "text": "home,",
+       "start": 30.579,
+       "end": 31.0
+      },
+      {
+       "text": "open",
+       "start": 31.0,
+       "end": 31.35
+      },
+      {
+       "text": "path,",
+       "start": 31.35,
+       "end": 31.771
+      },
+      {
+       "text": "safe",
+       "start": 31.771,
+       "end": 32.122
+      },
+      {
+       "text": "refuge",
+       "start": 32.122,
+       "end": 32.613
+      },
+      {
+       "text": "\u2014",
+       "start": 32.613,
+       "end": 32.753
+      },
+      {
+       "text": "that",
+       "start": 32.753,
+       "end": 33.104
+      },
+      {
+       "text": "is",
+       "start": 33.104,
+       "end": 33.315
+      },
+      {
+       "text": "fish",
+       "start": 33.315,
+       "end": 33.665
+      },
+      {
+       "text": "habitat.",
+       "start": 33.665,
+       "end": 34.297
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ogallala-groundwater",
+   "scriptFilms": [
+    5,
+    6
+   ],
+   "audio": "ogallala-groundwater.opus",
+   "captions": "ogallala-groundwater.vtt",
+   "transcript": "ogallala-groundwater.transcript.txt",
+   "video": null,
+   "videoStatus": "still-needed",
+   "durationSec": 188.99,
+   "bytes": 721981,
+   "contentHash": "b9b767707e5a8e1a",
+   "blocks": [
+    {
+     "text": "KAI: Where does irrigation water come from when the river is nowhere in sight?",
+     "words": [
+      {
+       "text": "Where",
+       "start": 0.0,
+       "end": 0.344
+      },
+      {
+       "text": "does",
+       "start": 0.344,
+       "end": 0.631
+      },
+      {
+       "text": "irrigation",
+       "start": 0.631,
+       "end": 1.262
+      },
+      {
+       "text": "water",
+       "start": 1.262,
+       "end": 1.606
+      },
+      {
+       "text": "come",
+       "start": 1.606,
+       "end": 1.893
+      },
+      {
+       "text": "from",
+       "start": 1.893,
+       "end": 2.18
+      },
+      {
+       "text": "when",
+       "start": 2.18,
+       "end": 2.467
+      },
+      {
+       "text": "the",
+       "start": 2.467,
+       "end": 2.696
+      },
+      {
+       "text": "river",
+       "start": 2.696,
+       "end": 3.041
+      },
+      {
+       "text": "is",
+       "start": 3.041,
+       "end": 3.213
+      },
+      {
+       "text": "nowhere",
+       "start": 3.213,
+       "end": 3.672
+      },
+      {
+       "text": "in",
+       "start": 3.672,
+       "end": 3.844
+      },
+      {
+       "text": "sight?",
+       "start": 3.844,
+       "end": 4.245
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: From underground. An aquifer is rock, sand, or gravel that stores water and lets it move to wells. The Ogallala, part of the High Plains aquifer, underlies about one hundred seventy-four thousand square miles across eight states. About twenty-seven percent of United States irrigated land lies above it.",
+     "words": [
+      {
+       "text": "From",
+       "start": 4.495,
+       "end": 4.886
+      },
+      {
+       "text": "underground.",
+       "start": 4.886,
+       "end": 5.903
+      },
+      {
+       "text": "An",
+       "start": 6.153,
+       "end": 6.363
+      },
+      {
+       "text": "aquifer",
+       "start": 6.363,
+       "end": 6.921
+      },
+      {
+       "text": "is",
+       "start": 6.921,
+       "end": 7.13
+      },
+      {
+       "text": "rock,",
+       "start": 7.13,
+       "end": 7.549
+      },
+      {
+       "text": "sand,",
+       "start": 7.549,
+       "end": 7.968
+      },
+      {
+       "text": "or",
+       "start": 7.968,
+       "end": 8.177
+      },
+      {
+       "text": "gravel",
+       "start": 8.177,
+       "end": 8.666
+      },
+      {
+       "text": "that",
+       "start": 8.666,
+       "end": 9.015
+      },
+      {
+       "text": "stores",
+       "start": 9.015,
+       "end": 9.503
+      },
+      {
+       "text": "water",
+       "start": 9.503,
+       "end": 9.922
+      },
+      {
+       "text": "and",
+       "start": 9.922,
+       "end": 10.201
+      },
+      {
+       "text": "lets",
+       "start": 10.201,
+       "end": 10.55
+      },
+      {
+       "text": "it",
+       "start": 10.55,
+       "end": 10.76
+      },
+      {
+       "text": "move",
+       "start": 10.76,
+       "end": 11.109
+      },
+      {
+       "text": "to",
+       "start": 11.109,
+       "end": 11.318
+      },
+      {
+       "text": "wells.",
+       "start": 11.318,
+       "end": 11.807
+      },
+      {
+       "text": "The",
+       "start": 12.057,
+       "end": 12.322
+      },
+      {
+       "text": "Ogallala,",
+       "start": 12.322,
+       "end": 12.987
+      },
+      {
+       "text": "part",
+       "start": 12.987,
+       "end": 13.319
+      },
+      {
+       "text": "of",
+       "start": 13.319,
+       "end": 13.518
+      },
+      {
+       "text": "the",
+       "start": 13.518,
+       "end": 13.784
+      },
+      {
+       "text": "High",
+       "start": 13.784,
+       "end": 14.116
+      },
+      {
+       "text": "Plains",
+       "start": 14.116,
+       "end": 14.581
+      },
+      {
+       "text": "aquifer,",
+       "start": 14.581,
+       "end": 15.179
+      },
+      {
+       "text": "underlies",
+       "start": 15.179,
+       "end": 15.844
+      },
+      {
+       "text": "about",
+       "start": 15.844,
+       "end": 16.243
+      },
+      {
+       "text": "one",
+       "start": 16.243,
+       "end": 16.508
+      },
+      {
+       "text": "hundred",
+       "start": 16.508,
+       "end": 17.04
+      },
+      {
+       "text": "seventy-four",
+       "start": 17.04,
+       "end": 17.904
+      },
+      {
+       "text": "thousand",
+       "start": 17.904,
+       "end": 18.502
+      },
+      {
+       "text": "square",
+       "start": 18.502,
+       "end": 18.967
+      },
+      {
+       "text": "miles",
+       "start": 18.967,
+       "end": 19.365
+      },
+      {
+       "text": "across",
+       "start": 19.365,
+       "end": 19.83
+      },
+      {
+       "text": "eight",
+       "start": 19.83,
+       "end": 20.229
+      },
+      {
+       "text": "states.",
+       "start": 20.229,
+       "end": 20.761
+      },
+      {
+       "text": "About",
+       "start": 21.011,
+       "end": 21.429
+      },
+      {
+       "text": "twenty-seven",
+       "start": 21.429,
+       "end": 22.336
+      },
+      {
+       "text": "percent",
+       "start": 22.336,
+       "end": 22.894
+      },
+      {
+       "text": "of",
+       "start": 22.894,
+       "end": 23.104
+      },
+      {
+       "text": "United",
+       "start": 23.104,
+       "end": 23.592
+      },
+      {
+       "text": "States",
+       "start": 23.592,
+       "end": 24.08
+      },
+      {
+       "text": "irrigated",
+       "start": 24.08,
+       "end": 24.778
+      },
+      {
+       "text": "land",
+       "start": 24.778,
+       "end": 25.127
+      },
+      {
+       "text": "lies",
+       "start": 25.127,
+       "end": 25.476
+      },
+      {
+       "text": "above",
+       "start": 25.476,
+       "end": 25.894
+      },
+      {
+       "text": "it.",
+       "start": 25.894,
+       "end": 26.173
+      }
+     ]
+    },
+    {
+     "text": "KAI: So farms are drinking from a giant underground reservoir?",
+     "words": [
+      {
+       "text": "So",
+       "start": 26.423,
+       "end": 26.613
+      },
+      {
+       "text": "farms",
+       "start": 26.613,
+       "end": 26.993
+      },
+      {
+       "text": "are",
+       "start": 26.993,
+       "end": 27.246
+      },
+      {
+       "text": "drinking",
+       "start": 27.246,
+       "end": 27.815
+      },
+      {
+       "text": "from",
+       "start": 27.815,
+       "end": 28.131
+      },
+      {
+       "text": "a",
+       "start": 28.131,
+       "end": 28.258
+      },
+      {
+       "text": "giant",
+       "start": 28.258,
+       "end": 28.638
+      },
+      {
+       "text": "underground",
+       "start": 28.638,
+       "end": 29.397
+      },
+      {
+       "text": "reservoir?",
+       "start": 29.397,
+       "end": 30.093
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: With a slow refill. Recharge is water soaking down to replace what we pump, and in much of the southern High Plains it is very slow compared with pumping. Scientists track saturated thickness: the depth of aquifer material filled with water. Where pumping exceeds recharge for decades, that thickness shrinks, wells must go deeper, and some can no longer irrigate. USGS estimates average water levels fell about sixteen point five feet from before large-scale pumping to twenty nineteen, with much larger drops in parts of Texas and Kansas.",
+     "words": [
+      {
+       "text": "With",
+       "start": 30.343,
+       "end": 30.705
+      },
+      {
+       "text": "a",
+       "start": 30.705,
+       "end": 30.85
+      },
+      {
+       "text": "slow",
+       "start": 30.85,
+       "end": 31.213
+      },
+      {
+       "text": "refill.",
+       "start": 31.213,
+       "end": 31.793
+      },
+      {
+       "text": "Recharge",
+       "start": 32.043,
+       "end": 32.629
+      },
+      {
+       "text": "is",
+       "start": 32.629,
+       "end": 32.825
+      },
+      {
+       "text": "water",
+       "start": 32.825,
+       "end": 33.215
+      },
+      {
+       "text": "soaking",
+       "start": 33.215,
+       "end": 33.736
+      },
+      {
+       "text": "down",
+       "start": 33.736,
+       "end": 34.062
+      },
+      {
+       "text": "to",
+       "start": 34.062,
+       "end": 34.257
+      },
+      {
+       "text": "replace",
+       "start": 34.257,
+       "end": 34.778
+      },
+      {
+       "text": "what",
+       "start": 34.778,
+       "end": 35.103
+      },
+      {
+       "text": "we",
+       "start": 35.103,
+       "end": 35.299
+      },
+      {
+       "text": "pump,",
+       "start": 35.299,
+       "end": 35.689
+      },
+      {
+       "text": "and",
+       "start": 35.689,
+       "end": 35.95
+      },
+      {
+       "text": "in",
+       "start": 35.95,
+       "end": 36.145
+      },
+      {
+       "text": "much",
+       "start": 36.145,
+       "end": 36.471
+      },
+      {
+       "text": "of",
+       "start": 36.471,
+       "end": 36.666
+      },
+      {
+       "text": "the",
+       "start": 36.666,
+       "end": 36.926
+      },
+      {
+       "text": "southern",
+       "start": 36.926,
+       "end": 37.512
+      },
+      {
+       "text": "High",
+       "start": 37.512,
+       "end": 37.838
+      },
+      {
+       "text": "Plains",
+       "start": 37.838,
+       "end": 38.294
+      },
+      {
+       "text": "it",
+       "start": 38.294,
+       "end": 38.489
+      },
+      {
+       "text": "is",
+       "start": 38.489,
+       "end": 38.684
+      },
+      {
+       "text": "very",
+       "start": 38.684,
+       "end": 39.01
+      },
+      {
+       "text": "slow",
+       "start": 39.01,
+       "end": 39.335
+      },
+      {
+       "text": "compared",
+       "start": 39.335,
+       "end": 39.921
+      },
+      {
+       "text": "with",
+       "start": 39.921,
+       "end": 40.247
+      },
+      {
+       "text": "pumping.",
+       "start": 40.247,
+       "end": 40.833
+      },
+      {
+       "text": "Scientists",
+       "start": 41.083,
+       "end": 41.768
+      },
+      {
+       "text": "track",
+       "start": 41.768,
+       "end": 42.141
+      },
+      {
+       "text": "saturated",
+       "start": 42.141,
+       "end": 42.764
+      },
+      {
+       "text": "thickness:",
+       "start": 42.764,
+       "end": 43.449
+      },
+      {
+       "text": "the",
+       "start": 43.449,
+       "end": 43.699
+      },
+      {
+       "text": "depth",
+       "start": 43.699,
+       "end": 44.072
+      },
+      {
+       "text": "of",
+       "start": 44.072,
+       "end": 44.259
+      },
+      {
+       "text": "aquifer",
+       "start": 44.259,
+       "end": 44.757
+      },
+      {
+       "text": "material",
+       "start": 44.757,
+       "end": 45.318
+      },
+      {
+       "text": "filled",
+       "start": 45.318,
+       "end": 45.754
+      },
+      {
+       "text": "with",
+       "start": 45.754,
+       "end": 46.065
+      },
+      {
+       "text": "water.",
+       "start": 46.065,
+       "end": 46.501
+      },
+      {
+       "text": "Where",
+       "start": 46.751,
+       "end": 47.145
+      },
+      {
+       "text": "pumping",
+       "start": 47.145,
+       "end": 47.669
+      },
+      {
+       "text": "exceeds",
+       "start": 47.669,
+       "end": 48.194
+      },
+      {
+       "text": "recharge",
+       "start": 48.194,
+       "end": 48.784
+      },
+      {
+       "text": "for",
+       "start": 48.784,
+       "end": 49.046
+      },
+      {
+       "text": "decades,",
+       "start": 49.046,
+       "end": 49.636
+      },
+      {
+       "text": "that",
+       "start": 49.636,
+       "end": 49.964
+      },
+      {
+       "text": "thickness",
+       "start": 49.964,
+       "end": 50.619
+      },
+      {
+       "text": "shrinks,",
+       "start": 50.619,
+       "end": 51.209
+      },
+      {
+       "text": "wells",
+       "start": 51.209,
+       "end": 51.603
+      },
+      {
+       "text": "must",
+       "start": 51.603,
+       "end": 51.931
+      },
+      {
+       "text": "go",
+       "start": 51.931,
+       "end": 52.127
+      },
+      {
+       "text": "deeper,",
+       "start": 52.127,
+       "end": 52.652
+      },
+      {
+       "text": "and",
+       "start": 52.652,
+       "end": 52.914
+      },
+      {
+       "text": "some",
+       "start": 52.914,
+       "end": 53.242
+      },
+      {
+       "text": "can",
+       "start": 53.242,
+       "end": 53.504
+      },
+      {
+       "text": "no",
+       "start": 53.504,
+       "end": 53.701
+      },
+      {
+       "text": "longer",
+       "start": 53.701,
+       "end": 54.16
+      },
+      {
+       "text": "irrigate.",
+       "start": 54.16,
+       "end": 54.815
+      },
+      {
+       "text": "USGS",
+       "start": 55.065,
+       "end": 55.404
+      },
+      {
+       "text": "estimates",
+       "start": 55.404,
+       "end": 56.082
+      },
+      {
+       "text": "average",
+       "start": 56.082,
+       "end": 56.624
+      },
+      {
+       "text": "water",
+       "start": 56.624,
+       "end": 57.03
+      },
+      {
+       "text": "levels",
+       "start": 57.03,
+       "end": 57.505
+      },
+      {
+       "text": "fell",
+       "start": 57.505,
+       "end": 57.843
+      },
+      {
+       "text": "about",
+       "start": 57.843,
+       "end": 58.25
+      },
+      {
+       "text": "sixteen",
+       "start": 58.25,
+       "end": 58.792
+      },
+      {
+       "text": "point",
+       "start": 58.792,
+       "end": 59.199
+      },
+      {
+       "text": "five",
+       "start": 59.199,
+       "end": 59.537
+      },
+      {
+       "text": "feet",
+       "start": 59.537,
+       "end": 59.876
+      },
+      {
+       "text": "from",
+       "start": 59.876,
+       "end": 60.215
+      },
+      {
+       "text": "before",
+       "start": 60.215,
+       "end": 60.689
+      },
+      {
+       "text": "large-scale",
+       "start": 60.689,
+       "end": 61.502
+      },
+      {
+       "text": "pumping",
+       "start": 61.502,
+       "end": 62.044
+      },
+      {
+       "text": "to",
+       "start": 62.044,
+       "end": 62.248
+      },
+      {
+       "text": "twenty",
+       "start": 62.248,
+       "end": 62.722
+      },
+      {
+       "text": "nineteen,",
+       "start": 62.722,
+       "end": 63.4
+      },
+      {
+       "text": "with",
+       "start": 63.4,
+       "end": 63.738
+      },
+      {
+       "text": "much",
+       "start": 63.738,
+       "end": 64.077
+      },
+      {
+       "text": "larger",
+       "start": 64.077,
+       "end": 64.551
+      },
+      {
+       "text": "drops",
+       "start": 64.551,
+       "end": 64.958
+      },
+      {
+       "text": "in",
+       "start": 64.958,
+       "end": 65.161
+      },
+      {
+       "text": "parts",
+       "start": 65.161,
+       "end": 65.568
+      },
+      {
+       "text": "of",
+       "start": 65.568,
+       "end": 65.771
+      },
+      {
+       "text": "Texas",
+       "start": 65.771,
+       "end": 66.178
+      },
+      {
+       "text": "and",
+       "start": 66.178,
+       "end": 66.449
+      },
+      {
+       "text": "Kansas.",
+       "start": 66.449,
+       "end": 66.991
+      }
+     ]
+    },
+    {
+     "text": "KAI: Using water faster than nature replaces it is spending savings, not income.",
+     "words": [
+      {
+       "text": "Using",
+       "start": 70.241,
+       "end": 70.653
+      },
+      {
+       "text": "water",
+       "start": 70.653,
+       "end": 71.066
+      },
+      {
+       "text": "faster",
+       "start": 71.066,
+       "end": 71.547
+      },
+      {
+       "text": "than",
+       "start": 71.547,
+       "end": 71.891
+      },
+      {
+       "text": "nature",
+       "start": 71.891,
+       "end": 72.373
+      },
+      {
+       "text": "replaces",
+       "start": 72.373,
+       "end": 72.992
+      },
+      {
+       "text": "it",
+       "start": 72.992,
+       "end": 73.198
+      },
+      {
+       "text": "is",
+       "start": 73.198,
+       "end": 73.404
+      },
+      {
+       "text": "spending",
+       "start": 73.404,
+       "end": 74.023
+      },
+      {
+       "text": "savings,",
+       "start": 74.023,
+       "end": 74.642
+      },
+      {
+       "text": "not",
+       "start": 74.642,
+       "end": 74.917
+      },
+      {
+       "text": "income.",
+       "start": 74.917,
+       "end": 75.467
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Recap. An aquifer stores groundwater. Recharge refills it, slowly here. Saturated thickness shows how much usable water remains. Efficient irrigation, crop choices, and pumping limits stretch every drop.",
+     "words": [
+      {
+       "text": "Recap.",
+       "start": 75.717,
+       "end": 76.571
+      },
+      {
+       "text": "An",
+       "start": 76.821,
+       "end": 77.025
+      },
+      {
+       "text": "aquifer",
+       "start": 77.025,
+       "end": 77.57
+      },
+      {
+       "text": "stores",
+       "start": 77.57,
+       "end": 78.047
+      },
+      {
+       "text": "groundwater.",
+       "start": 78.047,
+       "end": 78.933
+      },
+      {
+       "text": "Recharge",
+       "start": 79.183,
+       "end": 79.798
+      },
+      {
+       "text": "refills",
+       "start": 79.798,
+       "end": 80.345
+      },
+      {
+       "text": "it,",
+       "start": 80.345,
+       "end": 80.619
+      },
+      {
+       "text": "slowly",
+       "start": 80.619,
+       "end": 81.098
+      },
+      {
+       "text": "here.",
+       "start": 81.098,
+       "end": 81.508
+      },
+      {
+       "text": "Saturated",
+       "start": 81.758,
+       "end": 82.439
+      },
+      {
+       "text": "thickness",
+       "start": 82.439,
+       "end": 83.12
+      },
+      {
+       "text": "shows",
+       "start": 83.12,
+       "end": 83.529
+      },
+      {
+       "text": "how",
+       "start": 83.529,
+       "end": 83.802
+      },
+      {
+       "text": "much",
+       "start": 83.802,
+       "end": 84.142
+      },
+      {
+       "text": "usable",
+       "start": 84.142,
+       "end": 84.619
+      },
+      {
+       "text": "water",
+       "start": 84.619,
+       "end": 85.028
+      },
+      {
+       "text": "remains.",
+       "start": 85.028,
+       "end": 85.641
+      },
+      {
+       "text": "Efficient",
+       "start": 85.891,
+       "end": 86.505
+      },
+      {
+       "text": "irrigation,",
+       "start": 86.505,
+       "end": 87.242
+      },
+      {
+       "text": "crop",
+       "start": 87.242,
+       "end": 87.55
+      },
+      {
+       "text": "choices,",
+       "start": 87.55,
+       "end": 88.103
+      },
+      {
+       "text": "and",
+       "start": 88.103,
+       "end": 88.348
+      },
+      {
+       "text": "pumping",
+       "start": 88.348,
+       "end": 88.84
+      },
+      {
+       "text": "limits",
+       "start": 88.84,
+       "end": 89.27
+      },
+      {
+       "text": "stretch",
+       "start": 89.27,
+       "end": 89.761
+      },
+      {
+       "text": "every",
+       "start": 89.761,
+       "end": 90.13
+      },
+      {
+       "text": "drop.",
+       "start": 90.13,
+       "end": 90.499
+      }
+     ]
+    },
+    {
+     "text": "KAI: Ancient water, modern choices. The aquifer keeps the score.",
+     "words": [
+      {
+       "text": "Ancient",
+       "start": 93.749,
+       "end": 94.288
+      },
+      {
+       "text": "water,",
+       "start": 94.288,
+       "end": 94.76
+      },
+      {
+       "text": "modern",
+       "start": 94.76,
+       "end": 95.232
+      },
+      {
+       "text": "choices.",
+       "start": 95.232,
+       "end": 95.839
+      },
+      {
+       "text": "The",
+       "start": 96.089,
+       "end": 96.345
+      },
+      {
+       "text": "aquifer",
+       "start": 96.345,
+       "end": 96.857
+      },
+      {
+       "text": "keeps",
+       "start": 96.857,
+       "end": 97.241
+      },
+      {
+       "text": "the",
+       "start": 97.241,
+       "end": 97.497
+      },
+      {
+       "text": "score.",
+       "start": 97.497,
+       "end": 97.945
+      }
+     ]
+    },
+    {
+     "text": "KAI: There is no factory pipe here. So where does creek pollution come from?",
+     "words": [
+      {
+       "text": "There",
+       "start": 98.195,
+       "end": 98.563
+      },
+      {
+       "text": "is",
+       "start": 98.563,
+       "end": 98.747
+      },
+      {
+       "text": "no",
+       "start": 98.747,
+       "end": 98.93
+      },
+      {
+       "text": "factory",
+       "start": 98.93,
+       "end": 99.42
+      },
+      {
+       "text": "pipe",
+       "start": 99.42,
+       "end": 99.727
+      },
+      {
+       "text": "here.",
+       "start": 99.727,
+       "end": 100.094
+      },
+      {
+       "text": "So",
+       "start": 100.344,
+       "end": 100.508
+      },
+      {
+       "text": "where",
+       "start": 100.508,
+       "end": 100.836
+      },
+      {
+       "text": "does",
+       "start": 100.836,
+       "end": 101.109
+      },
+      {
+       "text": "creek",
+       "start": 101.109,
+       "end": 101.437
+      },
+      {
+       "text": "pollution",
+       "start": 101.437,
+       "end": 101.983
+      },
+      {
+       "text": "come",
+       "start": 101.983,
+       "end": 102.256
+      },
+      {
+       "text": "from?",
+       "start": 102.256,
+       "end": 102.584
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: From everywhere, a little at a time. A nonpoint source is pollution that does not come from one identifiable pipe or outlet. Rain and snowmelt create runoff: water flowing over land, picking up whatever it crosses \u2014 soil, fertiliser, oil, litter, and animal waste.",
+     "words": [
+      {
+       "text": "From",
+       "start": 102.834,
+       "end": 103.114
+      },
+      {
+       "text": "everywhere,",
+       "start": 103.114,
+       "end": 103.785
+      },
+      {
+       "text": "a",
+       "start": 103.785,
+       "end": 103.897
+      },
+      {
+       "text": "little",
+       "start": 103.897,
+       "end": 104.288
+      },
+      {
+       "text": "at",
+       "start": 104.288,
+       "end": 104.456
+      },
+      {
+       "text": "a",
+       "start": 104.456,
+       "end": 104.568
+      },
+      {
+       "text": "time.",
+       "start": 104.568,
+       "end": 104.903
+      },
+      {
+       "text": "A",
+       "start": 105.153,
+       "end": 105.297
+      },
+      {
+       "text": "nonpoint",
+       "start": 105.297,
+       "end": 105.945
+      },
+      {
+       "text": "source",
+       "start": 105.945,
+       "end": 106.449
+      },
+      {
+       "text": "is",
+       "start": 106.449,
+       "end": 106.665
+      },
+      {
+       "text": "pollution",
+       "start": 106.665,
+       "end": 107.385
+      },
+      {
+       "text": "that",
+       "start": 107.385,
+       "end": 107.745
+      },
+      {
+       "text": "does",
+       "start": 107.745,
+       "end": 108.105
+      },
+      {
+       "text": "not",
+       "start": 108.105,
+       "end": 108.393
+      },
+      {
+       "text": "come",
+       "start": 108.393,
+       "end": 108.753
+      },
+      {
+       "text": "from",
+       "start": 108.753,
+       "end": 109.113
+      },
+      {
+       "text": "one",
+       "start": 109.113,
+       "end": 109.401
+      },
+      {
+       "text": "identifiable",
+       "start": 109.401,
+       "end": 110.337
+      },
+      {
+       "text": "pipe",
+       "start": 110.337,
+       "end": 110.697
+      },
+      {
+       "text": "or",
+       "start": 110.697,
+       "end": 110.913
+      },
+      {
+       "text": "outlet.",
+       "start": 110.913,
+       "end": 111.489
+      },
+      {
+       "text": "Rain",
+       "start": 111.739,
+       "end": 112.075
+      },
+      {
+       "text": "and",
+       "start": 112.075,
+       "end": 112.343
+      },
+      {
+       "text": "snowmelt",
+       "start": 112.343,
+       "end": 112.946
+      },
+      {
+       "text": "create",
+       "start": 112.946,
+       "end": 113.416
+      },
+      {
+       "text": "runoff:",
+       "start": 113.416,
+       "end": 113.952
+      },
+      {
+       "text": "water",
+       "start": 113.952,
+       "end": 114.354
+      },
+      {
+       "text": "flowing",
+       "start": 114.354,
+       "end": 114.891
+      },
+      {
+       "text": "over",
+       "start": 114.891,
+       "end": 115.226
+      },
+      {
+       "text": "land,",
+       "start": 115.226,
+       "end": 115.628
+      },
+      {
+       "text": "picking",
+       "start": 115.628,
+       "end": 116.164
+      },
+      {
+       "text": "up",
+       "start": 116.164,
+       "end": 116.366
+      },
+      {
+       "text": "whatever",
+       "start": 116.366,
+       "end": 116.969
+      },
+      {
+       "text": "it",
+       "start": 116.969,
+       "end": 117.17
+      },
+      {
+       "text": "crosses",
+       "start": 117.17,
+       "end": 117.707
+      },
+      {
+       "text": "\u2014",
+       "start": 117.707,
+       "end": 117.841
+      },
+      {
+       "text": "soil,",
+       "start": 117.841,
+       "end": 118.243
+      },
+      {
+       "text": "fertiliser,",
+       "start": 118.243,
+       "end": 119.048
+      },
+      {
+       "text": "oil,",
+       "start": 119.048,
+       "end": 119.383
+      },
+      {
+       "text": "litter,",
+       "start": 119.383,
+       "end": 119.919
+      },
+      {
+       "text": "and",
+       "start": 119.919,
+       "end": 120.187
+      },
+      {
+       "text": "animal",
+       "start": 120.187,
+       "end": 120.657
+      },
+      {
+       "text": "waste.",
+       "start": 120.657,
+       "end": 121.126
+      }
+     ]
+    },
+    {
+     "text": "KAI: So every surface the rain touches becomes part of the story?",
+     "words": [
+      {
+       "text": "So",
+       "start": 121.376,
+       "end": 121.559
+      },
+      {
+       "text": "every",
+       "start": 121.559,
+       "end": 121.924
+      },
+      {
+       "text": "surface",
+       "start": 121.924,
+       "end": 122.41
+      },
+      {
+       "text": "the",
+       "start": 122.41,
+       "end": 122.654
+      },
+      {
+       "text": "rain",
+       "start": 122.654,
+       "end": 122.958
+      },
+      {
+       "text": "touches",
+       "start": 122.958,
+       "end": 123.445
+      },
+      {
+       "text": "becomes",
+       "start": 123.445,
+       "end": 123.932
+      },
+      {
+       "text": "part",
+       "start": 123.932,
+       "end": 124.236
+      },
+      {
+       "text": "of",
+       "start": 124.236,
+       "end": 124.419
+      },
+      {
+       "text": "the",
+       "start": 124.419,
+       "end": 124.662
+      },
+      {
+       "text": "story?",
+       "start": 124.662,
+       "end": 125.088
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Yes, and nutrients show why it matters. A nutrient, like nitrogen or phosphorus, feeds plant growth. On a field, that is useful. Washed into a pond in excess, it can fuel algal blooms; when algae die and decompose, dissolved oxygen can fall and stress fish. Because nonpoint pollution has many sources, solutions are many too: cover crops and buffers on farms, fixing leaking septic systems, sweeping streets, picking up pet waste, and using only the fertiliser plants need.",
+     "words": [
+      {
+       "text": "Yes,",
+       "start": 125.338,
+       "end": 125.634
+      },
+      {
+       "text": "and",
+       "start": 125.634,
+       "end": 125.871
+      },
+      {
+       "text": "nutrients",
+       "start": 125.871,
+       "end": 126.463
+      },
+      {
+       "text": "show",
+       "start": 126.463,
+       "end": 126.759
+      },
+      {
+       "text": "why",
+       "start": 126.759,
+       "end": 126.996
+      },
+      {
+       "text": "it",
+       "start": 126.996,
+       "end": 127.173
+      },
+      {
+       "text": "matters.",
+       "start": 127.173,
+       "end": 127.706
+      },
+      {
+       "text": "A",
+       "start": 127.956,
+       "end": 128.094
+      },
+      {
+       "text": "nutrient,",
+       "start": 128.094,
+       "end": 128.787
+      },
+      {
+       "text": "like",
+       "start": 128.787,
+       "end": 129.133
+      },
+      {
+       "text": "nitrogen",
+       "start": 129.133,
+       "end": 129.756
+      },
+      {
+       "text": "or",
+       "start": 129.756,
+       "end": 129.964
+      },
+      {
+       "text": "phosphorus,",
+       "start": 129.964,
+       "end": 130.795
+      },
+      {
+       "text": "feeds",
+       "start": 130.795,
+       "end": 131.211
+      },
+      {
+       "text": "plant",
+       "start": 131.211,
+       "end": 131.626
+      },
+      {
+       "text": "growth.",
+       "start": 131.626,
+       "end": 132.18
+      },
+      {
+       "text": "On",
+       "start": 132.43,
+       "end": 132.645
+      },
+      {
+       "text": "a",
+       "start": 132.645,
+       "end": 132.788
+      },
+      {
+       "text": "field,",
+       "start": 132.788,
+       "end": 133.289
+      },
+      {
+       "text": "that",
+       "start": 133.289,
+       "end": 133.648
+      },
+      {
+       "text": "is",
+       "start": 133.648,
+       "end": 133.862
+      },
+      {
+       "text": "useful.",
+       "start": 133.862,
+       "end": 134.435
+      },
+      {
+       "text": "Washed",
+       "start": 134.685,
+       "end": 135.207
+      },
+      {
+       "text": "into",
+       "start": 135.207,
+       "end": 135.58
+      },
+      {
+       "text": "a",
+       "start": 135.58,
+       "end": 135.73
+      },
+      {
+       "text": "pond",
+       "start": 135.73,
+       "end": 136.102
+      },
+      {
+       "text": "in",
+       "start": 136.102,
+       "end": 136.326
+      },
+      {
+       "text": "excess,",
+       "start": 136.326,
+       "end": 136.923
+      },
+      {
+       "text": "it",
+       "start": 136.923,
+       "end": 137.147
+      },
+      {
+       "text": "can",
+       "start": 137.147,
+       "end": 137.445
+      },
+      {
+       "text": "fuel",
+       "start": 137.445,
+       "end": 137.818
+      },
+      {
+       "text": "algal",
+       "start": 137.818,
+       "end": 138.265
+      },
+      {
+       "text": "blooms;",
+       "start": 138.265,
+       "end": 138.862
+      },
+      {
+       "text": "when",
+       "start": 138.862,
+       "end": 139.235
+      },
+      {
+       "text": "algae",
+       "start": 139.235,
+       "end": 139.682
+      },
+      {
+       "text": "die",
+       "start": 139.682,
+       "end": 139.981
+      },
+      {
+       "text": "and",
+       "start": 139.981,
+       "end": 140.279
+      },
+      {
+       "text": "decompose,",
+       "start": 140.279,
+       "end": 141.1
+      },
+      {
+       "text": "dissolved",
+       "start": 141.1,
+       "end": 141.845
+      },
+      {
+       "text": "oxygen",
+       "start": 141.845,
+       "end": 142.367
+      },
+      {
+       "text": "can",
+       "start": 142.367,
+       "end": 142.666
+      },
+      {
+       "text": "fall",
+       "start": 142.666,
+       "end": 143.039
+      },
+      {
+       "text": "and",
+       "start": 143.039,
+       "end": 143.337
+      },
+      {
+       "text": "stress",
+       "start": 143.337,
+       "end": 143.859
+      },
+      {
+       "text": "fish.",
+       "start": 143.859,
+       "end": 144.307
+      },
+      {
+       "text": "Because",
+       "start": 144.557,
+       "end": 145.123
+      },
+      {
+       "text": "nonpoint",
+       "start": 145.123,
+       "end": 145.76
+      },
+      {
+       "text": "pollution",
+       "start": 145.76,
+       "end": 146.468
+      },
+      {
+       "text": "has",
+       "start": 146.468,
+       "end": 146.751
+      },
+      {
+       "text": "many",
+       "start": 146.751,
+       "end": 147.105
+      },
+      {
+       "text": "sources,",
+       "start": 147.105,
+       "end": 147.742
+      },
+      {
+       "text": "solutions",
+       "start": 147.742,
+       "end": 148.45
+      },
+      {
+       "text": "are",
+       "start": 148.45,
+       "end": 148.733
+      },
+      {
+       "text": "many",
+       "start": 148.733,
+       "end": 149.087
+      },
+      {
+       "text": "too:",
+       "start": 149.087,
+       "end": 149.441
+      },
+      {
+       "text": "cover",
+       "start": 149.441,
+       "end": 149.865
+      },
+      {
+       "text": "crops",
+       "start": 149.865,
+       "end": 150.29
+      },
+      {
+       "text": "and",
+       "start": 150.29,
+       "end": 150.573
+      },
+      {
+       "text": "buffers",
+       "start": 150.573,
+       "end": 151.14
+      },
+      {
+       "text": "on",
+       "start": 151.14,
+       "end": 151.352
+      },
+      {
+       "text": "farms,",
+       "start": 151.352,
+       "end": 151.847
+      },
+      {
+       "text": "fixing",
+       "start": 151.847,
+       "end": 152.343
+      },
+      {
+       "text": "leaking",
+       "start": 152.343,
+       "end": 152.909
+      },
+      {
+       "text": "septic",
+       "start": 152.909,
+       "end": 153.405
+      },
+      {
+       "text": "systems,",
+       "start": 153.405,
+       "end": 154.042
+      },
+      {
+       "text": "sweeping",
+       "start": 154.042,
+       "end": 154.679
+      },
+      {
+       "text": "streets,",
+       "start": 154.679,
+       "end": 155.316
+      },
+      {
+       "text": "picking",
+       "start": 155.316,
+       "end": 155.882
+      },
+      {
+       "text": "up",
+       "start": 155.882,
+       "end": 156.094
+      },
+      {
+       "text": "pet",
+       "start": 156.094,
+       "end": 156.377
+      },
+      {
+       "text": "waste,",
+       "start": 156.377,
+       "end": 156.873
+      },
+      {
+       "text": "and",
+       "start": 156.873,
+       "end": 157.156
+      },
+      {
+       "text": "using",
+       "start": 157.156,
+       "end": 157.581
+      },
+      {
+       "text": "only",
+       "start": 157.581,
+       "end": 157.935
+      },
+      {
+       "text": "the",
+       "start": 157.935,
+       "end": 158.218
+      },
+      {
+       "text": "fertiliser",
+       "start": 158.218,
+       "end": 158.996
+      },
+      {
+       "text": "plants",
+       "start": 158.996,
+       "end": 159.492
+      },
+      {
+       "text": "need.",
+       "start": 159.492,
+       "end": 159.917
+      }
+     ]
+    },
+    {
+     "text": "KAI: No single pipe means no single fix \u2014 but also many places to help.",
+     "words": [
+      {
+       "text": "No",
+       "start": 163.167,
+       "end": 163.381
+      },
+      {
+       "text": "single",
+       "start": 163.381,
+       "end": 163.88
+      },
+      {
+       "text": "pipe",
+       "start": 163.88,
+       "end": 164.237
+      },
+      {
+       "text": "means",
+       "start": 164.237,
+       "end": 164.664
+      },
+      {
+       "text": "no",
+       "start": 164.664,
+       "end": 164.878
+      },
+      {
+       "text": "single",
+       "start": 164.878,
+       "end": 165.378
+      },
+      {
+       "text": "fix",
+       "start": 165.378,
+       "end": 165.663
+      },
+      {
+       "text": "\u2014",
+       "start": 165.663,
+       "end": 165.806
+      },
+      {
+       "text": "but",
+       "start": 165.806,
+       "end": 166.091
+      },
+      {
+       "text": "also",
+       "start": 166.091,
+       "end": 166.448
+      },
+      {
+       "text": "many",
+       "start": 166.448,
+       "end": 166.804
+      },
+      {
+       "text": "places",
+       "start": 166.804,
+       "end": 167.303
+      },
+      {
+       "text": "to",
+       "start": 167.303,
+       "end": 167.517
+      },
+      {
+       "text": "help.",
+       "start": 167.517,
+       "end": 167.945
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Recap. A nonpoint source spreads pollution across a landscape. Runoff carries it to water. Excess nutrients can trigger blooms and oxygen loss. Slow runoff, cover soil, and cut excess inputs.",
+     "words": [
+      {
+       "text": "Recap.",
+       "start": 168.195,
+       "end": 169.049
+      },
+      {
+       "text": "A",
+       "start": 169.299,
+       "end": 169.419
+      },
+      {
+       "text": "nonpoint",
+       "start": 169.419,
+       "end": 169.961
+      },
+      {
+       "text": "source",
+       "start": 169.961,
+       "end": 170.382
+      },
+      {
+       "text": "spreads",
+       "start": 170.382,
+       "end": 170.864
+      },
+      {
+       "text": "pollution",
+       "start": 170.864,
+       "end": 171.466
+      },
+      {
+       "text": "across",
+       "start": 171.466,
+       "end": 171.887
+      },
+      {
+       "text": "a",
+       "start": 171.887,
+       "end": 172.007
+      },
+      {
+       "text": "landscape.",
+       "start": 172.007,
+       "end": 172.669
+      },
+      {
+       "text": "Runoff",
+       "start": 172.919,
+       "end": 173.357
+      },
+      {
+       "text": "carries",
+       "start": 173.357,
+       "end": 173.856
+      },
+      {
+       "text": "it",
+       "start": 173.856,
+       "end": 174.044
+      },
+      {
+       "text": "to",
+       "start": 174.044,
+       "end": 174.231
+      },
+      {
+       "text": "water.",
+       "start": 174.231,
+       "end": 174.669
+      },
+      {
+       "text": "Excess",
+       "start": 174.919,
+       "end": 175.389
+      },
+      {
+       "text": "nutrients",
+       "start": 175.389,
+       "end": 176.061
+      },
+      {
+       "text": "can",
+       "start": 176.061,
+       "end": 176.33
+      },
+      {
+       "text": "trigger",
+       "start": 176.33,
+       "end": 176.868
+      },
+      {
+       "text": "blooms",
+       "start": 176.868,
+       "end": 177.339
+      },
+      {
+       "text": "and",
+       "start": 177.339,
+       "end": 177.607
+      },
+      {
+       "text": "oxygen",
+       "start": 177.607,
+       "end": 178.078
+      },
+      {
+       "text": "loss.",
+       "start": 178.078,
+       "end": 178.481
+      },
+      {
+       "text": "Slow",
+       "start": 178.731,
+       "end": 179.054
+      },
+      {
+       "text": "runoff,",
+       "start": 179.054,
+       "end": 179.569
+      },
+      {
+       "text": "cover",
+       "start": 179.569,
+       "end": 179.956
+      },
+      {
+       "text": "soil,",
+       "start": 179.956,
+       "end": 180.342
+      },
+      {
+       "text": "and",
+       "start": 180.342,
+       "end": 180.6
+      },
+      {
+       "text": "cut",
+       "start": 180.6,
+       "end": 180.858
+      },
+      {
+       "text": "excess",
+       "start": 180.858,
+       "end": 181.309
+      },
+      {
+       "text": "inputs.",
+       "start": 181.309,
+       "end": 181.825
+      }
+     ]
+    },
+    {
+     "text": "KAI: If rain connects everything, then everything we do counts.",
+     "words": [
+      {
+       "text": "If",
+       "start": 185.075,
+       "end": 185.261
+      },
+      {
+       "text": "rain",
+       "start": 185.261,
+       "end": 185.572
+      },
+      {
+       "text": "connects",
+       "start": 185.572,
+       "end": 186.132
+      },
+      {
+       "text": "everything,",
+       "start": 186.132,
+       "end": 186.878
+      },
+      {
+       "text": "then",
+       "start": 186.878,
+       "end": 187.189
+      },
+      {
+       "text": "everything",
+       "start": 187.189,
+       "end": 187.873
+      },
+      {
+       "text": "we",
+       "start": 187.873,
+       "end": 188.06
+      },
+      {
+       "text": "do",
+       "start": 188.06,
+       "end": 188.246
+      },
+      {
+       "text": "counts.",
+       "start": 188.246,
+       "end": 188.744
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "monitoring-policy-stewardship",
+   "scriptFilms": [
+    9
+   ],
+   "audio": "monitoring-policy-stewardship.opus",
+   "captions": "monitoring-policy-stewardship.vtt",
+   "transcript": "monitoring-policy-stewardship.transcript.txt",
+   "video": null,
+   "videoStatus": "still-needed",
+   "durationSec": 32.93,
+   "bytes": 123093,
+   "contentHash": "1e7255fc1f803960",
+   "blocks": [
+    {
+     "text": "KAI: The water looks clear. Can it still be in trouble?",
+     "words": [
+      {
+       "text": "The",
+       "start": 0.0,
+       "end": 0.237
+      },
+      {
+       "text": "water",
+       "start": 0.237,
+       "end": 0.594
+      },
+      {
+       "text": "looks",
+       "start": 0.594,
+       "end": 0.95
+      },
+      {
+       "text": "clear.",
+       "start": 0.95,
+       "end": 1.365
+      },
+      {
+       "text": "Can",
+       "start": 1.615,
+       "end": 1.844
+      },
+      {
+       "text": "it",
+       "start": 1.844,
+       "end": 2.015
+      },
+      {
+       "text": "still",
+       "start": 2.015,
+       "end": 2.358
+      },
+      {
+       "text": "be",
+       "start": 2.358,
+       "end": 2.53
+      },
+      {
+       "text": "in",
+       "start": 2.53,
+       "end": 2.701
+      },
+      {
+       "text": "trouble?",
+       "start": 2.701,
+       "end": 3.215
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: Yes. We judge a creek by its designated uses \u2014 swimming, farm supply, healthy aquatic life. Waters not meeting standards join the impaired waters list.",
+     "words": [
+      {
+       "text": "Yes.",
+       "start": 3.465,
+       "end": 4.169
+      },
+      {
+       "text": "We",
+       "start": 4.419,
+       "end": 4.633
+      },
+      {
+       "text": "judge",
+       "start": 4.633,
+       "end": 5.062
+      },
+      {
+       "text": "a",
+       "start": 5.062,
+       "end": 5.204
+      },
+      {
+       "text": "creek",
+       "start": 5.204,
+       "end": 5.632
+      },
+      {
+       "text": "by",
+       "start": 5.632,
+       "end": 5.846
+      },
+      {
+       "text": "its",
+       "start": 5.846,
+       "end": 6.132
+      },
+      {
+       "text": "designated",
+       "start": 6.132,
+       "end": 6.917
+      },
+      {
+       "text": "uses",
+       "start": 6.917,
+       "end": 7.274
+      },
+      {
+       "text": "\u2014",
+       "start": 7.274,
+       "end": 7.416
+      },
+      {
+       "text": "swimming,",
+       "start": 7.416,
+       "end": 8.13
+      },
+      {
+       "text": "farm",
+       "start": 8.13,
+       "end": 8.487
+      },
+      {
+       "text": "supply,",
+       "start": 8.487,
+       "end": 9.057
+      },
+      {
+       "text": "healthy",
+       "start": 9.057,
+       "end": 9.628
+      },
+      {
+       "text": "aquatic",
+       "start": 9.628,
+       "end": 10.199
+      },
+      {
+       "text": "life.",
+       "start": 10.199,
+       "end": 10.627
+      },
+      {
+       "text": "Waters",
+       "start": 10.877,
+       "end": 11.318
+      },
+      {
+       "text": "not",
+       "start": 11.318,
+       "end": 11.57
+      },
+      {
+       "text": "meeting",
+       "start": 11.57,
+       "end": 12.073
+      },
+      {
+       "text": "standards",
+       "start": 12.073,
+       "end": 12.702
+      },
+      {
+       "text": "join",
+       "start": 12.702,
+       "end": 13.017
+      },
+      {
+       "text": "the",
+       "start": 13.017,
+       "end": 13.269
+      },
+      {
+       "text": "impaired",
+       "start": 13.269,
+       "end": 13.835
+      },
+      {
+       "text": "waters",
+       "start": 13.835,
+       "end": 14.276
+      },
+      {
+       "text": "list.",
+       "start": 14.276,
+       "end": 14.653
+      }
+     ]
+    },
+    {
+     "text": "DR. MARA: A TMDL is the maximum pollutant load the water can receive and still meet its goals, split into allocations. Permits, buffers and detention basins cut the load.",
+     "words": [
+      {
+       "text": "A",
+       "start": 14.903,
+       "end": 15.053
+      },
+      {
+       "text": "TMDL",
+       "start": 15.053,
+       "end": 15.427
+      },
+      {
+       "text": "is",
+       "start": 15.427,
+       "end": 15.651
+      },
+      {
+       "text": "the",
+       "start": 15.651,
+       "end": 15.95
+      },
+      {
+       "text": "maximum",
+       "start": 15.95,
+       "end": 16.548
+      },
+      {
+       "text": "pollutant",
+       "start": 16.548,
+       "end": 17.296
+      },
+      {
+       "text": "load",
+       "start": 17.296,
+       "end": 17.67
+      },
+      {
+       "text": "the",
+       "start": 17.67,
+       "end": 17.969
+      },
+      {
+       "text": "water",
+       "start": 17.969,
+       "end": 18.417
+      },
+      {
+       "text": "can",
+       "start": 18.417,
+       "end": 18.716
+      },
+      {
+       "text": "receive",
+       "start": 18.716,
+       "end": 19.314
+      },
+      {
+       "text": "and",
+       "start": 19.314,
+       "end": 19.613
+      },
+      {
+       "text": "still",
+       "start": 19.613,
+       "end": 20.062
+      },
+      {
+       "text": "meet",
+       "start": 20.062,
+       "end": 20.436
+      },
+      {
+       "text": "its",
+       "start": 20.436,
+       "end": 20.735
+      },
+      {
+       "text": "goals,",
+       "start": 20.735,
+       "end": 21.258
+      },
+      {
+       "text": "split",
+       "start": 21.258,
+       "end": 21.707
+      },
+      {
+       "text": "into",
+       "start": 21.707,
+       "end": 22.081
+      },
+      {
+       "text": "allocations.",
+       "start": 22.081,
+       "end": 23.053
+      },
+      {
+       "text": "Permits,",
+       "start": 23.303,
+       "end": 23.882
+      },
+      {
+       "text": "buffers",
+       "start": 23.882,
+       "end": 24.398
+      },
+      {
+       "text": "and",
+       "start": 24.398,
+       "end": 24.655
+      },
+      {
+       "text": "detention",
+       "start": 24.655,
+       "end": 25.299
+      },
+      {
+       "text": "basins",
+       "start": 25.299,
+       "end": 25.75
+      },
+      {
+       "text": "cut",
+       "start": 25.75,
+       "end": 26.008
+      },
+      {
+       "text": "the",
+       "start": 26.008,
+       "end": 26.266
+      },
+      {
+       "text": "load.",
+       "start": 26.266,
+       "end": 26.652
+      }
+     ]
+    },
+    {
+     "text": "KAI: Measure, list, budget, act \u2014 then measure again.",
+     "words": [
+      {
+       "text": "Measure,",
+       "start": 29.902,
+       "end": 30.411
+      },
+      {
+       "text": "list,",
+       "start": 30.411,
+       "end": 30.751
+      },
+      {
+       "text": "budget,",
+       "start": 30.751,
+       "end": 31.204
+      },
+      {
+       "text": "act",
+       "start": 31.204,
+       "end": 31.43
+      },
+      {
+       "text": "\u2014",
+       "start": 31.43,
+       "end": 31.543
+      },
+      {
+       "text": "then",
+       "start": 31.543,
+       "end": 31.826
+      },
+      {
+       "text": "measure",
+       "start": 31.826,
+       "end": 32.279
+      },
+      {
+       "text": "again.",
+       "start": 32.279,
+       "end": 32.675
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
