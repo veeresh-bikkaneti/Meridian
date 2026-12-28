@@ -19,7 +19,8 @@ import { FOREST_CRUISER_RECORDS } from "../items.ts";
 import { clueSceneFor } from "../scenes.ts";
 import { ForestFilm } from "../film/ForestFilm.tsx";
 import { ClinometerStage } from "../stage/ClinometerStage.tsx";
-import { expandSpoken, pickUsVoice, sentences } from "./narration.ts";
+import { expandSpoken, sentences } from "./narration.ts";
+import { cancelLessonSpeech, speakLessonSentences, type LessonSpeechHandle } from "../../../platform/audio/lesson-speech.ts";
 import { FOREST_PRACTICE, GenerationGuard, ProgressStoreSchema, endOfTierMessage, numericAnswerMatches } from "./walk-logic.ts";
 import { FlowScene } from "./FlowScene.tsx";
 import "./forest.css";
@@ -43,6 +44,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
   const [note, setNote] = useState("");
   const [practicePicked, setPracticePicked] = useState<string | null>(null);
   const claimRef = useRef<{ release: () => void } | null>(null);
+  const speechRef = useRef<LessonSpeechHandle | null>(null);
   const guardRef = useRef(new GenerationGuard());
 
   const lesson = FOREST_LESSONS[topicIdx]!;
@@ -67,7 +69,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
   };
   const stopSpeech = () => {
     guardRef.current.stop();
-    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    speechRef.current?.stop(); speechRef.current = null; cancelLessonSpeech();
     claimRef.current?.release(); claimRef.current = null; setSpeakAt(null);
   };
   useEffect(() => stopSpeech, [topicIdx]);
@@ -80,36 +82,25 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
   }, [playing, reduced, prose.flow.length]);
 
   const speak = (fromPara = 0) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-      setNote("The words are right here — read along with me."); return;
-    }
-    const voice = pickUsVoice(window.speechSynthesis.getVoices());
-    if (!voice) { setNote("No on-device US voice here — the words are right here to read along."); return; }
     stopSpeech();
     const gen = guardRef.current.next();
-    claimRef.current = claimVoice("forest-lesson", () => window.speechSynthesis.cancel(), { userInitiated: true });
-    let started = false; let utterCount = 0; let ended = 0;
+    claimRef.current = claimVoice("forest-lesson", () => cancelLessonSpeech(), { userInitiated: true });
+    const flat: { para: number; sent: number; text: string }[] = [];
     paragraphs.slice(fromPara).forEach((para, pi) => {
-      sentences(expandSpoken(para)).forEach((sent, si) => {
-        utterCount += 1;
-        const utter = new SpeechSynthesisUtterance(sent);
-        utter.voice = voice as SpeechSynthesisVoice; utter.lang = "en-US"; utter.rate = speed;
-        utter.onstart = () => {
-          if (!guardRef.current.isCurrent(gen)) return;
-          started = true; setSpeakAt({ para: fromPara + pi, sent: si });
-          // Narration drives the flow scene while the demo is read.
-          if (fromPara + pi === 2) setStep(Math.min(si, prose.flow.length - 1));
-        };
-        utter.onend = () => {
-          if (!guardRef.current.isCurrent(gen)) return;
-          ended += 1; if (ended >= utterCount) stopSpeech();
-        };
-        window.speechSynthesis.speak(utter);
-      });
+      sentences(expandSpoken(para)).forEach((sent, si) => flat.push({ para: fromPara + pi, sent: si, text: sent }));
     });
-    window.setTimeout(() => {
-      if (guardRef.current.isCurrent(gen) && !started) { stopSpeech(); setNote("The words are right here — read along with me."); }
-    }, 5000);
+    const demoCount = Math.max(1, sentences(paragraphs[2]!).length);
+    speechRef.current = speakLessonSentences(flat.map((f) => f.text), {
+      rate: speed,
+      onSentence: (i) => {
+        if (!guardRef.current.isCurrent(gen)) return;
+        const f = flat[i]!; setSpeakAt({ para: f.para, sent: f.sent });
+        // Demo narration reaches every flow step, last included.
+        if (f.para === 2) setStep(Math.min(prose.flow.length - 1, Math.floor((f.sent * prose.flow.length) / demoCount)));
+      },
+      onDone: () => { if (guardRef.current.isCurrent(gen)) stopSpeech(); },
+      onUnavailable: () => { if (guardRef.current.isCurrent(gen)) setNote("No on-device US voice here — the words are right here to read along."); },
+    });
   };
 
   const resetQuiz = (nextTier: LadderTier) => {
@@ -152,8 +143,8 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
       <ul>{prose.checklist.map((c) => <li key={c}>✅ {c}</li>)}</ul>
       <div className="forest-narration">
         <button type="button" onClick={() => speak(0)}>🔊 Listen to this lesson</button>
-        <button type="button" onClick={() => window.speechSynthesis?.pause()}>Pause</button>
-        <button type="button" onClick={() => window.speechSynthesis?.resume()}>Resume</button>
+        <button type="button" onClick={() => speechRef.current?.pause()}>Pause</button>
+        <button type="button" onClick={() => speechRef.current?.resume()}>Resume</button>
         <button type="button" onClick={stopSpeech}>Stop</button>
         <label>Speed <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
           <option value={0.75}>0.75×</option><option value={1}>1×</option><option value={1.25}>1.25×</option>

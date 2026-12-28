@@ -94,3 +94,12 @@ it("plate alts are distinct and never leak the correct answer", () => {
     assert.ok(!FOREST_PLATES[r.id]!.alt.toLowerCase().includes(r.answer.correct.toLowerCase()), r.id);
   }
 });
+
+it("repeat-offender guards: speech only via platform, flows drawn not emoji", () => {
+  const beta = readFileSync(new URL("./ui/ForestBeta.tsx", import.meta.url), "utf8");
+  assert.ok(!beta.includes("speechSynthesis"), "raw speechSynthesis must stay in src/platform/audio");
+  assert.ok(beta.includes("platform/audio/lesson-speech"), "narration routes through the platform port");
+  const flow = readFileSync(new URL("./ui/FlowScene.tsx", import.meta.url), "utf8");
+  assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(flow), "flow scenes are drawn, not emoji");
+  for (const topic of FOREST_TOPIC_ORDER) assert.ok(flow.includes(topic), topic);
+});

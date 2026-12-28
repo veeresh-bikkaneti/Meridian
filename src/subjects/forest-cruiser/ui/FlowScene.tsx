@@ -1,46 +1,90 @@
-/** Topic-specific animated cause-and-effect flow scenes.
- * Step drives what is highlighted; reduced motion = static. */
-const SCENES: Record<string, { label: string; emoji: string[] }> = {
-  "forest:meet-the-forest": { label: "Sunlight reaches canopy, leaves make food, shade falls, homes form", emoji: ["☀️", "🍃", "🌿", "🐦"] },
-  "forest:trunk-diameter": { label: "Biltmore stick held at set distance, aligned, sighted, read", emoji: ["📏", "🌳", "👀", "✅"] },
-  "forest:tree-height": { label: "Distance measured, eye line drawn, clinometer sights top, height computed", emoji: ["👣", "➖", "🔺", "🌲", "⛰️"] },
-  "forest:succession": { label: "Disturbance, first plants, soil builds, forest returns", emoji: ["🌋", "🌱", "🪱", "🌳"] },
-  "forest:spacing-and-plots": { label: "Plot marked, trees counted, expanded to an acre, spacing judged", emoji: ["⬜", "🌲", "✖️", "📐"] },
-  "forest:basal-area-and-volume": { label: "Trunk face measured, areas added, expanded per acre, log volume estimated", emoji: ["⭕", "➕", "🗺️", "🪵"] },
-  "forest:fire-and-stewardship": { label: "Goal set, fuel checked, low fire planned, regrowth watched", emoji: ["🎯", "🍂", "🔥", "🌱"] },
+/** Topic-specific animated cause-and-effect flow scenes, drawn
+ * (no emoji): each step reveals the next drawn element — canopy
+ * layers, Biltmore alignment, clinometer triangle, succession
+ * growth, plot grid, log rings, low fire. Reduced motion shows
+ * the complete static scene; the caller steps manually. */
+const LABELS: Record<string, string> = {
+  "forest:meet-the-forest": "Sunlight reaches the canopy, leaves make food, shade falls, homes form in the layers",
+  "forest:trunk-diameter": "Biltmore stick held at a set distance, edge aligned with the trunk, far side sighted, diameter read",
+  "forest:tree-height": "Horizontal distance measured, eye-level line drawn, clinometer sights the top, height computed",
+  "forest:succession": "Disturbance opens the ground, first plants arrive, shrubs and young trees follow, mature forest returns",
+  "forest:spacing-and-plots": "Sample plot marked, trees counted, count expanded to an acre, spacing judged",
+  "forest:basal-area-and-volume": "Trunk face measured, basal areas added, expanded per acre, log volume estimated",
+  "forest:fire-and-stewardship": "Goal set, surface fuel checked, trained crew runs a low fire, regrowth is watched",
 };
+function Tree({ x, h, tone }: { x: number; h: number; tone: string }) {
+  return (<g><rect x={x - 5} y={150 - h * 0.35} width="10" height={h * 0.35} rx="4" fill="#7c4a21" />
+    <circle cx={x} cy={150 - h * 0.62} r={h * 0.34} fill={tone} />
+    <circle cx={x - h * 0.22} cy={150 - h * 0.45} r={h * 0.24} fill={tone} opacity="0.85" />
+    <circle cx={x + h * 0.22} cy={150 - h * 0.45} r={h * 0.24} fill={tone} opacity="0.85" /></g>);
+}
+function Scene({ topicId, step }: { topicId: string; step: number }) {
+  const on = (n: number) => step >= n;
+  switch (topicId) {
+    case "forest:trunk-diameter": return (<g>
+      <Tree x={400} h={150} tone="#2e7d32" />
+      {on(0) && <g><circle cx="150" cy="70" r="16" fill="#fcd9b8" stroke="#7c4a21" strokeWidth="3" /><rect x="134" y="86" width="32" height="42" rx="14" fill="#2563eb" /></g>}
+      {on(1) && <rect x="185" y="82" width="150" height="14" rx="7" fill="#d97706" stroke="#7c4a21" strokeWidth="3" />}
+      {on(2) && <g stroke="#0284c7" strokeWidth="4" strokeDasharray="9 7"><path d="M166 70 L392 70" /><path d="M166 70 L418 96" /></g>}
+      {on(3) && <g><rect x="452" y="52" width="130" height="44" rx="14" fill="#fff7e6" stroke="#7c4a21" strokeWidth="3" /><text x="517" y="81" textAnchor="middle" fontSize="19" fontWeight="800" fill="#4a2c14">diameter</text></g>}
+    </g>);
+    case "forest:tree-height": return (<g>
+      <Tree x={500} h={165} tone="#1b5e20" />
+      {on(0) && <g><path d="M110 152 L500 152" stroke="#7c4a21" strokeWidth="5" strokeDasharray="12 8" /><text x="300" y="140" textAnchor="middle" fontSize="17" fontWeight="700" fill="#4a2c14">horizontal distance</text></g>}
+      {on(1) && <path d="M110 92 L500 92" stroke="#0284c7" strokeWidth="4" strokeDasharray="9 7" />}
+      {on(2) && <g><circle cx="110" cy="82" r="15" fill="#fcd9b8" stroke="#7c4a21" strokeWidth="3" /><rect x="95" y="97" width="30" height="40" rx="13" fill="#059669" /><path d="M125 82 L500 18" stroke="#dc2626" strokeWidth="4" /></g>}
+      {on(3) && <path d="M110 92 L500 92 L500 18 Z" fill="#fde68a" opacity="0.45" />}
+    </g>);
+    case "forest:succession": return (<g>
+      {on(0) && <g><rect x="40" y="138" width="90" height="14" rx="7" fill="#57534e" /><path d="M60 138 l18 -22 M95 138 l-12 -18" stroke="#78716c" strokeWidth="6" strokeLinecap="round" /></g>}
+      {on(1) && <g stroke="#65a30d" strokeWidth="5" strokeLinecap="round"><path d="M200 150 q-6 -26 -18 -34 M212 150 q0 -30 8 -42 M224 150 q8 -24 20 -30" fill="none" /></g>}
+      {on(2) && <><Tree x={350} h={78} tone="#7cb342" /><Tree x={440} h={105} tone="#558b2f" /></>}
+      {on(3) && <Tree x={555} h={165} tone="#1b5e20" />}
+    </g>);
+    case "forest:spacing-and-plots": return (<g>
+      {on(0) && <rect x="90" y="34" width="300" height="112" fill="none" stroke="#d97706" strokeWidth="5" strokeDasharray="12 8" />}
+      {on(1) && <>{[150, 240, 330].map((x) => <Tree key={x} x={x} h={92} tone="#2e7d32" />)}</>}
+      {on(2) && <g><rect x="440" y="40" width="150" height="52" rx="14" fill="#fff7e6" stroke="#7c4a21" strokeWidth="3" /><text x="515" y="73" textAnchor="middle" fontSize="19" fontWeight="800" fill="#4a2c14">trees / acre</text></g>}
+      {on(3) && <path d="M150 158 L240 158 M240 158 L330 158" stroke="#0284c7" strokeWidth="5" />}
+    </g>);
+    case "forest:basal-area-and-volume": return (<g>
+      {on(0) && <g><circle cx="170" cy="92" r="58" fill="#d6a05a" stroke="#7c4a21" strokeWidth="5" /><circle cx="170" cy="92" r="40" fill="none" stroke="#a16207" strokeWidth="4" /><circle cx="170" cy="92" r="22" fill="none" stroke="#a16207" strokeWidth="4" /></g>}
+      {on(1) && <g fontSize="34" fontWeight="900" fill="#4a2c14"><text x="258" y="104">+</text><circle cx="330" cy="92" r="34" fill="#d6a05a" stroke="#7c4a21" strokeWidth="4" /></g>}
+      {on(2) && <g><rect x="400" y="38" width="170" height="46" rx="14" fill="#fff7e6" stroke="#7c4a21" strokeWidth="3" /><text x="485" y="68" textAnchor="middle" fontSize="18" fontWeight="800" fill="#4a2c14">basal area / acre</text></g>}
+      {on(3) && <g><rect x="420" y="108" width="150" height="38" rx="19" fill="#92400e" /><ellipse cx="570" cy="127" rx="18" ry="19" fill="#d6a05a" stroke="#7c4a21" strokeWidth="3" /></g>}
+    </g>);
+    case "forest:fire-and-stewardship": return (<g>
+      <Tree x={520} h={150} tone="#2e7d32" /><Tree x={120} h={120} tone="#388e3c" />
+      {on(0) && <g><circle cx="320" cy="46" r="24" fill="none" stroke="#dc2626" strokeWidth="5" /><circle cx="320" cy="46" r="7" fill="#dc2626" /></g>}
+      {on(1) && <path d="M180 150 q60 -16 120 0 q60 14 120 0" fill="none" stroke="#a16207" strokeWidth="7" strokeLinecap="round" />}
+      {on(2) && <g fill="#f97316"><path d="M250 150 q10 -44 26 -58 q4 26 16 34 q10 -18 8 -34 q26 24 22 58 Z" /><path d="M380 150 q8 -34 20 -46 q4 20 13 27 q8 -14 7 -27 q20 19 17 46 Z" fill="#fbbf24" /></g>}
+      {on(3) && <g stroke="#65a30d" strokeWidth="5" strokeLinecap="round"><path d="M300 152 q-4 -24 -16 -32 M314 152 q0 -28 8 -40 M328 152 q7 -22 18 -28" fill="none" /></g>}
+    </g>);
+    default: return (<g>
+      <Tree x={330} h={170} tone="#1b5e20" />
+      {on(0) && <g><circle cx="90" cy="42" r="27" fill="#fbbf24" stroke="#d97706" strokeWidth="4" /><path d="M120 58 L260 78 M116 82 L250 104" stroke="#f59e0b" strokeWidth="5" strokeLinecap="round" /></g>}
+      {on(1) && <g fill="#66bb6a"><ellipse cx="255" cy="86" rx="26" ry="13" transform="rotate(-24 255 86)" /><ellipse cx="405" cy="80" rx="26" ry="13" transform="rotate(20 405 80)" /></g>}
+      {on(2) && <ellipse cx="330" cy="152" rx="150" ry="13" fill="#14532d" opacity="0.35" />}
+      {on(3) && <g><path d="M470 96 q22 -18 44 0 q-22 14 -44 0" fill="#38bdf8" /><circle cx="506" cy="88" r="8" fill="#0284c7" /><path d="M512 88 l16 4 l-16 5" fill="#f59e0b" /></g>}
+    </g>);
+  }
+}
 export function FlowScene({ topicId, step, total, reduced }: {
   topicId: string; step: number; total: number; reduced: boolean;
 }) {
-  const scene = SCENES[topicId] ?? SCENES["forest:meet-the-forest"]!;
-  const icons = scene.emoji.slice(0, Math.max(total, 1));
+  const shown = reduced ? total - 1 : Math.min(step, total - 1);
   return (
-    <svg viewBox="0 0 640 170" role="img" aria-label={scene.label} className="forest-flow-svg">
-      <defs>
-        <linearGradient id="forest-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#bfe6f7" /><stop offset="100%" stopColor="#e8f7df" />
-        </linearGradient>
-      </defs>
+    <svg viewBox="0 0 640 170" role="img" aria-label={LABELS[topicId] ?? LABELS["forest:meet-the-forest"]}
+      className="forest-flow-svg" style={reduced ? undefined : { transition: "opacity .45s" }}>
+      <defs><linearGradient id="forest-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stopColor="#bfe6f7" /><stop offset="100%" stopColor="#e8f7df" /></linearGradient></defs>
       <rect width="640" height="170" fill="url(#forest-sky)" rx="14" />
-      <rect y="132" width="640" height="38" fill="#7fbf6a" />
-      {icons.map((icon, i) => {
-        const x = 70 + i * (500 / Math.max(icons.length - 1, 1));
-        const active = i === step; const done = i < step;
-        return (
-          <g key={i} opacity={done || active ? 1 : 0.35}
-            style={reduced ? undefined : { transition: "opacity .45s, transform .45s", transform: active ? "translateY(-8px) scale(1.18)" : undefined, transformOrigin: `${x}px 95px` }}>
-            <ellipse cx={x} cy={140} rx={34} ry={8} fill="#000" opacity={0.14} />
-            <circle cx={x} cy={92} r={active ? 42 : 34} fill={active ? "#fff3b0" : "#ffffff"} stroke={active ? "#e8a100" : "#8fbf7a"} strokeWidth={active ? 5 : 3} />
-            <text x={x} y={108} textAnchor="middle" fontSize={active ? 44 : 36}>{icon}</text>
-            {i < icons.length - 1 && (
-              <path d={`M ${x + 42} 92 L ${x + 500 / Math.max(icons.length - 1, 1) - 42} 92`}
-                stroke={done ? "#2e7d32" : "#9db89a"} strokeWidth={5} strokeDasharray={done ? undefined : "7 7"} markerEnd="url(#forest-arrow)" />
-            )}
-          </g>
-        );
-      })}
-      <defs><marker id="forest-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-        <path d="M0,0 L7,3 L0,6 Z" fill="#2e7d32" /></marker></defs>
+      <rect y="146" width="640" height="24" fill="#7fbf6a" />
+      <Scene topicId={topicId} step={shown} />
+      {Array.from({ length: total }, (_, i) => (
+        <circle key={i} cx={280 + i * 22} cy={162} r="6"
+          fill={i <= shown ? "#2e7d32" : "#ffffff"} stroke="#2e7d32" strokeWidth="2" />
+      ))}
     </svg>
   );
 }

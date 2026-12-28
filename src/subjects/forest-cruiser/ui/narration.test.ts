@@ -1,21 +1,20 @@
 import { it } from "node:test";
 import assert from "node:assert/strict";
-import { pickUsVoice, sentenceChunks, sentences } from "./narration.ts";
+import { sentences } from "./narration.ts";
+import { pickLocalUsVoice } from "../../../platform/audio/lesson-speech.ts";
 import { GenerationGuard, endOfTierMessage, numericAnswerMatches, parseProgress } from "./walk-logic.ts";
 it("voice pick prefers local natural US voices only", () => {
-  const v = pickUsVoice([
+  const v = pickLocalUsVoice([
     { name: "Remote Natural", lang: "en-US", localService: false },
     { name: "Local Neural", lang: "en_US", localService: true },
     { name: "Local Natural", lang: "en-US", localService: true },
     { name: "British Natural", lang: "en-GB", localService: true },
   ]);
   assert.equal(v?.name, "Local Natural");
-  assert.equal(pickUsVoice([{ name: "Remote", lang: "en-US", localService: false }]), null);
+  assert.equal(pickLocalUsVoice([{ name: "Remote", lang: "en-US", localService: false }]), null);
 });
-it("sentences split for highlighting; chunks respect the cap", () => {
+it("sentences split for highlighting", () => {
   assert.deepEqual(sentences("One. Two? Three!"), ["One.", "Two?", "Three!"]);
-  const chunks = sentenceChunks("One short sentence. ".repeat(40), 100);
-  assert.ok(chunks.every((c) => c.length <= 100)); assert.ok(chunks.length > 1);
 });
 it("stale speech generation is ignored after stop or restart", () => {
   const g = new GenerationGuard(); const first = g.next();

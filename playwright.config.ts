@@ -677,6 +677,13 @@ export default defineConfig({
       testMatch: /pity-clues\.spec\.ts/,
       use: { viewport: { width: 390, height: 844 } },
     },
+    {
+      // FW-11.3 Forest beta: dark-build proof in CI; rendered
+      // lesson-to-quiz walk gated on a locally flipped build.
+      name: "forest-beta",
+      testMatch: /forest-beta\.spec\.ts/,
+      use: { viewport: { width: 390, height: 844 } },
+    },
     ...privateBrowsingProjects(),
   ],
   reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
