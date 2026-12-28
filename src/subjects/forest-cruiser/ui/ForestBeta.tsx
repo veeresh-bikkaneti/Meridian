@@ -185,7 +185,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
       </div>
       <details><summary>Lesson film: script, captions plan and transcript (true-motion film coming later)</summary>
         {FOREST_LESSON_MEDIA[lesson.topicId] ? (<>
-          <p>Narration is recorded (one US male narrator) with captions and word timings; the true-motion film is still coming, so there is no film player to fake yet.</p>
+          <p>Narration is recorded (one US female voice matching Ranger Fern) with captions and word timings; the true-motion film is still coming, so there is no film player to fake yet.</p>
           <img src={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} alt="Maya and Ranger Fern look up through the forest layers toward a bird nest" width={640} height={360} loading="lazy" />
           <audio controls preload="none" src={FOREST_LESSON_MEDIA[lesson.topicId]!.narrationSrc} aria-label="Listen to the lesson narration" />
           <ol>{FOREST_LESSON_MEDIA[lesson.topicId]!.transcript.map((line) => <li key={line}>{line}</li>)}</ol>

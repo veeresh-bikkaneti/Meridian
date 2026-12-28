@@ -1,7 +1,7 @@
 /** Lesson-film media manifest. Film status stays "pending" until a
  * true-motion film lands and passes panel + owner eye/ear; narration
  * audio, captions, word timings and keyframe may land ahead of it.
- * One natural US male narrator, mouths closed, voiceover only. */
+ * One natural US female voice matching Ranger Fern (owner correction 2026-12-28), mouths closed, voiceover only. */
 export const FOREST_LESSON_MEDIA: Record<string, {
   status: "pending";
   keyframeSrc: string;

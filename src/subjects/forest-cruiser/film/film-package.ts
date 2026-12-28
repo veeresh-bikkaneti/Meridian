@@ -2,7 +2,7 @@
  * and transcripts are committed beside this file; the true-motion
  * films and recorded narration are not produced yet, so every
  * entry stays "missing" and nothing renders a fake player.
- * Narration spec: natural-tone US male narrator, voiceover with
+ * Narration spec: natural-tone US female voice matching Ranger Fern (owner correction 2026-12-28), voiceover with
  * mouths closed, synced follow-along highlighting from word
  * timings re-timed against the final audio. */
 export interface ForestFilmEntry {
