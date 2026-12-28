@@ -170,3 +170,10 @@ and [[index]].
 
 - 2026-12-27 — Added [[envirothon-forest]] entity for the Forest beta build (FW-11.3).
 - 2026-12-27 — [[envirothon-forest]] R13 cure on draft PR #977: records.test.ts updated to 70 records / bands 21-35-14, pair-guards opacity fixed; still dark, awaiting Chunk 2 review.
+
+## [2026-12-28] update | Forest meet-the-forest narration package
+
+Meet-the-forest keyframe (Maya + Ranger Fern, mouths closed), one
+natural US male narrator audio, captions word-for-word and word-timing
+manifest shipped dark on #977; true-motion film still pending (Muse
+video weekly limit), manifest pending panel + owner eye/ear.

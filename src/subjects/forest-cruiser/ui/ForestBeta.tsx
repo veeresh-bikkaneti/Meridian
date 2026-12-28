@@ -15,6 +15,7 @@ import { getStorageItem, setStorageItem } from "../../../platform/storage/browse
 import { claimVoice } from "../../../game/audio/voice-channel.ts";
 import { FOREST_LESSONS } from "../lessons.ts";
 import { FOREST_LESSON_PROSE } from "../lesson-prose.ts";
+import { FOREST_LESSON_MEDIA } from "../media/lesson-media.ts";
 import { FOREST_CRUISER_RECORDS } from "../items.ts";
 import { clueSceneFor } from "../scenes.ts";
 import { ForestFilm } from "../film/ForestFilm.tsx";
@@ -178,7 +179,14 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         </div>
       </div>
       <details><summary>Lesson film: script, captions plan and transcript (true-motion film coming later)</summary>
-        <p>The film is not produced yet, so there is no player to fake. When it lands it will carry default captions, this transcript, chapters, pause-and-try moments and playback speeds.</p>
+        {FOREST_LESSON_MEDIA[lesson.topicId] ? (<>
+          <p>Narration is recorded (one US male narrator) with captions and word timings; the true-motion film is still coming, so there is no film player to fake yet.</p>
+          <img src={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} alt="Maya and Ranger Fern look up through the forest layers toward a bird nest" width={640} height={360} loading="lazy" />
+          <audio controls preload="none" src={FOREST_LESSON_MEDIA[lesson.topicId]!.narrationSrc} aria-label="Listen to the lesson narration" />
+          <ol>{FOREST_LESSON_MEDIA[lesson.topicId]!.transcript.map((line) => <li key={line}>{line}</li>)}</ol>
+        </>) : (
+          <p>The film is not produced yet, so there is no player to fake. When it lands it will carry default captions, this transcript, chapters, pause-and-try moments and playback speeds.</p>
+        )}
         <ol>{prose.filmScript.map((s) => <li key={s.chapter}><strong>{s.chapter}:</strong> {s.script}</li>)}</ol>
         <ol>{prose.storyboard.map((s) => <li key={s}>{s}</li>)}</ol>
       </details>
