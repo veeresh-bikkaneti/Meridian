@@ -215,3 +215,12 @@ code-cartoon science insert preview (captions word-for-word, 60KB card
 loop) shipped dark on #975; superseded cuts 1-4 already removed;
 manifest pending panel + human ear, 5 topic films pending.
 (source: raw/envirothon-soil/soil-beta-snapshot.md)
+
+## [2026-12-28] update | Soil pilot male-narrator candidate
+
+Formation-horizons preview re-voiced with one natural US male narrator
+(owner spec), captions word-for-word, word-timing manifest for synced
+highlighting, narration opus + card loop shipped dark on #975;
+manifest pending panel + owner eye/ear, cut5 letter side-column and
+masonry bedrock defects still open, Muse video weekly limit blocked
+regeneration. (source: raw/envirothon-soil/soil-beta-snapshot.md)

@@ -1,27 +1,22 @@
 /** Pilot segment transcript — must match the shipped WebVTT word for
- * word (proved in pilot-captions.test.ts). Cut 5 (hook+story+rain/roots+demo+water-travel+letter-band
- * teaching+recap+closing, 89s, rebuilt from raw segments). Full length, still a preview: manifest stays pending until
- * panel + human ear pass. */
+ * word (proved in pilot-captions.test.ts). Cut 5 true-motion video re-voiced 2026-12-28 with one natural US male narrator (owner spec), word-timing manifest beside it. Full length, still a preview candidate: manifest stays pending until panel + owner eye/ear pass; letter side-column + masonry bedrock defects from cut5 remain open. */
 export const PILOT_SEGMENT_LINES = [
-  { speaker: "CHILD", text: "Who stacked the stripes under the prairie?" },
-  { speaker: "EXPERT", text: "Time did, with help. Climate, living things, land shape, parent material, and time make soil, layer by layer. Each band is a horizon." },
-  { speaker: "EXPERT", text: "Rain and roots do the slow work. Water carries tiny bits downward. Living things mix the top. Given enough time, bands appear." },
-  { speaker: "EXPERT", text: "Loose dark top. Dark topsoil, where roots feed. Pale band, washed out. Browner band, where bits gather. Broken rock. Then bedrock — solid rock. Digging stops." },
-  { speaker: "EXPERT", text: "Watch the water travel. It washes the pale band clean, then drops its load in the browner band below." },
-  { speaker: "CHILD", text: "So the bands are a story water wrote?" },
-  { speaker: "CHILD", text: "So the pale one is where things washed away?" },
-  { speaker: "EXPERT", text: "Exactly." },
-  { speaker: "EXPERT", text: "Scientists name each band with a letter. O, loose dark top. A, dark topsoil. E, pale washed band. B, browner band. C, broken rock — parent material, what soil forms from. R, solid bedrock." },
-  { speaker: "CHILD", text: "Top to bottom: O, A, E, B, C, R — and not every soil has every layer." },
-  { speaker: "EXPERT", text: "Ready to read a pit yourself?" },
-  { speaker: "CHILD", text: "Let's dig in!" },
+  { speaker: "NARRATOR", text: "Who stacked the stripes under the prairie?" },
+  { speaker: "NARRATOR", text: "Time did, with help. Climate, living things, land shape, parent material, and time make soil, layer by layer. Each band is a horizon." },
+  { speaker: "NARRATOR", text: "Rain and roots do the slow work. Water carries tiny bits downward. Living things mix the top. Given enough time, bands appear." },
+  { speaker: "NARRATOR", text: "Loose dark top. Dark topsoil, where roots feed. Pale band, washed out. Browner band, where bits gather. Broken rock. Then bedrock, solid rock. Digging stops." },
+  { speaker: "NARRATOR", text: "Watch the water travel. It washes the pale band clean, then drops its load in the browner band below." },
+  { speaker: "NARRATOR", text: "So the pale one is where things washed away? Exactly." },
+  { speaker: "NARRATOR", text: "Scientists name each band with a letter. O, loose dark top. A, dark topsoil. E, pale washed band. B, browner band. C, broken rock, parent material, what soil forms from. R, solid bedrock." },
+  { speaker: "NARRATOR", text: "Top to bottom: O, A, E, B, C, R, and not every soil has every layer." },
+  { speaker: "NARRATOR", text: "Ready to read a pit yourself? Let's dig in!" },
 ] as const;
 export const PILOT_SEGMENT = {
   topicId: "soil:formation-horizons",
   status: "segment",
-  filmSrc: "/media/soil/formation-horizons-pilot-cut5.mp4",
-  cardLoopSrc: "/media/soil/formation-horizons-card-loop-cut1.mp4",
-  captionsSrc: "/media/soil/formation-horizons-pilot-cut5.vtt",
+  filmSrc: "/media/soil/formation-horizons.mp4",
+  cardLoopSrc: "/media/soil/formation-horizons-card-loop.mp4",
+  captionsSrc: "/media/soil/formation-horizons.vtt",
   seconds: 89,
 } as const;
 
