@@ -27,7 +27,7 @@ describe("forest lesson media", () => {
         assert.equal(block.words.length, block.text.split(/\s+/).length, lesson.topicId);
         let last = block.start;
         for (const [start, end] of block.words) {
-          assert.ok(start >= last && end >= start, lesson.topicId);
+          assert.ok(start >= last && end > start, `${lesson.topicId} zero-width or interpolated word span ${start}-${end}`);
           last = start;
         }
       }
