@@ -311,3 +311,14 @@ neighbours (longest run of 10 ms frames below -45 dBFS;
 zero-width where speech is continuous). All 801 spoken words
 measured, 0 interpolated; manifest and narration-timings.ts
 pinned by test. Dark, released:false, educator UNVERIFIED.
+
+2026-12-29 — FW-11.4 Remotion diagram prep (owner direction
+via rock): per-topic step data for all 7 topics in
+src/subjects/wildlife/lesson/diagram-steps.ts — order, label,
+nodes, text equivalent, motion description and the narration
+paragraph each step follows, derived from the verified lesson
+prose. No new dependency or second component from this seat;
+the current FlowDiagram keeps working until the shared
+component lands on #975 and its data shape is matched.
+Dark, released:false, educator UNVERIFIED.
+(source: raw/envirothon-wildlife/BETA-NOTE.md)

@@ -30,3 +30,9 @@ puzzles on a beginner-to-master ladder
   decides how the full 75-90 s multi-scene films will be
   made, so AC-3 stays partial)
   (source: raw/envirothon-wildlife/BETA-NOTE.md).
+- Animated-diagram step data prepared 2026-12-29 for the
+  shared Remotion component (Chrome, #975): 7 topics x 5
+  steps with motion descriptions and narration-paragraph
+  mapping, derived from verified prose; current diagram
+  unchanged until the shared shape lands
+  (source: raw/envirothon-wildlife/BETA-NOTE.md).
