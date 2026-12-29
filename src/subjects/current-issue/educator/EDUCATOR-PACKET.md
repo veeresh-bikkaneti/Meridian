@@ -192,7 +192,7 @@ Answer: Soil from erosion
 Why: Living roots and leaves hold soil against wind and rain.
 
 ### current-issue:cover-crops-tillage:rye-vs-plow-tradeoff (field-ready, 10-18)
-contentHash: e6266f47d0573730969934551089e9228a1a2907cdb766c6f1bc504c01763fb6
+contentHash: bc3b1cfbd7d5b8a2b6d6658e48d3534b2fd0f33a94b6fa6f6de69c3e572bbfec
 Q: Which tradeoff judgment is most accurate?
 Choices: Plowing wins on every measure including erosion | Rye protects soil, living rye uses moisture while residue later helps hold it, and planting ease costs something — a tradeoff worth managing rather than ignoring | Cover crops always make planting easier and faster | Moisture and erosion do not matter for the next crop
 Answer: Rye protects soil, living rye uses moisture while residue later helps hold it, and planting ease costs something — a tradeoff worth managing rather than ignoring

@@ -87,7 +87,7 @@ export const RECORDS_COVER_CROPS_TILLAGE: SubjectItem[] = [
     "group": "10-18",
     "objective": "After this, a learner can answer a field-ready cover crops tillage question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
-    "why": "One slope planted to winter rye holds soil with living roots, but the growing rye uses soil moisture and planting is slower in spring; after rye is ended, its residue shades soil and helps hold moisture. The plowed slope plants easily yet shows rills and crusting.",
+    "why": "One slope is planted to winter rye; spring planting there is slower. The plowed slope plants easily yet shows rills and crusting.",
     "buildsOn": [
       "current-issue:soil:cover-crop"
     ],
@@ -124,7 +124,7 @@ export const RECORDS_COVER_CROPS_TILLAGE: SubjectItem[] = [
       "url": "https://envirothon.org/2027-maryland/study-resources/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "e6266f47d0573730969934551089e9228a1a2907cdb766c6f1bc504c01763fb6"
+    "contentHash": "bc3b1cfbd7d5b8a2b6d6658e48d3534b2fd0f33a94b6fa6f6de69c3e572bbfec"
   },
   {
     "id": "current-issue:source:fertilizer-timing",
