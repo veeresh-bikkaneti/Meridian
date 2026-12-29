@@ -21,7 +21,11 @@ import p12 from "./plates/gather-evidence-count-first.webp";
 import p13 from "./plates/gather-evidence-use-data.webp";
 import p14 from "./plates/gather-evidence-photo-vs-measures.webp";
 import p15 from "./plates/gather-evidence-odd-reading.webp";
-const PLATES: Record<string, string> = { "alternatives": p0, "count-first": p1, "everyone-speaks": p2, "limits": p3, "order": p4, "questions": p5, "use-data": p6, "who-pays": p7, "state-problem-name-the-problem": p8, "state-problem-puddle-slope": p9, "state-problem-scope-choice": p10, "state-problem-defend-mud": p11, "gather-evidence-count-first": p12, "gather-evidence-use-data": p13, "gather-evidence-photo-vs-measures": p14, "gather-evidence-odd-reading": p15 };
+import p16 from "./plates/compare-alternatives-two-sketches.webp";
+import p17 from "./plates/compare-alternatives-bins-hedge.webp";
+import p18 from "./plates/compare-alternatives-criteria-pick.webp";
+import p19 from "./plates/compare-alternatives-cheaper-challenge.webp";
+const PLATES: Record<string, string> = { "alternatives": p0, "count-first": p1, "everyone-speaks": p2, "limits": p3, "order": p4, "questions": p5, "use-data": p6, "who-pays": p7, "state-problem-name-the-problem": p8, "state-problem-puddle-slope": p9, "state-problem-scope-choice": p10, "state-problem-defend-mud": p11, "gather-evidence-count-first": p12, "gather-evidence-use-data": p13, "gather-evidence-photo-vs-measures": p14, "gather-evidence-odd-reading": p15, "compare-alternatives-two-sketches": p16, "compare-alternatives-bins-hedge": p17, "compare-alternatives-criteria-pick": p18, "compare-alternatives-cheaper-challenge": p19 };
 export function FieldPlanFilm({ description, phase, reduced }: {
   itemId: string; description: { scene: string; labelSetup: string; labelSolved: string };
   phase: "setup" | "solved"; reduced: boolean;

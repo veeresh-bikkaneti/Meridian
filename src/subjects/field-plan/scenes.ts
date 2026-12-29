@@ -44,22 +44,22 @@ export const FIELD_PLAN_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for gather evidence practice."
   },
   "field-plan:plan:alternatives": {
-    "scene": "alternatives",
+    "scene": "compare-alternatives-two-sketches",
     "labelSetup": "Two sketches show different fixes for one bank.",
     "labelSolved": "A painted storybook scene for plan practice."
   },
   "field-plan:compare-alternatives:bins-hedge": {
-    "scene": "count-first",
+    "scene": "compare-alternatives-bins-hedge",
     "labelSetup": "A team lists bins and a hedge as ways to stop litter reaching a creek.",
     "labelSolved": "A painted storybook scene for compare alternatives practice."
   },
   "field-plan:compare-alternatives:criteria-pick": {
-    "scene": "everyone-speaks",
+    "scene": "compare-alternatives-criteria-pick",
     "labelSetup": "A team scores a fence, bins, and a hedge on cost, care, and wildlife.",
     "labelSolved": "A painted storybook scene for compare alternatives practice."
   },
   "field-plan:compare-alternatives:cheaper-challenge": {
-    "scene": "limits",
+    "scene": "compare-alternatives-cheaper-challenge",
     "labelSetup": "A pretend judge challenges a team with a cheaper option than their pick.",
     "labelSolved": "A painted storybook scene for compare alternatives practice."
   },
