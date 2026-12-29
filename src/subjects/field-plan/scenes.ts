@@ -24,22 +24,22 @@ export const FIELD_PLAN_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for state problem practice."
   },
   "field-plan:data:count-first": {
-    "scene": "order",
+    "scene": "gather-evidence-count-first",
     "labelSetup": "A team stands at a pond with notebooks closed.",
     "labelSolved": "A painted storybook scene for data practice."
   },
   "field-plan:present:use-data": {
-    "scene": "questions",
+    "scene": "gather-evidence-use-data",
     "labelSetup": "Two draft openings sit side by side on a desk.",
     "labelSolved": "A painted storybook scene for present practice."
   },
   "field-plan:gather-evidence:photo-vs-measures": {
-    "scene": "use-data",
+    "scene": "gather-evidence-photo-vs-measures",
     "labelSetup": "A team weighs one sunny photo against repeated soil readings.",
     "labelSolved": "A painted storybook scene for gather evidence practice."
   },
   "field-plan:gather-evidence:odd-reading": {
-    "scene": "who-pays",
+    "scene": "gather-evidence-odd-reading",
     "labelSetup": "A pretend judge spots one soil reading that disagrees with a team's claim.",
     "labelSolved": "A painted storybook scene for gather evidence practice."
   },
