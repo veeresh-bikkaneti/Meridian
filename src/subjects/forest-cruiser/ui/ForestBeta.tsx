@@ -189,6 +189,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         <ul>{forestPilotQuickTake().map((line) => <li key={line}>{line}</li>)}</ul>
         <h3>Read more — the full lesson</h3>
       </>) : null}
+      <p className="forest-headline"><strong>In one line:</strong> {prose.checklist[0]}</p>
       <h3>What this lesson covers</h3>
       <ul>{prose.checklist.map((c, i) => <li key={c}>✅ {speakable(segment(`checklist-${i}`))}</li>)}</ul>
       <div className="forest-narration">
@@ -201,7 +202,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         </select></label>
         {note && <p role="status">{note}</p>}
       </div>
-      {paragraphs.map((p, pi) => (
+      {[paragraphs[0]!].map((p) => { const pi = 0; return (
         <p key={pi}>
           {sentences(p).map((sent, si) => (
             <span key={si} className={speakAt?.id === `para-${pi}` && speakAt.sent === si ? "forest-speaking" : undefined}>
@@ -210,7 +211,19 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
             </span>
           ))}
         </p>
-      ))}
+      ); })}
+      <details className="forest-read-more"><summary>Read more — the full story, demo and recap</summary>
+      {paragraphs.slice(1).map((p, i) => { const pi = i + 1; return (
+        <p key={pi}>
+          {sentences(p).map((sent, si) => (
+            <span key={si} className={speakAt?.id === `para-${pi}` && speakAt.sent === si ? "forest-speaking" : undefined}>
+              <button type="button" className="forest-sentence" aria-label={`Listen from: ${sent.slice(0, 60)}`}
+                onClick={() => speak(pi)}>{sent}</button>{" "}
+            </span>
+          ))}
+        </p>
+      ); })}
+      </details>
       {FOREST_LESSON_MEDIA[lesson.topicId] && (
         <div className="forest-recorded">
           <h3>🎧 Listen and read along — recorded voice</h3>
@@ -252,9 +265,16 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
                 aria-label="Maya and Ranger Fern explore the forest layers" />
             )}
             <img src={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} alt="Maya and Ranger Fern look up through the forest layers toward a bird nest" width={640} height={360} loading="lazy" />
-          </>) : (
+          </>) : (<>
+            {FOREST_LESSON_MEDIA[lesson.topicId]!.sequenceSrc ? (<>
+            <p>Interim animated sequence (pilot, incomplete — the true-motion film is still owed): Maya and Ranger Fern talk it through, chapters zoom to each step, captions on. Pause, resume or change speed in the player; reduced-motion readers get the storyboard list below instead of autoplay.</p>
+            <video controls preload="none" src={FOREST_LESSON_MEDIA[lesson.topicId]!.sequenceSrc} width={640} height={360} aria-label="Watch the interim animated sequence pilot"
+              onPlay={(e) => { const v = e.currentTarget; claimRef.current?.release(); claimRef.current = claimVoice("forest-sequence", () => v.pause(), { userInitiated: true }); }}>
+              <track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.sequenceCaptionsSrc} srcLang="en" label="English" default /></video>
+            </>) : (
             <p>The film is not produced yet, so there is no film player to fake. The recorded narration below is ready to listen and read along; when the film lands it will carry default captions, chapters and pause-and-try moments.</p>
-          )}
+            )}
+          </>)}
         </>) : (
           <p>The film is not produced yet, so there is no player to fake. When it lands it will carry default captions, this transcript, chapters, pause-and-try moments and playback speeds.</p>
         )}

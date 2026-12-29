@@ -46,3 +46,5 @@ Blackbox 2026-12-29 (390/768/1280): diagram play/step/replay clean, dark holds, 
    #975 then #977); per-topic step data ready, no rival copy.
 5. Provenance commit d4d24bc9: owner remedy choice owed; history
    untouched, no rewrite.
+
+Prompt v3 + pilot 2026-12-29 (FW-11.3): film 1 owner-approved quality; topics 2-7 direction = zoom to taught aspect, conversational Maya (child voice) / Ranger Fern (adult warm US voice) dialogue with lip sync, ADA guardrails, ADHD coursework headline/bullets/read-more. One pilot interim sequence (tree-height) for owner quality approval before continuing; interim = incomplete, films still owed. Dark.

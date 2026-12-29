@@ -20,6 +20,9 @@ export interface ForestLessonMedia {
   keyframeSrc?: string;
   filmSrc?: string;
   cardLoopSrc?: string;
+  /** Interim animated sequence pilot (incomplete; film still owed). */
+  sequenceSrc?: string;
+  sequenceCaptionsSrc?: string;
   narrationSrc: string;
   captionsSrc: string;
   narrationTimingSrc: string;
@@ -65,6 +68,8 @@ export const FOREST_LESSON_MEDIA: Record<string, ForestLessonMedia> = {
   },
   "forest:tree-height": {
     status: "pending",
+    sequenceSrc: "/media/forest/tree-height-sequence.mp4",
+    sequenceCaptionsSrc: "/media/forest/tree-height-sequence.vtt",
     narrationSrc: "/media/forest/tree-height.opus",
     captionsSrc: "/media/forest/tree-height.vtt",
     narrationTimingSrc: "/media/forest/tree-height.narration.json",

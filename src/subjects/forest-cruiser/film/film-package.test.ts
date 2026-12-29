@@ -73,3 +73,19 @@ it("every topic narration is present with audio, timings and captions", () => {
     );
   }
 });
+
+it("interim sequence pilot is labelled incomplete, film still owed", () => {
+  for (const film of FOREST_FILM_PACKAGE) {
+    if (film.slug === "tree-height") {
+      assert.equal(film.sequenceStatus, "interim");
+      assert.equal(film.status, "missing", "interim is not a film pass");
+      const seq = statSync(new URL(`../../../../${film.sequencePath}`, here));
+      assert.ok(seq.size > 0 && seq.size <= 3000000, `sequence: ${seq.size}`);
+      const vtt = readFileSync(new URL(`../../../../${film.sequenceCaptionsPath}`, here), "utf8");
+      assert.ok(vtt.startsWith("WEBVTT"));
+      assert.ok(vtt.includes("MAYA:") && vtt.includes("FERN:"), "dialogue captions");
+    } else {
+      assert.equal(film.sequenceStatus, "missing", film.slug);
+    }
+  }
+});

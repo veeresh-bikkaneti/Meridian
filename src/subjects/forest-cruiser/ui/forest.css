@@ -29,3 +29,5 @@
 .forest-paragraph{border-radius:8px;padding:4px}
 .forest-read-from{min-height:44px}
 .forest-card-loop{max-width:100%;height:auto;border-radius:12px}
+.forest-headline { font-size: 1.15rem; }
+.forest-read-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
