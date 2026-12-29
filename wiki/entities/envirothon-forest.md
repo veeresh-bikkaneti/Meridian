@@ -24,3 +24,5 @@ Spacing and Plots, Basal Area and Volume, Fire and Stewardship),
 Sources: `src/subjects/forest-cruiser/EDUCATOR-PACKET.md`,
 `src/subjects/forest-cruiser/SOURCES.md`,
 `src/subjects/forest-cruiser/lessons.ts`.
+
+Blackbox 2026-12-29 (390/768/1280): diagram play/step/replay clean, dark holds, film captions track present; internal panel note removed from kid-facing text; narration silent on voiceless headless — recorded shared player adoption after #975 lands. Dark, rock re-review pending. (FW-11.3)

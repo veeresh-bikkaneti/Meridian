@@ -701,7 +701,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "pack-shelf-data still at src/components/ (plus ui shim). Shim count not verifiable by grep: unknown.",
+      "evidence": "pack-shelf-data still at src/components/ (plus ui shim). Shim count not verifiable by grep: unknown. Blackbox 2026-12-29: internal note removed from kid text; provenance left as-is, no history rewrite (owner).",
       "v1": {
         "index": 0,
         "id": "573-follow-ups-move-pack-shelf-data-to-src-lib-delete-9-re-export-shims",
