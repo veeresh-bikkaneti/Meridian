@@ -701,7 +701,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "pack-shelf-data still at src/components/ (plus ui shim). Shim count not verifiable by grep: unknown.",
+      "evidence": "pack-shelf-data still at src/components/ (plus ui shim). Shim count not verifiable by grep: unknown. Prompt v3 pilot: basal-area-and-volume quick-take/read-more + taught_in traceability test, interim INCOMPLETE no lip-sync claim, remaining topics await owner pilot approval.",
       "v1": {
         "index": 0,
         "id": "573-follow-ups-move-pack-shelf-data-to-src-lib-delete-9-re-export-shims",

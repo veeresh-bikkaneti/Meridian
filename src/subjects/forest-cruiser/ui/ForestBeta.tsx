@@ -14,6 +14,7 @@ import {
 import { getStorageItem, setStorageItem } from "../../../platform/storage/browser-storage.ts";
 import { claimVoice } from "../../../game/audio/voice-channel.ts";
 import { FOREST_LESSONS } from "../lessons.ts";
+import { FOREST_PILOT_STATUS, FOREST_PILOT_TOPIC_ID, forestPilotQuickTake } from "../pilot-v3.ts";
 import { FOREST_LESSON_PROSE } from "../lesson-prose.ts";
 import { FOREST_LESSON_MEDIA } from "../media/lesson-media.ts";
 import { FOREST_CRUISER_RECORDS } from "../items.ts";
@@ -182,6 +183,12 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         <img src={FOREST_TOPIC_PLATES[lesson.id]!.src} alt={FOREST_TOPIC_PLATES[lesson.id]!.alt}
           width={800} height={450} loading="lazy" />
       )}
+      {lesson.topicId === FOREST_PILOT_TOPIC_ID ? (<>
+        <p role="status">⚠️ {FOREST_PILOT_STATUS}.</p>
+        <h3>⚡ Quick take</h3>
+        <ul>{forestPilotQuickTake().map((line) => <li key={line}>{line}</li>)}</ul>
+        <h3>Read more — the full lesson</h3>
+      </>) : null}
       <h3>What this lesson covers</h3>
       <ul>{prose.checklist.map((c, i) => <li key={c}>✅ {speakable(segment(`checklist-${i}`))}</li>)}</ul>
       <div className="forest-narration">

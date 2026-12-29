@@ -1,0 +1,40 @@
+/** Prompt v3 pilot (owner 2026-12-29): ONE hardest Forest topic
+ * first — basal-area-and-volume (the maths topic). Interim route
+ * is INCOMPLETE, never PASS/READY, and carries no lip-sync claim.
+ * Remaining topics wait for owner quality approval of this pilot.
+ * Quick-take bullets reuse the lesson's own checklist (no new
+ * facts); the full lesson below is the opt-in "read more" layer,
+ * kept visible because read-along highlighting must stay on
+ * screen while narration plays. Shared player/diagram component
+ * stays consume-only from #975 — nothing forked here. */
+import { FOREST_LESSONS } from "./lessons.ts";
+import { FOREST_LESSON_PROSE } from "./lesson-prose.ts";
+import { FOREST_CRUISER_RECORDS } from "./items.ts";
+
+export const FOREST_PILOT_TOPIC_ID = "forest:basal-area-and-volume";
+export const FOREST_PILOT_STATUS =
+  "INCOMPLETE — interim pilot, owner quality approval pending; no lip-sync claim";
+
+export function forestPilotQuickTake(): string[] {
+  const lesson = FOREST_LESSONS.find((l) => l.topicId === FOREST_PILOT_TOPIC_ID)!;
+  return FOREST_LESSON_PROSE[lesson.id]!.checklist.slice(0, 5);
+}
+
+/** taught_in traceability: every pilot quiz item maps each taught
+ * concept to the lesson segment that teaches it; an unmapped
+ * concept throws so the build/test fails, never silently passes. */
+export function taughtIn(topicId: string, taughtConcepts: string[]): string[] {
+  const lesson = FOREST_LESSONS.find((l) => l.topicId === topicId);
+  if (!lesson) throw new Error(`taught_in: no lesson for ${topicId}`);
+  return taughtConcepts.map((concept) => {
+    if (!lesson.covers.includes(concept)) {
+      throw new Error(`taught_in: ${concept} not taught in ${topicId}`);
+    }
+    return `${topicId}/covers/${concept}`;
+  });
+}
+
+export function forestPilotTaughtIn(): { itemId: string; taught_in: string[] }[] {
+  return FOREST_CRUISER_RECORDS.filter((r) => r.topicId === FOREST_PILOT_TOPIC_ID)
+    .map((r) => ({ itemId: r.id, taught_in: taughtIn(r.topicId!, r.taughtConcepts ?? []) }));
+}
