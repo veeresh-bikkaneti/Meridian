@@ -2,7 +2,7 @@
 
 ## Packet header
 
-- Station: Wildlife · Records: 70 · Lessons: 7 · Films: 7 of 7 clips wired (12–15 s true-motion opening beats + silent 4 s card loops, all ≤1.16 MB / loops ≤160 KB, ffprobe + volumedetect verified audible, frames viewed, mouths closed, no text in frame; clips are not yet the full 75–90 s Wonder/Discover/Try It films, so AC-3 stays partial on length; no fake player or slideshow)
+- Station: Wildlife · Records: 70 · Lessons: 7 · Films: 7 of 7 wired with narration muxed INTO each MP4 2026-12-28 (39.8–68.5 s, true-motion opening scene looping forward under the full Kokoro am_michael narration + silent 4 s card loops, all ≤1.16 MB / loops ≤160 KB, ffprobe + volumedetect + narration-envelope correlation ≥0.993 verified speech in every film, frames viewed, mouths closed, no text in frame; not yet the full 75–90 s multi-scene Wonder/Discover/Try It films, so AC-3 stays partial on scene coverage/length; no fake player or slideshow)
 - Packet content hash (sha256, records+lessons): `27d3b59c971bf738f5ad5acebba4c0bcd81588909a55d4a7fb5bbcde910bd182`
 - Record contentHash: sha256 of canonical record JSON (sorted keys, no spaces), excluding the hash field itself.
 - Reviewers: expert ____ · HS teacher ____ · Dates: ____ (signature fields blank — never forged)
@@ -45,7 +45,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - What this lesson covers: habitat-needs, food, water, shelter-cover, space, home-range, territory, edge, habitat-vs-home, arrangement
 - Vocabulary: habitat — the place that gives an animal food, water, shelter and space; shelter (cover) — a safe place to hide, rest and raise young; edge — where two kinds of habitat meet, like field and forest
 - Coverage map: wildlife:habitat:needs [habitat-needs, food, water, shelter-cover, space]; wildlife:habitat:edge [edge, food, shelter-cover]; wildlife:habitat:shelter [shelter-cover]; wildlife:habitat:water [water, habitat-needs]; wildlife:habitat:arrangement [arrangement, habitat-needs]; wildlife:habitat:home-range [home-range, space]; wildlife:habitat:territory [territory, home-range]; wildlife:habitat:missing-need [habitat-needs, water, arrangement]; wildlife:habitat:edge-tradeoff [edge, shelter-cover]; wildlife:habitat:plan-tradeoff [arrangement, edge, habitat-needs]
-- Film: **present (clip)** — `public/assets/wildlife/wildlife-lesson-habitat.mp4` (12 s true-motion opening beat) + `-card.mp4` loop; narration `.opus`, captions `.vtt`, transcript wired. Full 75–90 s film still owed; AC-3 not complete.
+- Film: **present (clip)** — `public/assets/wildlife/wildlife-lesson-habitat.mp4` (52.0 s, narration muxed in, opening scene loops) + `-card.mp4` loop; narration `.opus`, captions `.vtt`, transcript wired. Full 75–90 s film still owed; AC-3 not complete.
 - Lesson source: US Fish & Wildlife Service — What We Do — Stone Lakes National Wildlife Refuge (https://www.fws.gov/locations/stone-lakes-national-wildlife-refuge/what-we-do) [Moderate 1/1]
 
 ### `wildlife:habitat:needs` — beginner · 7-10
@@ -569,7 +569,7 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - What this lesson covers: population, limiting-factors, carrying-capacity, surveys, mark-recapture, density, seasonal-change
 - Vocabulary: population — all the animals of one species in one area; limiting factor — something that holds a population back, like winter food; carrying capacity — the number a habitat can support through hard times
 - Coverage map: wildlife:populations:what-is [population]; wildlife:populations:limit-food [limiting-factors, population]; wildlife:populations:more-deer [population, limiting-factors]; wildlife:populations:count-sign [surveys]; wildlife:ecology:carrying-capacity [carrying-capacity, limiting-factors]; wildlife:populations:seasonal [carrying-capacity, seasonal-change]; wildlife:populations:density [density, population]; wildlife:populations:mark-recapture [mark-recapture, surveys]; wildlife:populations:survey-limits [surveys, density]; wildlife:populations:manage-herd [carrying-capacity, limiting-factors, surveys]
-- Film: **present (clip)** — `public/assets/wildlife/wildlife-lesson-populations.mp4` (15 s true-motion opening beat) + `-card.mp4` loop; narration `.opus`, captions `.vtt`, transcript wired. Full 75–90 s film still owed; AC-3 not complete.
+- Film: **present (clip)** — `public/assets/wildlife/wildlife-lesson-populations.mp4` (68.5 s, narration muxed in, opening scene loops) + `-card.mp4` loop; narration `.opus`, captions `.vtt`, transcript wired. Full 75–90 s film still owed; AC-3 not complete.
 - Lesson source: California Department of Fish and Game — Deer Book, part 2 (https://nrm.dfg.ca.gov/FileHandler.ashx?DocumentID=83536) [Moderate 1/1]
 
 ### `wildlife:populations:what-is` — beginner · 7-10

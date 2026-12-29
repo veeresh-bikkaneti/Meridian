@@ -9,12 +9,16 @@
  * rendered locally from the lesson prose, with WebVTT
  * captions, a transcript, and word timings for follow-along
  * highlighting in assets/wildlife/manifest.json. Films are
- * 7 of 7: every topic has a true-motion clip (12-15 s) wired
- * below with a silent 4 s card loop; no fake player, no
+ * 7 of 7: every topic has a true-motion film wired below
+ * with a silent 4 s card loop; no fake player, no
  * slideshow passed off as a film, nothing locked behind a
- * film. The clips are opening beats,
- * not the full 75–90 s Wonder/Discover/Try It films, so
- * AC-3 stays incomplete. The beta waiver covers educator
+ * film. Since 2026-12-28 the recorded narration is muxed
+ * INTO each film MP4 (the film itself speaks; captions and
+ * word timings unchanged), and the true-motion opening
+ * scene loops forward under the full narration, so films
+ * run 39.8-68.5 s. They are not yet the full 75-90 s
+ * multi-scene Wonder/Discover/Try It films, so AC-3 stays
+ * incomplete on scene coverage/length. The beta waiver covers educator
  * sign-off only, not films. Everything loads on tap only.
  */
 export interface LessonMedia {

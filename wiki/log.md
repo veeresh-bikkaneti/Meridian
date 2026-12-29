@@ -256,3 +256,20 @@ text in frame), compressed to ≤1.16 MB with silent 4 s card loops
 Manifest/media/test/packet/board updated in the same push.
 Clips are opening beats, not full 75-90 s films; AC-3 partial on
 length. Dark, released:false, educator UNVERIFIED.
+
+## 2026-12-28 — Wildlife film narration muxed in (FW-11.4, PR #976)
+Owner feedback: review video had "no tts". Root cause verified:
+film MP4s carried only generated ambient audio (correlation with
+the narration Opus ~0.00) at 12-15 s while narration lived in
+separate 39.8-68.5 s Opus files. Fix: muxed the Kokoro
+am_michael narration into each of the 7 film MP4s, true-motion
+opening scene looping forward under the full narration, films
+now 39.8-68.5 s, each <=1.16 MB, card loops unchanged silent
+<=160 KB, captions/word timings unchanged. Speech verified per
+film: ffprobe AAC stream + volumedetect (mean about -21 dB) +
+narration-envelope correlation >=0.993 against the source Opus;
+frames viewed, mouths closed, no text in frame. Honest partial:
+no new generated scenes this pass (no video-generation allowance
+available to this seat), so scenes repeat and full 75-90 s
+multi-scene Wonder/Discover/Try It films remain owed; AC-3
+partial. Dark, released:false, educator UNVERIFIED.

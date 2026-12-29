@@ -12,7 +12,7 @@
    "video": "wildlife-lesson-habitat.mp4",
    "cardLoop": "wildlife-lesson-habitat-card.mp4",
    "videoStatus": "present",
-   "videoDurationSec": 12,
+   "videoDurationSec": 51.97,
    "durationSec": 51.97,
    "bytes": 191414,
    "contentHash": "7ff04b38c72fc77f",
@@ -729,7 +729,7 @@
    "video": "wildlife-lesson-signs.mp4",
    "cardLoop": "wildlife-lesson-signs-card.mp4",
    "videoStatus": "present",
-   "videoDurationSec": 14,
+   "videoDurationSec": 39.79,
    "durationSec": 39.79,
    "bytes": 143921,
    "contentHash": "6d56983f56f513d9",
@@ -1267,7 +1267,7 @@
    "video": "wildlife-lesson-id.mp4",
    "cardLoop": "wildlife-lesson-id-card.mp4",
    "videoStatus": "present",
-   "videoDurationSec": 14,
+   "videoDurationSec": 41.01,
    "durationSec": 41.01,
    "bytes": 148655,
    "contentHash": "dd647a0bd510f635",
@@ -1774,7 +1774,7 @@
    "video": "wildlife-lesson-food-webs.mp4",
    "cardLoop": "wildlife-lesson-food-webs-card.mp4",
    "videoStatus": "present",
-   "videoDurationSec": 14,
+   "videoDurationSec": 42.58,
    "durationSec": 42.58,
    "bytes": 155302,
    "contentHash": "ac4f4f1e5f5af0b4",
@@ -2302,7 +2302,7 @@
    "video": "wildlife-lesson-populations.mp4",
    "cardLoop": "wildlife-lesson-populations-card.mp4",
    "videoStatus": "present",
-   "videoDurationSec": 15,
+   "videoDurationSec": 68.46,
    "durationSec": 68.46,
    "bytes": 258828,
    "contentHash": "7f8f8238bef26357",
@@ -3164,7 +3164,7 @@
    "video": "wildlife-lesson-migration.mp4",
    "cardLoop": "wildlife-lesson-migration-card.mp4",
    "videoStatus": "present",
-   "videoDurationSec": 14,
+   "videoDurationSec": 61.21,
    "durationSec": 61.21,
    "bytes": 229874,
    "contentHash": "8c78c8b05d9c6190",
@@ -3884,7 +3884,7 @@
    "video": "wildlife-lesson-management.mp4",
    "cardLoop": "wildlife-lesson-management-card.mp4",
    "videoStatus": "present",
-   "videoDurationSec": 14,
+   "videoDurationSec": 67.69,
    "durationSec": 67.69,
    "bytes": 256682,
    "contentHash": "20008b6ccb3c5c83",
@@ -4639,5 +4639,6 @@
     }
    ]
   }
- ]
+ ],
+ "filmAudioNote": "Narration (Kokoro am_michael) muxed into each film MP4 2026-12-28; film duration equals narration duration; captions/word timings unchanged. True-motion opening scene loops forward under the narration; full 75-90 s multi-scene films still owed."
 }

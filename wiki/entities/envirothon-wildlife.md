@@ -20,7 +20,9 @@ puzzles on a beginner-to-master ladder
 - Status: dark. Background fact-check passed under the owner
   beta waiver of 2026-12-27; human educator sign-off is
   still owed before any release (all seven lesson clips
-  and recorded narration wired 2026-12-28; clips are
-  12-15 s opening beats, not yet full 75-90 s films, so
-  AC-3 stays partial on length)
+  and recorded narration wired 2026-12-28; narration
+  muxed into each film MP4 the same day so the film
+  itself speaks, 39.8-68.5 s with the true-motion opening
+  scene looping under it, not yet full 75-90 s
+  multi-scene films, so AC-3 stays partial)
   (source: raw/envirothon-wildlife/BETA-NOTE.md).
