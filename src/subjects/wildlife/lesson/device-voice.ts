@@ -15,11 +15,13 @@
  * cancelled or superseded sentence no-ops, so a stale onend
  * can never advance the highlight after Stop.
  *
- * Integrator follow-up (out of this station's fence): move
- * this adapter into src/platform/audio beside browser-voice.ts
- * so every station shares one speech adapter, then inject it
- * from there. Until that move lands it lives in-fence so
- * narration actually speaks instead of reporting unavailable.
+ * Integrator follow-up (out of this station's fence, blocked
+ * until #975 lands): move this adapter into src/platform/audio
+ * beside browser-voice.ts, the canonical platform narration
+ * path, so every station shares one speech adapter, then
+ * inject it from there. Until that move lands it lives
+ * in-fence so narration actually speaks instead of reporting
+ * unavailable. This station must not edit src/platform.
  */
 import { claimVoice, type VoiceClaim } from "../../../game/audio/voice-channel.ts";
 import type {
@@ -122,11 +124,14 @@ export function createDeviceVoicePort(deps: DeviceVoiceDeps = {}): NarrationVoic
       claimHandle = claim(
         "wildlife-narration",
         () => {
-          // Stopped by another voice: silence this sentence and
-          // make its late callbacks no-ops, without reporting
-          // an end the controller would advance on.
+          // Stopped by another voice (one source at a time):
+          // silence this sentence, make its late callbacks
+          // no-ops, and tell the controller it was interrupted
+          // so it pauses instead of advancing or sticking.
+          if (settled || mine !== run) return;
           settled = true;
           device.cancel();
+          callbacks.onInterrupted?.();
         },
         { userInitiated: true },
       );

@@ -13,16 +13,20 @@ puzzles on a beginner-to-master ladder
   monitoring (source: raw/envirothon-wildlife/BETA-NOTE.md).
 - Beta shape: 70 original puzzles (10 per topic, tiers
   3/3/2/2), 7 lessons, 70 distinct layered storybook SVG
-  plates matched to their alt text, spoken narration with
-  sentence highlight, and flow diagrams; a failed tier
+  plates matched to their alt text, a resumable recorded
+  narration player (read from any paragraph, fast-forward,
+  measured word highlighting, position saved on-device),
+  and flow diagrams; a failed tier
   retries fresh without losing other progress
   (source: raw/envirothon-wildlife/BETA-NOTE.md).
 - Status: dark. Background fact-check passed under the owner
   beta waiver of 2026-12-27; human educator sign-off is
-  still owed before any release (all seven lesson clips
-  and recorded narration wired 2026-12-28; narration
-  muxed into each film MP4 the same day so the film
-  itself speaks, 39.8-68.5 s with the true-motion opening
-  scene looping under it, not yet full 75-90 s
-  multi-scene films, so AC-3 stays partial)
+  still owed before any release (the seven MP4s are
+  labelled dark previews, not finished films: narration
+  muxed in, 39.8-68.5 s with the true-motion opening
+  scene looping under it; habitat, id and populations
+  restored to native 854x480 on 2026-12-29, the other
+  four native 640x360; no new scenes until the owner
+  decides how the full 75-90 s multi-scene films will be
+  made, so AC-3 stays partial)
   (source: raw/envirothon-wildlife/BETA-NOTE.md).

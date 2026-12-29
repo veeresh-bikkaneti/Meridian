@@ -94,3 +94,8 @@
 }
 .wl-film { display: block; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; height: auto; border-radius: 16px; border: 2px solid var(--wl-leaf); margin: 12px 0; background: #000; }
 .wl-audio { display: block; width: 100%; max-width: 640px; min-height: 44px; margin: 10px 0; }
+
+.wl-para { border-left: 4px solid transparent; padding: 2px 0 2px 10px; margin: 8px 0; }
+.wl-para-active { border-left-color: var(--wl-leaf); background: rgba(227, 242, 223, 0.6); border-radius: 0 10px 10px 0; }
+.wl-word-active { background: var(--wl-sun); border-radius: 4px; }
+.wl-read-from { min-height: 44px; font-size: 0.9rem; }

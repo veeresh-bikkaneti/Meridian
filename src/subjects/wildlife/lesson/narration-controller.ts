@@ -66,6 +66,26 @@ export class NarrationController {
     // speed because sentences are never queued ahead.
   }
 
+  /** Read from a chosen sentence (section/paragraph start). */
+  playFrom(index: number): void {
+    if (!this.port || !this.port.available() || this.sentences.length === 0) {
+      this.emit({ state: "unavailable", active: -1 });
+      return;
+    }
+    this.handle?.cancel();
+    this.handle = null;
+    this.run += 1;
+    this.index = Math.min(Math.max(0, index), this.sentences.length - 1);
+    this.restartOnResume = false;
+    this.speakCurrent(this.run);
+  }
+
+  /** Fast-forward: jump ahead a few sentences and keep reading. */
+  skipForward(sentences = 3): void {
+    const from = this.snapshot.active >= 0 ? this.snapshot.active : this.index;
+    this.playFrom(from + sentences);
+  }
+
   play(): void {
     if (this.snapshot.state === "paused") {
       if (this.restartOnResume) {
@@ -113,6 +133,14 @@ export class NarrationController {
         if (this.run !== run) return;
         this.handle = null;
         this.emit({ state: "unavailable", active: -1 });
+      },
+      onInterrupted: () => {
+        // Film or another voice took the channel: pause here,
+        // keeping the sentence so Resume continues from it.
+        if (this.run !== run) return;
+        this.handle = null;
+        this.restartOnResume = true;
+        this.emit({ state: "paused" });
       },
     });
     if (!handle) {

@@ -36,6 +36,7 @@ import type {
   StorageKeyDef,
 } from "../../../platform/storage/storage.ts";
 import { WILDLIFE_TOPIC_ORDER } from "../lessons.ts";
+import { TIER_MASTERY_FRACTION } from "./quiz-session.ts";
 
 export type { ProgressPort, TopicProgress };
 export { emptyProgress, tierUnlocked, ENVIROTHON_PROGRESS_KEY };
@@ -53,6 +54,9 @@ export interface WildlifeProgressPort extends ProgressPort {
     topicId: string,
     answers: Readonly<Record<string, string>>,
   ): void;
+  /** Saved narration position in seconds for this topic, if any. */
+  loadNarrationPosition(topicId: string): number | null;
+  saveNarrationPosition(topicId: string, seconds: number): void;
 }
 
 const tierSchema = z.enum(["beginner", "explorer", "field-ready", "master"]);
@@ -72,6 +76,8 @@ export interface EnvirothonProgressEnvelope {
   version: 1;
   topics: Record<string, TopicProgress>;
   answered: Record<string, Record<string, string>>;
+  /** Listening position in seconds per topic; absent in old envelopes. */
+  narrationPositions?: Record<string, number>;
 }
 
 const envelopeSchema: z.ZodType<EnvirothonProgressEnvelope> = z.object({
@@ -81,6 +87,9 @@ const envelopeSchema: z.ZodType<EnvirothonProgressEnvelope> = z.object({
     z.string().max(120),
     z.record(z.string().max(160), z.string().max(200)),
   ),
+  narrationPositions: z
+    .record(z.string().max(120), z.number().min(0).max(3600))
+    .optional(),
 });
 
 export const envirothonProgressKeyDef: StorageKeyDef<EnvirothonProgressEnvelope> =
@@ -138,6 +147,18 @@ export function createPersistentProgressPort(
         answered: { ...current.answered, [topicId]: { ...answers } },
       });
     },
+    loadNarrationPosition: (topicId) =>
+      read().narrationPositions?.[topicId] ?? null,
+    saveNarrationPosition: (topicId, seconds) => {
+      const current = read();
+      write({
+        ...current,
+        narrationPositions: {
+          ...current.narrationPositions,
+          [topicId]: seconds,
+        },
+      });
+    },
   };
 }
 
@@ -147,6 +168,7 @@ export const persistentProgressPort: WildlifeProgressPort =
 
 const memoryTopics = new Map<string, TopicProgress>();
 const memoryAnswered = new Map<string, Record<string, string>>();
+const memoryNarrationPositions = new Map<string, number>();
 
 /** Session-only port for tests and injected harnesses. */
 export const inMemoryProgressPort: WildlifeProgressPort = {
@@ -157,6 +179,11 @@ export const inMemoryProgressPort: WildlifeProgressPort = {
   loadAnswered: (topicId) => ({ ...(memoryAnswered.get(topicId) ?? {}) }),
   saveAnswered: (topicId, answers) => {
     memoryAnswered.set(topicId, { ...answers });
+  },
+  loadNarrationPosition: (topicId) =>
+    memoryNarrationPositions.get(topicId) ?? null,
+  saveNarrationPosition: (topicId, seconds) => {
+    memoryNarrationPositions.set(topicId, seconds);
   },
 };
 
@@ -197,12 +224,7 @@ export function resumeTier(progress: TopicProgress): LadderTier {
   if (!progress.lessonDone) return "beginner";
   for (const tier of TIER_ORDER) {
     if (!tierUnlocked(progress, tier)) break;
-    const next = TIER_ORDER[TIER_ORDER.indexOf(tier) + 1];
-    const mastered =
-      (progress.tierBest[tier] ?? 0) >= 0.8 ||
-      (next !== undefined && progress.earnedUnlocks.includes(next)) ||
-      (tier === "master" && progress.earnedUnlocks.includes("master"));
-    if (!mastered) return tier;
+    if (!tierMastered(progress, tier)) return tier;
   }
   return "master";
 }
@@ -215,7 +237,7 @@ export function resumeTier(progress: TopicProgress): LadderTier {
 export function tierMastered(progress: TopicProgress, tier: LadderTier): boolean {
   const next = TIER_ORDER[TIER_ORDER.indexOf(tier) + 1];
   return (
-    (progress.tierBest[tier] ?? 0) >= 0.8 ||
+    (progress.tierBest[tier] ?? 0) >= TIER_MASTERY_FRACTION ||
     (next !== undefined && progress.earnedUnlocks.includes(next)) ||
     (tier === "master" && progress.earnedUnlocks.includes("master"))
   );

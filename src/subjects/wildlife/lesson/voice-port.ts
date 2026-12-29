@@ -8,10 +8,13 @@
  * narration speaks on any device that offers speech and is
  * honestly unavailable only where the device cannot speak.
  *
- * Integrator follow-up (out of this station's fence): move
- * the device adapter into src/platform/audio beside
- * browser-voice.ts so every station shares one speech
- * adapter, then inject it from there instead.
+ * Integrator follow-up (out of this station's fence, blocked
+ * until #975 lands): move the device adapter into
+ * src/platform/audio beside browser-voice.ts — the canonical
+ * platform narration path — so every station shares one
+ * speech adapter, then inject it from there instead and
+ * adopt the shared lesson-narration player. Do not cross
+ * into src/platform from this station.
  */
 export interface NarrationVoiceHandle {
   pause(): void;
@@ -23,6 +26,8 @@ export interface NarrationVoiceCallbacks {
   onStart(): void;
   onEnd(): void;
   onError(): void;
+  /** Another voice took the channel: this sentence was silenced. */
+  onInterrupted?: () => void;
 }
 
 export interface NarrationVoicePort {

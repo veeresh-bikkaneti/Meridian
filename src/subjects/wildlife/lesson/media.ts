@@ -4,25 +4,29 @@
  * stores captions/transcript paths but no video path, so
  * video paths belong here.
  *
- * Honest state (2026-12-28): recorded narration is 7 of 7 —
+ * Honest state (2026-12-29): recorded narration is 7 of 7 —
  * natural-tone US male voiceover (Kokoro am_michael, en-US)
  * rendered locally from the lesson prose, with WebVTT
- * captions, a transcript, and word timings for follow-along
- * highlighting in assets/wildlife/manifest.json. Films are
- * 7 of 7: every topic has a true-motion film wired below
- * with a silent 4 s card loop; no fake player, no
- * slideshow passed off as a film, nothing locked behind a
- * film. Since 2026-12-28 the recorded narration is muxed
- * INTO each film MP4 (the film itself speaks; captions and
- * word timings unchanged), and the true-motion opening
- * scene loops forward under the full narration, so films
- * run 39.8-68.5 s. They are not yet the full 75-90 s
- * multi-scene Wonder/Discover/Try It films, so AC-3 stays
- * incomplete on scene coverage/length. The beta waiver covers educator
- * sign-off only, not films. Everything loads on tap only.
+ * captions, a transcript, and measured word timings for
+ * follow-along highlighting (narration-timings.ts, pinned
+ * to assets/wildlife/manifest.json by test). The 7 MP4s
+ * are DARK PREVIEWS, not finished films: the narration is
+ * muxed in and the true-motion opening scene (12-15 s)
+ * loops under it (39.8-68.5 s), with a silent 4 s card
+ * loop beside each. No new scenes are to be generated
+ * until the owner decides how the full films will be made
+ * (2026-12-29), so AC-3 stays incomplete on scene
+ * coverage/length and nothing is locked behind a preview.
+ * habitat, id and populations are native 854x480 again
+ * (restored from the pre-mux sources in git history,
+ * re-muxed with the same narration); the other four
+ * previews are native 640x360. The beta waiver covers
+ * educator sign-off only, not films. Loads on tap only.
  */
 export interface LessonMedia {
   film: "present" | "missing";
+  /** Every wired MP4 is a labelled dark preview, not a finished film. */
+  filmKind: "dark-preview";
   /** Same-origin relative video path once produced. */
   videoPath: string | null;
   /** Silent 4 s card loop beside the film, once produced. */
@@ -51,6 +55,7 @@ function mediaFor(slug: string): LessonMedia {
   const present = FILMS_PRESENT.has(slug);
   return {
     film: present ? "present" : "missing",
+    filmKind: "dark-preview",
     videoPath: present ? `assets/wildlife/${slug}.mp4` : null,
     cardPath: present ? `assets/wildlife/${slug}-card.mp4` : null,
     captionsVtt: `assets/wildlife/${slug}.vtt`,
@@ -71,7 +76,13 @@ export const WILDLIFE_MEDIA: Record<string, LessonMedia> = {
   "wildlife-lesson-management": mediaFor("wildlife-lesson-management"),
 };
 
-/** Films delivered / still owed, for the packet and board — never player copy. */
+/** Player-facing honest label for every preview. */
+export const WILDLIFE_FILM_PREVIEW_NOTE =
+  "Film preview: the opening scene loops while the lesson is read " +
+  "aloud. The full film is still being made — the words and " +
+  "narration below are the whole lesson.";
+
+/** Preview clips wired / still owed, for the packet and board. */
 export const WILDLIFE_FILMS_DELIVERED = FILMS_PRESENT.size;
 export const WILDLIFE_FILMS_OWED =
   Object.keys(WILDLIFE_MEDIA).length - WILDLIFE_FILMS_DELIVERED;

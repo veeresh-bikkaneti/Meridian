@@ -273,3 +273,27 @@ no new generated scenes this pass (no video-generation allowance
 available to this seat), so scenes repeat and full 75-90 s
 multi-scene Wonder/Discover/Try It films remain owed; AC-3
 partial. Dark, released:false, educator UNVERIFIED.
+
+## 2026-12-29 — Wildlife dark previews + resumable narration (FW-11.4, PR #976)
+Rock required-fix cure: the 7 MP4s are labelled dark
+previews everywhere (UI, media, manifest, packet, board,
+wiki) — opening scene loops under the narration, not
+finished films, and no video quota spent on new scenes
+pending the owner's film decision. habitat/id/populations
+restored to native 854x480 from the pre-mux git sources
+(7321892e), re-muxed with the same Kokoro narration
+(mean -21 dB, speech correlation >=0.95); other four
+native 640x360. Single mastery threshold constant; film
+preview and narration pause each other (claimVoice, one
+source). Resumable narration player: labelled keyboard
+play/pause, on-device position per topic with resume,
+read from any paragraph, +10 s fast-forward, word
+highlighting from measured timings (forced alignment of
+the approved audio, 797/814 words matched directly, 17
+interpolated between measured neighbours; audio not
+re-recorded), current paragraph marked; 7 Kokoro files
+kept. Retry/playback extracted from WildlifeTrail.tsx
+into a hook (480 -> 318 lines). Blocked: device-voice
+platform move and shared-player adoption until #975
+lands (integrator; this seat does not edit src/platform).
+Dark, released:false, educator UNVERIFIED.
