@@ -1,5 +1,6 @@
 import { test, expect } from "playwright/test";
 import {
+  clickNextPlace,
   commitPin,
   dismissTileOverlayIfPresent,
   readPhase,
@@ -754,7 +755,7 @@ test("(i) summary celebration: sound preset off — finished clip stays muted, c
   await expect(page.locator(".satellite-map")).toBeVisible({ timeout: 60_000 });
   await expect.poll(() => readPhase(page), { timeout: 30_000 }).toBe("aim");
   await commitPin(page, 500, 400);
-  await page.getByRole("button", { name: "Next place" }).click();
+  await clickNextPlace(page);
   await expect.poll(() => readPhase(page), { timeout: 20_000 }).toBe("aim");
   await page.getByRole("button", { name: "End game" }).click();
   await expect.poll(() => readPhase(page), { timeout: 10_000 }).toBe("summary");
