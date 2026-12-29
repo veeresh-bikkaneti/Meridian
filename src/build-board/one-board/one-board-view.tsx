@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import curated from "./curated.json";
 import { counts, freshness, percentDelivered, rankedBacklog, whatsNext, type BoardData, type Story } from "./model";
+import { getRaw } from "@/platform/transport/browser-transport";
 import "./one-board.css";
 
 const DATA = curated as unknown as BoardData;
@@ -27,9 +28,9 @@ export function OneBoard() {
     const poll = async () => {
       if (document.hidden) return;
       try {
-        const r = await fetch("https://api.github.com/repos/veeresh-bikkaneti/Meridian/pulls?state=open&per_page=50");
-        if (!r.ok) throw new Error(String(r.status));
-        const prs = (await r.json()) as unknown[];
+        const r = await getRaw("https://api.github.com/repos/veeresh-bikkaneti/Meridian/pulls?state=open&per_page=50");
+        if (r.status < 200 || r.status >= 300) throw new Error(String(r.status));
+        const prs = r.json as unknown[];
         if (!stop) { setOpenPrs(prs.length); setLiveAt(new Date().toISOString()); setLiveFailed(false); }
       } catch { if (!stop) setLiveFailed(true); }
     };
