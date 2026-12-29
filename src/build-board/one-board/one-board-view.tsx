@@ -30,7 +30,7 @@ export function OneBoard() {
       try {
         const r = await getRaw("https://api.github.com/repos/veeresh-bikkaneti/Meridian/pulls?state=open&per_page=50");
         if (r.status < 200 || r.status >= 300) throw new Error(String(r.status));
-        const prs = r.json as unknown[];
+        const prs = (await r.json) as unknown[];
         if (!stop) { setOpenPrs(prs.length); setLiveAt(new Date().toISOString()); setLiveFailed(false); }
       } catch { if (!stop) setLiveFailed(true); }
     };
@@ -71,7 +71,7 @@ export function OneBoard() {
 
   return (
     <section className="ob" aria-label="Project management board">
-      <header className="ob-head">
+      <div className="ob-head">
         <div>
           <h1>Project management board</h1>
           <p className="ob-fresh" role="status">
@@ -84,7 +84,7 @@ export function OneBoard() {
           <button type="button" aria-pressed={mode === "po"} onClick={() => setMode("po")}>Product owner</button>
           <button type="button" aria-pressed={mode === "technical"} onClick={() => setMode("technical")}>Technical</button>
         </div>
-      </header>
+      </div>
 
       {mode === "po" ? (
         <>
@@ -92,7 +92,7 @@ export function OneBoard() {
             <svg className="ob-donut" viewBox="0 0 128 128" role="img"
               aria-label={`${pct.pct}% delivered: ${pct.done} of ${pct.denominator} stories live and verified`}>
               <circle cx="64" cy="64" r="54" className="ob-ring-bg" />
-              <circle cx="64" cy="64" r="54" className="ob-ring"
+              <circle cx="64" cy="64" r="54" className="ob-ring" transform="rotate(-90 64 64)"
                 strokeDasharray={circumference}
                 strokeDashoffset={circumference * (1 - pct.pct / 100)} />
               <text x="64" y="62" textAnchor="middle" className="ob-pct">{pct.pct}%</text>
@@ -110,7 +110,7 @@ export function OneBoard() {
                 <li><button type="button" onClick={() => { setMode("technical"); setFilter("all"); }}>
                   ⛔ {c.blocked} blocked — see technical</button></li>
               </ul>
-              <table className="ob-sr"><caption>Delivery counts</caption>
+              <table className="sr-only"><caption>Delivery counts</caption>
                 <tbody><tr><th>Done</th><td>{c.done}</td><th>Must ship</th><td>{c.mustShip}</td>
                 <th>Nice polish</th><td>{c.nicePolish}</td><th>After launch</th><td>{c.afterLaunch}</td></tr></tbody>
               </table>

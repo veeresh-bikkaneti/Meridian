@@ -5,8 +5,7 @@
 .ob-head button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
 .ob-fresh { opacity: 0.85; }
 .ob-hero { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
-.ob-donut { width: 160px; height: 160px; transform: rotate(-90deg); }
-.ob-donut text { transform: rotate(90deg); transform-origin: 64px 64px; }
+.ob-donut { width: 160px; height: 160px; }
 .ob-ring-bg { fill: none; stroke: #e5ddc8; stroke-width: 14; }
 .ob-ring { fill: none; stroke: #33503f; stroke-width: 14; stroke-linecap: round;
   transition: stroke-dashoffset 1.2s ease-out; }
@@ -20,7 +19,6 @@
   padding: 1rem; display: grid; gap: 0.25rem; cursor: pointer; color: inherit; }
 .ob-meta { opacity: 0.8; font-size: 0.9em; }
 .ob-detail { padding: 0 1rem 1rem; }
-.ob-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @keyframes ob-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .ob-card { animation: none; }
