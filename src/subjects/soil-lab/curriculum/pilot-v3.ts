@@ -11,7 +11,7 @@ import { SOIL_QUIZ_MAP } from "./quiz-map.ts";
 
 export const SOIL_PILOT_TOPIC_ID = "soil:texture-feel";
 export const SOIL_PILOT_STATUS =
-  "INCOMPLETE — interim pilot, owner quality approval pending; no lip-sync claim";
+  "INCOMPLETE — texture-feel is true-motion action but voiceover without lip-sync; lip-sync redo queued, no pilot pass";
 
 export function soilPilotQuickTake(): string[] {
   const lesson = SOIL_LESSONS.find((l) => l.topicId === SOIL_PILOT_TOPIC_ID)!;
