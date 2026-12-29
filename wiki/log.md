@@ -183,3 +183,11 @@ video weekly limit), manifest pending panel + owner eye/ear.
 ## [2026-12-28] update | Forest canonical progress alignment
 
 Rock canonical ruling alignment on #977: Forest progress now reads/writes the unified {topics:{"<station>:<slug>":progress}} contract (legacy flat and hybrid records still read, other stations preserved). Station-local progress parser and lesson-speech retire onto #975 platform modules (envirothon-progress + lesson-narration) once #975 merges first in the kanban merge order; no rival copy made. Dark, released:false.
+
+## [2026-12-28] update | Forest meet-the-forest film landed
+
+Rock media ticket: meet-the-forest Pixar 3D HD film + card loop
+landed on #977; builder budget-compressed film 26.36MB->2.81MB
+(75s 1280x720) and loop 939KB->130KB, wired lazy player with
+captions track; manifest pending panel + owner eye/ear, 6 topics
+pending Aria narration + films, dark released:false.

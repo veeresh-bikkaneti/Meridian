@@ -1,10 +1,12 @@
-/** Lesson-film media manifest. Film status stays "pending" until a
- * true-motion film lands and passes panel + owner eye/ear; narration
+/** Lesson-film media manifest. Film status stays "pending" until the
+ * landed true-motion film passes panel + owner eye/ear; narration
  * audio, captions, word timings and keyframe may land ahead of it.
  * One natural US female voice matching Ranger Fern (owner correction 2026-12-28), mouths closed, voiceover only. */
 export const FOREST_LESSON_MEDIA: Record<string, {
   status: "pending";
   keyframeSrc: string;
+  filmSrc: string;
+  cardLoopSrc: string;
   narrationSrc: string;
   captionsSrc: string;
   narrationTimingSrc: string;
@@ -13,6 +15,8 @@ export const FOREST_LESSON_MEDIA: Record<string, {
   "forest:meet-the-forest": {
     status: "pending",
     keyframeSrc: "/media/forest/meet-the-forest-keyframe.webp",
+    filmSrc: "/media/forest/meet-the-forest.mp4",
+    cardLoopSrc: "/media/forest/meet-the-forest-card-loop.mp4",
     narrationSrc: "/media/forest/meet-the-forest.opus",
     captionsSrc: "/media/forest/meet-the-forest.vtt",
     narrationTimingSrc: "/media/forest/meet-the-forest.narration.json",

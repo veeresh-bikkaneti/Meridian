@@ -186,9 +186,10 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           {prose.flow.map((f, i) => <button key={f.title} type="button" aria-label={`Go to step ${i + 1}: ${f.title}`} onClick={() => setStep(i)}>{i + 1}</button>)}
         </div>
       </div>
-      <details><summary>Lesson film: script, captions plan and transcript (true-motion film coming later)</summary>
+      <details><summary>Lesson film: preview, captions and transcript (panel + owner eye/ear pending)</summary>
         {FOREST_LESSON_MEDIA[lesson.topicId] ? (<>
-          <p>Narration is recorded (one US female voice matching Ranger Fern) with captions and word timings; the true-motion film is still coming, so there is no film player to fake yet.</p>
+          <p>Preview film with recorded narration (one US female voice matching Ranger Fern), captions and word timings; panel + owner eye/ear still pending.</p>
+          <video controls preload="none" poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} src={FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc} width={640} height={360} aria-label="Watch the lesson film preview"><track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.captionsSrc} srcLang="en" label="English" default /></video>
           <img src={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} alt="Maya and Ranger Fern look up through the forest layers toward a bird nest" width={640} height={360} loading="lazy" />
           <audio controls preload="none" src={FOREST_LESSON_MEDIA[lesson.topicId]!.narrationSrc} aria-label="Listen to the lesson narration" />
           <ol>{FOREST_LESSON_MEDIA[lesson.topicId]!.transcript.map((line) => <li key={line}>{line}</li>)}</ol>

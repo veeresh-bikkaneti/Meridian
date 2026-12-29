@@ -9,3 +9,4 @@
 - Next: third-party re-review on the exact head; no merge, no flip
   without the owner's word.
 Canonical ruling alignment 2026-12-28: {topics} progress contract aligned; parser/lesson-speech retirement onto #975 platform modules pending #975 merge; dark.
+Rock media ticket 2026-12-28: meet-the-forest film+loop landed, budget-compressed (2.81MB/130KB), wired preview player; 6 narrations/films pending; dark.

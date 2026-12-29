@@ -1,7 +1,8 @@
 /** Lesson film package manifest (FW-11.3). Scripts, draft captions
- * and transcripts are committed beside this file; the true-motion
- * films and recorded narration are not produced yet, so every
- * entry stays "missing" and nothing renders a fake player.
+ * and transcripts are committed beside this file; meet-the-forest film + card loop landed
+ * 2026-12-28 (rock media ticket) as a preview pending panel +
+ * owner eye/ear; the other 6 films/narrations are not produced
+ * yet, so every entry stays "missing" in this manifest.
  * Narration spec: natural-tone US female voice matching Ranger Fern (owner correction 2026-12-28), voiceover with
  * mouths closed, synced follow-along highlighting from word
  * timings re-timed against the final audio. */
