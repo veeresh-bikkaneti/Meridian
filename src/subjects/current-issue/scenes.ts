@@ -44,22 +44,22 @@ export const CURRENT_ISSUE_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for living soil practice."
   },
   "current-issue:runoff:rain-carries": {
-    "scene": "upstream-downstream",
+    "scene": "water-nutrients-runoff-rain-carries",
     "labelSetup": "Rain runs down a driveway toward a drain.",
     "labelSolved": "A painted storybook scene for runoff practice."
   },
   "current-issue:home:leaves-off-drive": {
-    "scene": "wetland-filter",
+    "scene": "water-nutrients-runoff-leaves-off-drive",
     "labelSetup": "Autumn leaves pile up on hard ground near a drain.",
     "labelSolved": "A painted storybook scene for home practice."
   },
   "current-issue:source:point-vs-nonpoint": {
-    "scene": "buffer-strip",
+    "scene": "water-nutrients-runoff-point-vs-nonpoint",
     "labelSetup": "One pipe drips; a whole hillside washes after rain.",
     "labelSolved": "A painted storybook scene for source practice."
   },
   "current-issue:water-nutrients-runoff:revise-the-plan": {
-    "scene": "cost-share",
+    "scene": "water-nutrients-runoff-revise-the-plan",
     "labelSetup": "A farm plan worked for a year. A wet spring changed things.",
     "labelSolved": "A painted storybook scene for water nutrients runoff practice."
   },
