@@ -50,7 +50,7 @@ const FIELD_PLAN_WORKFLOW_MOTION: Record<string, { motion: string; narrationPara
     { motion: "Speakers line up in speaking order along a path.", narrationParagraph: 0 },
     { motion: "Signpost cards flip up: first, next, finally, as the token passes each one.", narrationParagraph: 1 },
     { motion: "A baton token passes hand to hand, each handoff naming the next speaker.", narrationParagraph: 1 },
-    { motion: "All four speakers stand together and one shared message banner unfurls above them.", narrationParagraph: 2 },
+    { motion: "All five speakers stand together and one shared message banner unfurls above them.", narrationParagraph: 2 },
   ],
   "field-plan:present-clearly": [
     { motion: "A muddy shoe steps into frame and the problem headline fades in beside it.", narrationParagraph: 0 },

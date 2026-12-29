@@ -32,7 +32,7 @@ export const RECORDS_JUDGES_LIMITS: SubjectItem[] = [
   {
     "id": "field-plan:judge:limits",
     "group": "18+",
-    "objective": "After this, a learner can state a plan limit honestly, shown by a closing slide draft.",
+    "objective": "After this, a learner can state a plan limit honestly, shown by a closing slide draft (practice advice, not an official rule).",
     "standard": "UNVERIFIED",
     "why": "A closing slide claims a fix solves everything.",
     "buildsOn": [
@@ -42,7 +42,7 @@ export const RECORDS_JUDGES_LIMITS: SubjectItem[] = [
       "presenting: an honest closing slide"
     ],
     "answer": {
-      "prompt": "What should a closing slide honestly include?",
+      "prompt": "Practice advice (not an official rubric rule): what should a closing slide honestly include?",
       "choices": [
         "A guarantee the fix will work",
         "Only the successes so far",
@@ -50,7 +50,7 @@ export const RECORDS_JUDGES_LIMITS: SubjectItem[] = [
         "Limits and next steps"
       ],
       "correct": "Limits and next steps",
-      "derivation": "Honest limits and next steps build judge trust."
+      "derivation": "As practice advice, honest limits and next steps make a closing slide stronger; the official rubric scores the conclusion and visual aids generally, with no closing-slide rule."
     },
     "provenance": "UNVERIFIED",
     "media": [],

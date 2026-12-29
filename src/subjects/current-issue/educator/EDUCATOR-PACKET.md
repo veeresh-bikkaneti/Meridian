@@ -6,6 +6,8 @@ Hash method: sha256 of canonical JSON (sorted keys, compact separators) of the r
 Primary source: NCF-Envirothon — 2027 Maryland Current Issue study resources — https://envirothon.org/2027-maryland/study-resources/ (accessed 2026-12-27) [Moderate: 1 primary source]
 Fictional scenario numbers (budgets, dates) are fictional. No competition test text used. Films: hooks/scripts only, no produced film yet (Open).
 
+Fact cure batch 1 (2026-12-29, verify skill): rye living-cover-uses-moisture vs residue-preserves (USDA-ARS https://www.ars.usda.gov/ARSUserFiles/60100500/FactSheets/FS11.pdf); composite sample = uniform area, different areas separately (NRCS https://www.nrcs.usda.gov/sites/default/files/2022-10/Sampling%20Soils%20for%20Nutrient%20Mgt-NRCS-CB.pdf); EQIP payment rates, not cost-share (NRCS https://nrcs.usda.gov/sites/default/files/2022-10/VAEQIPFactsheet1121.pdf); soil principles labelled five habits, agencies group four or five. Narration audio text unchanged; uniform-area rule in lesson/demo copy, narration re-record owed before flip.
+
 Theme: Soil Health Management: Agricultural Principles and Stewardship (2027 Maryland). Part A cover variant 'Agriculture Principles' noted. Runoff is a sub-effect under water dynamics, not the theme. Verification expires 2027-12-27 (educator/verification.json), fail-closed.
 
 ## Topic: What healthy soil is (current-issue:healthy-soil)
@@ -190,11 +192,11 @@ Answer: Soil from erosion
 Why: Living roots and leaves hold soil against wind and rain.
 
 ### current-issue:cover-crops-tillage:rye-vs-plow-tradeoff (field-ready, 10-18)
-contentHash: 52b253fa88e8c1d833d9ab2c71bb4bb7459bd274d95d349a5cbef79ea494d4df
+contentHash: e6266f47d0573730969934551089e9228a1a2907cdb766c6f1bc504c01763fb6
 Q: Which tradeoff judgment is most accurate?
-Choices: Plowing wins on every measure including erosion | Rye protects soil and moisture at some cost in planting ease, a tradeoff worth managing rather than ignoring | Cover crops always make planting easier and faster | Moisture and erosion do not matter for the next crop
-Answer: Rye protects soil and moisture at some cost in planting ease, a tradeoff worth managing rather than ignoring
-Why: Balanced thinking — you weighed soil protection and moisture against planting ease instead of pretending one side has no cost.
+Choices: Plowing wins on every measure including erosion | Rye protects soil, living rye uses moisture while residue later helps hold it, and planting ease costs something — a tradeoff worth managing rather than ignoring | Cover crops always make planting easier and faster | Moisture and erosion do not matter for the next crop
+Answer: Rye protects soil, living rye uses moisture while residue later helps hold it, and planting ease costs something — a tradeoff worth managing rather than ignoring
+Why: Balanced thinking — you weighed soil protection, moisture use by living rye, moisture held by residue, and planting ease instead of pretending one side has no cost.
 
 ### current-issue:source:fertilizer-timing (master, 10-18)
 contentHash: cddc6c2c711ca4c097efc6aecb9dffec7d44b48eea1c4726dbdadfb7788e2f2b
@@ -222,11 +224,11 @@ Answer: It slows water and traps sediment
 Why: Wetland plants slow flow so sediment settles and nutrients are taken up.
 
 ### current-issue:tradeoff:cost-share (explorer, 18+)
-contentHash: b88b4293207c319b2d08e3b4aaf16a206e17392844d419e305cc4c9c148acf99
-Q: Why do cost-share programs pay part of a buffer planting?
+contentHash: 48791303184f4c00f5d1dce41d60129f2764b7bd2251c48bf3271866cef91068
+Q: Why do financial-assistance programs help pay for a buffer planting? (Some pay a share of cost; EQIP pays set payment rates, so it is not a cost-share program.)
 Choices: Buffers help everyone downstream, not only the farm | Buffers raise only the farm's land value | Buffers replace all other farm income | Buffers remove the need for any other practice
 Answer: Buffers help everyone downstream, not only the farm
-Why: Public benefit downstream justifies sharing the private cost.
+Why: Public benefit downstream justifies public help with the private cost.
 
 ### current-issue:tradeoff:upstream-downstream (field-ready, 18+)
 contentHash: 55a73c48a802aaed91a65023bd51935942552c28262c5ae3ac6481e8c0a7fc3f
@@ -245,12 +247,12 @@ Why: Strong defense — the plan matches practices to places, respects labor and
 ## Topic: Test, measure, improve (current-issue:test-measure-improve)
 
 Covers: soil-test, sampling, compare-results, adjust-plan, records, measure-first
-Story: Theo scooped soil from spots all across the field and mixed them in a clean bucket. Scientist Ana explained that fair samples tell a truer story than one scoop by the gate. They labeled the bag and wrote the field name in a notebook.
-Demo: Take small scoops from several spots in a garden bed and mix them together. Compare that mixed sample with a single scoop from one corner.
+Story: Theo scooped soil from spots across one uniform part of the field — same soil and history — and mixed them in a clean bucket. Scientist Ana explained that a composite sample must represent a uniform area; obviously different areas get sampled separately, and fair samples tell a truer story than one scoop by the gate. They labeled the bag and wrote the field name in a notebook.
+Demo: Take small scoops from several spots in one uniform garden bed and mix them together; sample a clearly different area separately. Compare that mixed sample with a single scoop from one corner.
 Recap: Fair samples and soil tests show what plants need and what soil lacks. Records and repeat tests show whether changes are helping.
 Worked example: A test shows low phosphorus but plenty of potassium, so the farmer adds only what is needed. That saves money and keeps extra nutrients out of the creek.
-Guided practice: Why mix scoops from many spots instead of taking one scoop? Hint: Think about how one corner might differ from the rest. Answer: Mixed scoops give a fairer picture of the whole field.
-Film hook: Wonder — How can a bucket of soil tell a field's story? Discover — Theo and Ana take fair samples and read a soil test together. Try It — Mix scoops from across a bed and compare with one corner scoop.
+Guided practice: Why mix scoops from many spots instead of taking one scoop? Hint: Think about how one corner might differ from the rest. Answer: Mixed scoops from one uniform area give a fairer picture of that area.
+Film hook: Wonder — How can a bucket of soil tell a field's story? Discover — Theo and Ana take fair samples and read a soil test together. Try It — Mix scoops from across one uniform bed and compare with one corner scoop.
 Plate: reused topic plate (see scenes.ts), answer-blind alt in scenes.
 
 ### current-issue:plan:monitor-first (beginner, 10-18)

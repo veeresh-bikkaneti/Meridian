@@ -45,7 +45,7 @@ export const RECORDS_STEWARDSHIP_PLAN: SubjectItem[] = [
   {
     "id": "current-issue:tradeoff:cost-share",
     "group": "18+",
-    "objective": "After this, a learner can weigh cost-share incentives for buffers, shown by two farm offers.",
+    "objective": "After this, a learner can weigh financial-assistance incentives for buffers, shown by two farm offers.",
     "standard": "UNVERIFIED",
     "why": "Two farms weigh planting strips along their creeks.",
     "buildsOn": [
@@ -55,7 +55,7 @@ export const RECORDS_STEWARDSHIP_PLAN: SubjectItem[] = [
       "civics: sharing costs for a public benefit"
     ],
     "answer": {
-      "prompt": "Why do cost-share programs pay part of a buffer planting?",
+      "prompt": "Why do financial-assistance programs help pay for a buffer planting? (Some pay a share of cost; EQIP pays set payment rates, so it is not a cost-share program.)",
       "choices": [
         "Buffers help everyone downstream, not only the farm",
         "Buffers raise only the farm's land value",
@@ -63,7 +63,7 @@ export const RECORDS_STEWARDSHIP_PLAN: SubjectItem[] = [
         "Buffers remove the need for any other practice"
       ],
       "correct": "Buffers help everyone downstream, not only the farm",
-      "derivation": "Public benefit downstream justifies sharing the private cost."
+      "derivation": "Public benefit downstream justifies public help with the private cost."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -81,7 +81,7 @@ export const RECORDS_STEWARDSHIP_PLAN: SubjectItem[] = [
       "url": "https://envirothon.org/2027-maryland/study-resources/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "b88b4293207c319b2d08e3b4aaf16a206e17392844d419e305cc4c9c148acf99"
+    "contentHash": "48791303184f4c00f5d1dce41d60129f2764b7bd2251c48bf3271866cef91068"
   },
   {
     "id": "current-issue:tradeoff:upstream-downstream",

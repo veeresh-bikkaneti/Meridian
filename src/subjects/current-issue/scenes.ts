@@ -95,7 +95,7 @@ export const CURRENT_ISSUE_FILMS: Record<string, FilmDescription> = {
   },
   "current-issue:cover-crops-tillage:rye-vs-plow-tradeoff": {
     "scene": "cover-crops-tillage-rye-vs-plow-tradeoff",
-    "labelSetup": "One slope planted to winter rye stays moist but planting is slower in spring; the plowed slope plants easily yet shows rills and crusting.",
+    "labelSetup": "One slope planted to winter rye holds soil with living roots, but the growing rye uses soil moisture and planting is slower in spring; after rye is ended, its residue shades soil and helps hold moisture. The plowed slope plants easily yet shows rills and crusting.",
     "labelSolved": "A painted storybook scene for cover crops tillage practice."
   },
   "current-issue:source:fertilizer-timing": {

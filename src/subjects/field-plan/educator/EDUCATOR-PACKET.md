@@ -4,6 +4,8 @@ Records: 28 (7 topics x 4 tiers). Lessons: 7. Released: false (dark).
 Educator verdict: UNVERIFIED. Human sign-off waived for beta by owner (Veeresh) until a real human educator reviews; signature line intentionally blank — never invent a signature.
 Hash method: sha256 of canonical JSON (sorted keys, compact separators) of the record excluding the contentHash field itself.
 Primary source: NCF-Envirothon — Oral presentations — https://envirothon.org/the-competition/oral-presentations/ (accessed 2026-12-27) [Moderate: 1 primary source]
+Fact cure batch 1 (2026-12-29, verify skill): official team = five members, all participate orally, equal participation scored (NCF-Envirothon oral presentation + judges scoring sheet, envirothon.org); teamwork-mark wording replaced with rubric wording; closing slide labelled practice advice, not official rule; mud absolute removed.
+
 Fictional scenario numbers (budgets, dates) are fictional. No competition test text used. Films: hooks/scripts only, no produced film yet (Open).
 
 Field Plan is an oral-presentation practice substitute, not the official team oral presentation. AC-2 blocked: field-plan missing from shared ENVIROTHON_STATIONS/TopicIdSchema (integrator request).
@@ -43,8 +45,8 @@ Why: Exactly — wider scope means more places and people affected, so the plan 
 ### field-plan:state-problem:defend-mud (master, 18+)
 contentHash: 24e5f45cfbb036b0d77017c05fa10d4c6db35eb41a6401f203e35ed9dbae932a
 Q: A judge says, 'Isn't mud the problem, not water?' Your evidence shows pooling water makes the mud. What is the strongest reply?
-Choices: Change the topic to a new problem | Agree at once and drop your evidence | Say mud appears only where water pools, so fixing pooling tackles the mud too, and offer to sharpen the statement | Insist mud does not exist
-Answer: Say mud appears only where water pools, so fixing pooling tackles the mud too, and offer to sharpen the statement
+Choices: Change the topic to a new problem | Agree at once and drop your evidence | Say pooling water is making this mud, so fixing the pooling tackles this mud too, and offer to sharpen the statement | Insist mud does not exist
+Answer: Say pooling water is making this mud, so fixing the pooling tackles this mud too, and offer to sharpen the statement
 Why: Strong defense! You used evidence, kept the cause clear, and stayed open to a sharper statement.
 
 ## Topic: Collect and judge evidence (field-plan:gather-evidence)
@@ -172,7 +174,7 @@ Demo: Coach Mara holds up signpost cards: first, next, finally. Each speaker han
 Recap: Clear roles and smooth handoffs let every member speak. Signposts help listeners follow one shared plan.
 Worked example: Worked example: 'First, I will state the problem. Next, Sam will share our evidence.' The handoff names the person and the part.
 Guided practice: Write a handoff from the evidence speaker to the plan speaker. Hint: Name the person and what they will explain. Answer: Next, Priya will explain our plan and its costs.
-Film hook: Wonder — Four teammates, one plan — who says what? Discover — Aisha's team rehearses handoffs with Coach Mara. Try It — Say the signpost words out loud in order.
+Film hook: Wonder — Five teammates, one plan — who says what? (Official Envirothon teams have five members.) Discover — Aisha's team rehearses handoffs with Coach Mara. Try It — Say the signpost words out loud in order.
 Plate: reused topic plate (see scenes.ts), answer-blind alt in scenes.
 
 ### field-plan:steps:order (beginner, 7-10)
@@ -184,10 +186,10 @@ Why: Evidence first, then a plan, then presenting it.
 
 ### field-plan:present:everyone-speaks (explorer, 10-18)
 contentHash: 1493844df0e85a149d7f1b5f7ad78f118ec3d33817c481ddeeee6dd79092f9c9
-Q: In a team presentation, what earns the strongest teamwork mark?
-Choices: The strongest speaker presents throughout | One voice reads every slide | Every member presents a part | Members speak only if asked
-Answer: Every member presents a part
-Why: Judges reward shared presenting across the whole team.
+Q: In official Envirothon oral presentation, what does the rubric score for participation?
+Choices: The strongest speaker presents throughout | One voice reads every slide | All five members participate orally, sharing parts fairly | Members speak only if asked
+Answer: All five members participate orally, sharing parts fairly
+Why: Official scoring rewards equal participation: all five team members must participate in the oral presentation.
 
 ### field-plan:team-talk:shared-vs-solo (field-ready, 10-18)
 contentHash: 55e6ece50c6376ab9bf5d04598d53de4e384c44d9751e613e9cd2e511ec6ecaa
@@ -262,10 +264,10 @@ Why: Data-backed answers show the plan was reasoned.
 
 ### field-plan:judge:limits (explorer, 18+)
 contentHash: 88196f59f35371f3cdd609c3300e53643b9f29cb36fffc489ee78a76d775e7b9
-Q: What should a closing slide honestly include?
+Q: Practice advice (not an official rubric rule): what should a closing slide honestly include?
 Choices: A guarantee the fix will work | Only the successes so far | Thanks, with no follow-up plan | Limits and next steps
 Answer: Limits and next steps
-Why: Honest limits and next steps build judge trust.
+Why: As practice advice, honest limits and next steps make a closing slide stronger; the official rubric scores the conclusion and visual aids generally, with no closing-slide rule.
 
 ### field-plan:judges-limits:guess-vs-admit (field-ready, 10-18)
 contentHash: f2ab2387fdadf0a4b5c4f1735e6b34a337bfcc591429cb5cb741705b697d5ad9

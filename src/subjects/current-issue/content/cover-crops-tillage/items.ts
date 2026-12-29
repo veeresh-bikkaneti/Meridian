@@ -87,7 +87,7 @@ export const RECORDS_COVER_CROPS_TILLAGE: SubjectItem[] = [
     "group": "10-18",
     "objective": "After this, a learner can answer a field-ready cover crops tillage question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
-    "why": "One slope planted to winter rye stays moist but planting is slower in spring; the plowed slope plants easily yet shows rills and crusting.",
+    "why": "One slope planted to winter rye holds soil with living roots, but the growing rye uses soil moisture and planting is slower in spring; after rye is ended, its residue shades soil and helps hold moisture. The plowed slope plants easily yet shows rills and crusting.",
     "buildsOn": [
       "current-issue:soil:cover-crop"
     ],
@@ -98,12 +98,12 @@ export const RECORDS_COVER_CROPS_TILLAGE: SubjectItem[] = [
       "prompt": "Which tradeoff judgment is most accurate?",
       "choices": [
         "Plowing wins on every measure including erosion",
-        "Rye protects soil and moisture at some cost in planting ease, a tradeoff worth managing rather than ignoring",
+        "Rye protects soil, living rye uses moisture while residue later helps hold it, and planting ease costs something — a tradeoff worth managing rather than ignoring",
         "Cover crops always make planting easier and faster",
         "Moisture and erosion do not matter for the next crop"
       ],
-      "correct": "Rye protects soil and moisture at some cost in planting ease, a tradeoff worth managing rather than ignoring",
-      "derivation": "Balanced thinking — you weighed soil protection and moisture against planting ease instead of pretending one side has no cost."
+      "correct": "Rye protects soil, living rye uses moisture while residue later helps hold it, and planting ease costs something — a tradeoff worth managing rather than ignoring",
+      "derivation": "Balanced thinking — you weighed soil protection, moisture use by living rye, moisture held by residue, and planting ease instead of pretending one side has no cost."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -124,7 +124,7 @@ export const RECORDS_COVER_CROPS_TILLAGE: SubjectItem[] = [
       "url": "https://envirothon.org/2027-maryland/study-resources/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "52b253fa88e8c1d833d9ab2c71bb4bb7459bd274d95d349a5cbef79ea494d4df"
+    "contentHash": "e6266f47d0573730969934551089e9228a1a2907cdb766c6f1bc504c01763fb6"
   },
   {
     "id": "current-issue:source:fertilizer-timing",

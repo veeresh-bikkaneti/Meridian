@@ -141,7 +141,7 @@ export const CURRENT_ISSUE_LESSONS: StationLesson[] = [
     "id": "current-issue:soil-principles:lesson",
     "station": "current-issue",
     "topicId": "current-issue:soil-principles",
-    "title": "Soil health principles",
+    "title": "Soil health principles (five habits here; agencies group them as four or five principles)",
     "covers": [
       "keep-soil-covered",
       "living-roots",
@@ -519,7 +519,7 @@ export const CURRENT_ISSUE_TOPICS: TopicExtra[] = [
   {
     "topicId": "current-issue:soil-principles",
     "slug": "soil-principles",
-    "title": "Soil health principles",
+    "title": "Soil health principles (five habits here; agencies group them as four or five principles)",
     "covers": [
       {
         "concept": "keep-soil-covered",
@@ -776,10 +776,10 @@ export const CURRENT_ISSUE_TOPICS: TopicExtra[] = [
         "label": "measure first"
       }
     ],
-    "story": "Theo scooped soil from spots all across the field and mixed them in a clean bucket. Scientist Ana explained that fair samples tell a truer story than one scoop by the gate. They labeled the bag and wrote the field name in a notebook.",
-    "demo": "Take small scoops from several spots in a garden bed and mix them together. Compare that mixed sample with a single scoop from one corner.",
+    "story": "Theo scooped soil from spots across one uniform part of the field — same soil and history — and mixed them in a clean bucket. Scientist Ana explained that a composite sample must represent a uniform area; obviously different areas get sampled separately, and fair samples tell a truer story than one scoop by the gate. They labeled the bag and wrote the field name in a notebook.",
+    "demo": "Take small scoops from several spots in one uniform garden bed and mix them together; sample a clearly different area separately. Compare that mixed sample with a single scoop from one corner.",
     "recap": "Fair samples and soil tests show what plants need and what soil lacks. Records and repeat tests show whether changes are helping.",
-    "guidedAnswer": "Mixed scoops give a fairer picture of the whole field.",
+    "guidedAnswer": "Mixed scoops from one uniform area give a fairer picture of that area.",
     "mini": {
       "explorer": "Testing turns guesses into evidence about nutrients and soil health. Comparing results over time shows whether a practice is working.",
       "field-ready": "Sample the same way each time so results can be compared fairly. Judge trends across tests, not one number alone, before changing the plan.",
@@ -787,7 +787,7 @@ export const CURRENT_ISSUE_TOPICS: TopicExtra[] = [
     },
     "flow": [
       {
-        "caption": "Scoop from many spots and mix.",
+        "caption": "Scoop from many spots in one uniform area and mix.",
         "title": "Take fair samples"
       },
       {
@@ -812,7 +812,7 @@ export const CURRENT_ISSUE_TOPICS: TopicExtra[] = [
       "hook": "How can a bucket of soil tell a field's story?",
       "pauseIdentify": "Pause: point to the result that should change the plan.",
       "pausePredict": "Pause: which sample do you think is fairer, and why?",
-      "tryIt": "Mix scoops from across a bed and compare with one corner scoop."
+      "tryIt": "Mix scoops from across one uniform bed and compare with one corner scoop."
     },
     "narration": [
       "Theo scooped soil from spots all across the field and mixed them in a clean bucket. Scientist Ana explained that fair samples tell a truer story than one scoop by the gate. They labeled the bag and wrote the field name in a notebook.",

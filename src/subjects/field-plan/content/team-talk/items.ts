@@ -41,15 +41,15 @@ export const RECORDS_TEAM_TALK: SubjectItem[] = [
       "school: sharing speaking parts in a team"
     ],
     "answer": {
-      "prompt": "In a team presentation, what earns the strongest teamwork mark?",
+      "prompt": "In official Envirothon oral presentation, what does the rubric score for participation?",
       "choices": [
         "The strongest speaker presents throughout",
         "One voice reads every slide",
-        "Every member presents a part",
+        "All five members participate orally, sharing parts fairly",
         "Members speak only if asked"
       ],
-      "correct": "Every member presents a part",
-      "derivation": "Judges reward shared presenting across the whole team."
+      "correct": "All five members participate orally, sharing parts fairly",
+      "derivation": "Official scoring rewards equal participation: all five team members must participate in the oral presentation."
     },
     "provenance": "UNVERIFIED",
     "media": [],

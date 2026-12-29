@@ -100,10 +100,10 @@ export const RECORDS_STATE_PROBLEM: SubjectItem[] = [
       "choices": [
         "Change the topic to a new problem",
         "Agree at once and drop your evidence",
-        "Say mud appears only where water pools, so fixing pooling tackles the mud too, and offer to sharpen the statement",
+        "Say pooling water is making this mud, so fixing the pooling tackles this mud too, and offer to sharpen the statement",
         "Insist mud does not exist"
       ],
-      "correct": "Say mud appears only where water pools, so fixing pooling tackles the mud too, and offer to sharpen the statement",
+      "correct": "Say pooling water is making this mud, so fixing the pooling tackles this mud too, and offer to sharpen the statement",
       "derivation": "Strong defense! You used evidence, kept the cause clear, and stayed open to a sharper statement."
     },
     "provenance": "UNVERIFIED",

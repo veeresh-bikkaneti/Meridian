@@ -649,7 +649,7 @@ export const FIELD_PLAN_TOPICS: TopicExtra[] = [
     "mini": {
       "explorer": "Connect roles with speaking turns. Say how a role list makes sure nobody is left silent.",
       "field-ready": "Compare a talk where one person does everything with shared roles. Judge which is clearer and fairer.",
-      "master": "Defend your structure when a judge asks why four voices beat one. Revise roles if a member is absent on practice day."
+      "master": "Defend your structure when a judge asks why five voices beat one. Revise roles if a member is absent on practice day."
     },
     "flow": [
       {
@@ -674,7 +674,7 @@ export const FIELD_PLAN_TOPICS: TopicExtra[] = [
       }
     ],
     "film": {
-      "hook": "Four teammates, one plan — who says what?",
+      "hook": "Five teammates, one plan — who says what? (Official Envirothon teams have five members.)",
       "discover": "Aisha's team rehearses handoffs with Coach Mara.",
       "tryIt": "Say the signpost words out loud in order.",
       "pausePredict": "Pause: who should speak after evidence?",
