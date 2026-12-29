@@ -1,0 +1,24 @@
+{
+ "slug": "present-clearly",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 30.88,
+ "timingMethod": "block-measured",
+ "blocks": [
+  {
+   "text": "Noah's team presents their pretend plan to a friendly panel, and storyteller June helps them open with a muddy shoe and a simple chart. They speak slowly, use plain words, and end by asking for help planting.",
+   "start": 0.0,
+   "end": 13.72
+  },
+  {
+   "text": "June shows a cluttered chart, then a clean one with three big bars. The team reads the clean chart in seconds.",
+   "start": 14.12,
+   "end": 21.36
+  },
+  {
+   "text": "Clear presenting starts strong, uses plain words and a helpful visual, and ends with a clear ask. Steady pace helps everyone follow.",
+   "start": 21.76,
+   "end": 30.88
+  }
+ ]
+}

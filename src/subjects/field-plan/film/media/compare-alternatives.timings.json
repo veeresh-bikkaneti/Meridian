@@ -1,0 +1,24 @@
+{
+ "slug": "compare-alternatives",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 31.64,
+ "timingMethod": "block-measured",
+ "blocks": [
+  {
+   "text": "Sofia's team must stop litter blowing into the creek, and Park Ranger Sam lays out three ideas on a picnic table. They weigh a fence, extra bins, and a planted hedge against cost, care, and wildlife.",
+   "start": 0.0,
+   "end": 14.04
+  },
+  {
+   "text": "Ranger Sam asks what each idea helps and what each idea hurts. The team fills a simple chart before choosing.",
+   "start": 14.44,
+   "end": 22.16
+  },
+  {
+   "text": "Comparing alternatives means listing real options and weighing benefits against drawbacks. Agreed criteria make the choice fair and clear.",
+   "start": 22.56,
+   "end": 31.64
+  }
+ ]
+}

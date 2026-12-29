@@ -1,0 +1,24 @@
+{
+ "slug": "team-talk",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 30.04,
+ "timingMethod": "block-measured",
+ "blocks": [
+  {
+   "text": "Aisha's team practices a pretend presentation to judges, with Coach Mara helping each member take a clear part. One opens, one shows evidence, one explains the plan, and one closes \u2014 everyone speaks.",
+   "start": 0.0,
+   "end": 13.4
+  },
+  {
+   "text": "Coach Mara holds up signpost cards: first, next, finally. Each speaker hands off by naming the next person and their part.",
+   "start": 13.8,
+   "end": 22.28
+  },
+  {
+   "text": "Clear roles and smooth handoffs let every member speak. Signposts help listeners follow one shared plan.",
+   "start": 22.68,
+   "end": 30.04
+  }
+ ]
+}

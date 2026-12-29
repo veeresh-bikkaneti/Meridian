@@ -1,0 +1,24 @@
+{
+ "slug": "budget-timeline",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 27.52,
+ "timingMethod": "block-measured",
+ "blocks": [
+  {
+   "text": "Ben's team plans a rain garden with Ms. Alvarez, pricing plants, mulch, and tools on a whiteboard. They order the work week by week and keep a small buffer for surprises.",
+   "start": 0.0,
+   "end": 10.88
+  },
+  {
+   "text": "Ms. Alvarez adds the prices aloud and checks the total against their pretend purse. Then she slides the steps into a sensible order.",
+   "start": 11.28,
+   "end": 19.88
+  },
+  {
+   "text": "A plan needs a cost list, a total, and steps in order. A small buffer keeps surprises from breaking it.",
+   "start": 20.28,
+   "end": 27.52
+  }
+ ]
+}
