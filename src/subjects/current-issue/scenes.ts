@@ -24,22 +24,22 @@ export const CURRENT_ISSUE_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for healthy soil practice."
   },
   "current-issue:living-soil:worm-tunnels": {
-    "scene": "leaves-off-drive",
+    "scene": "living-soil-worm-tunnels",
     "labelSetup": "Leo finds worm tunnels and bits of leaf pulled down into damp soil under a log.",
     "labelSolved": "A painted storybook scene for living soil practice."
   },
   "current-issue:living-soil:leaf-to-plant-food": {
-    "scene": "monitor-first",
+    "scene": "living-soil-leaf-to-plant-food",
     "labelSetup": "Fallen leaves in a moist corner slowly shrink, white threads spread through them, and nearby plants grow greener.",
     "labelSolved": "A painted storybook scene for living soil practice."
   },
   "current-issue:living-soil:compare-soil-life": {
-    "scene": "point-vs-nonpoint",
+    "scene": "living-soil-compare-soil-life",
     "labelSetup": "Field A has many worms, fast leaf decay, and roots laced with fungal threads; Field B has few worms, leaves that sit unchanged, and sparse roots, though both got the same fertilizer.",
     "labelSolved": "A painted storybook scene for living soil practice."
   },
   "current-issue:living-soil:protect-food-web": {
-    "scene": "rain-carries",
+    "scene": "living-soil-protect-food-web",
     "labelSetup": "A farmer wants higher yields next season but soil life is declining after years of bare fallow and frequent deep tillage, and the budget allows only gradual change.",
     "labelSolved": "A painted storybook scene for living soil practice."
   },
