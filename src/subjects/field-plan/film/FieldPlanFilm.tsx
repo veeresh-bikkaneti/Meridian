@@ -29,7 +29,11 @@ import p20 from "./plates/budget-timeline-add-costs.webp";
 import p21 from "./plates/budget-timeline-who-pays.webp";
 import p22 from "./plates/budget-timeline-buffer-safety.webp";
 import p23 from "./plates/budget-timeline-budget-cut.webp";
-const PLATES: Record<string, string> = { "alternatives": p0, "count-first": p1, "everyone-speaks": p2, "limits": p3, "order": p4, "questions": p5, "use-data": p6, "who-pays": p7, "state-problem-name-the-problem": p8, "state-problem-puddle-slope": p9, "state-problem-scope-choice": p10, "state-problem-defend-mud": p11, "gather-evidence-count-first": p12, "gather-evidence-use-data": p13, "gather-evidence-photo-vs-measures": p14, "gather-evidence-odd-reading": p15, "compare-alternatives-two-sketches": p16, "compare-alternatives-bins-hedge": p17, "compare-alternatives-criteria-pick": p18, "compare-alternatives-cheaper-challenge": p19, "budget-timeline-add-costs": p20, "budget-timeline-who-pays": p21, "budget-timeline-buffer-safety": p22, "budget-timeline-budget-cut": p23 };
+import p24 from "./plates/team-talk-steps-order.webp";
+import p25 from "./plates/team-talk-everyone-speaks.webp";
+import p26 from "./plates/team-talk-shared-vs-solo.webp";
+import p27 from "./plates/team-talk-absent-member.webp";
+const PLATES: Record<string, string> = { "alternatives": p0, "count-first": p1, "everyone-speaks": p2, "limits": p3, "order": p4, "questions": p5, "use-data": p6, "who-pays": p7, "state-problem-name-the-problem": p8, "state-problem-puddle-slope": p9, "state-problem-scope-choice": p10, "state-problem-defend-mud": p11, "gather-evidence-count-first": p12, "gather-evidence-use-data": p13, "gather-evidence-photo-vs-measures": p14, "gather-evidence-odd-reading": p15, "compare-alternatives-two-sketches": p16, "compare-alternatives-bins-hedge": p17, "compare-alternatives-criteria-pick": p18, "compare-alternatives-cheaper-challenge": p19, "budget-timeline-add-costs": p20, "budget-timeline-who-pays": p21, "budget-timeline-buffer-safety": p22, "budget-timeline-budget-cut": p23, "team-talk-steps-order": p24, "team-talk-everyone-speaks": p25, "team-talk-shared-vs-solo": p26, "team-talk-absent-member": p27 };
 export function FieldPlanFilm({ description, phase, reduced }: {
   itemId: string; description: { scene: string; labelSetup: string; labelSolved: string };
   phase: "setup" | "solved"; reduced: boolean;

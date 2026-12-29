@@ -84,22 +84,22 @@ export const FIELD_PLAN_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for budget timeline practice."
   },
   "field-plan:steps:order": {
-    "scene": "alternatives",
+    "scene": "team-talk-steps-order",
     "labelSetup": "Three cards lie on a table out of order.",
     "labelSolved": "A painted storybook scene for steps practice."
   },
   "field-plan:present:everyone-speaks": {
-    "scene": "count-first",
+    "scene": "team-talk-everyone-speaks",
     "labelSetup": "A rehearsal roster lists one name again and again.",
     "labelSolved": "A painted storybook scene for present practice."
   },
   "field-plan:team-talk:shared-vs-solo": {
-    "scene": "everyone-speaks",
+    "scene": "team-talk-shared-vs-solo",
     "labelSetup": "A team compares one speaker doing everything with everyone taking a part.",
     "labelSolved": "A painted storybook scene for team talk practice."
   },
   "field-plan:team-talk:absent-member": {
-    "scene": "limits",
+    "scene": "team-talk-absent-member",
     "labelSetup": "A pretend judge asks what happens if the evidence speaker is absent on practice day.",
     "labelSolved": "A painted storybook scene for team talk practice."
   },
