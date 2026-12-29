@@ -1,6 +1,9 @@
 import { it } from "node:test";
 import assert from "node:assert/strict";
-import { sentences } from "./narration.ts";
+import { lessonSpeechSegments, sentences } from "./narration.ts";
+import { FOREST_LESSONS } from "../lessons.ts";
+import { FOREST_LESSON_PROSE } from "../lesson-prose.ts";
+import { FOREST_PRACTICE } from "./walk-logic.ts";
 import { pickLocalUsVoice } from "../../../platform/audio/lesson-speech.ts";
 import { GenerationGuard, ProgressStoreSchema, endOfTierMessage, numericAnswerMatches, parseProgress } from "./walk-logic.ts";
 it("voice pick prefers local natural US voices only", () => {
@@ -41,4 +44,25 @@ it("canonical { topics } contract: other stations preserved, legacy + hybrid rea
   assert.deepEqual(Object.keys(hybrid).sort(), ["forest:meet-the-forest", "water:streams"]);
   assert.deepEqual(ProgressStoreSchema.parse({ topics: { "forest:a": good } }), { topics: { "forest:a": good } });
   assert.deepEqual(parseProgress({ topics: "nope", "forest:a": good }), { "forest:a": good });
+});
+
+it("sentences never split decimals for speech", () => {
+  assert.deepEqual(sentences("Diameter is circumference divided by 3.14. Measure at 4.5 feet."),
+    ["Diameter is circumference divided by 3.14.", "Measure at 4.5 feet."]);
+});
+it("every readable lesson surface is a listenable segment", () => {
+  for (const lesson of FOREST_LESSONS) {
+    const prose = FOREST_LESSON_PROSE[lesson.id]!;
+    const segs = lessonSpeechSegments(lesson, prose, FOREST_PRACTICE[lesson.topicId]!);
+    const ids = segs.map((x) => x.id);
+    for (const want of ["checklist-0", "vocab-0", "flow-0", "worked-example",
+      "try-with-hints", "practice-prompt", "practice-hint"]) {
+      assert.ok(ids.includes(want), `${lesson.id} missing ${want}`);
+    }
+    assert.equal(segs.length, prose.checklist.length + lesson.vocabulary.length + prose.flow.length + 4);
+    for (const seg of segs) assert.ok(seg.text.trim().length > 0, `${lesson.id} ${seg.id} empty`);
+    // Sabotage control: dropping vocabulary must break coverage.
+    const dropped = lessonSpeechSegments({ ...lesson, vocabulary: [] }, prose, FOREST_PRACTICE[lesson.topicId]!);
+    assert.ok(!dropped.some((x) => x.id.startsWith("vocab-")), "sabotage control");
+  }
 });

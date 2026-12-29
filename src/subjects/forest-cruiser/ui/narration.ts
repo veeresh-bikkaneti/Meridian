@@ -5,7 +5,36 @@
 import { z } from "zod";
 
 export function sentences(text: string): string[] {
-  return (text.match(/[^.!?]+[.!?]+["']?\s*/g) ?? [text]).map((s) => s.trim()).filter(Boolean);
+  // Decimals (3.14, 4.5 feet) are not sentence ends: a dot between
+  // digits never splits, so speech never reads "three. fourteen."
+  const guarded = text.replace(/(\d)\.(\d)/g, "$1\u0001$2");
+  return (guarded.match(/[^.!?]+[.!?]+["']?\s*/g) ?? [guarded])
+    .map((s) => s.replace(/\u0001/g, ".").trim()).filter(Boolean);
+}
+
+/** One listenable text surface: stable id + the exact words shown. */
+export interface SpeechSegment { id: string; text: string }
+
+/** Every readable lesson surface as a listenable segment, so no
+ * study-guide text is read-only: checklist, vocabulary, workflow
+ * step captions, guided practice and its hint. Lesson paragraphs
+ * and quiz text join at render time in the walk. */
+export function lessonSpeechSegments(
+  lesson: { vocabulary: readonly { term: string; plainMeaning: string }[];
+    guidedPractice: { workedExample: string; tryWithHints: string } },
+  prose: { checklist: readonly string[];
+    flow: readonly { title: string; caption: string }[] },
+  practice: { prompt: string; hint: string },
+): SpeechSegment[] {
+  return [
+    ...prose.checklist.map((text, i) => ({ id: `checklist-${i}`, text })),
+    ...lesson.vocabulary.map((v, i) => ({ id: `vocab-${i}`, text: `${v.term}: ${v.plainMeaning}.` })),
+    ...prose.flow.map((f, i) => ({ id: `flow-${i}`, text: `${f.title}. ${f.caption}` })),
+    { id: "worked-example", text: lesson.guidedPractice.workedExample },
+    { id: "try-with-hints", text: lesson.guidedPractice.tryWithHints },
+    { id: "practice-prompt", text: practice.prompt },
+    { id: "practice-hint", text: practice.hint },
+  ];
 }
 export function expandSpoken(text: string): string {
   return text.replace(/%/g, " percent").replace(/&/g, " and ").replace(/→/g, " leads to ");

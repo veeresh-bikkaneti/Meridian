@@ -21,7 +21,7 @@ import { clueSceneFor } from "../scenes.ts";
 import { ForestFilm } from "../film/ForestFilm.tsx";
 import { FOREST_TOPIC_PLATES } from "../film/topic-plates.ts";
 import { ClinometerStage } from "../stage/ClinometerStage.tsx";
-import { expandSpoken, sentences } from "./narration.ts";
+import { expandSpoken, lessonSpeechSegments, sentences, type SpeechSegment } from "./narration.ts";
 import { cancelLessonSpeech, speakLessonSentences, type LessonSpeechHandle } from "../../../platform/audio/lesson-speech.ts";
 import { FOREST_PRACTICE, GenerationGuard, ProgressStoreSchema, endOfTierMessage, numericAnswerMatches } from "./walk-logic.ts";
 import { FlowScene, WorkflowSteps } from "./FlowScene.tsx";
@@ -34,6 +34,23 @@ import "./forest.css";
 const progressKey = { key: ENVIROTHON_PROGRESS_KEY, schema: ProgressStoreSchema, fallback: { topics: {} as Record<string, TopicProgress> } };
 const CLINOMETER_ID = "forest-cruiser:height:clinometer-sightline";
 
+/** A readable surface that can be listened to: tap any sentence to
+ * hear from there; the spoken sentence lights up. */
+function Speakable({ seg, speakAt, onSpeak }: {
+  seg: SpeechSegment;
+  speakAt: { id: string; sent: number } | null;
+  onSpeak: (seg: SpeechSegment, fromSent: number) => void;
+}) {
+  return (<>
+    {sentences(seg.text).map((sent, si) => (
+      <span key={si} className={speakAt?.id === seg.id && speakAt.sent === si ? "forest-speaking" : undefined}>
+        <button type="button" className="forest-sentence" aria-label={`Listen from: ${sent.slice(0, 60)}`}
+          onClick={() => onSpeak(seg, si)}>{sent}</button>{" "}
+      </span>
+    ))}
+  </>);
+}
+
 export function ForestBeta({ reduced }: { reduced: boolean }) {
   const [all, setAll] = useState<Record<string, TopicProgress>>(() => getStorageItem(progressKey).topics);
   const [topicIdx, setTopicIdx] = useState(0);
@@ -45,7 +62,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [typed, setTyped] = useState("");
   const [score, setScore] = useState({ right: 0, total: 0 });
-  const [speakAt, setSpeakAt] = useState<{ para: number; sent: number } | null>(null);
+  const [speakAt, setSpeakAt] = useState<{ id: string; sent: number } | null>(null);
   const [speed, setSpeed] = useState(1);
   const [note, setNote] = useState("");
   const [practicePicked, setPracticePicked] = useState<string | null>(null);
@@ -87,27 +104,43 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
     return () => window.clearInterval(id);
   }, [playing, reduced, prose.flow.length]);
 
-  const speak = (fromPara = 0) => {
+  const segments = lessonSpeechSegments(lesson, prose, practice);
+  const segment = (id: string): SpeechSegment => segments.find((x) => x.id === id) ?? { id, text: "" };
+  // One speech path for every readable surface: tap any sentence to
+  // hear it (and the rest of that surface) with sentence highlight,
+  // pause/resume/stop/speed from the lesson controls above.
+  const speakSegments = (segs: SpeechSegment[], fromSent = 0, syncFlow = false) => {
     stopSpeech();
     const gen = guardRef.current.next();
     claimRef.current = claimVoice("forest-lesson", () => cancelLessonSpeech(), { userInitiated: true });
-    const flat: { para: number; sent: number; text: string }[] = [];
-    paragraphs.slice(fromPara).forEach((para, pi) => {
-      sentences(expandSpoken(para)).forEach((sent, si) => flat.push({ para: fromPara + pi, sent: si, text: sent }));
+    const flat: { id: string; sent: number; text: string }[] = [];
+    segs.forEach((seg, si) => {
+      sentences(expandSpoken(seg.text)).forEach((sent, i) => {
+        if (si === 0 && i < fromSent) return;
+        flat.push({ id: seg.id, sent: i, text: sent });
+      });
     });
     const totalSentences = Math.max(1, flat.length);
     speechRef.current = speakLessonSentences(flat.map((f) => f.text), {
       rate: speed,
       onSentence: (i) => {
         if (!guardRef.current.isCurrent(gen)) return;
-        const f = flat[i]!; setSpeakAt({ para: f.para, sent: f.sent });
-        // Workflow step follows narration progress across the lesson.
-        setStep(Math.min(prose.flow.length - 1, Math.floor((i * prose.flow.length) / totalSentences)));
+        const f = flat[i]!; setSpeakAt({ id: f.id, sent: f.sent });
+        if (syncFlow) {
+          // Workflow step follows narration progress across the lesson.
+          setStep(Math.min(prose.flow.length - 1, Math.floor((i * prose.flow.length) / totalSentences)));
+        }
       },
       onDone: () => { if (guardRef.current.isCurrent(gen)) stopSpeech(); },
       onUnavailable: () => { if (guardRef.current.isCurrent(gen)) setNote("No on-device US voice here — the words are right here to read along."); },
     });
   };
+  const speak = (fromPara = 0) =>
+    speakSegments(paragraphs.slice(fromPara).map((text, i) => ({ id: `para-${fromPara + i}`, text })), 0, true);
+  const speakOne = (seg: SpeechSegment, fromSent = 0) => speakSegments([seg], fromSent);
+  const speakable = (seg: SpeechSegment) => (
+    <Speakable seg={seg} speakAt={speakAt} onSpeak={speakOne} />
+  );
 
   const resetQuiz = (nextTier: LadderTier) => {
     setTier(nextTier); setQIdx(0); setPhase("main"); setPicked(null); setTyped(""); setScore({ right: 0, total: 0 });
@@ -150,7 +183,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           width={800} height={450} loading="lazy" />
       )}
       <h3>What this lesson covers</h3>
-      <ul>{prose.checklist.map((c) => <li key={c}>✅ {c}</li>)}</ul>
+      <ul>{prose.checklist.map((c, i) => <li key={c}>✅ {speakable(segment(`checklist-${i}`))}</li>)}</ul>
       <div className="forest-narration">
         <button type="button" onClick={() => speak(0)}>🔊 Listen to this lesson</button>
         <button type="button" onClick={() => speechRef.current?.pause()}>Pause</button>
@@ -164,19 +197,31 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
       {paragraphs.map((p, pi) => (
         <p key={pi}>
           {sentences(p).map((sent, si) => (
-            <span key={si} className={speakAt?.para === pi && speakAt.sent === si ? "forest-speaking" : undefined}>
+            <span key={si} className={speakAt?.id === `para-${pi}` && speakAt.sent === si ? "forest-speaking" : undefined}>
               <button type="button" className="forest-sentence" aria-label={`Listen from: ${sent.slice(0, 60)}`}
                 onClick={() => speak(pi)}>{sent}</button>{" "}
             </span>
           ))}
         </p>
       ))}
+      {FOREST_LESSON_MEDIA[lesson.topicId] && (
+        <div className="forest-recorded">
+          <h3>🎧 Listen and read along — recorded voice</h3>
+        <p>Listen and read along — the spoken word lights up. Pause, resume, change speed, or tap a word to jump there.</p>
+        <NarrationReadAlong
+          key={lesson.topicId}
+          topicId={lesson.topicId}
+          src={FOREST_LESSON_MEDIA[lesson.topicId]!.narrationSrc}
+          blocks={FOREST_LESSON_MEDIA[lesson.topicId]!.transcript}
+        />
+        </div>
+      )}
       <h3>Words to know</h3>
-      <ul>{lesson.vocabulary.map((v) => <li key={v.conceptId}><strong>{v.term}</strong> — {v.plainMeaning}</li>)}</ul>
+      <ul>{lesson.vocabulary.map((v, i) => <li key={v.conceptId}>{speakable(segment(`vocab-${i}`))}</li>)}</ul>
       <div className="forest-flow" aria-label={`${lesson.title} animated flow`}>
         <h3>{prose.flow[step]!.title}</h3>
         <FlowScene topicId={lesson.topicId} step={step} total={prose.flow.length} reduced={reduced} />
-        <p>Step {step + 1} of {prose.flow.length}: {prose.flow[step]!.caption}</p>
+        <p>Step {step + 1} of {prose.flow.length}: {speakable(segment(`flow-${step}`))}</p>
         <WorkflowSteps steps={prose.flow} step={step} reduced={reduced} onStep={setStep} />
         <div className="forest-controls">
           <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Previous</button>
@@ -186,7 +231,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           <button type="button" onClick={() => { setStep(0); setPlaying(true); }}>Replay</button>
         </div>
       </div>
-      <details><summary>Lesson film and narration read-along (panel + owner eye/ear pending)</summary>
+      <details><summary>Lesson film, script and storyboard (panel + owner eye/ear pending)</summary>
         {FOREST_LESSON_MEDIA[lesson.topicId] ? (<>
           {FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc ? (<>
             <p>Preview film with recorded narration (one US female voice matching Ranger Fern), captions and word timings; panel + owner eye/ear still pending.</p>
@@ -203,33 +248,26 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           </>) : (
             <p>The film is not produced yet, so there is no film player to fake. The recorded narration below is ready to listen and read along; when the film lands it will carry default captions, chapters and pause-and-try moments.</p>
           )}
-          <p>Listen and read along — the spoken word lights up. Pause, resume, change speed, or tap a word to jump there.</p>
-          <NarrationReadAlong
-            key={lesson.topicId}
-            topicId={lesson.topicId}
-            src={FOREST_LESSON_MEDIA[lesson.topicId]!.narrationSrc}
-            blocks={FOREST_LESSON_MEDIA[lesson.topicId]!.transcript}
-          />
         </>) : (
           <p>The film is not produced yet, so there is no player to fake. When it lands it will carry default captions, this transcript, chapters, pause-and-try moments and playback speeds.</p>
         )}
         <ol>{prose.filmScript.map((s) => <li key={s.chapter}><strong>{s.chapter}:</strong> {s.script}</li>)}</ol>
         <ol>{prose.storyboard.map((s) => <li key={s}>{s}</li>)}</ol>
       </details>
-      <p>{lesson.guidedPractice.workedExample}</p>
-      <p>{lesson.guidedPractice.tryWithHints}</p>
+      <p>{speakable(segment("worked-example"))}</p>
+      <p>{speakable(segment("try-with-hints"))}</p>
       {!progress.lessonDone && (
         <button type="button" onClick={() => save(completeLesson(progress, Date.now()))}>I finished the lesson</button>
       )}
       {progress.lessonDone && !progress.practiceDone && (
         <div className="forest-practice">
-          <h3>Guided practice</h3><p>{practice.prompt}</p>
+          <h3>Guided practice</h3><p>{speakable(segment("practice-prompt"))}</p>
           <div className="forest-controls">
             {practice.choices.map((c) => (
               <button key={c} type="button" aria-pressed={practicePicked === c} onClick={() => setPracticePicked(c)}>{c}</button>
             ))}
           </div>
-          {practicePicked && practicePicked !== practice.correct && <p role="status">🌱 Kind hint: {practice.hint}</p>}
+          {practicePicked && practicePicked !== practice.correct && <p role="status">🌱 Kind hint: {speakable(segment("practice-hint"))}</p>}
           {practicePicked === practice.correct && (
             <><p role="status">✅ Practice complete.</p>
             <button type="button" onClick={() => save(completePractice(progress))}>Start the trail questions</button></>
@@ -251,7 +289,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
             <>
               {scene && <ForestFilm itemId={question.id} labelSetup={scene.labelSetup} labelSolved={scene.labelSolved}
                 phase={picked ? "solved" : "setup"} reduced={reduced} />}
-              <p>{phase === "follow" ? "Follow-up: " : ""}{part.prompt}</p>
+              <p>{phase === "follow" ? "Follow-up: " : ""}{speakable({ id: `question-${question.id}-${phase}`, text: part.prompt })}</p>
               {question.id === CLINOMETER_ID && phase === "main" ? (
                 <ClinometerStage key={question.id} reduced={reduced}
                   onCorrect={() => answer(question.answer.correct)}
@@ -264,19 +302,23 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
                 </form>
               ) : (
                 <div className="forest-controls">
-                  {part.choices.map((c) => (
-                    <button key={c} type="button" disabled={!!picked} onClick={() => answer(c)}>{c}</button>
+                  {part.choices.map((c, ci) => (
+                    <span key={c}>
+                      <button type="button" disabled={!!picked} onClick={() => answer(c)}>{c}</button>
+                      <button type="button" aria-label={`Listen to choice: ${c}`}
+                        onClick={() => speakOne({ id: `choice-${ci}`, text: c })}>🔊</button>
+                    </span>
                   ))}
                 </div>
               )}
-              {picked && <p role="status">{(part.kind === "number" ? numericAnswerMatches(picked, part.correct) : picked === part.correct) ? "✅ " : "🌱 Kind hint: "}{part.derivation}</p>}
+              {picked && <p role="status">{(part.kind === "number" ? numericAnswerMatches(picked, part.correct) : picked === part.correct) ? "✅ " : "🌱 Kind hint: "}{speakable({ id: `derivation-${question.id}-${phase}`, text: part.derivation })}</p>}
               {picked && <button type="button" onClick={advance}>
                 {phase === "main" && question.answer.followUp && question.id !== CLINOMETER_ID ? "Follow-up question" : qIdx < questions.length - 1 ? "Next question" : "See trail score"}
               </button>}
             </>
           ) : finished ? (
             <>
-              <p>{endOfTierMessage(tier, score.right, questions.length)}</p>
+              <p>{speakable({ id: "tier-end", text: endOfTierMessage(tier, score.right, questions.length) })}</p>
               <button type="button" onClick={() => resetQuiz(tier)}>Try this tier again</button>
             </>
           ) : <p>No questions at this tier yet.</p>}
