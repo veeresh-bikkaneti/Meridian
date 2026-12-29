@@ -53,11 +53,11 @@
     {
      "text": "Ranger",
      "start": 2.98,
-     "end": 3.0
+     "end": 3.38
     },
     {
      "text": "Fern",
-     "start": 3.3,
+     "start": 3.38,
      "end": 3.64
     },
     {
@@ -155,16 +155,16 @@
     {
      "text": "the",
      "start": 9.96,
-     "end": 10.68
+     "end": 10.12
     },
     {
      "text": "horizontal",
-     "start": 10.68,
-     "end": 10.68
+     "start": 10.12,
+     "end": 10.71
     },
     {
      "text": "distance",
-     "start": 10.68,
+     "start": 10.71,
      "end": 11.14
     },
     {
@@ -478,16 +478,16 @@
     {
      "text": "distance:",
      "start": 30.72,
-     "end": 31.44
+     "end": 31.5
     },
     {
      "text": "height",
-     "start": 32.18,
-     "end": 32.18
+     "start": 31.5,
+     "end": 31.82
     },
     {
      "text": "above",
-     "start": 32.18,
+     "start": 31.82,
      "end": 32.44
     },
     {
@@ -868,16 +868,16 @@
     {
      "text": "Then",
      "start": 57.74,
-     "end": 58.02
+     "end": 58.0
     },
     {
      "text": "read",
-     "start": 58.18,
-     "end": 58.18
+     "start": 58.0,
+     "end": 58.26
     },
     {
      "text": "the",
-     "start": 58.18,
+     "start": 58.26,
      "end": 58.46
     },
     {

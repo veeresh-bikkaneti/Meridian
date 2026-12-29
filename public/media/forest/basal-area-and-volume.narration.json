@@ -41,16 +41,16 @@
     {
      "text": "of",
      "start": 1.66,
-     "end": 2.32
+     "end": 1.85
     },
     {
      "text": "trees,",
-     "start": 2.32,
-     "end": 2.34
+     "start": 1.85,
+     "end": 2.42
     },
     {
      "text": "but",
-     "start": 2.54,
+     "start": 2.42,
      "end": 2.7
     },
     {
@@ -83,11 +83,11 @@
     {
      "text": "Ranger",
      "start": 4.62,
-     "end": 4.64
+     "end": 4.86
     },
     {
      "text": "Fern",
-     "start": 4.64,
+     "start": 4.86,
      "end": 5.02
     },
     {
@@ -165,16 +165,16 @@
     {
      "text": "a",
      "start": 10.28,
-     "end": 10.74
+     "end": 10.51
     },
     {
      "text": "trunk",
-     "start": 10.74,
-     "end": 10.74
+     "start": 10.51,
+     "end": 10.75
     },
     {
      "text": "at",
-     "start": 10.74,
+     "start": 10.75,
      "end": 11.02
     },
     {
@@ -211,12 +211,12 @@
     },
     {
      "text": "it",
-     "start": 13.24,
-     "end": 13.24
+     "start": 13.0,
+     "end": 13.07
     },
     {
      "text": "is",
-     "start": 13.24,
+     "start": 13.07,
      "end": 13.42
     },
     {

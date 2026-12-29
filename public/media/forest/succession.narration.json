@@ -82,12 +82,12 @@
    "words": [
     {
      "text": "Is",
-     "start": 4.8,
-     "end": 4.8
+     "start": 4.51,
+     "end": 4.73
     },
     {
      "text": "the",
-     "start": 4.8,
+     "start": 4.73,
      "end": 5.04
     },
     {
@@ -125,16 +125,16 @@
     {
      "text": "After",
      "start": 7.44,
-     "end": 7.56
+     "end": 7.6
     },
     {
      "text": "a",
-     "start": 7.56,
-     "end": 7.56
+     "start": 7.6,
+     "end": 7.67
     },
     {
      "text": "disturbance",
-     "start": 7.56,
+     "start": 7.67,
      "end": 8.08
     },
     {
@@ -150,16 +150,16 @@
     {
      "text": "fire,",
      "start": 8.6,
-     "end": 9.04
+     "end": 9.11
     },
     {
      "text": "wind",
-     "start": 9.62,
-     "end": 9.64
+     "start": 9.11,
+     "end": 9.61
     },
     {
      "text": "or",
-     "start": 9.74,
+     "start": 9.61,
      "end": 9.92
     },
     {
@@ -356,16 +356,16 @@
     {
      "text": "there",
      "start": 24.4,
-     "end": 24.62
+     "end": 24.68
     },
     {
      "text": "is",
-     "start": 24.62,
-     "end": 24.64
+     "start": 24.68,
+     "end": 24.79
     },
     {
      "text": "no",
-     "start": 24.64,
+     "start": 24.79,
      "end": 24.9
     },
     {
@@ -475,16 +475,16 @@
     {
      "text": "fixed:",
      "start": 32.32,
-     "end": 32.72
+     "end": 32.87
     },
     {
      "text": "seeds",
-     "start": 33.52,
-     "end": 33.52
+     "start": 32.87,
+     "end": 33.08
     },
     {
      "text": "nearby,",
-     "start": 33.52,
+     "start": 33.08,
      "end": 33.96
     },
     {
@@ -547,11 +547,11 @@
     {
      "text": "Line",
      "start": 39.04,
-     "end": 39.06
+     "end": 39.2
     },
     {
      "text": "up",
-     "start": 39.06,
+     "start": 39.2,
      "end": 39.28
     },
     {
@@ -602,7 +602,7 @@
    ]
   },
   {
-   "text": "Then shuffle one card \u2014 a new storm \u2014 and discuss how the path changes.",
+   "text": "Then shuffle one card — a new storm — and discuss how the path changes.",
    "start": 43.808,
    "end": 48.204,
    "words": [
@@ -627,7 +627,7 @@
      "end": 45.1
     },
     {
-     "text": "\u2014",
+     "text": "—",
      "start": 45.1,
      "end": 45.42
     },
@@ -647,7 +647,7 @@
      "end": 46.16
     },
     {
-     "text": "\u2014",
+     "text": "—",
      "start": 46.16,
      "end": 46.28
     },

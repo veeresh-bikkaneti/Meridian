@@ -67,12 +67,12 @@
    "words": [
     {
      "text": "Ranger",
-     "start": 3.82,
-     "end": 3.82
+     "start": 3.36,
+     "end": 4.0
     },
     {
      "text": "Fern",
-     "start": 4.1,
+     "start": 4.0,
      "end": 4.44
     },
     {
@@ -109,12 +109,12 @@
    "words": [
     {
      "text": "Trees",
-     "start": 7.04,
-     "end": 7.04
+     "start": 6.54,
+     "end": 7.0
     },
     {
      "text": "planted",
-     "start": 7.04,
+     "start": 7.0,
      "end": 7.36
     },
     {
@@ -381,16 +381,16 @@
     {
      "text": "a",
      "start": 30.1,
-     "end": 30.18
+     "end": 30.29
     },
     {
      "text": "tenth-acre",
-     "start": 30.64,
-     "end": 30.64
+     "start": 30.29,
+     "end": 30.89
     },
     {
      "text": "plot",
-     "start": 30.64,
+     "start": 30.89,
      "end": 31.0
     },
     {

@@ -199,3 +199,7 @@ animation library bundled pending license/audit holds. Dark, draft.
 Narration player 2026-12-29 (#977 Forest FW-11.3): resumable lesson
 player with fast-forward, read-from-paragraph and measured word
 timings; card loop wired. Dark, draft.
+
+Narration timings cure 2026-12-29 (#977 Forest FW-11.3): zero-width/tiny
+word spans re-measured from recorded waveform energy valleys, rejection
+test added, tap targets 44px, board card current. Dark, draft.

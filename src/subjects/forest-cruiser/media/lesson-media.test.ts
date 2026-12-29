@@ -4,7 +4,46 @@ import { readFileSync, statSync } from "node:fs";
 import { FOREST_LESSON_MEDIA } from "./lesson-media.ts";
 import { FOREST_LESSONS } from "../lessons.ts";
 
+type Block = { text: string; start: number; end: number;
+  words: readonly (readonly [number, number])[] };
+
+/** Measured timings only: every spoken word gets a real span, and the
+ * boundaries must not be character-length interpolation of the block. */
+function assertMeasuredTimings(block: Block, label: string) {
+  const texts = block.text.split(/\s+/);
+  assert.equal(block.words.length, texts.length, label);
+  let last = block.start;
+  for (const [start, end] of block.words) {
+    assert.ok(end - start >= 0.05, `${label}: zero/tiny span [${start},${end}]`);
+    assert.ok(start >= last, `${label}: non-monotonic span [${start},${end}]`);
+    last = start;
+  }
+  const totalChars = texts.reduce((n, t) => n + t.length, 0);
+  let cursor = block.start;
+  let interpolated = true;
+  block.words.forEach(([start, end], i) => {
+    const dur = (block.end - block.start) * texts[i]!.length / totalChars;
+    if (Math.abs(start - cursor) > 0.02 || Math.abs(end - (cursor + dur)) > 0.02) {
+      interpolated = false;
+    }
+    cursor += dur;
+  });
+  assert.ok(!interpolated, `${label}: character-length interpolated timings`);
+}
+
 describe("forest lesson media", () => {
+  it("word timings are measured: no zero-width or interpolated spans", () => {
+    for (const media of Object.values(FOREST_LESSON_MEDIA)) {
+      for (const block of media.transcript) assertMeasuredTimings(block, block.text);
+    }
+    // Sabotage controls: the guard must bite on fabricated timings.
+    assert.throws(() => assertMeasuredTimings(
+      { text: "Ranger Fern smiles", start: 0, end: 1,
+        words: [[0, 0], [0, 0.4], [0.4, 1]] }, "zero-width"));
+    assert.throws(() => assertMeasuredTimings(
+      { text: "aa bbbb", start: 0, end: 3,
+        words: [[0, 1], [1, 3]] }, "char-proportional"));
+  });
   it("every topic narration captions match transcript, film still pending", () => {
     assert.equal(Object.keys(FOREST_LESSON_MEDIA).length, FOREST_LESSONS.length);
     for (const lesson of FOREST_LESSONS) {

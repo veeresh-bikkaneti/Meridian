@@ -12,7 +12,7 @@
 @media (max-width:480px){.forest-beta{padding:12px}.forest-beta button{flex:1 1 auto}}
 .forest-flow-svg{width:100%;height:auto;display:block}
 .forest-beta input{min-height:44px;border:2px solid #2e7d32;border-radius:12px;padding:8px 12px;font-size:1rem;margin:0 8px}
-.forest-beta .forest-sentence{min-height:0;min-width:0;border:none;background:none;padding:0;border-radius:4px;font-weight:400;text-align:left}
+.forest-beta .forest-sentence{min-height:44px;min-width:44px;border:none;background:none;padding:4px;border-radius:4px;font-weight:400;text-align:left}
 .forest-beta img{max-width:100%;height:auto;border-radius:14px}
 .forest-workflow{display:flex;flex-wrap:wrap;gap:0;list-style:none;margin:10px 0;padding:0}
 .forest-workflow li{display:flex;align-items:center;flex:1 1 120px;min-width:0}
@@ -25,7 +25,7 @@
 .forest-wf-link{flex:none;width:18px;height:4px;border-radius:2px;background:#66bb6a;margin:0 2px}
 .forest-wf-done .forest-wf-link{background:#2e7d32}
 @media (prefers-reduced-motion:reduce){.forest-workflow button,.forest-wf-node{transition:none;transform:none}}
-.forest-beta .forest-word{min-height:0;min-width:0;border:none;background:none;padding:0;border-radius:4px;font-weight:400;text-align:left}
+.forest-beta .forest-word{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;border:none;background:none;padding:2px 4px;border-radius:4px;font-weight:400;text-align:center}
 .forest-paragraph{border-radius:8px;padding:4px}
 .forest-read-from{min-height:44px}
 .forest-card-loop{max-width:100%;height:auto;border-radius:12px}
