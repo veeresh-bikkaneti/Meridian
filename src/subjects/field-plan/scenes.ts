@@ -104,22 +104,22 @@ export const FIELD_PLAN_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for team talk practice."
   },
   "field-plan:present-clearly:plain-words": {
-    "scene": "order",
+    "scene": "present-clearly-plain-words",
     "labelSetup": "A team turns a tangled sentence into words everyone can follow.",
     "labelSolved": "A painted storybook scene for present clearly practice."
   },
   "field-plan:present-clearly:chart-and-sentence": {
-    "scene": "questions",
+    "scene": "present-clearly-chart-and-sentence",
     "labelSetup": "A team pairs a three-bar chart with one spoken sentence.",
     "labelSolved": "A painted storybook scene for present clearly practice."
   },
   "field-plan:present-clearly:retell-test": {
-    "scene": "use-data",
+    "scene": "present-clearly-retell-test",
     "labelSetup": "Two practice talks are tested by asking a new listener to retell the plan.",
     "labelSolved": "A painted storybook scene for present clearly practice."
   },
   "field-plan:present-clearly:simple-chart": {
-    "scene": "who-pays",
+    "scene": "present-clearly-simple-chart",
     "labelSetup": "A pretend judge calls a team's chart too simple and asks for proof.",
     "labelSolved": "A painted storybook scene for present clearly practice."
   },
