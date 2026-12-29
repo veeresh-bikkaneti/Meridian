@@ -17,3 +17,23 @@ Rock required-fixes cure 2026-12-29: defective word spans (13 zero-width + tiny)
 Workflow step data 2026-12-29: per-topic step data for all 7 topics (29 steps: order, label, text equivalent, motion description, narration-paragraph sync) prepared for the one shared animated-diagram component built on #975; no second component or animation dependency added here, current diagram unchanged in behaviour. Dark, draft.
 TTS coverage 2026-12-29: audit found checklist/vocabulary/workflow captions/guided practice/quiz text read-only and recorded read-along buried in details; cured in-fence (speakable segments + sentence highlight + tap-to-listen, recorded player visible, decimal-safe sentence split). Film 1 narration -20.3 LUFS vs topics 2-7 -18.4 LUFS (rate consistent ~157 vs 156-177 wpm); no re-record without owner ear verdict. Recap paragraph not in recorded narration (browser speech covers it). Dark, draft.
 Question plates batch 1 2026-12-29: 20/70 per-question plates upgraded from flat to warm vivid storybook 3D (consistent Maya + Ranger Fern, mouths closed, no text/numbers, answer-blind scenes, 800x450, inside 80KB plate budget, distinct alts); remaining 50 still flat, next batches by topic. Films 2-7 still missing (video budget). Dark, draft.
+
+## Backlog — quota / owner waits (2026-12-29)
+
+1. Films 2-7 waiting on the weekly video budget. Film 2
+   (trunk-diameter) goes first when the budget resets; script,
+   captions, narration, plate and assembly recipe are ready.
+   Nothing faked meanwhile.
+2. 50/70 per-question plates waiting on image quota. Batch recipe:
+   warm vivid storybook 3D, consistent Maya + Ranger Fern, mouths
+   closed, no text/numbers, answer-blind scenes, 800x450 WebP
+   inside the 80KB plate budget, lazy in existing plate slots,
+   distinct answer-blind alts; next batches by topic.
+3. Film 1 voice consistency: owner ear verdict owed (film 1
+   narration -20.3 LUFS vs topics 2-7 -18.4 LUFS) before any
+   re-record.
+4. Canonical progress/audio modules + shared animated-diagram and
+   lesson-player adoption after #975 lands (merge order
+   #975 then #977); per-topic step data ready, no rival copy.
+5. Provenance commit d4d24bc9: owner remedy choice owed; history
+   untouched, no rewrite.
