@@ -23,7 +23,11 @@ import p14 from "./plates/living-soil-worm-tunnels.webp";
 import p15 from "./plates/living-soil-leaf-to-plant-food.webp";
 import p16 from "./plates/living-soil-compare-soil-life.webp";
 import p17 from "./plates/living-soil-protect-food-web.webp";
-const PLATES: Record<string, string> = { "buffer-strip": p0, "cost-share": p1, "cover-crop": p2, "fertilizer-timing": p3, "leaves-off-drive": p4, "monitor-first": p5, "point-vs-nonpoint": p6, "rain-carries": p7, "upstream-downstream": p8, "wetland-filter": p9, "healthy-soil-crumbly-handful": p10, "healthy-soil-sponge-and-roots": p11, "healthy-soil-two-beds-evidence": p12, "healthy-soil-defend-soil-plan": p13, "living-soil-worm-tunnels": p14, "living-soil-leaf-to-plant-food": p15, "living-soil-compare-soil-life": p16, "living-soil-protect-food-web": p17 };
+import p18 from "./plates/soil-principles-bare-winter-bed.webp";
+import p19 from "./plates/soil-principles-roots-and-cover.webp";
+import p20 from "./plates/soil-principles-judge-two-fields.webp";
+import p21 from "./plates/soil-principles-adapt-principles-dryland.webp";
+const PLATES: Record<string, string> = { "buffer-strip": p0, "cost-share": p1, "cover-crop": p2, "fertilizer-timing": p3, "leaves-off-drive": p4, "monitor-first": p5, "point-vs-nonpoint": p6, "rain-carries": p7, "upstream-downstream": p8, "wetland-filter": p9, "healthy-soil-crumbly-handful": p10, "healthy-soil-sponge-and-roots": p11, "healthy-soil-two-beds-evidence": p12, "healthy-soil-defend-soil-plan": p13, "living-soil-worm-tunnels": p14, "living-soil-leaf-to-plant-food": p15, "living-soil-compare-soil-life": p16, "living-soil-protect-food-web": p17, "soil-principles-bare-winter-bed": p18, "soil-principles-roots-and-cover": p19, "soil-principles-judge-two-fields": p20, "soil-principles-adapt-principles-dryland": p21 };
 export function CurrentIssueFilm({ description, phase, reduced }: {
   itemId: string; description: { scene: string; labelSetup: string; labelSolved: string };
   phase: "setup" | "solved"; reduced: boolean;

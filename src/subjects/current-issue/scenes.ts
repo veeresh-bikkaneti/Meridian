@@ -64,22 +64,22 @@ export const CURRENT_ISSUE_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for water nutrients runoff practice."
   },
   "current-issue:soil-principles:bare-winter-bed": {
-    "scene": "cover-crop",
+    "scene": "soil-principles-bare-winter-bed",
     "labelSetup": "Priya sees a garden bed sitting bare through winter rain while the bed beside it wears a thick layer of leaves.",
     "labelSolved": "A painted storybook scene for soil principles practice."
   },
   "current-issue:soil-principles:roots-and-cover": {
-    "scene": "fertilizer-timing",
+    "scene": "soil-principles-roots-and-cover",
     "labelSetup": "A field stays green with mixed cover plants between cash crops and is plowed only rarely, and its soil grows softer over time.",
     "labelSolved": "A painted storybook scene for soil principles practice."
   },
   "current-issue:soil-principles:judge-two-fields": {
-    "scene": "leaves-off-drive",
+    "scene": "soil-principles-judge-two-fields",
     "labelSetup": "Field A uses cover crops but tills deeply every season; Field B uses cover, diverse rotations, and minimal tillage, and shows better infiltration and more worms.",
     "labelSolved": "A painted storybook scene for soil principles practice."
   },
   "current-issue:soil-principles:adapt-principles-dryland": {
-    "scene": "monitor-first",
+    "scene": "soil-principles-adapt-principles-dryland",
     "labelSetup": "On dry land, a cover crop can protect soil but may use moisture the cash crop needs, and grazing animals are available only part of the year.",
     "labelSolved": "A painted storybook scene for soil principles practice."
   },
