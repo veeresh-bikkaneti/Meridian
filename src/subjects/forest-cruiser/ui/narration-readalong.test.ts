@@ -18,6 +18,16 @@ describe("narration read-along word timing", () => {
     assert.deepEqual(wordAtTime(blocks, 2.4), { block: 1, word: 0 });
     assert.equal(wordAtTime(blocks, 9), null);
   });
+  it("sabotage: desynced timings highlight the wrong word and are caught", () => {
+    const shifted = blocks.map((b) => ({
+      ...b, start: b.start + 1, end: b.end + 1,
+      words: b.words.map(([s, e]) => [s + 1, e + 1] as const),
+    }));
+    // At 0.5s the true word is block 0 word 0; desynced timings
+    // highlight nothing, so the sync assertion above would fail.
+    assert.notDeepEqual(wordAtTime(shifted, 0.5), { block: 0, word: 0 });
+    assert.equal(wordAtTime(shifted, 0.5), null);
+  });
   it("fast-forwards ten seconds, clamped at the end", () => {
     assert.equal(skipAhead(5, 60), 15);
     assert.equal(skipAhead(55, 60), 60);

@@ -13,11 +13,24 @@ import { FOREST_CRUISER_RECORDS } from "./items.ts";
 
 export const FOREST_PILOT_TOPIC_ID = "forest:basal-area-and-volume";
 export const FOREST_PILOT_STATUS =
-  "INCOMPLETE — tree-height static+VO pilot REJECTED by owner 2026-12-29; true-motion lip-sync redo owed, no pilot pass";
+  "PARKED — interim sequences parked by owner 2026-12-29 (static+VO pilot rejected, layered cure rejected, local 3D not viable); generated films 2-7 owed on video quota reset, no lip-sync claim";
+
+/** ADHD coursework layer, every topic: one-line headline (the
+ * lesson hook's first sentence) + short quick-take bullets (the
+ * lesson checklist). No new facts; the full prose below is the
+ * opt-in read-more layer. Both layers are tap-to-listen. */
+export function forestHeadline(lessonId: string): string {
+  const hook = FOREST_LESSON_PROSE[lessonId]!.hook;
+  const end = hook.search(/[.!?]/);
+  return end >= 0 ? hook.slice(0, end + 1) : hook;
+}
+export function forestQuickTake(lessonId: string): string[] {
+  return FOREST_LESSON_PROSE[lessonId]!.checklist.slice(0, 5);
+}
 
 export function forestPilotQuickTake(): string[] {
   const lesson = FOREST_LESSONS.find((l) => l.topicId === FOREST_PILOT_TOPIC_ID)!;
-  return FOREST_LESSON_PROSE[lesson.id]!.checklist.slice(0, 5);
+  return forestQuickTake(lesson.id);
 }
 
 /** taught_in traceability: every pilot quiz item maps each taught

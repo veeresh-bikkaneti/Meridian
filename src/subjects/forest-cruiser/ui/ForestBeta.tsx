@@ -14,7 +14,7 @@ import {
 import { getStorageItem, setStorageItem } from "../../../platform/storage/browser-storage.ts";
 import { claimVoice } from "../../../game/audio/voice-channel.ts";
 import { FOREST_LESSONS } from "../lessons.ts";
-import { FOREST_PILOT_STATUS, FOREST_PILOT_TOPIC_ID, forestPilotQuickTake } from "../pilot-v3.ts";
+import { FOREST_PILOT_STATUS, forestHeadline, forestQuickTake } from "../pilot-v3.ts";
 import { FOREST_LESSON_PROSE } from "../lesson-prose.ts";
 import { FOREST_LESSON_MEDIA } from "../media/lesson-media.ts";
 import { FOREST_CRUISER_RECORDS } from "../items.ts";
@@ -183,15 +183,11 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         <img src={FOREST_TOPIC_PLATES[lesson.id]!.src} alt={FOREST_TOPIC_PLATES[lesson.id]!.alt}
           width={800} height={450} loading="lazy" />
       )}
-      {lesson.topicId === FOREST_PILOT_TOPIC_ID ? (<>
-        <p role="status">⚠️ {FOREST_PILOT_STATUS}.</p>
-        <h3>⚡ Quick take</h3>
-        <ul>{forestPilotQuickTake().map((line) => <li key={line}>{line}</li>)}</ul>
-        <h3>Read more — the full lesson</h3>
-      </>) : null}
-      <p className="forest-headline"><strong>In one line:</strong> {prose.checklist[0]}</p>
+      <h3>⚡ Quick take</h3>
+      <p className="forest-headline">{speakable({ id: "headline", text: forestHeadline(lesson.id) })}</p>
       <h3>What this lesson covers</h3>
-      <ul>{prose.checklist.map((c, i) => <li key={c}>✅ {speakable(segment(`checklist-${i}`))}</li>)}</ul>
+      <ul>{forestQuickTake(lesson.id).map((c, i) => <li key={c}>✅ {speakable(segment(`checklist-${i}`))}</li>)}</ul>
+      <p>Short version above. Want more? Open “Read more” below for the full story, demo and recap.</p>
       <div className="forest-narration">
         <button type="button" onClick={() => speak(0)}>🔊 Listen to this lesson</button>
         <button type="button" onClick={() => speechRef.current?.pause()}>Pause</button>
@@ -266,14 +262,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
             )}
             <img src={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} alt="Maya and Ranger Fern look up through the forest layers toward a bird nest" width={640} height={360} loading="lazy" />
           </>) : (<>
-            {FOREST_LESSON_MEDIA[lesson.topicId]!.sequenceSrc ? (<>
-            <p>INCOMPLETE true-motion pilot segment (owner rejected static picture + voiceover; full lip-sync film still owed): Maya and Ranger Fern move and gesture in-scene, captions on.</p>
-            <video controls preload="none" src={FOREST_LESSON_MEDIA[lesson.topicId]!.sequenceSrc} width={640} height={360} aria-label="Watch the incomplete true-motion pilot segment"
-              onPlay={(e) => { const v = e.currentTarget; claimRef.current?.release(); claimRef.current = claimVoice("forest-pilot", () => v.pause(), { userInitiated: true }); }}>
-              <track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.sequenceCaptionsSrc} srcLang="en" label="English" default /></video>
-            </>) : (
-            <p>INCOMPLETE — true-motion film still owed. Static picture + voiceover does not meet the standard. The recorded narration below is ready to listen and read along.</p>
-            )}
+            <p>⚠️ {FOREST_PILOT_STATUS}. The recorded narration above is ready to listen and read along.</p>
           </>)}
         </>) : (
           <p>The film is not produced yet, so there is no player to fake. When it lands it will carry default captions, this transcript, chapters, pause-and-try moments and playback speeds.</p>
