@@ -124,22 +124,22 @@ export const FIELD_PLAN_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for present clearly practice."
   },
   "field-plan:judge:questions": {
-    "scene": "alternatives",
+    "scene": "judges-limits-rehearse-answers",
     "labelSetup": "A team rehearses answers the night before judging.",
     "labelSolved": "A painted storybook scene for judge practice."
   },
   "field-plan:judge:limits": {
-    "scene": "count-first",
+    "scene": "judges-limits-solves-everything",
     "labelSetup": "A closing slide claims a fix solves everything.",
     "labelSolved": "A painted storybook scene for judge practice."
   },
   "field-plan:judges-limits:guess-vs-admit": {
-    "scene": "everyone-speaks",
+    "scene": "judges-limits-guess-vs-admit",
     "labelSetup": "A team decides between guessing and admitting a limit to pretend judges.",
     "labelSolved": "A painted storybook scene for judges limits practice."
   },
   "field-plan:judges-limits:hard-constraint": {
-    "scene": "limits",
+    "scene": "judges-limits-hard-constraint",
     "labelSetup": "Pretend judges halve a team's pretend budget and ask for a live revision.",
     "labelSolved": "A painted storybook scene for judges limits practice."
   }
