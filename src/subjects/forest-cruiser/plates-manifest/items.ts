@@ -2,23 +2,23 @@
 export const FOREST_PLATES: Record<string, { file: string; bytes: number; alt: string }> = {
  "forest-cruiser:meet-the-forest:roots-drink": {
   "file": "roots-drink.webp",
-  "bytes": 19342,
-  "alt": "Illustrated cutaway showing underground branches spreading through soil toward blue water drops, with Maya and Ranger Fern above ground"
+  "bytes": 75226,
+  "alt": "Maya kneels at the base of a big tree beside Ranger Fern, looking from its leafy branches down to mossy soil"
  },
  "forest-cruiser:meet-the-forest:canopy-roof": {
   "file": "canopy-roof.webp",
-  "bytes": 13310,
-  "alt": "Illustrated forest layers with a leafy canopy, shrubs below, a bird nest and mushrooms on the shaded floor"
+  "bytes": 77232,
+  "alt": "Maya and Ranger Fern look up at tall trees whose crowns meet overhead, with shrubs and ferns below"
  },
  "forest-cruiser:meet-the-forest:floor-shade": {
   "file": "floor-shade.webp",
-  "bytes": 19490,
-  "alt": "Illustrated cutaway showing underground branches spreading through soil toward blue water drops, with Maya and Ranger Fern above ground"
+  "bytes": 76700,
+  "alt": "Maya crouches to touch moss on a cool shaded forest floor with mushrooms and ferns, Ranger Fern beside her"
  },
  "forest-cruiser:meet-the-forest:understory-home": {
   "file": "understory-home.webp",
-  "bytes": 13314,
-  "alt": "Illustrated forest layers with a leafy canopy, shrubs below, a bird nest and mushrooms on the shaded floor"
+  "bytes": 75704,
+  "alt": "Maya stands beside a small leafy shrub growing beneath tall trees while Ranger Fern watches nearby"
  },
  "forest-cruiser:meet-the-forest:leaf-food": {
   "file": "leaf-food.webp",
@@ -52,23 +52,23 @@ export const FOREST_PLATES: Record<string, { file: string; bytes: number; alt: s
  },
  "forest-cruiser:trunk-diameter:around-vs-across": {
   "file": "around-vs-across.webp",
-  "bytes": 14276,
-  "alt": "A yellow measuring tape wraps around a big tree trunk as Maya and Ranger Fern check the reading together"
+  "bytes": 76734,
+  "alt": "Maya and Ranger Fern hold a plain yellow tape beside one huge tree trunk in a sunny clearing"
  },
  "forest-cruiser:trunk-diameter:dbh-place": {
   "file": "dbh-place.webp",
-  "bytes": 13710,
-  "alt": "A yellow measuring tape wraps around a big tree trunk as Maya and Ranger Fern check the reading together"
+  "bytes": 77328,
+  "alt": "Ranger Fern holds a plain yellow tape against a tall straight trunk at chest height while Maya watches"
  },
  "forest-cruiser:trunk-diameter:tape-job": {
   "file": "tape-job.webp",
-  "bytes": 14678,
-  "alt": "A yellow measuring tape wraps around a big tree trunk as Maya and Ranger Fern check the reading together"
+  "bytes": 77374,
+  "alt": "A plain yellow tape wraps snugly around a big textured trunk as Maya holds the ends and Ranger Fern kneels beside her"
  },
  "forest-cruiser:trunk-diameter:circ-to-diam": {
   "file": "circ-to-diam.webp",
-  "bytes": 13586,
-  "alt": "A yellow measuring tape wraps around a big tree trunk as Maya and Ranger Fern check the reading together"
+  "bytes": 75104,
+  "alt": "Maya reaches her arms partway around a very wide trunk while Ranger Fern holds a plain yellow tape around it"
  },
  "forest-cruiser:trunk-diameter:biltmore-align": {
   "file": "biltmore-align.webp",
@@ -92,23 +92,23 @@ export const FOREST_PLATES: Record<string, { file: string; bytes: number; alt: s
  },
  "forest-cruiser:tree-height:triangle-climb": {
   "file": "triangle-climb.webp",
-  "bytes": 15856,
-  "alt": "Maya sights through a round clinometer along a red line to a tall treetop, forming a big triangle with Ranger Fern"
+  "bytes": 71988,
+  "alt": "Ranger Fern sights through a small round clinometer toward a tall pine top as Maya looks up beside her"
  },
  "forest-cruiser:tree-height:add-eyes": {
   "file": "add-eyes.webp",
-  "bytes": 15114,
-  "alt": "Maya sights through a round clinometer along a red line to a tall treetop, forming a big triangle with Ranger Fern"
+  "bytes": 73142,
+  "alt": "Maya looks up a tall pine trunk from its base while Ranger Fern sights through a clinometer a few steps away"
  },
  "forest-cruiser:tree-height:angle-bigger": {
   "file": "angle-bigger.webp",
-  "bytes": 15900,
-  "alt": "Maya sights through a round clinometer along a red line to a tall treetop, forming a big triangle with Ranger Fern"
+  "bytes": 73824,
+  "alt": "Two tall pines of different heights stand side by side as Ranger Fern sights up and Maya gazes at the treetops"
  },
  "forest-cruiser:tree-height:percent-meaning": {
   "file": "percent-meaning.webp",
-  "bytes": 15812,
-  "alt": "Maya sights through a round clinometer along a red line to a tall treetop, forming a big triangle with Ranger Fern"
+  "bytes": 77270,
+  "alt": "Ranger Fern walks a gently rising forest path holding a clinometer, Maya following, tall trees on the slope"
  },
  "forest-cruiser:tree-height:percent-height": {
   "file": "percent-height.webp",
@@ -127,23 +127,23 @@ export const FOREST_PLATES: Record<string, { file: string; bytes: number; alt: s
  },
  "forest-cruiser:succession:disturbance-example": {
   "file": "disturbance-example.webp",
-  "bytes": 13224,
-  "alt": "Illustrated succession panels moving from bare rock to sprouts, shrubs and tall trees with orange arrows between stages"
+  "bytes": 76724,
+  "alt": "Maya and Ranger Fern look at a fallen old tree among ferns and young saplings in a sunlit clearing"
  },
  "forest-cruiser:succession:first-plants": {
   "file": "first-plants.webp",
-  "bytes": 13800,
-  "alt": "Illustrated succession panels moving from bare rock to sprouts, shrubs and tall trees with orange arrows between stages"
+  "bytes": 75370,
+  "alt": "Maya kneels at small green sprouts in a sunny clearing of grasses and wildflowers at the forest edge"
  },
  "forest-cruiser:succession:soil-remains": {
   "file": "soil-remains.webp",
-  "bytes": 19780,
-  "alt": "Illustrated cutaway showing underground branches spreading through soil toward blue water drops, with Maya and Ranger Fern above ground"
+  "bytes": 75576,
+  "alt": "Maya holds a handful of dark soil beside seedlings and a mossy fallen log, Ranger Fern kneeling nearby"
  },
  "forest-cruiser:succession:stage-order": {
   "file": "stage-order.webp",
-  "bytes": 13554,
-  "alt": "Illustrated succession panels moving from bare rock to sprouts, shrubs and tall trees with orange arrows between stages"
+  "bytes": 75428,
+  "alt": "A landscape flowing from bare sprouts through grasses and shrubs to young trees and mature forest, Maya and Ranger Fern walking through"
  },
  "forest-cruiser:succession:bare-rock": {
   "file": "bare-rock.webp",
@@ -232,23 +232,23 @@ export const FOREST_PLATES: Record<string, { file: string; bytes: number; alt: s
  },
  "forest-cruiser:fire-and-stewardship:prescribed-meaning": {
   "file": "prescribed-meaning.webp",
-  "bytes": 17972,
-  "alt": "A gentle low prescribed fire with small orange flames moving under tall trees while green seedlings stand nearby"
+  "bytes": 77170,
+  "alt": "A gentle low line of small flames creeps along the forest floor under tall pines as Maya and Ranger Fern watch safely"
  },
  "forest-cruiser:fire-and-stewardship:surface-fuel": {
   "file": "surface-fuel.webp",
-  "bytes": 18972,
-  "alt": "A gentle low prescribed fire with small orange flames moving under tall trees while green seedlings stand nearby"
+  "bytes": 76816,
+  "alt": "Dry pine needles, twigs and small branches carpet the forest floor as Maya crouches to look, Ranger Fern beside her"
  },
  "forest-cruiser:fire-and-stewardship:seedling-light": {
   "file": "seedling-light.webp",
-  "bytes": 14310,
-  "alt": "Illustrated forest layers with a leafy canopy, shrubs below, a bird nest and mushrooms on the shaded floor"
+  "bytes": 74400,
+  "alt": "Sunbeams fall on a cluster of small green pine seedlings in an open patch, Maya kneeling beside them"
  },
  "forest-cruiser:fire-and-stewardship:low-fire-effect": {
   "file": "low-fire-effect.webp",
-  "bytes": 18306,
-  "alt": "A gentle low prescribed fire with small orange flames moving under tall trees while green seedlings stand nearby"
+  "bytes": 76016,
+  "alt": "Small gentle flames move through dry needles and twigs under thick-barked pines while Maya and Ranger Fern watch from the side"
  },
  "forest-cruiser:fire-and-stewardship:canopy-not-always": {
   "file": "canopy-not-always.webp",
