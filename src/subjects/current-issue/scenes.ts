@@ -4,22 +4,22 @@
 export type FilmDescription = { scene: string; labelSetup: string; labelSolved: string };
 export const CURRENT_ISSUE_FILMS: Record<string, FilmDescription> = {
   "current-issue:healthy-soil:crumbly-handful": {
-    "scene": "buffer-strip",
+    "scene": "healthy-soil-crumbly-handful",
     "labelSetup": "Maya holds a dark handful of soil that forms a soft ball and then crumbles in her fingers.",
     "labelSolved": "A painted storybook scene for healthy soil practice."
   },
   "current-issue:healthy-soil:sponge-and-roots": {
-    "scene": "cost-share",
+    "scene": "healthy-soil-sponge-and-roots",
     "labelSetup": "Two garden beds get the same rain, and a week later one is still moist with deep roots while the other is dry with shallow roots.",
     "labelSolved": "A painted storybook scene for healthy soil practice."
   },
   "current-issue:healthy-soil:two-beds-evidence": {
-    "scene": "cover-crop",
+    "scene": "healthy-soil-two-beds-evidence",
     "labelSetup": "Bed A is dark and crumbly, soaks up rain in minutes, and roots reach deep; Bed B is pale, crusts over, sheds water, and roots stay shallow.",
     "labelSolved": "A painted storybook scene for healthy soil practice."
   },
   "current-issue:healthy-soil:defend-soil-plan": {
-    "scene": "fertilizer-timing",
+    "scene": "healthy-soil-defend-soil-plan",
     "labelSetup": "A grower must raise a thirsty crop on soil that is crumbly but low in organic matter, with limited irrigation and a dry spell forecast.",
     "labelSolved": "A painted storybook scene for healthy soil practice."
   },

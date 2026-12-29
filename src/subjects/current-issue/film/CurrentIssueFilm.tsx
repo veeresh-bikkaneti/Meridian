@@ -15,7 +15,11 @@ import p6 from "./plates/point-vs-nonpoint.webp";
 import p7 from "./plates/rain-carries.webp";
 import p8 from "./plates/upstream-downstream.webp";
 import p9 from "./plates/wetland-filter.webp";
-const PLATES: Record<string, string> = { "buffer-strip": p0, "cost-share": p1, "cover-crop": p2, "fertilizer-timing": p3, "leaves-off-drive": p4, "monitor-first": p5, "point-vs-nonpoint": p6, "rain-carries": p7, "upstream-downstream": p8, "wetland-filter": p9 };
+import p10 from "./plates/healthy-soil-crumbly-handful.webp";
+import p11 from "./plates/healthy-soil-sponge-and-roots.webp";
+import p12 from "./plates/healthy-soil-two-beds-evidence.webp";
+import p13 from "./plates/healthy-soil-defend-soil-plan.webp";
+const PLATES: Record<string, string> = { "buffer-strip": p0, "cost-share": p1, "cover-crop": p2, "fertilizer-timing": p3, "leaves-off-drive": p4, "monitor-first": p5, "point-vs-nonpoint": p6, "rain-carries": p7, "upstream-downstream": p8, "wetland-filter": p9, "healthy-soil-crumbly-handful": p10, "healthy-soil-sponge-and-roots": p11, "healthy-soil-two-beds-evidence": p12, "healthy-soil-defend-soil-plan": p13 };
 export function CurrentIssueFilm({ description, phase, reduced }: {
   itemId: string; description: { scene: string; labelSetup: string; labelSolved: string };
   phase: "setup" | "solved"; reduced: boolean;
