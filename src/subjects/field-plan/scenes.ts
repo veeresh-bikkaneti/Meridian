@@ -64,22 +64,22 @@ export const FIELD_PLAN_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for compare alternatives practice."
   },
   "field-plan:budget-timeline:add-costs": {
-    "scene": "order",
+    "scene": "budget-timeline-add-costs",
     "labelSetup": "A team prices plants and mulch for a pretend rain garden.",
     "labelSolved": "A painted storybook scene for budget timeline practice."
   },
   "field-plan:plan:who-pays": {
-    "scene": "questions",
+    "scene": "budget-timeline-who-pays",
     "labelSetup": "A planting plan names no caretaker at all.",
     "labelSolved": "A painted storybook scene for plan practice."
   },
   "field-plan:budget-timeline:buffer-safety": {
-    "scene": "use-data",
+    "scene": "budget-timeline-buffer-safety",
     "labelSetup": "Two pretend plans both total 60 coins, but only one keeps a buffer.",
     "labelSolved": "A painted storybook scene for budget timeline practice."
   },
   "field-plan:budget-timeline:budget-cut": {
-    "scene": "who-pays",
+    "scene": "budget-timeline-budget-cut",
     "labelSetup": "A pretend judge cuts a team's pretend budget from 60 to 45 coins.",
     "labelSolved": "A painted storybook scene for budget timeline practice."
   },

@@ -25,7 +25,11 @@ import p16 from "./plates/compare-alternatives-two-sketches.webp";
 import p17 from "./plates/compare-alternatives-bins-hedge.webp";
 import p18 from "./plates/compare-alternatives-criteria-pick.webp";
 import p19 from "./plates/compare-alternatives-cheaper-challenge.webp";
-const PLATES: Record<string, string> = { "alternatives": p0, "count-first": p1, "everyone-speaks": p2, "limits": p3, "order": p4, "questions": p5, "use-data": p6, "who-pays": p7, "state-problem-name-the-problem": p8, "state-problem-puddle-slope": p9, "state-problem-scope-choice": p10, "state-problem-defend-mud": p11, "gather-evidence-count-first": p12, "gather-evidence-use-data": p13, "gather-evidence-photo-vs-measures": p14, "gather-evidence-odd-reading": p15, "compare-alternatives-two-sketches": p16, "compare-alternatives-bins-hedge": p17, "compare-alternatives-criteria-pick": p18, "compare-alternatives-cheaper-challenge": p19 };
+import p20 from "./plates/budget-timeline-add-costs.webp";
+import p21 from "./plates/budget-timeline-who-pays.webp";
+import p22 from "./plates/budget-timeline-buffer-safety.webp";
+import p23 from "./plates/budget-timeline-budget-cut.webp";
+const PLATES: Record<string, string> = { "alternatives": p0, "count-first": p1, "everyone-speaks": p2, "limits": p3, "order": p4, "questions": p5, "use-data": p6, "who-pays": p7, "state-problem-name-the-problem": p8, "state-problem-puddle-slope": p9, "state-problem-scope-choice": p10, "state-problem-defend-mud": p11, "gather-evidence-count-first": p12, "gather-evidence-use-data": p13, "gather-evidence-photo-vs-measures": p14, "gather-evidence-odd-reading": p15, "compare-alternatives-two-sketches": p16, "compare-alternatives-bins-hedge": p17, "compare-alternatives-criteria-pick": p18, "compare-alternatives-cheaper-challenge": p19, "budget-timeline-add-costs": p20, "budget-timeline-who-pays": p21, "budget-timeline-buffer-safety": p22, "budget-timeline-budget-cut": p23 };
 export function FieldPlanFilm({ description, phase, reduced }: {
   itemId: string; description: { scene: string; labelSetup: string; labelSolved: string };
   phase: "setup" | "solved"; reduced: boolean;
