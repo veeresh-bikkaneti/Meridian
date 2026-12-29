@@ -88,3 +88,30 @@ export function FlowScene({ topicId, step, total, reduced }: {
     </svg>
   );
 }
+
+/** Workflow-style step track for a life cycle or process: numbered
+ * nodes joined by connectors, done/active/upcoming states, every
+ * step a real button with its caption as the text equivalent.
+ * Pure CSS transitions (transform/opacity); reduced motion is a
+ * static complete track. No animation library is bundled. */
+export function WorkflowSteps({ steps, step, reduced, onStep }: {
+  steps: { title: string; caption: string }[];
+  step: number; reduced: boolean; onStep: (i: number) => void;
+}) {
+  const shown = reduced ? steps.length - 1 : Math.min(step, steps.length - 1);
+  return (
+    <ol className="forest-workflow" aria-label="Process steps">
+      {steps.map((s, i) => (
+        <li key={s.title} className={i < shown ? "forest-wf-done" : i === shown ? "forest-wf-active" : "forest-wf-next"}>
+          <button type="button" aria-current={i === shown ? "step" : undefined}
+            aria-label={`Step ${i + 1} of ${steps.length}: ${s.title}. ${s.caption}`}
+            onClick={() => onStep(i)}>
+            <span className="forest-wf-node" aria-hidden="true">{i < shown ? <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 9 L6 13 L14 3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg> : i + 1}</span>
+            <span className="forest-wf-title">{s.title}</span>
+          </button>
+          {i < steps.length - 1 && <span className="forest-wf-link" aria-hidden="true" />}
+        </li>
+      ))}
+    </ol>
+  );
+}

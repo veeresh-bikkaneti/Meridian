@@ -24,7 +24,7 @@ import { ClinometerStage } from "../stage/ClinometerStage.tsx";
 import { expandSpoken, sentences } from "./narration.ts";
 import { cancelLessonSpeech, speakLessonSentences, type LessonSpeechHandle } from "../../../platform/audio/lesson-speech.ts";
 import { FOREST_PRACTICE, GenerationGuard, ProgressStoreSchema, endOfTierMessage, numericAnswerMatches } from "./walk-logic.ts";
-import { FlowScene } from "./FlowScene.tsx";
+import { FlowScene, WorkflowSteps } from "./FlowScene.tsx";
 import "./forest.css";
 
 // Canonical { topics: { "<station>:<slug>": progress } } contract
@@ -94,14 +94,14 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
     paragraphs.slice(fromPara).forEach((para, pi) => {
       sentences(expandSpoken(para)).forEach((sent, si) => flat.push({ para: fromPara + pi, sent: si, text: sent }));
     });
-    const demoCount = Math.max(1, sentences(paragraphs[2]!).length);
+    const totalSentences = Math.max(1, flat.length);
     speechRef.current = speakLessonSentences(flat.map((f) => f.text), {
       rate: speed,
       onSentence: (i) => {
         if (!guardRef.current.isCurrent(gen)) return;
         const f = flat[i]!; setSpeakAt({ para: f.para, sent: f.sent });
-        // Demo narration reaches every flow step, last included.
-        if (f.para === 2) setStep(Math.min(prose.flow.length - 1, Math.floor((f.sent * prose.flow.length) / demoCount)));
+        // Workflow step follows narration progress across the lesson.
+        setStep(Math.min(prose.flow.length - 1, Math.floor((i * prose.flow.length) / totalSentences)));
       },
       onDone: () => { if (guardRef.current.isCurrent(gen)) stopSpeech(); },
       onUnavailable: () => { if (guardRef.current.isCurrent(gen)) setNote("No on-device US voice here — the words are right here to read along."); },
@@ -176,14 +176,13 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         <h3>{prose.flow[step]!.title}</h3>
         <FlowScene topicId={lesson.topicId} step={step} total={prose.flow.length} reduced={reduced} />
         <p>Step {step + 1} of {prose.flow.length}: {prose.flow[step]!.caption}</p>
-        <ol className="sr-only">{prose.flow.map((f) => <li key={f.title}>{f.title}: {f.caption}</li>)}</ol>
+        <WorkflowSteps steps={prose.flow} step={step} reduced={reduced} onStep={setStep} />
         <div className="forest-controls">
           <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Previous</button>
           <button type="button" disabled={step >= prose.flow.length - 1} onClick={() => setStep(step + 1)}>Next</button>
           <button type="button" onClick={() => { if (step >= prose.flow.length - 1) setStep(0); setPlaying(true); }}>Play</button>
           <button type="button" onClick={() => setPlaying(false)}>Pause</button>
           <button type="button" onClick={() => { setStep(0); setPlaying(true); }}>Replay</button>
-          {prose.flow.map((f, i) => <button key={f.title} type="button" aria-label={`Go to step ${i + 1}: ${f.title}`} onClick={() => setStep(i)}>{i + 1}</button>)}
         </div>
       </div>
       <details><summary>Lesson film: preview, captions and transcript (panel + owner eye/ear pending)</summary>

@@ -191,3 +191,7 @@ landed on #977; builder budget-compressed film 26.36MB->2.81MB
 (75s 1280x720) and loop 939KB->130KB, wired lazy player with
 captions track; manifest pending panel + owner eye/ear, 6 topics
 pending Aria narration + films, dark released:false.
+
+Workflow flows 2026-12-29 (#977 Forest FW-11.3): process/life-cycle topics
+render a workflow step track synced to narration; CSS-only motion, no
+animation library bundled pending license/audit holds. Dark, draft.

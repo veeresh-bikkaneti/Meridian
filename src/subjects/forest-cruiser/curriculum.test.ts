@@ -103,3 +103,20 @@ it("repeat-offender guards: speech only via platform, flows drawn not emoji", ()
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(flow), "flow scenes are drawn, not emoji");
   for (const topic of FOREST_TOPIC_ORDER) assert.ok(flow.includes(topic), topic);
 });
+
+it("workflow flows: step track synced to narration, accessible, no bundled animation library", () => {
+  const flow = readFileSync(new URL("./ui/FlowScene.tsx", import.meta.url), "utf8");
+  assert.ok(flow.includes("WorkflowSteps"), "workflow step track exists");
+  assert.ok(flow.includes('aria-current={i === shown ? "step"'), "active step announced");
+  assert.ok(flow.includes("forest-wf-link"), "steps joined by connectors");
+  assert.ok(flow.includes("s.caption"), "caption is the text equivalent per step");
+  const beta = readFileSync(new URL("./ui/ForestBeta.tsx", import.meta.url), "utf8");
+  assert.ok(beta.includes("<WorkflowSteps"), "lesson walk renders the workflow track");
+  assert.ok(beta.includes("totalSentences"), "workflow step follows narration progress");
+  const css = readFileSync(new URL("./ui/forest.css", import.meta.url), "utf8");
+  assert.ok(css.includes("prefers-reduced-motion"), "reduced-motion static track");
+  assert.ok(css.includes("min-height:44px"), "step targets at least 44px");
+  for (const lib of ["remotion", "gsap", "framer", "lottie"]) {
+    assert.ok(!flow.toLowerCase().includes(lib) && !beta.toLowerCase().includes(lib), `no ${lib} bundled`);
+  }
+});
