@@ -84,22 +84,22 @@ export const CURRENT_ISSUE_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for soil principles practice."
   },
   "current-issue:runoff:buffer-strip": {
-    "scene": "point-vs-nonpoint",
+    "scene": "cover-crops-tillage-buffer-strip",
     "labelSetup": "A bare field slopes down to a creek bank.",
     "labelSolved": "A painted storybook scene for runoff practice."
   },
   "current-issue:soil:cover-crop": {
-    "scene": "rain-carries",
+    "scene": "cover-crops-tillage-cover-crop",
     "labelSetup": "A winter field stays green while neighbours sit bare.",
     "labelSolved": "A painted storybook scene for soil practice."
   },
   "current-issue:cover-crops-tillage:rye-vs-plow-tradeoff": {
-    "scene": "upstream-downstream",
+    "scene": "cover-crops-tillage-rye-vs-plow-tradeoff",
     "labelSetup": "One slope planted to winter rye stays moist but planting is slower in spring; the plowed slope plants easily yet shows rills and crusting.",
     "labelSolved": "A painted storybook scene for cover crops tillage practice."
   },
   "current-issue:source:fertilizer-timing": {
-    "scene": "wetland-filter",
+    "scene": "cover-crops-tillage-fertilizer-timing",
     "labelSetup": "A storm forecast arrives the morning of a lawn treatment.",
     "labelSolved": "A painted storybook scene for source practice."
   },
