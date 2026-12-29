@@ -104,22 +104,22 @@ export const CURRENT_ISSUE_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for source practice."
   },
   "current-issue:water:wetland-filter": {
-    "scene": "buffer-strip",
+    "scene": "stewardship-plan-wetland-filter",
     "labelSetup": "Slow water spreads through reeds before a lake.",
     "labelSolved": "A painted storybook scene for water practice."
   },
   "current-issue:tradeoff:cost-share": {
-    "scene": "cost-share",
+    "scene": "stewardship-plan-cost-share",
     "labelSetup": "Two farms weigh planting strips along their creeks.",
     "labelSolved": "A painted storybook scene for tradeoff practice."
   },
   "current-issue:tradeoff:upstream-downstream": {
-    "scene": "cover-crop",
+    "scene": "stewardship-plan-upstream-downstream",
     "labelSetup": "Two towns share one river, one above the other.",
     "labelSolved": "A painted storybook scene for tradeoff practice."
   },
   "current-issue:stewardship-plan:defend-farm-plan": {
-    "scene": "fertilizer-timing",
+    "scene": "stewardship-plan-defend-farm-plan",
     "labelSetup": "A farm has a steep creek-side field, flat productive fields, tight labor, and a goal of cutting soil loss without cutting income sharply.",
     "labelSolved": "A painted storybook scene for stewardship plan practice."
   },
