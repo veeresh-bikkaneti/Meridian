@@ -3,9 +3,10 @@
  * card (dark station). All seven Current Issue topics have a film
  * and one approved recorded narration file; the narration is
  * kept as recorded and never regenerated. Block timings are
- * measured per narration block; highlighting is block-level
- * only until measured word timings land — never interpolated
- * word guesses. The resumable player controls (play/pause,
+ * measured per narration block, and every block carries word
+ * timings from forced alignment of the approved audio to the
+ * exact script — measured, never interpolated word guesses.
+ * The resumable player controls (play/pause,
  * resume per topic, read-from-paragraph, fast-forward, word
  * highlighting) arrive through the shared narration player
  * after #975 lands; this registry is the station data that
@@ -49,7 +50,13 @@ export interface LessonNarrationMedia extends LessonFilmMedia {
   /** Measured narration duration in seconds. */
   duration: number;
   /** Measured narration blocks with their spoken text. */
-  blocks: { text: string; start: number; end: number }[];
+  blocks: {
+    text: string;
+    start: number;
+    end: number;
+    /** Forced-aligned word timings for read-along highlighting. */
+    words: { text: string; start: number; end: number }[];
+  }[];
 }
 
 export const NARRATION_MEDIA: Record<string, LessonNarrationMedia> = {

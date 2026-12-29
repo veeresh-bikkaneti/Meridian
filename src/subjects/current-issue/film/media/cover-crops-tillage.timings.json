@@ -3,22 +3,489 @@
  "voice": "natural US male narrator (locked)",
  "accent": "us",
  "duration": 37.8,
- "timingMethod": "block-measured",
+ "timingMethod": "block-measured+word-forced-alignment",
  "blocks": [
   {
    "text": "After harvest, Ben helped sow rye across an empty field while the next field was plowed bare. Weeks later the rye field was green and soft, and the bare field had crusty ridges. Farmer Jo asked Ben to guess which soil would greet spring better.",
    "start": 0.0,
-   "end": 16.8
+   "end": 16.8,
+   "words": [
+    {
+     "text": "After",
+     "start": 0.03,
+     "end": 0.3
+    },
+    {
+     "text": "harvest,",
+     "start": 0.3,
+     "end": 0.81
+    },
+    {
+     "text": "Ben",
+     "start": 0.84,
+     "end": 1.23
+    },
+    {
+     "text": "helped",
+     "start": 1.26,
+     "end": 1.53
+    },
+    {
+     "text": "sow",
+     "start": 1.53,
+     "end": 1.86
+    },
+    {
+     "text": "rye",
+     "start": 1.86,
+     "end": 2.34
+    },
+    {
+     "text": "across",
+     "start": 2.34,
+     "end": 2.76
+    },
+    {
+     "text": "an",
+     "start": 2.76,
+     "end": 2.94
+    },
+    {
+     "text": "empty",
+     "start": 2.97,
+     "end": 3.33
+    },
+    {
+     "text": "field",
+     "start": 3.33,
+     "end": 3.81
+    },
+    {
+     "text": "while",
+     "start": 3.81,
+     "end": 4.11
+    },
+    {
+     "text": "the",
+     "start": 4.11,
+     "end": 4.29
+    },
+    {
+     "text": "next",
+     "start": 4.29,
+     "end": 4.65
+    },
+    {
+     "text": "field",
+     "start": 4.65,
+     "end": 4.98
+    },
+    {
+     "text": "was",
+     "start": 4.98,
+     "end": 5.16
+    },
+    {
+     "text": "plowed",
+     "start": 5.16,
+     "end": 5.58
+    },
+    {
+     "text": "bare.",
+     "start": 5.58,
+     "end": 5.97
+    },
+    {
+     "text": "Weeks",
+     "start": 6.51,
+     "end": 6.84
+    },
+    {
+     "text": "later",
+     "start": 6.84,
+     "end": 7.29
+    },
+    {
+     "text": "the",
+     "start": 7.29,
+     "end": 7.56
+    },
+    {
+     "text": "rye",
+     "start": 7.56,
+     "end": 7.83
+    },
+    {
+     "text": "field",
+     "start": 7.83,
+     "end": 8.16
+    },
+    {
+     "text": "was",
+     "start": 8.16,
+     "end": 8.31
+    },
+    {
+     "text": "green",
+     "start": 8.31,
+     "end": 8.85
+    },
+    {
+     "text": "and",
+     "start": 8.85,
+     "end": 8.97
+    },
+    {
+     "text": "soft,",
+     "start": 8.97,
+     "end": 9.63
+    },
+    {
+     "text": "and",
+     "start": 9.63,
+     "end": 9.81
+    },
+    {
+     "text": "the",
+     "start": 10.11,
+     "end": 10.23
+    },
+    {
+     "text": "bare",
+     "start": 10.23,
+     "end": 10.47
+    },
+    {
+     "text": "field",
+     "start": 10.47,
+     "end": 10.83
+    },
+    {
+     "text": "had",
+     "start": 10.83,
+     "end": 10.98
+    },
+    {
+     "text": "crusty",
+     "start": 10.98,
+     "end": 11.55
+    },
+    {
+     "text": "ridges.",
+     "start": 11.55,
+     "end": 12.06
+    },
+    {
+     "text": "Farmer",
+     "start": 12.54,
+     "end": 12.87
+    },
+    {
+     "text": "Jo",
+     "start": 12.87,
+     "end": 13.23
+    },
+    {
+     "text": "asked",
+     "start": 13.23,
+     "end": 13.5
+    },
+    {
+     "text": "Ben",
+     "start": 13.53,
+     "end": 13.83
+    },
+    {
+     "text": "to",
+     "start": 13.83,
+     "end": 14.07
+    },
+    {
+     "text": "guess",
+     "start": 14.07,
+     "end": 14.55
+    },
+    {
+     "text": "which",
+     "start": 14.55,
+     "end": 14.85
+    },
+    {
+     "text": "soil",
+     "start": 14.85,
+     "end": 15.27
+    },
+    {
+     "text": "would",
+     "start": 15.27,
+     "end": 15.51
+    },
+    {
+     "text": "greet",
+     "start": 15.51,
+     "end": 15.87
+    },
+    {
+     "text": "spring",
+     "start": 15.87,
+     "end": 16.32
+    },
+    {
+     "text": "better.",
+     "start": 16.32,
+     "end": 16.71
+    }
+   ]
   },
   {
    "text": "Plant fast seeds in one tray and leave another tray bare, then water both. Compare splashing, crusting, and how moist each tray stays.",
    "start": 17.2,
-   "end": 26.88
+   "end": 26.88,
+   "words": [
+    {
+     "text": "Plant",
+     "start": 17.26,
+     "end": 17.56
+    },
+    {
+     "text": "fast",
+     "start": 17.56,
+     "end": 18.01
+    },
+    {
+     "text": "seeds",
+     "start": 18.01,
+     "end": 18.37
+    },
+    {
+     "text": "in",
+     "start": 18.37,
+     "end": 18.49
+    },
+    {
+     "text": "one",
+     "start": 18.49,
+     "end": 18.73
+    },
+    {
+     "text": "tray",
+     "start": 18.73,
+     "end": 19.24
+    },
+    {
+     "text": "and",
+     "start": 19.27,
+     "end": 19.69
+    },
+    {
+     "text": "leave",
+     "start": 19.69,
+     "end": 19.9
+    },
+    {
+     "text": "another",
+     "start": 19.9,
+     "end": 20.2
+    },
+    {
+     "text": "tray",
+     "start": 20.2,
+     "end": 20.44
+    },
+    {
+     "text": "bare,",
+     "start": 20.44,
+     "end": 20.98
+    },
+    {
+     "text": "then",
+     "start": 21.04,
+     "end": 21.4
+    },
+    {
+     "text": "water",
+     "start": 21.43,
+     "end": 21.76
+    },
+    {
+     "text": "both.",
+     "start": 21.76,
+     "end": 22.24
+    },
+    {
+     "text": "Compare",
+     "start": 22.63,
+     "end": 23.02
+    },
+    {
+     "text": "splashing,",
+     "start": 23.02,
+     "end": 23.89
+    },
+    {
+     "text": "crusting,",
+     "start": 23.92,
+     "end": 24.67
+    },
+    {
+     "text": "and",
+     "start": 24.67,
+     "end": 24.94
+    },
+    {
+     "text": "how",
+     "start": 25.0,
+     "end": 25.18
+    },
+    {
+     "text": "moist",
+     "start": 25.18,
+     "end": 25.72
+    },
+    {
+     "text": "each",
+     "start": 25.72,
+     "end": 25.96
+    },
+    {
+     "text": "tray",
+     "start": 25.96,
+     "end": 26.26
+    },
+    {
+     "text": "stays.",
+     "start": 26.26,
+     "end": 26.8
+    }
+   ]
   },
   {
    "text": "Cover crops protect soil, crowd weeds, and keep roots feeding soil life. Less tillage protects crumbs, though some fields still need careful, limited digging.",
    "start": 27.28,
-   "end": 37.8
+   "end": 37.8,
+   "words": [
+    {
+     "text": "Cover",
+     "start": 27.31,
+     "end": 27.58
+    },
+    {
+     "text": "crops",
+     "start": 27.58,
+     "end": 27.94
+    },
+    {
+     "text": "protect",
+     "start": 27.94,
+     "end": 28.33
+    },
+    {
+     "text": "soil,",
+     "start": 28.33,
+     "end": 28.96
+    },
+    {
+     "text": "crowd",
+     "start": 28.96,
+     "end": 29.35
+    },
+    {
+     "text": "weeds,",
+     "start": 29.35,
+     "end": 29.89
+    },
+    {
+     "text": "and",
+     "start": 29.89,
+     "end": 30.16
+    },
+    {
+     "text": "keep",
+     "start": 30.25,
+     "end": 30.52
+    },
+    {
+     "text": "roots",
+     "start": 30.52,
+     "end": 30.91
+    },
+    {
+     "text": "feeding",
+     "start": 30.91,
+     "end": 31.33
+    },
+    {
+     "text": "soil",
+     "start": 31.33,
+     "end": 31.69
+    },
+    {
+     "text": "life.",
+     "start": 31.69,
+     "end": 32.05
+    },
+    {
+     "text": "Less",
+     "start": 32.44,
+     "end": 32.74
+    },
+    {
+     "text": "tillage",
+     "start": 32.74,
+     "end": 33.25
+    },
+    {
+     "text": "protects",
+     "start": 33.28,
+     "end": 33.67
+    },
+    {
+     "text": "crumbs,",
+     "start": 33.67,
+     "end": 34.33
+    },
+    {
+     "text": "though",
+     "start": 34.36,
+     "end": 34.78
+    },
+    {
+     "text": "some",
+     "start": 34.81,
+     "end": 35.11
+    },
+    {
+     "text": "fields",
+     "start": 35.11,
+     "end": 35.47
+    },
+    {
+     "text": "still",
+     "start": 35.47,
+     "end": 35.74
+    },
+    {
+     "text": "need",
+     "start": 35.74,
+     "end": 36.01
+    },
+    {
+     "text": "careful,",
+     "start": 36.01,
+     "end": 36.7
+    },
+    {
+     "text": "limited",
+     "start": 36.76,
+     "end": 37.24
+    },
+    {
+     "text": "digging.",
+     "start": 37.27,
+     "end": 37.72
+    }
+   ]
   }
- ]
+ ],
+ "wordTimingMethod": "forced alignment of approved audio to exact script (grammar-constrained Vosk small-en-us-0.15 + en-us-0.22-lgraph); measured, not interpolated; audio not re-recorded"
 }

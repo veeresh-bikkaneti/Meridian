@@ -3,22 +3,449 @@
  "voice": "natural US male narrator (locked)",
  "accent": "us",
  "duration": 31.08,
- "timingMethod": "block-measured",
+ "timingMethod": "block-measured+word-forced-alignment",
  "blocks": [
   {
    "text": "Maya's team finds muddy water pooling by the school garden gate after rain, and Ranger Jo walks the puddle edge with them. Together they ask who slips, where the water sits, and what sends it there.",
    "start": 0,
-   "end": 13.44
+   "end": 13.44,
+   "words": [
+    {
+     "text": "Maya's",
+     "start": 0.06,
+     "end": 0.45
+    },
+    {
+     "text": "team",
+     "start": 0.45,
+     "end": 0.78
+    },
+    {
+     "text": "finds",
+     "start": 0.78,
+     "end": 1.17
+    },
+    {
+     "text": "muddy",
+     "start": 1.17,
+     "end": 1.65
+    },
+    {
+     "text": "water",
+     "start": 1.65,
+     "end": 2.1
+    },
+    {
+     "text": "pooling",
+     "start": 2.1,
+     "end": 2.76
+    },
+    {
+     "text": "by",
+     "start": 2.76,
+     "end": 2.88
+    },
+    {
+     "text": "the",
+     "start": 2.88,
+     "end": 3.06
+    },
+    {
+     "text": "school",
+     "start": 3.09,
+     "end": 3.45
+    },
+    {
+     "text": "garden",
+     "start": 3.45,
+     "end": 3.81
+    },
+    {
+     "text": "gate",
+     "start": 3.81,
+     "end": 4.08
+    },
+    {
+     "text": "after",
+     "start": 4.08,
+     "end": 4.35
+    },
+    {
+     "text": "rain,",
+     "start": 4.35,
+     "end": 4.8
+    },
+    {
+     "text": "and",
+     "start": 5.1,
+     "end": 5.49
+    },
+    {
+     "text": "Ranger",
+     "start": 5.52,
+     "end": 5.88
+    },
+    {
+     "text": "Jo",
+     "start": 5.88,
+     "end": 6.21
+    },
+    {
+     "text": "walks",
+     "start": 6.21,
+     "end": 6.63
+    },
+    {
+     "text": "the",
+     "start": 6.63,
+     "end": 6.72
+    },
+    {
+     "text": "puddle",
+     "start": 6.72,
+     "end": 7.17
+    },
+    {
+     "text": "edge",
+     "start": 7.17,
+     "end": 7.41
+    },
+    {
+     "text": "with",
+     "start": 7.41,
+     "end": 7.65
+    },
+    {
+     "text": "them.",
+     "start": 7.65,
+     "end": 7.83
+    },
+    {
+     "text": "Together",
+     "start": 8.28,
+     "end": 8.7
+    },
+    {
+     "text": "they",
+     "start": 8.7,
+     "end": 8.88
+    },
+    {
+     "text": "ask",
+     "start": 8.88,
+     "end": 9.24
+    },
+    {
+     "text": "who",
+     "start": 9.24,
+     "end": 9.57
+    },
+    {
+     "text": "slips,",
+     "start": 9.57,
+     "end": 10.35
+    },
+    {
+     "text": "where",
+     "start": 10.35,
+     "end": 10.74
+    },
+    {
+     "text": "the",
+     "start": 10.74,
+     "end": 10.83
+    },
+    {
+     "text": "water",
+     "start": 10.83,
+     "end": 11.19
+    },
+    {
+     "text": "sits,",
+     "start": 11.19,
+     "end": 11.67
+    },
+    {
+     "text": "and",
+     "start": 11.67,
+     "end": 12.03
+    },
+    {
+     "text": "what",
+     "start": 12.06,
+     "end": 12.48
+    },
+    {
+     "text": "sends",
+     "start": 12.48,
+     "end": 12.9
+    },
+    {
+     "text": "it",
+     "start": 12.9,
+     "end": 13.05
+    },
+    {
+     "text": "there.",
+     "start": 13.05,
+     "end": 13.38
+    }
+   ]
   },
   {
    "text": "Ranger Jo points to the gate, the slope, and the muddy shoes in turn. The team turns those three clues into one clear problem sentence.",
    "start": 13.84,
-   "end": 22.64
+   "end": 22.64,
+   "words": [
+    {
+     "text": "Ranger",
+     "start": 13.9,
+     "end": 14.23
+    },
+    {
+     "text": "Jo",
+     "start": 14.23,
+     "end": 14.53
+    },
+    {
+     "text": "points",
+     "start": 14.53,
+     "end": 14.86
+    },
+    {
+     "text": "to",
+     "start": 14.86,
+     "end": 14.98
+    },
+    {
+     "text": "the",
+     "start": 14.98,
+     "end": 15.07
+    },
+    {
+     "text": "gate,",
+     "start": 15.07,
+     "end": 15.64
+    },
+    {
+     "text": "the",
+     "start": 15.7,
+     "end": 15.82
+    },
+    {
+     "text": "slope,",
+     "start": 15.82,
+     "end": 16.42
+    },
+    {
+     "text": "and",
+     "start": 16.42,
+     "end": 16.63
+    },
+    {
+     "text": "the",
+     "start": 16.63,
+     "end": 16.81
+    },
+    {
+     "text": "muddy",
+     "start": 16.84,
+     "end": 17.14
+    },
+    {
+     "text": "shoes",
+     "start": 17.14,
+     "end": 17.56
+    },
+    {
+     "text": "in",
+     "start": 17.56,
+     "end": 17.71
+    },
+    {
+     "text": "turn.",
+     "start": 17.71,
+     "end": 18.07
+    },
+    {
+     "text": "The",
+     "start": 18.43,
+     "end": 18.55
+    },
+    {
+     "text": "team",
+     "start": 18.55,
+     "end": 18.82
+    },
+    {
+     "text": "turns",
+     "start": 18.82,
+     "end": 19.15
+    },
+    {
+     "text": "those",
+     "start": 19.15,
+     "end": 19.39
+    },
+    {
+     "text": "three",
+     "start": 19.39,
+     "end": 19.81
+    },
+    {
+     "text": "clues",
+     "start": 19.81,
+     "end": 20.26
+    },
+    {
+     "text": "into",
+     "start": 20.26,
+     "end": 20.5
+    },
+    {
+     "text": "one",
+     "start": 20.5,
+     "end": 21.01
+    },
+    {
+     "text": "clear",
+     "start": 21.04,
+     "end": 21.52
+    },
+    {
+     "text": "problem",
+     "start": 21.52,
+     "end": 21.97
+    },
+    {
+     "text": "sentence.",
+     "start": 21.97,
+     "end": 22.57
+    }
+   ]
   },
   {
    "text": "A strong start names who is affected, where it happens, and why. One clear sentence helps the whole team plan the same fix.",
    "start": 23.04,
-   "end": 31.08
+   "end": 31.08,
+   "words": [
+    {
+     "text": "A",
+     "start": 23.1,
+     "end": 23.16
+    },
+    {
+     "text": "strong",
+     "start": 23.16,
+     "end": 23.49
+    },
+    {
+     "text": "start",
+     "start": 23.49,
+     "end": 23.85
+    },
+    {
+     "text": "names",
+     "start": 23.85,
+     "end": 24.33
+    },
+    {
+     "text": "who",
+     "start": 24.36,
+     "end": 24.6
+    },
+    {
+     "text": "is",
+     "start": 24.6,
+     "end": 24.72
+    },
+    {
+     "text": "affected,",
+     "start": 24.72,
+     "end": 25.44
+    },
+    {
+     "text": "where",
+     "start": 25.5,
+     "end": 25.83
+    },
+    {
+     "text": "it",
+     "start": 25.83,
+     "end": 25.92
+    },
+    {
+     "text": "happens,",
+     "start": 25.92,
+     "end": 26.49
+    },
+    {
+     "text": "and",
+     "start": 26.49,
+     "end": 26.67
+    },
+    {
+     "text": "why.",
+     "start": 26.67,
+     "end": 27.18
+    },
+    {
+     "text": "One",
+     "start": 27.51,
+     "end": 27.81
+    },
+    {
+     "text": "clear",
+     "start": 27.81,
+     "end": 28.17
+    },
+    {
+     "text": "sentence",
+     "start": 28.17,
+     "end": 28.68
+    },
+    {
+     "text": "helps",
+     "start": 28.68,
+     "end": 28.95
+    },
+    {
+     "text": "the",
+     "start": 28.95,
+     "end": 29.04
+    },
+    {
+     "text": "whole",
+     "start": 29.04,
+     "end": 29.37
+    },
+    {
+     "text": "team",
+     "start": 29.37,
+     "end": 29.73
+    },
+    {
+     "text": "plan",
+     "start": 29.76,
+     "end": 30.09
+    },
+    {
+     "text": "the",
+     "start": 30.09,
+     "end": 30.18
+    },
+    {
+     "text": "same",
+     "start": 30.18,
+     "end": 30.57
+    },
+    {
+     "text": "fix.",
+     "start": 30.57,
+     "end": 31.05
+    }
+   ]
   }
- ]
+ ],
+ "wordTimingMethod": "forced alignment of approved audio to exact script (grammar-constrained Vosk en-us-0.22-lgraph + small-en-us-0.15); measured, not interpolated; audio not re-recorded"
 }

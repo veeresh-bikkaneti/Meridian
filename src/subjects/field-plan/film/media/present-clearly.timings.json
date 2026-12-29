@@ -3,22 +3,429 @@
  "voice": "natural US male narrator (locked)",
  "accent": "us",
  "duration": 30.88,
- "timingMethod": "block-measured",
+ "timingMethod": "block-measured+word-forced-alignment",
  "blocks": [
   {
    "text": "Noah's team presents their pretend plan to a friendly panel, and storyteller June helps them open with a muddy shoe and a simple chart. They speak slowly, use plain words, and end by asking for help planting.",
    "start": 0.0,
-   "end": 13.72
+   "end": 13.72,
+   "words": [
+    {
+     "text": "Noah's",
+     "start": 0.06,
+     "end": 0.42
+    },
+    {
+     "text": "team",
+     "start": 0.42,
+     "end": 0.75
+    },
+    {
+     "text": "presents",
+     "start": 0.78,
+     "end": 1.17
+    },
+    {
+     "text": "their",
+     "start": 1.17,
+     "end": 1.38
+    },
+    {
+     "text": "pretend",
+     "start": 1.38,
+     "end": 1.83
+    },
+    {
+     "text": "plan",
+     "start": 1.83,
+     "end": 2.25
+    },
+    {
+     "text": "to",
+     "start": 2.25,
+     "end": 2.46
+    },
+    {
+     "text": "a",
+     "start": 2.46,
+     "end": 2.61
+    },
+    {
+     "text": "friendly",
+     "start": 2.64,
+     "end": 3.03
+    },
+    {
+     "text": "panel,",
+     "start": 3.03,
+     "end": 3.45
+    },
+    {
+     "text": "and",
+     "start": 3.78,
+     "end": 4.14
+    },
+    {
+     "text": "storyteller",
+     "start": 4.14,
+     "end": 4.74
+    },
+    {
+     "text": "June",
+     "start": 4.74,
+     "end": 5.19
+    },
+    {
+     "text": "helps",
+     "start": 5.19,
+     "end": 5.43
+    },
+    {
+     "text": "them",
+     "start": 5.43,
+     "end": 5.61
+    },
+    {
+     "text": "open",
+     "start": 5.64,
+     "end": 6.0
+    },
+    {
+     "text": "with",
+     "start": 6.0,
+     "end": 6.15
+    },
+    {
+     "text": "a",
+     "start": 6.15,
+     "end": 6.27
+    },
+    {
+     "text": "muddy",
+     "start": 6.27,
+     "end": 6.75
+    },
+    {
+     "text": "shoe",
+     "start": 6.75,
+     "end": 7.23
+    },
+    {
+     "text": "and",
+     "start": 7.23,
+     "end": 7.35
+    },
+    {
+     "text": "a",
+     "start": 7.35,
+     "end": 7.44
+    },
+    {
+     "text": "simple",
+     "start": 7.47,
+     "end": 7.83
+    },
+    {
+     "text": "chart.",
+     "start": 7.83,
+     "end": 8.22
+    },
+    {
+     "text": "They",
+     "start": 8.64,
+     "end": 8.79
+    },
+    {
+     "text": "speak",
+     "start": 8.79,
+     "end": 9.06
+    },
+    {
+     "text": "slowly,",
+     "start": 9.06,
+     "end": 9.78
+    },
+    {
+     "text": "use",
+     "start": 9.84,
+     "end": 10.08
+    },
+    {
+     "text": "plain",
+     "start": 10.08,
+     "end": 10.5
+    },
+    {
+     "text": "words,",
+     "start": 10.5,
+     "end": 10.98
+    },
+    {
+     "text": "and",
+     "start": 11.25,
+     "end": 11.58
+    },
+    {
+     "text": "end",
+     "start": 11.61,
+     "end": 12.0
+    },
+    {
+     "text": "by",
+     "start": 12.0,
+     "end": 12.33
+    },
+    {
+     "text": "asking",
+     "start": 12.33,
+     "end": 12.69
+    },
+    {
+     "text": "for",
+     "start": 12.69,
+     "end": 12.81
+    },
+    {
+     "text": "help",
+     "start": 12.81,
+     "end": 13.05
+    },
+    {
+     "text": "planting.",
+     "start": 13.05,
+     "end": 13.62
+    }
+   ]
   },
   {
    "text": "June shows a cluttered chart, then a clean one with three big bars. The team reads the clean chart in seconds.",
    "start": 14.12,
-   "end": 21.36
+   "end": 21.36,
+   "words": [
+    {
+     "text": "June",
+     "start": 14.18,
+     "end": 14.54
+    },
+    {
+     "text": "shows",
+     "start": 14.54,
+     "end": 14.9
+    },
+    {
+     "text": "a",
+     "start": 14.9,
+     "end": 15.05
+    },
+    {
+     "text": "cluttered",
+     "start": 15.05,
+     "end": 15.59
+    },
+    {
+     "text": "chart,",
+     "start": 15.59,
+     "end": 16.04
+    },
+    {
+     "text": "then",
+     "start": 16.07,
+     "end": 16.28
+    },
+    {
+     "text": "a",
+     "start": 16.28,
+     "end": 16.43
+    },
+    {
+     "text": "clean",
+     "start": 16.46,
+     "end": 16.85
+    },
+    {
+     "text": "one",
+     "start": 16.85,
+     "end": 17.09
+    },
+    {
+     "text": "with",
+     "start": 17.09,
+     "end": 17.3
+    },
+    {
+     "text": "three",
+     "start": 17.3,
+     "end": 17.66
+    },
+    {
+     "text": "big",
+     "start": 17.66,
+     "end": 17.96
+    },
+    {
+     "text": "bars.",
+     "start": 17.96,
+     "end": 18.47
+    },
+    {
+     "text": "The",
+     "start": 18.8,
+     "end": 18.92
+    },
+    {
+     "text": "team",
+     "start": 18.92,
+     "end": 19.19
+    },
+    {
+     "text": "reads",
+     "start": 19.19,
+     "end": 19.49
+    },
+    {
+     "text": "the",
+     "start": 19.49,
+     "end": 19.7
+    },
+    {
+     "text": "clean",
+     "start": 19.73,
+     "end": 20.06
+    },
+    {
+     "text": "chart",
+     "start": 20.06,
+     "end": 20.39
+    },
+    {
+     "text": "in",
+     "start": 20.39,
+     "end": 20.48
+    },
+    {
+     "text": "seconds.",
+     "start": 20.48,
+     "end": 21.23
+    }
+   ]
   },
   {
    "text": "Clear presenting starts strong, uses plain words and a helpful visual, and ends with a clear ask. Steady pace helps everyone follow.",
    "start": 21.76,
-   "end": 30.88
+   "end": 30.88,
+   "words": [
+    {
+     "text": "Clear",
+     "start": 21.82,
+     "end": 22.09
+    },
+    {
+     "text": "presenting",
+     "start": 22.09,
+     "end": 22.72
+    },
+    {
+     "text": "starts",
+     "start": 22.72,
+     "end": 23.14
+    },
+    {
+     "text": "strong,",
+     "start": 23.14,
+     "end": 23.68
+    },
+    {
+     "text": "uses",
+     "start": 23.77,
+     "end": 24.22
+    },
+    {
+     "text": "plain",
+     "start": 24.22,
+     "end": 24.67
+    },
+    {
+     "text": "words",
+     "start": 24.67,
+     "end": 25.18
+    },
+    {
+     "text": "and",
+     "start": 25.18,
+     "end": 25.3
+    },
+    {
+     "text": "a",
+     "start": 25.3,
+     "end": 25.36
+    },
+    {
+     "text": "helpful",
+     "start": 25.39,
+     "end": 25.78
+    },
+    {
+     "text": "visual,",
+     "start": 25.78,
+     "end": 26.29
+    },
+    {
+     "text": "and",
+     "start": 26.56,
+     "end": 26.74
+    },
+    {
+     "text": "ends",
+     "start": 26.74,
+     "end": 27.01
+    },
+    {
+     "text": "with",
+     "start": 27.01,
+     "end": 27.16
+    },
+    {
+     "text": "a",
+     "start": 27.16,
+     "end": 27.25
+    },
+    {
+     "text": "clear",
+     "start": 27.25,
+     "end": 27.73
+    },
+    {
+     "text": "ask.",
+     "start": 27.73,
+     "end": 28.24
+    },
+    {
+     "text": "Steady",
+     "start": 28.51,
+     "end": 29.05
+    },
+    {
+     "text": "pace",
+     "start": 29.05,
+     "end": 29.41
+    },
+    {
+     "text": "helps",
+     "start": 29.41,
+     "end": 29.71
+    },
+    {
+     "text": "everyone",
+     "start": 29.83,
+     "end": 30.37
+    },
+    {
+     "text": "follow.",
+     "start": 30.37,
+     "end": 30.82
+    }
+   ]
   }
- ]
+ ],
+ "wordTimingMethod": "forced alignment of approved audio to exact script (grammar-constrained Vosk small-en-us-0.15); measured, not interpolated; audio not re-recorded"
 }

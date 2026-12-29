@@ -3,22 +3,374 @@
  "voice": "natural US male narrator (locked)",
  "accent": "us",
  "duration": 30.04,
- "timingMethod": "block-measured",
+ "timingMethod": "block-measured+word-forced-alignment",
  "blocks": [
   {
-   "text": "Aisha's team practices a pretend presentation to judges, with Coach Mara helping each member take a clear part. One opens, one shows evidence, one explains the plan, and one closes \u2014 everyone speaks.",
+   "text": "Aisha's team practices a pretend presentation to judges, with Coach Mara helping each member take a clear part. One opens, one shows evidence, one explains the plan, and one closes — everyone speaks.",
    "start": 0.0,
-   "end": 13.4
+   "end": 13.4,
+   "words": [
+    {
+     "text": "Aisha's",
+     "start": 0.0,
+     "end": 0.419
+    },
+    {
+     "text": "team",
+     "start": 0.48,
+     "end": 0.75
+    },
+    {
+     "text": "practices",
+     "start": 0.75,
+     "end": 1.38
+    },
+    {
+     "text": "a",
+     "start": 1.38,
+     "end": 1.53
+    },
+    {
+     "text": "pretend",
+     "start": 1.62,
+     "end": 2.13
+    },
+    {
+     "text": "presentation",
+     "start": 2.16,
+     "end": 2.82
+    },
+    {
+     "text": "to",
+     "start": 2.82,
+     "end": 2.94
+    },
+    {
+     "text": "judges,",
+     "start": 2.94,
+     "end": 3.51
+    },
+    {
+     "text": "with",
+     "start": 3.54,
+     "end": 3.87
+    },
+    {
+     "text": "Coach",
+     "start": 3.93,
+     "end": 4.23
+    },
+    {
+     "text": "Mara",
+     "start": 4.23,
+     "end": 4.71
+    },
+    {
+     "text": "helping",
+     "start": 4.74,
+     "end": 5.1
+    },
+    {
+     "text": "each",
+     "start": 5.13,
+     "end": 5.37
+    },
+    {
+     "text": "member",
+     "start": 5.37,
+     "end": 5.7
+    },
+    {
+     "text": "take",
+     "start": 5.7,
+     "end": 5.91
+    },
+    {
+     "text": "a",
+     "start": 5.91,
+     "end": 5.97
+    },
+    {
+     "text": "clear",
+     "start": 5.97,
+     "end": 6.51
+    },
+    {
+     "text": "part.",
+     "start": 6.51,
+     "end": 6.87
+    },
+    {
+     "text": "One",
+     "start": 7.2,
+     "end": 7.5
+    },
+    {
+     "text": "opens,",
+     "start": 7.5,
+     "end": 8.13
+    },
+    {
+     "text": "one",
+     "start": 8.19,
+     "end": 8.37
+    },
+    {
+     "text": "shows",
+     "start": 8.37,
+     "end": 8.67
+    },
+    {
+     "text": "evidence,",
+     "start": 8.67,
+     "end": 9.39
+    },
+    {
+     "text": "one",
+     "start": 9.42,
+     "end": 9.78
+    },
+    {
+     "text": "explains",
+     "start": 9.81,
+     "end": 10.23
+    },
+    {
+     "text": "the",
+     "start": 10.23,
+     "end": 10.32
+    },
+    {
+     "text": "plan,",
+     "start": 10.32,
+     "end": 10.77
+    },
+    {
+     "text": "and",
+     "start": 10.77,
+     "end": 11.01
+    },
+    {
+     "text": "one",
+     "start": 11.04,
+     "end": 11.28
+    },
+    {
+     "text": "closes",
+     "start": 11.28,
+     "end": 11.94
+    },
+    {
+     "text": "everyone",
+     "start": 12.18,
+     "end": 12.78
+    },
+    {
+     "text": "speaks.",
+     "start": 12.78,
+     "end": 13.32
+    }
+   ]
   },
   {
    "text": "Coach Mara holds up signpost cards: first, next, finally. Each speaker hands off by naming the next person and their part.",
    "start": 13.8,
-   "end": 22.28
+   "end": 22.28,
+   "words": [
+    {
+     "text": "Coach",
+     "start": 13.83,
+     "end": 14.07
+    },
+    {
+     "text": "Mara",
+     "start": 14.07,
+     "end": 14.49
+    },
+    {
+     "text": "holds",
+     "start": 14.49,
+     "end": 14.76
+    },
+    {
+     "text": "up",
+     "start": 14.76,
+     "end": 14.97
+    },
+    {
+     "text": "signpost",
+     "start": 14.97,
+     "end": 15.63
+    },
+    {
+     "text": "cards:",
+     "start": 15.63,
+     "end": 16.11
+    },
+    {
+     "text": "first,",
+     "start": 16.17,
+     "end": 16.8
+    },
+    {
+     "text": "next,",
+     "start": 16.86,
+     "end": 17.43
+    },
+    {
+     "text": "finally.",
+     "start": 17.46,
+     "end": 18.03
+    },
+    {
+     "text": "Each",
+     "start": 18.48,
+     "end": 18.72
+    },
+    {
+     "text": "speaker",
+     "start": 18.72,
+     "end": 19.11
+    },
+    {
+     "text": "hands",
+     "start": 19.11,
+     "end": 19.5
+    },
+    {
+     "text": "off",
+     "start": 19.5,
+     "end": 19.74
+    },
+    {
+     "text": "by",
+     "start": 19.74,
+     "end": 19.92
+    },
+    {
+     "text": "naming",
+     "start": 19.92,
+     "end": 20.43
+    },
+    {
+     "text": "the",
+     "start": 20.43,
+     "end": 20.52
+    },
+    {
+     "text": "next",
+     "start": 20.52,
+     "end": 20.85
+    },
+    {
+     "text": "person",
+     "start": 20.85,
+     "end": 21.39
+    },
+    {
+     "text": "and",
+     "start": 21.39,
+     "end": 21.6
+    },
+    {
+     "text": "their",
+     "start": 21.6,
+     "end": 21.81
+    },
+    {
+     "text": "part.",
+     "start": 21.81,
+     "end": 22.2
+    }
+   ]
   },
   {
    "text": "Clear roles and smooth handoffs let every member speak. Signposts help listeners follow one shared plan.",
    "start": 22.68,
-   "end": 30.04
+   "end": 30.04,
+   "words": [
+    {
+     "text": "Clear",
+     "start": 22.74,
+     "end": 23.04
+    },
+    {
+     "text": "roles",
+     "start": 23.04,
+     "end": 23.55
+    },
+    {
+     "text": "and",
+     "start": 23.55,
+     "end": 23.82
+    },
+    {
+     "text": "smooth",
+     "start": 23.82,
+     "end": 24.27
+    },
+    {
+     "text": "handoffs",
+     "start": 24.27,
+     "end": 24.93
+    },
+    {
+     "text": "let",
+     "start": 24.93,
+     "end": 25.17
+    },
+    {
+     "text": "every",
+     "start": 25.26,
+     "end": 25.68
+    },
+    {
+     "text": "member",
+     "start": 25.68,
+     "end": 25.98
+    },
+    {
+     "text": "speak.",
+     "start": 25.98,
+     "end": 26.43
+    },
+    {
+     "text": "Signposts",
+     "start": 26.79,
+     "end": 27.57
+    },
+    {
+     "text": "help",
+     "start": 27.57,
+     "end": 27.78
+    },
+    {
+     "text": "listeners",
+     "start": 27.78,
+     "end": 28.17
+    },
+    {
+     "text": "follow",
+     "start": 28.17,
+     "end": 28.53
+    },
+    {
+     "text": "one",
+     "start": 28.53,
+     "end": 28.98
+    },
+    {
+     "text": "shared",
+     "start": 28.98,
+     "end": 29.43
+    },
+    {
+     "text": "plan.",
+     "start": 29.43,
+     "end": 29.91
+    }
+   ]
   }
- ]
+ ],
+ "wordTimingMethod": "forced alignment of approved audio to exact script (grammar-constrained Vosk small-en-us-0.15); measured, not interpolated; audio not re-recorded"
 }

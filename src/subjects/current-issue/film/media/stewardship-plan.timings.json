@@ -3,22 +3,494 @@
  "voice": "natural US male narrator (locked)",
  "accent": "us",
  "duration": 33.32,
- "timingMethod": "block-measured",
+ "timingMethod": "block-measured+word-forced-alignment",
  "blocks": [
   {
    "text": "Nora spread a farm map on the table and marked the creek, the steep hill, and the flat fields. Farmer Jo helped her match each spot with a caring practice. Their plan had to protect soil and still grow enough food.",
    "start": 0.0,
-   "end": 13.28
+   "end": 13.28,
+   "words": [
+    {
+     "text": "Nora",
+     "start": 0.06,
+     "end": 0.45
+    },
+    {
+     "text": "spread",
+     "start": 0.45,
+     "end": 0.81
+    },
+    {
+     "text": "a",
+     "start": 0.81,
+     "end": 0.93
+    },
+    {
+     "text": "farm",
+     "start": 0.96,
+     "end": 1.32
+    },
+    {
+     "text": "map",
+     "start": 1.32,
+     "end": 1.59
+    },
+    {
+     "text": "on",
+     "start": 1.59,
+     "end": 1.71
+    },
+    {
+     "text": "the",
+     "start": 1.71,
+     "end": 1.77
+    },
+    {
+     "text": "table",
+     "start": 1.77,
+     "end": 2.19
+    },
+    {
+     "text": "and",
+     "start": 2.19,
+     "end": 2.37
+    },
+    {
+     "text": "marked",
+     "start": 2.43,
+     "end": 2.76
+    },
+    {
+     "text": "the",
+     "start": 2.76,
+     "end": 2.85
+    },
+    {
+     "text": "creek,",
+     "start": 2.85,
+     "end": 3.42
+    },
+    {
+     "text": "the",
+     "start": 3.48,
+     "end": 3.63
+    },
+    {
+     "text": "steep",
+     "start": 3.63,
+     "end": 3.96
+    },
+    {
+     "text": "hill,",
+     "start": 3.96,
+     "end": 4.38
+    },
+    {
+     "text": "and",
+     "start": 4.47,
+     "end": 4.62
+    },
+    {
+     "text": "the",
+     "start": 4.62,
+     "end": 4.77
+    },
+    {
+     "text": "flat",
+     "start": 4.8,
+     "end": 5.1
+    },
+    {
+     "text": "fields.",
+     "start": 5.1,
+     "end": 5.52
+    },
+    {
+     "text": "Farmer",
+     "start": 6.03,
+     "end": 6.36
+    },
+    {
+     "text": "Jo",
+     "start": 6.36,
+     "end": 6.72
+    },
+    {
+     "text": "helped",
+     "start": 6.75,
+     "end": 6.99
+    },
+    {
+     "text": "her",
+     "start": 6.99,
+     "end": 7.11
+    },
+    {
+     "text": "match",
+     "start": 7.11,
+     "end": 7.5
+    },
+    {
+     "text": "each",
+     "start": 7.53,
+     "end": 7.8
+    },
+    {
+     "text": "spot",
+     "start": 7.8,
+     "end": 8.19
+    },
+    {
+     "text": "with",
+     "start": 8.19,
+     "end": 8.37
+    },
+    {
+     "text": "a",
+     "start": 8.37,
+     "end": 8.49
+    },
+    {
+     "text": "caring",
+     "start": 8.49,
+     "end": 9.03
+    },
+    {
+     "text": "practice.",
+     "start": 9.03,
+     "end": 9.57
+    },
+    {
+     "text": "Their",
+     "start": 10.02,
+     "end": 10.17
+    },
+    {
+     "text": "plan",
+     "start": 10.17,
+     "end": 10.47
+    },
+    {
+     "text": "had",
+     "start": 10.47,
+     "end": 10.59
+    },
+    {
+     "text": "to",
+     "start": 10.59,
+     "end": 10.71
+    },
+    {
+     "text": "protect",
+     "start": 10.77,
+     "end": 11.19
+    },
+    {
+     "text": "soil",
+     "start": 11.19,
+     "end": 11.7
+    },
+    {
+     "text": "and",
+     "start": 11.7,
+     "end": 11.94
+    },
+    {
+     "text": "still",
+     "start": 11.97,
+     "end": 12.3
+    },
+    {
+     "text": "grow",
+     "start": 12.3,
+     "end": 12.54
+    },
+    {
+     "text": "enough",
+     "start": 12.54,
+     "end": 12.81
+    },
+    {
+     "text": "food.",
+     "start": 12.81,
+     "end": 13.2
+    }
+   ]
   },
   {
    "text": "Draw a simple map of a garden or schoolyard and mark sunny, shady, and wet spots. Match each spot with a plant or practice that fits it.",
    "start": 13.68,
-   "end": 23.2
+   "end": 23.2,
+   "words": [
+    {
+     "text": "Draw",
+     "start": 13.74,
+     "end": 14.13
+    },
+    {
+     "text": "a",
+     "start": 14.13,
+     "end": 14.25
+    },
+    {
+     "text": "simple",
+     "start": 14.28,
+     "end": 14.7
+    },
+    {
+     "text": "map",
+     "start": 14.7,
+     "end": 15.09
+    },
+    {
+     "text": "of",
+     "start": 15.09,
+     "end": 15.21
+    },
+    {
+     "text": "a",
+     "start": 15.21,
+     "end": 15.36
+    },
+    {
+     "text": "garden",
+     "start": 15.36,
+     "end": 15.9
+    },
+    {
+     "text": "or",
+     "start": 15.9,
+     "end": 15.99
+    },
+    {
+     "text": "schoolyard",
+     "start": 15.99,
+     "end": 16.71
+    },
+    {
+     "text": "and",
+     "start": 16.71,
+     "end": 16.89
+    },
+    {
+     "text": "mark",
+     "start": 16.92,
+     "end": 17.28
+    },
+    {
+     "text": "sunny,",
+     "start": 17.28,
+     "end": 17.91
+    },
+    {
+     "text": "shady,",
+     "start": 17.94,
+     "end": 18.54
+    },
+    {
+     "text": "and",
+     "start": 18.54,
+     "end": 18.69
+    },
+    {
+     "text": "wet",
+     "start": 18.72,
+     "end": 18.99
+    },
+    {
+     "text": "spots.",
+     "start": 18.99,
+     "end": 19.47
+    },
+    {
+     "text": "Match",
+     "start": 19.83,
+     "end": 20.19
+    },
+    {
+     "text": "each",
+     "start": 20.22,
+     "end": 20.49
+    },
+    {
+     "text": "spot",
+     "start": 20.49,
+     "end": 20.88
+    },
+    {
+     "text": "with",
+     "start": 20.88,
+     "end": 21.03
+    },
+    {
+     "text": "a",
+     "start": 21.03,
+     "end": 21.12
+    },
+    {
+     "text": "plant",
+     "start": 21.21,
+     "end": 21.69
+    },
+    {
+     "text": "or",
+     "start": 21.69,
+     "end": 21.84
+    },
+    {
+     "text": "practice",
+     "start": 21.87,
+     "end": 22.41
+    },
+    {
+     "text": "that",
+     "start": 22.41,
+     "end": 22.59
+    },
+    {
+     "text": "fits",
+     "start": 22.59,
+     "end": 22.89
+    },
+    {
+     "text": "it.",
+     "start": 22.89,
+     "end": 23.1
+    }
+   ]
   },
   {
    "text": "A stewardship plan starts with goals and a map, then matches practices to each place. Checking results helps the farmer adjust the plan over time.",
    "start": 23.6,
-   "end": 33.32
+   "end": 33.32,
+   "words": [
+    {
+     "text": "A",
+     "start": 23.66,
+     "end": 23.72
+    },
+    {
+     "text": "stewardship",
+     "start": 23.72,
+     "end": 24.32
+    },
+    {
+     "text": "plan",
+     "start": 24.32,
+     "end": 24.83
+    },
+    {
+     "text": "starts",
+     "start": 24.86,
+     "end": 25.28
+    },
+    {
+     "text": "with",
+     "start": 25.28,
+     "end": 25.49
+    },
+    {
+     "text": "goals",
+     "start": 25.49,
+     "end": 26.09
+    },
+    {
+     "text": "and",
+     "start": 26.09,
+     "end": 26.21
+    },
+    {
+     "text": "a",
+     "start": 26.21,
+     "end": 26.24
+    },
+    {
+     "text": "map,",
+     "start": 26.24,
+     "end": 26.78
+    },
+    {
+     "text": "then",
+     "start": 26.9,
+     "end": 27.38
+    },
+    {
+     "text": "matches",
+     "start": 27.41,
+     "end": 27.92
+    },
+    {
+     "text": "practices",
+     "start": 27.92,
+     "end": 28.58
+    },
+    {
+     "text": "to",
+     "start": 28.58,
+     "end": 28.7
+    },
+    {
+     "text": "each",
+     "start": 28.7,
+     "end": 28.91
+    },
+    {
+     "text": "place.",
+     "start": 28.91,
+     "end": 29.36
+    },
+    {
+     "text": "Checking",
+     "start": 29.87,
+     "end": 30.23
+    },
+    {
+     "text": "results",
+     "start": 30.23,
+     "end": 30.89
+    },
+    {
+     "text": "helps",
+     "start": 30.92,
+     "end": 31.22
+    },
+    {
+     "text": "the",
+     "start": 31.22,
+     "end": 31.28
+    },
+    {
+     "text": "farmer",
+     "start": 31.28,
+     "end": 31.73
+    },
+    {
+     "text": "adjust",
+     "start": 31.73,
+     "end": 32.21
+    },
+    {
+     "text": "the",
+     "start": 32.21,
+     "end": 32.3
+    },
+    {
+     "text": "plan",
+     "start": 32.3,
+     "end": 32.63
+    },
+    {
+     "text": "over",
+     "start": 32.63,
+     "end": 32.81
+    },
+    {
+     "text": "time.",
+     "start": 32.81,
+     "end": 33.23
+    }
+   ]
   }
- ]
+ ],
+ "wordTimingMethod": "forced alignment of approved audio to exact script (grammar-constrained Vosk small-en-us-0.15); measured, not interpolated; audio not re-recorded"
 }
