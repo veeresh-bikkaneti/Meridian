@@ -4,7 +4,7 @@ import { PageShell } from "@/components/ui/page-shell";
 import { isEnabled, loadFlags } from "@/lib/flags";
 
 const KanbanView = lazy(() =>
-  import("@/build-board/live/board-view").then((m) => ({ default: m.LiveBoard })),
+  import("@/build-board/one-board/one-board-view").then((m) => ({ default: m.OneBoard })),
 );
 
 /**
@@ -69,7 +69,7 @@ function KanbanPage() {
         fallback={
           <div data-testid="kanban-skeleton" aria-busy="true">
             <h1>Build board</h1>
-            <p role="status">Loading the build board…</p>
+            <p role="status">Loading the project management board…</p>
             <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((col) => (
                 <div key={col} className="rounded-2xl border border-line p-3">

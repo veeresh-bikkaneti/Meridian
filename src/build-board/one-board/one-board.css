@@ -1,0 +1,28 @@
+/* One board: prod parchment tokens, transform/opacity entrance only. */
+.ob { max-width: 72rem; margin: 0 auto; padding: 1rem; }
+.ob-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: start; }
+.ob-head button, .ob-counts button { min-height: 44px; padding: 0.5rem 1rem; border-radius: 999px; }
+.ob-head button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+.ob-fresh { opacity: 0.85; }
+.ob-hero { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; }
+.ob-donut { width: 160px; height: 160px; transform: rotate(-90deg); }
+.ob-donut text { transform: rotate(90deg); transform-origin: 64px 64px; }
+.ob-ring-bg { fill: none; stroke: #e5ddc8; stroke-width: 14; }
+.ob-ring { fill: none; stroke: #33503f; stroke-width: 14; stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s ease-out; }
+.ob-pct { font-size: 30px; font-weight: 700; fill: currentColor; }
+.ob-pct-sub { font-size: 12px; fill: currentColor; }
+.ob-counts { display: flex; gap: 1rem; flex-wrap: wrap; list-style: none; padding: 0; }
+.ob-cards { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.ob-card { border: 1px solid #d8cfb4; border-radius: 24px; background: #fdfbf3; color: #33302a;
+  animation: ob-in 0.6s ease-out both; }
+.ob-card-btn { width: 100%; min-height: 44px; text-align: left; background: none; border: 0;
+  padding: 1rem; display: grid; gap: 0.25rem; cursor: pointer; color: inherit; }
+.ob-meta { opacity: 0.8; font-size: 0.9em; }
+.ob-detail { padding: 0 1rem 1rem; }
+.ob-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@keyframes ob-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ob-card { animation: none; }
+  .ob-ring { transition: none; }
+}
