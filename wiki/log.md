@@ -244,3 +244,8 @@ Rock media ticket: texture-feel insert replaced with Pixar-style 3D HD
 formation-horizons-card-loop-cut1 removed (zero references); builder
 ffprobe/captions/wiring verified, shipped dark on #975, manifest
 pending panel + owner eye/ear. (source: raw/envirothon-soil/soil-beta-snapshot.md)
+
+Texture-feel re-voice 2026-12-28: natural US narration voiceover
+(adult woman + young voice, unhurried), film retimed 27.5s, captions
+word-for-word; mouths are not lip-synced — narration plays over the
+action. Preview only, dark, manifest pending owner ear. (FW-11.1)

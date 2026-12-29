@@ -21,15 +21,15 @@ export const PILOT_SEGMENT = {
 } as const;
 
 /** Texture-feel insert lines — must match the shipped WebVTT word
- * for word. 20s Pixar-style 3D HD insert (1280x720, rock media
+ * for word. 28s Pixar-style 3D HD insert, natural US narration voiceover (mouths not lip-synced; narration over action) (1280x720, rock media
  * ticket 2026-12-28) + 4s HD card loop, labelled a preview;
  * the full 75-90s film stays pending. */
 export const TEXTURE_SEGMENT_LINES = [
   { speaker: "CHILD", text: "Can your fingers read soil like a book?" },
-  { speaker: "EXPERT", text: "They can. Soil is a mix of sand, silt, and clay. Sand feels gritty. Silt feels smooth, like flour. Clay sticks." },
-  { speaker: "EXPERT", text: "Wet a pinch. Roll a ball. Squeeze a ribbon between thumb and finger. A longer ribbon means more clay." },
-  { speaker: "CHILD", text: "This one ribbons and ribbons — lots of clay?" },
-  { speaker: "EXPERT", text: "Exactly. Then the triangle plots your mix." },
+  { speaker: "EXPERT", text: "They can. Sand feels gritty, silt smooth like flour, and clay sticks." },
+  { speaker: "EXPERT", text: "Wet a pinch, roll a ball, squeeze a ribbon. Longer ribbon, more clay." },
+  { speaker: "CHILD", text: "It ribbons and ribbons — lots of clay?" },
+  { speaker: "EXPERT", text: "Exactly. The triangle plots your mix." },
   { speaker: "CHILD", text: "Half sand, some silt, some clay — sandy clay loam!" },
   { speaker: "EXPERT", text: "Your fingers just read the soil." },
 ] as const;
@@ -39,15 +39,15 @@ export const TEXTURE_SEGMENT = {
   filmSrc: "/media/soil/texture-feel-insert-cut2.mp4",
   cardLoopSrc: "/media/soil/texture-feel-card-loop-cut2.mp4",
   captionsSrc: "/media/soil/texture-feel-insert-cut2.vtt",
-  seconds: 20,
+  seconds: 28,
 } as const;
 export const TEXTURE_CHAPTERS = [
   { label: "Wonder", startSeconds: 0 },
-  { label: "Discover", startSeconds: 7 },
-  { label: "Try It", startSeconds: 13 },
+  { label: "Discover", startSeconds: 9 },
+  { label: "Try It", startSeconds: 17 },
 ] as const;
 export const TEXTURE_PAUSES = [
-  { label: "Predict which pinch ribbons longest", atSeconds: 11 },
+  { label: "Predict which pinch ribbons longest", atSeconds: 14 },
 ] as const;
 
 export type SoilFilmPreview = {
