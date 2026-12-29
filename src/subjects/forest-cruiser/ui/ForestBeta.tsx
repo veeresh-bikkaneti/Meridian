@@ -190,7 +190,15 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         {FOREST_LESSON_MEDIA[lesson.topicId] ? (<>
           {FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc ? (<>
             <p>Preview film with recorded narration (one US female voice matching Ranger Fern), captions and word timings; panel + owner eye/ear still pending.</p>
-            <video controls preload="none" poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} src={FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc} width={640} height={360} aria-label="Watch the lesson film preview"><track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.captionsSrc} srcLang="en" label="English" default /></video>
+            <video controls preload="none" poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} src={FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc} width={640} height={360} aria-label="Watch the lesson film preview"
+              onPlay={(e) => { const v = e.currentTarget; claimRef.current?.release(); claimRef.current = claimVoice("forest-film", () => v.pause(), { userInitiated: true }); }}>
+              <track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.captionsSrc} srcLang="en" label="English" default /></video>
+            {FOREST_LESSON_MEDIA[lesson.topicId]!.cardLoopSrc && (
+              <video className="forest-card-loop" src={FOREST_LESSON_MEDIA[lesson.topicId]!.cardLoopSrc}
+                poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} width={480} height={270}
+                muted loop playsInline autoPlay={!reduced} preload="none"
+                aria-label="Maya and Ranger Fern explore the forest layers" />
+            )}
             <img src={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} alt="Maya and Ranger Fern look up through the forest layers toward a bird nest" width={640} height={360} loading="lazy" />
           </>) : (
             <p>The film is not produced yet, so there is no film player to fake. The recorded narration below is ready to listen and read along; when the film lands it will carry default captions, chapters and pause-and-try moments.</p>
@@ -198,6 +206,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           <p>Listen and read along — the spoken word lights up. Pause, resume, change speed, or tap a word to jump there.</p>
           <NarrationReadAlong
             key={lesson.topicId}
+            topicId={lesson.topicId}
             src={FOREST_LESSON_MEDIA[lesson.topicId]!.narrationSrc}
             blocks={FOREST_LESSON_MEDIA[lesson.topicId]!.transcript}
           />

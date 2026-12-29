@@ -10,53 +10,53 @@
    "words": [
     {
      "text": "Counting",
-     "start": 0,
-     "end": 0.502
+     "start": 0.0,
+     "end": 0.66
     },
     {
      "text": "every",
-     "start": 0.502,
-     "end": 0.815
+     "start": 0.66,
+     "end": 1.0
     },
     {
      "text": "tree",
-     "start": 0.815,
-     "end": 1.066
+     "start": 1.0,
+     "end": 1.28
     },
     {
      "text": "in",
-     "start": 1.066,
-     "end": 1.191
+     "start": 1.28,
+     "end": 1.48
     },
     {
      "text": "a",
-     "start": 1.191,
-     "end": 1.254
+     "start": 1.48,
+     "end": 1.58
     },
     {
      "text": "whole",
-     "start": 1.254,
-     "end": 1.567
+     "start": 1.58,
+     "end": 1.84
     },
     {
      "text": "forest",
-     "start": 1.567,
-     "end": 1.943
+     "start": 1.84,
+     "end": 2.1
     },
     {
      "text": "would",
-     "start": 1.943,
-     "end": 2.257
+     "start": 2.1,
+     "end": 2.34
     },
     {
      "text": "take",
-     "start": 2.257,
-     "end": 2.508
+     "start": 2.34,
+     "end": 2.58
     },
     {
      "text": "forever.",
-     "start": 2.508,
-     "end": 3.009
+     "start": 2.58,
+     "end": 3.18
     }
    ]
   },
@@ -67,38 +67,38 @@
    "words": [
     {
      "text": "Ranger",
-     "start": 3.359,
-     "end": 3.844
+     "start": 3.82,
+     "end": 3.82
     },
     {
      "text": "Fern",
-     "start": 3.844,
-     "end": 4.167
+     "start": 4.1,
+     "end": 4.44
     },
     {
      "text": "marks",
-     "start": 4.167,
-     "end": 4.571
+     "start": 4.44,
+     "end": 4.8
     },
     {
      "text": "one",
-     "start": 4.571,
-     "end": 4.813
+     "start": 4.8,
+     "end": 5.14
     },
     {
      "text": "small",
-     "start": 4.813,
-     "end": 5.217
+     "start": 5.14,
+     "end": 5.38
     },
     {
      "text": "plot",
-     "start": 5.217,
-     "end": 5.541
+     "start": 5.38,
+     "end": 5.64
     },
     {
      "text": "instead.",
-     "start": 5.541,
-     "end": 6.187
+     "start": 5.64,
+     "end": 6.36
     }
    ]
   },
@@ -109,43 +109,43 @@
    "words": [
     {
      "text": "Trees",
-     "start": 6.537,
-     "end": 6.89
+     "start": 7.04,
+     "end": 7.04
     },
     {
      "text": "planted",
-     "start": 6.89,
-     "end": 7.384
+     "start": 7.04,
+     "end": 7.36
     },
     {
      "text": "in",
-     "start": 7.384,
-     "end": 7.526
+     "start": 7.36,
+     "end": 7.64
     },
     {
      "text": "rows",
-     "start": 7.526,
-     "end": 7.808
+     "start": 7.64,
+     "end": 8.0
     },
     {
      "text": "have",
-     "start": 7.808,
-     "end": 8.091
+     "start": 8.0,
+     "end": 8.5
     },
     {
      "text": "spacing",
-     "start": 8.091,
-     "end": 8.585
+     "start": 8.5,
+     "end": 8.8
     },
     {
      "text": "between",
-     "start": 8.585,
-     "end": 9.079
+     "start": 8.8,
+     "end": 9.18
     },
     {
      "text": "them.",
-     "start": 9.079,
-     "end": 9.432
+     "start": 9.18,
+     "end": 9.72
     }
    ]
   },
@@ -156,83 +156,83 @@
    "words": [
     {
      "text": "If",
-     "start": 9.782,
-     "end": 9.943
+     "start": 9.92,
+     "end": 10.16
     },
     {
      "text": "trees",
-     "start": 9.943,
-     "end": 10.346
+     "start": 10.16,
+     "end": 10.46
     },
     {
      "text": "stand",
-     "start": 10.346,
-     "end": 10.748
+     "start": 10.46,
+     "end": 10.68
     },
     {
      "text": "10",
-     "start": 10.748,
-     "end": 10.909
+     "start": 10.68,
+     "end": 11.06
     },
     {
      "text": "feet",
-     "start": 10.909,
-     "end": 11.231
+     "start": 11.06,
+     "end": 11.26
     },
     {
      "text": "apart",
-     "start": 11.231,
-     "end": 11.633
+     "start": 11.26,
+     "end": 11.64
     },
     {
      "text": "in",
-     "start": 11.633,
-     "end": 11.794
+     "start": 11.64,
+     "end": 11.88
     },
     {
      "text": "a",
-     "start": 11.794,
-     "end": 11.875
+     "start": 11.88,
+     "end": 11.96
     },
     {
      "text": "square",
-     "start": 11.875,
-     "end": 12.358
+     "start": 11.96,
+     "end": 12.18
     },
     {
      "text": "pattern,",
-     "start": 12.358,
-     "end": 13.002
+     "start": 12.18,
+     "end": 12.68
     },
     {
      "text": "each",
-     "start": 13.002,
-     "end": 13.324
+     "start": 13.08,
+     "end": 13.34
     },
     {
      "text": "tree",
-     "start": 13.324,
-     "end": 13.645
+     "start": 13.34,
+     "end": 13.54
     },
     {
      "text": "has",
-     "start": 13.645,
-     "end": 13.887
+     "start": 13.54,
+     "end": 13.8
     },
     {
      "text": "100",
-     "start": 13.887,
-     "end": 14.128
+     "start": 13.8,
+     "end": 14.2
     },
     {
      "text": "square",
-     "start": 14.128,
-     "end": 14.611
+     "start": 14.2,
+     "end": 14.68
     },
     {
      "text": "feet.",
-     "start": 14.611,
-     "end": 15.014
+     "start": 14.68,
+     "end": 15.08
     }
    ]
   },
@@ -243,83 +243,83 @@
    "words": [
     {
      "text": "One",
-     "start": 15.364,
-     "end": 15.752
+     "start": 15.6,
+     "end": 15.82
     },
     {
      "text": "acre",
-     "start": 15.752,
-     "end": 16.27
+     "start": 15.82,
+     "end": 16.08
     },
     {
      "text": "holds",
-     "start": 16.27,
-     "end": 16.918
+     "start": 16.08,
+     "end": 16.62
     },
     {
      "text": "43,560",
-     "start": 16.918,
-     "end": 17.695
+     "start": 17.36,
+     "end": 18.28
     },
     {
      "text": "square",
-     "start": 17.695,
-     "end": 18.472
+     "start": 18.28,
+     "end": 18.98
     },
     {
      "text": "feet,",
-     "start": 18.472,
-     "end": 19.119
+     "start": 18.98,
+     "end": 19.42
     },
     {
      "text": "so",
-     "start": 19.119,
-     "end": 19.378
+     "start": 19.7,
+     "end": 19.92
     },
     {
      "text": "trees",
-     "start": 19.378,
-     "end": 20.026
+     "start": 19.92,
+     "end": 20.22
     },
     {
      "text": "per",
-     "start": 20.026,
-     "end": 20.414
+     "start": 20.22,
+     "end": 20.46
     },
     {
      "text": "acre",
-     "start": 20.414,
-     "end": 20.933
+     "start": 20.46,
+     "end": 20.8
     },
     {
      "text": "equals",
-     "start": 20.933,
-     "end": 21.71
+     "start": 20.8,
+     "end": 21.56
     },
     {
      "text": "43,560",
-     "start": 21.71,
-     "end": 22.487
+     "start": 22.28,
+     "end": 23.46
     },
     {
      "text": "divided",
-     "start": 22.487,
-     "end": 23.393
+     "start": 23.46,
+     "end": 24.34
     },
     {
      "text": "by",
-     "start": 23.393,
-     "end": 23.652
+     "start": 24.34,
+     "end": 24.74
     },
     {
      "text": "spacing",
-     "start": 23.652,
-     "end": 24.559
+     "start": 24.74,
+     "end": 25.1
     },
     {
      "text": "squared.",
-     "start": 24.559,
-     "end": 25.595
+     "start": 25.1,
+     "end": 25.64
     }
    ]
   },
@@ -330,103 +330,103 @@
    "words": [
     {
      "text": "Foresters",
-     "start": 25.945,
-     "end": 26.688
+     "start": 26.38,
+     "end": 26.56
     },
     {
      "text": "also",
-     "start": 26.688,
-     "end": 27.018
+     "start": 26.56,
+     "end": 27.02
     },
     {
      "text": "count",
-     "start": 27.018,
-     "end": 27.43
+     "start": 27.02,
+     "end": 27.3
     },
     {
      "text": "trees",
-     "start": 27.43,
-     "end": 27.843
+     "start": 27.3,
+     "end": 27.58
     },
     {
      "text": "in",
-     "start": 27.843,
-     "end": 28.008
+     "start": 27.58,
+     "end": 27.8
     },
     {
      "text": "a",
-     "start": 28.008,
-     "end": 28.09
+     "start": 27.8,
+     "end": 27.96
     },
     {
      "text": "sample",
-     "start": 28.09,
-     "end": 28.585
+     "start": 27.96,
+     "end": 28.08
     },
     {
      "text": "plot",
-     "start": 28.585,
-     "end": 28.915
+     "start": 28.08,
+     "end": 28.6
     },
     {
      "text": "and",
-     "start": 28.915,
-     "end": 29.163
+     "start": 28.6,
+     "end": 28.88
     },
     {
      "text": "expand:",
-     "start": 29.163,
-     "end": 29.741
+     "start": 28.88,
+     "end": 29.48
     },
     {
      "text": "a",
-     "start": 29.741,
-     "end": 29.823
+     "start": 30.1,
+     "end": 30.18
     },
     {
      "text": "tenth-acre",
-     "start": 29.823,
-     "end": 30.648
+     "start": 30.64,
+     "end": 30.64
     },
     {
      "text": "plot",
-     "start": 30.648,
-     "end": 30.978
+     "start": 30.64,
+     "end": 31.0
     },
     {
      "text": "count",
-     "start": 30.978,
-     "end": 31.391
+     "start": 31.0,
+     "end": 31.44
     },
     {
      "text": "times",
-     "start": 31.391,
-     "end": 31.804
+     "start": 31.44,
+     "end": 31.74
     },
     {
      "text": "10",
-     "start": 31.804,
-     "end": 31.969
+     "start": 31.74,
+     "end": 32.32
     },
     {
      "text": "estimates",
-     "start": 31.969,
-     "end": 32.711
+     "start": 32.32,
+     "end": 32.76
     },
     {
      "text": "trees",
-     "start": 32.711,
-     "end": 33.124
+     "start": 32.76,
+     "end": 33.18
     },
     {
      "text": "per",
-     "start": 33.124,
-     "end": 33.371
+     "start": 33.18,
+     "end": 33.4
     },
     {
      "text": "acre.",
-     "start": 33.371,
-     "end": 33.784
+     "start": 33.4,
+     "end": 33.82
     }
    ]
   },
@@ -437,63 +437,63 @@
    "words": [
     {
      "text": "The",
-     "start": 34.134,
-     "end": 34.392
+     "start": 34.34,
+     "end": 34.54
     },
     {
      "text": "expansion",
-     "start": 34.392,
-     "end": 35.168
+     "start": 34.54,
+     "end": 34.88
     },
     {
      "text": "factor",
-     "start": 35.168,
-     "end": 35.684
+     "start": 34.88,
+     "end": 35.4
     },
     {
      "text": "is",
-     "start": 35.684,
-     "end": 35.857
+     "start": 35.4,
+     "end": 35.96
     },
     {
      "text": "1",
-     "start": 35.857,
-     "end": 35.943
+     "start": 35.96,
+     "end": 36.2
     },
     {
      "text": "divided",
-     "start": 35.943,
-     "end": 36.546
+     "start": 36.2,
+     "end": 36.56
     },
     {
      "text": "by",
-     "start": 36.546,
-     "end": 36.718
+     "start": 36.56,
+     "end": 36.86
     },
     {
      "text": "the",
-     "start": 36.718,
-     "end": 36.977
+     "start": 36.86,
+     "end": 36.96
     },
     {
      "text": "plot",
-     "start": 36.977,
-     "end": 37.321
+     "start": 36.96,
+     "end": 37.22
     },
     {
      "text": "size",
-     "start": 37.321,
-     "end": 37.666
+     "start": 37.22,
+     "end": 37.64
     },
     {
      "text": "in",
-     "start": 37.666,
-     "end": 37.838
+     "start": 37.64,
+     "end": 37.92
     },
     {
      "text": "acres.",
-     "start": 37.838,
-     "end": 38.355
+     "start": 37.92,
+     "end": 38.26
     }
    ]
   },
@@ -504,93 +504,93 @@
    "words": [
     {
      "text": "Count",
-     "start": 38.705,
-     "end": 39.038
+     "start": 38.88,
+     "end": 39.2
     },
     {
      "text": "chairs",
-     "start": 39.038,
-     "end": 39.437
+     "start": 39.2,
+     "end": 39.54
     },
     {
      "text": "in",
-     "start": 39.437,
-     "end": 39.57
+     "start": 39.54,
+     "end": 39.8
     },
     {
      "text": "one",
-     "start": 39.57,
-     "end": 39.77
+     "start": 39.8,
+     "end": 40.04
     },
     {
      "text": "marked",
-     "start": 39.77,
-     "end": 40.169
+     "start": 40.04,
+     "end": 40.26
     },
     {
      "text": "square",
-     "start": 40.169,
-     "end": 40.568
+     "start": 40.26,
+     "end": 40.54
     },
     {
      "text": "of",
-     "start": 40.568,
-     "end": 40.701
+     "start": 40.54,
+     "end": 40.7
     },
     {
      "text": "the",
-     "start": 40.701,
-     "end": 40.901
+     "start": 40.7,
+     "end": 40.84
     },
     {
      "text": "classroom,",
-     "start": 40.901,
-     "end": 41.566
+     "start": 40.84,
+     "end": 41.28
     },
     {
      "text": "then",
-     "start": 41.566,
-     "end": 41.832
+     "start": 41.8,
+     "end": 41.96
     },
     {
      "text": "expand",
-     "start": 41.832,
-     "end": 42.231
+     "start": 41.96,
+     "end": 42.3
     },
     {
      "text": "to",
-     "start": 42.231,
-     "end": 42.364
+     "start": 42.3,
+     "end": 42.76
     },
     {
      "text": "estimate",
-     "start": 42.364,
-     "end": 42.897
+     "start": 42.76,
+     "end": 42.96
     },
     {
      "text": "chairs",
-     "start": 42.897,
-     "end": 43.296
+     "start": 42.96,
+     "end": 43.38
     },
     {
      "text": "in",
-     "start": 43.296,
-     "end": 43.429
+     "start": 43.38,
+     "end": 43.62
     },
     {
      "text": "the",
-     "start": 43.429,
-     "end": 43.629
+     "start": 43.62,
+     "end": 43.76
     },
     {
      "text": "whole",
-     "start": 43.629,
-     "end": 43.961
+     "start": 43.76,
+     "end": 43.96
     },
     {
      "text": "room.",
-     "start": 43.961,
-     "end": 44.294
+     "start": 43.96,
+     "end": 44.42
     }
    ]
   },
@@ -601,35 +601,36 @@
    "words": [
     {
      "text": "Check",
-     "start": 44.644,
-     "end": 44.977
+     "start": 44.88,
+     "end": 45.1
     },
     {
      "text": "by",
-     "start": 44.977,
-     "end": 45.11
+     "start": 45.1,
+     "end": 45.34
     },
     {
      "text": "counting",
-     "start": 45.11,
-     "end": 45.643
+     "start": 45.34,
+     "end": 45.7
     },
     {
      "text": "all",
-     "start": 45.643,
-     "end": 45.842
+     "start": 45.7,
+     "end": 45.98
     },
     {
      "text": "of",
-     "start": 45.842,
-     "end": 45.976
+     "start": 45.98,
+     "end": 46.08
     },
     {
      "text": "them.",
-     "start": 45.976,
-     "end": 46.308
+     "start": 46.08,
+     "end": 46.54
     }
    ]
   }
- ]
+ ],
+ "wordTimings": "measured (forced alignment of recorded audio)"
 }

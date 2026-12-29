@@ -195,3 +195,7 @@ pending Aria narration + films, dark released:false.
 Workflow flows 2026-12-29 (#977 Forest FW-11.3): process/life-cycle topics
 render a workflow step track synced to narration; CSS-only motion, no
 animation library bundled pending license/audit holds. Dark, draft.
+
+Narration player 2026-12-29 (#977 Forest FW-11.3): resumable lesson
+player with fast-forward, read-from-paragraph and measured word
+timings; card loop wired. Dark, draft.

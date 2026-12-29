@@ -18,11 +18,19 @@ describe("forest lesson media", () => {
       const timing = JSON.parse(readFileSync("public" + media.narrationTimingSrc, "utf8"));
       assert.equal(timing.blocks.length, media.transcript.length, lesson.topicId);
       assert.deepEqual(
-        timing.blocks.map((b: { text: string; start: number; end: number }) =>
-          ({ text: b.text, start: b.start, end: b.end })),
+        timing.blocks.map((b: { text: string; start: number; end: number; words: { start: number; end: number }[] }) =>
+          ({ text: b.text, start: b.start, end: b.end, words: b.words.map((w) => [w.start, w.end]) })),
         media.transcript,
         lesson.topicId,
       );
+      for (const block of media.transcript) {
+        assert.equal(block.words.length, block.text.split(/\s+/).length, lesson.topicId);
+        let last = block.start;
+        for (const [start, end] of block.words) {
+          assert.ok(start >= last && end >= start, lesson.topicId);
+          last = start;
+        }
+      }
       assert.ok(statSync("public" + media.narrationSrc).size > 0, lesson.topicId);
       if (media.keyframeSrc) {
         assert.ok(statSync("public" + media.keyframeSrc).size > 0, lesson.topicId);

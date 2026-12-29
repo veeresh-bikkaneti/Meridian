@@ -10,68 +10,68 @@
    "words": [
     {
      "text": "Maya",
-     "start": 0,
-     "end": 0.277
+     "start": 0.0,
+     "end": 0.48
     },
     {
      "text": "finds",
-     "start": 0.277,
-     "end": 0.623
+     "start": 0.48,
+     "end": 0.82
     },
     {
      "text": "a",
-     "start": 0.623,
-     "end": 0.693
+     "start": 0.82,
+     "end": 1.2
     },
     {
      "text": "sunny",
-     "start": 0.693,
-     "end": 1.039
+     "start": 1.2,
+     "end": 1.34
     },
     {
      "text": "clearing",
-     "start": 1.039,
-     "end": 1.593
+     "start": 1.34,
+     "end": 1.74
     },
     {
      "text": "full",
-     "start": 1.593,
-     "end": 1.87
+     "start": 1.74,
+     "end": 1.88
     },
     {
      "text": "of",
-     "start": 1.87,
-     "end": 2.008
+     "start": 1.88,
+     "end": 2.06
     },
     {
      "text": "flowers",
-     "start": 2.008,
-     "end": 2.493
+     "start": 2.06,
+     "end": 2.4
     },
     {
      "text": "where",
-     "start": 2.493,
-     "end": 2.84
+     "start": 2.4,
+     "end": 2.92
     },
     {
      "text": "tall",
-     "start": 2.84,
-     "end": 3.117
+     "start": 2.92,
+     "end": 3.22
     },
     {
      "text": "trees",
-     "start": 3.117,
-     "end": 3.463
+     "start": 3.22,
+     "end": 3.44
     },
     {
      "text": "once",
-     "start": 3.463,
-     "end": 3.74
+     "start": 3.44,
+     "end": 3.82
     },
     {
      "text": "stood.",
-     "start": 3.74,
-     "end": 4.156
+     "start": 3.82,
+     "end": 4.14
     }
    ]
   },
@@ -82,38 +82,38 @@
    "words": [
     {
      "text": "Is",
-     "start": 4.506,
-     "end": 4.641
+     "start": 4.8,
+     "end": 4.8
     },
     {
      "text": "the",
-     "start": 4.641,
-     "end": 4.844
+     "start": 4.8,
+     "end": 5.04
     },
     {
      "text": "forest",
-     "start": 4.844,
-     "end": 5.25
+     "start": 5.04,
+     "end": 5.32
     },
     {
      "text": "gone,",
-     "start": 5.25,
-     "end": 5.589
+     "start": 5.32,
+     "end": 5.74
     },
     {
      "text": "or",
-     "start": 5.589,
-     "end": 5.724
+     "start": 5.74,
+     "end": 6.02
     },
     {
      "text": "beginning",
-     "start": 5.724,
-     "end": 6.334
+     "start": 6.02,
+     "end": 6.3
     },
     {
      "text": "again?",
-     "start": 6.334,
-     "end": 6.74
+     "start": 6.3,
+     "end": 6.92
     }
    ]
   },
@@ -124,175 +124,175 @@
    "words": [
     {
      "text": "After",
-     "start": 7.09,
-     "end": 7.484
+     "start": 7.44,
+     "end": 7.56
     },
     {
      "text": "a",
-     "start": 7.484,
-     "end": 7.563
+     "start": 7.56,
+     "end": 7.56
     },
     {
      "text": "disturbance",
-     "start": 7.563,
-     "end": 8.43
+     "start": 7.56,
+     "end": 8.08
     },
     {
      "text": "such",
-     "start": 8.43,
-     "end": 8.745
+     "start": 8.08,
+     "end": 8.42
     },
     {
      "text": "as",
-     "start": 8.745,
-     "end": 8.903
+     "start": 8.42,
+     "end": 8.6
     },
     {
      "text": "fire,",
-     "start": 8.903,
-     "end": 9.297
+     "start": 8.6,
+     "end": 9.04
     },
     {
      "text": "wind",
-     "start": 9.297,
-     "end": 9.612
+     "start": 9.62,
+     "end": 9.64
     },
     {
      "text": "or",
-     "start": 9.612,
-     "end": 9.77
+     "start": 9.74,
+     "end": 9.92
     },
     {
      "text": "harvest,",
-     "start": 9.77,
-     "end": 10.401
+     "start": 9.92,
+     "end": 10.42
     },
     {
      "text": "sun-loving",
-     "start": 10.401,
-     "end": 11.189
+     "start": 11.14,
+     "end": 11.42
     },
     {
      "text": "grasses",
-     "start": 11.189,
-     "end": 11.741
+     "start": 11.42,
+     "end": 11.96
     },
     {
      "text": "and",
-     "start": 11.741,
-     "end": 11.977
+     "start": 11.96,
+     "end": 12.16
     },
     {
      "text": "flowers",
-     "start": 11.977,
-     "end": 12.529
+     "start": 12.16,
+     "end": 12.54
     },
     {
      "text": "often",
-     "start": 12.529,
-     "end": 12.923
+     "start": 12.54,
+     "end": 12.98
     },
     {
      "text": "arrive",
-     "start": 12.923,
-     "end": 13.396
+     "start": 12.98,
+     "end": 13.34
     },
     {
      "text": "first.",
-     "start": 13.396,
-     "end": 13.869
+     "start": 13.34,
+     "end": 14.0
     }
    ]
   },
   {
    "text": "Shrubs and young trees follow, then taller trees shade the ground and a mature forest can develop.",
-   "start": 14.219,
+   "start": 14.0,
    "end": 20.014,
    "words": [
     {
      "text": "Shrubs",
-     "start": 14.219,
-     "end": 14.643
+     "start": 14.0,
+     "end": 14.86
     },
     {
      "text": "and",
-     "start": 14.643,
-     "end": 14.855
+     "start": 14.86,
+     "end": 15.02
     },
     {
      "text": "young",
-     "start": 14.855,
-     "end": 15.208
+     "start": 15.02,
+     "end": 15.3
     },
     {
      "text": "trees",
-     "start": 15.208,
-     "end": 15.562
+     "start": 15.3,
+     "end": 15.56
     },
     {
      "text": "follow,",
-     "start": 15.562,
-     "end": 16.056
+     "start": 15.56,
+     "end": 16.0
     },
     {
      "text": "then",
-     "start": 16.056,
-     "end": 16.339
+     "start": 16.44,
+     "end": 16.7
     },
     {
      "text": "taller",
-     "start": 16.339,
-     "end": 16.763
+     "start": 16.7,
+     "end": 16.94
     },
     {
      "text": "trees",
-     "start": 16.763,
-     "end": 17.116
+     "start": 16.94,
+     "end": 17.3
     },
     {
      "text": "shade",
-     "start": 17.116,
-     "end": 17.47
+     "start": 17.3,
+     "end": 17.58
     },
     {
      "text": "the",
-     "start": 17.47,
-     "end": 17.682
+     "start": 17.58,
+     "end": 17.8
     },
     {
      "text": "ground",
-     "start": 17.682,
-     "end": 18.106
+     "start": 17.8,
+     "end": 18.14
     },
     {
      "text": "and",
-     "start": 18.106,
-     "end": 18.318
+     "start": 18.14,
+     "end": 18.46
     },
     {
      "text": "a",
-     "start": 18.318,
-     "end": 18.389
+     "start": 18.46,
+     "end": 18.64
     },
     {
      "text": "mature",
-     "start": 18.389,
-     "end": 18.813
+     "start": 18.64,
+     "end": 18.98
     },
     {
      "text": "forest",
-     "start": 18.813,
-     "end": 19.237
+     "start": 18.98,
+     "end": 19.38
     },
     {
      "text": "can",
-     "start": 19.237,
-     "end": 19.449
+     "start": 19.38,
+     "end": 19.64
     },
     {
      "text": "develop.",
-     "start": 19.449,
-     "end": 20.014
+     "start": 19.64,
+     "end": 20.02
     }
    ]
   },
@@ -303,28 +303,28 @@
    "words": [
     {
      "text": "This",
-     "start": 20.364,
-     "end": 20.634
+     "start": 20.48,
+     "end": 20.74
     },
     {
      "text": "gradual",
-     "start": 20.634,
-     "end": 21.107
+     "start": 20.74,
+     "end": 21.1
     },
     {
      "text": "change",
-     "start": 21.107,
-     "end": 21.513
+     "start": 21.1,
+     "end": 21.52
     },
     {
      "text": "is",
-     "start": 21.513,
-     "end": 21.648
+     "start": 21.52,
+     "end": 21.78
     },
     {
      "text": "succession.",
-     "start": 21.648,
-     "end": 22.391
+     "start": 21.78,
+     "end": 22.2
     }
    ]
   },
@@ -335,63 +335,63 @@
    "words": [
     {
      "text": "Primary",
-     "start": 22.741,
-     "end": 23.212
+     "start": 23.14,
+     "end": 23.28
     },
     {
      "text": "succession",
-     "start": 23.212,
-     "end": 23.884
+     "start": 23.28,
+     "end": 23.76
     },
     {
      "text": "starts",
-     "start": 23.884,
-     "end": 24.287
+     "start": 23.76,
+     "end": 24.26
     },
     {
      "text": "where",
-     "start": 24.287,
-     "end": 24.623
+     "start": 24.26,
+     "end": 24.4
     },
     {
      "text": "there",
-     "start": 24.623,
-     "end": 24.959
+     "start": 24.4,
+     "end": 24.62
     },
     {
      "text": "is",
-     "start": 24.959,
-     "end": 25.094
+     "start": 24.62,
+     "end": 24.64
     },
     {
      "text": "no",
-     "start": 25.094,
-     "end": 25.228
+     "start": 24.64,
+     "end": 24.9
     },
     {
      "text": "soil,",
-     "start": 25.228,
-     "end": 25.564
+     "start": 24.9,
+     "end": 25.28
     },
     {
      "text": "such",
-     "start": 25.564,
-     "end": 25.833
+     "start": 25.62,
+     "end": 25.78
     },
     {
      "text": "as",
-     "start": 25.833,
-     "end": 25.967
+     "start": 25.78,
+     "end": 25.98
     },
     {
      "text": "bare",
-     "start": 25.967,
-     "end": 26.236
+     "start": 25.98,
+     "end": 26.2
     },
     {
      "text": "rock.",
-     "start": 26.236,
-     "end": 26.572
+     "start": 26.2,
+     "end": 26.54
     }
    ]
   },
@@ -402,48 +402,48 @@
    "words": [
     {
      "text": "Secondary",
-     "start": 26.922,
-     "end": 27.553
+     "start": 27.32,
+     "end": 27.5
     },
     {
      "text": "succession",
-     "start": 27.553,
-     "end": 28.255
+     "start": 27.5,
+     "end": 28.24
     },
     {
      "text": "starts",
-     "start": 28.255,
-     "end": 28.676
+     "start": 28.24,
+     "end": 28.82
     },
     {
      "text": "where",
-     "start": 28.676,
-     "end": 29.026
+     "start": 28.82,
+     "end": 29.06
     },
     {
      "text": "soil",
-     "start": 29.026,
-     "end": 29.307
+     "start": 29.06,
+     "end": 29.38
     },
     {
      "text": "remains",
-     "start": 29.307,
-     "end": 29.798
+     "start": 29.38,
+     "end": 29.82
     },
     {
      "text": "after",
-     "start": 29.798,
-     "end": 30.149
+     "start": 29.82,
+     "end": 30.3
     },
     {
      "text": "a",
-     "start": 30.149,
-     "end": 30.219
+     "start": 30.3,
+     "end": 30.5
     },
     {
      "text": "disturbance.",
-     "start": 30.219,
-     "end": 31.06
+     "start": 30.5,
+     "end": 30.8
     }
    ]
   },
@@ -454,88 +454,88 @@
    "words": [
     {
      "text": "The",
-     "start": 31.41,
-     "end": 31.654
+     "start": 31.56,
+     "end": 31.7
     },
     {
      "text": "path",
-     "start": 31.654,
-     "end": 31.978
+     "start": 31.7,
+     "end": 31.88
     },
     {
      "text": "is",
-     "start": 31.978,
-     "end": 32.14
+     "start": 31.88,
+     "end": 32.04
     },
     {
      "text": "not",
-     "start": 32.14,
-     "end": 32.383
+     "start": 32.04,
+     "end": 32.32
     },
     {
      "text": "fixed:",
-     "start": 32.383,
-     "end": 32.869
+     "start": 32.32,
+     "end": 32.72
     },
     {
      "text": "seeds",
-     "start": 32.869,
-     "end": 33.275
+     "start": 33.52,
+     "end": 33.52
     },
     {
      "text": "nearby,",
-     "start": 33.275,
-     "end": 33.842
+     "start": 33.52,
+     "end": 33.96
     },
     {
      "text": "soil,",
-     "start": 33.842,
-     "end": 34.247
+     "start": 34.42,
+     "end": 34.72
     },
     {
      "text": "water,",
-     "start": 34.247,
-     "end": 34.734
+     "start": 34.96,
+     "end": 35.24
     },
     {
      "text": "climate",
-     "start": 34.734,
-     "end": 35.301
+     "start": 35.58,
+     "end": 35.88
     },
     {
      "text": "and",
-     "start": 35.301,
-     "end": 35.544
+     "start": 36.0,
+     "end": 36.2
     },
     {
      "text": "new",
-     "start": 35.544,
-     "end": 35.787
+     "start": 36.2,
+     "end": 36.32
     },
     {
      "text": "disturbances",
-     "start": 35.787,
+     "start": 36.32,
      "end": 36.76
     },
     {
      "text": "all",
      "start": 36.76,
-     "end": 37.003
+     "end": 37.3
     },
     {
      "text": "change",
-     "start": 37.003,
-     "end": 37.489
+     "start": 37.3,
+     "end": 37.58
     },
     {
      "text": "what",
-     "start": 37.489,
-     "end": 37.813
+     "start": 37.58,
+     "end": 37.82
     },
     {
      "text": "grows.",
-     "start": 37.813,
-     "end": 38.3
+     "start": 37.82,
+     "end": 38.26
     }
    ]
   },
@@ -546,142 +546,143 @@
    "words": [
     {
      "text": "Line",
-     "start": 38.65,
-     "end": 38.937
+     "start": 39.04,
+     "end": 39.06
     },
     {
      "text": "up",
-     "start": 38.937,
-     "end": 39.08
+     "start": 39.06,
+     "end": 39.28
     },
     {
      "text": "picture",
-     "start": 39.08,
-     "end": 39.583
+     "start": 39.28,
+     "end": 39.5
     },
     {
      "text": "cards:",
-     "start": 39.583,
-     "end": 40.013
+     "start": 39.5,
+     "end": 39.92
     },
     {
      "text": "clearing,",
-     "start": 40.013,
-     "end": 40.659
+     "start": 40.64,
+     "end": 40.76
     },
     {
      "text": "grasses,",
-     "start": 40.659,
-     "end": 41.233
+     "start": 40.76,
+     "end": 41.48
     },
     {
      "text": "shrubs,",
-     "start": 41.233,
-     "end": 41.735
+     "start": 41.64,
+     "end": 41.78
     },
     {
      "text": "young",
-     "start": 41.735,
-     "end": 42.094
+     "start": 41.96,
+     "end": 42.18
     },
     {
      "text": "trees,",
-     "start": 42.094,
-     "end": 42.525
+     "start": 42.18,
+     "end": 42.5
     },
     {
      "text": "mature",
-     "start": 42.525,
-     "end": 42.955
+     "start": 42.78,
+     "end": 42.88
     },
     {
      "text": "forest.",
-     "start": 42.955,
-     "end": 43.458
+     "start": 42.88,
+     "end": 43.38
     }
    ]
   },
   {
-   "text": "Then shuffle one card — a new storm — and discuss how the path changes.",
+   "text": "Then shuffle one card \u2014 a new storm \u2014 and discuss how the path changes.",
    "start": 43.808,
    "end": 48.204,
    "words": [
     {
      "text": "Then",
-     "start": 43.808,
-     "end": 44.116
+     "start": 43.92,
+     "end": 44.2
     },
     {
      "text": "shuffle",
-     "start": 44.116,
-     "end": 44.656
+     "start": 44.2,
+     "end": 44.4
     },
     {
      "text": "one",
-     "start": 44.656,
-     "end": 44.888
+     "start": 44.4,
+     "end": 44.78
     },
     {
      "text": "card",
-     "start": 44.888,
-     "end": 45.196
+     "start": 44.78,
+     "end": 45.1
     },
     {
-     "text": "—",
-     "start": 45.196,
-     "end": 45.273
+     "text": "\u2014",
+     "start": 45.1,
+     "end": 45.42
     },
     {
      "text": "a",
-     "start": 45.273,
-     "end": 45.35
+     "start": 45.42,
+     "end": 45.56
     },
     {
      "text": "new",
-     "start": 45.35,
-     "end": 45.582
+     "start": 45.56,
+     "end": 45.78
     },
     {
      "text": "storm",
-     "start": 45.582,
-     "end": 45.968
+     "start": 45.78,
+     "end": 46.16
     },
     {
-     "text": "—",
-     "start": 45.968,
-     "end": 46.045
+     "text": "\u2014",
+     "start": 46.16,
+     "end": 46.28
     },
     {
      "text": "and",
-     "start": 46.045,
-     "end": 46.276
+     "start": 46.28,
+     "end": 46.64
     },
     {
      "text": "discuss",
-     "start": 46.276,
-     "end": 46.816
+     "start": 46.64,
+     "end": 46.84
     },
     {
      "text": "how",
-     "start": 46.816,
-     "end": 47.047
+     "start": 46.84,
+     "end": 47.16
     },
     {
      "text": "the",
-     "start": 47.047,
-     "end": 47.279
+     "start": 47.16,
+     "end": 47.46
     },
     {
      "text": "path",
-     "start": 47.279,
-     "end": 47.587
+     "start": 47.46,
+     "end": 47.52
     },
     {
      "text": "changes.",
-     "start": 47.587,
-     "end": 48.204
+     "start": 47.52,
+     "end": 48.02
     }
    ]
   }
- ]
+ ],
+ "wordTimings": "measured (forced alignment of recorded audio)"
 }

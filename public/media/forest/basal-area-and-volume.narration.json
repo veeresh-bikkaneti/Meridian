@@ -10,68 +10,68 @@
    "words": [
     {
      "text": "Two",
-     "start": 0,
-     "end": 0.203
+     "start": 0.0,
+     "end": 0.42
     },
     {
      "text": "forests",
-     "start": 0.203,
-     "end": 0.676
+     "start": 0.42,
+     "end": 0.76
     },
     {
      "text": "have",
-     "start": 0.676,
-     "end": 0.946
+     "start": 0.76,
+     "end": 1.04
     },
     {
      "text": "the",
-     "start": 0.946,
-     "end": 1.149
+     "start": 1.04,
+     "end": 1.26
     },
     {
      "text": "same",
-     "start": 1.149,
-     "end": 1.42
+     "start": 1.26,
+     "end": 1.48
     },
     {
      "text": "number",
-     "start": 1.42,
-     "end": 1.825
+     "start": 1.48,
+     "end": 1.66
     },
     {
      "text": "of",
-     "start": 1.825,
-     "end": 1.961
+     "start": 1.66,
+     "end": 2.32
     },
     {
      "text": "trees,",
-     "start": 1.961,
-     "end": 2.366
+     "start": 2.32,
+     "end": 2.34
     },
     {
      "text": "but",
-     "start": 2.366,
-     "end": 2.569
+     "start": 2.54,
+     "end": 2.7
     },
     {
      "text": "one",
-     "start": 2.569,
-     "end": 2.772
+     "start": 2.7,
+     "end": 2.94
     },
     {
      "text": "feels",
-     "start": 2.772,
-     "end": 3.11
+     "start": 2.94,
+     "end": 3.14
     },
     {
      "text": "much",
-     "start": 3.11,
-     "end": 3.38
+     "start": 3.14,
+     "end": 3.48
     },
     {
      "text": "fuller.",
-     "start": 3.38,
-     "end": 3.854
+     "start": 3.48,
+     "end": 3.94
     }
    ]
   },
@@ -82,43 +82,43 @@
    "words": [
     {
      "text": "Ranger",
-     "start": 4.204,
-     "end": 4.626
+     "start": 4.62,
+     "end": 4.64
     },
     {
      "text": "Fern",
-     "start": 4.626,
-     "end": 4.907
+     "start": 4.64,
+     "end": 5.02
     },
     {
      "text": "measures",
-     "start": 4.907,
-     "end": 5.471
+     "start": 5.02,
+     "end": 5.44
     },
     {
      "text": "trunk",
-     "start": 5.471,
-     "end": 5.822
+     "start": 5.7,
+     "end": 5.92
     },
     {
      "text": "thickness",
-     "start": 5.822,
-     "end": 6.456
+     "start": 5.92,
+     "end": 6.22
     },
     {
      "text": "to",
-     "start": 6.456,
-     "end": 6.597
+     "start": 6.22,
+     "end": 6.6
     },
     {
      "text": "explain",
-     "start": 6.597,
-     "end": 7.089
+     "start": 6.6,
+     "end": 6.92
     },
     {
      "text": "why.",
-     "start": 7.089,
-     "end": 7.371
+     "start": 6.92,
+     "end": 7.6
     }
    ]
   },
@@ -129,63 +129,63 @@
    "words": [
     {
      "text": "Basal",
-     "start": 7.721,
-     "end": 8.084
+     "start": 8.06,
+     "end": 8.26
     },
     {
      "text": "area",
-     "start": 8.084,
-     "end": 8.375
+     "start": 8.26,
+     "end": 8.58
     },
     {
      "text": "is",
-     "start": 8.375,
-     "end": 8.52
+     "start": 8.58,
+     "end": 9.04
     },
     {
      "text": "the",
-     "start": 8.52,
-     "end": 8.738
+     "start": 9.04,
+     "end": 9.2
     },
     {
      "text": "cross-section",
-     "start": 8.738,
-     "end": 9.682
+     "start": 9.48,
+     "end": 9.78
     },
     {
      "text": "area",
-     "start": 9.682,
-     "end": 9.973
+     "start": 9.78,
+     "end": 10.08
     },
     {
      "text": "of",
-     "start": 9.973,
-     "end": 10.118
+     "start": 10.08,
+     "end": 10.28
     },
     {
      "text": "a",
-     "start": 10.118,
-     "end": 10.191
+     "start": 10.28,
+     "end": 10.74
     },
     {
      "text": "trunk",
-     "start": 10.191,
-     "end": 10.554
+     "start": 10.74,
+     "end": 10.74
     },
     {
      "text": "at",
-     "start": 10.554,
-     "end": 10.699
+     "start": 10.74,
+     "end": 11.02
     },
     {
      "text": "breast",
-     "start": 10.699,
-     "end": 11.135
+     "start": 11.02,
+     "end": 11.28
     },
     {
      "text": "height.",
-     "start": 11.135,
-     "end": 11.643
+     "start": 11.28,
+     "end": 11.78
     }
    ]
   },
@@ -196,63 +196,63 @@
    "words": [
     {
      "text": "In",
-     "start": 11.993,
-     "end": 12.23
+     "start": 12.12,
+     "end": 12.38
     },
     {
      "text": "square",
-     "start": 12.23,
-     "end": 12.942
+     "start": 12.38,
+     "end": 12.6
     },
     {
      "text": "feet",
-     "start": 12.942,
-     "end": 13.416
+     "start": 12.6,
+     "end": 13.0
     },
     {
      "text": "it",
-     "start": 13.416,
-     "end": 13.653
+     "start": 13.24,
+     "end": 13.24
     },
     {
      "text": "is",
-     "start": 13.653,
-     "end": 13.891
+     "start": 13.24,
+     "end": 13.42
     },
     {
      "text": "about",
-     "start": 13.891,
-     "end": 14.483
+     "start": 13.42,
+     "end": 13.72
     },
     {
      "text": "0.005454",
-     "start": 14.483,
-     "end": 15.432
+     "start": 14.24,
+     "end": 15.9
     },
     {
      "text": "times",
-     "start": 15.432,
-     "end": 16.025
+     "start": 15.9,
+     "end": 17.18
     },
     {
      "text": "diameter",
-     "start": 16.025,
-     "end": 16.974
+     "start": 17.18,
+     "end": 17.74
     },
     {
      "text": "in",
-     "start": 16.974,
-     "end": 17.211
+     "start": 17.74,
+     "end": 18.12
     },
     {
      "text": "inches",
-     "start": 17.211,
-     "end": 17.922
+     "start": 18.12,
+     "end": 18.36
     },
     {
      "text": "squared.",
-     "start": 17.922,
-     "end": 18.871
+     "start": 18.36,
+     "end": 18.9
     }
    ]
   },
@@ -263,98 +263,98 @@
    "words": [
     {
      "text": "Add",
-     "start": 19.221,
-     "end": 19.454
+     "start": 19.36,
+     "end": 19.6
     },
     {
      "text": "the",
-     "start": 19.454,
-     "end": 19.686
+     "start": 19.6,
+     "end": 19.76
     },
     {
      "text": "basal",
-     "start": 19.686,
-     "end": 20.074
+     "start": 19.76,
+     "end": 20.04
     },
     {
      "text": "areas",
-     "start": 20.074,
-     "end": 20.462
+     "start": 20.04,
+     "end": 20.46
     },
     {
      "text": "in",
-     "start": 20.462,
-     "end": 20.618
+     "start": 20.46,
+     "end": 20.7
     },
     {
      "text": "a",
-     "start": 20.618,
-     "end": 20.695
+     "start": 20.7,
+     "end": 20.76
     },
     {
      "text": "plot",
-     "start": 20.695,
-     "end": 21.006
+     "start": 20.76,
+     "end": 21.06
     },
     {
      "text": "and",
-     "start": 21.006,
-     "end": 21.239
+     "start": 21.06,
+     "end": 21.66
     },
     {
      "text": "expand",
-     "start": 21.239,
-     "end": 21.704
+     "start": 21.66,
+     "end": 21.92
     },
     {
      "text": "to",
-     "start": 21.704,
-     "end": 21.859
+     "start": 21.92,
+     "end": 22.14
     },
     {
      "text": "per",
-     "start": 21.859,
-     "end": 22.092
+     "start": 22.14,
+     "end": 22.32
     },
     {
      "text": "acre",
-     "start": 22.092,
-     "end": 22.403
+     "start": 22.32,
+     "end": 22.62
     },
     {
      "text": "to",
-     "start": 22.403,
-     "end": 22.558
+     "start": 22.62,
+     "end": 23.14
     },
     {
      "text": "compare",
-     "start": 22.558,
-     "end": 23.101
+     "start": 23.14,
+     "end": 23.38
     },
     {
      "text": "how",
-     "start": 23.101,
-     "end": 23.334
+     "start": 23.38,
+     "end": 23.76
     },
     {
      "text": "fully",
-     "start": 23.334,
-     "end": 23.722
+     "start": 23.76,
+     "end": 24.1
     },
     {
      "text": "stocked",
-     "start": 23.722,
-     "end": 24.265
+     "start": 24.1,
+     "end": 24.42
     },
     {
      "text": "stands",
-     "start": 24.265,
-     "end": 24.731
+     "start": 24.42,
+     "end": 24.78
     },
     {
      "text": "are.",
-     "start": 24.731,
-     "end": 25.041
+     "start": 24.8,
+     "end": 25.3
     }
    ]
   },
@@ -365,73 +365,73 @@
    "words": [
     {
      "text": "A",
-     "start": 25.391,
-     "end": 25.465
+     "start": 25.58,
+     "end": 25.78
     },
     {
      "text": "log",
-     "start": 25.465,
-     "end": 25.686
+     "start": 25.78,
+     "end": 26.0
     },
     {
      "text": "is",
-     "start": 25.686,
-     "end": 25.833
+     "start": 26.0,
+     "end": 26.26
     },
     {
      "text": "roughly",
-     "start": 25.833,
-     "end": 26.348
+     "start": 26.26,
+     "end": 26.56
     },
     {
      "text": "a",
-     "start": 26.348,
-     "end": 26.422
+     "start": 26.56,
+     "end": 26.8
     },
     {
      "text": "cylinder,",
-     "start": 26.422,
-     "end": 27.084
+     "start": 26.8,
+     "end": 27.08
     },
     {
      "text": "so",
-     "start": 27.084,
-     "end": 27.231
+     "start": 27.58,
+     "end": 27.78
     },
     {
      "text": "volume",
-     "start": 27.231,
-     "end": 27.673
+     "start": 27.78,
+     "end": 28.1
     },
     {
      "text": "grows",
-     "start": 27.673,
-     "end": 28.041
+     "start": 28.1,
+     "end": 28.52
     },
     {
      "text": "with",
-     "start": 28.041,
-     "end": 28.335
+     "start": 28.52,
+     "end": 28.82
     },
     {
      "text": "diameter",
-     "start": 28.335,
-     "end": 28.924
+     "start": 28.82,
+     "end": 29.2
     },
     {
      "text": "squared",
-     "start": 28.924,
-     "end": 29.439
+     "start": 29.2,
+     "end": 29.68
     },
     {
      "text": "and",
-     "start": 29.439,
-     "end": 29.66
+     "start": 29.68,
+     "end": 29.9
     },
     {
      "text": "length.",
-     "start": 29.66,
-     "end": 30.175
+     "start": 29.9,
+     "end": 30.24
     }
    ]
   },
@@ -442,98 +442,98 @@
    "words": [
     {
      "text": "The",
-     "start": 30.525,
-     "end": 30.739
+     "start": 30.66,
+     "end": 30.86
     },
     {
      "text": "International",
-     "start": 30.739,
-     "end": 31.668
+     "start": 30.86,
+     "end": 31.36
     },
     {
      "text": "quarter-inch",
-     "start": 31.668,
-     "end": 32.526
+     "start": 31.78,
+     "end": 32.02
     },
     {
      "text": "log",
-     "start": 32.526,
-     "end": 32.74
+     "start": 32.02,
+     "end": 32.32
     },
     {
      "text": "rule",
-     "start": 32.74,
-     "end": 33.026
+     "start": 32.32,
+     "end": 32.7
     },
     {
      "text": "estimates",
-     "start": 33.026,
-     "end": 33.669
+     "start": 32.7,
+     "end": 33.34
     },
     {
      "text": "board",
-     "start": 33.669,
-     "end": 34.026
+     "start": 33.34,
+     "end": 33.78
     },
     {
      "text": "feet",
-     "start": 34.026,
-     "end": 34.312
+     "start": 33.78,
+     "end": 34.02
     },
     {
      "text": "in",
-     "start": 34.312,
-     "end": 34.455
+     "start": 34.02,
+     "end": 34.28
     },
     {
      "text": "each",
-     "start": 34.455,
-     "end": 34.741
+     "start": 34.28,
+     "end": 34.56
     },
     {
      "text": "4-foot",
-     "start": 34.741,
-     "end": 35.17
+     "start": 34.82,
+     "end": 34.96
     },
     {
      "text": "section",
-     "start": 35.17,
-     "end": 35.67
+     "start": 34.96,
+     "end": 35.4
     },
     {
      "text": "from",
-     "start": 35.67,
-     "end": 35.956
+     "start": 35.4,
+     "end": 35.96
     },
     {
      "text": "the",
-     "start": 35.956,
-     "end": 36.17
+     "start": 35.96,
+     "end": 36.22
     },
     {
      "text": "small-end",
-     "start": 36.17,
-     "end": 36.813
+     "start": 36.48,
+     "end": 36.74
     },
     {
      "text": "diameter",
-     "start": 36.813,
-     "end": 37.385
+     "start": 36.74,
+     "end": 37.2
     },
     {
      "text": "inside",
-     "start": 37.385,
-     "end": 37.814
+     "start": 37.2,
+     "end": 37.8
     },
     {
      "text": "the",
-     "start": 37.814,
-     "end": 38.028
+     "start": 37.8,
+     "end": 38.04
     },
     {
      "text": "bark.",
-     "start": 38.028,
-     "end": 38.385
+     "start": 38.04,
+     "end": 38.34
     }
    ]
   },
@@ -544,73 +544,73 @@
    "words": [
     {
      "text": "Compare",
-     "start": 38.735,
-     "end": 39.244
+     "start": 39.02,
+     "end": 39.24
     },
     {
      "text": "paper",
-     "start": 39.244,
-     "end": 39.607
+     "start": 39.24,
+     "end": 39.58
     },
     {
      "text": "circles",
-     "start": 39.607,
-     "end": 40.115
+     "start": 39.58,
+     "end": 39.98
     },
     {
      "text": "of",
-     "start": 40.115,
-     "end": 40.261
+     "start": 39.98,
+     "end": 40.36
     },
     {
      "text": "different",
-     "start": 40.261,
-     "end": 40.914
+     "start": 40.36,
+     "end": 40.68
     },
     {
      "text": "diameters:",
-     "start": 40.914,
-     "end": 41.64
+     "start": 40.68,
+     "end": 41.36
     },
     {
      "text": "doubling",
-     "start": 41.64,
-     "end": 42.222
+     "start": 42.0,
+     "end": 42.26
     },
     {
      "text": "diameter",
-     "start": 42.222,
-     "end": 42.803
+     "start": 42.26,
+     "end": 42.76
     },
     {
      "text": "makes",
-     "start": 42.803,
-     "end": 43.166
+     "start": 42.76,
+     "end": 43.24
     },
     {
      "text": "area",
-     "start": 43.166,
-     "end": 43.456
+     "start": 43.24,
+     "end": 43.54
     },
     {
      "text": "about",
-     "start": 43.456,
-     "end": 43.819
+     "start": 43.54,
+     "end": 43.96
     },
     {
      "text": "four",
-     "start": 43.819,
-     "end": 44.11
+     "start": 43.96,
+     "end": 44.28
     },
     {
      "text": "times",
-     "start": 44.11,
-     "end": 44.473
+     "start": 44.28,
+     "end": 44.6
     },
     {
      "text": "bigger.",
-     "start": 44.473,
-     "end": 44.981
+     "start": 44.6,
+     "end": 44.94
     }
    ]
   },
@@ -621,55 +621,56 @@
    "words": [
     {
      "text": "Then",
-     "start": 45.331,
-     "end": 45.596
+     "start": 45.48,
+     "end": 45.76
     },
     {
      "text": "stack",
-     "start": 45.596,
-     "end": 45.926
+     "start": 45.76,
+     "end": 46.0
     },
     {
      "text": "short",
-     "start": 45.926,
-     "end": 46.256
+     "start": 46.0,
+     "end": 46.34
     },
     {
      "text": "cylinders",
-     "start": 46.256,
-     "end": 46.851
+     "start": 46.34,
+     "end": 46.72
     },
     {
      "text": "to",
-     "start": 46.851,
-     "end": 46.983
+     "start": 46.72,
+     "end": 47.18
     },
     {
      "text": "see",
-     "start": 46.983,
-     "end": 47.181
+     "start": 47.18,
+     "end": 47.44
     },
     {
      "text": "volume",
-     "start": 47.181,
-     "end": 47.578
+     "start": 47.44,
+     "end": 47.8
     },
     {
      "text": "grow",
-     "start": 47.578,
-     "end": 47.842
+     "start": 47.8,
+     "end": 48.04
     },
     {
      "text": "with",
-     "start": 47.842,
-     "end": 48.106
+     "start": 48.04,
+     "end": 48.26
     },
     {
      "text": "length.",
-     "start": 48.106,
-     "end": 48.569
+     "start": 48.26,
+     "end": 48.72
     }
    ]
   }
- ]
+ ],
+ "wordTimings": "measured (forced alignment of recorded audio)"
 }
