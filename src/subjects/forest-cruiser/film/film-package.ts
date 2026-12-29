@@ -1,8 +1,10 @@
 /** Lesson film package manifest (FW-11.3). Scripts, draft captions
  * and transcripts are committed beside this file; meet-the-forest film + card loop landed
  * 2026-12-28 as a preview pending panel + owner eye/ear, so its
- * entry is "present"; the other 6 films/narrations are not
- * produced yet and stay "missing". Film size cap ~3 MB (owner
+ * entry is "present"; the other 6 films are not produced yet
+ * and stay "missing", but their recorded narration landed
+ * 2026-12-29 (narrationStatus "present" for every topic).
+ * Film size cap ~3 MB (owner
  * direction 2026-12-28: the earlier ~1.16 MB cap destroyed
  * picture quality, frame-checked).
  * Narration spec: natural-tone US female voice matching Ranger Fern (owner correction 2026-12-28), voiceover with
@@ -11,6 +13,7 @@
 export interface ForestFilmEntry {
   slug: string;
   status: "present" | "missing";
+  narrationStatus: "present" | "missing";
   targetSeconds: number;
   filmPath: string;
   captionsPath: string;
@@ -26,6 +29,7 @@ const entry = (
 ): ForestFilmEntry => ({
   slug,
   status,
+  narrationStatus: "present",
   targetSeconds,
   filmPath: `public/media/forest/${slug}.mp4`,
   captionsPath: `src/subjects/forest-cruiser/film/captions/${slug}.vtt`,

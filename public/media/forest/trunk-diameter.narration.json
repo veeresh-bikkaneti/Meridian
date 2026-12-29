@@ -1,0 +1,765 @@
+{
+ "slug": "trunk-diameter",
+ "voice": "natural US female voice (af_heart)",
+ "duration": 53.859,
+ "blocks": [
+  {
+   "text": "Maya hugs a trunk but cannot reach around it.",
+   "start": 0,
+   "end": 2.562,
+   "words": [
+    {
+     "text": "Maya",
+     "start": 0,
+     "end": 0.277
+    },
+    {
+     "text": "hugs",
+     "start": 0.277,
+     "end": 0.554
+    },
+    {
+     "text": "a",
+     "start": 0.554,
+     "end": 0.623
+    },
+    {
+     "text": "trunk",
+     "start": 0.623,
+     "end": 0.97
+    },
+    {
+     "text": "but",
+     "start": 0.97,
+     "end": 1.177
+    },
+    {
+     "text": "cannot",
+     "start": 1.177,
+     "end": 1.593
+    },
+    {
+     "text": "reach",
+     "start": 1.593,
+     "end": 1.939
+    },
+    {
+     "text": "around",
+     "start": 1.939,
+     "end": 2.355
+    },
+    {
+     "text": "it.",
+     "start": 2.355,
+     "end": 2.562
+    }
+   ]
+  },
+  {
+   "text": "Ranger Fern smiles: foresters have clever tools for that.",
+   "start": 2.912,
+   "end": 6.659,
+   "words": [
+    {
+     "text": "Ranger",
+     "start": 2.912,
+     "end": 3.371
+    },
+    {
+     "text": "Fern",
+     "start": 3.371,
+     "end": 3.677
+    },
+    {
+     "text": "smiles:",
+     "start": 3.677,
+     "end": 4.212
+    },
+    {
+     "text": "foresters",
+     "start": 4.212,
+     "end": 4.9
+    },
+    {
+     "text": "have",
+     "start": 4.9,
+     "end": 5.206
+    },
+    {
+     "text": "clever",
+     "start": 5.206,
+     "end": 5.665
+    },
+    {
+     "text": "tools",
+     "start": 5.665,
+     "end": 6.047
+    },
+    {
+     "text": "for",
+     "start": 6.047,
+     "end": 6.277
+    },
+    {
+     "text": "that.",
+     "start": 6.277,
+     "end": 6.659
+    }
+   ]
+  },
+  {
+   "text": "The distance around a trunk is its circumference.",
+   "start": 7.009,
+   "end": 9.623,
+   "words": [
+    {
+     "text": "The",
+     "start": 7.009,
+     "end": 7.196
+    },
+    {
+     "text": "distance",
+     "start": 7.196,
+     "end": 7.694
+    },
+    {
+     "text": "around",
+     "start": 7.694,
+     "end": 8.067
+    },
+    {
+     "text": "a",
+     "start": 8.067,
+     "end": 8.129
+    },
+    {
+     "text": "trunk",
+     "start": 8.129,
+     "end": 8.44
+    },
+    {
+     "text": "is",
+     "start": 8.44,
+     "end": 8.565
+    },
+    {
+     "text": "its",
+     "start": 8.565,
+     "end": 8.752
+    },
+    {
+     "text": "circumference.",
+     "start": 8.752,
+     "end": 9.623
+    }
+   ]
+  },
+  {
+   "text": "The straight distance across is its diameter, and diameter equals circumference divided by pi, about 3.14.",
+   "start": 9.973,
+   "end": 17.966,
+   "words": [
+    {
+     "text": "The",
+     "start": 9.973,
+     "end": 10.237
+    },
+    {
+     "text": "straight",
+     "start": 10.237,
+     "end": 10.939
+    },
+    {
+     "text": "distance",
+     "start": 10.939,
+     "end": 11.642
+    },
+    {
+     "text": "across",
+     "start": 11.642,
+     "end": 12.169
+    },
+    {
+     "text": "is",
+     "start": 12.169,
+     "end": 12.345
+    },
+    {
+     "text": "its",
+     "start": 12.345,
+     "end": 12.608
+    },
+    {
+     "text": "diameter,",
+     "start": 12.608,
+     "end": 13.399
+    },
+    {
+     "text": "and",
+     "start": 13.399,
+     "end": 13.662
+    },
+    {
+     "text": "diameter",
+     "start": 13.662,
+     "end": 14.365
+    },
+    {
+     "text": "equals",
+     "start": 14.365,
+     "end": 14.892
+    },
+    {
+     "text": "circumference",
+     "start": 14.892,
+     "end": 16.034
+    },
+    {
+     "text": "divided",
+     "start": 16.034,
+     "end": 16.649
+    },
+    {
+     "text": "by",
+     "start": 16.649,
+     "end": 16.824
+    },
+    {
+     "text": "pi,",
+     "start": 16.824,
+     "end": 17.088
+    },
+    {
+     "text": "about",
+     "start": 17.088,
+     "end": 17.527
+    },
+    {
+     "text": "3.14.",
+     "start": 17.527,
+     "end": 17.966
+    }
+   ]
+  },
+  {
+   "text": "Foresters measure diameter at breast height, 4.5 feet or 1.37 metres above the ground, so everyone measures at the same place.",
+   "start": 18.316,
+   "end": 27.953,
+   "words": [
+    {
+     "text": "Foresters",
+     "start": 18.316,
+     "end": 19.135
+    },
+    {
+     "text": "measure",
+     "start": 19.135,
+     "end": 19.771
+    },
+    {
+     "text": "diameter",
+     "start": 19.771,
+     "end": 20.498
+    },
+    {
+     "text": "at",
+     "start": 20.498,
+     "end": 20.68
+    },
+    {
+     "text": "breast",
+     "start": 20.68,
+     "end": 21.226
+    },
+    {
+     "text": "height,",
+     "start": 21.226,
+     "end": 21.862
+    },
+    {
+     "text": "4.5",
+     "start": 21.862,
+     "end": 22.135
+    },
+    {
+     "text": "feet",
+     "start": 22.135,
+     "end": 22.498
+    },
+    {
+     "text": "or",
+     "start": 22.498,
+     "end": 22.68
+    },
+    {
+     "text": "1.37",
+     "start": 22.68,
+     "end": 23.044
+    },
+    {
+     "text": "metres",
+     "start": 23.044,
+     "end": 23.589
+    },
+    {
+     "text": "above",
+     "start": 23.589,
+     "end": 24.044
+    },
+    {
+     "text": "the",
+     "start": 24.044,
+     "end": 24.317
+    },
+    {
+     "text": "ground,",
+     "start": 24.317,
+     "end": 24.953
+    },
+    {
+     "text": "so",
+     "start": 24.953,
+     "end": 25.135
+    },
+    {
+     "text": "everyone",
+     "start": 25.135,
+     "end": 25.862
+    },
+    {
+     "text": "measures",
+     "start": 25.862,
+     "end": 26.59
+    },
+    {
+     "text": "at",
+     "start": 26.59,
+     "end": 26.771
+    },
+    {
+     "text": "the",
+     "start": 26.771,
+     "end": 27.044
+    },
+    {
+     "text": "same",
+     "start": 27.044,
+     "end": 27.408
+    },
+    {
+     "text": "place.",
+     "start": 27.408,
+     "end": 27.953
+    }
+   ]
+  },
+  {
+   "text": "A diameter tape wraps around and reads diameter directly.",
+   "start": 28.303,
+   "end": 32.048,
+   "words": [
+    {
+     "text": "A",
+     "start": 28.303,
+     "end": 28.38
+    },
+    {
+     "text": "diameter",
+     "start": 28.38,
+     "end": 28.991
+    },
+    {
+     "text": "tape",
+     "start": 28.991,
+     "end": 29.297
+    },
+    {
+     "text": "wraps",
+     "start": 29.297,
+     "end": 29.679
+    },
+    {
+     "text": "around",
+     "start": 29.679,
+     "end": 30.137
+    },
+    {
+     "text": "and",
+     "start": 30.137,
+     "end": 30.367
+    },
+    {
+     "text": "reads",
+     "start": 30.367,
+     "end": 30.749
+    },
+    {
+     "text": "diameter",
+     "start": 30.749,
+     "end": 31.36
+    },
+    {
+     "text": "directly.",
+     "start": 31.36,
+     "end": 32.048
+    }
+   ]
+  },
+  {
+   "text": "A Biltmore stick is held at a set distance from the eye; align one edge with one side of the trunk and read where the other side crosses the marks.",
+   "start": 32.398,
+   "end": 41.112,
+   "words": [
+    {
+     "text": "A",
+     "start": 32.398,
+     "end": 32.472
+    },
+    {
+     "text": "Biltmore",
+     "start": 32.472,
+     "end": 33.062
+    },
+    {
+     "text": "stick",
+     "start": 33.062,
+     "end": 33.432
+    },
+    {
+     "text": "is",
+     "start": 33.432,
+     "end": 33.579
+    },
+    {
+     "text": "held",
+     "start": 33.579,
+     "end": 33.875
+    },
+    {
+     "text": "at",
+     "start": 33.875,
+     "end": 34.022
+    },
+    {
+     "text": "a",
+     "start": 34.022,
+     "end": 34.096
+    },
+    {
+     "text": "set",
+     "start": 34.096,
+     "end": 34.318
+    },
+    {
+     "text": "distance",
+     "start": 34.318,
+     "end": 34.909
+    },
+    {
+     "text": "from",
+     "start": 34.909,
+     "end": 35.204
+    },
+    {
+     "text": "the",
+     "start": 35.204,
+     "end": 35.425
+    },
+    {
+     "text": "eye;",
+     "start": 35.425,
+     "end": 35.721
+    },
+    {
+     "text": "align",
+     "start": 35.721,
+     "end": 36.09
+    },
+    {
+     "text": "one",
+     "start": 36.09,
+     "end": 36.312
+    },
+    {
+     "text": "edge",
+     "start": 36.312,
+     "end": 36.607
+    },
+    {
+     "text": "with",
+     "start": 36.607,
+     "end": 36.902
+    },
+    {
+     "text": "one",
+     "start": 36.902,
+     "end": 37.124
+    },
+    {
+     "text": "side",
+     "start": 37.124,
+     "end": 37.419
+    },
+    {
+     "text": "of",
+     "start": 37.419,
+     "end": 37.567
+    },
+    {
+     "text": "the",
+     "start": 37.567,
+     "end": 37.789
+    },
+    {
+     "text": "trunk",
+     "start": 37.789,
+     "end": 38.158
+    },
+    {
+     "text": "and",
+     "start": 38.158,
+     "end": 38.379
+    },
+    {
+     "text": "read",
+     "start": 38.379,
+     "end": 38.675
+    },
+    {
+     "text": "where",
+     "start": 38.675,
+     "end": 39.044
+    },
+    {
+     "text": "the",
+     "start": 39.044,
+     "end": 39.265
+    },
+    {
+     "text": "other",
+     "start": 39.265,
+     "end": 39.635
+    },
+    {
+     "text": "side",
+     "start": 39.635,
+     "end": 39.93
+    },
+    {
+     "text": "crosses",
+     "start": 39.93,
+     "end": 40.447
+    },
+    {
+     "text": "the",
+     "start": 40.447,
+     "end": 40.668
+    },
+    {
+     "text": "marks.",
+     "start": 40.668,
+     "end": 41.112
+    }
+   ]
+  },
+  {
+   "text": "Wrap a string around a cup, measure the string, then divide by 3.14 to estimate the width across.",
+   "start": 41.462,
+   "end": 48.184,
+   "words": [
+    {
+     "text": "Wrap",
+     "start": 41.462,
+     "end": 41.798
+    },
+    {
+     "text": "a",
+     "start": 41.798,
+     "end": 41.882
+    },
+    {
+     "text": "string",
+     "start": 41.882,
+     "end": 42.386
+    },
+    {
+     "text": "around",
+     "start": 42.386,
+     "end": 42.89
+    },
+    {
+     "text": "a",
+     "start": 42.89,
+     "end": 42.974
+    },
+    {
+     "text": "cup,",
+     "start": 42.974,
+     "end": 43.31
+    },
+    {
+     "text": "measure",
+     "start": 43.31,
+     "end": 43.898
+    },
+    {
+     "text": "the",
+     "start": 43.898,
+     "end": 44.151
+    },
+    {
+     "text": "string,",
+     "start": 44.151,
+     "end": 44.739
+    },
+    {
+     "text": "then",
+     "start": 44.739,
+     "end": 45.075
+    },
+    {
+     "text": "divide",
+     "start": 45.075,
+     "end": 45.579
+    },
+    {
+     "text": "by",
+     "start": 45.579,
+     "end": 45.747
+    },
+    {
+     "text": "3.14",
+     "start": 45.747,
+     "end": 46.083
+    },
+    {
+     "text": "to",
+     "start": 46.083,
+     "end": 46.251
+    },
+    {
+     "text": "estimate",
+     "start": 46.251,
+     "end": 46.924
+    },
+    {
+     "text": "the",
+     "start": 46.924,
+     "end": 47.176
+    },
+    {
+     "text": "width",
+     "start": 47.176,
+     "end": 47.596
+    },
+    {
+     "text": "across.",
+     "start": 47.596,
+     "end": 48.184
+    }
+   ]
+  },
+  {
+   "text": "Then hold a ruler at arm's length and sight across the cup to feel how a Biltmore stick works.",
+   "start": 48.534,
+   "end": 53.852,
+   "words": [
+    {
+     "text": "Then",
+     "start": 48.534,
+     "end": 48.814
+    },
+    {
+     "text": "hold",
+     "start": 48.814,
+     "end": 49.094
+    },
+    {
+     "text": "a",
+     "start": 49.094,
+     "end": 49.164
+    },
+    {
+     "text": "ruler",
+     "start": 49.164,
+     "end": 49.514
+    },
+    {
+     "text": "at",
+     "start": 49.514,
+     "end": 49.654
+    },
+    {
+     "text": "arm's",
+     "start": 49.654,
+     "end": 50.003
+    },
+    {
+     "text": "length",
+     "start": 50.003,
+     "end": 50.423
+    },
+    {
+     "text": "and",
+     "start": 50.423,
+     "end": 50.633
+    },
+    {
+     "text": "sight",
+     "start": 50.633,
+     "end": 50.983
+    },
+    {
+     "text": "across",
+     "start": 50.983,
+     "end": 51.403
+    },
+    {
+     "text": "the",
+     "start": 51.403,
+     "end": 51.613
+    },
+    {
+     "text": "cup",
+     "start": 51.613,
+     "end": 51.823
+    },
+    {
+     "text": "to",
+     "start": 51.823,
+     "end": 51.963
+    },
+    {
+     "text": "feel",
+     "start": 51.963,
+     "end": 52.243
+    },
+    {
+     "text": "how",
+     "start": 52.243,
+     "end": 52.453
+    },
+    {
+     "text": "a",
+     "start": 52.453,
+     "end": 52.523
+    },
+    {
+     "text": "Biltmore",
+     "start": 52.523,
+     "end": 53.082
+    },
+    {
+     "text": "stick",
+     "start": 53.082,
+     "end": 53.432
+    },
+    {
+     "text": "works.",
+     "start": 53.432,
+     "end": 53.852
+    }
+   ]
+  }
+ ]
+}

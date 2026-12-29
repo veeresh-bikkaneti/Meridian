@@ -1,0 +1,931 @@
+{
+ "slug": "tree-height",
+ "voice": "natural US female voice (af_heart)",
+ "duration": 60.658,
+ "blocks": [
+  {
+   "text": "The treetop is far above Maya's head.",
+   "start": 0,
+   "end": 2.177,
+   "words": [
+    {
+     "text": "The",
+     "start": 0,
+     "end": 0.211
+    },
+    {
+     "text": "treetop",
+     "start": 0.211,
+     "end": 0.702
+    },
+    {
+     "text": "is",
+     "start": 0.702,
+     "end": 0.843
+    },
+    {
+     "text": "far",
+     "start": 0.843,
+     "end": 1.053
+    },
+    {
+     "text": "above",
+     "start": 1.053,
+     "end": 1.404
+    },
+    {
+     "text": "Maya's",
+     "start": 1.404,
+     "end": 1.826
+    },
+    {
+     "text": "head.",
+     "start": 1.826,
+     "end": 2.177
+    }
+   ]
+  },
+  {
+   "text": "Ranger Fern unrolls a tape on level ground: triangles will do the climbing.",
+   "start": 2.527,
+   "end": 7.407,
+   "words": [
+    {
+     "text": "Ranger",
+     "start": 2.527,
+     "end": 2.992
+    },
+    {
+     "text": "Fern",
+     "start": 2.992,
+     "end": 3.301
+    },
+    {
+     "text": "unrolls",
+     "start": 3.301,
+     "end": 3.844
+    },
+    {
+     "text": "a",
+     "start": 3.844,
+     "end": 3.921
+    },
+    {
+     "text": "tape",
+     "start": 3.921,
+     "end": 4.231
+    },
+    {
+     "text": "on",
+     "start": 4.231,
+     "end": 4.386
+    },
+    {
+     "text": "level",
+     "start": 4.386,
+     "end": 4.773
+    },
+    {
+     "text": "ground:",
+     "start": 4.773,
+     "end": 5.315
+    },
+    {
+     "text": "triangles",
+     "start": 5.315,
+     "end": 6.012
+    },
+    {
+     "text": "will",
+     "start": 6.012,
+     "end": 6.322
+    },
+    {
+     "text": "do",
+     "start": 6.322,
+     "end": 6.477
+    },
+    {
+     "text": "the",
+     "start": 6.477,
+     "end": 6.71
+    },
+    {
+     "text": "climbing.",
+     "start": 6.71,
+     "end": 7.407
+    }
+   ]
+  },
+  {
+   "text": "Stand on level ground and measure the horizontal distance to the trunk.",
+   "start": 7.757,
+   "end": 11.847,
+   "words": [
+    {
+     "text": "Stand",
+     "start": 7.757,
+     "end": 8.098
+    },
+    {
+     "text": "on",
+     "start": 8.098,
+     "end": 8.234
+    },
+    {
+     "text": "level",
+     "start": 8.234,
+     "end": 8.575
+    },
+    {
+     "text": "ground",
+     "start": 8.575,
+     "end": 8.984
+    },
+    {
+     "text": "and",
+     "start": 8.984,
+     "end": 9.188
+    },
+    {
+     "text": "measure",
+     "start": 9.188,
+     "end": 9.665
+    },
+    {
+     "text": "the",
+     "start": 9.665,
+     "end": 9.87
+    },
+    {
+     "text": "horizontal",
+     "start": 9.87,
+     "end": 10.552
+    },
+    {
+     "text": "distance",
+     "start": 10.552,
+     "end": 11.097
+    },
+    {
+     "text": "to",
+     "start": 11.097,
+     "end": 11.233
+    },
+    {
+     "text": "the",
+     "start": 11.233,
+     "end": 11.438
+    },
+    {
+     "text": "trunk.",
+     "start": 11.438,
+     "end": 11.847
+    }
+   ]
+  },
+  {
+   "text": "Sight the top: the sight line, the ground and the trunk form a right triangle.",
+   "start": 12.197,
+   "end": 16.759,
+   "words": [
+    {
+     "text": "Sight",
+     "start": 12.197,
+     "end": 12.553
+    },
+    {
+     "text": "the",
+     "start": 12.553,
+     "end": 12.767
+    },
+    {
+     "text": "top:",
+     "start": 12.767,
+     "end": 13.052
+    },
+    {
+     "text": "the",
+     "start": 13.052,
+     "end": 13.266
+    },
+    {
+     "text": "sight",
+     "start": 13.266,
+     "end": 13.622
+    },
+    {
+     "text": "line,",
+     "start": 13.622,
+     "end": 13.979
+    },
+    {
+     "text": "the",
+     "start": 13.979,
+     "end": 14.193
+    },
+    {
+     "text": "ground",
+     "start": 14.193,
+     "end": 14.62
+    },
+    {
+     "text": "and",
+     "start": 14.62,
+     "end": 14.834
+    },
+    {
+     "text": "the",
+     "start": 14.834,
+     "end": 15.048
+    },
+    {
+     "text": "trunk",
+     "start": 15.048,
+     "end": 15.405
+    },
+    {
+     "text": "form",
+     "start": 15.405,
+     "end": 15.69
+    },
+    {
+     "text": "a",
+     "start": 15.69,
+     "end": 15.761
+    },
+    {
+     "text": "right",
+     "start": 15.761,
+     "end": 16.117
+    },
+    {
+     "text": "triangle.",
+     "start": 16.117,
+     "end": 16.759
+    }
+   ]
+  },
+  {
+   "text": "At a 45 degree angle the sight line climbs one foot for each foot forward, so height above your eyes equals your distance.",
+   "start": 17.109,
+   "end": 24.581,
+   "words": [
+    {
+     "text": "At",
+     "start": 17.109,
+     "end": 17.258
+    },
+    {
+     "text": "a",
+     "start": 17.258,
+     "end": 17.333
+    },
+    {
+     "text": "45",
+     "start": 17.333,
+     "end": 17.483
+    },
+    {
+     "text": "degree",
+     "start": 17.483,
+     "end": 17.931
+    },
+    {
+     "text": "angle",
+     "start": 17.931,
+     "end": 18.304
+    },
+    {
+     "text": "the",
+     "start": 18.304,
+     "end": 18.529
+    },
+    {
+     "text": "sight",
+     "start": 18.529,
+     "end": 18.902
+    },
+    {
+     "text": "line",
+     "start": 18.902,
+     "end": 19.201
+    },
+    {
+     "text": "climbs",
+     "start": 19.201,
+     "end": 19.65
+    },
+    {
+     "text": "one",
+     "start": 19.65,
+     "end": 19.874
+    },
+    {
+     "text": "foot",
+     "start": 19.874,
+     "end": 20.173
+    },
+    {
+     "text": "for",
+     "start": 20.173,
+     "end": 20.397
+    },
+    {
+     "text": "each",
+     "start": 20.397,
+     "end": 20.696
+    },
+    {
+     "text": "foot",
+     "start": 20.696,
+     "end": 20.995
+    },
+    {
+     "text": "forward,",
+     "start": 20.995,
+     "end": 21.592
+    },
+    {
+     "text": "so",
+     "start": 21.592,
+     "end": 21.742
+    },
+    {
+     "text": "height",
+     "start": 21.742,
+     "end": 22.19
+    },
+    {
+     "text": "above",
+     "start": 22.19,
+     "end": 22.564
+    },
+    {
+     "text": "your",
+     "start": 22.564,
+     "end": 22.863
+    },
+    {
+     "text": "eyes",
+     "start": 22.863,
+     "end": 23.162
+    },
+    {
+     "text": "equals",
+     "start": 23.162,
+     "end": 23.61
+    },
+    {
+     "text": "your",
+     "start": 23.61,
+     "end": 23.909
+    },
+    {
+     "text": "distance.",
+     "start": 23.909,
+     "end": 24.581
+    }
+   ]
+  },
+  {
+   "text": "A clinometer reads that angle.",
+   "start": 24.931,
+   "end": 26.826,
+   "words": [
+    {
+     "text": "A",
+     "start": 24.931,
+     "end": 25.004
+    },
+    {
+     "text": "clinometer",
+     "start": 25.004,
+     "end": 25.733
+    },
+    {
+     "text": "reads",
+     "start": 25.733,
+     "end": 26.097
+    },
+    {
+     "text": "that",
+     "start": 26.097,
+     "end": 26.389
+    },
+    {
+     "text": "angle.",
+     "start": 26.389,
+     "end": 26.826
+    }
+   ]
+  },
+  {
+   "text": "Its percent scale reads rise per hundred feet of horizontal distance: height above eye level equals distance times percent divided by 100.",
+   "start": 27.176,
+   "end": 36.717,
+   "words": [
+    {
+     "text": "Its",
+     "start": 27.176,
+     "end": 27.421
+    },
+    {
+     "text": "percent",
+     "start": 27.421,
+     "end": 27.992
+    },
+    {
+     "text": "scale",
+     "start": 27.992,
+     "end": 28.399
+    },
+    {
+     "text": "reads",
+     "start": 28.399,
+     "end": 28.807
+    },
+    {
+     "text": "rise",
+     "start": 28.807,
+     "end": 29.133
+    },
+    {
+     "text": "per",
+     "start": 29.133,
+     "end": 29.378
+    },
+    {
+     "text": "hundred",
+     "start": 29.378,
+     "end": 29.949
+    },
+    {
+     "text": "feet",
+     "start": 29.949,
+     "end": 30.275
+    },
+    {
+     "text": "of",
+     "start": 30.275,
+     "end": 30.438
+    },
+    {
+     "text": "horizontal",
+     "start": 30.438,
+     "end": 31.253
+    },
+    {
+     "text": "distance:",
+     "start": 31.253,
+     "end": 31.987
+    },
+    {
+     "text": "height",
+     "start": 31.987,
+     "end": 32.477
+    },
+    {
+     "text": "above",
+     "start": 32.477,
+     "end": 32.884
+    },
+    {
+     "text": "eye",
+     "start": 32.884,
+     "end": 33.129
+    },
+    {
+     "text": "level",
+     "start": 33.129,
+     "end": 33.537
+    },
+    {
+     "text": "equals",
+     "start": 33.537,
+     "end": 34.026
+    },
+    {
+     "text": "distance",
+     "start": 34.026,
+     "end": 34.678
+    },
+    {
+     "text": "times",
+     "start": 34.678,
+     "end": 35.086
+    },
+    {
+     "text": "percent",
+     "start": 35.086,
+     "end": 35.657
+    },
+    {
+     "text": "divided",
+     "start": 35.657,
+     "end": 36.228
+    },
+    {
+     "text": "by",
+     "start": 36.228,
+     "end": 36.391
+    },
+    {
+     "text": "100.",
+     "start": 36.391,
+     "end": 36.717
+    }
+   ]
+  },
+  {
+   "text": "On level ground only, add your eye height at the end.",
+   "start": 37.067,
+   "end": 40.075,
+   "words": [
+    {
+     "text": "On",
+     "start": 37.067,
+     "end": 37.207
+    },
+    {
+     "text": "level",
+     "start": 37.207,
+     "end": 37.557
+    },
+    {
+     "text": "ground",
+     "start": 37.557,
+     "end": 37.976
+    },
+    {
+     "text": "only,",
+     "start": 37.976,
+     "end": 38.326
+    },
+    {
+     "text": "add",
+     "start": 38.326,
+     "end": 38.536
+    },
+    {
+     "text": "your",
+     "start": 38.536,
+     "end": 38.816
+    },
+    {
+     "text": "eye",
+     "start": 38.816,
+     "end": 39.025
+    },
+    {
+     "text": "height",
+     "start": 39.025,
+     "end": 39.445
+    },
+    {
+     "text": "at",
+     "start": 39.445,
+     "end": 39.585
+    },
+    {
+     "text": "the",
+     "start": 39.585,
+     "end": 39.795
+    },
+    {
+     "text": "end.",
+     "start": 39.795,
+     "end": 40.075
+    }
+   ]
+  },
+  {
+   "text": "The tangent of an angle is how much the sight line climbs for each foot forward, so height above your eyes is distance times that tangent.",
+   "start": 40.425,
+   "end": 48.699,
+   "words": [
+    {
+     "text": "The",
+     "start": 40.425,
+     "end": 40.644
+    },
+    {
+     "text": "tangent",
+     "start": 40.644,
+     "end": 41.157
+    },
+    {
+     "text": "of",
+     "start": 41.157,
+     "end": 41.303
+    },
+    {
+     "text": "an",
+     "start": 41.303,
+     "end": 41.45
+    },
+    {
+     "text": "angle",
+     "start": 41.45,
+     "end": 41.816
+    },
+    {
+     "text": "is",
+     "start": 41.816,
+     "end": 41.962
+    },
+    {
+     "text": "how",
+     "start": 41.962,
+     "end": 42.182
+    },
+    {
+     "text": "much",
+     "start": 42.182,
+     "end": 42.475
+    },
+    {
+     "text": "the",
+     "start": 42.475,
+     "end": 42.695
+    },
+    {
+     "text": "sight",
+     "start": 42.695,
+     "end": 43.061
+    },
+    {
+     "text": "line",
+     "start": 43.061,
+     "end": 43.354
+    },
+    {
+     "text": "climbs",
+     "start": 43.354,
+     "end": 43.793
+    },
+    {
+     "text": "for",
+     "start": 43.793,
+     "end": 44.013
+    },
+    {
+     "text": "each",
+     "start": 44.013,
+     "end": 44.306
+    },
+    {
+     "text": "foot",
+     "start": 44.306,
+     "end": 44.599
+    },
+    {
+     "text": "forward,",
+     "start": 44.599,
+     "end": 45.184
+    },
+    {
+     "text": "so",
+     "start": 45.184,
+     "end": 45.331
+    },
+    {
+     "text": "height",
+     "start": 45.331,
+     "end": 45.77
+    },
+    {
+     "text": "above",
+     "start": 45.77,
+     "end": 46.136
+    },
+    {
+     "text": "your",
+     "start": 46.136,
+     "end": 46.429
+    },
+    {
+     "text": "eyes",
+     "start": 46.429,
+     "end": 46.722
+    },
+    {
+     "text": "is",
+     "start": 46.722,
+     "end": 46.869
+    },
+    {
+     "text": "distance",
+     "start": 46.869,
+     "end": 47.454
+    },
+    {
+     "text": "times",
+     "start": 47.454,
+     "end": 47.821
+    },
+    {
+     "text": "that",
+     "start": 47.821,
+     "end": 48.113
+    },
+    {
+     "text": "tangent.",
+     "start": 48.113,
+     "end": 48.699
+    }
+   ]
+  },
+  {
+   "text": "Walk back until the treetop sights at 45 degrees on level ground.",
+   "start": 49.049,
+   "end": 53.159,
+   "words": [
+    {
+     "text": "Walk",
+     "start": 49.049,
+     "end": 49.354
+    },
+    {
+     "text": "back",
+     "start": 49.354,
+     "end": 49.658
+    },
+    {
+     "text": "until",
+     "start": 49.658,
+     "end": 50.039
+    },
+    {
+     "text": "the",
+     "start": 50.039,
+     "end": 50.267
+    },
+    {
+     "text": "treetop",
+     "start": 50.267,
+     "end": 50.8
+    },
+    {
+     "text": "sights",
+     "start": 50.8,
+     "end": 51.256
+    },
+    {
+     "text": "at",
+     "start": 51.256,
+     "end": 51.409
+    },
+    {
+     "text": "45",
+     "start": 51.409,
+     "end": 51.561
+    },
+    {
+     "text": "degrees",
+     "start": 51.561,
+     "end": 52.093
+    },
+    {
+     "text": "on",
+     "start": 52.093,
+     "end": 52.246
+    },
+    {
+     "text": "level",
+     "start": 52.246,
+     "end": 52.626
+    },
+    {
+     "text": "ground.",
+     "start": 52.626,
+     "end": 53.159
+    }
+   ]
+  },
+  {
+   "text": "Your horizontal distance plus eye height estimates the tree height.",
+   "start": 53.509,
+   "end": 57.244,
+   "words": [
+    {
+     "text": "Your",
+     "start": 53.509,
+     "end": 53.767
+    },
+    {
+     "text": "horizontal",
+     "start": 53.767,
+     "end": 54.411
+    },
+    {
+     "text": "distance",
+     "start": 54.411,
+     "end": 54.926
+    },
+    {
+     "text": "plus",
+     "start": 54.926,
+     "end": 55.183
+    },
+    {
+     "text": "eye",
+     "start": 55.183,
+     "end": 55.377
+    },
+    {
+     "text": "height",
+     "start": 55.377,
+     "end": 55.763
+    },
+    {
+     "text": "estimates",
+     "start": 55.763,
+     "end": 56.343
+    },
+    {
+     "text": "the",
+     "start": 56.343,
+     "end": 56.536
+    },
+    {
+     "text": "tree",
+     "start": 56.536,
+     "end": 56.793
+    },
+    {
+     "text": "height.",
+     "start": 56.793,
+     "end": 57.244
+    }
+   ]
+  },
+  {
+   "text": "Then read the percent scale to the top and to the base.",
+   "start": 57.594,
+   "end": 60.652,
+   "words": [
+    {
+     "text": "Then",
+     "start": 57.594,
+     "end": 57.872
+    },
+    {
+     "text": "read",
+     "start": 57.872,
+     "end": 58.15
+    },
+    {
+     "text": "the",
+     "start": 58.15,
+     "end": 58.359
+    },
+    {
+     "text": "percent",
+     "start": 58.359,
+     "end": 58.845
+    },
+    {
+     "text": "scale",
+     "start": 58.845,
+     "end": 59.192
+    },
+    {
+     "text": "to",
+     "start": 59.192,
+     "end": 59.331
+    },
+    {
+     "text": "the",
+     "start": 59.331,
+     "end": 59.54
+    },
+    {
+     "text": "top",
+     "start": 59.54,
+     "end": 59.748
+    },
+    {
+     "text": "and",
+     "start": 59.748,
+     "end": 59.957
+    },
+    {
+     "text": "to",
+     "start": 59.957,
+     "end": 60.096
+    },
+    {
+     "text": "the",
+     "start": 60.096,
+     "end": 60.304
+    },
+    {
+     "text": "base.",
+     "start": 60.304,
+     "end": 60.652
+    }
+   ]
+  }
+ ]
+}

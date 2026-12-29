@@ -1,0 +1,687 @@
+{
+ "slug": "succession",
+ "voice": "natural US female voice (af_heart)",
+ "duration": 48.211,
+ "blocks": [
+  {
+   "text": "Maya finds a sunny clearing full of flowers where tall trees once stood.",
+   "start": 0,
+   "end": 4.156,
+   "words": [
+    {
+     "text": "Maya",
+     "start": 0,
+     "end": 0.277
+    },
+    {
+     "text": "finds",
+     "start": 0.277,
+     "end": 0.623
+    },
+    {
+     "text": "a",
+     "start": 0.623,
+     "end": 0.693
+    },
+    {
+     "text": "sunny",
+     "start": 0.693,
+     "end": 1.039
+    },
+    {
+     "text": "clearing",
+     "start": 1.039,
+     "end": 1.593
+    },
+    {
+     "text": "full",
+     "start": 1.593,
+     "end": 1.87
+    },
+    {
+     "text": "of",
+     "start": 1.87,
+     "end": 2.008
+    },
+    {
+     "text": "flowers",
+     "start": 2.008,
+     "end": 2.493
+    },
+    {
+     "text": "where",
+     "start": 2.493,
+     "end": 2.84
+    },
+    {
+     "text": "tall",
+     "start": 2.84,
+     "end": 3.117
+    },
+    {
+     "text": "trees",
+     "start": 3.117,
+     "end": 3.463
+    },
+    {
+     "text": "once",
+     "start": 3.463,
+     "end": 3.74
+    },
+    {
+     "text": "stood.",
+     "start": 3.74,
+     "end": 4.156
+    }
+   ]
+  },
+  {
+   "text": "Is the forest gone, or beginning again?",
+   "start": 4.506,
+   "end": 6.74,
+   "words": [
+    {
+     "text": "Is",
+     "start": 4.506,
+     "end": 4.641
+    },
+    {
+     "text": "the",
+     "start": 4.641,
+     "end": 4.844
+    },
+    {
+     "text": "forest",
+     "start": 4.844,
+     "end": 5.25
+    },
+    {
+     "text": "gone,",
+     "start": 5.25,
+     "end": 5.589
+    },
+    {
+     "text": "or",
+     "start": 5.589,
+     "end": 5.724
+    },
+    {
+     "text": "beginning",
+     "start": 5.724,
+     "end": 6.334
+    },
+    {
+     "text": "again?",
+     "start": 6.334,
+     "end": 6.74
+    }
+   ]
+  },
+  {
+   "text": "After a disturbance such as fire, wind or harvest, sun-loving grasses and flowers often arrive first.",
+   "start": 7.09,
+   "end": 13.869,
+   "words": [
+    {
+     "text": "After",
+     "start": 7.09,
+     "end": 7.484
+    },
+    {
+     "text": "a",
+     "start": 7.484,
+     "end": 7.563
+    },
+    {
+     "text": "disturbance",
+     "start": 7.563,
+     "end": 8.43
+    },
+    {
+     "text": "such",
+     "start": 8.43,
+     "end": 8.745
+    },
+    {
+     "text": "as",
+     "start": 8.745,
+     "end": 8.903
+    },
+    {
+     "text": "fire,",
+     "start": 8.903,
+     "end": 9.297
+    },
+    {
+     "text": "wind",
+     "start": 9.297,
+     "end": 9.612
+    },
+    {
+     "text": "or",
+     "start": 9.612,
+     "end": 9.77
+    },
+    {
+     "text": "harvest,",
+     "start": 9.77,
+     "end": 10.401
+    },
+    {
+     "text": "sun-loving",
+     "start": 10.401,
+     "end": 11.189
+    },
+    {
+     "text": "grasses",
+     "start": 11.189,
+     "end": 11.741
+    },
+    {
+     "text": "and",
+     "start": 11.741,
+     "end": 11.977
+    },
+    {
+     "text": "flowers",
+     "start": 11.977,
+     "end": 12.529
+    },
+    {
+     "text": "often",
+     "start": 12.529,
+     "end": 12.923
+    },
+    {
+     "text": "arrive",
+     "start": 12.923,
+     "end": 13.396
+    },
+    {
+     "text": "first.",
+     "start": 13.396,
+     "end": 13.869
+    }
+   ]
+  },
+  {
+   "text": "Shrubs and young trees follow, then taller trees shade the ground and a mature forest can develop.",
+   "start": 14.219,
+   "end": 20.014,
+   "words": [
+    {
+     "text": "Shrubs",
+     "start": 14.219,
+     "end": 14.643
+    },
+    {
+     "text": "and",
+     "start": 14.643,
+     "end": 14.855
+    },
+    {
+     "text": "young",
+     "start": 14.855,
+     "end": 15.208
+    },
+    {
+     "text": "trees",
+     "start": 15.208,
+     "end": 15.562
+    },
+    {
+     "text": "follow,",
+     "start": 15.562,
+     "end": 16.056
+    },
+    {
+     "text": "then",
+     "start": 16.056,
+     "end": 16.339
+    },
+    {
+     "text": "taller",
+     "start": 16.339,
+     "end": 16.763
+    },
+    {
+     "text": "trees",
+     "start": 16.763,
+     "end": 17.116
+    },
+    {
+     "text": "shade",
+     "start": 17.116,
+     "end": 17.47
+    },
+    {
+     "text": "the",
+     "start": 17.47,
+     "end": 17.682
+    },
+    {
+     "text": "ground",
+     "start": 17.682,
+     "end": 18.106
+    },
+    {
+     "text": "and",
+     "start": 18.106,
+     "end": 18.318
+    },
+    {
+     "text": "a",
+     "start": 18.318,
+     "end": 18.389
+    },
+    {
+     "text": "mature",
+     "start": 18.389,
+     "end": 18.813
+    },
+    {
+     "text": "forest",
+     "start": 18.813,
+     "end": 19.237
+    },
+    {
+     "text": "can",
+     "start": 19.237,
+     "end": 19.449
+    },
+    {
+     "text": "develop.",
+     "start": 19.449,
+     "end": 20.014
+    }
+   ]
+  },
+  {
+   "text": "This gradual change is succession.",
+   "start": 20.364,
+   "end": 22.391,
+   "words": [
+    {
+     "text": "This",
+     "start": 20.364,
+     "end": 20.634
+    },
+    {
+     "text": "gradual",
+     "start": 20.634,
+     "end": 21.107
+    },
+    {
+     "text": "change",
+     "start": 21.107,
+     "end": 21.513
+    },
+    {
+     "text": "is",
+     "start": 21.513,
+     "end": 21.648
+    },
+    {
+     "text": "succession.",
+     "start": 21.648,
+     "end": 22.391
+    }
+   ]
+  },
+  {
+   "text": "Primary succession starts where there is no soil, such as bare rock.",
+   "start": 22.741,
+   "end": 26.572,
+   "words": [
+    {
+     "text": "Primary",
+     "start": 22.741,
+     "end": 23.212
+    },
+    {
+     "text": "succession",
+     "start": 23.212,
+     "end": 23.884
+    },
+    {
+     "text": "starts",
+     "start": 23.884,
+     "end": 24.287
+    },
+    {
+     "text": "where",
+     "start": 24.287,
+     "end": 24.623
+    },
+    {
+     "text": "there",
+     "start": 24.623,
+     "end": 24.959
+    },
+    {
+     "text": "is",
+     "start": 24.959,
+     "end": 25.094
+    },
+    {
+     "text": "no",
+     "start": 25.094,
+     "end": 25.228
+    },
+    {
+     "text": "soil,",
+     "start": 25.228,
+     "end": 25.564
+    },
+    {
+     "text": "such",
+     "start": 25.564,
+     "end": 25.833
+    },
+    {
+     "text": "as",
+     "start": 25.833,
+     "end": 25.967
+    },
+    {
+     "text": "bare",
+     "start": 25.967,
+     "end": 26.236
+    },
+    {
+     "text": "rock.",
+     "start": 26.236,
+     "end": 26.572
+    }
+   ]
+  },
+  {
+   "text": "Secondary succession starts where soil remains after a disturbance.",
+   "start": 26.922,
+   "end": 31.06,
+   "words": [
+    {
+     "text": "Secondary",
+     "start": 26.922,
+     "end": 27.553
+    },
+    {
+     "text": "succession",
+     "start": 27.553,
+     "end": 28.255
+    },
+    {
+     "text": "starts",
+     "start": 28.255,
+     "end": 28.676
+    },
+    {
+     "text": "where",
+     "start": 28.676,
+     "end": 29.026
+    },
+    {
+     "text": "soil",
+     "start": 29.026,
+     "end": 29.307
+    },
+    {
+     "text": "remains",
+     "start": 29.307,
+     "end": 29.798
+    },
+    {
+     "text": "after",
+     "start": 29.798,
+     "end": 30.149
+    },
+    {
+     "text": "a",
+     "start": 30.149,
+     "end": 30.219
+    },
+    {
+     "text": "disturbance.",
+     "start": 30.219,
+     "end": 31.06
+    }
+   ]
+  },
+  {
+   "text": "The path is not fixed: seeds nearby, soil, water, climate and new disturbances all change what grows.",
+   "start": 31.41,
+   "end": 38.3,
+   "words": [
+    {
+     "text": "The",
+     "start": 31.41,
+     "end": 31.654
+    },
+    {
+     "text": "path",
+     "start": 31.654,
+     "end": 31.978
+    },
+    {
+     "text": "is",
+     "start": 31.978,
+     "end": 32.14
+    },
+    {
+     "text": "not",
+     "start": 32.14,
+     "end": 32.383
+    },
+    {
+     "text": "fixed:",
+     "start": 32.383,
+     "end": 32.869
+    },
+    {
+     "text": "seeds",
+     "start": 32.869,
+     "end": 33.275
+    },
+    {
+     "text": "nearby,",
+     "start": 33.275,
+     "end": 33.842
+    },
+    {
+     "text": "soil,",
+     "start": 33.842,
+     "end": 34.247
+    },
+    {
+     "text": "water,",
+     "start": 34.247,
+     "end": 34.734
+    },
+    {
+     "text": "climate",
+     "start": 34.734,
+     "end": 35.301
+    },
+    {
+     "text": "and",
+     "start": 35.301,
+     "end": 35.544
+    },
+    {
+     "text": "new",
+     "start": 35.544,
+     "end": 35.787
+    },
+    {
+     "text": "disturbances",
+     "start": 35.787,
+     "end": 36.76
+    },
+    {
+     "text": "all",
+     "start": 36.76,
+     "end": 37.003
+    },
+    {
+     "text": "change",
+     "start": 37.003,
+     "end": 37.489
+    },
+    {
+     "text": "what",
+     "start": 37.489,
+     "end": 37.813
+    },
+    {
+     "text": "grows.",
+     "start": 37.813,
+     "end": 38.3
+    }
+   ]
+  },
+  {
+   "text": "Line up picture cards: clearing, grasses, shrubs, young trees, mature forest.",
+   "start": 38.65,
+   "end": 43.458,
+   "words": [
+    {
+     "text": "Line",
+     "start": 38.65,
+     "end": 38.937
+    },
+    {
+     "text": "up",
+     "start": 38.937,
+     "end": 39.08
+    },
+    {
+     "text": "picture",
+     "start": 39.08,
+     "end": 39.583
+    },
+    {
+     "text": "cards:",
+     "start": 39.583,
+     "end": 40.013
+    },
+    {
+     "text": "clearing,",
+     "start": 40.013,
+     "end": 40.659
+    },
+    {
+     "text": "grasses,",
+     "start": 40.659,
+     "end": 41.233
+    },
+    {
+     "text": "shrubs,",
+     "start": 41.233,
+     "end": 41.735
+    },
+    {
+     "text": "young",
+     "start": 41.735,
+     "end": 42.094
+    },
+    {
+     "text": "trees,",
+     "start": 42.094,
+     "end": 42.525
+    },
+    {
+     "text": "mature",
+     "start": 42.525,
+     "end": 42.955
+    },
+    {
+     "text": "forest.",
+     "start": 42.955,
+     "end": 43.458
+    }
+   ]
+  },
+  {
+   "text": "Then shuffle one card — a new storm — and discuss how the path changes.",
+   "start": 43.808,
+   "end": 48.204,
+   "words": [
+    {
+     "text": "Then",
+     "start": 43.808,
+     "end": 44.116
+    },
+    {
+     "text": "shuffle",
+     "start": 44.116,
+     "end": 44.656
+    },
+    {
+     "text": "one",
+     "start": 44.656,
+     "end": 44.888
+    },
+    {
+     "text": "card",
+     "start": 44.888,
+     "end": 45.196
+    },
+    {
+     "text": "—",
+     "start": 45.196,
+     "end": 45.273
+    },
+    {
+     "text": "a",
+     "start": 45.273,
+     "end": 45.35
+    },
+    {
+     "text": "new",
+     "start": 45.35,
+     "end": 45.582
+    },
+    {
+     "text": "storm",
+     "start": 45.582,
+     "end": 45.968
+    },
+    {
+     "text": "—",
+     "start": 45.968,
+     "end": 46.045
+    },
+    {
+     "text": "and",
+     "start": 46.045,
+     "end": 46.276
+    },
+    {
+     "text": "discuss",
+     "start": 46.276,
+     "end": 46.816
+    },
+    {
+     "text": "how",
+     "start": 46.816,
+     "end": 47.047
+    },
+    {
+     "text": "the",
+     "start": 47.047,
+     "end": 47.279
+    },
+    {
+     "text": "path",
+     "start": 47.279,
+     "end": 47.587
+    },
+    {
+     "text": "changes.",
+     "start": 47.587,
+     "end": 48.204
+    }
+   ]
+  }
+ ]
+}

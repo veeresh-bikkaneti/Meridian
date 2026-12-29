@@ -25,3 +25,4 @@
 .forest-wf-link{flex:none;width:18px;height:4px;border-radius:2px;background:#66bb6a;margin:0 2px}
 .forest-wf-done .forest-wf-link{background:#2e7d32}
 @media (prefers-reduced-motion:reduce){.forest-workflow button,.forest-wf-node{transition:none;transform:none}}
+.forest-beta .forest-word{min-height:0;min-width:0;border:none;background:none;padding:0;border-radius:4px;font-weight:400;text-align:left}

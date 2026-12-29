@@ -1,0 +1,698 @@
+{
+ "slug": "fire-and-stewardship",
+ "voice": "natural US female voice (af_heart)",
+ "duration": 50.294,
+ "blocks": [
+  {
+   "text": "Smoke curls through the pines, but Ranger Fern is calm.",
+   "start": 0,
+   "end": 3.442,
+   "words": [
+    {
+     "text": "Smoke",
+     "start": 0,
+     "end": 0.374
+    },
+    {
+     "text": "curls",
+     "start": 0.374,
+     "end": 0.748
+    },
+    {
+     "text": "through",
+     "start": 0.748,
+     "end": 1.272
+    },
+    {
+     "text": "the",
+     "start": 1.272,
+     "end": 1.497
+    },
+    {
+     "text": "pines,",
+     "start": 1.497,
+     "end": 1.945
+    },
+    {
+     "text": "but",
+     "start": 1.945,
+     "end": 2.17
+    },
+    {
+     "text": "Ranger",
+     "start": 2.17,
+     "end": 2.619
+    },
+    {
+     "text": "Fern",
+     "start": 2.619,
+     "end": 2.918
+    },
+    {
+     "text": "is",
+     "start": 2.918,
+     "end": 3.068
+    },
+    {
+     "text": "calm.",
+     "start": 3.068,
+     "end": 3.442
+    }
+   ]
+  },
+  {
+   "text": "A trained crew is using fire on purpose, with a careful plan.",
+   "start": 3.792,
+   "end": 7.558,
+   "words": [
+    {
+     "text": "A",
+     "start": 3.792,
+     "end": 3.867
+    },
+    {
+     "text": "trained",
+     "start": 3.867,
+     "end": 4.395
+    },
+    {
+     "text": "crew",
+     "start": 4.395,
+     "end": 4.696
+    },
+    {
+     "text": "is",
+     "start": 4.696,
+     "end": 4.846
+    },
+    {
+     "text": "using",
+     "start": 4.846,
+     "end": 5.223
+    },
+    {
+     "text": "fire",
+     "start": 5.223,
+     "end": 5.524
+    },
+    {
+     "text": "on",
+     "start": 5.524,
+     "end": 5.675
+    },
+    {
+     "text": "purpose,",
+     "start": 5.675,
+     "end": 6.278
+    },
+    {
+     "text": "with",
+     "start": 6.278,
+     "end": 6.579
+    },
+    {
+     "text": "a",
+     "start": 6.579,
+     "end": 6.654
+    },
+    {
+     "text": "careful",
+     "start": 6.654,
+     "end": 7.181
+    },
+    {
+     "text": "plan.",
+     "start": 7.181,
+     "end": 7.558
+    }
+   ]
+  },
+  {
+   "text": "Prescribed fire is planned and controlled by trained crews under chosen weather conditions.",
+   "start": 7.908,
+   "end": 13.58,
+   "words": [
+    {
+     "text": "Prescribed",
+     "start": 7.908,
+     "end": 8.626
+    },
+    {
+     "text": "fire",
+     "start": 8.626,
+     "end": 8.913
+    },
+    {
+     "text": "is",
+     "start": 8.913,
+     "end": 9.057
+    },
+    {
+     "text": "planned",
+     "start": 9.057,
+     "end": 9.559
+    },
+    {
+     "text": "and",
+     "start": 9.559,
+     "end": 9.775
+    },
+    {
+     "text": "controlled",
+     "start": 9.775,
+     "end": 10.493
+    },
+    {
+     "text": "by",
+     "start": 10.493,
+     "end": 10.636
+    },
+    {
+     "text": "trained",
+     "start": 10.636,
+     "end": 11.139
+    },
+    {
+     "text": "crews",
+     "start": 11.139,
+     "end": 11.498
+    },
+    {
+     "text": "under",
+     "start": 11.498,
+     "end": 11.857
+    },
+    {
+     "text": "chosen",
+     "start": 11.857,
+     "end": 12.288
+    },
+    {
+     "text": "weather",
+     "start": 12.288,
+     "end": 12.791
+    },
+    {
+     "text": "conditions.",
+     "start": 12.791,
+     "end": 13.58
+    }
+   ]
+  },
+  {
+   "text": "A low fire can consume surface fuels like fallen needles and small brush, lowering the chance of a severe wildfire.",
+   "start": 13.93,
+   "end": 21.346,
+   "words": [
+    {
+     "text": "A",
+     "start": 13.93,
+     "end": 14.008
+    },
+    {
+     "text": "low",
+     "start": 14.008,
+     "end": 14.239
+    },
+    {
+     "text": "fire",
+     "start": 14.239,
+     "end": 14.548
+    },
+    {
+     "text": "can",
+     "start": 14.548,
+     "end": 14.78
+    },
+    {
+     "text": "consume",
+     "start": 14.78,
+     "end": 15.321
+    },
+    {
+     "text": "surface",
+     "start": 15.321,
+     "end": 15.862
+    },
+    {
+     "text": "fuels",
+     "start": 15.862,
+     "end": 16.248
+    },
+    {
+     "text": "like",
+     "start": 16.248,
+     "end": 16.557
+    },
+    {
+     "text": "fallen",
+     "start": 16.557,
+     "end": 17.02
+    },
+    {
+     "text": "needles",
+     "start": 17.02,
+     "end": 17.561
+    },
+    {
+     "text": "and",
+     "start": 17.561,
+     "end": 17.793
+    },
+    {
+     "text": "small",
+     "start": 17.793,
+     "end": 18.179
+    },
+    {
+     "text": "brush,",
+     "start": 18.179,
+     "end": 18.642
+    },
+    {
+     "text": "lowering",
+     "start": 18.642,
+     "end": 19.26
+    },
+    {
+     "text": "the",
+     "start": 19.26,
+     "end": 19.492
+    },
+    {
+     "text": "chance",
+     "start": 19.492,
+     "end": 19.956
+    },
+    {
+     "text": "of",
+     "start": 19.956,
+     "end": 20.11
+    },
+    {
+     "text": "a",
+     "start": 20.11,
+     "end": 20.187
+    },
+    {
+     "text": "severe",
+     "start": 20.187,
+     "end": 20.651
+    },
+    {
+     "text": "wildfire.",
+     "start": 20.651,
+     "end": 21.346
+    }
+   ]
+  },
+  {
+   "text": "It does not always open the canopy; where openings already exist or are created, more sunlight reaches the floor and light-loving seedlings can grow.",
+   "start": 21.696,
+   "end": 31.126,
+   "words": [
+    {
+     "text": "It",
+     "start": 21.696,
+     "end": 21.846
+    },
+    {
+     "text": "does",
+     "start": 21.846,
+     "end": 22.145
+    },
+    {
+     "text": "not",
+     "start": 22.145,
+     "end": 22.37
+    },
+    {
+     "text": "always",
+     "start": 22.37,
+     "end": 22.819
+    },
+    {
+     "text": "open",
+     "start": 22.819,
+     "end": 23.118
+    },
+    {
+     "text": "the",
+     "start": 23.118,
+     "end": 23.343
+    },
+    {
+     "text": "canopy;",
+     "start": 23.343,
+     "end": 23.866
+    },
+    {
+     "text": "where",
+     "start": 23.866,
+     "end": 24.241
+    },
+    {
+     "text": "openings",
+     "start": 24.241,
+     "end": 24.839
+    },
+    {
+     "text": "already",
+     "start": 24.839,
+     "end": 25.363
+    },
+    {
+     "text": "exist",
+     "start": 25.363,
+     "end": 25.737
+    },
+    {
+     "text": "or",
+     "start": 25.737,
+     "end": 25.887
+    },
+    {
+     "text": "are",
+     "start": 25.887,
+     "end": 26.112
+    },
+    {
+     "text": "created,",
+     "start": 26.112,
+     "end": 26.71
+    },
+    {
+     "text": "more",
+     "start": 26.71,
+     "end": 27.01
+    },
+    {
+     "text": "sunlight",
+     "start": 27.01,
+     "end": 27.608
+    },
+    {
+     "text": "reaches",
+     "start": 27.608,
+     "end": 28.132
+    },
+    {
+     "text": "the",
+     "start": 28.132,
+     "end": 28.357
+    },
+    {
+     "text": "floor",
+     "start": 28.357,
+     "end": 28.731
+    },
+    {
+     "text": "and",
+     "start": 28.731,
+     "end": 28.956
+    },
+    {
+     "text": "light-loving",
+     "start": 28.956,
+     "end": 29.854
+    },
+    {
+     "text": "seedlings",
+     "start": 29.854,
+     "end": 30.527
+    },
+    {
+     "text": "can",
+     "start": 30.527,
+     "end": 30.752
+    },
+    {
+     "text": "grow.",
+     "start": 30.752,
+     "end": 31.126
+    }
+   ]
+  },
+  {
+   "text": "Stewards combine measurements — diameter, height, spacing, basal area — with succession and fire to plan care for each site.",
+   "start": 31.476,
+   "end": 39.184,
+   "words": [
+    {
+     "text": "Stewards",
+     "start": 31.476,
+     "end": 32.063
+    },
+    {
+     "text": "combine",
+     "start": 32.063,
+     "end": 32.577
+    },
+    {
+     "text": "measurements",
+     "start": 32.577,
+     "end": 33.458
+    },
+    {
+     "text": "—",
+     "start": 33.458,
+     "end": 33.531
+    },
+    {
+     "text": "diameter,",
+     "start": 33.531,
+     "end": 34.192
+    },
+    {
+     "text": "height,",
+     "start": 34.192,
+     "end": 34.706
+    },
+    {
+     "text": "spacing,",
+     "start": 34.706,
+     "end": 35.293
+    },
+    {
+     "text": "basal",
+     "start": 35.293,
+     "end": 35.66
+    },
+    {
+     "text": "area",
+     "start": 35.66,
+     "end": 35.954
+    },
+    {
+     "text": "—",
+     "start": 35.954,
+     "end": 36.027
+    },
+    {
+     "text": "with",
+     "start": 36.027,
+     "end": 36.321
+    },
+    {
+     "text": "succession",
+     "start": 36.321,
+     "end": 37.055
+    },
+    {
+     "text": "and",
+     "start": 37.055,
+     "end": 37.275
+    },
+    {
+     "text": "fire",
+     "start": 37.275,
+     "end": 37.569
+    },
+    {
+     "text": "to",
+     "start": 37.569,
+     "end": 37.716
+    },
+    {
+     "text": "plan",
+     "start": 37.716,
+     "end": 38.01
+    },
+    {
+     "text": "care",
+     "start": 38.01,
+     "end": 38.303
+    },
+    {
+     "text": "for",
+     "start": 38.303,
+     "end": 38.523
+    },
+    {
+     "text": "each",
+     "start": 38.523,
+     "end": 38.817
+    },
+    {
+     "text": "site.",
+     "start": 38.817,
+     "end": 39.184
+    }
+   ]
+  },
+  {
+   "text": "Sort cards into helps and harms for a pine stand: thick brush, a planned low fire, seedlings in sunlight, a severe wildfire.",
+   "start": 39.534,
+   "end": 47.901,
+   "words": [
+    {
+     "text": "Sort",
+     "start": 39.534,
+     "end": 39.859
+    },
+    {
+     "text": "cards",
+     "start": 39.859,
+     "end": 40.265
+    },
+    {
+     "text": "into",
+     "start": 40.265,
+     "end": 40.59
+    },
+    {
+     "text": "helps",
+     "start": 40.59,
+     "end": 40.996
+    },
+    {
+     "text": "and",
+     "start": 40.996,
+     "end": 41.24
+    },
+    {
+     "text": "harms",
+     "start": 41.24,
+     "end": 41.646
+    },
+    {
+     "text": "for",
+     "start": 41.646,
+     "end": 41.89
+    },
+    {
+     "text": "a",
+     "start": 41.89,
+     "end": 41.971
+    },
+    {
+     "text": "pine",
+     "start": 41.971,
+     "end": 42.296
+    },
+    {
+     "text": "stand:",
+     "start": 42.296,
+     "end": 42.783
+    },
+    {
+     "text": "thick",
+     "start": 42.783,
+     "end": 43.19
+    },
+    {
+     "text": "brush,",
+     "start": 43.19,
+     "end": 43.677
+    },
+    {
+     "text": "a",
+     "start": 43.677,
+     "end": 43.758
+    },
+    {
+     "text": "planned",
+     "start": 43.758,
+     "end": 44.327
+    },
+    {
+     "text": "low",
+     "start": 44.327,
+     "end": 44.57
+    },
+    {
+     "text": "fire,",
+     "start": 44.57,
+     "end": 44.977
+    },
+    {
+     "text": "seedlings",
+     "start": 44.977,
+     "end": 45.708
+    },
+    {
+     "text": "in",
+     "start": 45.708,
+     "end": 45.87
+    },
+    {
+     "text": "sunlight,",
+     "start": 45.87,
+     "end": 46.601
+    },
+    {
+     "text": "a",
+     "start": 46.601,
+     "end": 46.682
+    },
+    {
+     "text": "severe",
+     "start": 46.682,
+     "end": 47.17
+    },
+    {
+     "text": "wildfire.",
+     "start": 47.17,
+     "end": 47.901
+    }
+   ]
+  },
+  {
+   "text": "Discuss why timing and training matter.",
+   "start": 48.251,
+   "end": 50.287,
+   "words": [
+    {
+     "text": "Discuss",
+     "start": 48.251,
+     "end": 48.67
+    },
+    {
+     "text": "why",
+     "start": 48.67,
+     "end": 48.85
+    },
+    {
+     "text": "timing",
+     "start": 48.85,
+     "end": 49.209
+    },
+    {
+     "text": "and",
+     "start": 49.209,
+     "end": 49.389
+    },
+    {
+     "text": "training",
+     "start": 49.389,
+     "end": 49.868
+    },
+    {
+     "text": "matter.",
+     "start": 49.868,
+     "end": 50.287
+    }
+   ]
+  }
+ ]
+}

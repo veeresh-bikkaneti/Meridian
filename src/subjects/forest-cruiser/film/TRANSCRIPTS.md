@@ -1,6 +1,6 @@
 # Forest lesson film transcripts (FW-11.3)
 
-Narration: natural-tone US female voice matching Ranger Fern (owner correction 2026-12-28), voiceover, mouths closed. Meet-the-forest captions and word timings are re-timed to the recorded female narration; other topics remain a draft proportional plan. Films are not produced yet — no waiver claimed.
+Narration: natural-tone US female voice matching Ranger Fern (owner correction 2026-12-28), voiceover, mouths closed. Captions and word timings for every topic are re-timed to the recorded female narration (2026-12-29); only the meet-the-forest film is produced yet — no waiver claimed for the other six films.
 
 ## meet-the-forest (target 75s, 110 narration words)
 

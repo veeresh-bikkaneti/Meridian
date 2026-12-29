@@ -41,3 +41,35 @@ it("present film and card loop fit the size caps", () => {
   );
   assert.ok(loop.size > 0 && loop.size <= 200000, `loop: ${loop.size}`);
 });
+
+it("every topic narration is present with audio, timings and captions", () => {
+  for (const film of FOREST_FILM_PACKAGE) {
+    assert.equal(film.narrationStatus, "present", film.slug);
+    const audio = statSync(new URL(`../../../../${film.audioPath}`, here));
+    assert.ok(audio.size > 0, `${film.slug} audio: ${audio.size}`);
+    const timing = JSON.parse(
+      readFileSync(new URL(`../../../../${film.wordTimingsPath}`, here), "utf8"),
+    );
+    assert.equal(timing.slug, film.slug);
+    assert.ok(timing.duration > 0, film.slug);
+    assert.ok(timing.blocks.length > 0, film.slug);
+    for (const block of timing.blocks) {
+      assert.ok(block.end > block.start, `${film.slug}: ${block.text}`);
+      assert.equal(
+        block.words.map((w: { text: string }) => w.text).join(" "),
+        block.text,
+        film.slug,
+      );
+    }
+    const spoken = readFileSync(new URL(`captions/${film.slug}.vtt`, here), "utf8")
+      .split("\n")
+      .filter((l) => l.startsWith("NARRATOR: "))
+      .map((l) => l.replace(/^NARRATOR: /, ""))
+      .join(" ");
+    assert.equal(
+      spoken,
+      timing.blocks.map((b: { text: string }) => b.text).join(" "),
+      film.slug,
+    );
+  }
+});

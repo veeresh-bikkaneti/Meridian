@@ -2,9 +2,9 @@
  * Lesson, topic flow scene, sentence-highlighted narration,
  * interactive guided practice, then tiered quiz with plates,
  * numeric input, follow-ups and the clinometer stage. Progress
- * persists on device through the platform storage port. No film
- * file exists yet: script, captions plan and transcript are shown
- * honestly as Open; nothing autoplays, nothing is faked. */
+ * persists on device through the platform storage port. Recorded
+ * narration with read-along highlighting exists for every topic;
+ * only meet-the-forest has a film file yet. Nothing autoplays. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   completeLesson, completePractice, emptyProgress, recordAnswer, recordTierScore,
@@ -25,6 +25,7 @@ import { expandSpoken, sentences } from "./narration.ts";
 import { cancelLessonSpeech, speakLessonSentences, type LessonSpeechHandle } from "../../../platform/audio/lesson-speech.ts";
 import { FOREST_PRACTICE, GenerationGuard, ProgressStoreSchema, endOfTierMessage, numericAnswerMatches } from "./walk-logic.ts";
 import { FlowScene, WorkflowSteps } from "./FlowScene.tsx";
+import { NarrationReadAlong } from "./NarrationReadAlong.tsx";
 import "./forest.css";
 
 // Canonical { topics: { "<station>:<slug>": progress } } contract
@@ -185,13 +186,21 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           <button type="button" onClick={() => { setStep(0); setPlaying(true); }}>Replay</button>
         </div>
       </div>
-      <details><summary>Lesson film: preview, captions and transcript (panel + owner eye/ear pending)</summary>
+      <details><summary>Lesson film and narration read-along (panel + owner eye/ear pending)</summary>
         {FOREST_LESSON_MEDIA[lesson.topicId] ? (<>
-          <p>Preview film with recorded narration (one US female voice matching Ranger Fern), captions and word timings; panel + owner eye/ear still pending.</p>
-          <video controls preload="none" poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} src={FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc} width={640} height={360} aria-label="Watch the lesson film preview"><track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.captionsSrc} srcLang="en" label="English" default /></video>
-          <img src={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} alt="Maya and Ranger Fern look up through the forest layers toward a bird nest" width={640} height={360} loading="lazy" />
-          <audio controls preload="none" src={FOREST_LESSON_MEDIA[lesson.topicId]!.narrationSrc} aria-label="Listen to the lesson narration" />
-          <ol>{FOREST_LESSON_MEDIA[lesson.topicId]!.transcript.map((line) => <li key={line}>{line}</li>)}</ol>
+          {FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc ? (<>
+            <p>Preview film with recorded narration (one US female voice matching Ranger Fern), captions and word timings; panel + owner eye/ear still pending.</p>
+            <video controls preload="none" poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} src={FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc} width={640} height={360} aria-label="Watch the lesson film preview"><track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.captionsSrc} srcLang="en" label="English" default /></video>
+            <img src={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} alt="Maya and Ranger Fern look up through the forest layers toward a bird nest" width={640} height={360} loading="lazy" />
+          </>) : (
+            <p>The film is not produced yet, so there is no film player to fake. The recorded narration below is ready to listen and read along; when the film lands it will carry default captions, chapters and pause-and-try moments.</p>
+          )}
+          <p>Listen and read along — the spoken word lights up. Pause, resume, change speed, or tap a word to jump there.</p>
+          <NarrationReadAlong
+            key={lesson.topicId}
+            src={FOREST_LESSON_MEDIA[lesson.topicId]!.narrationSrc}
+            blocks={FOREST_LESSON_MEDIA[lesson.topicId]!.transcript}
+          />
         </>) : (
           <p>The film is not produced yet, so there is no player to fake. When it lands it will carry default captions, this transcript, chapters, pause-and-try moments and playback speeds.</p>
         )}
