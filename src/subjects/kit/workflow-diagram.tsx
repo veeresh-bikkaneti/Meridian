@@ -107,7 +107,7 @@ export function WorkflowDiagram({ data, reduced, activeStep, plateSrc }: {
         ))}
       </ol>
       <p aria-live="polite" style={{ color: "#4a2c14", margin: "8px 0" }}>
-        Step {shown} of {data.steps.length}: {data.steps[shown - 1]!.explanation}
+        {reduced ? `All ${data.steps.length} steps, still picture — read them in order below.` : `Step ${shown} of ${data.steps.length}: ${data.steps[shown - 1]!.explanation}`}
       </p>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} aria-label={`${data.title} controls`}>
         {!reduced ? (

@@ -249,3 +249,4 @@ Texture-feel re-voice 2026-12-28: natural US narration voiceover
 (adult woman + young voice, unhurried), film retimed 27.5s, captions
 word-for-word; mouths are not lip-synced — narration plays over the
 action. Preview only, dark, manifest pending owner ear. (FW-11.1)
+- 2026-12-29 Soil FW-11.1 blackbox cure: silent narration + reduced-motion diagram label; no history rewrite (owner).

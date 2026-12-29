@@ -107,8 +107,10 @@ export function createLessonNarration(
   let started = false;
   let seekedWhilePaused = false;
   let pendingRetry: (() => void) | null = null;
+  let waitTimer: ReturnType<typeof setTimeout> | null = null;
   const synth = () => (typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null);
   const cancelPending = () => {
+    if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; }
     if (!pendingRetry) return;
     synth()?.removeEventListener?.("voiceschanged", pendingRetry);
     pendingRetry = null;
@@ -132,6 +134,15 @@ export function createLessonNarration(
         };
         pendingRetry = retry;
         s.addEventListener?.("voiceschanged", retry);
+        // No voices ever arriving (headless/voiceless device) must
+        // not wait silently forever: surface unavailable so the
+        // panel shows its read-along message (blackbox 2026-12-29).
+        waitTimer = setTimeout(() => {
+          cancelPending();
+          if (gen !== generation || paused || !started) return;
+          started = false;
+          onState("unavailable");
+        }, 4000);
         onState("waiting");
         return;
       }

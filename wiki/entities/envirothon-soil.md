@@ -5,3 +5,5 @@ Beta waiver: human educator sign-off waived by owner 2026-12-27; verdict stays U
 Plates: storybook coverage for every topic incl. bespoke pH/nutrients plate, 10-80KB each. Gameplay progression enforced: quiz blocked until the topic lesson is done, locked tiers never deal, miss/reveal resets streak, streak needed capped by the dealt pool (field-ready 2 at 10-18) so Master is reachable on a perfect pass; global reset clears the cached progress store. Pilot film cut5 wired as labelled preview (formation-horizons 89s, raw-segment rebuild under owner-raised ~3MB cap, letter-band teaching beat, card loop + VTT, chapters/pauses/speeds); 6 topic generation briefs + queue ready; remaining: panel + human ear, 6 topic films, Kokoro narration, educator review. (source: raw/envirothon-soil/soil-beta-snapshot.md)
 
 Source notes: [[envirothon-soil-beta]]
+
+Blackbox 2026-12-29 (390/768/1280): narration silent-failure cured — manifest retry on Play tap, voiceless device surfaces read-along message after 4s; Remotion workflow diagrams narration-synced, reduced-motion static all-steps label. Dark, rock re-review pending. (FW-11.1)

@@ -101,11 +101,27 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
     else getNarration().play(paragraphs.slice(0, paragraph)
       .reduce((count, text) => count + splitSentences(text).length, 0));
   };
+  const retryManifest = async (): Promise<NarrationManifest | null> => {
+    if (manifest) return manifest;
+    const slug = lesson.topicId.replace(/^soil:/, "");
+    const base = import.meta.env.BASE_URL ?? "/";
+    const loaded = await loadNarrationManifest(`${base}media/soil/${slug}-lesson.narration.json`);
+    if (loaded) setManifest(loaded);
+    return loaded;
+  };
   const toggleNarration = () => {
-    if (manifest) { narration.current?.stop(); getRecorded(manifest).toggle(); }
-    else if (state === "playing") getNarration().pause();
-    else if (state === "paused") getNarration().resume();
-    else getNarration().play(0);
+    if (!manifest) {
+      // First load may have raced/failed: retry on the tap so the
+      // recorded voice, not silent device speech, is what plays.
+      void retryManifest().then((loaded) => {
+        if (loaded) { narration.current?.stop(); getRecorded(loaded).toggle(); }
+        else if (state === "playing") getNarration().pause();
+        else if (state === "paused") getNarration().resume();
+        else getNarration().play(0);
+      });
+      return;
+    }
+    narration.current?.stop(); getRecorded(manifest).toggle();
   };
   const stopNarration = () => { recorded.current?.stop(); narration.current?.stop(); };
   const pauseNarration = () => { recorded.current?.pause(); narration.current?.pause(); };

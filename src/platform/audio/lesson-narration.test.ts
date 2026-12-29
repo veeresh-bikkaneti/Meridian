@@ -1,7 +1,7 @@
 /** Deterministic narration tests: stubbed speech engine, no
  * dependence on the host's voices. Covers resume-after-paused-seek
  * and delayed voices surviving Stop/Pause (rock round 2). */
-import { describe, it, beforeEach } from "node:test";
+import { describe, it, beforeEach, mock } from "node:test";
 import assert from "node:assert/strict";
 import { createLessonNarration, type NarrationState } from "./lesson-narration.ts";
 
@@ -91,6 +91,19 @@ describe("lesson narration", () => {
     narration.play(1);
     engine.loadVoices(LOCAL);
     assert.deepEqual(engine.spoken, ["Second sentence."]);
+  });
+
+  it("negative: voiceless device surfaces unavailable, never waits silent", () => {
+    mock.timers.enable({ apis: ["setTimeout"] });
+    try {
+      stubEngine([]);
+      const states: NarrationState[] = [];
+      const narration = createLessonNarration(SENTENCES, () => {}, (s) => states.push(s));
+      narration.play(0);
+      assert.equal(states.at(-1), "waiting");
+      mock.timers.tick(4000);
+      assert.equal(states.at(-1), "unavailable");
+    } finally { mock.timers.reset(); }
   });
 
   it("negative: resume after Stop speaks nothing", () => {
