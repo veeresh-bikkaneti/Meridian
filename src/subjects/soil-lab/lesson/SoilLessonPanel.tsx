@@ -22,6 +22,7 @@ import {
 import type { AgeGroup } from "../../kit/types.ts";
 import { SOIL_ENTRY_TIER, soilTierLabel } from "../gameplay.ts";
 import { SOIL_LESSONS } from "../curriculum/topics.ts";
+import { SOIL_PILOT_STATUS, SOIL_PILOT_TOPIC_ID, soilPilotQuickTake } from "../curriculum/pilot-v3.ts";
 import { SOIL_DIAGRAMS, diagramStepForSentence } from "./diagrams.ts";
 import { SoilDiagram } from "./SoilDiagram.tsx";
 import { SOIL_FILM_KEYFRAME } from "../media/lesson-films.ts";
@@ -179,6 +180,12 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       }}
       style={{ background: "linear-gradient(180deg,#fffbeb,#fef3c7)", border: "3px solid #d97706", borderRadius: 24, padding: 18, color: "#4a2c14" }}>
       <h3 style={{ marginTop: 0 }}>🌻 {lesson.title}</h3>
+      {lesson.topicId === SOIL_PILOT_TOPIC_ID ? (<>
+        <p role="status">⚠️ {SOIL_PILOT_STATUS}.</p>
+        <h4>⚡ Quick take</h4>
+        <ul>{soilPilotQuickTake().map((line) => <li key={line}>{line}</li>)}</ul>
+        <h4>Read more — the full lesson</h4>
+      </>) : null}
       <h4>What this lesson covers</h4>
       <ul>{lesson.covers.map((c) => <li key={c.concept}>✅ {c.label}</li>)}</ul>
       <Suspense fallback={<p role="status">Loading the lesson film…</p>}>
