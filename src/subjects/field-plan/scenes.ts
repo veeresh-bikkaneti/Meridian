@@ -4,22 +4,22 @@
 export type FilmDescription = { scene: string; labelSetup: string; labelSolved: string };
 export const FIELD_PLAN_FILMS: Record<string, FilmDescription> = {
   "field-plan:state-problem:name-the-problem": {
-    "scene": "alternatives",
+    "scene": "state-problem-name-the-problem",
     "labelSetup": "A team stands at a muddy bank with a blank notebook.",
     "labelSolved": "A painted storybook scene for state problem practice."
   },
   "field-plan:state-problem:puddle-slope": {
-    "scene": "count-first",
+    "scene": "state-problem-puddle-slope",
     "labelSetup": "A team stares at a puddle below a grassy slope after rain.",
     "labelSolved": "A painted storybook scene for state problem practice."
   },
   "field-plan:state-problem:scope-choice": {
-    "scene": "everyone-speaks",
+    "scene": "state-problem-scope-choice",
     "labelSetup": "Two teams compare a single muddy gate with flooding across a whole park.",
     "labelSolved": "A painted storybook scene for state problem practice."
   },
   "field-plan:state-problem:defend-mud": {
-    "scene": "limits",
+    "scene": "state-problem-defend-mud",
     "labelSetup": "A pretend judge presses a team on whether mud or water is the real problem.",
     "labelSolved": "A painted storybook scene for state problem practice."
   },

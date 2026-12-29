@@ -13,7 +13,11 @@ import p4 from "./plates/order.webp";
 import p5 from "./plates/questions.webp";
 import p6 from "./plates/use-data.webp";
 import p7 from "./plates/who-pays.webp";
-const PLATES: Record<string, string> = { "alternatives": p0, "count-first": p1, "everyone-speaks": p2, "limits": p3, "order": p4, "questions": p5, "use-data": p6, "who-pays": p7 };
+import p8 from "./plates/state-problem-name-the-problem.webp";
+import p9 from "./plates/state-problem-puddle-slope.webp";
+import p10 from "./plates/state-problem-scope-choice.webp";
+import p11 from "./plates/state-problem-defend-mud.webp";
+const PLATES: Record<string, string> = { "alternatives": p0, "count-first": p1, "everyone-speaks": p2, "limits": p3, "order": p4, "questions": p5, "use-data": p6, "who-pays": p7, "state-problem-name-the-problem": p8, "state-problem-puddle-slope": p9, "state-problem-scope-choice": p10, "state-problem-defend-mud": p11 };
 export function FieldPlanFilm({ description, phase, reduced }: {
   itemId: string; description: { scene: string; labelSetup: string; labelSolved: string };
   phase: "setup" | "solved"; reduced: boolean;
