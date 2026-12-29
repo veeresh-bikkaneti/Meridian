@@ -124,22 +124,22 @@ export const CURRENT_ISSUE_FILMS: Record<string, FilmDescription> = {
     "labelSolved": "A painted storybook scene for stewardship plan practice."
   },
   "current-issue:plan:monitor-first": {
-    "scene": "leaves-off-drive",
+    "scene": "test-measure-improve-monitor-first",
     "labelSetup": "A town argues about fixes before measuring anything.",
     "labelSolved": "A painted storybook scene for plan practice."
   },
   "current-issue:test-measure-improve:test-before-feeding": {
-    "scene": "monitor-first",
+    "scene": "test-measure-improve-test-before-feeding",
     "labelSetup": "Theo's mixed sample test shows plenty of potassium but low phosphorus, and the farmer had planned to spread a blend containing both.",
     "labelSolved": "A painted storybook scene for test measure improve practice."
   },
   "current-issue:test-measure-improve:fair-trend": {
-    "scene": "point-vs-nonpoint",
+    "scene": "test-measure-improve-fair-trend",
     "labelSetup": "Organic matter readings rise over several tests taken the same way each time, while a single test from a different depth and season jumps oddly.",
     "labelSolved": "A painted storybook scene for test measure improve practice."
   },
   "current-issue:test-measure-improve:monitoring-design": {
-    "scene": "rain-carries",
+    "scene": "test-measure-improve-monitoring-design",
     "labelSetup": "A grower adopts cover crops to build organic matter but has limited testing budget and needs to know within a few seasons whether the practice is paying off.",
     "labelSolved": "A painted storybook scene for test measure improve practice."
   }
