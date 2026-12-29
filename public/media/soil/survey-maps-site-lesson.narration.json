@@ -1,0 +1,1128 @@
+{
+ "voice": "af_heart",
+ "accent": "us",
+ "sampleRate": 24000,
+ "contentHash": "dcc2d0d6e031525812b19eddf37289b47662e4c0d77d5a667f802264b5fbdfcb",
+ "audio": "media/soil/survey-maps-site-lesson.opus",
+ "captions": "media/soil/survey-maps-site-lesson.vtt",
+ "duration": 85.875,
+ "blocks": [
+  {
+   "text": "On screen, a farm lights up in coloured patches. In the field, the child checks whether the map told the truth.",
+   "sentences": [
+    {
+     "text": "On screen, a farm lights up in coloured patches.",
+     "start": 0.275,
+     "end": 3.375
+    },
+    {
+     "text": "In the field, the child checks whether the map told the truth.",
+     "start": 4.125,
+     "end": 7.5
+    }
+   ],
+   "words": [
+    {
+     "text": "On",
+     "start": 0.275,
+     "end": 0.463
+    },
+    {
+     "text": "screen,",
+     "start": 0.463,
+     "end": 1.125
+    },
+    {
+     "text": "a",
+     "start": 1.125,
+     "end": 1.238
+    },
+    {
+     "text": "farm",
+     "start": 1.238,
+     "end": 1.575
+    },
+    {
+     "text": "lights",
+     "start": 1.575,
+     "end": 1.812
+    },
+    {
+     "text": "up",
+     "start": 1.812,
+     "end": 1.962
+    },
+    {
+     "text": "in",
+     "start": 1.962,
+     "end": 2.1
+    },
+    {
+     "text": "coloured",
+     "start": 2.1,
+     "end": 2.425
+    },
+    {
+     "text": "patches.",
+     "start": 2.425,
+     "end": 3.375
+    },
+    {
+     "text": "In",
+     "start": 4.125,
+     "end": 4.213
+    },
+    {
+     "text": "the",
+     "start": 4.213,
+     "end": 4.312
+    },
+    {
+     "text": "field,",
+     "start": 4.312,
+     "end": 4.95
+    },
+    {
+     "text": "the",
+     "start": 4.95,
+     "end": 5.087
+    },
+    {
+     "text": "child",
+     "start": 5.087,
+     "end": 5.488
+    },
+    {
+     "text": "checks",
+     "start": 5.488,
+     "end": 5.825
+    },
+    {
+     "text": "whether",
+     "start": 5.825,
+     "end": 6.013
+    },
+    {
+     "text": "the",
+     "start": 6.013,
+     "end": 6.1
+    },
+    {
+     "text": "map",
+     "start": 6.1,
+     "end": 6.375
+    },
+    {
+     "text": "told",
+     "start": 6.375,
+     "end": 6.613
+    },
+    {
+     "text": "the",
+     "start": 6.613,
+     "end": 6.7
+    },
+    {
+     "text": "truth.",
+     "start": 6.7,
+     "end": 7.5
+    }
+   ]
+  },
+  {
+   "text": "Draw an area in Web Soil Survey, read its soils and ratings, then auger one spot to verify texture and wetness.",
+   "sentences": [
+    {
+     "text": "Draw an area in Web Soil Survey, read its soils and ratings, then auger one spot to verify texture and wetness.",
+     "start": 8.625,
+     "end": 16.075
+    }
+   ],
+   "words": [
+    {
+     "text": "Draw",
+     "start": 8.625,
+     "end": 8.862
+    },
+    {
+     "text": "an",
+     "start": 8.862,
+     "end": 8.95
+    },
+    {
+     "text": "area",
+     "start": 8.95,
+     "end": 9.325
+    },
+    {
+     "text": "in",
+     "start": 9.325,
+     "end": 9.475
+    },
+    {
+     "text": "Web",
+     "start": 9.475,
+     "end": 9.7
+    },
+    {
+     "text": "Soil",
+     "start": 9.7,
+     "end": 10.0
+    },
+    {
+     "text": "Survey,",
+     "start": 10.0,
+     "end": 10.838
+    },
+    {
+     "text": "read",
+     "start": 10.838,
+     "end": 11.088
+    },
+    {
+     "text": "its",
+     "start": 11.088,
+     "end": 11.262
+    },
+    {
+     "text": "soils",
+     "start": 11.262,
+     "end": 11.725
+    },
+    {
+     "text": "and",
+     "start": 11.725,
+     "end": 11.85
+    },
+    {
+     "text": "ratings,",
+     "start": 11.85,
+     "end": 12.8
+    },
+    {
+     "text": "then",
+     "start": 12.8,
+     "end": 12.988
+    },
+    {
+     "text": "auger",
+     "start": 12.988,
+     "end": 13.325
+    },
+    {
+     "text": "one",
+     "start": 13.325,
+     "end": 13.55
+    },
+    {
+     "text": "spot",
+     "start": 13.55,
+     "end": 13.85
+    },
+    {
+     "text": "to",
+     "start": 13.85,
+     "end": 13.975
+    },
+    {
+     "text": "verify",
+     "start": 13.975,
+     "end": 14.488
+    },
+    {
+     "text": "texture",
+     "start": 14.488,
+     "end": 15.025
+    },
+    {
+     "text": "and",
+     "start": 15.025,
+     "end": 15.15
+    },
+    {
+     "text": "wetness.",
+     "start": 15.15,
+     "end": 16.075
+    }
+   ]
+  },
+  {
+   "text": "A soil survey is maps plus data describing soils across an area. One map unit is an area dominated by named soils, with data about them. Web Soil Survey, run by USDA NRCS, is where official soil maps and ratings for a site are looked up.",
+   "sentences": [
+    {
+     "text": "A soil survey is maps plus data describing soils across an area.",
+     "start": 17.15,
+     "end": 21.7
+    },
+    {
+     "text": "One map unit is an area dominated by named soils, with data about them.",
+     "start": 22.475,
+     "end": 27.55
+    },
+    {
+     "text": "Web Soil Survey, run by USDA NRCS, is where official soil maps and ratings for a site are looked up.",
+     "start": 28.3,
+     "end": 35.625
+    }
+   ],
+   "words": [
+    {
+     "text": "A",
+     "start": 17.15,
+     "end": 17.237
+    },
+    {
+     "text": "soil",
+     "start": 17.237,
+     "end": 17.55
+    },
+    {
+     "text": "survey",
+     "start": 17.55,
+     "end": 18.038
+    },
+    {
+     "text": "is",
+     "start": 18.038,
+     "end": 18.2
+    },
+    {
+     "text": "maps",
+     "start": 18.2,
+     "end": 18.813
+    },
+    {
+     "text": "plus",
+     "start": 18.813,
+     "end": 19.138
+    },
+    {
+     "text": "data",
+     "start": 19.138,
+     "end": 19.475
+    },
+    {
+     "text": "describing",
+     "start": 19.475,
+     "end": 20.013
+    },
+    {
+     "text": "soils",
+     "start": 20.013,
+     "end": 20.45
+    },
+    {
+     "text": "across",
+     "start": 20.45,
+     "end": 20.788
+    },
+    {
+     "text": "an",
+     "start": 20.788,
+     "end": 20.875
+    },
+    {
+     "text": "area.",
+     "start": 20.875,
+     "end": 21.7
+    },
+    {
+     "text": "One",
+     "start": 22.475,
+     "end": 22.7
+    },
+    {
+     "text": "map",
+     "start": 22.7,
+     "end": 22.975
+    },
+    {
+     "text": "unit",
+     "start": 22.975,
+     "end": 23.338
+    },
+    {
+     "text": "is",
+     "start": 23.338,
+     "end": 23.462
+    },
+    {
+     "text": "an",
+     "start": 23.462,
+     "end": 23.588
+    },
+    {
+     "text": "area",
+     "start": 23.588,
+     "end": 23.987
+    },
+    {
+     "text": "dominated",
+     "start": 23.987,
+     "end": 24.6
+    },
+    {
+     "text": "by",
+     "start": 24.6,
+     "end": 24.788
+    },
+    {
+     "text": "named",
+     "start": 24.788,
+     "end": 25.163
+    },
+    {
+     "text": "soils,",
+     "start": 25.163,
+     "end": 26.0
+    },
+    {
+     "text": "with",
+     "start": 26.0,
+     "end": 26.212
+    },
+    {
+     "text": "data",
+     "start": 26.212,
+     "end": 26.55
+    },
+    {
+     "text": "about",
+     "start": 26.55,
+     "end": 26.85
+    },
+    {
+     "text": "them.",
+     "start": 26.85,
+     "end": 27.55
+    },
+    {
+     "text": "Web",
+     "start": 28.3,
+     "end": 28.525
+    },
+    {
+     "text": "Soil",
+     "start": 28.525,
+     "end": 28.8
+    },
+    {
+     "text": "Survey,",
+     "start": 28.8,
+     "end": 29.613
+    },
+    {
+     "text": "run",
+     "start": 29.613,
+     "end": 29.875
+    },
+    {
+     "text": "by",
+     "start": 29.875,
+     "end": 30.087
+    },
+    {
+     "text": "USDA",
+     "start": 30.087,
+     "end": 30.825
+    },
+    {
+     "text": "NRCS,",
+     "start": 30.825,
+     "end": 32.037
+    },
+    {
+     "text": "is",
+     "start": 32.037,
+     "end": 32.175
+    },
+    {
+     "text": "where",
+     "start": 32.175,
+     "end": 32.35
+    },
+    {
+     "text": "official",
+     "start": 32.35,
+     "end": 32.838
+    },
+    {
+     "text": "soil",
+     "start": 32.838,
+     "end": 33.15
+    },
+    {
+     "text": "maps",
+     "start": 33.15,
+     "end": 33.55
+    },
+    {
+     "text": "and",
+     "start": 33.55,
+     "end": 33.675
+    },
+    {
+     "text": "ratings",
+     "start": 33.675,
+     "end": 34.125
+    },
+    {
+     "text": "for",
+     "start": 34.125,
+     "end": 34.237
+    },
+    {
+     "text": "a",
+     "start": 34.237,
+     "end": 34.338
+    },
+    {
+     "text": "site",
+     "start": 34.338,
+     "end": 34.65
+    },
+    {
+     "text": "are",
+     "start": 34.65,
+     "end": 34.75
+    },
+    {
+     "text": "looked",
+     "start": 34.75,
+     "end": 34.963
+    },
+    {
+     "text": "up.",
+     "start": 34.963,
+     "end": 35.625
+    }
+   ]
+  },
+  {
+   "text": "Ratings warn before building: very limited for septic fields means unfavourable features, so plan a special design or choose a new site. Maps are county-scale, so at one exact spot a field check wins: an auger can check texture, colour, wetness, and depth to limits on site.",
+   "sentences": [
+    {
+     "text": "Ratings warn before building: very limited for septic fields means unfavourable features, so plan a special design or choose a new site.",
+     "start": 36.75,
+     "end": 45.775
+    },
+    {
+     "text": "Maps are county-scale, so at one exact spot a field check wins: an auger can check texture, colour, wetness, and depth to limits on site.",
+     "start": 46.55,
+     "end": 55.325
+    }
+   ],
+   "words": [
+    {
+     "text": "Ratings",
+     "start": 36.75,
+     "end": 37.263
+    },
+    {
+     "text": "warn",
+     "start": 37.263,
+     "end": 37.65
+    },
+    {
+     "text": "before",
+     "start": 37.65,
+     "end": 38.025
+    },
+    {
+     "text": "building:",
+     "start": 38.025,
+     "end": 38.975
+    },
+    {
+     "text": "very",
+     "start": 38.975,
+     "end": 39.3
+    },
+    {
+     "text": "limited",
+     "start": 39.3,
+     "end": 39.725
+    },
+    {
+     "text": "for",
+     "start": 39.725,
+     "end": 39.887
+    },
+    {
+     "text": "septic",
+     "start": 39.887,
+     "end": 40.3
+    },
+    {
+     "text": "fields",
+     "start": 40.3,
+     "end": 40.75
+    },
+    {
+     "text": "means",
+     "start": 40.75,
+     "end": 41.037
+    },
+    {
+     "text": "unfavourable",
+     "start": 41.037,
+     "end": 41.8
+    },
+    {
+     "text": "features,",
+     "start": 41.8,
+     "end": 42.7
+    },
+    {
+     "text": "so",
+     "start": 42.7,
+     "end": 42.875
+    },
+    {
+     "text": "plan",
+     "start": 42.875,
+     "end": 43.138
+    },
+    {
+     "text": "a",
+     "start": 43.138,
+     "end": 43.2
+    },
+    {
+     "text": "special",
+     "start": 43.2,
+     "end": 43.575
+    },
+    {
+     "text": "design",
+     "start": 43.575,
+     "end": 44.212
+    },
+    {
+     "text": "or",
+     "start": 44.212,
+     "end": 44.4
+    },
+    {
+     "text": "choose",
+     "start": 44.4,
+     "end": 44.737
+    },
+    {
+     "text": "a",
+     "start": 44.737,
+     "end": 44.8
+    },
+    {
+     "text": "new",
+     "start": 44.8,
+     "end": 44.987
+    },
+    {
+     "text": "site.",
+     "start": 44.987,
+     "end": 45.775
+    },
+    {
+     "text": "Maps",
+     "start": 46.55,
+     "end": 46.838
+    },
+    {
+     "text": "are",
+     "start": 46.838,
+     "end": 46.95
+    },
+    {
+     "text": "county-scale,",
+     "start": 46.95,
+     "end": 47.925
+    },
+    {
+     "text": "so",
+     "start": 47.925,
+     "end": 48.05
+    },
+    {
+     "text": "at",
+     "start": 48.05,
+     "end": 48.15
+    },
+    {
+     "text": "one",
+     "start": 48.15,
+     "end": 48.312
+    },
+    {
+     "text": "exact",
+     "start": 48.312,
+     "end": 48.725
+    },
+    {
+     "text": "spot",
+     "start": 48.725,
+     "end": 48.988
+    },
+    {
+     "text": "a",
+     "start": 48.988,
+     "end": 49.062
+    },
+    {
+     "text": "field",
+     "start": 49.062,
+     "end": 49.388
+    },
+    {
+     "text": "check",
+     "start": 49.388,
+     "end": 49.65
+    },
+    {
+     "text": "wins:",
+     "start": 49.65,
+     "end": 50.525
+    },
+    {
+     "text": "an",
+     "start": 50.525,
+     "end": 50.688
+    },
+    {
+     "text": "auger",
+     "start": 50.688,
+     "end": 51.025
+    },
+    {
+     "text": "can",
+     "start": 51.025,
+     "end": 51.238
+    },
+    {
+     "text": "check",
+     "start": 51.238,
+     "end": 51.5
+    },
+    {
+     "text": "texture,",
+     "start": 51.5,
+     "end": 52.287
+    },
+    {
+     "text": "colour,",
+     "start": 52.287,
+     "end": 52.8
+    },
+    {
+     "text": "wetness,",
+     "start": 52.8,
+     "end": 53.3
+    },
+    {
+     "text": "and",
+     "start": 53.3,
+     "end": 53.438
+    },
+    {
+     "text": "depth",
+     "start": 53.438,
+     "end": 53.837
+    },
+    {
+     "text": "to",
+     "start": 53.837,
+     "end": 53.975
+    },
+    {
+     "text": "limits",
+     "start": 53.975,
+     "end": 54.35
+    },
+    {
+     "text": "on",
+     "start": 54.35,
+     "end": 54.563
+    },
+    {
+     "text": "site.",
+     "start": 54.563,
+     "end": 55.325
+    }
+   ]
+  },
+  {
+   "text": "A soil-health plan for a compacted, bare, eroding field starts with cover, living roots, less disturbance, then retesting. Communities debate paving prime farmland because it is easiest to build on and hardest to replace. A strong site decision reads the survey, verifies in the field, then defends the plan with both.",
+   "sentences": [
+    {
+     "text": "A soil-health plan for a compacted, bare, eroding field starts with cover, living roots, less disturbance, then retesting.",
+     "start": 56.4,
+     "end": 64.2
+    },
+    {
+     "text": "Communities debate paving prime farmland because it is easiest to build on and hardest to replace.",
+     "start": 64.925,
+     "end": 71.075
+    },
+    {
+     "text": "A strong site decision reads the survey, verifies in the field, then defends the plan with both.",
+     "start": 71.825,
+     "end": 78.15
+    }
+   ],
+   "words": [
+    {
+     "text": "A",
+     "start": 56.4,
+     "end": 56.487
+    },
+    {
+     "text": "soil-health",
+     "start": 56.487,
+     "end": 57.05
+    },
+    {
+     "text": "plan",
+     "start": 57.05,
+     "end": 57.45
+    },
+    {
+     "text": "for",
+     "start": 57.45,
+     "end": 57.563
+    },
+    {
+     "text": "a",
+     "start": 57.563,
+     "end": 57.625
+    },
+    {
+     "text": "compacted,",
+     "start": 57.625,
+     "end": 58.437
+    },
+    {
+     "text": "bare,",
+     "start": 58.437,
+     "end": 58.8
+    },
+    {
+     "text": "eroding",
+     "start": 58.8,
+     "end": 59.263
+    },
+    {
+     "text": "field",
+     "start": 59.263,
+     "end": 59.687
+    },
+    {
+     "text": "starts",
+     "start": 59.687,
+     "end": 60.013
+    },
+    {
+     "text": "with",
+     "start": 60.013,
+     "end": 60.187
+    },
+    {
+     "text": "cover,",
+     "start": 60.187,
+     "end": 60.888
+    },
+    {
+     "text": "living",
+     "start": 60.888,
+     "end": 61.2
+    },
+    {
+     "text": "roots,",
+     "start": 61.2,
+     "end": 61.787
+    },
+    {
+     "text": "less",
+     "start": 61.787,
+     "end": 62.025
+    },
+    {
+     "text": "disturbance,",
+     "start": 62.025,
+     "end": 62.925
+    },
+    {
+     "text": "then",
+     "start": 62.925,
+     "end": 63.15
+    },
+    {
+     "text": "retesting.",
+     "start": 63.15,
+     "end": 64.2
+    },
+    {
+     "text": "Communities",
+     "start": 64.925,
+     "end": 65.6
+    },
+    {
+     "text": "debate",
+     "start": 65.6,
+     "end": 65.925
+    },
+    {
+     "text": "paving",
+     "start": 65.925,
+     "end": 66.3
+    },
+    {
+     "text": "prime",
+     "start": 66.3,
+     "end": 66.65
+    },
+    {
+     "text": "farmland",
+     "start": 66.65,
+     "end": 67.6
+    },
+    {
+     "text": "because",
+     "start": 67.6,
+     "end": 67.887
+    },
+    {
+     "text": "it",
+     "start": 67.887,
+     "end": 67.975
+    },
+    {
+     "text": "is",
+     "start": 67.975,
+     "end": 68.137
+    },
+    {
+     "text": "easiest",
+     "start": 68.137,
+     "end": 68.65
+    },
+    {
+     "text": "to",
+     "start": 68.65,
+     "end": 68.775
+    },
+    {
+     "text": "build",
+     "start": 68.775,
+     "end": 69.05
+    },
+    {
+     "text": "on",
+     "start": 69.05,
+     "end": 69.437
+    },
+    {
+     "text": "and",
+     "start": 69.437,
+     "end": 69.588
+    },
+    {
+     "text": "hardest",
+     "start": 69.588,
+     "end": 70.05
+    },
+    {
+     "text": "to",
+     "start": 70.05,
+     "end": 70.137
+    },
+    {
+     "text": "replace.",
+     "start": 70.137,
+     "end": 71.075
+    },
+    {
+     "text": "A",
+     "start": 71.825,
+     "end": 71.913
+    },
+    {
+     "text": "strong",
+     "start": 71.913,
+     "end": 72.363
+    },
+    {
+     "text": "site",
+     "start": 72.363,
+     "end": 72.625
+    },
+    {
+     "text": "decision",
+     "start": 72.625,
+     "end": 73.112
+    },
+    {
+     "text": "reads",
+     "start": 73.112,
+     "end": 73.475
+    },
+    {
+     "text": "the",
+     "start": 73.475,
+     "end": 73.612
+    },
+    {
+     "text": "survey,",
+     "start": 73.612,
+     "end": 74.413
+    },
+    {
+     "text": "verifies",
+     "start": 74.413,
+     "end": 75.038
+    },
+    {
+     "text": "in",
+     "start": 75.038,
+     "end": 75.112
+    },
+    {
+     "text": "the",
+     "start": 75.112,
+     "end": 75.213
+    },
+    {
+     "text": "field,",
+     "start": 75.213,
+     "end": 76.025
+    },
+    {
+     "text": "then",
+     "start": 76.025,
+     "end": 76.25
+    },
+    {
+     "text": "defends",
+     "start": 76.25,
+     "end": 76.713
+    },
+    {
+     "text": "the",
+     "start": 76.713,
+     "end": 76.8
+    },
+    {
+     "text": "plan",
+     "start": 76.8,
+     "end": 77.15
+    },
+    {
+     "text": "with",
+     "start": 77.15,
+     "end": 77.325
+    },
+    {
+     "text": "both.",
+     "start": 77.325,
+     "end": 78.15
+    }
+   ]
+  },
+  {
+   "text": "Worked example: a map unit rated somewhat limited for a garden means plan around the named problem.",
+   "sentences": [
+    {
+     "text": "Worked example: a map unit rated somewhat limited for a garden means plan around the named problem.",
+     "start": 79.25,
+     "end": 85.775
+    }
+   ],
+   "words": [
+    {
+     "text": "Worked",
+     "start": 79.25,
+     "end": 79.5
+    },
+    {
+     "text": "example:",
+     "start": 79.5,
+     "end": 80.512
+    },
+    {
+     "text": "a",
+     "start": 80.512,
+     "end": 80.625
+    },
+    {
+     "text": "map",
+     "start": 80.625,
+     "end": 80.9
+    },
+    {
+     "text": "unit",
+     "start": 80.9,
+     "end": 81.175
+    },
+    {
+     "text": "rated",
+     "start": 81.175,
+     "end": 81.575
+    },
+    {
+     "text": "somewhat",
+     "start": 81.575,
+     "end": 82.075
+    },
+    {
+     "text": "limited",
+     "start": 82.075,
+     "end": 82.662
+    },
+    {
+     "text": "for",
+     "start": 82.662,
+     "end": 82.787
+    },
+    {
+     "text": "a",
+     "start": 82.787,
+     "end": 82.875
+    },
+    {
+     "text": "garden",
+     "start": 82.875,
+     "end": 83.275
+    },
+    {
+     "text": "means",
+     "start": 83.275,
+     "end": 83.562
+    },
+    {
+     "text": "plan",
+     "start": 83.562,
+     "end": 84.138
+    },
+    {
+     "text": "around",
+     "start": 84.138,
+     "end": 84.487
+    },
+    {
+     "text": "the",
+     "start": 84.487,
+     "end": 84.575
+    },
+    {
+     "text": "named",
+     "start": 84.575,
+     "end": 84.85
+    },
+    {
+     "text": "problem.",
+     "start": 84.85,
+     "end": 85.775
+    }
+   ]
+  }
+ ]
+}

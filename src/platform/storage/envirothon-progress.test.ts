@@ -107,3 +107,39 @@ describe("envirothon progress canonical shape", () => {
     assert.ok(reloaded.load("field-plan:site-map"));
   });
 });
+
+describe("envirothon narration position", () => {
+  it("saves and reloads a listening position per topic", () => {
+    const be = backend();
+    const store = createEnvirothonProgressStore(be);
+    store.saveNarrationPosition("soil:texture-feel", 42.5);
+    assert.equal(createEnvirothonProgressStore(be).loadNarrationPosition("soil:texture-feel"), 42.5);
+    assert.equal(store.loadNarrationPosition("soil:erosion-conservation"), null);
+  });
+
+  it("old saves without narration still read; progress saves keep the position", () => {
+    const be = backend(JSON.stringify({ topics: { "soil:texture-feel": done() } }));
+    const store = createEnvirothonProgressStore(be);
+    assert.equal(store.loadNarrationPosition("soil:texture-feel"), null);
+    store.saveNarrationPosition("soil:texture-feel", 12);
+    store.save("soil:texture-feel", done());
+    const reloaded = createEnvirothonProgressStore(be);
+    assert.deepEqual(reloaded.load("soil:texture-feel"), done());
+    assert.equal(reloaded.loadNarrationPosition("soil:texture-feel"), 12);
+  });
+
+  it("clearing a position, a station, and corrupt entries stay contained", () => {
+    const be = backend(JSON.stringify({
+      topics: { "soil:texture-feel": done() },
+      narration: { "soil:texture-feel": 9, "forest:meet-the-forest": 3, "soil:bad": "soon", "mars:x": 1 },
+    }));
+    const store = createEnvirothonProgressStore(be);
+    assert.equal(store.loadNarrationPosition("soil:texture-feel"), 9);
+    assert.equal(store.loadNarrationPosition("soil:bad"), null, "corrupt entry drops alone");
+    store.saveNarrationPosition("soil:texture-feel", null);
+    assert.equal(createEnvirothonProgressStore(be).loadNarrationPosition("soil:texture-feel"), null);
+    store.clearStation("forest");
+    assert.equal(createEnvirothonProgressStore(be).loadNarrationPosition("forest:meet-the-forest"), null);
+    assert.ok(createEnvirothonProgressStore(be).load("soil:texture-feel"), "progress survives");
+  });
+});

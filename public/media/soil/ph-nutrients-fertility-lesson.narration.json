@@ -1,0 +1,1073 @@
+{
+ "voice": "af_heart",
+ "accent": "us",
+ "sampleRate": 24000,
+ "contentHash": "9bda13197a4390d3b05e425f1bc778cc2afc55837cff9f38db8dbf511fb9b0ff",
+ "audio": "media/soil/ph-nutrients-fertility-lesson.opus",
+ "captions": "media/soil/ph-nutrients-fertility-lesson.vtt",
+ "duration": 80.975,
+ "blocks": [
+  {
+   "text": "Two garden beds, same seeds. One thrives, one sulks yellow \u2014 a test strip and a pinch of dark crumbs explain why.",
+   "sentences": [
+    {
+     "text": "Two garden beds, same seeds.",
+     "start": 0.3,
+     "end": 2.425
+    },
+    {
+     "text": "One thrives, one sulks yellow \u2014 a test strip and a pinch of dark crumbs explain why.",
+     "start": 3.175,
+     "end": 8.75
+    }
+   ],
+   "words": [
+    {
+     "text": "Two",
+     "start": 0.3,
+     "end": 0.475
+    },
+    {
+     "text": "garden",
+     "start": 0.475,
+     "end": 0.85
+    },
+    {
+     "text": "beds,",
+     "start": 0.85,
+     "end": 1.3
+    },
+    {
+     "text": "same",
+     "start": 1.3,
+     "end": 1.587
+    },
+    {
+     "text": "seeds.",
+     "start": 1.587,
+     "end": 2.425
+    },
+    {
+     "text": "One",
+     "start": 3.175,
+     "end": 3.412
+    },
+    {
+     "text": "thrives,",
+     "start": 3.412,
+     "end": 4.1
+    },
+    {
+     "text": "one",
+     "start": 4.1,
+     "end": 4.363
+    },
+    {
+     "text": "sulks",
+     "start": 4.363,
+     "end": 4.7
+    },
+    {
+     "text": "yellow",
+     "start": 4.7,
+     "end": 5.288
+    },
+    {
+     "text": "\u2014",
+     "start": 5.288,
+     "end": 5.375
+    },
+    {
+     "text": "a",
+     "start": 5.375,
+     "end": 5.45
+    },
+    {
+     "text": "test",
+     "start": 5.45,
+     "end": 5.712
+    },
+    {
+     "text": "strip",
+     "start": 5.712,
+     "end": 6.237
+    },
+    {
+     "text": "and",
+     "start": 6.237,
+     "end": 6.362
+    },
+    {
+     "text": "a",
+     "start": 6.362,
+     "end": 6.425
+    },
+    {
+     "text": "pinch",
+     "start": 6.425,
+     "end": 6.737
+    },
+    {
+     "text": "of",
+     "start": 6.737,
+     "end": 6.85
+    },
+    {
+     "text": "dark",
+     "start": 6.85,
+     "end": 7.125
+    },
+    {
+     "text": "crumbs",
+     "start": 7.125,
+     "end": 7.5
+    },
+    {
+     "text": "explain",
+     "start": 7.5,
+     "end": 8.0
+    },
+    {
+     "text": "why.",
+     "start": 8.0,
+     "end": 8.75
+    }
+   ]
+  },
+  {
+   "text": "Dip strips in two samples, compare colours to the scale, then show lime being spread on the acid bed.",
+   "sentences": [
+    {
+     "text": "Dip strips in two samples, compare colours to the scale, then show lime being spread on the acid bed.",
+     "start": 9.875,
+     "end": 16.25
+    }
+   ],
+   "words": [
+    {
+     "text": "Dip",
+     "start": 9.875,
+     "end": 10.075
+    },
+    {
+     "text": "strips",
+     "start": 10.075,
+     "end": 10.45
+    },
+    {
+     "text": "in",
+     "start": 10.45,
+     "end": 10.612
+    },
+    {
+     "text": "two",
+     "start": 10.612,
+     "end": 10.838
+    },
+    {
+     "text": "samples,",
+     "start": 10.838,
+     "end": 11.675
+    },
+    {
+     "text": "compare",
+     "start": 11.675,
+     "end": 12.05
+    },
+    {
+     "text": "colours",
+     "start": 12.05,
+     "end": 12.475
+    },
+    {
+     "text": "to",
+     "start": 12.475,
+     "end": 12.563
+    },
+    {
+     "text": "the",
+     "start": 12.563,
+     "end": 12.65
+    },
+    {
+     "text": "scale,",
+     "start": 12.65,
+     "end": 13.475
+    },
+    {
+     "text": "then",
+     "start": 13.475,
+     "end": 13.712
+    },
+    {
+     "text": "show",
+     "start": 13.712,
+     "end": 13.975
+    },
+    {
+     "text": "lime",
+     "start": 13.975,
+     "end": 14.3
+    },
+    {
+     "text": "being",
+     "start": 14.3,
+     "end": 14.587
+    },
+    {
+     "text": "spread",
+     "start": 14.587,
+     "end": 14.912
+    },
+    {
+     "text": "on",
+     "start": 14.912,
+     "end": 15.013
+    },
+    {
+     "text": "the",
+     "start": 15.013,
+     "end": 15.138
+    },
+    {
+     "text": "acid",
+     "start": 15.138,
+     "end": 15.5
+    },
+    {
+     "text": "bed.",
+     "start": 15.5,
+     "end": 16.25
+    }
+   ]
+  },
+  {
+   "text": "pH measures acidity on a scale from 0 to 14. Below 7 is acid, 7 is neutral, above 7 is basic (alkaline), so a reading of 8 is basic. Each whole pH step is ten times more or less acid than the next, so two steps apart means a hundred times.",
+   "sentences": [
+    {
+     "text": "pH measures acidity on a scale from 0 to 14.",
+     "start": 17.325,
+     "end": 21.15
+    },
+    {
+     "text": "Below 7 is acid, 7 is neutral, above 7 is basic (alkaline), so a reading of 8 is basic.",
+     "start": 21.9,
+     "end": 29.125
+    },
+    {
+     "text": "Each whole pH step is ten times more or less acid than the next, so two steps apart means a hundred times.",
+     "start": 29.875,
+     "end": 36.95
+    }
+   ],
+   "words": [
+    {
+     "text": "pH",
+     "start": 17.325,
+     "end": 17.75
+    },
+    {
+     "text": "measures",
+     "start": 17.75,
+     "end": 18.125
+    },
+    {
+     "text": "acidity",
+     "start": 18.125,
+     "end": 18.6
+    },
+    {
+     "text": "on",
+     "start": 18.6,
+     "end": 18.713
+    },
+    {
+     "text": "a",
+     "start": 18.713,
+     "end": 18.775
+    },
+    {
+     "text": "scale",
+     "start": 18.775,
+     "end": 19.438
+    },
+    {
+     "text": "from",
+     "start": 19.438,
+     "end": 19.65
+    },
+    {
+     "text": "0",
+     "start": 19.65,
+     "end": 20.025
+    },
+    {
+     "text": "to",
+     "start": 20.025,
+     "end": 20.15
+    },
+    {
+     "text": "14.",
+     "start": 20.15,
+     "end": 21.15
+    },
+    {
+     "text": "Below",
+     "start": 21.9,
+     "end": 22.262
+    },
+    {
+     "text": "7",
+     "start": 22.262,
+     "end": 22.6
+    },
+    {
+     "text": "is",
+     "start": 22.6,
+     "end": 22.763
+    },
+    {
+     "text": "acid,",
+     "start": 22.763,
+     "end": 23.513
+    },
+    {
+     "text": "7",
+     "start": 23.513,
+     "end": 23.875
+    },
+    {
+     "text": "is",
+     "start": 23.875,
+     "end": 24.025
+    },
+    {
+     "text": "neutral,",
+     "start": 24.025,
+     "end": 24.725
+    },
+    {
+     "text": "above",
+     "start": 24.725,
+     "end": 25.038
+    },
+    {
+     "text": "7",
+     "start": 25.038,
+     "end": 25.4
+    },
+    {
+     "text": "is",
+     "start": 25.4,
+     "end": 25.562
+    },
+    {
+     "text": "basic",
+     "start": 25.562,
+     "end": 26.0
+    },
+    {
+     "text": "(alkaline),",
+     "start": 26.0,
+     "end": 27.025
+    },
+    {
+     "text": "so",
+     "start": 27.025,
+     "end": 27.2
+    },
+    {
+     "text": "a",
+     "start": 27.2,
+     "end": 27.3
+    },
+    {
+     "text": "reading",
+     "start": 27.3,
+     "end": 27.613
+    },
+    {
+     "text": "of",
+     "start": 27.613,
+     "end": 27.738
+    },
+    {
+     "text": "8",
+     "start": 27.738,
+     "end": 28.025
+    },
+    {
+     "text": "is",
+     "start": 28.025,
+     "end": 28.175
+    },
+    {
+     "text": "basic.",
+     "start": 28.175,
+     "end": 29.125
+    },
+    {
+     "text": "Each",
+     "start": 29.875,
+     "end": 30.137
+    },
+    {
+     "text": "whole",
+     "start": 30.137,
+     "end": 30.438
+    },
+    {
+     "text": "pH",
+     "start": 30.438,
+     "end": 30.875
+    },
+    {
+     "text": "step",
+     "start": 30.875,
+     "end": 31.375
+    },
+    {
+     "text": "is",
+     "start": 31.375,
+     "end": 31.563
+    },
+    {
+     "text": "ten",
+     "start": 31.563,
+     "end": 31.825
+    },
+    {
+     "text": "times",
+     "start": 31.825,
+     "end": 32.213
+    },
+    {
+     "text": "more",
+     "start": 32.213,
+     "end": 32.475
+    },
+    {
+     "text": "or",
+     "start": 32.475,
+     "end": 32.575
+    },
+    {
+     "text": "less",
+     "start": 32.575,
+     "end": 32.812
+    },
+    {
+     "text": "acid",
+     "start": 32.812,
+     "end": 33.2
+    },
+    {
+     "text": "than",
+     "start": 33.2,
+     "end": 33.312
+    },
+    {
+     "text": "the",
+     "start": 33.312,
+     "end": 33.4
+    },
+    {
+     "text": "next,",
+     "start": 33.4,
+     "end": 34.275
+    },
+    {
+     "text": "so",
+     "start": 34.275,
+     "end": 34.463
+    },
+    {
+     "text": "two",
+     "start": 34.463,
+     "end": 34.675
+    },
+    {
+     "text": "steps",
+     "start": 34.675,
+     "end": 35.0
+    },
+    {
+     "text": "apart",
+     "start": 35.0,
+     "end": 35.375
+    },
+    {
+     "text": "means",
+     "start": 35.375,
+     "end": 35.612
+    },
+    {
+     "text": "a",
+     "start": 35.612,
+     "end": 35.675
+    },
+    {
+     "text": "hundred",
+     "start": 35.675,
+     "end": 36.025
+    },
+    {
+     "text": "times.",
+     "start": 36.025,
+     "end": 36.95
+    }
+   ]
+  },
+  {
+   "text": "Lime, a crushed rock spread on acid soil, lifts pH toward neutral. Strong acidity hurts many crops because some nutrients lock up and roots struggle to take them in. Organic matter, the dark decayed material, feeds soil life and holds water and nutrients for plants.",
+   "sentences": [
+    {
+     "text": "Lime, a crushed rock spread on acid soil, lifts pH toward neutral.",
+     "start": 38.1,
+     "end": 42.625
+    },
+    {
+     "text": "Strong acidity hurts many crops because some nutrients lock up and roots struggle to take them in.",
+     "start": 43.375,
+     "end": 49.375
+    },
+    {
+     "text": "Organic matter, the dark decayed material, feeds soil life and holds water and nutrients for plants.",
+     "start": 50.125,
+     "end": 56.5
+    }
+   ],
+   "words": [
+    {
+     "text": "Lime,",
+     "start": 38.1,
+     "end": 38.575
+    },
+    {
+     "text": "a",
+     "start": 38.575,
+     "end": 38.675
+    },
+    {
+     "text": "crushed",
+     "start": 38.675,
+     "end": 39.0
+    },
+    {
+     "text": "rock",
+     "start": 39.0,
+     "end": 39.275
+    },
+    {
+     "text": "spread",
+     "start": 39.275,
+     "end": 39.538
+    },
+    {
+     "text": "on",
+     "start": 39.538,
+     "end": 39.65
+    },
+    {
+     "text": "acid",
+     "start": 39.65,
+     "end": 40.0
+    },
+    {
+     "text": "soil,",
+     "start": 40.0,
+     "end": 40.725
+    },
+    {
+     "text": "lifts",
+     "start": 40.725,
+     "end": 41.025
+    },
+    {
+     "text": "pH",
+     "start": 41.025,
+     "end": 41.45
+    },
+    {
+     "text": "toward",
+     "start": 41.45,
+     "end": 41.75
+    },
+    {
+     "text": "neutral.",
+     "start": 41.75,
+     "end": 42.625
+    },
+    {
+     "text": "Strong",
+     "start": 43.375,
+     "end": 43.775
+    },
+    {
+     "text": "acidity",
+     "start": 43.775,
+     "end": 44.287
+    },
+    {
+     "text": "hurts",
+     "start": 44.287,
+     "end": 44.613
+    },
+    {
+     "text": "many",
+     "start": 44.613,
+     "end": 44.875
+    },
+    {
+     "text": "crops",
+     "start": 44.875,
+     "end": 45.475
+    },
+    {
+     "text": "because",
+     "start": 45.475,
+     "end": 45.787
+    },
+    {
+     "text": "some",
+     "start": 45.787,
+     "end": 46.025
+    },
+    {
+     "text": "nutrients",
+     "start": 46.025,
+     "end": 46.55
+    },
+    {
+     "text": "lock",
+     "start": 46.55,
+     "end": 46.812
+    },
+    {
+     "text": "up",
+     "start": 46.812,
+     "end": 47.325
+    },
+    {
+     "text": "and",
+     "start": 47.325,
+     "end": 47.5
+    },
+    {
+     "text": "roots",
+     "start": 47.5,
+     "end": 47.75
+    },
+    {
+     "text": "struggle",
+     "start": 47.75,
+     "end": 48.175
+    },
+    {
+     "text": "to",
+     "start": 48.175,
+     "end": 48.275
+    },
+    {
+     "text": "take",
+     "start": 48.275,
+     "end": 48.513
+    },
+    {
+     "text": "them",
+     "start": 48.513,
+     "end": 48.65
+    },
+    {
+     "text": "in.",
+     "start": 48.65,
+     "end": 49.375
+    },
+    {
+     "text": "Organic",
+     "start": 50.125,
+     "end": 50.625
+    },
+    {
+     "text": "matter,",
+     "start": 50.625,
+     "end": 51.25
+    },
+    {
+     "text": "the",
+     "start": 51.25,
+     "end": 51.35
+    },
+    {
+     "text": "dark",
+     "start": 51.35,
+     "end": 51.625
+    },
+    {
+     "text": "decayed",
+     "start": 51.625,
+     "end": 51.963
+    },
+    {
+     "text": "material,",
+     "start": 51.963,
+     "end": 52.863
+    },
+    {
+     "text": "feeds",
+     "start": 52.863,
+     "end": 53.213
+    },
+    {
+     "text": "soil",
+     "start": 53.213,
+     "end": 53.525
+    },
+    {
+     "text": "life",
+     "start": 53.525,
+     "end": 53.937
+    },
+    {
+     "text": "and",
+     "start": 53.937,
+     "end": 54.075
+    },
+    {
+     "text": "holds",
+     "start": 54.075,
+     "end": 54.413
+    },
+    {
+     "text": "water",
+     "start": 54.413,
+     "end": 54.8
+    },
+    {
+     "text": "and",
+     "start": 54.8,
+     "end": 54.925
+    },
+    {
+     "text": "nutrients",
+     "start": 54.925,
+     "end": 55.475
+    },
+    {
+     "text": "for",
+     "start": 55.475,
+     "end": 55.6
+    },
+    {
+     "text": "plants.",
+     "start": 55.6,
+     "end": 56.5
+    }
+   ]
+  },
+  {
+   "text": "Healthy soil keeps cover and living roots between crops: roots feed soil life and hold soil in place. Fixing acid, hungry soil starts with a test, then lime if needed, organic matter added, and feeding only as the test directs.",
+   "sentences": [
+    {
+     "text": "Healthy soil keeps cover and living roots between crops: roots feed soil life and hold soil in place.",
+     "start": 57.6,
+     "end": 64.175
+    },
+    {
+     "text": "Fixing acid, hungry soil starts with a test, then lime if needed, organic matter added, and feeding only as the test directs.",
+     "start": 64.925,
+     "end": 73.625
+    }
+   ],
+   "words": [
+    {
+     "text": "Healthy",
+     "start": 57.6,
+     "end": 57.988
+    },
+    {
+     "text": "soil",
+     "start": 57.988,
+     "end": 58.375
+    },
+    {
+     "text": "keeps",
+     "start": 58.375,
+     "end": 58.687
+    },
+    {
+     "text": "cover",
+     "start": 58.687,
+     "end": 59.05
+    },
+    {
+     "text": "and",
+     "start": 59.05,
+     "end": 59.175
+    },
+    {
+     "text": "living",
+     "start": 59.175,
+     "end": 59.475
+    },
+    {
+     "text": "roots",
+     "start": 59.475,
+     "end": 59.75
+    },
+    {
+     "text": "between",
+     "start": 59.75,
+     "end": 60.075
+    },
+    {
+     "text": "crops:",
+     "start": 60.075,
+     "end": 61.012
+    },
+    {
+     "text": "roots",
+     "start": 61.012,
+     "end": 61.325
+    },
+    {
+     "text": "feed",
+     "start": 61.325,
+     "end": 61.612
+    },
+    {
+     "text": "soil",
+     "start": 61.612,
+     "end": 61.925
+    },
+    {
+     "text": "life",
+     "start": 61.925,
+     "end": 62.438
+    },
+    {
+     "text": "and",
+     "start": 62.438,
+     "end": 62.575
+    },
+    {
+     "text": "hold",
+     "start": 62.575,
+     "end": 62.888
+    },
+    {
+     "text": "soil",
+     "start": 62.888,
+     "end": 63.25
+    },
+    {
+     "text": "in",
+     "start": 63.25,
+     "end": 63.35
+    },
+    {
+     "text": "place.",
+     "start": 63.35,
+     "end": 64.175
+    },
+    {
+     "text": "Fixing",
+     "start": 64.925,
+     "end": 65.3
+    },
+    {
+     "text": "acid,",
+     "start": 65.3,
+     "end": 65.887
+    },
+    {
+     "text": "hungry",
+     "start": 65.887,
+     "end": 66.337
+    },
+    {
+     "text": "soil",
+     "start": 66.337,
+     "end": 66.725
+    },
+    {
+     "text": "starts",
+     "start": 66.725,
+     "end": 67.038
+    },
+    {
+     "text": "with",
+     "start": 67.038,
+     "end": 67.163
+    },
+    {
+     "text": "a",
+     "start": 67.163,
+     "end": 67.237
+    },
+    {
+     "text": "test,",
+     "start": 67.237,
+     "end": 68.15
+    },
+    {
+     "text": "then",
+     "start": 68.15,
+     "end": 68.388
+    },
+    {
+     "text": "lime",
+     "start": 68.388,
+     "end": 68.75
+    },
+    {
+     "text": "if",
+     "start": 68.75,
+     "end": 68.9
+    },
+    {
+     "text": "needed,",
+     "start": 68.9,
+     "end": 69.563
+    },
+    {
+     "text": "organic",
+     "start": 69.563,
+     "end": 70.075
+    },
+    {
+     "text": "matter",
+     "start": 70.075,
+     "end": 70.463
+    },
+    {
+     "text": "added,",
+     "start": 70.463,
+     "end": 71.15
+    },
+    {
+     "text": "and",
+     "start": 71.15,
+     "end": 71.3
+    },
+    {
+     "text": "feeding",
+     "start": 71.3,
+     "end": 71.763
+    },
+    {
+     "text": "only",
+     "start": 71.763,
+     "end": 72.213
+    },
+    {
+     "text": "as",
+     "start": 72.213,
+     "end": 72.362
+    },
+    {
+     "text": "the",
+     "start": 72.362,
+     "end": 72.45
+    },
+    {
+     "text": "test",
+     "start": 72.45,
+     "end": 72.75
+    },
+    {
+     "text": "directs.",
+     "start": 72.75,
+     "end": 73.625
+    }
+   ]
+  },
+  {
+   "text": "Worked example: moving one step on the scale multiplies acidity by ten, every single step.",
+   "sentences": [
+    {
+     "text": "Worked example: moving one step on the scale multiplies acidity by ten, every single step.",
+     "start": 74.725,
+     "end": 80.875
+    }
+   ],
+   "words": [
+    {
+     "text": "Worked",
+     "start": 74.725,
+     "end": 74.962
+    },
+    {
+     "text": "example:",
+     "start": 74.962,
+     "end": 75.913
+    },
+    {
+     "text": "moving",
+     "start": 75.913,
+     "end": 76.25
+    },
+    {
+     "text": "one",
+     "start": 76.25,
+     "end": 76.475
+    },
+    {
+     "text": "step",
+     "start": 76.475,
+     "end": 76.762
+    },
+    {
+     "text": "on",
+     "start": 76.762,
+     "end": 76.863
+    },
+    {
+     "text": "the",
+     "start": 76.863,
+     "end": 76.95
+    },
+    {
+     "text": "scale",
+     "start": 76.95,
+     "end": 77.35
+    },
+    {
+     "text": "multiplies",
+     "start": 77.35,
+     "end": 77.975
+    },
+    {
+     "text": "acidity",
+     "start": 77.975,
+     "end": 78.425
+    },
+    {
+     "text": "by",
+     "start": 78.425,
+     "end": 78.638
+    },
+    {
+     "text": "ten,",
+     "start": 78.638,
+     "end": 79.363
+    },
+    {
+     "text": "every",
+     "start": 79.363,
+     "end": 79.712
+    },
+    {
+     "text": "single",
+     "start": 79.712,
+     "end": 80.075
+    },
+    {
+     "text": "step.",
+     "start": 80.075,
+     "end": 80.875
+    }
+   ]
+  }
+ ]
+}

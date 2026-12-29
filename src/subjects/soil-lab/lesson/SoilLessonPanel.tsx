@@ -9,7 +9,11 @@
  * opens it. Blocked storage keeps the in-memory fallback and
  * never claims a save that failed. */
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
-import { createLessonNarration, splitSentences, type NarrationState } from "../../../platform/audio/lesson-narration.ts";
+import {
+  createLessonNarration, createRecordedLessonNarration, loadNarrationManifest,
+  splitSentences, type NarrationManifest, type NarrationState,
+  type RecordedNarrationHandle,
+} from "../../../platform/audio/lesson-narration.ts";
 import { browserEnvirothonProgressStore } from "../../../platform/storage/envirothon-progress.ts";
 import {
   completeLesson, completePractice, emptyProgress, highestMasteredTier,
@@ -46,32 +50,86 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
   const [open, setOpen] = useState(() => !progress.lessonDone);
   const [sentence, setSentence] = useState(-1);
   const [state, setState] = useState<NarrationState>("idle");
+  const [manifest, setManifest] = useState<NarrationManifest | null>(null);
+  const [wordAt, setWordAt] = useState({ paragraph: -1, word: -1, sentence: -1 });
+  const [savedAt, setSavedAt] = useState<number | null>(
+    () => store.loadNarrationPosition(lesson.topicId));
   const [practiceRevealed, setPracticeRevealed] = useState(false);
   const narration = useRef<ReturnType<typeof createLessonNarration> | null>(null);
+  const recorded = useRef<RecordedNarrationHandle | null>(null);
   const sentenceRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  useEffect(() => () => narration.current?.stop(), []);
+  const paragraphRefs = useRef<(HTMLParagraphElement | null)[]>([]);
+  useEffect(() => () => { narration.current?.stop(); recorded.current?.leave(); }, []);
+  // Recorded narration for this topic, same-origin; device speech
+  // stays the fallback until (or unless) the manifest loads.
+  useEffect(() => {
+    let live = true;
+    const slug = lesson.topicId.replace(/^soil:/, "");
+    const base = import.meta.env.BASE_URL ?? "/";
+    void loadNarrationManifest(`${base}media/soil/${slug}-lesson.narration.json`)
+      .then((loaded) => { if (live) setManifest(loaded); });
+    return () => { live = false; };
+  }, [lesson.topicId]);
+  useEffect(() => {
+    if (wordAt.paragraph >= 0) paragraphRefs.current[wordAt.paragraph]?.scrollIntoView(
+      { block: "center", behavior: reduced ? "auto" : "smooth" });
+  }, [wordAt.paragraph, reduced]);
   useEffect(() => {
     if (sentence >= 0) sentenceRefs.current[sentence]?.scrollIntoView(
       { block: "center", behavior: reduced ? "auto" : "smooth" });
   }, [sentence, reduced]);
   const getNarration = () => (narration.current ??= createLessonNarration(sentences, setSentence, setState));
+  const getRecorded = (loaded: NarrationManifest) =>
+    (recorded.current ??= createRecordedLessonNarration(
+    loaded,
+    {
+      onPosition: (paragraph, word, sentenceIndex) =>
+        setWordAt({ paragraph, word, sentence: sentenceIndex }),
+      onState: setState,
+      onSavePosition: (seconds) => {
+        store.saveNarrationPosition(lesson.topicId, seconds);
+        setSavedAt(seconds);
+      },
+    },
+    {
+      initialPosition: store.loadNarrationPosition(lesson.topicId),
+      baseUrl: import.meta.env.BASE_URL ?? "/",
+    },
+  ));
+  const readFrom = (paragraph: number) => {
+    if (manifest) { narration.current?.stop(); getRecorded(manifest).seekParagraph(paragraph); }
+    else getNarration().play(paragraphs.slice(0, paragraph)
+      .reduce((count, text) => count + splitSentences(text).length, 0));
+  };
+  const toggleNarration = () => {
+    if (manifest) { narration.current?.stop(); getRecorded(manifest).toggle(); }
+    else if (state === "playing") getNarration().pause();
+    else if (state === "paused") getNarration().resume();
+    else getNarration().play(0);
+  };
+  const stopNarration = () => { recorded.current?.stop(); narration.current?.stop(); };
+  const pauseNarration = () => { recorded.current?.pause(); narration.current?.pause(); };
   const save = (update: (latest: TopicProgress) => TopicProgress) => {
     const latest = store.load(lesson.topicId) ?? emptyProgress();
     store.save(lesson.topicId, update(latest));
     setTick((t) => t + 1);
     onProgressChange?.();
   };
-  const closePanel = () => { narration.current?.stop(); setOpen(false); };
+  const closePanel = () => { pauseNarration(); setOpen(false); };
   const resetSoil = () => {
     if (!window.confirm("Start Soil over? This clears only your Soil progress on this device.")) return;
+    recorded.current?.leave(); recorded.current = null;
     narration.current?.stop();
     store.clearStation("soil");
+    setSavedAt(null); setWordAt({ paragraph: -1, word: -1, sentence: -1 });
     setTick((t) => t + 1);
     onProgressChange?.();
   };
   const diagrams = SOIL_DIAGRAMS[lesson.topicId] ?? [];
-  const diagramStep = diagramStepForSentence(
-    sentence >= 0 ? sentences[sentence] : undefined, diagrams[0]);
+  const currentSentence = manifest && wordAt.paragraph >= 0
+    ? manifest.blocks[wordAt.paragraph]?.sentences?.[wordAt.sentence]?.text
+    : sentence >= 0 ? sentences[sentence] : undefined;
+  const diagramStep = diagramStepForSentence(currentSentence, diagrams[0]);
   const plateSrc = SOIL_PLATE_ASSETS[SOIL_FILM_KEYFRAME[lesson.topicId.replace(/^soil:/, "")] ?? ""];
   const unlocked = TIER_ORDER.filter((tier) => TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf(SOIL_ENTRY_TIER[band]) && tierUnlocked(progress, tier));
   const stamp = highestMasteredTier(progress);
@@ -94,8 +152,14 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       onKeyDown={(e) => {
         const target = e.target as HTMLElement;
         if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT") return;
-        if (e.key === "ArrowRight") getNarration().seek(sentence + 1);
-        if (e.key === "ArrowLeft") getNarration().seek(Math.max(0, sentence - 1));
+        if (e.key === "ArrowRight") {
+          if (manifest) getRecorded(manifest).fastForward();
+          else getNarration().seek(sentence + 1);
+        }
+        if (e.key === "ArrowLeft") {
+          if (manifest) getRecorded(manifest).rewind();
+          else getNarration().seek(Math.max(0, sentence - 1));
+        }
       }}
       style={{ background: "linear-gradient(180deg,#fffbeb,#fef3c7)", border: "3px solid #d97706", borderRadius: 24, padding: 18, color: "#4a2c14" }}>
       <h3 style={{ marginTop: 0 }}>🌻 {lesson.title}</h3>
@@ -114,11 +178,26 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       {paragraphs.map((paragraph, pIndex) => {
         const parts = splitSentences(paragraph);
         const start = cursor; cursor += parts.length;
+        const block = manifest?.blocks[pIndex];
+        const isCurrent = wordAt.paragraph === pIndex;
         return (
-          <p key={`${pIndex}-${paragraph.slice(0, 24)}`} style={{ fontSize: 18, lineHeight: 1.6 }}>
-            <button type="button" style={{ ...btn, minHeight: 44 }} aria-label={`Read paragraph ${pIndex + 1} aloud`}
-              onClick={() => getNarration().play(start)}>🔊</button>{" "}
-            {parts.map((part, i) => (
+          <p key={`${pIndex}-${paragraph.slice(0, 24)}`}
+            ref={(el) => { paragraphRefs.current[pIndex] = el; }}
+            aria-current={isCurrent ? "true" : undefined}
+            style={{ fontSize: 18, lineHeight: 1.6, scrollMarginTop: 430, borderRadius: 12,
+              padding: "6px 8px",
+              ...(isCurrent ? { background: "#fde68a66", outline: "2px solid #d97706" } : {}) }}>
+            <button type="button" style={{ ...btn, minHeight: 44 }}
+              aria-label={`Read from paragraph ${pIndex + 1}`}
+              onClick={() => readFrom(pIndex)}>🔊 Read from here</button>{" "}
+            {block ? block.words.map((word, wIndex) => (
+              <span key={`${wIndex}-${word.text}`}
+                style={isCurrent && wordAt.word === wIndex
+                  ? { background: "#f59e0b", color: "#451a03", borderRadius: 4, fontWeight: 700 }
+                  : undefined}>
+                {word.text}{" "}
+              </span>
+            )) : parts.map((part, i) => (
               <span key={`${start + i}-${part.slice(0, 16)}`}
                 ref={(el) => { sentenceRefs.current[start + i] = el; }}
                 style={{ scrollMarginTop: 430, ...(sentence === start + i ? { background: "#fde0478c", textDecoration: "underline", borderRadius: 4 } : {}) }}>
@@ -129,14 +208,30 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
         );
       })}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} aria-label="Narration controls">
-        <button type="button" style={btn} onClick={() => getNarration().play(0)}>▶ Listen</button>
-        <button type="button" style={btn} onClick={() => getNarration().pause()}>⏸ Pause</button>
-        <button type="button" style={btn} onClick={() => getNarration().resume()}>▶ Resume</button>
-        <button type="button" style={btn} onClick={() => getNarration().stop()}>⏹ Stop</button>
-        <button type="button" style={btn} onClick={() => getNarration().seek(Math.max(0, sentence - 1))}>← Sentence</button>
-        <button type="button" style={btn} onClick={() => getNarration().seek(sentence + 1)}>Sentence →</button>
-        <label>Seek <input type="range" min={0} max={Math.max(0, sentences.length - 1)} value={Math.max(0, sentence)} aria-label="Narration position" onChange={(e) => getNarration().seek(Number(e.target.value))} style={{ minHeight: 44 }} /></label>
+        <button type="button" style={btn}
+          aria-label={state === "playing" ? "Pause narration" : "Play narration"}
+          onClick={toggleNarration}>
+          {state === "playing" ? "⏸ Pause" : savedAt && state !== "ended" ? "▶ Resume" : "▶ Play"}
+        </button>
+        <button type="button" style={btn} aria-label="Back 10 seconds"
+          onClick={() => { if (manifest) getRecorded(manifest).rewind(); else getNarration().seek(Math.max(0, sentence - 1)); }}>
+          ⏪ 10s
+        </button>
+        <button type="button" style={btn} aria-label="Fast-forward 10 seconds"
+          onClick={() => { if (manifest) getRecorded(manifest).fastForward(); else getNarration().seek(sentence + 1); }}>
+          ⏩ 10s
+        </button>
+        <button type="button" style={btn} aria-label="Stop narration" onClick={stopNarration}>⏹ Stop</button>
       </div>
+      {currentSentence ? (
+        <p aria-label="Narration captions" style={{ fontSize: 18, fontWeight: 600 }}>
+          {currentSentence}
+        </p>
+      ) : null}
+      {savedAt && state !== "playing" && state !== "ended" ? (
+        <p role="status">Saved on this device at {Math.floor(savedAt / 60)}:
+          {String(Math.floor(savedAt % 60)).padStart(2, "0")} — Play resumes there.</p>
+      ) : null}
       <p aria-live="polite">{state === "unavailable" ? "No on-device voice is available here, so please read along — the words are all yours." : state === "waiting" ? "Finding a voice on this device…" : state === "playing" ? "Listening…" : state === "paused" ? "Paused." : ""}</p>
       <h4>Words to know</h4>
       <ul>{lesson.vocabulary.map((v) => <li key={v.term}><strong>{v.term}</strong> — {v.plain}</li>)}</ul>

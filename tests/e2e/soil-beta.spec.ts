@@ -22,7 +22,8 @@ test("soil beta is unreachable in the shipped dark build", async ({ page, contex
  * it; run it after building with the flip applied locally:
  *   SOIL_FLIPPED_HARNESS=1 npx playwright test --project=soil-beta
  * Covers quiz blocked before the lesson, keyboard, deterministic
- * stubbed narration (listen/pause/seek/resume/stop), diagram under
+ * recorded narration (play/pause/fast-forward/read-from-paragraph/
+ * resume/stop), diagram under
  * reduced motion, gated dealing, streak reset on lose reveal, and
  * persistence across reload at 390/768/1280. Master reachability
  * and the global-reset cache are proved in gameplay/beta unit
@@ -102,19 +103,26 @@ for (const viewport of [
     // scene), narration controls with the deterministic stub voice.
     await expect(page.getByRole("heading", { name: "What this lesson covers" })).toBeVisible();
     await expect(page.getByText(/Step \d+ of \d+:/)).toBeVisible();
-    await page.getByRole("button", { name: "▶ Listen" }).click();
+    // Recorded narration: manifest loads same-origin, then the
+    // labelled play/pause toggle, captions, fast-forward, saved
+    // position and read-from-paragraph all work on the real audio.
+    await page.waitForResponse(/-lesson\.narration\.json$/);
+    await page.getByRole("button", { name: "Play narration" }).click();
     await expect(page.getByText("Listening…")).toBeVisible();
-    await page.getByRole("button", { name: "⏸ Pause" }).click();
+    await expect(page.getByLabel("Narration captions")).toBeVisible();
+    await page.getByRole("button", { name: "Pause narration" }).click();
     await expect(page.getByText("Paused.")).toBeVisible();
-    await page.getByRole("button", { name: "Sentence →" }).click();
-    await page.getByRole("button", { name: "▶ Resume" }).click();
+    const savedPosition = await page.evaluate(() => {
+      const raw = localStorage.getItem("meridian.envirothon-progress.v1");
+      return raw ? JSON.parse(raw).narration?.["soil:formation-horizons"] : null;
+    });
+    expect(savedPosition).toBeGreaterThan(0);
+    await page.getByRole("button", { name: "Fast-forward 10 seconds" }).click();
+    await page.getByRole("button", { name: "Play narration" }).click();
     await expect(page.getByText("Listening…")).toBeVisible();
-    const spoken = await page.evaluate(
-      () => (window as unknown as { __spoken: string[] }).__spoken,
-    );
-    expect(spoken.length).toBeGreaterThanOrEqual(2);
-    expect(spoken[1]).not.toBe(spoken[0]);
-    await page.getByRole("button", { name: "⏹ Stop" }).click();
+    await page.getByRole("button", { name: "Read from paragraph 2" }).click();
+    await expect(page.getByText("Listening…")).toBeVisible();
+    await page.getByRole("button", { name: "Stop narration" }).click();
     await expect(page.getByText("Listening…")).toHaveCount(0);
 
     // Keyboard: focus the lesson-complete button and press Enter.
@@ -133,7 +141,7 @@ for (const viewport of [
     await expect(page.getByText(/First-try pick — streak grows/)).toBeVisible();
     const streakAfterSolve = await page.evaluate(() => {
       const raw = localStorage.getItem("meridian.envirothon-progress.v1");
-      return raw ? JSON.parse(raw)["soil:formation-horizons"]?.streak : null;
+      return raw ? JSON.parse(raw).topics?.["soil:formation-horizons"]?.streak : null;
     });
     expect(streakAfterSolve).toBe(1);
 
@@ -154,7 +162,7 @@ for (const viewport of [
     await expect(page.getByText(/resets the streak/)).toBeVisible();
     const streakAfterReveal = await page.evaluate(() => {
       const raw = localStorage.getItem("meridian.envirothon-progress.v1");
-      return raw ? JSON.parse(raw)["soil:formation-horizons"]?.streak : null;
+      return raw ? JSON.parse(raw).topics?.["soil:formation-horizons"]?.streak : null;
     });
     expect(streakAfterReveal).toBe(0);
 

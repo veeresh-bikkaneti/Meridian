@@ -1,0 +1,1218 @@
+{
+ "voice": "af_heart",
+ "accent": "us",
+ "sampleRate": 24000,
+ "contentHash": "de99c76d99c68df9c585580198f92eeac902e22c07736c5d26f5c2df24a7140c",
+ "audio": "media/soil/land-capability-use-lesson.opus",
+ "captions": "media/soil/land-capability-use-lesson.vtt",
+ "duration": 92.925,
+ "blocks": [
+  {
+   "text": "A family must place a garden, a house, and a septic field on one parcel. The soil map votes on every spot.",
+   "sentences": [
+    {
+     "text": "A family must place a garden, a house, and a septic field on one parcel.",
+     "start": 0.275,
+     "end": 5.125
+    },
+    {
+     "text": "The soil map votes on every spot.",
+     "start": 5.85,
+     "end": 8.125
+    }
+   ],
+   "words": [
+    {
+     "text": "A",
+     "start": 0.275,
+     "end": 0.362
+    },
+    {
+     "text": "family",
+     "start": 0.362,
+     "end": 0.8
+    },
+    {
+     "text": "must",
+     "start": 0.8,
+     "end": 1.025
+    },
+    {
+     "text": "place",
+     "start": 1.025,
+     "end": 1.288
+    },
+    {
+     "text": "a",
+     "start": 1.288,
+     "end": 1.35
+    },
+    {
+     "text": "garden,",
+     "start": 1.35,
+     "end": 2.025
+    },
+    {
+     "text": "a",
+     "start": 2.025,
+     "end": 2.125
+    },
+    {
+     "text": "house,",
+     "start": 2.125,
+     "end": 2.925
+    },
+    {
+     "text": "and",
+     "start": 2.925,
+     "end": 3.038
+    },
+    {
+     "text": "a",
+     "start": 3.038,
+     "end": 3.112
+    },
+    {
+     "text": "septic",
+     "start": 3.112,
+     "end": 3.525
+    },
+    {
+     "text": "field",
+     "start": 3.525,
+     "end": 3.837
+    },
+    {
+     "text": "on",
+     "start": 3.837,
+     "end": 3.975
+    },
+    {
+     "text": "one",
+     "start": 3.975,
+     "end": 4.2
+    },
+    {
+     "text": "parcel.",
+     "start": 4.2,
+     "end": 5.125
+    },
+    {
+     "text": "The",
+     "start": 5.85,
+     "end": 5.963
+    },
+    {
+     "text": "soil",
+     "start": 5.963,
+     "end": 6.25
+    },
+    {
+     "text": "map",
+     "start": 6.25,
+     "end": 6.587
+    },
+    {
+     "text": "votes",
+     "start": 6.587,
+     "end": 6.887
+    },
+    {
+     "text": "on",
+     "start": 6.887,
+     "end": 7.025
+    },
+    {
+     "text": "every",
+     "start": 7.025,
+     "end": 7.325
+    },
+    {
+     "text": "spot.",
+     "start": 7.325,
+     "end": 8.125
+    }
+   ]
+  },
+  {
+   "text": "Walk three sites with a capability map: flat deep loam, wet low clay, steep thin rock \u2014 and defend each placement.",
+   "sentences": [
+    {
+     "text": "Walk three sites with a capability map: flat deep loam, wet low clay, steep thin rock \u2014 and defend each placement.",
+     "start": 9.225,
+     "end": 16.8
+    }
+   ],
+   "words": [
+    {
+     "text": "Walk",
+     "start": 9.225,
+     "end": 9.487
+    },
+    {
+     "text": "three",
+     "start": 9.487,
+     "end": 9.737
+    },
+    {
+     "text": "sites",
+     "start": 9.737,
+     "end": 10.062
+    },
+    {
+     "text": "with",
+     "start": 10.062,
+     "end": 10.163
+    },
+    {
+     "text": "a",
+     "start": 10.163,
+     "end": 10.225
+    },
+    {
+     "text": "capability",
+     "start": 10.225,
+     "end": 10.85
+    },
+    {
+     "text": "map:",
+     "start": 10.85,
+     "end": 11.588
+    },
+    {
+     "text": "flat",
+     "start": 11.588,
+     "end": 11.912
+    },
+    {
+     "text": "deep",
+     "start": 11.912,
+     "end": 12.175
+    },
+    {
+     "text": "loam,",
+     "start": 12.175,
+     "end": 12.762
+    },
+    {
+     "text": "wet",
+     "start": 12.762,
+     "end": 13.025
+    },
+    {
+     "text": "low",
+     "start": 13.025,
+     "end": 13.287
+    },
+    {
+     "text": "clay,",
+     "start": 13.287,
+     "end": 13.813
+    },
+    {
+     "text": "steep",
+     "start": 13.813,
+     "end": 14.212
+    },
+    {
+     "text": "thin",
+     "start": 14.212,
+     "end": 14.45
+    },
+    {
+     "text": "rock",
+     "start": 14.45,
+     "end": 14.95
+    },
+    {
+     "text": "\u2014",
+     "start": 14.95,
+     "end": 15.025
+    },
+    {
+     "text": "and",
+     "start": 15.025,
+     "end": 15.138
+    },
+    {
+     "text": "defend",
+     "start": 15.138,
+     "end": 15.587
+    },
+    {
+     "text": "each",
+     "start": 15.587,
+     "end": 15.825
+    },
+    {
+     "text": "placement.",
+     "start": 15.825,
+     "end": 16.8
+    }
+   ]
+  },
+  {
+   "text": "Land capability classes run 1 to 8. Class 1 has the fewest limits for crops. Classes 5 to 7 have severe limits and suit pasture, rangeland, forest, or wildlife habitat better than row crops. Class 8 is best left for wildlife, recreation, watershed, and scenery.",
+   "sentences": [
+    {
+     "text": "Land capability classes run 1 to 8.",
+     "start": 17.925,
+     "end": 20.775
+    },
+    {
+     "text": "Class 1 has the fewest limits for crops.",
+     "start": 21.5,
+     "end": 24.325
+    },
+    {
+     "text": "Classes 5 to 7 have severe limits and suit pasture, rangeland, forest, or wildlife habitat better than row crops.",
+     "start": 25.05,
+     "end": 33.25
+    },
+    {
+     "text": "Class 8 is best left for wildlife, recreation, watershed, and scenery.",
+     "start": 33.975,
+     "end": 38.8
+    }
+   ],
+   "words": [
+    {
+     "text": "Land",
+     "start": 17.925,
+     "end": 18.2
+    },
+    {
+     "text": "capability",
+     "start": 18.2,
+     "end": 18.775
+    },
+    {
+     "text": "classes",
+     "start": 18.775,
+     "end": 19.45
+    },
+    {
+     "text": "run",
+     "start": 19.45,
+     "end": 19.725
+    },
+    {
+     "text": "1",
+     "start": 19.725,
+     "end": 19.925
+    },
+    {
+     "text": "to",
+     "start": 19.925,
+     "end": 20.05
+    },
+    {
+     "text": "8.",
+     "start": 20.05,
+     "end": 20.775
+    },
+    {
+     "text": "Class",
+     "start": 21.5,
+     "end": 21.825
+    },
+    {
+     "text": "1",
+     "start": 21.825,
+     "end": 22.287
+    },
+    {
+     "text": "has",
+     "start": 22.287,
+     "end": 22.487
+    },
+    {
+     "text": "the",
+     "start": 22.487,
+     "end": 22.588
+    },
+    {
+     "text": "fewest",
+     "start": 22.588,
+     "end": 23.0
+    },
+    {
+     "text": "limits",
+     "start": 23.0,
+     "end": 23.325
+    },
+    {
+     "text": "for",
+     "start": 23.325,
+     "end": 23.45
+    },
+    {
+     "text": "crops.",
+     "start": 23.45,
+     "end": 24.325
+    },
+    {
+     "text": "Classes",
+     "start": 25.05,
+     "end": 25.475
+    },
+    {
+     "text": "5",
+     "start": 25.475,
+     "end": 25.75
+    },
+    {
+     "text": "to",
+     "start": 25.75,
+     "end": 25.875
+    },
+    {
+     "text": "7",
+     "start": 25.875,
+     "end": 26.225
+    },
+    {
+     "text": "have",
+     "start": 26.225,
+     "end": 26.425
+    },
+    {
+     "text": "severe",
+     "start": 26.425,
+     "end": 26.8
+    },
+    {
+     "text": "limits",
+     "start": 26.8,
+     "end": 27.413
+    },
+    {
+     "text": "and",
+     "start": 27.413,
+     "end": 27.563
+    },
+    {
+     "text": "suit",
+     "start": 27.563,
+     "end": 27.837
+    },
+    {
+     "text": "pasture,",
+     "start": 27.837,
+     "end": 28.788
+    },
+    {
+     "text": "rangeland,",
+     "start": 28.788,
+     "end": 29.613
+    },
+    {
+     "text": "forest,",
+     "start": 29.613,
+     "end": 30.4
+    },
+    {
+     "text": "or",
+     "start": 30.4,
+     "end": 30.562
+    },
+    {
+     "text": "wildlife",
+     "start": 30.562,
+     "end": 31.1
+    },
+    {
+     "text": "habitat",
+     "start": 31.1,
+     "end": 31.637
+    },
+    {
+     "text": "better",
+     "start": 31.637,
+     "end": 31.975
+    },
+    {
+     "text": "than",
+     "start": 31.975,
+     "end": 32.15
+    },
+    {
+     "text": "row",
+     "start": 32.15,
+     "end": 32.375
+    },
+    {
+     "text": "crops.",
+     "start": 32.375,
+     "end": 33.25
+    },
+    {
+     "text": "Class",
+     "start": 33.975,
+     "end": 34.25
+    },
+    {
+     "text": "8",
+     "start": 34.25,
+     "end": 34.5
+    },
+    {
+     "text": "is",
+     "start": 34.5,
+     "end": 34.65
+    },
+    {
+     "text": "best",
+     "start": 34.65,
+     "end": 34.925
+    },
+    {
+     "text": "left",
+     "start": 34.925,
+     "end": 35.175
+    },
+    {
+     "text": "for",
+     "start": 35.175,
+     "end": 35.325
+    },
+    {
+     "text": "wildlife,",
+     "start": 35.325,
+     "end": 36.25
+    },
+    {
+     "text": "recreation,",
+     "start": 36.25,
+     "end": 37.2
+    },
+    {
+     "text": "watershed,",
+     "start": 37.2,
+     "end": 37.762
+    },
+    {
+     "text": "and",
+     "start": 37.762,
+     "end": 37.888
+    },
+    {
+     "text": "scenery.",
+     "start": 37.888,
+     "end": 38.8
+    }
+   ]
+  },
+  {
+   "text": "The limiting factor is the worst problem, and it sets how land can be used. Subclass letters name that problem: e means erosion is the main hazard, w means water in or on the soil limits the land, s means shallow or stony soil, c means climate limits.",
+   "sentences": [
+    {
+     "text": "The limiting factor is the worst problem, and it sets how land can be used.",
+     "start": 39.875,
+     "end": 44.5
+    },
+    {
+     "text": "Subclass letters name that problem: e means erosion is the main hazard, w means water in or on the soil limits the land, s means shallow or stony soil, c means climate limits.",
+     "start": 45.275,
+     "end": 57.75
+    }
+   ],
+   "words": [
+    {
+     "text": "The",
+     "start": 39.875,
+     "end": 39.975
+    },
+    {
+     "text": "limiting",
+     "start": 39.975,
+     "end": 40.412
+    },
+    {
+     "text": "factor",
+     "start": 40.412,
+     "end": 40.963
+    },
+    {
+     "text": "is",
+     "start": 40.963,
+     "end": 41.125
+    },
+    {
+     "text": "the",
+     "start": 41.125,
+     "end": 41.25
+    },
+    {
+     "text": "worst",
+     "start": 41.25,
+     "end": 41.55
+    },
+    {
+     "text": "problem,",
+     "start": 41.55,
+     "end": 42.4
+    },
+    {
+     "text": "and",
+     "start": 42.4,
+     "end": 42.513
+    },
+    {
+     "text": "it",
+     "start": 42.513,
+     "end": 42.6
+    },
+    {
+     "text": "sets",
+     "start": 42.6,
+     "end": 42.875
+    },
+    {
+     "text": "how",
+     "start": 42.875,
+     "end": 43.05
+    },
+    {
+     "text": "land",
+     "start": 43.05,
+     "end": 43.375
+    },
+    {
+     "text": "can",
+     "start": 43.375,
+     "end": 43.488
+    },
+    {
+     "text": "be",
+     "start": 43.488,
+     "end": 43.625
+    },
+    {
+     "text": "used.",
+     "start": 43.625,
+     "end": 44.5
+    },
+    {
+     "text": "Subclass",
+     "start": 45.275,
+     "end": 45.825
+    },
+    {
+     "text": "letters",
+     "start": 45.825,
+     "end": 46.2
+    },
+    {
+     "text": "name",
+     "start": 46.2,
+     "end": 46.45
+    },
+    {
+     "text": "that",
+     "start": 46.45,
+     "end": 46.65
+    },
+    {
+     "text": "problem:",
+     "start": 46.65,
+     "end": 47.662
+    },
+    {
+     "text": "e",
+     "start": 47.662,
+     "end": 47.875
+    },
+    {
+     "text": "means",
+     "start": 47.875,
+     "end": 48.125
+    },
+    {
+     "text": "erosion",
+     "start": 48.125,
+     "end": 48.675
+    },
+    {
+     "text": "is",
+     "start": 48.675,
+     "end": 48.825
+    },
+    {
+     "text": "the",
+     "start": 48.825,
+     "end": 48.925
+    },
+    {
+     "text": "main",
+     "start": 48.925,
+     "end": 49.25
+    },
+    {
+     "text": "hazard,",
+     "start": 49.25,
+     "end": 50.062
+    },
+    {
+     "text": "w",
+     "start": 50.062,
+     "end": 50.45
+    },
+    {
+     "text": "means",
+     "start": 50.45,
+     "end": 50.737
+    },
+    {
+     "text": "water",
+     "start": 50.737,
+     "end": 51.163
+    },
+    {
+     "text": "in",
+     "start": 51.163,
+     "end": 51.512
+    },
+    {
+     "text": "or",
+     "start": 51.512,
+     "end": 51.7
+    },
+    {
+     "text": "on",
+     "start": 51.7,
+     "end": 51.838
+    },
+    {
+     "text": "the",
+     "start": 51.838,
+     "end": 51.937
+    },
+    {
+     "text": "soil",
+     "start": 51.937,
+     "end": 52.3
+    },
+    {
+     "text": "limits",
+     "start": 52.3,
+     "end": 52.65
+    },
+    {
+     "text": "the",
+     "start": 52.65,
+     "end": 52.75
+    },
+    {
+     "text": "land,",
+     "start": 52.75,
+     "end": 53.587
+    },
+    {
+     "text": "s",
+     "start": 53.587,
+     "end": 53.825
+    },
+    {
+     "text": "means",
+     "start": 53.825,
+     "end": 54.125
+    },
+    {
+     "text": "shallow",
+     "start": 54.125,
+     "end": 54.663
+    },
+    {
+     "text": "or",
+     "start": 54.663,
+     "end": 54.837
+    },
+    {
+     "text": "stony",
+     "start": 54.837,
+     "end": 55.262
+    },
+    {
+     "text": "soil,",
+     "start": 55.262,
+     "end": 55.975
+    },
+    {
+     "text": "c",
+     "start": 55.975,
+     "end": 56.2
+    },
+    {
+     "text": "means",
+     "start": 56.2,
+     "end": 56.487
+    },
+    {
+     "text": "climate",
+     "start": 56.487,
+     "end": 56.875
+    },
+    {
+     "text": "limits.",
+     "start": 56.875,
+     "end": 57.75
+    }
+   ]
+  },
+  {
+   "text": "Suitability asks how well soil fits a planned use. A septic absorption field wants deep, moderately permeable, well-drained soil; wet shrink-swell clay in a flood-prone low spot is riskiest for a house foundation. Prime farmland is land best suited to crops with few limits. A good plan puts crops on the best class, buffers the wet spot, and keeps trees on the steep slope.",
+   "sentences": [
+    {
+     "text": "Suitability asks how well soil fits a planned use.",
+     "start": 58.875,
+     "end": 62.05
+    },
+    {
+     "text": "A septic absorption field wants deep, moderately permeable, well-drained soil; wet shrink-swell clay in a flood-prone low spot is riskiest for a house foundation.",
+     "start": 62.775,
+     "end": 73.7
+    },
+    {
+     "text": "Prime farmland is land best suited to crops with few limits.",
+     "start": 74.425,
+     "end": 78.35
+    },
+    {
+     "text": "A good plan puts crops on the best class, buffers the wet spot, and keeps trees on the steep slope.",
+     "start": 79.075,
+     "end": 85.1
+    }
+   ],
+   "words": [
+    {
+     "text": "Suitability",
+     "start": 58.875,
+     "end": 59.513
+    },
+    {
+     "text": "asks",
+     "start": 59.513,
+     "end": 59.85
+    },
+    {
+     "text": "how",
+     "start": 59.85,
+     "end": 60.025
+    },
+    {
+     "text": "well",
+     "start": 60.025,
+     "end": 60.262
+    },
+    {
+     "text": "soil",
+     "start": 60.262,
+     "end": 60.662
+    },
+    {
+     "text": "fits",
+     "start": 60.662,
+     "end": 60.912
+    },
+    {
+     "text": "a",
+     "start": 60.912,
+     "end": 60.975
+    },
+    {
+     "text": "planned",
+     "start": 60.975,
+     "end": 61.35
+    },
+    {
+     "text": "use.",
+     "start": 61.35,
+     "end": 62.05
+    },
+    {
+     "text": "A",
+     "start": 62.775,
+     "end": 62.862
+    },
+    {
+     "text": "septic",
+     "start": 62.862,
+     "end": 63.238
+    },
+    {
+     "text": "absorption",
+     "start": 63.238,
+     "end": 63.837
+    },
+    {
+     "text": "field",
+     "start": 63.837,
+     "end": 64.2
+    },
+    {
+     "text": "wants",
+     "start": 64.2,
+     "end": 64.562
+    },
+    {
+     "text": "deep,",
+     "start": 64.562,
+     "end": 65.288
+    },
+    {
+     "text": "moderately",
+     "start": 65.288,
+     "end": 65.888
+    },
+    {
+     "text": "permeable,",
+     "start": 65.888,
+     "end": 66.713
+    },
+    {
+     "text": "well-drained",
+     "start": 66.713,
+     "end": 67.362
+    },
+    {
+     "text": "soil;",
+     "start": 67.362,
+     "end": 68.338
+    },
+    {
+     "text": "wet",
+     "start": 68.338,
+     "end": 68.612
+    },
+    {
+     "text": "shrink-swell",
+     "start": 68.612,
+     "end": 69.213
+    },
+    {
+     "text": "clay",
+     "start": 69.213,
+     "end": 69.625
+    },
+    {
+     "text": "in",
+     "start": 69.625,
+     "end": 69.713
+    },
+    {
+     "text": "a",
+     "start": 69.713,
+     "end": 69.812
+    },
+    {
+     "text": "flood-prone",
+     "start": 69.812,
+     "end": 70.375
+    },
+    {
+     "text": "low",
+     "start": 70.375,
+     "end": 70.588
+    },
+    {
+     "text": "spot",
+     "start": 70.588,
+     "end": 71.25
+    },
+    {
+     "text": "is",
+     "start": 71.25,
+     "end": 71.438
+    },
+    {
+     "text": "riskiest",
+     "start": 71.438,
+     "end": 72.025
+    },
+    {
+     "text": "for",
+     "start": 72.025,
+     "end": 72.15
+    },
+    {
+     "text": "a",
+     "start": 72.15,
+     "end": 72.25
+    },
+    {
+     "text": "house",
+     "start": 72.25,
+     "end": 72.55
+    },
+    {
+     "text": "foundation.",
+     "start": 72.55,
+     "end": 73.7
+    },
+    {
+     "text": "Prime",
+     "start": 74.425,
+     "end": 74.75
+    },
+    {
+     "text": "farmland",
+     "start": 74.75,
+     "end": 75.275
+    },
+    {
+     "text": "is",
+     "start": 75.275,
+     "end": 75.425
+    },
+    {
+     "text": "land",
+     "start": 75.425,
+     "end": 76.0
+    },
+    {
+     "text": "best",
+     "start": 76.0,
+     "end": 76.325
+    },
+    {
+     "text": "suited",
+     "start": 76.325,
+     "end": 76.625
+    },
+    {
+     "text": "to",
+     "start": 76.625,
+     "end": 76.75
+    },
+    {
+     "text": "crops",
+     "start": 76.75,
+     "end": 77.112
+    },
+    {
+     "text": "with",
+     "start": 77.112,
+     "end": 77.275
+    },
+    {
+     "text": "few",
+     "start": 77.275,
+     "end": 77.5
+    },
+    {
+     "text": "limits.",
+     "start": 77.5,
+     "end": 78.35
+    },
+    {
+     "text": "A",
+     "start": 79.075,
+     "end": 79.15
+    },
+    {
+     "text": "good",
+     "start": 79.15,
+     "end": 79.375
+    },
+    {
+     "text": "plan",
+     "start": 79.375,
+     "end": 79.7
+    },
+    {
+     "text": "puts",
+     "start": 79.7,
+     "end": 79.95
+    },
+    {
+     "text": "crops",
+     "start": 79.95,
+     "end": 80.262
+    },
+    {
+     "text": "on",
+     "start": 80.262,
+     "end": 80.362
+    },
+    {
+     "text": "the",
+     "start": 80.362,
+     "end": 80.45
+    },
+    {
+     "text": "best",
+     "start": 80.45,
+     "end": 80.725
+    },
+    {
+     "text": "class,",
+     "start": 80.725,
+     "end": 81.55
+    },
+    {
+     "text": "buffers",
+     "start": 81.55,
+     "end": 81.975
+    },
+    {
+     "text": "the",
+     "start": 81.975,
+     "end": 82.075
+    },
+    {
+     "text": "wet",
+     "start": 82.075,
+     "end": 82.3
+    },
+    {
+     "text": "spot,",
+     "start": 82.3,
+     "end": 83.025
+    },
+    {
+     "text": "and",
+     "start": 83.025,
+     "end": 83.15
+    },
+    {
+     "text": "keeps",
+     "start": 83.15,
+     "end": 83.462
+    },
+    {
+     "text": "trees",
+     "start": 83.462,
+     "end": 83.837
+    },
+    {
+     "text": "on",
+     "start": 83.837,
+     "end": 83.938
+    },
+    {
+     "text": "the",
+     "start": 83.938,
+     "end": 84.025
+    },
+    {
+     "text": "steep",
+     "start": 84.025,
+     "end": 84.3
+    },
+    {
+     "text": "slope.",
+     "start": 84.3,
+     "end": 85.1
+    }
+   ]
+  },
+  {
+   "text": "Worked example: a class with the letter s warns the soil is shallow or stony, whatever the number says.",
+   "sentences": [
+    {
+     "text": "Worked example: a class with the letter s warns the soil is shallow or stony, whatever the number says.",
+     "start": 86.2,
+     "end": 92.825
+    }
+   ],
+   "words": [
+    {
+     "text": "Worked",
+     "start": 86.2,
+     "end": 86.437
+    },
+    {
+     "text": "example:",
+     "start": 86.437,
+     "end": 87.388
+    },
+    {
+     "text": "a",
+     "start": 87.388,
+     "end": 87.5
+    },
+    {
+     "text": "class",
+     "start": 87.5,
+     "end": 87.862
+    },
+    {
+     "text": "with",
+     "start": 87.862,
+     "end": 87.987
+    },
+    {
+     "text": "the",
+     "start": 87.987,
+     "end": 88.075
+    },
+    {
+     "text": "letter",
+     "start": 88.075,
+     "end": 88.4
+    },
+    {
+     "text": "s",
+     "start": 88.4,
+     "end": 88.663
+    },
+    {
+     "text": "warns",
+     "start": 88.663,
+     "end": 89.05
+    },
+    {
+     "text": "the",
+     "start": 89.05,
+     "end": 89.188
+    },
+    {
+     "text": "soil",
+     "start": 89.188,
+     "end": 89.575
+    },
+    {
+     "text": "is",
+     "start": 89.575,
+     "end": 89.75
+    },
+    {
+     "text": "shallow",
+     "start": 89.75,
+     "end": 90.262
+    },
+    {
+     "text": "or",
+     "start": 90.262,
+     "end": 90.437
+    },
+    {
+     "text": "stony,",
+     "start": 90.437,
+     "end": 91.25
+    },
+    {
+     "text": "whatever",
+     "start": 91.25,
+     "end": 91.613
+    },
+    {
+     "text": "the",
+     "start": 91.613,
+     "end": 91.7
+    },
+    {
+     "text": "number",
+     "start": 91.7,
+     "end": 91.975
+    },
+    {
+     "text": "says.",
+     "start": 91.975,
+     "end": 92.825
+    }
+   ]
+  }
+ ]
+}

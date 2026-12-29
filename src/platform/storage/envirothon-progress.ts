@@ -1,6 +1,9 @@
 /** Envirothon ProgressPort adapter — the only storage touch for topic
  * progress, canonical home for every station. Stored shape is
- * { topics: { "<station>:<slug>": progress } }; the pre-ruling flat
+ * { topics: { "<station>:<slug>": progress },
+ *   narration?: { "<station>:<slug>": seconds } } — the narration
+ * listening position per topic, absent in older saves, which read
+ * exactly as before. The pre-ruling flat
  * shape still reads and migrates on the next write. Strict parse at
  * the boundary; corrupt entries drop one by
  * one, valid neighbours survive; blocked/quota storage keeps the
@@ -37,6 +40,10 @@ const StoreSchema = z.record(z.string(), z.unknown());
 const TOPIC_ID = /^(soil|water|forest|wildlife|range|current-issue|field-plan):[a-z0-9-]+$/;
 
 export interface EnvirothonProgressStore extends ProgressPort {
+  /** Saved narration listening position in seconds, or null. */
+  loadNarrationPosition(topicId: string): number | null;
+  /** Save (or clear, with null) the narration position for a topic. */
+  saveNarrationPosition(topicId: string, seconds: number | null): void;
   /** True when storage refused a write/read; UI shows a friendly notice. */
   storageNotice(): boolean;
   clearStation(station: string): void;
@@ -45,10 +52,12 @@ export interface EnvirothonProgressStore extends ProgressPort {
 
 export function createEnvirothonProgressStore(backend?: StorageBackend): EnvirothonProgressStore {
   let memory: Record<string, TopicProgress> = {};
+  let narration: Record<string, number> = {};
   let notice = false;
   let lastRaw: string | null | undefined; // undefined = never read
   const parse = (raw: string | null): Record<string, TopicProgress> => {
     const next: Record<string, TopicProgress> = {};
+    narration = {};
     if (!raw) return next;
     let decoded: unknown;
     try { decoded = JSON.parse(raw); } catch { notice = true; return next; }
@@ -68,12 +77,25 @@ export function createEnvirothonProgressStore(backend?: StorageBackend): Envirot
         else notice = true;
       }
     };
-    const { topics, ...legacy } = parsed.data;
+    const { topics, narration: savedNarration, ...legacy } = parsed.data;
     collect(legacy);
     if (topics !== undefined) {
       const nested = StoreSchema.safeParse(topics);
       if (nested.success) collect(nested.data);
       else notice = true;
+    }
+    // Listening positions: one corrupt entry drops alone, exactly
+    // like progress; a position is seconds into one topic's audio.
+    if (savedNarration !== undefined) {
+      const nested = StoreSchema.safeParse(savedNarration);
+      if (nested.success) {
+        for (const [topicId, value] of Object.entries(nested.data)) {
+          if (TOPIC_ID.test(topicId) && typeof value === "number"
+            && Number.isFinite(value) && value > 0 && value <= 3600) {
+            narration[topicId] = value;
+          } else notice = true;
+        }
+      } else notice = true;
     }
     return next;
   };
@@ -94,7 +116,8 @@ export function createEnvirothonProgressStore(backend?: StorageBackend): Envirot
   const persist = () => {
     if (!backend) { notice = true; return; }
     try {
-      const raw = JSON.stringify({ topics: memory });
+      const raw = JSON.stringify(
+        Object.keys(narration).length ? { topics: memory, narration } : { topics: memory });
       backend.setItem(ENVIROTHON_PROGRESS_KEY, raw);
       lastRaw = raw;
     } catch { notice = true; }
@@ -107,14 +130,25 @@ export function createEnvirothonProgressStore(backend?: StorageBackend): Envirot
       if (!TOPIC_ID.test(topicId)) { notice = true; return; }
       sync(); memory = { ...memory, [topicId]: progress }; persist();
     },
+    loadNarrationPosition: (topicId) => { sync(); return narration[topicId] ?? null; },
+    saveNarrationPosition: (topicId, seconds) => {
+      if (!TOPIC_ID.test(topicId)) { notice = true; return; }
+      sync();
+      narration = { ...narration };
+      if (seconds !== null && Number.isFinite(seconds) && seconds > 0) {
+        narration[topicId] = Math.min(seconds, 3600);
+      } else delete narration[topicId];
+      persist();
+    },
     storageNotice: () => notice,
     clearStation: (station) => {
       sync();
       memory = Object.fromEntries(Object.entries(memory).filter(([id]) => !id.startsWith(`${station}:`)));
+      narration = Object.fromEntries(Object.entries(narration).filter(([id]) => !id.startsWith(`${station}:`)));
       persist();
     },
     clearAll: () => {
-      memory = {}; lastRaw = null;
+      memory = {}; narration = {}; lastRaw = null;
       if (!backend) return;
       try { backend.removeItem(ENVIROTHON_PROGRESS_KEY); } catch { notice = true; }
     },
