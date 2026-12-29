@@ -1,14 +1,16 @@
 /** Lesson film package manifest (FW-11.3). Scripts, draft captions
  * and transcripts are committed beside this file; meet-the-forest film + card loop landed
- * 2026-12-28 (rock media ticket) as a preview pending panel +
- * owner eye/ear; the other 6 films/narrations are not produced
- * yet, so every entry stays "missing" in this manifest.
+ * 2026-12-28 as a preview pending panel + owner eye/ear, so its
+ * entry is "present"; the other 6 films/narrations are not
+ * produced yet and stay "missing". Film size cap ~3 MB (owner
+ * direction 2026-12-28: the earlier ~1.16 MB cap destroyed
+ * picture quality, frame-checked).
  * Narration spec: natural-tone US female voice matching Ranger Fern (owner correction 2026-12-28), voiceover with
  * mouths closed, synced follow-along highlighting from word
  * timings re-timed against the final audio. */
 export interface ForestFilmEntry {
   slug: string;
-  status: "missing";
+  status: "present" | "missing";
   targetSeconds: number;
   filmPath: string;
   captionsPath: string;
@@ -17,9 +19,13 @@ export interface ForestFilmEntry {
   cardLoopPath: string;
 }
 
-const entry = (slug: string, targetSeconds: number): ForestFilmEntry => ({
+const entry = (
+  slug: string,
+  targetSeconds: number,
+  status: ForestFilmEntry["status"] = "missing",
+): ForestFilmEntry => ({
   slug,
-  status: "missing",
+  status,
   targetSeconds,
   filmPath: `public/media/forest/${slug}.mp4`,
   captionsPath: `src/subjects/forest-cruiser/film/captions/${slug}.vtt`,
@@ -29,7 +35,7 @@ const entry = (slug: string, targetSeconds: number): ForestFilmEntry => ({
 });
 
 export const FOREST_FILM_PACKAGE: ForestFilmEntry[] = [
-  entry("meet-the-forest", 75),
+  entry("meet-the-forest", 75, "present"),
   entry("trunk-diameter", 75),
   entry("tree-height", 76),
   entry("succession", 75),
