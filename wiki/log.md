@@ -297,3 +297,17 @@ into a hook (480 -> 318 lines). Blocked: device-voice
 platform move and shared-player adoption until #975
 lands (integrator; this seat does not edit src/platform).
 Dark, released:false, educator UNVERIFIED.
+
+2026-12-29 — FW-11.4 rock cure: the 17 interpolated word
+timings replaced with measured spans, audio not re-recorded,
+7 Kokoro files kept. Compounds the aligner split (Hand-like,
+sky-roads, decomposers, and mark-recapture, whose capture
+span had sat on the following dash) carry the union of their
+measured sub-token spans; reconnect/it. split at the boundary
+measured by prompted segment alignment (57.28 s). The 13
+em-dash tokens are punctuation, not spoken words: each now
+carries the pause measured from the waveform between its
+neighbours (longest run of 10 ms frames below -45 dBFS;
+zero-width where speech is continuous). All 801 spoken words
+measured, 0 interpolated; manifest and narration-timings.ts
+pinned by test. Dark, released:false, educator UNVERIFIED.

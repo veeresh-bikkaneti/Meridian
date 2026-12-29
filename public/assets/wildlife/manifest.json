@@ -2,7 +2,7 @@
  "voice": "am_michael",
  "accent": "en-US",
  "narrator": "natural-tone US male narrator (voiceover; characters mouths closed)",
- "timingNote": "Word timings measured from the approved Kokoro audio by forced alignment (word-level timestamps from the audio signal, sequence-matched to the transcript; 797 of 814 words matched directly, 17 interpolated between measured neighbours). Audio was not re-recorded. Sentence spans are the first/last word spans.",
+ "timingNote": "Word timings measured from the approved Kokoro audio by forced alignment (word-level timestamps from the audio signal, sequence-matched to the transcript; all 801 spoken words measured, 0 interpolated: compounds the aligner split, such as Hand-like and sky-roads, carry the union of their measured sub-token spans, and reconnect/it. is split at the boundary measured by prompted segment alignment). The 13 em-dash tokens are punctuation, not spoken words: each carries the pause measured from the waveform between its neighbours (longest run of 10 ms frames below -45 dBFS; zero-width where speech is continuous). Audio was not re-recorded. Sentence spans are the first/last word spans.",
  "films": [
   {
    "slug": "wildlife-lesson-habitat",
@@ -865,7 +865,7 @@
      "words": [
       {
        "text": "Hand-like",
-       "start": 9.62,
+       "start": 10.26,
        "end": 10.64
       },
       {
@@ -1507,7 +1507,7 @@
       },
       {
        "text": "\u2014",
-       "start": 16.22,
+       "start": 16.54,
        "end": 16.96
       },
       {
@@ -2502,7 +2502,7 @@
       },
       {
        "text": "\u2014",
-       "start": 14.46,
+       "start": 14.61,
        "end": 15.04
       },
       {
@@ -2751,7 +2751,7 @@
       },
       {
        "text": "\u2014",
-       "start": 33.96,
+       "start": 34.32,
        "end": 34.78
       },
       {
@@ -3142,11 +3142,11 @@
       {
        "text": "mark-recapture",
        "start": 65.34,
-       "end": 65.54
+       "end": 66.16
       },
       {
        "text": "\u2014",
-       "start": 65.54,
+       "start": 66.16,
        "end": 66.16
       },
       {
@@ -3458,7 +3458,7 @@
       },
       {
        "text": "\u2014",
-       "start": 21.74,
+       "start": 22.0,
        "end": 22.28
       },
       {
@@ -3534,7 +3534,7 @@
       {
        "text": "sky-roads.",
        "start": 27.88,
-       "end": 29.32
+       "end": 28.56
       }
      ]
     },
@@ -3844,12 +3844,12 @@
       {
        "text": "reconnect",
        "start": 56.74,
-       "end": 57.39
+       "end": 57.28
       },
       {
        "text": "it.",
-       "start": 57.39,
-       "end": 58.04
+       "start": 57.28,
+       "end": 57.7
       }
      ]
     },
@@ -4157,7 +4157,7 @@
       },
       {
        "text": "\u2014",
-       "start": 20.38,
+       "start": 20.59,
        "end": 20.8
       },
       {
@@ -4444,7 +4444,7 @@
       },
       {
        "text": "\u2014",
-       "start": 44.16,
+       "start": 44.27,
        "end": 44.78
       },
       {

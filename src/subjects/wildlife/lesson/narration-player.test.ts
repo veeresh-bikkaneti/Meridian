@@ -98,7 +98,10 @@ describe("measured word highlighting", () => {
         blocks: { words: { text: string; start: number; end: number }[] }[];
       }[];
     };
-    assert.match(manifest.timingNote, /measured/);
+    assert.match(
+      manifest.timingNote,
+      /all 801 spoken words measured, 0 interpolated/,
+    );
     for (const film of manifest.films) {
       assert.equal(film.filmKind, "dark-preview", film.slug);
       const manifestWords = film.blocks.flatMap((b) => b.words);
