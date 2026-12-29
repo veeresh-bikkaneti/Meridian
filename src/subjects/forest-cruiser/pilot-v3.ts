@@ -13,7 +13,7 @@ import { FOREST_CRUISER_RECORDS } from "./items.ts";
 
 export const FOREST_PILOT_TOPIC_ID = "forest:basal-area-and-volume";
 export const FOREST_PILOT_STATUS =
-  "INCOMPLETE — interim pilot, owner quality approval pending; no lip-sync claim";
+  "INCOMPLETE — tree-height static+VO pilot REJECTED by owner 2026-12-29; true-motion lip-sync redo owed, no pilot pass";
 
 export function forestPilotQuickTake(): string[] {
   const lesson = FOREST_LESSONS.find((l) => l.topicId === FOREST_PILOT_TOPIC_ID)!;

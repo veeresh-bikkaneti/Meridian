@@ -2,7 +2,7 @@
  * landed true-motion film passes panel + owner eye/ear; narration
  * audio, captions, word timings and keyframe may land ahead of it.
  * One natural US female voice matching Ranger Fern (owner correction
- * 2026-12-28), mouths closed, voiceover only. Recorded narration for
+ * 2026-12-28), speaking lip-sync required in final films (owner 2026-12-28/29); tree-height static+VO pilot REJECTED 2026-12-29, true-motion redo owed. Recorded narration for
  * every topic landed 2026-12-29; only meet-the-forest has a film.
  * Word timings are measured from the recorded audio (owner
  * direction 2026-12-29), never interpolated guesses: forced
@@ -20,7 +20,7 @@ export interface ForestLessonMedia {
   keyframeSrc?: string;
   filmSrc?: string;
   cardLoopSrc?: string;
-  /** Interim animated sequence pilot (incomplete; film still owed). */
+  /** True-motion pilot segment (INCOMPLETE; full film owed). */
   sequenceSrc?: string;
   sequenceCaptionsSrc?: string;
   narrationSrc: string;
@@ -68,8 +68,8 @@ export const FOREST_LESSON_MEDIA: Record<string, ForestLessonMedia> = {
   },
   "forest:tree-height": {
     status: "pending",
-    sequenceSrc: "/media/forest/tree-height-sequence.mp4",
-    sequenceCaptionsSrc: "/media/forest/tree-height-sequence.vtt",
+    sequenceSrc: "/media/forest/tree-height-pilot.mp4",
+    sequenceCaptionsSrc: "/media/forest/tree-height-pilot.vtt",
     narrationSrc: "/media/forest/tree-height.opus",
     captionsSrc: "/media/forest/tree-height.vtt",
     narrationTimingSrc: "/media/forest/tree-height.narration.json",

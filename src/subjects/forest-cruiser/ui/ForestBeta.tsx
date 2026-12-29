@@ -267,12 +267,12 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
             <img src={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} alt="Maya and Ranger Fern look up through the forest layers toward a bird nest" width={640} height={360} loading="lazy" />
           </>) : (<>
             {FOREST_LESSON_MEDIA[lesson.topicId]!.sequenceSrc ? (<>
-            <p>Interim animated sequence (pilot, incomplete — the true-motion film is still owed): Maya and Ranger Fern talk it through, chapters zoom to each step, captions on. Pause, resume or change speed in the player; reduced-motion readers get the storyboard list below instead of autoplay.</p>
-            <video controls preload="none" src={FOREST_LESSON_MEDIA[lesson.topicId]!.sequenceSrc} width={640} height={360} aria-label="Watch the interim animated sequence pilot"
-              onPlay={(e) => { const v = e.currentTarget; claimRef.current?.release(); claimRef.current = claimVoice("forest-sequence", () => v.pause(), { userInitiated: true }); }}>
+            <p>INCOMPLETE true-motion pilot segment (owner rejected static picture + voiceover; full lip-sync film still owed): Maya and Ranger Fern move and gesture in-scene, captions on.</p>
+            <video controls preload="none" src={FOREST_LESSON_MEDIA[lesson.topicId]!.sequenceSrc} width={640} height={360} aria-label="Watch the incomplete true-motion pilot segment"
+              onPlay={(e) => { const v = e.currentTarget; claimRef.current?.release(); claimRef.current = claimVoice("forest-pilot", () => v.pause(), { userInitiated: true }); }}>
               <track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.sequenceCaptionsSrc} srcLang="en" label="English" default /></video>
             </>) : (
-            <p>The film is not produced yet, so there is no film player to fake. The recorded narration below is ready to listen and read along; when the film lands it will carry default captions, chapters and pause-and-try moments.</p>
+            <p>INCOMPLETE — true-motion film still owed. Static picture + voiceover does not meet the standard. The recorded narration below is ready to listen and read along.</p>
             )}
           </>)}
         </>) : (
