@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
+<title id="t">Teeth tell the diet</title><desc id="d">Two skulls compared: flat ridged molars for grinding plants, and sharp fangs and shearing teeth for slicing meat.</desc>
+<style>
+.lbl{font-family:Verdana,Geneva,sans-serif;font-size:19px;font-weight:bold;fill:#4a3220}
+.small{font-family:Verdana,Geneva,sans-serif;font-size:15px;font-weight:bold;fill:#4a3220}
+.flow{stroke-dasharray:16 13;animation:dash 1.5s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-29}}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.seq{opacity:1;animation:seq 4.8s ease-in-out infinite}
+@keyframes seq{0%,18%{opacity:.12}38%,82%{opacity:1}100%{opacity:.12}}
+.draw{stroke-dasharray:520;stroke-dashoffset:0;animation:draw 5s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:520}55%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:520}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#aee3f5"/><stop offset="1" stop-color="#fdf0d0"/></linearGradient>
+<clipPath id="frame"><rect x="4" y="4" width="632" height="392" rx="26"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect width="640" height="400" fill="url(#sky)"/>
+<line x1="84" y1="12" x2="84" y2="24" stroke="#f4a93c" stroke-width="6" stroke-linecap="round" transform="rotate(0 84 62)"/><line x1="84" y1="12" x2="84" y2="24" stroke="#f4a93c" stroke-width="6" stroke-linecap="round" transform="rotate(45 84 62)"/><line x1="84" y1="12" x2="84" y2="24" stroke="#f4a93c" stroke-width="6" stroke-linecap="round" transform="rotate(90 84 62)"/><line x1="84" y1="12" x2="84" y2="24" stroke="#f4a93c" stroke-width="6" stroke-linecap="round" transform="rotate(135 84 62)"/><line x1="84" y1="12" x2="84" y2="24" stroke="#f4a93c" stroke-width="6" stroke-linecap="round" transform="rotate(180 84 62)"/><line x1="84" y1="12" x2="84" y2="24" stroke="#f4a93c" stroke-width="6" stroke-linecap="round" transform="rotate(225 84 62)"/><line x1="84" y1="12" x2="84" y2="24" stroke="#f4a93c" stroke-width="6" stroke-linecap="round" transform="rotate(270 84 62)"/><line x1="84" y1="12" x2="84" y2="24" stroke="#f4a93c" stroke-width="6" stroke-linecap="round" transform="rotate(315 84 62)"/><circle cx="84" cy="62" r="34" fill="#ffd166" stroke="#f4a93c" stroke-width="4"/><g fill="#ffffff" opacity=".92"><ellipse cx="420" cy="60" rx="44.0" ry="20.0"/><ellipse cx="390.0" cy="66.0" rx="30.0" ry="15.0"/><ellipse cx="452.0" cy="66.0" rx="32.0" ry="16.0"/></g><rect x="0" y="318" width="640" height="82" fill="#d9c49a"/><g><path d="M96 268 q-16 -74 52 -96 q74 -22 104 34 q10 22 -6 40 l-26 40 q-8 14 -28 12 l-64 -6 q-26 -2 -32 -24Z" fill="#f4ead2" stroke="#c9b078" stroke-width="4"/><ellipse cx="196" cy="216" rx="19" ry="23" fill="#5b4a33"/><ellipse cx="118" cy="240" rx="10" ry="15" fill="#8a7a5c"/><rect x="150" y="292" width="20" height="34" rx="5" fill="#fff8e7" stroke="#c9b078" stroke-width="3"/><rect x="174" y="292" width="20" height="34" rx="5" fill="#fff8e7" stroke="#c9b078" stroke-width="3"/><rect x="198" y="292" width="20" height="34" rx="5" fill="#fff8e7" stroke="#c9b078" stroke-width="3"/><rect x="222" y="292" width="20" height="34" rx="5" fill="#fff8e7" stroke="#c9b078" stroke-width="3"/><path d="M150 306 h92 M150 314 h92" stroke="#c9b078" stroke-width="3"/></g><g><rect x="61.0" y="335" width="250" height="38" rx="19" fill="#fff8e7" stroke="#8a5a3b" stroke-width="3"/><text class="lbl" x="186" y="362" text-anchor="middle">flat molars: plants</text></g><g><path d="M392 268 q-14 -70 50 -94 q70 -24 106 28 q14 24 0 44 l-30 42 q-10 14 -30 12 l-62 -6 q-26 -2 -34 -26Z" fill="#f4ead2" stroke="#c9b078" stroke-width="4"/><ellipse cx="492" cy="214" rx="19" ry="23" fill="#5b4a33"/><ellipse cx="416" cy="240" rx="10" ry="15" fill="#8a7a5c"/><path d="M450 292 l11 52 l13 -52Z" fill="#fff8e7" stroke="#c9b078" stroke-width="3"/><path d="M486 294 l11 40 l12 -40Z" fill="#fff8e7" stroke="#c9b078" stroke-width="3"/><path d="M512 294 l11 40 l12 -40Z" fill="#fff8e7" stroke="#c9b078" stroke-width="3"/></g><g><rect x="358.0" y="335" width="240" height="38" rx="19" fill="#fff8e7" stroke="#8a5a3b" stroke-width="3"/><text class="lbl" x="478" y="362" text-anchor="middle">sharp teeth: meat</text></g><g><rect x="156.79999999999998" y="27" width="326.40000000000003" height="38" rx="19" fill="#fff8e7" stroke="#8a5a3b" stroke-width="3"/><text class="lbl" x="320" y="54" text-anchor="middle">skulls and teeth are clues</text></g></g>
+<rect x="4" y="4" width="632" height="392" rx="26" fill="none" stroke="#8a5a3b" stroke-width="7"/>
+</svg>

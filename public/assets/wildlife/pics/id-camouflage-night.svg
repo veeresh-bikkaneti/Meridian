@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="t d">
+<title id="t">Camouflage and night hunters</title><desc id="d">Under a crescent moon an owl blinks on a branch while a mottled moth rests almost invisible on the tree trunk.</desc>
+<style>
+.lbl{font-family:Verdana,Geneva,sans-serif;font-size:19px;font-weight:bold;fill:#4a3220}
+.small{font-family:Verdana,Geneva,sans-serif;font-size:15px;font-weight:bold;fill:#4a3220}
+.flow{stroke-dasharray:16 13;animation:dash 1.5s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-29}}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.seq{opacity:1;animation:seq 4.8s ease-in-out infinite}
+@keyframes seq{0%,18%{opacity:.12}38%,82%{opacity:1}100%{opacity:.12}}
+.draw{stroke-dasharray:520;stroke-dashoffset:0;animation:draw 5s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:520}55%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:520}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#22355c"/><stop offset="1" stop-color="#3d5a80"/></linearGradient>
+<clipPath id="frame"><rect x="4" y="4" width="632" height="392" rx="26"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="96" cy="78" r="34" fill="#fdf0b8"/><circle cx="118" cy="66" r="30" fill="#2c3e63"/><circle cx="220" cy="60" r="3.4" fill="#fff8e7"/><circle cx="330" cy="96" r="3.4" fill="#fff8e7"/><circle cx="452" cy="54" r="3.4" fill="#fff8e7"/><circle cx="548" cy="104" r="3.4" fill="#fff8e7"/><circle cx="610" cy="52" r="3.4" fill="#fff8e7"/><circle cx="268" cy="140" r="3.4" fill="#fff8e7"/><circle cx="512" cy="160" r="3.4" fill="#fff8e7"/><path d="M0 330 Q200 296 420 322 T640 312 V400 H0Z" fill="#33503e"/><g><rect x="96" y="150" width="54" height="210" rx="18" fill="#5b3f2a"/><path d="M110 170 q8 80 0 170 M134 162 q-6 90 2 186" stroke="#43301f" stroke-width="6" fill="none"/><path d="M140 216 Q300 186 470 210" stroke="#5b3f2a" stroke-width="20" fill="none" stroke-linecap="round"/></g><g><path d="M123 268 q-30 -26 -34 4 q2 26 34 14Z" fill="#8a7358"/><path d="M123 268 q30 -26 34 4 q-2 26 -34 14Z" fill="#7d6750"/><ellipse cx="123" cy="272" rx="7" ry="19" fill="#6b563f"/><circle cx="104" cy="266" r="5" fill="#a68f6e"/><circle cx="143" cy="266" r="5" fill="#a68f6e"/></g><g><rect x="559.7" y="316.3" width="12.600000000000001" height="39.9" rx="5" fill="#7a4a2b"/><path d="M566 175.6 L608.0 263.8 L589.1 263.8 L616.4 320.5 L515.6 320.5 L542.9 263.8 L524.0 263.8Z" fill="#274434"/></g><g><rect x="491.2" y="340.8" width="9.600000000000001" height="30.400000000000002" rx="5" fill="#7a4a2b"/><path d="M496 233.6 L528.0 300.8 L513.6 300.8 L534.4 344.0 L457.6 344.0 L478.4 300.8 L464.0 300.8Z" fill="#2f5240"/></g><g><path d="M320.1 80.1 L336.9 103.19999999999999 L311.7 107.39999999999999Z" fill="#8a6242"/><path d="M399.9 80.1 L383.1 103.19999999999999 L408.3 107.39999999999999Z" fill="#8a6242"/><ellipse cx="360" cy="143.1" rx="50.400000000000006" ry="60.900000000000006" fill="#8a6242"/><ellipse cx="360" cy="164.1" rx="31.5" ry="37.800000000000004" fill="#e8d3ae"/><path d="M311.7 122.1 Q299.1 172.5 324.3 195.6 Q330.6 153.6 324.3 115.8Z" fill="#75522f"/><path d="M408.3 122.1 Q420.9 172.5 395.7 195.6 Q389.4 153.6 395.7 115.8Z" fill="#75522f"/><ellipse cx="339.0" cy="113.7" rx="15.75" ry="15.75" fill="#fff8e7"/><ellipse cx="339.0" cy="113.7" rx="7.875" ry="7.875" fill="#33241a"><animate attributeName="ry" values="7.5;7.5;0.8;7.5" keyTimes="0;0.82;0.9;1" dur="4.2s" repeatCount="indefinite"/></ellipse><ellipse cx="381.0" cy="113.7" rx="15.75" ry="15.75" fill="#fff8e7"/><ellipse cx="381.0" cy="113.7" rx="7.875" ry="7.875" fill="#33241a"><animate attributeName="ry" values="7.5;7.5;0.8;7.5" keyTimes="0;0.82;0.9;1" dur="4.2s" repeatCount="indefinite"/></ellipse><path d="M351.6 130.5 L368.4 130.5 L360 143.1Z" fill="#f4a93c"/><path d="M339.0 201.9 h14.700000000000001 M366.3 201.9 h14.700000000000001" stroke="#f4a93c" stroke-width="5.25" stroke-linecap="round"/></g><g><rect x="210.0" y="335" width="380" height="38" rx="19" fill="#fff8e7" stroke="#8a5a3b" stroke-width="3"/><text class="lbl" x="400" y="362" text-anchor="middle">hidden by day, hunting by night</text></g></g>
+<rect x="4" y="4" width="632" height="392" rx="26" fill="none" stroke="#8a5a3b" stroke-width="7"/>
+</svg>

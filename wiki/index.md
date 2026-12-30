@@ -48,7 +48,9 @@ ingest. `[[wikilinks]]` are relative to `wiki/`.
 
 ## Entities
 
-None yet. (source: raw/README.md)
+- [[entities/envirothon-wildlife]] — Wildlife station beta:
+  70 puzzles, 7 teach-first lessons, dark pending educator
+  sign-off and films. (source: raw/envirothon-wildlife/BETA-NOTE.md)
 
 ## Concepts
 
