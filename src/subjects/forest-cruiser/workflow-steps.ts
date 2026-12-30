@@ -127,3 +127,27 @@ export function forestWorkflowStepProblems(
   }
   return problems;
 }
+
+/** Mapping to Chrome's shared kit shape
+ * { id, title, cycle?, steps: [{ from, to, label, explanation }] }
+ * so Forest switches to src/subjects/kit/workflow-diagram.tsx
+ * unchanged once #975 lands. Succession is the cycle. */
+export interface ForestSharedWorkflow {
+  id: string; title: string; cycle?: boolean;
+  steps: { from: string; to: string; label: string; explanation: string }[];
+}
+export const FOREST_SHARED_WORKFLOWS: Record<string, ForestSharedWorkflow> =
+  Object.fromEntries(FOREST_LESSONS.map((lesson) => {
+    const flow = FOREST_LESSON_PROSE[lesson.id]!.flow;
+    return [lesson.topicId, {
+      id: lesson.topicId.replace(/^forest:/, ""),
+      title: lesson.title,
+      ...(lesson.topicId === "forest:succession" ? { cycle: true } : {}),
+      steps: flow.map((step, i) => ({
+        from: step.title,
+        to: flow[i + 1]?.title ?? (lesson.topicId === "forest:succession" ? flow[0]!.title : "Done"),
+        label: step.title,
+        explanation: step.caption,
+      })),
+    }];
+  }));

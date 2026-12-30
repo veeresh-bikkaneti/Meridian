@@ -45,3 +45,4 @@ Park decision 2026-12-29: interim sequences PARKED by owner — static+VO pilot 
 - 2026-12-29 owner REJECTED tree-height pilot face-morph; segment removed never ship; regen queued locked-reference + frame face-consistency QA; sequences PARKED; non-video work prioritized.
 
 Archify-style flows 2026-12-30: traced arrows, succession cycle return, looping moving-picture token + pause, reduced-motion still; dark.
+Voice casting recorded VOICE-CASTING.md (Fern af_heart consistent, Maya af_bella planned distinct, Aria film unchanged); pace audit tree-height 166 wpm rushed candidate first re-record, no bulk. Pilot notes removed kid UI, NARRATOR label stripped all caption files (timings unchanged), step data mapped to shared kit shape FOREST_SHARED_WORKFLOWS.

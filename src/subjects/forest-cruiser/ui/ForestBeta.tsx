@@ -14,7 +14,7 @@ import {
 import { getStorageItem, setStorageItem } from "../../../platform/storage/browser-storage.ts";
 import { claimVoice } from "../../../game/audio/voice-channel.ts";
 import { FOREST_LESSONS } from "../lessons.ts";
-import { FOREST_PILOT_STATUS, forestHeadline, forestQuickTake } from "../pilot-v3.ts";
+import { forestHeadline, forestQuickTake } from "../pilot-v3.ts";
 import { FOREST_LESSON_PROSE } from "../lesson-prose.ts";
 import { FOREST_LESSON_MEDIA } from "../media/lesson-media.ts";
 import { FOREST_CRUISER_RECORDS } from "../items.ts";
@@ -252,9 +252,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
       <details><summary>Lesson film, script and storyboard</summary>
         {FOREST_LESSON_MEDIA[lesson.topicId] ? (<>
           {FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc ? (<>
-            {FOREST_LESSON_MEDIA[lesson.topicId]!.pilotIncomplete
-              ? <p>⚠️ INCOMPLETE pilot segment — 3D true motion, locked character rigs, lip movement synced to the female narration. Full film still owed.</p>
-              : <p>Preview film with recorded narration (one US female voice matching Ranger Fern), captions and word timings.</p>}
+            <p>Watch Ranger Fern and Maya, with captions you can read along.</p>
             <video controls preload="none" poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} src={FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc} width={640} height={360} aria-label="Watch the lesson film preview"
               onPlay={(e) => { const v = e.currentTarget; claimRef.current?.release(); claimRef.current = claimVoice("forest-film", () => v.pause(), { userInitiated: true }); }}>
               <track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.captionsSrc} srcLang="en" label="English" default /></video>
@@ -266,7 +264,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
             )}
             <img src={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} alt="Maya and Ranger Fern look up through the forest layers toward a bird nest" width={640} height={360} loading="lazy" />
           </>) : (<>
-            <p>⚠️ {FOREST_PILOT_STATUS}. The recorded narration above is ready to listen and read along.</p>
+            <p>The film for this topic is still being made. The recorded narration above is ready to listen and read along.</p>
           </>)}
         </>) : (
           <p>The film is not produced yet, so there is no player to fake. When it lands it will carry default captions, this transcript, chapters, pause-and-try moments and playback speeds.</p>
