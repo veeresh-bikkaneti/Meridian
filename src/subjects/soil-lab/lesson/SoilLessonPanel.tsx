@@ -22,7 +22,6 @@ import {
 import type { AgeGroup } from "../../kit/types.ts";
 import { SOIL_ENTRY_TIER, soilTierLabel } from "../gameplay.ts";
 import { SOIL_LESSONS } from "../curriculum/topics.ts";
-import { SOIL_PILOT_STATUS, SOIL_PILOT_TOPIC_ID, soilPilotQuickTake } from "../curriculum/pilot-v3.ts";
 import { SOIL_DIAGRAMS, diagramStepForSentence } from "./diagrams.ts";
 import { SoilDiagram } from "./SoilDiagram.tsx";
 import { SOIL_FILM_KEYFRAME } from "../media/lesson-films.ts";
@@ -182,10 +181,9 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       <h3 style={{ marginTop: 0 }}>🌻 {lesson.title}</h3>
       <p role="status">🎯 Next action: {progress.lessonDone ? progress.practiceDone ? "answer the puzzles" : "try the guided practice" : "listen or read the short sections, then tap I read the lesson"}.</p>
       <p role="status">📍 Progress: lesson {progress.lessonDone ? "done ✅" : "not done"} · practice {progress.practiceDone ? "done ✅" : "not done"} · section {Math.min(wordAt.paragraph + 1, paragraphs.length)} of {paragraphs.length}</p>
-      {lesson.topicId === SOIL_PILOT_TOPIC_ID ? <p role="status">⚠️ {SOIL_PILOT_STATUS}.</p> : null}
-      <h4>⚡ Quick take</h4>
+      <h4>⚡ Quick take — the short version</h4>
       <ol>{lesson.covers.slice(0, 5).map((c) => <li key={c.concept}>{c.label}</li>)}</ol>
-      <h4>Read more — short sections</h4>
+      {diagrams[0] ? <ol>{diagrams[0].steps.slice(0, 5).map((st) => <li key={st.label}>{st.explanation}</li>)}</ol> : null}
       <Suspense fallback={<p role="status">Loading the lesson film…</p>}>
         <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
       </Suspense>
@@ -196,6 +194,10 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
             activeStep={i === 0 ? diagramStep : undefined} />
         ))}
       </div>
+      <details>
+        <summary style={{ minHeight: 44, display: "flex", alignItems: "center", cursor: "pointer", fontWeight: 800 }}>
+          Read more — the full story in short sections
+        </summary>
       {paragraphs.map((paragraph, pIndex) => {
         const parts = splitSentences(paragraph);
         const start = cursor; cursor += parts.length;
@@ -228,6 +230,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
           </p>
         );
       })}
+      </details>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} aria-label="Narration controls">
         <button type="button" style={btn}
           aria-label={state === "playing" ? "Pause narration" : "Play narration"}

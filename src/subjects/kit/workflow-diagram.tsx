@@ -185,7 +185,6 @@ export function WorkflowDiagram({ data, reduced, activeStep, plateSrc }: {
             {i + 1}. {node}
           </li>
         ))}
-        {cycle ? <li style={{ background: "#dcfce7", border: "2px solid #166534", borderRadius: 999, padding: "4px 10px", fontSize: 14, fontWeight: 800, color: "#14532d" }}>🔁 {nodes[0]}</li> : null}
       </ol>
       {/* Text equivalent for every step, always in the page. */}
       <ol style={{ color: "#4a2c14", margin: "8px 0", paddingLeft: 22 }}>
