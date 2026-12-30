@@ -11,6 +11,9 @@ it("forest v3 pilot quick take is a short standalone layer (<=5 bullets)", () =>
   assert.ok(take.length > 0 && take.length <= 5);
 });
 it("sequences parked, films owed on quota, no lip-sync claim", () => {
+  assert.match(FOREST_PILOT_STATUS, /REJECTED face-morph/);
+  assert.match(FOREST_PILOT_STATUS, /never ship/);
+  assert.match(FOREST_PILOT_STATUS, /face-consistency QA gate/);
   assert.match(FOREST_PILOT_STATUS, /PARKED/);
   assert.match(FOREST_PILOT_STATUS, /quota/);
   assert.match(FOREST_PILOT_STATUS, /no lip-sync claim/);

@@ -50,3 +50,5 @@ Blackbox 2026-12-29 (390/768/1280): diagram play/step/replay clean, dark holds, 
 Prompt v3 + pilot 2026-12-29 (FW-11.3): film 1 owner-approved quality; topics 2-7 direction = zoom to taught aspect, conversational Maya (child voice) / Ranger Fern (adult warm US voice) dialogue with lip sync, ADA guardrails, ADHD coursework headline/bullets/read-more. One pilot interim sequence (tree-height) for owner quality approval before continuing; interim = incomplete, films still owed. Dark.
 
 Pilot cure 2026-12-29 (FW-11.3): owner rejected picture-with-voiceover pilot; cured layered-actor animated sequence (actors move, parallax, drawn measuring geometry, motion proof), awaiting owner re-verdict. Interim incomplete.
+
+- 2026-12-29: tree-height pilot REJECTED face-morph by owner; removed, never ship; locked-reference regeneration + frame face-consistency QA gate queued.

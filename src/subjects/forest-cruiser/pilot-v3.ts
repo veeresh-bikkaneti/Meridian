@@ -13,7 +13,7 @@ import { FOREST_CRUISER_RECORDS } from "./items.ts";
 
 export const FOREST_PILOT_TOPIC_ID = "forest:basal-area-and-volume";
 export const FOREST_PILOT_STATUS =
-  "PARKED — interim sequences parked by owner 2026-12-29 (static+VO pilot rejected, layered cure rejected, local 3D not viable); generated films 2-7 owed on video quota reset, no lip-sync claim";
+  "REJECTED face-morph — tree-height pilot rejected by owner 2026-12-29 (female face changed into ape), segment removed, never ship; sequences PARKED; regeneration queued only via locked character reference + frame-by-frame face-consistency QA gate (any morph = reject), resume on quota+reference route, no lip-sync claim";
 
 /** ADHD coursework layer, every topic: one-line headline (the
  * lesson hook's first sentence) + short quick-take bullets (the
