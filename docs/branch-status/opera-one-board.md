@@ -33,3 +33,6 @@ stories expanded by default, epic zeros hidden and task bar
 labelled with %, units on counts, Product vocabulary. One shell,
 contrast/44px/focus/390px/reduced-motion. Counts 7/26 unchanged,
 Envirothon untouched.
+
+Build-red cure 2026-12-30: switch button min-width 0 tripped the
+focus-pin guard (collapsed subject box); now 44px, guard green.
