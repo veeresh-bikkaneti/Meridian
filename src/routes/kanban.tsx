@@ -26,8 +26,18 @@ function KanbanRedirect() {
   }, [navigate]);
   return (
     <PageShell header={{ to: "/", nav: "default", status: null, mute: null }} width="wide">
-      <h1>Build board</h1>
-      <p role="status">This board moved — taking you to the one board…</p>
+      <div data-testid="kanban-skeleton" aria-busy="true">
+        <h1>Build board</h1>
+        <p role="status">This board moved — taking you to the one board…</p>
+        <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((col) => (
+            <div key={col} className="rounded-2xl border border-line p-3">
+              <div className="h-5 w-2/3 animate-pulse rounded bg-surface" />
+              <div className="mt-3 h-20 animate-pulse rounded-xl bg-surface" />
+            </div>
+          ))}
+        </div>
+      </div>
       <p><a href="/board?view=tech">Open the board</a></p>
     </PageShell>
   );
