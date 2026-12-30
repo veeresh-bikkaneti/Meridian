@@ -11,7 +11,9 @@ it("soil v3 pilot quick take is a short standalone layer (<=5 bullets)", () => {
 });
 it("soil v3 interim pilot is INCOMPLETE with no lip-sync claim", () => {
   assert.match(SOIL_PILOT_STATUS, /INCOMPLETE/);
-  assert.match(SOIL_PILOT_STATUS, /no lip-sync claim/);
+  assert.match(SOIL_PILOT_STATUS, /no pilot pass/);
+  assert.match(SOIL_PILOT_STATUS, /face-morph check/);
+  assert.match(SOIL_PILOT_STATUS, /face-consistency QA gate/);
 });
 it("every soil pilot quiz item carries taught_in for each concept", () => {
   const mapped = soilPilotTaughtIn();
