@@ -75,3 +75,13 @@ describe("soil lesson narration manifests", () => {
     assert.equal(audioHashes.size, SOIL_LESSONS.length);
   });
 });
+
+describe("soil ADHD lesson UX", () => {
+  it("next action, progress, numbered quick take capped at five", () => {
+    const ui = readFileSync("src/subjects/soil-lab/lesson/SoilLessonPanel.tsx", "utf8");
+    assert.match(ui, /Next action:/); assert.match(ui, /Progress:/);
+    assert.match(ui, /lesson\.covers\.slice\(0, 5\)/);
+    assert.match(ui, /lesson\.vocabulary\.slice\(0, 5\)/);
+    assert.match(ui, /Read from paragraph/); assert.match(ui, /minHeight: 44/);
+  });
+});

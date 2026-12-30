@@ -180,14 +180,12 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       }}
       style={{ background: "linear-gradient(180deg,#fffbeb,#fef3c7)", border: "3px solid #d97706", borderRadius: 24, padding: 18, color: "#4a2c14" }}>
       <h3 style={{ marginTop: 0 }}>🌻 {lesson.title}</h3>
-      {lesson.topicId === SOIL_PILOT_TOPIC_ID ? (<>
-        <p role="status">⚠️ {SOIL_PILOT_STATUS}.</p>
-        <h4>⚡ Quick take</h4>
-        <ul>{soilPilotQuickTake().map((line) => <li key={line}>{line}</li>)}</ul>
-        <h4>Read more — the full lesson</h4>
-      </>) : null}
-      <h4>What this lesson covers</h4>
-      <ul>{lesson.covers.map((c) => <li key={c.concept}>✅ {c.label}</li>)}</ul>
+      <p role="status">🎯 Next action: {progress.lessonDone ? progress.practiceDone ? "answer the puzzles" : "try the guided practice" : "listen or read the short sections, then tap I read the lesson"}.</p>
+      <p role="status">📍 Progress: lesson {progress.lessonDone ? "done ✅" : "not done"} · practice {progress.practiceDone ? "done ✅" : "not done"} · section {Math.min(wordAt.paragraph + 1, paragraphs.length)} of {paragraphs.length}</p>
+      {lesson.topicId === SOIL_PILOT_TOPIC_ID ? <p role="status">⚠️ {SOIL_PILOT_STATUS}.</p> : null}
+      <h4>⚡ Quick take</h4>
+      <ol>{lesson.covers.slice(0, 5).map((c) => <li key={c.concept}>{c.label}</li>)}</ol>
+      <h4>Read more — short sections</h4>
       <Suspense fallback={<p role="status">Loading the lesson film…</p>}>
         <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
       </Suspense>
@@ -257,7 +255,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       ) : null}
       <p aria-live="polite">{state === "unavailable" ? "No on-device voice is available here, so please read along — the words are all yours." : state === "waiting" ? "Finding a voice on this device…" : state === "playing" ? "Listening…" : state === "paused" ? "Paused." : ""}</p>
       <h4>Words to know</h4>
-      <ul>{lesson.vocabulary.map((v) => <li key={v.term}><strong>{v.term}</strong> — {v.plain}</li>)}</ul>
+      <ul>{lesson.vocabulary.slice(0, 5).map((v) => <li key={v.term}><strong>{v.term}</strong> — {v.plain}</li>)}</ul>
       <h4>Try it with hints</h4>
       <p>{lesson.guidedPractice.prompt}</p>
       <p>Hint: {lesson.guidedPractice.hint}</p>
