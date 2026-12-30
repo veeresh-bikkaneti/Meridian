@@ -132,10 +132,9 @@
 .wl-connector-dot {
   position: absolute; top: 50%; left: 0; width: 9px; height: 9px;
   margin-top: -4.5px; border-radius: 50%; background: var(--wl-berry);
-  opacity: 0;
 }
 .wl-connector-current .wl-connector-dot {
-  opacity: 1; animation: wl-travel 1.1s ease-out forwards;
+  animation: wl-travel 1.1s ease-out forwards;
 }
 @keyframes wl-trace {
   from { background-position: 100% 0; }

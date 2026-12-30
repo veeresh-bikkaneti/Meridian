@@ -113,7 +113,7 @@ export function FlowDiagram({
   const connector = (edge: WildlifeWorkflowStep, edgeIndex: number, back = false) => (
     <span key={`edge-${edgeIndex}`} className={connectorClass(edgeIndex)}>
       <span className="wl-connector-line" aria-hidden="true">
-        <span className="wl-connector-dot" />
+        {edgeIndex === step && <span className="wl-connector-dot" />}
       </span>
       <span className="wl-connector-arrow" aria-hidden="true">
         {back ? "↩" : "➜"}
