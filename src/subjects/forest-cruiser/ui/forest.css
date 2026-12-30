@@ -31,3 +31,10 @@
 .forest-card-loop{max-width:100%;height:auto;border-radius:12px}
 .forest-headline { font-size: 1.15rem; }
 .forest-read-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+
+.forest-wf-link{width:auto;height:auto;background:none;color:#94a3b8;font-size:1.1rem}
+.forest-wf-link-done{color:#15803d}
+.forest-wf-link-active{color:#d97706}
+.forest-wf-cycle{flex:1 1 160px;font-weight:800;color:#14532d;background:#dcfce7;border:2px solid #166534;border-radius:14px;padding:10px}
+@media (prefers-reduced-motion:no-preference){.forest-wf-link-active{animation:forest-wf-pulse .9s ease-in-out infinite alternate}}
+@keyframes forest-wf-pulse{from{transform:translateX(0)}to{transform:translateX(4px)}}

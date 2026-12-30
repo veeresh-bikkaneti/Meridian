@@ -240,7 +240,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         <h3>{prose.flow[step]!.title}</h3>
         <FlowScene topicId={lesson.topicId} step={step} total={prose.flow.length} reduced={reduced} />
         <p>Step {step + 1} of {prose.flow.length}: {speakable(segment(`flow-${step}`))}</p>
-        <WorkflowSteps steps={prose.flow} step={step} reduced={reduced} onStep={setStep} />
+        <WorkflowSteps steps={prose.flow} step={step} reduced={reduced} onStep={setStep} cycle={lesson.topicId === "forest:succession"} />
         <div className="forest-controls">
           <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Previous</button>
           <button type="button" disabled={step >= prose.flow.length - 1} onClick={() => setStep(step + 1)}>Next</button>

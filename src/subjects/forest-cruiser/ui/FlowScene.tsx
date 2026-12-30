@@ -1,3 +1,4 @@
+import { useState } from "react";
 /** Topic-specific animated cause-and-effect flow scenes, drawn
  * (no emoji): each step reveals the next drawn element — canopy
  * layers, Biltmore alignment, clinometer triangle, succession
@@ -73,7 +74,14 @@ export function FlowScene({ topicId, step, total, reduced }: {
   topicId: string; step: number; total: number; reduced: boolean;
 }) {
   const shown = reduced ? total - 1 : Math.min(step, total - 1);
-  return (
+  const [loopPaused, setLoopPaused] = useState(false);
+  const cycle = topicId === "forest:succession";
+  const pts = Array.from({ length: total }, (_, i) => ({
+    x: total === 1 ? 320 : 90 + (i * 460) / (total - 1), y: 158,
+  }));
+  const loopPath = pts.map((pt, i) => `${i === 0 ? "M" : "L"}${pt.x} ${pt.y}`).join(" ")
+    + (cycle ? ` L${pts[0]!.x} ${pts[0]!.y}` : "");
+  return (<>
     <svg viewBox="0 0 640 170" role="img" aria-label={LABELS[topicId] ?? LABELS["forest:meet-the-forest"]}
       className="forest-flow-svg" style={reduced ? undefined : { transition: "opacity .45s" }}>
       <defs><linearGradient id="forest-sky" x1="0" y1="0" x2="0" y2="1">
@@ -81,12 +89,42 @@ export function FlowScene({ topicId, step, total, reduced }: {
       <rect width="640" height="170" fill="url(#forest-sky)" rx="14" />
       <rect y="146" width="640" height="24" fill="#7fbf6a" />
       <Scene topicId={topicId} step={shown} />
-      {Array.from({ length: total }, (_, i) => (
-        <circle key={i} cx={280 + i * 22} cy={162} r="6"
-          fill={i <= shown ? "#2e7d32" : "#ffffff"} stroke="#2e7d32" strokeWidth="2" />
+      {/* Traced path: done links solid, active link dashed-moving,
+          directional arrows stage to stage (Archify-style). */}
+      {pts.slice(0, -1).map((pt, i) => (
+        <path key={i} d={`M${pt.x} ${pt.y} L${pts[i + 1]!.x} ${pts[i + 1]!.y}`}
+          stroke={i < shown ? "#15803d" : i === shown ? "#f59e0b" : "#94a3b8"}
+          strokeWidth={i === shown && !reduced ? 7 : 5} strokeLinecap="round"
+          strokeDasharray={i === shown && !reduced ? "12 9" : undefined}>
+          {i === shown && !reduced ? <animate attributeName="stroke-dashoffset" from="42" to="0" dur="0.9s" repeatCount="indefinite" /> : null}
+        </path>
       ))}
+      {cycle ? <path d={`M${pts[pts.length - 1]!.x} 146 Q320 118 ${pts[0]!.x} 146`} fill="none"
+        stroke="#166534" strokeWidth="4" strokeDasharray="8 7" /> : null}
+      {pts.map((pt, i) => (
+        <g key={i}><circle cx={pt.x} cy={pt.y} r="11"
+          fill={i <= shown ? "#2e7d32" : "#ffffff"} stroke="#2e7d32" strokeWidth="2" />
+        <text x={pt.x} y={pt.y + 4} textAnchor="middle" fontSize="11" fontWeight="900"
+          fill={i <= shown ? "#ffffff" : "#2e7d32"}>{i + 1}</text></g>
+      ))}
+      {/* Looping moving picture token: travels start to finish,
+          and back to the start on the succession cycle. */}
+      {reduced || loopPaused
+        ? <circle cx={pts[0]!.x} cy={140} r="9" fill="#f59e0b" stroke="#7c4a21" strokeWidth="3" />
+        : <circle r="9" fill="#f59e0b" stroke="#7c4a21" strokeWidth="3">
+            <animateMotion dur={`${Math.max(3, total * 1.4)}s`} repeatCount="indefinite"
+              path={loopPath.replaceAll("158", "140")} />
+          </circle>}
     </svg>
-  );
+    <p style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", margin: "6px 0" }}>
+      <span>{reduced ? "Still picture (reduced motion)." : cycle
+        ? "▶ Moving picture — follow the dot around and back to the start. 🔁"
+        : "▶ Moving picture — follow the dot from first step to last."}</span>
+      {!reduced ? <button type="button"
+        aria-label={loopPaused ? "Play moving picture" : "Pause moving picture"}
+        onClick={() => setLoopPaused((v) => !v)}>{loopPaused ? "▶ Play loop" : "⏸ Pause loop"}</button> : null}
+    </p>
+  </>);
 }
 
 /** Workflow-style step track for a life cycle or process: numbered
@@ -94,9 +132,9 @@ export function FlowScene({ topicId, step, total, reduced }: {
  * step a real button with its caption as the text equivalent.
  * Pure CSS transitions (transform/opacity); reduced motion is a
  * static complete track. No animation library is bundled. */
-export function WorkflowSteps({ steps, step, reduced, onStep }: {
+export function WorkflowSteps({ steps, step, reduced, onStep, cycle }: {
   steps: { title: string; caption: string }[];
-  step: number; reduced: boolean; onStep: (i: number) => void;
+  step: number; reduced: boolean; onStep: (i: number) => void; cycle?: boolean;
 }) {
   const shown = reduced ? steps.length - 1 : Math.min(step, steps.length - 1);
   return (
@@ -109,9 +147,10 @@ export function WorkflowSteps({ steps, step, reduced, onStep }: {
             <span className="forest-wf-node" aria-hidden="true">{i < shown ? <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 9 L6 13 L14 3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg> : i + 1}</span>
             <span className="forest-wf-title">{s.title}</span>
           </button>
-          {i < steps.length - 1 && <span className="forest-wf-link" aria-hidden="true" />}
+          {i < steps.length - 1 && <span className={i < shown ? "forest-wf-link forest-wf-link-done" : i === shown ? "forest-wf-link forest-wf-link-active" : "forest-wf-link"} aria-hidden="true">➜</span>}
         </li>
       ))}
+      {cycle ? <li className="forest-wf-cycle"><span aria-hidden="true">🔁</span> back to step 1 — {steps[0]!.title}</li> : null}
     </ol>
   );
 }

@@ -43,3 +43,5 @@ Pilot cure 2026-12-29: owner rejected first pilot as picture with voice-over. Cu
 Park decision 2026-12-29: interim sequences PARKED by owner — static+VO pilot rejected ("pic with voice over"), layered-motion cure rejected, local 3D pilot not viable on this VM (no GPU, render time/quality). Rejected pilot unwired; manifest sequenceStatus "parked" all topics; generated films 2-7 owed on video quota reset (film 2 trunk-diameter first), nothing faked. ADHD coursework layer generalized to all 7 topics: headline + quick-take bullets (short layer stands alone), expanded read-more (story/demo/recap), tap-to-listen sentence highlight both layers, recorded read-along unchanged. Dark, draft.
 
 - 2026-12-29 owner REJECTED tree-height pilot face-morph; segment removed never ship; regen queued locked-reference + frame face-consistency QA; sequences PARKED; non-video work prioritized.
+
+Archify-style flows 2026-12-30: traced arrows, succession cycle return, looping moving-picture token + pause, reduced-motion still; dark.
