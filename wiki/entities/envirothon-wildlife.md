@@ -36,3 +36,8 @@ puzzles on a beginner-to-master ladder
   mapping, derived from verified prose; current diagram
   unchanged until the shared shape lands
   (source: raw/envirothon-wildlife/BETA-NOTE.md).
+- Migration film pilot built 2026-12-29 (owner-chosen,
+  awaiting owner quality approval; other topics stopped):
+  five true-motion scenes cut to the 61.2 s narration,
+  TTS muxed in, labelled dark preview until approved
+  (source: raw/envirothon-wildlife/BETA-NOTE.md).

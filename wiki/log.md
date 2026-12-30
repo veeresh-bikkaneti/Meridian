@@ -322,3 +322,17 @@ the current FlowDiagram keeps working until the shared
 component lands on #975 and its data shape is matched.
 Dark, released:false, educator UNVERIFIED.
 (source: raw/envirothon-wildlife/BETA-NOTE.md)
+
+2026-12-29 — FW-11.4 Migration film pilot (owner-chosen,
+stop after pilot for owner quality approval): five
+generated true-motion scenes — dawn departure with the
+child and biologist walking the boardwalk, stopover
+wetlands, four flyways, road-cut/corridor planting,
+succession/recap — cut to the 61.2 s narration with the
+US male TTS muxed into the film (854x480, 1.10 MB; card
+loop 144 KB). Mouths closed, no text in frame, frames
+viewed at eight timestamps, speech envelope correlation
+0.88 against the TTS source. Labelled dark preview until
+the owner approves the pilot; other topics not built.
+Dark, released:false, educator UNVERIFIED.
+(source: raw/envirothon-wildlife/BETA-NOTE.md)

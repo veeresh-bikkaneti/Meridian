@@ -20,7 +20,15 @@
  * habitat, id and populations are native 854x480 again
  * (restored from the pre-mux sources in git history,
  * re-muxed with the same narration); the other four
- * previews are native 640x360. The beta waiver covers
+ * previews are native 640x360. Migration pilot
+ * (owner-chosen 2026-12-29, awaiting owner quality
+ * approval before other topics follow): five generated
+ * true-motion scenes (dawn departure, stopover wetlands,
+ * four flyways, road/corridor, succession/recap) cut to
+ * the 61.2 s narration with the US male TTS muxed in,
+ * 854x480, no looped scene. It stays labelled a dark
+ * preview until the owner approves the pilot. The beta
+ * waiver covers
  * educator sign-off only, not films. Loads on tap only.
  */
 export interface LessonMedia {
