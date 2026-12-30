@@ -5347,7 +5347,7 @@
    "ownsNote": null,
    "dependsOn": [],
    "blockedBy": null,
-   "gate": "Dark released:false; beta waiver; third-party review + owner word before any flip.",
+   "gate": "Gemini Flow screenplay pack 7 films x10 scenes in forest-cruiser/media/GEMINI-FLOW-SCREENPLAY.md awaiting owner generation; Dark released:false; beta waiver; third-party review + owner word before any flip.",
    "prs": [
     {
      "num": 977,
