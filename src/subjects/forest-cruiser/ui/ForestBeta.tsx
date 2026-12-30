@@ -16,7 +16,7 @@ import { claimVoice } from "../../../game/audio/voice-channel.ts";
 import { FOREST_LESSONS } from "../lessons.ts";
 import { forestHeadline, forestQuickTake } from "../pilot-v3.ts";
 import { FOREST_LESSON_PROSE } from "../lesson-prose.ts";
-import { FOREST_LESSON_MEDIA } from "../media/lesson-media.ts";
+import { FOREST_LESSON_MEDIA, FOREST_PILOT_PREVIEW_LABEL } from "../media/lesson-media.ts";
 import { FOREST_CRUISER_RECORDS, FOREST_PLATES } from "../items.ts";
 import { clueSceneFor } from "../scenes.ts";
 import { ForestFilm, forestPlateSrc } from "../film/ForestFilm.tsx";
@@ -289,7 +289,9 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
       <details><summary>Lesson film, script and storyboard</summary>
         {FOREST_LESSON_MEDIA[lesson.topicId] ? (<>
           {FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc ? (<>
-            <p>Watch Ranger Fern and Maya, with captions you can read along.</p>
+            {FOREST_LESSON_MEDIA[lesson.topicId]!.pilotIncomplete
+              ? <p>{FOREST_PILOT_PREVIEW_LABEL}</p>
+              : <p>Watch Ranger Fern and Maya, with captions you can read along.</p>}
             <video controls preload="none" poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} src={FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc} width={640} height={360} aria-label="Watch the lesson film preview"
               onPlay={(e) => { const v = e.currentTarget; claimRef.current?.release(); claimRef.current = claimVoice("forest-film", () => v.pause(), { userInitiated: true }); }}>
               <track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.captionsSrc} srcLang="en" label="English" default /></video>

@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
-import { FOREST_LESSON_MEDIA } from "./lesson-media.ts";
+import { FOREST_LESSON_MEDIA, FOREST_PILOT_PREVIEW_LABEL } from "./lesson-media.ts";
 import { FOREST_LESSONS } from "../lessons.ts";
 
 type Block = { text: string; start: number; end: number;
@@ -84,5 +84,15 @@ describe("forest ADHD lesson UX", () => {
     assert.match(ui, /Next action:/); assert.match(ui, /Progress:/);
     assert.match(ui, /forestQuickTake\(lesson\.id\)\.slice\(0, 5\)/);
     assert.match(ui, /lesson\.vocabulary\.slice\(0, 5\)/);
+  });
+});
+
+describe("forest pilot preview label", () => {
+  it("unfinished pilot is labelled honestly for kids, no production notes", () => {
+    assert.equal(FOREST_LESSON_MEDIA["forest:tree-height"]!.pilotIncomplete, true);
+    assert.match(FOREST_PILOT_PREVIEW_LABEL, /not the finished film yet/);
+    assert.doesNotMatch(FOREST_PILOT_PREVIEW_LABEL, /INCOMPLETE|gsap|three|Wan|REJECTED/i);
+    const ui = readFileSync("src/subjects/forest-cruiser/ui/ForestBeta.tsx", "utf8");
+    assert.match(ui, /pilotIncomplete[\s\S]*FOREST_PILOT_PREVIEW_LABEL/);
   });
 });

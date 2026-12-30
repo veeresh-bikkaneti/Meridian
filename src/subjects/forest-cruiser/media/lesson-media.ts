@@ -30,6 +30,10 @@ export interface ForestLessonMedia {
   narrationTimingSrc: string;
   transcript: readonly ForestNarrationBlock[];
 }
+/** Honest kid-facing label for an unfinished pilot segment. */
+export const FOREST_PILOT_PREVIEW_LABEL =
+  "Sneak peek: this short preview is not the finished film yet.";
+
 export const FOREST_LESSON_MEDIA: Record<string, ForestLessonMedia> = {
   "forest:meet-the-forest": {
     status: "pending",
