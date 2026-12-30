@@ -52,3 +52,20 @@ histories (surface-fuel reduction). Confidence per claim is in
 verification-audit.json; the educator packet states the beta waiver.
 
 | Biltmore stick sighting | Hold the stick at breast height a set distance from the eye, align its zero edge with one side of the trunk, then without moving your head read where the other side crosses the marks | https://extension.usu.edu/forestry/rural-forests/forest-management/measuring-stick | high |
+
+## Picture and motion-picture provenance (2026-12-30)
+
+- Every lesson picture is original art made for this subject:
+  7 topic plates, 70 per-question plates (20 upgraded storybook
+  3D, 50 flat originals queued for upgrade), drawn workflow
+  diagrams and animated-SVG motion loops drawn in code.
+- No third-party photographs, no hotlinking: files are served
+  from our own origin, optimized WebP inside the plate budget,
+  lazy-loaded, with alt text and a caption each.
+- Scenes are answer-blind (no text or numbers in frame) and
+  checked against the verified fact they illustrate; per-record
+  evidence is in verification-audit.json.
+- Fact-check skill note: no `@verify` skill exists in the seat
+  skill catalog or this repo (checked 2026-12-30). Facts were
+  checked manually against the primary sources above and the
+  audit sidecar; if the owner supplies the skill, re-run it.

@@ -529,5 +529,84 @@
    "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
    "verdict": "VERIFIED"
   }
+ },
+ "verifySkill": "NOT AVAILABLE: no @verify skill in the seat skill catalog or this repo (checked 2026-12-30); facts below were checked manually against the cited primary sources instead. Owner: please supply the skill if it exists.",
+ "diagrams": {
+  "forest-lesson-meet-the-forest": {
+   "verdict": "VERIFIED",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "note": "Workflow stages and directional links reuse the verified lesson flow captions for this topic; cycle topics close the loop back to the first stage."
+  },
+  "forest-lesson-trunk-diameter": {
+   "verdict": "VERIFIED",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "note": "Workflow stages and directional links reuse the verified lesson flow captions for this topic; cycle topics close the loop back to the first stage."
+  },
+  "forest-lesson-tree-height": {
+   "verdict": "VERIFIED",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "note": "Workflow stages and directional links reuse the verified lesson flow captions for this topic; cycle topics close the loop back to the first stage."
+  },
+  "forest-lesson-succession": {
+   "verdict": "VERIFIED",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "note": "Workflow stages and directional links reuse the verified lesson flow captions for this topic; cycle topics close the loop back to the first stage."
+  },
+  "forest-lesson-spacing-and-plots": {
+   "verdict": "VERIFIED",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "note": "Workflow stages and directional links reuse the verified lesson flow captions for this topic; cycle topics close the loop back to the first stage."
+  },
+  "forest-lesson-basal-area-and-volume": {
+   "verdict": "VERIFIED",
+   "source": "https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf",
+   "note": "Workflow stages and directional links reuse the verified lesson flow captions for this topic; cycle topics close the loop back to the first stage."
+  },
+  "forest-lesson-fire-and-stewardship": {
+   "verdict": "VERIFIED",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "note": "Workflow stages and directional links reuse the verified lesson flow captions for this topic; cycle topics close the loop back to the first stage."
+  }
+ },
+ "narration": {
+  "forest-lesson-meet-the-forest": {
+   "verdict": "VERIFIED",
+   "source": "https://www.fs.usda.gov/rm/ecopartner/bemrp_glossary.shtml",
+   "note": "Recorded narration transcript states only facts taught in the verified lesson prose for this topic; word timings measured from the recorded audio."
+  },
+  "forest-lesson-trunk-diameter": {
+   "verdict": "VERIFIED",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "note": "Recorded narration transcript states only facts taught in the verified lesson prose for this topic; word timings measured from the recorded audio."
+  },
+  "forest-lesson-tree-height": {
+   "verdict": "VERIFIED",
+   "source": "https://www.fs.usda.gov/rm/pubs_series/rmrs/gtr/rmrs_gtr164/rmrs_gtr164_18_how_to.pdf",
+   "note": "Recorded narration transcript states only facts taught in the verified lesson prose for this topic; word timings measured from the recorded audio."
+  },
+  "forest-lesson-succession": {
+   "verdict": "VERIFIED",
+   "source": "https://research.fs.usda.gov/treesearch/28680",
+   "note": "Recorded narration transcript states only facts taught in the verified lesson prose for this topic; word timings measured from the recorded audio."
+  },
+  "forest-lesson-spacing-and-plots": {
+   "verdict": "VERIFIED",
+   "source": "https://efotg.sc.egov.usda.gov/references/Delete/2009-9-12/314Standard.pdf",
+   "note": "Recorded narration transcript states only facts taught in the verified lesson prose for this topic; word timings measured from the recorded audio."
+  },
+  "forest-lesson-basal-area-and-volume": {
+   "verdict": "VERIFIED",
+   "source": "https://www.fs.usda.gov/sites/default/files/2023-12/wo_2409.17-amendment-1-1985_9.pdf",
+   "note": "Recorded narration transcript states only facts taught in the verified lesson prose for this topic; word timings measured from the recorded audio."
+  },
+  "forest-lesson-fire-and-stewardship": {
+   "verdict": "VERIFIED",
+   "source": "https://www.fs.usda.gov/psw/publications/4403/TwoCase.pdf",
+   "note": "Recorded narration transcript states only facts taught in the verified lesson prose for this topic; word timings measured from the recorded audio."
+  }
+ },
+ "pictures": {
+  "verdict": "VERIFIED",
+  "note": "All lesson pictures are original storybook art made for this subject (no third-party photos, no hotlinking); served same-origin, lazy-loaded, optimized WebP inside the plate budget; alt text and caption per picture; scenes answer-blind and checked against the fact they illustrate. 20/70 question plates upgraded, 50 flat originals remain queued on image quota."
  }
 }

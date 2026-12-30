@@ -17,15 +17,16 @@ import { FOREST_LESSONS } from "../lessons.ts";
 import { forestHeadline, forestQuickTake } from "../pilot-v3.ts";
 import { FOREST_LESSON_PROSE } from "../lesson-prose.ts";
 import { FOREST_LESSON_MEDIA } from "../media/lesson-media.ts";
-import { FOREST_CRUISER_RECORDS } from "../items.ts";
+import { FOREST_CRUISER_RECORDS, FOREST_PLATES } from "../items.ts";
 import { clueSceneFor } from "../scenes.ts";
-import { ForestFilm } from "../film/ForestFilm.tsx";
+import { ForestFilm, forestPlateSrc } from "../film/ForestFilm.tsx";
 import { FOREST_TOPIC_PLATES } from "../film/topic-plates.ts";
 import { ClinometerStage } from "../stage/ClinometerStage.tsx";
 import { expandSpoken, lessonSpeechSegments, sentences, type SpeechSegment } from "./narration.ts";
 import { cancelLessonSpeech, speakLessonSentences, type LessonSpeechHandle } from "../../../platform/audio/lesson-speech.ts";
 import { FOREST_PRACTICE, GenerationGuard, ProgressStoreSchema, endOfTierMessage, numericAnswerMatches } from "./walk-logic.ts";
-import { FlowScene, WorkflowSteps } from "./FlowScene.tsx";
+import { FlowScene, MotionLoop, WorkflowSteps } from "./FlowScene.tsx";
+import { FOREST_SHARED_WORKFLOWS, stepForNarrationFraction } from "../workflow-steps.ts";
 import { NarrationReadAlong } from "./NarrationReadAlong.tsx";
 import "./forest.css";
 
@@ -54,7 +55,14 @@ function Speakable({ seg, speakAt, onSpeak }: {
 
 export function ForestBeta({ reduced }: { reduced: boolean }) {
   const [all, setAll] = useState<Record<string, TopicProgress>>(() => getStorageItem(progressKey).topics);
-  const [topicIdx, setTopicIdx] = useState(0);
+  const [topicIdx, setTopicIdx] = useState(() => {
+    const saved = getStorageItem(progressKey).topics;
+    const last = Object.keys(saved).pop();
+    const idx = FOREST_LESSONS.findIndex((l) => l.topicId === last);
+    return idx >= 0 ? idx : 0;
+  });
+  const [fullOpen, setFullOpen] = useState(false);
+  const [loopPaused, setLoopPaused] = useState(false);
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [tier, setTier] = useState<LadderTier>("beginner");
@@ -83,6 +91,21 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
     [lesson.topicId, tier],
   );
   const paragraphs = [prose.hook, prose.story, prose.demo, prose.recap];
+  // Picture per key idea/section, reusing this topic's own
+  // answer-blind plates (original art, same-origin, lazy).
+  const topicRecords = FOREST_CRUISER_RECORDS.filter((r) => r.topicId === lesson.topicId);
+  const sectionPic = (i: number, caption: string) => {
+    const record = topicRecords[i % Math.max(1, topicRecords.length)];
+    const src = record ? forestPlateSrc(record.id) : undefined;
+    const alt = record ? FOREST_PLATES[record.id]?.alt : undefined;
+    if (!src || !alt) return null;
+    return (
+      <figure className="forest-section-pic">
+        <img src={src} alt={alt} width={800} height={450} loading="lazy" />
+        <figcaption>{caption}</figcaption>
+      </figure>
+    );
+  };
   const practice = FOREST_PRACTICE[lesson.topicId]!;
   const question = questions[qIdx];
   const part = question ? (phase === "follow" && question.answer.followUp ? question.answer.followUp : question.answer) : null;
@@ -180,8 +203,11 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
       {!topicUnlocked(topicIdx) && <p>Master the topic before this one to open this part of the walk. Pick an open topic above.</p>}
       <h2>🌲 {lesson.title}</h2>
       {FOREST_TOPIC_PLATES[lesson.id] && (
-        <img src={FOREST_TOPIC_PLATES[lesson.id]!.src} alt={FOREST_TOPIC_PLATES[lesson.id]!.alt}
-          width={800} height={450} loading="lazy" />
+        <figure>
+          <img src={FOREST_TOPIC_PLATES[lesson.id]!.src} alt={FOREST_TOPIC_PLATES[lesson.id]!.alt}
+            width={800} height={450} loading="lazy" />
+          <figcaption>{lesson.title}: Maya and Ranger Fern explore together.</figcaption>
+        </figure>
       )}
       <p role="status">🎯 Next action: {progress.lessonDone ? progress.practiceDone ? "answer the trail questions" : "try the guided practice" : "listen or read the short sections, then tap I finished the lesson"}.</p>
       <p role="status">📍 Progress: topic {topicIdx + 1} of {FOREST_LESSONS.length} · lesson {progress.lessonDone ? "done ✅" : "not done"} · practice {progress.practiceDone ? "done ✅" : "not done"} · step {step + 1} of {prose.flow.length}</p>
@@ -189,7 +215,11 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
       <p className="forest-headline">{speakable({ id: "headline", text: forestHeadline(lesson.id) })}</p>
       <h3>What this lesson covers</h3>
       <ol>{forestQuickTake(lesson.id).slice(0, 5).map((c, i) => <li key={c}>{speakable(segment(`checklist-${i}`))}</li>)}</ol>
-      <p>Short version above. Want more? Open “Read more” below for the full story, demo and recap.</p>
+      <h3>Key ideas — the short version teaches it all</h3>
+      <ol>{prose.flow.map((f, i) => (
+        <li key={f.title}><strong>{f.title}.</strong> {speakable(segment(`flow-${i}`))}{sectionPic(i, f.caption)}</li>
+      ))}</ol>
+      <p>Short version above — the trail questions can be answered from it. Want more? Open the full version below for the full story, demo and recap.</p>
       <div className="forest-narration">
         <button type="button" onClick={() => speak(0)}>🔊 Listen to this lesson</button>
         <button type="button" onClick={() => speechRef.current?.pause()}>Pause</button>
@@ -210,18 +240,23 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           ))}
         </p>
       ); })}
-      <details className="forest-read-more"><summary>Read more — the full story, demo and recap</summary>
+      <button type="button" aria-expanded={fullOpen} aria-controls="forest-full-version"
+        onClick={() => setFullOpen(!fullOpen)}>
+        {fullOpen ? "Hide the full version" : "Read more — the full story, demo and recap"}
+      </button>
+      <div id="forest-full-version" hidden={!fullOpen}>
       {paragraphs.slice(1).map((p, i) => { const pi = i + 1; return (
-        <p key={pi}>
+        <div key={pi}>{sectionPic(pi + 3, ["The full story", "Try it yourself", "Recap"][i] ?? "Lesson picture")}
+        <p>
           {sentences(p).map((sent, si) => (
             <span key={si} className={speakAt?.id === `para-${pi}` && speakAt.sent === si ? "forest-speaking" : undefined}>
               <button type="button" className="forest-sentence" aria-label={`Listen from: ${sent.slice(0, 60)}`}
                 onClick={() => speak(pi)}>{sent}</button>{" "}
             </span>
           ))}
-        </p>
+        </p></div>
       ); })}
-      </details>
+      </div>
       {FOREST_LESSON_MEDIA[lesson.topicId] && (
         <div className="forest-recorded">
           <h3>🎧 Listen and read along — recorded voice</h3>
@@ -231,6 +266,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           topicId={lesson.topicId}
           src={FOREST_LESSON_MEDIA[lesson.topicId]!.narrationSrc}
           blocks={FOREST_LESSON_MEDIA[lesson.topicId]!.transcript}
+          onProgress={(fraction) => setStep(stepForNarrationFraction(fraction, prose.flow.length))}
         />
         </div>
       )}
@@ -240,7 +276,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         <h3>{prose.flow[step]!.title}</h3>
         <FlowScene topicId={lesson.topicId} step={step} total={prose.flow.length} reduced={reduced} />
         <p>Step {step + 1} of {prose.flow.length}: {speakable(segment(`flow-${step}`))}</p>
-        <WorkflowSteps steps={prose.flow} step={step} reduced={reduced} onStep={setStep} cycle={lesson.topicId === "forest:succession"} />
+        <WorkflowSteps steps={prose.flow} step={step} reduced={reduced} onStep={setStep} cycle={lesson.topicId === "forest:succession"} diagram={FOREST_SHARED_WORKFLOWS[lesson.topicId]} />
         <div className="forest-controls">
           <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Previous</button>
           <button type="button" disabled={step >= prose.flow.length - 1} onClick={() => setStep(step + 1)}>Next</button>
@@ -248,6 +284,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           <button type="button" onClick={() => setPlaying(false)}>Pause</button>
           <button type="button" onClick={() => { setStep(0); setPlaying(true); }}>Replay</button>
         </div>
+        <MotionLoop topicId={lesson.topicId} reduced={reduced} />
       </div>
       <details><summary>Lesson film, script and storyboard</summary>
         {FOREST_LESSON_MEDIA[lesson.topicId] ? (<>
@@ -257,10 +294,17 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
               onPlay={(e) => { const v = e.currentTarget; claimRef.current?.release(); claimRef.current = claimVoice("forest-film", () => v.pause(), { userInitiated: true }); }}>
               <track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.captionsSrc} srcLang="en" label="English" default /></video>
             {FOREST_LESSON_MEDIA[lesson.topicId]!.cardLoopSrc && (
-              <video className="forest-card-loop" src={FOREST_LESSON_MEDIA[lesson.topicId]!.cardLoopSrc}
-                poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} width={480} height={270}
-                muted loop playsInline autoPlay={!reduced} preload="none"
-                aria-label="Maya and Ranger Fern explore the forest layers" />
+              <figure>
+                <video className="forest-card-loop" src={FOREST_LESSON_MEDIA[lesson.topicId]!.cardLoopSrc}
+                  poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} width={480} height={270}
+                  muted loop playsInline autoPlay={!reduced && !loopPaused} preload="none"
+                  ref={(v) => { if (v && (loopPaused || reduced)) v.pause(); }}
+                  aria-label="Looping motion picture: Maya and Ranger Fern explore the forest layers" />
+                <figcaption>Looping motion picture — Maya and Ranger Fern explore the forest layers.</figcaption>
+                <button type="button" aria-pressed={loopPaused} onClick={() => setLoopPaused(!loopPaused)}>
+                  {loopPaused ? "Play motion picture" : "Pause motion picture"}
+                </button>
+              </figure>
             )}
             <img src={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} alt="Maya and Ranger Fern look up through the forest layers toward a bird nest" width={640} height={360} loading="lazy" />
           </>) : (<>

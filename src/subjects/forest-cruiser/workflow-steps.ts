@@ -151,3 +151,11 @@ export const FOREST_SHARED_WORKFLOWS: Record<string, ForestSharedWorkflow> =
       })),
     }];
   }));
+
+/** Diagram step for a narration progress fraction (0..1), so the
+ * animated diagram stays in sync with recorded narration. */
+export function stepForNarrationFraction(fraction: number, totalSteps: number): number {
+  if (!Number.isFinite(fraction) || totalSteps <= 0) return 0;
+  const clamped = Math.min(1, Math.max(0, fraction));
+  return Math.min(totalSteps - 1, Math.floor(clamped * totalSteps));
+}

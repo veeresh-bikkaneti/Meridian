@@ -21,10 +21,13 @@ const resumeKey = {
   fallback: {} as NarrationResumeStore,
 };
 
-export function NarrationReadAlong({ topicId, src, blocks }: {
+export function NarrationReadAlong({ topicId, src, blocks, onProgress }: {
   topicId: string;
   src: string;
   blocks: readonly ForestNarrationBlock[];
+  /** Narration progress fraction 0..1, so the workflow diagram
+   * animates in sync with the recorded voice. */
+  onProgress?: (fraction: number) => void;
 }): React.ReactElement {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const claimRef = useRef<{ release: () => void } | null>(null);
@@ -76,7 +79,11 @@ export function NarrationReadAlong({ topicId, src, blocks }: {
         preload="none"
         src={src}
         aria-label="Listen to the lesson narration"
-        onTimeUpdate={(e) => setAt(wordAtTime(blocks, e.currentTarget.currentTime))}
+        onTimeUpdate={(e) => {
+          setAt(wordAtTime(blocks, e.currentTarget.currentTime));
+          const d = e.currentTarget.duration;
+          if (onProgress && Number.isFinite(d) && d > 0) onProgress(e.currentTarget.currentTime / d);
+        }}
         onPause={(e) => savePosition(e.currentTarget.currentTime, e.currentTarget.duration)}
         onEnded={() => { setAt(null); savePosition(0, 0); release(); }}
       />

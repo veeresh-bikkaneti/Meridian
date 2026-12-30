@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { ForestSharedWorkflow } from "../workflow-steps.ts";
 /** Topic-specific animated cause-and-effect flow scenes, drawn
  * (no emoji): each step reveals the next drawn element — canopy
  * layers, Biltmore alignment, clinometer triangle, succession
@@ -118,11 +119,11 @@ export function FlowScene({ topicId, step, total, reduced }: {
     </svg>
     <p style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", margin: "6px 0" }}>
       <span>{reduced ? "Still picture (reduced motion)." : cycle
-        ? "▶ Moving picture — follow the dot around and back to the start. 🔁"
-        : "▶ Moving picture — follow the dot from first step to last."}</span>
+        ? "Moving picture — follow the dot around and back to the start."
+        : "Moving picture — follow the dot from first step to last."}</span>
       {!reduced ? <button type="button"
         aria-label={loopPaused ? "Play moving picture" : "Pause moving picture"}
-        onClick={() => setLoopPaused((v) => !v)}>{loopPaused ? "▶ Play loop" : "⏸ Pause loop"}</button> : null}
+        onClick={() => setLoopPaused((v) => !v)}>{loopPaused ? "Play loop" : "Pause loop"}</button> : null}
     </p>
   </>);
 }
@@ -132,9 +133,10 @@ export function FlowScene({ topicId, step, total, reduced }: {
  * step a real button with its caption as the text equivalent.
  * Pure CSS transitions (transform/opacity); reduced motion is a
  * static complete track. No animation library is bundled. */
-export function WorkflowSteps({ steps, step, reduced, onStep, cycle }: {
+export function WorkflowSteps({ steps, step, reduced, onStep, cycle, diagram }: {
   steps: { title: string; caption: string }[];
   step: number; reduced: boolean; onStep: (i: number) => void; cycle?: boolean;
+  diagram?: ForestSharedWorkflow;
 }) {
   const shown = reduced ? steps.length - 1 : Math.min(step, steps.length - 1);
   return (
@@ -147,10 +149,60 @@ export function WorkflowSteps({ steps, step, reduced, onStep, cycle }: {
             <span className="forest-wf-node" aria-hidden="true">{i < shown ? <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 9 L6 13 L14 3" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg> : i + 1}</span>
             <span className="forest-wf-title">{s.title}</span>
           </button>
-          {i < steps.length - 1 && <span className={i < shown ? "forest-wf-link forest-wf-link-done" : i === shown ? "forest-wf-link forest-wf-link-active" : "forest-wf-link"} aria-hidden="true">➜</span>}
+          {i < steps.length - 1 && <span className={i < shown ? "forest-wf-link forest-wf-link-done" : i === shown ? "forest-wf-link forest-wf-link-active" : "forest-wf-link"} aria-hidden="true"><span className="forest-wf-link-label">{diagram?.steps[i]?.label ?? ""}</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8 H12 M8 3 L13 8 L8 13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" /></svg></span>}
         </li>
       ))}
-      {cycle ? <li className="forest-wf-cycle"><span aria-hidden="true">🔁</span> back to step 1 — {steps[0]!.title}</li> : null}
+      {cycle ? <li className="forest-wf-cycle">back to step 1 — {steps[0]!.title}</li> : null}
     </ol>
+  );
+}
+
+const LOOP_LABELS: Record<string, { label: string; caption: string }> = {
+  "forest:meet-the-forest": { label: "Sunlight falls through the canopy, leaves catch it, and shade pools on the forest floor, over and over", caption: "Sunlight through the canopy, again and again." },
+  "forest:trunk-diameter": { label: "A tape wraps around a trunk and the reading sweeps across, over and over", caption: "Wrap the tape around to read the width across." },
+  "forest:tree-height": { label: "A clinometer sight line sweeps up the trunk to the treetop, over and over", caption: "Sight the treetop: the angle climbs with the tree." },
+  "forest:succession": { label: "A seedling grows into a tall tree, then new plants start again in the opening, over and over", caption: "Plants grow, forest returns, and the cycle starts again." },
+  "forest:spacing-and-plots": { label: "Trees inside a sample plot light up one by one as they are counted, over and over", caption: "Count the trees in one plot, then expand to an acre." },
+  "forest:basal-area-and-volume": { label: "Growth rings spread out from the center of a trunk face, over and over", caption: "Each ring is a year of trunk growth." },
+  "forest:fire-and-stewardship": { label: "Low flames creep along the forest floor and green seedlings rise behind them, over and over", caption: "A gentle low fire, then fresh green regrowth." },
+};
+
+/** Short looping motion picture (owner direction 2026-12-30):
+ * original animated SVG where movement explains better than a
+ * still. Pause control, still frame under reduced motion, alt
+ * text via role img + caption. No external file, no rights
+ * question: drawn here, served from our own origin. */
+export function MotionLoop({ topicId, reduced }: { topicId: string; reduced: boolean }) {
+  const [paused, setPaused] = useState(false);
+  const meta = LOOP_LABELS[topicId] ?? LOOP_LABELS["forest:meet-the-forest"]!;
+  const still = reduced || paused;
+  return (
+    <figure className="forest-motion-loop">
+      <svg viewBox="0 0 640 170" role="img" aria-label={meta.label}
+        className={still ? "forest-flow-svg forest-loop-still" : "forest-flow-svg"}>
+        <rect width="640" height="170" fill="#e8f7df" rx="14" />
+        <rect y="146" width="640" height="24" fill="#7fbf6a" />
+        <g className="forest-loop-sun"><circle cx="90" cy="42" r="26" fill="#fbbf24" stroke="#d97706" strokeWidth="4" /></g>
+        <Tree x={330} h={170} tone="#1b5e20" />
+        <g className="forest-loop-rays" stroke="#f59e0b" strokeWidth="5" strokeLinecap="round">
+          <path d="M122 56 L258 76" /><path d="M118 82 L248 102" /><path d="M132 34 L262 52" />
+        </g>
+        <g className="forest-loop-sprout" stroke="#65a30d" strokeWidth="6" strokeLinecap="round" fill="none">
+          <path d="M470 152 q-4 -30 -20 -42 M486 152 q0 -36 10 -52 M502 152 q8 -28 22 -38" />
+        </g>
+        {topicId === "forest:trunk-diameter" && <g className="forest-loop-tape"><rect x="286" y="104" width="92" height="16" rx="8" fill="#facc15" stroke="#a16207" strokeWidth="3" /></g>}
+        {topicId === "forest:tree-height" && <path className="forest-loop-sight" d="M110 130 L330 22" stroke="#dc2626" strokeWidth="5" strokeLinecap="round" />}
+        {topicId === "forest:spacing-and-plots" && <rect className="forest-loop-plot" x="420" y="30" width="170" height="118" fill="none" stroke="#d97706" strokeWidth="5" strokeDasharray="12 8" />}
+        {topicId === "forest:fire-and-stewardship" && <g className="forest-loop-flames" fill="#f97316"><path d="M180 150 q10 -44 26 -58 q4 26 16 34 q10 -18 8 -34 q26 24 22 58 Z" /></g>}
+        {topicId === "forest:succession" && <g className="forest-loop-grow"><Tree x={500} h={120} tone="#558b2f" /></g>}
+        <g className="forest-loop-rings" fill="none" stroke="#a16207" strokeWidth="4">
+          <circle cx="560" cy="96" r="14" /><circle cx="560" cy="96" r="28" /><circle cx="560" cy="96" r="42" />
+        </g>
+      </svg>
+      <figcaption>{meta.caption}</figcaption>
+      <button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>
+        {paused ? "Play motion picture" : "Pause motion picture"}
+      </button>
+    </figure>
   );
 }

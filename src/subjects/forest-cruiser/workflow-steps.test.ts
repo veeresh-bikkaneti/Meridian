@@ -53,3 +53,32 @@ it("sabotage: broken mapping, blank motion and dropped step all bite", () => {
   delete missing["forest:spacing-and-plots"];
   assert.ok(forestWorkflowStepProblems(missing).some((p) => p.includes("missing")));
 });
+
+import { FOREST_SHARED_WORKFLOWS, stepForNarrationFraction } from "./workflow-steps.ts";
+
+it("shared diagram shape for every topic; succession cycle closes the loop", () => {
+  assert.deepEqual(Object.keys(FOREST_SHARED_WORKFLOWS).sort(),
+    FOREST_LESSONS.map((l) => l.topicId).sort());
+  for (const lesson of FOREST_LESSONS) {
+    const diagram = FOREST_SHARED_WORKFLOWS[lesson.topicId]!;
+    assert.ok(diagram.id.trim() && diagram.title.trim(), lesson.topicId);
+    assert.equal(diagram.steps.length, FOREST_LESSON_PROSE[lesson.id]!.flow.length, lesson.topicId);
+    diagram.steps.forEach((link, i) => {
+      assert.ok(link.from.trim() && link.to.trim() && link.label.trim() && link.explanation.trim(),
+        `${lesson.topicId} link ${i}`);
+      if (i > 0) assert.equal(link.from, diagram.steps[i - 1]!.to, `${lesson.topicId} chain ${i}`);
+    });
+  }
+  const succession = FOREST_SHARED_WORKFLOWS["forest:succession"]!;
+  assert.equal(succession.cycle, true);
+  assert.equal(succession.steps[succession.steps.length - 1]!.to, succession.steps[0]!.from);
+});
+
+it("narration fraction maps onto diagram steps, clamped", () => {
+  assert.equal(stepForNarrationFraction(0, 4), 0);
+  assert.equal(stepForNarrationFraction(0.26, 4), 1);
+  assert.equal(stepForNarrationFraction(0.99, 4), 3);
+  assert.equal(stepForNarrationFraction(1, 4), 3);
+  assert.equal(stepForNarrationFraction(-1, 4), 0);
+  assert.equal(stepForNarrationFraction(Number.NaN, 4), 0);
+});

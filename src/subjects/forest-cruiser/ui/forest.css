@@ -38,3 +38,23 @@
 .forest-wf-cycle{flex:1 1 160px;font-weight:800;color:#14532d;background:#dcfce7;border:2px solid #166534;border-radius:14px;padding:10px}
 @media (prefers-reduced-motion:no-preference){.forest-wf-link-active{animation:forest-wf-pulse .9s ease-in-out infinite alternate}}
 @keyframes forest-wf-pulse{from{transform:translateX(0)}to{transform:translateX(4px)}}
+.forest-beta figure{margin:10px 0}
+.forest-beta figcaption{font-size:.95rem;color:#33523d;margin-top:4px}
+.forest-section-pic img{width:100%;max-width:520px}
+.forest-wf-link{display:inline-flex;flex-direction:column;align-items:center;min-width:64px;margin:0 4px;text-align:center}
+.forest-wf-link-label{font-size:.8rem;font-weight:700;color:#33523d;text-align:center}
+.forest-wf-traveller{position:absolute;bottom:-3px;left:0;width:12px;height:12px;border-radius:50%;background:#f9a825;border:2px solid #7c4a21;animation:forest-travel 1.6s linear infinite}
+@keyframes forest-travel{from{left:0}to{left:calc(100% - 12px)}}
+.forest-wf-loopback{flex:1 1 100%;font-weight:700;color:#33523d;margin-top:6px}
+.forest-motion-loop svg{width:100%;height:auto;display:block}
+.forest-loop-rays{animation:forest-pulse 2.4s ease-in-out infinite}
+.forest-loop-sprout,.forest-loop-grow{transform-origin:486px 152px;animation:forest-grow 3.2s ease-in-out infinite}
+.forest-loop-rings{transform-origin:560px 96px;animation:forest-pulse 3.2s ease-in-out infinite}
+.forest-loop-tape{animation:forest-pulse 2.4s ease-in-out infinite}
+.forest-loop-sight{stroke-dasharray:10 8;animation:forest-dash 1.6s linear infinite}
+.forest-loop-flames{transform-origin:216px 150px;animation:forest-grow 1.8s ease-in-out infinite}
+@keyframes forest-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes forest-grow{0%,100%{transform:scale(.82)}50%{transform:scale(1.05)}}
+@keyframes forest-dash{to{stroke-dashoffset:-36}}
+.forest-loop-still *{animation:none !important}
+@media (prefers-reduced-motion:reduce){.forest-wf-traveller,.forest-loop-rays,.forest-loop-sprout,.forest-loop-grow,.forest-loop-rings,.forest-loop-tape,.forest-loop-sight,.forest-loop-flames{animation:none}}

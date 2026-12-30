@@ -143,6 +143,9 @@ const PLATES: Record<string, string> = {
   "forest-cruiser:volume:board-feet-rule": plate68,
   "forest-cruiser:volume:log-cylinder": plate69,
 };
+/** Same-origin plate file for a record, for lesson section
+ * pictures. Alt text and captions live with the caller/manifest. */
+export const forestPlateSrc = (itemId: string): string | undefined => PLATES[itemId];
 export const hasForestFilmPlate = (itemId: string): boolean => itemId in PLATES;
 export function ForestFilm({ itemId, labelSetup, labelSolved, phase, reduced }: {
   itemId: string; labelSetup: string; labelSolved: string;
