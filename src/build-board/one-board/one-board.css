@@ -24,3 +24,13 @@
   .ob-card { animation: none; }
   .ob-ring { transition: none; }
 }
+.ob-switch { display: flex; gap: 0.5rem; margin: 1rem 0; }
+.ob-switch button { min-height: 44px; min-width: 44px; padding: 0.5rem 1.25rem; border-radius: 999px; }
+.ob-switch button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+.ob-bar { display: block; height: 12px; border-radius: 999px; background: #e5ddc8; overflow: hidden; max-width: 32rem; }
+.ob-bar i { display: block; height: 100%; background: #33503f; }
+.ob-bar-inline { width: 10rem; }
+.ob-card-body { padding: 1rem; display: grid; gap: 0.25rem; }
+.ob-table { border-collapse: collapse; }
+.ob-table th, .ob-table td { padding: 0.35rem 0.75rem 0.35rem 0; text-align: left; }
+@media (max-width: 40rem) { .ob-hero { flex-direction: column; align-items: start; } }

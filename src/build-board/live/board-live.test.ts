@@ -325,3 +325,81 @@ test("QA column: Resolved awaits pickup, QA needs verification signal",()=>{
  // Swimlane is service class only.
  assert.equal(swimlaneOf({expedite:true}),"expedite");
  assert.equal(swimlaneOf({expedite:false}),"standard");});
+
+// --- One-board delivery counting (amendment tests 1-6) ---
+import{delivery,overlayOrphans,plainTitleFor,sanitisePlainTitle}from"../one-board/delivery.ts";
+import{readFileSync}from"node:fs";
+const story=(n:number,o:Partial<Issue>={},kids:Issue[]=[])=>[iss(n,["story","lane: Game"],o),...kids];
+const kid=(n:number,parent:number,o:Partial<Issue>={})=>iss(n,["task"],{parent,...o});
+test("delivery 1: M/N/partition/percent from fixture, closed-early in M not N",()=>{
+ const issues=[
+  ...story(1,{state:"closed",closedAt:"2026-12-10T00:00:00Z"},[kid(101,1,{state:"closed"})]),
+  ...story(2,{state:"closed"},[kid(102,2)]), // closed early
+  ...story(3,{},[kid(103,3,{labels:["task","doing"]})]), // Active
+  ...story(4,{},[kid(104,4,{state:"closed"})]), // Resolved
+  ...story(5,{labels:["story","lane: Game","qa"]},[kid(105,5,{state:"closed"})]), // QA
+  ...story(6,{},[kid(106,6)]), // New
+ ];
+ const d=delivery(buildStories(issues),[]);
+ assert.equal(d.total,6);assert.equal(d.delivered,1);assert.equal(d.percent,17);
+ assert.equal(d.remaining,5);
+ assert.deepEqual(d.partition,{fresh:1,active:1,resolved:1,qa:1,closedEarly:1});
+ assert.equal(d.delivered+d.partition.fresh+d.partition.active+d.partition.resolved+d.partition.qa+d.partition.closedEarly,d.total);
+ assert.equal(d.worksToday.length,1);assert.equal(d.inProgress.length,1);
+ assert.equal(d.tasksDone,3);assert.equal(d.tasksTotal,6);});
+test("delivery 2: new story raises M, percent recomputes, no frozen denominator",()=>{
+ const base=story(1,{state:"closed"},[kid(101,1,{state:"closed"})]);
+ assert.equal(delivery(buildStories(base),[]).percent,100);
+ const grown=delivery(buildStories([...base,...story(2,{},[kid(102,2)])]),[]);
+ assert.equal(grown.total,2);assert.equal(grown.percent,50);
+ assert.equal(delivery([],[]).percent,null);});
+test("delivery 3: epic/children/PRs/duplicates do not change M; merged+open is subset not N",()=>{
+ const issues=[iss(10,["epic"],{title:"E"}),...story(1,{parent:10},[kid(101,1)]),iss(1,["story","lane: Game"],{parent:10})];
+ const stories=buildStories(issues);
+ // buildStories sees the duplicate row; fetchBoard dedupes upstream.
+ const deduped=stories.filter((s,i)=>stories.findIndex(x=>x.issue.number===s.issue.number)===i);
+ const d=delivery(deduped,[pull(50,{state:"closed",merged:true,mergedAt:"2026-12-20T00:00:00Z",refs:[101]})]);
+ assert.equal(d.total,1);assert.equal(d.delivered,0);assert.equal(d.builtNotLive,1);
+ assert.equal(d.remaining,1);});
+test("delivery 4: Product/Tech totals identical; Debt excluded from Product next only",()=>{
+ const issues=[
+  ...story(1,{state:"closed"},[kid(101,1,{state:"closed"})]),
+  iss(2,["story","lane: Debt"]),kid(102,2),
+  iss(3,["story","lane: Game","P0"]),kid(103,3),
+  iss(4,["story","lane: Game"]),kid(104,4),
+ ];
+ const d=delivery(buildStories(issues),[]);
+ assert.deepEqual(d.whatsNextTech.map(s=>s.issue.number),[3,2,4]); // P0 first
+ assert.deepEqual(d.whatsNextProduct.map(s=>s.issue.number),[3,4]);
+ assert.equal(d.total,4);assert.equal(d.delivered,1);});
+test("delivery 5: snapshot counts identically, stale labelled, never summed",()=>{
+ const issues=[...story(1,{state:"closed"},[kid(101,1,{state:"closed"})]),...story(2,{},[kid(102,2)])];
+ const snap=parseSnapshot({fetchedAt:"2026-12-23T23:26:09Z",issues,pulls:[]});
+ assert.equal(snap.fetchedAt,"2026-12-23T23:26:09Z");
+ const fromSnap=delivery(buildStories(snap.issues),snap.pulls);
+ const fromLive=delivery(buildStories(issues),[]);
+ assert.deepEqual(
+  {t:fromSnap.total,n:fromSnap.delivered,p:fromSnap.percent},
+  {t:fromLive.total,n:fromLive.delivered,p:fromLive.percent});});
+test("delivery 6: overlay orphan/missing cannot change counts; blocked is subset",()=>{
+ const issues=[
+  ...story(1,{labels:["story","lane: Game","blocked"]},[kid(101,1)]),
+  ...story(2,{},[kid(102,2,{labels:["task","blocked"]})]),
+  ...story(3,{},[kid(103,3,{labels:["task","doing"]})]),
+ ];
+ const stories=buildStories(issues);
+ const overlay={"1":{plainTitle:"First thing"},"999":{plainTitle:"Ghost"}};
+ assert.deepEqual(overlayOrphans(overlay,stories),["999"]);
+ const d=delivery(stories,[]);
+ assert.equal(d.total,3);assert.equal(d.blocked,2);
+ assert.deepEqual(d.whatsNextTech.map(s=>s.issue.number),[]); // blocked excluded, Active not next
+ assert.equal(plainTitleFor(stories[0],overlay),"First thing");});
+test("plain titles: raw fallback leaks no jargon, ids or seat names",()=>{
+ const nasty=buildStories([iss(7,["story"],{title:"[opera] TD-99 refactor board-github.ts PR #981 head abc12345 middleware hydration"})])[0];
+ const t=plainTitleFor(nasty,{});
+ assert.ok(!/opera|TD-99|refactor|board-github|981|abc12345|middleware|hydration/i.test(t),t);
+ assert.equal(sanitisePlainTitle("FW-11.3 Forest station"),"Forest station");
+ const overlay=JSON.parse(readFileSync(new URL("../one-board/plain-overlay.json",import.meta.url),"utf8"));
+ const titles=Object.values(overlay).map((e:any)=>sanitisePlainTitle(e.plainTitle));
+ assert.equal(new Set(titles).size,titles.length); // no duplicate plain titles
+ for(const title of titles)assert.ok(!/\b(TD|FW)-\d|#\d|\b(chrome|firefox|edge|opera|duckduck)\b/i.test(title),title);});

@@ -156,11 +156,28 @@ function StoryCard({ s, dev, rank }: { s: Story; dev: DevEntry[]; rank?: number 
   );
 }
 
-export function LiveBoard() {
+export interface SharedBoard {
+  snap: Snapshot | null;
+  mode: "loading" | "live" | "snapshot" | "unknown";
+  note: string;
+}
+
+/**
+ * Tech view. Read-only. When the one-board shell at /board supplies
+ * shared data, this view renders from that single fetch (Product and
+ * Tech totals cannot diverge, no extra GitHub calls); standalone it
+ * fetches the same way itself.
+ */
+export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
   const [tab, setTab] = useState(0);
-  const [snap, setSnap] = useState<Snapshot | null>(null);
-  const [mode, setMode] = useState<"loading" | "live" | "snapshot" | "unknown">("loading");
+  const [ownSnap, setSnap] = useState<Snapshot | null>(null);
+  const [ownMode, setMode] = useState<"loading" | "live" | "snapshot" | "unknown">("loading");
+  const snap = shared ? shared.snap : ownSnap;
+  const mode = shared ? shared.mode : ownMode;
   const [seat, setSeat] = useState("All");
+  const [laneFilter, setLaneFilter] = useState("All");
+  const [priorityFilter, setPriorityFilter] = useState("All");
+  const [showAllDone, setShowAllDone] = useState(false);
   const [epicFilter, setEpicFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [note, setNote] = useState("");
@@ -175,6 +192,7 @@ export function LiveBoard() {
   const seatRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
+    if (shared) return;
     let dead = false; let busy = false;
     const load = async () => {
       if (busy) return; busy = true;
@@ -219,8 +237,10 @@ export function LiveBoard() {
   // story (and therefore its epic) visible.
   const stories = useMemo(() => allStories.filter((s) =>
     storyMatches(s, seat, query) &&
+    (laneFilter === "All" || s.lane === laneFilter) &&
+    (priorityFilter === "All" || (priorityFilter === "P0" ? s.expedite : !s.expedite)) &&
     (epicFilter === "All" || (s.epic ? `#${s.epic.number} ${s.epic.title}` : "UNKNOWN") === epicFilter)),
-  [allStories, seat, epicFilter, query]);
+  [allStories, seat, epicFilter, query, laneFilter, priorityFilter]);
   const groups = useMemo(() => epicGroups(stories), [stories]);
   const devOf = useMemo(() => {
     const m = new Map<number, DevEntry[]>();
@@ -329,7 +349,8 @@ export function LiveBoard() {
           ? `query proof: ${snap.issues.length} issues · ${snap.pulls.length} PRs · enriched ${snap.enriched ?? "UNKNOWN"}${snap.enrichCap ? `/${snap.enrichCap} cap` : ""} · fetched ${snap.fetchedAt}`
           : "query proof: UNKNOWN"}</span>
       </section>
-      {note && <p className="lb-note lb-warn" role="status">{note}</p>}
+      {(shared?.note || note) && <p className="lb-note lb-warn" role="status">{shared?.note}{shared?.note && note ? " · " : ""}{note}</p>}
+      <p className="lb-note" role="note">Not counted yet: current Envirothon work (FW-11.1–FW-11.6, PRs #975–#980) and TD-25 have no <code>story</code> issue, so they are outside the delivery total above until Veeresh decides create-or-retire. Showing {stories.length} of {allStories.length} stories.</p>
       {mode === "snapshot" && snap && ageMin != null && ageMin > 10 &&
         <p className="lb-note lb-warn">⚠ Stale — snapshot is {ageLabel(snap.fetchedAt, now)} old (fetched {snap.fetchedAt});
           work merged or closed after that is invisible here and can contradict this board. Live data unavailable.</p>}
@@ -364,6 +385,22 @@ export function LiveBoard() {
             <button key={k} type="button" className="lb-chip" aria-pressed={epicFilter === k}
               onClick={() => setEpicFilter(k)}>{k === "All" ? "All epics" : k} ({known ? n : "UNKNOWN"})</button>
           ))}
+        </div>
+        <div className="lb-toolrow">
+          <label>Kind{" "}
+            <select value={laneFilter} onChange={(e) => setLaneFilter(e.target.value)}>
+              <option value="All">All kinds</option>
+              {["Game", "Journal", "Platform", "Debt", "Docs", "UNKNOWN"].map((l) => <option key={l} value={l}>{l}</option>)}
+            </select>
+          </label>
+          <label>Priority{" "}
+            <select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}>
+              <option value="All">All priorities</option>
+              <option value="P0">P0 expedite</option>
+              <option value="standard">Standard</option>
+            </select>
+          </label>
+          <span className="lb-note">Showing {stories.length} of {allStories.length}</span>
         </div>
         <p className="lb-note">One seat control: it filters the board (parents stay visible) and names who claims
           in the claim queue. Durable claim = <code>doing</code> + <code>agent: &lt;seat&gt;</code> labels on
@@ -461,7 +498,12 @@ export function LiveBoard() {
                           <span className={wipOver(state, total) ? "lb-over" : "lb-wip"}>
                             {col.length}/{total}{WIP[state] != null ? ` · WIP ${WIP[state]}` : ""}</span></div>
                         <p className="lb-dod">{DOD[state]}</p>
-                        {col.map((s) => <StoryCard key={s.issue.number} s={s} dev={devOf.get(s.issue.number) ?? []} rank={rankOf.get(s.issue.number)} />)}
+                        {(state === "Closed" && !showAllDone ? col.slice(0, 10) : col).map((s) => <StoryCard key={s.issue.number} s={s} dev={devOf.get(s.issue.number) ?? []} rank={rankOf.get(s.issue.number)} />)}
+                        {state === "Closed" && col.length > 10 && (
+                          <button type="button" className="lb-chip" aria-expanded={showAllDone}
+                            onClick={() => setShowAllDone(!showAllDone)}>
+                            {showAllDone ? "Show fewer" : `Show all ${col.length} done`}
+                          </button>)}
                         {!col.length && <p className="lb-empty">No stories</p>}
                       </div>
                     );
