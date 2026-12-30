@@ -336,3 +336,5 @@ viewed at eight timestamps, speech envelope correlation
 the owner approves the pilot; other topics not built.
 Dark, released:false, educator UNVERIFIED.
 (source: raw/envirothon-wildlife/BETA-NOTE.md)
+
+- 2026-12-29 Wildlife Migration pilot: female casting-match narration (af_heart) muxed in; quality cap tradeoff recorded.

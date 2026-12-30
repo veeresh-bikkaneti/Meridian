@@ -41,3 +41,5 @@ puzzles on a beginner-to-master ladder
   five true-motion scenes cut to the 61.2 s narration,
   TTS muxed in, labelled dark preview until approved
   (source: raw/envirothon-wildlife/BETA-NOTE.md).
+
+- 2026-12-29: Migration pilot casting fix — female avatar now voiced by natural US female TTS (Kokoro af_heart), muxed into the film, mouths closed; supersedes male narrator for this character. Pixelation note: product cap 1.16 MB at 61 s forces ~143 kbps total, so the 854x480 film is visibly compressed; options are raise cap, shorten, or split scenes lazy-loaded.

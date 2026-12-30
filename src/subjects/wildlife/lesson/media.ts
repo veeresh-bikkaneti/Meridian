@@ -25,7 +25,7 @@
  * approval before other topics follow): five generated
  * true-motion scenes (dawn departure, stopover wetlands,
  * four flyways, road/corridor, succession/recap) cut to
- * the 61.2 s narration with the US male TTS muxed in,
+ * the 61.2 s narration with US female TTS (Kokoro af_heart) muxed in — casting match for the female avatar, mouths closed voiceover, owner correction 2026-12-29 superseding the male narrator for this character;
  * 854x480, no looped scene. It stays labelled a dark
  * preview until the owner approves the pilot. The beta
  * waiver covers
