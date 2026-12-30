@@ -960,3 +960,5 @@ Species/skull/track identification and measurement items — wildlife expert + h
 - [ ] Plates answer-blind, painted storybook, no text in image.
 - [ ] Answer balance + validator green on exact head: ____
 - Expert signature/date: ____ · Teacher signature/date: ____
+
+- 2026-12-30 owner rulings: film cap raised 1.16 MB -> 8 MB for quality; lip sync required for speaking avatar. Muse weekly video limit hit; Wan 2.2 TI2V-5B + MuseTalk 1.5 ZeroGPU fallback audited and tested anonymous — calls error, quota needs signed-in free HF account. Migration pilot remains dark preview, not done, awaiting regeneration.

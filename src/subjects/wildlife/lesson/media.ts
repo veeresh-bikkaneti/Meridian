@@ -27,8 +27,15 @@
  * four flyways, road/corridor, succession/recap) cut to
  * the 61.2 s narration with US female TTS (Kokoro af_heart) muxed in — casting match for the female avatar, mouths closed voiceover, owner correction 2026-12-29 superseding the male narrator for this character;
  * 854x480, no looped scene. It stays labelled a dark
- * preview until the owner approves the pilot. The beta
- * waiver covers
+ * preview until the owner approves the pilot. Owner
+ * ruling 2026-12-30: film cap raised 1.16 MB -> 8 MB
+ * for quality (1.16 MB at 61 s forced ~97 kbps video,
+ * visibly pixelated) and lip sync required for the
+ * speaking avatar. Muse weekly video limit hit;
+ * Wan 2.2 + MuseTalk ZeroGPU fallback tested
+ * 2026-12-30: anonymous calls error (ZeroGPU quota is
+ * charged to a signed-in account), so regeneration
+ * awaits signed-in free quota. The beta waiver covers
  * educator sign-off only, not films. Loads on tap only.
  */
 export interface LessonMedia {
@@ -83,6 +90,9 @@ export const WILDLIFE_MEDIA: Record<string, LessonMedia> = {
   "wildlife-lesson-migration": mediaFor("wildlife-lesson-migration"),
   "wildlife-lesson-management": mediaFor("wildlife-lesson-management"),
 };
+
+/** Owner-approved film size cap (raised 2026-12-30 for quality). */
+export const WILDLIFE_FILM_CAP_BYTES = 8_000_000;
 
 /** Player-facing honest label for every preview. */
 export const WILDLIFE_FILM_PREVIEW_NOTE =

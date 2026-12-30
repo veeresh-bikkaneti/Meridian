@@ -46,6 +46,7 @@ import {
   WILDLIFE_FILMS_DELIVERED,
   WILDLIFE_FILMS_OWED,
   WILDLIFE_NARRATION_DELIVERED,
+  WILDLIFE_FILM_CAP_BYTES,
   isSameOriginPath,
 } from "./media.ts";
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -283,7 +284,7 @@ describe("taught before tested, citations match, films honest", () => {
       assert.match(readFileSync(join(root, media.captionsVtt), "utf8"), /^WEBVTT/);
       if (media.film === "present") {
         assert.ok(media.videoPath && media.cardPath, slug);
-        assert.ok(statSync(join(root, media.videoPath)).size <= 1_160_000, slug);
+        assert.ok(statSync(join(root, media.videoPath)).size <= WILDLIFE_FILM_CAP_BYTES, slug);
         assert.ok(statSync(join(root, media.cardPath)).size <= 160_000, slug);
       } else {
         assert.equal(media.videoPath, null, slug);

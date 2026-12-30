@@ -340,3 +340,5 @@ Dark, released:false, educator UNVERIFIED.
 - 2026-12-29 Wildlife Migration pilot: female casting-match narration (af_heart) muxed in; quality cap tradeoff recorded.
 
 - 2026-12-30 Wildlife Migration Google Flow screenplay pack: 10 scenes x 8s, copy-paste prompts with character/style lock, exact dialogue, lip-sync notes, camera moves, assembly + captions (src/subjects/wildlife/film/MIGRATION-GOOGLE-FLOW-SCRIPTS.md). Owner direction: raise film cap for quality, lip sync required.
+
+2026-12-30 — FW-11.4 film cap raised to 8 MB, lip sync required; Wan/MuseTalk fallback tested, anonymous ZeroGPU calls error, signed-in free quota needed. Dark preview, not done.

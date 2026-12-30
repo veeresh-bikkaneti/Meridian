@@ -43,3 +43,5 @@ puzzles on a beginner-to-master ladder
   (source: raw/envirothon-wildlife/BETA-NOTE.md).
 
 - 2026-12-29: Migration pilot casting fix — female avatar now voiced by natural US female TTS (Kokoro af_heart), muxed into the film, mouths closed; supersedes male narrator for this character. Pixelation note: product cap 1.16 MB at 61 s forces ~143 kbps total, so the 854x480 film is visibly compressed; options are raise cap, shorten, or split scenes lazy-loaded.
+
+- 2026-12-30: owner raised film cap to 8 MB and required lip sync. Alternative Wan+MuseTalk ZeroGPU test blocked anonymous (signed-in quota needed); pilot not done.
