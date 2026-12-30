@@ -10,5 +10,56 @@
     "https://envirothon.org/2027-maryland/study-resources/",
     "https://envirothon.org/wp-content/uploads/2026/09/2027_CurrentIssuePart-A.pdf"
   ],
-  "onExpiredOrMissing": "fail-closed: friendly updating message, progress never deleted"
+  "onExpiredOrMissing": "fail-closed: friendly updating message, progress never deleted",
+  "factEvidence": [
+    {
+      "claim": "Composite soil sample represents one uniform area; obviously different areas are sampled separately.",
+      "surfaces": [
+        "lesson story",
+        "demo",
+        "narration (re-recorded 2026-12-30)",
+        "captions",
+        "workflow diagram step 1"
+      ],
+      "source": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Sampling%20Soils%20for%20Nutrient%20Mgt-NRCS-CB.pdf",
+      "checkedOn": "2026-12-29",
+      "method": "verify skill, fact cure batch 1",
+      "confidence": "high"
+    },
+    {
+      "claim": "Living rye cover uses soil moisture while growing; rye residue preserves moisture after termination.",
+      "surfaces": [
+        "lesson",
+        "narration",
+        "quiz"
+      ],
+      "source": "https://www.ars.usda.gov/ARSUserFiles/60100500/FactSheets/FS11.pdf",
+      "checkedOn": "2026-12-29",
+      "method": "verify skill, fact cure batch 1",
+      "confidence": "high"
+    },
+    {
+      "claim": "EQIP pays payment rates, not a cost-share percentage.",
+      "surfaces": [
+        "lesson",
+        "quiz"
+      ],
+      "source": "https://nrcs.usda.gov/sites/default/files/2022-10/VAEQIPFactsheet1121.pdf",
+      "checkedOn": "2026-12-29",
+      "method": "verify skill, fact cure batch 1",
+      "confidence": "high"
+    },
+    {
+      "claim": "Soil-health principles are labelled five habits here; agencies group them as four or five.",
+      "surfaces": [
+        "lesson",
+        "narration"
+      ],
+      "source": "educator packet batch 1 note (agency groupings compared 2026-12-29)",
+      "checkedOn": "2026-12-29",
+      "method": "verify skill, fact cure batch 1",
+      "confidence": "moderate"
+    }
+  ],
+  "factEvidenceScope": "Per-fact records for fact cure batch 1 claims only. Remaining lesson/narration/diagram/quiz claims are NOT yet per-fact recorded; verify coverage for them stays open (rock review 2026-12-30)."
 }

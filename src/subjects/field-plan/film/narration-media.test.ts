@@ -23,6 +23,7 @@ it("field-plan: 7 topics, recorded narration + captions + measured blocks", () =
     assert.equal(timings.slug, topic.slug);
     assert.equal(timings.timingMethod, "block-measured+word-forced-alignment");
     assert.deepEqual(timings.blocks.map((b: { text: string }) => b.text), topic.narration);
+    assert.deepEqual(topic.narration, [topic.story, topic.demo, topic.recap], `${topic.slug} narration != lesson story/demo/recap`);
     let previousEnd = 0;
     for (const block of timings.blocks) {
       assert.ok(block.start >= previousEnd, `${topic.slug} blocks out of order`);

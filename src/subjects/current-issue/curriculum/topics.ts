@@ -815,8 +815,8 @@ export const CURRENT_ISSUE_TOPICS: TopicExtra[] = [
       "tryIt": "Mix scoops from across one uniform bed and compare with one corner scoop."
     },
     "narration": [
-      "Theo scooped soil from spots all across the field and mixed them in a clean bucket. Scientist Ana explained that fair samples tell a truer story than one scoop by the gate. They labeled the bag and wrote the field name in a notebook.",
-      "Take small scoops from several spots in a garden bed and mix them together. Compare that mixed sample with a single scoop from one corner.",
+      "Theo scooped soil from spots across one uniform part of the field — same soil and history — and mixed them in a clean bucket. Scientist Ana explained that a composite sample must represent a uniform area; obviously different areas get sampled separately, and fair samples tell a truer story than one scoop by the gate. They labeled the bag and wrote the field name in a notebook.",
+      "Take small scoops from several spots in one uniform garden bed and mix them together; sample a clearly different area separately. Compare that mixed sample with a single scoop from one corner.",
       "Fair samples and soil tests show what plants need and what soil lacks. Records and repeat tests show whether changes are helping."
     ]
   }
