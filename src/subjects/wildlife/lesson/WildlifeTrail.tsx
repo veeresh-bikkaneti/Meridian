@@ -1,10 +1,13 @@
 /**
  * WildlifeTrail — the teach-first linear path: topic card →
- * "What this lesson covers" checklist → film preview hook
- * (labelled dark preview: the opening scene loops under the
- * narration, the full film is still owed) → guided practice
- * → flow diagram → tier puzzles with their storybook
- * plates. State, retry and playback handling live in
+ * short lesson first (key point, then brief points, read
+ * aloud by the device voice) → "What this lesson covers"
+ * checklist → film preview hook (labelled dark preview: the
+ * opening scene loops under the narration, the full film is
+ * still owed) → animated workflow diagram → guided practice
+ * → the full version under a "Read more" disclosure (the
+ * recorded voice reads that prose) → tier puzzles with
+ * their storybook plates. State, retry and playback handling live in
  * use-wildlife-trail.ts; this file renders. Lesson
  * completion unlocks beginner; the shared progression
  * engine owns the ladder. Progress and narration position
@@ -13,6 +16,7 @@
  * trail is the only play surface, reachable through the
  * case config stage slot in the lazy chunk.
  */
+import { useState } from "react";
 import { TIER_ORDER, type LadderTier } from "../../../game/envirothon/progression.ts";
 import { WILDLIFE_LESSONS } from "../lessons.ts";
 import { clueSceneFor } from "../scenes.ts";
@@ -27,6 +31,15 @@ import { Narration } from "./Narration.tsx";
 import { RecordedNarration } from "./RecordedNarration.tsx";
 import type { NarrationVoicePort } from "./voice-port.ts";
 import { FlowDiagram } from "./FlowDiagram.tsx";
+import {
+  WILDLIFE_DIAGRAM_STEPS,
+  WILDLIFE_WORKFLOW_DIAGRAMS,
+} from "./diagram-steps.ts";
+import {
+  WILDLIFE_SHORT_LESSONS,
+  shortNarrationParagraphs,
+} from "./short-lesson.ts";
+import { picturesForLesson, type LessonPicture } from "./pictures.ts";
 import { useWildlifeTrail } from "./use-wildlife-trail.ts";
 import "./wildlife.css";
 
@@ -36,6 +49,33 @@ const TIER_LABEL: Record<LadderTier, string> = {
   "field-ready": "🌳 Field-ready",
   master: "🏆 Master",
 };
+
+
+/** One key-idea picture: lazy, captioned, motion pausable. */
+function LessonPictureFigure({ pic, reduced }: { pic: LessonPicture; reduced: boolean }) {
+  const [paused, setPaused] = useState(false);
+  const still = reduced || paused;
+  return (
+    <figure className="wl-picture">
+      {still && pic.motion ? (
+        <p className="wl-picture-paused" role="img" aria-label={pic.alt}>
+          ⏸ {pic.alt}
+        </p>
+      ) : (
+        <img src={pic.src} alt={pic.alt} loading="lazy" decoding="async" />
+      )}
+      <figcaption>
+        {pic.caption} <span className="wl-picture-source">({pic.source}; {pic.license})</span>
+      </figcaption>
+      {pic.motion && !reduced && (
+        <button type="button" className="wl-btn" aria-pressed={paused}
+          onClick={() => setPaused((v) => !v)}>
+          {paused ? "▶ Play motion" : "⏸ Pause motion"}
+        </button>
+      )}
+    </figure>
+  );
+}
 
 export function WildlifeTrail({
   reduced,
@@ -47,6 +87,9 @@ export function WildlifeTrail({
   voice?: NarrationVoicePort | null;
 }) {
   const trail = useWildlifeTrail(port);
+  // Which topic's "Read more" disclosure is open, for
+  // aria-expanded; the native details/summary owns toggling.
+  const [fullOpenFor, setFullOpenFor] = useState<string | null>(null);
   const { lesson, prose, progress, tier, records, question, picked, session } =
     trail;
 
@@ -90,6 +133,8 @@ export function WildlifeTrail({
 
   if (trail.phase === "lesson") {
     const media = mediaForLesson(lesson.id);
+    const short = WILDLIFE_SHORT_LESSONS[lesson.id]!;
+    const workflow = WILDLIFE_WORKFLOW_DIAGRAMS[lesson.id]!;
     const paragraphs = [
       { label: "Wonder", text: prose.hook },
       { label: "Story", text: prose.story },
@@ -106,13 +151,31 @@ export function WildlifeTrail({
           ← All topics
         </button>
         <h3>{lesson.title}</h3>
+        <div className="wl-short">
+          <h4>⭐ The short version — start here</h4>
+          <p className="wl-note">
+            The key point first, then one idea at a time. This
+            version teaches everything the puzzles ask. Your
+            device voice reads it aloud; the recorded voice
+            reads the full version under “Read more” below.
+          </p>
+          <Narration
+            paragraphs={shortNarrationParagraphs(short)}
+            label={`${lesson.title} short version narration (device voice)`}
+            voice={voice}
+          />
+        </div>
+        <div className="wl-pictures">
+          {picturesForLesson(lesson.id).slice(0, 2).map((pic) => (
+            <LessonPictureFigure key={pic.src} pic={pic} reduced={reduced} />
+          ))}
+        </div>
         <h4>What this lesson covers</h4>
         <ul className="wl-covers">
           {lesson.covers.map((concept) => (
             <li key={concept}>✓ {concept.replace(/-/g, " ")}</li>
           ))}
         </ul>
-        <p className="wl-hook">{prose.hook}</p>
         {media.film === "present" && media.videoPath && !trail.showFilm && (
           <div className="wl-film-missing" role="note">
             <p>🎬 {WILDLIFE_FILM_PREVIEW_NOTE}</p>
@@ -168,33 +231,15 @@ export function WildlifeTrail({
             <strong>Quick recap:</strong> {prose.recap}
           </div>
         )}
-        {trail.narrationFallback ? (
-          <Narration
-            paragraphs={paragraphs}
-            label={`${lesson.title} narration`}
-            voice={voice}
-          />
-        ) : (
-          <RecordedNarration
-            lessonId={lesson.id}
-            paragraphs={paragraphs}
-            label={`${lesson.title} narration`}
-            media={media}
-            positions={port}
-            onUnavailable={() => trail.setNarrationFallback(true)}
-          />
-        )}
-        <h4>Words to know</h4>
-        <dl className="wl-vocab">
-          {lesson.vocabulary.map((term) => (
-            <div key={term.conceptId}>
-              <dt>{term.term}</dt>
-              <dd>{term.plainMeaning}</dd>
-            </div>
-          ))}
-        </dl>
         <h4>Watch how it connects</h4>
-        <FlowDiagram steps={prose.diagram} reduced={reduced} title={lesson.title} />
+        <FlowDiagram
+          workflow={workflow}
+          reduced={reduced}
+          title={lesson.title}
+          stepNarrationParagraphs={WILDLIFE_DIAGRAM_STEPS[lesson.id]!.map(
+            (s) => s.narrationParagraph,
+          )}
+        />
         <h4>Guided practice</h4>
         <p>
           <strong>Worked example.</strong> {lesson.guidedPractice.workedExample}
@@ -206,6 +251,57 @@ export function WildlifeTrail({
           Practice is untimed and never counts toward mastery. Skipping media
           is never punished.
         </p>
+        <details
+          key={lesson.id}
+          className="wl-full"
+          onToggle={(e) =>
+            setFullOpenFor(e.currentTarget.open ? lesson.id : null)
+          }
+        >
+          <summary
+            className="wl-full-summary"
+            aria-expanded={fullOpenFor === lesson.id}
+          >
+            📖 Read more — the full version (recorded voice)
+          </summary>
+          <p className="wl-hook">{prose.hook}</p>
+          {trail.narrationFallback ? (
+            <>
+              <p className="wl-note">
+                The recording could not play on this device, so
+                your device voice reads the full version instead.
+              </p>
+              <Narration
+                paragraphs={paragraphs}
+                label={`${lesson.title} full version narration (device voice)`}
+                voice={voice}
+              />
+            </>
+          ) : (
+            <RecordedNarration
+              lessonId={lesson.id}
+              paragraphs={paragraphs}
+              label={`${lesson.title} full version narration (recorded voice)`}
+              media={media}
+              positions={port}
+              onUnavailable={() => trail.setNarrationFallback(true)}
+            />
+          )}
+          <div className="wl-pictures">
+            {picturesForLesson(lesson.id).slice(2).map((pic) => (
+              <LessonPictureFigure key={pic.src} pic={pic} reduced={reduced} />
+            ))}
+          </div>
+          <h4>Words to know</h4>
+          <dl className="wl-vocab">
+            {lesson.vocabulary.map((term) => (
+              <div key={term.conceptId}>
+                <dt>{term.term}</dt>
+                <dd>{term.plainMeaning}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
         <button
           type="button"
           className="wl-btn wl-btn-big"

@@ -121,3 +121,37 @@ export function isSameOriginPath(path: string): boolean {
     !/[\s\\]/.test(path)
   );
 }
+
+/**
+ * Kokoro narration casting (owner 2026-12-30: keep Kokoro,
+ * deliberate clear human tone, distinct voice per character
+ * and module, mood via wording/punctuation/pauses/pace).
+ * Existing approved recordings are kept, not bulk
+ * re-recorded: six topics am_michael (clear US male,
+ * unhurried), Migration af_heart (clear US female, casting
+ * match for the female avatar). New or corrected audio
+ * uses the per-topic voice below, generous grammar pauses
+ * (comma < sentence < paragraph), measured word timings.
+ * Character voices for dialogue: Dr. Mara af_heart, Kai
+ * am_puck (youthful US male) — consistent wherever they
+ * speak. Listening check 2026-12-30: no topic sounds
+ * rushed (39.8-68.5 s for 4 paragraphs); Migration was
+ * the flat/distributed-timing case and is cured by
+ * measured alignment, not re-recording.
+ */
+export const WILDLIFE_NARRATION_VOICES: Record<
+  string,
+  { voice: string; character: string; mood: string; why: string }
+> = {
+  "wildlife-lesson-habitat": { voice: "am_michael", character: "narrator", mood: "warm, curious", why: "clear US male, approved recording kept" },
+  "wildlife-lesson-signs": { voice: "am_michael", character: "narrator", mood: "quiet, detective-calm", why: "clear US male, approved recording kept" },
+  "wildlife-lesson-id": { voice: "am_michael", character: "narrator", mood: "precise, upbeat on discoveries", why: "clear US male, approved recording kept" },
+  "wildlife-lesson-food-webs": { voice: "am_michael", character: "narrator", mood: "dusk-calm, slower on cascade", why: "clear US male, approved recording kept" },
+  "wildlife-lesson-populations": { voice: "am_michael", character: "narrator", mood: "measured, serious on limits", why: "clear US male, approved recording kept" },
+  "wildlife-lesson-migration": { voice: "af_heart", character: "Dr. Mara", mood: "bright, wondering", why: "clear US female, casting match for female avatar" },
+  "wildlife-lesson-management": { voice: "am_michael", character: "narrator", mood: "practical, hopeful", why: "clear US male, approved recording kept" },
+};
+export const WILDLIFE_CHARACTER_VOICES = {
+  "Dr. Mara": "af_heart",
+  Kai: "am_puck",
+} as const;

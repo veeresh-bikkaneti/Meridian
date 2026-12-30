@@ -7,9 +7,12 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { WILDLIFE_LESSON_PROSE } from "../lesson-prose.ts";
+import { readFileSync } from "node:fs";
 import {
   WILDLIFE_DIAGRAM_STEPS,
   WILDLIFE_NARRATION_PARAGRAPHS,
+  WILDLIFE_WORKFLOW_DIAGRAMS,
+  workflowIsCyclic,
 } from "./diagram-steps.ts";
 
 describe("wildlife diagram step data", () => {
@@ -63,5 +66,86 @@ describe("wildlife diagram step data", () => {
       assert.equal(steps.at(-1)!.narrationParagraph, "Recap");
     }
     assert.equal(motions.size, 35);
+  });
+});
+
+describe("wildlife workflow diagrams (shared Chrome shape)", () => {
+  const CYCLIC = [
+    "wildlife-lesson-food-webs",
+    "wildlife-lesson-populations",
+    "wildlife-lesson-migration",
+    "wildlife-lesson-management",
+  ];
+
+  it("every topic is { id, title, steps: [{ from, to, label, explanation }] }", () => {
+    assert.deepEqual(
+      Object.keys(WILDLIFE_WORKFLOW_DIAGRAMS).sort(),
+      Object.keys(WILDLIFE_LESSON_PROSE).sort(),
+    );
+    for (const [lessonId, diagram] of Object.entries(
+      WILDLIFE_WORKFLOW_DIAGRAMS,
+    )) {
+      assert.deepEqual(Object.keys(diagram).sort(), ["id", "steps", "title"]);
+      assert.equal(diagram.id, lessonId);
+      assert.ok(diagram.title.length > 0, lessonId);
+      // Parallel to the narration-mapped steps, for sync.
+      assert.equal(
+        diagram.steps.length,
+        WILDLIFE_DIAGRAM_STEPS[lessonId]!.length,
+        lessonId,
+      );
+      for (const step of diagram.steps) {
+        assert.deepEqual(Object.keys(step).sort(), [
+          "explanation",
+          "from",
+          "label",
+          "to",
+        ]);
+        for (const value of Object.values(step)) {
+          assert.ok(value.trim().length > 0, lessonId);
+        }
+        assert.notEqual(step.from, step.to, lessonId);
+      }
+    }
+  });
+
+  it("steps chain stage to stage; cyclic topics close the loop", () => {
+    for (const [lessonId, diagram] of Object.entries(
+      WILDLIFE_WORKFLOW_DIAGRAMS,
+    )) {
+      const cyclic = CYCLIC.includes(lessonId);
+      assert.equal(workflowIsCyclic(diagram), cyclic, lessonId);
+      // Each stage hands straight to the next stage.
+      diagram.steps.forEach((step, i) => {
+        const next = diagram.steps[i + 1];
+        if (next) assert.equal(step.to, next.from, `${lessonId} step ${i + 1}`);
+      });
+      if (cyclic) {
+        // The closing edge returns to an earlier stage
+        // (Plants for food webs; the first stage elsewhere).
+        const earlier = diagram.steps
+          .slice(0, -1)
+          .flatMap((s) => [s.from, s.to]);
+        assert.ok(earlier.includes(diagram.steps.at(-1)!.to), lessonId);
+        assert.equal(
+          diagram.steps.at(-2)!.to,
+          diagram.steps.at(-1)!.from,
+          lessonId,
+        );
+      } else {
+        const stages = new Set(
+          diagram.steps.flatMap((s) => [s.from, s.to]),
+        );
+        assert.equal(stages.size, diagram.steps.length + 1, lessonId);
+      }
+    }
+  });
+
+  it("adds no third-party diagram dependency", () => {
+    for (const file of ["diagram-steps.ts", "FlowDiagram.tsx"]) {
+      const source = readFileSync(new URL(file, import.meta.url), "utf8");
+      assert.ok(!/archify/i.test(source), file);
+      assert.ok(!/from\s+["'][^"'.]/.test(source.replace(/from\s+"react"/, "")), file);
+    }
   });
 });

@@ -57,20 +57,108 @@
 .wl-sentence-active { background: rgba(253, 224, 71, 0.55); border-radius: 4px; }
 .wl-vocab dt { font-weight: 700; color: var(--wl-leaf); }
 .wl-vocab dd { margin: 0 0 8px; }
+/* Short version: key point first, one idea per card. The
+   narration paragraphs are the points, so read-along
+   highlighting lands on the card being read. */
+.wl-short .wl-para {
+  background: #fff; border: 2px solid var(--wl-leaf-soft);
+  border-left: 6px solid var(--wl-leaf);
+  border-radius: 0 14px 14px 0; padding: 8px 12px; margin: 10px 0;
+}
+.wl-short .wl-para:first-child {
+  background: #fff3c4; border-color: var(--wl-sun);
+  border-left-color: var(--wl-berry); font-size: 1.08rem; font-weight: 600;
+}
+.wl-short .wl-para:first-child::before {
+  content: "⭐ Key point"; display: block;
+  font-size: 0.85rem; font-weight: 700; color: var(--wl-berry);
+}
+.wl-short .wl-para-active { background: var(--wl-leaf-soft); }
+.wl-full { margin: 14px 0; }
+.wl-full-summary {
+  display: flex; align-items: center; min-height: 44px;
+  padding: 8px 14px; cursor: pointer; font-weight: 700;
+  background: #fff; color: var(--wl-ink);
+  border: 2px solid var(--wl-leaf); border-radius: 999px;
+}
+.wl-full-summary:focus-visible {
+  outline: 3px solid var(--wl-berry); outline-offset: 2px;
+}
+.wl-full[open] > .wl-full-summary { background: var(--wl-leaf-soft); }
+
+/* Animated workflow: stage cards joined by labelled
+   connectors; the traced path draws stage by stage and a
+   return connector closes cyclic loops. */
 .wl-diagram { margin: 8px 0; }
 .wl-diagram-scene {
-  display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch;
+  display: flex; flex-wrap: wrap; gap: 6px 2px; align-items: center;
   background: linear-gradient(#cfe8ff, #e3f2df);
   border-radius: 16px; padding: 14px;
 }
-.wl-node {
+.wl-stage-wrap { display: inline-flex; align-items: center; gap: 2px; }
+.wl-stage {
   display: grid; place-items: center; gap: 2px; padding: 8px 10px;
-  background: rgba(255, 255, 255, 0.65); border: 2px solid transparent;
-  border-radius: 14px; opacity: 1; min-width: 72px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 2px solid transparent; border-radius: 14px;
+  min-width: 72px; max-width: 132px; text-align: center;
+  transition: transform 0.35s ease, background 0.35s ease;
 }
-.wl-node-active { opacity: 1; border-color: var(--wl-leaf); background: #fff; }
+.wl-stage-done { background: #fff; border-color: var(--wl-leaf-soft); }
+.wl-stage-now {
+  background: #fff; border-color: var(--wl-leaf);
+  box-shadow: 0 0 0 3px var(--wl-sun); transform: translateY(-3px);
+}
+.wl-stage-badge { font-size: 0.75rem; font-weight: 700; color: var(--wl-leaf); }
+.wl-stage-now .wl-stage-badge { color: var(--wl-berry); }
 .wl-node-icon { font-size: 1.7rem; }
-.wl-node-label { font-size: 0.82rem; font-weight: 600; text-transform: capitalize; }
+.wl-node-label { font-size: 0.82rem; font-weight: 600; }
+.wl-connector {
+  display: inline-grid; justify-items: center; gap: 1px;
+  min-width: 64px; max-width: 104px; padding: 0 2px;
+  color: #6b6450;
+}
+.wl-connector-line {
+  position: relative; display: block; width: 100%; height: 5px;
+  border-radius: 999px; background: rgba(47, 111, 79, 0.22);
+  overflow: hidden;
+}
+.wl-connector-traced .wl-connector-line,
+.wl-connector-current .wl-connector-line { background: var(--wl-leaf); }
+.wl-connector-current .wl-connector-line {
+  background: linear-gradient(90deg, var(--wl-leaf), var(--wl-sun));
+  background-size: 200% 100%;
+  animation: wl-trace 1.1s ease-out;
+}
+.wl-connector-dot {
+  position: absolute; top: 50%; left: 0; width: 9px; height: 9px;
+  margin-top: -4.5px; border-radius: 50%; background: var(--wl-berry);
+  opacity: 0;
+}
+.wl-connector-current .wl-connector-dot {
+  opacity: 1; animation: wl-travel 1.1s ease-out forwards;
+}
+@keyframes wl-trace {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+@keyframes wl-travel {
+  from { left: 0; }
+  to { left: calc(100% - 9px); }
+}
+.wl-connector-arrow { font-size: 1rem; line-height: 1; }
+.wl-connector-traced .wl-connector-arrow,
+.wl-connector-current .wl-connector-arrow { color: var(--wl-leaf); }
+.wl-connector-label {
+  font-size: 0.72rem; font-weight: 600; text-align: center; line-height: 1.25;
+}
+.wl-connector-traced .wl-connector-label,
+.wl-connector-current .wl-connector-label { color: var(--wl-ink); }
+.wl-loop-back { flex-basis: 100%; display: flex; justify-content: center; }
+.wl-loop-back .wl-connector { min-width: min(420px, 90%); }
+.wl-diagram-reduced .wl-connector-current .wl-connector-line,
+.wl-diagram-reduced .wl-connector-current .wl-connector-dot {
+  animation: none;
+}
 .wl-diagram-caption { margin-top: 8px; }
 .wl-quiz-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
 .wl-tiers { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
@@ -99,3 +187,10 @@
 .wl-para-active { border-left-color: var(--wl-leaf); background: rgba(227, 242, 223, 0.6); border-radius: 0 10px 10px 0; }
 .wl-word-active { background: var(--wl-sun); border-radius: 4px; }
 .wl-read-from { min-height: 44px; font-size: 0.9rem; }
+
+.wl-pictures { display: grid; gap: 14px; margin: 12px 0; }
+.wl-picture { margin: 0; }
+.wl-picture img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 16px; border: 2px solid var(--wl-leaf); }
+.wl-picture figcaption { margin-top: 6px; }
+.wl-picture-source { font-size: 0.85em; }
+.wl-picture-paused { border: 2px dashed var(--wl-leaf); border-radius: 16px; padding: 18px; max-width: 640px; }

@@ -1,34 +1,66 @@
 /**
  * Wildlife flow diagram — one data-driven, learner-controlled
- * cause-and-effect chain per topic. Reveal one step at a
- * time; Previous / Next / Play / Pause / Replay; stops at
+ * workflow per topic, traced stage by stage: warm stage cards
+ * joined by directional, labelled connectors, the traced path
+ * drawing itself as each step lands, and a return connector
+ * closing the loop on cyclic topics (food webs, populations,
+ * migration, management). Plain markup and CSS — no diagram
+ * library. Previous / Next / Play / Pause / Replay; stops at
  * the final step; never autoplays. Reduced motion shows the
  * same steps statically with manual stepping. A polite live
  * region announces each step; a text equivalent lists the
  * whole chain. Colour never carries meaning alone: the
- * active step is also labelled and outlined.
+ * current stage is labelled "now", finished stages carry a
+ * tick, and every connector keeps its words.
+ *
+ * Narration sync is optional: pass `narrationParagraph` (the
+ * paragraph currently being read) with `stepNarrationParagraphs`
+ * (which paragraph each step follows, parallel to
+ * workflow.steps) and the diagram jumps to that paragraph's
+ * first step. Without them it is purely learner-controlled.
  */
 import { useEffect, useRef, useState } from "react";
-import type { DiagramStep } from "../lesson-prose.ts";
+import {
+  workflowIsCyclic,
+  type WildlifeWorkflowDiagram,
+  type WildlifeWorkflowStep,
+} from "./diagram-steps.ts";
 
-const NODE_ICONS: Record<string, string> = {
-  sun: "☀️", plants: "🌿", water: "💧", shelter: "🪵", space: "🌾",
-  trail: "🐾", prints: "🐾", pellets: "•", rub: "🌳", bird: "🐦",
-  marks: "🔎", key: "🗝️", mice: "🐭", owls: "🦉", decomposers: "🍄",
-  deer: "🦌", food: "🌿", seasons: "🍂", north: "🧭", stopover: "🪶",
-  south: "🌴", road: "🛣️", corridor: "🌉", map: "🗺️", habitat: "🏞️",
-  buffer: "🌱", watch: "👀", loop: "🔁",
-};
+const STAGE_ICONS: [string, string][] = [
+  ["sun", "☀️"], ["plant", "🌿"], ["food", "🌿"], ["water", "💧"],
+  ["shelter", "🪵"], ["space", "🌾"], ["habitat", "🏞️"], ["rain", "🌧️"],
+  ["mud", "🐾"], ["print", "🐾"], ["sign", "🔎"], ["visitor", "🦝"],
+  ["leave", "🍃"], ["animal", "🐦"], ["mark", "🔎"], ["key", "🗝️"],
+  ["choose", "🔀"], ["pair", "🔀"], ["name", "🏷️"], ["mice", "🐭"],
+  ["owl", "🦉"], ["decomposer", "🍄"], ["population", "🦌"],
+  ["growth", "📈"], ["season", "🍂"], ["capacity", "⚖️"],
+  ["breeding", "🪺"], ["stopover", "🪶"], ["wintering", "🌴"],
+  ["road", "🛣️"], ["corridor", "🌉"], ["inventory", "🗺️"],
+  ["protect", "🛡️"], ["restore", "🌱"], ["monitor", "👀"],
+  ["adapt", "🔁"],
+];
+
+function iconFor(stage: string): string {
+  const lower = stage.toLowerCase();
+  return STAGE_ICONS.find(([word]) => lower.includes(word))?.[1] ?? "🌿";
+}
 
 export function FlowDiagram({
-  steps,
+  workflow,
   reduced,
   title,
+  narrationParagraph,
+  stepNarrationParagraphs,
 }: {
-  steps: DiagramStep[];
+  workflow: WildlifeWorkflowDiagram;
   reduced: boolean;
   title: string;
+  narrationParagraph?: string;
+  stepNarrationParagraphs?: readonly string[];
 }) {
+  const { steps } = workflow;
+  const cyclic = workflowIsCyclic(workflow);
+  const stages = [...new Set(steps.flatMap((s) => [s.from, s.to]))];
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const timer = useRef<number | null>(null);
@@ -36,7 +68,17 @@ export function FlowDiagram({
   useEffect(() => {
     setStep(0);
     setPlaying(false);
-  }, [steps]);
+  }, [workflow]);
+
+  // Optional narration sync: follow the paragraph being read.
+  useEffect(() => {
+    if (!narrationParagraph || !stepNarrationParagraphs) return;
+    const index = stepNarrationParagraphs.indexOf(narrationParagraph);
+    if (index >= 0) {
+      setPlaying(false);
+      setStep(index);
+    }
+  }, [narrationParagraph, stepNarrationParagraphs]);
 
   useEffect(() => {
     if (!playing || reduced) return;
@@ -55,27 +97,69 @@ export function FlowDiagram({
   }, [playing, reduced, steps.length]);
 
   const current = steps[step]!;
-  const allNodes = [...new Set(steps.flatMap((s) => s.nodes))];
+  const connectorClass = (edgeIndex: number) =>
+    edgeIndex === step
+      ? "wl-connector wl-connector-current"
+      : edgeIndex < step
+        ? "wl-connector wl-connector-traced"
+        : "wl-connector";
+  const stageClass = (stage: string, index: number) =>
+    stage === current.to
+      ? "wl-stage wl-stage-now"
+      : index <= step
+        ? "wl-stage wl-stage-done"
+        : "wl-stage";
+
+  const connector = (edge: WildlifeWorkflowStep, edgeIndex: number, back = false) => (
+    <span key={`edge-${edgeIndex}`} className={connectorClass(edgeIndex)}>
+      <span className="wl-connector-line" aria-hidden="true">
+        <span className="wl-connector-dot" />
+      </span>
+      <span className="wl-connector-arrow" aria-hidden="true">
+        {back ? "↩" : "➜"}
+      </span>
+      <span className="wl-connector-label">
+        {back ? `${edge.label} — back to ${edge.to}` : edge.label}
+      </span>
+    </span>
+  );
 
   return (
-    <figure className="wl-diagram" aria-label={title}>
+    <figure
+      className={reduced ? "wl-diagram wl-diagram-reduced" : "wl-diagram"}
+      aria-label={`${title}: ${workflow.title}`}
+    >
       <div className="wl-diagram-scene" aria-hidden="true">
-        {allNodes.map((node) => {
-          const active = current.nodes.includes(node);
+        {stages.map((stage, i) => {
+          const cls = stageClass(stage, i);
           return (
-            <span
-              key={node}
-              className={active ? "wl-node wl-node-active" : "wl-node"}
-            >
-              <span className="wl-node-icon">{NODE_ICONS[node] ?? "🌿"}</span>
-              <span className="wl-node-label">{node.replace(/-/g, " ")}</span>
+            <span key={stage} className="wl-stage-wrap">
+              <span className={cls}>
+                <span className="wl-node-icon">{iconFor(stage)}</span>
+                <span className="wl-node-label">{stage}</span>
+                <span className="wl-stage-badge">
+                  {cls.includes("now") ? "● now" : i <= step ? "✓" : `${i + 1}`}
+                </span>
+              </span>
+              {i < stages.length - 1 && connector(steps[i]!, i)}
             </span>
           );
         })}
+        {cyclic && (
+          <span className="wl-loop-back">
+            {connector(steps.at(-1)!, steps.length - 1, true)}
+          </span>
+        )}
       </div>
       <figcaption className="wl-diagram-caption" aria-live="polite">
-        Step {step + 1} of {steps.length}: <strong>{current.title}.</strong>{" "}
-        {current.caption}
+        Step {step + 1} of {steps.length}:{" "}
+        <strong>
+          {current.from} ➜ {current.to} ({current.label}).
+        </strong>{" "}
+        {current.explanation}
+        {cyclic && step === steps.length - 1
+          ? " The loop closes — it starts again."
+          : ""}
       </figcaption>
       <div className="wl-controls" role="group" aria-label="Diagram controls">
         <button
@@ -114,10 +198,14 @@ export function FlowDiagram({
         <ol>
           {steps.map((s, i) => (
             <li key={i}>
-              <strong>{s.title}.</strong> {s.caption}
+              <strong>
+                {s.from} ➜ {s.to} ({s.label}).
+              </strong>{" "}
+              {s.explanation}
             </li>
           ))}
         </ol>
+        {cyclic && <p>The last step loops back to {steps.at(-1)!.to}.</p>}
       </details>
     </figure>
   );

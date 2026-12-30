@@ -2,7 +2,7 @@
  "voice": "am_michael",
  "accent": "en-US",
  "narrator": "natural-tone US male narrator (voiceover; characters mouths closed)",
- "timingNote": "Word timings measured from the approved Kokoro audio by forced alignment (word-level timestamps from the audio signal, sequence-matched to the transcript; all 801 spoken words measured, 0 interpolated: compounds the aligner split, such as Hand-like and sky-roads, carry the union of their measured sub-token spans, and reconnect/it. is split at the boundary measured by prompted segment alignment). The 13 em-dash tokens are punctuation, not spoken words: each carries the pause measured from the waveform between its neighbours (longest run of 10 ms frames below -45 dBFS; zero-width where speech is continuous). Audio was not re-recorded. Sentence spans are the first/last word spans. Migration re-recorded 2026-12-29 with Kokoro af_heart (female casting match): sentence spans exact from synthesis assembly; word spans distributed by word length within each measured sentence span.",
+ "timingNote": "Word timings measured from the approved Kokoro audio by forced alignment (word-level timestamps from the audio signal, sequence-matched to the transcript; all 801 spoken words measured, 0 interpolated: compounds the aligner split, such as Hand-like and sky-roads, carry the union of their measured sub-token spans, and reconnect/it. is split at the boundary measured by prompted segment alignment). The 13 em-dash tokens are punctuation, not spoken words: each carries the pause measured from the waveform between its neighbours (longest run of 10 ms frames below -45 dBFS; zero-width where speech is continuous). Sentence spans are the first/last word spans. Migration audio was re-recorded 2026-12-29 with Kokoro af_heart (female casting match, sentence spans exact from synthesis assembly); its word spans were force-aligned 2026-12-30 against that existing recording (prompted per-sentence alignment within the exact sentence spans, sequence-matched to the transcript; sky-roads carries the union of its split sub-token spans; its two em-dash tokens carry the waveform pause between their neighbours). No other topic was re-recorded for timing.",
  "films": [
   {
    "slug": "wildlife-lesson-habitat",
@@ -3191,57 +3191,57 @@
       {
        "text": "Twice",
        "start": 0.0,
-       "end": 0.347
+       "end": 0.16
       },
       {
        "text": "a",
-       "start": 0.347,
-       "end": 0.416
+       "start": 0.16,
+       "end": 0.36
       },
       {
        "text": "year,",
-       "start": 0.416,
-       "end": 0.693
+       "start": 0.36,
+       "end": 0.56
       },
       {
        "text": "the",
-       "start": 0.693,
-       "end": 0.901
+       "start": 0.82,
+       "end": 0.92
       },
       {
        "text": "sky",
-       "start": 0.901,
-       "end": 1.109
+       "start": 0.92,
+       "end": 1.1
       },
       {
        "text": "becomes",
-       "start": 1.109,
-       "end": 1.595
+       "start": 1.1,
+       "end": 1.44
       },
       {
        "text": "a",
-       "start": 1.595,
-       "end": 1.664
+       "start": 1.44,
+       "end": 1.6
       },
       {
        "text": "highway",
-       "start": 1.664,
-       "end": 2.149
+       "start": 1.6,
+       "end": 1.8
       },
       {
        "text": "with",
-       "start": 2.149,
-       "end": 2.427
+       "start": 1.8,
+       "end": 2.16
       },
       {
        "text": "rest",
-       "start": 2.427,
-       "end": 2.704
+       "start": 2.16,
+       "end": 2.32
       },
       {
        "text": "stops.",
-       "start": 2.704,
-       "end": 3.051
+       "start": 2.32,
+       "end": 2.68
       }
      ]
     },
@@ -3256,73 +3256,73 @@
      "words": [
       {
        "text": "At",
-       "start": 7.479,
-       "end": 7.632
+       "start": 7.48,
+       "end": 7.6
       },
       {
        "text": "dawn",
-       "start": 7.632,
-       "end": 7.937
+       "start": 7.6,
+       "end": 7.82
       },
       {
        "text": "the",
-       "start": 7.937,
-       "end": 8.166
+       "start": 7.82,
+       "end": 8.16
       },
       {
        "text": "marsh",
-       "start": 8.166,
-       "end": 8.549
+       "start": 8.16,
+       "end": 8.4
       },
       {
        "text": "empties",
-       "start": 8.549,
-       "end": 9.083
+       "start": 8.4,
+       "end": 8.94
       },
       {
        "text": "upward:",
-       "start": 9.083,
-       "end": 9.542
+       "start": 8.94,
+       "end": 9.14
       },
       {
        "text": "hundreds",
-       "start": 9.542,
-       "end": 10.153
+       "start": 9.84,
+       "end": 10.1
       },
       {
        "text": "of",
-       "start": 10.153,
-       "end": 10.306
+       "start": 10.1,
+       "end": 10.34
       },
       {
        "text": "birds",
-       "start": 10.306,
-       "end": 10.688
+       "start": 10.34,
+       "end": 10.6
       },
       {
        "text": "bound",
-       "start": 10.688,
-       "end": 11.07
+       "start": 10.6,
+       "end": 11.02
       },
       {
        "text": "along",
-       "start": 11.07,
-       "end": 11.452
+       "start": 11.02,
+       "end": 11.4
       },
       {
        "text": "an",
-       "start": 11.452,
-       "end": 11.605
+       "start": 11.4,
+       "end": 11.6
       },
       {
        "text": "ancient",
-       "start": 11.605,
-       "end": 12.14
+       "start": 11.6,
+       "end": 11.8
       },
       {
        "text": "flyway.",
-       "start": 12.14,
-       "end": 12.599
+       "start": 11.8,
+       "end": 12.4
       }
      ]
     },
@@ -3332,93 +3332,93 @@
      "words": [
       {
        "text": "They",
-       "start": 13.313,
-       "end": 13.593
+       "start": 13.31,
+       "end": 13.45
       },
       {
        "text": "will",
-       "start": 13.593,
-       "end": 13.874
+       "start": 13.45,
+       "end": 13.55
       },
       {
        "text": "rest",
-       "start": 13.874,
-       "end": 14.154
+       "start": 13.55,
+       "end": 13.79
       },
       {
        "text": "at",
-       "start": 14.154,
-       "end": 14.295
+       "start": 13.79,
+       "end": 14.03
       },
       {
        "text": "wetlands",
-       "start": 14.295,
-       "end": 14.856
+       "start": 14.03,
+       "end": 14.21
       },
       {
        "text": "strung",
-       "start": 14.856,
-       "end": 15.276
+       "start": 14.21,
+       "end": 14.83
       },
       {
        "text": "like",
-       "start": 15.276,
-       "end": 15.557
+       "start": 14.83,
+       "end": 15.01
       },
       {
        "text": "beads,",
-       "start": 15.557,
-       "end": 15.908
+       "start": 15.01,
+       "end": 15.33
       },
       {
        "text": "breed",
-       "start": 15.908,
-       "end": 16.258
+       "start": 15.95,
+       "end": 16.13
       },
       {
        "text": "in",
-       "start": 16.258,
-       "end": 16.399
+       "start": 16.13,
+       "end": 16.33
       },
       {
        "text": "the",
-       "start": 16.399,
-       "end": 16.609
+       "start": 16.33,
+       "end": 16.41
       },
       {
        "text": "north,",
-       "start": 16.609,
-       "end": 16.96
+       "start": 16.41,
+       "end": 16.65
       },
       {
        "text": "and",
-       "start": 16.96,
-       "end": 17.17
+       "start": 17.07,
+       "end": 17.25
       },
       {
        "text": "return",
-       "start": 17.17,
-       "end": 17.591
+       "start": 17.25,
+       "end": 17.55
       },
       {
        "text": "when",
-       "start": 17.591,
-       "end": 17.871
+       "start": 17.55,
+       "end": 17.83
       },
       {
        "text": "the",
-       "start": 17.871,
-       "end": 18.082
+       "start": 17.83,
+       "end": 17.93
       },
       {
        "text": "light",
-       "start": 18.082,
-       "end": 18.432
+       "start": 17.93,
+       "end": 18.11
       },
       {
        "text": "changes.",
-       "start": 18.432,
-       "end": 18.923
+       "start": 18.11,
+       "end": 18.51
       }
      ]
     },
@@ -3428,113 +3428,113 @@
      "words": [
       {
        "text": "North",
-       "start": 19.637,
-       "end": 20.028
+       "start": 19.64,
+       "end": 19.8
       },
       {
        "text": "America",
-       "start": 20.028,
-       "end": 20.574
+       "start": 19.8,
+       "end": 20.08
       },
       {
        "text": "has",
-       "start": 20.574,
-       "end": 20.809
+       "start": 20.08,
+       "end": 20.54
       },
       {
        "text": "four",
-       "start": 20.809,
-       "end": 21.121
+       "start": 20.54,
+       "end": 20.8
       },
       {
        "text": "great",
-       "start": 21.121,
-       "end": 21.512
+       "start": 20.8,
+       "end": 21.12
       },
       {
        "text": "flyways",
-       "start": 21.512,
-       "end": 22.058
+       "start": 21.12,
+       "end": 21.62
       },
       {
        "text": "\u2014",
-       "start": 22.058,
-       "end": 22.136
+       "start": 21.87,
+       "end": 22.14
       },
       {
        "text": "the",
-       "start": 22.136,
-       "end": 22.371
+       "start": 22.14,
+       "end": 22.36
       },
       {
        "text": "Atlantic,",
-       "start": 22.371,
-       "end": 22.995
+       "start": 22.36,
+       "end": 22.74
       },
       {
        "text": "Mississippi,",
-       "start": 22.995,
-       "end": 23.854
+       "start": 23.12,
+       "end": 23.56
       },
       {
        "text": "Central",
-       "start": 23.854,
-       "end": 24.401
+       "start": 24.12,
+       "end": 24.4
       },
       {
        "text": "and",
-       "start": 24.401,
-       "end": 24.635
+       "start": 24.4,
+       "end": 24.72
       },
       {
        "text": "Pacific",
-       "start": 24.635,
-       "end": 25.182
+       "start": 24.72,
+       "end": 25.0
       },
       {
        "text": "\u2014",
-       "start": 25.182,
-       "end": 25.26
+       "start": 25.32,
+       "end": 25.58
       },
       {
        "text": "and",
-       "start": 25.26,
-       "end": 25.494
+       "start": 25.58,
+       "end": 25.82
       },
       {
        "text": "each",
-       "start": 25.494,
-       "end": 25.807
+       "start": 25.82,
+       "end": 26.02
       },
       {
        "text": "bird",
-       "start": 25.807,
-       "end": 26.119
+       "start": 26.02,
+       "end": 26.3
       },
       {
        "text": "follows",
-       "start": 26.119,
-       "end": 26.666
+       "start": 26.3,
+       "end": 26.76
       },
       {
        "text": "one",
-       "start": 26.666,
-       "end": 26.9
+       "start": 26.76,
+       "end": 27.02
       },
       {
        "text": "of",
-       "start": 26.9,
-       "end": 27.056
+       "start": 27.02,
+       "end": 27.1
       },
       {
        "text": "these",
-       "start": 27.056,
-       "end": 27.447
+       "start": 27.1,
+       "end": 27.24
       },
       {
        "text": "sky-roads.",
-       "start": 27.447,
-       "end": 28.149
+       "start": 27.24,
+       "end": 27.8
       }
      ]
     },
@@ -3544,58 +3544,58 @@
      "words": [
       {
        "text": "An",
-       "start": 28.863,
-       "end": 29.018
+       "start": 28.86,
+       "end": 28.96
       },
       {
        "text": "old",
-       "start": 29.018,
-       "end": 29.251
+       "start": 28.96,
+       "end": 29.1
       },
       {
        "text": "field",
-       "start": 29.251,
-       "end": 29.639
+       "start": 29.1,
+       "end": 29.38
       },
       {
        "text": "below",
-       "start": 29.639,
-       "end": 30.027
+       "start": 29.38,
+       "end": 29.72
       },
       {
        "text": "slowly",
-       "start": 30.027,
-       "end": 30.492
+       "start": 29.72,
+       "end": 30.22
       },
       {
        "text": "turns",
-       "start": 30.492,
-       "end": 30.88
+       "start": 30.22,
+       "end": 30.56
       },
       {
        "text": "to",
-       "start": 30.88,
-       "end": 31.035
+       "start": 30.56,
+       "end": 30.82
       },
       {
        "text": "forest",
-       "start": 31.035,
-       "end": 31.501
+       "start": 30.82,
+       "end": 31.06
       },
       {
        "text": "as",
-       "start": 31.501,
-       "end": 31.656
+       "start": 31.06,
+       "end": 31.58
       },
       {
        "text": "they",
-       "start": 31.656,
-       "end": 31.966
+       "start": 31.58,
+       "end": 31.7
       },
       {
        "text": "pass.",
-       "start": 31.966,
-       "end": 32.277
+       "start": 31.7,
+       "end": 31.9
       }
      ]
     },
@@ -3605,48 +3605,48 @@
      "words": [
       {
        "text": "Trace",
-       "start": 32.991,
-       "end": 33.363
+       "start": 32.99,
+       "end": 33.17
       },
       {
        "text": "the",
-       "start": 33.363,
-       "end": 33.587
+       "start": 33.17,
+       "end": 33.39
       },
       {
        "text": "journey:",
-       "start": 33.587,
-       "end": 34.108
+       "start": 33.39,
+       "end": 33.69
       },
       {
        "text": "breeding",
-       "start": 34.108,
-       "end": 34.704
+       "start": 34.21,
+       "end": 34.39
       },
       {
        "text": "habitat,",
-       "start": 34.704,
-       "end": 35.225
+       "start": 34.39,
+       "end": 34.85
       },
       {
        "text": "stopover",
-       "start": 35.225,
-       "end": 35.821
+       "start": 35.29,
+       "end": 35.69
       },
       {
        "text": "sites,",
-       "start": 35.821,
-       "end": 36.194
+       "start": 35.69,
+       "end": 35.99
       },
       {
        "text": "wintering",
-       "start": 36.194,
-       "end": 36.864
+       "start": 36.31,
+       "end": 36.63
       },
       {
        "text": "habitat.",
-       "start": 36.864,
-       "end": 37.385
+       "start": 36.63,
+       "end": 36.87
       }
      ]
     },
@@ -3656,68 +3656,68 @@
      "words": [
       {
        "text": "Then",
-       "start": 38.099,
-       "end": 38.366
+       "start": 38.1,
+       "end": 38.28
       },
       {
        "text": "cut",
-       "start": 38.366,
-       "end": 38.567
+       "start": 38.28,
+       "end": 38.52
       },
       {
        "text": "the",
-       "start": 38.567,
-       "end": 38.767
+       "start": 38.52,
+       "end": 38.68
       },
       {
        "text": "chain",
-       "start": 38.767,
-       "end": 39.101
+       "start": 38.68,
+       "end": 38.92
       },
       {
        "text": "with",
-       "start": 39.101,
-       "end": 39.368
+       "start": 38.92,
+       "end": 39.08
       },
       {
        "text": "a",
-       "start": 39.368,
-       "end": 39.435
+       "start": 39.08,
+       "end": 39.16
       },
       {
        "text": "road,",
-       "start": 39.435,
-       "end": 39.702
+       "start": 39.16,
+       "end": 39.42
       },
       {
        "text": "and",
-       "start": 39.702,
-       "end": 39.902
+       "start": 39.92,
+       "end": 40.0
       },
       {
        "text": "mend",
-       "start": 39.902,
-       "end": 40.17
+       "start": 40.0,
+       "end": 40.14
       },
       {
        "text": "it",
-       "start": 40.17,
-       "end": 40.303
+       "start": 40.14,
+       "end": 40.32
       },
       {
        "text": "with",
-       "start": 40.303,
-       "end": 40.57
+       "start": 40.32,
+       "end": 40.4
       },
       {
        "text": "a",
-       "start": 40.57,
-       "end": 40.637
+       "start": 40.4,
+       "end": 40.48
       },
       {
        "text": "corridor.",
-       "start": 40.637,
-       "end": 41.171
+       "start": 40.48,
+       "end": 40.72
       }
      ]
     },
@@ -3732,83 +3732,83 @@
      "words": [
       {
        "text": "Migration",
-       "start": 45.599,
-       "end": 46.297
+       "start": 45.6,
+       "end": 46.08
       },
       {
        "text": "links",
-       "start": 46.297,
-       "end": 46.685
+       "start": 46.08,
+       "end": 46.34
       },
       {
        "text": "breeding,",
-       "start": 46.685,
-       "end": 47.305
+       "start": 46.34,
+       "end": 46.72
       },
       {
        "text": "stopover",
-       "start": 47.305,
-       "end": 47.925
+       "start": 47.22,
+       "end": 47.74
       },
       {
        "text": "and",
-       "start": 47.925,
-       "end": 48.158
+       "start": 47.74,
+       "end": 47.96
       },
       {
        "text": "wintering",
-       "start": 48.158,
-       "end": 48.856
+       "start": 47.96,
+       "end": 48.36
       },
       {
        "text": "habitat",
-       "start": 48.856,
-       "end": 49.399
+       "start": 48.36,
+       "end": 48.56
       },
       {
        "text": "along",
-       "start": 49.399,
-       "end": 49.786
+       "start": 48.56,
+       "end": 49.08
       },
       {
        "text": "the",
-       "start": 49.786,
-       "end": 50.019
+       "start": 49.08,
+       "end": 49.3
       },
       {
        "text": "four",
-       "start": 50.019,
-       "end": 50.329
+       "start": 49.3,
+       "end": 49.44
       },
       {
        "text": "flyways:",
-       "start": 50.329,
-       "end": 50.872
+       "start": 49.44,
+       "end": 49.92
       },
       {
        "text": "Atlantic,",
-       "start": 50.872,
-       "end": 51.492
+       "start": 50.6,
+       "end": 50.8
       },
       {
        "text": "Mississippi,",
-       "start": 51.492,
-       "end": 52.345
+       "start": 51.5,
+       "end": 51.82
       },
       {
        "text": "Central",
-       "start": 52.345,
-       "end": 52.888
+       "start": 52.34,
+       "end": 52.66
       },
       {
        "text": "and",
-       "start": 52.888,
-       "end": 53.121
+       "start": 52.66,
+       "end": 52.96
       },
       {
        "text": "Pacific.",
-       "start": 53.121,
-       "end": 53.663
+       "start": 52.96,
+       "end": 53.26
       }
      ]
     },
@@ -3818,38 +3818,38 @@
      "words": [
       {
        "text": "Fragmentation",
-       "start": 54.377,
-       "end": 55.316
+       "start": 54.38,
+       "end": 54.92
       },
       {
        "text": "breaks",
-       "start": 55.316,
-       "end": 55.749
+       "start": 54.92,
+       "end": 55.44
       },
       {
        "text": "the",
-       "start": 55.749,
-       "end": 55.965
+       "start": 55.44,
+       "end": 55.7
       },
       {
        "text": "chain;",
-       "start": 55.965,
-       "end": 56.326
+       "start": 55.7,
+       "end": 55.96
       },
       {
        "text": "corridors",
-       "start": 56.326,
-       "end": 56.975
+       "start": 56.4,
+       "end": 56.76
       },
       {
        "text": "reconnect",
-       "start": 56.975,
-       "end": 57.625
+       "start": 56.76,
+       "end": 57.26
       },
       {
        "text": "it.",
-       "start": 57.625,
-       "end": 57.769
+       "start": 57.26,
+       "end": 57.62
       }
      ]
     },
@@ -3859,33 +3859,33 @@
      "words": [
       {
        "text": "Succession",
-       "start": 58.483,
-       "end": 59.184
+       "start": 58.48,
+       "end": 59.0
       },
       {
        "text": "slowly",
-       "start": 59.184,
-       "end": 59.604
+       "start": 59.0,
+       "end": 59.42
       },
       {
        "text": "remakes",
-       "start": 59.604,
-       "end": 60.094
+       "start": 59.42,
+       "end": 59.86
       },
       {
        "text": "habitat",
-       "start": 60.094,
-       "end": 60.584
+       "start": 59.86,
+       "end": 60.16
       },
       {
        "text": "over",
-       "start": 60.584,
-       "end": 60.864
+       "start": 60.16,
+       "end": 60.62
       },
       {
        "text": "years.",
-       "start": 60.864,
-       "end": 61.214
+       "start": 60.62,
+       "end": 60.88
       }
      ]
     }

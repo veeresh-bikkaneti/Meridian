@@ -1,13 +1,13 @@
 /**
- * Wildlife animated-diagram step data, prepared for the one
- * shared data-driven diagram component (built by the Chrome
- * seat on #975). This module adds no dependency and no second
- * component: it only describes, per topic, each step's order,
- * label, text equivalent, motion and the narration paragraph
- * the step follows. Labels, nodes and text equivalents derive
- * from the verified lesson prose, so step order and wording
- * stay in one place; the current FlowDiagram keeps rendering
- * until the shared component lands and its shape is matched.
+ * Wildlife animated-diagram step data. Two views of the same
+ * chains: WILDLIFE_WORKFLOW_DIAGRAMS in the shared workflow
+ * shape ({ id, title, steps: [{ from, to, label, explanation }] })
+ * that FlowDiagram traces stage by stage, and
+ * WILDLIFE_DIAGRAM_STEPS carrying each step's order, label,
+ * nodes, text equivalent, motion and the narration paragraph
+ * the step follows, derived from the verified lesson prose so
+ * order and wording stay in one place. No third-party diagram
+ * dependency: plain data, traced with markup and CSS.
  */
 import { WILDLIFE_LESSON_PROSE } from "../lesson-prose.ts";
 
@@ -96,6 +96,132 @@ const DIRECTION: Record<string, StepDirection[]> = {
     { motion: "A loop arrow circles inventory, action and monitoring as the plan adjusts.", narrationParagraph: "Recap" },
   ],
 };
+
+/**
+ * Workflow shape shared with the Chrome seat's diagram work:
+ * one diagram per topic, steps as directed edges between named
+ * stages. `from`/`to` are stage names, `label` is the words on
+ * the connector, `explanation` is the step's text equivalent.
+ * Cyclic topics close the loop with a final edge back to an
+ * earlier stage; linear topics simply end. No third-party
+ * diagram library is involved — FlowDiagram traces this data
+ * with plain markup and CSS.
+ */
+export interface WildlifeWorkflowStep {
+  from: string;
+  to: string;
+  label: string;
+  explanation: string;
+}
+
+export interface WildlifeWorkflowDiagram {
+  id: string;
+  title: string;
+  steps: WildlifeWorkflowStep[];
+}
+
+const edge = (
+  from: string,
+  to: string,
+  label: string,
+  explanation: string,
+): WildlifeWorkflowStep => ({ from, to, label, explanation });
+
+export const WILDLIFE_WORKFLOW_DIAGRAMS: Record<
+  string,
+  WildlifeWorkflowDiagram
+> = {
+  "wildlife-lesson-habitat": {
+    id: "wildlife-lesson-habitat",
+    title: "How four needs make a habitat",
+    steps: [
+      edge("Sun and plants", "Food", "plants grow", "Sunlight grows plants, and plants are food and shelter."),
+      edge("Food", "Water", "drink nearby", "A creek or pond gives drinking water and a home for water animals."),
+      edge("Water", "Shelter", "hide close by", "Brush, reeds and burrows keep animals safe from weather and hunters."),
+      edge("Shelter", "Space", "room to roam", "Room to move lets animals find food and mates without crowding."),
+      edge("Space", "Habitat", "all four together", "Food, water, shelter and space close together make a habitat."),
+    ],
+  },
+  "wildlife-lesson-signs": {
+    id: "wildlife-lesson-signs",
+    title: "Reading the night's diary",
+    steps: [
+      edge("Rain", "Soft mud", "softens the trail", "Wet mud and dust record footprints clearly."),
+      edge("Soft mud", "Prints", "stamps appear", "Shape, size and pattern of prints hint at the maker."),
+      edge("Prints", "More sign", "look nearby", "Pellets, rubs and feeding sign add a second clue."),
+      edge("More sign", "Name the visitor", "clues together", "Together the clues name who passed, without seeing it."),
+      edge("Name the visitor", "Leave it as found", "look, don't touch", "Look, photograph, and leave sign and animals undisturbed."),
+    ],
+  },
+  "wildlife-lesson-id": {
+    id: "wildlife-lesson-id",
+    title: "From mystery to name",
+    steps: [
+      edge("Notice the animal", "Field marks", "watch quietly", "Note size, shape and colour before it moves."),
+      edge("Field marks", "Open the key", "list the clues", "Beak, feet, wings and patterns are clues."),
+      edge("Open the key", "Choose a side", "two opposite choices", "A dichotomous key offers two opposite choices at each step."),
+      edge("Choose a side", "Next pair", "follow your answer", "Each answer sends you to the next pair of choices — repeat until one name is left."),
+      edge("Next pair", "One name remains", "the key narrows", "The key ends with a single species name."),
+    ],
+  },
+  "wildlife-lesson-food-webs": {
+    id: "wildlife-lesson-food-webs",
+    title: "Energy on the move",
+    steps: [
+      edge("Sunlight", "Plants", "feeds growth", "Plants capture sunlight and grow."),
+      edge("Plants", "Mice", "seeds are eaten", "Energy moves from food to consumer: plants to mice."),
+      edge("Mice", "Owls", "hunted at dusk", "Mice pass energy on to owls."),
+      edge("Owls", "Decomposers", "dead material falls", "Fungi and bacteria break down dead material into soil nutrients."),
+      edge("Decomposers", "Plants", "nutrients return", "Recycled nutrients feed new plants, closing the loop. Remove owls and mice rise, then plants feel the pressure — a cascade."),
+    ],
+  },
+  "wildlife-lesson-populations": {
+    id: "wildlife-lesson-populations",
+    title: "Growth meets its limit",
+    steps: [
+      edge("Population grows", "Food runs short", "numbers climb", "With plenty of food, numbers climb."),
+      edge("Food runs short", "Growth slows", "a limit bites", "Winter browse runs short — a limiting factor bites."),
+      edge("Growth slows", "Seasons shift", "fewer young survive", "Fewer young survive; growth slows or reverses."),
+      edge("Seasons shift", "Capacity moves", "kind year, hard winter", "A kind year raises carrying capacity; a hard winter lowers it."),
+      edge("Capacity moves", "Population grows", "balance, not a fixed number", "Carrying capacity moves with resources and season, so numbers rise and fall with it."),
+    ],
+  },
+  "wildlife-lesson-migration": {
+    id: "wildlife-lesson-migration",
+    title: "The sky highway, mended",
+    steps: [
+      edge("Breeding habitat", "Stopover wetlands", "fly the flyway", "Birds raise young where summer food is rich, then travel."),
+      edge("Stopover wetlands", "Wintering habitat", "rest and refuel", "Travellers rest and refuel at wetlands along the flyway."),
+      edge("Wintering habitat", "A road splits habitat", "the chain breaks", "Mild wintering grounds carry birds through the cold — but fragmentation cuts safe routes and stopovers."),
+      edge("A road splits habitat", "A corridor reconnects", "mend the gap", "A connected strip restores safe passage."),
+      edge("A corridor reconnects", "Breeding habitat", "spring return", "With the chain whole, birds return north to breed."),
+    ],
+  },
+  "wildlife-lesson-management": {
+    id: "wildlife-lesson-management",
+    title: "The manager's loop",
+    steps: [
+      edge("Inventory the land", "Protect the best", "walk and map first", "Walk and map existing habitat before changing anything."),
+      edge("Protect the best", "Restore what's missing", "keep good habitat standing", "Good habitat is cheapest to save."),
+      edge("Restore what's missing", "Monitor the results", "plant and reconnect", "Plant buffers and reconnect missing pieces."),
+      edge("Monitor the results", "Adapt the plan", "check who returns", "Repeated checks show whether wildlife responds."),
+      edge("Adapt the plan", "Inventory the land", "adjust from evidence", "Adjust actions from evidence — adaptive management — then walk the land again."),
+    ],
+  },
+};
+
+/**
+ * True when the final edge closes back to an earlier stage.
+ * Usually the first stage; food webs close to Plants, with
+ * Sunlight as the outside input feeding the loop.
+ */
+export function workflowIsCyclic(diagram: WildlifeWorkflowDiagram): boolean {
+  const last = diagram.steps.at(-1);
+  if (!last) return false;
+  return diagram.steps
+    .slice(0, -1)
+    .some((step) => step.from === last.to || step.to === last.to);
+}
 
 export const WILDLIFE_DIAGRAM_STEPS: Record<string, WildlifeDiagramStep[]> =
   Object.fromEntries(
