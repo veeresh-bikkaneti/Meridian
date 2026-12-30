@@ -110,16 +110,20 @@ export function ProductTop() {
   const circumference = 2 * Math.PI * 54;
   const milestones = [...c.worksToday].sort((a, b) =>
     (a.issue.closedAt ?? "").localeCompare(b.issue.closedAt ?? ""));
+  const checking = c.partition.resolved + c.partition.qa;
+  const tiles: [string, number][] = [
+    ["Finished", c.delivered], ["Being built", c.inProgress.length],
+    ["Being checked", checking], ["Not started", c.partition.fresh],
+  ];
+  const seg = (n: number) => `${c.total ? (n / c.total) * 100 : 0}%`;
   return (
     <section className="ob" aria-label="How the project is going">
-      <h2>How the project is going</h2>
-      {mode === "snapshot" && snap ? (
-        <p className="ob-fresh" role="note">
-          Showing the last saved list, from {day(snap.fetchedAt)} — the live check
-          could not be completed just now, so newer work may be missing.
-        </p>
-      ) : null}
-      {note && mode !== "snapshot" ? <p className="ob-fresh" role="note">{note}</p> : null}
+      <div className="ob-headrow">
+        <h2>How the project is going</h2>
+        {mode === "snapshot" && snap ? (
+          <p className="ob-fresh" role="note">Saved list · {day(snap.fetchedAt)} · live check pending</p>
+        ) : note ? <p className="ob-fresh" role="note">{note}</p> : null}
+      </div>
       <div className="ob-hero">
         {c.percent !== null ? (
           <svg className="ob-donut" viewBox="0 0 128 128" role="img"
@@ -132,75 +136,75 @@ export function ProductTop() {
             <text x="64" y="82" textAnchor="middle" className="ob-pct-sub">delivered</text>
           </svg>
         ) : null}
-        <div>
-          <p><strong>{c.percent !== null ? `${c.percent}% of the way there. ` : ""}
-            {c.delivered} of {c.total} delivered.</strong>{" "}
-            That counts every planned piece of work on the list, finished or not —
-            when new work is added, the total grows and the percent can go down.
-            Smaller steps inside the work: {c.tasksDone} of {c.tasksTotal} done.</p>
-          <div className="ob-bar" role="progressbar" aria-label="Delivered"
-            aria-valuenow={c.percent ?? 0} aria-valuemin={0} aria-valuemax={100}>
-            <i style={{ width: `${c.percent ?? 0}%` }} />
-          </div>
-          <ul className="ob-counts">
-            <li>✓ Finished <strong>{c.delivered}</strong></li>
-            <li>▲ Being built now <strong>{c.inProgress.length}</strong></li>
-            <li>◆ Built, being checked <strong>{c.partition.resolved + c.partition.qa}</strong></li>
-            <li>● Not started yet <strong>{c.partition.fresh}</strong></li>
-            <li>⛔ {c.blocked === 1 ? "1 thing is stuck" : `${c.blocked} things are stuck`}</li>
+        <div className="ob-hero-main">
+          <p className="ob-hero-line"><strong>{c.delivered} of {c.total} delivered</strong>
+            <span>{c.remaining} still open</span></p>
+          <ul className="ob-tiles">
+            {tiles.map(([label, n]) => (
+              <li key={label}><strong>{n}</strong><span>{label}</span></li>
+            ))}
           </ul>
-          {c.builtNotLive > 0 ? (
-            <p>{c.builtNotLive === 1 ? "1 piece is" : `${c.builtNotLive} pieces are`} built
-              but not yet accepted — counted inside the still-open total, not added twice.</p>
+          <div className="ob-segbar" role="img"
+            aria-label={`Finished ${c.delivered}, being built ${c.inProgress.length}, being checked ${checking}, not started ${c.partition.fresh}, of ${c.total}`}>
+            <i className="ob-seg-done" style={{ width: seg(c.delivered) }} />
+            <i className="ob-seg-build" style={{ width: seg(c.inProgress.length) }} />
+            <i className="ob-seg-check" style={{ width: seg(checking) }} />
+            <i className="ob-seg-new" style={{ width: seg(c.partition.fresh) }} />
+          </div>
+          {c.blocked > 0 ? (
+            <p className="ob-stuck">{c.blocked === 1 ? "1 thing is stuck" : `${c.blocked} things are stuck`}
+              {" "}— counted inside the groups above, not added twice.</p>
           ) : null}
+          <details className="ob-how">
+            <summary>How this is counted</summary>
+            <p>Every planned piece of work on the list counts, finished or not — when new
+              work is added, the total grows and the percent can go down. Smaller steps
+              inside the work: {c.tasksDone} of {c.tasksTotal} done.
+              {c.builtNotLive > 0
+                ? ` ${c.builtNotLive} built but not yet accepted, inside the still-open total.`
+                : ""}</p>
+          </details>
         </div>
       </div>
 
-      <h3>Works today</h3>
+      <h3 className="ob-sec">Works today <span>{c.worksToday.length}</span></h3>
       {c.worksToday.length === 0
         ? <p>Nothing is claimed here without proof — no finished work is on the list yet.</p>
         : (
-          <ul className="ob-cards">
+          <ul className="ob-rows">
             {c.worksToday.map((s) => (
-              <li key={s.issue.number} className="ob-card">
-                <div className="ob-card-body">
-                  <strong>{plain(s)}</strong>
-                  <span className="ob-meta">finished {day(s.issue.closedAt)}</span>
-                </div>
+              <li key={s.issue.number}>
+                <strong>{plain(s)}</strong>
+                <span className="ob-meta">finished {day(s.issue.closedAt)}</span>
               </li>
             ))}
           </ul>
         )}
 
-      <h3>Milestones reached</h3>
+      <h3 className="ob-sec">Milestones reached</h3>
       {milestones.length === 0
         ? <p>No milestones reached yet — this fills in as work finishes.</p>
         : (
-          <ul className="ob-cards">
+          <ol className="ob-timeline">
             {milestones.map((s) => (
-              <li key={s.issue.number} className="ob-card">
-                <div className="ob-card-body">
-                  <strong>{day(s.issue.closedAt)}</strong>
-                  <span>{plain(s)}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-
-      <h3>What&rsquo;s next</h3>
-      {c.whatsNextProduct.length === 0
-        ? <p>Nothing is waiting to start right now.</p>
-        : (
-          <ol className="ob-cards">
-            {c.whatsNextProduct.map((s) => (
-              <li key={s.issue.number} className="ob-card">
-                <div className="ob-card-body"><strong>{plain(s)}</strong></div>
+              <li key={s.issue.number}>
+                <time>{day(s.issue.closedAt)}</time><span>{plain(s)}</span>
               </li>
             ))}
           </ol>
         )}
-      <p>The full list of what&rsquo;s coming is below, with every stop on the journey.</p>
+
+      <h3 className="ob-sec">What&rsquo;s next <span>{c.whatsNextProduct.length}</span></h3>
+      {c.whatsNextProduct.length === 0
+        ? <p>Nothing is waiting to start right now.</p>
+        : (
+          <ol className="ob-rows ob-next">
+            {c.whatsNextProduct.map((s) => (
+              <li key={s.issue.number}><strong>{plain(s)}</strong></li>
+            ))}
+          </ol>
+        )}
+      <p className="ob-meta">The full list of what&rsquo;s coming is below, with every stop on the journey.</p>
     </section>
   );
 }
@@ -219,7 +223,7 @@ export function ProductBottom() {
   ];
   return (
     <section className="ob" aria-label="Where this is heading">
-      <h3>Where this is heading</h3>
+      <h3 className="ob-sec">Where this is heading</h3>
       <p>Ready for learners when:</p>
       <ul>
         <li>Every subject is playable in each age band</li>
@@ -227,7 +231,7 @@ export function ProductBottom() {
         <li>The accessibility pass is done</li>
         <li>Lesson media is complete</li>
       </ul>
-      <h3>What is still open</h3>
+      <h3 className="ob-sec">What is still open</h3>
       <p>{c.remaining} of {c.total} still open. The parts below add up to the whole list:</p>
       <table className="ob-table">
         <caption>Work by where it stands</caption>

@@ -327,9 +327,10 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
     <div className="lb">
       <div className="lb-head">
         <h1>Stories board</h1>
-        <p className="lb-sub">Epic grandfather → Story child card → Task/test sub-card. Seats are agent roles that
-          self-claim available tasks; a seat is assignee + filter only, never a swimlane. Backlog starts
-          collapsed — expand one level at a time.</p>
+        <details className="lb-how"><summary>How this board works</summary>
+          <p className="lb-sub">Epic grandfather → Story child card → Task/test sub-card. Seats are agent roles that
+            self-claim available tasks; a seat is assignee + filter only, never a swimlane. Backlog starts
+            collapsed — expand one level at a time.</p></details>
         <div className="lb-tablist" role="tablist" aria-label="Board views" onKeyDown={onTabKey}>
           {TABS.map((t, i) => (
             <button key={t} className="lb-tab" role="tab" id={`lb-tab-${i}`} aria-controls={`lb-panel-${i}`}
@@ -345,7 +346,7 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
         <span>{known ? `${dash.closed}/${dash.total} stories delivered · ${dash.remaining} remaining` : "UNKNOWN delivered/remaining"}</span>
         <span>Claim pool {known ? pool.avail.length : "UNKNOWN"} available · {known ? pool.doing.length : "UNKNOWN"} doing · {known ? pool.blocked.length : "UNKNOWN"} blocked</span>
         <span>Open PRs {openPulls ?? "UNKNOWN"}</span>
-        <span>{known && snap
+        <span className="lb-proof">{known && snap
           ? `query proof: ${snap.issues.length} issues · ${snap.pulls.length} PRs · enriched ${snap.enriched ?? "UNKNOWN"}${snap.enrichCap ? `/${snap.enrichCap} cap` : ""} · fetched ${snap.fetchedAt}`
           : "query proof: UNKNOWN"}</span>
       </section>
@@ -379,6 +380,7 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
           <label className="lb-search">Search <input value={query} onChange={(e) => setQuery(e.target.value)}
             placeholder="# or title" /></label>
         </div>
+        <details className="lb-filters"><summary>More filters — epic, kind, priority</summary>
         <div className="lb-toolrow" role="group" aria-label="Filter by epic">
           <span className="lb-toollabel">Epic</span>
           {[["All", allStories.length] as [string, number], ...epics].map(([k, n]) => (
@@ -405,6 +407,7 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
         <p className="lb-note">One seat control: it filters the board (parents stay visible) and names who claims
           in the claim queue. Durable claim = <code>doing</code> + <code>agent: &lt;seat&gt;</code> labels on
           GitHub; claiming on this page is a preview only and evaporates on reload.</p>
+        </details>
       </section>
 
       <section role="tabpanel" id="lb-panel-0" aria-labelledby="lb-tab-0" hidden={tab !== 0}>
@@ -415,7 +418,6 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
             <button type="button" className="lb-chip" onClick={() => expandTo(1)}>Stories</button>
             <button type="button" className="lb-chip" onClick={() => expandTo(2)}>Tasks</button>
             <button type="button" className="lb-chip" onClick={() => expandTo(0)}>Collapse all</button>
-            <span className="lb-note">{stories.length} of {allStories.length} stories shown</span>
           </div>
           {groups.map((g) => {
             const r = rollup(g.stories);

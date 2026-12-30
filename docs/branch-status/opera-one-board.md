@@ -14,3 +14,10 @@ plain overlay count-neutral, snapshot refreshed. Envirothon
 tickets untouched; unmatched FW-11/TD-25 list posted for Veeresh
 create-or-retire (comment 8226453163), Tech says that work isn't
 counted. Draft; no merge.
+
+Layout cure 2026-12-30 (owner verdict: still messy): one hero card
+(donut + 7/26 + four stat tiles + segmented bar, methodology behind
+"How this is counted"), compact Works/What's-next grids, milestone
+timeline rows, segmented Product/Tech switch; Tech filters demoted
+behind "More filters", epic rows on fixed aligned columns. Data,
+counting, single source and switch behavior unchanged.
