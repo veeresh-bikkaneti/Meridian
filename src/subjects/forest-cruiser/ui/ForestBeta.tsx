@@ -183,10 +183,12 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         <img src={FOREST_TOPIC_PLATES[lesson.id]!.src} alt={FOREST_TOPIC_PLATES[lesson.id]!.alt}
           width={800} height={450} loading="lazy" />
       )}
+      <p role="status">🎯 Next action: {progress.lessonDone ? progress.practiceDone ? "answer the trail questions" : "try the guided practice" : "listen or read the short sections, then tap I finished the lesson"}.</p>
+      <p role="status">📍 Progress: topic {topicIdx + 1} of {FOREST_LESSONS.length} · lesson {progress.lessonDone ? "done ✅" : "not done"} · practice {progress.practiceDone ? "done ✅" : "not done"} · step {step + 1} of {prose.flow.length}</p>
       <h3>⚡ Quick take</h3>
       <p className="forest-headline">{speakable({ id: "headline", text: forestHeadline(lesson.id) })}</p>
       <h3>What this lesson covers</h3>
-      <ul>{forestQuickTake(lesson.id).map((c, i) => <li key={c}>✅ {speakable(segment(`checklist-${i}`))}</li>)}</ul>
+      <ol>{forestQuickTake(lesson.id).slice(0, 5).map((c, i) => <li key={c}>{speakable(segment(`checklist-${i}`))}</li>)}</ol>
       <p>Short version above. Want more? Open “Read more” below for the full story, demo and recap.</p>
       <div className="forest-narration">
         <button type="button" onClick={() => speak(0)}>🔊 Listen to this lesson</button>
@@ -233,7 +235,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         </div>
       )}
       <h3>Words to know</h3>
-      <ul>{lesson.vocabulary.map((v, i) => <li key={v.conceptId}>{speakable(segment(`vocab-${i}`))}</li>)}</ul>
+      <ul>{lesson.vocabulary.slice(0, 5).map((v, i) => <li key={v.conceptId}>{speakable(segment(`vocab-${i}`))}</li>)}</ul>
       <div className="forest-flow" aria-label={`${lesson.title} animated flow`}>
         <h3>{prose.flow[step]!.title}</h3>
         <FlowScene topicId={lesson.topicId} step={step} total={prose.flow.length} reduced={reduced} />

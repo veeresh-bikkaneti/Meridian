@@ -51,7 +51,7 @@ describe("forest lesson media", () => {
       assert.ok(media, lesson.topicId);
       assert.equal(media.status, "pending", lesson.topicId);
       const vtt = readFileSync("public" + media.captionsSrc, "utf8");
-      const spoken = vtt.split("\n").filter((l) => l.startsWith("NARRATOR: "))
+      const spoken = vtt.split("\n").filter((l) => l.trim() && !l.includes("-->") && l.trim() !== "WEBVTT")
         .map((l) => l.replace(/^NARRATOR: /, "")).join(" ");
       assert.equal(spoken, media.transcript.map((b) => b.text).join(" "), lesson.topicId);
       const timing = JSON.parse(readFileSync("public" + media.narrationTimingSrc, "utf8"));
@@ -75,5 +75,14 @@ describe("forest lesson media", () => {
         assert.ok(statSync("public" + media.keyframeSrc).size > 0, lesson.topicId);
       }
     }
+  });
+});
+
+describe("forest ADHD lesson UX", () => {
+  it("next action, progress, numbered quick take capped at five", () => {
+    const ui = readFileSync("src/subjects/forest-cruiser/ui/ForestBeta.tsx", "utf8");
+    assert.match(ui, /Next action:/); assert.match(ui, /Progress:/);
+    assert.match(ui, /forestQuickTake\(lesson\.id\)\.slice\(0, 5\)/);
+    assert.match(ui, /lesson\.vocabulary\.slice\(0, 5\)/);
   });
 });
