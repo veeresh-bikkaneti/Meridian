@@ -13,7 +13,7 @@ import { FOREST_CRUISER_RECORDS } from "./items.ts";
 
 export const FOREST_PILOT_TOPIC_ID = "forest:basal-area-and-volume";
 export const FOREST_PILOT_STATUS =
-  "REJECTED face-morph — tree-height pilot rejected by owner 2026-12-29 (female face changed into ape), segment removed, never ship; sequences PARKED; regeneration queued only via locked character reference + frame-by-frame face-consistency QA gate (any morph = reject), resume on quota+reference route, no lip-sync claim";
+  "INCOMPLETE pilot — tree-height code-drawn true-motion segment (animejs 5.1.0 pinned, cleared commit 271ec6787976), locked Ranger Fern + Maya faces, lip movement synced to female narration, face-consistency QA passed; earlier Wan face-morph segment REJECTED, never ship; full film still owed, no final lip-sync claim";
 
 /** ADHD coursework layer, every topic: one-line headline (the
  * lesson hook's first sentence) + short quick-take bullets (the

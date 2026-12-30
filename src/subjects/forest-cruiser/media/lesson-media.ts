@@ -23,6 +23,8 @@ export interface ForestLessonMedia {
   /** Interim sequences PARKED 2026-12-29: rejected pilots unwired;
    * generated film owed on video quota reset. */
   sequenceStatus?: "parked";
+  /** Code-drawn pilot segment: INCOMPLETE, never final film. */
+  pilotIncomplete?: true;
   narrationSrc: string;
   captionsSrc: string;
   narrationTimingSrc: string;
@@ -69,6 +71,9 @@ export const FOREST_LESSON_MEDIA: Record<string, ForestLessonMedia> = {
   "forest:tree-height": {
     status: "pending",
     sequenceStatus: "parked",
+    pilotIncomplete: true,
+    filmSrc: "/media/forest/tree-height-pilot.mp4",
+    cardLoopSrc: "/media/forest/tree-height-card-loop.mp4",
     narrationSrc: "/media/forest/tree-height.opus",
     captionsSrc: "/media/forest/tree-height.vtt",
     narrationTimingSrc: "/media/forest/tree-height.narration.json",

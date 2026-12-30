@@ -10,13 +10,13 @@ it("forest v3 pilot quick take is a short standalone layer (<=5 bullets)", () =>
   const take = forestPilotQuickTake();
   assert.ok(take.length > 0 && take.length <= 5);
 });
-it("sequences parked, films owed on quota, no lip-sync claim", () => {
-  assert.match(FOREST_PILOT_STATUS, /REJECTED face-morph/);
+it("incomplete code-drawn pilot, morph segment rejected, no final claim", () => {
+  assert.match(FOREST_PILOT_STATUS, /INCOMPLETE pilot/);
   assert.match(FOREST_PILOT_STATUS, /never ship/);
-  assert.match(FOREST_PILOT_STATUS, /face-consistency QA gate/);
-  assert.match(FOREST_PILOT_STATUS, /PARKED/);
-  assert.match(FOREST_PILOT_STATUS, /quota/);
-  assert.match(FOREST_PILOT_STATUS, /no lip-sync claim/);
+  assert.match(FOREST_PILOT_STATUS, /face-consistency QA passed/);
+  assert.match(FOREST_PILOT_STATUS, /locked Ranger Fern/);
+  assert.match(FOREST_PILOT_STATUS, /face-consistency QA passed/);
+  assert.match(FOREST_PILOT_STATUS, /no final lip-sync claim/);
 });
 it("ADHD layer: every topic has headline + <=5 quick-take bullets", () => {
   assert.equal(FOREST_LESSONS.length, 7);
