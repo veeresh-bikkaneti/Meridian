@@ -338,3 +338,5 @@ Dark, released:false, educator UNVERIFIED.
 (source: raw/envirothon-wildlife/BETA-NOTE.md)
 
 - 2026-12-29 Wildlife Migration pilot: female casting-match narration (af_heart) muxed in; quality cap tradeoff recorded.
+
+- 2026-12-30 Wildlife Migration Google Flow screenplay pack: 10 scenes x 8s, copy-paste prompts with character/style lock, exact dialogue, lip-sync notes, camera moves, assembly + captions (src/subjects/wildlife/film/MIGRATION-GOOGLE-FLOW-SCRIPTS.md). Owner direction: raise film cap for quality, lip sync required.
