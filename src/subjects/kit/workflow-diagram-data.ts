@@ -10,11 +10,21 @@ export interface WorkflowStep {
   to: string;
   label: string;
   explanation: string;
+  /** Optional picture for this step (emoji or short glyph). */
+  picture?: string;
 }
 export interface WorkflowDiagramData {
   id: string;
   title: string;
   steps: WorkflowStep[];
+  /** True when the last step flows back to the first node, so
+   * the diagram closes the loop and one token travels the
+   * whole cycle back to the start. Backward-compatible: old
+   * data without it still renders; a final step whose `to`
+   * equals the first `from` is also treated as a cycle. */
+  cycle?: boolean;
+  /** Optional moving-picture caption (looping token journey). */
+  motionCaption?: string;
 }
 
 export const WORKFLOW_FPS = 30;
@@ -47,5 +57,29 @@ export function workflowNodePositions(count: number): { x: number; y: number }[]
       return { x: 124 + (col * 592) / Math.max(1, cols - 1), y: row === 0 ? 172 : 324 };
     }
     return { x: 104 + (i * 632) / Math.max(1, count - 1), y: i % 2 === 0 ? 300 : 168 };
+  });
+}
+
+/** A flow is a cycle when flagged, or when its last effect is
+ * its first cause (the loop is already closed in the data). */
+export const workflowIsCycle = (data: WorkflowDiagramData): boolean =>
+  data.cycle === true ||
+  (data.steps.length > 1 &&
+    data.steps[data.steps.length - 1]!.to === data.steps[0]!.from);
+
+/** Display nodes: a cycle drops the repeated closing node so
+ * the ring shows each stage once, with a return edge. */
+export const workflowDisplayNodes = (data: WorkflowDiagramData): string[] => {
+  const nodes = workflowNodes(data);
+  return workflowIsCycle(data) && nodes.length > 1 ? nodes.slice(0, -1) : nodes;
+};
+
+/** Ring layout for cycles: stages evenly around a circle so
+ * the closing edge visibly returns to the start. */
+export function workflowRingPositions(count: number): { x: number; y: number }[] {
+  if (count <= 0) return [];
+  return Array.from({ length: count }, (_, i) => {
+    const angle = -Math.PI / 2 + (i * 2 * Math.PI) / count;
+    return { x: 420 + 300 * Math.cos(angle), y: 248 + 168 * Math.sin(angle) };
   });
 }
