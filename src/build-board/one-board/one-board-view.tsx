@@ -92,6 +92,7 @@ export function OneBoardSwitch({ mode, onPick }: {
 
 const day = (iso: string | null) => (iso ? iso.slice(0, 10) : "date not checked yet");
 const plain = (s: Story) => plainTitleFor(s, OVERLAY);
+const ageDays = (iso: string) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 864e5));
 
 /** Product sections above What's Coming: progress, works, milestones, next. */
 export function ProductTop() {
@@ -108,22 +109,15 @@ export function ProductTop() {
   }
   const c = counts;
   const circumference = 2 * Math.PI * 54;
-  const milestones = [...c.worksToday].sort((a, b) =>
-    (a.issue.closedAt ?? "").localeCompare(b.issue.closedAt ?? ""));
   const checking = c.partition.resolved + c.partition.qa;
-  const tiles: [string, number][] = [
-    ["Finished", c.delivered], ["Being built", c.inProgress.length],
-    ["Being checked", checking], ["Not started", c.partition.fresh],
+  const tiles: [string, number, string][] = [
+    ["Finished", c.delivered, "ob-seg-done"], ["Being built", c.inProgress.length, "ob-seg-build"],
+    ["Being checked", checking, "ob-seg-check"], ["Not started", c.partition.fresh, "ob-seg-new"],
   ];
   const seg = (n: number) => `${c.total ? (n / c.total) * 100 : 0}%`;
   return (
     <section className="ob" aria-label="How the project is going">
-      <div className="ob-headrow">
-        <h2>How the project is going</h2>
-        {mode === "snapshot" && snap ? (
-          <p className="ob-fresh" role="note">Saved list · {day(snap.fetchedAt)} · live check pending</p>
-        ) : note ? <p className="ob-fresh" role="note">{note}</p> : null}
-      </div>
+      <h2>How the project is going</h2>
       <div className="ob-hero">
         {c.percent !== null ? (
           <svg className="ob-donut" viewBox="0 0 128 128" role="img"
@@ -137,11 +131,29 @@ export function ProductTop() {
           </svg>
         ) : null}
         <div className="ob-hero-main">
-          <p className="ob-hero-line"><strong>{c.delivered} of {c.total} delivered</strong>
-            <span>{c.remaining} still open</span></p>
+          <p className="ob-hero-line"><strong>{c.delivered} of {c.total} counted stories delivered</strong>
+            <span>{c.remaining} stories still open</span>
+            {mode === "snapshot" && snap ? (
+              <span className="ob-fresh ob-fresh-stale" role="note">Saved list · {day(snap.fetchedAt)} · live check pending</span>
+            ) : note ? <span className="ob-fresh" role="note">{note}</span>
+            : <span className="ob-fresh" role="note">Live list{snap ? ` · ${day(snap.fetchedAt)}` : ""}</span>}
+          </p>
+          <p className="ob-excluded">Not in this count yet: the six Envirothon station pieces
+            and one cleanup piece have no counted story yet — owner decision pending, so
+            this percent does not cover them.</p>
+          <div className="ob-goal">
+            <strong>Ready for learners when:</strong>
+            <ul>
+              <li>Every subject is playable in each age band</li>
+              <li>Shared-device reset works, so the next player starts fresh</li>
+              <li>The accessibility pass is done</li>
+              <li>Lesson media is complete</li>
+            </ul>
+          </div>
           <ul className="ob-tiles">
-            {tiles.map(([label, n]) => (
-              <li key={label}><strong>{n}</strong><span>{label}</span></li>
+            {tiles.map(([label, n, dot]) => (
+              <li key={label}><strong>{n}</strong>
+                <span><i className={`ob-dot ${dot}`} aria-hidden="true" />{label} · stories</span></li>
             ))}
           </ul>
           <div className="ob-segbar" role="img"
@@ -151,9 +163,19 @@ export function ProductTop() {
             <i className="ob-seg-check" style={{ width: seg(checking) }} />
             <i className="ob-seg-new" style={{ width: seg(c.partition.fresh) }} />
           </div>
+          <p className="ob-legend">Bar, left to right: Finished {c.delivered} · Being built{" "}
+            {c.inProgress.length} · Being checked {checking} · Not started {c.partition.fresh} stories.</p>
           {c.blocked > 0 ? (
-            <p className="ob-stuck">{c.blocked === 1 ? "1 thing is stuck" : `${c.blocked} things are stuck`}
-              {" "}— counted inside the groups above, not added twice.</p>
+            <details className="ob-stuckbox">
+              <summary>{c.blocked} {c.blocked === 1 ? "story is" : "stories are"} stuck — see which, owner and age</summary>
+              <ul className="ob-stucklist">
+                {c.stuckStories.map((st) => (
+                  <li key={st.issue.number}><strong>{plain(st)}</strong>
+                    <span>owner: {st.agent} · last updated {ageDays(st.issue.updatedAt)}d ago · 1 story,
+                      counted inside the groups above, not added twice</span></li>
+                ))}
+              </ul>
+            </details>
           ) : null}
           <details className="ob-how">
             <summary>How this is counted</summary>
@@ -181,18 +203,6 @@ export function ProductTop() {
           </ul>
         )}
 
-      <h3 className="ob-sec">Milestones reached</h3>
-      {milestones.length === 0
-        ? <p>No milestones reached yet — this fills in as work finishes.</p>
-        : (
-          <ol className="ob-timeline">
-            {milestones.map((s) => (
-              <li key={s.issue.number}>
-                <time>{day(s.issue.closedAt)}</time><span>{plain(s)}</span>
-              </li>
-            ))}
-          </ol>
-        )}
 
       <h3 className="ob-sec">What&rsquo;s next <span>{c.whatsNextProduct.length}</span></h3>
       {c.whatsNextProduct.length === 0
@@ -200,7 +210,9 @@ export function ProductTop() {
         : (
           <ol className="ob-rows ob-next">
             {c.whatsNextProduct.map((s) => (
-              <li key={s.issue.number}><strong>{plain(s)}</strong></li>
+              <li key={s.issue.number}><span><strong>{plain(s)}</strong>
+                <span className="ob-meta"> owner: {s.agent} · starts after the{" "}
+                  {c.inProgress.length} stories being built now</span></span></li>
             ))}
           </ol>
         )}
@@ -222,17 +234,9 @@ export function ProductBottom() {
     ["Finished early, needs fixing", c.partition.closedEarly],
   ];
   return (
-    <section className="ob" aria-label="Where this is heading">
-      <h3 className="ob-sec">Where this is heading</h3>
-      <p>Ready for learners when:</p>
-      <ul>
-        <li>Every subject is playable in each age band</li>
-        <li>Shared-device reset works, so the next player starts fresh</li>
-        <li>The accessibility pass is done</li>
-        <li>Lesson media is complete</li>
-      </ul>
+    <section className="ob" aria-label="What is still open">
       <h3 className="ob-sec">What is still open</h3>
-      <p>{c.remaining} of {c.total} still open. The parts below add up to the whole list:</p>
+      <p>{c.remaining} of {c.total} counted stories still open. The parts below add up to the whole list:</p>
       <table className="ob-table">
         <caption>Work by where it stands</caption>
         <tbody>
@@ -243,10 +247,6 @@ export function ProductBottom() {
           ))}
         </tbody>
       </table>
-      {c.blocked > 0 ? (
-        <p>{c.blocked === 1 ? "1 thing is stuck" : `${c.blocked} things are stuck`} right now —
-          counted inside the groups above, not added twice.</p>
-      ) : null}
     </section>
   );
 }

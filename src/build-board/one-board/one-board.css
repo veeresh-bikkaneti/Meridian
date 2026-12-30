@@ -81,3 +81,28 @@
   .ob-tiles { grid-template-columns: repeat(2, 1fr); }
   .ob-timeline li { grid-template-columns: 6rem 1fr; gap: 0.6rem; }
 }
+
+/* Council cure v3: end-goal hero, qualified headline, legend, stuck. */
+.ob { color: #26231d; }
+.ob-fresh-stale { background: #fdf0d5; border-color: #b07d2b; color: #5c3d08; font-weight: 600; }
+.ob-excluded { margin: 0; color: #4a463c; max-width: 42rem; }
+.ob-goal { border-top: 1px solid #e5ddc8; padding-top: 0.6rem; }
+.ob-goal ul { margin: 0.35rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.2rem; }
+.ob-dot { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; margin-right: 0.4rem; }
+.ob-legend { margin: 0; color: #3f3b32; font-size: 0.9rem; }
+.ob-stuckbox summary { cursor: pointer; min-height: 44px; display: flex; align-items: center;
+  font-weight: 700; color: #7a1f14; }
+.ob-stuckbox summary:focus-visible { outline: 3px solid #b07d2b; outline-offset: 2px; }
+.ob-stucklist { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+.ob-stucklist span { display: block; color: #3f3b32; }
+.ob-switch button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #fdfbf3; text-decoration: underline; }
+@media (max-width: 30rem) {
+  .ob { padding: 0.75rem 0.75rem 1.25rem; overflow-x: clip; }
+  .ob-rows { grid-template-columns: 1fr; }
+  .ob-switch button { min-width: 0; flex: 1; }
+  .ob-table th, .ob-table td { padding-right: 0.4rem; }
+  .ob-bar-inline { width: 4.5rem; }
+}
+.ob-hero { align-items: start; }
+.ob-donut { margin-top: 2.5rem; }
+@media (max-width: 40rem) { .ob-donut { margin-top: 0; } }

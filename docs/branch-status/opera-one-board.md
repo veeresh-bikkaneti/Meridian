@@ -21,3 +21,15 @@ Layout cure 2026-12-30 (owner verdict: still messy): one hero card
 timeline rows, segmented Product/Tech switch; Tech filters demoted
 behind "More filters", epic rows on fixed aligned columns. Data,
 counting, single source and switch behavior unchanged.
+
+Council design review 2026-12-30: FAIL all seats on v2. Cure v3:
+Product end-goal checklist into hero, headline qualified as counted
+stories with Envirothon/cleanup exclusions visible, duplicate
+Milestones deleted, stat dots + bar legend, stuck expander with
+name/owner/age/unit, What's-next owners, amber freshness pill in
+hero; Tech compact header, tabs+search one row, light summary +
+Details, one banner, neutral seat pills with dark-green selected,
+stories expanded by default, epic zeros hidden and task bar
+labelled with %, units on counts, Product vocabulary. One shell,
+contrast/44px/focus/390px/reduced-motion. Counts 7/26 unchanged,
+Envirothon untouched.

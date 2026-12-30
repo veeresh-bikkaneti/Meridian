@@ -186,7 +186,8 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
   const [now, setNow] = useState(Date.now());
   // Backlog starts collapsed, like a backlog: epics only, expand one
   // level at a time or per epic/story.
-  const [openEpics, setOpenEpics] = useState<Set<string>>(new Set());
+  const [openEpics, setOpenEpics] = useState<Set<string>>(() =>
+    shared?.snap ? new Set(epicGroups(buildStories(shared.snap.issues)).map((g) => g.key)) : new Set());
   const [openStories, setOpenStories] = useState<Set<number>>(new Set());
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const seatRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -275,6 +276,13 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
       seatRefs.current[n]?.focus();
     }
   };
+  const seededOpen = useRef(false);
+  useEffect(() => {
+    if (!seededOpen.current && groups.length) {
+      seededOpen.current = true;
+      setOpenEpics(new Set(groups.map((g) => g.key)));
+    }
+  }, [groups]);
   const expandTo = (level: number) => {
     setOpenEpics(level >= 1 ? new Set(groups.map((g) => g.key)) : new Set());
     setOpenStories(level >= 2 ? new Set(stories.map((s) => s.issue.number)) : new Set());
@@ -327,42 +335,52 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
     <div className="lb">
       <div className="lb-head">
         <h1>Stories board</h1>
+        <div className="lb-tabrow">
+          <div className="lb-tablist" role="tablist" aria-label="Board views" onKeyDown={onTabKey}>
+            {TABS.map((t, i) => (
+              <button key={t} className="lb-tab" role="tab" id={`lb-tab-${i}`} aria-controls={`lb-panel-${i}`}
+                aria-selected={tab === i} tabIndex={tab === i ? 0 : -1}
+                ref={(el) => { tabRefs.current[i] = el; }} onClick={() => setTab(i)}>{t}</button>
+            ))}
+          </div>
+          <label className="lb-search">Search <input value={query} onChange={(e) => setQuery(e.target.value)}
+            placeholder="# or title" /></label>
+        </div>
         <details className="lb-how"><summary>How this board works</summary>
           <p className="lb-sub">Epic grandfather → Story child card → Task/test sub-card. Seats are agent roles that
-            self-claim available tasks; a seat is assignee + filter only, never a swimlane. Backlog starts
-            collapsed — expand one level at a time.</p></details>
-        <div className="lb-tablist" role="tablist" aria-label="Board views" onKeyDown={onTabKey}>
-          {TABS.map((t, i) => (
-            <button key={t} className="lb-tab" role="tab" id={`lb-tab-${i}`} aria-controls={`lb-panel-${i}`}
-              aria-selected={tab === i} tabIndex={tab === i ? 0 : -1}
-              ref={(el) => { tabRefs.current[i] = el; }} onClick={() => setTab(i)}>{t}</button>
-          ))}
-        </div>
+            self-claim available tasks; a seat is assignee + filter only, never a swimlane. Stories start
+            expanded so tickets are visible; collapse any epic.</p></details>
       </div>
 
-      <section className="lb-strip" aria-label="Observability">
+      <section className="lb-strip" aria-label="Board summary">
         <span>{mode === "live" ? `● Live · fetched ${snap?.fetchedAt.slice(11, 16)} UTC`
-          : mode === "snapshot" ? `◐ Snapshot ${ageMin}m old` : mode === "unknown" ? "⚠ UNKNOWN" : "… loading"}</span>
-        <span>{known ? `${dash.closed}/${dash.total} stories delivered · ${dash.remaining} remaining` : "UNKNOWN delivered/remaining"}</span>
-        <span>Claim pool {known ? pool.avail.length : "UNKNOWN"} available · {known ? pool.doing.length : "UNKNOWN"} doing · {known ? pool.blocked.length : "UNKNOWN"} blocked</span>
-        <span>Open PRs {openPulls ?? "UNKNOWN"}</span>
-        <span className="lb-proof">{known && snap
-          ? `query proof: ${snap.issues.length} issues · ${snap.pulls.length} PRs · enriched ${snap.enriched ?? "UNKNOWN"}${snap.enrichCap ? `/${snap.enrichCap} cap` : ""} · fetched ${snap.fetchedAt}`
-          : "query proof: UNKNOWN"}</span>
+          : mode === "snapshot" ? `◐ Saved list · ${ageMin}m old` : mode === "unknown" ? "⚠ UNKNOWN" : "… loading"}</span>
+        <span>{known ? `${dash.closed} of ${dash.total} counted stories delivered · ${dash.remaining} stories still open` : "UNKNOWN delivered/remaining"}</span>
+        <span>{known ? `Finished ${dash.byState.Closed ?? 0} · Being built ${dash.byState.Active ?? 0} · Being checked ${(dash.byState.Resolved ?? 0) + (dash.byState.QA ?? 0)} · Not started ${dash.byState.New ?? 0} stories` : ""}</span>
+        <details className="lb-details"><summary>Details</summary>
+          <p>Claim pool {known ? pool.avail.length : "UNKNOWN"} tasks available · {known ? pool.doing.length : "UNKNOWN"} tasks doing · {known ? pool.blocked.length : "UNKNOWN"} tasks blocked ·
+            Open PRs {openPulls ?? "UNKNOWN"} · {known && snap
+              ? `query proof: ${snap.issues.length} issues · ${snap.pulls.length} PRs · enriched ${snap.enriched ?? "UNKNOWN"}${snap.enrichCap ? `/${snap.enrichCap} cap` : ""} · fetched ${snap.fetchedAt}`
+              : "query proof: UNKNOWN"}</p>
+        </details>
       </section>
-      {(shared?.note || note) && <p className="lb-note lb-warn" role="status">{shared?.note}{shared?.note && note ? " · " : ""}{note}</p>}
-      <p className="lb-note" role="note">Not counted yet: current Envirothon work (FW-11.1–FW-11.6, PRs #975–#980) and TD-25 have no <code>story</code> issue, so they are outside the delivery total above until Veeresh decides create-or-retire. Showing {stories.length} of {allStories.length} stories.</p>
-      {mode === "snapshot" && snap && ageMin != null && ageMin > 10 &&
-        <p className="lb-note lb-warn">⚠ Stale — snapshot is {ageLabel(snap.fetchedAt, now)} old (fetched {snap.fetchedAt});
-          work merged or closed after that is invisible here and can contradict this board. Live data unavailable.</p>}
-      {known && breaches.length > 0 &&
-        <p className="lb-breach" role="alert">⚠ WIP breach (unfiltered totals — filters cannot hide this):{" "}
-          {breaches.map((b) => `${b.state} ${b.count}/${b.limit} (+${b.over} over)`).join(" · ")}.
-          Flag only: WIP enforcement policy is an owner decision, not invented here.</p>}
-      {known && drift.length > 0 &&
-        <div className="lb-breach" role="alert">⚠ Drift inside this data ({drift.length}):{" "}
-          {drift.slice(0, 8).map((d) => `PR #${d.pull} ${d.kind} #${d.issue}`).join(" · ")}
-          {drift.length > 8 ? ` · +${drift.length - 8} more` : ""}</div>}
+      {(shared?.note || note || known) && (
+        <div className="lb-banner" role="status">
+          {(shared?.note || note) && <p>{shared?.note}{shared?.note && note ? " · " : ""}{note}</p>}
+          {mode === "snapshot" && snap && ageMin != null && ageMin > 10 &&
+            <p>⚠ Stale — saved list is {ageLabel(snap.fetchedAt, now)} old (fetched {snap.fetchedAt});
+              work merged or closed after that is invisible here. Live data unavailable.</p>}
+          <p>Not counted yet: current Envirothon work (FW-11.1–FW-11.6, PRs #975–#980) and TD-25 have no <code>story</code> issue, so they are outside the delivery total above until Veeresh decides create-or-retire. Showing {stories.length} of {allStories.length} stories.</p>
+          {known && breaches.length > 0 &&
+            <p>⚠ WIP breach (unfiltered totals):{" "}
+              {breaches.map((b) => `${b.state} ${b.count}/${b.limit} stories (+${b.over} over)`).join(" · ")}.
+              Flag only: WIP enforcement policy is an owner decision.</p>}
+          {known && drift.length > 0 &&
+            <p>⚠ Drift inside this data ({drift.length} items):{" "}
+              {drift.slice(0, 8).map((d) => `PR #${d.pull} ${d.kind} #${d.issue}`).join(" · ")}
+              {drift.length > 8 ? ` · +${drift.length - 8} more` : ""}</p>}
+        </div>
+      )}
 
       <section className="lb-toolbar" aria-label="Board toolbar">
         <div className="lb-toolrow">
@@ -377,15 +395,13 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
               </button>
             ))}
           </div>
-          <label className="lb-search">Search <input value={query} onChange={(e) => setQuery(e.target.value)}
-            placeholder="# or title" /></label>
         </div>
         <details className="lb-filters"><summary>More filters — epic, kind, priority</summary>
         <div className="lb-toolrow" role="group" aria-label="Filter by epic">
           <span className="lb-toollabel">Epic</span>
           {[["All", allStories.length] as [string, number], ...epics].map(([k, n]) => (
             <button key={k} type="button" className="lb-chip" aria-pressed={epicFilter === k}
-              onClick={() => setEpicFilter(k)}>{k === "All" ? "All epics" : k} ({known ? n : "UNKNOWN"})</button>
+              onClick={() => setEpicFilter(k)}>{k === "All" ? "All epics" : k} ({known ? `${n} stories` : "UNKNOWN"})</button>
           ))}
         </div>
         <div className="lb-toolrow">
@@ -402,7 +418,7 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
               <option value="standard">Standard</option>
             </select>
           </label>
-          <span className="lb-note">Showing {stories.length} of {allStories.length}</span>
+          <span className="lb-note">Showing {stories.length} of {allStories.length} stories</span>
         </div>
         <p className="lb-note">One seat control: it filters the board (parents stay visible) and names who claims
           in the claim queue. Durable claim = <code>doing</code> + <code>agent: &lt;seat&gt;</code> labels on
@@ -429,11 +445,14 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
                   <span className="lb-chev" aria-hidden="true">{open ? "▾" : "▸"}</span>
                   <span className="lb-type lb-type-epic">Epic</span>
                   <span className="lb-epictitle">{g.epic ? `#${g.epic.number} ${g.epic.title}` : "Epic UNKNOWN"}</span>
-                  <span className="lb-roll">{r.storiesClosed}/{r.stories} stories closed · tasks {r.tasksDone}/{r.tasks} ·{" "}
-                    {STATES.map((st) => `${st} ${r.byState[st]}`).join(" · ")}</span>
-                  <span className="lb-bar lb-bar-inline" role="progressbar" aria-label="Epic tasks done"
-                    aria-valuenow={r.tasks ? Math.round((r.tasksDone / r.tasks) * 100) : 0} aria-valuemin={0} aria-valuemax={100}>
-                    <i style={{ width: `${r.tasks ? (r.tasksDone / r.tasks) * 100 : 0}%` }} />
+                  <span className="lb-roll">{r.storiesClosed}/{r.stories} stories finished
+                    {STATES.filter((st) => r.byState[st] > 0).map((st) => ` · ${st} ${r.byState[st]} stories`).join("")}</span>
+                  <span className="lb-barwrap">
+                    <span className="lb-bar lb-bar-inline" role="progressbar" aria-label="Epic tasks done"
+                      aria-valuenow={r.tasks ? Math.round((r.tasksDone / r.tasks) * 100) : 0} aria-valuemin={0} aria-valuemax={100}>
+                      <i style={{ width: `${r.tasks ? (r.tasksDone / r.tasks) * 100 : 0}%` }} />
+                    </span>
+                    <span className="lb-roll">tasks {r.tasksDone}/{r.tasks} ({r.tasks ? Math.round((r.tasksDone / r.tasks) * 100) : 0}%)</span>
                   </span>
                 </button>
                 {open && (

@@ -27,6 +27,7 @@ export interface Delivery {
   partition: { fresh: number; active: number; resolved: number; qa: number; closedEarly: number };
   /** Subset of remaining: blocked label on story or any child. */
   blocked: number;
+  stuckStories: Story[];
   /** Subset of remaining: merged PR linked to a still-open story. */
   builtNotLive: number;
   worksToday: Story[];
@@ -59,6 +60,7 @@ export function delivery(stories: Story[], pulls: Pull[]): Delivery {
     remaining: total - delivered,
     partition,
     blocked: open.filter((s) => s.blocked).length,
+    stuckStories: open.filter((s) => s.blocked),
     builtNotLive: open.filter((s) =>
       developmentFor(s, pulls).some((d) => d.pull.merged),
     ).length,
