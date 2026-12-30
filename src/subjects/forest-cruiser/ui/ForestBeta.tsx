@@ -251,7 +251,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
         {FOREST_LESSON_MEDIA[lesson.topicId] ? (<>
           {FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc ? (<>
             {FOREST_LESSON_MEDIA[lesson.topicId]!.pilotIncomplete
-              ? <p>⚠️ INCOMPLETE pilot segment — code-drawn true motion, locked faces, lip movement synced to the female narration. Full film still owed.</p>
+              ? <p>⚠️ INCOMPLETE pilot segment — 3D true motion, locked character rigs, lip movement synced to the female narration. Full film still owed.</p>
               : <p>Preview film with recorded narration (one US female voice matching Ranger Fern), captions and word timings.</p>}
             <video controls preload="none" poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} src={FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc} width={640} height={360} aria-label="Watch the lesson film preview"
               onPlay={(e) => { const v = e.currentTarget; claimRef.current?.release(); claimRef.current = claimVoice("forest-film", () => v.pause(), { userInitiated: true }); }}>

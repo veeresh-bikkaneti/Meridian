@@ -23,7 +23,7 @@ export interface ForestLessonMedia {
   /** Interim sequences PARKED 2026-12-29: rejected pilots unwired;
    * generated film owed on video quota reset. */
   sequenceStatus?: "parked";
-  /** Code-drawn pilot segment: INCOMPLETE, never final film. */
+  /** 3D pilot segment: INCOMPLETE, never final film. */
   pilotIncomplete?: true;
   narrationSrc: string;
   captionsSrc: string;

@@ -13,7 +13,7 @@ import { FOREST_CRUISER_RECORDS } from "./items.ts";
 
 export const FOREST_PILOT_TOPIC_ID = "forest:basal-area-and-volume";
 export const FOREST_PILOT_STATUS =
-  "INCOMPLETE pilot — tree-height code-drawn true-motion segment (animejs 5.1.0 pinned, cleared commit 271ec6787976), locked Ranger Fern + Maya faces, lip movement synced to female narration, face-consistency QA passed; earlier Wan face-morph segment REJECTED, never ship; full film still owed, no final lip-sync claim";
+  "INCOMPLETE pilot — tree-height 3D true-motion segment (three 0.188.0 + gsap 3.15.1 exact pins, cleared commits 32775c9d16b0 + 5e6c35ff8eed, generation-only), locked 3D Ranger Fern + Maya rigs, mouth lip-sync to measured female narration, face-consistency QA passed; Wan face-morph and code-drawn pilots REJECTED by owner, never ship; full film still owed, no final lip-sync claim";
 
 /** ADHD coursework layer, every topic: one-line headline (the
  * lesson hook's first sentence) + short quick-take bullets (the
