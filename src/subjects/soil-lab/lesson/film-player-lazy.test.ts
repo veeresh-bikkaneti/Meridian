@@ -18,6 +18,14 @@ describe("SoilFilmPlayer lazy loading", () => {
     assert.equal(player.match(/\.load\(\)/g)?.length, 1, "exactly one load() call site");
   });
 
+  it("chapter seek skips earlier pauses and re-arms later ones", () => {
+    assert.ok(player.includes("pauses.filter((p) => p.atSeconds <= seconds)"),
+      "seek marks pauses at/before the target as already passed");
+    assert.ok(player.indexOf("firedPauses.current = new Set(") <
+      player.indexOf("setPausedAt(null);", player.indexOf("const seek")),
+      "pause state is reset before the seek plays");
+  });
+
   it("keeps one video element across clips so focus and captions survive", () => {
     assert.ok(player.includes("<video key={topicId}"), "video keyed by topic, not by clip");
     assert.ok(!player.includes("key={clips ?"), "per-clip key replaces the element");

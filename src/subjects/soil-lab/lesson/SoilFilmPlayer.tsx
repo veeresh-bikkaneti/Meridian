@@ -54,6 +54,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
   const preview = ready ? null : soilFilmPreview(`soil:${film.topicId}`);
   const transcript = [film.hook, film.story, film.demo, film.recap];
 
+  const pauses = preview ? preview.pauses : SOIL_FILM_PAUSES;
   const clips = preview && "clipSrcs" in preview.segment ? preview.segment.clipSrcs : null;
   const clipSeconds = preview && "clipSeconds" in preview.segment ? preview.segment.clipSeconds : 0;
   useEffect(() => { setClipIndex(0); }, [topicId]);
@@ -78,6 +79,11 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
   const seek = (seconds: number) => {
     const el = video.current;
     if (!el) return;
+    // A chapter jump skips earlier pause prompts and re-arms later
+    // ones; otherwise Try It instantly pauses on a stale prompt.
+    firedPauses.current = new Set(
+      pauses.filter((p) => p.atSeconds <= seconds).map((p) => p.atSeconds),
+    );
     if (clips && clipSeconds > 0) {
       const idx = Math.min(clips.length - 1, Math.floor(seconds / clipSeconds));
       const within = seconds - idx * clipSeconds;
@@ -93,7 +99,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
     const el = video.current;
     if (!el || el.paused) return;
     const globalTime = clips ? clipIndex * clipSeconds + el.currentTime : el.currentTime;
-    const hit = (preview ? preview.pauses : SOIL_FILM_PAUSES).find(
+    const hit = pauses.find(
       (p) => globalTime >= p.atSeconds && !firedPauses.current.has(p.atSeconds),
     );
     if (hit) {
