@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { PILOT_SEGMENT, PILOT_SEGMENT_LINES, TEXTURE_SEGMENT, TEXTURE_SEGMENT_LINES, FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES, soilFilmPreview } from "./pilot-transcript.ts";
+import { PILOT_SEGMENT, PILOT_SEGMENT_LINES, TEXTURE_SEGMENT, TEXTURE_SEGMENT_LINES, FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES, soilFilmPreview, soilPreviewQualityNotes, EROSION_SCENE2, EROSION_SCENE2_LINES, LAND_SCENE2, LAND_SCENE2_LINES, SURVEY_SCENE2, SURVEY_SCENE2_LINES } from "./pilot-transcript.ts";
 
 describe("soil pilot segment captions", () => {
   it("WebVTT matches transcript word for word", () => {
@@ -75,5 +75,24 @@ describe("soil pilot segment captions", () => {
     for (const lines of [FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER_LINES])
       for (const line of lines)
         if (line.text.startsWith("Exactly")) assert.equal(line.speaker, "EXPERT", line.text);
+  });
+  it("preview notes name below-HD size and missing scenes, plainly", () => {
+    const notes = (id: string) => soilPreviewQualityNotes(soilFilmPreview(id)!).join(" ");
+    assert.match(notes("soil:erosion-conservation"), /640×360/);
+    assert.match(notes("soil:erosion-conservation"), /Only Scene 2 is here/);
+    assert.match(notes("soil:land-capability-use"), /640×360/);
+    assert.match(notes("soil:survey-maps-site"), /640×360/);
+    assert.match(notes("soil:texture-feel"), /854×480/);
+    assert.match(notes("soil:ph-nutrients-fertility"), /Scene 8 is missing/);
+    assert.equal(notes("soil:formation-horizons"), "");
+    assert.equal(notes("soil:structure-color-drainage"), "");
+  });
+  it("scene-2 preview VTT matches its transcript word for word", () => {
+    for (const [seg, lines] of [[EROSION_SCENE2, EROSION_SCENE2_LINES],
+      [LAND_SCENE2, LAND_SCENE2_LINES], [SURVEY_SCENE2, SURVEY_SCENE2_LINES]] as const) {
+      const vtt = readFileSync("public" + seg.captionsSrc, "utf8");
+      for (const line of lines)
+        assert.ok(vtt.includes(`${line.speaker}: ${line.text}`), seg.captionsSrc);
+    }
   });
 });

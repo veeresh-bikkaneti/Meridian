@@ -55,6 +55,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
   const [savedAt, setSavedAt] = useState<number | null>(
     () => store.loadNarrationPosition(lesson.topicId));
   const [practiceRevealed, setPracticeRevealed] = useState(false);
+  const [readMoreOpen, setReadMoreOpen] = useState(false);
   const narration = useRef<ReturnType<typeof createLessonNarration> | null>(null);
   const recorded = useRef<RecordedNarrationHandle | null>(null);
   const sentenceRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -97,6 +98,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
     },
   ));
   const readFrom = (paragraph: number) => {
+    setReadMoreOpen(true);
     if (manifest) { narration.current?.stop(); getRecorded(manifest).seekParagraph(paragraph); }
     else getNarration().play(paragraphs.slice(0, paragraph)
       .reduce((count, text) => count + splitSentences(text).length, 0));
@@ -110,6 +112,10 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
     return loaded;
   };
   const toggleNarration = () => {
+    // Playing opens the full story: the word highlight and the
+    // Read-from-here buttons live inside it, so a closed details
+    // hid the very controls narration promises (blackbox FAIL).
+    setReadMoreOpen(true);
     if (!manifest) {
       // First load may have raced/failed: retry on the tap so the
       // recorded voice, not silent device speech, is what plays.
@@ -179,10 +185,10 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       style={{ background: "linear-gradient(180deg,#fffbeb,#fef3c7)", border: "3px solid #d97706", borderRadius: 24, padding: 18, paddingBottom: 120, scrollMarginBottom: 120, color: "#4a2c14" }}>
       <h3 style={{ marginTop: 0 }}>🌻 {lesson.title}</h3>
       <p role="status">🎯 Next action: {progress.lessonDone ? progress.practiceDone ? "answer the puzzles" : "try the guided practice" : "listen or read the short sections, then tap I read the lesson"}.</p>
-      <p role="status">📍 Progress: lesson {progress.lessonDone ? "done ✅" : "not done"} · practice {progress.practiceDone ? "done ✅" : "not done"} · section {Math.min(wordAt.paragraph + 1, paragraphs.length)} of {paragraphs.length}</p>
+      <p role="status">📍 Progress: lesson {progress.lessonDone ? "done ✅" : "not done"} · practice {progress.practiceDone ? "done ✅" : "not done"} · section {Math.max(1, Math.min(wordAt.paragraph + 1, paragraphs.length))} of {paragraphs.length}</p>
       <h4>⚡ Quick take — the short version</h4>
-      <ol>{lesson.covers.slice(0, 5).map((c) => <li key={c.concept}>{c.label}</li>)}</ol>
-      {diagrams[0] ? <ol>{diagrams[0].steps.slice(0, 5).map((st) => <li key={st.label}>{st.explanation}</li>)}</ol> : null}
+      <ol>{lesson.covers.slice(0, 5).map((c, i) => <li key={c.concept}>{i + 1}. {c.label}</li>)}</ol>
+      {diagrams[0] ? <ol>{diagrams[0].steps.slice(0, 5).map((st, i) => <li key={st.label}>{i + 1}. {st.explanation}</li>)}</ol> : null}
       <Suspense fallback={<p role="status">Loading the lesson film…</p>}>
         <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
       </Suspense>
@@ -199,7 +205,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
             activeStep={diagramStepForSentence(currentSentence, d)} />
         ))}
       </div>
-      <details>
+      <details open={readMoreOpen} onToggle={(e) => setReadMoreOpen((e.target as HTMLDetailsElement).open)}>
         <summary style={{ minHeight: 44, display: "flex", alignItems: "center", cursor: "pointer", fontWeight: 800 }}>
           Read more — the full story in short sections
         </summary>

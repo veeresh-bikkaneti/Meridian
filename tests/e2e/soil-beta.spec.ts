@@ -80,6 +80,9 @@ for (const viewport of [
     await expect(page.getByTestId("subject-picker")).toBeVisible();
     const soilRow = page.getByTestId("subject-row-soil-lab");
     await soilRow.scrollIntoViewIfNeeded();
+    // Arm the manifest wait before the panel mounts: waiting
+    // after opening the lesson races a response already served.
+    const narrationManifest = page.waitForResponse(/-lesson\.narration\.json$/);
     await soilRow.click();
 
     const soilCase = page.getByTestId("soil-lab-case");
@@ -102,11 +105,16 @@ for (const viewport of [
     // Lesson first: covers, diagram (reduced motion = full static
     // scene), narration controls with the deterministic stub voice.
     await expect(page.getByRole("heading", { name: /Quick take/ })).toBeVisible();
-    await expect(page.getByText(/Step \d+ of \d+:/)).toBeVisible();
+    // Reduced motion: the diagram is a still picture and says so
+    // (the Step x of y line is the moving-picture readout).
+    await expect(page.getByText(/All \d+ steps, still picture/).first()).toBeVisible();
+    // Progress never reads section 0; captions are labelled draft.
+    await expect(page.getByText(/section 1 of \d+/)).toBeVisible();
+    await expect(page.getByText(/Captions are a draft and have not been/)).toBeVisible();
     // Recorded narration: manifest loads same-origin, then the
     // labelled play/pause toggle, captions, fast-forward, saved
     // position and read-from-paragraph all work on the real audio.
-    await page.waitForResponse(/-lesson\.narration\.json$/);
+    await narrationManifest;
     // Tap-reachability (blackbox 2026-12-31): nothing may cover
     // the lesson controls — a hit-test at each button's centre
     // must land on that button, not on the diagram above it.
@@ -133,7 +141,12 @@ for (const viewport of [
     await page.getByRole("button", { name: "Fast-forward 10 seconds" }).click();
     await page.getByRole("button", { name: "Play narration" }).click();
     await expect(page.getByText("Listening…")).toBeVisible();
-    await page.getByRole("button", { name: "Read from paragraph 2" }).click();
+    // Read-from-here lives in the full-story details: playing
+    // opened it, and the button must be visible + tappable.
+    const readFrom2 = page.getByRole("button", { name: "Read from paragraph 2" });
+    await expect(readFrom2).toBeVisible();
+    await readFrom2.scrollIntoViewIfNeeded();
+    await readFrom2.click();
     await expect(page.getByText("Listening…")).toBeVisible();
     await page.getByRole("button", { name: "Stop narration" }).click();
     await expect(page.getByText("Listening…")).toHaveCount(0);
@@ -165,9 +178,17 @@ for (const viewport of [
       await celebration.getByRole("button", { name: "Close celebration" }).click();
       await expect(celebration).toHaveCount(0);
     }
+    // Tap, not keyboard: at 390px the shared footer intercepted
+    // this tap (blackbox) — hit-test the centre, then real click.
     const nextPuzzle = page.getByRole("button", { name: "🔎 Next puzzle" });
-    await nextPuzzle.focus();
-    await page.keyboard.press("Enter");
+    await nextPuzzle.scrollIntoViewIfNeeded();
+    const nextHit = await nextPuzzle.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return top === el || el.contains(top);
+    });
+    expect(nextHit, "Next puzzle centre hit-test (footer must not cover it)").toBe(true);
+    await nextPuzzle.click();
     const answerCard = page.getByTestId("soil-lab-answer-card");
     await answerCard.getByRole("button", { name: "Layer R" }).click();
     await answerCard.getByRole("button", { name: "Layer O" }).click();

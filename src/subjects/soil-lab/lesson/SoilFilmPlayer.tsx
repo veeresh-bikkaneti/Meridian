@@ -18,7 +18,7 @@ import {
   soilLessonFilm,
 } from "../media/lesson-films.ts";
 import { SOIL_PLATE_ASSETS } from "../film/SoilFilm.tsx";
-import { soilFilmPreview } from "../media/pilot-transcript.ts";
+import { soilFilmPreview, soilPreviewQualityNotes } from "../media/pilot-transcript.ts";
 
 /** Public-media path under the app base (GitHub Pages subpath). */
 const mediaUrl = (path: string): string =>
@@ -154,8 +154,11 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
         <>
           <p><strong>Preview:</strong> a {preview.segment.seconds}-second cut of this
             lesson film. It is real motion, still being checked — not the
-            finished film yet. The captions are a draft transcript,
-            not yet checked against the voices.</p>
+            finished film yet. Captions are a draft and have not been
+            ear-checked against the voices yet.</p>
+          {soilPreviewQualityNotes(preview).map((note) => (
+            <p key={note} role="status" data-testid="soil-film-quality-note">⚠️ {note}</p>
+          ))}
           {/* One element per topic across clips: replacing it per clip
               dropped keyboard focus and reset captions every scene. */}
           <video key={topicId} ref={video} controls preload="none" poster={poster}

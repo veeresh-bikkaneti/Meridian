@@ -178,3 +178,25 @@ export const PH_OWNER_PAUSES = [
   { label: "Predict which bed is too acid", atSeconds: 32 },
   { label: "Predict what the lime does next", atSeconds: 48 },
 ] as const;
+
+/** Honest preview notes for the player, derived from the segment
+ * itself (never hand-copied per topic): below-HD source size and
+ * missing scenes are named in plain words, so a soft or jumping
+ * preview is never passed off as the finished HD film. */
+export function soilPreviewQualityNotes(preview: SoilFilmPreview): string[] {
+  const seg = preview.segment;
+  const notes: string[] = [];
+  if ("sourceWidth" in seg && (seg.sourceWidth < 1280 || seg.sourceHeight < 720))
+    notes.push(`Preview quality: ${seg.sourceWidth}×${seg.sourceHeight} — smaller than HD (1280×720), so it may look soft.`);
+  const sceneOf = (src: string) => Number(/scene(\d+)/.exec(src)?.[1] ?? 0);
+  if ("clipSrcs" in seg) {
+    const have = new Set(seg.clipSrcs.map(sceneOf));
+    const missing = Array.from({ length: Math.max(...have) }, (_, i) => i + 1)
+      .filter((n) => !have.has(n));
+    for (const n of missing)
+      notes.push(`Scene ${n} is missing from this preview — the story jumps over it.`);
+  } else if (sceneOf(seg.filmSrc) > 1) {
+    notes.push(`Only Scene ${sceneOf(seg.filmSrc)} is here so far — the rest of this film is still missing.`);
+  }
+  return notes;
+}

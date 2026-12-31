@@ -718,7 +718,7 @@ export function SubjectCase({
               {items.length > 1 || setFinished ? (
             <button
               type="button"
-              className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
+              className="relative z-[2] min-h-[44px] w-full scroll-mb-40 rounded-xl border border-line bg-bg px-4 py-2 text-fg"
               data-testid={`${subjectId}-next-puzzle`}
               onClick={nextCase}
             >
@@ -752,7 +752,7 @@ export function SubjectCase({
               {items.length > 1 || setFinished ? (
                 <button
                   type="button"
-                  className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
+                  className="relative z-[2] min-h-[44px] w-full scroll-mb-40 rounded-xl border border-line bg-bg px-4 py-2 text-fg"
                   onClick={nextCase}
                 >
                   🔎 Next puzzle
@@ -784,7 +784,7 @@ export function SubjectCase({
               {items.length > 1 ? (
                 <button
                   type="button"
-                  className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
+                  className="relative z-[2] min-h-[44px] w-full scroll-mb-40 rounded-xl border border-line bg-bg px-4 py-2 text-fg"
                   onClick={nextCase}
                 >
                   🔎 Next puzzle
