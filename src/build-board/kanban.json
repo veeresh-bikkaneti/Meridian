@@ -5347,14 +5347,19 @@
    "ownsNote": null,
    "dependsOn": [],
    "blockedBy": null,
-   "gate": "Gemini Flow screenplay pack 7 films x10 scenes in forest-cruiser/media/GEMINI-FLOW-SCREENPLAY.md awaiting owner generation; Dark released:false; beta waiver; third-party review + owner word before any flip.",
+   "gate": "Gemini Flow screenplay pack 7 films x10 scenes in forest-cruiser/media/GEMINI-FLOW-SCREENPLAY.md awaiting owner generation; Dark released:false; beta waiver; third-party review + owner word before any flip. Synced with main after #981 merged 2026-12-31 (merge main in, no conflicts); still blocked on Forest films + owner cure-route word.",
    "prs": [
     {
      "num": 977,
      "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/977"
     }
    ],
-   "issues": [],
+   "issues": [
+    {
+     "num": 985,
+     "href": "https://github.com/veeresh-bikkaneti/Meridian/issues/985"
+    }
+   ],
    "branches": [
     {
      "name": "opera/envirothon-forest-beta",
