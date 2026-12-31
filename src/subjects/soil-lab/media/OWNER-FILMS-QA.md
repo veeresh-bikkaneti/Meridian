@@ -15,3 +15,7 @@ Rejected: none outright; none promoted ready. 1280x720 retained; re-encoded CRF2
 - pH scene 8: bonus clip b1 was reported received 2026-12-31 12:21Z but no such file exists on branch, release, or workspace — Chrome no longer has it; pH stays 9 clips (1-7,9,10), scene 8 listed missing. Said plainly before any owner generation request.
 - Erosion/land/survey scene 2: wired as lesson previews with VTT; supplied sources are 640x360, no HD original in release/branch — recorded + flagged, not upscaled, no replacements generated, no owner ask.
 - Unfinished video never blocks TTS/read-along/play-pause/progress/practice/quiz/path: lesson completion is read/listen-based, film is preview-only.
+
+## HD texture insert backup 2026-12-31 (discussion_r5110470747)
+- Exact removed file `texture-feel-insert-cut2.mp4` recovered from commit `8508f27e` (git blob `7a66bec5d92d47cd34154cfd18f54aa5991eea37`) and saved outside the app as a `soil-films-2026-12-30` release asset: https://github.com/veeresh-bikkaneti/Meridian/releases/download/soil-films-2026-12-30/texture-feel-insert-cut2.mp4
+- Verified exact copy: 2,740,151 bytes, 27.5s, H.264 1280x720 at 24fps, SHA-256 `1225d15a595ec7865fab2807f1c28e957d0163eac8484f0924eee8a76b5ad9fc` (release asset digest matches the recovered file). It is deliberately not re-added under `public/media/soil/` or wired into the lesson.

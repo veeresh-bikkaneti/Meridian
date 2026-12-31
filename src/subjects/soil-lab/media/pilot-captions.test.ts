@@ -1,20 +1,9 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { PILOT_SEGMENT, PILOT_SEGMENT_LINES, TEXTURE_SEGMENT, TEXTURE_SEGMENT_LINES, FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES, soilFilmPreview, soilPreviewQualityNotes, EROSION_SCENE2, EROSION_SCENE2_LINES, LAND_SCENE2, LAND_SCENE2_LINES, SURVEY_SCENE2, SURVEY_SCENE2_LINES } from "./pilot-transcript.ts";
+import { TEXTURE_SEGMENT, TEXTURE_SEGMENT_LINES, FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES, soilFilmPreview, soilPreviewQualityNotes, EROSION_SCENE2, EROSION_SCENE2_LINES, LAND_SCENE2, LAND_SCENE2_LINES, SURVEY_SCENE2, SURVEY_SCENE2_LINES } from "./pilot-transcript.ts";
 
 describe("soil pilot segment captions", () => {
-  it("WebVTT matches transcript word for word", () => {
-    const vtt = readFileSync("public" + PILOT_SEGMENT.captionsSrc, "utf8");
-    const spoken = vtt.split("\n").filter((l) => /^(CHILD|EXPERT|NARRATOR):/.test(l))
-      .map((l) => l.replace(/^(CHILD|EXPERT|NARRATOR): /, "")).join(" ");
-    assert.equal(spoken, PILOT_SEGMENT_LINES.map((l) => l.text).join(" "));
-  });
-  it("segment assets within size budgets, still not a ready film", () => {
-    assert.ok(statSync("public" + PILOT_SEGMENT.filmSrc).size <= 6_000_000);
-    assert.ok(statSync("public" + PILOT_SEGMENT.cardLoopSrc).size <= 160_000);
-    assert.equal(PILOT_SEGMENT.status, "segment");
-  });
   it("texture insert WebVTT matches transcript, assets in budget", () => {
     const vtt = readFileSync("public" + TEXTURE_SEGMENT.captionsSrc, "utf8");
     const spoken = vtt.split("\n").filter((l) => /^(CHILD|EXPERT|NARRATOR):/.test(l))
@@ -43,12 +32,18 @@ describe("soil pilot segment captions", () => {
       assert.equal(seg.status, "segment");
     }
     // One version per film: superseded duplicates must stay gone.
-    for (const gone of ["formation-horizons-owner.mp4","formation-horizons-flow-cut1.mp4","structure-color-drainage-owner.mp4","structure-color-drainage-flow-cut1.mp4","ph-nutrients-fertility-owner.mp4","ph-nutrients-fertility-flow-cut1.mp4","texture-feel-flow-preview-cut1.mp4"])
+    for (const gone of ["formation-horizons-owner.mp4","formation-horizons-flow-cut1.mp4","structure-color-drainage-owner.mp4","structure-color-drainage-flow-cut1.mp4","ph-nutrients-fertility-owner.mp4","ph-nutrients-fertility-flow-cut1.mp4","texture-feel-flow-preview-cut1.mp4","texture-feel-insert-cut2.mp4","formation-horizons.vtt"])
       assert.ok(!existsSync("public/media/soil/" + gone), gone);
     // Scene-2 supplied sources are 640x360, flagged not upscaled.
     for (const slug of ["erosion-conservation","land-capability-use","survey-maps-site"])
       assert.deepEqual(dims(`public/media/soil/${slug}-scene02.mp4`), [640, 360], slug);
     assert.deepEqual(dims("public" + TEXTURE_SEGMENT.filmSrc), [854, 480]);
+  });
+  it("formation preview is the owner cut, never the legacy 89-second pilot", () => {
+    const preview = soilFilmPreview("soil:formation-horizons");
+    assert.equal(preview?.segment, FORMATION_HORIZONS_OWNER);
+    assert.equal(preview?.segment.seconds, 80);
+    assert.equal(preview?.lines, FORMATION_HORIZONS_OWNER_LINES);
   });
   it("every preview's chapters/pauses land inside its own film, on its own topic", () => {
     // Council+blackbox 2026-12-31: formation's pause sat at 85s

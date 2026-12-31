@@ -1,25 +1,3 @@
-/** Pilot segment transcript — must match the shipped WebVTT word for
- * word (proved in pilot-captions.test.ts). Cut 5 true-motion video re-voiced 2026-12-28 with one natural US female voice matching the female soil scientist (owner correction 2026-12-28), word-timing manifest beside it. Full length, still a preview candidate: manifest stays pending until panel + owner eye/ear pass; letter side-column + masonry bedrock defects from cut5 remain open. */
-export const PILOT_SEGMENT_LINES = [
-  { speaker: "NARRATOR", text: "Who stacked the stripes under the prairie?" },
-  { speaker: "NARRATOR", text: "Time did, with help. Climate, living things, land shape, parent material, and time make soil, layer by layer. Each band is a horizon." },
-  { speaker: "NARRATOR", text: "Rain and roots do the slow work. Water carries tiny bits downward. Living things mix the top. Given enough time, bands appear." },
-  { speaker: "NARRATOR", text: "Loose dark top. Dark topsoil, where roots feed. Pale band, washed out. Browner band, where bits gather. Broken rock. Then bedrock, solid rock. Digging stops." },
-  { speaker: "NARRATOR", text: "Watch the water travel. It washes the pale band clean, then drops its load in the browner band below." },
-  { speaker: "NARRATOR", text: "So the pale one is where things washed away? Exactly." },
-  { speaker: "NARRATOR", text: "Scientists name each band with a letter. O, loose dark top. A, dark topsoil. E, pale washed band. B, browner band. C, broken rock, parent material, what soil forms from. R, solid bedrock." },
-  { speaker: "NARRATOR", text: "Top to bottom: O, A, E, B, C, R, and not every soil has every layer." },
-  { speaker: "NARRATOR", text: "Ready to read a pit yourself? Let's dig in!" },
-] as const;
-export const PILOT_SEGMENT = {
-  topicId: "soil:formation-horizons",
-  status: "segment",
-  filmSrc: "/media/soil/formation-horizons-scene01.mp4",
-  cardLoopSrc: "/media/soil/formation-horizons-card-loop.mp4",
-  captionsSrc: "/media/soil/formation-horizons.vtt",
-  seconds: 89,
-} as const;
-
 /** Texture-feel complete Flow film lines — must match shipped
  * WebVTT word for word. Scenes 1-10 assembled 2026-12-31;
  * delivered file is 854x480 and the original HD source clips
@@ -119,7 +97,7 @@ const SCENE2_CHAPTERS = [{ label: "Scene 2 preview", startSeconds: 0 }] as const
 const SCENE2_PAUSES = [] as const;
 
 export type SoilFilmPreview = {
-  segment: typeof PILOT_SEGMENT | typeof TEXTURE_SEGMENT | typeof FORMATION_HORIZONS_OWNER | typeof STRUCTURE_COLOR_DRAINAGE_OWNER | typeof PH_NUTRIENTS_FERTILITY_OWNER | typeof EROSION_SCENE2 | typeof LAND_SCENE2 | typeof SURVEY_SCENE2;
+  segment: typeof TEXTURE_SEGMENT | typeof FORMATION_HORIZONS_OWNER | typeof STRUCTURE_COLOR_DRAINAGE_OWNER | typeof PH_NUTRIENTS_FERTILITY_OWNER | typeof EROSION_SCENE2 | typeof LAND_SCENE2 | typeof SURVEY_SCENE2;
   lines: readonly { speaker: string; text: string }[];
   chapters: readonly { label: string; startSeconds: number }[];
   pauses: readonly { label: string; atSeconds: number }[];
