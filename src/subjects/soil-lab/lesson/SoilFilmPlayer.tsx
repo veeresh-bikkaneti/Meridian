@@ -60,12 +60,21 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
   useEffect(() => {
     const el = video.current;
     if (!el || !clips) return;
+    // Captions choice survives clip changes on the one video element.
+    const track = el.textTracks[0];
+    if (track) track.mode = captionsOn ? "showing" : "hidden";
+    // Lazy loading: never load() on first mount — that requests the
+    // first clip despite preload="none". Only a learner action that
+    // moves to another clip (chapter seek / clip ended) loads here;
+    // pressing Play lets the browser fetch on demand.
+    if (!autoPlayNext.current) return;
+    autoPlayNext.current = false;
     el.load();
     if (pendingSeek.current !== null) { el.currentTime = pendingSeek.current; pendingSeek.current = null; }
     el.playbackRate = speed;
-    if (autoPlayNext.current) { autoPlayNext.current = false; void el.play(); }
+    void el.play();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clipIndex]);
+  }, [clipIndex, captionsOn]);
   const seek = (seconds: number) => {
     const el = video.current;
     if (!el) return;
@@ -147,7 +156,9 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
             lesson film. It is real motion, still being checked — not the
             finished film yet. The captions are a draft transcript,
             not yet checked against the voices.</p>
-          <video key={clips ? clips[clipIndex] : preview.segment.filmSrc} ref={video} controls preload="none" poster={poster}
+          {/* One element per topic across clips: replacing it per clip
+              dropped keyboard focus and reset captions every scene. */}
+          <video key={topicId} ref={video} controls preload="none" poster={poster}
             width={640} height={360} data-testid="soil-film-preview" onTimeUpdate={onTimeUpdate} onEnded={onEnded}
             style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
             <source src={mediaUrl(clips ? clips[clipIndex]! : preview.segment.filmSrc)} />
