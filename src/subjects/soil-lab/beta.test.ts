@@ -95,10 +95,11 @@ describe("soil beta", () => {
     const preview = soilFilmPreview("soil:formation-horizons");
     assert.ok(preview && preview.segment.status === "segment" && preview.segment.seconds === 80);
     const texture = soilFilmPreview("soil:texture-feel");
-    assert.ok(texture && texture.segment.seconds === 58 && texture.lines.length === 6);
+    assert.ok(texture && texture.segment.seconds === 71 && texture.lines.length === 7);
+    // Every topic has a preview (scene-2-only for the last three);
+    // unfinished video never gates lesson/practice/quiz (AC-3b).
     for (const lesson of SOIL_LESSONS)
-      if (!["soil:formation-horizons","soil:texture-feel","soil:structure-color-drainage","soil:ph-nutrients-fertility"].includes(lesson.topicId))
-        assert.equal(soilFilmPreview(lesson.topicId), null, lesson.topicId);
+      assert.ok(soilFilmPreview(lesson.topicId), lesson.topicId);
   });
 
   it("AC-4 narration: local voice only, manifest validation, sentences", () => {

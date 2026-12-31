@@ -20,12 +20,14 @@ export const PILOT_SEGMENT = {
   seconds: 89,
 } as const;
 
-/** Texture-feel Flow preview lines — must match shipped WebVTT
- * word for word. Scene 1 + scenes 5-10 owner Flow clips (ASR
- * verified 2026-12-31), 58s preview; scenes 2-4 still missing,
- * manifest pending, dark. */
+/** Texture-feel complete Flow film lines — must match shipped
+ * WebVTT word for word. Scenes 1-10 assembled 2026-12-31;
+ * delivered file is 854x480 and the original HD source clips
+ * were not preserved on the branch, so source resolution is
+ * flagged unverified. Manifest pending, dark. */
 export const TEXTURE_SEGMENT_LINES = [
   { speaker: "CHILD", text: "Can your fingers read soil like a book?" },
+  { speaker: "EXPERT", text: "Soil is a mix of sand, silt, and clay. Sand feels gritty. Clay sticks and will not let go." },
   { speaker: "EXPERT", text: "Squeeze a ribbon between thumb and finger. A longer ribbon means more clay." },
   { speaker: "CHILD", text: "This one ribbons and ribbons — lots of clay?" },
   { speaker: "EXPERT", text: "Exactly. Then the triangle plots your mix." },
@@ -35,18 +37,18 @@ export const TEXTURE_SEGMENT_LINES = [
 export const TEXTURE_SEGMENT = {
   topicId: "soil:texture-feel",
   status: "segment",
-  filmSrc: "/media/soil/texture-feel-flow-preview-cut1.mp4",
+  filmSrc: "/media/soil/texture-feel-flow-complete-cut1.mp4",
   cardLoopSrc: "/media/soil/texture-feel-flow-card-loop-cut1.mp4",
-  captionsSrc: "/media/soil/texture-feel-flow-preview-cut1.vtt",
-  seconds: 58,
+  captionsSrc: "/media/soil/texture-feel-flow-complete-cut1.vtt",
+  seconds: 71, sourceWidth: 854, sourceHeight: 480,
 } as const;
 export const TEXTURE_CHAPTERS = [
   { label: "Wonder", startSeconds: 0 },
-  { label: "Discover", startSeconds: 10 },
-  { label: "Try It", startSeconds: 35 },
+  { label: "Discover", startSeconds: 23 },
+  { label: "Try It", startSeconds: 48 },
 ] as const;
 export const TEXTURE_PAUSES = [
-  { label: "Predict which pinch ribbons longest", atSeconds: 18 },
+  { label: "Predict which pinch ribbons longest", atSeconds: 23 },
 ] as const;
 
 
@@ -64,8 +66,8 @@ export const FORMATION_HORIZONS_OWNER_LINES = [
 ] as const;
 export const FORMATION_HORIZONS_OWNER = {
   topicId: "soil:formation-horizons", status: "segment",
-  filmSrc: "/media/soil/formation-horizons-owner.mp4", cardLoopSrc: "",
-  captionsSrc: "/media/soil/formation-horizons-owner.vtt", seconds: 80,
+  filmSrc: "/media/soil/formation-horizons-scene01.mp4", cardLoopSrc: "/media/soil/formation-horizons-card-loop.mp4",
+  captionsSrc: "/media/soil/formation-horizons-scene01.vtt", seconds: 80, clipSrcs: ["/media/soil/formation-horizons-scene01.mp4", "/media/soil/formation-horizons-scene02.mp4", "/media/soil/formation-horizons-scene03.mp4", "/media/soil/formation-horizons-scene04.mp4", "/media/soil/formation-horizons-scene05.mp4", "/media/soil/formation-horizons-scene06.mp4", "/media/soil/formation-horizons-scene07.mp4", "/media/soil/formation-horizons-scene08.mp4", "/media/soil/formation-horizons-scene09.mp4", "/media/soil/formation-horizons-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/formation-horizons-scene01.vtt", "/media/soil/formation-horizons-scene02.vtt", "/media/soil/formation-horizons-scene03.vtt", "/media/soil/formation-horizons-scene04.vtt", "/media/soil/formation-horizons-scene05.vtt", "/media/soil/formation-horizons-scene06.vtt", "/media/soil/formation-horizons-scene07.vtt", "/media/soil/formation-horizons-scene08.vtt", "/media/soil/formation-horizons-scene09.vtt", "/media/soil/formation-horizons-scene10.vtt"], clipSeconds: 8.04, sourceWidth: 1280, sourceHeight: 720,
 } as const;
 
 export const STRUCTURE_COLOR_DRAINAGE_OWNER_LINES = [
@@ -82,8 +84,8 @@ export const STRUCTURE_COLOR_DRAINAGE_OWNER_LINES = [
 ] as const;
 export const STRUCTURE_COLOR_DRAINAGE_OWNER = {
   topicId: "soil:structure-color-drainage", status: "segment",
-  filmSrc: "/media/soil/structure-color-drainage-owner.mp4", cardLoopSrc: "",
-  captionsSrc: "/media/soil/structure-color-drainage-owner.vtt", seconds: 80,
+  filmSrc: "/media/soil/structure-color-drainage-scene01.mp4", cardLoopSrc: "",
+  captionsSrc: "/media/soil/structure-color-drainage-scene01.vtt", seconds: 80, clipSrcs: ["/media/soil/structure-color-drainage-scene01.mp4", "/media/soil/structure-color-drainage-scene02.mp4", "/media/soil/structure-color-drainage-scene03.mp4", "/media/soil/structure-color-drainage-scene04.mp4", "/media/soil/structure-color-drainage-scene05.mp4", "/media/soil/structure-color-drainage-scene06.mp4", "/media/soil/structure-color-drainage-scene07.mp4", "/media/soil/structure-color-drainage-scene08.mp4", "/media/soil/structure-color-drainage-scene09.mp4", "/media/soil/structure-color-drainage-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/structure-color-drainage-scene01.vtt", "/media/soil/structure-color-drainage-scene02.vtt", "/media/soil/structure-color-drainage-scene03.vtt", "/media/soil/structure-color-drainage-scene04.vtt", "/media/soil/structure-color-drainage-scene05.vtt", "/media/soil/structure-color-drainage-scene06.vtt", "/media/soil/structure-color-drainage-scene07.vtt", "/media/soil/structure-color-drainage-scene08.vtt", "/media/soil/structure-color-drainage-scene09.vtt", "/media/soil/structure-color-drainage-scene10.vtt"], clipSeconds: 8.04, sourceWidth: 1280, sourceHeight: 720,
 } as const;
 
 export const PH_NUTRIENTS_FERTILITY_OWNER_LINES = [
@@ -99,12 +101,25 @@ export const PH_NUTRIENTS_FERTILITY_OWNER_LINES = [
 ] as const;
 export const PH_NUTRIENTS_FERTILITY_OWNER = {
   topicId: "soil:ph-nutrients-fertility", status: "segment",
-  filmSrc: "/media/soil/ph-nutrients-fertility-owner.mp4", cardLoopSrc: "",
-  captionsSrc: "/media/soil/ph-nutrients-fertility-owner.vtt", seconds: 72,
+  filmSrc: "/media/soil/ph-nutrients-fertility-scene01.mp4", cardLoopSrc: "",
+  captionsSrc: "/media/soil/ph-nutrients-fertility-scene01.vtt", seconds: 72, clipSrcs: ["/media/soil/ph-nutrients-fertility-scene01.mp4", "/media/soil/ph-nutrients-fertility-scene02.mp4", "/media/soil/ph-nutrients-fertility-scene03.mp4", "/media/soil/ph-nutrients-fertility-scene04.mp4", "/media/soil/ph-nutrients-fertility-scene05.mp4", "/media/soil/ph-nutrients-fertility-scene06.mp4", "/media/soil/ph-nutrients-fertility-scene07.mp4", "/media/soil/ph-nutrients-fertility-scene09.mp4", "/media/soil/ph-nutrients-fertility-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/ph-nutrients-fertility-scene01.vtt", "/media/soil/ph-nutrients-fertility-scene02.vtt", "/media/soil/ph-nutrients-fertility-scene03.vtt", "/media/soil/ph-nutrients-fertility-scene04.vtt", "/media/soil/ph-nutrients-fertility-scene05.vtt", "/media/soil/ph-nutrients-fertility-scene06.vtt", "/media/soil/ph-nutrients-fertility-scene07.vtt", "/media/soil/ph-nutrients-fertility-scene09.vtt", "/media/soil/ph-nutrients-fertility-scene10.vtt"], clipSeconds: 8.04, sourceWidth: 1280, sourceHeight: 720,
 } as const;
 
+/** Scene-2-only previews: supplied sources are 640x360 (no HD
+ * original found in release/branch); flagged, never upscaled
+ * or presented as HD. Unfinished film never blocks the lesson:
+ * narration, progress, practice and quiz run without it. */
+export const EROSION_SCENE2_LINES = [{ speaker: "EXPERT", text: "Rain took it. Water racing down bare soil carries soil away." }] as const;
+export const EROSION_SCENE2 = { topicId: "soil:erosion-conservation", status: "segment", filmSrc: "/media/soil/erosion-conservation-scene02.mp4", cardLoopSrc: "", captionsSrc: "/media/soil/erosion-conservation-scene02.vtt", seconds: 15, sourceWidth: 640, sourceHeight: 360 } as const;
+export const LAND_SCENE2_LINES = [{ speaker: "EXPERT", text: "Every parcel has a capability class." }] as const;
+export const LAND_SCENE2 = { topicId: "soil:land-capability-use", status: "segment", filmSrc: "/media/soil/land-capability-use-scene02.mp4", cardLoopSrc: "", captionsSrc: "/media/soil/land-capability-use-scene02.vtt", seconds: 15, sourceWidth: 640, sourceHeight: 360 } as const;
+export const SURVEY_SCENE2_LINES = [{ speaker: "EXPERT", text: "Web Soil Survey paints a farm in coloured patches." }] as const;
+export const SURVEY_SCENE2 = { topicId: "soil:survey-maps-site", status: "segment", filmSrc: "/media/soil/survey-maps-site-scene02.mp4", cardLoopSrc: "", captionsSrc: "/media/soil/survey-maps-site-scene02.vtt", seconds: 15, sourceWidth: 640, sourceHeight: 360 } as const;
+const SCENE2_CHAPTERS = [{ label: "Scene 2 preview", startSeconds: 0 }] as const;
+const SCENE2_PAUSES = [] as const;
+
 export type SoilFilmPreview = {
-  segment: typeof PILOT_SEGMENT | typeof TEXTURE_SEGMENT | typeof FORMATION_HORIZONS_OWNER | typeof STRUCTURE_COLOR_DRAINAGE_OWNER | typeof PH_NUTRIENTS_FERTILITY_OWNER;
+  segment: typeof PILOT_SEGMENT | typeof TEXTURE_SEGMENT | typeof FORMATION_HORIZONS_OWNER | typeof STRUCTURE_COLOR_DRAINAGE_OWNER | typeof PH_NUTRIENTS_FERTILITY_OWNER | typeof EROSION_SCENE2 | typeof LAND_SCENE2 | typeof SURVEY_SCENE2;
   lines: readonly { speaker: string; text: string }[];
   chapters: readonly { label: string; startSeconds: number }[];
   pauses: readonly { label: string; atSeconds: number }[];
@@ -120,6 +135,12 @@ export function soilFilmPreview(topicId: string): SoilFilmPreview | null {
     return { segment: STRUCTURE_COLOR_DRAINAGE_OWNER, lines: STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, chapters: STRUCTURE_OWNER_CHAPTERS, pauses: STRUCTURE_OWNER_PAUSES };
   if (topicId === PH_NUTRIENTS_FERTILITY_OWNER.topicId)
     return { segment: PH_NUTRIENTS_FERTILITY_OWNER, lines: PH_NUTRIENTS_FERTILITY_OWNER_LINES, chapters: PH_OWNER_CHAPTERS, pauses: PH_OWNER_PAUSES };
+  if (topicId === EROSION_SCENE2.topicId)
+    return { segment: EROSION_SCENE2, lines: EROSION_SCENE2_LINES, chapters: SCENE2_CHAPTERS, pauses: SCENE2_PAUSES };
+  if (topicId === LAND_SCENE2.topicId)
+    return { segment: LAND_SCENE2, lines: LAND_SCENE2_LINES, chapters: SCENE2_CHAPTERS, pauses: SCENE2_PAUSES };
+  if (topicId === SURVEY_SCENE2.topicId)
+    return { segment: SURVEY_SCENE2, lines: SURVEY_SCENE2_LINES, chapters: SCENE2_CHAPTERS, pauses: SCENE2_PAUSES };
   if (topicId === TEXTURE_SEGMENT.topicId)
     return { segment: TEXTURE_SEGMENT, lines: TEXTURE_SEGMENT_LINES, chapters: TEXTURE_CHAPTERS, pauses: TEXTURE_PAUSES };
   return null;

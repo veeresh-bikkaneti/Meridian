@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { PILOT_SEGMENT, PILOT_SEGMENT_LINES, TEXTURE_SEGMENT, TEXTURE_SEGMENT_LINES, FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES, soilFilmPreview } from "./pilot-transcript.ts";
 
 describe("soil pilot segment captions", () => {
@@ -24,22 +24,38 @@ describe("soil pilot segment captions", () => {
     assert.ok(statSync("public" + TEXTURE_SEGMENT.cardLoopSrc).size <= 160_000);
     assert.equal(TEXTURE_SEGMENT.status, "segment");
   });
-  it("owner films: VTT matches screenplay, 720p under 16MB asset ceiling", () => {
+  it("owner films: original clips sequential, VTT matches, delivered=source resolution", () => {
+    // tkhd width/height are 16.16 fixed point at the box tail.
+    const dims = (path: string) => {
+      const buf = readFileSync(path); const at = buf.indexOf("tkhd");
+      assert.ok(at > 0, path);
+      const size = buf.readUInt32BE(at - 4);
+      return [buf.readUInt32BE(at - 4 + size - 8) / 65536, buf.readUInt32BE(at - 4 + size - 4) / 65536];
+    };
     for (const [seg, lines] of [[FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES],[STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES],[PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES]] as const) {
-      const vtt = readFileSync("public" + seg.captionsSrc, "utf8");
-      const spoken = vtt.split("\n").filter((l) => /^(CHILD|EXPERT):/.test(l)).map((l) => l.replace(/^(CHILD|EXPERT): /, "")).join(" ");
-      assert.equal(spoken, lines.map((l) => l.text).join(" "));
-      // 32-36MB stream-copy concat broke build:pages prerender (asset ceiling):
-      // every public film must stay well under 25MiB or / prerenders 500.
-      assert.ok(statSync("public" + seg.filmSrc).size <= 16_000_000, seg.filmSrc);
+      assert.equal(seg.clipSrcs.length, lines.length);
+      seg.clipSrcs.forEach((clip, i) => {
+        assert.deepEqual(dims("public" + clip), [seg.sourceWidth, seg.sourceHeight], clip);
+        assert.ok(statSync("public" + clip).size <= 6_000_000, clip);
+        const vtt = readFileSync("public" + seg.clipCaptionsSrcs[i], "utf8");
+        assert.ok(vtt.includes(`${lines[i]!.speaker}: ${lines[i]!.text}`), clip);
+      });
       assert.equal(seg.status, "segment");
     }
+    // One version per film: superseded duplicates must stay gone.
+    for (const gone of ["formation-horizons-owner.mp4","formation-horizons-flow-cut1.mp4","structure-color-drainage-owner.mp4","structure-color-drainage-flow-cut1.mp4","ph-nutrients-fertility-owner.mp4","ph-nutrients-fertility-flow-cut1.mp4","texture-feel-flow-preview-cut1.mp4"])
+      assert.ok(!existsSync("public/media/soil/" + gone), gone);
+    // Scene-2 supplied sources are 640x360, flagged not upscaled.
+    for (const slug of ["erosion-conservation","land-capability-use","survey-maps-site"])
+      assert.deepEqual(dims(`public/media/soil/${slug}-scene02.mp4`), [640, 360], slug);
+    assert.deepEqual(dims("public" + TEXTURE_SEGMENT.filmSrc), [854, 480]);
   });
   it("every preview's chapters/pauses land inside its own film, on its own topic", () => {
     // Council+blackbox 2026-12-31: formation's pause sat at 85s
     // on an 80s cut; structure/pH reused the texture pinch pause.
     for (const topicId of ["soil:formation-horizons", "soil:texture-feel",
-      "soil:structure-color-drainage", "soil:ph-nutrients-fertility"]) {
+      "soil:structure-color-drainage", "soil:ph-nutrients-fertility",
+      "soil:erosion-conservation", "soil:land-capability-use", "soil:survey-maps-site"]) {
       const preview = soilFilmPreview(topicId);
       assert.ok(preview, topicId);
       for (const chapter of preview.chapters)

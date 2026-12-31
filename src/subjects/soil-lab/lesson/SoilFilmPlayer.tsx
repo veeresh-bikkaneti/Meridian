@@ -12,7 +12,7 @@
  * Reduced motion: poster + transcript, film never autoplays.
  * Parent lazy-loads this module; keep it out of the entry chunk.
  */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   SOIL_FILM_CHAPTERS, SOIL_FILM_KEYFRAME, SOIL_FILM_PAUSES, SOIL_FILM_SPEEDS,
   soilLessonFilm,
@@ -44,6 +44,9 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
   const [pausedAt, setPausedAt] = useState<string | null>(null);
   const [captionsOn, setCaptionsOn] = useState(true);
   const [speed, setSpeed] = useState(1);
+  const [clipIndex, setClipIndex] = useState(0);
+  const pendingSeek = useRef<number | null>(null);
+  const autoPlayNext = useRef(false);
   if (!film) return null;
 
   const poster = SOIL_PLATE_ASSETS[SOIL_FILM_KEYFRAME[film.topicId] ?? ""];
@@ -51,17 +54,38 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
   const preview = ready ? null : soilFilmPreview(`soil:${film.topicId}`);
   const transcript = [film.hook, film.story, film.demo, film.recap];
 
+  const clips = preview && "clipSrcs" in preview.segment ? preview.segment.clipSrcs : null;
+  const clipSeconds = preview && "clipSeconds" in preview.segment ? preview.segment.clipSeconds : 0;
+  useEffect(() => { setClipIndex(0); }, [topicId]);
+  useEffect(() => {
+    const el = video.current;
+    if (!el || !clips) return;
+    el.load();
+    if (pendingSeek.current !== null) { el.currentTime = pendingSeek.current; pendingSeek.current = null; }
+    el.playbackRate = speed;
+    if (autoPlayNext.current) { autoPlayNext.current = false; void el.play(); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clipIndex]);
   const seek = (seconds: number) => {
     const el = video.current;
     if (!el) return;
-    el.currentTime = seconds;
+    if (clips && clipSeconds > 0) {
+      const idx = Math.min(clips.length - 1, Math.floor(seconds / clipSeconds));
+      const within = seconds - idx * clipSeconds;
+      if (idx !== clipIndex) { pendingSeek.current = within; setClipIndex(idx); }
+      else el.currentTime = within;
+    } else el.currentTime = seconds;
     setPausedAt(null);
+  };
+  const onEnded = () => {
+    if (clips && clipIndex < clips.length - 1) { autoPlayNext.current = true; setClipIndex(clipIndex + 1); }
   };
   const onTimeUpdate = () => {
     const el = video.current;
     if (!el || el.paused) return;
+    const globalTime = clips ? clipIndex * clipSeconds + el.currentTime : el.currentTime;
     const hit = (preview ? preview.pauses : SOIL_FILM_PAUSES).find(
-      (p) => el.currentTime >= p.atSeconds && !firedPauses.current.has(p.atSeconds),
+      (p) => globalTime >= p.atSeconds && !firedPauses.current.has(p.atSeconds),
     );
     if (hit) {
       firedPauses.current.add(hit.atSeconds);
@@ -123,11 +147,11 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
             lesson film. It is real motion, still being checked — not the
             finished film yet. The captions are a draft transcript,
             not yet checked against the voices.</p>
-          <video ref={video} controls preload="none" poster={poster}
-            width={640} height={360} data-testid="soil-film-preview" onTimeUpdate={onTimeUpdate}
+          <video key={clips ? clips[clipIndex] : preview.segment.filmSrc} ref={video} controls preload="none" poster={poster}
+            width={640} height={360} data-testid="soil-film-preview" onTimeUpdate={onTimeUpdate} onEnded={onEnded}
             style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
-            <source src={mediaUrl(preview.segment.filmSrc)} />
-            <track kind="captions" src={mediaUrl(preview.segment.captionsSrc)} srcLang="en" label="English" default />
+            <source src={mediaUrl(clips ? clips[clipIndex]! : preview.segment.filmSrc)} />
+            <track kind="captions" src={mediaUrl(clips && "clipCaptionsSrcs" in preview.segment ? preview.segment.clipCaptionsSrcs[clipIndex]! : preview.segment.captionsSrc)} srcLang="en" label="English" default />
           </video>
           {pausedAt ? (
             <p role="status">⏸ {pausedAt}.{" "}

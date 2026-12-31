@@ -8,3 +8,10 @@
 | texture-feel | 7 | Scene 1 + 5-10 (48s clip ASR-verified) | preview 58s, scenes 2-4 missing |
 | erosion / land / survey | 1 each | Scene 1 | pending scenes 2-10 |
 Rejected: none outright; none promoted ready. 1280x720 retained; re-encoded CRF27 maxrate 1400k (~10MB each, was 32-36MB stream-copy) after the oversized assets broke build:pages prerender of / (500) in CI at 12d573b2; guard test caps owner films at 16MB.
+
+## Rock inline cure 2026-12-31 (discussion_r5109587239/43/49/51)
+- Formation/structure/pH: original release clips (29, each 1280x720, <6MB) now served sequentially per scene with per-scene VTT; re-encoded owner concats + unused 854x480 flow-cut1 duplicates removed. Delivered resolution = source, guard-tested via tkhd.
+- Texture: complete scenes 1-10 film wired (71s, transcript/captions/chapters/pauses updated); superseded 58s preview removed. Delivered 854x480; original HD source clips were NOT preserved on branch/release, so HD cannot be restored from received material — flagged, no owner re-ask.
+- pH scene 8: bonus clip b1 was reported received 2026-12-31 12:21Z but no such file exists on branch, release, or workspace — Chrome no longer has it; pH stays 9 clips (1-7,9,10), scene 8 listed missing. Said plainly before any owner generation request.
+- Erosion/land/survey scene 2: wired as lesson previews with VTT; supplied sources are 640x360, no HD original in release/branch — recorded + flagged, not upscaled, no replacements generated, no owner ask.
+- Unfinished video never blocks TTS/read-along/play-pause/progress/practice/quiz/path: lesson completion is read/listen-based, film is preview-only.
