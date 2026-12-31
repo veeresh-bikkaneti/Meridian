@@ -32,7 +32,7 @@ describe("soil pilot segment captions", () => {
       assert.equal(seg.status, "segment");
     }
     // One version per film: superseded duplicates must stay gone.
-    for (const gone of ["formation-horizons-owner.mp4","formation-horizons-flow-cut1.mp4","structure-color-drainage-owner.mp4","structure-color-drainage-flow-cut1.mp4","ph-nutrients-fertility-owner.mp4","ph-nutrients-fertility-flow-cut1.mp4","texture-feel-flow-preview-cut1.mp4","texture-feel-insert-cut2.mp4","formation-horizons.vtt"])
+    for (const gone of ["formation-horizons-owner.mp4","formation-horizons-flow-cut1.mp4","structure-color-drainage-owner.mp4","structure-color-drainage-flow-cut1.mp4","ph-nutrients-fertility-owner.mp4","ph-nutrients-fertility-flow-cut1.mp4","texture-feel-flow-preview-cut1.mp4","texture-feel-insert-cut2.mp4","formation-horizons.vtt","formation-horizons-pilot-cut5.vtt"])
       assert.ok(!existsSync("public/media/soil/" + gone), gone);
     // Scene-2 supplied sources are 640x360, flagged not upscaled.
     for (const slug of ["erosion-conservation","land-capability-use","survey-maps-site"])

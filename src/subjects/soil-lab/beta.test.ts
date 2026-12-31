@@ -90,8 +90,8 @@ describe("soil beta", () => {
     assert.equal(SOIL_FILM_MANIFEST.length, 7);
     assert.ok(SOIL_FILM_MANIFEST.every((f) => f.status === "pending"));
     assert.ok(SOIL_LESSON_RECORDS.every((l) => l.film === undefined));
-    // The 89s pilot preview is shown as a preview for its topic
-    // only; every other topic has no preview and stays pending.
+    // Formation shows the owner 80s sequential preview; the
+    // legacy 89s pilot segment and captions are removed.
     const preview = soilFilmPreview("soil:formation-horizons");
     assert.ok(preview && preview.segment.status === "segment" && preview.segment.seconds === 80);
     const texture = soilFilmPreview("soil:texture-feel");
