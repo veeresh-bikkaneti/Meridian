@@ -23,7 +23,7 @@ const INVENTORY: Record<string, string[]> = {
   "components/grownups/info-page.tsx": ["default"],
   "components/ui/error-screen.tsx": ["default"],
   "routes/board.tsx": ["default"],
-  "routes/kanban.tsx": ["default", "default"],
+  "routes/kanban.tsx": ["default"], // redirect shell only (one board)
   "routes/flags.tsx": ["default"],
   "subjects/shared/SubjectPicker.tsx": ["default", "default"],
   "subjects/shared/SubjectCase.tsx": ["null", "null"],

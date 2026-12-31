@@ -423,6 +423,14 @@ const boardSeenClosed: StorageKeyDef<string | null> = {
   encoding: "raw",
 };
 
+/** Board Product/Tech view choice: bare "product"/"tech" bytes. */
+const boardView: StorageKeyDef<string> = {
+  key: "meridian-board-view",
+  schema: z.string(),
+  fallback: "",
+  encoding: "raw",
+};
+
 /**
  * Pick-the-flag card state (issue #680 Phase-2): the surface's own
  * tiny store, outside session score and challenges. Validation
@@ -482,6 +490,7 @@ export const STORAGE_KEYS = {
   boardCalm,
   boardTheme,
   boardSeenClosed,
+  boardView,
   pickFlagStore,
 };
 
