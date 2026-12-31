@@ -229,7 +229,7 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
         "Well drained, excessively drained, poorly drained"
       ],
       "correct": "Poorly drained, moderately well drained, excessively drained",
-      "derivation": "Natural drainage class describes how wet soil stays: poorly drained is wettest, excessively drained driest."
+      "derivation": "Natural drainage class describes how wet soil stays: of these three, poorly drained is wettest and excessively drained driest; very poorly drained is wetter still."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -247,7 +247,7 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "77d9c1beca74cbe3d14241338337ff0588431664f30c71aca60e76c79062997c"
+    "contentHash": "f13a7e7252a1fe131c58eb28f920066954c6726c33b2698d3b1d8cf13d828e74"
   },
   {
     "id": "soil-lab:structure-color-drainage:permeability-clay",

@@ -74,11 +74,11 @@ describe("soil pilot segment captions", () => {
   it("preview notes name below-HD size and missing scenes, plainly", () => {
     const notes = (id: string) => soilPreviewQualityNotes(soilFilmPreview(id)!).join(" ");
     assert.match(notes("soil:erosion-conservation"), /640×360/);
-    assert.match(notes("soil:erosion-conservation"), /Only Scene 2 is here/);
+    assert.ok(!/Only Scene 2 is here/.test(notes("soil:erosion-conservation")), "complete film, not scene-2 only");
     assert.match(notes("soil:land-capability-use"), /640×360/);
     assert.match(notes("soil:survey-maps-site"), /640×360/);
     assert.match(notes("soil:texture-feel"), /854×480/);
-    assert.match(notes("soil:ph-nutrients-fertility"), /Scene 8 is missing/);
+    assert.ok(!/Scene 8 is missing/.test(notes("soil:ph-nutrients-fertility")), "scene 8 inserted");
     assert.equal(notes("soil:formation-horizons"), "");
     assert.equal(notes("soil:structure-color-drainage"), "");
   });

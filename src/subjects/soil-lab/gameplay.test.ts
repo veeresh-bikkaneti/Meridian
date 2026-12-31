@@ -2,7 +2,7 @@
  * streak, 3 consecutive first-try picks unlock the next tier. */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { completeLesson, emptyProgress, type TopicProgress } from "../../game/envirothon/progression.ts";
+import { completeLesson, completePractice, emptyProgress, type TopicProgress } from "../../game/envirothon/progression.ts";
 import { gatedItemsForGroup, recordSoilOutcome } from "./gameplay.ts";
 import { SOIL_LAB_RECORDS } from "./items.ts";
 
@@ -114,13 +114,14 @@ describe("soil gameplay", () => {
 });
 
 describe("soil gameplay round-2 gates", () => {
-  it("negative: quiz blocked until the lesson is done", async () => {
+  it("negative: quiz blocked until lesson AND guided practice are done", async () => {
     const { quizBlockedFor, streakNeededFor } = await import("./gameplay.ts");
     assert.equal(streakNeededFor("soil:structure-color-drainage", "field-ready", "10-18"), 2);
     assert.equal(streakNeededFor("soil:structure-color-drainage", "explorer", "10-18"), 3);
     assert.equal(quizBlockedFor(null), true);
     assert.equal(quizBlockedFor(emptyProgress()), true);
-    assert.equal(quizBlockedFor(completeLesson(emptyProgress())), false);
+    assert.equal(quizBlockedFor(completeLesson(emptyProgress())), true, "lesson alone does not open the quiz");
+    assert.equal(quizBlockedFor(completePractice(completeLesson(emptyProgress()))), false);
   });
 
   it("negative: one explorer miss blocks field-ready until replay rebuilds the streak", async () => {

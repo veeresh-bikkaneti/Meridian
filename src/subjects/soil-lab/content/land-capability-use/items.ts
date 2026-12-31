@@ -226,7 +226,7 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
         "Septic absorption fields and driveways"
       ],
       "correct": "Pasture, rangeland, forest or wildlife habitat",
-      "derivation": "Severe limits make classes 5-7 generally unsuitable for cultivation; perennial cover fits."
+      "derivation": "Class 5 has little or no erosion hazard but other limits; classes 6-7 have severe limits. Classes 5-7 are generally unsuitable for regular cultivation; perennial cover fits."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -244,7 +244,7 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "a8aa63f9ad0f9a3a2982104900cc3381b20d927aab41baf6201e515d08ec7793"
+    "contentHash": "bc2f2839cef6e9a10d70a05677a5413f233cfdda33fd7308e86c3b3ed6936728"
   },
   {
     "id": "soil-lab:land-capability-use:septic-suitability",

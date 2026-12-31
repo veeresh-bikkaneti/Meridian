@@ -252,3 +252,4 @@ action. Preview only, dark, manifest pending owner ear. (FW-11.1)
 - 2026-12-29 Soil FW-11.1 blackbox cure: silent narration + reduced-motion diagram label; no history rewrite (owner).
 - 2026-12-31 Soil FW-11.1 animation-heavy coursework: second animated lifecycle/workflow diagram per topic (15 total, erosion 3), narration-cue synced, kit labels readable at 390px; dark, UNVERIFIED, films unchanged.
 - 2026-12-31 Soil FW-11.1 texture Flow preview: scene 1 + scenes 5-10 wired 58s, captions ASR-verified, scenes 2-4 missing, dark UNVERIFIED.
+- 2026-12-31 Soil FW-11.1 council verify-first cure: claim-level lesson/diagram citations in verification sidecar, drainage (very poorly wettest) + Class 5 wording, TTS story/highlight open by default, quiz gate needs lesson + guided practice, quick-take shows all concepts, wired films loudness-normalized to -16 LUFS; dark, UNVERIFIED.

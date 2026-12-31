@@ -48,7 +48,7 @@ export const soilTierLabel = (tier: LadderTier): string =>
 
 /** True while the topic's lesson is unfinished: no quiz yet. */
 export function quizBlockedFor(progress: TopicProgress | null): boolean {
-  return !(progress?.lessonDone ?? false);
+  return !(progress?.lessonDone && progress?.practiceDone);
 }
 
 /** Questions dealt for one topic/tier/band — the streak cap. */

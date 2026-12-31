@@ -55,7 +55,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
   const [savedAt, setSavedAt] = useState<number | null>(
     () => store.loadNarrationPosition(lesson.topicId));
   const [practiceRevealed, setPracticeRevealed] = useState(false);
-  const [readMoreOpen, setReadMoreOpen] = useState(false);
+  const [readMoreOpen, setReadMoreOpen] = useState(true);
   const narration = useRef<ReturnType<typeof createLessonNarration> | null>(null);
   const recorded = useRef<RecordedNarrationHandle | null>(null);
   const sentenceRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -163,7 +163,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
         <p role="status">Saved progress: lesson done{progress.practiceDone ? ", practice done" : ""};
           unlocked {unlocked.join(", ") || "none yet"}{stamp ? `; stamp ${stamp}` : ""}.</p>
       ) : (
-        <p role="status">Finish this lesson to open the puzzle — it stays locked until then.</p>
+        <p role="status">Finish this lesson and its guided practice to open the puzzle — it stays locked until then.</p>
       )}
     </div>
   );
@@ -187,8 +187,8 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       <p role="status">🎯 Next action: {progress.lessonDone ? progress.practiceDone ? "answer the puzzles" : "try the guided practice" : "listen or read the short sections, then tap I read the lesson"}.</p>
       <p role="status">📍 Progress: lesson {progress.lessonDone ? "done ✅" : "not done"} · practice {progress.practiceDone ? "done ✅" : "not done"} · section {Math.max(1, Math.min(wordAt.paragraph + 1, paragraphs.length))} of {paragraphs.length}</p>
       <h4>⚡ Quick take — the short version</h4>
-      <ol>{lesson.covers.slice(0, 5).map((c, i) => <li key={c.concept}>{i + 1}. {c.label}</li>)}</ol>
-      {diagrams[0] ? <ol>{diagrams[0].steps.slice(0, 5).map((st, i) => <li key={st.label}>{i + 1}. {st.explanation}</li>)}</ol> : null}
+      <ol>{lesson.covers.map((c, i) => <li key={c.concept}>{i + 1}. {c.label}</li>)}</ol>
+      {diagrams[0] ? <ol>{diagrams[0].steps.map((st, i) => <li key={st.label}>{i + 1}. {st.explanation}</li>)}</ol> : null}
       <Suspense fallback={<p role="status">Loading the lesson film…</p>}>
         <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
       </Suspense>
@@ -269,7 +269,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       ) : null}
       <p aria-live="polite">{state === "unavailable" ? "No on-device voice is available here, so please read along — the words are all yours." : state === "waiting" ? "Finding a voice on this device…" : state === "playing" ? "Listening…" : state === "paused" ? "Paused." : ""}</p>
       <h4>Words to know</h4>
-      <ul>{lesson.vocabulary.slice(0, 5).map((v) => <li key={v.term}><strong>{v.term}</strong> — {v.plain}</li>)}</ul>
+      <ul>{lesson.vocabulary.map((v) => <li key={v.term}><strong>{v.term}</strong> — {v.plain}</li>)}</ul>
       <h4>Try it with hints</h4>
       <p>{lesson.guidedPractice.prompt}</p>
       <p>Hint: {lesson.guidedPractice.hint}</p>
@@ -286,7 +286,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
           {progress.practiceDone ? "✅ Practice done" : `✅ Practice done — start ${entryLabel}`}
         </button>
         <button type="button" style={btn} onClick={closePanel}>
-          {progress.lessonDone ? "Back to questions" : "Close lesson (puzzle stays locked)"}
+          {progress.lessonDone && progress.practiceDone ? "Back to questions" : "Close lesson (puzzle stays locked)"}
         </button>
         <button type="button" style={btn} onClick={resetSoil}>Start Soil over</button>
       </div>
