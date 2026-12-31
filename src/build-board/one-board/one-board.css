@@ -1,0 +1,108 @@
+/* One board: prod parchment tokens, transform/opacity entrance only.
+   Layout cure 2026-12-30: one column grid, one hero card, stat tiles,
+   compact rows — hierarchy over pill/card soup. */
+.ob { max-width: 64rem; margin: 0 auto; padding: 1rem 1rem 1.5rem; }
+.ob h2 { margin: 0; font-size: 1.6rem; }
+.ob-headrow { display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.ob-fresh { margin: 0; padding: 0.35rem 0.8rem; border: 1px solid #d8cfb4;
+  border-radius: 999px; background: #fdfbf3; color: #4a463c; font-size: 0.85rem; }
+.ob-hero { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center;
+  background: #fdfbf3; border: 1px solid #d8cfb4; border-radius: 20px;
+  padding: 1.25rem 1.5rem; margin-bottom: 1.75rem; }
+.ob-donut { width: 168px; height: 168px; }
+.ob-ring-bg { fill: none; stroke: #e5ddc8; stroke-width: 14; }
+.ob-ring { fill: none; stroke: #33503f; stroke-width: 14; stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s ease-out; }
+.ob-pct { font-size: 32px; font-weight: 700; fill: currentColor; }
+.ob-pct-sub { font-size: 12px; fill: currentColor; }
+.ob-hero-main { min-width: 0; display: grid; gap: 0.8rem; }
+.ob-hero-line { margin: 0; display: flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; }
+.ob-hero-line strong { font-size: 1.45rem; }
+.ob-hero-line span { color: #4a463c; }
+.ob-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem;
+  list-style: none; margin: 0; padding: 0; }
+.ob-tiles li { display: grid; gap: 0.1rem; padding: 0.65rem 0.8rem;
+  border: 1px solid #e5ddc8; border-radius: 14px; background: #fff; }
+.ob-tiles strong { font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ob-tiles span { font-size: 0.82rem; color: #4a463c; }
+.ob-segbar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #e5ddc8; }
+.ob-segbar i { display: block; height: 100%; }
+.ob-seg-done { background: #33503f; }
+.ob-seg-build { background: #b07d2b; }
+.ob-seg-check { background: #46617c; }
+.ob-seg-new { background: #d8cfb4; }
+.ob-stuck { margin: 0; font-weight: 600; color: #7a1f14; }
+.ob-how summary { cursor: pointer; min-height: 44px; display: flex; align-items: center;
+  font-weight: 600; color: #33503f; }
+.ob-how p { margin: 0 0 0.5rem; color: #4a463c; max-width: 42rem; }
+.ob-sec { display: flex; gap: 0.5rem; align-items: baseline; margin: 1.75rem 0 0.6rem;
+  font-size: 1.15rem; }
+.ob-sec span { color: #4a463c; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.ob-rows { list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.6rem; }
+.ob-rows li { display: grid; gap: 0.2rem; align-content: start; padding: 0.8rem 1rem;
+  border: 1px solid #d8cfb4; border-radius: 14px; background: #fdfbf3; color: #33302a;
+  animation: ob-in 0.6s ease-out both; }
+.ob-next { counter-reset: ob-next; }
+.ob-next li { grid-template-columns: auto 1fr; gap: 0.7rem; align-items: center; }
+.ob-next li::before { counter-increment: ob-next; content: counter(ob-next);
+  display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: #33503f; color: #fdfbf3; font-weight: 700; font-size: 0.9rem; }
+.ob-timeline { list-style: none; margin: 0; padding: 0; display: grid; }
+.ob-timeline li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem;
+  padding: 0.55rem 0.25rem; border-bottom: 1px solid #e5ddc8; }
+.ob-timeline time { font-variant-numeric: tabular-nums; color: #4a463c; font-weight: 600; }
+.ob-meta { color: #4a463c; font-size: 0.9em; }
+.ob-switch { display: flex; gap: 0.25rem; width: fit-content; max-width: calc(100% - 2rem);
+  margin: 1rem auto 0.25rem; padding: 0.25rem; border: 1px solid #d8cfb4;
+  border-radius: 999px; background: #fdfbf3; }
+.ob-switch button { min-height: 44px; min-width: 6.5rem; padding: 0.5rem 1.25rem;
+  border: 0; border-radius: 999px; background: transparent; color: inherit;
+  font: inherit; font-weight: 600; cursor: pointer; }
+.ob-switch button[aria-pressed="true"] { background: #33503f; color: #fdfbf3; }
+.ob-switch button:focus-visible, .ob-how summary:focus-visible {
+  outline: 3px solid #b07d2b; outline-offset: 2px; }
+.ob-bar { display: block; height: 12px; border-radius: 999px; background: #e5ddc8;
+  overflow: hidden; max-width: 32rem; }
+.ob-bar i { display: block; height: 100%; background: #33503f; }
+.ob-bar-inline { width: 10rem; }
+.ob-table { border-collapse: collapse; width: 100%; max-width: 36rem; }
+.ob-table th, .ob-table td { padding: 0.5rem 0.75rem 0.5rem 0; text-align: left;
+  border-bottom: 1px solid #e5ddc8; font-variant-numeric: tabular-nums; }
+@keyframes ob-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ob-rows li { animation: none; }
+  .ob-ring { transition: none; }
+}
+@media (max-width: 40rem) {
+  .ob-hero { grid-template-columns: 1fr; justify-items: center; padding: 1rem; }
+  .ob-hero-main { width: 100%; }
+  .ob-tiles { grid-template-columns: repeat(2, 1fr); }
+  .ob-timeline li { grid-template-columns: 6rem 1fr; gap: 0.6rem; }
+}
+
+/* Council cure v3: end-goal hero, qualified headline, legend, stuck. */
+.ob { color: #26231d; }
+.ob-fresh-stale { background: #fdf0d5; border-color: #b07d2b; color: #5c3d08; font-weight: 600; }
+.ob-excluded { margin: 0; color: #4a463c; max-width: 42rem; }
+.ob-goal { border-top: 1px solid #e5ddc8; padding-top: 0.6rem; }
+.ob-goal ul { margin: 0.35rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.2rem; }
+.ob-dot { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; margin-right: 0.4rem; }
+.ob-legend { margin: 0; color: #3f3b32; font-size: 0.9rem; }
+.ob-stuckbox summary { cursor: pointer; min-height: 44px; display: flex; align-items: center;
+  font-weight: 700; color: #7a1f14; }
+.ob-stuckbox summary:focus-visible { outline: 3px solid #b07d2b; outline-offset: 2px; }
+.ob-stucklist { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+.ob-stucklist span { display: block; color: #3f3b32; }
+.ob-switch button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #fdfbf3; text-decoration: underline; }
+@media (max-width: 30rem) {
+  .ob { padding: 0.75rem 0.75rem 1.25rem; overflow-x: clip; }
+  .ob-rows { grid-template-columns: 1fr; }
+  .ob-switch button { min-width: 44px; flex: 1; }
+  .ob-table th, .ob-table td { padding-right: 0.4rem; }
+  .ob-bar-inline { width: 4.5rem; }
+}
+.ob-hero { align-items: start; }
+.ob-donut { margin-top: 2.5rem; }
+@media (max-width: 40rem) { .ob-donut { margin-top: 0; } }
