@@ -370,7 +370,7 @@ export function LiveBoard({ shared }: { shared?: SharedBoard } = {}) {
           {mode === "snapshot" && snap && ageMin != null && ageMin > 10 &&
             <p>⚠ Stale — saved list is {ageLabel(snap.fetchedAt, now)} old (fetched {snap.fetchedAt});
               work merged or closed after that is invisible here. Live data unavailable.</p>}
-          <p>Not counted yet: current Envirothon work (FW-11.1–FW-11.6, PRs #975–#980) and TD-25 have no <code>story</code> issue, so they are outside the delivery total above until Veeresh decides create-or-retire. Showing {stories.length} of {allStories.length} stories.</p>
+          <p>Envirothon FW-11 is counted: story #982 with tasks #983–#989 is in the delivery total above. Not counted yet: TD-25 has no <code>story</code> issue, so it stays outside the total until Veeresh decides create-or-retire. Showing {stories.length} of {allStories.length} stories.</p>
           {known && breaches.length > 0 &&
             <p>⚠ WIP breach (unfiltered totals):{" "}
               {breaches.map((b) => `${b.state} ${b.count}/${b.limit} stories (+${b.over} over)`).join(" · ")}.

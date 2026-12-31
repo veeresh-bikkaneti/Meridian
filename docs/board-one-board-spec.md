@@ -58,10 +58,11 @@ states (UNKNOWN where unproven), Done column capped with show-all.
 - `kanban.json` is not read or counted (migration audit only).
   `curated.json` is deleted as a counting source; plain language
   survives only as the overlay above (orphan entry fails a test).
-- Unmatched work with no story issue (Envirothon FW-11.1–FW-11.6,
-  PRs #975–#980, plus TD-25) is outside M until Veeresh decides
-  create-or-retire; Tech says so on the page. List posted on PR #981
-  comment 8226453163. No issues created or closed by the builder.
+- Envirothon FW-11 is counted: story #982 with tasks #983–#989
+  (created 2026-12-30) is inside M, so the live total is 7 of 27.
+  Only TD-25 still has no story issue and stays outside M until
+  Veeresh decides create-or-retire; both views say so on the page.
+  No issues created or closed by the builder.
 
 ## Tests
 Amendment tests 1–6 in `src/build-board/live/board-live.test.ts`:

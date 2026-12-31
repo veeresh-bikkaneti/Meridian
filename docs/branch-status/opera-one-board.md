@@ -11,9 +11,7 @@ request form, destination, still-open by state), Tech beside it
 kill switch; /kanban redirects to /board?view=tech. Counting from
 story issues only (no frozen denominator), curated.json deleted,
 plain overlay count-neutral, snapshot refreshed. Envirothon
-tickets untouched; unmatched FW-11/TD-25 list posted for Veeresh
-create-or-retire (comment 8226453163), Tech says that work isn't
-counted. Draft; no merge.
+tickets untouched. Draft; no merge.
 
 Layout cure 2026-12-30 (owner verdict: still messy): one hero card
 (donut + 7/26 + four stat tiles + segmented bar, methodology behind
@@ -24,9 +22,8 @@ counting, single source and switch behavior unchanged.
 
 Council design review 2026-12-30: FAIL all seats on v2. Cure v3:
 Product end-goal checklist into hero, headline qualified as counted
-stories with Envirothon/cleanup exclusions visible, duplicate
-Milestones deleted, stat dots + bar legend, stuck expander with
-name/owner/age/unit, What's-next owners, amber freshness pill in
+stories, stat dots + bar legend, stuck expander with
+name/age/unit, amber freshness pill in
 hero; Tech compact header, tabs+search one row, light summary +
 Details, one banner, neutral seat pills with dark-green selected,
 stories expanded by default, epic zeros hidden and task bar
@@ -36,3 +33,12 @@ Envirothon untouched.
 
 Build-red cure 2026-12-30: switch button min-width 0 tripped the
 focus-pin guard (collapsed subject box); now 44px, guard green.
+
+Rock final-review cure 2026-12-30 (FIX REQUIRED 8240654687):
+remembered-Tech Product button fixed (choice kept in state,
+?view=product explicit, regression test); stale Envirothon-not-
+counted copy removed from Product and Tech — FW-11 story #982 +
+tasks #983-#989 counted, live 7 of 27, only TD-25 uncounted;
+snapshot refreshed to match; seat names removed from Product;
+Milestones reached (dated) and release destination restored to
+Product; spec and this card updated. Envirothon untouched.

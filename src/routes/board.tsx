@@ -34,6 +34,7 @@ import { ContentNav } from "@/components/ui/content-nav";
 import "@/board/board.css";
 import { getStorageItem, setStorageItem } from "../platform/storage/browser-storage.ts";
 import { STORAGE_KEYS } from "../platform/storage/keys.ts";
+import { resolveBoardMode } from "@/build-board/one-board/board-mode";
 
 const MoleculeMap = lazy(() => import("@/board/molecule-map"));
 const OneBoardShell = lazy(() =>
@@ -150,7 +151,7 @@ function BoardPage() {
    * shows Product. ?view=tech|product deep-links and wins over the
    * remembered choice (storage port, never raw browser storage). */
   const [techOn, setTechOn] = useState(() => isEnabled("buildKanban"));
-  const [remembered] = useState(() =>
+  const [remembered, setRemembered] = useState(() =>
     typeof window !== "undefined" ? getStorageItem(STORAGE_KEYS.boardView) : "",
   );
   useEffect(() => {
@@ -160,13 +161,11 @@ function BoardPage() {
     });
     return () => { active = false; };
   }, []);
-  const boardMode: "product" | "tech" =
-    techOn && (search.view === "tech" || (!search.view && remembered === "tech"))
-      ? "tech"
-      : "product";
+  const boardMode = resolveBoardMode(search.view, remembered, techOn);
   const pickBoardMode = (m: "product" | "tech") => {
+    setRemembered(m);
     try { setStorageItem(STORAGE_KEYS.boardView, m); } catch { /* ignore */ }
-    void navigate({ search: { view: m === "tech" ? "tech" : undefined, story: undefined } });
+    void navigate({ search: { view: m, story: undefined } });
   };
   useEffect(() => {
     if (boardMode !== "tech") return;

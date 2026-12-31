@@ -328,6 +328,7 @@ test("QA column: Resolved awaits pickup, QA needs verification signal",()=>{
 
 // --- One-board delivery counting (amendment tests 1-6) ---
 import{delivery,overlayOrphans,plainTitleFor,sanitisePlainTitle}from"../one-board/delivery.ts";
+import{resolveBoardMode}from"../one-board/board-mode.ts";
 import{readFileSync}from"node:fs";
 const story=(n:number,o:Partial<Issue>={},kids:Issue[]=[])=>[iss(n,["story","lane: Game"],o),...kids];
 const kid=(n:number,parent:number,o:Partial<Issue>={})=>iss(n,["task"],{parent,...o});
@@ -403,3 +404,10 @@ test("plain titles: raw fallback leaks no jargon, ids or seat names",()=>{
  const titles=Object.values(overlay).map((e:any)=>sanitisePlainTitle(e.plainTitle));
  assert.equal(new Set(titles).size,titles.length); // no duplicate plain titles
  for(const title of titles)assert.ok(!/\b(TD|FW)-\d|#\d|\b(chrome|firefox|edge|opera|duckduck)\b/i.test(title),title);});
+
+test("board mode: remembered Tech then explicit Product wins",()=>{
+ assert.equal(resolveBoardMode(undefined,"tech",true),"tech");
+ assert.equal(resolveBoardMode("product","tech",true),"product");
+ assert.equal(resolveBoardMode("tech","product",true),"tech");
+ assert.equal(resolveBoardMode(undefined,"product",true),"product");
+ assert.equal(resolveBoardMode("tech","tech",false),"product");});

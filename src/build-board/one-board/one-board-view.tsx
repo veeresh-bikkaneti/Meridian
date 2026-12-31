@@ -138,9 +138,9 @@ export function ProductTop() {
             ) : note ? <span className="ob-fresh" role="note">{note}</span>
             : <span className="ob-fresh" role="note">Live list{snap ? ` · ${day(snap.fetchedAt)}` : ""}</span>}
           </p>
-          <p className="ob-excluded">Not in this count yet: the six Envirothon station pieces
-            and one cleanup piece have no counted story yet — owner decision pending, so
-            this percent does not cover them.</p>
+          <p className="ob-excluded">The Envirothon station work is counted in this
+            total. Not in this count yet: one cleanup piece has no counted story
+            yet, so this percent does not cover it.</p>
           <div className="ob-goal">
             <strong>Ready for learners when:</strong>
             <ul>
@@ -167,11 +167,11 @@ export function ProductTop() {
             {c.inProgress.length} · Being checked {checking} · Not started {c.partition.fresh} stories.</p>
           {c.blocked > 0 ? (
             <details className="ob-stuckbox">
-              <summary>{c.blocked} {c.blocked === 1 ? "story is" : "stories are"} stuck — see which, owner and age</summary>
+              <summary>{c.blocked} {c.blocked === 1 ? "story is" : "stories are"} stuck — see which and how long</summary>
               <ul className="ob-stucklist">
                 {c.stuckStories.map((st) => (
                   <li key={st.issue.number}><strong>{plain(st)}</strong>
-                    <span>owner: {st.agent} · last updated {ageDays(st.issue.updatedAt)}d ago · 1 story,
+                    <span>last updated {ageDays(st.issue.updatedAt)}d ago · 1 story,
                       counted inside the groups above, not added twice</span></li>
                 ))}
               </ul>
@@ -204,6 +204,22 @@ export function ProductTop() {
         )}
 
 
+      <h3 className="ob-sec">Milestones reached <span>{c.worksToday.length}</span></h3>
+      {c.worksToday.length === 0
+        ? <p>No milestones reached yet — the first finished piece will appear here with its date.</p>
+        : (
+          <ol className="ob-rows">
+            {[...c.worksToday]
+              .sort((a, b) => (b.issue.closedAt ?? "").localeCompare(a.issue.closedAt ?? ""))
+              .map((s) => (
+                <li key={s.issue.number}>
+                  <span className="ob-meta">{day(s.issue.closedAt)}</span>
+                  <strong>{plain(s)}</strong>
+                </li>
+              ))}
+          </ol>
+        )}
+
       <h3 className="ob-sec">What&rsquo;s next <span>{c.whatsNextProduct.length}</span></h3>
       {c.whatsNextProduct.length === 0
         ? <p>Nothing is waiting to start right now.</p>
@@ -211,7 +227,7 @@ export function ProductTop() {
           <ol className="ob-rows ob-next">
             {c.whatsNextProduct.map((s) => (
               <li key={s.issue.number}><span><strong>{plain(s)}</strong>
-                <span className="ob-meta"> owner: {s.agent} · starts after the{" "}
+                <span className="ob-meta">starts after the{" "}
                   {c.inProgress.length} stories being built now</span></span></li>
             ))}
           </ol>
@@ -221,7 +237,7 @@ export function ProductTop() {
   );
 }
 
-/** Product sections below What's Coming: destination + still open. */
+/** Product sections below What's Coming: release destination + still open. */
 export function ProductBottom() {
   const { counts } = useContext(Ctx);
   if (!counts) return null;
@@ -235,6 +251,11 @@ export function ProductBottom() {
   ];
   return (
     <section className="ob" aria-label="What is still open">
+      <h3 className="ob-sec">Where this is headed</h3>
+      <p>The destination is a free learning game ready for learners in every
+        age band, with lesson media complete and the accessibility pass done.
+        {c.remaining} of {c.total} counted stories still stand between here
+        and that destination.</p>
       <h3 className="ob-sec">What is still open</h3>
       <p>{c.remaining} of {c.total} counted stories still open. The parts below add up to the whole list:</p>
       <table className="ob-table">
