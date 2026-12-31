@@ -145,7 +145,6 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
   const currentSentence = manifest && wordAt.paragraph >= 0
     ? manifest.blocks[wordAt.paragraph]?.sentences?.[wordAt.sentence]?.text
     : sentence >= 0 ? sentences[sentence] : undefined;
-  const diagramStep = diagramStepForSentence(currentSentence, diagrams[0]);
   const plateSrc = SOIL_PLATE_ASSETS[SOIL_FILM_KEYFRAME[lesson.topicId.replace(/^soil:/, "")] ?? ""];
   const unlocked = TIER_ORDER.filter((tier) => TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf(SOIL_ENTRY_TIER[band]) && tierUnlocked(progress, tier));
   const stamp = highestMasteredTier(progress);
@@ -187,11 +186,14 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       <Suspense fallback={<p role="status">Loading the lesson film…</p>}>
         <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
       </Suspense>
-      {/* Diagram stays in view while narration scrolls the text. */}
-      <div style={{ position: "sticky", top: 8, zIndex: 2, borderRadius: 20, margin: "12px 0" }}>
-        {diagrams.map((d, i) => (
+      {/* Animated diagrams: scene flow, then the lifecycle/
+          workflow. Every diagram follows the narration sentence
+          it teaches; scroll on to read, scroll back to revisit —
+          progress is never lost. */}
+      <div style={{ display: "grid", gap: 12, margin: "12px 0" }}>
+        {diagrams.map((d) => (
           <SoilDiagram key={d.id} data={d} reduced={reduced} plateSrc={plateSrc}
-            activeStep={i === 0 ? diagramStep : undefined} />
+            activeStep={diagramStepForSentence(currentSentence, d)} />
         ))}
       </div>
       <details>

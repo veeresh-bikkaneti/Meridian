@@ -14,7 +14,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   workflowDisplayNodes, workflowIsCycle, workflowNodePositions,
-  workflowRingPositions, type WorkflowDiagramData,
+  workflowRingPositions, wrapLabel, type WorkflowDiagramData,
 } from "./workflow-diagram-data.ts";
 
 const btn = { minWidth: 44, minHeight: 44, borderRadius: 999, border: "2px solid #7c4a21", background: "#fff7e6", color: "#4a2c14", fontWeight: 700, cursor: "pointer", padding: "8px 14px" } as const;
@@ -63,7 +63,7 @@ export function WorkflowDiagram({ data, reduced, activeStep, plateSrc }: {
     return `M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}`;
   };
   const loopPts = nodes.map((_, i) => ({
-    x: nodes.length === 1 ? 420 : 90 + (i * 660) / (nodes.length - 1), y: 60,
+    x: nodes.length === 1 ? 280 : 56 + (i * 448) / (nodes.length - 1), y: 60,
   }));
   const loopPath = loopPts.map((pt, i) => `${i === 0 ? "M" : "L"}${pt.x} ${pt.y}`).join(" ")
     + (cycle ? ` L${loopPts[0]!.x} ${loopPts[0]!.y}` : "");
@@ -77,7 +77,7 @@ export function WorkflowDiagram({ data, reduced, activeStep, plateSrc }: {
     <section aria-label={data.title} style={{ background: "linear-gradient(180deg,#fef3c7,#ffedd5)", borderRadius: 20, padding: 12 }}>
       <h4 style={{ margin: "0 0 8px", color: "#4a2c14" }}>🌱 {data.title}{cycle ? " — a cycle 🔁" : ""}</h4>
       <figure style={{ margin: 0 }}>
-        <svg viewBox="0 0 840 496" role="img" aria-label={alt}
+        <svg viewBox="0 0 560 496" role="img" aria-label={alt}
           style={{ width: "100%", display: "block", borderRadius: 16, background: "linear-gradient(180deg,#bae6fd,#fef9c3)" }}>
           <defs>
             <marker id={`wf-arrow-${data.id}`} viewBox="0 0 10 10" refX="8" refY="5"
@@ -85,10 +85,10 @@ export function WorkflowDiagram({ data, reduced, activeStep, plateSrc }: {
               <path d="M0 0 L10 5 L0 10 z" fill="#0284c7" />
             </marker>
           </defs>
-          {plateSrc ? <image href={plateSrc} x="0" y="0" width="840" height="496"
+          {plateSrc ? <image href={plateSrc} x="0" y="0" width="560" height="496"
             preserveAspectRatio="xMidYMid slice" opacity="0.35" /> : null}
-          <circle cx="764" cy="68" r="40" fill="#fbbf24" stroke="#d97706" strokeWidth="5" />
-          <path d="M0 392 Q 210 364 420 392 T 840 392 L840 496 L0 496 Z" fill="#92400e" opacity="0.85" />
+          <circle cx="500" cy="62" r="34" fill="#fbbf24" stroke="#d97706" strokeWidth="5" />
+          <path d="M0 448 Q 140 428 280 448 T 560 448 L560 496 L0 496 Z" fill="#92400e" opacity="0.85" />
           {data.steps.map((s, i) => {
             const done = reduced || i < shown;
             const active = !reduced && i === shown;
@@ -104,14 +104,21 @@ export function WorkflowDiagram({ data, reduced, activeStep, plateSrc }: {
                   {active ? <animate attributeName="stroke-dashoffset"
                     from="48" to="0" dur="0.9s" repeatCount="indefinite" /> : null}
                 </path>
-                <text x={(a.x + b.x) / 2} y={(a.y + b.y) / 2 - 44} textAnchor="middle"
-                  fontSize="17" fontWeight="800" fill="#075985"
-                  stroke="#fff7e6" strokeWidth="4" paintOrder="stroke">{s.label}</text>
-                {active ? (
-                  <circle r="15" fill="#f59e0b" stroke="#7c4a21" strokeWidth="4">
-                    <animateMotion dur="1.8s" repeatCount="indefinite" path={edgePath(i)} />
-                  </circle>
+                {active || (reduced && i === shown) ? (
+                <text x={Math.abs(a.x - b.x) < 10 ? a.x - 96 : (a.x + b.x) / 2} y={(a.y + b.y) / 2 - 62} textAnchor="middle"
+                  fontSize="20" fontWeight="800" fill="#075985"
+                  stroke="#fff7e6" strokeWidth="5" paintOrder="stroke">
+                  {wrapLabel(s.label).map((line, li) => (
+                    <tspan key={li} x={Math.abs(a.x - b.x) < 10 ? a.x - 96 : (a.x + b.x) / 2} dy={li === 0 ? 0 : 22}>{line}</tspan>
+                  ))}
+                </text>
                 ) : null}
+                {active ? [0, 0.6, 1.2].map((begin) => (
+                  <circle key={begin} r={begin === 0 ? 15 : 9} fill="#f59e0b"
+                    stroke="#7c4a21" strokeWidth="4" opacity={begin === 0 ? 1 : 0.75}>
+                    <animateMotion dur="1.8s" begin={`${begin}s`} repeatCount="indefinite" path={edgePath(i)} />
+                  </circle>
+                )) : null}
               </g>
             );
           })}
@@ -122,22 +129,30 @@ export function WorkflowDiagram({ data, reduced, activeStep, plateSrc }: {
             return (
               <g key={`${i}-${node}`} opacity={lit ? 1 : 0.45}
                 style={{ transition: reduced ? undefined : "opacity .45s" }}>
+                {current && !reduced ? (
+                  <circle cx={p.x} cy={p.y} r="38" fill="none" stroke="#f59e0b" strokeWidth="5" opacity="0.8">
+                    <animate attributeName="r" values="36;46;36" dur="1.6s" repeatCount="indefinite" />
+                    <animate attributeName="opacity" values="0.9;0.25;0.9" dur="1.6s" repeatCount="indefinite" />
+                  </circle>
+                ) : null}
                 <circle cx={p.x} cy={p.y} r={current ? 34 : 28}
                   fill={current ? "#fde68a" : "#fff7e6"} stroke="#7c4a21" strokeWidth="5"
                   style={{ transition: reduced ? undefined : "r .35s" }} />
-                <text x={p.x} y={p.y + 8} textAnchor="middle" fontSize="22"
+                <text x={p.x} y={p.y + 8} textAnchor="middle" fontSize="24"
                   fontWeight="900" fill="#4a2c14">
                   {data.steps[i]?.picture ?? i + 1}
                 </text>
-                <text x={p.x} y={p.y + 56} textAnchor="middle" fontSize="18"
+                <text x={p.x} y={p.y + 58} textAnchor="middle" fontSize="21"
                   fontWeight="800" fill="#4a2c14" stroke="#fff7e6"
-                  strokeWidth="4" paintOrder="stroke">{node}</text>
+                  strokeWidth="5" paintOrder="stroke">
+                  {wrapLabel(node).map((line, li) => (
+                    <tspan key={li} x={p.x} dy={li === 0 ? 0 : 23}>{line}</tspan>
+                  ))}
+                </text>
               </g>
             );
           })}
-          {cycle ? <text x="420" y="258" textAnchor="middle" fontSize="20"
-            fontWeight="900" fill="#166534">🔁 back to the start</text> : null}
-        </svg>
+                  </svg>
         <figcaption style={{ color: "#4a2c14", marginTop: 6 }}>
           {data.motionCaption ?? (cycle
             ? "Follow the dot all the way around — it comes back to the start."
@@ -148,7 +163,7 @@ export function WorkflowDiagram({ data, reduced, activeStep, plateSrc }: {
           finish (and back to start on a cycle), GIF-style but
           animated SVG. Pause + still frame under reduced motion. */}
       <figure style={{ margin: "8px 0 0" }} aria-label={`Moving picture: ${data.title}`}>
-        <svg viewBox="0 0 840 120" role="img"
+        <svg viewBox="0 0 560 120" role="img"
           aria-label={`Moving picture of ${data.title}. ${alt}`}
           style={{ width: "100%", display: "block", borderRadius: 14, background: "#ecfccb" }}>
           <path d={loopPath} fill="none" stroke="#65a30d" strokeWidth="5"

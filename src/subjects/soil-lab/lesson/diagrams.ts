@@ -1,8 +1,10 @@
-/** Progressive flow diagrams, one per topic (erosion has two
- * scenarios). Typed steps only; rendering in SoilDiagram.tsx. */
+/** Progressive flow diagrams: a scene flow per topic (erosion
+ * two scenarios) plus the lifecycle/workflow diagram from
+ * diagram-workflows.ts. Typed steps only; SoilDiagram renders. */
+import { SOIL_WORKFLOW_DIAGRAMS } from "./diagram-workflows.ts";
 export interface DiagramStep { from: string; to: string; label: string; explanation: string; cues?: string[]; picture?: string }
 export interface SoilDiagramData { id: string; title: string; steps: DiagramStep[]; cycle?: boolean; motionCaption?: string }
-export const SOIL_DIAGRAMS: Record<string, SoilDiagramData[]> = {
+const SCENE_DIAGRAMS: Record<string, SoilDiagramData[]> = {
   "soil:formation-horizons": [{ id: "horizons", title: "How soil layers form", steps: [
     { picture: "🍂", from: "Leaves fall", to: "Dark top (O and A)", label: "plant bits gather", explanation: "Fallen leaves and roots darken the top layer.", cues: ["o is","a is","fresh leaves","dark topsoil","topsoil","litter","organic matter","leaves fall"] },
     { picture: "🌧️", from: "Dark top (O and A)", to: "Pale washed band (E)", label: "rain washes down", explanation: "Rain carries tiny bits down, leaving a pale band in some soils.", cues: ["e is","pale","washed","eluviation"] },
@@ -49,6 +51,14 @@ export const SOIL_DIAGRAMS: Record<string, SoilDiagramData[]> = {
     { picture: "🔩", from: "Check ratings", to: "Auger one spot", label: "field-check the map", explanation: "A field check at the exact spot beats the county-scale map." },
   ]}],
 };
+
+/** Scene flow first, then the animated lifecycle/workflow. */
+export const SOIL_DIAGRAMS: Record<string, SoilDiagramData[]> = Object.fromEntries(
+  Object.entries(SCENE_DIAGRAMS).map(([topicId, diagrams]) => [
+    topicId,
+    SOIL_WORKFLOW_DIAGRAMS[topicId] ? [...diagrams, SOIL_WORKFLOW_DIAGRAMS[topicId]!] : diagrams,
+  ]),
+);
 
 const STOP = new Set(["the", "and", "with", "into", "from", "that", "this", "soil", "water", "then", "than", "over", "under", "each", "more", "most", "some", "what", "when", "where", "which", "while", "about", "after", "before", "because", "through", "between", "their", "there", "these", "those", "would", "could", "should"]);
 const words = (text: string): Set<string> =>
