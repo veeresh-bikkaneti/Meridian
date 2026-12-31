@@ -72,9 +72,9 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
     if (clips && clipSeconds > 0) {
       const idx = Math.min(clips.length - 1, Math.floor(seconds / clipSeconds));
       const within = seconds - idx * clipSeconds;
-      if (idx !== clipIndex) { pendingSeek.current = within; setClipIndex(idx); }
-      else el.currentTime = within;
-    } else el.currentTime = seconds;
+      if (idx !== clipIndex) { pendingSeek.current = within; autoPlayNext.current = true; setClipIndex(idx); }
+      else { el.currentTime = within; void el.play(); }
+    } else { el.currentTime = seconds; void el.play(); }
     setPausedAt(null);
   };
   const onEnded = () => {
@@ -163,6 +163,9 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
               <button key={chapter.label} type="button" style={btn}
                 onClick={() => seek(chapter.startSeconds)}>{chapter.label}</button>
             ))}
+            <button type="button" style={btn} onClick={() => { const el = video.current; if (!el) return; if (el.paused) void el.play(); else el.pause(); }}>
+              Play / pause film
+            </button>
             <button type="button" style={btn} aria-pressed={captionsOn} onClick={toggleCaptions}>
               Captions {captionsOn ? "on" : "off"}
             </button>
@@ -174,13 +177,6 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
               </select>
             </label>
           </div>
-          {!reduced && preview.segment.cardLoopSrc ? (
-            <video autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
-              width={320} height={180}
-              style={{ width: "50%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
-              <source src={mediaUrl(preview.segment.cardLoopSrc)} />
-            </video>
-          ) : null}
         </>
       ) : (
         <>

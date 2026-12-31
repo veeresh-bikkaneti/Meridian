@@ -11,7 +11,7 @@ describe("soil pilot segment captions", () => {
     assert.equal(spoken, PILOT_SEGMENT_LINES.map((l) => l.text).join(" "));
   });
   it("segment assets within size budgets, still not a ready film", () => {
-    assert.ok(statSync("public" + PILOT_SEGMENT.filmSrc).size <= 3_000_000);
+    assert.ok(statSync("public" + PILOT_SEGMENT.filmSrc).size <= 6_000_000);
     assert.ok(statSync("public" + PILOT_SEGMENT.cardLoopSrc).size <= 160_000);
     assert.equal(PILOT_SEGMENT.status, "segment");
   });

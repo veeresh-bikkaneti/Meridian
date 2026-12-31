@@ -176,7 +176,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
           else getNarration().seek(Math.max(0, sentence - 1));
         }
       }}
-      style={{ background: "linear-gradient(180deg,#fffbeb,#fef3c7)", border: "3px solid #d97706", borderRadius: 24, padding: 18, color: "#4a2c14" }}>
+      style={{ background: "linear-gradient(180deg,#fffbeb,#fef3c7)", border: "3px solid #d97706", borderRadius: 24, padding: 18, paddingBottom: 120, scrollMarginBottom: 120, color: "#4a2c14" }}>
       <h3 style={{ marginTop: 0 }}>🌻 {lesson.title}</h3>
       <p role="status">🎯 Next action: {progress.lessonDone ? progress.practiceDone ? "answer the puzzles" : "try the guided practice" : "listen or read the short sections, then tap I read the lesson"}.</p>
       <p role="status">📍 Progress: lesson {progress.lessonDone ? "done ✅" : "not done"} · practice {progress.practiceDone ? "done ✅" : "not done"} · section {Math.min(wordAt.paragraph + 1, paragraphs.length)} of {paragraphs.length}</p>

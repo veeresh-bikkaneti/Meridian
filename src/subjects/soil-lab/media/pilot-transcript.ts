@@ -14,7 +14,7 @@ export const PILOT_SEGMENT_LINES = [
 export const PILOT_SEGMENT = {
   topicId: "soil:formation-horizons",
   status: "segment",
-  filmSrc: "/media/soil/formation-horizons.mp4",
+  filmSrc: "/media/soil/formation-horizons-scene01.mp4",
   cardLoopSrc: "/media/soil/formation-horizons-card-loop.mp4",
   captionsSrc: "/media/soil/formation-horizons.vtt",
   seconds: 89,
@@ -153,8 +153,8 @@ export function soilFilmPreview(topicId: string): SoilFilmPreview | null {
  * both wrong on screen (council+blackbox 2026-12-31). */
 export const FORMATION_OWNER_CHAPTERS = [
   { label: "Wonder", startSeconds: 0 },
-  { label: "Discover", startSeconds: 24 },
-  { label: "Try It", startSeconds: 56 },
+  { label: "Discover", startSeconds: 24.12 },
+  { label: "Try It", startSeconds: 56.28 },
 ] as const;
 export const FORMATION_OWNER_PAUSES = [
   { label: "Predict: where did the pale band's bits go?", atSeconds: 40 },
@@ -162,8 +162,8 @@ export const FORMATION_OWNER_PAUSES = [
 ] as const;
 export const STRUCTURE_OWNER_CHAPTERS = [
   { label: "Wonder", startSeconds: 0 },
-  { label: "Discover", startSeconds: 24 },
-  { label: "Try It", startSeconds: 56 },
+  { label: "Discover", startSeconds: 24.12 },
+  { label: "Try It", startSeconds: 56.28 },
 ] as const;
 export const STRUCTURE_OWNER_PAUSES = [
   { label: "Predict which pit drinks faster", atSeconds: 40 },
@@ -171,8 +171,8 @@ export const STRUCTURE_OWNER_PAUSES = [
 ] as const;
 export const PH_OWNER_CHAPTERS = [
   { label: "Wonder", startSeconds: 0 },
-  { label: "Discover", startSeconds: 24 },
-  { label: "Try It", startSeconds: 48 },
+  { label: "Discover", startSeconds: 24.12 },
+  { label: "Try It", startSeconds: 48.24 },
 ] as const;
 export const PH_OWNER_PAUSES = [
   { label: "Predict which bed is too acid", atSeconds: 32 },

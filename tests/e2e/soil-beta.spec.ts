@@ -101,7 +101,7 @@ for (const viewport of [
 
     // Lesson first: covers, diagram (reduced motion = full static
     // scene), narration controls with the deterministic stub voice.
-    await expect(page.getByRole("heading", { name: "What this lesson covers" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Quick take/ })).toBeVisible();
     await expect(page.getByText(/Step \d+ of \d+:/)).toBeVisible();
     // Recorded narration: manifest loads same-origin, then the
     // labelled play/pause toggle, captions, fast-forward, saved
