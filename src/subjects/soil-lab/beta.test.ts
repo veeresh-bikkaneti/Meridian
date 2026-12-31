@@ -95,7 +95,7 @@ describe("soil beta", () => {
     const preview = soilFilmPreview("soil:formation-horizons");
     assert.ok(preview && preview.segment.status === "segment" && preview.segment.seconds === 80);
     const texture = soilFilmPreview("soil:texture-feel");
-    assert.ok(texture && texture.segment.seconds === 28 && texture.lines.length === 7);
+    assert.ok(texture && texture.segment.seconds === 58 && texture.lines.length === 6);
     for (const lesson of SOIL_LESSONS)
       if (!["soil:formation-horizons","soil:texture-feel","soil:structure-color-drainage","soil:ph-nutrients-fertility"].includes(lesson.topicId))
         assert.equal(soilFilmPreview(lesson.topicId), null, lesson.topicId);

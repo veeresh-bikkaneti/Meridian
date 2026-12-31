@@ -20,34 +20,33 @@ export const PILOT_SEGMENT = {
   seconds: 89,
 } as const;
 
-/** Texture-feel insert lines — must match the shipped WebVTT word
- * for word. 28s Pixar-style 3D HD insert, natural US narration voiceover (mouths not lip-synced; narration over action) (1280x720, rock media
- * ticket 2026-12-28) + 4s HD card loop, labelled a preview;
- * the full 75-90s film stays pending. */
+/** Texture-feel Flow preview lines — must match shipped WebVTT
+ * word for word. Scene 1 + scenes 5-10 owner Flow clips (ASR
+ * verified 2026-12-31), 58s preview; scenes 2-4 still missing,
+ * manifest pending, dark. */
 export const TEXTURE_SEGMENT_LINES = [
   { speaker: "CHILD", text: "Can your fingers read soil like a book?" },
-  { speaker: "EXPERT", text: "They can. Sand feels gritty, silt smooth like flour, and clay sticks." },
-  { speaker: "EXPERT", text: "Wet a pinch, roll a ball, squeeze a ribbon. Longer ribbon, more clay." },
-  { speaker: "CHILD", text: "It ribbons and ribbons — lots of clay?" },
-  { speaker: "EXPERT", text: "Exactly. The triangle plots your mix." },
+  { speaker: "EXPERT", text: "Squeeze a ribbon between thumb and finger. A longer ribbon means more clay." },
+  { speaker: "CHILD", text: "This one ribbons and ribbons — lots of clay?" },
+  { speaker: "EXPERT", text: "Exactly. Then the triangle plots your mix." },
   { speaker: "CHILD", text: "Half sand, some silt, some clay — sandy clay loam!" },
   { speaker: "EXPERT", text: "Your fingers just read the soil." },
 ] as const;
 export const TEXTURE_SEGMENT = {
   topicId: "soil:texture-feel",
   status: "segment",
-  filmSrc: "/media/soil/texture-feel-insert-cut2.mp4",
-  cardLoopSrc: "/media/soil/texture-feel-card-loop-cut2.mp4",
-  captionsSrc: "/media/soil/texture-feel-insert-cut2.vtt",
-  seconds: 28,
+  filmSrc: "/media/soil/texture-feel-flow-preview-cut1.mp4",
+  cardLoopSrc: "/media/soil/texture-feel-flow-card-loop-cut1.mp4",
+  captionsSrc: "/media/soil/texture-feel-flow-preview-cut1.vtt",
+  seconds: 58,
 } as const;
 export const TEXTURE_CHAPTERS = [
   { label: "Wonder", startSeconds: 0 },
-  { label: "Discover", startSeconds: 9 },
-  { label: "Try It", startSeconds: 17 },
+  { label: "Discover", startSeconds: 10 },
+  { label: "Try It", startSeconds: 35 },
 ] as const;
 export const TEXTURE_PAUSES = [
-  { label: "Predict which pinch ribbons longest", atSeconds: 14 },
+  { label: "Predict which pinch ribbons longest", atSeconds: 18 },
 ] as const;
 
 
