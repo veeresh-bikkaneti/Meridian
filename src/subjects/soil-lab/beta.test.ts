@@ -234,4 +234,14 @@ describe("soil beta", () => {
     assert.equal(reloaded.load("soil:texture-feel"), null, "cleared progress stays cleared");
     assert.ok(reloaded.load("soil:erosion-conservation"), "new progress still saves");
   });
+
+  it("lesson controls stay tap-reachable: diagram never sticky over them", () => {
+    // Blackbox 2026-12-31: the taller-than-screen diagram in a
+    // sticky wrapper stuck over narration/practice/I-read, taps
+    // landed on the diagram and the quiz never unlocked. The
+    // flipped e2e hit-tests the real buttons; this guard keeps
+    // the sticky wrapper from coming back.
+    const panel = readFileSync(new URL("./lesson/SoilLessonPanel.tsx", import.meta.url), "utf8");
+    assert.ok(!panel.includes('position: "sticky"'), "sticky diagram covers lesson controls");
+  });
 });

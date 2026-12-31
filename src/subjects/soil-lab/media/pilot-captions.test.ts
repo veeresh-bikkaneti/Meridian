@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
-import { PILOT_SEGMENT, PILOT_SEGMENT_LINES, TEXTURE_SEGMENT, TEXTURE_SEGMENT_LINES, FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES } from "./pilot-transcript.ts";
+import { PILOT_SEGMENT, PILOT_SEGMENT_LINES, TEXTURE_SEGMENT, TEXTURE_SEGMENT_LINES, FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES, soilFilmPreview } from "./pilot-transcript.ts";
 
 describe("soil pilot segment captions", () => {
   it("WebVTT matches transcript word for word", () => {
@@ -34,5 +34,30 @@ describe("soil pilot segment captions", () => {
       assert.ok(statSync("public" + seg.filmSrc).size <= 16_000_000, seg.filmSrc);
       assert.equal(seg.status, "segment");
     }
+  });
+  it("every preview's chapters/pauses land inside its own film, on its own topic", () => {
+    // Council+blackbox 2026-12-31: formation's pause sat at 85s
+    // on an 80s cut; structure/pH reused the texture pinch pause.
+    for (const topicId of ["soil:formation-horizons", "soil:texture-feel",
+      "soil:structure-color-drainage", "soil:ph-nutrients-fertility"]) {
+      const preview = soilFilmPreview(topicId);
+      assert.ok(preview, topicId);
+      for (const chapter of preview.chapters)
+        assert.ok(chapter.startSeconds < preview.segment.seconds,
+          `${topicId} chapter ${chapter.label} at ${chapter.startSeconds}s of ${preview.segment.seconds}s`);
+      for (const pause of preview.pauses) {
+        assert.ok(pause.atSeconds < preview.segment.seconds,
+          `${topicId} pause at ${pause.atSeconds}s of ${preview.segment.seconds}s`);
+        if (topicId !== "soil:texture-feel")
+          assert.ok(!/pinch|ribbon/i.test(pause.label), `${topicId} pause borrows texture: ${pause.label}`);
+      }
+    }
+  });
+  it("owner transcripts never invert the speakers on a confirm line", () => {
+    // "Exactly." confirms the child's question — it is the
+    // expert's line, in transcript and VTT alike.
+    for (const lines of [FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER_LINES])
+      for (const line of lines)
+        if (line.text.startsWith("Exactly")) assert.equal(line.speaker, "EXPERT", line.text);
   });
 });

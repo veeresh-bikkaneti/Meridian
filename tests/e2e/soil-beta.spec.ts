@@ -107,6 +107,19 @@ for (const viewport of [
     // labelled play/pause toggle, captions, fast-forward, saved
     // position and read-from-paragraph all work on the real audio.
     await page.waitForResponse(/-lesson\.narration\.json$/);
+    // Tap-reachability (blackbox 2026-12-31): nothing may cover
+    // the lesson controls — a hit-test at each button's centre
+    // must land on that button, not on the diagram above it.
+    for (const name of ["Play narration", "✅ I read the lesson"]) {
+      const button = page.getByRole("button", { name });
+      await button.scrollIntoViewIfNeeded();
+      const hit = await button.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return top === el || el.contains(top);
+      });
+      expect(hit, `${name} centre hit-test`).toBe(true);
+    }
     await page.getByRole("button", { name: "Play narration" }).click();
     await expect(page.getByText("Listening…")).toBeVisible();
     await expect(page.getByLabel("Narration captions")).toBeVisible();

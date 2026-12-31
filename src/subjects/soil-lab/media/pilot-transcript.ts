@@ -57,8 +57,8 @@ export const FORMATION_HORIZONS_OWNER_LINES = [
   { speaker: "EXPERT", text: "Each band is a horizon. Loose dark top, dark topsoil where roots feed." },
   { speaker: "CHILD", text: "Pale band washed out. Browner band where bits gather." },
   { speaker: "EXPERT", text: "Broken rock, then bedrock, solid rock. Digging stops." },
-  { speaker: "EXPERT", text: "So the pale one is where things washed away?" },
-  { speaker: "CHILD", text: "Exactly. Scientists name each band with a letter: O, A, E, B, C, R." },
+  { speaker: "CHILD", text: "So the pale one is where things washed away?" },
+  { speaker: "EXPERT", text: "Exactly. Scientists name each band with a letter: O, A, E, B, C, R." },
   { speaker: "EXPERT", text: "O loose dark top. A dark topsoil. E pale washed band." },
   { speaker: "EXPERT", text: "B browner band. C broken rock. R solid bedrock." },
   { speaker: "EXPERT", text: "Top to bottom, and not every soil has every layer. Ready to read a pit yourself?" },
@@ -116,24 +116,45 @@ export type SoilFilmPreview = {
  * a preview. */
 export function soilFilmPreview(topicId: string): SoilFilmPreview | null {
   if (topicId === FORMATION_HORIZONS_OWNER.topicId)
-    return { segment: FORMATION_HORIZONS_OWNER, lines: FORMATION_HORIZONS_OWNER_LINES, chapters: PILOT_CHAPTERS, pauses: PILOT_PAUSES };
+    return { segment: FORMATION_HORIZONS_OWNER, lines: FORMATION_HORIZONS_OWNER_LINES, chapters: FORMATION_OWNER_CHAPTERS, pauses: FORMATION_OWNER_PAUSES };
   if (topicId === STRUCTURE_COLOR_DRAINAGE_OWNER.topicId)
-    return { segment: STRUCTURE_COLOR_DRAINAGE_OWNER, lines: STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, chapters: TEXTURE_CHAPTERS, pauses: TEXTURE_PAUSES };
+    return { segment: STRUCTURE_COLOR_DRAINAGE_OWNER, lines: STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, chapters: STRUCTURE_OWNER_CHAPTERS, pauses: STRUCTURE_OWNER_PAUSES };
   if (topicId === PH_NUTRIENTS_FERTILITY_OWNER.topicId)
-    return { segment: PH_NUTRIENTS_FERTILITY_OWNER, lines: PH_NUTRIENTS_FERTILITY_OWNER_LINES, chapters: TEXTURE_CHAPTERS, pauses: TEXTURE_PAUSES };
+    return { segment: PH_NUTRIENTS_FERTILITY_OWNER, lines: PH_NUTRIENTS_FERTILITY_OWNER_LINES, chapters: PH_OWNER_CHAPTERS, pauses: PH_OWNER_PAUSES };
   if (topicId === TEXTURE_SEGMENT.topicId)
     return { segment: TEXTURE_SEGMENT, lines: TEXTURE_SEGMENT_LINES, chapters: TEXTURE_CHAPTERS, pauses: TEXTURE_PAUSES };
   return null;
 }
 
-/** Cut-5-aligned chapters/pauses (generic template timings land
- * mid-sentence on this cut). */
-export const PILOT_CHAPTERS = [
+/** Owner-film chapters/pauses, one set per film, on its own
+ * 8.04s scene boundaries and inside its own length. The cut-5
+ * pilot timings (pause at 85s) outlived the 80s owner cut, and
+ * structure/pH borrowed the texture insert's pinch pause —
+ * both wrong on screen (council+blackbox 2026-12-31). */
+export const FORMATION_OWNER_CHAPTERS = [
   { label: "Wonder", startSeconds: 0 },
-  { label: "Discover", startSeconds: 27 },
-  { label: "Try It", startSeconds: 75 },
+  { label: "Discover", startSeconds: 24 },
+  { label: "Try It", startSeconds: 56 },
 ] as const;
-export const PILOT_PAUSES = [
-  { label: "Predict where the water carries the bits", atSeconds: 41 },
-  { label: "Choose what to check next", atSeconds: 85 },
+export const FORMATION_OWNER_PAUSES = [
+  { label: "Predict: where did the pale band's bits go?", atSeconds: 40 },
+  { label: "Choose what to check next", atSeconds: 72 },
+] as const;
+export const STRUCTURE_OWNER_CHAPTERS = [
+  { label: "Wonder", startSeconds: 0 },
+  { label: "Discover", startSeconds: 24 },
+  { label: "Try It", startSeconds: 56 },
+] as const;
+export const STRUCTURE_OWNER_PAUSES = [
+  { label: "Predict which pit drinks faster", atSeconds: 40 },
+  { label: "Choose what to check next", atSeconds: 72 },
+] as const;
+export const PH_OWNER_CHAPTERS = [
+  { label: "Wonder", startSeconds: 0 },
+  { label: "Discover", startSeconds: 24 },
+  { label: "Try It", startSeconds: 48 },
+] as const;
+export const PH_OWNER_PAUSES = [
+  { label: "Predict which bed is too acid", atSeconds: 32 },
+  { label: "Predict what the lime does next", atSeconds: 48 },
 ] as const;

@@ -1,5 +1,5 @@
 /** Soil lesson, in rendered order: covers checklist → film →
- * animated diagram (sticky, synced to narration) → story/teach
+ * animated diagram (in flow, synced to narration) → story/teach
  * paragraphs with narration → vocabulary → guided practice →
  * lesson/practice completion. Progress is read from the one
  * session store on every render and every update applies to the
@@ -187,8 +187,14 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       <Suspense fallback={<p role="status">Loading the lesson film…</p>}>
         <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
       </Suspense>
-      {/* Diagram stays in view while narration scrolls the text. */}
-      <div style={{ position: "sticky", top: 8, zIndex: 2, borderRadius: 20, margin: "12px 0" }}>
+      {/* In flow, never sticky: the diagram is taller than a
+          phone screen, so a sticky wrapper stuck over every
+          control below it and taps landed on the diagram —
+          narration, practice and I-read-the-lesson were
+          unreachable and the quiz could never unlock by tap
+          (blackbox 2026-12-31). Narration still drives its
+          active step; it is read by scrolling to it. */}
+      <div style={{ borderRadius: 20, margin: "12px 0" }}>
         {diagrams.map((d, i) => (
           <SoilDiagram key={d.id} data={d} reduced={reduced} plateSrc={plateSrc}
             activeStep={i === 0 ? diagramStep : undefined} />
@@ -207,7 +213,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
           <p key={`${pIndex}-${paragraph.slice(0, 24)}`}
             ref={(el) => { paragraphRefs.current[pIndex] = el; }}
             aria-current={isCurrent ? "true" : undefined}
-            style={{ fontSize: 18, lineHeight: 1.6, scrollMarginTop: 430, borderRadius: 12,
+            style={{ fontSize: 18, lineHeight: 1.6, scrollMarginTop: 24, borderRadius: 12,
               padding: "6px 8px",
               ...(isCurrent ? { background: "#fde68a66", outline: "2px solid #d97706" } : {}) }}>
             <button type="button" style={{ ...btn, minHeight: 44 }}
@@ -223,7 +229,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
             )) : parts.map((part, i) => (
               <span key={`${start + i}-${part.slice(0, 16)}`}
                 ref={(el) => { sentenceRefs.current[start + i] = el; }}
-                style={{ scrollMarginTop: 430, ...(sentence === start + i ? { background: "#fde0478c", textDecoration: "underline", borderRadius: 4 } : {}) }}>
+                style={{ scrollMarginTop: 24, ...(sentence === start + i ? { background: "#fde0478c", textDecoration: "underline", borderRadius: 4 } : {}) }}>
                 {part}{" "}
               </span>
             ))}

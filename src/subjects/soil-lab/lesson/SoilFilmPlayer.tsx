@@ -121,7 +121,8 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
         <>
           <p><strong>Preview:</strong> a {preview.segment.seconds}-second cut of this
             lesson film. It is real motion, still being checked — not the
-            finished film yet.</p>
+            finished film yet. The captions are a draft transcript,
+            not yet checked against the voices.</p>
           <video ref={video} controls preload="none" poster={poster}
             width={640} height={360} data-testid="soil-film-preview" onTimeUpdate={onTimeUpdate}
             style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
