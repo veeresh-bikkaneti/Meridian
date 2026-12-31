@@ -45,7 +45,7 @@ export const FORMATION_HORIZONS_OWNER_LINES = [
 export const FORMATION_HORIZONS_OWNER = {
   topicId: "soil:formation-horizons", status: "segment",
   filmSrc: "/media/soil/formation-horizons-scene01.mp4", cardLoopSrc: "/media/soil/formation-horizons-card-loop.mp4",
-  captionsSrc: "/media/soil/formation-horizons-scene01.vtt", seconds: 80, clipSrcs: ["/media/soil/formation-horizons-scene01.mp4", "/media/soil/formation-horizons-scene02.mp4", "/media/soil/formation-horizons-scene03.mp4", "/media/soil/formation-horizons-scene04.mp4", "/media/soil/formation-horizons-scene05.mp4", "/media/soil/formation-horizons-scene06.mp4", "/media/soil/formation-horizons-scene07.mp4", "/media/soil/formation-horizons-scene08.mp4", "/media/soil/formation-horizons-scene09.mp4", "/media/soil/formation-horizons-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/formation-horizons-scene01.vtt", "/media/soil/formation-horizons-scene02.vtt", "/media/soil/formation-horizons-scene03.vtt", "/media/soil/formation-horizons-scene04.vtt", "/media/soil/formation-horizons-scene05.vtt", "/media/soil/formation-horizons-scene06.vtt", "/media/soil/formation-horizons-scene07.vtt", "/media/soil/formation-horizons-scene08.vtt", "/media/soil/formation-horizons-scene09.vtt", "/media/soil/formation-horizons-scene10.vtt"], clipSeconds: 8.04, sourceWidth: 1280, sourceHeight: 720,
+  captionsSrc: "/media/soil/formation-horizons-scene01.vtt", seconds: 80, clipSrcs: ["/media/soil/formation-horizons-scene01.mp4", "/media/soil/formation-horizons-scene02.mp4", "/media/soil/formation-horizons-scene03.mp4", "/media/soil/formation-horizons-scene04.mp4", "/media/soil/formation-horizons-scene05.mp4", "/media/soil/formation-horizons-scene06.mp4", "/media/soil/formation-horizons-scene07.mp4", "/media/soil/formation-horizons-scene08.mp4", "/media/soil/formation-horizons-scene09.mp4", "/media/soil/formation-horizons-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/formation-horizons-scene01.vtt", "/media/soil/formation-horizons-scene02.vtt", "/media/soil/formation-horizons-scene03.vtt", "/media/soil/formation-horizons-scene04.vtt", "/media/soil/formation-horizons-scene05.vtt", "/media/soil/formation-horizons-scene06.vtt", "/media/soil/formation-horizons-scene07.vtt", "/media/soil/formation-horizons-scene08.vtt", "/media/soil/formation-horizons-scene09.vtt", "/media/soil/formation-horizons-scene10.vtt"], clipDurations: [8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1], clipSourceSizes: [[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720]], sourceWidth: 1280, sourceHeight: 720,
 } as const;
 
 export const STRUCTURE_COLOR_DRAINAGE_OWNER_LINES = [
@@ -63,7 +63,7 @@ export const STRUCTURE_COLOR_DRAINAGE_OWNER_LINES = [
 export const STRUCTURE_COLOR_DRAINAGE_OWNER = {
   topicId: "soil:structure-color-drainage", status: "segment",
   filmSrc: "/media/soil/structure-color-drainage-scene01.mp4", cardLoopSrc: "",
-  captionsSrc: "/media/soil/structure-color-drainage-scene01.vtt", seconds: 80, clipSrcs: ["/media/soil/structure-color-drainage-scene01.mp4", "/media/soil/structure-color-drainage-scene02.mp4", "/media/soil/structure-color-drainage-scene03.mp4", "/media/soil/structure-color-drainage-scene04.mp4", "/media/soil/structure-color-drainage-scene05.mp4", "/media/soil/structure-color-drainage-scene06.mp4", "/media/soil/structure-color-drainage-scene07.mp4", "/media/soil/structure-color-drainage-scene08.mp4", "/media/soil/structure-color-drainage-scene09.mp4", "/media/soil/structure-color-drainage-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/structure-color-drainage-scene01.vtt", "/media/soil/structure-color-drainage-scene02.vtt", "/media/soil/structure-color-drainage-scene03.vtt", "/media/soil/structure-color-drainage-scene04.vtt", "/media/soil/structure-color-drainage-scene05.vtt", "/media/soil/structure-color-drainage-scene06.vtt", "/media/soil/structure-color-drainage-scene07.vtt", "/media/soil/structure-color-drainage-scene08.vtt", "/media/soil/structure-color-drainage-scene09.vtt", "/media/soil/structure-color-drainage-scene10.vtt"], clipSeconds: 8.04, sourceWidth: 1280, sourceHeight: 720,
+  captionsSrc: "/media/soil/structure-color-drainage-scene01.vtt", seconds: 80, clipSrcs: ["/media/soil/structure-color-drainage-scene01.mp4", "/media/soil/structure-color-drainage-scene02.mp4", "/media/soil/structure-color-drainage-scene03.mp4", "/media/soil/structure-color-drainage-scene04.mp4", "/media/soil/structure-color-drainage-scene05.mp4", "/media/soil/structure-color-drainage-scene06.mp4", "/media/soil/structure-color-drainage-scene07.mp4", "/media/soil/structure-color-drainage-scene08.mp4", "/media/soil/structure-color-drainage-scene09.mp4", "/media/soil/structure-color-drainage-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/structure-color-drainage-scene01.vtt", "/media/soil/structure-color-drainage-scene02.vtt", "/media/soil/structure-color-drainage-scene03.vtt", "/media/soil/structure-color-drainage-scene04.vtt", "/media/soil/structure-color-drainage-scene05.vtt", "/media/soil/structure-color-drainage-scene06.vtt", "/media/soil/structure-color-drainage-scene07.vtt", "/media/soil/structure-color-drainage-scene08.vtt", "/media/soil/structure-color-drainage-scene09.vtt", "/media/soil/structure-color-drainage-scene10.vtt"], clipDurations: [8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1], clipSourceSizes: [[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720]], sourceWidth: 1280, sourceHeight: 720,
 } as const;
 
 export const PH_NUTRIENTS_FERTILITY_OWNER_LINES = [
@@ -81,14 +81,16 @@ export const PH_NUTRIENTS_FERTILITY_OWNER_LINES = [
 export const PH_NUTRIENTS_FERTILITY_OWNER = {
   topicId: "soil:ph-nutrients-fertility", status: "segment",
   filmSrc: "/media/soil/ph-nutrients-fertility-scene01.mp4", cardLoopSrc: "",
-  captionsSrc: "/media/soil/ph-nutrients-fertility-scene01.vtt", seconds: 87, clipSrcs: ["/media/soil/ph-nutrients-fertility-scene01.mp4", "/media/soil/ph-nutrients-fertility-scene02.mp4", "/media/soil/ph-nutrients-fertility-scene03.mp4", "/media/soil/ph-nutrients-fertility-scene04.mp4", "/media/soil/ph-nutrients-fertility-scene05.mp4", "/media/soil/ph-nutrients-fertility-scene06.mp4", "/media/soil/ph-nutrients-fertility-scene07.mp4", "/media/soil/ph-nutrients-fertility-scene08.mp4", "/media/soil/ph-nutrients-fertility-scene09.mp4", "/media/soil/ph-nutrients-fertility-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/ph-nutrients-fertility-scene01.vtt", "/media/soil/ph-nutrients-fertility-scene02.vtt", "/media/soil/ph-nutrients-fertility-scene03.vtt", "/media/soil/ph-nutrients-fertility-scene04.vtt", "/media/soil/ph-nutrients-fertility-scene05.vtt", "/media/soil/ph-nutrients-fertility-scene06.vtt", "/media/soil/ph-nutrients-fertility-scene07.vtt", "/media/soil/ph-nutrients-fertility-scene08.vtt", "/media/soil/ph-nutrients-fertility-scene09.vtt", "/media/soil/ph-nutrients-fertility-scene10.vtt"], clipSeconds: 8.04, sourceWidth: 1280, sourceHeight: 720,
+  captionsSrc: "/media/soil/ph-nutrients-fertility-scene01.vtt", seconds: 88, clipSrcs: ["/media/soil/ph-nutrients-fertility-scene01.mp4", "/media/soil/ph-nutrients-fertility-scene02.mp4", "/media/soil/ph-nutrients-fertility-scene03.mp4", "/media/soil/ph-nutrients-fertility-scene04.mp4", "/media/soil/ph-nutrients-fertility-scene05.mp4", "/media/soil/ph-nutrients-fertility-scene06.mp4", "/media/soil/ph-nutrients-fertility-scene07.mp4", "/media/soil/ph-nutrients-fertility-scene08.mp4", "/media/soil/ph-nutrients-fertility-scene09.mp4", "/media/soil/ph-nutrients-fertility-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/ph-nutrients-fertility-scene01.vtt", "/media/soil/ph-nutrients-fertility-scene02.vtt", "/media/soil/ph-nutrients-fertility-scene03.vtt", "/media/soil/ph-nutrients-fertility-scene04.vtt", "/media/soil/ph-nutrients-fertility-scene05.vtt", "/media/soil/ph-nutrients-fertility-scene06.vtt", "/media/soil/ph-nutrients-fertility-scene07.vtt", "/media/soil/ph-nutrients-fertility-scene08.vtt", "/media/soil/ph-nutrients-fertility-scene09.vtt", "/media/soil/ph-nutrients-fertility-scene10.vtt"], clipDurations: [8.1,8.1,8.1,8.1,8.1,8.1,8.1,15.1,8.1,8.1], clipSourceSizes: [[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[640,360],[1280,720],[1280,720]], sourceWidth: 1280, sourceHeight: 720,
 } as const;
 
-/** Scene-2-only previews: supplied sources are 640x360 (no HD
- * original found in release/branch); flagged, never upscaled
- * or presented as HD. Unfinished film never blocks the lesson:
- * narration, progress, practice and quiz run without it. */
-export const EROSION_SCENE2_LINES = [
+/** Complete erosion/land/survey previews assembled from owner
+ * clips. Delivered files are 640x360; the 24 newly supplied
+ * source clips (scenes 3-10 x3) were not preserved in the
+ * release, branch or workspace, so their source resolution is
+ * recorded as unverified in OWNER-FILMS-QA.md — never upscaled
+ * or presented as HD. Unfinished film never blocks the lesson. */
+export const EROSION_COMPLETE_LINES = [
   { speaker: "CHILD", text: "Where did the hillside go?" },
   { speaker: "EXPERT", text: "Rain took it. Water racing down bare soil carries the soil away." },
   { speaker: "CHILD", text: "The whole hill is moving?" },
@@ -109,8 +111,8 @@ export const EROSION_SCENE2_LINES = [
   { speaker: "CHILD", text: "Cover it, and contour it." },
   { speaker: "EXPERT", text: "And keep it. See you in the field!" },
 ] as const;
-export const EROSION_SCENE2 = { topicId: "soil:erosion-conservation", status: "segment", filmSrc: "/media/soil/erosion-conservation-flow-complete-cut1.mp4", cardLoopSrc: "/media/soil/erosion-conservation-flow-complete-cut1-card-loop.mp4", captionsSrc: "/media/soil/erosion-conservation-flow-complete-cut1.vtt", seconds: 138, sourceWidth: 640, sourceHeight: 360 } as const;
-export const LAND_SCENE2_LINES = [
+export const EROSION_COMPLETE = { topicId: "soil:erosion-conservation", status: "segment", filmSrc: "/media/soil/erosion-conservation-flow-complete-cut1.mp4", cardLoopSrc: "/media/soil/erosion-conservation-flow-complete-cut1-card-loop.mp4", captionsSrc: "/media/soil/erosion-conservation-flow-complete-cut1.vtt", seconds: 138, sourceWidth: 640, sourceHeight: 360 } as const;
+export const LAND_COMPLETE_LINES = [
   { speaker: "CHILD", text: "Can the land say no to a house?" },
   { speaker: "EXPERT", text: "It can. Every parcel has a capability class." },
   { speaker: "CHILD", text: "Like a report card for land?" },
@@ -131,8 +133,8 @@ export const LAND_SCENE2_LINES = [
   { speaker: "CHILD", text: "Right use, right place." },
   { speaker: "EXPERT", text: "And the land says yes!" },
 ] as const;
-export const LAND_SCENE2 = { topicId: "soil:land-capability-use", status: "segment", filmSrc: "/media/soil/land-capability-use-flow-complete-cut1.mp4", cardLoopSrc: "/media/soil/land-capability-use-flow-complete-cut1-card-loop.mp4", captionsSrc: "/media/soil/land-capability-use-flow-complete-cut1.vtt", seconds: 110, sourceWidth: 640, sourceHeight: 360 } as const;
-export const SURVEY_SCENE2_LINES = [
+export const LAND_COMPLETE = { topicId: "soil:land-capability-use", status: "segment", filmSrc: "/media/soil/land-capability-use-flow-complete-cut1.mp4", cardLoopSrc: "/media/soil/land-capability-use-flow-complete-cut1-card-loop.mp4", captionsSrc: "/media/soil/land-capability-use-flow-complete-cut1.vtt", seconds: 110, sourceWidth: 640, sourceHeight: 360 } as const;
+export const SURVEY_COMPLETE_LINES = [
   { speaker: "CHILD", text: "Does the map match the mud?" },
   { speaker: "EXPERT", text: "Web Soil Survey paints a farm in colored patches. Each patch is a map unit with ratings for real uses." },
   { speaker: "CHILD", text: "Ratings like good or bad for building?" },
@@ -153,12 +155,12 @@ export const SURVEY_SCENE2_LINES = [
   { speaker: "CHILD", text: "Map first, mud second." },
   { speaker: "EXPERT", text: "And we find the truth both times!" },
 ] as const;
-export const SURVEY_SCENE2 = { topicId: "soil:survey-maps-site", status: "segment", filmSrc: "/media/soil/survey-maps-site-flow-complete-cut1.mp4", cardLoopSrc: "/media/soil/survey-maps-site-flow-complete-cut1-card-loop.mp4", captionsSrc: "/media/soil/survey-maps-site-flow-complete-cut1.vtt", seconds: 89, sourceWidth: 640, sourceHeight: 360 } as const;
-const SCENE2_CHAPTERS = [{ label: "Wonder", startSeconds: 0 }, { label: "Discover", startSeconds: 30 }, { label: "Try It", startSeconds: 60 }] as const;
-const SCENE2_PAUSES = [] as const;
+export const SURVEY_COMPLETE = { topicId: "soil:survey-maps-site", status: "segment", filmSrc: "/media/soil/survey-maps-site-flow-complete-cut1.mp4", cardLoopSrc: "/media/soil/survey-maps-site-flow-complete-cut1-card-loop.mp4", captionsSrc: "/media/soil/survey-maps-site-flow-complete-cut1.vtt", seconds: 89, sourceWidth: 640, sourceHeight: 360 } as const;
+const COMPLETE_CHAPTERS = [{ label: "Wonder", startSeconds: 0 }, { label: "Discover", startSeconds: 30 }, { label: "Try It", startSeconds: 60 }] as const;
+const COMPLETE_PAUSES = [] as const;
 
 export type SoilFilmPreview = {
-  segment: typeof TEXTURE_SEGMENT | typeof FORMATION_HORIZONS_OWNER | typeof STRUCTURE_COLOR_DRAINAGE_OWNER | typeof PH_NUTRIENTS_FERTILITY_OWNER | typeof EROSION_SCENE2 | typeof LAND_SCENE2 | typeof SURVEY_SCENE2;
+  segment: typeof TEXTURE_SEGMENT | typeof FORMATION_HORIZONS_OWNER | typeof STRUCTURE_COLOR_DRAINAGE_OWNER | typeof PH_NUTRIENTS_FERTILITY_OWNER | typeof EROSION_COMPLETE | typeof LAND_COMPLETE | typeof SURVEY_COMPLETE;
   lines: readonly { speaker: string; text: string }[];
   chapters: readonly { label: string; startSeconds: number }[];
   pauses: readonly { label: string; atSeconds: number }[];
@@ -174,12 +176,12 @@ export function soilFilmPreview(topicId: string): SoilFilmPreview | null {
     return { segment: STRUCTURE_COLOR_DRAINAGE_OWNER, lines: STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, chapters: STRUCTURE_OWNER_CHAPTERS, pauses: STRUCTURE_OWNER_PAUSES };
   if (topicId === PH_NUTRIENTS_FERTILITY_OWNER.topicId)
     return { segment: PH_NUTRIENTS_FERTILITY_OWNER, lines: PH_NUTRIENTS_FERTILITY_OWNER_LINES, chapters: PH_OWNER_CHAPTERS, pauses: PH_OWNER_PAUSES };
-  if (topicId === EROSION_SCENE2.topicId)
-    return { segment: EROSION_SCENE2, lines: EROSION_SCENE2_LINES, chapters: SCENE2_CHAPTERS, pauses: SCENE2_PAUSES };
-  if (topicId === LAND_SCENE2.topicId)
-    return { segment: LAND_SCENE2, lines: LAND_SCENE2_LINES, chapters: SCENE2_CHAPTERS, pauses: SCENE2_PAUSES };
-  if (topicId === SURVEY_SCENE2.topicId)
-    return { segment: SURVEY_SCENE2, lines: SURVEY_SCENE2_LINES, chapters: SCENE2_CHAPTERS, pauses: SCENE2_PAUSES };
+  if (topicId === EROSION_COMPLETE.topicId)
+    return { segment: EROSION_COMPLETE, lines: EROSION_COMPLETE_LINES, chapters: COMPLETE_CHAPTERS, pauses: COMPLETE_PAUSES };
+  if (topicId === LAND_COMPLETE.topicId)
+    return { segment: LAND_COMPLETE, lines: LAND_COMPLETE_LINES, chapters: COMPLETE_CHAPTERS, pauses: COMPLETE_PAUSES };
+  if (topicId === SURVEY_COMPLETE.topicId)
+    return { segment: SURVEY_COMPLETE, lines: SURVEY_COMPLETE_LINES, chapters: COMPLETE_CHAPTERS, pauses: COMPLETE_PAUSES };
   if (topicId === TEXTURE_SEGMENT.topicId)
     return { segment: TEXTURE_SEGMENT, lines: TEXTURE_SEGMENT_LINES, chapters: TEXTURE_CHAPTERS, pauses: TEXTURE_PAUSES };
   return null;
@@ -225,7 +227,12 @@ export const PH_OWNER_PAUSES = [
 export function soilPreviewQualityNotes(preview: SoilFilmPreview): string[] {
   const seg = preview.segment;
   const notes: string[] = [];
-  if ("sourceWidth" in seg && (seg.sourceWidth < 1280 || seg.sourceHeight < 720))
+  if ("clipSourceSizes" in seg) {
+    seg.clipSourceSizes.forEach(([w, h], i) => {
+      if (w < 1280 || h < 720)
+        notes.push(`Preview quality: Scene ${i + 1} is ${w}×${h} — smaller than HD (1280×720), so that scene may look soft.`);
+    });
+  } else if ("sourceWidth" in seg && (seg.sourceWidth < 1280 || seg.sourceHeight < 720))
     notes.push(`Preview quality: ${seg.sourceWidth}×${seg.sourceHeight} — smaller than HD (1280×720), so it may look soft.`);
   const sceneOf = (src: string) => Number(/scene(\d+)/.exec(src)?.[1] ?? 0);
   if ("clipSrcs" in seg) {

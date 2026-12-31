@@ -56,7 +56,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
 
   const pauses = preview ? preview.pauses : SOIL_FILM_PAUSES;
   const clips = preview && "clipSrcs" in preview.segment ? preview.segment.clipSrcs : null;
-  const clipSeconds = preview && "clipSeconds" in preview.segment ? preview.segment.clipSeconds : 0;
+  const clipDurations = preview && "clipDurations" in preview.segment ? preview.segment.clipDurations : null;
   useEffect(() => { setClipIndex(0); }, [topicId]);
   useEffect(() => {
     const el = video.current;
@@ -84,9 +84,15 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
     firedPauses.current = new Set(
       pauses.filter((p) => p.atSeconds <= seconds).map((p) => p.atSeconds),
     );
-    if (clips && clipSeconds > 0) {
-      const idx = Math.min(clips.length - 1, Math.floor(seconds / clipSeconds));
-      const within = seconds - idx * clipSeconds;
+    if (clips && clipDurations) {
+      // Derive from each clip's actual duration — pH scene 8 is
+      // 15.1s among 8.1s clips, so index*uniform drifts chapters.
+      let idx = clips.length - 1, start = 0;
+      for (let i = 0; i < clipDurations.length; i++) {
+        if (seconds < start + clipDurations[i]!) { idx = i; break; }
+        start += clipDurations[i]!;
+      }
+      const within = Math.max(0, seconds - clipDurations.slice(0, idx).reduce((a, b) => a + b, 0));
       if (idx !== clipIndex) { pendingSeek.current = within; autoPlayNext.current = true; setClipIndex(idx); }
       else { el.currentTime = within; void el.play(); }
     } else { el.currentTime = seconds; void el.play(); }
@@ -98,7 +104,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
   const onTimeUpdate = () => {
     const el = video.current;
     if (!el || el.paused) return;
-    const globalTime = clips ? clipIndex * clipSeconds + el.currentTime : el.currentTime;
+    const globalTime = clips && clipDurations ? clipDurations.slice(0, clipIndex).reduce((a, b) => a + b, 0) + el.currentTime : el.currentTime;
     const hit = pauses.find(
       (p) => globalTime >= p.atSeconds && !firedPauses.current.has(p.atSeconds),
     );

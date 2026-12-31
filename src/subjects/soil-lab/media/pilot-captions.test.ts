@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { TEXTURE_SEGMENT, TEXTURE_SEGMENT_LINES, FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES, soilFilmPreview, soilPreviewQualityNotes, EROSION_SCENE2, EROSION_SCENE2_LINES, LAND_SCENE2, LAND_SCENE2_LINES, SURVEY_SCENE2, SURVEY_SCENE2_LINES } from "./pilot-transcript.ts";
+import { TEXTURE_SEGMENT, TEXTURE_SEGMENT_LINES, FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES, soilFilmPreview, soilPreviewQualityNotes, EROSION_COMPLETE, EROSION_COMPLETE_LINES, LAND_COMPLETE, LAND_COMPLETE_LINES, SURVEY_COMPLETE, SURVEY_COMPLETE_LINES } from "./pilot-transcript.ts";
 
 describe("soil pilot segment captions", () => {
   it("texture insert WebVTT matches transcript, assets in budget", () => {
@@ -24,7 +24,7 @@ describe("soil pilot segment captions", () => {
     for (const [seg, lines] of [[FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES],[STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES],[PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES]] as const) {
       assert.equal(seg.clipSrcs.length, lines.length);
       seg.clipSrcs.forEach((clip, i) => {
-        assert.deepEqual(dims("public" + clip), clip.includes("ph-nutrients-fertility-scene08") ? [640, 360] : [seg.sourceWidth, seg.sourceHeight], clip);
+        assert.deepEqual(dims("public" + clip), [...seg.clipSourceSizes[i]!], `${clip} delivered must equal recorded source resolution`);
         assert.ok(statSync("public" + clip).size <= 6_000_000, clip);
         const vtt = readFileSync("public" + seg.clipCaptionsSrcs[i], "utf8");
         assert.ok(vtt.includes(`${lines[i]!.speaker}: ${lines[i]!.text}`), clip);
@@ -32,11 +32,11 @@ describe("soil pilot segment captions", () => {
       assert.equal(seg.status, "segment");
     }
     // One version per film: superseded duplicates must stay gone.
-    for (const gone of ["formation-horizons-owner.mp4","formation-horizons-flow-cut1.mp4","structure-color-drainage-owner.mp4","structure-color-drainage-flow-cut1.mp4","ph-nutrients-fertility-owner.mp4","ph-nutrients-fertility-flow-cut1.mp4","texture-feel-flow-preview-cut1.mp4","texture-feel-insert-cut2.mp4","formation-horizons.vtt","formation-horizons-pilot-cut5.vtt","formation-horizons.opus","formation-horizons.narration.json"])
+    for (const gone of ["formation-horizons-owner.mp4","formation-horizons-flow-cut1.mp4","structure-color-drainage-owner.mp4","structure-color-drainage-flow-cut1.mp4","ph-nutrients-fertility-owner.mp4","ph-nutrients-fertility-flow-cut1.mp4","texture-feel-flow-preview-cut1.mp4","texture-feel-insert-cut2.mp4","formation-horizons.vtt","formation-horizons-pilot-cut5.vtt","formation-horizons.opus","formation-horizons.narration.json","erosion-conservation-scene02.mp4","erosion-conservation-scene02.vtt","land-capability-use-scene02.mp4","land-capability-use-scene02.vtt","survey-maps-site-scene02.mp4","survey-maps-site-scene02.vtt"])
       assert.ok(!existsSync("public/media/soil/" + gone), gone);
-    // Scene-2 supplied sources are 640x360, flagged not upscaled.
-    for (const slug of ["erosion-conservation","land-capability-use","survey-maps-site"])
-      assert.deepEqual(dims(`public/media/soil/${slug}-scene02.mp4`), [640, 360], slug);
+    // Complete erosion/land/survey delivered at recorded 640x360.
+    for (const seg of [EROSION_COMPLETE, LAND_COMPLETE, SURVEY_COMPLETE])
+      assert.deepEqual(dims("public" + seg.filmSrc), [seg.sourceWidth, seg.sourceHeight], seg.filmSrc);
     assert.deepEqual(dims("public" + TEXTURE_SEGMENT.filmSrc), [854, 480]);
   });
   it("formation preview is the owner cut, never the legacy 89-second pilot", () => {
@@ -78,13 +78,14 @@ describe("soil pilot segment captions", () => {
     assert.match(notes("soil:land-capability-use"), /640×360/);
     assert.match(notes("soil:survey-maps-site"), /640×360/);
     assert.match(notes("soil:texture-feel"), /854×480/);
+    assert.match(notes("soil:ph-nutrients-fertility"), /Scene 8 is 640×360/);
     assert.ok(!/Scene 8 is missing/.test(notes("soil:ph-nutrients-fertility")), "scene 8 inserted");
     assert.equal(notes("soil:formation-horizons"), "");
     assert.equal(notes("soil:structure-color-drainage"), "");
   });
-  it("scene-2 preview VTT matches its transcript word for word", () => {
-    for (const [seg, lines] of [[EROSION_SCENE2, EROSION_SCENE2_LINES],
-      [LAND_SCENE2, LAND_SCENE2_LINES], [SURVEY_SCENE2, SURVEY_SCENE2_LINES]] as const) {
+  it("complete-film preview VTT matches its transcript word for word", () => {
+    for (const [seg, lines] of [[EROSION_COMPLETE, EROSION_COMPLETE_LINES],
+      [LAND_COMPLETE, LAND_COMPLETE_LINES], [SURVEY_COMPLETE, SURVEY_COMPLETE_LINES]] as const) {
       const vtt = readFileSync("public" + seg.captionsSrc, "utf8");
       for (const line of lines)
         assert.ok(vtt.includes(`${line.speaker}: ${line.text}`), seg.captionsSrc);
