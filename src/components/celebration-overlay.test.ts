@@ -184,5 +184,6 @@ describe("PT-4 celebration figure placement", () => {
     assert.ok(titleAt > figureAt, "figure sits above the card title, in flow");
     assert.match(html, /fixed inset-0/, "overlay centres in the viewport");
     assert.ok(html.includes("Puzzle solved"), "title renders");
+    assert.match(html, /min-h-11 min-w-11/, "close target is at least 44x44px");
   });
 });

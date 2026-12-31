@@ -291,7 +291,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
         <button type="button" style={btn} onClick={resetSoil}>Start Soil over</button>
       </div>
       {progress.lessonDone && !notice ? (
-        <p role="status">Saved on this device. Unlocked: {unlocked.join(", ")}.
+        <p role="status">Saved on this device. Unlocked: {unlocked.join(", ") || "none yet"}.
           Answer {entryLabel} puzzles to earn the next tier{stamp ? `; stamp ${stamp}` : ""}.</p>
       ) : null}
       {notice ? <p role="status">This device would not save progress, so it is kept for this visit only.</p> : null}

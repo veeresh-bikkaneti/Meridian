@@ -208,7 +208,7 @@ export function ClearedCelebrationDialog(props: {
             type="button"
             onClick={onDismiss}
             aria-label={CLEARED_COPY.dismissLabel}
-            className="rounded-md px-2 py-1 text-lg leading-none text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 py-1 text-lg leading-none text-white/60 transition-colors hover:bg-white/10 hover:text-white"
           >
             ×
           </button>
