@@ -250,3 +250,4 @@ Texture-feel re-voice 2026-12-28: natural US narration voiceover
 word-for-word; mouths are not lip-synced — narration plays over the
 action. Preview only, dark, manifest pending owner ear. (FW-11.1)
 - 2026-12-29 Soil FW-11.1 blackbox cure: silent narration + reduced-motion diagram label; no history rewrite (owner).
+- 2026-12-31 Soil FW-11.1 animation-heavy coursework: second animated lifecycle/workflow diagram per topic (15 total, erosion 3), narration-cue synced, kit labels readable at 390px; dark, UNVERIFIED, films unchanged.

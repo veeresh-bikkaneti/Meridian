@@ -1,5 +1,5 @@
 /** Shared animated workflow diagram data + timing helpers.
- * One data-driven Remotion component for every Envirothon station:
+ * One data-driven SVG component for every Envirothon station:
  * a station supplies per-topic step data, the kit renders it.
  * Step-data shape (adopt this in other stations):
  *   { id, title, steps: [{ from, to, label, explanation }] }
@@ -29,7 +29,7 @@ export interface WorkflowDiagramData {
 
 export const WORKFLOW_FPS = 30;
 export const WORKFLOW_STEP_FRAMES = 54; // 1.8s per step at 30fps
-export const WORKFLOW_WIDTH = 840;
+export const WORKFLOW_WIDTH = 560; // narrow scene: labels stay readable at 390px
 export const WORKFLOW_HEIGHT = 496;
 
 export const workflowDurationFrames = (stepCount: number): number =>
@@ -54,9 +54,9 @@ export function workflowNodePositions(count: number): { x: number; y: number }[]
     if (count > 4) {
       const row = Math.floor(i / cols);
       const col = row === 0 ? i : cols - 1 - (i - cols);
-      return { x: 124 + (col * 592) / Math.max(1, cols - 1), y: row === 0 ? 172 : 324 };
+      return { x: 74 + (col * 388) / Math.max(1, cols - 1), y: row === 0 ? 138 : 292 };
     }
-    return { x: 104 + (i * 632) / Math.max(1, count - 1), y: i % 2 === 0 ? 300 : 168 };
+    return { x: 74 + (i * 388) / Math.max(1, count - 1), y: i % 2 === 0 ? 292 : 138 };
   });
 }
 
@@ -80,6 +80,20 @@ export function workflowRingPositions(count: number): { x: number; y: number }[]
   if (count <= 0) return [];
   return Array.from({ length: count }, (_, i) => {
     const angle = -Math.PI / 2 + (i * 2 * Math.PI) / count;
-    return { x: 420 + 300 * Math.cos(angle), y: 248 + 168 * Math.sin(angle) };
+    return { x: 280 + 164 * Math.cos(angle), y: 232 + 138 * Math.sin(angle) };
   });
+}
+
+/** Wrap a label to at most two short lines so it stays big
+ * enough to read on a 390px phone instead of shrinking. */
+export function wrapLabel(label: string): string[] {
+  if (label.length <= 13) return [label];
+  const words = label.split(" ");
+  let first = "";
+  for (const word of words) {
+    if (first && (first + " " + word).length > 13) break;
+    first = first ? `${first} ${word}` : word;
+  }
+  const rest = label.slice(first.length).trim();
+  return rest ? [first, rest] : [first];
 }

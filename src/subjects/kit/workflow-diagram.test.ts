@@ -2,7 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   WORKFLOW_STEP_FRAMES, workflowDurationFrames, workflowFrameForStep,
-  workflowDisplayNodes, workflowIsCycle, workflowNodePositions, workflowNodes, workflowRingPositions, workflowStepForFrame,
+  workflowDisplayNodes, workflowIsCycle, workflowNodePositions, workflowNodes, workflowRingPositions, workflowStepForFrame, wrapLabel,
   type WorkflowDiagramData,
 } from "./workflow-diagram-data.ts";
 
@@ -36,14 +36,19 @@ describe("shared workflow diagram data", () => {
     assert.equal(workflowIsCycle(data), false);
     assert.deepEqual(workflowDisplayNodes(data), ["Rain", "Runoff", "Creek"]);
     for (const pt of workflowRingPositions(4)) {
-      assert.ok(pt.x > 0 && pt.x < 840 && pt.y > 0 && pt.y < 496);
+      assert.ok(pt.x > 0 && pt.x < 560 && pt.y > 0 && pt.y < 496);
     }
+  });
+  it("labels wrap to two short lines so they stay readable at 390px", () => {
+    assert.deepEqual(wrapLabel("Loam"), ["Loam"]);
+    assert.deepEqual(wrapLabel("Squeeze a ribbon"), ["Squeeze a", "ribbon"]);
+    for (const line of wrapLabel("Record auger checks")) assert.ok(line.length <= 13, line);
   });
   it("positions stay inside the scene, serpentine past 4 nodes", () => {
     for (const count of [1, 3, 4, 6, 8]) {
       const pos = workflowNodePositions(count);
       assert.equal(pos.length, count);
-      for (const p of pos) assert.ok(p.x > 0 && p.x < 840 && p.y > 0 && p.y < 496);
+      for (const p of pos) assert.ok(p.x > 0 && p.x < 560 && p.y > 0 && p.y < 496);
     }
     assert.deepEqual(workflowNodePositions(0), []);
   });

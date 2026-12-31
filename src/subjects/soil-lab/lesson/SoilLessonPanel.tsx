@@ -145,7 +145,6 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
   const currentSentence = manifest && wordAt.paragraph >= 0
     ? manifest.blocks[wordAt.paragraph]?.sentences?.[wordAt.sentence]?.text
     : sentence >= 0 ? sentences[sentence] : undefined;
-  const diagramStep = diagramStepForSentence(currentSentence, diagrams[0]);
   const plateSrc = SOIL_PLATE_ASSETS[SOIL_FILM_KEYFRAME[lesson.topicId.replace(/^soil:/, "")] ?? ""];
   const unlocked = TIER_ORDER.filter((tier) => TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf(SOIL_ENTRY_TIER[band]) && tierUnlocked(progress, tier));
   const stamp = highestMasteredTier(progress);
@@ -187,17 +186,17 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       <Suspense fallback={<p role="status">Loading the lesson film…</p>}>
         <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
       </Suspense>
-      {/* In flow, never sticky: the diagram is taller than a
-          phone screen, so a sticky wrapper stuck over every
-          control below it and taps landed on the diagram —
-          narration, practice and I-read-the-lesson were
-          unreachable and the quiz could never unlock by tap
-          (blackbox 2026-12-31). Narration still drives its
-          active step; it is read by scrolling to it. */}
-      <div style={{ borderRadius: 20, margin: "12px 0" }}>
-        {diagrams.map((d, i) => (
+      {/* Animated diagrams: scene flow, then the lifecycle/
+          workflow. Every diagram follows the narration sentence
+          it teaches. In flow, never sticky: a taller-than-screen
+          sticky wrapper stuck over every control below it and
+          taps landed on the diagram — narration, practice and
+          I-read-the-lesson were unreachable and the quiz could
+          never unlock by tap (blackbox 2026-12-31). */}
+      <div style={{ display: "grid", gap: 12, margin: "12px 0" }}>
+        {diagrams.map((d) => (
           <SoilDiagram key={d.id} data={d} reduced={reduced} plateSrc={plateSrc}
-            activeStep={i === 0 ? diagramStep : undefined} />
+            activeStep={diagramStepForSentence(currentSentence, d)} />
         ))}
       </div>
       <details>

@@ -1149,6 +1149,41 @@
       "topicId": "soil:survey-maps-site",
       "id": "map-to-field",
       "contentHash": "e5d601e7badccf6c4c16b098e509a23410c403e92ce69b472364fc53bc65e411"
+    },
+    {
+      "topicId": "soil:formation-horizons",
+      "id": "formation-lifecycle",
+      "contentHash": "9f74d2bcfb8371c1a1ec0d18bd5de98623d0d863409eb2ee3ec98b0bf4db5f57"
+    },
+    {
+      "topicId": "soil:texture-feel",
+      "id": "texture-triangle-workflow",
+      "contentHash": "abcd79d570f18e3936ee67f4f4df7303e045288afb45c4fd67fde90d7e0d1482"
+    },
+    {
+      "topicId": "soil:structure-color-drainage",
+      "id": "drainage-water-flow",
+      "contentHash": "b040a043d9b9eac8621402ab9160a9102aeab8a48af2f8ef402cba9ebaf8476f"
+    },
+    {
+      "topicId": "soil:ph-nutrients-fertility",
+      "id": "ph-nutrient-uptake",
+      "contentHash": "3342a3d2ce4d9b2e435c15cabf6d66b9848de45abbfdcf3658e59933d1b3a698"
+    },
+    {
+      "topicId": "soil:erosion-conservation",
+      "id": "erosion-cycle",
+      "contentHash": "9bf89e731a6c39766b813ba8364184b532b81a81da16e86f1ac3db0e173e93f7"
+    },
+    {
+      "topicId": "soil:land-capability-use",
+      "id": "capability-workflow",
+      "contentHash": "02fe4ad771effecf889242378b8119bbeedca52033d1bb07d6021e54deab7244"
+    },
+    {
+      "topicId": "soil:survey-maps-site",
+      "id": "survey-workflow",
+      "contentHash": "764189bcd8c71d78c51359103f256a4ad0b760e8c31b574ee75f06351ac70d23"
     }
   ]
 }

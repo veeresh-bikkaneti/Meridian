@@ -113,9 +113,30 @@ describe("soil beta", () => {
     assert.ok(!validNarrationManifest({ voice: "x", accent: "us", contentHash: "x", audio: "https://evil.example/a.opus", blocks: [] }));
   });
 
-  it("AC-5 every topic has a diagram; erosion has two scenarios", () => {
-    for (const lesson of SOIL_LESSONS) assert.ok((SOIL_DIAGRAMS[lesson.topicId] ?? []).length >= 1, lesson.topicId);
-    assert.equal(SOIL_DIAGRAMS["soil:erosion-conservation"]!.length, 2);
+  it("AC-5 every topic has a scene flow + animated workflow; erosion three", () => {
+    for (const lesson of SOIL_LESSONS) assert.ok((SOIL_DIAGRAMS[lesson.topicId] ?? []).length >= 2, lesson.topicId);
+    assert.equal(SOIL_DIAGRAMS["soil:erosion-conservation"]!.length, 3);
+    // The lifecycle/workflow each topic must teach as a flow.
+    const workflows = Object.values(SOIL_DIAGRAMS).flat().map((d) => d.id);
+    for (const id of ["formation-lifecycle", "texture-triangle-workflow", "drainage-water-flow",
+      "ph-nutrient-uptake", "erosion-cycle", "capability-workflow", "survey-workflow"])
+      assert.ok(workflows.includes(id), id);
+    // Every workflow step is a connected chain with a picture,
+    // narration cues and clean learner text (no audit/URL leak).
+    for (const diagrams of Object.values(SOIL_DIAGRAMS))
+      for (const diagram of diagrams) {
+        assert.ok(diagram.steps.length >= 3, diagram.id);
+        diagram.steps.forEach((step, i) => {
+          if (i > 0) assert.equal(step.from, diagram.steps[i - 1]!.to, `${diagram.id} chain ${i}`);
+          assert.ok(step.picture && step.explanation.length > 20, `${diagram.id} step ${i}`);
+          assert.ok(!/https?:\/\/|\[(High|Moderate|Low)/.test(JSON.stringify(step)), diagram.id);
+        });
+      }
+    // Narration cues land on the workflow step being taught.
+    const triangle = SOIL_DIAGRAMS["soil:texture-feel"]!.find((d) => d.id === "texture-triangle-workflow")!;
+    assert.equal(diagramStepForSentence("Squeeze a ribbon between thumb and finger.", triangle), 1);
+    const ph = SOIL_DIAGRAMS["soil:ph-nutrients-fertility"]!.find((d) => d.id === "ph-nutrient-uptake")!;
+    assert.equal(diagramStepForSentence("Lime, a crushed rock spread on acid soil, lifts pH toward neutral.", ph), 1);
   });
 
   it("AC-6 every record maps to a painted plate, 10-80KB each", () => {
