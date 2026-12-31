@@ -5,7 +5,7 @@ Owner GO 2026-12-29; plan approved by Veeresh, rock go-build
 8225357003). Spec: docs/board-one-board-spec.md.
 
 Built: /board is the single link — Product default (progress N of M,
-Works today, Milestones, What's next + full What's Coming + feature
+Milestones reached, What's next + full What's Coming + feature
 request form, destination, still-open by state), Tech beside it
 (existing live board, read-only, noindex) behind the buildKanban
 kill switch; /kanban redirects to /board?view=tech. Counting from
@@ -15,7 +15,7 @@ tickets untouched. Draft; no merge.
 
 Layout cure 2026-12-30 (owner verdict: still messy): one hero card
 (donut + 7/26 + four stat tiles + segmented bar, methodology behind
-"How this is counted"), compact Works/What's-next grids, milestone
+"How this is counted"), compact What's-next grid, milestone
 timeline rows, segmented Product/Tech switch; Tech filters demoted
 behind "More filters", epic rows on fixed aligned columns. Data,
 counting, single source and switch behavior unchanged.
@@ -42,3 +42,13 @@ tasks #983-#989 counted, live 7 of 27, only TD-25 uncounted;
 snapshot refreshed to match; seat names removed from Product;
 Milestones reached (dated) and release destination restored to
 Product; spec and this card updated. Envirothon untouched.
+
+Duplicate-section cure 2026-12-31 (rock review 8256863085): Product
+rendered the same finished items twice ("Works today" and
+"Milestones reached", both from the delivered list). Merged into
+the single dated "Milestones reached" section, newest first;
+regression test asserts it renders once with no duplicate section.
+Spec updated in same push. BOARD-2 card stays In progress (own card
+only, never Done before merge); no closing reference added to the
+PR per owner correction 8256897651. Envirothon untouched. Draft;
+no merge.

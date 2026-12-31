@@ -94,7 +94,7 @@ const day = (iso: string | null) => (iso ? iso.slice(0, 10) : "date not checked 
 const plain = (s: Story) => plainTitleFor(s, OVERLAY);
 const ageDays = (iso: string) => Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 864e5));
 
-/** Product sections above What's Coming: progress, works, milestones, next. */
+/** Product sections above What's Coming: progress, milestones, next. */
 export function ProductTop() {
   const { mode, note, snap, counts } = useContext(Ctx);
   if (!counts) {
@@ -188,21 +188,6 @@ export function ProductTop() {
           </details>
         </div>
       </div>
-
-      <h3 className="ob-sec">Works today <span>{c.worksToday.length}</span></h3>
-      {c.worksToday.length === 0
-        ? <p>Nothing is claimed here without proof — no finished work is on the list yet.</p>
-        : (
-          <ul className="ob-rows">
-            {c.worksToday.map((s) => (
-              <li key={s.issue.number}>
-                <strong>{plain(s)}</strong>
-                <span className="ob-meta">finished {day(s.issue.closedAt)}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
 
       <h3 className="ob-sec">Milestones reached <span>{c.worksToday.length}</span></h3>
       {c.worksToday.length === 0

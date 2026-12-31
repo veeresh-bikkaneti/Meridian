@@ -411,3 +411,8 @@ test("board mode: remembered Tech then explicit Product wins",()=>{
  assert.equal(resolveBoardMode("tech","product",true),"tech");
  assert.equal(resolveBoardMode(undefined,"product",true),"product");
  assert.equal(resolveBoardMode("tech","tech",false),"product");});
+
+test("Product shows finished work once: one Milestones reached, no Works today duplicate",()=>{
+ const view=readFileSync(new URL("../one-board/one-board-view.tsx",import.meta.url),"utf8");
+ assert.equal(view.split("Milestones reached").length-1,1);
+ assert.ok(!view.includes("Works today"),"finished items must not render twice");});

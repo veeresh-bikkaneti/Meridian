@@ -17,8 +17,8 @@ This file is the committed spec; the comments are the approval record.
 ## Product — "How the project is going"
 In order: progress to release (percent + bar + donut + one plain
 sentence saying what the percent counts, blocked in plain words),
-Works today (delivered work with finished dates), Milestones
-reached (dated), What's next (then the full What's Coming trail/map
+Milestones reached (delivered work, dated, newest first —
+finished work shown once, never duplicated), What's next (then the full What's Coming trail/map
 and the feature request form, unchanged), release destination, and
 what is still open broken down by state. No ticket ids, SHAs, seat
 names or jargon in Product: plain titles come from the count-neutral
@@ -51,7 +51,8 @@ states (UNKNOWN where unproven), Done column capped with show-all.
   closed-early flagged; the partition sums to M. Built-not-live
   (Resolved/QA, or merged PR on a still-open story) and Blocked are
   labelled subsets, never double-counted.
-- Works today = N; In progress = Active; What's next = New, not
+- Milestones reached = N (the delivered list, shown once); In
+  progress = Active; What's next = New, not
   blocked, P0 first — Product excludes the Debt lane, Tech includes
   it (tech debt stays in the Tech backlog). Tasks/tests are a
   separate figure beside story delivery.
