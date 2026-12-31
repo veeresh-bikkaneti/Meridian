@@ -74,26 +74,87 @@ export const PH_NUTRIENTS_FERTILITY_OWNER_LINES = [
   { speaker: "EXPERT", text: "Match the colour." },
   { speaker: "EXPERT", text: "Spread lime on the acid bed to lift its pH." },
   { speaker: "CHILD", text: "This strip says five, really acid?" },
+  { speaker: "EXPERT", text: "At pH five, the soil is ten times more acidic than at pH six, and one hundred times more acidic than at pH seven." },
   { speaker: "EXPERT", text: "Lime on, pH up, dinner served." },
   { speaker: "EXPERT", text: "That bed will stop sulking." },
 ] as const;
 export const PH_NUTRIENTS_FERTILITY_OWNER = {
   topicId: "soil:ph-nutrients-fertility", status: "segment",
   filmSrc: "/media/soil/ph-nutrients-fertility-scene01.mp4", cardLoopSrc: "",
-  captionsSrc: "/media/soil/ph-nutrients-fertility-scene01.vtt", seconds: 72, clipSrcs: ["/media/soil/ph-nutrients-fertility-scene01.mp4", "/media/soil/ph-nutrients-fertility-scene02.mp4", "/media/soil/ph-nutrients-fertility-scene03.mp4", "/media/soil/ph-nutrients-fertility-scene04.mp4", "/media/soil/ph-nutrients-fertility-scene05.mp4", "/media/soil/ph-nutrients-fertility-scene06.mp4", "/media/soil/ph-nutrients-fertility-scene07.mp4", "/media/soil/ph-nutrients-fertility-scene09.mp4", "/media/soil/ph-nutrients-fertility-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/ph-nutrients-fertility-scene01.vtt", "/media/soil/ph-nutrients-fertility-scene02.vtt", "/media/soil/ph-nutrients-fertility-scene03.vtt", "/media/soil/ph-nutrients-fertility-scene04.vtt", "/media/soil/ph-nutrients-fertility-scene05.vtt", "/media/soil/ph-nutrients-fertility-scene06.vtt", "/media/soil/ph-nutrients-fertility-scene07.vtt", "/media/soil/ph-nutrients-fertility-scene09.vtt", "/media/soil/ph-nutrients-fertility-scene10.vtt"], clipSeconds: 8.04, sourceWidth: 1280, sourceHeight: 720,
+  captionsSrc: "/media/soil/ph-nutrients-fertility-scene01.vtt", seconds: 87, clipSrcs: ["/media/soil/ph-nutrients-fertility-scene01.mp4", "/media/soil/ph-nutrients-fertility-scene02.mp4", "/media/soil/ph-nutrients-fertility-scene03.mp4", "/media/soil/ph-nutrients-fertility-scene04.mp4", "/media/soil/ph-nutrients-fertility-scene05.mp4", "/media/soil/ph-nutrients-fertility-scene06.mp4", "/media/soil/ph-nutrients-fertility-scene07.mp4", "/media/soil/ph-nutrients-fertility-scene08.mp4", "/media/soil/ph-nutrients-fertility-scene09.mp4", "/media/soil/ph-nutrients-fertility-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/ph-nutrients-fertility-scene01.vtt", "/media/soil/ph-nutrients-fertility-scene02.vtt", "/media/soil/ph-nutrients-fertility-scene03.vtt", "/media/soil/ph-nutrients-fertility-scene04.vtt", "/media/soil/ph-nutrients-fertility-scene05.vtt", "/media/soil/ph-nutrients-fertility-scene06.vtt", "/media/soil/ph-nutrients-fertility-scene07.vtt", "/media/soil/ph-nutrients-fertility-scene08.vtt", "/media/soil/ph-nutrients-fertility-scene09.vtt", "/media/soil/ph-nutrients-fertility-scene10.vtt"], clipSeconds: 8.04, sourceWidth: 1280, sourceHeight: 720,
 } as const;
 
 /** Scene-2-only previews: supplied sources are 640x360 (no HD
  * original found in release/branch); flagged, never upscaled
  * or presented as HD. Unfinished film never blocks the lesson:
  * narration, progress, practice and quiz run without it. */
-export const EROSION_SCENE2_LINES = [{ speaker: "EXPERT", text: "Rain took it. Water racing down bare soil carries soil away." }] as const;
-export const EROSION_SCENE2 = { topicId: "soil:erosion-conservation", status: "segment", filmSrc: "/media/soil/erosion-conservation-scene02.mp4", cardLoopSrc: "", captionsSrc: "/media/soil/erosion-conservation-scene02.vtt", seconds: 15, sourceWidth: 640, sourceHeight: 360 } as const;
-export const LAND_SCENE2_LINES = [{ speaker: "EXPERT", text: "Every parcel has a capability class." }] as const;
-export const LAND_SCENE2 = { topicId: "soil:land-capability-use", status: "segment", filmSrc: "/media/soil/land-capability-use-scene02.mp4", cardLoopSrc: "", captionsSrc: "/media/soil/land-capability-use-scene02.vtt", seconds: 15, sourceWidth: 640, sourceHeight: 360 } as const;
-export const SURVEY_SCENE2_LINES = [{ speaker: "EXPERT", text: "Web Soil Survey paints a farm in coloured patches." }] as const;
-export const SURVEY_SCENE2 = { topicId: "soil:survey-maps-site", status: "segment", filmSrc: "/media/soil/survey-maps-site-scene02.mp4", cardLoopSrc: "", captionsSrc: "/media/soil/survey-maps-site-scene02.vtt", seconds: 15, sourceWidth: 640, sourceHeight: 360 } as const;
-const SCENE2_CHAPTERS = [{ label: "Scene 2 preview", startSeconds: 0 }] as const;
+export const EROSION_SCENE2_LINES = [
+  { speaker: "CHILD", text: "Where did the hillside go?" },
+  { speaker: "EXPERT", text: "Rain took it. Water racing down bare soil carries the soil away." },
+  { speaker: "CHILD", text: "The whole hill is moving?" },
+  { speaker: "EXPERT", text: "That loss is erosion." },
+  { speaker: "CHILD", text: "Erosion means the soil is leaving its home." },
+  { speaker: "EXPERT", text: "We will pour the same water onto three trays: bare soil, covered soil, and rows across the slope." },
+  { speaker: "CHILD", text: "Same rain for all three?" },
+  { speaker: "EXPERT", text: "Watch which tray keeps its soil." },
+  { speaker: "CHILD", text: "The bare one is already muddy!" },
+  { speaker: "CHILD", text: "The contour rows kept theirs!" },
+  { speaker: "EXPERT", text: "And the bare tray lost its soil." },
+  { speaker: "EXPERT", text: "Rows across the slope turn runoff sideways, so water sinks in instead of racing down." },
+  { speaker: "CHILD", text: "The water moves sideways and sinks down. It does not race down the hill." },
+  { speaker: "CHILD", text: "Cover it, contour it, keep it." },
+  { speaker: "EXPERT", text: "Yes. That is the recipe we can trust." },
+  { speaker: "EXPERT", text: "That is conservation at work." },
+  { speaker: "CHILD", text: "Keep soil on the hill, water in the soil." },
+  { speaker: "CHILD", text: "Cover it, and contour it." },
+  { speaker: "EXPERT", text: "And keep it. See you in the field!" },
+] as const;
+export const EROSION_SCENE2 = { topicId: "soil:erosion-conservation", status: "segment", filmSrc: "/media/soil/erosion-conservation-flow-complete-cut1.mp4", cardLoopSrc: "/media/soil/erosion-conservation-flow-complete-cut1-card-loop.mp4", captionsSrc: "/media/soil/erosion-conservation-flow-complete-cut1.vtt", seconds: 138, sourceWidth: 640, sourceHeight: 360 } as const;
+export const LAND_SCENE2_LINES = [
+  { speaker: "CHILD", text: "Can the land say no to a house?" },
+  { speaker: "EXPERT", text: "It can. Every parcel has a capability class." },
+  { speaker: "CHILD", text: "Like a report card for land?" },
+  { speaker: "EXPERT", text: "We will walk to three sites. First, this is flat, deep loam." },
+  { speaker: "CHILD", text: "Deep, dark, and crumbly." },
+  { speaker: "EXPERT", text: "This site is wet, low clay. That site is steep, thin soil over rock." },
+  { speaker: "CHILD", text: "One site stays too wet, and the other site can slide!" },
+  { speaker: "EXPERT", text: "Please explain where the garden and the house belong, and defend your choice." },
+  { speaker: "CHILD", text: "No hints? Okay. I will think like the soil." },
+  { speaker: "CHILD", text: "Garden on the loam, house on the flat — not the wet clay?" },
+  { speaker: "EXPERT", text: "Why not the clay?" },
+  { speaker: "EXPERT", text: "Exactly. Class two-e: moderate limits, erosion the main hazard." },
+  { speaker: "CHILD", text: "We can use it, but we must protect it." },
+  { speaker: "CHILD", text: "The map votes, and the soil wins." },
+  { speaker: "EXPERT", text: "Yes, every time." },
+  { speaker: "EXPERT", text: "Place with the land, not against it." },
+  { speaker: "CHILD", text: "Right use, right place." },
+  { speaker: "CHILD", text: "Right use, right place." },
+  { speaker: "EXPERT", text: "And the land says yes!" },
+] as const;
+export const LAND_SCENE2 = { topicId: "soil:land-capability-use", status: "segment", filmSrc: "/media/soil/land-capability-use-flow-complete-cut1.mp4", cardLoopSrc: "/media/soil/land-capability-use-flow-complete-cut1-card-loop.mp4", captionsSrc: "/media/soil/land-capability-use-flow-complete-cut1.vtt", seconds: 110, sourceWidth: 640, sourceHeight: 360 } as const;
+export const SURVEY_SCENE2_LINES = [
+  { speaker: "CHILD", text: "Does the map match the mud?" },
+  { speaker: "EXPERT", text: "Web Soil Survey paints a farm in colored patches. Each patch is a map unit with ratings for real uses." },
+  { speaker: "CHILD", text: "Ratings like good or bad for building?" },
+  { speaker: "EXPERT", text: "First, draw your area. Then read its soils and ratings." },
+  { speaker: "CHILD", text: "Red means trouble?" },
+  { speaker: "EXPERT", text: "Then use an auger at one spot, and check the texture and wetness yourself." },
+  { speaker: "CHILD", text: "This soil is wet, sticky, and grey." },
+  { speaker: "CHILD", text: "This place is very limited for a septic field. Should we check another spot?" },
+  { speaker: "EXPERT", text: "Where should we check?" },
+  { speaker: "EXPERT", text: "Exactly. The rating warns; the auger confirms." },
+  { speaker: "CHILD", text: "This soil crumbles in my hand, and it feels much drier." },
+  { speaker: "CHILD", text: "We check the map first and the mud second, and we find the truth both times." },
+  { speaker: "EXPERT", text: "That is how scientists check a site." },
+  { speaker: "EXPERT", text: "That is a site evaluation." },
+  { speaker: "CHILD", text: "And the mud agreed with the map." },
+  { speaker: "CHILD", text: "Is the map always right?" },
+  { speaker: "EXPERT", text: "It is usually right, and that is why we still use the auger." },
+  { speaker: "CHILD", text: "Map first, mud second." },
+  { speaker: "EXPERT", text: "And we find the truth both times!" },
+] as const;
+export const SURVEY_SCENE2 = { topicId: "soil:survey-maps-site", status: "segment", filmSrc: "/media/soil/survey-maps-site-flow-complete-cut1.mp4", cardLoopSrc: "/media/soil/survey-maps-site-flow-complete-cut1-card-loop.mp4", captionsSrc: "/media/soil/survey-maps-site-flow-complete-cut1.vtt", seconds: 89, sourceWidth: 640, sourceHeight: 360 } as const;
+const SCENE2_CHAPTERS = [{ label: "Wonder", startSeconds: 0 }, { label: "Discover", startSeconds: 30 }, { label: "Try It", startSeconds: 60 }] as const;
 const SCENE2_PAUSES = [] as const;
 
 export type SoilFilmPreview = {

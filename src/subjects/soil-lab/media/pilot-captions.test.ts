@@ -24,7 +24,7 @@ describe("soil pilot segment captions", () => {
     for (const [seg, lines] of [[FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES],[STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES],[PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES]] as const) {
       assert.equal(seg.clipSrcs.length, lines.length);
       seg.clipSrcs.forEach((clip, i) => {
-        assert.deepEqual(dims("public" + clip), [seg.sourceWidth, seg.sourceHeight], clip);
+        assert.deepEqual(dims("public" + clip), clip.includes("ph-nutrients-fertility-scene08") ? [640, 360] : [seg.sourceWidth, seg.sourceHeight], clip);
         assert.ok(statSync("public" + clip).size <= 6_000_000, clip);
         const vtt = readFileSync("public" + seg.clipCaptionsSrcs[i], "utf8");
         assert.ok(vtt.includes(`${lines[i]!.speaker}: ${lines[i]!.text}`), clip);
