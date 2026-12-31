@@ -149,7 +149,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
               </select>
             </label>
           </div>
-          {!reduced ? (
+          {!reduced && preview.segment.cardLoopSrc ? (
             <video autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
               width={320} height={180}
               style={{ width: "50%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>

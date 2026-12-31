@@ -50,8 +50,62 @@ export const TEXTURE_PAUSES = [
   { label: "Predict which pinch ribbons longest", atSeconds: 14 },
 ] as const;
 
+
+export const FORMATION_HORIZONS_OWNER_LINES = [
+  { speaker: "CHILD", text: "Who stacked the stripes under the prairie?" },
+  { speaker: "EXPERT", text: "Time did, with help. Climate, living things, land shape, parent material, and time make soil, layer by layer." },
+  { speaker: "EXPERT", text: "Each band is a horizon. Loose dark top, dark topsoil where roots feed." },
+  { speaker: "CHILD", text: "Pale band washed out. Browner band where bits gather." },
+  { speaker: "EXPERT", text: "Broken rock, then bedrock, solid rock. Digging stops." },
+  { speaker: "EXPERT", text: "So the pale one is where things washed away?" },
+  { speaker: "CHILD", text: "Exactly. Scientists name each band with a letter: O, A, E, B, C, R." },
+  { speaker: "EXPERT", text: "O loose dark top. A dark topsoil. E pale washed band." },
+  { speaker: "EXPERT", text: "B browner band. C broken rock. R solid bedrock." },
+  { speaker: "EXPERT", text: "Top to bottom, and not every soil has every layer. Ready to read a pit yourself?" },
+] as const;
+export const FORMATION_HORIZONS_OWNER = {
+  topicId: "soil:formation-horizons", status: "segment",
+  filmSrc: "/media/soil/formation-horizons-owner.mp4", cardLoopSrc: "",
+  captionsSrc: "/media/soil/formation-horizons-owner.vtt", seconds: 80,
+} as const;
+
+export const STRUCTURE_COLOR_DRAINAGE_OWNER_LINES = [
+  { speaker: "CHILD", text: "Why is one pit rusty and the other grey?" },
+  { speaker: "EXPERT", text: "Colour is a witness. Bright crumbly soil breathes air." },
+  { speaker: "EXPERT", text: "Grey soil with rusty spots stayed wet; drainage was slow." },
+  { speaker: "CHILD", text: "Match a moist clod to the colour chart." },
+  { speaker: "EXPERT", text: "Read hue, value, chroma aloud." },
+  { speaker: "EXPERT", text: "Then pour water and time the drink." },
+  { speaker: "CHILD", text: "The grey one drinks so slowly!" },
+  { speaker: "EXPERT", text: "Exactly. Slow drainage left its colours behind." },
+  { speaker: "EXPERT", text: "Dark and dull: low value, weak chroma." },
+  { speaker: "EXPERT", text: "You read the witness well." },
+] as const;
+export const STRUCTURE_COLOR_DRAINAGE_OWNER = {
+  topicId: "soil:structure-color-drainage", status: "segment",
+  filmSrc: "/media/soil/structure-color-drainage-owner.mp4", cardLoopSrc: "",
+  captionsSrc: "/media/soil/structure-color-drainage-owner.vtt", seconds: 80,
+} as const;
+
+export const PH_NUTRIENTS_FERTILITY_OWNER_LINES = [
+  { speaker: "CHILD", text: "Why did one garden bed sulk?" },
+  { speaker: "EXPERT", text: "Same seeds, same sun. The difference is pH, how acid the soil is." },
+  { speaker: "EXPERT", text: "Too acid, and roots cannot reach their food." },
+  { speaker: "CHILD", text: "Dip a test strip in each sample." },
+  { speaker: "EXPERT", text: "Match the colour." },
+  { speaker: "EXPERT", text: "Spread lime on the acid bed to lift its pH." },
+  { speaker: "CHILD", text: "This strip says five, really acid?" },
+  { speaker: "EXPERT", text: "Lime on, pH up, dinner served." },
+  { speaker: "EXPERT", text: "That bed will stop sulking." },
+] as const;
+export const PH_NUTRIENTS_FERTILITY_OWNER = {
+  topicId: "soil:ph-nutrients-fertility", status: "segment",
+  filmSrc: "/media/soil/ph-nutrients-fertility-owner.mp4", cardLoopSrc: "",
+  captionsSrc: "/media/soil/ph-nutrients-fertility-owner.vtt", seconds: 72,
+} as const;
+
 export type SoilFilmPreview = {
-  segment: typeof PILOT_SEGMENT | typeof TEXTURE_SEGMENT;
+  segment: typeof PILOT_SEGMENT | typeof TEXTURE_SEGMENT | typeof FORMATION_HORIZONS_OWNER | typeof STRUCTURE_COLOR_DRAINAGE_OWNER | typeof PH_NUTRIENTS_FERTILITY_OWNER;
   lines: readonly { speaker: string; text: string }[];
   chapters: readonly { label: string; startSeconds: number }[];
   pauses: readonly { label: string; atSeconds: number }[];
@@ -61,8 +115,12 @@ export type SoilFilmPreview = {
  * full film — the manifest stays pending and the player labels it
  * a preview. */
 export function soilFilmPreview(topicId: string): SoilFilmPreview | null {
-  if (topicId === PILOT_SEGMENT.topicId)
-    return { segment: PILOT_SEGMENT, lines: PILOT_SEGMENT_LINES, chapters: PILOT_CHAPTERS, pauses: PILOT_PAUSES };
+  if (topicId === FORMATION_HORIZONS_OWNER.topicId)
+    return { segment: FORMATION_HORIZONS_OWNER, lines: FORMATION_HORIZONS_OWNER_LINES, chapters: PILOT_CHAPTERS, pauses: PILOT_PAUSES };
+  if (topicId === STRUCTURE_COLOR_DRAINAGE_OWNER.topicId)
+    return { segment: STRUCTURE_COLOR_DRAINAGE_OWNER, lines: STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, chapters: TEXTURE_CHAPTERS, pauses: TEXTURE_PAUSES };
+  if (topicId === PH_NUTRIENTS_FERTILITY_OWNER.topicId)
+    return { segment: PH_NUTRIENTS_FERTILITY_OWNER, lines: PH_NUTRIENTS_FERTILITY_OWNER_LINES, chapters: TEXTURE_CHAPTERS, pauses: TEXTURE_PAUSES };
   if (topicId === TEXTURE_SEGMENT.topicId)
     return { segment: TEXTURE_SEGMENT, lines: TEXTURE_SEGMENT_LINES, chapters: TEXTURE_CHAPTERS, pauses: TEXTURE_PAUSES };
   return null;
