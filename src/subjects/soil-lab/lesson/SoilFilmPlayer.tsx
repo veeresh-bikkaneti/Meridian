@@ -18,7 +18,7 @@ import {
   soilLessonFilm,
 } from "../media/lesson-films.ts";
 import { SOIL_PLATE_ASSETS } from "../film/SoilFilm.tsx";
-import { soilFilmPreview, soilPreviewQualityNotes } from "../media/pilot-transcript.ts";
+import { soilFilmPreview, soilPreviewArticle, soilPreviewQualityNotes } from "../media/pilot-transcript.ts";
 
 /** Public-media path under the app base (GitHub Pages subpath). */
 const mediaUrl = (path: string): string =>
@@ -71,9 +71,13 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
     if (!autoPlayNext.current) return;
     autoPlayNext.current = false;
     el.load();
-    if (pendingSeek.current !== null) { el.currentTime = pendingSeek.current; pendingSeek.current = null; }
     el.playbackRate = speed;
-    void el.play();
+    // A pending chapter seek waits for loadedmetadata (below):
+    // setting currentTime synchronously after load() can be
+    // dropped before the new clip's metadata exists, and playing
+    // first would flash the clip start. No pending seek (clip
+    // ended, next scene) plays straight away.
+    if (pendingSeek.current === null) void el.play();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [clipIndex, captionsOn]);
   const seek = (seconds: number) => {
@@ -97,6 +101,14 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
       else { el.currentTime = within; void el.play(); }
     } else { el.currentTime = seconds; void el.play(); }
     setPausedAt(null);
+  };
+  const onLoadedMetadata = () => {
+    const el = video.current;
+    if (!el || pendingSeek.current === null) return;
+    el.currentTime = pendingSeek.current;
+    pendingSeek.current = null;
+    el.playbackRate = speed;
+    void el.play();
   };
   const onEnded = () => {
     if (clips && clipIndex < clips.length - 1) { autoPlayNext.current = true; setClipIndex(clipIndex + 1); }
@@ -164,7 +176,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
         </>
       ) : preview ? (
         <>
-          <p><strong>Preview:</strong> a {preview.segment.seconds}-second cut of this
+          <p><strong>Preview:</strong> {soilPreviewArticle(preview.segment.seconds)} {preview.segment.seconds}-second cut of this
             lesson film. It is real motion, still being checked — not the
             finished film yet. Captions are a draft and have not been
             ear-checked against the voices yet.</p>
@@ -174,7 +186,7 @@ export function SoilFilmPlayer({ topicId, reduced, filmSrc, captionsSrc }: {
           {/* One element per topic across clips: replacing it per clip
               dropped keyboard focus and reset captions every scene. */}
           <video key={topicId} ref={video} controls preload="none" poster={poster}
-            width={640} height={360} data-testid="soil-film-preview" onTimeUpdate={onTimeUpdate} onEnded={onEnded}
+            width={640} height={360} data-testid="soil-film-preview" onTimeUpdate={onTimeUpdate} onEnded={onEnded} onLoadedMetadata={onLoadedMetadata}
             style={{ width: "100%", height: "auto", borderRadius: 12, display: "block", margin: "10px 0" }}>
             <source src={mediaUrl(clips ? clips[clipIndex]! : preview.segment.filmSrc)} />
             <track kind="captions" src={mediaUrl(clips && "clipCaptionsSrcs" in preview.segment ? preview.segment.clipCaptionsSrcs[clipIndex]! : preview.segment.captionsSrc)} srcLang="en" label="English" default />

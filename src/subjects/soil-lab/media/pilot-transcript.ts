@@ -44,7 +44,7 @@ export const FORMATION_HORIZONS_OWNER_LINES = [
 export const FORMATION_HORIZONS_OWNER = {
   topicId: "soil:formation-horizons", status: "segment",
   filmSrc: "/media/soil/formation-horizons-scene01.mp4", cardLoopSrc: "/media/soil/formation-horizons-card-loop.mp4",
-  captionsSrc: "/media/soil/formation-horizons-scene01.vtt", seconds: 80, clipSrcs: ["/media/soil/formation-horizons-scene01.mp4", "/media/soil/formation-horizons-scene02.mp4", "/media/soil/formation-horizons-scene03.mp4", "/media/soil/formation-horizons-scene04.mp4", "/media/soil/formation-horizons-scene05.mp4", "/media/soil/formation-horizons-scene06.mp4", "/media/soil/formation-horizons-scene07.mp4", "/media/soil/formation-horizons-scene08.mp4", "/media/soil/formation-horizons-scene09.mp4", "/media/soil/formation-horizons-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/formation-horizons-scene01.vtt", "/media/soil/formation-horizons-scene02.vtt", "/media/soil/formation-horizons-scene03.vtt", "/media/soil/formation-horizons-scene04.vtt", "/media/soil/formation-horizons-scene05.vtt", "/media/soil/formation-horizons-scene06.vtt", "/media/soil/formation-horizons-scene07.vtt", "/media/soil/formation-horizons-scene08.vtt", "/media/soil/formation-horizons-scene09.vtt", "/media/soil/formation-horizons-scene10.vtt"], clipDurations: [8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1], clipSourceSizes: [[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720]], sourceWidth: 1280, sourceHeight: 720,
+  captionsSrc: "/media/soil/formation-horizons-scene01.vtt", seconds: 81, clipSrcs: ["/media/soil/formation-horizons-scene01.mp4", "/media/soil/formation-horizons-scene02.mp4", "/media/soil/formation-horizons-scene03.mp4", "/media/soil/formation-horizons-scene04.mp4", "/media/soil/formation-horizons-scene05.mp4", "/media/soil/formation-horizons-scene06.mp4", "/media/soil/formation-horizons-scene07.mp4", "/media/soil/formation-horizons-scene08.mp4", "/media/soil/formation-horizons-scene09.mp4", "/media/soil/formation-horizons-scene10.mp4"], clipCaptionsSrcs: ["/media/soil/formation-horizons-scene01.vtt", "/media/soil/formation-horizons-scene02.vtt", "/media/soil/formation-horizons-scene03.vtt", "/media/soil/formation-horizons-scene04.vtt", "/media/soil/formation-horizons-scene05.vtt", "/media/soil/formation-horizons-scene06.vtt", "/media/soil/formation-horizons-scene07.vtt", "/media/soil/formation-horizons-scene08.vtt", "/media/soil/formation-horizons-scene09.vtt", "/media/soil/formation-horizons-scene10.vtt"], clipDurations: [8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1], clipSourceSizes: [[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720]], sourceWidth: 1280, sourceHeight: 720,
 } as const;
 
 export const STRUCTURE_COLOR_DRAINAGE_OWNER_LINES = [
@@ -62,7 +62,7 @@ export const STRUCTURE_COLOR_DRAINAGE_OWNER_LINES = [
 export const STRUCTURE_COLOR_DRAINAGE_OWNER = {
   topicId: "soil:structure-color-drainage", status: "segment",
   filmSrc: "/media/soil/structure-color-drainage-scene01.mp4", cardLoopSrc: "",
-  captionsSrc: "/media/soil/structure-color-drainage-scene01.vtt", seconds: 86, clipSrcs: ["/media/soil/structure-color-drainage-scene01.mp4", "/media/soil/structure-color-drainage-scene02.mp4", "/media/soil/structure-color-drainage-scene03.mp4", "/media/soil/structure-color-drainage-scene04.mp4", "/media/soil/structure-color-drainage-scene05.mp4", "/media/soil/structure-color-drainage-scene06.mp4", "/media/soil/structure-color-drainage-scene07.mp4", "/media/soil/structure-color-drainage-scene08.mp4", "/media/soil/structure-color-drainage-scene09.mp4", "/media/soil/structure-color-drainage-scene10.mp4", "/media/soil/structure-color-drainage-scene11-recap.mp4"], clipCaptionsSrcs: ["/media/soil/structure-color-drainage-scene01.vtt", "/media/soil/structure-color-drainage-scene02.vtt", "/media/soil/structure-color-drainage-scene03.vtt", "/media/soil/structure-color-drainage-scene04.vtt", "/media/soil/structure-color-drainage-scene05.vtt", "/media/soil/structure-color-drainage-scene06.vtt", "/media/soil/structure-color-drainage-scene07.vtt", "/media/soil/structure-color-drainage-scene08.vtt", "/media/soil/structure-color-drainage-scene09.vtt", "/media/soil/structure-color-drainage-scene10.vtt", "/media/soil/structure-color-drainage-scene11-recap.vtt"], clipDurations: [8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,6.0], clipSourceSizes: [[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720]], sourceWidth: 1280, sourceHeight: 720,
+  captionsSrc: "/media/soil/structure-color-drainage-scene01.vtt", seconds: 87, clipSrcs: ["/media/soil/structure-color-drainage-scene01.mp4", "/media/soil/structure-color-drainage-scene02.mp4", "/media/soil/structure-color-drainage-scene03.mp4", "/media/soil/structure-color-drainage-scene04.mp4", "/media/soil/structure-color-drainage-scene05.mp4", "/media/soil/structure-color-drainage-scene06.mp4", "/media/soil/structure-color-drainage-scene07.mp4", "/media/soil/structure-color-drainage-scene08.mp4", "/media/soil/structure-color-drainage-scene09.mp4", "/media/soil/structure-color-drainage-scene10.mp4", "/media/soil/structure-color-drainage-scene11-recap.mp4"], clipCaptionsSrcs: ["/media/soil/structure-color-drainage-scene01.vtt", "/media/soil/structure-color-drainage-scene02.vtt", "/media/soil/structure-color-drainage-scene03.vtt", "/media/soil/structure-color-drainage-scene04.vtt", "/media/soil/structure-color-drainage-scene05.vtt", "/media/soil/structure-color-drainage-scene06.vtt", "/media/soil/structure-color-drainage-scene07.vtt", "/media/soil/structure-color-drainage-scene08.vtt", "/media/soil/structure-color-drainage-scene09.vtt", "/media/soil/structure-color-drainage-scene10.vtt", "/media/soil/structure-color-drainage-scene11-recap.vtt"], clipDurations: [8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,8.1,6.0], clipSourceSizes: [[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720],[1280,720]], sourceWidth: 1280, sourceHeight: 720,
 } as const;
 
 export const PH_NUTRIENTS_FERTILITY_OWNER_LINES = [
@@ -199,7 +199,7 @@ export function soilFilmPreview(topicId: string): SoilFilmPreview | null {
 
 /** Owner-film chapters/pauses, one set per film, on its own
  * 8.04s scene boundaries and inside its own length. The cut-5
- * pilot timings (pause at 85s) outlived the 80s owner cut, and
+ * pilot timings (pause at 85s) outlived the 81s owner cut, and
  * structure/pH borrowed the texture insert's pinch pause —
  * both wrong on screen (council+blackbox 2026-12-31). */
 export const FORMATION_OWNER_CHAPTERS = [
@@ -229,6 +229,15 @@ export const PH_OWNER_PAUSES = [
   { label: "Predict which bed is too acid", atSeconds: 32 },
   { label: "Predict what the lime does next", atSeconds: 48 },
 ] as const;
+
+/** Article for a spoken duration: "an 81-second cut", but
+ * "a 78-second cut" — the article follows the first spoken
+ * word (eight/eleven/eighteen/eighty…), not the first digit. */
+export function soilPreviewArticle(seconds: number): "a" | "an" {
+  const n = Math.round(seconds);
+  return n === 8 || n === 11 || n === 18 || (n >= 80 && n < 90) || (n >= 800 && n < 900)
+    ? "an" : "a";
+}
 
 /** Honest preview notes for the player, derived from the segment
  * itself (never hand-copied per topic): below-HD source size and

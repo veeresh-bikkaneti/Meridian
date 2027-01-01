@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { TEXTURE_SEGMENT, TEXTURE_SEGMENT_LINES, FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES, soilFilmPreview, soilPreviewQualityNotes, EROSION_COMPLETE, EROSION_COMPLETE_LINES, LAND_COMPLETE, LAND_COMPLETE_LINES, SURVEY_COMPLETE, SURVEY_COMPLETE_LINES } from "./pilot-transcript.ts";
+import { TEXTURE_SEGMENT, TEXTURE_SEGMENT_LINES, FORMATION_HORIZONS_OWNER, FORMATION_HORIZONS_OWNER_LINES, STRUCTURE_COLOR_DRAINAGE_OWNER, STRUCTURE_COLOR_DRAINAGE_OWNER_LINES, PH_NUTRIENTS_FERTILITY_OWNER, PH_NUTRIENTS_FERTILITY_OWNER_LINES, soilFilmPreview, soilPreviewArticle, soilPreviewQualityNotes, EROSION_COMPLETE, EROSION_COMPLETE_LINES, LAND_COMPLETE, LAND_COMPLETE_LINES, SURVEY_COMPLETE, SURVEY_COMPLETE_LINES } from "./pilot-transcript.ts";
 
 // Owner call 2026-12-31: raise the cap + split long films into
 // chapters. Every film plays as per-scene clips at source
@@ -45,8 +45,16 @@ describe("soil pilot segment captions", () => {
   it("formation preview is the owner cut, never the legacy 89-second pilot", () => {
     const preview = soilFilmPreview("soil:formation-horizons");
     assert.equal(preview?.segment, FORMATION_HORIZONS_OWNER);
-    assert.equal(preview?.segment.seconds, 80);
+    assert.equal(preview?.segment.seconds, 81);
     assert.equal(preview?.lines, FORMATION_HORIZONS_OWNER_LINES);
+  });
+  it("declared seconds equal the rounded clip-duration sum, article matches speech", () => {
+    for (const [seg] of FILMS)
+      assert.equal(seg.seconds, Math.round(seg.clipDurations.reduce((a, b) => a + b, 0)),
+        `${seg.topicId} declared ${seg.seconds}s vs clips ${seg.clipDurations.join("+")}`);
+    // Negative grammar cases: never "a 81-second", never "an 78-second".
+    for (const n of [8, 11, 18, 80, 81, 87, 88, 89]) assert.equal(soilPreviewArticle(n), "an", `${n}`);
+    for (const n of [7, 12, 78, 90, 110, 138, 180]) assert.equal(soilPreviewArticle(n), "a", `${n}`);
   });
   it("every preview's chapters/pauses land inside its own film, on its own topic", () => {
     for (const topicId of ["soil:formation-horizons", "soil:texture-feel",

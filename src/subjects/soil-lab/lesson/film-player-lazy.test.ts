@@ -26,6 +26,16 @@ describe("SoilFilmPlayer lazy loading", () => {
       "pause state is reset before the seek plays");
   });
 
+  it("pending chapter seek applies on loadedmetadata, never right after load()", () => {
+    assert.ok(player.includes("onLoadedMetadata={onLoadedMetadata}"),
+      "preview video wires the metadata handler");
+    const handler = player.slice(player.indexOf("const onLoadedMetadata"), player.indexOf("const onEnded"));
+    assert.ok(handler.includes("el.currentTime = pendingSeek.current"),
+      "seek is applied inside the metadata handler");
+    assert.ok(!player.includes("el.load();\n    if (pendingSeek.current"),
+      "no synchronous seek immediately after load()");
+  });
+
   it("keeps one video element across clips so focus and captions survive", () => {
     assert.ok(player.includes("<video key={topicId}"), "video keyed by topic, not by clip");
     assert.ok(!player.includes("key={clips ?"), "per-clip key replaces the element");
