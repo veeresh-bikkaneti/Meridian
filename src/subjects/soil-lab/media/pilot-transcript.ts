@@ -1,8 +1,8 @@
 /** Texture-feel complete Flow film lines — must match shipped
- * WebVTT word for word. Scenes 1-10 assembled 2026-12-31;
- * delivered file is 854x480 and the original HD source clips
- * were not preserved on the branch, so source resolution is
- * flagged unverified. Manifest pending, dark. */
+ * WebVTT word for word. Scenes 1-9 + recap hold (existing-footage tail ping-pong)
+ * assembled 2026-12-31 from preserved 1280x720 source clips;
+ * delivered file is 854x480 two-pass within the 3MB cap.
+ * Manifest pending, dark. */
 export const TEXTURE_SEGMENT_LINES = [
   { speaker: "CHILD", text: "Can your fingers read soil like a book?" },
   { speaker: "EXPERT", text: "Soil is a mix of sand, silt, and clay. Sand feels gritty. Clay sticks and will not let go." },
@@ -15,10 +15,10 @@ export const TEXTURE_SEGMENT_LINES = [
 export const TEXTURE_SEGMENT = {
   topicId: "soil:texture-feel",
   status: "segment",
-  filmSrc: "/media/soil/texture-feel-flow-complete-cut1.mp4",
+  filmSrc: "/media/soil/texture-feel-flow-complete-cut2.mp4",
   cardLoopSrc: "/media/soil/texture-feel-flow-card-loop-cut1.mp4",
-  captionsSrc: "/media/soil/texture-feel-flow-complete-cut1.vtt",
-  seconds: 71, sourceWidth: 854, sourceHeight: 480,
+  captionsSrc: "/media/soil/texture-feel-flow-complete-cut2.vtt",
+  seconds: 77, sourceWidth: 854, sourceHeight: 480,
 } as const;
 export const TEXTURE_CHAPTERS = [
   { label: "Wonder", startSeconds: 0 },
