@@ -68,7 +68,9 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
     () => store.loadNarrationPosition(lesson.topicId));
   const [attempt, setAttempt] = useState<{ topicId: string; picked: string } | null>(null);
   const [certName, setCertName] = useState("");
-  const [readMoreOpen, setReadMoreOpen] = useState(true);
+  // Starts collapsed: short take + film come sooner; Play and
+  // Read-from-here open it so highlight/controls are visible.
+  const [readMoreOpen, setReadMoreOpen] = useState(false);
   const narration = useRef<ReturnType<typeof createLessonNarration> | null>(null);
   const recorded = useRef<RecordedNarrationHandle | null>(null);
   const sentenceRefs = useRef<(HTMLSpanElement | null)[]>([]);

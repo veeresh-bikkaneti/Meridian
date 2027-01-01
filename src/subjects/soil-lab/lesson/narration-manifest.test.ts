@@ -87,6 +87,7 @@ describe("soil ADHD lesson UX", () => {
     // Narration Play + story near the top: Play renders before
     // the story, diagrams are collapsed after it, and there is
     // no honor-click practice button.
+    assert.match(ui, /useState\(false\);\n  const narration/, "Read more starts collapsed");
     assert.ok(ui.indexOf("Play narration") < ui.indexOf("the full story in short sections"));
     assert.ok(ui.indexOf("the full story in short sections") < ui.indexOf("Diagrams — tap to open"));
     assert.ok(!ui.includes("Practice done — start"), "no honor-click practice button");
