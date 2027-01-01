@@ -32,12 +32,13 @@ describe("soil pilot segment captions", () => {
       assert.equal(seg.status, "segment");
     }
     // One version per film: superseded duplicates must stay gone.
-    for (const gone of ["formation-horizons-owner.mp4","formation-horizons-flow-cut1.mp4","structure-color-drainage-owner.mp4","structure-color-drainage-flow-cut1.mp4","ph-nutrients-fertility-owner.mp4","ph-nutrients-fertility-flow-cut1.mp4","texture-feel-flow-preview-cut1.mp4","texture-feel-insert-cut2.mp4","formation-horizons.vtt","formation-horizons-pilot-cut5.vtt","formation-horizons.opus","formation-horizons.narration.json","erosion-conservation-scene02.mp4","erosion-conservation-scene02.vtt","land-capability-use-scene02.mp4","land-capability-use-scene02.vtt","survey-maps-site-scene02.mp4","survey-maps-site-scene02.vtt"])
+    for (const gone of ["formation-horizons-owner.mp4","formation-horizons-flow-cut1.mp4","structure-color-drainage-owner.mp4","structure-color-drainage-flow-cut1.mp4","ph-nutrients-fertility-owner.mp4","ph-nutrients-fertility-flow-cut1.mp4","texture-feel-flow-preview-cut1.mp4","texture-feel-flow-complete-cut1.mp4","texture-feel-flow-complete-cut1.vtt","texture-feel-insert-cut2.mp4","formation-horizons.vtt","formation-horizons-pilot-cut5.vtt","formation-horizons.opus","formation-horizons.narration.json","erosion-conservation-scene02.mp4","erosion-conservation-scene02.vtt","land-capability-use-scene02.mp4","land-capability-use-scene02.vtt","survey-maps-site-scene02.mp4","survey-maps-site-scene02.vtt"])
       assert.ok(!existsSync("public/media/soil/" + gone), gone);
     // Complete erosion/land/survey delivered at recorded 640x360.
     for (const seg of [EROSION_COMPLETE, LAND_COMPLETE, SURVEY_COMPLETE])
       assert.deepEqual(dims("public" + seg.filmSrc), [seg.sourceWidth, seg.sourceHeight], seg.filmSrc);
-    assert.deepEqual(dims("public" + TEXTURE_SEGMENT.filmSrc), [854, 480]);
+    assert.deepEqual([TEXTURE_SEGMENT.sourceWidth, TEXTURE_SEGMENT.sourceHeight], [1280, 720], "texture originals are HD");
+    assert.deepEqual(dims("public" + TEXTURE_SEGMENT.filmSrc), [TEXTURE_SEGMENT.deliveredWidth, TEXTURE_SEGMENT.deliveredHeight]);
   });
   it("formation preview is the owner cut, never the legacy 89-second pilot", () => {
     const preview = soilFilmPreview("soil:formation-horizons");

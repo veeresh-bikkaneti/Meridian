@@ -18,7 +18,7 @@ export const TEXTURE_SEGMENT = {
   filmSrc: "/media/soil/texture-feel-flow-complete-cut2.mp4",
   cardLoopSrc: "/media/soil/texture-feel-flow-card-loop-cut1.mp4",
   captionsSrc: "/media/soil/texture-feel-flow-complete-cut2.vtt",
-  seconds: 77, sourceWidth: 854, sourceHeight: 480,
+  seconds: 77, sourceWidth: 1280, sourceHeight: 720, deliveredWidth: 854, deliveredHeight: 480,
 } as const;
 export const TEXTURE_CHAPTERS = [
   { label: "Wonder", startSeconds: 0 },
@@ -232,8 +232,15 @@ export function soilPreviewQualityNotes(preview: SoilFilmPreview): string[] {
       if (w < 1280 || h < 720)
         notes.push(`Preview quality: Scene ${i + 1} is ${w}×${h} — smaller than HD (1280×720), so that scene may look soft.`);
     });
-  } else if ("sourceWidth" in seg && (seg.sourceWidth < 1280 || seg.sourceHeight < 720))
-    notes.push(`Preview quality: ${seg.sourceWidth}×${seg.sourceHeight} — smaller than HD (1280×720), so it may look soft.`);
+  } else if ("sourceWidth" in seg) {
+    // Learner sees the delivered file, not the source: texture was
+    // rebuilt from 1280×720 originals but ships 854×480 (3MB cap),
+    // so the soft-preview note follows delivered dimensions.
+    const w = "deliveredWidth" in seg ? seg.deliveredWidth : seg.sourceWidth;
+    const h = "deliveredHeight" in seg ? seg.deliveredHeight : seg.sourceHeight;
+    if (w < 1280 || h < 720)
+      notes.push(`Preview quality: ${w}×${h} — smaller than HD (1280×720), so it may look soft.`);
+  }
   const sceneOf = (src: string) => Number(/scene(\d+)/.exec(src)?.[1] ?? 0);
   if ("clipSrcs" in seg) {
     const have = new Set(seg.clipSrcs.map(sceneOf));

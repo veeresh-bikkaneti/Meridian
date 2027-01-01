@@ -157,6 +157,10 @@ for (const viewport of [
     await lessonDone.focus();
     await page.keyboard.press("Enter");
     await expect(page.getByRole("button", { name: "✅ Lesson done" })).toBeDisabled();
+    // Quiz gate is lesson + guided practice: reveal, complete, then back.
+    await page.getByText("Show the answer").click();
+    await page.getByRole("button", { name: /Practice done — start/ }).click();
+    await expect(page.getByRole("button", { name: "✅ Practice done", exact: true })).toBeDisabled();
     await page.getByRole("button", { name: "Back to questions" }).click();
     await expect(page.getByTestId("soil-lab-quiz-blocked")).toHaveCount(0);
     await expect(page.getByTestId("soil-lab-answer-card")).toBeVisible();
