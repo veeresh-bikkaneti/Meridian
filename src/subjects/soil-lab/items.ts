@@ -98,7 +98,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
       prompt: "You dig down from the top of the soil. Which layer letter do you meet first?",
       choices: ["Layer O", "Layer B", "Layer R"],
       correct: "Layer O",
-      derivation: "O is the loose dark top layer.",
+      derivation: "Where O is present, it is the organic top layer of leaf litter and humus, above the dark A topsoil. Some soils have no O and start at A.",
     },
     provenance: "UNVERIFIED",
     media: [],
@@ -405,7 +405,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
       choices: ["O, A, E, B, C, R", "O, A, B, E, C, R", "R, C, B, E, A, O", "O, E, A, B, C, R"],
       correct: "O, A, E, B, C, R",
       derivation:
-        "Top to bottom: O, the loose dark top layer; A, the dark topsoil; E, the pale layer where material washed out; B, the subsoil where it gathers; C, broken rock bits; R, solid bedrock. Not every soil has an E layer. Because horizons may be absent, transitional, or subdivided, the sequence is a diagnostic framework rather than a checklist every pedon must complete.",
+        "Top to bottom: O, the organic layer of leaf litter and humus where it is present; A, the dark topsoil; E, the pale layer where material washed out; B, the subsoil where it gathers; C, broken rock bits; R, solid bedrock. Not every soil has an E layer. Because horizons may be absent, transitional, or subdivided, the sequence is a diagnostic framework rather than a checklist every pedon must complete.",
     },
     provenance: "UNVERIFIED",
     media: [],

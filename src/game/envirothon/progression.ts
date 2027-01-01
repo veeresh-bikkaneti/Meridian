@@ -34,6 +34,8 @@ export interface TopicProgress {
   revisitStep: number;
   /** Epoch ms the topic is due for revisit; null until scheduled. */
   revisitDueAt: number | null;
+  /** Read-more open choice, remembered per topic. Optional: older saves parse. */
+  readMoreOpen?: boolean;
 }
 
 /**

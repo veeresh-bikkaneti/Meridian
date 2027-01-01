@@ -91,7 +91,7 @@ export const SOIL_LESSONS: SoilLesson[] = [
         "Reading a pit therefore answers two questions: which horizons are present, and which order that pattern points to. A thick dark A over a developed B on a prairie points toward a Mollisol; fresh layered sediment with no B points toward an Entisol."
       ]
     },
-    "masterNote": "Horizon designations encode process, not merely position: an E records eluviation, a B records illuviation or alteration, and suffixes refine that reading. Because parent material and drainage can mimic development, order-level classification weighs diagnostic horizons against climate and landscape context rather than trusting color alone.",
+    "masterNote": "Horizon letters record processes, not just position. An E horizon records eluviation, where material washed out. A B horizon records illuviation or alteration in place. Parent material and drainage can imitate development, though. So classification weighs diagnostic horizons against climate and landscape, rather than trusting color alone.",
     "moreWords": [
       {
         "term": "soil order",
@@ -179,7 +179,7 @@ export const SOIL_LESSONS: SoilLesson[] = [
         "Feel estimates the mix in the field. A lab separates and weighs the three fractions, so a boundary case on the triangle is settled by measured percentages rather than by fingers."
       ]
     },
-    "masterNote": "Texture is a ratio, not a recipe: because the three fractions close to 100 percent, every class boundary on the triangle is a trade-off between fractions. Surface area scales inversely with particle size, so small shifts in clay percentage disproportionately change water retention, workability, and nutrient holding.",
+    "masterNote": "Texture is a ratio rather than a recipe, because the three fractions must close to one hundred percent. Every class boundary on the triangle is therefore a trade-off between fractions. Surface area scales inversely with particle size. Small shifts in clay percentage consequently change water retention, workability, and nutrient holding disproportionately.",
     "moreWords": []
   },
   {
@@ -262,7 +262,7 @@ export const SOIL_LESSONS: SoilLesson[] = [
         "Structure controls the pores between aggregates. Granular crumbs keep macropores open for drainage and roots, while compaction or platy structure closes them, so the same texture can drain very differently."
       ]
     },
-    "masterNote": "Color, mottling, and structure are independent witnesses that must converge: inherited gray parent material can imitate wetness, and a single storm can wet a well-drained profile. Drainage class is therefore an inference about seasonal water-table behavior, defended by the depth and abundance of redoximorphic features.",
+    "masterNote": "Color, mottling, and structure are independent witnesses. They should converge before a drainage class is assigned. Inherited gray parent material can imitate wetness. Drainage class is therefore an inference about seasonal water-table behavior. The depth and abundance of redoximorphic features defend it.",
     "moreWords": [
       {
         "term": "mottles",
@@ -367,7 +367,7 @@ export const SOIL_LESSONS: SoilLesson[] = [
         "Cation exchange capacity (CEC) is the soil's nutrient pantry shelf: negatively charged sites on clay and humus hold positively charged ions such as potassium, calcium, magnesium, and ammonium, then trade them to roots. Sandy soil has few sites and a low CEC; clay and organic matter add sites and raise CEC. Nitrate is negatively charged, so CEC does not hold it, which is why nitrate leaches first."
       ]
     },
-    "masterNote": "Fertility management is a timing problem across coupled cycles: mineralization releases nitrogen as carbon is respired, nitrification converts retained ammonium into mobile nitrate, and CEC buffers cations but not anions. Correcting pH first matters because acidity simultaneously alters nutrient solubility, aluminum toxicity, and microbial transformation rates.",
+    "masterNote": "Feeding plants well is mostly about timing. As microbes break down carbon, they release nitrogen. Other microbes then turn held ammonium into nitrate. Nitrate moves easily with water, so it can be lost. Clay and humus hold positive nutrient ions. They do not hold negative ones. Fix acid soil first. Low pH changes nutrient supply, frees toxic aluminum, and slows microbes.",
     "moreWords": [
       {
         "term": "nitrogen (N)",
@@ -475,7 +475,7 @@ export const SOIL_LESSONS: SoilLesson[] = [
         "No single practice fits every site. A defensible plan layers practices along the flow path, from cover on the slope to a buffer at the stream, and states what each layer is expected to do."
       ]
     },
-    "masterNote": "Sediment delivery is not the same as soil loss: much eroded material is redeposited downslope, so field-scale detachment overstates stream load unless connectivity is considered. Practice selection therefore targets both detachment, through cover, and transport capacity, through slope-length and runoff-velocity reduction.",
+    "masterNote": "Sediment delivery is not the same as soil loss. Much eroded material settles again farther downslope. It reaches a stream only where the path stays connected. Good practice therefore targets detachment with protective cover. It also reduces transport capacity by shortening slopes and slowing runoff.",
     "moreWords": []
   },
   {
@@ -562,7 +562,7 @@ export const SOIL_LESSONS: SoilLesson[] = [
         "The subclass letter names the dominant limit: e for erosion hazard, w for water in or on the soil, s for shallow, droughty, or stony soil, and c for climate. The number says how strong the limit is; the letter says what kind it is."
       ]
     },
-    "masterNote": "Capability classification is an interpretive grouping, not a soil property: it collapses erosion risk, wetness, rooting depth, and climate into the single most limiting factor. That simplification is useful for planning but hides compensating strengths, which is why site decisions still check the underlying properties.",
+    "masterNote": "Capability classification is an interpretive grouping, not a direct soil property. It collapses erosion risk, wetness, rooting depth, and climate into one limiting factor. That simplification helps planning, but it can hide compensating strengths. Site decisions should still check the underlying properties directly.",
     "moreWords": [
       {
         "term": "Class 2",
@@ -650,7 +650,7 @@ export const SOIL_LESSONS: SoilLesson[] = [
         "An auger check at the exact spot verifies texture, color, wetness, and depth to a restrictive layer. When the auger and the map disagree at that spot, the field evidence governs that spot, and the plan should say so."
       ]
     },
-    "masterNote": "Survey interpretations inherit mapping scale: component percentages describe the unit, not the point, so a very limited rating can coexist with a usable inclusion and a favorable rating with a limiting one. Professional practice therefore treats the rating as a prior probability that onsite evidence updates.",
+    "masterNote": "Survey interpretations inherit the scale of mapping. Component percentages describe the map unit, not one exact point. A very limited rating can still contain a usable inclusion. A favorable rating can contain a limiting one. Professionals therefore treat the rating as a prior probability, then update it with onsite evidence.",
     "moreWords": [
       {
         "term": "inclusions",

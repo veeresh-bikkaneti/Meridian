@@ -70,7 +70,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
   const [certName, setCertName] = useState("");
   // Starts collapsed: short take + film come sooner; Play and
   // Read-from-here open it so highlight/controls are visible.
-  const [readMoreOpen, setReadMoreOpen] = useState(false);
+  const [readMoreOpen, setReadMoreOpen] = useState(() => progress.readMoreOpen ?? false);
   const narration = useRef<ReturnType<typeof createLessonNarration> | null>(null);
   const recorded = useRef<RecordedNarrationHandle | null>(null);
   const sentenceRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -257,7 +257,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
           {String(Math.floor(savedAt % 60)).padStart(2, "0")} — Play resumes there.</p>
       ) : null}
       <p aria-live="polite">{state === "unavailable" ? "No on-device voice is available here, so please read along — the words are all yours." : state === "waiting" ? "Finding a voice on this device…" : state === "playing" ? "Listening…" : state === "paused" ? "Paused." : ""}</p>
-      <details open={readMoreOpen} onToggle={(e) => setReadMoreOpen((e.target as HTMLDetailsElement).open)}>
+      <details open={readMoreOpen} onToggle={(e) => { const v=(e.target as HTMLDetailsElement).open; setReadMoreOpen(v); store.save(lesson.topicId, { ...progress, readMoreOpen: v }); }}>
         <summary style={summaryStyle}>
           Read more — the full story in short sections
         </summary>

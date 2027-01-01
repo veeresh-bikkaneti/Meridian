@@ -61,7 +61,7 @@
       "topicId": "soil:formation-horizons",
       "tier": "beginner",
       "contentHash": "85e6cd9c2290190e6c87bced93b1d814fb49594424987f1f3b1f0a8007f32019",
-      "claim": "R is solid bedrock — hard rock, not soil. Digging by hand stops there.",
+      "claim": "R is solid bedrock \u2014 hard rock, not soil. Digging by hand stops there.",
       "sources": [
         {
           "agency": "USDA NRCS",
@@ -87,7 +87,7 @@
       "topicId": "soil:ph-nutrients-fertility",
       "tier": "beginner",
       "contentHash": "eb24b2042f02ed8a74529dc090e4c5ff740f0ea887f927277632f9ab80c598c3",
-      "claim": "The pH scale runs 0 to 14. Below 7 is acid, 7 is neutral, and above 7 is basic — so pH 3 is acid. Farmers spread lime on acid soil to lift its pH back toward neutral.",
+      "claim": "The pH scale runs 0 to 14. Below 7 is acid, 7 is neutral, and above 7 is basic \u2014 so pH 3 is acid. Farmers spread lime on acid soil to lift its pH back toward neutral.",
       "sources": [
         {
           "agency": "USDA NRCS",
@@ -243,7 +243,7 @@
       "topicId": "soil:erosion-conservation",
       "tier": "explorer",
       "contentHash": "28cc7c7dfa494a44d29cd96f626f9da099233cc2fdf5070082a296dd9da24b0e",
-      "claim": "When rain falls faster than the soil can take it in — or the soil is already soaked — the extra water flows over the ground as runoff, downhill toward streams.",
+      "claim": "When rain falls faster than the soil can take it in \u2014 or the soil is already soaked \u2014 the extra water flows over the ground as runoff, downhill toward streams.",
       "sources": [
         {
           "agency": "USDA NRCS",
@@ -295,7 +295,7 @@
       "topicId": "soil:texture-feel",
       "tier": "master",
       "contentHash": "e3fe24c42b644fb4782dc4eaedd2249cb666a0bcdfb210f1bbf26071a4854c28",
-      "claim": "The parts must add to the whole: 100 − 25 − 45 = 30. The clay part is 30%. The closure constraint also audits laboratory data: fractions that fail to sum to 100 percent signal a reporting or rounding error before classification begins.",
+      "claim": "The parts must add to the whole: 100 \u2212 25 \u2212 45 = 30. The clay part is 30%. The closure constraint also audits laboratory data: fractions that fail to sum to 100 percent signal a reporting or rounding error before classification begins.",
       "sources": [
         {
           "agency": "USDA NRCS",
@@ -373,7 +373,7 @@
       "topicId": "soil:formation-horizons",
       "tier": "beginner",
       "contentHash": "15e37c6f5037fb1d8bcf88c4eabc98d3c22e03cf89560d0d0e3991c5e643f5a0",
-      "claim": "Soil forms from climate, organisms, relief (land shape), parent material, and time — all five together.",
+      "claim": "Soil forms from climate, organisms, relief (land shape), parent material, and time \u2014 all five together.",
       "sources": [
         {
           "agency": "USDA NRCS",
@@ -685,7 +685,7 @@
       "topicId": "soil:structure-color-drainage",
       "tier": "beginner",
       "contentHash": "c0d7e7b61a0a3db74b25b3c593a6c256034ca73f9aaeb49c57daf905a086f02f",
-      "claim": "Granular structure — crumbs with pore space — lets air, water and roots move well.",
+      "claim": "Granular structure \u2014 crumbs with pore space \u2014 lets air, water and roots move well.",
       "sources": [
         {
           "agency": "USDA NRCS",
@@ -1261,20 +1261,20 @@
       "sources": [
         {
           "agency": "USDA NRCS",
-          "title": "Conservation Practice Standard 391: Riparian Forest Buffer",
-          "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Riparian_Forest_Buffer_391_CPS_10_2020.pdf",
-          "locator": "391-CPS-1, Purpose",
-          "supports": "Buffer benefits accrue to downstream water quality and habitat."
+          "title": "Environmental Quality Incentives Program (EQIP) fact sheet",
+          "url": "https://www.nrcs.usda.gov/sites/default/files/2026-07/NRCS.eqip-program-factsheet-508-06232026.pdf",
+          "locator": "What Is EQIP? heading",
+          "supports": "EQIP financial assistance can cover part of the costs of implementing conservation practices, so the cost is shared."
         },
         {
-          "agency": "USDA NRCS Arkansas",
-          "title": "Arkansas Conservation Practice Catalog",
-          "url": "https://www.nrcs.usda.gov/state-offices/arkansas/arkansas-conservation-practice-catalog",
-          "locator": "Conservation Practice Catalog (practice purposes)",
-          "supports": "Practice purposes are stated as public resource benefits."
+          "agency": "USDA NRCS",
+          "title": "How EQIP Works",
+          "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/How%20EQIP%20Works%206June2021%20-%20pages%20-%20compressed.pdf",
+          "locator": "p. 5, Apply for Assistance",
+          "supports": "Producers apply for EQIP financial assistance to help plan and perform conservation practices with public benefits."
         }
       ],
-      "confidence": "[Moderate 2/2]",
+      "confidence": "[High 2/2]",
       "label": "[Inferred]",
       "betaReady": true
     },
@@ -3429,7 +3429,7 @@
       "topicId": "soil:formation-horizons",
       "id": "formation-lifecycle",
       "contentHash": "9f74d2bcfb8371c1a1ec0d18bd5de98623d0d863409eb2ee3ec98b0bf4db5f57",
-      "claim": "Climate, living things and time break parent material — the rock or sediment soil starts from. Roots feed in the dark topsoil while fallen leaves add decayed plant material. Horizons stack top to bottom as water washes bits down and they gather below. Reading the whole profile tells the story: how deep, which bands, where material gathered.",
+      "claim": "Climate, living things and time break parent material \u2014 the rock or sediment soil starts from. Roots feed in the dark topsoil while fallen leaves add decayed plant material. Horizons stack top to bottom as water washes bits down and they gather below. Reading the whole profile tells the story: how deep, which bands, where material gathered.",
       "sources": [
         {
           "agency": "USDA NRCS",
@@ -3443,7 +3443,7 @@
       "label": "[Inferred]",
       "steps": [
         {
-          "claim": "Climate, living things and time break parent material — the rock or sediment soil starts from.",
+          "claim": "Climate, living things and time break parent material \u2014 the rock or sediment soil starts from.",
           "sources": [
             {
               "agency": "USDA NRCS",
@@ -3565,7 +3565,7 @@
       "topicId": "soil:texture-feel",
       "id": "texture-triangle-workflow",
       "contentHash": "abcd79d570f18e3936ee67f4f4df7303e045288afb45c4fd67fde90d7e0d1482",
-      "claim": "Moisten the soil and roll a ball: no ball at all means mostly sand. Squeeze a ribbon between thumb and finger — longer and stickier means more clay. The three parts always add to 100 percent, so the third part is what remains. The texture triangle names the class where the three percentages meet. Balanced mixes are loam; clay-rich lean clay loam and sand-rich lean sandy loam.",
+      "claim": "Moisten the soil and roll a ball: no ball at all means mostly sand. Squeeze a ribbon between thumb and finger \u2014 longer and stickier means more clay. The three parts always add to 100 percent, so the third part is what remains. The texture triangle names the class where the three percentages meet. Balanced mixes are loam; clay-rich lean clay loam and sand-rich lean sandy loam.",
       "sources": [
         {
           "agency": "USDA NRCS",
@@ -3593,7 +3593,7 @@
           "label": "[Inferred]"
         },
         {
-          "claim": "Squeeze a ribbon between thumb and finger — longer and stickier means more clay.",
+          "claim": "Squeeze a ribbon between thumb and finger \u2014 longer and stickier means more clay.",
           "sources": [
             {
               "agency": "USDA NRCS",
@@ -3715,7 +3715,7 @@
       "topicId": "soil:structure-color-drainage",
       "id": "drainage-water-flow",
       "contentHash": "340f302ceda6048544c9395429eb970726d7c66ddac813a6210d044f126fe262",
-      "claim": "Soft round crumbs let roots and water move easily through the pores between them. Permeability is how fast water moves through — sandy layers let it rush, clay lets it creep. Compaction crushes the pores between crumbs, so water and roots move poorly and water pools. Gray means long wet spells short of air; rusty mottles mean the water level rises and falls.",
+      "claim": "Soft round crumbs let roots and water move easily through the pores between them. Permeability is how fast water moves through \u2014 sandy layers let it rush, clay lets it creep. Compaction crushes the pores between crumbs, so water and roots move poorly and water pools. Gray means long wet spells short of air; rusty mottles mean the water level rises and falls.",
       "sources": [
         {
           "agency": "USDA NRCS",
@@ -3743,7 +3743,7 @@
           "label": "[Inferred]"
         },
         {
-          "claim": "Permeability is how fast water moves through — sandy layers let it rush, clay lets it creep.",
+          "claim": "Permeability is how fast water moves through \u2014 sandy layers let it rush, clay lets it creep.",
           "sources": [
             {
               "agency": "USDA NRCS",
@@ -4212,7 +4212,7 @@
       "topicId": "soil:land-capability-use",
       "id": "capability-workflow",
       "contentHash": "02fe4ad771effecf889242378b8119bbeedca52033d1bb07d6021e54deab7244",
-      "claim": "Steep, shallow or stony soil limits what land can do — subclass s warns of shallow or stony. Subclass w means water in or on the soil limits the land, like a wet low clay. The limiting factor is the worst problem, and it sets how the land can be used. Capability classes run 1 to 8: class 1 fewest limits, class 8 most limits. Crops on the best class, pasture and trees on severe limits, wildlife on class 8.",
+      "claim": "Steep, shallow or stony soil limits what land can do \u2014 subclass s warns of shallow or stony. Subclass w means water in or on the soil limits the land, like a wet low clay. The limiting factor is the worst problem, and it sets how the land can be used. Capability classes run 1 to 8: class 1 fewest limits, class 8 most limits. Crops on the best class, pasture and trees on severe limits, wildlife on class 8.",
       "sources": [
         {
           "agency": "USDA NRCS",
@@ -4226,7 +4226,7 @@
       "label": "[Inferred]",
       "steps": [
         {
-          "claim": "Steep, shallow or stony soil limits what land can do — subclass s warns of shallow or stony.",
+          "claim": "Steep, shallow or stony soil limits what land can do \u2014 subclass s warns of shallow or stony.",
           "sources": [
             {
               "agency": "USDA NRCS",
@@ -4362,7 +4362,7 @@
       "topicId": "soil:survey-maps-site",
       "id": "survey-workflow",
       "contentHash": "31c32780800d188e227acaf943bf75f8a227949ac0af1b459df2ea0fd5f4184c",
-      "claim": "A soil survey is maps plus data; one map unit is an area dominated by named soils. Ratings warn before building — very limited means plan a special design or a new site. Maps are county-scale, so at one exact spot a field check wins over the map. An auger checks texture, color, wetness and depth to limits on site. A strong site decision reads the survey, verifies in the field, then defends the plan with both.",
+      "claim": "A soil survey is maps plus data; one map unit is an area dominated by named soils. Ratings warn before building \u2014 very limited means plan a special design or a new site. Maps are county-scale, so at one exact spot a field check wins over the map. An auger checks texture, color, wetness and depth to limits on site. A strong site decision reads the survey, verifies in the field, then defends the plan with both.",
       "sources": [
         {
           "agency": "USDA NRCS",
@@ -4390,7 +4390,7 @@
           "label": "[Inferred]"
         },
         {
-          "claim": "Ratings warn before building — very limited means plan a special design or a new site.",
+          "claim": "Ratings warn before building \u2014 very limited means plan a special design or a new site.",
           "sources": [
             {
               "agency": "USDA NRCS",
