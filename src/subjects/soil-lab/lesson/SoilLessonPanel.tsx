@@ -22,7 +22,7 @@ import {
 } from "../../../platform/audio/lesson-narration.ts";
 import { browserEnvirothonProgressStore } from "../../../platform/storage/envirothon-progress.ts";
 import {
-  completeLesson, completePractice, emptyProgress, highestMasteredTier,
+  completeLesson, completePractice, emptyProgress,
   tierUnlocked, TIER_ORDER, type TopicProgress,
 } from "../../../game/envirothon/progression.ts";
 import type { AgeGroup } from "../../kit/types.ts";
@@ -31,7 +31,7 @@ import { SOIL_ENTRY_TIER, soilTierLabel } from "../gameplay.ts";
 import { SOIL_LESSONS } from "../curriculum/topics.ts";
 import { SOIL_DIAGRAMS, diagramStepForSentence } from "./diagrams.ts";
 import { SoilDiagram } from "./SoilDiagram.tsx";
-import { evaluatePracticeAttempt, masteredTopicCount, soilStationComplete } from "./practice.ts";
+import { evaluatePracticeAttempt, masteredTopicCount, soilStamp, soilStationComplete } from "./practice.ts";
 import { SOIL_FILM_KEYFRAME } from "../media/lesson-films.ts";
 import { SOIL_PLATE_ASSETS } from "../film/SoilFilm.tsx";
 
@@ -167,7 +167,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
     : sentence >= 0 ? sentences[sentence] : undefined;
   const plateSrc = SOIL_PLATE_ASSETS[SOIL_FILM_KEYFRAME[lesson.topicId.replace(/^soil:/, "")] ?? ""];
   const unlocked = TIER_ORDER.filter((tier) => TIER_ORDER.indexOf(tier) >= TIER_ORDER.indexOf(SOIL_ENTRY_TIER[band]) && tierUnlocked(progress, tier));
-  const stamp = highestMasteredTier(progress);
+  const stamp = soilStamp(progress);
   const entryLabel = soilTierLabel(SOIL_ENTRY_TIER[band]);
   const notice = store.storageNotice();
   const picked = attempt?.topicId === lesson.topicId ? attempt.picked : null;
