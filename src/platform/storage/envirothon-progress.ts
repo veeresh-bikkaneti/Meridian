@@ -16,7 +16,7 @@
  * the history-reset event. */
 import { z } from "zod";
 import {
-  ENVIROTHON_PROGRESS_KEY,
+  ENVIROTHON_PROGRESS_KEY, emptyProgress,
   type ProgressPort,
   type TopicProgress,
 } from "../../game/envirothon/progression.ts";
@@ -35,6 +35,10 @@ const TopicProgressSchema = z.object({
   earnedUnlocks: z.array(Tier),
   revisitStep: z.number().int().min(0),
   revisitDueAt: z.number().nullable(),
+  // Optional: saves from before the read-more choice still parse,
+  // and a saved choice must round-trip or strict parse would drop
+  // the whole topic record (completed lessons and scores included).
+  readMoreOpen: z.boolean().optional(),
 }).strict();
 const StoreSchema = z.record(z.string(), z.unknown());
 const TOPIC_ID = /^(soil|water|forest|wildlife|range|current-issue|field-plan):[a-z0-9-]+$/;
@@ -48,6 +52,14 @@ export interface EnvirothonProgressStore extends ProgressPort {
   storageNotice(): boolean;
   clearStation(station: string): void;
   clearAll(): void;
+}
+
+/** Record the read-more choice on the latest stored progress, so a
+ * toggle can never overwrite completed lessons or quiz scores with
+ * a stale snapshot captured at render time. */
+export function saveReadMoreOpen(store: ProgressPort, topicId: string, open: boolean): void {
+  const latest = store.load(topicId) ?? emptyProgress();
+  store.save(topicId, { ...latest, readMoreOpen: open });
 }
 
 export function createEnvirothonProgressStore(backend?: StorageBackend): EnvirothonProgressStore {

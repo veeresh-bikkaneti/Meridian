@@ -34,7 +34,7 @@
       "id": "soil-lab:profile:top",
       "topicId": "soil:formation-horizons",
       "tier": "beginner",
-      "contentHash": "b12c886595ba30a77403b7ec341f2633e864def9dabdedbbf23f69138b7380cf",
+      "contentHash": "09a448e4012aa04be3fc1194fefe97534eccd85e489b2e35f84d6386558b6987",
       "claim": "O is the loose dark top layer.",
       "sources": [
         {
@@ -320,7 +320,7 @@
       "id": "soil-lab:profile:order",
       "topicId": "soil:formation-horizons",
       "tier": "master",
-      "contentHash": "9a577bec14cc39233496989d9257acc4ce9277c813bcac5b31151962cc9e877c",
+      "contentHash": "d04087b3d15ad9d8a36e45ff0f7251bd8d82857bc6182f663b4d40900ba57b46",
       "claim": "Top to bottom: O, the loose dark top layer; A, the dark topsoil; E, the pale layer where material washed out; B, the subsoil where it gathers; C, broken rock bits; R, solid bedrock. Not every soil has an E layer. Because horizons may be absent, transitional, or subdivided, the sequence is a diagnostic framework rather than a checklist every pedon must complete.",
       "sources": [
         {
@@ -1883,7 +1883,7 @@
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
       "betaReady": true,
-      "contentHash": "3043d8f68e858f195552c15e89f67f48dfe232cac6537fd59c18ab56909d25dd",
+      "contentHash": "cf3eb444df988557ebb1cd27bd429fafaf71e5dec144ab9b260b14aa8aa5d8c3",
       "claims": [
         {
           "concept": "formation-factors",
@@ -2087,7 +2087,7 @@
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
       "betaReady": true,
-      "contentHash": "363425c2842a80354382e3915d8e35e781db4de5a4072f9e0d489ccd95e0690b",
+      "contentHash": "f46a3fd3265039d9c4f3983e59e71c52a487b84e7863ff2cdb93049eab94395e",
       "claims": [
         {
           "concept": "particle-sizes",
@@ -2276,7 +2276,7 @@
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
       "betaReady": true,
-      "contentHash": "8f8f9cf95d5263367ecf83558f82d4124b8147a2a907523fa5e7d56789b78301",
+      "contentHash": "22af54bf17edf7e2927b8fdbd51d60279f6ecb3efc7240c0d9ea762ffcd2d63a",
       "claims": [
         {
           "concept": "structure-peds",
@@ -2493,7 +2493,7 @@
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
       "betaReady": true,
-      "contentHash": "d2bf8219cbc3b8583bf577c9daabdfbdc32a33bdc24aa1fbf7e6e5d4b2693ef8",
+      "contentHash": "dc22ccbac4977eaf622d5e218a89d09e23e2e0480c4ad61afc199c2e674d24f0",
       "claims": [
         {
           "concept": "ph-scale",
@@ -2757,7 +2757,7 @@
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
       "betaReady": true,
-      "contentHash": "16740841121fa918396ddc218b24bf005baf75b37bcfa3f50893801dd59215f8",
+      "contentHash": "94c76c0d072a041cbab74de3880da8354a0198da7cb424061c5cd8578bfa9446",
       "claims": [
         {
           "concept": "erosion-types",
@@ -2953,7 +2953,7 @@
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
       "betaReady": true,
-      "contentHash": "5adf5868585168a254f313c4a16ae9bb4a6e1a6579be98ac6c4ecd1fcf1a4d94",
+      "contentHash": "4c8d3efcb686c626d2a115f811cc761bbe4c83e76dfcfccf689505ef45047a94",
       "claims": [
         {
           "concept": "capability-classes",
@@ -3157,7 +3157,7 @@
       "confidence": "[Moderate 2/2]",
       "label": "[Inferred]",
       "betaReady": true,
-      "contentHash": "686d34a979d4b6f8df9c8d7b17485641c270ca6cb1957a4feb2cb2d1bdb1aef7",
+      "contentHash": "6f491859f3a658f3ffa60cc58238b630aa81e8d8cd076a5b84482c7859ff7f96",
       "claims": [
         {
           "concept": "soil-survey",

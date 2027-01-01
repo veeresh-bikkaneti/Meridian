@@ -4,7 +4,7 @@
  * corrupt entries drop alone and never take neighbours with them. */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { createEnvirothonProgressStore } from "./envirothon-progress.ts";
+import { createEnvirothonProgressStore, saveReadMoreOpen } from "./envirothon-progress.ts";
 import { completeLesson, emptyProgress } from "../../game/envirothon/progression.ts";
 
 const KEY = "meridian.envirothon-progress.v1";
@@ -141,5 +141,69 @@ describe("envirothon narration position", () => {
     store.clearStation("forest");
     assert.equal(createEnvirothonProgressStore(be).loadNarrationPosition("forest:meet-the-forest"), null);
     assert.ok(createEnvirothonProgressStore(be).load("soil:texture-feel"), "progress survives");
+  });
+});
+
+describe("envirothon read-more choice (rock required fix, PR #975)", () => {
+  const scored = () => ({
+    ...done(), practiceDone: true,
+    tierBest: { beginner: 0.9, explorer: 0.85 },
+    tierAttempts: { beginner: { seen: 10, firstTry: 9 } },
+    streak: 2, streakTier: "explorer" as const,
+    earnedUnlocks: ["beginner" as const, "explorer" as const],
+  });
+
+  it("pre-change save (no readMoreOpen) toggles and reloads with progress intact", () => {
+    // Save written before readMoreOpen existed: no such field at all.
+    const be = backend(JSON.stringify({ topics: { "soil:texture-feel": scored() } }));
+    const store = createEnvirothonProgressStore(be);
+    assert.equal(store.load("soil:texture-feel")?.readMoreOpen, undefined);
+    saveReadMoreOpen(store, "soil:texture-feel", true);
+    // Reload = a fresh store over the same backing bytes.
+    assert.deepEqual(
+      createEnvirothonProgressStore(be).load("soil:texture-feel"),
+      { ...scored(), readMoreOpen: true },
+      "completed lesson, practice and scores survive toggle + reload",
+    );
+    saveReadMoreOpen(store, "soil:texture-feel", false);
+    assert.deepEqual(
+      createEnvirothonProgressStore(be).load("soil:texture-feel"),
+      { ...scored(), readMoreOpen: false },
+      "closing choice also survives reload, progress still intact",
+    );
+  });
+
+  it("toggle applies to latest stored progress, never a stale snapshot", () => {
+    const be = backend();
+    const store = createEnvirothonProgressStore(be);
+    store.save("soil:texture-feel", emptyProgress());
+    // Quiz progress lands after the panel rendered its snapshot.
+    store.save("soil:texture-feel", scored());
+    saveReadMoreOpen(store, "soil:texture-feel", true);
+    assert.deepEqual(
+      createEnvirothonProgressStore(be).load("soil:texture-feel"),
+      { ...scored(), readMoreOpen: true },
+    );
+  });
+
+  it("first visit: no record until toggled, then choice alone persists", () => {
+    const be = backend();
+    const store = createEnvirothonProgressStore(be);
+    assert.equal(store.load("soil:formation-horizons"), null);
+    saveReadMoreOpen(store, "soil:formation-horizons", true);
+    const reloaded = createEnvirothonProgressStore(be).load("soil:formation-horizons");
+    assert.equal(reloaded?.readMoreOpen, true);
+    assert.equal(reloaded?.lessonDone, false, "toggling never fakes completion");
+  });
+
+  it("corrupt readMoreOpen drops that topic alone, neighbours survive", () => {
+    const be = backend(JSON.stringify({ topics: {
+      "soil:texture-feel": { ...scored(), readMoreOpen: "yes" },
+      "soil:formation-horizons": { ...scored(), readMoreOpen: true },
+    } }));
+    const store = createEnvirothonProgressStore(be);
+    assert.equal(store.load("soil:texture-feel"), null);
+    assert.equal(store.load("soil:formation-horizons")?.readMoreOpen, true);
+    assert.ok(store.storageNotice());
   });
 });

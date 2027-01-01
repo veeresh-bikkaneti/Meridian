@@ -87,7 +87,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     taughtConcepts: ["horizon-order"],
     source: {"agency": "USDA NRCS", "title": "New Hampshire Soils Handbook", "url": "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"},
     educatorVerdict: "UNVERIFIED",
-    contentHash: "b12c886595ba30a77403b7ec341f2633e864def9dabdedbbf23f69138b7380cf",
+    contentHash: "09a448e4012aa04be3fc1194fefe97534eccd85e489b2e35f84d6386558b6987",
     objective:
       "After this, a child can name the top layer of the soil, shown by a first-try pick of its letter.",
     standard: "UNVERIFIED",
@@ -393,7 +393,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     taughtConcepts: ["horizon-order", "profile-reading"],
     source: {"agency": "USDA NRCS", "title": "New Hampshire Soils Handbook", "url": "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"},
     educatorVerdict: "UNVERIFIED",
-    contentHash: "9a577bec14cc39233496989d9257acc4ce9277c813bcac5b31151962cc9e877c",
+    contentHash: "d04087b3d15ad9d8a36e45ff0f7251bd8d82857bc6182f663b4d40900ba57b46",
     objective:
       "After this, an adult learner can name the six horizons top to bottom, shown by a first-try pick of the right list.",
     standard: "UNVERIFIED",

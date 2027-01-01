@@ -14,13 +14,13 @@
  * practice are done; closing the panel never opens it. Blocked
  * storage keeps the in-memory fallback and never claims a save
  * that failed. */
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type SyntheticEvent } from "react";
 import {
   createLessonNarration, createRecordedLessonNarration, loadNarrationManifest,
   splitSentences, type NarrationManifest, type NarrationState,
   type RecordedNarrationHandle,
 } from "../../../platform/audio/lesson-narration.ts";
-import { browserEnvirothonProgressStore } from "../../../platform/storage/envirothon-progress.ts";
+import { browserEnvirothonProgressStore, saveReadMoreOpen } from "../../../platform/storage/envirothon-progress.ts";
 import {
   completeLesson, completePractice, emptyProgress,
   tierUnlocked, TIER_ORDER, type TopicProgress,
@@ -153,6 +153,11 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
     onProgressChange?.();
   };
   const closePanel = () => { pauseNarration(); setOpen(false); };
+  const onReadMoreToggle = (e: SyntheticEvent<HTMLDetailsElement>) => {
+    const openNow = e.currentTarget.open;
+    setReadMoreOpen(openNow);
+    saveReadMoreOpen(store, lesson.topicId, openNow);
+  };
   const resetSoil = () => {
     if (!window.confirm("Start Soil over? This clears only your Soil progress on this device.")) return;
     recorded.current?.leave(); recorded.current = null;
@@ -257,7 +262,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
           {String(Math.floor(savedAt % 60)).padStart(2, "0")} — Play resumes there.</p>
       ) : null}
       <p aria-live="polite">{state === "unavailable" ? "No on-device voice is available here, so please read along — the words are all yours." : state === "waiting" ? "Finding a voice on this device…" : state === "playing" ? "Listening…" : state === "paused" ? "Paused." : ""}</p>
-      <details open={readMoreOpen} onToggle={(e) => { const v=(e.target as HTMLDetailsElement).open; setReadMoreOpen(v); store.save(lesson.topicId, { ...progress, readMoreOpen: v }); }}>
+      <details open={readMoreOpen} onToggle={onReadMoreToggle}>
         <summary style={summaryStyle}>
           Read more — the full story in short sections
         </summary>
