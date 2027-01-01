@@ -95,8 +95,8 @@ describe("soil beta", () => {
     const preview = soilFilmPreview("soil:formation-horizons");
     assert.ok(preview && preview.segment.status === "segment" && preview.segment.seconds === 80);
     const texture = soilFilmPreview("soil:texture-feel");
-    assert.ok(texture && texture.segment.seconds === 77 && texture.lines.length === 7);
-    // Every topic has a preview (scene-2-only for the last three);
+    assert.ok(texture && texture.segment.seconds === 78 && texture.lines.length === 7);
+    // Every topic has a complete chapter-clip preview;
     // unfinished video never gates lesson/practice/quiz (AC-3b).
     for (const lesson of SOIL_LESSONS)
       assert.ok(soilFilmPreview(lesson.topicId), lesson.topicId);

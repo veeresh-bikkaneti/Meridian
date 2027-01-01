@@ -7,3 +7,5 @@ Plates: storybook coverage for every topic incl. bespoke pH/nutrients plate, 10-
 Source notes: [[envirothon-soil-beta]]
 
 Blackbox 2026-12-29 (390/768/1280): narration silent-failure cured — manifest retry on Play tap, voiceless device surfaces read-along message after 4s; Remotion workflow diagrams narration-synced, reduced-motion static all-steps label. Dark, rock re-review pending. (FW-11.1)
+
+Films HQ chapters 2026-12-31: HQ chapters 2026-12-31 (owner: raise cap + split long films): all 7 films per-scene chapter clips at source resolution, CRF21 re-encode from owner originals, <=6MB/lazy clip; texture 9 clips 1280x720 (scene8 hold + scene9 recap ping-pong), erosion/land/survey 10 clips each (scene2 640x360 supplied source, named), structure scene11 recap wired; superseded squeezed single files removed; draft/dark, peer review owed. (FW-11.1)
