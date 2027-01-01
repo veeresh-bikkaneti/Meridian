@@ -37,6 +37,9 @@ export const FOREST_PILOT_PREVIEW_LABEL =
 export const FOREST_LESSON_MEDIA: Record<string, ForestLessonMedia> = {
   "forest:meet-the-forest": {
     status: "pending",
+    // Preview only until the finished film lands: never present
+    // this player as the final film (blackbox 2026-12-31).
+    pilotIncomplete: true,
     keyframeSrc: "/media/forest/meet-the-forest-keyframe.webp",
     filmSrc: "/media/forest/meet-the-forest.mp4",
     cardLoopSrc: "/media/forest/meet-the-forest-card-loop.mp4",

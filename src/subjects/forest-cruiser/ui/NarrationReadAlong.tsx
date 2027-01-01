@@ -32,6 +32,7 @@ export function NarrationReadAlong({ topicId, src, blocks, onProgress }: {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const claimRef = useRef<{ release: () => void } | null>(null);
   const [at, setAt] = useState<{ block: number; word: number } | null>(null);
+  const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [savedAt, setSavedAt] = useState(() => resumePosition(getStorageItem(resumeKey), topicId, 0));
 
@@ -59,10 +60,10 @@ export function NarrationReadAlong({ topicId, src, blocks, onProgress }: {
   const playFrom = (time: number) => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (!claimRef.current) {
-      claimRef.current = claimVoice("forest-narration", () => audio.pause(), { userInitiated: true });
-    }
+    release();
+    claimRef.current = claimVoice("forest-narration", () => audio.pause(), { userInitiated: true });
     audio.currentTime = time;
+    setAt(wordAtTime(blocks, time));
     void audio.play();
   };
   const pause = () => {
@@ -84,11 +85,17 @@ export function NarrationReadAlong({ topicId, src, blocks, onProgress }: {
           const d = e.currentTarget.duration;
           if (onProgress && Number.isFinite(d) && d > 0) onProgress(e.currentTarget.currentTime / d);
         }}
-        onPause={(e) => savePosition(e.currentTarget.currentTime, e.currentTarget.duration)}
-        onEnded={() => { setAt(null); savePosition(0, 0); release(); }}
+        onPlay={() => setPlaying(true)}
+        onSeeked={(e) => setAt(wordAtTime(blocks, e.currentTarget.currentTime))}
+        onPause={(e) => {
+          setPlaying(false);
+          setAt(wordAtTime(blocks, e.currentTarget.currentTime));
+          savePosition(e.currentTarget.currentTime, e.currentTarget.duration);
+        }}
+        onEnded={() => { setPlaying(false); setAt(null); savePosition(0, 0); release(); }}
       />
       <div className="forest-controls">
-        <button type="button" aria-label="Play narration"
+        <button type="button" aria-label="Play narration" aria-pressed={playing}
           onClick={() => playFrom(resumePosition(getStorageItem(resumeKey), topicId, audioRef.current?.duration ?? 0))}>
           ▶ Play narration{savedAt > 0 ? ` (resume at ${Math.round(savedAt)}s)` : ""}
         </button>

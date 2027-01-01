@@ -159,8 +159,8 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
       onUnavailable: () => { if (guardRef.current.isCurrent(gen)) setNote("No on-device US voice here — the words are right here to read along."); },
     });
   };
-  const speak = (fromPara = 0) =>
-    speakSegments(paragraphs.slice(fromPara).map((text, i) => ({ id: `para-${fromPara + i}`, text })), 0, true);
+  const speak = (fromPara = 0, fromSent = 0) =>
+    speakSegments(paragraphs.slice(fromPara).map((text, i) => ({ id: `para-${fromPara + i}`, text })), fromSent, true);
   const speakOne = (seg: SpeechSegment, fromSent = 0) => speakSegments([seg], fromSent);
   const speakable = (seg: SpeechSegment) => (
     <Speakable seg={seg} speakAt={speakAt} onSpeak={speakOne} />
@@ -173,6 +173,10 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
     if (!question || !part || picked) return;
     const right = part.kind === "number" ? numericAnswerMatches(choice, part.correct) : choice === part.correct;
     setPicked(choice);
+    speakOne({
+      id: `feedback-${question.id}-${phase}`,
+      text: right ? `That's right. ${part.derivation}` : `Good try. Here is a kind hint. ${part.derivation}`,
+    });
     if (phase === "main") {
       const nextScore = { right: score.right + (right ? 1 : 0), total: score.total + 1 };
       setScore(nextScore);
@@ -235,7 +239,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           {sentences(p).map((sent, si) => (
             <span key={si} className={speakAt?.id === `para-${pi}` && speakAt.sent === si ? "forest-speaking" : undefined}>
               <button type="button" className="forest-sentence" aria-label={`Listen from: ${sent.slice(0, 60)}`}
-                onClick={() => speak(pi)}>{sent}</button>{" "}
+                onClick={() => speak(pi, si)}>{sent}</button>{" "}
             </span>
           ))}
         </p>
@@ -251,7 +255,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
           {sentences(p).map((sent, si) => (
             <span key={si} className={speakAt?.id === `para-${pi}` && speakAt.sent === si ? "forest-speaking" : undefined}>
               <button type="button" className="forest-sentence" aria-label={`Listen from: ${sent.slice(0, 60)}`}
-                onClick={() => speak(pi)}>{sent}</button>{" "}
+                onClick={() => speak(pi, si)}>{sent}</button>{" "}
             </span>
           ))}
         </p></div>
@@ -293,7 +297,7 @@ export function ForestBeta({ reduced }: { reduced: boolean }) {
               ? <p>{FOREST_PILOT_PREVIEW_LABEL}</p>
               : <p>Watch Ranger Fern and Maya, with captions you can read along.</p>}
             <video controls preload="none" poster={FOREST_LESSON_MEDIA[lesson.topicId]!.keyframeSrc} src={FOREST_LESSON_MEDIA[lesson.topicId]!.filmSrc} width={640} height={360} aria-label="Watch the lesson film preview"
-              onPlay={(e) => { const v = e.currentTarget; claimRef.current?.release(); claimRef.current = claimVoice("forest-film", () => v.pause(), { userInitiated: true }); }}>
+              onPlay={(e) => { const v = e.currentTarget; stopSpeech(); claimRef.current = claimVoice("forest-film", () => v.pause(), { userInitiated: true }); }}>
               <track kind="captions" src={FOREST_LESSON_MEDIA[lesson.topicId]!.captionsSrc} srcLang="en" label="English" default /></video>
             {FOREST_LESSON_MEDIA[lesson.topicId]!.cardLoopSrc && (
               <figure>

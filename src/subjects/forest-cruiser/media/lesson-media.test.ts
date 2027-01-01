@@ -90,6 +90,13 @@ describe("forest ADHD lesson UX", () => {
 describe("forest pilot preview label", () => {
   it("unfinished pilot is labelled honestly for kids, no production notes", () => {
     assert.equal(FOREST_LESSON_MEDIA["forest:tree-height"]!.pilotIncomplete, true);
+    // Any playable film whose status is still pending is a preview
+    // and must carry the honest label (meet-the-forest included).
+    for (const [topicId, media] of Object.entries(FOREST_LESSON_MEDIA)) {
+      if (media.filmSrc && media.status === "pending") {
+        assert.equal(media.pilotIncomplete, true, topicId);
+      }
+    }
     assert.match(FOREST_PILOT_PREVIEW_LABEL, /not the finished film yet/);
     assert.doesNotMatch(FOREST_PILOT_PREVIEW_LABEL, /INCOMPLETE|gsap|three|Wan|REJECTED/i);
     const ui = readFileSync("src/subjects/forest-cruiser/ui/ForestBeta.tsx", "utf8");

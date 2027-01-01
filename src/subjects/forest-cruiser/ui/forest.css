@@ -58,3 +58,5 @@
 @keyframes forest-dash{to{stroke-dashoffset:-36}}
 .forest-loop-still *{animation:none !important}
 @media (prefers-reduced-motion:reduce){.forest-wf-traveller,.forest-loop-rays,.forest-loop-sprout,.forest-loop-grow,.forest-loop-rings,.forest-loop-tape,.forest-loop-sight,.forest-loop-flames{animation:none}}
+.forest-beta .forest-word.forest-speaking,.forest-beta .forest-sentence.forest-speaking{background:#fff59d;text-decoration:underline;text-decoration-thickness:3px}
+.forest-beta video{max-width:100%;height:auto}
