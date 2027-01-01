@@ -308,7 +308,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     taughtConcepts: ["runoff-energy"],
     source: {"agency": "USDA NRCS", "title": "Conservation Practice Standard 330, Contour Farming", "url": "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf"},
     educatorVerdict: "UNVERIFIED",
-    contentHash: "793a4aa09cce44235d0be688a742950f1fadd3add6635aaa79a4430d3308e4e2",
+    contentHash: "28cc7c7dfa494a44d29cd96f626f9da099233cc2fdf5070082a296dd9da24b0e",
     objective:
       "After this, a learner can say what rain does when it falls faster than the ground can take it in, shown by a first-try pick.",
     standard: "UNVERIFIED",
@@ -317,7 +317,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: rain running downhill on the globe"],
     answer: {
       prompt: "Hard rain falls faster than the ground can soak it in. What happens to the extra water?",
-      choices: ["It soaks in all at once", "It disappears", "It runs off over the surface", "It evaporates before it can move"],
+      choices: ["It soaks in all at once", "It ponds on the surface and stays there", "It runs off over the surface", "It evaporates before it can move"],
       correct: "It runs off over the surface",
       derivation:
         "When rain falls faster than the soil can take it in — or the soil is already soaked — the extra water flows over the ground as runoff, downhill toward streams.",
@@ -336,7 +336,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     taughtConcepts: ["contour-terraces", "cover-residue"],
     source: {"agency": "USDA NRCS", "title": "Conservation Practice Standard 330, Contour Farming", "url": "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf"},
     educatorVerdict: "UNVERIFIED",
-    contentHash: "ef989b10121dba7de8de2d909ad3a16db7d5913502c1600e6364c04bb26626df",
+    contentHash: "1bdf53b6234fd3a9f99771f7d7fd6f015526479f4ad27de68c568a304173750f",
     objective:
       "After this, a learner can say what rows across a slope do to rainwater, shown by a first-try pick.",
     standard: "UNVERIFIED",
@@ -345,7 +345,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: fields on hillsides on the globe"],
     answer: {
       prompt: "A farmer plants rows across the slope instead of down it. What do the rows do to rainwater?",
-      choices: ["They rush it straight downhill", "They change nothing", "They make rainwater soak in more slowly", "They hold it back so it sinks in"],
+      choices: ["They rush it straight downhill", "They speed runoff toward the field edge", "They make rainwater soak in more slowly", "They hold it back so it sinks in"],
       correct: "They hold it back so it sinks in",
       derivation:
         "Rows across the slope turn runoff sideways around the hill instead of straight down, so water sinks in and soil stays put. Leaving last season's stubble and mulch on the ground helps the same way: cover takes the rain's hit.",
@@ -364,7 +364,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     taughtConcepts: ["parts-sum"],
     source: {"agency": "USDA NRCS", "title": "Soil Survey Manual, Agriculture Handbook 18", "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf"},
     educatorVerdict: "UNVERIFIED",
-    contentHash: "a016ff5a10166db599d2f8bb5145d71da72bd431f4d0c35d642b7de4dbbb02bd",
+    contentHash: "e3fe24c42b644fb4782dc4eaedd2249cb666a0bcdfb210f1bbf26071a4854c28",
     objective:
       "After this, an adult learner can work out a missing texture part from the other two, shown by typing the number.",
     standard: "UNVERIFIED",
@@ -375,7 +375,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
       prompt: "A lab report lists 25% sand and 45% silt. The three parts make 100%. What percent is clay?",
       choices: [],
       correct: "30",
-      derivation: "The parts must add to the whole: 100 − 25 − 45 = 30. The clay part is 30%.",
+      derivation: "The parts must add to the whole: 100 − 25 − 45 = 30. The clay part is 30%. The closure constraint also audits laboratory data: fractions that fail to sum to 100 percent signal a reporting or rounding error before classification begins.",
       value: 30,
       kind: "number",
     },
@@ -393,7 +393,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     taughtConcepts: ["horizon-order", "profile-reading"],
     source: {"agency": "USDA NRCS", "title": "New Hampshire Soils Handbook", "url": "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"},
     educatorVerdict: "UNVERIFIED",
-    contentHash: "85d8d3e1b33297498731f2acdb1a365cd794705f733196d8d7ca56b8ac1beb51",
+    contentHash: "9a577bec14cc39233496989d9257acc4ce9277c813bcac5b31151962cc9e877c",
     objective:
       "After this, an adult learner can name the six horizons top to bottom, shown by a first-try pick of the right list.",
     standard: "UNVERIFIED",
@@ -405,7 +405,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
       choices: ["O, A, E, B, C, R", "O, A, B, E, C, R", "R, C, B, E, A, O", "O, E, A, B, C, R"],
       correct: "O, A, E, B, C, R",
       derivation:
-        "Top to bottom: O, the loose dark top layer; A, the dark topsoil; E, the pale layer where material washed out; B, the subsoil where it gathers; C, broken rock bits; R, solid bedrock. Not every soil has an E layer.",
+        "Top to bottom: O, the loose dark top layer; A, the dark topsoil; E, the pale layer where material washed out; B, the subsoil where it gathers; C, broken rock bits; R, solid bedrock. Not every soil has an E layer. Because horizons may be absent, transitional, or subdivided, the sequence is a diagnostic framework rather than a checklist every pedon must complete.",
     },
     provenance: "UNVERIFIED",
     media: [],
@@ -421,7 +421,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     taughtConcepts: ["contour-terraces"],
     source: {"agency": "USDA NRCS", "title": "Conservation Practice Standard 330, Contour Farming", "url": "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf"},
     educatorVerdict: "UNVERIFIED",
-    contentHash: "6f7111890e4d9f42731f0d101666e5c5d96d6efab627cecaa9944b8fe77ece07",
+    contentHash: "af2139ce7e245f19a1863c65ee6e21c9577b04fa5a4270ed53f8001730a830b3",
     objective:
       "After this, an adult learner can name the practice that cuts a long slope into short steps, shown by a first-try pick.",
     standard: "UNVERIFIED",
@@ -430,10 +430,10 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: stepped fields on hillsides on the globe"],
     answer: {
       prompt: "A long steep slope loses soil in every hard rain. Cutting the slope into short flat steps is called what?",
-      choices: ["Flat fields", "Terraces", "Contour rows", "Strip cropping"],
+      choices: ["Level basins", "Terraces", "Contour rows", "Strip cropping"],
       correct: "Terraces",
       derivation:
-        "Terraces cut one long slope into short level steps. Water moves slowly along each step instead of racing down, so the soil stays where it belongs.",
+        "Terraces cut one long slope into short level steps. Water moves slowly along each step instead of racing down, so the soil stays where it belongs. Terracing therefore trades construction and maintenance costs against reduced slope length and runoff velocity, and it fails when outlets and cover are neglected.",
     },
     provenance: "UNVERIFIED",
     media: [],

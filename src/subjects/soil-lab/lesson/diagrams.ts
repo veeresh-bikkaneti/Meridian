@@ -20,7 +20,7 @@ const SCENE_DIAGRAMS: Record<string, SoilDiagramData[]> = {
   "soil:structure-color-drainage": [{ id: "infiltration-structure", title: "Crumbs, pores and drainage", steps: [
     { picture: "🌱", from: "Rain lands", to: "Crumbly soil drinks", label: "pores between crumbs", explanation: "Round crumbs leave pore spaces for water and air." },
     { picture: "👣", from: "Crumbly soil drinks", to: "Squashed soil puddles", label: "compaction crushes pores", explanation: "Squashed soil loses its pores, so water sits on top." },
-    { picture: "🎨", from: "Squashed soil puddles", to: "Grey and rusty spots", label: "long wet spells", explanation: "Soil that stays wet turns grey with rusty mottles." },
+    { picture: "🎨", from: "Squashed soil puddles", to: "Gray and rusty spots", label: "long wet spells", explanation: "Soil that stays wet turns gray with rusty mottles." },
   ]}],
   "soil:ph-nutrients-fertility": [{ id: "nutrient-cycle", title: "The nutrient cycle", cycle: true, motionCaption: "Follow one leaf: it feeds the soil, the soil feeds the plant, and new leaves fall again.", steps: [
     { picture: "🍂", from: "Leaves and roots", to: "Dark organic matter", label: "plants feed soil", explanation: "Decayed plant material darkens soil and feeds it." },
@@ -46,7 +46,7 @@ const SCENE_DIAGRAMS: Record<string, SoilDiagramData[]> = {
     { picture: "🌱", from: "Read the class", to: "Choose a safe use", label: "match use to land", explanation: "High classes suit pasture and trees more than crops." },
   ]}],
   "soil:survey-maps-site": [{ id: "map-to-field", title: "From soil map to field check", steps: [
-    { picture: "🗺️", from: "Draw the area", to: "Read the map units", label: "coloured patches", explanation: "Each coloured patch is a map unit with soil data." },
+    { picture: "🗺️", from: "Draw the area", to: "Read the map units", label: "colored patches", explanation: "Each colored patch is a map unit with soil data." },
     { picture: "🧩", from: "Read the map units", to: "Check ratings", label: "fit for the plan", explanation: "Ratings say how well each soil fits a planned use." },
     { picture: "🔩", from: "Check ratings", to: "Auger one spot", label: "field-check the map", explanation: "A field check at the exact spot beats the county-scale map." },
   ]}],

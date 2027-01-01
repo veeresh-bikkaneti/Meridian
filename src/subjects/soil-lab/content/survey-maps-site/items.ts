@@ -15,10 +15,10 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
     "answer": {
       "prompt": "What is a soil survey?",
       "choices": [
-        "A weather forecast for the coming season",
-        "A seed catalogue with planting dates",
+        "A single map with no supporting soil data",
+        "A rating table for one planned building only",
         "Maps plus data describing soils across an area",
-        "A quiz that farmers take each spring"
+        "A field test of one pit on one parcel"
       ],
       "correct": "Maps plus data describing soils across an area",
       "derivation": "Soil surveys map soil areas and describe properties and suitabilities for each."
@@ -39,14 +39,14 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
       "url": "https://websoilsurvey.nrcs.usda.gov/app/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "e8ff043b7f87ca1abb2d00483ba5addb288ce7784d8b51b749a7f30a9ccace01"
+    "contentHash": "4b761a0af320150346f2bf62898318e2bd8a72dca7db8f99fc49bc6b549eebcc"
   },
   {
     "id": "soil-lab:survey-maps-site:map-unit-meaning",
     "group": "7-10",
     "objective": "After this, a learner can answer a beginner Soil survey, maps & site evaluation question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
-    "why": "One coloured patch stands for one kind of ground.",
+    "why": "One colored patch stands for one kind of ground.",
     "buildsOn": [
       "soil-lab:survey-maps-site:what-is-survey"
     ],
@@ -56,9 +56,9 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
     "answer": {
       "prompt": "What does one map unit on a soil map represent?",
       "choices": [
-        "One single plant growing in the field",
-        "A property boundary and nothing more",
         "The exact soil at every single inch",
+        "One soil series with no other components",
+        "A property boundary and nothing more",
         "An area dominated by named soils, with data"
       ],
       "correct": "An area dominated by named soils, with data",
@@ -80,7 +80,7 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
       "url": "https://websoilsurvey.nrcs.usda.gov/app/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "07ae90486170ab0b9e5d1b89e0abcb5925ac23061698fd5f5840fe4a389f629d"
+    "contentHash": "30b094cd5d48f9ec07c0e28ff4c2ab4802479d23e26c60e45a2a70b1a886ad36"
   },
   {
     "id": "soil-lab:survey-maps-site:wss-lookup",
@@ -98,9 +98,9 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
       "prompt": "Where do you look up official soil maps and ratings for a site?",
       "choices": [
         "Web Soil Survey, run by USDA NRCS",
-        "A social media post about the farm",
-        "The label printed on the seed bag",
-        "A road atlas and nothing else at all"
+        "The county zoning map for the parcel",
+        "A soil test report from a private lab",
+        "The state highway soil boring log"
       ],
       "correct": "Web Soil Survey, run by USDA NRCS",
       "derivation": "Web Soil Survey gives official soil maps, descriptions and suitability ratings."
@@ -121,7 +121,7 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
       "url": "https://websoilsurvey.nrcs.usda.gov/app/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "ad178c8641d1f3561ae80d4de67f9109547a9cced56b7f2cf69988fe33950a5d"
+    "contentHash": "19ca33f6d2216edbdd1cf57abb896a9f8d0042b5f78b539d67ad5a52c27c0358"
   },
   {
     "id": "soil-lab:survey-maps-site:rating-very-limited",
@@ -138,12 +138,12 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
     "answer": {
       "prompt": "A soil rated very limited for septic fields means what?",
       "choices": [
-        "It only matters during the winter months",
-        "Unfavourable features; special design or new site",
         "It is the very best soil for septic fields",
+        "Unfavorable features; special design or new site",
+        "Limitations are minor and easily overcome",
         "No rating exists for this kind of soil"
       ],
-      "correct": "Unfavourable features; special design or new site",
+      "correct": "Unfavorable features; special design or new site",
       "derivation": "Very limited means limitations generally cannot be overcome without major work."
     },
     "provenance": "UNVERIFIED",
@@ -163,14 +163,14 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
       "url": "https://websoilsurvey.nrcs.usda.gov/app/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "af0310914b0ccdb4ab522786a022a505485aee4e5f989f6d5563bfe2e84b2076"
+    "contentHash": "8cf991246bc09e268891ac21d7f685f0c47e060f04c7dcefdda1351be0aa38f6"
   },
   {
     "id": "soil-lab:survey-maps-site:map-vs-field",
     "group": "10-18",
     "objective": "After this, a learner can answer a explorer Soil survey, maps & site evaluation question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
-    "why": "The auger disagrees with the coloured patch.",
+    "why": "The auger disagrees with the colored patch.",
     "buildsOn": [
       "soil-lab:survey-maps-site:rating-very-limited"
     ],
@@ -180,10 +180,10 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
     "answer": {
       "prompt": "Map says loam, auger at your exact spot finds wet clay. What wins for that spot?",
       "choices": [
-        "Whichever one looks newer and cleaner",
-        "Neither one; guessing is just as good",
+        "The map, because map units have no inclusions",
+        "Whichever reading was taken most recently",
         "The field check; maps are county-scale",
-        "The map, always, whatever the auger finds"
+        "Neither; the rating alone decides the site"
       ],
       "correct": "The field check; maps are county-scale",
       "derivation": "Survey maps guide, field verification decides at a specific site."
@@ -205,7 +205,7 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
       "url": "https://websoilsurvey.nrcs.usda.gov/app/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "5b272da7bcd5271d1e02308b30eb469de32218cfcde52ad42df6ec7a7e25c753"
+    "contentHash": "55444c4967564e0abb382fc2b1912f0c816c9a868fa2df8964191e665fa74c1a"
   },
   {
     "id": "soil-lab:survey-maps-site:auger-checks",
@@ -222,12 +222,12 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
     "answer": {
       "prompt": "What can an auger check on site?",
       "choices": [
-        "Tomorrow's weather over the whole county and beyond",
-        "Crop prices at the market this autumn",
-        "Property taxes owed on the parcel",
-        "Texture, colour, wetness, depth to limits"
+        "The exact capability class of the whole parcel",
+        "Laboratory nutrient levels for the field",
+        "The legal boundary of the map unit",
+        "Texture, color, wetness, depth to limits"
       ],
-      "correct": "Texture, colour, wetness, depth to limits",
+      "correct": "Texture, color, wetness, depth to limits",
       "derivation": "Augering verifies texture, drainage signs, depth and restrictive layers."
     },
     "provenance": "UNVERIFIED",
@@ -246,7 +246,7 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
       "url": "https://websoilsurvey.nrcs.usda.gov/app/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "224cf107097e4267a95cfd529b924c08cb3ad103e3435be47f0fdf9a97775ea7"
+    "contentHash": "8c30b9c4148e3fe5ad19271a64829cc21efc0f0c1ae266f2237bd1116f918cbc"
   },
   {
     "id": "soil-lab:survey-maps-site:health-plan-site",
@@ -266,7 +266,7 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
         "Cover, living roots, less disturbance, retest",
         "More bare tillage through the whole growing season",
         "Remove all residue from the field surface",
-        "Drain the creek so the field dries faster"
+        "Apply nutrients before restoring cover and roots"
       ],
       "correct": "Cover, living roots, less disturbance, retest",
       "derivation": "Soil-health planning follows principles: cover, roots, diversity, less disturbance."
@@ -288,7 +288,7 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
       "url": "https://websoilsurvey.nrcs.usda.gov/app/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "6abf10235c705fce630b27a26b8eb0b55c23dee546c9702ca72d8ec112e1bf97"
+    "contentHash": "3db37fec496834be25895a1e5a7a16b20ddabd08aa7bf0c2714f2793a32a9edd"
   },
   {
     "id": "soil-lab:survey-maps-site:policy-prime-paving",
@@ -305,9 +305,9 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
     "answer": {
       "prompt": "Why do communities debate paving prime farmland?",
       "choices": [
-        "Crops grow well on fresh pavement surfaces",
+        "Prime farmland cannot be built on by law",
         "Easiest to build on, hardest to replace",
-        "Farmland can never be built on by law",
+        "Flat land is the hardest land to develop",
         "Soil maps forbid building anywhere at all"
       ],
       "correct": "Easiest to build on, hardest to replace",
@@ -330,7 +330,7 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
       "url": "https://websoilsurvey.nrcs.usda.gov/app/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "d99872487ae3a2731b6a219f3ce6c4aee37e78fa16455b82d272e823c3950df0"
+    "contentHash": "25e24580547c2a2b8c2e4440f8934f633c7d43e789dd5ac1b094ad31bbf7b456"
   },
   {
     "id": "soil-lab:survey-maps-site:scenario-chain-map",
@@ -347,13 +347,13 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
     "answer": {
       "prompt": "Correct order for a site decision?",
       "choices": [
-        "Dig first and never read any soil maps",
-        "Copy a neighbour's plan without checking",
+        "Recommend first and check the site later",
+        "Copy a neighbor plan without checking",
         "Read the survey, verify in field, then defend",
-        "Recommend first and check the site later"
+        "Dig first and never read any soil maps"
       ],
       "correct": "Read the survey, verify in field, then defend",
-      "derivation": "Survey, site check, then a defended recommendation is the professional chain."
+      "derivation": "Survey, site check, then a defended recommendation is the professional chain. Each step constrains the next: the survey frames hypotheses, field evidence tests them at the point of use, and the recommendation states residual uncertainty."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -373,7 +373,7 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
       "url": "https://websoilsurvey.nrcs.usda.gov/app/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "522c12b2e09dc90ab8765185a4f612ef6ef38571b5dab55e076f8b799a84431c"
+    "contentHash": "22b6a9d72daaafaa0bfed37427fc14c04a798feb13078add0344d361670d5cd1"
   },
   {
     "id": "soil-lab:survey-maps-site:defend-full-plan",
@@ -390,13 +390,13 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
     "answer": {
       "prompt": "Team plan: farm class 2, buffer the creek, trees on class 7, verify septic spot by auger. Why is it strong?",
       "choices": [
-        "It uses every acre for row crops each year",
-        "It ignores the survey and the field checks",
-        "It promises there are no trade-offs at all",
+        "It puts every acre into row crops each year",
+        "It relies on the map rating without field checks",
+        "It treats the wet spot as the best building site",
         "Uses match capability and claims are field-checked"
       ],
       "correct": "Uses match capability and claims are field-checked",
-      "derivation": "Strong plans match use to soil, protect water, admit trade-offs, and verify on site."
+      "derivation": "Strong plans match use to soil, protect water, admit trade-offs, and verify on site. A defensible plan also names trade-offs explicitly, because protecting water and capability on one parcel can reduce the area available for production."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -416,6 +416,6 @@ export const RECORDS_SURVEY_MAPS_SITE: SubjectItem[] = [
       "url": "https://websoilsurvey.nrcs.usda.gov/app/"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "813e5a4a7abd1ec3290d81d635bc22f668cf58872af9c785108b3a57fb0c9f42"
+    "contentHash": "d93f10dd7502e62e0179d51e39e79414c073a8d5eb0cb15a82f162c99dfb25f4"
   }
 ];

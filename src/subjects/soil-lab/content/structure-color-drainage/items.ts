@@ -1,24 +1,24 @@
 import type { SubjectItem } from "../../../kit/subject-item.ts";
 
-/** Structure, colour & drainage — fresh-authored records, UNVERIFIED, dark. Source: USDA NRCS Basic Soils curriculum (drainage, depth, interpretations). */
+/** Structure, color & drainage — fresh-authored records, UNVERIFIED, dark. Source: USDA NRCS Basic Soils curriculum (drainage, depth, interpretations). */
 export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
   {
     "id": "soil-lab:structure-color-drainage:crumb-structure",
     "group": "7-10",
-    "objective": "After this, a learner can answer a beginner Structure, colour & drainage question, shown by a first-try pick.",
+    "objective": "After this, a learner can answer a beginner Structure, color & drainage question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
     "why": "Good topsoil breaks into soft crumbs in your hand.",
     "buildsOn": [],
     "useElsewhere": [
-      "envirothon: Structure, colour & drainage station practice"
+      "envirothon: Structure, color & drainage station practice"
     ],
     "answer": {
       "prompt": "Soil that breaks into soft round crumbs has which structure?",
       "choices": [
         "Granular, crumb-like structure",
-        "Solid single grains with no clumps at all",
-        "Flat plates stacked like pages in a book",
-        "No structure at all, like loose powder"
+        "Platy structure, flat plates stacked in layers",
+        "Blocky structure, angular blocks with sharp edges",
+        "Single grain, loose particles with no aggregation"
       ],
       "correct": "Granular, crumb-like structure",
       "derivation": "Granular structure — crumbs with pore space — lets air, water and roots move well."
@@ -39,27 +39,27 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "d3a30aceafb0b420da1eb16dc2b6121e06adf87ad88b3b852f3f769fc8d41548"
+    "contentHash": "c0d7e7b61a0a3db74b25b3c593a6c256034ca73f9aaeb49c57daf905a086f02f"
   },
   {
     "id": "soil-lab:structure-color-drainage:munsell-parts",
     "group": "7-10",
-    "objective": "After this, a learner can answer a beginner Structure, colour & drainage question, shown by a first-try pick.",
+    "objective": "After this, a learner can answer a beginner Structure, color & drainage question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
-    "why": "A colour code has three parts, like a tiny address.",
+    "why": "A color code has three parts, like a tiny address.",
     "buildsOn": [
       "soil-lab:structure-color-drainage:crumb-structure"
     ],
     "useElsewhere": [
-      "envirothon: Structure, colour & drainage station practice"
+      "envirothon: Structure, color & drainage station practice"
     ],
     "answer": {
       "prompt": "In the code 10YR 3/1, what does the 3 tell you?",
       "choices": [
-        "Depth below the surface in centimetres",
+        "Hue: the color family of the sample",
         "Value: how dark or light it is",
-        "Hue: the colour family of the sample",
-        "Chroma: the strength of the colour"
+        "Chroma: the strength of the color",
+        "Depth of the horizon below the surface"
       ],
       "correct": "Value: how dark or light it is",
       "derivation": "Munsell notation is hue value/chroma: 10YR is hue, 3 is value (dark), 1 is chroma (weak)."
@@ -80,30 +80,30 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "a01777731e83abe4f4b8a14eccf24203fbe74a655ed9788f91e88a7723b4a07e"
+    "contentHash": "6189e1cc8cb7ac5fa90ca7f61ea7fe189b7f6ab7cc2397404a0fd57ac506df1f"
   },
   {
     "id": "soil-lab:structure-color-drainage:dark-means-matter",
     "group": "7-10",
-    "objective": "After this, a learner can answer a beginner Structure, colour & drainage question, shown by a first-try pick.",
+    "objective": "After this, a learner can answer a beginner Structure, color & drainage question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
     "why": "One topsoil is nearly black, the next is pale tan.",
     "buildsOn": [
       "soil-lab:structure-color-drainage:munsell-parts"
     ],
     "useElsewhere": [
-      "envirothon: Structure, colour & drainage station practice"
+      "envirothon: Structure, color & drainage station practice"
     ],
     "answer": {
       "prompt": "A very dark topsoil usually signals what?",
       "choices": [
-        "Too much sand mixed through the topsoil",
-        "Fresh dark paint washed into the ground",
+        "A high clay content washed into the topsoil",
+        "Long saturation that stripped iron from the layer",
         "Plenty of decayed plant material",
-        "Solid bedrock sitting near the surface"
+        "Fresh parent material close to the surface"
       ],
       "correct": "Plenty of decayed plant material",
-      "derivation": "Dark colours in topsoil come mostly from organic matter; pale topsoil holds less."
+      "derivation": "Dark colors in topsoil come mostly from organic matter; pale topsoil holds less."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -122,30 +122,30 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "d8c3d874b8d4e8e9d148a1cf2d5d749862b47eb34d41bdd2a8cb102232131e40"
+    "contentHash": "66ee33d7ed8def04cbbcff5aab4e9ef16172861beaaf52ae3afc1b5c111f0bea"
   },
   {
     "id": "soil-lab:structure-color-drainage:grey-wet",
     "group": "10-18",
-    "objective": "After this, a learner can answer a explorer Structure, colour & drainage question, shown by a first-try pick.",
+    "objective": "After this, a learner can answer a explorer Structure, color & drainage question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
-    "why": "Grey bands appear deep in the pit wall.",
+    "why": "Gray bands appear deep in the pit wall.",
     "buildsOn": [
       "soil-lab:structure-color-drainage:dark-means-matter"
     ],
     "useElsewhere": [
-      "envirothon: Structure, colour & drainage station practice"
+      "envirothon: Structure, color & drainage station practice"
     ],
     "answer": {
-      "prompt": "Grey colours deep in a profile most often mean what?",
+      "prompt": "Gray colors deep in a profile most often mean what?",
       "choices": [
-        "The soil is always dry through the year",
-        "The soil is rich in lime and chalk below",
-        "The soil formed only yesterday morning",
+        "It is rich in organic matter and well aerated",
+        "Iron has oxidized and stained it red-brown",
+        "It formed from pale parent material only",
         "It stays wet and short of air for long spells"
       ],
       "correct": "It stays wet and short of air for long spells",
-      "derivation": "Long wetness strips iron colours away, leaving grey, low-chroma colours."
+      "derivation": "Long wetness strips iron colors away, leaving gray, low-chroma colors."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -164,30 +164,30 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "a846bb9cb2843173fe05438c5e01421a459b46bc89e9f8bb368f7c61932c0877"
+    "contentHash": "4880be18deac901c79d80d3ebded801f0f39171a8314e2875cf69d4ace9df362"
   },
   {
     "id": "soil-lab:structure-color-drainage:mottles-rusty",
     "group": "10-18",
-    "objective": "After this, a learner can answer a explorer Structure, colour & drainage question, shown by a first-try pick.",
+    "objective": "After this, a learner can answer a explorer Structure, color & drainage question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
-    "why": "Rusty orange spots freckle a grey band.",
+    "why": "Rusty orange spots freckle a gray band.",
     "buildsOn": [
       "soil-lab:structure-color-drainage:grey-wet"
     ],
     "useElsewhere": [
-      "envirothon: Structure, colour & drainage station practice"
+      "envirothon: Structure, color & drainage station practice"
     ],
     "answer": {
-      "prompt": "Rusty mottles in a grey layer tell you what?",
+      "prompt": "Rusty mottles in a gray layer tell you what?",
       "choices": [
         "Water level rises and falls there yearly",
-        "The soil never gets wet at any season",
-        "Someone buried rusty nails everywhere",
-        "The layer is solid rock from top to bottom"
+        "The layer stays saturated and airless all year",
+        "The layer is freely drained and never wets up",
+        "Organic matter is concentrated in orange patches"
       ],
       "correct": "Water level rises and falls there yearly",
-      "derivation": "Mottles form where wetting and drying alternate: iron rusts orange in air, greys when soaked."
+      "derivation": "Mottles form where wetting and drying alternate: iron rusts orange in air, turns gray when soaked."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -206,19 +206,19 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "696463a97b1a07d985ec997d6eb1cb0306e6a627fe0556a7a7edb1cf604dbdbe"
+    "contentHash": "cff0b5bd5f93ebb31eda62b1c60a160a0f73b718b7e884ec30973429cab335d4"
   },
   {
     "id": "soil-lab:structure-color-drainage:drainage-order",
     "group": "18+",
-    "objective": "After this, a learner can answer a master Structure, colour & drainage question, shown by a first-try pick.",
+    "objective": "After this, a learner can answer a master Structure, color & drainage question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
     "why": "Drainage classes run from soggy to droughty.",
     "buildsOn": [
       "soil-lab:structure-color-drainage:mottles-rusty"
     ],
     "useElsewhere": [
-      "envirothon: Structure, colour & drainage station practice"
+      "envirothon: Structure, color & drainage station practice"
     ],
     "answer": {
       "prompt": "Which order runs wettest to driest?",
@@ -229,7 +229,7 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
         "Well drained, excessively drained, poorly drained"
       ],
       "correct": "Poorly drained, moderately well drained, excessively drained",
-      "derivation": "Natural drainage class describes how wet soil stays: of these three, poorly drained is wettest and excessively drained driest; very poorly drained is wetter still."
+      "derivation": "Natural drainage class describes how wet soil stays: of these three, poorly drained is wettest and excessively drained driest; very poorly drained is wetter still. Drainage class integrates water-table depth, duration, and frequency, so a single wet observation cannot substitute for the seasonal pattern."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -247,27 +247,27 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "f13a7e7252a1fe131c58eb28f920066954c6726c33b2698d3b1d8cf13d828e74"
+    "contentHash": "6afd7b29cd74b7687f387ce0b6c078ad22ec737af0d2d9cfdd9e7751119ce416"
   },
   {
     "id": "soil-lab:structure-color-drainage:permeability-clay",
     "group": "10-18",
-    "objective": "After this, a learner can answer a field Structure, colour & drainage question, shown by a first-try pick.",
+    "objective": "After this, a learner can answer a field Structure, color & drainage question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
     "why": "Water races through one column and crawls through another.",
     "buildsOn": [
       "soil-lab:structure-color-drainage:drainage-order"
     ],
     "useElsewhere": [
-      "envirothon: Structure, colour & drainage station practice"
+      "envirothon: Structure, color & drainage station practice"
     ],
     "answer": {
       "prompt": "A clay layer lets water through slowly. What is that property called?",
       "choices": [
-        "High pH",
+        "High permeability",
         "Granular structure",
         "Low permeability",
-        "High permeability"
+        "High water-holding capacity"
       ],
       "correct": "Low permeability",
       "derivation": "Permeability is how fast water moves through soil; clay is slow, sand is fast."
@@ -288,26 +288,26 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "7be5ac1203f9a846b7eb4cfe2e4e19f76f5fb969a23539587bc141ded9d403f1"
+    "contentHash": "b8b8afa90ca5d68b408033888b9e025c1258722ae6ebf95fd4443477d9f0cf37"
   },
   {
     "id": "soil-lab:structure-color-drainage:structure-compacted",
     "group": "10-18",
-    "objective": "After this, a learner can answer a field Structure, colour & drainage question, shown by a first-try pick.",
+    "objective": "After this, a learner can answer a field Structure, color & drainage question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
     "why": "Wheels squeeze a wet field again and again.",
     "buildsOn": [
       "soil-lab:structure-color-drainage:permeability-clay"
     ],
     "useElsewhere": [
-      "envirothon: Structure, colour & drainage station practice"
+      "envirothon: Structure, color & drainage station practice"
     ],
     "answer": {
       "prompt": "What does compaction do to soil structure and water?",
       "choices": [
-        "Adds crumbs and air spaces to the soil",
+        "Increases pore space and speeds infiltration",
         "Raises the pH back up toward neutral",
-        "Turns clay particles into sand grains",
+        "Breaks clay particles down into sand grains",
         "Crushes pores, so water and roots move poorly"
       ],
       "correct": "Crushes pores, so water and roots move poorly",
@@ -330,30 +330,30 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "7e5bcb2bb700e99145435990df78807de329b7e6476c8d2191343988824d65cd"
+    "contentHash": "736b2531d68b75d3d82cf9d12288e0bada070da4cc7038348e7055721fb30fd0"
   },
   {
     "id": "soil-lab:structure-color-drainage:site-drainage-call",
     "group": "10-18",
-    "objective": "After this, a learner can answer a master Structure, colour & drainage question, shown by a first-try pick.",
+    "objective": "After this, a learner can answer a master Structure, color & drainage question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
-    "why": "A team reads colour, mottles and wetness together.",
+    "why": "A team reads color, mottles and wetness together.",
     "buildsOn": [
       "soil-lab:structure-color-drainage:structure-compacted"
     ],
     "useElsewhere": [
-      "envirothon: Structure, colour & drainage station practice"
+      "envirothon: Structure, color & drainage station practice"
     ],
     "answer": {
-      "prompt": "Grey colours and rusty mottles start shallow, and the pit seeps water. Best drainage call?",
+      "prompt": "Gray colors and rusty mottles start shallow, and the pit seeps water. Best drainage call?",
       "choices": [
         "Somewhat poorly to poorly drained, long wet",
-        "Excessively drained and dry all season",
-        "Well drained and droughty through summer",
-        "No drainage limit anywhere in the pit"
+        "Moderately well drained, wet only in spring",
+        "Well drained, with mottles from parent material",
+        "Excessively drained, dry through the profile"
       ],
       "correct": "Somewhat poorly to poorly drained, long wet",
-      "derivation": "Shallow grey plus mottles plus seepage is the classic wet-soil signature."
+      "derivation": "Shallow gray plus mottles plus seepage is the classic wet-soil signature. Converging redoximorphic evidence outweighs any one indicator, because gray colors alone can also be inherited from parent material."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -373,6 +373,6 @@ export const RECORDS_STRUCTURE_COLOR_DRAINAGE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "59549f554b0bb34036130ae611cc7203d2aee1dd030806e03ad3bda510130288"
+    "contentHash": "2fce3eb1544746c1257f57f4e485617dbc1b4c969ffcd5615f4023e3e3cb5a3a"
   }
 ];

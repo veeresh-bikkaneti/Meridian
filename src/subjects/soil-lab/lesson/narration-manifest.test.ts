@@ -77,11 +77,20 @@ describe("soil lesson narration manifests", () => {
 });
 
 describe("soil ADHD lesson UX", () => {
-  it("next action, progress, numbered quick take capped at five", () => {
+  it("next action, progress, numbered short take, Play before story", () => {
     const ui = readFileSync("src/subjects/soil-lab/lesson/SoilLessonPanel.tsx", "utf8");
     assert.match(ui, /Next action:/); assert.match(ui, /Progress:/);
-    assert.match(ui, /lesson\.covers\.slice\(0, 5\)/);
-    assert.match(ui, /lesson\.vocabulary\.slice\(0, 5\)/);
+    assert.match(ui, /lesson\.shortTake\.map/);
+    assert.match(ui, /lesson\.covers\.map/);
+    assert.match(ui, /lesson\.moreWords\]\.slice\(0, 5\)/);
     assert.match(ui, /Read from paragraph/); assert.match(ui, /minHeight: 44/);
+    // Narration Play + story near the top: Play renders before
+    // the story, diagrams are collapsed after it, and there is
+    // no honor-click practice button.
+    assert.ok(ui.indexOf("Play narration") < ui.indexOf("the full story in short sections"));
+    assert.ok(ui.indexOf("the full story in short sections") < ui.indexOf("Diagrams — tap to open"));
+    assert.ok(!ui.includes("Practice done — start"), "no honor-click practice button");
+    assert.match(ui, /evaluatePracticeAttempt/);
+    assert.match(ui, /certificateLines/);
   });
 });

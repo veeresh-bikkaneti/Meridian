@@ -15,13 +15,13 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
     "answer": {
       "prompt": "Which capability class has the fewest limits for crops?",
       "choices": [
-        "Class 1",
-        "Class 4",
-        "Class 6",
-        "Class 8"
+        "Class 1 (I)",
+        "Class 4 (IV)",
+        "Class 6 (VI)",
+        "Class 8 (VIII)"
       ],
-      "correct": "Class 1",
-      "derivation": "Class 1 soils have slight limitations; numbers rise as limits grow to class 8."
+      "correct": "Class 1 (I)",
+      "derivation": "Class 1 (I) soils have slight limitations; numbers rise as limits grow to class 8 (VIII)."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -39,14 +39,14 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "9a5730cf3673ea7b46361ebcff01dec3a98cfad883164a5d80946893f81e1d8a"
+    "contentHash": "d87204415ca5d7faddbe1cd7c4816abcb1a87093aa1a19e79ec8f4d0c67dc853"
   },
   {
     "id": "soil-lab:land-capability-use:class-eight",
     "group": "7-10",
     "objective": "After this, a learner can answer a beginner Land capability & use question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
-    "why": "Some land should never be ploughed at all.",
+    "why": "Some land should never be plowed at all.",
     "buildsOn": [
       "soil-lab:land-capability-use:class-one-best"
     ],
@@ -54,15 +54,15 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "envirothon: Land capability & use station practice"
     ],
     "answer": {
-      "prompt": "Class 8 land is best left for what?",
+      "prompt": "Class 8 (VIII) land is best left for what?",
       "choices": [
-        "Parking lots and paved storage yards",
+        "Pasture with moderate grazing limits",
         "Wildlife, recreation, watershed and scenery",
-        "Row crops planted every single year",
-        "Septic fields and house foundations"
+        "Row crops with special conservation practices",
+        "Forest production with careful harvest"
       ],
       "correct": "Wildlife, recreation, watershed and scenery",
-      "derivation": "Class 8 limits preclude commercial plant production; protect it for other uses."
+      "derivation": "Class 8 (VIII) limits preclude commercial plant production; protect it for other uses."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -80,14 +80,14 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "9521621884bfa00419aa05c8c87a6a356a385005a245341aef4189e0a8cbf059"
+    "contentHash": "3997a069accb4ff4f0583b37491731dc1fe08494a551a02b4cc927d49ffa90fd"
   },
   {
     "id": "soil-lab:land-capability-use:limiting-factor-rules",
     "group": "7-10",
     "objective": "After this, a learner can answer a beginner Land capability & use question, shown by a first-try pick.",
     "standard": "UNVERIFIED",
-    "why": "One bad problem can limit a whole site.",
+    "why": "One severe limit can shape a whole site.",
     "buildsOn": [
       "soil-lab:land-capability-use:class-eight"
     ],
@@ -97,10 +97,10 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
     "answer": {
       "prompt": "What does limiting factor mean?",
       "choices": [
-        "The cheapest problem to fix on the whole parcel",
-        "The first problem you happen to notice",
+        "The average of all the problems together",
+        "The limitation that is cheapest to correct",
         "The worst problem sets how land can be used",
-        "The average of all the problems together"
+        "The first limitation noticed during the visit"
       ],
       "correct": "The worst problem sets how land can be used",
       "derivation": "Capability follows the worst limitation, not the average of good and bad traits."
@@ -121,7 +121,7 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "9c10d6d2518a822de149b9f966939cdc6f81544eecf6c9d2d6aaede1c0918ae7"
+    "contentHash": "2fbe5169b51afafd3517516d1293b8da63d61516abefde18dc1c453540165b01"
   },
   {
     "id": "soil-lab:land-capability-use:subclass-e",
@@ -136,7 +136,7 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "envirothon: Land capability & use station practice"
     ],
     "answer": {
-      "prompt": "In class 2e, what does the letter e mean?",
+      "prompt": "In class 2 (IIe), what does the letter e mean?",
       "choices": [
         "Excess water in the soil profile",
         "Shallow, stony soil near bedrock",
@@ -162,7 +162,7 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "0acbbc0d7f6813a8d13ce85342893d8c3ee89eb14bb77bcf87bc87ff63b23152"
+    "contentHash": "e7b935632e7d9f1bd76120afd0465bca0d86ffe28b66d35dc1277c9b3a766aa1"
   },
   {
     "id": "soil-lab:land-capability-use:subclass-w",
@@ -177,7 +177,7 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "envirothon: Land capability & use station practice"
     ],
     "answer": {
-      "prompt": "In class 3w, what limits the land most?",
+      "prompt": "In class 3 (IIIw), what limits the land most?",
       "choices": [
         "Water in or on the soil",
         "Erosion hazard on sloping ground",
@@ -203,7 +203,7 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "613aa0e72be865ce3ed44c60b6895b5382c4a54b01d55f85c95f5d7779b9353b"
+    "contentHash": "31c94ddedef3ef1a3a3d65b43b22a2129d89ae4cbf030f6749af8b1cf2cddd05"
   },
   {
     "id": "soil-lab:land-capability-use:classes-five-seven",
@@ -218,15 +218,15 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "envirothon: Land capability & use station practice"
     ],
     "answer": {
-      "prompt": "Classes 5 to 7 are generally best suited to what?",
+      "prompt": "Classes 5 to 7 (V to VII) are generally best suited to what?",
       "choices": [
-        "Building foundations and septic fields",
+        "Row crops with moderate conservation practices",
         "Pasture, rangeland, forest or wildlife habitat",
-        "Intensive row crops planted yearly",
-        "Septic absorption fields and driveways"
+        "Building foundations and septic fields",
+        "Intensive cultivation with drainage installed"
       ],
       "correct": "Pasture, rangeland, forest or wildlife habitat",
-      "derivation": "Class 5 has little or no erosion hazard but other limits; classes 6-7 have severe limits. Classes 5-7 are generally unsuitable for regular cultivation; perennial cover fits."
+      "derivation": "Class 5 (V) has little or no erosion hazard but other limits; classes 6-7 (VI-VII) have severe limits. Classes 5-7 are generally unsuitable for regular cultivation; perennial cover fits."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -244,7 +244,7 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "bc2f2839cef6e9a10d70a05677a5413f233cfdda33fd7308e86c3b3ed6936728"
+    "contentHash": "c922b05e24b30b861c82d5b073662ee36a05ea65608b28c32f4781dea7d52546"
   },
   {
     "id": "soil-lab:land-capability-use:septic-suitability",
@@ -261,10 +261,10 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
     "answer": {
       "prompt": "Which site suits a septic absorption field best?",
       "choices": [
-        "Floodplain clay that ponds after every rain",
         "Coarse sand that drains instantly to groundwater",
+        "Shallow soil sitting right over bedrock",
         "Deep, moderately permeable, well-drained soil",
-        "Shallow soil sitting right over bedrock"
+        "Floodplain clay that ponds after every rain"
       ],
       "correct": "Deep, moderately permeable, well-drained soil",
       "derivation": "Septic fields need moderate permeability, depth, and separation from water table and rock."
@@ -285,7 +285,7 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "cd26f93f4655ffa99bcbdd1b7441dacdb80ca3b5490585a2f7d588a8b0a3acf5"
+    "contentHash": "ede1d9f47c3ec035974c7e2bfbef86a7b3428264a852a1ab52750d66e87c45a7"
   },
   {
     "id": "soil-lab:land-capability-use:building-suitability",
@@ -345,12 +345,12 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "prompt": "Prime farmland means what?",
       "choices": [
         "Land best suited to crops, with few limits",
+        "Land in capability Class I only, whatever its climate",
         "Land nearest a city and its markets",
-        "Land with the steepest slope in the county",
         "Land that floods most years in spring"
       ],
       "correct": "Land best suited to crops, with few limits",
-      "derivation": "Prime farmland combines good soil, water and climate for sustained crop production."
+      "derivation": "Prime farmland combines good soil, water and climate for sustained crop production. Prime farmland status therefore combines soil properties with climate, moisture supply, and availability, and it can be lost to development even where capability remains high."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -369,7 +369,7 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "cbdacdd87bacb69cbffcab9739e8da8067bb06d22f1d5f5b357a40d25df6cd9b"
+    "contentHash": "cce77a7830d27e13293b557702a73b201cf8b768932182234528b2f6db3b81ac"
   },
   {
     "id": "soil-lab:land-capability-use:site-recommend-defend",
@@ -384,15 +384,15 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "envirothon: Land capability & use station practice"
     ],
     "answer": {
-      "prompt": "Parcel: flat class 2 loam, wet class 5w low spot, steep class 7 slope. Best plan?",
+      "prompt": "Parcel: flat class 2 (II) loam, wet class 5 (Vw) low spot, steep class 7 (VII) slope. Best plan?",
       "choices": [
-        "Pave the class 2 loam for parking first",
-        "Crops on class 2, buffer the wet spot, trees on steep",
-        "Crops on the steep slope, house in wet spot",
-        "Put the septic field in the wet low spot"
+        "Crops on the flat loam and the wet low spot",
+        "Crops on class 2 (II), buffer the wet spot, trees on steep",
+        "Pasture on the flat loam, crops on the steep slope",
+        "House and septic field together in the wet low spot"
       ],
-      "correct": "Crops on class 2, buffer the wet spot, trees on steep",
-      "derivation": "Match use to capability: farm the capable land, protect wet and steep land with perennial cover."
+      "correct": "Crops on class 2 (II), buffer the wet spot, trees on steep",
+      "derivation": "Match use to capability: farm the capable land, protect wet and steep land with perennial cover. The allocation follows the limiting factor on each parcel rather than averaging capability across the farm, which would misplace every use."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -412,6 +412,6 @@ export const RECORDS_LAND_CAPABILITY_USE: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-11/Land_Judging_Handbook.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "6c508cba655948da30c2e95d6f083b9ab5a6a387ed0ad7597110924e7c2a1505"
+    "contentHash": "290f202987985bb503b20527627dd8751aa35cc981006e22c7244ba3809c6f5a"
   }
 ];

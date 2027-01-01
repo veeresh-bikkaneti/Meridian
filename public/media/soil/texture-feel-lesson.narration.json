@@ -1,1193 +1,1193 @@
 {
- "voice": "af_heart",
- "accent": "us",
- "sampleRate": 24000,
- "contentHash": "d1878b8fbe367b23e386e27af85f511de9efe965da81134fd9d75180f6cef1df",
- "audio": "media/soil/texture-feel-lesson.opus",
- "captions": "media/soil/texture-feel-lesson.vtt",
- "duration": 89.325,
- "blocks": [
-  {
-   "text": "Three jars, three pinches. One crunches gritty, one dusts smooth, one sticks \u2014 and the child must name each before the labels turn around.",
-   "sentences": [
+  "voice": "af_heart",
+  "accent": "us",
+  "sampleRate": 24000,
+  "contentHash": "d1878b8fbe367b23e386e27af85f511de9efe965da81134fd9d75180f6cef1df",
+  "audio": "media/soil/texture-feel-lesson.opus",
+  "captions": "media/soil/texture-feel-lesson.vtt",
+  "duration": 89.325,
+  "blocks": [
     {
-     "text": "Three jars, three pinches.",
-     "start": 0.325,
-     "end": 2.3
+      "text": "Three jars, three pinches. One crunches gritty, one dusts smooth, one sticks \u2014 and the child must name each before the labels turn around.",
+      "sentences": [
+        {
+          "text": "Three jars, three pinches.",
+          "start": 0.325,
+          "end": 2.3
+        },
+        {
+          "text": "One crunches gritty, one dusts smooth, one sticks \u2014 and the child must name each before the labels turn around.",
+          "start": 3.05,
+          "end": 10.225
+        }
+      ],
+      "words": [
+        {
+          "text": "Three",
+          "start": 0.325,
+          "end": 0.55
+        },
+        {
+          "text": "jars,",
+          "start": 0.55,
+          "end": 1.05
+        },
+        {
+          "text": "three",
+          "start": 1.05,
+          "end": 1.3
+        },
+        {
+          "text": "pinches.",
+          "start": 1.3,
+          "end": 2.3
+        },
+        {
+          "text": "One",
+          "start": 3.05,
+          "end": 3.275
+        },
+        {
+          "text": "crunches",
+          "start": 3.275,
+          "end": 3.7
+        },
+        {
+          "text": "gritty,",
+          "start": 3.7,
+          "end": 4.363
+        },
+        {
+          "text": "one",
+          "start": 4.363,
+          "end": 4.6
+        },
+        {
+          "text": "dusts",
+          "start": 4.6,
+          "end": 4.962
+        },
+        {
+          "text": "smooth,",
+          "start": 4.962,
+          "end": 5.663
+        },
+        {
+          "text": "one",
+          "start": 5.663,
+          "end": 5.9
+        },
+        {
+          "text": "sticks",
+          "start": 5.9,
+          "end": 6.737
+        },
+        {
+          "text": "\u2014",
+          "start": 6.737,
+          "end": 6.825
+        },
+        {
+          "text": "and",
+          "start": 6.825,
+          "end": 6.938
+        },
+        {
+          "text": "the",
+          "start": 6.938,
+          "end": 7.037
+        },
+        {
+          "text": "child",
+          "start": 7.037,
+          "end": 7.45
+        },
+        {
+          "text": "must",
+          "start": 7.45,
+          "end": 7.7
+        },
+        {
+          "text": "name",
+          "start": 7.7,
+          "end": 7.987
+        },
+        {
+          "text": "each",
+          "start": 7.987,
+          "end": 8.3
+        },
+        {
+          "text": "before",
+          "start": 8.3,
+          "end": 8.588
+        },
+        {
+          "text": "the",
+          "start": 8.588,
+          "end": 8.675
+        },
+        {
+          "text": "labels",
+          "start": 8.675,
+          "end": 9.075
+        },
+        {
+          "text": "turn",
+          "start": 9.075,
+          "end": 9.325
+        },
+        {
+          "text": "around.",
+          "start": 9.325,
+          "end": 10.225
+        }
+      ]
     },
     {
-     "text": "One crunches gritty, one dusts smooth, one sticks \u2014 and the child must name each before the labels turn around.",
-     "start": 3.05,
-     "end": 10.225
+      "text": "Moisten, roll a ball, squeeze a ribbon between thumb and finger; longer ribbon means more clay. Then plot the mix on the triangle.",
+      "sentences": [
+        {
+          "text": "Moisten, roll a ball, squeeze a ribbon between thumb and finger; longer ribbon means more clay.",
+          "start": 11.35,
+          "end": 17.425
+        },
+        {
+          "text": "Then plot the mix on the triangle.",
+          "start": 18.175,
+          "end": 20.25
+        }
+      ],
+      "words": [
+        {
+          "text": "Moisten,",
+          "start": 11.35,
+          "end": 12.037
+        },
+        {
+          "text": "roll",
+          "start": 12.037,
+          "end": 12.263
+        },
+        {
+          "text": "a",
+          "start": 12.263,
+          "end": 12.325
+        },
+        {
+          "text": "ball,",
+          "start": 12.325,
+          "end": 12.912
+        },
+        {
+          "text": "squeeze",
+          "start": 12.912,
+          "end": 13.237
+        },
+        {
+          "text": "a",
+          "start": 13.237,
+          "end": 13.325
+        },
+        {
+          "text": "ribbon",
+          "start": 13.325,
+          "end": 13.65
+        },
+        {
+          "text": "between",
+          "start": 13.65,
+          "end": 14.025
+        },
+        {
+          "text": "thumb",
+          "start": 14.025,
+          "end": 14.35
+        },
+        {
+          "text": "and",
+          "start": 14.35,
+          "end": 14.487
+        },
+        {
+          "text": "finger;",
+          "start": 14.487,
+          "end": 15.312
+        },
+        {
+          "text": "longer",
+          "start": 15.312,
+          "end": 15.75
+        },
+        {
+          "text": "ribbon",
+          "start": 15.75,
+          "end": 16.05
+        },
+        {
+          "text": "means",
+          "start": 16.05,
+          "end": 16.35
+        },
+        {
+          "text": "more",
+          "start": 16.35,
+          "end": 16.575
+        },
+        {
+          "text": "clay.",
+          "start": 16.575,
+          "end": 17.425
+        },
+        {
+          "text": "Then",
+          "start": 18.175,
+          "end": 18.412
+        },
+        {
+          "text": "plot",
+          "start": 18.412,
+          "end": 18.687
+        },
+        {
+          "text": "the",
+          "start": 18.687,
+          "end": 18.775
+        },
+        {
+          "text": "mix",
+          "start": 18.775,
+          "end": 19.038
+        },
+        {
+          "text": "on",
+          "start": 19.038,
+          "end": 19.137
+        },
+        {
+          "text": "the",
+          "start": 19.137,
+          "end": 19.225
+        },
+        {
+          "text": "triangle.",
+          "start": 19.225,
+          "end": 20.25
+        }
+      ]
+    },
+    {
+      "text": "Texture is the mix of three particle sizes. Sand is biggest and feels gritty; a gritty pinch that will not form a ball is mostly sand. Silt is middle-sized and feels smooth like flour, making only a short flaky ribbon. Clay is smallest, feels sticky, and makes a long ribbon.",
+      "sentences": [
+        {
+          "text": "Texture is the mix of three particle sizes.",
+          "start": 21.325,
+          "end": 24.275
+        },
+        {
+          "text": "Sand is biggest and feels gritty; a gritty pinch that will not form a ball is mostly sand.",
+          "start": 25.05,
+          "end": 30.75
+        },
+        {
+          "text": "Silt is middle-sized and feels smooth like flour, making only a short flaky ribbon.",
+          "start": 31.525,
+          "end": 36.825
+        },
+        {
+          "text": "Clay is smallest, feels sticky, and makes a long ribbon.",
+          "start": 37.55,
+          "end": 41.125
+        }
+      ],
+      "words": [
+        {
+          "text": "Texture",
+          "start": 21.325,
+          "end": 21.8
+        },
+        {
+          "text": "is",
+          "start": 21.8,
+          "end": 21.937
+        },
+        {
+          "text": "the",
+          "start": 21.937,
+          "end": 22.025
+        },
+        {
+          "text": "mix",
+          "start": 22.025,
+          "end": 22.3
+        },
+        {
+          "text": "of",
+          "start": 22.3,
+          "end": 22.475
+        },
+        {
+          "text": "three",
+          "start": 22.475,
+          "end": 22.8
+        },
+        {
+          "text": "particle",
+          "start": 22.8,
+          "end": 23.3
+        },
+        {
+          "text": "sizes.",
+          "start": 23.3,
+          "end": 24.275
+        },
+        {
+          "text": "Sand",
+          "start": 25.05,
+          "end": 25.375
+        },
+        {
+          "text": "is",
+          "start": 25.375,
+          "end": 25.537
+        },
+        {
+          "text": "biggest",
+          "start": 25.537,
+          "end": 26.062
+        },
+        {
+          "text": "and",
+          "start": 26.062,
+          "end": 26.213
+        },
+        {
+          "text": "feels",
+          "start": 26.213,
+          "end": 26.55
+        },
+        {
+          "text": "gritty;",
+          "start": 26.55,
+          "end": 27.437
+        },
+        {
+          "text": "a",
+          "start": 27.437,
+          "end": 27.55
+        },
+        {
+          "text": "gritty",
+          "start": 27.55,
+          "end": 27.825
+        },
+        {
+          "text": "pinch",
+          "start": 27.825,
+          "end": 28.2
+        },
+        {
+          "text": "that",
+          "start": 28.2,
+          "end": 28.312
+        },
+        {
+          "text": "will",
+          "start": 28.312,
+          "end": 28.425
+        },
+        {
+          "text": "not",
+          "start": 28.425,
+          "end": 28.675
+        },
+        {
+          "text": "form",
+          "start": 28.675,
+          "end": 28.938
+        },
+        {
+          "text": "a",
+          "start": 28.938,
+          "end": 29.0
+        },
+        {
+          "text": "ball",
+          "start": 29.0,
+          "end": 29.35
+        },
+        {
+          "text": "is",
+          "start": 29.35,
+          "end": 29.5
+        },
+        {
+          "text": "mostly",
+          "start": 29.5,
+          "end": 29.887
+        },
+        {
+          "text": "sand.",
+          "start": 29.887,
+          "end": 30.75
+        },
+        {
+          "text": "Silt",
+          "start": 31.525,
+          "end": 31.8
+        },
+        {
+          "text": "is",
+          "start": 31.8,
+          "end": 31.95
+        },
+        {
+          "text": "middle-sized",
+          "start": 31.95,
+          "end": 32.65
+        },
+        {
+          "text": "and",
+          "start": 32.65,
+          "end": 32.787
+        },
+        {
+          "text": "feels",
+          "start": 32.787,
+          "end": 33.087
+        },
+        {
+          "text": "smooth",
+          "start": 33.087,
+          "end": 33.5
+        },
+        {
+          "text": "like",
+          "start": 33.5,
+          "end": 33.725
+        },
+        {
+          "text": "flour,",
+          "start": 33.725,
+          "end": 34.55
+        },
+        {
+          "text": "making",
+          "start": 34.55,
+          "end": 34.888
+        },
+        {
+          "text": "only",
+          "start": 34.888,
+          "end": 35.2
+        },
+        {
+          "text": "a",
+          "start": 35.2,
+          "end": 35.325
+        },
+        {
+          "text": "short",
+          "start": 35.325,
+          "end": 35.65
+        },
+        {
+          "text": "flaky",
+          "start": 35.65,
+          "end": 36.025
+        },
+        {
+          "text": "ribbon.",
+          "start": 36.025,
+          "end": 36.825
+        },
+        {
+          "text": "Clay",
+          "start": 37.55,
+          "end": 37.8
+        },
+        {
+          "text": "is",
+          "start": 37.8,
+          "end": 37.925
+        },
+        {
+          "text": "smallest,",
+          "start": 37.925,
+          "end": 38.675
+        },
+        {
+          "text": "feels",
+          "start": 38.675,
+          "end": 38.95
+        },
+        {
+          "text": "sticky,",
+          "start": 38.95,
+          "end": 39.575
+        },
+        {
+          "text": "and",
+          "start": 39.575,
+          "end": 39.688
+        },
+        {
+          "text": "makes",
+          "start": 39.688,
+          "end": 39.913
+        },
+        {
+          "text": "a",
+          "start": 39.913,
+          "end": 40.0
+        },
+        {
+          "text": "long",
+          "start": 40.0,
+          "end": 40.325
+        },
+        {
+          "text": "ribbon.",
+          "start": 40.325,
+          "end": 41.125
+        }
+      ]
+    },
+    {
+      "text": "The ribbon test: moisten soil, roll a ball, then squeeze a ribbon between thumb and finger. Longer, stickier ribbon means more clay; no ball at all means mostly sand. The three parts always add to 100 percent, so if two parts are known, the third is what remains.",
+      "sentences": [
+        {
+          "text": "The ribbon test: moisten soil, roll a ball, then squeeze a ribbon between thumb and finger.",
+          "start": 42.2,
+          "end": 47.775
+        },
+        {
+          "text": "Longer, stickier ribbon means more clay; no ball at all means mostly sand.",
+          "start": 48.55,
+          "end": 53.3
+        },
+        {
+          "text": "The three parts always add to 100 percent, so if two parts are known, the third is what remains.",
+          "start": 54.025,
+          "end": 60.425
+        }
+      ],
+      "words": [
+        {
+          "text": "The",
+          "start": 42.2,
+          "end": 42.3
+        },
+        {
+          "text": "ribbon",
+          "start": 42.3,
+          "end": 42.6
+        },
+        {
+          "text": "test:",
+          "start": 42.6,
+          "end": 43.463
+        },
+        {
+          "text": "moisten",
+          "start": 43.463,
+          "end": 43.887
+        },
+        {
+          "text": "soil,",
+          "start": 43.887,
+          "end": 44.375
+        },
+        {
+          "text": "roll",
+          "start": 44.375,
+          "end": 44.613
+        },
+        {
+          "text": "a",
+          "start": 44.613,
+          "end": 44.675
+        },
+        {
+          "text": "ball,",
+          "start": 44.675,
+          "end": 45.175
+        },
+        {
+          "text": "then",
+          "start": 45.175,
+          "end": 45.375
+        },
+        {
+          "text": "squeeze",
+          "start": 45.375,
+          "end": 45.688
+        },
+        {
+          "text": "a",
+          "start": 45.688,
+          "end": 45.75
+        },
+        {
+          "text": "ribbon",
+          "start": 45.75,
+          "end": 46.075
+        },
+        {
+          "text": "between",
+          "start": 46.075,
+          "end": 46.45
+        },
+        {
+          "text": "thumb",
+          "start": 46.45,
+          "end": 46.775
+        },
+        {
+          "text": "and",
+          "start": 46.775,
+          "end": 46.912
+        },
+        {
+          "text": "finger.",
+          "start": 46.912,
+          "end": 47.775
+        },
+        {
+          "text": "Longer,",
+          "start": 48.55,
+          "end": 49.075
+        },
+        {
+          "text": "stickier",
+          "start": 49.075,
+          "end": 49.5
+        },
+        {
+          "text": "ribbon",
+          "start": 49.5,
+          "end": 49.8
+        },
+        {
+          "text": "means",
+          "start": 49.8,
+          "end": 50.075
+        },
+        {
+          "text": "more",
+          "start": 50.075,
+          "end": 50.3
+        },
+        {
+          "text": "clay;",
+          "start": 50.3,
+          "end": 51.037
+        },
+        {
+          "text": "no",
+          "start": 51.037,
+          "end": 51.225
+        },
+        {
+          "text": "ball",
+          "start": 51.225,
+          "end": 51.462
+        },
+        {
+          "text": "at",
+          "start": 51.462,
+          "end": 51.55
+        },
+        {
+          "text": "all",
+          "start": 51.55,
+          "end": 51.775
+        },
+        {
+          "text": "means",
+          "start": 51.775,
+          "end": 52.05
+        },
+        {
+          "text": "mostly",
+          "start": 52.05,
+          "end": 52.438
+        },
+        {
+          "text": "sand.",
+          "start": 52.438,
+          "end": 53.3
+        },
+        {
+          "text": "The",
+          "start": 54.025,
+          "end": 54.138
+        },
+        {
+          "text": "three",
+          "start": 54.138,
+          "end": 54.375
+        },
+        {
+          "text": "parts",
+          "start": 54.375,
+          "end": 54.738
+        },
+        {
+          "text": "always",
+          "start": 54.738,
+          "end": 55.137
+        },
+        {
+          "text": "add",
+          "start": 55.137,
+          "end": 55.375
+        },
+        {
+          "text": "to",
+          "start": 55.375,
+          "end": 55.5
+        },
+        {
+          "text": "100",
+          "start": 55.5,
+          "end": 55.925
+        },
+        {
+          "text": "percent,",
+          "start": 55.925,
+          "end": 56.837
+        },
+        {
+          "text": "so",
+          "start": 56.837,
+          "end": 57.025
+        },
+        {
+          "text": "if",
+          "start": 57.025,
+          "end": 57.188
+        },
+        {
+          "text": "two",
+          "start": 57.188,
+          "end": 57.4
+        },
+        {
+          "text": "parts",
+          "start": 57.4,
+          "end": 57.712
+        },
+        {
+          "text": "are",
+          "start": 57.712,
+          "end": 57.8
+        },
+        {
+          "text": "known,",
+          "start": 57.8,
+          "end": 58.5
+        },
+        {
+          "text": "the",
+          "start": 58.5,
+          "end": 58.65
+        },
+        {
+          "text": "third",
+          "start": 58.65,
+          "end": 59.05
+        },
+        {
+          "text": "is",
+          "start": 59.05,
+          "end": 59.2
+        },
+        {
+          "text": "what",
+          "start": 59.2,
+          "end": 59.35
+        },
+        {
+          "text": "remains.",
+          "start": 59.35,
+          "end": 60.425
+        }
+      ]
+    },
+    {
+      "text": "The texture triangle names the class where the three percentages meet: balanced mixes are loam, clay-rich mixes lean clay loam, sand-rich mixes lean sandy loam. Feel is a fast estimate; a lab measures the parts exactly, so big decisions check feel against lab counts.",
+      "sentences": [
+        {
+          "text": "The texture triangle names the class where the three percentages meet: balanced mixes are loam, clay-rich mixes lean clay loam, sand-rich mixes lean sandy loam.",
+          "start": 61.5,
+          "end": 72.175
+        },
+        {
+          "text": "Feel is a fast estimate; a lab measures the parts exactly, so big decisions check feel against lab counts.",
+          "start": 72.95,
+          "end": 80.325
+        }
+      ],
+      "words": [
+        {
+          "text": "The",
+          "start": 61.5,
+          "end": 61.575
+        },
+        {
+          "text": "texture",
+          "start": 61.575,
+          "end": 62.0
+        },
+        {
+          "text": "triangle",
+          "start": 62.0,
+          "end": 62.6
+        },
+        {
+          "text": "names",
+          "start": 62.6,
+          "end": 62.862
+        },
+        {
+          "text": "the",
+          "start": 62.862,
+          "end": 62.95
+        },
+        {
+          "text": "class",
+          "start": 62.95,
+          "end": 63.363
+        },
+        {
+          "text": "where",
+          "start": 63.363,
+          "end": 63.488
+        },
+        {
+          "text": "the",
+          "start": 63.488,
+          "end": 63.613
+        },
+        {
+          "text": "three",
+          "start": 63.613,
+          "end": 63.9
+        },
+        {
+          "text": "percentages",
+          "start": 63.9,
+          "end": 64.575
+        },
+        {
+          "text": "meet:",
+          "start": 64.575,
+          "end": 65.475
+        },
+        {
+          "text": "balanced",
+          "start": 65.475,
+          "end": 65.975
+        },
+        {
+          "text": "mixes",
+          "start": 65.975,
+          "end": 66.375
+        },
+        {
+          "text": "are",
+          "start": 66.375,
+          "end": 66.525
+        },
+        {
+          "text": "loam,",
+          "start": 66.525,
+          "end": 67.262
+        },
+        {
+          "text": "clay-rich",
+          "start": 67.262,
+          "end": 67.725
+        },
+        {
+          "text": "mixes",
+          "start": 67.725,
+          "end": 68.2
+        },
+        {
+          "text": "lean",
+          "start": 68.2,
+          "end": 68.537
+        },
+        {
+          "text": "clay",
+          "start": 68.537,
+          "end": 68.85
+        },
+        {
+          "text": "loam,",
+          "start": 68.85,
+          "end": 69.588
+        },
+        {
+          "text": "sand-rich",
+          "start": 69.588,
+          "end": 70.075
+        },
+        {
+          "text": "mixes",
+          "start": 70.075,
+          "end": 70.6
+        },
+        {
+          "text": "lean",
+          "start": 70.6,
+          "end": 70.987
+        },
+        {
+          "text": "sandy",
+          "start": 70.987,
+          "end": 71.375
+        },
+        {
+          "text": "loam.",
+          "start": 71.375,
+          "end": 72.175
+        },
+        {
+          "text": "Feel",
+          "start": 72.95,
+          "end": 73.25
+        },
+        {
+          "text": "is",
+          "start": 73.25,
+          "end": 73.363
+        },
+        {
+          "text": "a",
+          "start": 73.363,
+          "end": 73.475
+        },
+        {
+          "text": "fast",
+          "start": 73.475,
+          "end": 73.9
+        },
+        {
+          "text": "estimate;",
+          "start": 73.9,
+          "end": 74.888
+        },
+        {
+          "text": "a",
+          "start": 74.888,
+          "end": 75.013
+        },
+        {
+          "text": "lab",
+          "start": 75.013,
+          "end": 75.4
+        },
+        {
+          "text": "measures",
+          "start": 75.4,
+          "end": 75.763
+        },
+        {
+          "text": "the",
+          "start": 75.763,
+          "end": 75.85
+        },
+        {
+          "text": "parts",
+          "start": 75.85,
+          "end": 76.2
+        },
+        {
+          "text": "exactly,",
+          "start": 76.2,
+          "end": 77.213
+        },
+        {
+          "text": "so",
+          "start": 77.213,
+          "end": 77.412
+        },
+        {
+          "text": "big",
+          "start": 77.412,
+          "end": 77.65
+        },
+        {
+          "text": "decisions",
+          "start": 77.65,
+          "end": 78.263
+        },
+        {
+          "text": "check",
+          "start": 78.263,
+          "end": 78.537
+        },
+        {
+          "text": "feel",
+          "start": 78.537,
+          "end": 78.85
+        },
+        {
+          "text": "against",
+          "start": 78.85,
+          "end": 79.2
+        },
+        {
+          "text": "lab",
+          "start": 79.2,
+          "end": 79.475
+        },
+        {
+          "text": "counts.",
+          "start": 79.475,
+          "end": 80.325
+        }
+      ]
+    },
+    {
+      "text": "Worked example: a mix that is mostly sand with a little clay meets on the sandy side of the triangle, far from the clay corner.",
+      "sentences": [
+        {
+          "text": "Worked example: a mix that is mostly sand with a little clay meets on the sandy side of the triangle, far from the clay corner.",
+          "start": 81.425,
+          "end": 89.225
+        }
+      ],
+      "words": [
+        {
+          "text": "Worked",
+          "start": 81.425,
+          "end": 81.7
+        },
+        {
+          "text": "example:",
+          "start": 81.7,
+          "end": 82.738
+        },
+        {
+          "text": "a",
+          "start": 82.738,
+          "end": 82.863
+        },
+        {
+          "text": "mix",
+          "start": 82.863,
+          "end": 83.15
+        },
+        {
+          "text": "that",
+          "start": 83.15,
+          "end": 83.275
+        },
+        {
+          "text": "is",
+          "start": 83.275,
+          "end": 83.437
+        },
+        {
+          "text": "mostly",
+          "start": 83.437,
+          "end": 83.925
+        },
+        {
+          "text": "sand",
+          "start": 83.925,
+          "end": 84.375
+        },
+        {
+          "text": "with",
+          "start": 84.375,
+          "end": 84.513
+        },
+        {
+          "text": "a",
+          "start": 84.513,
+          "end": 84.575
+        },
+        {
+          "text": "little",
+          "start": 84.575,
+          "end": 84.837
+        },
+        {
+          "text": "clay",
+          "start": 84.837,
+          "end": 85.213
+        },
+        {
+          "text": "meets",
+          "start": 85.213,
+          "end": 85.537
+        },
+        {
+          "text": "on",
+          "start": 85.537,
+          "end": 85.638
+        },
+        {
+          "text": "the",
+          "start": 85.638,
+          "end": 85.737
+        },
+        {
+          "text": "sandy",
+          "start": 85.737,
+          "end": 86.138
+        },
+        {
+          "text": "side",
+          "start": 86.138,
+          "end": 86.412
+        },
+        {
+          "text": "of",
+          "start": 86.412,
+          "end": 86.487
+        },
+        {
+          "text": "the",
+          "start": 86.487,
+          "end": 86.575
+        },
+        {
+          "text": "triangle,",
+          "start": 86.575,
+          "end": 87.55
+        },
+        {
+          "text": "far",
+          "start": 87.55,
+          "end": 87.85
+        },
+        {
+          "text": "from",
+          "start": 87.85,
+          "end": 87.987
+        },
+        {
+          "text": "the",
+          "start": 87.987,
+          "end": 88.075
+        },
+        {
+          "text": "clay",
+          "start": 88.075,
+          "end": 88.325
+        },
+        {
+          "text": "corner.",
+          "start": 88.325,
+          "end": 89.225
+        }
+      ]
     }
-   ],
-   "words": [
-    {
-     "text": "Three",
-     "start": 0.325,
-     "end": 0.55
-    },
-    {
-     "text": "jars,",
-     "start": 0.55,
-     "end": 1.05
-    },
-    {
-     "text": "three",
-     "start": 1.05,
-     "end": 1.3
-    },
-    {
-     "text": "pinches.",
-     "start": 1.3,
-     "end": 2.3
-    },
-    {
-     "text": "One",
-     "start": 3.05,
-     "end": 3.275
-    },
-    {
-     "text": "crunches",
-     "start": 3.275,
-     "end": 3.7
-    },
-    {
-     "text": "gritty,",
-     "start": 3.7,
-     "end": 4.363
-    },
-    {
-     "text": "one",
-     "start": 4.363,
-     "end": 4.6
-    },
-    {
-     "text": "dusts",
-     "start": 4.6,
-     "end": 4.962
-    },
-    {
-     "text": "smooth,",
-     "start": 4.962,
-     "end": 5.663
-    },
-    {
-     "text": "one",
-     "start": 5.663,
-     "end": 5.9
-    },
-    {
-     "text": "sticks",
-     "start": 5.9,
-     "end": 6.737
-    },
-    {
-     "text": "\u2014",
-     "start": 6.737,
-     "end": 6.825
-    },
-    {
-     "text": "and",
-     "start": 6.825,
-     "end": 6.938
-    },
-    {
-     "text": "the",
-     "start": 6.938,
-     "end": 7.037
-    },
-    {
-     "text": "child",
-     "start": 7.037,
-     "end": 7.45
-    },
-    {
-     "text": "must",
-     "start": 7.45,
-     "end": 7.7
-    },
-    {
-     "text": "name",
-     "start": 7.7,
-     "end": 7.987
-    },
-    {
-     "text": "each",
-     "start": 7.987,
-     "end": 8.3
-    },
-    {
-     "text": "before",
-     "start": 8.3,
-     "end": 8.588
-    },
-    {
-     "text": "the",
-     "start": 8.588,
-     "end": 8.675
-    },
-    {
-     "text": "labels",
-     "start": 8.675,
-     "end": 9.075
-    },
-    {
-     "text": "turn",
-     "start": 9.075,
-     "end": 9.325
-    },
-    {
-     "text": "around.",
-     "start": 9.325,
-     "end": 10.225
-    }
-   ]
-  },
-  {
-   "text": "Moisten, roll a ball, squeeze a ribbon between thumb and finger; longer ribbon means more clay. Then plot the mix on the triangle.",
-   "sentences": [
-    {
-     "text": "Moisten, roll a ball, squeeze a ribbon between thumb and finger; longer ribbon means more clay.",
-     "start": 11.35,
-     "end": 17.425
-    },
-    {
-     "text": "Then plot the mix on the triangle.",
-     "start": 18.175,
-     "end": 20.25
-    }
-   ],
-   "words": [
-    {
-     "text": "Moisten,",
-     "start": 11.35,
-     "end": 12.037
-    },
-    {
-     "text": "roll",
-     "start": 12.037,
-     "end": 12.263
-    },
-    {
-     "text": "a",
-     "start": 12.263,
-     "end": 12.325
-    },
-    {
-     "text": "ball,",
-     "start": 12.325,
-     "end": 12.912
-    },
-    {
-     "text": "squeeze",
-     "start": 12.912,
-     "end": 13.237
-    },
-    {
-     "text": "a",
-     "start": 13.237,
-     "end": 13.325
-    },
-    {
-     "text": "ribbon",
-     "start": 13.325,
-     "end": 13.65
-    },
-    {
-     "text": "between",
-     "start": 13.65,
-     "end": 14.025
-    },
-    {
-     "text": "thumb",
-     "start": 14.025,
-     "end": 14.35
-    },
-    {
-     "text": "and",
-     "start": 14.35,
-     "end": 14.487
-    },
-    {
-     "text": "finger;",
-     "start": 14.487,
-     "end": 15.312
-    },
-    {
-     "text": "longer",
-     "start": 15.312,
-     "end": 15.75
-    },
-    {
-     "text": "ribbon",
-     "start": 15.75,
-     "end": 16.05
-    },
-    {
-     "text": "means",
-     "start": 16.05,
-     "end": 16.35
-    },
-    {
-     "text": "more",
-     "start": 16.35,
-     "end": 16.575
-    },
-    {
-     "text": "clay.",
-     "start": 16.575,
-     "end": 17.425
-    },
-    {
-     "text": "Then",
-     "start": 18.175,
-     "end": 18.412
-    },
-    {
-     "text": "plot",
-     "start": 18.412,
-     "end": 18.687
-    },
-    {
-     "text": "the",
-     "start": 18.687,
-     "end": 18.775
-    },
-    {
-     "text": "mix",
-     "start": 18.775,
-     "end": 19.038
-    },
-    {
-     "text": "on",
-     "start": 19.038,
-     "end": 19.137
-    },
-    {
-     "text": "the",
-     "start": 19.137,
-     "end": 19.225
-    },
-    {
-     "text": "triangle.",
-     "start": 19.225,
-     "end": 20.25
-    }
-   ]
-  },
-  {
-   "text": "Texture is the mix of three particle sizes. Sand is biggest and feels gritty; a gritty pinch that will not form a ball is mostly sand. Silt is middle-sized and feels smooth like flour, making only a short flaky ribbon. Clay is smallest, feels sticky, and makes a long ribbon.",
-   "sentences": [
-    {
-     "text": "Texture is the mix of three particle sizes.",
-     "start": 21.325,
-     "end": 24.275
-    },
-    {
-     "text": "Sand is biggest and feels gritty; a gritty pinch that will not form a ball is mostly sand.",
-     "start": 25.05,
-     "end": 30.75
-    },
-    {
-     "text": "Silt is middle-sized and feels smooth like flour, making only a short flaky ribbon.",
-     "start": 31.525,
-     "end": 36.825
-    },
-    {
-     "text": "Clay is smallest, feels sticky, and makes a long ribbon.",
-     "start": 37.55,
-     "end": 41.125
-    }
-   ],
-   "words": [
-    {
-     "text": "Texture",
-     "start": 21.325,
-     "end": 21.8
-    },
-    {
-     "text": "is",
-     "start": 21.8,
-     "end": 21.937
-    },
-    {
-     "text": "the",
-     "start": 21.937,
-     "end": 22.025
-    },
-    {
-     "text": "mix",
-     "start": 22.025,
-     "end": 22.3
-    },
-    {
-     "text": "of",
-     "start": 22.3,
-     "end": 22.475
-    },
-    {
-     "text": "three",
-     "start": 22.475,
-     "end": 22.8
-    },
-    {
-     "text": "particle",
-     "start": 22.8,
-     "end": 23.3
-    },
-    {
-     "text": "sizes.",
-     "start": 23.3,
-     "end": 24.275
-    },
-    {
-     "text": "Sand",
-     "start": 25.05,
-     "end": 25.375
-    },
-    {
-     "text": "is",
-     "start": 25.375,
-     "end": 25.537
-    },
-    {
-     "text": "biggest",
-     "start": 25.537,
-     "end": 26.062
-    },
-    {
-     "text": "and",
-     "start": 26.062,
-     "end": 26.213
-    },
-    {
-     "text": "feels",
-     "start": 26.213,
-     "end": 26.55
-    },
-    {
-     "text": "gritty;",
-     "start": 26.55,
-     "end": 27.437
-    },
-    {
-     "text": "a",
-     "start": 27.437,
-     "end": 27.55
-    },
-    {
-     "text": "gritty",
-     "start": 27.55,
-     "end": 27.825
-    },
-    {
-     "text": "pinch",
-     "start": 27.825,
-     "end": 28.2
-    },
-    {
-     "text": "that",
-     "start": 28.2,
-     "end": 28.312
-    },
-    {
-     "text": "will",
-     "start": 28.312,
-     "end": 28.425
-    },
-    {
-     "text": "not",
-     "start": 28.425,
-     "end": 28.675
-    },
-    {
-     "text": "form",
-     "start": 28.675,
-     "end": 28.938
-    },
-    {
-     "text": "a",
-     "start": 28.938,
-     "end": 29.0
-    },
-    {
-     "text": "ball",
-     "start": 29.0,
-     "end": 29.35
-    },
-    {
-     "text": "is",
-     "start": 29.35,
-     "end": 29.5
-    },
-    {
-     "text": "mostly",
-     "start": 29.5,
-     "end": 29.887
-    },
-    {
-     "text": "sand.",
-     "start": 29.887,
-     "end": 30.75
-    },
-    {
-     "text": "Silt",
-     "start": 31.525,
-     "end": 31.8
-    },
-    {
-     "text": "is",
-     "start": 31.8,
-     "end": 31.95
-    },
-    {
-     "text": "middle-sized",
-     "start": 31.95,
-     "end": 32.65
-    },
-    {
-     "text": "and",
-     "start": 32.65,
-     "end": 32.787
-    },
-    {
-     "text": "feels",
-     "start": 32.787,
-     "end": 33.087
-    },
-    {
-     "text": "smooth",
-     "start": 33.087,
-     "end": 33.5
-    },
-    {
-     "text": "like",
-     "start": 33.5,
-     "end": 33.725
-    },
-    {
-     "text": "flour,",
-     "start": 33.725,
-     "end": 34.55
-    },
-    {
-     "text": "making",
-     "start": 34.55,
-     "end": 34.888
-    },
-    {
-     "text": "only",
-     "start": 34.888,
-     "end": 35.2
-    },
-    {
-     "text": "a",
-     "start": 35.2,
-     "end": 35.325
-    },
-    {
-     "text": "short",
-     "start": 35.325,
-     "end": 35.65
-    },
-    {
-     "text": "flaky",
-     "start": 35.65,
-     "end": 36.025
-    },
-    {
-     "text": "ribbon.",
-     "start": 36.025,
-     "end": 36.825
-    },
-    {
-     "text": "Clay",
-     "start": 37.55,
-     "end": 37.8
-    },
-    {
-     "text": "is",
-     "start": 37.8,
-     "end": 37.925
-    },
-    {
-     "text": "smallest,",
-     "start": 37.925,
-     "end": 38.675
-    },
-    {
-     "text": "feels",
-     "start": 38.675,
-     "end": 38.95
-    },
-    {
-     "text": "sticky,",
-     "start": 38.95,
-     "end": 39.575
-    },
-    {
-     "text": "and",
-     "start": 39.575,
-     "end": 39.688
-    },
-    {
-     "text": "makes",
-     "start": 39.688,
-     "end": 39.913
-    },
-    {
-     "text": "a",
-     "start": 39.913,
-     "end": 40.0
-    },
-    {
-     "text": "long",
-     "start": 40.0,
-     "end": 40.325
-    },
-    {
-     "text": "ribbon.",
-     "start": 40.325,
-     "end": 41.125
-    }
-   ]
-  },
-  {
-   "text": "The ribbon test: moisten soil, roll a ball, then squeeze a ribbon between thumb and finger. Longer, stickier ribbon means more clay; no ball at all means mostly sand. The three parts always add to 100 percent, so if two parts are known, the third is what remains.",
-   "sentences": [
-    {
-     "text": "The ribbon test: moisten soil, roll a ball, then squeeze a ribbon between thumb and finger.",
-     "start": 42.2,
-     "end": 47.775
-    },
-    {
-     "text": "Longer, stickier ribbon means more clay; no ball at all means mostly sand.",
-     "start": 48.55,
-     "end": 53.3
-    },
-    {
-     "text": "The three parts always add to 100 percent, so if two parts are known, the third is what remains.",
-     "start": 54.025,
-     "end": 60.425
-    }
-   ],
-   "words": [
-    {
-     "text": "The",
-     "start": 42.2,
-     "end": 42.3
-    },
-    {
-     "text": "ribbon",
-     "start": 42.3,
-     "end": 42.6
-    },
-    {
-     "text": "test:",
-     "start": 42.6,
-     "end": 43.463
-    },
-    {
-     "text": "moisten",
-     "start": 43.463,
-     "end": 43.887
-    },
-    {
-     "text": "soil,",
-     "start": 43.887,
-     "end": 44.375
-    },
-    {
-     "text": "roll",
-     "start": 44.375,
-     "end": 44.613
-    },
-    {
-     "text": "a",
-     "start": 44.613,
-     "end": 44.675
-    },
-    {
-     "text": "ball,",
-     "start": 44.675,
-     "end": 45.175
-    },
-    {
-     "text": "then",
-     "start": 45.175,
-     "end": 45.375
-    },
-    {
-     "text": "squeeze",
-     "start": 45.375,
-     "end": 45.688
-    },
-    {
-     "text": "a",
-     "start": 45.688,
-     "end": 45.75
-    },
-    {
-     "text": "ribbon",
-     "start": 45.75,
-     "end": 46.075
-    },
-    {
-     "text": "between",
-     "start": 46.075,
-     "end": 46.45
-    },
-    {
-     "text": "thumb",
-     "start": 46.45,
-     "end": 46.775
-    },
-    {
-     "text": "and",
-     "start": 46.775,
-     "end": 46.912
-    },
-    {
-     "text": "finger.",
-     "start": 46.912,
-     "end": 47.775
-    },
-    {
-     "text": "Longer,",
-     "start": 48.55,
-     "end": 49.075
-    },
-    {
-     "text": "stickier",
-     "start": 49.075,
-     "end": 49.5
-    },
-    {
-     "text": "ribbon",
-     "start": 49.5,
-     "end": 49.8
-    },
-    {
-     "text": "means",
-     "start": 49.8,
-     "end": 50.075
-    },
-    {
-     "text": "more",
-     "start": 50.075,
-     "end": 50.3
-    },
-    {
-     "text": "clay;",
-     "start": 50.3,
-     "end": 51.037
-    },
-    {
-     "text": "no",
-     "start": 51.037,
-     "end": 51.225
-    },
-    {
-     "text": "ball",
-     "start": 51.225,
-     "end": 51.462
-    },
-    {
-     "text": "at",
-     "start": 51.462,
-     "end": 51.55
-    },
-    {
-     "text": "all",
-     "start": 51.55,
-     "end": 51.775
-    },
-    {
-     "text": "means",
-     "start": 51.775,
-     "end": 52.05
-    },
-    {
-     "text": "mostly",
-     "start": 52.05,
-     "end": 52.438
-    },
-    {
-     "text": "sand.",
-     "start": 52.438,
-     "end": 53.3
-    },
-    {
-     "text": "The",
-     "start": 54.025,
-     "end": 54.138
-    },
-    {
-     "text": "three",
-     "start": 54.138,
-     "end": 54.375
-    },
-    {
-     "text": "parts",
-     "start": 54.375,
-     "end": 54.738
-    },
-    {
-     "text": "always",
-     "start": 54.738,
-     "end": 55.137
-    },
-    {
-     "text": "add",
-     "start": 55.137,
-     "end": 55.375
-    },
-    {
-     "text": "to",
-     "start": 55.375,
-     "end": 55.5
-    },
-    {
-     "text": "100",
-     "start": 55.5,
-     "end": 55.925
-    },
-    {
-     "text": "percent,",
-     "start": 55.925,
-     "end": 56.837
-    },
-    {
-     "text": "so",
-     "start": 56.837,
-     "end": 57.025
-    },
-    {
-     "text": "if",
-     "start": 57.025,
-     "end": 57.188
-    },
-    {
-     "text": "two",
-     "start": 57.188,
-     "end": 57.4
-    },
-    {
-     "text": "parts",
-     "start": 57.4,
-     "end": 57.712
-    },
-    {
-     "text": "are",
-     "start": 57.712,
-     "end": 57.8
-    },
-    {
-     "text": "known,",
-     "start": 57.8,
-     "end": 58.5
-    },
-    {
-     "text": "the",
-     "start": 58.5,
-     "end": 58.65
-    },
-    {
-     "text": "third",
-     "start": 58.65,
-     "end": 59.05
-    },
-    {
-     "text": "is",
-     "start": 59.05,
-     "end": 59.2
-    },
-    {
-     "text": "what",
-     "start": 59.2,
-     "end": 59.35
-    },
-    {
-     "text": "remains.",
-     "start": 59.35,
-     "end": 60.425
-    }
-   ]
-  },
-  {
-   "text": "The texture triangle names the class where the three percentages meet: balanced mixes are loam, clay-rich mixes lean clay loam, sand-rich mixes lean sandy loam. Feel is a fast estimate; a lab measures the parts exactly, so big decisions check feel against lab counts.",
-   "sentences": [
-    {
-     "text": "The texture triangle names the class where the three percentages meet: balanced mixes are loam, clay-rich mixes lean clay loam, sand-rich mixes lean sandy loam.",
-     "start": 61.5,
-     "end": 72.175
-    },
-    {
-     "text": "Feel is a fast estimate; a lab measures the parts exactly, so big decisions check feel against lab counts.",
-     "start": 72.95,
-     "end": 80.325
-    }
-   ],
-   "words": [
-    {
-     "text": "The",
-     "start": 61.5,
-     "end": 61.575
-    },
-    {
-     "text": "texture",
-     "start": 61.575,
-     "end": 62.0
-    },
-    {
-     "text": "triangle",
-     "start": 62.0,
-     "end": 62.6
-    },
-    {
-     "text": "names",
-     "start": 62.6,
-     "end": 62.862
-    },
-    {
-     "text": "the",
-     "start": 62.862,
-     "end": 62.95
-    },
-    {
-     "text": "class",
-     "start": 62.95,
-     "end": 63.363
-    },
-    {
-     "text": "where",
-     "start": 63.363,
-     "end": 63.488
-    },
-    {
-     "text": "the",
-     "start": 63.488,
-     "end": 63.613
-    },
-    {
-     "text": "three",
-     "start": 63.613,
-     "end": 63.9
-    },
-    {
-     "text": "percentages",
-     "start": 63.9,
-     "end": 64.575
-    },
-    {
-     "text": "meet:",
-     "start": 64.575,
-     "end": 65.475
-    },
-    {
-     "text": "balanced",
-     "start": 65.475,
-     "end": 65.975
-    },
-    {
-     "text": "mixes",
-     "start": 65.975,
-     "end": 66.375
-    },
-    {
-     "text": "are",
-     "start": 66.375,
-     "end": 66.525
-    },
-    {
-     "text": "loam,",
-     "start": 66.525,
-     "end": 67.262
-    },
-    {
-     "text": "clay-rich",
-     "start": 67.262,
-     "end": 67.725
-    },
-    {
-     "text": "mixes",
-     "start": 67.725,
-     "end": 68.2
-    },
-    {
-     "text": "lean",
-     "start": 68.2,
-     "end": 68.537
-    },
-    {
-     "text": "clay",
-     "start": 68.537,
-     "end": 68.85
-    },
-    {
-     "text": "loam,",
-     "start": 68.85,
-     "end": 69.588
-    },
-    {
-     "text": "sand-rich",
-     "start": 69.588,
-     "end": 70.075
-    },
-    {
-     "text": "mixes",
-     "start": 70.075,
-     "end": 70.6
-    },
-    {
-     "text": "lean",
-     "start": 70.6,
-     "end": 70.987
-    },
-    {
-     "text": "sandy",
-     "start": 70.987,
-     "end": 71.375
-    },
-    {
-     "text": "loam.",
-     "start": 71.375,
-     "end": 72.175
-    },
-    {
-     "text": "Feel",
-     "start": 72.95,
-     "end": 73.25
-    },
-    {
-     "text": "is",
-     "start": 73.25,
-     "end": 73.363
-    },
-    {
-     "text": "a",
-     "start": 73.363,
-     "end": 73.475
-    },
-    {
-     "text": "fast",
-     "start": 73.475,
-     "end": 73.9
-    },
-    {
-     "text": "estimate;",
-     "start": 73.9,
-     "end": 74.888
-    },
-    {
-     "text": "a",
-     "start": 74.888,
-     "end": 75.013
-    },
-    {
-     "text": "lab",
-     "start": 75.013,
-     "end": 75.4
-    },
-    {
-     "text": "measures",
-     "start": 75.4,
-     "end": 75.763
-    },
-    {
-     "text": "the",
-     "start": 75.763,
-     "end": 75.85
-    },
-    {
-     "text": "parts",
-     "start": 75.85,
-     "end": 76.2
-    },
-    {
-     "text": "exactly,",
-     "start": 76.2,
-     "end": 77.213
-    },
-    {
-     "text": "so",
-     "start": 77.213,
-     "end": 77.412
-    },
-    {
-     "text": "big",
-     "start": 77.412,
-     "end": 77.65
-    },
-    {
-     "text": "decisions",
-     "start": 77.65,
-     "end": 78.263
-    },
-    {
-     "text": "check",
-     "start": 78.263,
-     "end": 78.537
-    },
-    {
-     "text": "feel",
-     "start": 78.537,
-     "end": 78.85
-    },
-    {
-     "text": "against",
-     "start": 78.85,
-     "end": 79.2
-    },
-    {
-     "text": "lab",
-     "start": 79.2,
-     "end": 79.475
-    },
-    {
-     "text": "counts.",
-     "start": 79.475,
-     "end": 80.325
-    }
-   ]
-  },
-  {
-   "text": "Worked example: a mix that is mostly sand with a little clay meets on the sandy side of the triangle, far from the clay corner.",
-   "sentences": [
-    {
-     "text": "Worked example: a mix that is mostly sand with a little clay meets on the sandy side of the triangle, far from the clay corner.",
-     "start": 81.425,
-     "end": 89.225
-    }
-   ],
-   "words": [
-    {
-     "text": "Worked",
-     "start": 81.425,
-     "end": 81.7
-    },
-    {
-     "text": "example:",
-     "start": 81.7,
-     "end": 82.738
-    },
-    {
-     "text": "a",
-     "start": 82.738,
-     "end": 82.863
-    },
-    {
-     "text": "mix",
-     "start": 82.863,
-     "end": 83.15
-    },
-    {
-     "text": "that",
-     "start": 83.15,
-     "end": 83.275
-    },
-    {
-     "text": "is",
-     "start": 83.275,
-     "end": 83.437
-    },
-    {
-     "text": "mostly",
-     "start": 83.437,
-     "end": 83.925
-    },
-    {
-     "text": "sand",
-     "start": 83.925,
-     "end": 84.375
-    },
-    {
-     "text": "with",
-     "start": 84.375,
-     "end": 84.513
-    },
-    {
-     "text": "a",
-     "start": 84.513,
-     "end": 84.575
-    },
-    {
-     "text": "little",
-     "start": 84.575,
-     "end": 84.837
-    },
-    {
-     "text": "clay",
-     "start": 84.837,
-     "end": 85.213
-    },
-    {
-     "text": "meets",
-     "start": 85.213,
-     "end": 85.537
-    },
-    {
-     "text": "on",
-     "start": 85.537,
-     "end": 85.638
-    },
-    {
-     "text": "the",
-     "start": 85.638,
-     "end": 85.737
-    },
-    {
-     "text": "sandy",
-     "start": 85.737,
-     "end": 86.138
-    },
-    {
-     "text": "side",
-     "start": 86.138,
-     "end": 86.412
-    },
-    {
-     "text": "of",
-     "start": 86.412,
-     "end": 86.487
-    },
-    {
-     "text": "the",
-     "start": 86.487,
-     "end": 86.575
-    },
-    {
-     "text": "triangle,",
-     "start": 86.575,
-     "end": 87.55
-    },
-    {
-     "text": "far",
-     "start": 87.55,
-     "end": 87.85
-    },
-    {
-     "text": "from",
-     "start": 87.85,
-     "end": 87.987
-    },
-    {
-     "text": "the",
-     "start": 87.987,
-     "end": 88.075
-    },
-    {
-     "text": "clay",
-     "start": 88.075,
-     "end": 88.325
-    },
-    {
-     "text": "corner.",
-     "start": 88.325,
-     "end": 89.225
-    }
-   ]
-  }
- ]
+  ]
 }

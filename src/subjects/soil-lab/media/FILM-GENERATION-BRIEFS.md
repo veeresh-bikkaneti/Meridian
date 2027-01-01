@@ -22,17 +22,17 @@ recap, closing) split across segments 1/2/3/4/4/5/5.
 5. Boy holds ribbon proudly, scientist nods; sunset prairie, bucket of soil samples.
 
 ## structure-color-drainage
-1. Two soil pits side by side, one bright rusty crumbly, one grey with rusty spots; boy looks between them.
-2. Bright crumbs breathe with tiny air bubbles; grey pit water pools and glistens.
-3. Scientist matches a moist clod to a colour chart (swatches only, no text), pours water, boy times with sand timer.
-4. Grey pit drinks slowly, water sits; bright pit drains fast.
+1. Two soil pits side by side, one bright rusty crumbly, one gray with rusty spots; boy looks between them.
+2. Bright crumbs breathe with tiny air bubbles; gray pit water pools and glistens.
+3. Scientist matches a moist clod to a color chart (swatches only, no text), pours water, boy times with sand timer.
+4. Gray pit drinks slowly, water sits; bright pit drains fast.
 5. Boy holds dark dull clod to chart; scientist gestures approval; both pits in frame.
 
 ## ph-nutrients-fertility
 1. Two garden beds, one lush, one sulking yellow; boy scratches head, scientist kneels.
 2. Roots underground reach for glowing nutrient dots, acid bed roots blocked by dull haze.
-3. Scientist dips test strips in two samples, colours change; spreads white lime on acid bed.
-4. Strip shows strong acid colour; lime sparkles into soil, roots brighten.
+3. Scientist dips test strips in two samples, colors change; spreads white lime on acid bed.
+4. Strip shows strong acid color; lime sparkles into soil, roots brighten.
 5. Sulking bed greens up, boy waters it; scientist smiles, beds side by side.
 
 ## erosion-conservation
@@ -50,8 +50,8 @@ recap, closing) split across segments 1/2/3/4/4/5/5.
 5. Whole landscape settled, garden growing, house placed; scientist and boy survey it.
 
 ## survey-maps-site
-1. Boy holds a tablet showing coloured map patches (no text) over a real farm field; scientist points patch to ground.
-2. Coloured patches glow over matching field areas; ratings shown as simple coloured dots only.
+1. Boy holds a tablet showing colored map patches (no text) over a real farm field; scientist points patch to ground.
+2. Colored patches glow over matching field areas; ratings shown as simple colored dots only.
 3. Scientist draws an area on tablet, then augers one spot, soil core spirals up; boy checks texture.
 4. Auger core wet and sticky; boy shakes head, they move to a drier spot and auger again.
 5. Map patch and mud agree; boy gives thumbs up, auger and tablet side by side at sunset.
@@ -68,7 +68,7 @@ before recap, captions phrase-split word-for-word, <=3MB narrated
 
 `public/media/soil/texture-feel-broll-seg4-wan.mp4` +
 `texture-feel-broll-seg5-wan.mp4` — Wan 2.2 B-roll, 3.375s each,
-832x480, mouths closed, true motion. Labelled B-roll preview, NOT a
+832x480, mouths closed, true motion. Labeled B-roll preview, NOT a
 finished film: ribbon/triangle/jars not clearly visible, seg5 ribbon
 reads as clod. Narration, captions, panel, human ear still owed;
 hero moments pending Muse quota. Dark, released:false, UNVERIFIED.

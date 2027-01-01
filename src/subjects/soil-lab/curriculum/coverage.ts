@@ -31,10 +31,11 @@ export function validateSoilCoverage(
     if (n !== 10) throw new Error(`${lesson.topicId}: expected 10 puzzles, found ${n}`);
     if (lesson.covers.length === 0) throw new Error(`${lesson.topicId}: empty covers checklist`);
     if (lesson.vocabulary.length === 0) throw new Error(`${lesson.topicId}: no vocabulary taught`);
-    const teachText = [lesson.title, lesson.story, lesson.demo, ...lesson.teach, lesson.workedExample,
+    const teachText = [lesson.title, lesson.story, lesson.demo, ...lesson.teach, ...lesson.shortTake,
+      lesson.deepDive.title, ...lesson.deepDive.paragraphs, lesson.masterNote, lesson.workedExample,
       lesson.guidedPractice.prompt, lesson.guidedPractice.hint, lesson.guidedPractice.answer,
       ...lesson.covers.map((c) => c.label)].join(" ").toLowerCase();
-    for (const { term } of lesson.vocabulary) {
+    for (const { term } of [...lesson.vocabulary, ...lesson.moreWords]) {
       if (!teachText.includes(term.toLowerCase())) {
         throw new Error(`${lesson.topicId}: vocabulary term "${term}" not used in lesson text`);
       }
@@ -78,11 +79,17 @@ export const CONCEPT_TERMS: Record<string, string[]> = {
   "prime-farmland": ["prime farmland"],
   "web-soil-survey": ["web soil survey"],
   "site-evaluation": ["auger"],
+  "soil-orders": ["soil orders", "mollisols"],
+  "npk-nutrients": ["nitrogen (n)", "phosphorus (p)", "potassium (k)"],
+  "nitrogen-cycle": ["nitrogen cycle", "nitrate"],
+  "carbon-cycle": ["carbon cycle", "carbon dioxide"],
+  "cation-exchange": ["cation exchange capacity (cec)"],
+  "roman-classes": ["roman numerals i to viii"],
 };
 export function untaughtTermProblems(lessons: readonly SoilLesson[]): string[] {
   const problems: string[] = [];
   for (const lesson of lessons) {
-    const text = [lesson.story, lesson.demo, ...lesson.teach].join(" ").toLowerCase();
+    const text = [lesson.story, lesson.demo, ...lesson.teach, ...lesson.shortTake, lesson.deepDive.title, ...lesson.deepDive.paragraphs, lesson.masterNote].join(" ").toLowerCase();
     for (const { concept } of lesson.covers)
       for (const term of CONCEPT_TERMS[concept] ?? [])
         if (!text.includes(term)) problems.push(`${lesson.topicId}: concept ${concept} never teaches "${term}"`);
@@ -97,10 +104,11 @@ export function learnerTextProblems(
 ): string[] {
   const problems: string[] = [];
   for (const lesson of lessons) {
-    const all = [lesson.title, lesson.story, lesson.demo, ...lesson.teach, lesson.workedExample,
+    const all = [lesson.title, lesson.story, lesson.demo, ...lesson.teach, ...lesson.shortTake,
+      lesson.deepDive.title, ...lesson.deepDive.paragraphs, lesson.masterNote, lesson.workedExample,
       lesson.guidedPractice.prompt, lesson.guidedPractice.hint, lesson.guidedPractice.answer,
       ...lesson.covers.map((c) => c.label),
-      ...lesson.vocabulary.flatMap((v) => [v.term, v.plain])].join(" ");
+      ...[...lesson.vocabulary, ...lesson.moreWords].flatMap((v) => [v.term, v.plain])].join(" ");
     if (/https?:\/\//.test(all)) problems.push(`${lesson.topicId}: raw URL in learner text`);
     if (/\[(High|Moderate|Low|Inferred|Tested)/.test(all)) problems.push(`${lesson.topicId}: audit tag in learner text`);
     const examples = `${lesson.workedExample} ${lesson.guidedPractice.prompt}`.toLowerCase();

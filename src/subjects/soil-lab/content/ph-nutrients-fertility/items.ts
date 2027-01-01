@@ -15,10 +15,10 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
     "answer": {
       "prompt": "A sample reads pH 8. Is it acid, neutral, or basic?",
       "choices": [
-        "It cannot be read",
+        "Neutral, because 8 is close to 7",
         "Basic",
-        "Acid",
-        "Neutral"
+        "Acid, because any reading above 0 is acid",
+        "Basic only if the soil also contains lime"
       ],
       "correct": "Basic",
       "derivation": "Above 7 is basic (alkaline), 7 is neutral, below 7 is acid."
@@ -39,7 +39,7 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "a01d145a7db7f71ebd2630097793a3ef1ac6507c948d0cbc172454d81612ec61"
+    "contentHash": "4f794cc2b483f0f79bd17fcc0830290f958a820538977931da9b23b3fbf199c3"
   },
   {
     "id": "soil-lab:ph-nutrients-fertility:lime-lifts",
@@ -56,13 +56,13 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
     "answer": {
       "prompt": "What is spread on acid soil to lift its pH?",
       "choices": [
-        "Salt",
-        "Vinegar",
+        "Gypsum, which neutralizes acidity like lime",
+        "Sand, which dilutes the acid in the bed",
         "Lime",
-        "Sand"
+        "Sulfur, which raises pH toward neutral"
       ],
       "correct": "Lime",
-      "derivation": "Lime neutralises acidity and raises pH toward neutral, helping nutrients become available."
+      "derivation": "Lime neutralizes acidity and raises pH toward neutral, helping nutrients become available."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -81,7 +81,7 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "d2e68a7998475758383187d218fc2e89ac08e4bff2cb05c8904b581ba51c224d"
+    "contentHash": "69da2a4f9980e5c181552475cb2c13522822d107d0ace7d6a8b32ac3623a037c"
   },
   {
     "id": "soil-lab:ph-nutrients-fertility:ph-hundred",
@@ -99,8 +99,8 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "prompt": "How much more acid is pH 4 than pH 6?",
       "choices": [
         "Twice as acid as the higher reading",
+        "Twenty times more acid than pH 6 is",
         "Ten times more acid than pH 6 is",
-        "Four times more acid than pH 6 is",
         "A hundred times more acid"
       ],
       "correct": "A hundred times more acid",
@@ -122,7 +122,7 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "666da0d09a2ec69b03342f97f60bf9b6b6141def630d2a64a1276ef6f8809e4e"
+    "contentHash": "db6042d8ae6da0d7d73a27c86d7b9a8ffb3111b5c2fd7af01a4da001c2ebf440"
   },
   {
     "id": "soil-lab:ph-nutrients-fertility:acid-locks-nutrients",
@@ -140,9 +140,9 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "prompt": "Why does strong acidity hurt many crops?",
       "choices": [
         "Some nutrients lock up and roots struggle",
-        "Plants dislike the sour taste of the soil",
-        "Acid slowly turns the soil into hard rock",
-        "Rain stops falling on strongly acid fields"
+        "Acid soil holds nutrients too tightly on clay",
+        "Roots grow faster but take up less water",
+        "Nitrogen becomes more available as pH falls"
       ],
       "correct": "Some nutrients lock up and roots struggle",
       "derivation": "pH controls nutrient availability; very acid soil locks up food and can release harmful metals."
@@ -164,7 +164,7 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "b7e9d2fed1f953e72b3d7e14281729437c26b1f52bbc62b2817beeef8eb8459d"
+    "contentHash": "410be95c0326255951c5a685e26b924025e045cdd9e424ea897a343c6e77a37f"
   },
   {
     "id": "soil-lab:ph-nutrients-fertility:dark-fertile",
@@ -181,13 +181,13 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
     "answer": {
       "prompt": "What does organic matter do for fertility?",
       "choices": [
-        "Replaces sunlight for the growing crop plants above",
+        "Replaces the need for nitrogen and phosphorus",
         "Feeds soil life and holds water and nutrients",
-        "Makes the soil heavier and nothing else",
-        "Stops all drainage through the profile"
+        "Raises pH to neutral in every soil",
+        "Stops drainage so nutrients cannot leach"
       ],
       "correct": "Feeds soil life and holds water and nutrients",
-      "derivation": "Organic matter is the pantry and sponge of soil: nutrients, water holding and structure."
+      "derivation": "Organic matter is the pantry and sponge of soil: nutrients, water holding and structure. Organic matter simultaneously buffers pH, contributes cation exchange sites, and mineralizes nitrogen, which is why its loss degrades several functions at once."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -205,7 +205,7 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "7845f2e0695652431e4aa15a263ad316fdeef3294d7f2ee8b4a74d4cafd9f29a"
+    "contentHash": "b3cbf9c8d33647e24ac6b893295738a13b038f53e3a4b33c6128e5d8ebd5d440"
   },
   {
     "id": "soil-lab:ph-nutrients-fertility:cover-roots-health",
@@ -222,10 +222,10 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
     "answer": {
       "prompt": "Why keep living roots and cover on soil between crops?",
       "choices": [
-        "Cover stops rain from ever reaching soil",
-        "Roots make the pH exactly neutral always",
+        "Cover keeps soil bare between cash crops",
+        "Roots raise pH to exactly neutral",
         "Roots feed soil life and hold soil in place",
-        "To hide the bare field from the neighbours next door"
+        "Cover replaces the need for soil testing"
       ],
       "correct": "Roots feed soil life and hold soil in place",
       "derivation": "Soil-health basics: keep soil covered, keep living roots, disturb less, grow diversity."
@@ -247,7 +247,7 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "f3d0657a12db4a354998509cc289556aaf7276c9b9bd07bee15052aeb4d3bb55"
+    "contentHash": "8615a899284409c800c99d0b304e24eee17525da9685a99fa690eb5f9abbd1d8"
   },
   {
     "id": "soil-lab:ph-nutrients-fertility:fertility-plan",
@@ -265,8 +265,8 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "prompt": "Best first plan for acid, low-organic-matter soil?",
       "choices": [
         "Add sand until the whole bed drains fast",
-        "Flood the bed every week through summer",
-        "Spread salt to sweeten the acid soil",
+        "Apply extra nitrogen before correcting pH",
+        "Spread gypsum to raise the pH first",
         "Lime, add organic matter, feed as tested"
       ],
       "correct": "Lime, add organic matter, feed as tested",
@@ -290,7 +290,7 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "d17c4dcf6bacf2aab3df5ad3e164e6956a586eff2c16c10d16fd0774105dae9e"
+    "contentHash": "9bca3e4d5d7d204aec383be3a41f516d5c23c0d3aff47dca651c359bddc7750b"
   },
   {
     "id": "soil-lab:ph-nutrients-fertility:defend-fertility",
@@ -308,12 +308,12 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "prompt": "Soil reads pH 5. A teammate says it is only a little more acid than neutral. Best reply?",
       "choices": [
         "pH 5 is a hundred times more acid than pH 7",
-        "pH 5 is basically neutral for most garden crops",
-        "Acid soil needs vinegar to balance it out",
-        "The numbers on the scale do not matter"
+        "pH 5 is only twice as acid as pH 7",
+        "pH 5 is close enough to neutral for most crops",
+        "The gap matters only below pH 4"
       ],
       "correct": "pH 5 is a hundred times more acid than pH 7",
-      "derivation": "Two pH steps below neutral is 10 x 10: a hundredfold difference worth correcting."
+      "derivation": "Two pH steps below neutral is 10 x 10: a hundredfold difference worth correcting. The logarithmic scale also means lime requirement cannot be read from pH alone; reserve acidity on clay and humus governs the dose."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -333,6 +333,6 @@ export const RECORDS_PH_NUTRIENTS_FERTILITY: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "d4c3a60205f9e4cdcce9a7c4c7451c2a8349b295d5802c3d35b75449a421d4f3"
+    "contentHash": "9e5dd0b20895dbb36da38f66027089d5ba753df49847c9110ff7eafd99d9f478"
   }
 ];

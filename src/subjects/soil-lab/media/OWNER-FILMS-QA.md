@@ -1,5 +1,5 @@
 # Owner Soil films QA (2026-12-30, release soil-films-2026-12-30)
-29 clips, all 8.04s 1280x720 audio present. Sampled frames 1s/4s/7s each: human faces, no ape/animal morph, no burned answer text seen. Identity/wardrobe varies across scenes (not locked Fern-style continuity) and ear/lip-sync exactness not machine-verified, so wired as labelled preview segments, manifest stays pending, dark.
+29 clips, all 8.04s 1280x720 audio present. Sampled frames 1s/4s/7s each: human faces, no ape/animal morph, no burned answer text seen. Identity/wardrobe varies across scenes (not locked Fern-style continuity) and ear/lip-sync exactness not machine-verified, so wired as labeled preview segments, manifest stays pending, dark.
 | Topic | Clips | Mapped | Verdict |
 |---|---:|---|---|
 | formation-horizons | 10 | Scene 1-10 in order | preview 80s |
@@ -28,3 +28,8 @@ Rejected: none outright; none promoted ready. 1280x720 retained; re-encoded CRF2
 ## Rock inline cure 2026-12-31 late (discussion_r5114561096)
 - Declared preview seconds now equal the rounded ffprobe clip sums for all seven films (formation 81.0s, texture 77.5s→78, structure 87.0s, pH 88.0s, erosion 138.3s→138, land 110.2s→110, survey 89.0s→89); guard test fails if a declared duration drifts from its clip durations. Preview copy picks a/an from the spoken duration ("an 81-second cut", "a 78-second cut").
 - Pending chapter seek now applies in `onLoadedMetadata` instead of synchronously after `load()`; playback of a seeked clip starts only after the seek lands.
+
+## Rock inline cure 2026-12-31 night (discussion_r5114561083)
+- The 29 owner originals (formation 10, structure 10, pH 9 excluding scene 8) were restored byte-identical from release `soil-films-2026-12-30`, replacing the CRF21 re-encodes in `public/media/soil/`. No re-encode: SHA-256 verified 29/29 against the release asset digests after copying into place. All 1280x720, 8.042667s each (ffprobe), largest 5.94MB. The texture insert asset stays excluded (backup only, above).
+- Declared preview seconds follow the restored originals: formation 80, structure 86, pH 87 (scene 8 stays the preserved 640x360 15.1s copy; structure scene 11 recap stays 6.0s).
+- Erosion, land, and survey previews now carry populated pause prompts (two per film) like the other topics.

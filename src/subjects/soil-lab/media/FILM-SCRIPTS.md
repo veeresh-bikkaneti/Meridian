@@ -4,7 +4,7 @@ Casting (locked, every film): CHILD = young boy explorer, child voice;
 EXPERT = adult female soil scientist, adult female voice. Avatar
 gender+age = voice gender+age. Keyframe mouths completely closed;
 narration voiceover only, no lip movement. One audio file per line.
-Captions WebVTT speaker-labelled, word-for-word with transcript.
+Captions WebVTT speaker-labeled, word-for-word with transcript.
 No music (none approved by name). Max 3 new terms per film.
 Chapters Wonder 0s / Discover 25s / Try It 60s; pauses 35s + 70s.
 Audit/verification detail lives in educator sidecar only.
@@ -44,13 +44,13 @@ Terms: sand, silt, clay.
 ## 3 structure-color-drainage
 Source: USDA NRCS Basic Soils curriculum.
 Terms: structure, drainage, chroma.
-- CHILD: "Why is one pit rusty and the other grey?"
-- EXPERT: "Colour is a witness. Bright, crumbly soil breathes
-  air. Grey soil with rusty spots stayed wet — drainage was slow."
-- EXPERT: "Match a moist clod to the colour chart. Read hue,
+- CHILD: "Why is one pit rusty and the other gray?"
+- EXPERT: "Color is a witness. Bright, crumbly soil breathes
+  air. Gray soil with rusty spots stayed wet — drainage was slow."
+- EXPERT: "Match a moist clod to the color chart. Read hue,
   value, chroma aloud. Then pour water and time the drink."
-- CHILD: "The grey one drinks so slowly!"
-- EXPERT: "Exactly. Slow drainage left its colours behind."
+- CHILD: "The gray one drinks so slowly!"
+- EXPERT: "Exactly. Slow drainage left its colors behind."
 - CHILD: "Dark and dull — low value, weak chroma."
 - EXPERT: "You read the witness well."
 
@@ -60,7 +60,7 @@ Terms: pH, acid, lime.
 - CHILD: "Why did one garden bed sulk?"
 - EXPERT: "Same seeds, same sun. The difference is pH — how
   acid the soil is. Too acid, and roots cannot reach their food."
-- EXPERT: "Dip a test strip in each sample. Match the colour.
+- EXPERT: "Dip a test strip in each sample. Match the color.
   Then spread lime on the acid bed to lift its pH."
 - CHILD: "This strip says five — really acid?"
 - EXPERT: "Ten times more acid than six. A hundred times
@@ -100,7 +100,7 @@ Terms: capability class, limitation, erosion hazard.
 Source: USDA NRCS Web Soil Survey.
 Terms: map unit, rating, auger.
 - CHILD: "Does the map match the mud?"
-- EXPERT: "Web Soil Survey paints a farm in coloured patches.
+- EXPERT: "Web Soil Survey paints a farm in colored patches.
   Each patch is a map unit, with ratings for real uses."
 - EXPERT: "Draw your area. Read its soils and ratings. Then
   auger one spot and check texture and wetness yourself."

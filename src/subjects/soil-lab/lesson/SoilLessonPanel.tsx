@@ -1,13 +1,19 @@
-/** Soil lesson, in rendered order: covers checklist → film →
- * animated diagram (in flow, synced to narration) → story/teach
- * paragraphs with narration → vocabulary → guided practice →
- * lesson/practice completion. Progress is read from the one
- * session store on every render and every update applies to the
- * latest stored value, so quiz progress can never be overwritten
- * by a stale lesson snapshot. The quiz stays blocked (case-config
- * quizGate) until the lesson is done; closing the panel never
- * opens it. Blocked storage keeps the in-memory fallback and
- * never claims a save that failed. */
+/** Soil lesson, in rendered order: narration Play + story first
+ * (few buttons above the story), then the plain short take and
+ * covers checklist, film, collapsed diagrams, deeper reading,
+ * vocabulary, interactive guided practice, and completion. The
+ * guided practice completes only on a correct interactive
+ * attempt — there is no honor-click practice button, and the
+ * hint/answer appear only after an attempt. When every Soil
+ * topic is mastered, the station certificate shows here with an
+ * optional on-device name (never stored or sent). Progress is
+ * read from the one session store on every render and every
+ * update applies to the latest stored value, so quiz progress
+ * can never be overwritten by a stale lesson snapshot. The quiz
+ * stays blocked (case-config quizGate) until the lesson and
+ * practice are done; closing the panel never opens it. Blocked
+ * storage keeps the in-memory fallback and never claims a save
+ * that failed. */
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import {
   createLessonNarration, createRecordedLessonNarration, loadNarrationManifest,
@@ -20,10 +26,12 @@ import {
   tierUnlocked, TIER_ORDER, type TopicProgress,
 } from "../../../game/envirothon/progression.ts";
 import type { AgeGroup } from "../../kit/types.ts";
+import { certificateLines } from "../../kit/coursework-helpers.ts";
 import { SOIL_ENTRY_TIER, soilTierLabel } from "../gameplay.ts";
 import { SOIL_LESSONS } from "../curriculum/topics.ts";
 import { SOIL_DIAGRAMS, diagramStepForSentence } from "./diagrams.ts";
 import { SoilDiagram } from "./SoilDiagram.tsx";
+import { evaluatePracticeAttempt, masteredTopicCount, soilStationComplete } from "./practice.ts";
 import { SOIL_FILM_KEYFRAME } from "../media/lesson-films.ts";
 import { SOIL_PLATE_ASSETS } from "../film/SoilFilm.tsx";
 
@@ -34,6 +42,7 @@ const SoilFilmPlayer = lazy(() =>
 );
 
 const btn = { minWidth: 44, minHeight: 44, borderRadius: 999, border: "2px solid #7c4a21", background: "#fff7e6", color: "#4a2c14", fontWeight: 700, cursor: "pointer", padding: "8px 14px" } as const;
+const summaryStyle = { minHeight: 44, display: "flex", alignItems: "center", cursor: "pointer", fontWeight: 800 } as const;
 
 export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
   topicId: string; reduced: boolean; band: AgeGroup; onProgressChange?: () => void;
@@ -47,6 +56,9 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
   // Latest stored progress, every render: quiz answers recorded
   // while this panel was closed show up here, never overwritten.
   const progress: TopicProgress = store.load(lesson.topicId) ?? emptyProgress();
+  const stationProgress = SOIL_LESSONS.map((l) => store.load(l.topicId));
+  const mastered = masteredTopicCount(stationProgress);
+  const stationDone = soilStationComplete(stationProgress);
   const [open, setOpen] = useState(() => !progress.lessonDone);
   const [sentence, setSentence] = useState(-1);
   const [state, setState] = useState<NarrationState>("idle");
@@ -54,7 +66,8 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
   const [wordAt, setWordAt] = useState({ paragraph: -1, word: -1, sentence: -1 });
   const [savedAt, setSavedAt] = useState<number | null>(
     () => store.loadNarrationPosition(lesson.topicId));
-  const [practiceRevealed, setPracticeRevealed] = useState(false);
+  const [attempt, setAttempt] = useState<{ topicId: string; picked: string } | null>(null);
+  const [certName, setCertName] = useState("");
   const [readMoreOpen, setReadMoreOpen] = useState(true);
   const narration = useRef<ReturnType<typeof createLessonNarration> | null>(null);
   const recorded = useRef<RecordedNarrationHandle | null>(null);
@@ -144,6 +157,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
     narration.current?.stop();
     store.clearStation("soil");
     setSavedAt(null); setWordAt({ paragraph: -1, word: -1, sentence: -1 });
+    setAttempt(null); setCertName("");
     setTick((t) => t + 1);
     onProgressChange?.();
   };
@@ -156,6 +170,32 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
   const stamp = highestMasteredTier(progress);
   const entryLabel = soilTierLabel(SOIL_ENTRY_TIER[band]);
   const notice = store.storageNotice();
+  const picked = attempt?.topicId === lesson.topicId ? attempt.picked : null;
+  const practiceResult = evaluatePracticeAttempt(
+    lesson.guidedPractice.choices, lesson.guidedPractice.answer, picked);
+  const pickPractice = (choice: string) => {
+    setAttempt({ topicId: lesson.topicId, picked: choice });
+    // Practice completes only on a correct interactive attempt.
+    if (choice === lesson.guidedPractice.answer)
+      save((latest) => completePractice(latest));
+  };
+  const certificate = stationDone ? (
+    <div aria-label="Soil station certificate"
+      style={{ border: "3px solid #d97706", borderRadius: 16, padding: 16, margin: "12px 0", background: "#fffbeb", textAlign: "center" }}>
+      <label style={{ display: "block", fontWeight: 700 }}>
+        Your name for the certificate (optional, stays on this device)
+        <input type="text" value={certName} maxLength={40}
+          onChange={(e) => setCertName(e.target.value)}
+          style={{ display: "block", margin: "8px auto", minHeight: 44, minWidth: 220, borderRadius: 12, border: "2px solid #7c4a21", padding: "8px 12px", fontSize: 18 }} />
+      </label>
+      {certificateLines(certName, "Soil Lab").map((line, i) => (
+        <p key={line} style={{ margin: "6px 0", fontWeight: i === 1 ? 800 : 600, fontSize: i === 1 ? 24 : 18 }}>{line}</p>
+      ))}
+      <p role="status">🎉 Every Soil topic mastered. Next station: Water &amp; Watershed.</p>
+    </div>
+  ) : (
+    <p role="status">🏅 Certificate: master all {SOIL_LESSONS.length} Soil topics ({mastered} of {SOIL_LESSONS.length} mastered so far).</p>
+  );
   if (!open) return (
     <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "8px 0" }}>
       <button type="button" style={btn} onClick={() => { setTick((t) => t + 1); setOpen(true); }}>📖 Learn first: {lesson.title}</button>
@@ -165,6 +205,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       ) : (
         <p role="status">Finish this lesson and its guided practice to open the puzzle — it stays locked until then.</p>
       )}
+      {stationDone ? certificate : null}
     </div>
   );
   let cursor = 0;
@@ -184,29 +225,38 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
       }}
       style={{ background: "linear-gradient(180deg,#fffbeb,#fef3c7)", border: "3px solid #d97706", borderRadius: 24, padding: 18, paddingBottom: 120, scrollMarginBottom: 120, color: "#4a2c14" }}>
       <h3 style={{ marginTop: 0 }}>🌻 {lesson.title}</h3>
-      <p role="status">🎯 Next action: {progress.lessonDone ? progress.practiceDone ? "answer the puzzles" : "try the guided practice" : "listen or read the short sections, then tap I read the lesson"}.</p>
+      <p role="status">🎯 Next action: {progress.lessonDone ? progress.practiceDone ? "answer the puzzles" : "try the guided practice" : "press Play or read the story, then tap I read the lesson"}.</p>
       <p role="status">📍 Progress: lesson {progress.lessonDone ? "done ✅" : "not done"} · practice {progress.practiceDone ? "done ✅" : "not done"} · section {Math.max(1, Math.min(wordAt.paragraph + 1, paragraphs.length))} of {paragraphs.length}</p>
-      <h4>⚡ Quick take — the short version</h4>
-      <ol>{lesson.covers.map((c, i) => <li key={c.concept}>{i + 1}. {c.label}</li>)}</ol>
-      {diagrams[0] ? <ol>{diagrams[0].steps.map((st, i) => <li key={st.label}>{i + 1}. {st.explanation}</li>)}</ol> : null}
-      <Suspense fallback={<p role="status">Loading the lesson film…</p>}>
-        <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
-      </Suspense>
-      {/* Animated diagrams: scene flow, then the lifecycle/
-          workflow. Every diagram follows the narration sentence
-          it teaches. In flow, never sticky: a taller-than-screen
-          sticky wrapper stuck over every control below it and
-          taps landed on the diagram — narration, practice and
-          I-read-the-lesson were unreachable and the quiz could
-          never unlock by tap (blackbox 2026-12-31). */}
-      <div style={{ display: "grid", gap: 12, margin: "12px 0" }}>
-        {diagrams.map((d) => (
-          <SoilDiagram key={d.id} data={d} reduced={reduced} plateSrc={plateSrc}
-            activeStep={diagramStepForSentence(currentSentence, d)} />
-        ))}
+      {/* Narration first: Play and the story sit near the top, so
+          only these four controls stand above the story. */}
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} aria-label="Narration controls">
+        <button type="button" style={btn}
+          aria-label={state === "playing" ? "Pause narration" : "Play narration"}
+          onClick={toggleNarration}>
+          {state === "playing" ? "⏸ Pause" : savedAt && state !== "ended" ? "▶ Resume" : "▶ Play"}
+        </button>
+        <button type="button" style={btn} aria-label="Back 10 seconds"
+          onClick={() => { if (manifest) getRecorded(manifest).rewind(); else getNarration().seek(Math.max(0, sentence - 1)); }}>
+          ⏪ 10s
+        </button>
+        <button type="button" style={btn} aria-label="Fast-forward 10 seconds"
+          onClick={() => { if (manifest) getRecorded(manifest).fastForward(); else getNarration().seek(sentence + 1); }}>
+          ⏩ 10s
+        </button>
+        <button type="button" style={btn} aria-label="Stop narration" onClick={stopNarration}>⏹ Stop</button>
       </div>
+      {currentSentence ? (
+        <p aria-label="Narration captions" style={{ fontSize: 18, fontWeight: 600 }}>
+          {currentSentence}
+        </p>
+      ) : null}
+      {savedAt && state !== "playing" && state !== "ended" ? (
+        <p role="status">Saved on this device at {Math.floor(savedAt / 60)}:
+          {String(Math.floor(savedAt % 60)).padStart(2, "0")} — Play resumes there.</p>
+      ) : null}
+      <p aria-live="polite">{state === "unavailable" ? "No on-device voice is available here, so please read along — the words are all yours." : state === "waiting" ? "Finding a voice on this device…" : state === "playing" ? "Listening…" : state === "paused" ? "Paused." : ""}</p>
       <details open={readMoreOpen} onToggle={(e) => setReadMoreOpen((e.target as HTMLDetailsElement).open)}>
-        <summary style={{ minHeight: 44, display: "flex", alignItems: "center", cursor: "pointer", fontWeight: 800 }}>
+        <summary style={summaryStyle}>
           Read more — the full story in short sections
         </summary>
       {paragraphs.map((paragraph, pIndex) => {
@@ -242,48 +292,74 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
         );
       })}
       </details>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} aria-label="Narration controls">
-        <button type="button" style={btn}
-          aria-label={state === "playing" ? "Pause narration" : "Play narration"}
-          onClick={toggleNarration}>
-          {state === "playing" ? "⏸ Pause" : savedAt && state !== "ended" ? "▶ Resume" : "▶ Play"}
-        </button>
-        <button type="button" style={btn} aria-label="Back 10 seconds"
-          onClick={() => { if (manifest) getRecorded(manifest).rewind(); else getNarration().seek(Math.max(0, sentence - 1)); }}>
-          ⏪ 10s
-        </button>
-        <button type="button" style={btn} aria-label="Fast-forward 10 seconds"
-          onClick={() => { if (manifest) getRecorded(manifest).fastForward(); else getNarration().seek(sentence + 1); }}>
-          ⏩ 10s
-        </button>
-        <button type="button" style={btn} aria-label="Stop narration" onClick={stopNarration}>⏹ Stop</button>
-      </div>
-      {currentSentence ? (
-        <p aria-label="Narration captions" style={{ fontSize: 18, fontWeight: 600 }}>
-          {currentSentence}
-        </p>
-      ) : null}
-      {savedAt && state !== "playing" && state !== "ended" ? (
-        <p role="status">Saved on this device at {Math.floor(savedAt / 60)}:
-          {String(Math.floor(savedAt % 60)).padStart(2, "0")} — Play resumes there.</p>
-      ) : null}
-      <p aria-live="polite">{state === "unavailable" ? "No on-device voice is available here, so please read along — the words are all yours." : state === "waiting" ? "Finding a voice on this device…" : state === "playing" ? "Listening…" : state === "paused" ? "Paused." : ""}</p>
-      <h4>Words to know</h4>
-      <ul>{lesson.vocabulary.map((v) => <li key={v.term}><strong>{v.term}</strong> — {v.plain}</li>)}</ul>
-      <h4>Try it with hints</h4>
-      <p>{lesson.guidedPractice.prompt}</p>
-      <p>Hint: {lesson.guidedPractice.hint}</p>
-      <details onToggle={(e) => setPracticeRevealed((e.target as HTMLDetailsElement).open)}>
-        <summary style={{ minHeight: 44 }}>Show the answer</summary><p>{lesson.guidedPractice.answer}</p>
+      <h4>⚡ Quick take — the short version</h4>
+      <ol>{lesson.shortTake.map((line, i) => <li key={line}>{i + 1}. {line}</li>)}</ol>
+      <h4>What this lesson covers</h4>
+      <ol>{lesson.covers.map((c, i) => <li key={c.concept}>{i + 1}. {c.label}</li>)}</ol>
+      <Suspense fallback={<p role="status">Loading the lesson film…</p>}>
+        <SoilFilmPlayer topicId={lesson.topicId} reduced={reduced} />
+      </Suspense>
+      {/* Diagrams come after the story, collapsed until opened:
+          in flow, never sticky over the controls below them. */}
+      <details>
+        <summary style={summaryStyle}>🗺️ Diagrams — tap to open</summary>
+        <div style={{ display: "grid", gap: 12, margin: "12px 0" }}>
+          {diagrams.map((d) => (
+            <SoilDiagram key={d.id} data={d} reduced={reduced} plateSrc={plateSrc}
+              activeStep={diagramStepForSentence(currentSentence, d)} />
+          ))}
+        </div>
       </details>
+      <h4>{lesson.deepDive.title}</h4>
+      {lesson.deepDive.paragraphs.map((paragraph) => (
+        <p key={paragraph.slice(0, 32)} style={{ fontSize: 18, lineHeight: 1.6 }}>{paragraph}</p>
+      ))}
+      <details>
+        <summary style={summaryStyle}>🏆 Master note — the deeper read</summary>
+        <p style={{ fontSize: 18, lineHeight: 1.6 }}>{lesson.masterNote}</p>
+      </details>
+      <h4>Words to know</h4>
+      <ul>{[...lesson.vocabulary, ...lesson.moreWords].slice(0, 5).map((v) => <li key={v.term}><strong>{v.term}</strong> — {v.plain}</li>)}</ul>
+      {[...lesson.vocabulary, ...lesson.moreWords].length > 5 ? (
+        <details>
+          <summary style={summaryStyle}>More words</summary>
+          <ul>{[...lesson.vocabulary, ...lesson.moreWords].slice(5).map((v) => <li key={v.term}><strong>{v.term}</strong> — {v.plain}</li>)}</ul>
+        </details>
+      ) : null}
+      <h4>Try it — guided practice</h4>
+      <p>{lesson.guidedPractice.prompt}</p>
+      {progress.practiceDone ? (
+        <p role="status">✅ Practice done — answer: {lesson.guidedPractice.answer}. Start {entryLabel} puzzles when you are ready.</p>
+      ) : (
+        <>
+          {!progress.lessonDone ? (
+            <p role="status">Tap “I read the lesson” below first, then pick an answer here.</p>
+          ) : null}
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} role="group" aria-label="Guided practice choices">
+            {lesson.guidedPractice.choices.map((choice) => (
+              <button key={choice} type="button" disabled={!progress.lessonDone}
+                aria-pressed={picked === choice}
+                style={{ ...btn, ...(picked === choice
+                  ? practiceResult?.correct
+                    ? { background: "#bbf7d0", borderColor: "#166534" }
+                    : { background: "#fecaca", borderColor: "#991b1b" }
+                  : {}) }}
+                onClick={() => pickPractice(choice)}>
+                {choice}
+              </button>
+            ))}
+          </div>
+          {practiceResult ? (
+            <p role="status" aria-live="polite">{practiceResult.feedback}</p>
+          ) : null}
+          {practiceResult?.showHint ? <p>Hint: {lesson.guidedPractice.hint}</p> : null}
+          {practiceResult?.showAnswer ? <p>Answer: {lesson.guidedPractice.answer}</p> : null}
+        </>
+      )}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button type="button" style={btn} disabled={progress.lessonDone}
           onClick={() => save((latest) => completeLesson(latest, Date.now()))}>
           {progress.lessonDone ? "✅ Lesson done" : "✅ I read the lesson"}
-        </button>
-        <button type="button" style={btn} disabled={!progress.lessonDone || !practiceRevealed || progress.practiceDone}
-          onClick={() => save((latest) => completePractice(latest))}>
-          {progress.practiceDone ? "✅ Practice done" : `✅ Practice done — start ${entryLabel}`}
         </button>
         <button type="button" style={btn} onClick={closePanel}>
           {progress.lessonDone && progress.practiceDone ? "Back to questions" : "Close lesson (puzzle stays locked)"}
@@ -294,6 +370,7 @@ export function SoilLessonPanel({ topicId, reduced, band, onProgressChange }: {
         <p role="status">Saved on this device. Unlocked: {unlocked.join(", ") || "none yet"}.
           Answer {entryLabel} puzzles to earn the next tier{stamp ? `; stamp ${stamp}` : ""}.</p>
       ) : null}
+      {certificate}
       {notice ? <p role="status">This device would not save progress, so it is kept for this visit only.</p> : null}
     </section>
   );

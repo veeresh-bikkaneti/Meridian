@@ -18,11 +18,20 @@ export interface SoilLesson {
   covers: { concept: string; label: string }[];
   story: string;
   demo: string;
+  /** Plain-language quick version, three short sentences. */
+  shortTake: string[];
+  /** Lesson-only deeper reading (not narrated). */
+  deepDive: { title: string; paragraphs: string[] };
+  /** Master-level synthesis reading (not narrated). */
+  masterNote: string;
   /** Plain teach-first paragraphs: every tested fact, before quiz. */
   teach: string[];
+  /** Core vocabulary (kit schema caps this at three terms). */
   vocabulary: { term: string; plain: string }[];
+  /** Extra lesson-only glossary terms beyond the schema cap. */
+  moreWords: { term: string; plain: string }[];
   workedExample: string;
-  guidedPractice: { prompt: string; hint: string; answer: string };
+  guidedPractice: { prompt: string; hint: string; answer: string; choices: string[] };
   source: { agency: string; title: string; url: string };
 }
 

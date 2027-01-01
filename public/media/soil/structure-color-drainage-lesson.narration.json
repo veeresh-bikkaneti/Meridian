@@ -1,1273 +1,1273 @@
 {
- "voice": "af_heart",
- "accent": "us",
- "sampleRate": 24000,
- "contentHash": "23e53ac8b01cb535b0586991fee05aa1d27a7bad13e5575ccc2d3e5209df8d7e",
- "audio": "media/soil/structure-color-drainage-lesson.opus",
- "captions": "media/soil/structure-color-drainage-lesson.vtt",
- "duration": 98.975,
- "blocks": [
-  {
-   "text": "Two pits side by side: one bright and crumbly, one grey with rusty spots. Same rain, very different stories \u2014 colour is the witness.",
-   "sentences": [
+  "voice": "af_heart",
+  "accent": "us",
+  "sampleRate": 24000,
+  "contentHash": "a70872ff87e5ffaa75f87efdbd831f80f01d2691c4eb6b7c10b2e5707d0a1c18",
+  "audio": "media/soil/structure-color-drainage-lesson.opus",
+  "captions": "media/soil/structure-color-drainage-lesson.vtt",
+  "duration": 98.975,
+  "blocks": [
     {
-     "text": "Two pits side by side: one bright and crumbly, one grey with rusty spots.",
-     "start": 0.3,
-     "end": 5.325
+      "text": "Two pits side by side: one bright and crumbly, one gray with rusty spots. Same rain, very different stories \u2014 color is the witness.",
+      "sentences": [
+        {
+          "text": "Two pits side by side: one bright and crumbly, one gray with rusty spots.",
+          "start": 0.3,
+          "end": 5.325
+        },
+        {
+          "text": "Same rain, very different stories \u2014 color is the witness.",
+          "start": 6.1,
+          "end": 9.725
+        }
+      ],
+      "words": [
+        {
+          "text": "Two",
+          "start": 0.3,
+          "end": 0.475
+        },
+        {
+          "text": "pits",
+          "start": 0.475,
+          "end": 0.75
+        },
+        {
+          "text": "side",
+          "start": 0.75,
+          "end": 1.0
+        },
+        {
+          "text": "by",
+          "start": 1.0,
+          "end": 1.188
+        },
+        {
+          "text": "side:",
+          "start": 1.188,
+          "end": 1.95
+        },
+        {
+          "text": "one",
+          "start": 1.95,
+          "end": 2.175
+        },
+        {
+          "text": "bright",
+          "start": 2.175,
+          "end": 2.513
+        },
+        {
+          "text": "and",
+          "start": 2.513,
+          "end": 2.625
+        },
+        {
+          "text": "crumbly,",
+          "start": 2.625,
+          "end": 3.3
+        },
+        {
+          "text": "one",
+          "start": 3.3,
+          "end": 3.525
+        },
+        {
+          "text": "gray",
+          "start": 3.525,
+          "end": 3.85
+        },
+        {
+          "text": "with",
+          "start": 3.85,
+          "end": 4.025
+        },
+        {
+          "text": "rusty",
+          "start": 4.025,
+          "end": 4.425
+        },
+        {
+          "text": "spots.",
+          "start": 4.425,
+          "end": 5.325
+        },
+        {
+          "text": "Same",
+          "start": 6.1,
+          "end": 6.4
+        },
+        {
+          "text": "rain,",
+          "start": 6.4,
+          "end": 6.9
+        },
+        {
+          "text": "very",
+          "start": 6.9,
+          "end": 7.2
+        },
+        {
+          "text": "different",
+          "start": 7.2,
+          "end": 7.5
+        },
+        {
+          "text": "stories",
+          "start": 7.5,
+          "end": 8.163
+        },
+        {
+          "text": "\u2014",
+          "start": 8.163,
+          "end": 8.25
+        },
+        {
+          "text": "color",
+          "start": 8.25,
+          "end": 8.6
+        },
+        {
+          "text": "is",
+          "start": 8.6,
+          "end": 8.737
+        },
+        {
+          "text": "the",
+          "start": 8.737,
+          "end": 8.825
+        },
+        {
+          "text": "witness.",
+          "start": 8.825,
+          "end": 9.725
+        }
+      ]
     },
     {
-     "text": "Same rain, very different stories \u2014 colour is the witness.",
-     "start": 6.1,
-     "end": 9.725
+      "text": "Match a moist clod to a color chart, read hue value chroma aloud, then pour water and time how fast each pit drinks.",
+      "sentences": [
+        {
+          "text": "Match a moist clod to a color chart, read hue value chroma aloud, then pour water and time how fast each pit drinks.",
+          "start": 10.85,
+          "end": 18.4
+        }
+      ],
+      "words": [
+        {
+          "text": "Match",
+          "start": 10.85,
+          "end": 11.138
+        },
+        {
+          "text": "a",
+          "start": 11.138,
+          "end": 11.2
+        },
+        {
+          "text": "moist",
+          "start": 11.2,
+          "end": 11.488
+        },
+        {
+          "text": "clod",
+          "start": 11.488,
+          "end": 11.825
+        },
+        {
+          "text": "to",
+          "start": 11.825,
+          "end": 11.912
+        },
+        {
+          "text": "a",
+          "start": 11.912,
+          "end": 11.975
+        },
+        {
+          "text": "color",
+          "start": 11.975,
+          "end": 12.337
+        },
+        {
+          "text": "chart,",
+          "start": 12.337,
+          "end": 13.038
+        },
+        {
+          "text": "read",
+          "start": 13.038,
+          "end": 13.25
+        },
+        {
+          "text": "hue",
+          "start": 13.25,
+          "end": 13.475
+        },
+        {
+          "text": "value",
+          "start": 13.475,
+          "end": 13.85
+        },
+        {
+          "text": "chroma",
+          "start": 13.85,
+          "end": 14.2
+        },
+        {
+          "text": "aloud,",
+          "start": 14.2,
+          "end": 15.1
+        },
+        {
+          "text": "then",
+          "start": 15.1,
+          "end": 15.312
+        },
+        {
+          "text": "pour",
+          "start": 15.312,
+          "end": 15.587
+        },
+        {
+          "text": "water",
+          "start": 15.587,
+          "end": 15.975
+        },
+        {
+          "text": "and",
+          "start": 15.975,
+          "end": 16.113
+        },
+        {
+          "text": "time",
+          "start": 16.113,
+          "end": 16.525
+        },
+        {
+          "text": "how",
+          "start": 16.525,
+          "end": 16.713
+        },
+        {
+          "text": "fast",
+          "start": 16.713,
+          "end": 17.125
+        },
+        {
+          "text": "each",
+          "start": 17.125,
+          "end": 17.35
+        },
+        {
+          "text": "pit",
+          "start": 17.35,
+          "end": 17.55
+        },
+        {
+          "text": "drinks.",
+          "start": 17.55,
+          "end": 18.4
+        }
+      ]
+    },
+    {
+      "text": "Structure is how soil bits clump. Soft round crumbs are granular structure and let roots and water move easily. Blocks and flat plates are other shapes. Compaction crushes the pores between crumbs, so water and roots move poorly.",
+      "sentences": [
+        {
+          "text": "Structure is how soil bits clump.",
+          "start": 19.5,
+          "end": 21.625
+        },
+        {
+          "text": "Soft round crumbs are granular structure and let roots and water move easily.",
+          "start": 22.4,
+          "end": 27.55
+        },
+        {
+          "text": "Blocks and flat plates are other shapes.",
+          "start": 28.3,
+          "end": 30.65
+        },
+        {
+          "text": "Compaction crushes the pores between crumbs, so water and roots move poorly.",
+          "start": 31.375,
+          "end": 36.275
+        }
+      ],
+      "words": [
+        {
+          "text": "Structure",
+          "start": 19.5,
+          "end": 19.975
+        },
+        {
+          "text": "is",
+          "start": 19.975,
+          "end": 20.1
+        },
+        {
+          "text": "how",
+          "start": 20.1,
+          "end": 20.3
+        },
+        {
+          "text": "soil",
+          "start": 20.3,
+          "end": 20.6
+        },
+        {
+          "text": "bits",
+          "start": 20.6,
+          "end": 20.875
+        },
+        {
+          "text": "clump.",
+          "start": 20.875,
+          "end": 21.625
+        },
+        {
+          "text": "Soft",
+          "start": 22.4,
+          "end": 22.75
+        },
+        {
+          "text": "round",
+          "start": 22.75,
+          "end": 23.025
+        },
+        {
+          "text": "crumbs",
+          "start": 23.025,
+          "end": 23.425
+        },
+        {
+          "text": "are",
+          "start": 23.425,
+          "end": 23.587
+        },
+        {
+          "text": "granular",
+          "start": 23.587,
+          "end": 24.15
+        },
+        {
+          "text": "structure",
+          "start": 24.15,
+          "end": 25.062
+        },
+        {
+          "text": "and",
+          "start": 25.062,
+          "end": 25.225
+        },
+        {
+          "text": "let",
+          "start": 25.225,
+          "end": 25.463
+        },
+        {
+          "text": "roots",
+          "start": 25.463,
+          "end": 25.825
+        },
+        {
+          "text": "and",
+          "start": 25.825,
+          "end": 25.95
+        },
+        {
+          "text": "water",
+          "start": 25.95,
+          "end": 26.325
+        },
+        {
+          "text": "move",
+          "start": 26.325,
+          "end": 26.612
+        },
+        {
+          "text": "easily.",
+          "start": 26.612,
+          "end": 27.55
+        },
+        {
+          "text": "Blocks",
+          "start": 28.3,
+          "end": 28.675
+        },
+        {
+          "text": "and",
+          "start": 28.675,
+          "end": 28.8
+        },
+        {
+          "text": "flat",
+          "start": 28.8,
+          "end": 29.075
+        },
+        {
+          "text": "plates",
+          "start": 29.075,
+          "end": 29.45
+        },
+        {
+          "text": "are",
+          "start": 29.45,
+          "end": 29.55
+        },
+        {
+          "text": "other",
+          "start": 29.55,
+          "end": 29.837
+        },
+        {
+          "text": "shapes.",
+          "start": 29.837,
+          "end": 30.65
+        },
+        {
+          "text": "Compaction",
+          "start": 31.375,
+          "end": 32.025
+        },
+        {
+          "text": "crushes",
+          "start": 32.025,
+          "end": 32.437
+        },
+        {
+          "text": "the",
+          "start": 32.437,
+          "end": 32.525
+        },
+        {
+          "text": "pores",
+          "start": 32.525,
+          "end": 32.9
+        },
+        {
+          "text": "between",
+          "start": 32.9,
+          "end": 33.25
+        },
+        {
+          "text": "crumbs,",
+          "start": 33.25,
+          "end": 34.113
+        },
+        {
+          "text": "so",
+          "start": 34.113,
+          "end": 34.312
+        },
+        {
+          "text": "water",
+          "start": 34.312,
+          "end": 34.7
+        },
+        {
+          "text": "and",
+          "start": 34.7,
+          "end": 34.825
+        },
+        {
+          "text": "roots",
+          "start": 34.825,
+          "end": 35.15
+        },
+        {
+          "text": "move",
+          "start": 35.15,
+          "end": 35.375
+        },
+        {
+          "text": "poorly.",
+          "start": 35.375,
+          "end": 36.275
+        }
+      ]
+    },
+    {
+      "text": "Munsell color codes read hue, value, chroma: hue is the color family, value is how dark or light, chroma is how strong the color is. Very dark topsoil usually signals plenty of decayed plant material. Gray colors deep down mean the soil stays wet and short of air for long spells. Rusty mottles in a gray layer mean the water level rises and falls there during the year.",
+      "sentences": [
+        {
+          "text": "Munsell color codes read hue, value, chroma: hue is the color family, value is how dark or light, chroma is how strong the color is.",
+          "start": 37.4,
+          "end": 46.2
+        },
+        {
+          "text": "Very dark topsoil usually signals plenty of decayed plant material.",
+          "start": 46.975,
+          "end": 51.65
+        },
+        {
+          "text": "Gray colors deep down mean the soil stays wet and short of air for long spells.",
+          "start": 52.4,
+          "end": 57.15
+        },
+        {
+          "text": "Rusty mottles in a gray layer mean the water level rises and falls there during the year.",
+          "start": 57.925,
+          "end": 63.575
+        }
+      ],
+      "words": [
+        {
+          "text": "Munsell",
+          "start": 37.4,
+          "end": 37.8
+        },
+        {
+          "text": "color",
+          "start": 37.8,
+          "end": 38.125
+        },
+        {
+          "text": "codes",
+          "start": 38.125,
+          "end": 38.5
+        },
+        {
+          "text": "read",
+          "start": 38.5,
+          "end": 38.725
+        },
+        {
+          "text": "hue,",
+          "start": 38.725,
+          "end": 39.075
+        },
+        {
+          "text": "value,",
+          "start": 39.075,
+          "end": 39.55
+        },
+        {
+          "text": "chroma:",
+          "start": 39.55,
+          "end": 40.562
+        },
+        {
+          "text": "hue",
+          "start": 40.562,
+          "end": 40.8
+        },
+        {
+          "text": "is",
+          "start": 40.8,
+          "end": 40.937
+        },
+        {
+          "text": "the",
+          "start": 40.937,
+          "end": 41.025
+        },
+        {
+          "text": "color",
+          "start": 41.025,
+          "end": 41.375
+        },
+        {
+          "text": "family,",
+          "start": 41.375,
+          "end": 42.062
+        },
+        {
+          "text": "value",
+          "start": 42.062,
+          "end": 42.475
+        },
+        {
+          "text": "is",
+          "start": 42.475,
+          "end": 42.6
+        },
+        {
+          "text": "how",
+          "start": 42.6,
+          "end": 42.788
+        },
+        {
+          "text": "dark",
+          "start": 42.788,
+          "end": 43.15
+        },
+        {
+          "text": "or",
+          "start": 43.15,
+          "end": 43.3
+        },
+        {
+          "text": "light,",
+          "start": 43.3,
+          "end": 43.963
+        },
+        {
+          "text": "chroma",
+          "start": 43.963,
+          "end": 44.35
+        },
+        {
+          "text": "is",
+          "start": 44.35,
+          "end": 44.475
+        },
+        {
+          "text": "how",
+          "start": 44.475,
+          "end": 44.663
+        },
+        {
+          "text": "strong",
+          "start": 44.663,
+          "end": 45.013
+        },
+        {
+          "text": "the",
+          "start": 45.013,
+          "end": 45.1
+        },
+        {
+          "text": "color",
+          "start": 45.1,
+          "end": 45.462
+        },
+        {
+          "text": "is.",
+          "start": 45.462,
+          "end": 46.2
+        },
+        {
+          "text": "Very",
+          "start": 46.975,
+          "end": 47.275
+        },
+        {
+          "text": "dark",
+          "start": 47.275,
+          "end": 47.575
+        },
+        {
+          "text": "topsoil",
+          "start": 47.575,
+          "end": 48.475
+        },
+        {
+          "text": "usually",
+          "start": 48.475,
+          "end": 49.025
+        },
+        {
+          "text": "signals",
+          "start": 49.025,
+          "end": 49.487
+        },
+        {
+          "text": "plenty",
+          "start": 49.487,
+          "end": 49.925
+        },
+        {
+          "text": "of",
+          "start": 49.925,
+          "end": 50.025
+        },
+        {
+          "text": "decayed",
+          "start": 50.025,
+          "end": 50.425
+        },
+        {
+          "text": "plant",
+          "start": 50.425,
+          "end": 50.663
+        },
+        {
+          "text": "material.",
+          "start": 50.663,
+          "end": 51.65
+        },
+        {
+          "text": "Gray",
+          "start": 52.4,
+          "end": 52.65
+        },
+        {
+          "text": "colors",
+          "start": 52.65,
+          "end": 53.088
+        },
+        {
+          "text": "deep",
+          "start": 53.088,
+          "end": 53.325
+        },
+        {
+          "text": "down",
+          "start": 53.325,
+          "end": 53.562
+        },
+        {
+          "text": "mean",
+          "start": 53.562,
+          "end": 53.737
+        },
+        {
+          "text": "the",
+          "start": 53.737,
+          "end": 53.838
+        },
+        {
+          "text": "soil",
+          "start": 53.838,
+          "end": 54.15
+        },
+        {
+          "text": "stays",
+          "start": 54.15,
+          "end": 54.513
+        },
+        {
+          "text": "wet",
+          "start": 54.513,
+          "end": 55.1
+        },
+        {
+          "text": "and",
+          "start": 55.1,
+          "end": 55.263
+        },
+        {
+          "text": "short",
+          "start": 55.263,
+          "end": 55.462
+        },
+        {
+          "text": "of",
+          "start": 55.462,
+          "end": 55.55
+        },
+        {
+          "text": "air",
+          "start": 55.55,
+          "end": 55.8
+        },
+        {
+          "text": "for",
+          "start": 55.8,
+          "end": 55.95
+        },
+        {
+          "text": "long",
+          "start": 55.95,
+          "end": 56.25
+        },
+        {
+          "text": "spells.",
+          "start": 56.25,
+          "end": 57.15
+        },
+        {
+          "text": "Rusty",
+          "start": 57.925,
+          "end": 58.325
+        },
+        {
+          "text": "mottles",
+          "start": 58.325,
+          "end": 58.8
+        },
+        {
+          "text": "in",
+          "start": 58.8,
+          "end": 58.888
+        },
+        {
+          "text": "a",
+          "start": 58.888,
+          "end": 58.963
+        },
+        {
+          "text": "gray",
+          "start": 58.963,
+          "end": 59.275
+        },
+        {
+          "text": "layer",
+          "start": 59.275,
+          "end": 60.038
+        },
+        {
+          "text": "mean",
+          "start": 60.038,
+          "end": 60.288
+        },
+        {
+          "text": "the",
+          "start": 60.288,
+          "end": 60.412
+        },
+        {
+          "text": "water",
+          "start": 60.412,
+          "end": 60.75
+        },
+        {
+          "text": "level",
+          "start": 60.75,
+          "end": 61.075
+        },
+        {
+          "text": "rises",
+          "start": 61.075,
+          "end": 61.712
+        },
+        {
+          "text": "and",
+          "start": 61.712,
+          "end": 61.863
+        },
+        {
+          "text": "falls",
+          "start": 61.863,
+          "end": 62.225
+        },
+        {
+          "text": "there",
+          "start": 62.225,
+          "end": 62.45
+        },
+        {
+          "text": "during",
+          "start": 62.45,
+          "end": 62.688
+        },
+        {
+          "text": "the",
+          "start": 62.688,
+          "end": 62.775
+        },
+        {
+          "text": "year.",
+          "start": 62.775,
+          "end": 63.575
+        }
+      ]
+    },
+    {
+      "text": "Drainage class says how wet soil stays naturally, from poorly drained (wettest) through moderately well drained to excessively drained (driest). Permeability is how fast water moves through: clay layers have low permeability and let water through slowly; sandy layers let it rush. Shallow gray, rusty mottles, and seeping water together call for somewhat poorly to poorly drained.",
+      "sentences": [
+        {
+          "text": "Drainage class says how wet soil stays naturally, from poorly drained (wettest) through moderately well drained to excessively drained (driest).",
+          "start": 64.675,
+          "end": 73.525
+        },
+        {
+          "text": "Permeability is how fast water moves through: clay layers have low permeability and let water through slowly; sandy layers let it rush.",
+          "start": 74.25,
+          "end": 83.325
+        },
+        {
+          "text": "Shallow gray, rusty mottles, and seeping water together call for somewhat poorly to poorly drained.",
+          "start": 84.1,
+          "end": 90.425
+        }
+      ],
+      "words": [
+        {
+          "text": "Drainage",
+          "start": 64.675,
+          "end": 65.05
+        },
+        {
+          "text": "class",
+          "start": 65.05,
+          "end": 65.4
+        },
+        {
+          "text": "says",
+          "start": 65.4,
+          "end": 65.625
+        },
+        {
+          "text": "how",
+          "start": 65.625,
+          "end": 65.813
+        },
+        {
+          "text": "wet",
+          "start": 65.813,
+          "end": 66.063
+        },
+        {
+          "text": "soil",
+          "start": 66.063,
+          "end": 66.4
+        },
+        {
+          "text": "stays",
+          "start": 66.4,
+          "end": 66.775
+        },
+        {
+          "text": "naturally,",
+          "start": 66.775,
+          "end": 67.65
+        },
+        {
+          "text": "from",
+          "start": 67.65,
+          "end": 67.85
+        },
+        {
+          "text": "poorly",
+          "start": 67.85,
+          "end": 68.225
+        },
+        {
+          "text": "drained",
+          "start": 68.225,
+          "end": 68.737
+        },
+        {
+          "text": "(wettest)",
+          "start": 68.737,
+          "end": 69.588
+        },
+        {
+          "text": "through",
+          "start": 69.588,
+          "end": 69.838
+        },
+        {
+          "text": "moderately",
+          "start": 69.838,
+          "end": 70.375
+        },
+        {
+          "text": "well",
+          "start": 70.375,
+          "end": 70.6
+        },
+        {
+          "text": "drained",
+          "start": 70.6,
+          "end": 71.162
+        },
+        {
+          "text": "to",
+          "start": 71.162,
+          "end": 71.325
+        },
+        {
+          "text": "excessively",
+          "start": 71.325,
+          "end": 71.925
+        },
+        {
+          "text": "drained",
+          "start": 71.925,
+          "end": 72.463
+        },
+        {
+          "text": "(driest).",
+          "start": 72.463,
+          "end": 73.525
+        },
+        {
+          "text": "Permeability",
+          "start": 74.25,
+          "end": 75.062
+        },
+        {
+          "text": "is",
+          "start": 75.062,
+          "end": 75.2
+        },
+        {
+          "text": "how",
+          "start": 75.2,
+          "end": 75.4
+        },
+        {
+          "text": "fast",
+          "start": 75.4,
+          "end": 75.825
+        },
+        {
+          "text": "water",
+          "start": 75.825,
+          "end": 76.175
+        },
+        {
+          "text": "moves",
+          "start": 76.175,
+          "end": 76.475
+        },
+        {
+          "text": "through:",
+          "start": 76.475,
+          "end": 77.337
+        },
+        {
+          "text": "clay",
+          "start": 77.337,
+          "end": 77.625
+        },
+        {
+          "text": "layers",
+          "start": 77.625,
+          "end": 78.075
+        },
+        {
+          "text": "have",
+          "start": 78.075,
+          "end": 78.275
+        },
+        {
+          "text": "low",
+          "start": 78.275,
+          "end": 78.525
+        },
+        {
+          "text": "permeability",
+          "start": 78.525,
+          "end": 79.475
+        },
+        {
+          "text": "and",
+          "start": 79.475,
+          "end": 79.625
+        },
+        {
+          "text": "let",
+          "start": 79.625,
+          "end": 79.85
+        },
+        {
+          "text": "water",
+          "start": 79.85,
+          "end": 80.225
+        },
+        {
+          "text": "through",
+          "start": 80.225,
+          "end": 80.438
+        },
+        {
+          "text": "slowly;",
+          "start": 80.438,
+          "end": 81.4
+        },
+        {
+          "text": "sandy",
+          "start": 81.4,
+          "end": 81.8
+        },
+        {
+          "text": "layers",
+          "start": 81.8,
+          "end": 82.25
+        },
+        {
+          "text": "let",
+          "start": 82.25,
+          "end": 82.387
+        },
+        {
+          "text": "it",
+          "start": 82.387,
+          "end": 82.475
+        },
+        {
+          "text": "rush.",
+          "start": 82.475,
+          "end": 83.325
+        },
+        {
+          "text": "Shallow",
+          "start": 84.1,
+          "end": 84.45
+        },
+        {
+          "text": "gray,",
+          "start": 84.45,
+          "end": 85.037
+        },
+        {
+          "text": "rusty",
+          "start": 85.037,
+          "end": 85.45
+        },
+        {
+          "text": "mottles,",
+          "start": 85.45,
+          "end": 86.15
+        },
+        {
+          "text": "and",
+          "start": 86.15,
+          "end": 86.288
+        },
+        {
+          "text": "seeping",
+          "start": 86.288,
+          "end": 86.7
+        },
+        {
+          "text": "water",
+          "start": 86.7,
+          "end": 87.025
+        },
+        {
+          "text": "together",
+          "start": 87.025,
+          "end": 87.675
+        },
+        {
+          "text": "call",
+          "start": 87.675,
+          "end": 88.0
+        },
+        {
+          "text": "for",
+          "start": 88.0,
+          "end": 88.163
+        },
+        {
+          "text": "somewhat",
+          "start": 88.163,
+          "end": 88.6
+        },
+        {
+          "text": "poorly",
+          "start": 88.6,
+          "end": 89.025
+        },
+        {
+          "text": "to",
+          "start": 89.025,
+          "end": 89.15
+        },
+        {
+          "text": "poorly",
+          "start": 89.15,
+          "end": 89.525
+        },
+        {
+          "text": "drained.",
+          "start": 89.525,
+          "end": 90.425
+        }
+      ]
+    },
+    {
+      "text": "Worked example: in a code like 5YR 4/6, the middle number tells lightness and the last tells color strength.",
+      "sentences": [
+        {
+          "text": "Worked example: in a code like 5YR 4/6, the middle number tells lightness and the last tells color strength.",
+          "start": 91.525,
+          "end": 98.875
+        }
+      ],
+      "words": [
+        {
+          "text": "Worked",
+          "start": 91.525,
+          "end": 91.762
+        },
+        {
+          "text": "example:",
+          "start": 91.762,
+          "end": 92.7
+        },
+        {
+          "text": "in",
+          "start": 92.7,
+          "end": 92.787
+        },
+        {
+          "text": "a",
+          "start": 92.787,
+          "end": 92.888
+        },
+        {
+          "text": "code",
+          "start": 92.888,
+          "end": 93.3
+        },
+        {
+          "text": "like",
+          "start": 93.3,
+          "end": 93.537
+        },
+        {
+          "text": "5YR",
+          "start": 93.537,
+          "end": 94.312
+        },
+        {
+          "text": "4/6,",
+          "start": 94.312,
+          "end": 95.25
+        },
+        {
+          "text": "the",
+          "start": 95.25,
+          "end": 95.375
+        },
+        {
+          "text": "middle",
+          "start": 95.375,
+          "end": 95.575
+        },
+        {
+          "text": "number",
+          "start": 95.575,
+          "end": 95.85
+        },
+        {
+          "text": "tells",
+          "start": 95.85,
+          "end": 96.15
+        },
+        {
+          "text": "lightness",
+          "start": 96.15,
+          "end": 96.762
+        },
+        {
+          "text": "and",
+          "start": 96.762,
+          "end": 96.887
+        },
+        {
+          "text": "the",
+          "start": 96.887,
+          "end": 96.975
+        },
+        {
+          "text": "last",
+          "start": 96.975,
+          "end": 97.35
+        },
+        {
+          "text": "tells",
+          "start": 97.35,
+          "end": 97.663
+        },
+        {
+          "text": "color",
+          "start": 97.663,
+          "end": 98.025
+        },
+        {
+          "text": "strength.",
+          "start": 98.025,
+          "end": 98.875
+        }
+      ]
     }
-   ],
-   "words": [
-    {
-     "text": "Two",
-     "start": 0.3,
-     "end": 0.475
-    },
-    {
-     "text": "pits",
-     "start": 0.475,
-     "end": 0.75
-    },
-    {
-     "text": "side",
-     "start": 0.75,
-     "end": 1.0
-    },
-    {
-     "text": "by",
-     "start": 1.0,
-     "end": 1.188
-    },
-    {
-     "text": "side:",
-     "start": 1.188,
-     "end": 1.95
-    },
-    {
-     "text": "one",
-     "start": 1.95,
-     "end": 2.175
-    },
-    {
-     "text": "bright",
-     "start": 2.175,
-     "end": 2.513
-    },
-    {
-     "text": "and",
-     "start": 2.513,
-     "end": 2.625
-    },
-    {
-     "text": "crumbly,",
-     "start": 2.625,
-     "end": 3.3
-    },
-    {
-     "text": "one",
-     "start": 3.3,
-     "end": 3.525
-    },
-    {
-     "text": "grey",
-     "start": 3.525,
-     "end": 3.85
-    },
-    {
-     "text": "with",
-     "start": 3.85,
-     "end": 4.025
-    },
-    {
-     "text": "rusty",
-     "start": 4.025,
-     "end": 4.425
-    },
-    {
-     "text": "spots.",
-     "start": 4.425,
-     "end": 5.325
-    },
-    {
-     "text": "Same",
-     "start": 6.1,
-     "end": 6.4
-    },
-    {
-     "text": "rain,",
-     "start": 6.4,
-     "end": 6.9
-    },
-    {
-     "text": "very",
-     "start": 6.9,
-     "end": 7.2
-    },
-    {
-     "text": "different",
-     "start": 7.2,
-     "end": 7.5
-    },
-    {
-     "text": "stories",
-     "start": 7.5,
-     "end": 8.163
-    },
-    {
-     "text": "\u2014",
-     "start": 8.163,
-     "end": 8.25
-    },
-    {
-     "text": "colour",
-     "start": 8.25,
-     "end": 8.6
-    },
-    {
-     "text": "is",
-     "start": 8.6,
-     "end": 8.737
-    },
-    {
-     "text": "the",
-     "start": 8.737,
-     "end": 8.825
-    },
-    {
-     "text": "witness.",
-     "start": 8.825,
-     "end": 9.725
-    }
-   ]
-  },
-  {
-   "text": "Match a moist clod to a colour chart, read hue value chroma aloud, then pour water and time how fast each pit drinks.",
-   "sentences": [
-    {
-     "text": "Match a moist clod to a colour chart, read hue value chroma aloud, then pour water and time how fast each pit drinks.",
-     "start": 10.85,
-     "end": 18.4
-    }
-   ],
-   "words": [
-    {
-     "text": "Match",
-     "start": 10.85,
-     "end": 11.138
-    },
-    {
-     "text": "a",
-     "start": 11.138,
-     "end": 11.2
-    },
-    {
-     "text": "moist",
-     "start": 11.2,
-     "end": 11.488
-    },
-    {
-     "text": "clod",
-     "start": 11.488,
-     "end": 11.825
-    },
-    {
-     "text": "to",
-     "start": 11.825,
-     "end": 11.912
-    },
-    {
-     "text": "a",
-     "start": 11.912,
-     "end": 11.975
-    },
-    {
-     "text": "colour",
-     "start": 11.975,
-     "end": 12.337
-    },
-    {
-     "text": "chart,",
-     "start": 12.337,
-     "end": 13.038
-    },
-    {
-     "text": "read",
-     "start": 13.038,
-     "end": 13.25
-    },
-    {
-     "text": "hue",
-     "start": 13.25,
-     "end": 13.475
-    },
-    {
-     "text": "value",
-     "start": 13.475,
-     "end": 13.85
-    },
-    {
-     "text": "chroma",
-     "start": 13.85,
-     "end": 14.2
-    },
-    {
-     "text": "aloud,",
-     "start": 14.2,
-     "end": 15.1
-    },
-    {
-     "text": "then",
-     "start": 15.1,
-     "end": 15.312
-    },
-    {
-     "text": "pour",
-     "start": 15.312,
-     "end": 15.587
-    },
-    {
-     "text": "water",
-     "start": 15.587,
-     "end": 15.975
-    },
-    {
-     "text": "and",
-     "start": 15.975,
-     "end": 16.113
-    },
-    {
-     "text": "time",
-     "start": 16.113,
-     "end": 16.525
-    },
-    {
-     "text": "how",
-     "start": 16.525,
-     "end": 16.713
-    },
-    {
-     "text": "fast",
-     "start": 16.713,
-     "end": 17.125
-    },
-    {
-     "text": "each",
-     "start": 17.125,
-     "end": 17.35
-    },
-    {
-     "text": "pit",
-     "start": 17.35,
-     "end": 17.55
-    },
-    {
-     "text": "drinks.",
-     "start": 17.55,
-     "end": 18.4
-    }
-   ]
-  },
-  {
-   "text": "Structure is how soil bits clump. Soft round crumbs are granular structure and let roots and water move easily. Blocks and flat plates are other shapes. Compaction crushes the pores between crumbs, so water and roots move poorly.",
-   "sentences": [
-    {
-     "text": "Structure is how soil bits clump.",
-     "start": 19.5,
-     "end": 21.625
-    },
-    {
-     "text": "Soft round crumbs are granular structure and let roots and water move easily.",
-     "start": 22.4,
-     "end": 27.55
-    },
-    {
-     "text": "Blocks and flat plates are other shapes.",
-     "start": 28.3,
-     "end": 30.65
-    },
-    {
-     "text": "Compaction crushes the pores between crumbs, so water and roots move poorly.",
-     "start": 31.375,
-     "end": 36.275
-    }
-   ],
-   "words": [
-    {
-     "text": "Structure",
-     "start": 19.5,
-     "end": 19.975
-    },
-    {
-     "text": "is",
-     "start": 19.975,
-     "end": 20.1
-    },
-    {
-     "text": "how",
-     "start": 20.1,
-     "end": 20.3
-    },
-    {
-     "text": "soil",
-     "start": 20.3,
-     "end": 20.6
-    },
-    {
-     "text": "bits",
-     "start": 20.6,
-     "end": 20.875
-    },
-    {
-     "text": "clump.",
-     "start": 20.875,
-     "end": 21.625
-    },
-    {
-     "text": "Soft",
-     "start": 22.4,
-     "end": 22.75
-    },
-    {
-     "text": "round",
-     "start": 22.75,
-     "end": 23.025
-    },
-    {
-     "text": "crumbs",
-     "start": 23.025,
-     "end": 23.425
-    },
-    {
-     "text": "are",
-     "start": 23.425,
-     "end": 23.587
-    },
-    {
-     "text": "granular",
-     "start": 23.587,
-     "end": 24.15
-    },
-    {
-     "text": "structure",
-     "start": 24.15,
-     "end": 25.062
-    },
-    {
-     "text": "and",
-     "start": 25.062,
-     "end": 25.225
-    },
-    {
-     "text": "let",
-     "start": 25.225,
-     "end": 25.463
-    },
-    {
-     "text": "roots",
-     "start": 25.463,
-     "end": 25.825
-    },
-    {
-     "text": "and",
-     "start": 25.825,
-     "end": 25.95
-    },
-    {
-     "text": "water",
-     "start": 25.95,
-     "end": 26.325
-    },
-    {
-     "text": "move",
-     "start": 26.325,
-     "end": 26.612
-    },
-    {
-     "text": "easily.",
-     "start": 26.612,
-     "end": 27.55
-    },
-    {
-     "text": "Blocks",
-     "start": 28.3,
-     "end": 28.675
-    },
-    {
-     "text": "and",
-     "start": 28.675,
-     "end": 28.8
-    },
-    {
-     "text": "flat",
-     "start": 28.8,
-     "end": 29.075
-    },
-    {
-     "text": "plates",
-     "start": 29.075,
-     "end": 29.45
-    },
-    {
-     "text": "are",
-     "start": 29.45,
-     "end": 29.55
-    },
-    {
-     "text": "other",
-     "start": 29.55,
-     "end": 29.837
-    },
-    {
-     "text": "shapes.",
-     "start": 29.837,
-     "end": 30.65
-    },
-    {
-     "text": "Compaction",
-     "start": 31.375,
-     "end": 32.025
-    },
-    {
-     "text": "crushes",
-     "start": 32.025,
-     "end": 32.437
-    },
-    {
-     "text": "the",
-     "start": 32.437,
-     "end": 32.525
-    },
-    {
-     "text": "pores",
-     "start": 32.525,
-     "end": 32.9
-    },
-    {
-     "text": "between",
-     "start": 32.9,
-     "end": 33.25
-    },
-    {
-     "text": "crumbs,",
-     "start": 33.25,
-     "end": 34.113
-    },
-    {
-     "text": "so",
-     "start": 34.113,
-     "end": 34.312
-    },
-    {
-     "text": "water",
-     "start": 34.312,
-     "end": 34.7
-    },
-    {
-     "text": "and",
-     "start": 34.7,
-     "end": 34.825
-    },
-    {
-     "text": "roots",
-     "start": 34.825,
-     "end": 35.15
-    },
-    {
-     "text": "move",
-     "start": 35.15,
-     "end": 35.375
-    },
-    {
-     "text": "poorly.",
-     "start": 35.375,
-     "end": 36.275
-    }
-   ]
-  },
-  {
-   "text": "Munsell colour codes read hue, value, chroma: hue is the colour family, value is how dark or light, chroma is how strong the colour is. Very dark topsoil usually signals plenty of decayed plant material. Grey colours deep down mean the soil stays wet and short of air for long spells. Rusty mottles in a grey layer mean the water level rises and falls there during the year.",
-   "sentences": [
-    {
-     "text": "Munsell colour codes read hue, value, chroma: hue is the colour family, value is how dark or light, chroma is how strong the colour is.",
-     "start": 37.4,
-     "end": 46.2
-    },
-    {
-     "text": "Very dark topsoil usually signals plenty of decayed plant material.",
-     "start": 46.975,
-     "end": 51.65
-    },
-    {
-     "text": "Grey colours deep down mean the soil stays wet and short of air for long spells.",
-     "start": 52.4,
-     "end": 57.15
-    },
-    {
-     "text": "Rusty mottles in a grey layer mean the water level rises and falls there during the year.",
-     "start": 57.925,
-     "end": 63.575
-    }
-   ],
-   "words": [
-    {
-     "text": "Munsell",
-     "start": 37.4,
-     "end": 37.8
-    },
-    {
-     "text": "colour",
-     "start": 37.8,
-     "end": 38.125
-    },
-    {
-     "text": "codes",
-     "start": 38.125,
-     "end": 38.5
-    },
-    {
-     "text": "read",
-     "start": 38.5,
-     "end": 38.725
-    },
-    {
-     "text": "hue,",
-     "start": 38.725,
-     "end": 39.075
-    },
-    {
-     "text": "value,",
-     "start": 39.075,
-     "end": 39.55
-    },
-    {
-     "text": "chroma:",
-     "start": 39.55,
-     "end": 40.562
-    },
-    {
-     "text": "hue",
-     "start": 40.562,
-     "end": 40.8
-    },
-    {
-     "text": "is",
-     "start": 40.8,
-     "end": 40.937
-    },
-    {
-     "text": "the",
-     "start": 40.937,
-     "end": 41.025
-    },
-    {
-     "text": "colour",
-     "start": 41.025,
-     "end": 41.375
-    },
-    {
-     "text": "family,",
-     "start": 41.375,
-     "end": 42.062
-    },
-    {
-     "text": "value",
-     "start": 42.062,
-     "end": 42.475
-    },
-    {
-     "text": "is",
-     "start": 42.475,
-     "end": 42.6
-    },
-    {
-     "text": "how",
-     "start": 42.6,
-     "end": 42.788
-    },
-    {
-     "text": "dark",
-     "start": 42.788,
-     "end": 43.15
-    },
-    {
-     "text": "or",
-     "start": 43.15,
-     "end": 43.3
-    },
-    {
-     "text": "light,",
-     "start": 43.3,
-     "end": 43.963
-    },
-    {
-     "text": "chroma",
-     "start": 43.963,
-     "end": 44.35
-    },
-    {
-     "text": "is",
-     "start": 44.35,
-     "end": 44.475
-    },
-    {
-     "text": "how",
-     "start": 44.475,
-     "end": 44.663
-    },
-    {
-     "text": "strong",
-     "start": 44.663,
-     "end": 45.013
-    },
-    {
-     "text": "the",
-     "start": 45.013,
-     "end": 45.1
-    },
-    {
-     "text": "colour",
-     "start": 45.1,
-     "end": 45.462
-    },
-    {
-     "text": "is.",
-     "start": 45.462,
-     "end": 46.2
-    },
-    {
-     "text": "Very",
-     "start": 46.975,
-     "end": 47.275
-    },
-    {
-     "text": "dark",
-     "start": 47.275,
-     "end": 47.575
-    },
-    {
-     "text": "topsoil",
-     "start": 47.575,
-     "end": 48.475
-    },
-    {
-     "text": "usually",
-     "start": 48.475,
-     "end": 49.025
-    },
-    {
-     "text": "signals",
-     "start": 49.025,
-     "end": 49.487
-    },
-    {
-     "text": "plenty",
-     "start": 49.487,
-     "end": 49.925
-    },
-    {
-     "text": "of",
-     "start": 49.925,
-     "end": 50.025
-    },
-    {
-     "text": "decayed",
-     "start": 50.025,
-     "end": 50.425
-    },
-    {
-     "text": "plant",
-     "start": 50.425,
-     "end": 50.663
-    },
-    {
-     "text": "material.",
-     "start": 50.663,
-     "end": 51.65
-    },
-    {
-     "text": "Grey",
-     "start": 52.4,
-     "end": 52.65
-    },
-    {
-     "text": "colours",
-     "start": 52.65,
-     "end": 53.088
-    },
-    {
-     "text": "deep",
-     "start": 53.088,
-     "end": 53.325
-    },
-    {
-     "text": "down",
-     "start": 53.325,
-     "end": 53.562
-    },
-    {
-     "text": "mean",
-     "start": 53.562,
-     "end": 53.737
-    },
-    {
-     "text": "the",
-     "start": 53.737,
-     "end": 53.838
-    },
-    {
-     "text": "soil",
-     "start": 53.838,
-     "end": 54.15
-    },
-    {
-     "text": "stays",
-     "start": 54.15,
-     "end": 54.513
-    },
-    {
-     "text": "wet",
-     "start": 54.513,
-     "end": 55.1
-    },
-    {
-     "text": "and",
-     "start": 55.1,
-     "end": 55.263
-    },
-    {
-     "text": "short",
-     "start": 55.263,
-     "end": 55.462
-    },
-    {
-     "text": "of",
-     "start": 55.462,
-     "end": 55.55
-    },
-    {
-     "text": "air",
-     "start": 55.55,
-     "end": 55.8
-    },
-    {
-     "text": "for",
-     "start": 55.8,
-     "end": 55.95
-    },
-    {
-     "text": "long",
-     "start": 55.95,
-     "end": 56.25
-    },
-    {
-     "text": "spells.",
-     "start": 56.25,
-     "end": 57.15
-    },
-    {
-     "text": "Rusty",
-     "start": 57.925,
-     "end": 58.325
-    },
-    {
-     "text": "mottles",
-     "start": 58.325,
-     "end": 58.8
-    },
-    {
-     "text": "in",
-     "start": 58.8,
-     "end": 58.888
-    },
-    {
-     "text": "a",
-     "start": 58.888,
-     "end": 58.963
-    },
-    {
-     "text": "grey",
-     "start": 58.963,
-     "end": 59.275
-    },
-    {
-     "text": "layer",
-     "start": 59.275,
-     "end": 60.038
-    },
-    {
-     "text": "mean",
-     "start": 60.038,
-     "end": 60.288
-    },
-    {
-     "text": "the",
-     "start": 60.288,
-     "end": 60.412
-    },
-    {
-     "text": "water",
-     "start": 60.412,
-     "end": 60.75
-    },
-    {
-     "text": "level",
-     "start": 60.75,
-     "end": 61.075
-    },
-    {
-     "text": "rises",
-     "start": 61.075,
-     "end": 61.712
-    },
-    {
-     "text": "and",
-     "start": 61.712,
-     "end": 61.863
-    },
-    {
-     "text": "falls",
-     "start": 61.863,
-     "end": 62.225
-    },
-    {
-     "text": "there",
-     "start": 62.225,
-     "end": 62.45
-    },
-    {
-     "text": "during",
-     "start": 62.45,
-     "end": 62.688
-    },
-    {
-     "text": "the",
-     "start": 62.688,
-     "end": 62.775
-    },
-    {
-     "text": "year.",
-     "start": 62.775,
-     "end": 63.575
-    }
-   ]
-  },
-  {
-   "text": "Drainage class says how wet soil stays naturally, from poorly drained (wettest) through moderately well drained to excessively drained (driest). Permeability is how fast water moves through: clay layers have low permeability and let water through slowly; sandy layers let it rush. Shallow grey, rusty mottles, and seeping water together call for somewhat poorly to poorly drained.",
-   "sentences": [
-    {
-     "text": "Drainage class says how wet soil stays naturally, from poorly drained (wettest) through moderately well drained to excessively drained (driest).",
-     "start": 64.675,
-     "end": 73.525
-    },
-    {
-     "text": "Permeability is how fast water moves through: clay layers have low permeability and let water through slowly; sandy layers let it rush.",
-     "start": 74.25,
-     "end": 83.325
-    },
-    {
-     "text": "Shallow grey, rusty mottles, and seeping water together call for somewhat poorly to poorly drained.",
-     "start": 84.1,
-     "end": 90.425
-    }
-   ],
-   "words": [
-    {
-     "text": "Drainage",
-     "start": 64.675,
-     "end": 65.05
-    },
-    {
-     "text": "class",
-     "start": 65.05,
-     "end": 65.4
-    },
-    {
-     "text": "says",
-     "start": 65.4,
-     "end": 65.625
-    },
-    {
-     "text": "how",
-     "start": 65.625,
-     "end": 65.813
-    },
-    {
-     "text": "wet",
-     "start": 65.813,
-     "end": 66.063
-    },
-    {
-     "text": "soil",
-     "start": 66.063,
-     "end": 66.4
-    },
-    {
-     "text": "stays",
-     "start": 66.4,
-     "end": 66.775
-    },
-    {
-     "text": "naturally,",
-     "start": 66.775,
-     "end": 67.65
-    },
-    {
-     "text": "from",
-     "start": 67.65,
-     "end": 67.85
-    },
-    {
-     "text": "poorly",
-     "start": 67.85,
-     "end": 68.225
-    },
-    {
-     "text": "drained",
-     "start": 68.225,
-     "end": 68.737
-    },
-    {
-     "text": "(wettest)",
-     "start": 68.737,
-     "end": 69.588
-    },
-    {
-     "text": "through",
-     "start": 69.588,
-     "end": 69.838
-    },
-    {
-     "text": "moderately",
-     "start": 69.838,
-     "end": 70.375
-    },
-    {
-     "text": "well",
-     "start": 70.375,
-     "end": 70.6
-    },
-    {
-     "text": "drained",
-     "start": 70.6,
-     "end": 71.162
-    },
-    {
-     "text": "to",
-     "start": 71.162,
-     "end": 71.325
-    },
-    {
-     "text": "excessively",
-     "start": 71.325,
-     "end": 71.925
-    },
-    {
-     "text": "drained",
-     "start": 71.925,
-     "end": 72.463
-    },
-    {
-     "text": "(driest).",
-     "start": 72.463,
-     "end": 73.525
-    },
-    {
-     "text": "Permeability",
-     "start": 74.25,
-     "end": 75.062
-    },
-    {
-     "text": "is",
-     "start": 75.062,
-     "end": 75.2
-    },
-    {
-     "text": "how",
-     "start": 75.2,
-     "end": 75.4
-    },
-    {
-     "text": "fast",
-     "start": 75.4,
-     "end": 75.825
-    },
-    {
-     "text": "water",
-     "start": 75.825,
-     "end": 76.175
-    },
-    {
-     "text": "moves",
-     "start": 76.175,
-     "end": 76.475
-    },
-    {
-     "text": "through:",
-     "start": 76.475,
-     "end": 77.337
-    },
-    {
-     "text": "clay",
-     "start": 77.337,
-     "end": 77.625
-    },
-    {
-     "text": "layers",
-     "start": 77.625,
-     "end": 78.075
-    },
-    {
-     "text": "have",
-     "start": 78.075,
-     "end": 78.275
-    },
-    {
-     "text": "low",
-     "start": 78.275,
-     "end": 78.525
-    },
-    {
-     "text": "permeability",
-     "start": 78.525,
-     "end": 79.475
-    },
-    {
-     "text": "and",
-     "start": 79.475,
-     "end": 79.625
-    },
-    {
-     "text": "let",
-     "start": 79.625,
-     "end": 79.85
-    },
-    {
-     "text": "water",
-     "start": 79.85,
-     "end": 80.225
-    },
-    {
-     "text": "through",
-     "start": 80.225,
-     "end": 80.438
-    },
-    {
-     "text": "slowly;",
-     "start": 80.438,
-     "end": 81.4
-    },
-    {
-     "text": "sandy",
-     "start": 81.4,
-     "end": 81.8
-    },
-    {
-     "text": "layers",
-     "start": 81.8,
-     "end": 82.25
-    },
-    {
-     "text": "let",
-     "start": 82.25,
-     "end": 82.387
-    },
-    {
-     "text": "it",
-     "start": 82.387,
-     "end": 82.475
-    },
-    {
-     "text": "rush.",
-     "start": 82.475,
-     "end": 83.325
-    },
-    {
-     "text": "Shallow",
-     "start": 84.1,
-     "end": 84.45
-    },
-    {
-     "text": "grey,",
-     "start": 84.45,
-     "end": 85.037
-    },
-    {
-     "text": "rusty",
-     "start": 85.037,
-     "end": 85.45
-    },
-    {
-     "text": "mottles,",
-     "start": 85.45,
-     "end": 86.15
-    },
-    {
-     "text": "and",
-     "start": 86.15,
-     "end": 86.288
-    },
-    {
-     "text": "seeping",
-     "start": 86.288,
-     "end": 86.7
-    },
-    {
-     "text": "water",
-     "start": 86.7,
-     "end": 87.025
-    },
-    {
-     "text": "together",
-     "start": 87.025,
-     "end": 87.675
-    },
-    {
-     "text": "call",
-     "start": 87.675,
-     "end": 88.0
-    },
-    {
-     "text": "for",
-     "start": 88.0,
-     "end": 88.163
-    },
-    {
-     "text": "somewhat",
-     "start": 88.163,
-     "end": 88.6
-    },
-    {
-     "text": "poorly",
-     "start": 88.6,
-     "end": 89.025
-    },
-    {
-     "text": "to",
-     "start": 89.025,
-     "end": 89.15
-    },
-    {
-     "text": "poorly",
-     "start": 89.15,
-     "end": 89.525
-    },
-    {
-     "text": "drained.",
-     "start": 89.525,
-     "end": 90.425
-    }
-   ]
-  },
-  {
-   "text": "Worked example: in a code like 5YR 4/6, the middle number tells lightness and the last tells colour strength.",
-   "sentences": [
-    {
-     "text": "Worked example: in a code like 5YR 4/6, the middle number tells lightness and the last tells colour strength.",
-     "start": 91.525,
-     "end": 98.875
-    }
-   ],
-   "words": [
-    {
-     "text": "Worked",
-     "start": 91.525,
-     "end": 91.762
-    },
-    {
-     "text": "example:",
-     "start": 91.762,
-     "end": 92.7
-    },
-    {
-     "text": "in",
-     "start": 92.7,
-     "end": 92.787
-    },
-    {
-     "text": "a",
-     "start": 92.787,
-     "end": 92.888
-    },
-    {
-     "text": "code",
-     "start": 92.888,
-     "end": 93.3
-    },
-    {
-     "text": "like",
-     "start": 93.3,
-     "end": 93.537
-    },
-    {
-     "text": "5YR",
-     "start": 93.537,
-     "end": 94.312
-    },
-    {
-     "text": "4/6,",
-     "start": 94.312,
-     "end": 95.25
-    },
-    {
-     "text": "the",
-     "start": 95.25,
-     "end": 95.375
-    },
-    {
-     "text": "middle",
-     "start": 95.375,
-     "end": 95.575
-    },
-    {
-     "text": "number",
-     "start": 95.575,
-     "end": 95.85
-    },
-    {
-     "text": "tells",
-     "start": 95.85,
-     "end": 96.15
-    },
-    {
-     "text": "lightness",
-     "start": 96.15,
-     "end": 96.762
-    },
-    {
-     "text": "and",
-     "start": 96.762,
-     "end": 96.887
-    },
-    {
-     "text": "the",
-     "start": 96.887,
-     "end": 96.975
-    },
-    {
-     "text": "last",
-     "start": 96.975,
-     "end": 97.35
-    },
-    {
-     "text": "tells",
-     "start": 97.35,
-     "end": 97.663
-    },
-    {
-     "text": "colour",
-     "start": 97.663,
-     "end": 98.025
-    },
-    {
-     "text": "strength.",
-     "start": 98.025,
-     "end": 98.875
-    }
-   ]
-  }
- ]
+  ]
 }

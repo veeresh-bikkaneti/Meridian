@@ -13,6 +13,11 @@ const VOCAB_CONCEPT: Record<string, string> = {
   erosion: "erosion-types", runoff: "runoff-energy", buffer: "buffer-strips",
   "capability class": "capability-classes", "limiting factor": "limiting-factor", suitability: "suitability",
   "soil survey": "soil-survey", "map unit": "map-units", "site evaluation": "site-evaluation",
+  "soil order": "soil-orders", mottles: "mottles", inclusions: "map-units",
+  "nitrogen (N)": "npk-nutrients", "phosphorus (P)": "npk-nutrients",
+  "potassium (K)": "npk-nutrients", "cation exchange capacity (CEC)": "cation-exchange",
+  "nitrogen cycle": "nitrogen-cycle", "carbon cycle": "carbon-cycle",
+  "Class 2": "roman-classes",
 };
 
 export const SOIL_LESSON_RECORDS: Lesson[] = SOIL_LESSONS.map((lesson) => ({

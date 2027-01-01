@@ -45,7 +45,7 @@ describe("soil pilot segment captions", () => {
   it("formation preview is the owner cut, never the legacy 89-second pilot", () => {
     const preview = soilFilmPreview("soil:formation-horizons");
     assert.equal(preview?.segment, FORMATION_HORIZONS_OWNER);
-    assert.equal(preview?.segment.seconds, 81);
+    assert.equal(preview?.segment.seconds, 80);
     assert.equal(preview?.lines, FORMATION_HORIZONS_OWNER_LINES);
   });
   it("declared seconds equal the rounded clip-duration sum, article matches speech", () => {
@@ -65,6 +65,7 @@ describe("soil pilot segment captions", () => {
       for (const chapter of preview.chapters)
         assert.ok(chapter.startSeconds < preview.segment.seconds,
           `${topicId} chapter ${chapter.label} at ${chapter.startSeconds}s of ${preview.segment.seconds}s`);
+      assert.ok(preview.pauses.length >= 1, `${topicId} pauses populated`);
       for (const pause of preview.pauses) {
         assert.ok(pause.atSeconds < preview.segment.seconds,
           `${topicId} pause at ${pause.atSeconds}s of ${preview.segment.seconds}s`);

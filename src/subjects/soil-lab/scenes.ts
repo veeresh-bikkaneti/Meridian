@@ -36,7 +36,7 @@ function trianglePin(mix: SoilMix): { pinX: number; pinY: number } {
 const CUT_SETUP = "A cut through the ground, top to bottom";
 const TRIANGLE_SETUP = "A triangle, and a mix to place";
 const TRIANGLE_SOLVED = "The pin rests where the mix belongs";
-const STRIP_SETUP = "A strip that changes colour along its length";
+const STRIP_SETUP = "A strip that changes color along its length";
 
 export const SOIL_LAB_CLUE_SCENES: Record<string, ClueSceneDescription> = {
   "soil-lab:texture:feel": {

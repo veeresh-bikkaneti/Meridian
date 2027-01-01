@@ -52,7 +52,9 @@ describe("soil beta", () => {
     assert.equal(sidecar.lessons.length, 7);
     assert.equal(sidecar.humanSignature, null);
     assert.match(sidecar.waiver, /waived for beta by owner, 2026-12-27/);
-    for (const row of sidecar.records) assert.ok(row.sources.every((u: string) => u.startsWith("https://")));
+    for (const row of sidecar.records)
+      assert.ok(row.sources.every((s: { url: string; locator: string }) =>
+        s.url.startsWith("https://") && s.locator.length > 0), row.id);
   });
 
   it("AC-2 progress survives reload; corrupt drops one entry; scoped reset", () => {
@@ -90,10 +92,10 @@ describe("soil beta", () => {
     assert.equal(SOIL_FILM_MANIFEST.length, 7);
     assert.ok(SOIL_FILM_MANIFEST.every((f) => f.status === "pending"));
     assert.ok(SOIL_LESSON_RECORDS.every((l) => l.film === undefined));
-    // Formation shows the owner 81s sequential preview; the
+    // Formation shows the owner 80s sequential preview (byte-identical release originals); the
     // legacy 89s pilot segment and captions are removed.
     const preview = soilFilmPreview("soil:formation-horizons");
-    assert.ok(preview && preview.segment.status === "segment" && preview.segment.seconds === 81);
+    assert.ok(preview && preview.segment.status === "segment" && preview.segment.seconds === 80);
     const texture = soilFilmPreview("soil:texture-feel");
     assert.ok(texture && texture.segment.seconds === 78 && texture.lines.length === 7);
     // Every topic has a complete chapter-clip preview;
@@ -205,7 +207,11 @@ describe("soil beta", () => {
       ? { ...l, workedExample: "Answer: Smooth like flour, with a short flaky ribbon" } : l);
     assert.ok(learnerTextProblems(leaked, SOIL_LAB_RECORDS).some((x) => x.includes("leaks exact answer")));
     const untaughtTerm = SOIL_LESSONS.map((l) => l.topicId === "soil:erosion-conservation"
-      ? { ...l, teach: l.teach.map((x) => x.replaceAll(/[Ss]heet erosion/g, "thin loss")) } : l);
+      ? { ...l,
+          teach: l.teach.map((x) => x.replaceAll(/[Ss]heet erosion/g, "thin loss")),
+          shortTake: l.shortTake.map((x) => x.replaceAll(/[Ss]heet erosion/g, "thin loss")),
+          deepDive: { ...l.deepDive, paragraphs: l.deepDive.paragraphs.map((x) => x.replaceAll(/[Ss]heet erosion/g, "thin loss")) },
+          masterNote: l.masterNote.replaceAll(/[Ss]heet erosion/g, "thin loss") } : l);
     assert.ok(untaughtTermProblems(untaughtTerm).some((x) => x.includes("sheet erosion")));
     const vocabTagged = SOIL_LESSONS.map((l, i) => i === 0
       ? { ...l, vocabulary: l.vocabulary.map((v, j) => j === 0 ? { ...v, plain: "[High 1/1] secret" } : v) } : l);

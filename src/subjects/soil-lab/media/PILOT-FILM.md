@@ -12,7 +12,7 @@ resets, or Muse video; chain last-frame clips to 84s.
 Keyframe: `pilot-formation-horizons-keyframe.webp` (Pixar storybook,
 child + soil scientist, Nebraska prairie pit, horizon bands readable,
 no text, no human likeness). Viewed first-hand: approved as pilot
-keyframe; educator to verify horizon colours/order.
+keyframe; educator to verify horizon colors/order.
 
 ## Script (84s, dialogue-led, max 3 terms: horizon, topsoil, bedrock)
 - 0-7s Hook. CHILD: "Who stacked the stripes under the prairie?"
@@ -29,7 +29,7 @@ keyframe; educator to verify horizon colours/order.
   "Ready to read a pit yourself?"
 
 Chapters: Wonder / Discover / Try It. Captions: WebVTT on by
-default, speaker-labelled (`pilot-formation-horizons.vtt`).
+default, speaker-labeled (`pilot-formation-horizons.vtt`).
 Reduced motion: keyframe storyboard + transcript (this file).
 Source: USDA NRCS New Hampshire Soils Handbook (see SOURCES.md).
 
@@ -79,7 +79,7 @@ lesson at 390/768/1280. The flip itself is never committed.
 
 Pilot preview wired: SoilFilmPlayer (now lazy-loaded by the lesson
 panel) shows the 24s formation segment with WebVTT captions on by
-default, labelled a preview, plus the muted card loop (never under
+default, labeled a preview, plus the muted card loop (never under
 reduced motion). The manifest stays pending for all 7 — a preview
 is not a film.
 

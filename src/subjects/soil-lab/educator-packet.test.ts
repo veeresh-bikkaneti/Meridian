@@ -18,11 +18,11 @@ const packet = readFileSync(
 const byId = new Map(SOIL_LAB_RECORDS.map((r) => [r.id, r]));
 
 describe("soil educator packet stays in sync with records", () => {
-  it("all 56 new-record rows string-match prompt + answer + derivation", () => {
+  it("all 70 record rows string-match prompt + answer + derivation", () => {
     let checked = 0;
     for (const line of packet.split("\n")) {
       const m = line.match(
-        /^\| (soil-lab:[^ |]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/,
+        /^\| (soil-lab:[^ |]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$/,
       );
       if (!m || m[4]!.trim() === "see records") continue;
       const rec = byId.get(m[1]!);
@@ -35,6 +35,6 @@ describe("soil educator packet stays in sync with records", () => {
       );
       checked += 1;
     }
-    assert.equal(checked, 56);
+    assert.equal(checked, 70);
   });
 });

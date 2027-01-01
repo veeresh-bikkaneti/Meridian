@@ -15,10 +15,10 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
     "answer": {
       "prompt": "A moist pinch makes a long, sticky ribbon. Which part is plentiful?",
       "choices": [
-        "Gravel",
-        "Silt only",
+        "Silt, which forms the longest ribbon",
+        "Sand, which sticks together when moist",
         "Clay",
-        "Sand"
+        "Loam with equal parts of all three"
       ],
       "correct": "Clay",
       "derivation": "Long sticky ribbons are the clay signal; sand makes no ribbon and silt only a short flaky one."
@@ -40,7 +40,7 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "12068dd09fcad670f5dae24c4bc94e575684949fac66ed398f0476d905ca1eb8"
+    "contentHash": "1e85d673a6d46065eba97f98fa5dbfbdc09401e2df7ac3d8d928143b334e9137"
   },
   {
     "id": "soil-lab:texture-feel:ball-crumbles",
@@ -57,9 +57,9 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
     "answer": {
       "prompt": "A moist pinch feels gritty and will not form a ball. What is it mostly?",
       "choices": [
-        "Clay",
-        "Loam",
-        "Silt",
+        "Clay, which will not hold a ball",
+        "Silt, which feels gritty and crumbles",
+        "Loam, which never forms a ball",
         "Sand"
       ],
       "correct": "Sand",
@@ -81,7 +81,7 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "cb10a37e842025b91808d5db9ca91328fdee80a1aaaaf1c54eb6feb87c559ad2"
+    "contentHash": "a1faa7ebf476092b32a9e18126a8465347e96cbc984d1267b52103ebc04fb389"
   },
   {
     "id": "soil-lab:texture-feel:silt-flour",
@@ -99,9 +99,9 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
       "prompt": "Which feel matches silt?",
       "choices": [
         "Smooth like flour, with a short flaky ribbon",
-        "Gritty and crunchy between the fingers",
-        "Very sticky, with a long ribbon forming",
-        "Hard and sharp like tiny pebbles feel"
+        "Gritty and crunchy, with no ribbon",
+        "Very sticky, with a long smooth ribbon",
+        "Smooth and sticky, staining fingers strongly"
       ],
       "correct": "Smooth like flour, with a short flaky ribbon",
       "derivation": "Silt feels smooth like flour and may make a short ribbon with a flaky surface."
@@ -122,7 +122,7 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "d341d33e13fb69c57b237d1a849be106077f6f3b6c93bacdf4a7c8a95f4cd8c1"
+    "contentHash": "233d945e1365ec58fc2fb6dba66efee15456bf014df088d9876cc0134618d518"
   },
   {
     "id": "soil-lab:texture-feel:triangle-loam",
@@ -139,10 +139,10 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
     "answer": {
       "prompt": "A mix is 40% sand, 40% silt, and 20% clay. Which class does the triangle give?",
       "choices": [
-        "Silt",
+        "Silt loam, because silt is the largest share",
         "Loam",
-        "Sand",
-        "Clay"
+        "Sandy loam, because sand is the largest share",
+        "Clay loam, because clay controls the class"
       ],
       "correct": "Loam",
       "derivation": "Balanced parts with moderate clay meet in loam, the middle of the triangle."
@@ -164,7 +164,7 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "f1ab8f8cb230dd836a98a10fe0e1a95d668a7d4a65ef53dcd9a86d58f2b23f64"
+    "contentHash": "11e29864a40978b78c4dd8fcc8d7acce9a0b3a53f80f1978be16bf5de5f5ebc4"
   },
   {
     "id": "soil-lab:texture-feel:triangle-clayloam",
@@ -184,7 +184,7 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
         "25% silt, clay loam",
         "35% silt, silt loam",
         "35% silt, clay loam",
-        "35% silt, sandy loam"
+        "45% silt, clay loam"
       ],
       "correct": "35% silt, clay loam",
       "derivation": "Parts add to 100, so silt is 35%; that mix meets in clay loam."
@@ -206,7 +206,7 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "2865631d365880370a0026c9de1fcbe88a16c3cf0123e0a7bc1503659d9e5827"
+    "contentHash": "27c5e205a4627b6ad947add2424f889f58f4dcdc212a2cbb0f84e25005d74b2a"
   },
   {
     "id": "soil-lab:texture-feel:feel-vs-lab",
@@ -223,13 +223,13 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
     "answer": {
       "prompt": "Why do scientists still check a feel estimate in the lab for a big decision?",
       "choices": [
-        "Feel is always wrong about texture class",
-        "Labs simply guess better than fingers do",
-        "Texture never matters for big decisions",
+        "Feel cannot separate sand from clay at all",
+        "Lab percentages ignore the clay fraction",
+        "Feel is exact, so the lab only repeats it",
         "Feel is an estimate; lab counts are measured"
       ],
       "correct": "Feel is an estimate; lab counts are measured",
-      "derivation": "Texture by feel is fast and useful, but measured sand, silt and clay percentages settle close calls."
+      "derivation": "Texture by feel is fast and useful, but measured sand, silt and clay percentages settle close calls. Hand texturing remains a screening estimate whose operator bias matters most near class boundaries, where small percentage shifts change the named class."
     },
     "provenance": "UNVERIFIED",
     "media": [],
@@ -248,6 +248,6 @@ export const RECORDS_TEXTURE_FEEL: SubjectItem[] = [
       "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf"
     },
     "educatorVerdict": "UNVERIFIED",
-    "contentHash": "04e116384442429bf8312f5485d72afb7906275d5fdc891c3dc9353ea5561dd9"
+    "contentHash": "1abf209cbb4491e10f5838eb5e31ddf5b0f768ae1ba691be56090d80dca2b88d"
   }
 ];
