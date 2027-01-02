@@ -2,7 +2,7 @@
 
 - Station / seat / prompt: Range / range seat / FW-11.5
 - Records: 70 · Lessons: 7 · Films: 7 scripts, motion owed
-- Content hash (sha256 of canonical lesson hashes + record hashes): 8db32fda3170a1d377738e17b5a7c2d7a3e83a85e6e651ba4d7b26cf24aad0f8
+- Content hash (sha256 of canonical lesson hashes + record hashes): d8270de104192c23c3427406464c2281ef330dd4f4732d7095394c7f35c72db2
 - Canonicalization: JSON with recursively sorted keys, no extra whitespace. Each record hash omits contentHash. Lessons are hashed the same way. The aggregate hashes the two id/hash lists.
 - Reviewers: expert ____ · HS teacher ____ · Dates: ____
 - Owner beta waiver (2026-12-27): real human educator sign-off is waived for this beta. It does not verify facts by itself, it does not replace the owner's release word, and it does not waive films. educatorVerdict stays UNVERIFIED. Signature lines stay blank. No human review is marked done.
@@ -22,7 +22,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 - Checklist: rangeland, grassland, shrubland, prairie-links
 - Lesson hash: b307e4e53a70d00187b69d2ddc5d02c83f0686b65b8003ab59964aba7ecfe607
 - Lesson source: Society for Range Management: Glossary: rangeland — https://rangelandsgateway.org/taxonomy/term/24779
-- Lesson background: [Moderate 1/1] Background check against the cited primary page.
+- Lesson background: [Moderate 1/1] Checked claim: A rangeland is land of native grasses, forbs, or shrubs managed as a natural ecosystem, not a yearly crop. Supporting quote: "Land on which the indigenous vegetation (climax or natural potential) is predominantly grasses, grass-like plants, forbs, or shrubs and is managed as a natural ecosystem."
 - Film: target 80 s · script and captions written · transcript matches the cues · true motion owed · cast is Pip and Reed, original, no real likeness
 
 #### range:rangeland-basics:01
@@ -30,7 +30,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:rangeland-basics:01 / beginner / 7-10 |
-| Plate | rangeland-basics-01.svg · 10604 bytes · alt: Pip stands in warm afternoon light among tall prairie grass. |
+| Plate | rangeland-basics-01.svg · 10514 bytes · alt: Pip smiles in afternoon light beside tall native grasses that were never plowed. |
 | Question | Which place is a rangeland? |
 | Choices | A prairie of native grasses and wildflowers · A wheat field plowed and planted every year · A paved lot with no plants · A greenhouse full of tomato pots |
 | Answer | A prairie of native grasses and wildflowers |
@@ -46,7 +46,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:rangeland-basics:02 / beginner / 10-18 |
-| Plate | rangeland-basics-02.svg · 10555 bytes · alt: Pip and Reed stand in warm dusk light among tall prairie grass, a few wildflowers. |
+| Plate | rangeland-basics-02.svg · 10585 bytes · alt: Pip and Reed smiles in dusk light beside grasses and a few shrubs on one unplowed slope. |
 | Question | Which land is a grassland? |
 | Choices | Land covered mostly by tall trees · Land covered mostly by grasses · A lake with no shore plants · A roof covered with metal |
 | Answer | Land covered mostly by grasses |
@@ -62,7 +62,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:rangeland-basics:03 / beginner / 18+ |
-| Plate | rangeland-basics-03.svg · 10617 bytes · alt: Reed stands in warm morning light among rounded woody shrubs. |
+| Plate | rangeland-basics-03.svg · 10524 bytes · alt: Reed looks closely in morning light beside woody shrubs across an unplowed slope. |
 | Question | Which land is a shrubland? |
 | Choices | Land where only a mowed lawn grows · Open water with no plants · Land where woody shrubs cover most of the ground · A barn with a dirt floor |
 | Answer | Land where woody shrubs cover most of the ground |
@@ -78,7 +78,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:rangeland-basics:04 / explorer / 10-18 |
-| Plate | rangeland-basics-04.svg · 10522 bytes · alt: Pip stands in warm afternoon light among one grassy slope beside a shrub slope, a few wildflowers. |
+| Plate | rangeland-basics-04.svg · 10537 bytes · alt: Pip looks closely in afternoon light beside a grass slope beside a shrub slope. |
 | Question | How is a grassland different from a shrubland? |
 | Choices | Both words mean a plowed crop field · A grassland has no plants at all · A shrubland is always under water · Grasses cover a grassland, shrubs cover a shrubland |
 | Answer | Grasses cover a grassland, shrubs cover a shrubland |
@@ -94,7 +94,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:rangeland-basics:05 / explorer / 7-10 |
-| Plate | rangeland-basics-05.svg · 10532 bytes · alt: Pip and Reed stand in warm dusk light among a tilled brown strip beside native grass. |
+| Plate | rangeland-basics-05.svg · 10585 bytes · alt: Pip and Reed frowns in dusk light beside a tilled brown strip beside native grass. |
 | Question | A friend says every grassy place is a rangeland. Which reply fits the lesson? |
 | Choices | A planted field that is plowed and renovated is pasture or cropland, not automatically rangeland · Any green place is a rangeland, including a flower pot · Rangeland means the ocean · Only parking lots are rangeland |
 | Answer | A planted field that is plowed and renovated is pasture or cropland, not automatically rangeland |
@@ -110,7 +110,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:rangeland-basics:06 / explorer / 18+ |
-| Plate | rangeland-basics-06.svg · 10540 bytes · alt: Reed stands in warm morning light among tall prairie grass, one cow, a few wildflowers. |
+| Plate | rangeland-basics-06.svg · 10502 bytes · alt: Reed smiles in morning light beside one cow standing in native grass. |
 | Question | A dry year and a thin soil change which plants can live on a site. What does that show? |
 | Choices | Plants ignore the weather completely · Climate and soil are tied to the plants and the animals · Soil never matters to animals · Only the color of the sky matters |
 | Answer | Climate and soil are tied to the plants and the animals |
@@ -126,11 +126,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:rangeland-basics:07 / field-ready / 10-18 |
-| Plate | rangeland-basics-07.svg · 10605 bytes · alt: Pip stands in warm afternoon light among tall prairie grass. |
-| Question | A pasture was never plowed. Grasses cover most of it, shrubs a smaller share, and the manager treats it as a natural ecosystem. The next field is plowed and planted to wheat every year. Which label fits the unplowed pasture? |
-| Choices | A yearly crop, because people make decisions on both fields · Only shrubland, because any shrub blocks the rangeland label · Rangeland, because native plants are managed as a natural ecosystem · Only grassland, because a few shrubs cancel the grasses |
-| Answer | Rangeland, because native plants are managed as a natural ecosystem |
-| Why-feedback | Rangeland keeps native grasses, forbs, or shrubs and is managed as a natural ecosystem. A field plowed and planted every year is a different kind of land. |
+| Plate | rangeland-basics-07.svg · 10516 bytes · alt: Pip frowns in afternoon light beside native grasses kept instead of a wheat field. |
+| Question | A 100-acre pasture was never plowed. Grasses cover 70 acres, shrubs cover 20, and the manager keeps native plants as a natural ecosystem. The next 100 acres are plowed for wheat every year. Which choice keeps the unplowed pasture a rangeland? |
+| Choices | Plow the 70 grass acres so both fields follow the wheat plan · Keep the native grasses and shrubs, and do not turn the pasture into a yearly crop · Remove the 20 shrub acres, because any shrub ends a natural ecosystem · Stop all management, because a manager's decision makes the land a crop |
+| Answer | Keep the native grasses and shrubs, and do not turn the pasture into a yearly crop |
+| Why-feedback | A rangeland keeps native grasses, forbs, or shrubs and is managed as a natural ecosystem. Plowing it into wheat each year makes it a crop field. |
 | Taught concepts | rangeland |
 | Official source | Society for Range Management: Glossary: rangeland — https://rangelandsgateway.org/taxonomy/term/24779 |
 | ID/measurement x2 | no |
@@ -142,11 +142,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:rangeland-basics:08 / field-ready / 18+ |
-| Plate | rangeland-basics-08.svg · 10517 bytes · alt: Pip and Reed stand in warm dusk light among tall prairie grass, 3 cattle, a few wildflowers. |
-| Question | A dry year leaves the grass shorter, and the herd stays the same size. The plan records cattle weight and skips the plants and the soil. Which missing link should the plan add? |
-| Choices | A second weighing of the same cattle and nothing else · The plants, the soil cover, and the weather, together with the herd · A note that animals are the only part of a prairie · A decision to ignore the shorter grass |
-| Answer | The plants, the soil cover, and the weather, together with the herd |
-| Why-feedback | Animals are one link. Plants, soil, and weather still belong in the same picture. |
+| Plate | rangeland-basics-08.svg · 10576 bytes · alt: Pip and Reed looks closely in dusk light beside short grass, open soil, and a herd notebook. |
+| Question | A dry year leaves the grass shorter, and the herd stays the same size. The record has cattle weight only. Which addition links the animals to the plants and the soil? |
+| Choices | Add a second cattle weight and leave the shorter grass out · Add the shorter grass, the soil cover, and the dry weather beside the herd · Drop the herd and keep only a note that the year felt dry · Add a note that animals stand outside the plants and the soil |
+| Answer | Add the shorter grass, the soil cover, and the dry weather beside the herd |
+| Why-feedback | Climate and soil are tied to the plants and the animals. A herd record that skips the shorter grass and the soil misses that link. |
 | Taught concepts | prairie-links |
 | Official source | Society for Range Management: Glossary: rangeland — https://rangelandsgateway.org/taxonomy/term/24779 |
 | ID/measurement x2 | no |
@@ -158,11 +158,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:rangeland-basics:09 / master / 7-10 |
-| Plate | rangeland-basics-09.svg · 10566 bytes · alt: Reed stands in warm morning light among tall prairie grass, 4 cattle. |
-| Question | The manager wants more animals this season and also wants grass left for next spring. Which plan weighs both wants? |
-| Choices | Graze the last of the plants now and start next spring from bare soil · Leave enough plants standing so the land can feed animals again later · Add animals until no grass remains, then hope the weather repairs it · Mow the leftover grass so it cannot be grazed later |
-| Answer | Leave enough plants standing so the land can feed animals again later |
-| Why-feedback | This season's animals and next season's plants are linked. Leaving plants standing is the trade that keeps both. |
+| Plate | rangeland-basics-09.svg · 10593 bytes · alt: Reed smiles in morning light beside grass left standing for next spring. |
+| Question | The manager wants more animals this season and also wants grass left for next spring. Which plan meets both wants? |
+| Choices | Graze every leaf now and plan to start next spring from bare soil · Leave enough grass standing so the land can feed animals again next spring · Remove the herd forever, because any grazing spends next spring · Mow the leftover grass so animals cannot use it later |
+| Answer | Leave enough grass standing so the land can feed animals again next spring |
+| Why-feedback | Using some grass now and leaving some standing serves both the herd this season and the plants next spring. |
 | Taught concepts | prairie-links |
 | Official source | Society for Range Management: Glossary: rangeland — https://rangelandsgateway.org/taxonomy/term/24779 |
 | ID/measurement x2 | no |
@@ -174,11 +174,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:rangeland-basics:10 / master / 10-18 |
-| Plate | rangeland-basics-10.svg · 10526 bytes · alt: Pip stands in warm afternoon light among one grassy slope beside a shrub slope, a few wildflowers. |
-| Question | Hill A is mostly grasses. Hill B is mostly shrubs. Neither hill is plowed, and both are managed as natural ecosystems. Which label can both hills share? |
-| Choices | Yearly cropland, because both hills grow plants · Shrubland only, because a grassland cannot be rangeland · Rangeland, because each one keeps native plants as a natural ecosystem · Grassland only, because a shrubland cannot be rangeland |
-| Answer | Rangeland, because each one keeps native plants as a natural ecosystem |
-| Why-feedback | A grassland and a shrubland can both be rangeland when native plants are managed as a natural ecosystem. |
+| Plate | rangeland-basics-10.svg · 10544 bytes · alt: Pip looks closely in afternoon light beside one grass hill and one shrub hill in one plan. |
+| Question | Hill A is 80 acres of grasses. Hill B is 40 acres of shrubs. Neither hill is plowed, and both are managed as natural ecosystems. One plan must cover both. Which choice fits? |
+| Choices | Write a wheat plan, because 120 acres of plants should be plowed together · Plan only the 80 grass acres, because shrubs cannot share a natural-ecosystem plan · Manage both hills as rangeland, because each keeps native plants as a natural ecosystem · Plan only the 40 shrub acres, because grasses are outside a natural ecosystem |
+| Answer | Manage both hills as rangeland, because each keeps native plants as a natural ecosystem |
+| Why-feedback | Grassland and shrubland can both be rangeland when native plants are managed as a natural ecosystem and the land is not a yearly crop. |
 | Taught concepts | rangeland |
 | Official source | Society for Range Management: Glossary: rangeland — https://rangelandsgateway.org/taxonomy/term/24779 |
 | ID/measurement x2 | no |
@@ -195,7 +195,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 - Checklist: grass, forb, shrub, big-bluestem, little-bluestem
 - Lesson hash: e6b8fa201608f4d79fbf2dd81963b89f06ec9fc20f593160695f94bef81b7724
 - Lesson source: Society for Range Management: Glossary: grass — https://rangelandsgateway.org/taxonomy/term/24498
-- Lesson background: [Moderate 1/1] Background check against the cited primary page.
+- Lesson background: [Moderate 1/1] Checked claim: A grass is a member of the grass family, which is the narrow-leaved plant the lesson asks learners to separate from a forb. Supporting quote: "Members of the plant family Poaceae."
 - Film: target 80 s · script and captions written · transcript matches the cues · true motion owed · cast is Pip and Reed, original, no real likeness
 
 #### range:plant-identification:01
@@ -203,7 +203,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:plant-identification:01 / beginner / 7-10 |
-| Plate | plant-identification-01.svg · 10572 bytes · alt: Pip stands in warm afternoon light among tall prairie grass. |
+| Plate | plant-identification-01.svg · 10556 bytes · alt: Pip looks closely in afternoon light beside a grass with a long narrow leaf and a seed head. |
 | Question | Which plant is a grass? |
 | Choices | A plant with long narrow leaves in the grass family · A woody plant with many hard stems · A broad-leaved wildflower · A fish in the creek |
 | Answer | A plant with long narrow leaves in the grass family |
@@ -219,7 +219,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:plant-identification:02 / beginner / 10-18 |
-| Plate | plant-identification-02.svg · 10621 bytes · alt: Pip and Reed stand in warm dusk light among tall prairie grass, a few wildflowers. |
+| Plate | plant-identification-02.svg · 10541 bytes · alt: Reed smiles in dusk light beside a forb with one broad leaf and an open flower. |
 | Question | Which plant is a forb? |
 | Choices | A plant with only a long narrow grass blade · A broad-leaved herb that is not a grass · A tall tree with one trunk · A rock with lichen |
 | Answer | A broad-leaved herb that is not a grass |
@@ -235,7 +235,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:plant-identification:03 / beginner / 18+ |
-| Plate | plant-identification-03.svg · 10572 bytes · alt: Reed stands in warm morning light among rounded woody shrubs. |
+| Plate | plant-identification-03.svg · 10542 bytes · alt: Pip looks closely in morning light beside a shrub with several woody stems. |
 | Question | Which plant is a shrub? |
 | Choices | A soft wildflower with no wood · A blade of lawn grass · A woody plant with several stems and a low shape · A puddle |
 | Answer | A woody plant with several stems and a low shape |
@@ -251,7 +251,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:plant-identification:04 / explorer / 10-18 |
-| Plate | plant-identification-04.svg · 10510 bytes · alt: Pip stands in warm afternoon light among tall prairie grass, a few wildflowers. |
+| Plate | plant-identification-04.svg · 10550 bytes · alt: Pip and Reed looks closely in afternoon light beside a narrow grass leaf beside a broad forb leaf. |
 | Question | How is a forb different from a grass? |
 | Choices | They are the same plant · A forb is always made of wood · A grass has no leaves at all · A forb has a broad leaf, a grass has a long narrow leaf |
 | Answer | A forb has a broad leaf, a grass has a long narrow leaf |
@@ -267,7 +267,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:plant-identification:05 / explorer / 7-10 |
-| Plate | plant-identification-05.svg · 10628 bytes · alt: Pip and Reed stand in warm dusk light among a tall grass whose seed head splits three ways. |
+| Plate | plant-identification-05.svg · 10519 bytes · alt: Reed smiles in dusk light beside a tall grass with a three-part seed head. |
 | Question | Which grass matches big bluestem from the lesson? |
 | Choices | A tall grass whose seed head often splits into three parts · A short bunch with fluffy white seeds · A woody shrub · A broad-leaved forb |
 | Answer | A tall grass whose seed head often splits into three parts |
@@ -283,7 +283,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:plant-identification:06 / explorer / 18+ |
-| Plate | plant-identification-06.svg · 10551 bytes · alt: Reed stands in warm morning light among a waist-high bunch of grass, a few wildflowers. |
+| Plate | plant-identification-06.svg · 10595 bytes · alt: Pip looks closely in morning light beside a waist-high bunchgrass. |
 | Question | Which grass matches little bluestem from the lesson? |
 | Choices | A vine climbing a barn · A shorter bunchgrass, about three feet, with a bunch form · A broad-leaved forb · A grass as tall as a house with a three-part head |
 | Answer | A shorter bunchgrass, about three feet, with a bunch form |
@@ -299,11 +299,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:plant-identification:07 / field-ready / 10-18 |
-| Plate | plant-identification-07.svg · 10593 bytes · alt: Pip stands in warm afternoon light among tall prairie grass. |
-| Question | You compare two plants. One has long narrow leaves and no wood. The other has a wide flat leaf. Which label fits the narrow-leaved plant? |
-| Choices | Forb, because every green leaf is a forb · Shrub, because a narrow leaf means the stem is wood · Grass, because the leaf is long and narrow and there is no wood · Forb, because a wide leaf and a narrow leaf are the same shape |
-| Answer | Grass, because the leaf is long and narrow and there is no wood |
-| Why-feedback | A grass usually has a long narrow leaf and is not woody. A wide leaf points to a forb. |
+| Plate | plant-identification-07.svg · 10502 bytes · alt: Pip and Reed looks closely in afternoon light beside an 8-millimeter narrow leaf beside a wider leaf. |
+| Question | You measure two leaves for a grass row. One leaf is 8 millimeters wide and has no wood. The other is 40 millimeters wide. Which choice uses the measurement? |
+| Choices | Seed the 8-millimeter leaf in the grass row, and keep the 40-millimeter leaf out · Seed the 40-millimeter leaf in the grass row, because wider means a grass · Seed both leaves in the grass row, because width does not change the plant · Reject the 8-millimeter leaf, because a grass row needs a woody stem |
+| Answer | Seed the 8-millimeter leaf in the grass row, and keep the 40-millimeter leaf out |
+| Why-feedback | A grass usually has a long narrow leaf and no wood. The 8-millimeter leaf matches that clue. The 40-millimeter leaf does not. |
 | Taught concepts | grass |
 | Official source | Society for Range Management: Glossary: grass — https://rangelandsgateway.org/taxonomy/term/24498 |
 | ID/measurement x2 | yes |
@@ -315,11 +315,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:plant-identification:08 / field-ready / 18+ |
-| Plate | plant-identification-08.svg · 10562 bytes · alt: Pip and Reed stand in warm dusk light among rounded woody shrubs, a few wildflowers. |
-| Question | One plant is knee high with several woody stems from one base. The plant beside it has a soft green stem and no wood. Which label fits the woody plant? |
-| Choices | Shrub, because several woody stems share one low base · Grass, because any short plant is a grass · Forb, because a brown stem means a broad leaf · Grass, because wood and a narrow leaf are the same clue |
-| Answer | Shrub, because several woody stems share one low base |
-| Why-feedback | A shrub is a woody plant with several stems, shorter than a tree. A soft green stem is not that clue. |
+| Plate | plant-identification-08.svg · 10521 bytes · alt: Reed frowns in dusk light beside a woody shrub beside a soft stem. |
+| Question | A shelter row needs a woody plant. One plant is 50 centimeters tall with several woody stems from one base. Another is 30 centimeters tall, soft, and has no wood. Which choice uses both clues? |
+| Choices | Plant the 50-centimeter woody stems, because several woody stems make the shrub form · Plant the 30-centimeter soft stem, because the shorter plant is the woody one · Plant either one, because height alone shows which stem is wood · Skip both, because a shrub must be one tall trunk with no side stems |
+| Answer | Plant the 50-centimeter woody stems, because several woody stems make the shrub form |
+| Why-feedback | A shrub is a woody plant with several stems, shorter than a tree. Wood plus several stems is the clue, not height alone. |
 | Taught concepts | shrub |
 | Official source | Society for Range Management: Glossary: grass — https://rangelandsgateway.org/taxonomy/term/24498 |
 | ID/measurement x2 | yes |
@@ -331,11 +331,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:plant-identification:09 / master / 7-10 |
-| Plate | plant-identification-09.svg · 10615 bytes · alt: Reed stands in warm morning light among a tall grass whose seed head splits three ways, a few wildflowers. |
-| Question | A planting needs the tall native grass. One plant is waist high and grows as a bunch. Another is much taller and its seed head splits three ways. A third has one wide leaf and a flower. Which plant is big bluestem? |
-| Choices | The wide-leaved plant with one flower · The waist-high bunch · The much taller plant whose seed head has three parts · The wide leaf counted together with the bunch |
-| Answer | The much taller plant whose seed head has three parts |
-| Why-feedback | Big bluestem is the tall native grass with the three-part seed head. The bunch form is little bluestem, and the wide leaf is a forb. |
+| Plate | plant-identification-09.svg · 10516 bytes · alt: Pip looks closely in afternoon light beside a 150-centimeter grass beside a 70-centimeter bunch. |
+| Question | A filter strip should reach about 150 centimeters by late summer. Little bluestem stays near 70 centimeters in a bunch. Big bluestem is the taller grass whose head splits into 3 parts. Which choice meets the height? |
+| Choices | Use only the 70-centimeter bunch, because that height already meets 150 centimeters · Use the taller grass with the 3-part head, because 150 centimeters meets the strip and 70 does not · Use a wide-leaved flower, because a broad leaf is counted as 150 centimeters of grass · Cut both grasses to the soil, because height should not decide the strip |
+| Answer | Use the taller grass with the 3-part head, because 150 centimeters meets the strip and 70 does not |
+| Why-feedback | The strip needs about 150 centimeters. The 3-part grass reaches that height. The 70-centimeter bunch does not. |
 | Taught concepts | big-bluestem |
 | Official source | Society for Range Management: Glossary: grass — https://rangelandsgateway.org/taxonomy/term/24498 |
 | ID/measurement x2 | yes |
@@ -347,11 +347,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:plant-identification:10 / master / 10-18 |
-| Plate | plant-identification-10.svg · 10583 bytes · alt: Pip stands in warm afternoon light among a short bunchgrass in front of a taller three-part grass, a few wildflowers. |
-| Question | The mix has a waist-high bunchgrass and a taller grass whose seed head splits three ways. You need the bunch form the lesson calls little bluestem. Which plant do you mark? |
-| Choices | The waist-high bunchgrass · The taller three-part grass · Both grasses, because height does not separate them · The taller one, because three parts mean a bunch |
-| Answer | The waist-high bunchgrass |
-| Why-feedback | Little bluestem is the bunchgrass. Big bluestem is the taller three-part grass. |
+| Plate | plant-identification-10.svg · 10538 bytes · alt: Pip and Reed looks closely in morning light beside a short bunchgrass holding a dry ridge. |
+| Question | A dry ridge needs a waist-high bunch that holds the soil. A 150-centimeter grass with a 3-part head lodges there. Little bluestem is the bunch near 70 centimeters. Which choice fits the ridge? |
+| Choices | Plant the 150-centimeter grass, because taller grass always holds soil better · Plant the 70-centimeter bunch, because the ridge needs that shorter bunch form · Plant both at 150 centimeters, because the bunch will grow to match the taller grass · Skip the bunch, because a 3-part head is the form that stays near 70 centimeters |
+| Answer | Plant the 70-centimeter bunch, because the ridge needs that shorter bunch form |
+| Why-feedback | Little bluestem is the shorter bunch. On this ridge the 70-centimeter bunch holds the soil, and the taller grass lodges. |
 | Taught concepts | little-bluestem |
 | Official source | Society for Range Management: Glossary: grass — https://rangelandsgateway.org/taxonomy/term/24498 |
 | ID/measurement x2 | yes |
@@ -368,7 +368,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 - Checklist: ecological-site, plant-cover, rain-capture, rangeland-health
 - Lesson hash: a737f581dea61e79e794980345066b6d15f3c70ea10aa302543052e246431db4
 - Lesson source: Society for Range Management: Glossary: rangeland health — https://rangelandsgateway.org/taxonomy/term/24780
-- Lesson background: [Moderate 1/1] Background check against the cited primary page.
+- Lesson background: [Moderate 1/1] Checked claim: Rangeland health means the soil, the plants, and the water keep working together. Supporting quote: "The degree to which the integrity of the soil, the vegetation, the water, and air as well as the ecological processes of the rangeland ecosystem is balanced and sustained."
 - Film: target 80 s · script and captions written · transcript matches the cues · true motion owed · cast is Pip and Reed, original, no real likeness
 
 #### range:ecological-sites:01
@@ -376,7 +376,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:ecological-sites:01 / beginner / 7-10 |
-| Plate | ecological-sites-01.svg · 10582 bytes · alt: Pip stands in warm afternoon light among one grassy slope beside a shrub slope. |
+| Plate | ecological-sites-01.svg · 10502 bytes · alt: Pip looks closely in morning light beside two slopes with different soils. |
 | Question | What is an ecological site? |
 | Choices | A kind of land that grows a distinct plant community and answers management in its own way · A parking space number · A kind of cloud only · A horse's nickname |
 | Answer | A kind of land that grows a distinct plant community and answers management in its own way |
@@ -392,7 +392,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:ecological-sites:02 / beginner / 10-18 |
-| Plate | ecological-sites-02.svg · 10570 bytes · alt: Pip and Reed stand in warm dusk light among tall prairie grass, a few wildflowers. |
+| Plate | ecological-sites-02.svg · 10605 bytes · alt: Reed looks closely in afternoon light beside plants hiding the ground along a step line. |
 | Question | What does plant cover describe? |
 | Choices | The name of the nearest town · How much of the ground the plants are hiding · The color of a hat · The number of trucks |
 | Answer | How much of the ground the plants are hiding |
@@ -408,7 +408,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:ecological-sites:03 / beginner / 18+ |
-| Plate | ecological-sites-03.svg · 10500 bytes · alt: Reed stands in warm morning light among tall prairie grass. |
+| Plate | ecological-sites-03.svg · 10556 bytes · alt: Pip and Reed frowns in dusk light beside washing soil and thin plant cover. |
 | Question | Rangeland health asks about which parts? |
 | Choices | Only the paint on a barn · Only a calendar date · Soil, plants, and water working together · Only a shoe size |
 | Answer | Soil, plants, and water working together |
@@ -424,7 +424,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:ecological-sites:04 / explorer / 10-18 |
-| Plate | ecological-sites-04.svg · 10521 bytes · alt: Pip stands in warm afternoon light among one grassy slope beside a shrub slope, a few wildflowers. |
+| Plate | ecological-sites-04.svg · 10516 bytes · alt: Pip looks closely in morning light beside deep soil on one slope and thin soil on the other. |
 | Question | Two slopes get the same rain, but one has deep soil and the other has thin soil. Why might their plants differ? |
 | Choices | Rain forbids any difference · Soil is not part of a site · Plants are assigned by hat color · They can be different ecological sites |
 | Answer | They can be different ecological sites |
@@ -440,7 +440,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:ecological-sites:05 / explorer / 7-10 |
-| Plate | ecological-sites-05.svg · 10543 bytes · alt: Pip and Reed stand in warm dusk light among tall prairie grass, rain falling. |
+| Plate | ecological-sites-05.svg · 10534 bytes · alt: Reed smiles in afternoon light beside rain soaking into covered ground. |
 | Question | Why does the lesson talk about rain and plant cover together? |
 | Choices | Cover helps the site catch and hold water instead of losing bare soil · Cover makes rain impossible · Bare ground always stores more water than plants · Rain ignores the ground |
 | Answer | Cover helps the site catch and hold water instead of losing bare soil |
@@ -456,7 +456,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:ecological-sites:06 / explorer / 18+ |
-| Plate | ecological-sites-06.svg · 10583 bytes · alt: Reed stands in warm morning light among a pale bare patch in the grass, a few wildflowers. |
+| Plate | ecological-sites-06.svg · 10535 bytes · alt: Pip and Reed frowns in dusk light beside bare soil and a small rill. |
 | Question | A site has washing soil and very little plant cover. Which health reading fits the lesson? |
 | Choices | The site has no soil or water in the question · Soil and water functions need attention · Hat color is the health test · Bare ground is always the goal |
 | Answer | Soil and water functions need attention |
@@ -472,11 +472,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:ecological-sites:07 / field-ready / 10-18 |
-| Plate | ecological-sites-07.svg · 10610 bytes · alt: Pip stands in warm afternoon light among a pale bare patch in the grass. |
-| Question | Along one line you count bare soil at many steps, then you repeat the count after a wet month. Which clue are the two counts comparing? |
-| Choices | How much of the ground the plants hide · The color of the boots that walked the line · Only the name of the nearest cloud · Whether the gate latch is new |
-| Answer | How much of the ground the plants hide |
-| Why-feedback | Plant cover is how much of the ground the plants hide. Repeating the line compares that cover, not gear or the sky. |
+| Plate | ecological-sites-07.svg · 10607 bytes · alt: Pip looks closely in morning light beside two bare-soil counts along one line. |
+| Question | Along one line you count bare soil at many steps, then you repeat the count after a wet month. Which reading of the two counts is plant cover? |
+| Choices | The two counts compare how much ground the plants cover · The two counts compare only the color of the soil, not the plant cover · The two counts compare how the tape stretched, not how much ground was bare · The two counts compare a species list, because cover means the number of names |
+| Answer | The two counts compare how much ground the plants cover |
+| Why-feedback | Plant cover is how much of the ground the plants hide. Repeating the bare-soil count shows whether that cover changed. |
 | Taught concepts | plant-cover |
 | Official source | Society for Range Management: Glossary: rangeland health — https://rangelandsgateway.org/taxonomy/term/24780 |
 | ID/measurement x2 | no |
@@ -488,11 +488,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:ecological-sites:08 / field-ready / 18+ |
-| Plate | ecological-sites-08.svg · 10611 bytes · alt: Pip and Reed stand in warm dusk light among a pale bare patch in the grass, a few wildflowers, rain falling. |
-| Question | After one hard rain, compare a site with thick cover and little washing to a bare site with tiny rills. What should you conclude? |
-| Choices | Both sites shed water in exactly the same way · Rain never reaches soil that has plants on it · Rills mean the bare site has no soil left to manage · Cover and site change how the rain moves, and the bare site lost more soil |
-| Answer | Cover and site change how the rain moves, and the bare site lost more soil |
-| Why-feedback | Plant cover helps a site catch rain. A bare site can wash, so the two sites are not answering the storm the same way. |
+| Plate | ecological-sites-08.svg · 10583 bytes · alt: Reed frowns in afternoon light beside thick cover beside a bare site with rills. |
+| Question | After one hard rain, a site with thick cover shows little washing, and a bare site shows tiny rills. What should you conclude about the soil? |
+| Choices | Both sites lost the same soil, because the rain was one storm · The thick site lost more soil, because plants keep water from soaking in · The bare site lost no soil, because a rill means the water stayed put · Cover changes how the rain moves, and the bare site lost more soil |
+| Answer | Cover changes how the rain moves, and the bare site lost more soil |
+| Why-feedback | Plant cover helps a site catch water. A bare site with rills lost more soil in the same rain. |
 | Taught concepts | rain-capture |
 | Official source | Society for Range Management: Glossary: rangeland health — https://rangelandsgateway.org/taxonomy/term/24780 |
 | ID/measurement x2 | no |
@@ -504,11 +504,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:ecological-sites:09 / master / 7-10 |
-| Plate | ecological-sites-09.svg · 10531 bytes · alt: Reed stands in warm morning light among tall prairie grass, 2 cattle. |
-| Question | A team wants both more grazing and a site that still holds its soil and its plants. Which plan weighs those wants? |
-| Choices | Remove the plants so the soil is easy to see · Keep soil, plants, and water working, and fit the grazing to that · Treat soil as outside the health of the site · Graze harder, because water is never part of health |
-| Answer | Keep soil, plants, and water working, and fit the grazing to that |
-| Why-feedback | Rangeland health is soil, plants, and water still working. A grazing plan has to leave that possible. |
+| Plate | ecological-sites-09.svg · 10548 bytes · alt: Pip and Reed looks closely in dusk light beside soil, plants, and water kept working together. |
+| Question | A team wants more grazing and a site that still holds its soil, its plants, and its water. Which plan weighs those wants? |
+| Choices | Remove the plants so the soil is easy to see and graze the bare ground · Keep soil, plants, and water working, and fit the grazing to that cover · Treat water as outside the health of the site and graze by herd size only · Graze harder whenever it rains, because rain replaces any lost soil |
+| Answer | Keep soil, plants, and water working, and fit the grazing to that cover |
+| Why-feedback | Rangeland health is soil, plants, and water working together. Grazing has to fit that, not strip it away. |
 | Taught concepts | rangeland-health |
 | Official source | Society for Range Management: Glossary: rangeland health — https://rangelandsgateway.org/taxonomy/term/24780 |
 | ID/measurement x2 | no |
@@ -520,11 +520,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:ecological-sites:10 / master / 10-18 |
-| Plate | ecological-sites-10.svg · 10536 bytes · alt: Pip stands in warm afternoon light among one grassy slope beside a shrub slope, a few wildflowers, an open notebook. |
-| Question | A manager copies a stocking number from a greener site and does not check this site's soil or plants. Which risk fits? |
-| Choices | No risk, because every site must share one stocking number · No risk, because soil cannot change a plan · This ecological site may not grow the same plants or answer management the same way · No risk, because plants are the same on all land |
-| Answer | This ecological site may not grow the same plants or answer management the same way |
-| Why-feedback | An ecological site has its own soil and its own plant potential. A number from another site can miss both. |
+| Plate | ecological-sites-10.svg · 10538 bytes · alt: Pip frowns in morning light beside a greener site's herd number beside this site's soil. |
+| Question | A manager wants to copy a stocking number from a greener site and skip this site's soil and plants. Which risk fits an ecological site? |
+| Choices | Copy the stocking number, because nearby sites share one herd size · Check this site's soil and plants first, because sites do not answer management the same way · Skip the soil, because a stocking number stays right on every site · Use the greener site's plant list as this site's stocking plan |
+| Answer | Check this site's soil and plants first, because sites do not answer management the same way |
+| Why-feedback | An ecological site grows its own plant community and answers management in its own way. A number from a greener site may not fit. |
 | Taught concepts | ecological-site |
 | Official source | Society for Range Management: Glossary: rangeland health — https://rangelandsgateway.org/taxonomy/term/24780 |
 | ID/measurement x2 | no |
@@ -541,7 +541,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 - Checklist: grazing, rest, rotational-grazing, root-recovery
 - Lesson hash: cf50b963dfb07fcceec87212a6fcfdb0283bb20cec767d14c7d7a023c1328c2c
 - Lesson source: Society for Range Management: Glossary: rest — https://rangelandsgateway.org/taxonomy/term/24799
-- Lesson background: [Moderate 1/1] Background check against the cited primary page.
+- Lesson background: [Moderate 1/1] Checked claim: Rest means the grazing land is left ungrazed for a specific time. Supporting quote: "To leave an area of grazing land ungrazed or unharvested for a specific time, such as a year, a growing season or a specified period required within a particular management practice."
 - Film: target 80 s · script and captions written · transcript matches the cues · true motion owed · cast is Pip and Reed, original, no real likeness
 
 #### range:grazing-and-recovery:01
@@ -549,7 +549,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:grazing-and-recovery:01 / beginner / 7-10 |
-| Plate | grazing-and-recovery-01.svg · 10628 bytes · alt: Pip stands in warm afternoon light among tall prairie grass, one cow. |
+| Plate | grazing-and-recovery-01.svg · 10509 bytes · alt: Pip looks closely in afternoon light beside cattle biting a short grass patch. |
 | Question | What is grazing in this lesson? |
 | Choices | Animals eating the plants on the land · Painting a barn · Paving a road · Planting a pot indoors |
 | Answer | Animals eating the plants on the land |
@@ -565,7 +565,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:grazing-and-recovery:02 / beginner / 10-18 |
-| Plate | grazing-and-recovery-02.svg · 10597 bytes · alt: Pip and Reed stand in warm dusk light among tall prairie grass, 2 cattle, a few wildflowers. |
+| Plate | grazing-and-recovery-02.svg · 10593 bytes · alt: Reed smiles in morning light beside a rested paddock with taller leaves. |
 | Question | What does rest mean for a pasture? |
 | Choices | Animals stay on it every day of the year · The piece of land is left ungrazed for a set time · The soil is removed · The word means a nap for the herder only |
 | Answer | The piece of land is left ungrazed for a set time |
@@ -581,7 +581,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:grazing-and-recovery:03 / beginner / 18+ |
-| Plate | grazing-and-recovery-03.svg · 10612 bytes · alt: Reed stands in warm morning light among tall prairie grass, 2 cattle, a pasture gate. |
+| Plate | grazing-and-recovery-03.svg · 10538 bytes · alt: Pip and Reed looks closely in dusk light beside roots under a recovering grass plant. |
 | Question | What is rotational grazing in this lesson? |
 | Choices | Animals never move and never rest a paddock · The grass is paved · Animals move among paddocks, and each paddock gets grazing and then rest · One animal lives in a barn forever |
 | Answer | Animals move among paddocks, and each paddock gets grazing and then rest |
@@ -597,7 +597,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:grazing-and-recovery:04 / explorer / 10-18 |
-| Plate | grazing-and-recovery-04.svg · 10520 bytes · alt: Pip stands in warm afternoon light among short grass with cattle still standing on it, one cow, a few wildflowers. |
+| Plate | grazing-and-recovery-04.svg · 10534 bytes · alt: Pip frowns in afternoon light beside a herd that has not moved off the grass. |
 | Question | How is a rested paddock different from one that is grazed every day? |
 | Choices | They are managed exactly the same · Rest means extra animals every hour · A rested paddock has no soil · The rested paddock has a stretch with no grazing |
 | Answer | The rested paddock has a stretch with no grazing |
@@ -613,7 +613,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:grazing-and-recovery:05 / explorer / 7-10 |
-| Plate | grazing-and-recovery-05.svg · 10547 bytes · alt: Pip and Reed stand in warm dusk light among tall prairie grass, one cow, a grass crown with roots drawn beside it. |
+| Plate | grazing-and-recovery-05.svg · 10594 bytes · alt: Reed smiles in morning light beside three paddocks and one herd. |
 | Question | Why does the lesson connect leaves and roots? |
 | Choices | After grazing, leaves and roots both need time to recover · Roots do not exist · Leaves recover only if the plant is grazed every hour · Roots are hats |
 | Answer | After grazing, leaves and roots both need time to recover |
@@ -629,7 +629,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:grazing-and-recovery:06 / explorer / 18+ |
-| Plate | grazing-and-recovery-06.svg · 10549 bytes · alt: Reed stands in warm morning light among tall prairie grass, 2 cattle, a few wildflowers. |
+| Plate | grazing-and-recovery-06.svg · 10542 bytes · alt: Pip and Reed looks closely in dusk light beside leaves growing back after a rest. |
 | Question | A herd grazes one patch, then moves, and that patch is empty for weeks. Which idea is that? |
 | Choices | A plan with no movement and no rest · Rotational grazing with a rest · Paving the patch · Ignoring the plants |
 | Answer | Rotational grazing with a rest |
@@ -645,11 +645,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:grazing-and-recovery:07 / field-ready / 10-18 |
-| Plate | grazing-and-recovery-07.svg · 10612 bytes · alt: Pip stands in warm afternoon light among short grass with cattle still standing on it, one cow. |
-| Question | A patch is eaten short and the herd is still standing on it day after day, with no rest planned. Which field clue is that? |
-| Choices | A completed rest, because the animals are present · A rest rotation, because the patch is short · Repeated grazing without a rest · Recovery already finished, because the leaves are short |
-| Answer | Repeated grazing without a rest |
-| Why-feedback | Grazing is animals eating the plants. Rest means a time with no grazing. Staying on a short patch is grazing without that rest. |
+| Plate | grazing-and-recovery-07.svg · 10532 bytes · alt: Pip frowns in afternoon light beside a short patch with cattle still standing on it. |
+| Question | A patch is eaten short and the herd is still on it day after day, with no rest planned. Which grazing reading fits? |
+| Choices | The patch is in a completed rest, because the animals are still present · The patch is rotating, because short leaves prove the herd already left · The patch is under repeated grazing without a rest · The patch has finished recovery, because short leaves mean the roots are done |
+| Answer | The patch is under repeated grazing without a rest |
+| Why-feedback | Grazing is animals eating the plants. Rest is a time with no grazing. Staying on a short patch is grazing without that rest. |
 | Taught concepts | grazing |
 | Official source | Society for Range Management: Glossary: rest — https://rangelandsgateway.org/taxonomy/term/24799 |
 | ID/measurement x2 | no |
@@ -661,9 +661,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:grazing-and-recovery:08 / field-ready / 18+ |
-| Plate | grazing-and-recovery-08.svg · 10506 bytes · alt: Pip and Reed stand in warm dusk light among short grass with cattle still standing on it, one cow, a few wildflowers. |
-| Question | Two paddocks were grazed the same week. Compare the one rested in a wet spring with the one grazed again during a dry spell. Which caution fits? |
-| Choices | Both paddocks recover on the same day no matter the weather · Rain cannot change how fast grass returns · Rest always finishes overnight, even in a dry spell · Recovery depends on the rest and also on the rain and the season |
+| Plate | grazing-and-recovery-08.svg · 10550 bytes · alt: Reed looks closely in morning light beside a wet-spring rest beside a dry-spell grazing. |
+| Question | Two paddocks were grazed the same week. One is then rested in a wet spring. The other is grazed again during a dry spell. Which caution about recovery fits? |
+| Choices | Both paddocks finish recovery on the same day, because the grazing week matched · Rain cannot change recovery, because a rest has the same length in every season · Recovery finishes overnight, even when the rested paddock is in a dry spell · Recovery depends on the rest and also on the rain and the season |
 | Answer | Recovery depends on the rest and also on the rain and the season |
 | Why-feedback | Moving the herd starts a rest. Leaves and roots still need rain and the season before the paddock has recovered. |
 | Taught concepts | root-recovery |
@@ -677,10 +677,10 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:grazing-and-recovery:09 / master / 7-10 |
-| Plate | grazing-and-recovery-09.svg · 10504 bytes · alt: Reed stands in warm morning light among tall prairie grass. |
-| Question | The plan wants forage next season, not only a short pasture today. Which tradeoff fits? |
-| Choices | Keep animals on the same plants until nothing green is left · Give the patch a rest so leaves and roots can recover · Scrape the soil away to make the roots easier to see · Skip the rest because the season cannot change regrowth |
-| Answer | Give the patch a rest so leaves and roots can recover |
+| Plate | grazing-and-recovery-09.svg · 10544 bytes · alt: Pip and Reed smiles in dusk light beside leaves and roots kept for next season. |
+| Question | The plan wants forage next season, not only a short pasture today. Which tradeoff fits recovery? |
+| Choices | Keep the herd grazing until the rest never starts and no leaf remains · Give the patch a rest so leaves and roots can recover for next season · Skip the rest, because the season cannot change how fast grass returns · Harvest the roots now, because next season only needs the soil surface |
+| Answer | Give the patch a rest so leaves and roots can recover for next season |
 | Why-feedback | A rest lets leaves and roots recover. Taking every leaf today spends the forage the next season needs. |
 | Taught concepts | root-recovery |
 | Official source | Society for Range Management: Glossary: rest — https://rangelandsgateway.org/taxonomy/term/24799 |
@@ -693,11 +693,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:grazing-and-recovery:10 / master / 10-18 |
-| Plate | grazing-and-recovery-10.svg · 10567 bytes · alt: Pip stands in warm afternoon light among tall prairie grass, one cow, a few wildflowers, a pasture gate. |
-| Question | Three paddocks share one herd. The herd uses one, then another, and the unused ones are rested. A neighbor's herd stays in a single pasture all season. Which plan includes a rest? |
-| Choices | Both plans, because every herd rests the plants by standing on them · Only the single pasture, because staying put is a rest · The three-paddock plan, because each paddock is grazed and then left · Neither plan, because a paddock cannot be rested |
-| Answer | The three-paddock plan, because each paddock is grazed and then left |
-| Why-feedback | Rotational grazing moves animals so each paddock is grazed and then rested. One pasture all season does not give that rest. |
+| Plate | grazing-and-recovery-10.svg · 10604 bytes · alt: Pip looks closely in afternoon light beside three paddocks used in turn. |
+| Question | Three paddocks share one herd. The herd uses one, then another, and the unused paddocks are rested. A neighbor's herd stays in one pasture all season. Which plan includes a rest? |
+| Choices | Both plans include a paddock rest, because standing on the plants all season is enough · Only the single pasture is a rested paddock, because staying put replaces a grazing plan · The three-paddock plan, because each paddock is grazed and then rested · Neither plan, because a paddock cannot be both grazed and rested |
+| Answer | The three-paddock plan, because each paddock is grazed and then rested |
+| Why-feedback | Rotational grazing moves the herd so each paddock gets a rest. Staying all season in one pasture does not. |
 | Taught concepts | rotational-grazing |
 | Official source | Society for Range Management: Glossary: rest — https://rangelandsgateway.org/taxonomy/term/24799 |
 | ID/measurement x2 | no |
@@ -714,7 +714,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 - Checklist: forage-production, animal-unit, aum, stocking-rate, carrying-capacity, utilization
 - Lesson hash: bf5a8c50ea82e2073c57a01fe91f9e5f1fb9fd5db4aa869c7aece2c4832f50ad
 - Lesson source: Society for Range Management: Glossary of terms used in range management — https://rangelandsgateway.org/glossary
-- Lesson background: [Moderate 1/1] Background check against the cited primary page.
+- Lesson background: [Moderate 1/1] Checked claim: Stocking rate relates the number of animals to the land over a stated time, which is what the animal-unit problems ask. Supporting quote: "The relationship between the number of animals and the grazing management unit utilized over a specified time period."
 - Film: target 80 s · script and captions written · transcript matches the cues · true motion owed · cast is Pip and Reed, original, no real likeness
 
 #### range:stocking-and-measurement:01
@@ -722,7 +722,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:stocking-and-measurement:01 / beginner / 7-10 |
-| Plate | stocking-and-measurement-01.svg · 10573 bytes · alt: Pip stands in warm afternoon light among tall prairie grass. |
+| Plate | stocking-and-measurement-01.svg · 10596 bytes · alt: Pip looks closely in morning light beside a scale beside a forage pile. |
 | Question | A practice pasture has 100 acres. Each acre grew 1,200 pounds of dry forage. How many pounds grew in all? |
 | Choices | 120,000 pounds · 12,000 pounds · 1,200 pounds · 240,000 pounds |
 | Answer | 120,000 pounds |
@@ -738,7 +738,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:stocking-and-measurement:02 / beginner / 10-18 |
-| Plate | stocking-and-measurement-02.svg · 10591 bytes · alt: Pip and Reed stand in warm dusk light among tall prairie grass, one cow, a few wildflowers. |
+| Plate | stocking-and-measurement-02.svg · 10581 bytes · alt: Reed looks closely in afternoon light beside a notebook of animal units. |
 | Question | Which animal matches one animal unit in the lesson? |
 | Choices | A single grasshopper · About a 1,000 pound cow, with or without a calf up to six months · A barn cat · A truck |
 | Answer | About a 1,000 pound cow, with or without a calf up to six months |
@@ -754,7 +754,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:stocking-and-measurement:03 / beginner / 18+ |
-| Plate | stocking-and-measurement-03.svg · 10599 bytes · alt: Reed stands in warm morning light among tall prairie grass, one cow, a stack of dry grass. |
+| Plate | stocking-and-measurement-03.svg · 10522 bytes · alt: Pip and Reed looks closely in dusk light beside acres marked along a fence. |
 | Question | In this lesson, what is an animal unit month? |
 | Choices | The name of a town · A kind of soil color · The forage one animal unit needs for one month · A fence style |
 | Answer | The forage one animal unit needs for one month |
@@ -770,7 +770,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:stocking-and-measurement:04 / explorer / 10-18 |
-| Plate | stocking-and-measurement-04.svg · 10616 bytes · alt: Pip stands in warm afternoon light among tall prairie grass, a few wildflowers. |
+| Plate | stocking-and-measurement-04.svg · 10606 bytes · alt: Pip looks closely in morning light beside pounds of dry forage stacked in a crib. |
 | Question | If 400 pounds are removed from 1,000 pounds of forage produced, what is the utilization? |
 | Choices | 4 percent · 400 percent · 25 percent · 40 percent |
 | Answer | 40 percent |
@@ -786,7 +786,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:stocking-and-measurement:05 / explorer / 7-10 |
-| Plate | stocking-and-measurement-05.svg · 10637 bytes · alt: Pip and Reed stand in warm dusk light among tall prairie grass, one cow, a small balance scale. |
+| Plate | stocking-and-measurement-05.svg · 10500 bytes · alt: Reed looks closely in afternoon light beside a herd counted against a month tally. |
 | Question | How is carrying capacity different from stocking rate? |
 | Choices | Carrying capacity is what the land can sustain, stocking rate is the grazing actually applied · They are the same word for a hat size · Stocking rate ignores both animals and time · Carrying capacity is always a paved road |
 | Answer | Carrying capacity is what the land can sustain, stocking rate is the grazing actually applied |
@@ -802,7 +802,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:stocking-and-measurement:06 / explorer / 18+ |
-| Plate | stocking-and-measurement-06.svg · 12164 bytes · alt: Reed stands in warm morning light among tall prairie grass, ten cattle, a few wildflowers. |
+| Plate | stocking-and-measurement-06.svg · 10596 bytes · alt: Pip and Reed looks closely in morning light beside ten cattle grazing one season. |
 | Question | Ten animals, each counted as 1.0 animal unit, graze for 3 months. How many animal unit months is that demand? |
 | Choices | 13 animal unit months · 30 animal unit months · 300 animal unit months · 3 animal unit months |
 | Answer | 30 animal unit months |
@@ -818,7 +818,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:stocking-and-measurement:07 / field-ready / 10-18 |
-| Plate | stocking-and-measurement-07.svg · 10630 bytes · alt: Pip stands in warm afternoon light among tall prairie grass, a stack of dry grass. |
+| Plate | stocking-and-measurement-07.svg · 10504 bytes · alt: Pip looks closely in afternoon light beside a harvest share taken from a forage stack. |
 | Question | A practice run has 120,000 pounds of dry forage and a stated harvest fraction of 40 percent. How many pounds are usable? |
 | Choices | 120,000 pounds · 40 pounds · 48,000 pounds · 4,800 pounds |
 | Answer | 48,000 pounds |
@@ -834,7 +834,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:stocking-and-measurement:08 / field-ready / 18+ |
-| Plate | stocking-and-measurement-08.svg · 10539 bytes · alt: Pip and Reed stand in warm dusk light among tall prairie grass, a few wildflowers. |
+| Plate | stocking-and-measurement-08.svg · 10592 bytes · alt: Reed looks closely in dusk light beside animal-unit months marked on a board. |
 | Question | A problem states 48,000 pounds of usable forage and 800 pounds per animal unit month. How many animal unit months are available? |
 | Choices | 48 animal unit months · 800 animal unit months · 6 animal unit months · 60 animal unit months |
 | Answer | 60 animal unit months |
@@ -850,11 +850,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:stocking-and-measurement:09 / master / 7-10 |
-| Plate | stocking-and-measurement-09.svg · 10640 bytes · alt: Reed stands in warm morning light among tall prairie grass, one cow. |
+| Plate | stocking-and-measurement-09.svg · 10558 bytes · alt: Pip and Reed frowns in morning light beside demand compared with available forage. |
 | Question | The herd's demand is 30 animal unit months. The land's available forage in this practice problem is 60 animal unit months. Which reading fits? |
-| Choices | Demand is double the available amount · Demand is under the available amount, so the applied stocking is below what this example can offer · The two numbers cannot be compared · Available forage is zero |
-| Answer | Demand is under the available amount, so the applied stocking is below what this example can offer |
-| Why-feedback | Compare demand with available. 30 is under 60. Stocking rate is what you apply. The available amount is the offer in this example, not a promise for every year. |
+| Choices | Demand is double the available forage, so the herd is over the offer · Demand is under the available forage, so the applied stocking is below what this example can offer · The available demand cannot be compared with the forage number · Available forage is zero whenever demand is also a number of months |
+| Answer | Demand is under the available forage, so the applied stocking is below what this example can offer |
+| Why-feedback | 30 animal unit months of demand is under 60 available. The applied stocking in this example sits below the forage on offer. |
 | Taught concepts | stocking-rate |
 | Official source | USDA NRCS: National Range and Pasture Handbook, Chapter 5 — https://www.nrcs.usda.gov/sites/default/files/2022-09/Chapter%205%20-%20Management%20of%20Grazing%20Lands.pdf |
 | ID/measurement x2 | yes |
@@ -866,11 +866,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:stocking-and-measurement:10 / master / 10-18 |
-| Plate | stocking-and-measurement-10.svg · 10571 bytes · alt: Pip stands in warm afternoon light among short grass with cattle still standing on it, one cow, a few wildflowers. |
-| Question | Next year is dry and the same acres grow less forage, but the manager keeps last year's animal numbers for the same months. Which risk fits the lesson? |
-| Choices | Dry weather always grows more forage · Carrying capacity cannot change · The stocking rate may now be above the land's carrying capacity · Animal numbers are unrelated to forage |
+| Plate | stocking-and-measurement-10.svg · 10520 bytes · alt: Pip frowns in afternoon light beside a dry year beside a smaller forage pile. |
+| Question | Next year is dry and the same acres grow less forage, but the manager keeps last year's animal numbers for the same months. Which risk fits carrying capacity? |
+| Choices | Carrying capacity rises in a dry year, so last year's stocking still fits · Carrying capacity cannot change, so the animal numbers are safe · The stocking rate may now be above the land's carrying capacity · Carrying capacity ignores stocking, so the animal numbers can stay |
 | Answer | The stocking rate may now be above the land's carrying capacity |
-| Why-feedback | Carrying capacity depends on the forage the site can sustain. Less forage can lower it. Keeping the old stocking rate can put demand over the new offer. |
+| Why-feedback | Carrying capacity is what the land can sustain. Less forage with the same animals and months can push stocking above that capacity. |
 | Taught concepts | carrying-capacity |
 | Official source | USDA NRCS: National Range and Pasture Handbook, Chapter 5 — https://www.nrcs.usda.gov/sites/default/files/2022-09/Chapter%205%20-%20Management%20of%20Grazing%20Lands.pdf |
 | ID/measurement x2 | yes |
@@ -887,7 +887,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 - Checklist: succession, disturbance, introduced-plant, restoration
 - Lesson hash: 0c6b5555f7425c33e39e97620a772913d7070329fd104cc6d92c287368944991
 - Lesson source: Society for Range Management: Glossary: introduced species — https://rangelandsgateway.org/taxonomy/term/24591
-- Lesson background: [Moderate 1/1] Background check against the cited primary page.
+- Lesson background: [Moderate 1/1] Checked claim: An introduced plant is a species that was not part of the original flora of the place. Supporting quote: "A species not a part of the original fauna or flora of the area in question."
 - Film: target 80 s · script and captions written · transcript matches the cues · true motion owed · cast is Pip and Reed, original, no real likeness
 
 #### range:invasives-and-succession:01
@@ -895,7 +895,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:invasives-and-succession:01 / beginner / 7-10 |
-| Plate | invasives-and-succession-01.svg · 10636 bytes · alt: Pip stands in warm afternoon light among one grassy slope beside a shrub slope. |
+| Plate | invasives-and-succession-01.svg · 10603 bytes · alt: Pip frowns in morning light beside a new plant on bare ground. |
 | Question | What is succession in this lesson? |
 | Choices | The plant community changing over time after a disturbance · A fence that never changes · A single day of weather only · A rock that is the whole community |
 | Answer | The plant community changing over time after a disturbance |
@@ -911,7 +911,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:invasives-and-succession:02 / beginner / 10-18 |
-| Plate | invasives-and-succession-02.svg · 10587 bytes · alt: Pip and Reed stand in warm dusk light among a pale bare patch in the grass, a few wildflowers. |
+| Plate | invasives-and-succession-02.svg · 10600 bytes · alt: Reed looks closely in afternoon light beside native grass around a small new patch. |
 | Question | Which event is a disturbance in the lesson? |
 | Choices | A cloud that does not touch the land · Something that opens bare ground in the plant cover · A hat left on a post · A quiet day with no change to the plants |
 | Answer | Something that opens bare ground in the plant cover |
@@ -927,7 +927,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:invasives-and-succession:03 / beginner / 18+ |
-| Plate | invasives-and-succession-03.svg · 10515 bytes · alt: Reed stands in warm morning light among tall prairie grass, a few wildflowers. |
+| Plate | invasives-and-succession-03.svg · 10553 bytes · alt: Pip and Reed frowns in dusk light beside bare soil where cover was lost. |
 | Question | What is an introduced plant? |
 | Choices | Every native grass · A rock · A species that was not part of the original plants of that place · A cloud |
 | Answer | A species that was not part of the original plants of that place |
@@ -943,7 +943,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:invasives-and-succession:04 / explorer / 10-18 |
-| Plate | invasives-and-succession-04.svg · 10625 bytes · alt: Pip stands in warm afternoon light among a pale bare patch in the grass, a few wildflowers. |
+| Plate | invasives-and-succession-04.svg · 10603 bytes · alt: Pip smiles in morning light beside native cover closing over a patch. |
 | Question | Why might a new plant spread more easily after a disturbance than in an intact prairie? |
 | Choices | Intact cover always has more bare soil · Disturbance removes the sky · New plants cannot grow in soil · Bare ground gives it a place to start, while intact cover leaves less open soil |
 | Answer | Bare ground gives it a place to start, while intact cover leaves less open soil |
@@ -959,7 +959,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:invasives-and-succession:05 / explorer / 7-10 |
-| Plate | invasives-and-succession-05.svg · 10532 bytes · alt: Pip and Reed stand in warm dusk light among a pale bare patch in the grass. |
+| Plate | invasives-and-succession-05.svg · 10591 bytes · alt: Reed looks closely in afternoon light beside two sites with different cover. |
 | Question | What does restoration mean in this lesson? |
 | Choices | Care that helps the native plants recover space · Paving the prairie · Removing all soil · Never looking at the land again |
 | Answer | Care that helps the native plants recover space |
@@ -975,7 +975,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:invasives-and-succession:06 / explorer / 18+ |
-| Plate | invasives-and-succession-06.svg · 10536 bytes · alt: Reed stands in warm morning light among a pale bare patch in the grass, a few wildflowers. |
+| Plate | invasives-and-succession-06.svg · 10538 bytes · alt: Pip and Reed looks closely in dusk light beside early checking of a small patch. |
 | Question | A prairie is opened by a disturbance, a new plant arrives, and native plants have less room. What story is that? |
 | Choices | A rule that every prairie does this next year · One possible succession path, not a path every site must follow · Proof that native plants cannot exist · A story about ocean tides |
 | Answer | One possible succession path, not a path every site must follow |
@@ -991,11 +991,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:invasives-and-succession:07 / field-ready / 10-18 |
-| Plate | invasives-and-succession-07.svg · 10500 bytes · alt: Pip stands in warm afternoon light among a pale bare patch in the grass, a few wildflowers. |
+| Plate | invasives-and-succession-07.svg · 10527 bytes · alt: Pip frowns in morning light beside an introduced plant on open soil beside intact prairie. |
 | Question | An introduced plant is spreading on bare ground, while the intact prairie beside it has almost no open soil. Where did that plant more likely get its start? |
-| Choices | On the intact prairie, because thick cover leaves the most open soil · On both places equally, because cover never matters · On the bare ground, where the disturbance left room · On the intact prairie, because bare soil resists a new plant |
-| Answer | On the bare ground, where the disturbance left room |
-| Why-feedback | Disturbance opens soil. An introduced plant finds room there more easily than in intact cover. |
+| Choices | On the intact prairie, because thick cover leaves the most open ground for the plant · On both places equally, because cover never changes where a new plant starts · On the bare ground, where the disturbance left room for the introduced plant · On the intact prairie, because bare soil resists an introduced plant |
+| Answer | On the bare ground, where the disturbance left room for the introduced plant |
+| Why-feedback | Disturbance that opens soil gives an introduced plant room. Thick native cover leaves little open soil. |
 | Taught concepts | introduced-plant |
 | Official source | Society for Range Management: Glossary: introduced species — https://rangelandsgateway.org/taxonomy/term/24591 |
 | ID/measurement x2 | no |
@@ -1007,11 +1007,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:invasives-and-succession:08 / field-ready / 18+ |
-| Plate | invasives-and-succession-08.svg · 10579 bytes · alt: Pip and Reed stand in warm dusk light among a pale bare patch in the grass, a few wildflowers. |
-| Question | Early checking finds a small patch of an introduced plant, with native grass still around it. Which next step matches the lesson? |
-| Choices | Wait until the native plants are gone, then start · Open more bare ground so the patch is easier to see · Leave the patch, because every site is already finished · Act while the native plants can still be helped |
-| Answer | Act while the native plants can still be helped |
-| Why-feedback | Restoration is the early help. A small patch is the time to care for the native plants, not after the grass is gone. |
+| Plate | invasives-and-succession-08.svg · 10500 bytes · alt: Reed looks closely in afternoon light beside a small patch with native grass still around it. |
+| Question | Early checking finds a small patch of an introduced plant, and native grass is still around it. Which next step matches the lesson? |
+| Choices | Wait until the native grass is gone, then start the work · Open more bare ground around the native grass so the patch is easier to see · Leave the patch, because the native grass has already finished changing · Act while the native grass can still be helped |
+| Answer | Act while the native grass can still be helped |
+| Why-feedback | Early care works while native plants are still present. Waiting until they are gone makes the return harder. |
 | Taught concepts | restoration |
 | Official source | Society for Range Management: Glossary: introduced species — https://rangelandsgateway.org/taxonomy/term/24591 |
 | ID/measurement x2 | no |
@@ -1023,11 +1023,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:invasives-and-succession:09 / master / 7-10 |
-| Plate | invasives-and-succession-09.svg · 10633 bytes · alt: Reed stands in warm morning light among tall prairie grass. |
+| Plate | invasives-and-succession-09.svg · 10549 bytes · alt: Pip and Reed looks closely in dusk light beside one bare site and one thick native site. |
 | Question | One site lost its cover and an introduced plant spread. A second site kept thick native cover and the new plant is rare. What should a plan accept? |
-| Choices | Both sites must end up identical · The two sites can follow different paths, and cover changes the odds · Cover never changes whether a new plant spreads · Early care is useless on every site |
+| Choices | Both sites must end up with the same cover and the same plants · The two sites can follow different paths, and cover changes the odds · Cover never changes whether an introduced plant spreads · Early care is useless, because every site follows one fixed path |
 | Answer | The two sites can follow different paths, and cover changes the odds |
-| Why-feedback | Succession is not one path for every site. Intact cover leaves less open soil than a scraped site. |
+| Why-feedback | Succession is not one fixed ending. Cover changes the chance that an introduced plant spreads. |
 | Taught concepts | succession |
 | Official source | Society for Range Management: Glossary: introduced species — https://rangelandsgateway.org/taxonomy/term/24591 |
 | ID/measurement x2 | no |
@@ -1039,11 +1039,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:invasives-and-succession:10 / master / 10-18 |
-| Plate | invasives-and-succession-10.svg · 10544 bytes · alt: Pip stands in warm afternoon light among a pale bare patch in the grass, a few wildflowers. |
+| Plate | invasives-and-succession-10.svg · 10507 bytes · alt: Pip smiles in morning light beside native cover returning on a repaired patch. |
 | Question | A note lists bare ground, a spreading introduced plant, and a goal of native cover. Which plan holds all three together? |
-| Choices | Open more bare ground and wait · Replace the native grasses with a bare lot · Catch the new plant early and help the native cover return · Assume every acre will come to match the damaged one |
-| Answer | Catch the new plant early and help the native cover return |
-| Why-feedback | Bare ground gave the new plant room. Early care aims at native cover instead of more open soil. |
+| Choices | Open more bare ground and wait for the introduced plant to fade · Replace the native grass with more bare ground · Catch the introduced plant early and help the native cover return · Let the damaged acres set the native cover goal for every other acre |
+| Answer | Catch the introduced plant early and help the native cover return |
+| Why-feedback | The goal is native cover. Early action on the introduced plant and the bare ground aims at that return. |
 | Taught concepts | restoration |
 | Official source | Society for Range Management: Glossary: introduced species — https://rangelandsgateway.org/taxonomy/term/24591 |
 | ID/measurement x2 | no |
@@ -1060,7 +1060,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 - Checklist: monitoring, drought-plan, riparian, wildlife-cover, capstone-plan
 - Lesson hash: ecd921ce141876e3f042979e6359b7bc3af946379637737c58f1f6d268c7d1a5
 - Lesson source: Society for Range Management: Riparian health: hydrologic function and soil stability — https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health
-- Lesson background: [Moderate 1/1] Background check against the cited primary page.
+- Lesson background: [Moderate 1/1] Checked claim: Riparian health uses hydrologic function: the site's capacity to capture, store, and safely release water. Supporting quote: "Hydrologic function refers to the site's capacity to capture, store, and safely release water from rainfall, run-on moisture, and/or snowmelt (where relevant)."
 - Film: target 80 s · script and captions written · transcript matches the cues · true motion owed · cast is Pip and Reed, original, no real likeness
 
 #### range:adaptive-stewardship:01
@@ -1068,7 +1068,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:adaptive-stewardship:01 / beginner / 7-10 |
-| Plate | adaptive-stewardship-01.svg · 10512 bytes · alt: Pip stands in warm afternoon light among a stream bank with more bare soil than grass. |
+| Plate | adaptive-stewardship-01.svg · 10599 bytes · alt: Pip frowns in afternoon light beside a creek with thinning bank plants. |
 | Question | What is monitoring in this lesson? |
 | Choices | Looking again at the same place to see the trend · Guessing once and never returning · Paving the trail · Renaming the cows every day |
 | Answer | Looking again at the same place to see the trend |
@@ -1084,7 +1084,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:adaptive-stewardship:02 / beginner / 10-18 |
-| Plate | adaptive-stewardship-02.svg · 10558 bytes · alt: Pip and Reed stand in warm dusk light among a blue stream with green bank plants, a few wildflowers. |
+| Plate | adaptive-stewardship-02.svg · 10572 bytes · alt: Reed looks closely in dusk light beside upland grass and a green stream bank. |
 | Question | Which place is the riparian area in the lesson? |
 | Choices | A dry paved lot far from water · The land along a stream where plants and water work together · The top of a barn · A greenhouse with no stream |
 | Answer | The land along a stream where plants and water work together |
@@ -1100,7 +1100,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:adaptive-stewardship:03 / beginner / 18+ |
-| Plate | adaptive-stewardship-03.svg · 10560 bytes · alt: Reed stands in warm morning light among a pale bare patch in the grass. |
+| Plate | adaptive-stewardship-03.svg · 10544 bytes · alt: Pip and Reed looks closely in morning light beside a herd moved off the stream bank. |
 | Question | What is a drought plan in this lesson? |
 | Choices | Adding animals because dry weather grows more grass · Ignoring forage in a dry year · Changing animals or days of grazing when a dry year grows less forage · Paving the pasture to save water |
 | Answer | Changing animals or days of grazing when a dry year grows less forage |
@@ -1116,7 +1116,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:adaptive-stewardship:04 / explorer / 10-18 |
-| Plate | adaptive-stewardship-04.svg · 10605 bytes · alt: Pip stands in warm afternoon light among a blue stream with green bank plants, a few wildflowers, a small bird in the shrubs. |
+| Plate | adaptive-stewardship-04.svg · 10509 bytes · alt: Pip smiles in afternoon light beside standing plants left as wildlife cover. |
 | Question | Why can a healthy riparian area matter to wildlife? |
 | Choices | Wildlife cannot use plants · A stream erases every animal · Cover is only a hat · Its plants and water help sustain animal life and give cover |
 | Answer | Its plants and water help sustain animal life and give cover |
@@ -1132,7 +1132,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:adaptive-stewardship:05 / explorer / 7-10 |
-| Plate | adaptive-stewardship-05.svg · 10627 bytes · alt: Pip and Reed stand in warm dusk light among a stream bank with more bare soil than grass. |
+| Plate | adaptive-stewardship-05.svg · 10603 bytes · alt: Reed frowns in dusk light beside a hot-season herd in the green creek strip. |
 | Question | Last summer the stream bank was mostly plants. This summer the same bank is mostly bare. What should happen next? |
 | Choices | Treat the change as a trend and adjust the plan · Assume a single look is enough forever · Pave the bank because bare soil is the goal · Ignore the bank |
 | Answer | Treat the change as a trend and adjust the plan |
@@ -1148,7 +1148,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:adaptive-stewardship:06 / explorer / 18+ |
-| Plate | adaptive-stewardship-06.svg · 10620 bytes · alt: Reed stands in warm morning light among short grass with cattle still standing on it, 2 cattle, a few wildflowers. |
+| Plate | adaptive-stewardship-06.svg · 10546 bytes · alt: Pip and Reed looks closely in morning light beside a rest after the upland was grazed. |
 | Question | Forage is short in a dry year, but the herd and the months stay the same as a wet year. Which risk returns from the stocking lesson? |
 | Choices | Dry years always increase forage · Demand may rise above what the land can sustain this year · Months do not count · The land's offer cannot change |
 | Answer | Demand may rise above what the land can sustain this year |
@@ -1164,11 +1164,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:adaptive-stewardship:07 / field-ready / 10-18 |
-| Plate | adaptive-stewardship-07.svg · 10507 bytes · alt: Pip stands in warm afternoon light among a blue stream with green bank plants, 2 cattle. |
+| Plate | adaptive-stewardship-07.svg · 10511 bytes · alt: Pip frowns in afternoon light beside cattle in the creek strip and a thin bank. |
 | Question | Cattle spend the hot season in the green strip along the creek, and the bank plants thin out. Which concern fits the riparian land? |
-| Choices | Bank plants do not matter to the water · A bare bank is the health goal for a stream · The plants that protect the bank and the water are being lost · A creek has no bank to watch |
+| Choices | Bank plants do not affect the water, so the thin strip is fine · A bare bank is the health goal, so losing plants helps the creek · The plants that protect the bank and the water are being lost · A creek has no riparian bank, so the green strip can be ignored |
 | Answer | The plants that protect the bank and the water are being lost |
-| Why-feedback | Riparian land is the stream side, where plants and water work together. Losing those plants is the concern. |
+| Why-feedback | Riparian health watches the plants that hold the bank and protect the water. A herd that stays there can thin those plants. |
 | Taught concepts | riparian |
 | Official source | Society for Range Management: Riparian health: hydrologic function and soil stability — https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health |
 | ID/measurement x2 | no |
@@ -1180,11 +1180,11 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:adaptive-stewardship:08 / field-ready / 18+ |
-| Plate | adaptive-stewardship-08.svg · 10554 bytes · alt: Pip and Reed stand in warm dusk light among a blue stream with green bank plants, a few wildflowers. |
+| Plate | adaptive-stewardship-08.svg · 10602 bytes · alt: Reed smiles in dusk light beside grass left standing for wildlife cover. |
 | Question | A plan keeps grass on the upland and plants on the stream bank, and it leaves a rest after grazing. Which part of that plan is wildlife cover? |
-| Choices | Removing the bank plants to see the soil · Grazing the same bank every day with no rest · Cutting the upland grass to the soil before the rest · The plants left standing, which give animals cover |
+| Choices | Removing the bank plants so the soil is easier to see · Grazing the standing plants every day and skipping the cover they give · Cutting the standing plants to the soil before animals can use the cover · The plants left standing, which give animals cover |
 | Answer | The plants left standing, which give animals cover |
-| Why-feedback | The lesson treats standing plants as cover for animals, on the upland and along the bank. |
+| Why-feedback | Wildlife cover is the plants left standing. The rest and the bank plants keep that cover in the plan. |
 | Taught concepts | wildlife-cover |
 | Official source | Society for Range Management: Riparian health: hydrologic function and soil stability — https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health |
 | ID/measurement x2 | no |
@@ -1196,9 +1196,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:adaptive-stewardship:09 / master / 7-10 |
-| Plate | adaptive-stewardship-09.svg · 10550 bytes · alt: Reed stands in warm morning light among a blue stream with green bank plants, a pasture gate. |
+| Plate | adaptive-stewardship-09.svg · 10550 bytes · alt: Pip and Reed frowns in morning light beside a dry year, a tired bank, and a resting paddock. |
 | Question | A dry year, a tired stream bank, and a herd that has not moved all season arrive together. Which plan uses the rest, the forage, and the bank? |
-| Choices | Add animals and graze the bank harder · Rest a paddock, lower the herd to the smaller forage, and let the bank plants recover · Keep last year's herd and stop looking at the bank · Graze only the bank, because the upland no longer counts |
+| Choices | Add animals and graze the bank harder while the forage is short · Rest a paddock, lower the herd to the smaller forage, and let the bank plants recover · Keep last year's herd and stop looking at the bank and the forage · Graze only the bank, because the upland forage no longer counts |
 | Answer | Rest a paddock, lower the herd to the smaller forage, and let the bank plants recover |
 | Why-feedback | A dry year grows less forage. The plan changes the herd or the time, rests a paddock, and protects the stream bank. |
 | Taught concepts | capstone-plan |
@@ -1212,9 +1212,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 | Field | Value |
 |---|---|
 | id / tier / band | range:adaptive-stewardship:10 / master / 10-18 |
-| Plate | adaptive-stewardship-10.svg · 10608 bytes · alt: Pip stands in warm afternoon light among a blue stream with green bank plants, a few wildflowers, an open notebook. |
+| Plate | adaptive-stewardship-10.svg · 10605 bytes · alt: Pip looks closely in afternoon light beside a covered bank and a drought note in a notebook. |
 | Question | In a normal year, demand sits under the available forage and the creek bank is still covered. A drought might come. Which written plan is the careful one? |
-| Choices | Never look again, because one good year fixes the trend · Remove the bank plants to help the creek · Keep the normal-year stocking, keep watching the bank, and reduce animals or months if forage falls · Double the herd while the rain is still unknown |
+| Choices | Never look again, because one good forage year fixes the trend · Remove the bank plants so the creek has less cover to watch · Keep the normal-year stocking, keep watching the bank, and reduce animals or months if forage falls · Double the herd now, because the drought forage is still unknown |
 | Answer | Keep the normal-year stocking, keep watching the bank, and reduce animals or months if forage falls |
 | Why-feedback | Monitoring is the repeat look. The drought note reduces animals or months if forage falls, and the covered bank stays in the plan. |
 | Taught concepts | capstone-plan |

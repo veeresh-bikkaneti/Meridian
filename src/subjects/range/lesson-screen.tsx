@@ -358,6 +358,19 @@ export function RangeLessonScreen({
   );
 }
 
+function FilmPlayer({ src, rate, vtt }: { src: string | null; rate: number; vtt: string }) {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    if (ref.current) ref.current.playbackRate = rate;
+  }, [rate, src]);
+  const track = vtt ? `data:text/vtt;charset=utf-8,${encodeURIComponent(vtt)}` : "";
+  return (
+    <video ref={ref} className="range-film-player" playsInline preload="none" src={src ?? undefined}>
+      {track ? <track kind="captions" srcLang="en" label="English" src={track} default /> : null}
+    </video>
+  );
+}
+
 function coverLabel(lesson: Lesson, id: string): string {
   const term = lesson.vocabulary.find((row) => row.conceptId === id)?.term;
   if (term) return term;
@@ -373,33 +386,47 @@ function FlowView({ session, act, flow }: { session: RangeSession; act: (next: R
   return (
     <div className={session.reducedMotion ? "range-flow range-flow-still" : "range-flow"}>
       <h2>{flow.title}</h2>
-      <svg className="range-scene" viewBox="0 0 640 220" role="img" aria-label={flow.title}>
+      <svg className="range-scene" viewBox="0 0 640 220" role="img" aria-label={cause.caption}>
         <defs>
           <linearGradient id="range-flow-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#f6c98a" />
-            <stop offset="0.6" stopColor="#f6e3c4" />
-            <stop offset="1" stopColor="#c6e2c2" />
+            <stop offset="0" stopColor="#e7a15a" />
+            <stop offset="0.45" stopColor="#f6d7a8" />
+            <stop offset="1" stopColor="#d7c4a4" />
           </linearGradient>
           <linearGradient id="range-flow-hill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#9dcc6e" />
-            <stop offset="1" stopColor="#3e7a3a" />
+            <stop offset="0" stopColor="#b7d48a" />
+            <stop offset="1" stopColor="#3d6b32" />
           </linearGradient>
+          <radialGradient id="range-flow-sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#fff4c4" />
+            <stop offset="1" stopColor="#f0a44a" />
+          </radialGradient>
         </defs>
         <rect width="640" height="220" fill="url(#range-flow-sky)" />
-        <ellipse cx="470" cy="36" rx="28" ry="28" fill="#ffd56a" />
-        <ellipse cx="320" cy="214" rx="360" ry="78" fill="url(#range-flow-hill)" />
+        <circle cx="520" cy="42" r="22" fill="url(#range-flow-sun)" />
+        <path d="M0 120 C 140 78, 280 132, 430 96 C 520 78, 580 110, 640 100 L 640 150 L 0 150 Z" fill="#c4b48a" opacity="0.7" />
+        <path d="M0 156 C 90 118, 210 168, 340 140 C 470 112, 560 150, 640 132 L 640 220 L 0 220 Z" fill="url(#range-flow-hill)" />
+        <path d="M70 188 q 8 -28 2 -46 M110 196 q -6 -32 4 -50 M540 190 q 10 -26 2 -44" stroke="#245c28" strokeWidth="2.4" fill="none" />
         <path d={path} fill="none" stroke="#6b4a2a" strokeWidth="8" strokeLinecap="round" />
         {flow.steps.map((step, index) => index <= cause.index ? (
           <g key={step.title}>
-            <line x1={xFor(index)} y1={yFor(index)} x2={index === 0 ? xFor(0) : xFor(index - 1)} y2={index === 0 ? yFor(0) : yFor(index - 1)} stroke="#8a5a32" strokeWidth="4" />
             <circle cx={xFor(index)} cy={yFor(index)} r="16" fill={index === cause.index ? "#ef6f8e" : "#ffd56a"} stroke="#1c2a22" strokeWidth="3" />
             <text x={xFor(index)} y={yFor(index) + 32} textAnchor="middle" fontSize="12" fill="#1c2a22">{flow.nodes[index]?.label ?? step.title}</text>
           </g>
         ) : null)}
-        <g className="range-walker" style={{ transform: `translate(${xFor(cause.index)}px, ${yFor(cause.index) - 46}px)` }}>
-          <circle cx="0" cy="0" r="11" fill="#c68642" />
-          <path d="M-12 -2 q 6 -14 12 -14 q 6 0 12 14" fill="#6b3e22" />
-          <rect x="-9" y="10" width="18" height="16" rx="3" fill="#1f7a8a" />
+        <g className="range-walker" style={{ transform: `translate(${xFor(cause.index)}px, ${yFor(cause.index) - 52}px)` }}>
+          <path d="M-7 16 q -4 14 0 22 h 6 q 2 -10 -1 -22 z" fill="#c4a574" />
+          <path d="M4 16 q 2 14 5 22 h 6 q 1 -12 -2 -22 z" fill="#c4a574" />
+          <path d="M-12 -4 q 2 18 12 20 q 10 -2 12 -20 q -6 8 -12 8 q -6 0 -12 -8 z" fill="#1f7a8a" />
+          <circle cx="0" cy="-16" r="11" fill="#e0a070" />
+          <circle cx="-8" cy="-26" r="5" fill="#5a3418" />
+          <circle cx="1" cy="-29" r="5.5" fill="#5a3418" />
+          <circle cx="8" cy="-25" r="4.5" fill="#5a3418" />
+          <ellipse cx="-3.5" cy="-16" rx="1.6" ry="2" fill="#fff" />
+          <ellipse cx="3.5" cy="-16" rx="1.6" ry="2" fill="#fff" />
+          <circle cx="-3.2" cy="-15.6" r="0.8" fill="#2a211c" />
+          <circle cx="3.8" cy="-15.6" r="0.8" fill="#2a211c" />
+          <path d="M-4 -10 q 4 4 8 0" fill="none" stroke="#a15b45" strokeWidth="1.3" />
         </g>
       </svg>
       <p>Cause {cause.index + 1} of {count}</p>
@@ -428,7 +455,7 @@ function FilmView({ session, act, film, reduced }: { session: RangeSession; act:
         {hook.frames.map((frame) => <li key={frame}>{frame}</li>)}
       </ol>
       {hook.caption ? <p role="status">{hook.caption}</p> : <p role="status">Captions are off.</p>}
-      {hook.vtt ? <pre className="range-vtt">{hook.vtt}</pre> : null}
+      <FilmPlayer src={hook.mediaUrl} rate={hook.rate} vtt={hook.vtt} />
       {hook.transcript ? <p className="range-note">{hook.transcript}</p> : null}
       {hook.mediaUrl ? <p className="range-note">Film file {hook.mediaUrl}</p> : null}
       {pause && (

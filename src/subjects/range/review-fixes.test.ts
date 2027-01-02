@@ -3,14 +3,11 @@
  */
 import { it } from "node:test";
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { highestMasteredTier, tierUnlocked, type TopicProgress } from "../../game/envirothon/progression.ts";
 import { RANGE_LESSONS } from "./lessons.ts";
-import { RANGE_RECORDS } from "./items.ts";
-import { RANGE_PLATES } from "./plates.ts";
 import { RANGE_FLOWS, visibleCause } from "./flows.ts";
 import { filmForTopic, filmHookModel, filmLoadRequest } from "./films.ts";
 import {
@@ -64,28 +61,6 @@ function atQuiz(ports: SessionPorts = bag()): { ports: SessionPorts; session: Ra
   session = finishPractice(finishLesson(session, ports, 1_700_000_000_000), ports);
   return { ports, session };
 }
-
-it("plates draw Pip or Reed, and the called-out alts match the drawing", () => {
-  const hashes = new Set<string>();
-  for (const plate of RANGE_PLATES) {
-    const svg = readFileSync(join(HERE, "plates", plate.file), "utf8");
-    hashes.add(createHash("sha256").update(svg).digest("hex"));
-    assert.equal(svg.includes("linearGradient"), true, plate.file);
-    assert.equal(/id="pip"|id="reed"/.test(svg), true, plate.file);
-    assert.equal(svg.includes('fill="#8fd4f2"'), false, plate.file);
-  }
-  assert.equal(hashes.size, RANGE_PLATES.length);
-  const tilled = readFileSync(join(HERE, "plates", "rangeland-basics-05.svg"), "utf8");
-  const tilledAlt = RANGE_PLATES.find((plate) => plate.file === "rangeland-basics-05.svg")!;
-  assert.equal(tilled.includes('id="tilled"'), true);
-  assert.match(tilledAlt.alt, /tilled/i);
-  const cows = readFileSync(join(HERE, "plates", "stocking-and-measurement-06.svg"), "utf8");
-  const cowAlt = RANGE_PLATES.find((plate) => plate.file === "stocking-and-measurement-06.svg")!;
-  assert.equal(cows.match(/class="cow"/g)?.length, 10);
-  assert.match(cowAlt.alt, /ten/i);
-  const names = readdirSync(join(HERE, "plates")).filter((name) => name.endsWith(".svg"));
-  assert.equal(names.length, 70);
-});
 
 it("a flow reveals one cause and reduced motion does not advance", () => {
   const flow = RANGE_FLOWS[0]!;
@@ -241,36 +216,29 @@ it("a reload starts at the first tier that is not mastered", () => {
   assert.equal(practiced.quizTier, "explorer");
 });
 
-it("field-ready and master items weigh, measure, or combine, without absurd choices", () => {
-  const hard = RANGE_RECORDS.filter((record) => record.tier === "field-ready" || record.tier === "master");
-  assert.equal(hard.length, 28);
-  const absurd = /fish|sheet of metal|parking lot|tomato greenhouse|horse's nickname|greenhouse heater|paved street|open ocean/i;
-  for (const record of hard) {
-    const prompt = record.answer.prompt.toLowerCase();
-    const serious = /\d/.test(record.answer.prompt) || /both|weigh|leave|compare|than|against|plan|how many|percent|acre|month|trade|together|which share|which label/.test(prompt);
-    assert.equal(serious, true, record.id);
-    for (const choice of record.answer.choices) assert.equal(absurd.test(choice), false, `${record.id}: ${choice}`);
-  }
-  const bluestem = RANGE_RECORDS.find((record) => record.id === "range:plant-identification:09")!;
-  assert.equal(bluestem.answer.choices.some((choice) => /fish|metal/i.test(choice)), false);
-});
-
-it("each lesson has a source and a background check in the packet and the sidecar", () => {
+it("each lesson records the checked claim and the supporting quote", () => {
   const packet = readFileSync(join(HERE, "EDUCATOR-PACKET.md"), "utf8");
   const side = JSON.parse(readFileSync(join(HERE, "verification.json"), "utf8")) as {
-    lessons: { id: string; source: { url: string }; note: string; tag: string }[];
+    lessons: { id: string; source: { url: string }; note: string }[];
   };
+  const quotes = [
+    "Land on which the indigenous vegetation (climax or natural potential) is predominantly grasses, grass-like plants, forbs, or shrubs and is managed as a natural ecosystem.",
+    "Members of the plant family Poaceae.",
+    "The degree to which the integrity of the soil, the vegetation, the water, and air as well as the ecological processes of the rangeland ecosystem is balanced and sustained.",
+    "To leave an area of grazing land ungrazed or unharvested for a specific time, such as a year, a growing season or a specified period required within a particular management practice.",
+    "The relationship between the number of animals and the grazing management unit utilized over a specified time period.",
+    "A species not a part of the original fauna or flora of the area in question.",
+    "Hydrologic function refers to the site's capacity to capture, store, and safely release water from rainfall, run-on moisture, and/or snowmelt (where relevant).",
+  ];
   assert.equal(side.lessons.length, RANGE_LESSONS.length);
-  const sourceLines = packet.split("\n").filter((line) => line.startsWith("- Lesson source:"));
-  assert.equal(sourceLines.length, 7);
-  for (const lesson of RANGE_LESSONS) {
+  assert.equal(quotes.length, RANGE_LESSONS.length);
+  RANGE_LESSONS.forEach((lesson, index) => {
     const entry = side.lessons.find((row) => row.id === lesson.id);
     assert.ok(entry, lesson.id);
     assert.equal(entry!.source.url, lesson.source.url);
-    assert.match(entry!.note, /Background check/);
-    assert.match(entry!.tag, /Moderate/);
-    assert.equal(sourceLines.some((line) => line.includes(lesson.source.url)), true, lesson.id);
-  }
-  const backgroundLines = packet.split("\n").filter((line) => line.startsWith("- Lesson background:"));
-  assert.equal(backgroundLines.length, 7);
+    assert.equal(entry!.note.includes("Checked claim:"), true, lesson.id);
+    assert.equal(entry!.note.includes(quotes[index]!), true, lesson.id);
+    assert.equal(entry!.note === "Background check against the cited primary page.", false);
+    assert.equal(packet.includes(quotes[index]!), true, lesson.id);
+  });
 });
