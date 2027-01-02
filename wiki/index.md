@@ -48,7 +48,8 @@ ingest. `[[wikilinks]]` are relative to `wiki/`.
 
 ## Entities
 
-None yet. (source: raw/README.md)
+- [[entities/envirothon-current-issue]] — Current Issue station, dark beta, 28 records. (source: raw/envirothon-current-oral/2026-12-27-chunk1-snapshot.md)
+- [[entities/envirothon-field-plan]] — Field Plan oral practice substitute, dark beta, 28 records. (source: raw/envirothon-current-oral/2026-12-27-chunk1-snapshot.md)
 
 ## Concepts
 

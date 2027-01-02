@@ -1,0 +1,630 @@
+{
+ "slug": "test-measure-improve",
+ "voice": "Kokoro am_michael (US male narrator; rock default 2026-12-29, tone direction 2026-12-30)",
+ "accent": "us",
+ "duration": 53.015,
+ "timingMethod": "block-measured+word-forced-alignment",
+ "blocks": [
+  {
+   "text": "Theo scooped soil from spots across one uniform part of the field \u2014 same soil and history \u2014 and mixed them in a clean bucket. Scientist Ana explained that a composite sample must represent a uniform area; obviously different areas get sampled separately, and fair samples tell a truer story than one scoop by the gate. They labeled the bag and wrote the field name in a notebook.",
+   "start": 0.0,
+   "end": 27.737,
+   "words": [
+    {
+     "text": "Theo",
+     "start": 0.15,
+     "end": 0.6
+    },
+    {
+     "text": "scooped",
+     "start": 0.6,
+     "end": 1.05
+    },
+    {
+     "text": "soil",
+     "start": 1.05,
+     "end": 1.5
+    },
+    {
+     "text": "from",
+     "start": 1.5,
+     "end": 1.71
+    },
+    {
+     "text": "spots",
+     "start": 1.71,
+     "end": 2.22
+    },
+    {
+     "text": "across",
+     "start": 2.22,
+     "end": 2.61
+    },
+    {
+     "text": "one",
+     "start": 2.61,
+     "end": 2.94
+    },
+    {
+     "text": "uniform",
+     "start": 2.94,
+     "end": 3.57
+    },
+    {
+     "text": "part",
+     "start": 3.57,
+     "end": 3.84
+    },
+    {
+     "text": "of",
+     "start": 3.84,
+     "end": 3.9
+    },
+    {
+     "text": "the",
+     "start": 3.9,
+     "end": 3.99
+    },
+    {
+     "text": "field",
+     "start": 3.99,
+     "end": 4.56
+    },
+    {
+     "text": "same",
+     "start": 4.92,
+     "end": 5.34
+    },
+    {
+     "text": "soil",
+     "start": 5.34,
+     "end": 5.94
+    },
+    {
+     "text": "and",
+     "start": 5.94,
+     "end": 6.06
+    },
+    {
+     "text": "history",
+     "start": 6.06,
+     "end": 6.66
+    },
+    {
+     "text": "and",
+     "start": 7.08,
+     "end": 7.26
+    },
+    {
+     "text": "mixed",
+     "start": 7.26,
+     "end": 7.59
+    },
+    {
+     "text": "them",
+     "start": 7.59,
+     "end": 7.8
+    },
+    {
+     "text": "in",
+     "start": 7.8,
+     "end": 7.92
+    },
+    {
+     "text": "a",
+     "start": 7.92,
+     "end": 7.95
+    },
+    {
+     "text": "clean",
+     "start": 7.95,
+     "end": 8.4
+    },
+    {
+     "text": "bucket.",
+     "start": 8.4,
+     "end": 8.88
+    },
+    {
+     "text": "Scientist",
+     "start": 9.64,
+     "end": 10.42
+    },
+    {
+     "text": "Ana",
+     "start": 10.45,
+     "end": 10.87
+    },
+    {
+     "text": "explained",
+     "start": 10.9,
+     "end": 11.56
+    },
+    {
+     "text": "that",
+     "start": 11.59,
+     "end": 11.77
+    },
+    {
+     "text": "a",
+     "start": 11.77,
+     "end": 11.8
+    },
+    {
+     "text": "composite",
+     "start": 11.804,
+     "end": 12.46
+    },
+    {
+     "text": "sample",
+     "start": 12.46,
+     "end": 12.97
+    },
+    {
+     "text": "must",
+     "start": 12.975,
+     "end": 13.3
+    },
+    {
+     "text": "represent",
+     "start": 13.3,
+     "end": 13.84
+    },
+    {
+     "text": "a",
+     "start": 13.84,
+     "end": 13.9
+    },
+    {
+     "text": "uniform",
+     "start": 13.9,
+     "end": 14.65
+    },
+    {
+     "text": "area;",
+     "start": 14.68,
+     "end": 15.19
+    },
+    {
+     "text": "obviously",
+     "start": 15.76,
+     "end": 16.45
+    },
+    {
+     "text": "different",
+     "start": 16.45,
+     "end": 16.84
+    },
+    {
+     "text": "areas",
+     "start": 16.87,
+     "end": 17.35
+    },
+    {
+     "text": "get",
+     "start": 17.35,
+     "end": 17.56
+    },
+    {
+     "text": "sampled",
+     "start": 17.56,
+     "end": 18.1
+    },
+    {
+     "text": "separately,",
+     "start": 18.1,
+     "end": 18.73
+    },
+    {
+     "text": "and",
+     "start": 19.18,
+     "end": 19.36
+    },
+    {
+     "text": "fair",
+     "start": 19.36,
+     "end": 19.69
+    },
+    {
+     "text": "samples",
+     "start": 19.69,
+     "end": 20.29
+    },
+    {
+     "text": "tell",
+     "start": 20.29,
+     "end": 20.56
+    },
+    {
+     "text": "a",
+     "start": 20.56,
+     "end": 20.62
+    },
+    {
+     "text": "truer",
+     "start": 20.622,
+     "end": 21.07
+    },
+    {
+     "text": "story",
+     "start": 21.07,
+     "end": 21.73
+    },
+    {
+     "text": "than",
+     "start": 21.73,
+     "end": 21.94
+    },
+    {
+     "text": "one",
+     "start": 21.94,
+     "end": 22.21
+    },
+    {
+     "text": "scoop",
+     "start": 22.21,
+     "end": 22.6
+    },
+    {
+     "text": "by",
+     "start": 22.63,
+     "end": 22.84
+    },
+    {
+     "text": "the",
+     "start": 22.84,
+     "end": 22.96
+    },
+    {
+     "text": "gate.",
+     "start": 22.96,
+     "end": 23.38
+    },
+    {
+     "text": "They",
+     "start": 23.97,
+     "end": 24.18
+    },
+    {
+     "text": "labeled",
+     "start": 24.18,
+     "end": 24.6
+    },
+    {
+     "text": "the",
+     "start": 24.6,
+     "end": 24.69
+    },
+    {
+     "text": "bag",
+     "start": 24.69,
+     "end": 25.26
+    },
+    {
+     "text": "and",
+     "start": 25.5,
+     "end": 25.68
+    },
+    {
+     "text": "wrote",
+     "start": 25.68,
+     "end": 25.95
+    },
+    {
+     "text": "the",
+     "start": 25.95,
+     "end": 26.04
+    },
+    {
+     "text": "field",
+     "start": 26.04,
+     "end": 26.49
+    },
+    {
+     "text": "name",
+     "start": 26.49,
+     "end": 26.85
+    },
+    {
+     "text": "in",
+     "start": 26.85,
+     "end": 26.97
+    },
+    {
+     "text": "a",
+     "start": 26.97,
+     "end": 27.0
+    },
+    {
+     "text": "notebook.",
+     "start": 27.0,
+     "end": 27.66
+    }
+   ]
+  },
+  {
+   "text": "Take small scoops from several spots in one uniform garden bed and mix them together; sample a clearly different area separately. Compare that mixed sample with a single scoop from one corner.",
+   "start": 28.587,
+   "end": 42.584,
+   "words": [
+    {
+     "text": "Take",
+     "start": 28.657,
+     "end": 28.957
+    },
+    {
+     "text": "small",
+     "start": 28.957,
+     "end": 29.347
+    },
+    {
+     "text": "scoops",
+     "start": 29.347,
+     "end": 29.827
+    },
+    {
+     "text": "from",
+     "start": 29.827,
+     "end": 30.007
+    },
+    {
+     "text": "several",
+     "start": 30.007,
+     "end": 30.457
+    },
+    {
+     "text": "spots",
+     "start": 30.457,
+     "end": 30.997
+    },
+    {
+     "text": "in",
+     "start": 30.997,
+     "end": 31.147
+    },
+    {
+     "text": "one",
+     "start": 31.147,
+     "end": 31.447
+    },
+    {
+     "text": "uniform",
+     "start": 31.447,
+     "end": 32.077
+    },
+    {
+     "text": "garden",
+     "start": 32.077,
+     "end": 32.497
+    },
+    {
+     "text": "bed",
+     "start": 32.497,
+     "end": 32.977
+    },
+    {
+     "text": "and",
+     "start": 33.307,
+     "end": 33.457
+    },
+    {
+     "text": "mix",
+     "start": 33.457,
+     "end": 33.697
+    },
+    {
+     "text": "them",
+     "start": 33.697,
+     "end": 33.907
+    },
+    {
+     "text": "together;",
+     "start": 33.907,
+     "end": 34.417
+    },
+    {
+     "text": "sample",
+     "start": 34.897,
+     "end": 35.437
+    },
+    {
+     "text": "a",
+     "start": 35.437,
+     "end": 35.527
+    },
+    {
+     "text": "clearly",
+     "start": 35.527,
+     "end": 36.097
+    },
+    {
+     "text": "different",
+     "start": 36.097,
+     "end": 36.487
+    },
+    {
+     "text": "area",
+     "start": 36.517,
+     "end": 36.937
+    },
+    {
+     "text": "separately.",
+     "start": 36.937,
+     "end": 37.597
+    },
+    {
+     "text": "Compare",
+     "start": 38.397,
+     "end": 38.847
+    },
+    {
+     "text": "that",
+     "start": 38.847,
+     "end": 39.057
+    },
+    {
+     "text": "mixed",
+     "start": 39.057,
+     "end": 39.417
+    },
+    {
+     "text": "sample",
+     "start": 39.417,
+     "end": 39.927
+    },
+    {
+     "text": "with",
+     "start": 40.197,
+     "end": 40.407
+    },
+    {
+     "text": "a",
+     "start": 40.41,
+     "end": 40.448
+    },
+    {
+     "text": "single",
+     "start": 40.448,
+     "end": 40.887
+    },
+    {
+     "text": "scoop",
+     "start": 40.887,
+     "end": 41.307
+    },
+    {
+     "text": "from",
+     "start": 41.307,
+     "end": 41.487
+    },
+    {
+     "text": "one",
+     "start": 41.487,
+     "end": 41.757
+    },
+    {
+     "text": "corner.",
+     "start": 41.757,
+     "end": 42.327
+    }
+   ]
+  },
+  {
+   "text": "Fair samples and soil tests show what plants need and what soil lacks. Records and repeat tests show whether changes are helping.",
+   "start": 43.434,
+   "end": 53.015,
+   "words": [
+    {
+     "text": "Fair",
+     "start": 43.504,
+     "end": 43.804
+    },
+    {
+     "text": "samples",
+     "start": 43.804,
+     "end": 44.374
+    },
+    {
+     "text": "and",
+     "start": 44.374,
+     "end": 44.494
+    },
+    {
+     "text": "soil",
+     "start": 44.494,
+     "end": 44.854
+    },
+    {
+     "text": "tests",
+     "start": 44.854,
+     "end": 45.334
+    },
+    {
+     "text": "show",
+     "start": 45.604,
+     "end": 45.934
+    },
+    {
+     "text": "what",
+     "start": 45.934,
+     "end": 46.144
+    },
+    {
+     "text": "plants",
+     "start": 46.144,
+     "end": 46.564
+    },
+    {
+     "text": "need",
+     "start": 46.594,
+     "end": 47.044
+    },
+    {
+     "text": "and",
+     "start": 47.074,
+     "end": 47.224
+    },
+    {
+     "text": "what",
+     "start": 47.224,
+     "end": 47.434
+    },
+    {
+     "text": "soil",
+     "start": 47.434,
+     "end": 47.794
+    },
+    {
+     "text": "lacks.",
+     "start": 47.794,
+     "end": 48.334
+    },
+    {
+     "text": "Records",
+     "start": 48.974,
+     "end": 49.574
+    },
+    {
+     "text": "and",
+     "start": 49.574,
+     "end": 49.694
+    },
+    {
+     "text": "repeat",
+     "start": 49.694,
+     "end": 50.144
+    },
+    {
+     "text": "tests",
+     "start": 50.144,
+     "end": 50.654
+    },
+    {
+     "text": "show",
+     "start": 50.924,
+     "end": 51.254
+    },
+    {
+     "text": "whether",
+     "start": 51.254,
+     "end": 51.524
+    },
+    {
+     "text": "changes",
+     "start": 51.524,
+     "end": 52.154
+    },
+    {
+     "text": "are",
+     "start": 52.154,
+     "end": 52.304
+    },
+    {
+     "text": "helping.",
+     "start": 52.304,
+     "end": 52.844
+    }
+   ]
+  }
+ ]
+}

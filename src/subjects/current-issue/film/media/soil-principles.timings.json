@@ -1,0 +1,481 @@
+{
+ "slug": "soil-principles",
+ "voice": "natural US male narrator (locked)",
+ "accent": "us",
+ "duration": 34.68,
+ "timingMethod": "block-measured+word-forced-alignment",
+ "blocks": [
+  {
+   "text": "Priya walked two fields with Farmer Jo: one bare and freshly plowed, one green with mixed plants. The green field felt soft and smelled earthy under her boots. They listed the habits that made the two fields so different.",
+   "start": 0.0,
+   "end": 14.52,
+   "words": [
+    {
+     "text": "Priya",
+     "start": 0.03,
+     "end": 0.33
+    },
+    {
+     "text": "walked",
+     "start": 0.33,
+     "end": 0.69
+    },
+    {
+     "text": "two",
+     "start": 0.72,
+     "end": 0.99
+    },
+    {
+     "text": "fields",
+     "start": 0.99,
+     "end": 1.44
+    },
+    {
+     "text": "with",
+     "start": 1.44,
+     "end": 1.59
+    },
+    {
+     "text": "Farmer",
+     "start": 1.59,
+     "end": 1.92
+    },
+    {
+     "text": "Jo:",
+     "start": 1.92,
+     "end": 2.31
+    },
+    {
+     "text": "one",
+     "start": 2.46,
+     "end": 2.88
+    },
+    {
+     "text": "bare",
+     "start": 2.91,
+     "end": 3.36
+    },
+    {
+     "text": "and",
+     "start": 3.36,
+     "end": 3.6
+    },
+    {
+     "text": "freshly",
+     "start": 3.6,
+     "end": 4.02
+    },
+    {
+     "text": "plowed,",
+     "start": 4.02,
+     "end": 4.56
+    },
+    {
+     "text": "one",
+     "start": 4.8,
+     "end": 5.07
+    },
+    {
+     "text": "green",
+     "start": 5.07,
+     "end": 5.55
+    },
+    {
+     "text": "with",
+     "start": 5.55,
+     "end": 5.73
+    },
+    {
+     "text": "mixed",
+     "start": 5.73,
+     "end": 6.03
+    },
+    {
+     "text": "plants.",
+     "start": 6.03,
+     "end": 6.54
+    },
+    {
+     "text": "The",
+     "start": 7.02,
+     "end": 7.17
+    },
+    {
+     "text": "green",
+     "start": 7.17,
+     "end": 7.44
+    },
+    {
+     "text": "field",
+     "start": 7.44,
+     "end": 7.74
+    },
+    {
+     "text": "felt",
+     "start": 7.74,
+     "end": 8.07
+    },
+    {
+     "text": "soft",
+     "start": 8.07,
+     "end": 8.73
+    },
+    {
+     "text": "and",
+     "start": 8.73,
+     "end": 8.94
+    },
+    {
+     "text": "smelled",
+     "start": 8.94,
+     "end": 9.36
+    },
+    {
+     "text": "earthy",
+     "start": 9.42,
+     "end": 9.87
+    },
+    {
+     "text": "under",
+     "start": 9.87,
+     "end": 10.08
+    },
+    {
+     "text": "her",
+     "start": 10.08,
+     "end": 10.2
+    },
+    {
+     "text": "boots.",
+     "start": 10.2,
+     "end": 10.62
+    },
+    {
+     "text": "They",
+     "start": 11.1,
+     "end": 11.28
+    },
+    {
+     "text": "listed",
+     "start": 11.28,
+     "end": 11.61
+    },
+    {
+     "text": "the",
+     "start": 11.61,
+     "end": 11.85
+    },
+    {
+     "text": "habits",
+     "start": 11.88,
+     "end": 12.39
+    },
+    {
+     "text": "that",
+     "start": 12.39,
+     "end": 12.6
+    },
+    {
+     "text": "made",
+     "start": 12.63,
+     "end": 12.9
+    },
+    {
+     "text": "the",
+     "start": 12.9,
+     "end": 12.96
+    },
+    {
+     "text": "two",
+     "start": 12.96,
+     "end": 13.17
+    },
+    {
+     "text": "fields",
+     "start": 13.17,
+     "end": 13.56
+    },
+    {
+     "text": "so",
+     "start": 13.56,
+     "end": 13.95
+    },
+    {
+     "text": "different.",
+     "start": 13.95,
+     "end": 14.46
+    }
+   ]
+  },
+  {
+   "text": "Compare a covered garden bed with a bare one after rain. Notice which surface is protected and which shows splashed, crusted soil.",
+   "start": 14.92,
+   "end": 24.0,
+   "words": [
+    {
+     "text": "Compare",
+     "start": 14.95,
+     "end": 15.37
+    },
+    {
+     "text": "a",
+     "start": 15.37,
+     "end": 15.52
+    },
+    {
+     "text": "covered",
+     "start": 15.61,
+     "end": 16.06
+    },
+    {
+     "text": "garden",
+     "start": 16.06,
+     "end": 16.45
+    },
+    {
+     "text": "bed",
+     "start": 16.45,
+     "end": 16.78
+    },
+    {
+     "text": "with",
+     "start": 16.78,
+     "end": 16.96
+    },
+    {
+     "text": "a",
+     "start": 16.96,
+     "end": 17.11
+    },
+    {
+     "text": "bare",
+     "start": 17.11,
+     "end": 17.59
+    },
+    {
+     "text": "one",
+     "start": 17.59,
+     "end": 17.92
+    },
+    {
+     "text": "after",
+     "start": 17.92,
+     "end": 18.28
+    },
+    {
+     "text": "rain.",
+     "start": 18.28,
+     "end": 18.7
+    },
+    {
+     "text": "Notice",
+     "start": 19.06,
+     "end": 19.54
+    },
+    {
+     "text": "which",
+     "start": 19.54,
+     "end": 19.84
+    },
+    {
+     "text": "surface",
+     "start": 19.84,
+     "end": 20.26
+    },
+    {
+     "text": "is",
+     "start": 20.26,
+     "end": 20.38
+    },
+    {
+     "text": "protected",
+     "start": 20.38,
+     "end": 21.16
+    },
+    {
+     "text": "and",
+     "start": 21.16,
+     "end": 21.43
+    },
+    {
+     "text": "which",
+     "start": 21.46,
+     "end": 21.7
+    },
+    {
+     "text": "shows",
+     "start": 21.7,
+     "end": 22.09
+    },
+    {
+     "text": "splashed,",
+     "start": 22.09,
+     "end": 22.87
+    },
+    {
+     "text": "crusted",
+     "start": 22.9,
+     "end": 23.47
+    },
+    {
+     "text": "soil.",
+     "start": 23.47,
+     "end": 23.92
+    }
+   ]
+  },
+  {
+   "text": "Healthy soil habits are simple: cover it, keep roots alive, disturb it less, and grow many kinds of plants. Grazing animals can help when they are moved with care.",
+   "start": 24.4,
+   "end": 34.68,
+   "words": [
+    {
+     "text": "Healthy",
+     "start": 24.43,
+     "end": 24.73
+    },
+    {
+     "text": "soil",
+     "start": 24.73,
+     "end": 25.06
+    },
+    {
+     "text": "habits",
+     "start": 25.06,
+     "end": 25.45
+    },
+    {
+     "text": "are",
+     "start": 25.45,
+     "end": 25.72
+    },
+    {
+     "text": "simple:",
+     "start": 25.78,
+     "end": 26.32
+    },
+    {
+     "text": "cover",
+     "start": 26.53,
+     "end": 26.83
+    },
+    {
+     "text": "it,",
+     "start": 26.83,
+     "end": 27.1
+    },
+    {
+     "text": "keep",
+     "start": 27.22,
+     "end": 27.49
+    },
+    {
+     "text": "roots",
+     "start": 27.49,
+     "end": 27.79
+    },
+    {
+     "text": "alive,",
+     "start": 27.79,
+     "end": 28.45
+    },
+    {
+     "text": "disturb",
+     "start": 28.51,
+     "end": 29.02
+    },
+    {
+     "text": "it",
+     "start": 29.02,
+     "end": 29.11
+    },
+    {
+     "text": "less,",
+     "start": 29.11,
+     "end": 29.56
+    },
+    {
+     "text": "and",
+     "start": 29.56,
+     "end": 29.8
+    },
+    {
+     "text": "grow",
+     "start": 29.83,
+     "end": 30.13
+    },
+    {
+     "text": "many",
+     "start": 30.13,
+     "end": 30.58
+    },
+    {
+     "text": "kinds",
+     "start": 30.58,
+     "end": 30.88
+    },
+    {
+     "text": "of",
+     "start": 30.88,
+     "end": 30.94
+    },
+    {
+     "text": "plants.",
+     "start": 30.94,
+     "end": 31.36
+    },
+    {
+     "text": "Grazing",
+     "start": 31.75,
+     "end": 32.17
+    },
+    {
+     "text": "animals",
+     "start": 32.17,
+     "end": 32.59
+    },
+    {
+     "text": "can",
+     "start": 32.59,
+     "end": 32.77
+    },
+    {
+     "text": "help",
+     "start": 32.77,
+     "end": 33.22
+    },
+    {
+     "text": "when",
+     "start": 33.22,
+     "end": 33.4
+    },
+    {
+     "text": "they",
+     "start": 33.4,
+     "end": 33.55
+    },
+    {
+     "text": "are",
+     "start": 33.55,
+     "end": 33.73
+    },
+    {
+     "text": "moved",
+     "start": 33.73,
+     "end": 34.06
+    },
+    {
+     "text": "with",
+     "start": 34.06,
+     "end": 34.21
+    },
+    {
+     "text": "care.",
+     "start": 34.21,
+     "end": 34.6
+    }
+   ]
+  }
+ ],
+ "wordTimingMethod": "forced alignment of approved audio to exact script (grammar-constrained Vosk small-en-us-0.15); measured, not interpolated; audio not re-recorded"
+}
