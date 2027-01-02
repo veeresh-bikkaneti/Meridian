@@ -5394,7 +5394,7 @@
       "story": "envirothon-scale",
       "title": "[range] Envirothon prompt 05 Range station",
       "lane": "product",
-      "col": "In progress",
+      "col": "In review",
       "phase": null,
       "prompt": "05",
       "owner": "range",
@@ -5402,14 +5402,21 @@
         "src/subjects/range/"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Range dir is created by the range seat in prompt 05; absent until then.",
+      "ownsNote": "Range dir is the range seat station. Still dark.",
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
-      "prs": [],
-      "issues": [],
-      "branches": [],
-      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/05-range-station.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "prs": ["https://github.com/veeresh-bikkaneti/Meridian/pull/978"],
+      "issues": [
+        {
+          "number": 987,
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/issues/987"
+        }
+      ],
+      "branches": [
+        "range/envirothon-range-beta"
+      ],
+      "evidence": "Round 3 on range/envirothon-range-beta: the flow is a looping cycle with one labelled stage, and field-ready and master questions ask the learner to decide. Plates stay the current drawings because no Range film clips are in the repo to extract. released stays false. educatorVerdict stays UNVERIFIED. Draft PR 978. Ticket 987.",
       "v1": {
         "index": 94,
         "id": "envirothon-prompt-05-range",

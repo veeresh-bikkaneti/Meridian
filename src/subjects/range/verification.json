@@ -1,0 +1,912 @@
+{
+  "seat": "range seat",
+  "waiver": "Owner beta waiver dated 2026-12-27. Human signature fields stay empty. educatorVerdict stays UNVERIFIED. This file is not player-facing.",
+  "aggregateContentHash": "1f43ad170266bc38724a1776b4856af42ff73204660d66db4d42a089da45360a",
+  "canonicalization": "sha256 of JSON.stringify with recursively sorted keys, no extra whitespace, contentHash omitted from each record. Lesson hashes use the same canonical JSON. Aggregate hashes the sorted lesson and record id/hash lists.",
+  "lessonHashes": [
+    {
+      "id": "range-lesson-rangeland-basics",
+      "contentHash": "b307e4e53a70d00187b69d2ddc5d02c83f0686b65b8003ab59964aba7ecfe607"
+    },
+    {
+      "id": "range-lesson-plant-identification",
+      "contentHash": "e6b8fa201608f4d79fbf2dd81963b89f06ec9fc20f593160695f94bef81b7724"
+    },
+    {
+      "id": "range-lesson-ecological-sites",
+      "contentHash": "a737f581dea61e79e794980345066b6d15f3c70ea10aa302543052e246431db4"
+    },
+    {
+      "id": "range-lesson-grazing-and-recovery",
+      "contentHash": "cf50b963dfb07fcceec87212a6fcfdb0283bb20cec767d14c7d7a023c1328c2c"
+    },
+    {
+      "id": "range-lesson-stocking-and-measurement",
+      "contentHash": "bf5a8c50ea82e2073c57a01fe91f9e5f1fb9fd5db4aa869c7aece2c4832f50ad"
+    },
+    {
+      "id": "range-lesson-invasives-and-succession",
+      "contentHash": "0c6b5555f7425c33e39e97620a772913d7070329fd104cc6d92c287368944991"
+    },
+    {
+      "id": "range-lesson-adaptive-stewardship",
+      "contentHash": "ecd921ce141876e3f042979e6359b7bc3af946379637737c58f1f6d268c7d1a5"
+    }
+  ],
+  "x2Count": 20,
+  "x2Ids": [
+    "range:plant-identification:01",
+    "range:plant-identification:02",
+    "range:plant-identification:03",
+    "range:plant-identification:04",
+    "range:plant-identification:05",
+    "range:plant-identification:06",
+    "range:plant-identification:07",
+    "range:plant-identification:08",
+    "range:plant-identification:09",
+    "range:plant-identification:10",
+    "range:stocking-and-measurement:01",
+    "range:stocking-and-measurement:02",
+    "range:stocking-and-measurement:03",
+    "range:stocking-and-measurement:04",
+    "range:stocking-and-measurement:05",
+    "range:stocking-and-measurement:06",
+    "range:stocking-and-measurement:07",
+    "range:stocking-and-measurement:08",
+    "range:stocking-and-measurement:09",
+    "range:stocking-and-measurement:10"
+  ],
+  "records": [
+    {
+      "id": "range:rangeland-basics:01",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:rangeland-basics:02",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:rangeland-basics:03",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:rangeland-basics:04",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:rangeland-basics:05",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:rangeland-basics:06",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:rangeland-basics:07",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:rangeland-basics:08",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:rangeland-basics:09",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:rangeland-basics:10",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:plant-identification:01",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:plant-identification:02",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:plant-identification:03",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:plant-identification:04",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:plant-identification:05",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:plant-identification:06",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:plant-identification:07",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:plant-identification:08",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:plant-identification:09",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:plant-identification:10",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:ecological-sites:01",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:ecological-sites:02",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:ecological-sites:03",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:ecological-sites:04",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:ecological-sites:05",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:ecological-sites:06",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:ecological-sites:07",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:ecological-sites:08",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:ecological-sites:09",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:ecological-sites:10",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:grazing-and-recovery:01",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:grazing-and-recovery:02",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:grazing-and-recovery:03",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:grazing-and-recovery:04",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:grazing-and-recovery:05",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:grazing-and-recovery:06",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:grazing-and-recovery:07",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:grazing-and-recovery:08",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:grazing-and-recovery:09",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:grazing-and-recovery:10",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:stocking-and-measurement:01",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary of terms used in range management",
+        "url": "https://rangelandsgateway.org/glossary"
+      },
+      "note": "[Tested] arithmetic matches answers.ts. The 800 pounds per animal unit month and 40 percent harvest are stated inputs, not universal conversions. A published daily figure is about 26 pounds oven-dry, times 30 days = 780 pounds, which this problem does not use."
+    },
+    {
+      "id": "range:stocking-and-measurement:02",
+      "tag": "[Moderate 2/2]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary of terms used in range management",
+        "url": "https://rangelandsgateway.org/glossary"
+      },
+      "note": "Practice numbers are an example, not a published survey."
+    },
+    {
+      "id": "range:stocking-and-measurement:03",
+      "tag": "[Moderate 2/2]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary of terms used in range management",
+        "url": "https://rangelandsgateway.org/glossary"
+      },
+      "note": "Practice numbers are an example, not a published survey."
+    },
+    {
+      "id": "range:stocking-and-measurement:04",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary of terms used in range management",
+        "url": "https://rangelandsgateway.org/glossary"
+      },
+      "note": "[Tested] arithmetic matches answers.ts. The 800 pounds per animal unit month and 40 percent harvest are stated inputs, not universal conversions. A published daily figure is about 26 pounds oven-dry, times 30 days = 780 pounds, which this problem does not use."
+    },
+    {
+      "id": "range:stocking-and-measurement:05",
+      "tag": "[Moderate 2/2]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary of terms used in range management",
+        "url": "https://rangelandsgateway.org/glossary"
+      },
+      "note": "Practice numbers are an example, not a published survey."
+    },
+    {
+      "id": "range:stocking-and-measurement:06",
+      "tag": "[Moderate 2/2]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary of terms used in range management",
+        "url": "https://rangelandsgateway.org/glossary"
+      },
+      "note": "[Tested] arithmetic matches answers.ts. The 800 pounds per animal unit month and 40 percent harvest are stated inputs, not universal conversions. A published daily figure is about 26 pounds oven-dry, times 30 days = 780 pounds, which this problem does not use."
+    },
+    {
+      "id": "range:stocking-and-measurement:07",
+      "tag": "[Moderate 1/1]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary of terms used in range management",
+        "url": "https://rangelandsgateway.org/glossary"
+      },
+      "note": "[Tested] arithmetic matches answers.ts. The 800 pounds per animal unit month and 40 percent harvest are stated inputs, not universal conversions. A published daily figure is about 26 pounds oven-dry, times 30 days = 780 pounds, which this problem does not use."
+    },
+    {
+      "id": "range:stocking-and-measurement:08",
+      "tag": "[Moderate 2/2]",
+      "x2": true,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary of terms used in range management",
+        "url": "https://rangelandsgateway.org/glossary"
+      },
+      "note": "[Tested] arithmetic matches answers.ts. The 800 pounds per animal unit month and 40 percent harvest are stated inputs, not universal conversions. A published daily figure is about 26 pounds oven-dry, times 30 days = 780 pounds, which this problem does not use."
+    },
+    {
+      "id": "range:stocking-and-measurement:09",
+      "tag": "[Moderate 2/2]",
+      "x2": true,
+      "source": {
+        "agency": "USDA NRCS",
+        "title": "National Range and Pasture Handbook, Chapter 5",
+        "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Chapter%205%20-%20Management%20of%20Grazing%20Lands.pdf"
+      },
+      "note": "Practice numbers are an example, not a published survey."
+    },
+    {
+      "id": "range:stocking-and-measurement:10",
+      "tag": "[Moderate 2/2]",
+      "x2": true,
+      "source": {
+        "agency": "USDA NRCS",
+        "title": "National Range and Pasture Handbook, Chapter 5",
+        "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Chapter%205%20-%20Management%20of%20Grazing%20Lands.pdf"
+      },
+      "note": "Practice numbers are an example, not a published survey."
+    },
+    {
+      "id": "range:invasives-and-succession:01",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:invasives-and-succession:02",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:invasives-and-succession:03",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:invasives-and-succession:04",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:invasives-and-succession:05",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:invasives-and-succession:06",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:invasives-and-succession:07",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:invasives-and-succession:08",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:invasives-and-succession:09",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:invasives-and-succession:10",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:adaptive-stewardship:01",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:adaptive-stewardship:02",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:adaptive-stewardship:03",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:adaptive-stewardship:04",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:adaptive-stewardship:05",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:adaptive-stewardship:06",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:adaptive-stewardship:07",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:adaptive-stewardship:08",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:adaptive-stewardship:09",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range:adaptive-stewardship:10",
+      "tag": "[Moderate 1/1]",
+      "x2": false,
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Background check against the cited primary page."
+    }
+  ],
+  "films": "owed",
+  "narrationAudio": "fallback until a local recording is added",
+  "lessons": [
+    {
+      "id": "range-lesson-rangeland-basics",
+      "contentHash": "b307e4e53a70d00187b69d2ddc5d02c83f0686b65b8003ab59964aba7ecfe607",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Checked claim: A rangeland is land of native grasses, forbs, or shrubs managed as a natural ecosystem, not a yearly crop. Supporting quote: \"Land on which the indigenous vegetation (climax or natural potential) is predominantly grasses, grass-like plants, forbs, or shrubs and is managed as a natural ecosystem.\""
+    },
+    {
+      "id": "range-lesson-plant-identification",
+      "contentHash": "e6b8fa201608f4d79fbf2dd81963b89f06ec9fc20f593160695f94bef81b7724",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Checked claim: A grass is a member of the grass family, which is the narrow-leaved plant the lesson asks learners to separate from a forb. Supporting quote: \"Members of the plant family Poaceae.\""
+    },
+    {
+      "id": "range-lesson-ecological-sites",
+      "contentHash": "a737f581dea61e79e794980345066b6d15f3c70ea10aa302543052e246431db4",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Checked claim: Rangeland health means the soil, the plants, and the water keep working together. Supporting quote: \"The degree to which the integrity of the soil, the vegetation, the water, and air as well as the ecological processes of the rangeland ecosystem is balanced and sustained.\""
+    },
+    {
+      "id": "range-lesson-grazing-and-recovery",
+      "contentHash": "cf50b963dfb07fcceec87212a6fcfdb0283bb20cec767d14c7d7a023c1328c2c",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Checked claim: Rest means the grazing land is left ungrazed for a specific time. Supporting quote: \"To leave an area of grazing land ungrazed or unharvested for a specific time, such as a year, a growing season or a specified period required within a particular management practice.\""
+    },
+    {
+      "id": "range-lesson-stocking-and-measurement",
+      "contentHash": "bf5a8c50ea82e2073c57a01fe91f9e5f1fb9fd5db4aa869c7aece2c4832f50ad",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary of terms used in range management",
+        "url": "https://rangelandsgateway.org/glossary"
+      },
+      "note": "Checked claim: Stocking rate relates the number of animals to the land over a stated time, which is what the animal-unit problems ask. Supporting quote: \"The relationship between the number of animals and the grazing management unit utilized over a specified time period.\""
+    },
+    {
+      "id": "range-lesson-invasives-and-succession",
+      "contentHash": "0c6b5555f7425c33e39e97620a772913d7070329fd104cc6d92c287368944991",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Checked claim: An introduced plant is a species that was not part of the original flora of the place. Supporting quote: \"A species not a part of the original fauna or flora of the area in question.\""
+    },
+    {
+      "id": "range-lesson-adaptive-stewardship",
+      "contentHash": "ecd921ce141876e3f042979e6359b7bc3af946379637737c58f1f6d268c7d1a5",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Checked claim: Riparian health uses hydrologic function: the site's capacity to capture, store, and safely release water. Supporting quote: \"Hydrologic function refers to the site's capacity to capture, store, and safely release water from rainfall, run-on moisture, and/or snowmelt (where relevant).\""
+    }
+  ]
+}
