@@ -48,7 +48,7 @@ ingest. `[[wikilinks]]` are relative to `wiki/`.
 
 ## Entities
 
-None yet. (source: raw/README.md)
+- [[entities/envirothon-soil]] — Envirothon Soil station, beta dark. (source: raw/envirothon-soil/soil-beta-snapshot.md)
 
 ## Concepts
 

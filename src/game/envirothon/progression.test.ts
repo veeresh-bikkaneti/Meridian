@@ -79,6 +79,27 @@ describe("envirothon progression / mastery gates", () => {
     assert.equal(tierUnlocked(p, "master"), false);
   });
 
+  it("negative: a miss resets the streak even at a locked tier; cumulative solves never unlock", () => {
+    let p = taught();
+    p = recordAnswer(recordAnswer(p, "beginner", true), "beginner", true);
+    p = recordAnswer(p, "explorer", false);
+    assert.equal(p.streak, 0);
+    p = recordAnswer(p, "beginner", true);
+    assert.equal(p.streak, 1, "two solves, a miss, one solve is a streak of 1, not 3");
+    assert.equal(tierUnlocked(p, "explorer"), false);
+  });
+
+  it("entry tier records after the lesson; locked non-entry and pre-lesson entry earn nothing", () => {
+    let p = taught();
+    for (let i = 0; i < 3; i++) p = recordAnswer(p, "explorer", true, { entryTier: true });
+    assert.equal(tierUnlocked(p, "field-ready"), true, "3 consecutive entry-tier picks earn the next tier");
+    assert.equal(tierUnlocked(p, "master"), false);
+    let locked = taught();
+    for (let i = 0; i < 3; i++) locked = recordAnswer(locked, "field-ready", true);
+    assert.equal(locked.streak, 0);
+    assert.deepEqual(recordAnswer(emptyProgress(), "explorer", true, { entryTier: true }), emptyProgress());
+  });
+
   it("negative: switching tier starts a fresh streak", () => {
     let p = taught();
     p = recordAnswer(recordAnswer(p, "beginner", true), "beginner", true);

@@ -1,0 +1,1378 @@
+{
+  "voice": "af_heart",
+  "accent": "us",
+  "sampleRate": 24000,
+  "contentHash": "a1cf1f19baade390c9f398030fd40d4f6e806487b3b6f4ddbd186c2e8f7680c8",
+  "audio": "media/soil/formation-horizons-lesson.opus",
+  "captions": "media/soil/formation-horizons-lesson.vtt",
+  "duration": 107.725,
+  "blocks": [
+    {
+      "text": "At a Nebraska prairie pit, the soil scientist brushes the pit wall clean. Bands of color appear like stripes on a layer cake, and the child explorer asks who stacked them.",
+      "sentences": [
+        {
+          "text": "At a Nebraska prairie pit, the soil scientist brushes the pit wall clean.",
+          "start": 0.275,
+          "end": 4.85
+        },
+        {
+          "text": "Bands of color appear like stripes on a layer cake, and the child explorer asks who stacked them.",
+          "start": 5.6,
+          "end": 11.375
+        }
+      ],
+      "words": [
+        {
+          "text": "At",
+          "start": 0.275,
+          "end": 0.388
+        },
+        {
+          "text": "a",
+          "start": 0.388,
+          "end": 0.438
+        },
+        {
+          "text": "Nebraska",
+          "start": 0.438,
+          "end": 0.95
+        },
+        {
+          "text": "prairie",
+          "start": 0.95,
+          "end": 1.3
+        },
+        {
+          "text": "pit,",
+          "start": 1.3,
+          "end": 1.9
+        },
+        {
+          "text": "the",
+          "start": 1.9,
+          "end": 2.038
+        },
+        {
+          "text": "soil",
+          "start": 2.038,
+          "end": 2.362
+        },
+        {
+          "text": "scientist",
+          "start": 2.362,
+          "end": 2.962
+        },
+        {
+          "text": "brushes",
+          "start": 2.962,
+          "end": 3.425
+        },
+        {
+          "text": "the",
+          "start": 3.425,
+          "end": 3.525
+        },
+        {
+          "text": "pit",
+          "start": 3.525,
+          "end": 3.775
+        },
+        {
+          "text": "wall",
+          "start": 3.775,
+          "end": 4.0
+        },
+        {
+          "text": "clean.",
+          "start": 4.0,
+          "end": 4.85
+        },
+        {
+          "text": "Bands",
+          "start": 5.6,
+          "end": 5.888
+        },
+        {
+          "text": "of",
+          "start": 5.888,
+          "end": 5.975
+        },
+        {
+          "text": "color",
+          "start": 5.975,
+          "end": 6.387
+        },
+        {
+          "text": "appear",
+          "start": 6.387,
+          "end": 6.725
+        },
+        {
+          "text": "like",
+          "start": 6.725,
+          "end": 6.95
+        },
+        {
+          "text": "stripes",
+          "start": 6.95,
+          "end": 7.362
+        },
+        {
+          "text": "on",
+          "start": 7.362,
+          "end": 7.463
+        },
+        {
+          "text": "a",
+          "start": 7.463,
+          "end": 7.55
+        },
+        {
+          "text": "layer",
+          "start": 7.55,
+          "end": 7.9
+        },
+        {
+          "text": "cake,",
+          "start": 7.9,
+          "end": 8.65
+        },
+        {
+          "text": "and",
+          "start": 8.65,
+          "end": 8.762
+        },
+        {
+          "text": "the",
+          "start": 8.762,
+          "end": 8.862
+        },
+        {
+          "text": "child",
+          "start": 8.862,
+          "end": 9.2
+        },
+        {
+          "text": "explorer",
+          "start": 9.2,
+          "end": 9.787
+        },
+        {
+          "text": "asks",
+          "start": 9.787,
+          "end": 10.212
+        },
+        {
+          "text": "who",
+          "start": 10.212,
+          "end": 10.35
+        },
+        {
+          "text": "stacked",
+          "start": 10.35,
+          "end": 10.688
+        },
+        {
+          "text": "them.",
+          "start": 10.688,
+          "end": 11.375
+        }
+      ]
+    },
+    {
+      "text": "The expert points top to bottom, naming each band and what washed down or gathered there; the child predicts the next band before it is revealed.",
+      "sentences": [
+        {
+          "text": "The expert points top to bottom, naming each band and what washed down or gathered there; the child predicts the next band before it is revealed.",
+          "start": 12.45,
+          "end": 21.45
+        }
+      ],
+      "words": [
+        {
+          "text": "The",
+          "start": 12.45,
+          "end": 12.587
+        },
+        {
+          "text": "expert",
+          "start": 12.587,
+          "end": 13.05
+        },
+        {
+          "text": "points",
+          "start": 13.05,
+          "end": 13.375
+        },
+        {
+          "text": "top",
+          "start": 13.375,
+          "end": 13.65
+        },
+        {
+          "text": "to",
+          "start": 13.65,
+          "end": 13.75
+        },
+        {
+          "text": "bottom,",
+          "start": 13.75,
+          "end": 14.537
+        },
+        {
+          "text": "naming",
+          "start": 14.537,
+          "end": 14.887
+        },
+        {
+          "text": "each",
+          "start": 14.887,
+          "end": 15.2
+        },
+        {
+          "text": "band",
+          "start": 15.2,
+          "end": 15.688
+        },
+        {
+          "text": "and",
+          "start": 15.688,
+          "end": 15.813
+        },
+        {
+          "text": "what",
+          "start": 15.813,
+          "end": 15.987
+        },
+        {
+          "text": "washed",
+          "start": 15.987,
+          "end": 16.4
+        },
+        {
+          "text": "down",
+          "start": 16.4,
+          "end": 16.813
+        },
+        {
+          "text": "or",
+          "start": 16.813,
+          "end": 16.975
+        },
+        {
+          "text": "gathered",
+          "start": 16.975,
+          "end": 17.375
+        },
+        {
+          "text": "there;",
+          "start": 17.375,
+          "end": 18.175
+        },
+        {
+          "text": "the",
+          "start": 18.175,
+          "end": 18.313
+        },
+        {
+          "text": "child",
+          "start": 18.313,
+          "end": 18.725
+        },
+        {
+          "text": "predicts",
+          "start": 18.725,
+          "end": 19.125
+        },
+        {
+          "text": "the",
+          "start": 19.125,
+          "end": 19.225
+        },
+        {
+          "text": "next",
+          "start": 19.225,
+          "end": 19.525
+        },
+        {
+          "text": "band",
+          "start": 19.525,
+          "end": 19.875
+        },
+        {
+          "text": "before",
+          "start": 19.875,
+          "end": 20.237
+        },
+        {
+          "text": "it",
+          "start": 20.237,
+          "end": 20.325
+        },
+        {
+          "text": "is",
+          "start": 20.325,
+          "end": 20.475
+        },
+        {
+          "text": "revealed.",
+          "start": 20.475,
+          "end": 21.45
+        }
+      ]
+    },
+    {
+      "text": "Five helpers make soil over time: climate (rain and temperature), living things (roots, worms, microbes), land shape (steep or flat, hilltop or hollow), parent material (the rock or sediment it starts from), and time itself. Change any helper and the soil changes.",
+      "sentences": [
+        {
+          "text": "Five helpers make soil over time: climate (rain and temperature), living things (roots, worms, microbes), land shape (steep or flat, hilltop or hollow), parent material (the rock or sediment it starts from), and time itself.",
+          "start": 22.575,
+          "end": 37.8
+        },
+        {
+          "text": "Change any helper and the soil changes.",
+          "start": 38.55,
+          "end": 41.0
+        }
+      ],
+      "words": [
+        {
+          "text": "Five",
+          "start": 22.575,
+          "end": 22.875
+        },
+        {
+          "text": "helpers",
+          "start": 22.875,
+          "end": 23.35
+        },
+        {
+          "text": "make",
+          "start": 23.35,
+          "end": 23.587
+        },
+        {
+          "text": "soil",
+          "start": 23.587,
+          "end": 23.887
+        },
+        {
+          "text": "over",
+          "start": 23.887,
+          "end": 24.1
+        },
+        {
+          "text": "time:",
+          "start": 24.1,
+          "end": 24.938
+        },
+        {
+          "text": "climate",
+          "start": 24.938,
+          "end": 25.325
+        },
+        {
+          "text": "(rain",
+          "start": 25.325,
+          "end": 25.725
+        },
+        {
+          "text": "and",
+          "start": 25.725,
+          "end": 25.85
+        },
+        {
+          "text": "temperature),",
+          "start": 25.85,
+          "end": 26.775
+        },
+        {
+          "text": "living",
+          "start": 26.775,
+          "end": 27.075
+        },
+        {
+          "text": "things",
+          "start": 27.075,
+          "end": 27.463
+        },
+        {
+          "text": "(roots,",
+          "start": 27.463,
+          "end": 28.013
+        },
+        {
+          "text": "worms,",
+          "start": 28.013,
+          "end": 28.475
+        },
+        {
+          "text": "microbes),",
+          "start": 28.475,
+          "end": 29.537
+        },
+        {
+          "text": "land",
+          "start": 29.537,
+          "end": 29.963
+        },
+        {
+          "text": "shape",
+          "start": 29.963,
+          "end": 30.387
+        },
+        {
+          "text": "(steep",
+          "start": 30.387,
+          "end": 30.875
+        },
+        {
+          "text": "or",
+          "start": 30.875,
+          "end": 31.037
+        },
+        {
+          "text": "flat,",
+          "start": 31.037,
+          "end": 31.637
+        },
+        {
+          "text": "hilltop",
+          "start": 31.637,
+          "end": 32.225
+        },
+        {
+          "text": "or",
+          "start": 32.225,
+          "end": 32.375
+        },
+        {
+          "text": "hollow),",
+          "start": 32.375,
+          "end": 33.162
+        },
+        {
+          "text": "parent",
+          "start": 33.162,
+          "end": 33.488
+        },
+        {
+          "text": "material",
+          "start": 33.488,
+          "end": 34.238
+        },
+        {
+          "text": "(the",
+          "start": 34.238,
+          "end": 34.412
+        },
+        {
+          "text": "rock",
+          "start": 34.412,
+          "end": 34.775
+        },
+        {
+          "text": "or",
+          "start": 34.775,
+          "end": 34.938
+        },
+        {
+          "text": "sediment",
+          "start": 34.938,
+          "end": 35.375
+        },
+        {
+          "text": "it",
+          "start": 35.375,
+          "end": 35.475
+        },
+        {
+          "text": "starts",
+          "start": 35.475,
+          "end": 35.85
+        },
+        {
+          "text": "from),",
+          "start": 35.85,
+          "end": 36.425
+        },
+        {
+          "text": "and",
+          "start": 36.425,
+          "end": 36.562
+        },
+        {
+          "text": "time",
+          "start": 36.562,
+          "end": 36.875
+        },
+        {
+          "text": "itself.",
+          "start": 36.875,
+          "end": 37.8
+        },
+        {
+          "text": "Change",
+          "start": 38.55,
+          "end": 38.85
+        },
+        {
+          "text": "any",
+          "start": 38.85,
+          "end": 39.05
+        },
+        {
+          "text": "helper",
+          "start": 39.05,
+          "end": 39.512
+        },
+        {
+          "text": "and",
+          "start": 39.512,
+          "end": 39.637
+        },
+        {
+          "text": "the",
+          "start": 39.637,
+          "end": 39.725
+        },
+        {
+          "text": "soil",
+          "start": 39.725,
+          "end": 40.0
+        },
+        {
+          "text": "changes.",
+          "start": 40.0,
+          "end": 41.0
+        }
+      ]
+    },
+    {
+      "text": "Horizons stack top to bottom. O is fresh leaves and litter. A is dark topsoil, rich in decayed plant material, where most roots feed. E is a pale washed band where water carried color and minerals down and out. B is the browner, denser gathering band where washed-down clay and minerals collect. C is broken parent material, little changed. R is solid bedrock.",
+      "sentences": [
+        {
+          "text": "Horizons stack top to bottom.",
+          "start": 42.1,
+          "end": 44.2
+        },
+        {
+          "text": "O is fresh leaves and litter.",
+          "start": 44.975,
+          "end": 46.925
+        },
+        {
+          "text": "A is dark topsoil, rich in decayed plant material, where most roots feed.",
+          "start": 47.7,
+          "end": 52.325
+        },
+        {
+          "text": "E is a pale washed band where water carried color and minerals down and out.",
+          "start": 53.1,
+          "end": 58.0
+        },
+        {
+          "text": "B is the browner, denser gathering band where washed-down clay and minerals collect.",
+          "start": 58.75,
+          "end": 64.1
+        },
+        {
+          "text": "C is broken parent material, little changed.",
+          "start": 64.875,
+          "end": 67.875
+        },
+        {
+          "text": "R is solid bedrock.",
+          "start": 68.65,
+          "end": 70.325
+        }
+      ],
+      "words": [
+        {
+          "text": "Horizons",
+          "start": 42.1,
+          "end": 42.625
+        },
+        {
+          "text": "stack",
+          "start": 42.625,
+          "end": 42.95
+        },
+        {
+          "text": "top",
+          "start": 42.95,
+          "end": 43.225
+        },
+        {
+          "text": "to",
+          "start": 43.225,
+          "end": 43.325
+        },
+        {
+          "text": "bottom.",
+          "start": 43.325,
+          "end": 44.2
+        },
+        {
+          "text": "O",
+          "start": 44.975,
+          "end": 45.125
+        },
+        {
+          "text": "is",
+          "start": 45.125,
+          "end": 45.275
+        },
+        {
+          "text": "fresh",
+          "start": 45.275,
+          "end": 45.55
+        },
+        {
+          "text": "leaves",
+          "start": 45.55,
+          "end": 45.95
+        },
+        {
+          "text": "and",
+          "start": 45.95,
+          "end": 46.075
+        },
+        {
+          "text": "litter.",
+          "start": 46.075,
+          "end": 46.925
+        },
+        {
+          "text": "A",
+          "start": 47.7,
+          "end": 47.775
+        },
+        {
+          "text": "is",
+          "start": 47.775,
+          "end": 47.925
+        },
+        {
+          "text": "dark",
+          "start": 47.925,
+          "end": 48.225
+        },
+        {
+          "text": "topsoil,",
+          "start": 48.225,
+          "end": 49.087
+        },
+        {
+          "text": "rich",
+          "start": 49.087,
+          "end": 49.337
+        },
+        {
+          "text": "in",
+          "start": 49.337,
+          "end": 49.413
+        },
+        {
+          "text": "decayed",
+          "start": 49.413,
+          "end": 49.75
+        },
+        {
+          "text": "plant",
+          "start": 49.75,
+          "end": 50.013
+        },
+        {
+          "text": "material,",
+          "start": 50.013,
+          "end": 50.825
+        },
+        {
+          "text": "where",
+          "start": 50.825,
+          "end": 50.975
+        },
+        {
+          "text": "most",
+          "start": 50.975,
+          "end": 51.25
+        },
+        {
+          "text": "roots",
+          "start": 51.25,
+          "end": 51.525
+        },
+        {
+          "text": "feed.",
+          "start": 51.525,
+          "end": 52.325
+        },
+        {
+          "text": "E",
+          "start": 53.1,
+          "end": 53.3
+        },
+        {
+          "text": "is",
+          "start": 53.3,
+          "end": 53.412
+        },
+        {
+          "text": "a",
+          "start": 53.412,
+          "end": 53.513
+        },
+        {
+          "text": "pale",
+          "start": 53.513,
+          "end": 53.9
+        },
+        {
+          "text": "washed",
+          "start": 53.9,
+          "end": 54.275
+        },
+        {
+          "text": "band",
+          "start": 54.275,
+          "end": 54.938
+        },
+        {
+          "text": "where",
+          "start": 54.938,
+          "end": 55.125
+        },
+        {
+          "text": "water",
+          "start": 55.125,
+          "end": 55.475
+        },
+        {
+          "text": "carried",
+          "start": 55.475,
+          "end": 55.862
+        },
+        {
+          "text": "color",
+          "start": 55.862,
+          "end": 56.225
+        },
+        {
+          "text": "and",
+          "start": 56.225,
+          "end": 56.35
+        },
+        {
+          "text": "minerals",
+          "start": 56.35,
+          "end": 56.788
+        },
+        {
+          "text": "down",
+          "start": 56.788,
+          "end": 57.175
+        },
+        {
+          "text": "and",
+          "start": 57.175,
+          "end": 57.3
+        },
+        {
+          "text": "out.",
+          "start": 57.3,
+          "end": 58.0
+        },
+        {
+          "text": "B",
+          "start": 58.75,
+          "end": 59.0
+        },
+        {
+          "text": "is",
+          "start": 59.0,
+          "end": 59.15
+        },
+        {
+          "text": "the",
+          "start": 59.15,
+          "end": 59.288
+        },
+        {
+          "text": "browner,",
+          "start": 59.288,
+          "end": 59.95
+        },
+        {
+          "text": "denser",
+          "start": 59.95,
+          "end": 60.35
+        },
+        {
+          "text": "gathering",
+          "start": 60.35,
+          "end": 60.8
+        },
+        {
+          "text": "band",
+          "start": 60.8,
+          "end": 61.45
+        },
+        {
+          "text": "where",
+          "start": 61.45,
+          "end": 61.662
+        },
+        {
+          "text": "washed-down",
+          "start": 61.662,
+          "end": 62.262
+        },
+        {
+          "text": "clay",
+          "start": 62.262,
+          "end": 62.7
+        },
+        {
+          "text": "and",
+          "start": 62.7,
+          "end": 62.825
+        },
+        {
+          "text": "minerals",
+          "start": 62.825,
+          "end": 63.25
+        },
+        {
+          "text": "collect.",
+          "start": 63.25,
+          "end": 64.1
+        },
+        {
+          "text": "C",
+          "start": 64.875,
+          "end": 65.05
+        },
+        {
+          "text": "is",
+          "start": 65.05,
+          "end": 65.2
+        },
+        {
+          "text": "broken",
+          "start": 65.2,
+          "end": 65.575
+        },
+        {
+          "text": "parent",
+          "start": 65.575,
+          "end": 65.887
+        },
+        {
+          "text": "material,",
+          "start": 65.887,
+          "end": 66.65
+        },
+        {
+          "text": "little",
+          "start": 66.65,
+          "end": 66.912
+        },
+        {
+          "text": "changed.",
+          "start": 66.912,
+          "end": 67.875
+        },
+        {
+          "text": "R",
+          "start": 68.65,
+          "end": 68.85
+        },
+        {
+          "text": "is",
+          "start": 68.85,
+          "end": 68.987
+        },
+        {
+          "text": "solid",
+          "start": 68.987,
+          "end": 69.35
+        },
+        {
+          "text": "bedrock.",
+          "start": 69.35,
+          "end": 70.325
+        }
+      ]
+    },
+    {
+      "text": "Topsoil (A) is dark and crumbly; subsoil (B) is usually browner, denser, and holds less decayed matter. A hilltop crest sheds water, so its soil is usually thinner and drier; a hollow collects water and washed-down material, so its soil is usually thicker and wetter. Reading a profile means telling the whole story: how deep, which bands are present or missing, and where material gathered.",
+      "sentences": [
+        {
+          "text": "Topsoil (A) is dark and crumbly; subsoil (B) is usually browner, denser, and holds less decayed matter.",
+          "start": 71.4,
+          "end": 78.65
+        },
+        {
+          "text": "A hilltop crest sheds water, so its soil is usually thinner and drier; a hollow collects water and washed-down material, so its soil is usually thicker and wetter.",
+          "start": 79.4,
+          "end": 89.975
+        },
+        {
+          "text": "Reading a profile means telling the whole story: how deep, which bands are present or missing, and where material gathered.",
+          "start": 90.75,
+          "end": 98.2
+        }
+      ],
+      "words": [
+        {
+          "text": "Topsoil",
+          "start": 71.4,
+          "end": 71.95
+        },
+        {
+          "text": "(A)",
+          "start": 71.95,
+          "end": 72.3
+        },
+        {
+          "text": "is",
+          "start": 72.3,
+          "end": 72.462
+        },
+        {
+          "text": "dark",
+          "start": 72.462,
+          "end": 72.825
+        },
+        {
+          "text": "and",
+          "start": 72.825,
+          "end": 72.95
+        },
+        {
+          "text": "crumbly;",
+          "start": 72.95,
+          "end": 73.937
+        },
+        {
+          "text": "subsoil",
+          "start": 73.937,
+          "end": 74.425
+        },
+        {
+          "text": "(B)",
+          "start": 74.425,
+          "end": 75.038
+        },
+        {
+          "text": "is",
+          "start": 75.038,
+          "end": 75.2
+        },
+        {
+          "text": "usually",
+          "start": 75.2,
+          "end": 75.588
+        },
+        {
+          "text": "browner,",
+          "start": 75.588,
+          "end": 76.1
+        },
+        {
+          "text": "denser,",
+          "start": 76.1,
+          "end": 76.775
+        },
+        {
+          "text": "and",
+          "start": 76.775,
+          "end": 76.9
+        },
+        {
+          "text": "holds",
+          "start": 76.9,
+          "end": 77.225
+        },
+        {
+          "text": "less",
+          "start": 77.225,
+          "end": 77.45
+        },
+        {
+          "text": "decayed",
+          "start": 77.45,
+          "end": 77.825
+        },
+        {
+          "text": "matter.",
+          "start": 77.825,
+          "end": 78.65
+        },
+        {
+          "text": "A",
+          "start": 79.4,
+          "end": 79.475
+        },
+        {
+          "text": "hilltop",
+          "start": 79.475,
+          "end": 79.975
+        },
+        {
+          "text": "crest",
+          "start": 79.975,
+          "end": 80.463
+        },
+        {
+          "text": "sheds",
+          "start": 80.463,
+          "end": 80.8
+        },
+        {
+          "text": "water,",
+          "start": 80.8,
+          "end": 81.525
+        },
+        {
+          "text": "so",
+          "start": 81.525,
+          "end": 81.7
+        },
+        {
+          "text": "its",
+          "start": 81.7,
+          "end": 81.888
+        },
+        {
+          "text": "soil",
+          "start": 81.888,
+          "end": 82.25
+        },
+        {
+          "text": "is",
+          "start": 82.25,
+          "end": 82.4
+        },
+        {
+          "text": "usually",
+          "start": 82.4,
+          "end": 82.837
+        },
+        {
+          "text": "thinner",
+          "start": 82.837,
+          "end": 83.25
+        },
+        {
+          "text": "and",
+          "start": 83.25,
+          "end": 83.375
+        },
+        {
+          "text": "drier;",
+          "start": 83.375,
+          "end": 84.387
+        },
+        {
+          "text": "a",
+          "start": 84.387,
+          "end": 84.512
+        },
+        {
+          "text": "hollow",
+          "start": 84.512,
+          "end": 84.9
+        },
+        {
+          "text": "collects",
+          "start": 84.9,
+          "end": 85.313
+        },
+        {
+          "text": "water",
+          "start": 85.313,
+          "end": 85.7
+        },
+        {
+          "text": "and",
+          "start": 85.7,
+          "end": 85.837
+        },
+        {
+          "text": "washed-down",
+          "start": 85.837,
+          "end": 86.387
+        },
+        {
+          "text": "material,",
+          "start": 86.387,
+          "end": 87.25
+        },
+        {
+          "text": "so",
+          "start": 87.25,
+          "end": 87.425
+        },
+        {
+          "text": "its",
+          "start": 87.425,
+          "end": 87.612
+        },
+        {
+          "text": "soil",
+          "start": 87.612,
+          "end": 87.975
+        },
+        {
+          "text": "is",
+          "start": 87.975,
+          "end": 88.125
+        },
+        {
+          "text": "usually",
+          "start": 88.125,
+          "end": 88.55
+        },
+        {
+          "text": "thicker",
+          "start": 88.55,
+          "end": 89.038
+        },
+        {
+          "text": "and",
+          "start": 89.038,
+          "end": 89.175
+        },
+        {
+          "text": "wetter.",
+          "start": 89.175,
+          "end": 89.975
+        },
+        {
+          "text": "Reading",
+          "start": 90.75,
+          "end": 91.038
+        },
+        {
+          "text": "a",
+          "start": 91.038,
+          "end": 91.1
+        },
+        {
+          "text": "profile",
+          "start": 91.1,
+          "end": 91.7
+        },
+        {
+          "text": "means",
+          "start": 91.7,
+          "end": 91.975
+        },
+        {
+          "text": "telling",
+          "start": 91.975,
+          "end": 92.312
+        },
+        {
+          "text": "the",
+          "start": 92.312,
+          "end": 92.4
+        },
+        {
+          "text": "whole",
+          "start": 92.4,
+          "end": 92.65
+        },
+        {
+          "text": "story:",
+          "start": 92.65,
+          "end": 93.613
+        },
+        {
+          "text": "how",
+          "start": 93.613,
+          "end": 93.887
+        },
+        {
+          "text": "deep,",
+          "start": 93.887,
+          "end": 94.55
+        },
+        {
+          "text": "which",
+          "start": 94.55,
+          "end": 94.75
+        },
+        {
+          "text": "bands",
+          "start": 94.75,
+          "end": 95.063
+        },
+        {
+          "text": "are",
+          "start": 95.063,
+          "end": 95.188
+        },
+        {
+          "text": "present",
+          "start": 95.188,
+          "end": 95.65
+        },
+        {
+          "text": "or",
+          "start": 95.65,
+          "end": 95.8
+        },
+        {
+          "text": "missing,",
+          "start": 95.8,
+          "end": 96.55
+        },
+        {
+          "text": "and",
+          "start": 96.55,
+          "end": 96.662
+        },
+        {
+          "text": "where",
+          "start": 96.662,
+          "end": 96.787
+        },
+        {
+          "text": "material",
+          "start": 96.787,
+          "end": 97.325
+        },
+        {
+          "text": "gathered.",
+          "start": 97.325,
+          "end": 98.2
+        }
+      ]
+    },
+    {
+      "text": "Worked example: a dark crumbly band over a browner dense band tells you topsoil sits over subsoil, before you name any letters.",
+      "sentences": [
+        {
+          "text": "Worked example: a dark crumbly band over a browner dense band tells you topsoil sits over subsoil, before you name any letters.",
+          "start": 99.3,
+          "end": 107.625
+        }
+      ],
+      "words": [
+        {
+          "text": "Worked",
+          "start": 99.3,
+          "end": 99.6
+        },
+        {
+          "text": "example:",
+          "start": 99.6,
+          "end": 100.587
+        },
+        {
+          "text": "a",
+          "start": 100.587,
+          "end": 100.712
+        },
+        {
+          "text": "dark",
+          "start": 100.712,
+          "end": 101.038
+        },
+        {
+          "text": "crumbly",
+          "start": 101.038,
+          "end": 101.45
+        },
+        {
+          "text": "band",
+          "start": 101.45,
+          "end": 101.825
+        },
+        {
+          "text": "over",
+          "start": 101.825,
+          "end": 102.038
+        },
+        {
+          "text": "a",
+          "start": 102.038,
+          "end": 102.138
+        },
+        {
+          "text": "browner",
+          "start": 102.138,
+          "end": 102.575
+        },
+        {
+          "text": "dense",
+          "start": 102.575,
+          "end": 102.875
+        },
+        {
+          "text": "band",
+          "start": 102.875,
+          "end": 103.45
+        },
+        {
+          "text": "tells",
+          "start": 103.45,
+          "end": 103.737
+        },
+        {
+          "text": "you",
+          "start": 103.737,
+          "end": 103.85
+        },
+        {
+          "text": "topsoil",
+          "start": 103.85,
+          "end": 104.438
+        },
+        {
+          "text": "sits",
+          "start": 104.438,
+          "end": 104.688
+        },
+        {
+          "text": "over",
+          "start": 104.688,
+          "end": 104.938
+        },
+        {
+          "text": "subsoil,",
+          "start": 104.938,
+          "end": 105.8
+        },
+        {
+          "text": "before",
+          "start": 105.8,
+          "end": 106.15
+        },
+        {
+          "text": "you",
+          "start": 106.15,
+          "end": 106.25
+        },
+        {
+          "text": "name",
+          "start": 106.25,
+          "end": 106.5
+        },
+        {
+          "text": "any",
+          "start": 106.5,
+          "end": 106.7
+        },
+        {
+          "text": "letters.",
+          "start": 106.7,
+          "end": 107.625
+        }
+      ]
+    }
+  ]
+}

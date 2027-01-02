@@ -100,7 +100,7 @@
  * records the solve (see onCorrect).
  */
 import { Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
-import type { AgeGroup, SubjectCaseConfig, SubjectProps, UnitItem } from "../kit/types.ts";
+import type { SubjectCaseConfig, SubjectProps } from "../kit/types.ts";
 import { getAgeGroup } from "@/game/age-profile";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { ClueCard } from "@/components/ui/clue-card";
@@ -131,6 +131,7 @@ import {
   recordUnitComplete,
 } from "./subject-progress";
 import { isBandComplete, nextCaseOutcome } from "./next-case";
+import { useQuizGate, useResultExtra } from "./use-case-outcome";
 import { BandStartOverControl } from "./BandStartOverControl";
 import { claimVoice, type VoiceClaim } from "@/game/audio/voice-channel";
 import { createVoice } from "../../platform/audio/browser-voice.ts";
@@ -165,9 +166,11 @@ export function SubjectCase({
   subjectId,
   itemsForGroup,
   answerFor,
-  lead,
+  lead: leadHook,
+  quizGate,
+  endLine,
   scene,
-  resultExtra,
+  resultExtra: resultExtraHook,
   loseReveal,
   stage,
   certificate,
@@ -233,6 +236,9 @@ export function SubjectCase({
   // unparseable typed answer under one shared key). The reveal
   // fires when this set reaches LOSE_REVEAL_AFTER_WRONG.
   const wrongKeysRef = useRef<Set<string>>(new Set());
+  // Wrong landings on a drag stage, counted for the resultExtra
+  // outcome: a stage solve after a wrong landing is not first-try.
+  const stageWrongRef = useRef(0);
   // "main" asks the entry; "followUp" asks its follow-up; "done"
   // shows the result with both answers.
   const [phase, setPhase] = useState<CasePhase>("main");
@@ -349,6 +355,13 @@ export function SubjectCase({
 
   const item = items[index] ?? null;
   const answer = item ? answerFor(item.id) : null;
+  const { quizBlocked, onLeadChange } = useQuizGate(quizGate, item, band);
+  // Bind band + gate callback into the lead hook once, so the
+  // render below keeps the plain lead(item, reduced) call shape.
+  const lead = leadHook
+    ? (leadItem: typeof item, leadReduced: boolean) =>
+        leadItem ? leadHook(leadItem, leadReduced, band, onLeadChange) : null
+    : undefined;
   // PT-2: the whole band solved (this solve finished the set,
   // unless the set was already complete at deal time — replay).
   // Read from the store at render, the same source nextCase
@@ -385,6 +398,7 @@ export function SubjectCase({
     setShowEnd(false);
     setReplay(false);
     wrongKeysRef.current.clear();
+    stageWrongRef.current = 0;
     setPhase("main");
   };
 
@@ -402,6 +416,7 @@ export function SubjectCase({
     setShowEnd(false);
     setReplay(true);
     wrongKeysRef.current.clear();
+    stageWrongRef.current = 0;
     setPhase("main");
   };
 
@@ -526,6 +541,7 @@ export function SubjectCase({
 
   const pick = (choice: string) => {
     if (solved || loseRevealed) return;
+    if (quizBlocked) return;
     if (choice === active.correct) {
       onCorrect();
     } else {
@@ -535,6 +551,7 @@ export function SubjectCase({
 
   const checkNumber = (value: number | null, raw: string) => {
     if (solved || loseRevealed) return;
+    if (quizBlocked) return;
     // A number entry carries its value; an unparseable typed answer
     // is wrong the same way a wrong pick is.
     if (value === null || active.value === undefined || value !== active.value) {
@@ -554,6 +571,7 @@ export function SubjectCase({
   // or the item record's anchor answer.
   const onStageWrong = (value: string, revealAnswer?: string) => {
     setPicked(value);
+    stageWrongRef.current += 1;
     if (revealAnswer && phase === "main" && loseReveal) {
       setStageRevealAnswer(revealAnswer);
       setLoseRevealed(true);
@@ -567,7 +585,7 @@ export function SubjectCase({
   // win). The lose reveal still replaces the stage, exactly as
   // it replaces the answer card.
   const stageNode =
-    stage && !loseRevealed
+    stage && !loseRevealed && !quizBlocked
       ? stage(item, {
           onCorrect: onStageCorrect,
           onWrong: onStageWrong,
@@ -604,8 +622,14 @@ export function SubjectCase({
     setStageRevealAnswer(null);
     setSupportHeard(false);
     wrongKeysRef.current.clear();
+    stageWrongRef.current = 0;
     setPhase("main");
   };
+
+  const wrongCount = wrongKeysRef.current.size + stageWrongRef.current;
+  // Outcome binding lives in use-case-outcome.ts; the drag-stage
+  // branch below calls the hook directly with its solved outcome.
+  const resultExtra = useResultExtra(resultExtraHook, loseRevealed, wrongCount);
 
   return (
     <section
@@ -651,9 +675,10 @@ export function SubjectCase({
         <SetEndScreen
           title="You finished the set!"
           resultLine={
-            items.length === 1
+            endLine?.(band) ??
+            (items.length === 1
               ? `You solved the ${title} puzzle!`
-              : `You solved all ${items.length} ${title} puzzles!`
+              : `You solved all ${items.length} ${title} puzzles!`)
           }
           onPlayAgain={playAgain}
           backLabel={onSaveAndExit ? "Back to subjects" : "Back"}
@@ -684,18 +709,23 @@ export function SubjectCase({
         </div>
         ) : null}
         {lead ? lead(item, reduced) : null}
-        {sceneNode ? <div className="subject-scene-cap">{sceneNode}</div> : null}
-        {stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
+        {sceneNode ? (quizBlocked ? null : <div className="subject-scene-cap">{sceneNode}</div>) : null}
+        {quizBlocked ? null : stageNode ?? <ClueCard tier={title} index={0} text={item.why} revealed reduced={reduced} />}
         {stageNode ? (
-          solved && (items.length > 1 || setFinished) ? (
+          solved ? (
+            <>
+              {resultExtraHook ? resultExtraHook(item, reduced, band, { kind: "solved", wrongCount }) : null}
+              {items.length > 1 || setFinished ? (
             <button
               type="button"
-              className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
+              className="relative z-[2] min-h-[44px] w-full scroll-mb-40 rounded-xl border border-line bg-bg px-4 py-2 text-fg"
               data-testid={`${subjectId}-next-puzzle`}
               onClick={nextCase}
             >
               🔎 Next puzzle
             </button>
+              ) : null}
+            </>
           ) : null
         ) : solved ? (
           <section
@@ -722,7 +752,7 @@ export function SubjectCase({
               {items.length > 1 || setFinished ? (
                 <button
                   type="button"
-                  className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
+                  className="relative z-[2] min-h-[44px] w-full scroll-mb-40 rounded-xl border border-line bg-bg px-4 py-2 text-fg"
                   onClick={nextCase}
                 >
                   🔎 Next puzzle
@@ -754,7 +784,7 @@ export function SubjectCase({
               {items.length > 1 ? (
                 <button
                   type="button"
-                  className="min-h-[44px] w-full rounded-xl border border-line bg-bg px-4 py-2 text-fg"
+                  className="relative z-[2] min-h-[44px] w-full scroll-mb-40 rounded-xl border border-line bg-bg px-4 py-2 text-fg"
                   onClick={nextCase}
                 >
                   🔎 Next puzzle
@@ -762,6 +792,11 @@ export function SubjectCase({
               ) : null}
               <EndOfFlowHome onHome={onExit} testId="home-button-end" variant="secondary" className="w-full rounded-xl" />
             </div>
+          </section>
+        ) : quizBlocked ? (
+          <section aria-label="Lesson first" className="loop-reveal mode-surface rounded-2xl border p-4"
+            data-testid={`${subjectId}-quiz-blocked`}>
+            <p className="mt-2 text-fg">📖 Finish the lesson above first — then this puzzle opens. Closing the lesson keeps it locked.</p>
           </section>
         ) : (
           <AnswerCard

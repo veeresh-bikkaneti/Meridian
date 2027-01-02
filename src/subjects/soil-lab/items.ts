@@ -52,6 +52,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:texture:feel",
     group: "7-10",
+    released: false,
+    topicId: "soil:texture-feel",
+    tier: "beginner",
+    lessonId: "soil-lesson:texture-feel",
+    taughtConcepts: ["particle-sizes"],
+    source: {"agency": "USDA NRCS", "title": "Soil Survey Manual, Agriculture Handbook 18", "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "fd7623f09e91e99a3d2d98ab9fd64a60f868d6d8b31ff709b7fa6190e6ec668e",
     objective:
       "After this, a child can tell sand, silt and clay apart by feel, shown by a first-try pick of the gritty pile.",
     standard: "UNVERIFIED",
@@ -72,6 +80,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:profile:top",
     group: "7-10",
+    released: false,
+    topicId: "soil:formation-horizons",
+    tier: "beginner",
+    lessonId: "soil-lesson:formation-horizons",
+    taughtConcepts: ["horizon-order"],
+    source: {"agency": "USDA NRCS", "title": "New Hampshire Soils Handbook", "url": "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "09a448e4012aa04be3fc1194fefe97534eccd85e489b2e35f84d6386558b6987",
     objective:
       "After this, a child can name the top layer of the soil, shown by a first-try pick of its letter.",
     standard: "UNVERIFIED",
@@ -82,7 +98,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
       prompt: "You dig down from the top of the soil. Which layer letter do you meet first?",
       choices: ["Layer O", "Layer B", "Layer R"],
       correct: "Layer O",
-      derivation: "O is the loose dark top layer.",
+      derivation: "Where O is present, it is the organic top layer of leaf litter and humus, above the dark A topsoil. Some soils have no O and start at A.",
     },
     provenance: "UNVERIFIED",
     media: [],
@@ -91,6 +107,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:profile:bedrock",
     group: "7-10",
+    released: false,
+    topicId: "soil:formation-horizons",
+    tier: "beginner",
+    lessonId: "soil-lesson:formation-horizons",
+    taughtConcepts: ["parent-material"],
+    source: {"agency": "USDA NRCS", "title": "New Hampshire Soils Handbook", "url": "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "85e6cd9c2290190e6c87bced93b1d814fb49594424987f1f3b1f0a8007f32019",
     objective:
       "After this, a child can name the solid rock at the bottom of the soil, shown by a first-try pick of its letter.",
     standard: "UNVERIFIED",
@@ -110,6 +134,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:chemistry:acid",
     group: "7-10",
+    released: false,
+    topicId: "soil:ph-nutrients-fertility",
+    tier: "beginner",
+    lessonId: "soil-lesson:ph-nutrients-fertility",
+    taughtConcepts: ["ph-scale"],
+    source: {"agency": "USDA NRCS", "title": "Soil Quality Agronomy Technical Note 8 (soil pH)", "url": "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "eb24b2042f02ed8a74529dc090e4c5ff740f0ea887f927277632f9ab80c598c3",
     objective:
       "After this, a child can say whether a low pH reading means acid, shown by a first-try pick.",
     standard: "UNVERIFIED",
@@ -130,6 +162,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: TEXTURE_DRAG_ITEM_ID,
     group: "10-18",
+    released: false,
+    topicId: "soil:texture-feel",
+    tier: "field-ready",
+    lessonId: "soil-lesson:texture-feel",
+    taughtConcepts: ["triangle-reading", "texture-class"],
+    source: {"agency": "USDA NRCS", "title": "Soil Survey Manual, Agriculture Handbook 18", "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "0571a50cf0d8cca5b07745fbad5333aad5c4e4f49cd8ddec1e2b2d75e8731dec",
     objective:
       "After this, a learner can place a soil mix on the texture triangle and name its class, shown by dropping the pin in the right region.",
     standard: "UNVERIFIED",
@@ -150,6 +190,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:texture:triangle-read",
     group: "10-18",
+    released: false,
+    topicId: "soil:texture-feel",
+    tier: "explorer",
+    lessonId: "soil-lesson:texture-feel",
+    taughtConcepts: ["triangle-reading"],
+    source: {"agency": "USDA NRCS", "title": "Soil Survey Manual, Agriculture Handbook 18", "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "d348aafbb641864344e94aeb353abbdc19f43fa6f0f9c757f6af2a297711893e",
     objective:
       "After this, a learner can read a mix off the texture triangle, shown by a first-try pick of its class.",
     standard: "UNVERIFIED",
@@ -170,6 +218,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:profile:subsoil",
     group: "10-18",
+    released: false,
+    topicId: "soil:formation-horizons",
+    tier: "explorer",
+    lessonId: "soil-lesson:formation-horizons",
+    taughtConcepts: ["topsoil-subsoil"],
+    source: {"agency": "USDA NRCS", "title": "New Hampshire Soils Handbook", "url": "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "c2a6b5a8437c42f491727f37ee5f1e86ef198f23bd69b7f46f61da46b0cadf94",
     objective:
       "After this, a learner can name the layer where washed-down material gathers, shown by a first-try pick of its letter.",
     standard: "UNVERIFIED",
@@ -190,6 +246,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:chemistry:ten-times",
     group: "10-18",
+    released: false,
+    topicId: "soil:ph-nutrients-fertility",
+    tier: "explorer",
+    lessonId: "soil-lesson:ph-nutrients-fertility",
+    taughtConcepts: ["ph-steps"],
+    source: {"agency": "USDA NRCS", "title": "Soil Quality Agronomy Technical Note 8 (soil pH)", "url": "https://www.nrcs.usda.gov/sites/default/files/2023-04/nrcs142p2_053252.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "9259a14282aa924c4decfae3551046346b5dc38af0beec131214054bdb10d76b",
     objective:
       "After this, a learner can say how much more acid a one-step lower pH reading is, shown by a first-try pick.",
     standard: "UNVERIFIED",
@@ -209,6 +273,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:chemistry:drain",
     group: "10-18",
+    released: false,
+    topicId: "soil:structure-color-drainage",
+    tier: "explorer",
+    lessonId: "soil-lesson:structure-color-drainage",
+    taughtConcepts: ["permeability"],
+    source: {"agency": "USDA NRCS", "title": "Basic Soils curriculum (drainage, depth, interpretations)", "url": "https://www.nrcs.usda.gov/sites/default/files/2022-10/Basic_Soils_AK_Curriculm%20-%20UPDATED.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "0f75f4ac285064d0972bd86ead3eee0903e27792fb84ec643c09d763c6827bb9",
     objective:
       "After this, a learner can predict which soil lets water through faster, shown by a first-try pick before the jars pour.",
     standard: "UNVERIFIED",
@@ -229,6 +301,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:stewardship:runoff",
     group: "10-18",
+    released: false,
+    topicId: "soil:erosion-conservation",
+    tier: "explorer",
+    lessonId: "soil-lesson:erosion-conservation",
+    taughtConcepts: ["runoff-energy"],
+    source: {"agency": "USDA NRCS", "title": "Conservation Practice Standard 330, Contour Farming", "url": "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "28cc7c7dfa494a44d29cd96f626f9da099233cc2fdf5070082a296dd9da24b0e",
     objective:
       "After this, a learner can say what rain does when it falls faster than the ground can take it in, shown by a first-try pick.",
     standard: "UNVERIFIED",
@@ -237,7 +317,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: rain running downhill on the globe"],
     answer: {
       prompt: "Hard rain falls faster than the ground can soak it in. What happens to the extra water?",
-      choices: ["It soaks in all at once", "It disappears", "It runs off over the surface", "It evaporates before it can move"],
+      choices: ["It soaks in all at once", "It ponds on the surface and stays there", "It runs off over the surface", "It evaporates before it can move"],
       correct: "It runs off over the surface",
       derivation:
         "When rain falls faster than the soil can take it in — or the soil is already soaked — the extra water flows over the ground as runoff, downhill toward streams.",
@@ -249,6 +329,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:stewardship:contour",
     group: "10-18",
+    released: false,
+    topicId: "soil:erosion-conservation",
+    tier: "field-ready",
+    lessonId: "soil-lesson:erosion-conservation",
+    taughtConcepts: ["contour-terraces", "cover-residue"],
+    source: {"agency": "USDA NRCS", "title": "Conservation Practice Standard 330, Contour Farming", "url": "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "1bdf53b6234fd3a9f99771f7d7fd6f015526479f4ad27de68c568a304173750f",
     objective:
       "After this, a learner can say what rows across a slope do to rainwater, shown by a first-try pick.",
     standard: "UNVERIFIED",
@@ -257,7 +345,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: fields on hillsides on the globe"],
     answer: {
       prompt: "A farmer plants rows across the slope instead of down it. What do the rows do to rainwater?",
-      choices: ["They rush it straight downhill", "They change nothing", "They make rainwater soak in more slowly", "They hold it back so it sinks in"],
+      choices: ["They rush it straight downhill", "They speed runoff toward the field edge", "They make rainwater soak in more slowly", "They hold it back so it sinks in"],
       correct: "They hold it back so it sinks in",
       derivation:
         "Rows across the slope turn runoff sideways around the hill instead of straight down, so water sinks in and soil stays put. Leaving last season's stubble and mulch on the ground helps the same way: cover takes the rain's hit.",
@@ -269,6 +357,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:texture:parts-sum",
     group: "18+",
+    released: false,
+    topicId: "soil:texture-feel",
+    tier: "master",
+    lessonId: "soil-lesson:texture-feel",
+    taughtConcepts: ["parts-sum"],
+    source: {"agency": "USDA NRCS", "title": "Soil Survey Manual, Agriculture Handbook 18", "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Soil-Survey-Manual.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "e3fe24c42b644fb4782dc4eaedd2249cb666a0bcdfb210f1bbf26071a4854c28",
     objective:
       "After this, an adult learner can work out a missing texture part from the other two, shown by typing the number.",
     standard: "UNVERIFIED",
@@ -279,7 +375,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
       prompt: "A lab report lists 25% sand and 45% silt. The three parts make 100%. What percent is clay?",
       choices: [],
       correct: "30",
-      derivation: "The parts must add to the whole: 100 − 25 − 45 = 30. The clay part is 30%.",
+      derivation: "The parts must add to the whole: 100 − 25 − 45 = 30. The clay part is 30%. The closure constraint also audits laboratory data: fractions that fail to sum to 100 percent signal a reporting or rounding error before classification begins.",
       value: 30,
       kind: "number",
     },
@@ -290,6 +386,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:profile:order",
     group: "18+",
+    released: false,
+    topicId: "soil:formation-horizons",
+    tier: "master",
+    lessonId: "soil-lesson:formation-horizons",
+    taughtConcepts: ["horizon-order", "profile-reading"],
+    source: {"agency": "USDA NRCS", "title": "New Hampshire Soils Handbook", "url": "https://efotg.sc.egov.usda.gov/references/public/NH/Soil_handbook_Final_Version.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "d04087b3d15ad9d8a36e45ff0f7251bd8d82857bc6182f663b4d40900ba57b46",
     objective:
       "After this, an adult learner can name the six horizons top to bottom, shown by a first-try pick of the right list.",
     standard: "UNVERIFIED",
@@ -301,7 +405,7 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
       choices: ["O, A, E, B, C, R", "O, A, B, E, C, R", "R, C, B, E, A, O", "O, E, A, B, C, R"],
       correct: "O, A, E, B, C, R",
       derivation:
-        "Top to bottom: O, the loose dark top layer; A, the dark topsoil; E, the pale layer where material washed out; B, the subsoil where it gathers; C, broken rock bits; R, solid bedrock. Not every soil has an E layer.",
+        "Top to bottom: O, the organic layer of leaf litter and humus where it is present; A, the dark topsoil; E, the pale layer where material washed out; B, the subsoil where it gathers; C, broken rock bits; R, solid bedrock. Not every soil has an E layer. Because horizons may be absent, transitional, or subdivided, the sequence is a diagnostic framework rather than a checklist every pedon must complete.",
     },
     provenance: "UNVERIFIED",
     media: [],
@@ -310,6 +414,14 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
   {
     id: "soil-lab:stewardship:terraces",
     group: "18+",
+    released: false,
+    topicId: "soil:erosion-conservation",
+    tier: "master",
+    lessonId: "soil-lesson:erosion-conservation",
+    taughtConcepts: ["contour-terraces"],
+    source: {"agency": "USDA NRCS", "title": "Conservation Practice Standard 330, Contour Farming", "url": "https://efotg.sc.egov.usda.gov/references/public/Ca/Pages_(25-48)_from_PracticeStandards-TGNotice94.pdf"},
+    educatorVerdict: "UNVERIFIED",
+    contentHash: "af2139ce7e245f19a1863c65ee6e21c9577b04fa5a4270ed53f8001730a830b3",
     objective:
       "After this, an adult learner can name the practice that cuts a long slope into short steps, shown by a first-try pick.",
     standard: "UNVERIFIED",
@@ -318,10 +430,10 @@ const SOIL_ORIGINAL_RECORDS: SubjectItem[] = [
     useElsewhere: ["geography: stepped fields on hillsides on the globe"],
     answer: {
       prompt: "A long steep slope loses soil in every hard rain. Cutting the slope into short flat steps is called what?",
-      choices: ["Flat fields", "Terraces", "Contour rows", "Strip cropping"],
+      choices: ["Level basins", "Terraces", "Contour rows", "Strip cropping"],
       correct: "Terraces",
       derivation:
-        "Terraces cut one long slope into short level steps. Water moves slowly along each step instead of racing down, so the soil stays where it belongs.",
+        "Terraces cut one long slope into short level steps. Water moves slowly along each step instead of racing down, so the soil stays where it belongs. Terracing therefore trades construction and maintenance costs against reduced slope length and runoff velocity, and it fails when outlets and cover are neglected.",
     },
     provenance: "UNVERIFIED",
     media: [],
@@ -350,7 +462,18 @@ export function soilLabUnits(): UnitItem[] {
   return SOIL_LAB_RECORDS.map(toUnitItem);
 }
 
-/** Items for one age band, in deal order. */
+const TOPIC_ORDER = ["soil:formation-horizons", "soil:texture-feel", "soil:structure-color-drainage",
+  "soil:ph-nutrients-fertility", "soil:erosion-conservation", "soil:land-capability-use", "soil:survey-maps-site"];
+const TIER_ORDER = ["beginner", "explorer", "field-ready", "master"];
+/** Linear teach-first deal: topic by topic, beginner to master,
+ * inside each age band. Never field-ready before explorer. */
+export function soilDealOrder(records: readonly SubjectItem[]): SubjectItem[] {
+  return [...records].sort((a, b) =>
+    TOPIC_ORDER.indexOf(a.topicId ?? "") - TOPIC_ORDER.indexOf(b.topicId ?? "") ||
+    TIER_ORDER.indexOf(a.tier ?? "") - TIER_ORDER.indexOf(b.tier ?? ""));
+}
+/** Roster projection for coverage tests only — gameplay deals
+ * through gatedItemsForGroup (gameplay.ts), never this list. */
 export function itemsForGroup(group: AgeGroup): UnitItem[] {
-  return soilLabUnits().filter((item) => item.group === group);
+  return soilDealOrder(SOIL_LAB_RECORDS.filter((r) => r.group === group)).map(toUnitItem);
 }

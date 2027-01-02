@@ -164,7 +164,7 @@ export function CelebrationOverlay({
               type="button"
               onClick={onDismiss}
               aria-label={CELEBRATION_CHROME.dismissLabel}
-              className="rounded-md px-2 py-1 text-lg leading-none text-[#9db3ad] transition-colors hover:bg-white/10 hover:text-[#f0e7d2]"
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 py-1 text-lg leading-none text-[#9db3ad] transition-colors hover:bg-white/10 hover:text-[#f0e7d2]"
             >
               ×
             </button>

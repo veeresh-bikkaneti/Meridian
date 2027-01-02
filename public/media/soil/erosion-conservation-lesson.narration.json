@@ -1,0 +1,1188 @@
+{
+  "voice": "af_heart",
+  "accent": "us",
+  "sampleRate": 24000,
+  "contentHash": "5cd3f0a204762acef2e9a6174123bef0cdb6c707b64336fd77aa50f5e04b8591",
+  "audio": "media/soil/erosion-conservation-lesson.opus",
+  "captions": "media/soil/erosion-conservation-lesson.vtt",
+  "duration": 89.7,
+  "blocks": [
+    {
+      "text": "A hard rain races down a bare slope, brown with soil. Across the fence, rows curve around the hill and the water stays clear.",
+      "sentences": [
+        {
+          "text": "A hard rain races down a bare slope, brown with soil.",
+          "start": 0.3,
+          "end": 3.775
+        },
+        {
+          "text": "Across the fence, rows curve around the hill and the water stays clear.",
+          "start": 4.5,
+          "end": 8.6
+        }
+      ],
+      "words": [
+        {
+          "text": "A",
+          "start": 0.3,
+          "end": 0.375
+        },
+        {
+          "text": "hard",
+          "start": 0.375,
+          "end": 0.65
+        },
+        {
+          "text": "rain",
+          "start": 0.65,
+          "end": 0.925
+        },
+        {
+          "text": "races",
+          "start": 0.925,
+          "end": 1.312
+        },
+        {
+          "text": "down",
+          "start": 1.312,
+          "end": 1.462
+        },
+        {
+          "text": "a",
+          "start": 1.462,
+          "end": 1.525
+        },
+        {
+          "text": "bare",
+          "start": 1.525,
+          "end": 1.788
+        },
+        {
+          "text": "slope,",
+          "start": 1.788,
+          "end": 2.425
+        },
+        {
+          "text": "brown",
+          "start": 2.425,
+          "end": 2.763
+        },
+        {
+          "text": "with",
+          "start": 2.763,
+          "end": 2.938
+        },
+        {
+          "text": "soil.",
+          "start": 2.938,
+          "end": 3.775
+        },
+        {
+          "text": "Across",
+          "start": 4.5,
+          "end": 4.85
+        },
+        {
+          "text": "the",
+          "start": 4.85,
+          "end": 4.95
+        },
+        {
+          "text": "fence,",
+          "start": 4.95,
+          "end": 5.687
+        },
+        {
+          "text": "rows",
+          "start": 5.687,
+          "end": 6.025
+        },
+        {
+          "text": "curve",
+          "start": 6.025,
+          "end": 6.263
+        },
+        {
+          "text": "around",
+          "start": 6.263,
+          "end": 6.488
+        },
+        {
+          "text": "the",
+          "start": 6.488,
+          "end": 6.575
+        },
+        {
+          "text": "hill",
+          "start": 6.575,
+          "end": 6.875
+        },
+        {
+          "text": "and",
+          "start": 6.875,
+          "end": 6.988
+        },
+        {
+          "text": "the",
+          "start": 6.988,
+          "end": 7.075
+        },
+        {
+          "text": "water",
+          "start": 7.075,
+          "end": 7.45
+        },
+        {
+          "text": "stays",
+          "start": 7.45,
+          "end": 7.8
+        },
+        {
+          "text": "clear.",
+          "start": 7.8,
+          "end": 8.6
+        }
+      ]
+    },
+    {
+      "text": "Pour water on bare, covered, and contour-row trays; watch which tray keeps its soil.",
+      "sentences": [
+        {
+          "text": "Pour water on bare, covered, and contour-row trays; watch which tray keeps its soil.",
+          "start": 9.675,
+          "end": 14.95
+        }
+      ],
+      "words": [
+        {
+          "text": "Pour",
+          "start": 9.675,
+          "end": 9.9
+        },
+        {
+          "text": "water",
+          "start": 9.9,
+          "end": 10.275
+        },
+        {
+          "text": "on",
+          "start": 10.275,
+          "end": 10.487
+        },
+        {
+          "text": "bare,",
+          "start": 10.487,
+          "end": 10.975
+        },
+        {
+          "text": "covered,",
+          "start": 10.975,
+          "end": 11.362
+        },
+        {
+          "text": "and",
+          "start": 11.362,
+          "end": 11.475
+        },
+        {
+          "text": "contour-row",
+          "start": 11.475,
+          "end": 12.05
+        },
+        {
+          "text": "trays;",
+          "start": 12.05,
+          "end": 12.913
+        },
+        {
+          "text": "watch",
+          "start": 12.913,
+          "end": 13.212
+        },
+        {
+          "text": "which",
+          "start": 13.212,
+          "end": 13.413
+        },
+        {
+          "text": "tray",
+          "start": 13.413,
+          "end": 13.75
+        },
+        {
+          "text": "keeps",
+          "start": 13.75,
+          "end": 14.012
+        },
+        {
+          "text": "its",
+          "start": 14.012,
+          "end": 14.15
+        },
+        {
+          "text": "soil.",
+          "start": 14.15,
+          "end": 14.95
+        }
+      ]
+    },
+    {
+      "text": "Erosion is soil carried away by water or wind. Sheet erosion is thin, even loss across a whole slope, easy to miss. Rills are small channels cut by running water; gullies are large channels, too big to cross with farm tools. Faster runoff carries far more soil, because carrying power grows fast as speed rises.",
+      "sentences": [
+        {
+          "text": "Erosion is soil carried away by water or wind.",
+          "start": 16.05,
+          "end": 19.125
+        },
+        {
+          "text": "Sheet erosion is thin, even loss across a whole slope, easy to miss.",
+          "start": 19.925,
+          "end": 24.525
+        },
+        {
+          "text": "Rills are small channels cut by running water; gullies are large channels, too big to cross with farm tools.",
+          "start": 25.325,
+          "end": 32.4
+        },
+        {
+          "text": "Faster runoff carries far more soil, because carrying power grows fast as speed rises.",
+          "start": 33.15,
+          "end": 38.975
+        }
+      ],
+      "words": [
+        {
+          "text": "Erosion",
+          "start": 16.05,
+          "end": 16.525
+        },
+        {
+          "text": "is",
+          "start": 16.525,
+          "end": 16.662
+        },
+        {
+          "text": "soil",
+          "start": 16.662,
+          "end": 16.95
+        },
+        {
+          "text": "carried",
+          "start": 16.95,
+          "end": 17.288
+        },
+        {
+          "text": "away",
+          "start": 17.288,
+          "end": 17.55
+        },
+        {
+          "text": "by",
+          "start": 17.55,
+          "end": 17.763
+        },
+        {
+          "text": "water",
+          "start": 17.763,
+          "end": 18.163
+        },
+        {
+          "text": "or",
+          "start": 18.163,
+          "end": 18.325
+        },
+        {
+          "text": "wind.",
+          "start": 18.325,
+          "end": 19.125
+        },
+        {
+          "text": "Sheet",
+          "start": 19.925,
+          "end": 20.125
+        },
+        {
+          "text": "erosion",
+          "start": 20.125,
+          "end": 20.625
+        },
+        {
+          "text": "is",
+          "start": 20.625,
+          "end": 20.813
+        },
+        {
+          "text": "thin,",
+          "start": 20.813,
+          "end": 21.475
+        },
+        {
+          "text": "even",
+          "start": 21.475,
+          "end": 21.775
+        },
+        {
+          "text": "loss",
+          "start": 21.775,
+          "end": 22.1
+        },
+        {
+          "text": "across",
+          "start": 22.1,
+          "end": 22.412
+        },
+        {
+          "text": "a",
+          "start": 22.412,
+          "end": 22.475
+        },
+        {
+          "text": "whole",
+          "start": 22.475,
+          "end": 22.738
+        },
+        {
+          "text": "slope,",
+          "start": 22.738,
+          "end": 23.35
+        },
+        {
+          "text": "easy",
+          "start": 23.35,
+          "end": 23.675
+        },
+        {
+          "text": "to",
+          "start": 23.675,
+          "end": 23.775
+        },
+        {
+          "text": "miss.",
+          "start": 23.775,
+          "end": 24.525
+        },
+        {
+          "text": "Rills",
+          "start": 25.325,
+          "end": 25.7
+        },
+        {
+          "text": "are",
+          "start": 25.7,
+          "end": 25.875
+        },
+        {
+          "text": "small",
+          "start": 25.875,
+          "end": 26.287
+        },
+        {
+          "text": "channels",
+          "start": 26.287,
+          "end": 26.725
+        },
+        {
+          "text": "cut",
+          "start": 26.725,
+          "end": 26.975
+        },
+        {
+          "text": "by",
+          "start": 26.975,
+          "end": 27.15
+        },
+        {
+          "text": "running",
+          "start": 27.15,
+          "end": 27.45
+        },
+        {
+          "text": "water;",
+          "start": 27.45,
+          "end": 28.312
+        },
+        {
+          "text": "gullies",
+          "start": 28.312,
+          "end": 28.8
+        },
+        {
+          "text": "are",
+          "start": 28.8,
+          "end": 28.962
+        },
+        {
+          "text": "large",
+          "start": 28.962,
+          "end": 29.337
+        },
+        {
+          "text": "channels,",
+          "start": 29.337,
+          "end": 30.113
+        },
+        {
+          "text": "too",
+          "start": 30.113,
+          "end": 30.325
+        },
+        {
+          "text": "big",
+          "start": 30.325,
+          "end": 30.55
+        },
+        {
+          "text": "to",
+          "start": 30.55,
+          "end": 30.65
+        },
+        {
+          "text": "cross",
+          "start": 30.65,
+          "end": 31.012
+        },
+        {
+          "text": "with",
+          "start": 31.012,
+          "end": 31.175
+        },
+        {
+          "text": "farm",
+          "start": 31.175,
+          "end": 31.5
+        },
+        {
+          "text": "tools.",
+          "start": 31.5,
+          "end": 32.4
+        },
+        {
+          "text": "Faster",
+          "start": 33.15,
+          "end": 33.5
+        },
+        {
+          "text": "runoff",
+          "start": 33.5,
+          "end": 33.9
+        },
+        {
+          "text": "carries",
+          "start": 33.9,
+          "end": 34.338
+        },
+        {
+          "text": "far",
+          "start": 34.338,
+          "end": 34.625
+        },
+        {
+          "text": "more",
+          "start": 34.625,
+          "end": 34.863
+        },
+        {
+          "text": "soil,",
+          "start": 34.863,
+          "end": 35.575
+        },
+        {
+          "text": "because",
+          "start": 35.575,
+          "end": 35.85
+        },
+        {
+          "text": "carrying",
+          "start": 35.85,
+          "end": 36.3
+        },
+        {
+          "text": "power",
+          "start": 36.3,
+          "end": 36.675
+        },
+        {
+          "text": "grows",
+          "start": 36.675,
+          "end": 37.137
+        },
+        {
+          "text": "fast",
+          "start": 37.137,
+          "end": 37.55
+        },
+        {
+          "text": "as",
+          "start": 37.55,
+          "end": 37.688
+        },
+        {
+          "text": "speed",
+          "start": 37.688,
+          "end": 38.025
+        },
+        {
+          "text": "rises.",
+          "start": 38.025,
+          "end": 38.975
+        }
+      ]
+    },
+    {
+      "text": "Cover and residue armor the surface: leaves and stems absorb raindrop impact and slow runoff. Contour rows curve across a slope so water sinks in instead of racing down. Terraces are level steps built into a steep slope that hold water and soil on each step. A grass buffer strip by a stream slows muddy runoff and traps sediment before it reaches the water.",
+      "sentences": [
+        {
+          "text": "Cover and residue armor the surface: leaves and stems absorb raindrop impact and slow runoff.",
+          "start": 40.05,
+          "end": 46.9
+        },
+        {
+          "text": "Contour rows curve across a slope so water sinks in instead of racing down.",
+          "start": 47.625,
+          "end": 52.675
+        },
+        {
+          "text": "Terraces are level steps built into a steep slope that hold water and soil on each step.",
+          "start": 53.4,
+          "end": 59.05
+        },
+        {
+          "text": "A grass buffer strip by a stream slows muddy runoff and traps sediment before it reaches the water.",
+          "start": 59.8,
+          "end": 66.15
+        }
+      ],
+      "words": [
+        {
+          "text": "Cover",
+          "start": 40.05,
+          "end": 40.375
+        },
+        {
+          "text": "and",
+          "start": 40.375,
+          "end": 40.5
+        },
+        {
+          "text": "residue",
+          "start": 40.5,
+          "end": 41.037
+        },
+        {
+          "text": "armor",
+          "start": 41.037,
+          "end": 41.4
+        },
+        {
+          "text": "the",
+          "start": 41.4,
+          "end": 41.513
+        },
+        {
+          "text": "surface:",
+          "start": 41.513,
+          "end": 42.6
+        },
+        {
+          "text": "leaves",
+          "start": 42.6,
+          "end": 43.1
+        },
+        {
+          "text": "and",
+          "start": 43.1,
+          "end": 43.225
+        },
+        {
+          "text": "stems",
+          "start": 43.225,
+          "end": 43.812
+        },
+        {
+          "text": "absorb",
+          "start": 43.812,
+          "end": 44.262
+        },
+        {
+          "text": "raindrop",
+          "start": 44.262,
+          "end": 44.775
+        },
+        {
+          "text": "impact",
+          "start": 44.775,
+          "end": 45.525
+        },
+        {
+          "text": "and",
+          "start": 45.525,
+          "end": 45.725
+        },
+        {
+          "text": "slow",
+          "start": 45.725,
+          "end": 46.05
+        },
+        {
+          "text": "runoff.",
+          "start": 46.05,
+          "end": 46.9
+        },
+        {
+          "text": "Contour",
+          "start": 47.625,
+          "end": 48.075
+        },
+        {
+          "text": "rows",
+          "start": 48.075,
+          "end": 48.475
+        },
+        {
+          "text": "curve",
+          "start": 48.475,
+          "end": 48.713
+        },
+        {
+          "text": "across",
+          "start": 48.713,
+          "end": 49.038
+        },
+        {
+          "text": "a",
+          "start": 49.038,
+          "end": 49.138
+        },
+        {
+          "text": "slope",
+          "start": 49.138,
+          "end": 49.863
+        },
+        {
+          "text": "so",
+          "start": 49.863,
+          "end": 50.087
+        },
+        {
+          "text": "water",
+          "start": 50.087,
+          "end": 50.488
+        },
+        {
+          "text": "sinks",
+          "start": 50.488,
+          "end": 50.837
+        },
+        {
+          "text": "in",
+          "start": 50.837,
+          "end": 51.05
+        },
+        {
+          "text": "instead",
+          "start": 51.05,
+          "end": 51.387
+        },
+        {
+          "text": "of",
+          "start": 51.387,
+          "end": 51.475
+        },
+        {
+          "text": "racing",
+          "start": 51.475,
+          "end": 51.875
+        },
+        {
+          "text": "down.",
+          "start": 51.875,
+          "end": 52.675
+        },
+        {
+          "text": "Terraces",
+          "start": 53.4,
+          "end": 53.95
+        },
+        {
+          "text": "are",
+          "start": 53.95,
+          "end": 54.1
+        },
+        {
+          "text": "level",
+          "start": 54.1,
+          "end": 54.425
+        },
+        {
+          "text": "steps",
+          "start": 54.425,
+          "end": 54.8
+        },
+        {
+          "text": "built",
+          "start": 54.8,
+          "end": 55.038
+        },
+        {
+          "text": "into",
+          "start": 55.038,
+          "end": 55.275
+        },
+        {
+          "text": "a",
+          "start": 55.275,
+          "end": 55.388
+        },
+        {
+          "text": "steep",
+          "start": 55.388,
+          "end": 55.7
+        },
+        {
+          "text": "slope",
+          "start": 55.7,
+          "end": 56.375
+        },
+        {
+          "text": "that",
+          "start": 56.375,
+          "end": 56.55
+        },
+        {
+          "text": "hold",
+          "start": 56.55,
+          "end": 56.837
+        },
+        {
+          "text": "water",
+          "start": 56.837,
+          "end": 57.225
+        },
+        {
+          "text": "and",
+          "start": 57.225,
+          "end": 57.375
+        },
+        {
+          "text": "soil",
+          "start": 57.375,
+          "end": 57.825
+        },
+        {
+          "text": "on",
+          "start": 57.825,
+          "end": 58.0
+        },
+        {
+          "text": "each",
+          "start": 58.0,
+          "end": 58.225
+        },
+        {
+          "text": "step.",
+          "start": 58.225,
+          "end": 59.05
+        },
+        {
+          "text": "A",
+          "start": 59.8,
+          "end": 59.888
+        },
+        {
+          "text": "grass",
+          "start": 59.888,
+          "end": 60.3
+        },
+        {
+          "text": "buffer",
+          "start": 60.3,
+          "end": 60.625
+        },
+        {
+          "text": "strip",
+          "start": 60.625,
+          "end": 60.95
+        },
+        {
+          "text": "by",
+          "start": 60.95,
+          "end": 61.1
+        },
+        {
+          "text": "a",
+          "start": 61.1,
+          "end": 61.175
+        },
+        {
+          "text": "stream",
+          "start": 61.175,
+          "end": 61.812
+        },
+        {
+          "text": "slows",
+          "start": 61.812,
+          "end": 62.237
+        },
+        {
+          "text": "muddy",
+          "start": 62.237,
+          "end": 62.5
+        },
+        {
+          "text": "runoff",
+          "start": 62.5,
+          "end": 63.325
+        },
+        {
+          "text": "and",
+          "start": 63.325,
+          "end": 63.475
+        },
+        {
+          "text": "traps",
+          "start": 63.475,
+          "end": 63.838
+        },
+        {
+          "text": "sediment",
+          "start": 63.838,
+          "end": 64.35
+        },
+        {
+          "text": "before",
+          "start": 64.35,
+          "end": 64.713
+        },
+        {
+          "text": "it",
+          "start": 64.713,
+          "end": 64.8
+        },
+        {
+          "text": "reaches",
+          "start": 64.8,
+          "end": 65.175
+        },
+        {
+          "text": "the",
+          "start": 65.175,
+          "end": 65.275
+        },
+        {
+          "text": "water.",
+          "start": 65.275,
+          "end": 66.15
+        }
+      ]
+    },
+    {
+      "text": "A strong conservation plan matches the site: cover and contour rows on the slope above, a buffer at the creek below. Communities may help pay for buffers because cleaner water helps everyone downstream, not only the farmer.",
+      "sentences": [
+        {
+          "text": "A strong conservation plan matches the site: cover and contour rows on the slope above, a buffer at the creek below.",
+          "start": 67.25,
+          "end": 74.825
+        },
+        {
+          "text": "Communities may help pay for buffers because cleaner water helps everyone downstream, not only the farmer.",
+          "start": 75.55,
+          "end": 82.175
+        }
+      ],
+      "words": [
+        {
+          "text": "A",
+          "start": 67.25,
+          "end": 67.338
+        },
+        {
+          "text": "strong",
+          "start": 67.338,
+          "end": 67.775
+        },
+        {
+          "text": "conservation",
+          "start": 67.775,
+          "end": 68.525
+        },
+        {
+          "text": "plan",
+          "start": 68.525,
+          "end": 68.912
+        },
+        {
+          "text": "matches",
+          "start": 68.912,
+          "end": 69.35
+        },
+        {
+          "text": "the",
+          "start": 69.35,
+          "end": 69.488
+        },
+        {
+          "text": "site:",
+          "start": 69.488,
+          "end": 70.363
+        },
+        {
+          "text": "cover",
+          "start": 70.363,
+          "end": 70.725
+        },
+        {
+          "text": "and",
+          "start": 70.725,
+          "end": 70.863
+        },
+        {
+          "text": "contour",
+          "start": 70.863,
+          "end": 71.413
+        },
+        {
+          "text": "rows",
+          "start": 71.413,
+          "end": 71.713
+        },
+        {
+          "text": "on",
+          "start": 71.713,
+          "end": 71.812
+        },
+        {
+          "text": "the",
+          "start": 71.812,
+          "end": 71.9
+        },
+        {
+          "text": "slope",
+          "start": 71.9,
+          "end": 72.2
+        },
+        {
+          "text": "above,",
+          "start": 72.2,
+          "end": 72.888
+        },
+        {
+          "text": "a",
+          "start": 72.888,
+          "end": 73.012
+        },
+        {
+          "text": "buffer",
+          "start": 73.012,
+          "end": 73.425
+        },
+        {
+          "text": "at",
+          "start": 73.425,
+          "end": 73.512
+        },
+        {
+          "text": "the",
+          "start": 73.512,
+          "end": 73.6
+        },
+        {
+          "text": "creek",
+          "start": 73.6,
+          "end": 73.9
+        },
+        {
+          "text": "below.",
+          "start": 73.9,
+          "end": 74.825
+        },
+        {
+          "text": "Communities",
+          "start": 75.55,
+          "end": 76.175
+        },
+        {
+          "text": "may",
+          "start": 76.175,
+          "end": 76.35
+        },
+        {
+          "text": "help",
+          "start": 76.35,
+          "end": 76.55
+        },
+        {
+          "text": "pay",
+          "start": 76.55,
+          "end": 76.775
+        },
+        {
+          "text": "for",
+          "start": 76.775,
+          "end": 76.9
+        },
+        {
+          "text": "buffers",
+          "start": 76.9,
+          "end": 77.688
+        },
+        {
+          "text": "because",
+          "start": 77.688,
+          "end": 78.038
+        },
+        {
+          "text": "cleaner",
+          "start": 78.038,
+          "end": 78.45
+        },
+        {
+          "text": "water",
+          "start": 78.45,
+          "end": 78.825
+        },
+        {
+          "text": "helps",
+          "start": 78.825,
+          "end": 79.137
+        },
+        {
+          "text": "everyone",
+          "start": 79.137,
+          "end": 79.6
+        },
+        {
+          "text": "downstream,",
+          "start": 79.6,
+          "end": 80.713
+        },
+        {
+          "text": "not",
+          "start": 80.713,
+          "end": 80.937
+        },
+        {
+          "text": "only",
+          "start": 80.937,
+          "end": 81.213
+        },
+        {
+          "text": "the",
+          "start": 81.213,
+          "end": 81.3
+        },
+        {
+          "text": "farmer.",
+          "start": 81.3,
+          "end": 82.175
+        }
+      ]
+    },
+    {
+      "text": "Worked example: level steps cut into a steep slope hold rain where it falls instead of letting it race.",
+      "sentences": [
+        {
+          "text": "Worked example: level steps cut into a steep slope hold rain where it falls instead of letting it race.",
+          "start": 83.25,
+          "end": 89.6
+        }
+      ],
+      "words": [
+        {
+          "text": "Worked",
+          "start": 83.25,
+          "end": 83.487
+        },
+        {
+          "text": "example:",
+          "start": 83.487,
+          "end": 84.437
+        },
+        {
+          "text": "level",
+          "start": 84.437,
+          "end": 84.775
+        },
+        {
+          "text": "steps",
+          "start": 84.775,
+          "end": 85.238
+        },
+        {
+          "text": "cut",
+          "start": 85.238,
+          "end": 85.462
+        },
+        {
+          "text": "into",
+          "start": 85.462,
+          "end": 85.7
+        },
+        {
+          "text": "a",
+          "start": 85.7,
+          "end": 85.812
+        },
+        {
+          "text": "steep",
+          "start": 85.812,
+          "end": 86.175
+        },
+        {
+          "text": "slope",
+          "start": 86.175,
+          "end": 86.525
+        },
+        {
+          "text": "hold",
+          "start": 86.525,
+          "end": 86.8
+        },
+        {
+          "text": "rain",
+          "start": 86.8,
+          "end": 87.275
+        },
+        {
+          "text": "where",
+          "start": 87.275,
+          "end": 87.413
+        },
+        {
+          "text": "it",
+          "start": 87.413,
+          "end": 87.537
+        },
+        {
+          "text": "falls",
+          "start": 87.537,
+          "end": 87.975
+        },
+        {
+          "text": "instead",
+          "start": 87.975,
+          "end": 88.313
+        },
+        {
+          "text": "of",
+          "start": 88.313,
+          "end": 88.4
+        },
+        {
+          "text": "letting",
+          "start": 88.4,
+          "end": 88.688
+        },
+        {
+          "text": "it",
+          "start": 88.688,
+          "end": 88.775
+        },
+        {
+          "text": "race.",
+          "start": 88.775,
+          "end": 89.6
+        }
+      ]
+    }
+  ]
+}

@@ -60,6 +60,7 @@ import {
   PROFILE_STORAGE_KEY,
 } from "./age-profile/index.ts";
 import { clearAllSubjectProgress } from "./subject-progress-store-key.ts";
+import { ENVIROTHON_PROGRESS_KEY } from "./envirothon/progression.ts";
 import {
   resolveLocal as resolveSlotLocal,
   resolveSession as resolveSlotSession,
@@ -104,7 +105,7 @@ export const PREFERENCE_KEYS = [
 function clearPreferences(local: ResetStorage | undefined): boolean {
   if (!local) return true; // No storage = nothing was ever persisted.
   let ok = true;
-  for (const key of PREFERENCE_KEYS) {
+  for (const key of [...PREFERENCE_KEYS, ENVIROTHON_PROGRESS_KEY]) {
     try {
       local.removeItem(key);
       if (local.getItem(key) !== null) ok = false;

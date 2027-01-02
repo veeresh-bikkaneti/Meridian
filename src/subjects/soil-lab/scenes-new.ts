@@ -19,9 +19,9 @@ function pin(mix: SoilMix): { pinX: number; pinY: number } {
 const CUT = "A cut through the ground, top to bottom";
 const CUT_SOLVED = "The layers light up top to bottom";
 const JARS = "Jars of soil standing in a row";
-const STRIP = "A strip that changes colour along its length";
+const STRIP = "A strip that changes color along its length";
 const RAIN = "Rain falling on a slope";
-const MAP = "A map with coloured patches of land";
+const MAP = "A map with colored patches of land";
 const MAP_SOLVED = "One patch on the map lights up";
 const POUR = "Two jars, and water to pour";
 
@@ -40,7 +40,7 @@ export const SOIL_NEW_SCENES: Record<string, ClueSceneDescription> = {
   "soil-lab:texture-feel:triangle-loam": { kind: "soil-scene", data: { scene: "texture-triangle", ...pin({ sand: 40, silt: 40, clay: 20 }) }, labelSetup: "A triangle, and a mix to place", labelSolved: "The pin rests where the mix belongs" },
   "soil-lab:texture-feel:triangle-clayloam": { kind: "soil-scene", data: { scene: "texture-triangle", ...pin({ sand: 30, silt: 35, clay: 35 }) }, labelSetup: "A triangle, and a mix to place", labelSolved: "The pin rests where the mix belongs" },
   "soil-lab:texture-feel:feel-vs-lab": { kind: "soil-scene", data: { scene: "texture-jar" }, labelSetup: JARS, labelSolved: "The jars settle" },
-  // Structure, colour & drainage — profile for colour/structure, pour for water movement.
+  // Structure, color & drainage — profile for color/structure, pour for water movement.
   "soil-lab:structure-color-drainage:crumb-structure": { kind: "soil-scene", data: { scene: "profile-cut", focus: "A" }, labelSetup: CUT, labelSolved: "The crumbly top layer glows" },
   "soil-lab:structure-color-drainage:munsell-parts": { kind: "soil-scene", data: { scene: "profile-cut", focus: "all" }, labelSetup: CUT, labelSolved: CUT_SOLVED },
   "soil-lab:structure-color-drainage:dark-means-matter": { kind: "soil-scene", data: { scene: "profile-cut", focus: "A" }, labelSetup: CUT, labelSolved: "The dark top layer glows" },

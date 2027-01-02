@@ -824,7 +824,7 @@
         "src/platform/transport/use-transport.ts"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Deleted in #579 — the deletion is this card’s work, so the path stays as the record.",
+      "ownsNote": "Deleted in #579 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
       "dependsOn": [],
       "blockedBy": null,
       "gate": "Prove it is unused with grep first (prompt 09 item 2)",
@@ -914,7 +914,7 @@
         "index": 6,
         "id": "add-storybook-react-devdependency",
         "title": "Add @storybook/react devDependency",
-        "dep": "Install gate: owner approval (AGENTS.md §12)"
+        "dep": "Install gate: owner approval (AGENTS.md \u00a712)"
       }
     },
     {
@@ -1165,7 +1165,7 @@
         ".github/workflows/pages.yml"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Same file and same PR as arch-pages.retire. The file was deleted in #577 — the deletion is this card’s work, so the path stays as the record.",
+      "ownsNote": "Same file and same PR as arch-pages.retire. The file was deleted in #577 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
       "dependsOn": [
         "arch-pages.retire"
       ],
@@ -1909,7 +1909,7 @@
       "ownsStatus": "partial",
       "ownsNote": "Plus one new domain module for the map crash marker; path not given.",
       "dependsOn": [],
-      "blockedBy": "Veeresh's 3 rulings (HANDOVER §3)",
+      "blockedBy": "Veeresh's 3 rulings (HANDOVER \u00a73)",
       "gate": null,
       "prs": [],
       "issues": [],
@@ -2086,7 +2086,7 @@
         ".github/workflows/pages.yml"
       ],
       "ownsStatus": "known",
-      "ownsNote": "Keep the build:pages script; it is a CI gate. The workflow file itself was deleted in #577 — the deletion is this card’s work, so the path stays as the record.",
+      "ownsNote": "Keep the build:pages script; it is a CI gate. The workflow file itself was deleted in #577 \u2014 the deletion is this card\u2019s work, so the path stays as the record.",
       "dependsOn": [],
       "blockedBy": null,
       "gate": null,
@@ -2582,10 +2582,10 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "≤ 2,050 lines",
+      "gate": "\u2264 2,050 lines",
       "prs": [
         {
           "number": 647,
@@ -2624,12 +2624,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.run-storage-out"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,950 lines",
+      "gate": "\u2264 1,950 lines",
       "prs": [
         {
           "number": 648,
@@ -2711,12 +2711,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.helpers-out"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,720 lines",
+      "gate": "\u2264 1,720 lines",
       "prs": [
         {
           "number": 649,
@@ -2755,13 +2755,13 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.screen-character-seam",
         "arch-split.shell-notices-out"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,580 lines",
+      "gate": "\u2264 1,580 lines",
       "prs": [
         {
           "number": 653,
@@ -2800,12 +2800,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.session-frame-registry"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,450 lines",
+      "gate": "\u2264 1,450 lines",
       "prs": [
         {
           "number": 662,
@@ -2844,12 +2844,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.home-frame-out"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,250 lines",
+      "gate": "\u2264 1,250 lines",
       "prs": [
         {
           "number": 666,
@@ -2888,12 +2888,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.boot-hooks"
       ],
       "blockedBy": null,
-      "gate": "≤ 1,050 lines",
+      "gate": "\u2264 1,050 lines",
       "prs": [
         {
           "number": 673,
@@ -2932,12 +2932,12 @@
         "src/routes/-game-app.tsx"
       ],
       "ownsStatus": "partial",
-      "ownsNote": "Plus the new files this step creates; their paths are named in the step’s own build brief.",
+      "ownsNote": "Plus the new files this step creates; their paths are named in the step\u2019s own build brief.",
       "dependsOn": [
         "arch-split.run-flow-hook"
       ],
       "blockedBy": null,
-      "gate": "≤ 880 lines",
+      "gate": "\u2264 880 lines",
       "prs": [
         {
           "number": 678,
@@ -2983,7 +2983,7 @@
         "arch-imports.imports-hard-zero"
       ],
       "blockedBy": null,
-      "gate": "≤ 800 lines, shell-ban 0",
+      "gate": "\u2264 800 lines, shell-ban 0",
       "prs": [
         {
           "number": 684,
@@ -3432,7 +3432,7 @@
           "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/fix/forest-cruiser-release-blockers"
         }
       ],
-      "evidence": "Hidden until released. #715 merged 2026-12-13. #971 (fix/forest-cruiser-release-blockers) cures the open review: choice slots, 45° aim, level ground, inside-bark, and the clinometer follow-up played inside the stage.",
+      "evidence": "Hidden until released. #715 merged 2026-12-13. #971 (fix/forest-cruiser-release-blockers) cures the open review: choice slots, 45\u00b0 aim, level ground, inside-bark, and the clinometer follow-up played inside the stage.",
       "v1": {
         "index": 55,
         "id": "forest-cruiser",
@@ -3959,7 +3959,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Merged and live 2026-12-13 at /flags: a country or state is named, and the player picks its flag from four cards. Players open it from the \"Pick the flag — the Capitals & Flags card game\" link on the pack shelf inside GeoDetective and Cold Trail, not from Home.",
+      "evidence": "Merged and live 2026-12-13 at /flags: a country or state is named, and the player picks its flag from four cards. Players open it from the \"Pick the flag \u2014 the Capitals & Flags card game\" link on the pack shelf inside GeoDetective and Cold Trail, not from Home.",
       "v1": {
         "index": 61,
         "id": "pick-flag",
@@ -3992,7 +3992,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Merged in PR #747 (2026-12-17, squash b6a109a0): the five live findings reported on PR #739 after the nav merge, fixed by owner order — unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane, FW-09.11 pity clues and FW-09.12 the detective live-play fixes (PR #745), so this card is FW-09.13 (renumbered 2026-12-17 to cure the FW-09.12 collision with PR #745).",
+      "evidence": "Merged in PR #747 (2026-12-17, squash b6a109a0): the five live findings reported on PR #739 after the nav merge, fixed by owner order \u2014 unset age never reads as a chosen band and GeoDetective asks first for fresh deals too; Start over resets difficulty/sound/read-aloud (high contrast stays, accessibility); update banner in flow with session-persistent Later; skeleton cards on /kanban and /board; Scout Map duplicate heading, toggle knob fit and answer-line spacing. FW-09.10 is the pair lane, FW-09.11 pity clues and FW-09.12 the detective live-play fixes (PR #745), so this card is FW-09.13 (renumbered 2026-12-17 to cure the FW-09.12 collision with PR #745).",
       "v1": {
         "index": 70,
         "id": "blackbox-nav-shell",
@@ -4329,7 +4329,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #742 head d8b0f85f: REQUEST CHANGES — update branch onto current main + CI re-run with entry-size evidence. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #742 head d8b0f85f: REQUEST CHANGES \u2014 update branch onto current main + CI re-run with entry-size evidence. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 71,
         "id": "opera-review-742",
@@ -4367,7 +4367,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #744 head 62f4b502: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #744 head 62f4b502: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 72,
         "id": "opera-review-744",
@@ -4405,7 +4405,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #745 head 85d291a6: APPROVE — no required fixes; detective CI was still running at review, landed green after. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #745 head 85d291a6: APPROVE \u2014 no required fixes; detective CI was still running at review, landed green after. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 73,
         "id": "opera-review-745",
@@ -4443,7 +4443,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #746 head 8bb6139c: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #746 head 8bb6139c: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 74,
         "id": "opera-review-746",
@@ -4481,7 +4481,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #747 head d79577a4: APPROVE — no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #747 head d79577a4: APPROVE \u2014 no required fixes. Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 75,
         "id": "opera-review-747",
@@ -4519,7 +4519,7 @@
       ],
       "issues": [],
       "branches": [],
-      "evidence": "Fresh-context [review] posted 2026-12-17 on #748 head dd76d090: REQUEST CHANGES — restore gutted BRANCH_STATUS.md; complete board link/regen. Head has since moved (fix round). Review task only; the reviewed PR's own card state is unchanged.",
+      "evidence": "Fresh-context [review] posted 2026-12-17 on #748 head dd76d090: REQUEST CHANGES \u2014 restore gutted BRANCH_STATUS.md; complete board link/regen. Head has since moved (fix round). Review task only; the reviewed PR's own card state is unchanged.",
       "v1": {
         "index": 76,
         "id": "opera-review-748",
@@ -4637,7 +4637,7 @@
       "branches": [
         "chore/chrome-review-741"
       ],
-      "evidence": "Done (2026-12-17): council of 5 clean-context seats on exact head 80bd1381, all FAIL, chrome [review] REQUEST CHANGES posted https://github.com/veeresh-bikkaneti/Meridian/pull/741#issuecomment-7819046781 — no dark kill-switch (ungated PairHost mounts), Cold Trail/maps-start wired vs v1, mockup approval never granted, Home greeting missing, bench figure mid-case, Watson/Holmes order reversed, flat SVG not Pixar, strip swallows Next/reveal/Zoom taps (e2e 20m timeout = deterministic regression), verdict leak pre-reveal, auto-speech ignores read-aloud pref, provenance/dead payload 626,569 B. Holds: entry 321,980/323,865, voice claim, reduced-motion, contrast. Snapshot Done = review task complete; overlay In progress until #754 merges; builder cures, chrome re-reviews new head.",
+      "evidence": "Done (2026-12-17): council of 5 clean-context seats on exact head 80bd1381, all FAIL, chrome [review] REQUEST CHANGES posted https://github.com/veeresh-bikkaneti/Meridian/pull/741#issuecomment-7819046781 \u2014 no dark kill-switch (ungated PairHost mounts), Cold Trail/maps-start wired vs v1, mockup approval never granted, Home greeting missing, bench figure mid-case, Watson/Holmes order reversed, flat SVG not Pixar, strip swallows Next/reveal/Zoom taps (e2e 20m timeout = deterministic regression), verdict leak pre-reveal, auto-speech ignores read-aloud pref, provenance/dead payload 626,569 B. Holds: entry 321,980/323,865, voice claim, reduced-motion, contrast. Snapshot Done = review task complete; overlay In progress until #754 merges; builder cures, chrome re-reviews new head.",
       "v1": {
         "index": 81,
         "id": "chrome-review-741",
@@ -4716,7 +4716,7 @@
         "feat/kanban-seat-swimlanes",
         "chore/edge-claim-751"
       ],
-      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319f, cure rounds through head 9f7ef8cf7557f7addd9ffbb46e5a4c695ec215af; joined-compound and generic-kin seat-mint cure on top of that head — third-party re-review + blackbox owed on the cure head. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. v1 index 78 (80 collided TD-19.2 on main after #753/#755; #758 TD-21.1=79). Draft, not merge-ready; this ledger lands before #751. Done sync 2026-12-19: #751 merged 2026-12-18 (aaf7b95a).",
+      "evidence": "In review (2026-12-18): edge took over #751 on owner word 2026-12-17; round-4 cure ac920681, round-5 cure 0d9959cd, syntax cure a183319f, cure rounds through head 9f7ef8cf7557f7addd9ffbb46e5a4c695ec215af; joined-compound and generic-kin seat-mint cure on top of that head \u2014 third-party re-review + blackbox owed on the cure head. Renumbered TD-20.1 -> TD-22.1 (TD-20 claimed by #755) and roles swapped per firefox review of #757: #751 closes this card, #757 is ref, so merging the ledger first does not flip it Done. v1 index 78 (80 collided TD-19.2 on main after #753/#755; #758 TD-21.1=79). Draft, not merge-ready; this ledger lands before #751. Done sync 2026-12-19: #751 merged 2026-12-18 (aaf7b95a).",
       "v1": {
         "index": 78,
         "id": "edge-claim-751",
@@ -4823,7 +4823,7 @@
       "prs": [],
       "issues": [],
       "branches": [],
-      "evidence": "Follow-up from project board phase 1: checked-in seat registry for every approved agent and story-to-issue / task-to-sub-issue migration preserving the project-board mapping. Also carded from phase-1 review: panel DOM weight — collapse, paginate or virtualise it without losing the move checker.",
+      "evidence": "Follow-up from project board phase 1: checked-in seat registry for every approved agent and story-to-issue / task-to-sub-issue migration preserving the project-board mapping. Also carded from phase-1 review: panel DOM weight \u2014 collapse, paginate or virtualise it without losing the move checker.",
       "v1": {
         "index": 85,
         "id": "seat-registry",
@@ -4866,7 +4866,7 @@
       "id": "edge-builds.project-board",
       "num": "TD-22.4",
       "story": "edge-builds",
-      "title": "edge: project management board — story rollup, all-stories default, story dashboard",
+      "title": "edge: project management board \u2014 story rollup, all-stories default, story dashboard",
       "lane": "tech-debt",
       "col": "In progress",
       "phase": null,
@@ -4899,7 +4899,7 @@
           "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/feat/project-board-radhae"
         }
       ],
-      "evidence": "Claimed 2026-12-19: council QA FAIL on main d3c97162 — story rollup rule + negative matrix, project management board naming, all-stories default with assignee on card and agent as filter only, readable states and working filters, story-level dashboard.",
+      "evidence": "Claimed 2026-12-19: council QA FAIL on main d3c97162 \u2014 story rollup rule + negative matrix, project management board naming, all-stories default with assignee on card and agent as filter only, readable states and working filters, story-level dashboard.",
       "v1": {
         "index": 86,
         "id": "project-board",
@@ -5022,7 +5022,7 @@
       "branches": [
         "fix/td-04-6-04-5-pair-guards-and-layer"
       ],
-      "evidence": "In progress in PR #952 (cure round 1 after review on 7d434d73; main 6f43f54b merged in): god-test split into 21 focused modules; loader/CSS/motion/a11y hardening landed; unmount-while-open focus/inert now behavioural render test, mutation-proved; browser-only residuals stay listed open for owner sign-off. Ticketed 2026-12-18 from PR #741 (FW-09.10), edge addendum 7853517285: residuals were branch-status prose only. (a) Cross-selector co-match: finite-motion guard proves per-selector spans in every stylesheet's pair selectors; two different selectors matching one DOM element (duration x count) needs a DOM-aware check. (b) Indirect loaders: unresolvable import/require specifiers now fail closed and the whole-src scan has no text prefilter; eval/Function/blob-URL loading of pair code is outside the AST import scan. (c) WAAPI/inline-style/Tailwind animate-* asserted absent in pair components + mount files only, not app-wide wrappers. Close or owner-accept each before flipping detectivePair on. Edge review 7854128361 P2 residuals also named here (cure round: glob exception restricted to .json only and caption-gap guard tightened to spec 0.4s; the rest remain): (d) non-import loaders unchecked (Worker(new URL(...)), importScripts, module.require/createRequire, import-equals, aliased require) and film string scan not fail-closed for concat/String.raw/join forms; (e) CSS/HTML scan case-sensitive + escape-blind (@IMPORT, URL(, escaped paths), src HTML script src uncaught, outside-src unscanned, .test.* exclusion transitive-importable; (f) pairSpecifier basename scope only pair-host/SubjectDetectiveHost/film (DetectivePair/pair-scripts/detective.css static imports invisible, scope honesty); (g) selectorText drops pair part in other sheets (:is(.pair-host), [class*=pair-host], nested rules, bare [data-part]); (h) animate ban partial (custom animate-wiggle, [animation-iteration-count:infinite], transition utilities, split-string class, wrapper files, inline camelCase animationDuration); (i) transcript summary focus-visible relies on UA ring; pair-guards.test.ts god-test split when this card lands. Edge review 7854541329 P2 residuals also named here (cure round: auto-speak gated by filmOpen and enum/namespace bindings counted; the rest remain): (j) summary/video focus-visible ring, Watch aria-expanded semantics while inert, PairHost unmount-while-open focus, caption first/last cue pins, SR pass before flag flip. Edge review 7858702006 P1.2 residuals also named here (cure round: focus-landing pin re-scoped to a smoke pin, cheap evasion classes cured with committed sabotage fixtures, kill rules scanned in every src stylesheet; the rest remain): (k) pin does not prove cascade-effective visibility — generated/Tailwind CSS unscanned, keyframe/WAAPI outline animation, conditional-render false branches, mount-wrapper ancestors, shadow DOM, forced-colors/UA overrides, var() colour resolving transparent, future PairMoment class, displayMoment space-injection; proof moves to executed computed-outline/activeElement/SR before flag flip. Edge review 7859365437 cure: @import gate is parser-based fail-closed (only relative imports resolving to a scanned sheet pass; tailwindcss in styles.css is the named generated-CSS exception), host class tokens bound to the shipped set, rotate/legacy clip/contain/mask-border and opacity<50%/zoom<1/outline<1px fail closed. (k) residuals remaining: generated/Tailwind CSS incl. that import, position/offscreen kills, label-in-name, aria-haspopup, pair-guards split (i), suspect() blast radius on global div rules, opacity 50-99% fade and 1px ring quality, keyframe/WAAPI outline animation, shadow DOM/forced-colors, executed third-party proof. Edge review 7859812400 cure: pair-host- template fragment is no longer a bound token (only glued to displayMoment; one shared host-class set for binding and suspect(), .pair-host- kill-scanned anyway), alpha<50% outline/color, non-px outline width/offset, <=1px/1% box and host-naming overflow clip fail closed; escaped @import already red, pinned. (k) residuals remaining: Tailwind @utility/@apply generated CSS, label-in-name, aria-haspopup, pair-guards split (i), broad-selector overflow, font-size shrink of em-sized content, prior (k) list. Owner-accept or close before flag flip.",
+      "evidence": "In progress in PR #952 (cure round 1 after review on 7d434d73; main 6f43f54b merged in): god-test split into 21 focused modules; loader/CSS/motion/a11y hardening landed; unmount-while-open focus/inert now behavioural render test, mutation-proved; browser-only residuals stay listed open for owner sign-off. Ticketed 2026-12-18 from PR #741 (FW-09.10), edge addendum 7853517285: residuals were branch-status prose only. (a) Cross-selector co-match: finite-motion guard proves per-selector spans in every stylesheet's pair selectors; two different selectors matching one DOM element (duration x count) needs a DOM-aware check. (b) Indirect loaders: unresolvable import/require specifiers now fail closed and the whole-src scan has no text prefilter; eval/Function/blob-URL loading of pair code is outside the AST import scan. (c) WAAPI/inline-style/Tailwind animate-* asserted absent in pair components + mount files only, not app-wide wrappers. Close or owner-accept each before flipping detectivePair on. Edge review 7854128361 P2 residuals also named here (cure round: glob exception restricted to .json only and caption-gap guard tightened to spec 0.4s; the rest remain): (d) non-import loaders unchecked (Worker(new URL(...)), importScripts, module.require/createRequire, import-equals, aliased require) and film string scan not fail-closed for concat/String.raw/join forms; (e) CSS/HTML scan case-sensitive + escape-blind (@IMPORT, URL(, escaped paths), src HTML script src uncaught, outside-src unscanned, .test.* exclusion transitive-importable; (f) pairSpecifier basename scope only pair-host/SubjectDetectiveHost/film (DetectivePair/pair-scripts/detective.css static imports invisible, scope honesty); (g) selectorText drops pair part in other sheets (:is(.pair-host), [class*=pair-host], nested rules, bare [data-part]); (h) animate ban partial (custom animate-wiggle, [animation-iteration-count:infinite], transition utilities, split-string class, wrapper files, inline camelCase animationDuration); (i) transcript summary focus-visible relies on UA ring; pair-guards.test.ts god-test split when this card lands. Edge review 7854541329 P2 residuals also named here (cure round: auto-speak gated by filmOpen and enum/namespace bindings counted; the rest remain): (j) summary/video focus-visible ring, Watch aria-expanded semantics while inert, PairHost unmount-while-open focus, caption first/last cue pins, SR pass before flag flip. Edge review 7858702006 P1.2 residuals also named here (cure round: focus-landing pin re-scoped to a smoke pin, cheap evasion classes cured with committed sabotage fixtures, kill rules scanned in every src stylesheet; the rest remain): (k) pin does not prove cascade-effective visibility \u2014 generated/Tailwind CSS unscanned, keyframe/WAAPI outline animation, conditional-render false branches, mount-wrapper ancestors, shadow DOM, forced-colors/UA overrides, var() colour resolving transparent, future PairMoment class, displayMoment space-injection; proof moves to executed computed-outline/activeElement/SR before flag flip. Edge review 7859365437 cure: @import gate is parser-based fail-closed (only relative imports resolving to a scanned sheet pass; tailwindcss in styles.css is the named generated-CSS exception), host class tokens bound to the shipped set, rotate/legacy clip/contain/mask-border and opacity<50%/zoom<1/outline<1px fail closed. (k) residuals remaining: generated/Tailwind CSS incl. that import, position/offscreen kills, label-in-name, aria-haspopup, pair-guards split (i), suspect() blast radius on global div rules, opacity 50-99% fade and 1px ring quality, keyframe/WAAPI outline animation, shadow DOM/forced-colors, executed third-party proof. Edge review 7859812400 cure: pair-host- template fragment is no longer a bound token (only glued to displayMoment; one shared host-class set for binding and suspect(), .pair-host- kill-scanned anyway), alpha<50% outline/color, non-px outline width/offset, <=1px/1% box and host-naming overflow clip fail closed; escaped @import already red, pinned. (k) residuals remaining: Tailwind @utility/@apply generated CSS, label-in-name, aria-haspopup, pair-guards split (i), broad-selector overflow, font-size shrink of em-sized content, prior (k) list. Owner-accept or close before flag flip.",
       "v1": {
         "index": -1,
         "id": "",
@@ -5289,11 +5289,29 @@
       "ownsNote": null,
       "dependsOn": [],
       "blockedBy": null,
-      "gate": "Dark UNVERIFIED; educator packet + third-party review before any flip.",
-      "prs": [],
-      "issues": [],
-      "branches": [],
-      "evidence": "Owner seat split 2026-12-22. Prompt: ~/workspace/mental-math-envirothon-scale/prompts/01-soil-station.md (workspace record). Teach-first, topic ladder, lesson film per topic; shared files via prompt 07 integrator only.",
+      "gate": "Dark UNVERIFIED beta waiver 2026-12-27; Gemini Flow screenplay pack 7 films x10 scenes in soil-lab/media/GEMINI-FLOW-SCREENPLAY.md awaiting owner generation; pilot cut5 89.3s preview wired (panel FAIL preview-only: masonry bedrock, side-column letters), texture-feel 27.5s Pixar 3D HD insert (1280x720, voiceover; lip-sync replacement held with rock) + 4s HD card loop wired, shared Remotion workflow diagrams (kit, lazy, narration-synced, reduced-motion static) + recorded af_heart lesson narration for all 7 topics with captions + measured word timings and resumable shared player, duplicate formation card-loop-cut1 removed, 5 topic films pending panel+ear; superseded cuts 1-4 removed; owner flip word + validator change before any flip. Prompt v3 pilot: texture-feel quick-take/read-more + taught_in traceability test, interim INCOMPLETE no lip-sync claim, remaining topics await owner pilot approval. Animation-heavy coursework 2026-12-31: second animated lifecycle/workflow diagram per topic (formation lifecycle, texture-triangle workflow, drainage water flow, pH nutrient uptake, erosion cycle, capability workflow, survey workflow; erosion 3 total, 15 diagrams), all narration-cue synced, kit scene narrowed to 560 with wrapped 20-21px labels readable at 390px, flow particles + pulse ring, active-edge label only in-scene; dark UNVERIFIED, films unchanged. Texture Flow preview 2026-12-31: scene 1 + scenes 5-10 wired 58s ASR-verified captions, scenes 2-4 missing, 31 scenes missing overall. Rock inline cure 2026-12-31: original 1280x720 release clips served sequentially formation/structure/pH (duplicates removed, resolution guard), texture complete 71s wired (854x480, HD source not preserved), pH scene8 bonus clip not preserved/missing plainly, erosion/land/survey scene2 640x360 flagged+wired preview, unfinished video non-blocking TTS/progress/quiz/path. Lazy-load cure 2026-12-31: no clip request before Play (blackbox 0 mp4), one video element per topic so captions-off + focus survive clip changes. Council/blackbox cure 2026-12-31b: read-more auto-opens on play (Read-from-here visible/tappable, harness proves it), Next-puzzle scroll clearance + lift above shared footer with 390px hit-test tap proof, player names below-HD preview size (640x360 scene-2, 854x480 texture) + missing pH Scene 8 + draft captions not ear-checked; section counter clamped to 1, quick-take numbered; draft/dark. Rock inline cure 2026-12-31c: legacy 89s PILOT_SEGMENT/lines/tests + stale formation VTT removed (owner formation cut only); exact 1280x720 texture insert backed up outside app in soil-films-2026-12-30 release with SHA-256 in OWNER-FILMS-QA.md, not re-added/wired; council Act-On orphan pilot-cut5 VTT + legacy 89s opus/narration.json deleted + guards, chapter seek skips stale pauses; draft/dark. Detective CI cure 2026-12-31d: K5 swap transit-cell delta-2 flake (placement/pose/destination identical, spec untouched by Soil) one rerun, no assertion change; council/blackbox Act-On celebration close 27x26 to 44x44 both celebration dialogs + Soil unlocked-empty copy fixed; draft/dark. Council verify-first cure 2026-12-31e: claim-level lesson/diagram citations, drainage/Class 5 wording, TTS highlight open by default, quiz gate lesson+practice, all concepts shown, films -16 LUFS; draft/dark. Rock inline cure 2026-12-31f: pH scene 8 included 640x360 per-scene note + recorded clipSourceSizes guard (delivered=recorded, no special case), per-clip duration timing (scene8 15.1s), erosion/land/survey complete 640x360 with 24 source clips not preserved/source resolution unverified recorded in OWNER-FILMS-QA.md, superseded scene02 files removed+guarded, stale missing-scene assertions updated to learner truth; draft/dark. HQ chapters 2026-12-31 (owner: raise cap + split long films): all 7 films per-scene chapter clips at source resolution, CRF21 re-encode from owner originals, <=6MB/lazy clip; texture 9 clips 1280x720 (scene8 hold + scene9 recap ping-pong), erosion/land/survey 10 clips each (scene2 640x360 supplied source, named), structure scene11 recap wired; superseded squeezed single files removed; draft/dark, peer review owed. Rock inline cure 2026-12-31g: superseded texture complete-cut1 mp4/vtt removed + guarded (cut2 also superseded by per-scene HD clips); texture sourceWidth/Height = preserved 1280x720 originals, delivered per-scene at source resolution; draft/dark. Rock inline cure 2026-12-31h: declared preview seconds = rounded ffprobe clip sums (formation 81s, structure 87s), a/an from spoken duration, pending chapter seek in onLoadedMetadata; draft/dark. Rock 5-inline cure 2026-12-31 night (r5114561083/86/89/91/94): 29 owner originals restored byte-identical from release soil-films-2026-12-30 (SHA 29/29, no re-encode), erosion/land/survey pauses populated; 70 records carry claim-specific primary USDA NRCS citations with section/page locators (guard test vs boilerplate), educator packet regenerated; curriculum teaches soil orders, N-P-K, nitrogen/carbon cycles, CEC, Roman I-VIII alongside Arabic, plain short takes (FK 3.77 to 1.66) and denser Master reading (derivations FK 9.10 to 11.96), US spellings; guided practice is an interactive check (correct attempt only, hint/answer after attempt), narration Play + story near top, diagrams collapsed later, Soil station certificate when all 7 topics mastered; absurd distractors replaced with plausible misconceptions; draft/dark, council + blackbox owed before ready. Council Act-On cure 2026-12-31i: Soil certificate fires on Master mastery, not Master unlock — masteredTopicCount/soilStamp require lesson+practice done and tierBest.master >= 0.8 (earnedUnlocks master alone is only the field-ready-streak unlock, zero Master score never certifies), sabotage tests unlocked-not-mastered 0/7, 6/7, true 7/7, 0.79/no-lesson/no-practice negatives; shared progression untouched; draft/dark. Rock nit cure 2027-01-01: Read more starts collapsed (short take + film sooner; Play/Read-from-here auto-open for highlight); draft/dark. Rock required-fix cure 2027-01-01b (r5117326992/r5117326996): readMoreOpen in strict TopicProgressSchema (pre-change saves parse; toggle merges latest stored progress so completed lessons/scores survive), stale source-text assertion replaced with rendered first-visit/open/closed-remount tests + save-and-reload regression, sabotage schema-field removal red then restored green; films/answer keys unchanged; draft/dark.",
+      "prs": [
+        {
+          "number": 975,
+          "role": "work",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/pull/975"
+        }
+      ],
+      "issues": [
+        {
+          "number": 983,
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/issues/983"
+        }
+      ],
+      "branches": [
+        {
+          "name": "chrome/envirothon-soil-beta",
+          "role": "work",
+          "match": "exact",
+          "href": "https://github.com/veeresh-bikkaneti/Meridian/tree/chrome/envirothon-soil-beta"
+        }
+      ],
+      "evidence": "Soil beta build 2026-12-27: 70 schema-v1 records + 7 lessons dark, persistence, lesson/diagram/narration, verification sidecar. Storybook plates for every topic incl. bespoke pH plate (10-80KB); pilot film segment shipped as preview; 7 full films pending. Round-2 cure: quiz blocked until lesson, Master reachable at 10-18, reset-cache + narration seek/stop fixed. Cut3: pilot 79s full-length preview (rain/roots + water-travel muxed, captions word-for-word, chapters/pauses/speeds), 6 generation briefs ready; manifest pending panel+human ear. Canonical ruling cure 2026-12-28: platform progress store persists unified {topics:{\"<station>:<slug>\":progress}}, legacy flat shape migrates non-destructively, field-plan added to topic-id validator; narration canonical unchanged. Blackbox 2026-12-29: silent-narration cure (manifest retry on tap, voiceless-device unavailable after 4s), reduced-motion diagram label; rock lip-sync film + provenance remedy pending, no history rewrite per owner. 2026-12-29 owner pilot verdict acked: texture-feel true-motion action but VO without lip-sync, INCOMPLETE, lip-sync redo queued, no pilot pass. 2026-12-29 face-morph check texture-feel sampled frames: faces consistent human, no morph; still INCOMPLETE voiceover no lip-sync; face-consistency QA gate applies. TTS+ADHD audit 2026-12-29: af_heart narration 7/7, measured timings, captions exact, player resume/read-from/word highlight; next-action + progress + numbered quick-take lists capped at 5, 44px, reduced motion. Video parked owner Pixar route. Archify-style flows 2026-12-30: shared kit SVG nodes/labelled directional links/traced path/guided walkthrough, nutrient cycle closed ring + token loop, looping moving picture per diagram with pause + reduced-motion still, picture per step, backward-compatible cycle/picture/motionCaption fields; no Archify runtime, no new lib; existing pinned remotion package removal pending owner decision. Voice casting recorded educator/VOICE-CASTING.md (scientist af_heart consistent, child af_bella planned distinct, mood via punctuation/pauses); pace audit 139-144 wpm none rushed, existing recordings kept. Read-more collapsible full lesson, short quick-take teaches covers+diagram steps, pilot status removed kid UI, nutrient ring 4 nodes no duplicate return pill. Owner films 2026-12-30: 29 clips QA mapped formation 10/10, structure-color-drainage 10/10, pH 9/10 (Scene 8 missing, needed), stream-copy concatenated full HD 1280x720 no downsizing, film cap raised 3MB->55MB, preview segment dark not ready; identity varies across scenes + ear/lip-sync panel still owed; texture/erosion/land/survey films pending. CI cure 2026-12-30: 8 failures at 12d573b2 = build provenance (known rock commit, no rewrite) + 7x build:pages prerender / 500 caused by 32-36MB owner MP4s in public/ (reproduced locally; removing them passes). Films re-encoded 720p CRF27 ~10MB each, guard test cap 16MB, durations/captions unchanged, still preview dark. Council+blackbox cure 2026-12-31: sticky taller-than-screen diagram unstuck (it covered narration/practice/I-read, quiz never unlocked by tap; hit-test e2e + sticky guard), owner-film chapters/pauses per film inside duration (formation pause 85s on 80s cut and texture pinch pause on structure/pH removed), formation speaker inversion fixed in transcript+VTT, preview captions labelled draft/unverified; films still incomplete, manifest pending, draft/dark.",
       "v1": {
         "index": 90,
         "id": "envirothon-prompt-01-soil",

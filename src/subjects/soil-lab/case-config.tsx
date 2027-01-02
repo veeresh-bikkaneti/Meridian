@@ -11,8 +11,12 @@
  * live-drawn film above its clue card; every item
  * carries one. The hook is answer-blind — SubjectCase
  * hands it the phase from the case's own state, never
- * the answer. No resultExtra: no scene carries a
- * narrated summary in this wave.
+ * the answer. resultExtra records the case outcome into
+ * shared progression (gameplay.ts): only a first-try solve
+ * extends the streak; a miss-then-solve or a lose reveal
+ * resets it. Dealing is gated the same way: entry tier plus
+ * earned tiers per topic, locked tiers never deal, and the quiz
+ * itself stays blocked until the topic lesson is done.
  *
  * The texture triangle drag stage: the stage hook
  * returns the SoilStage board for the one stage item
@@ -33,23 +37,76 @@
  * second distinct wrong region is the shell's reveal,
  * naming that round's answer.
  */
-import { createElement } from "react";
-import type { SubjectCaseConfig } from "../kit/types.ts";
+import { createElement, useEffect, useRef, useState } from "react";
+import type { AgeGroup, ResultOutcome, SubjectCaseConfig } from "../kit/types.ts";
 import { courseworkFor } from "../kit/coursework.ts";
 import { ClueScene } from "@/components/ui/clue-scene/ClueScene";
-import { TEXTURE_DRAG_ITEM_ID, itemsForGroup } from "./items";
+import { TEXTURE_DRAG_ITEM_ID } from "./items";
+import { gatedItemsForGroup, quizBlockedFor, recordSoilOutcome, soilEndLine, soilProgressNoteText, streakNeededFor, unlockedTiersFor } from "./gameplay";
 import { answerFor } from "./answers";
 import { clueSceneFor } from "./scenes";
 import { SoilStage } from "./stage/SoilStage";
 import { SoilFilm, hasSoilFilmPlate } from "./film/SoilFilm";
+import { SoilLessonPanel } from "./lesson/SoilLessonPanel";
+import { SOIL_LAB_RECORDS } from "./items";
+import { browserEnvirothonProgressStore } from "../../platform/storage/envirothon-progress.ts";
+import { emptyProgress } from "../../game/envirothon/progression.ts";
+
+/** Post-case: record the outcome into shared progression and show
+ * what is now unlocked, honestly: a blocked save is never claimed
+ * saved, and a pre-lesson pick never claims the streak grew. */
+function SoilProgressNote({ itemId, band, outcome }: {
+  itemId: string; band: AgeGroup; outcome: ResultOutcome;
+}) {
+  const record = SOIL_LAB_RECORDS.find((r) => r.id === itemId);
+  const recorded = useRef(false);
+  const [note, setNote] = useState<string | null>(null);
+  useEffect(() => {
+    if (!record?.topicId || !record.tier || recorded.current) return;
+    recorded.current = true;
+    const store = browserEnvirothonProgressStore();
+    const current = store.load(record.topicId) ?? emptyProgress();
+    const next = recordSoilOutcome(current, record.tier, band, outcome, record.topicId);
+    store.save(record.topicId, next);
+    setNote(soilProgressNoteText({
+      storageNotice: store.storageNotice(),
+      lessonDone: current.lessonDone,
+      firstTry: outcome.kind === "solved" && outcome.wrongCount === 0,
+      streakNeeded: streakNeededFor(record.topicId, record.tier, band),
+      unlocked: unlockedTiersFor(next, band),
+    }));
+  }, [record, band, outcome]);
+  if (!record?.topicId || !note) return null;
+  return <p role="status">{note}</p>;
+}
 
 const soilLabCaseConfig: SubjectCaseConfig = {
   title: "Soil Lab",
   subjectId: "soil-lab",
   ...courseworkFor("soil-lab"),
-  itemsForGroup,
+  itemsForGroup: (group) =>
+    gatedItemsForGroup(group, (topicId) => browserEnvirothonProgressStore().load(topicId)),
   answerFor,
+  lead: (item, reduced, band, onLeadChange) => {
+    const record = SOIL_LAB_RECORDS.find((r) => r.id === item.id);
+    return record?.topicId ? (
+      <SoilLessonPanel key={record.topicId} topicId={record.topicId} reduced={reduced}
+        band={band} onProgressChange={onLeadChange} />
+    ) : null;
+  },
+  // Teach-first: the quiz is blocked until the topic lesson is
+  // done; closing or skipping the lesson never opens it.
+  quizGate: (item) => {
+    const record = SOIL_LAB_RECORDS.find((r) => r.id === item.id);
+    if (!record?.topicId) return false;
+    return quizBlockedFor(browserEnvirothonProgressStore().load(record.topicId));
+  },
+  endLine: (band) =>
+    soilEndLine(band, (topicId) => browserEnvirothonProgressStore().load(topicId)),
   loseReveal: () => false,
+  resultExtra: (item, _reduced, band, outcome) => (
+    <SoilProgressNote key={item.id} itemId={item.id} band={band} outcome={outcome} />
+  ),
   scene: (item, phase, reduced, band) => {
     if (band !== "7-10" && band !== "10-18" && band !== "18+") return null;
     const description = clueSceneFor(item.id);

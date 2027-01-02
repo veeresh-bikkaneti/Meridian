@@ -1,0 +1,11 @@
+# Envirothon Soil station
+Seven topics (formation/horizons, texture, structure/colour/drainage, pH/nutrients, erosion/conservation, land capability, survey/maps), 70 puzzles on a beginner → explorer → field-ready → master ladder, teach-first lessons with covers checklist, vocabulary, guided practice, progressive diagrams and on-device narration. (source: raw/envirothon-soil/soil-beta-snapshot.md)
+Schema v1 records and lessons, progress saved on-device under `meridian.envirothon-progress.v1`, scoped Soil reset. (source: raw/envirothon-soil/soil-beta-snapshot.md)
+Beta waiver: human educator sign-off waived by owner 2026-12-27; verdict stays UNVERIFIED, verification sidecar holds sources/confidence. Dark: `released: false` everywhere; flip needs owner word plus reviewed validator change. (source: raw/envirothon-soil/soil-beta-snapshot.md)
+Plates: storybook coverage for every topic incl. bespoke pH/nutrients plate, 10-80KB each. Gameplay progression enforced: quiz blocked until the topic lesson is done, locked tiers never deal, miss/reveal resets streak, streak needed capped by the dealt pool (field-ready 2 at 10-18) so Master is reachable on a perfect pass; global reset clears the cached progress store. Pilot film cut5 wired as labelled preview (formation-horizons 89s, raw-segment rebuild under owner-raised ~3MB cap, letter-band teaching beat, card loop + VTT, chapters/pauses/speeds); 6 topic generation briefs + queue ready; remaining: panel + human ear, 6 topic films, Kokoro narration, educator review. (source: raw/envirothon-soil/soil-beta-snapshot.md)
+
+Source notes: [[envirothon-soil-beta]]
+
+Blackbox 2026-12-29 (390/768/1280): narration silent-failure cured — manifest retry on Play tap, voiceless device surfaces read-along message after 4s; Remotion workflow diagrams narration-synced, reduced-motion static all-steps label. Dark, rock re-review pending. (FW-11.1)
+
+Films HQ chapters 2026-12-31: HQ chapters 2026-12-31 (owner: raise cap + split long films): all 7 films per-scene chapter clips at source resolution, CRF21 re-encode from owner originals, <=6MB/lazy clip; texture 9 clips 1280x720 (scene8 hold + scene9 recap ping-pong), erosion/land/survey 10 clips each (scene2 640x360 supplied source, named), structure scene11 recap wired; superseded squeezed single files removed; draft/dark, peer review owed. (FW-11.1)

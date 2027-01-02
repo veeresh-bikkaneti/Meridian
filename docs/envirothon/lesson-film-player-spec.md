@@ -25,7 +25,7 @@ tap without losing progress. Watch-time never gates; mastery does.
 - No flashing >3/s; no info by colour/motion/sound alone; every
   visual fact spoken (integrated audio description).
 - Media: same-origin lazy files only (no CSP widening), card loop
-  4 s ≤160 KB, narrated ≤1.16 MB, entry-neutral. True motion only —
+  4 s ≤160 KB, narrated ≤3 MB (owner-raised 2026-12-27, lazy tap-to-load), entry-neutral. True motion only —
   no slideshow/pan-zoom. Cast: same child + station expert, no
   human likeness, no Muse avatar on cards.
 - State: lesson/practice/quiz progress per topic+tier, on-device
