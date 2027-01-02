@@ -2,7 +2,14 @@
 
 Free geography-and-learning game (Vite + React + TypeScript) for ages 7 and up. Guess places on a satellite map; every reveal shows a kid-friendly story.
 
-This file is the single source of code rules for every seat. It names roles, never a tool, vendor or model. Read `ARCHITECTURE.md` before adding or moving a file. Detail moved out of this file lives in `docs/ops/agents-reference.md`, which is part of this file for precedence: tiers (§K), token caps and testing on a budget (§L), council seats (§M), the loop (§N), the knowledge graph (§O), the full quality-gate list (§P), the local wiki rules (§Q), ambiguity and reserved decisions (§B), amendments and the Chair-lift (§A). Council protocol: `docs/ops/agent-council-protocol.md`. Orchestration: `docs/ops/orchestration.md`.
+This file is the single source of code rules for every seat. It names roles, never a tool, vendor or model. Read `ARCHITECTURE.md` before adding or moving a file. Detail moved out of this file lives in `docs/ops/agents-reference.md`, which is part of this file for precedence: tiers (§K), token caps and testing on a budget (§L), council seats (§M), the loop (§N), the knowledge graph (§O), the full quality-gate list (§P), the local wiki rules (§Q), ambiguity and reserved decisions (§B), amendments and the Chair-lift (§A). Council protocol: `docs/ops/agent-council-protocol.md`. Orchestration (helper runs only): `docs/ops/orchestration.md`.
+
+## Token rules (every task)
+
+- Default: 1 worker. Shared cap: reference §L; only the owner raises it. Stop at the cap; at 80%, stop and ask the owner.
+- Breaker: if the same gate fails twice or the same tool error happens 3 times, stop retrying. Budget stops win; otherwise one optional top-tier advisor may choose: postpone optional work, escalate one tier (only after a gate failed twice), move budget within the cap, or stop. Without an advisor, or on further triggers, stop and report.
+- Advisor: ≤3 calls per task. Reports: ≤150 words. No media in coding runs except narration and diagrams (Media below).
+- Read `docs/ops/orchestration.md` only for details on helper runs.
 
 ## Authority and safeguards
 
@@ -115,3 +122,4 @@ For a risky change, also name one thing the change could break elsewhere and the
 - `main` is protected: branch → PR → merge. Stage named files only, never `git add -A`; check the staged diff first. Commit identity is the provenance row above. New commits only: no force-push, rebase or amend of a pushed commit.
 - Per-branch status file: `docs/branch-status/<branch>.md` (`/` → `-`); each branch edits only its own file. Root `BRANCH_STATUS.md` and `docs/knowledge/graph.json` are integrator-only. Merged branches are deleted (auto-delete setting and leftover-branch report: reference, §H).
 - Do not touch `.scratch/` or other branches' worktrees. Installs go through the audit gate (purpose, source, known vulnerabilities, owner approve/deny) before they land; free options first.
+- **Media:** coding/build runs never generate video; wire in released videos, which never block lessons. Only dedicated media runs generate video, per the media prompt: cheapest tier, one scene per run, ≤1 retry. Builders still build narration (TTS code and audio) and diagrams as normal lesson work.
