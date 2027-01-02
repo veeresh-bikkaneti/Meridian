@@ -48,7 +48,7 @@ ingest. `[[wikilinks]]` are relative to `wiki/`.
 
 ## Entities
 
-None yet. (source: raw/README.md)
+- [[envirothon-forest]] — Envirothon Forest beta station: 70 records, 7 teach-first topics, dark. (source: src/subjects/forest-cruiser/EDUCATOR-PACKET.md)
 
 ## Concepts
 

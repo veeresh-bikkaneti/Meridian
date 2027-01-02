@@ -167,3 +167,39 @@ standards posture (techniques, nearest content named),
 educator-review queue Q7-Q10. Updated [[us-education-curriculum]]
 and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md)
+
+- 2026-12-27 — Added [[envirothon-forest]] entity for the Forest beta build (FW-11.3).
+- 2026-12-27 — [[envirothon-forest]] R13 cure on draft PR #977: records.test.ts updated to 70 records / bands 21-35-14, pair-guards opacity fixed; still dark, awaiting Chunk 2 review.
+
+## [2026-12-28] update | Forest meet-the-forest narration package
+
+Meet-the-forest keyframe (Maya + Ranger Fern, mouths closed), one
+natural US male narrator audio, captions word-for-word and word-timing
+manifest shipped dark on #977; true-motion film still pending (Muse
+video weekly limit), manifest pending panel + owner eye/ear.
+- 2026-12-28 — [[envirothon-forest]] media round on draft PR #977: 7 storybook 3D topic plates, draft captions + transcripts for 7 lesson films; films and recorded narration still missing, no waiver claimed, still dark.
+- 2026-12-28 — Meet-the-forest narration re-voiced female (owner correction: character is female, blend voice to female): one natural US female voice matching Ranger Fern, captions/word timings re-timed, shipped dark on #977; true-motion film still quota-blocked, manifest pending.
+
+## [2026-12-28] update | Forest canonical progress alignment
+
+Rock canonical ruling alignment on #977: Forest progress now reads/writes the unified {topics:{"<station>:<slug>":progress}} contract (legacy flat and hybrid records still read, other stations preserved). Station-local progress parser and lesson-speech retire onto #975 platform modules (envirothon-progress + lesson-narration) once #975 merges first in the kanban merge order; no rival copy made. Dark, released:false.
+
+## [2026-12-28] update | Forest meet-the-forest film landed
+
+Rock media ticket: meet-the-forest Pixar 3D HD film + card loop
+landed on #977; builder budget-compressed film 26.36MB->2.81MB
+(75s 1280x720) and loop 939KB->130KB, wired lazy player with
+captions track; manifest pending panel + owner eye/ear, 6 topics
+pending Aria narration + films, dark released:false.
+
+Workflow flows 2026-12-29 (#977 Forest FW-11.3): process/life-cycle topics
+render a workflow step track synced to narration; CSS-only motion, no
+animation library bundled pending license/audit holds. Dark, draft.
+
+Narration player 2026-12-29 (#977 Forest FW-11.3): resumable lesson
+player with fast-forward, read-from-paragraph and measured word
+timings; card loop wired. Dark, draft.
+
+Narration timings cure 2026-12-29 (#977 Forest FW-11.3): zero-width/tiny
+word spans re-measured from recorded waveform energy valleys, rejection
+test added, tap targets 44px, board card current. Dark, draft.

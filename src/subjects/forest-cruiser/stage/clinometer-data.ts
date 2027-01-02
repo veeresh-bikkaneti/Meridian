@@ -33,7 +33,7 @@ function givensFromPrompt(prompt: string): {
   angleDeg: number;
   eyeHeightFt: number;
 } {
-  const distanceFt = Number(prompt.match(/stand (\d+(?:\.\d+)?) feet/)?.[1]);
+  const distanceFt = Number(prompt.match(/stand (?:on level ground, )?(\d+(?:\.\d+)?) feet/)?.[1]);
   const angleDeg = Number(prompt.match(/(\d+(?:\.\d+)?) degrees/)?.[1]);
   const eyeHeightFt = Number(prompt.match(/eyes are (\d+(?:\.\d+)?) feet/)?.[1]);
   if (![distanceFt, angleDeg, eyeHeightFt].every((n) => Number.isFinite(n) && n > 0)) {

@@ -249,7 +249,9 @@
       "carried": "not-started"
     },
     "forest-cruiser": {
-      "records": [],
+      "records": [
+        977
+      ],
       "carried": "in-progress",
       "lineOverride": "Coming soon"
     },

@@ -107,13 +107,23 @@ export function validateForestCruiserRecords(records: readonly unknown[]): void 
         throw new Error(`${id}: stored year ${year}: never store the current year`);
       }
     }
-    const recomputed = RECOMPUTED[parsed.id];
-    if (!recomputed) {
-      throw new Error(`${id}: no recomputed-answer entry: add its givens to RECOMPUTED`);
+    // Strict coverage checks apply to every record, calculation
+    // records included: dark, taught, sourced, answerable.
+    if (parsed.released !== false) throw new Error(`${id}: record must be released: false`);
+    if (!parsed.topicId || !parsed.tier || !parsed.lessonId) throw new Error(`${id}: missing coverage fields`);
+    if (!parsed.taughtConcepts || parsed.taughtConcepts.length === 0) throw new Error(`${id}: missing taughtConcepts`);
+    if (!parsed.source || !parsed.educatorVerdict) throw new Error(`${id}: missing source or educatorVerdict`);
+    if (parsed.answer.kind !== "number" && !parsed.answer.choices.includes(parsed.answer.correct)) {
+      throw new Error(`${id}: correct is not among choices`);
     }
-    if (parsed.answer.value !== recomputed[0]) {
+    if (parsed.answer.derivation.length < 20) throw new Error(`${id}: derivation too short to explain why`);
+    const recomputed = RECOMPUTED[parsed.id];
+    if (!recomputed) continue;
+    const gradedMain = Number(parsed.answer.correct.replace(/,/g, "").match(/-?[0-9]+(?:\.[0-9]+)?/)?.[0]);
+    const storedMain = parsed.answer.value ?? gradedMain;
+    if (storedMain !== recomputed[0]) {
       throw new Error(
-        `${id}: stored answer ${parsed.answer.value} does not equal the recomputed ${recomputed[0]}`,
+        `${id}: stored answer ${storedMain} does not equal the recomputed ${recomputed[0]}`,
       );
     }
     if (parsed.answer.followUp && parsed.answer.followUp.value !== recomputed[1]) {
@@ -125,6 +135,7 @@ export function validateForestCruiserRecords(records: readonly unknown[]): void 
       ["answer", parsed.answer],
       ...(parsed.answer.followUp ? [["follow-up", parsed.answer.followUp] as const] : []),
     ] as const) {
+      if (answer.value === undefined) continue;
       const graded = Number(answer.correct.replace(/,/g, "").match(/-?[0-9]+(?:\.[0-9]+)?/)?.[0]);
       if (graded !== answer.value) {
         throw new Error(
@@ -200,6 +211,17 @@ const RECOMPUTED: Record<string, [number, number]> = {
     basalAreaPerAcre(9, 0.1),
     basalAreaPerAcre(16, 0.2),
   ],
+  // New calculation records (no follow-up; second slot unused).
+  "forest-cruiser:trunk-diameter:dbh-place": [4.5, 4.5],
+  "forest-cruiser:trunk-diameter:circ-to-diam": [roundTo(dbhFromCircumference(62.8), 0), 0],
+  "forest-cruiser:tree-height:percent-meaning": [50, 0],
+  "forest-cruiser:tree-height:percent-height": [roundTo(heightFromPercent(80, 50, 5), 0), 0],
+  "forest-cruiser:tree-height:slope-signs": [(100 * (60 - -20)) / 100, 0],
+  "forest-cruiser:spacing-and-plots:acre-size": [43560, 0],
+  "forest-cruiser:spacing-and-plots:expand-tenth": [14 * plotExpansionFactor(0.1), 0],
+  "forest-cruiser:spacing-and-plots:factor-size": [plotExpansionFactor(0.25), 0],
+  "forest-cruiser:basal-area-and-volume:basal-calc": [roundTo(basalAreaSqFt(10), 2), 0],
+  "forest-cruiser:basal-area-and-volume:per-acre-basal": [8 * plotExpansionFactor(0.1), 0],
 };
 
 /** The recomputed [main, follow-up] values for an item, or null. */

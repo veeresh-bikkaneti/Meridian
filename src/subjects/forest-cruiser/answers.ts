@@ -13,8 +13,8 @@
  *
  * Constants are public-domain United States government figures;
  * SOURCES.md lists the source page and confidence for each one.
- * A trunk here is only a shape to measure: a circle, a cylinder,
- * and the upright side of a right triangle.
+ * Forest ecology is taught in the curriculum lessons; this module
+ * holds only the measurement math.
  */
 import { FOREST_CRUISER_RECORDS, toAnswerEntry } from "./items.ts";
 import type { AnswerEntry } from "../kit/answer.ts";

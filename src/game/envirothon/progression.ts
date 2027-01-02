@@ -21,6 +21,10 @@ export interface TopicProgress {
   practiceDone: boolean;
   /** Best score fraction per tier, 0..1. */
   tierBest: Partial<Record<LadderTier, number>>;
+  /** Answered/first-try counts per tier. Optional so progress
+   * saved before this field still parses; aligned with the
+   * canonical shape landing in #975. */
+  tierAttempts?: Partial<Record<LadderTier, { seen: number; firstTry: number }>>;
   /** Current correct streak, scoped to streakTier only. */
   streak: number;
   /** Tier the current streak was earned in; null before any answer. */

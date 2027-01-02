@@ -8,13 +8,13 @@
  * whose move is a gesture. The subject ships dark, so nothing
  * here is reachable until the release flip.
  *
- * No item carries a narrated summary yet, so there is no
- * resultExtra hook and no loseReveal opt-in in this slice;
- * summaries, audio and the lose reveal are owed to the flip.
+ * The lead hook opens the teach-first Forest walk (lesson, flow,
+ * narration, tiered quiz). No read-more exposure: Forest shows no
+ * source URLs or unverified external video; the certificate stays.
  */
 import { createElement } from "react";
 import type { SubjectCaseConfig } from "../kit/types.ts";
-import { courseworkFor } from "../kit/coursework.ts";
+import { ForestBeta } from "./ui/ForestBeta";
 import { ClueScene } from "@/components/ui/clue-scene/ClueScene";
 import { itemsForGroup } from "./items";
 import { answerFor } from "./answers";
@@ -23,11 +23,21 @@ import { ClinometerStage } from "./stage/ClinometerStage";
 import { ForestFilm, hasForestFilmPlate } from "./film/ForestFilm";
 
 const CLINOMETER_ITEM = "forest-cruiser:height:clinometer-sightline";
+const LEAD_ITEMS = new Set([
+  "forest-cruiser:meet-the-forest:roots-drink",
+  "forest-cruiser:meet-the-forest:understory-home",
+  "forest-cruiser:meet-the-forest:plan-habitat",
+]);
 
 const forestCruiserCaseConfig: SubjectCaseConfig = {
   title: "Forest Cruiser",
   subjectId: "forest-cruiser",
-  ...courseworkFor("forest-cruiser"),
+  certificate: { stationLabel: "Forest Cruiser", nextLabel: "Next station: Wildlife", expertCelebration: true },
+  // Teach-first walk mounts on the first item of every age band.
+  // Gating the outer shell question behind the lesson needs the
+  // shared pre-lesson hook (integrator, FW-11.7) — Open.
+  lead: (item, reduced) =>
+    LEAD_ITEMS.has(item.id) ? <ForestBeta reduced={reduced} /> : null,
   itemsForGroup,
   answerFor,
   scene: (item, phase, reduced, band) => {

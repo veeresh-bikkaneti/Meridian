@@ -1,0 +1,636 @@
+{
+ "slug": "spacing-and-plots",
+ "voice": "natural US female voice (af_heart)",
+ "duration": 46.315,
+ "blocks": [
+  {
+   "text": "Counting every tree in a whole forest would take forever.",
+   "start": 0,
+   "end": 3.009,
+   "words": [
+    {
+     "text": "Counting",
+     "start": 0.0,
+     "end": 0.66
+    },
+    {
+     "text": "every",
+     "start": 0.66,
+     "end": 1.0
+    },
+    {
+     "text": "tree",
+     "start": 1.0,
+     "end": 1.28
+    },
+    {
+     "text": "in",
+     "start": 1.28,
+     "end": 1.48
+    },
+    {
+     "text": "a",
+     "start": 1.48,
+     "end": 1.58
+    },
+    {
+     "text": "whole",
+     "start": 1.58,
+     "end": 1.84
+    },
+    {
+     "text": "forest",
+     "start": 1.84,
+     "end": 2.1
+    },
+    {
+     "text": "would",
+     "start": 2.1,
+     "end": 2.34
+    },
+    {
+     "text": "take",
+     "start": 2.34,
+     "end": 2.58
+    },
+    {
+     "text": "forever.",
+     "start": 2.58,
+     "end": 3.18
+    }
+   ]
+  },
+  {
+   "text": "Ranger Fern marks one small plot instead.",
+   "start": 3.359,
+   "end": 6.187,
+   "words": [
+    {
+     "text": "Ranger",
+     "start": 3.36,
+     "end": 4.0
+    },
+    {
+     "text": "Fern",
+     "start": 4.0,
+     "end": 4.44
+    },
+    {
+     "text": "marks",
+     "start": 4.44,
+     "end": 4.8
+    },
+    {
+     "text": "one",
+     "start": 4.8,
+     "end": 5.14
+    },
+    {
+     "text": "small",
+     "start": 5.14,
+     "end": 5.38
+    },
+    {
+     "text": "plot",
+     "start": 5.38,
+     "end": 5.64
+    },
+    {
+     "text": "instead.",
+     "start": 5.64,
+     "end": 6.36
+    }
+   ]
+  },
+  {
+   "text": "Trees planted in rows have spacing between them.",
+   "start": 6.537,
+   "end": 9.432,
+   "words": [
+    {
+     "text": "Trees",
+     "start": 6.54,
+     "end": 7.0
+    },
+    {
+     "text": "planted",
+     "start": 7.0,
+     "end": 7.36
+    },
+    {
+     "text": "in",
+     "start": 7.36,
+     "end": 7.64
+    },
+    {
+     "text": "rows",
+     "start": 7.64,
+     "end": 8.0
+    },
+    {
+     "text": "have",
+     "start": 8.0,
+     "end": 8.5
+    },
+    {
+     "text": "spacing",
+     "start": 8.5,
+     "end": 8.8
+    },
+    {
+     "text": "between",
+     "start": 8.8,
+     "end": 9.18
+    },
+    {
+     "text": "them.",
+     "start": 9.18,
+     "end": 9.72
+    }
+   ]
+  },
+  {
+   "text": "If trees stand 10 feet apart in a square pattern, each tree has 100 square feet.",
+   "start": 9.782,
+   "end": 15.014,
+   "words": [
+    {
+     "text": "If",
+     "start": 9.92,
+     "end": 10.16
+    },
+    {
+     "text": "trees",
+     "start": 10.16,
+     "end": 10.46
+    },
+    {
+     "text": "stand",
+     "start": 10.46,
+     "end": 10.68
+    },
+    {
+     "text": "10",
+     "start": 10.68,
+     "end": 11.06
+    },
+    {
+     "text": "feet",
+     "start": 11.06,
+     "end": 11.26
+    },
+    {
+     "text": "apart",
+     "start": 11.26,
+     "end": 11.64
+    },
+    {
+     "text": "in",
+     "start": 11.64,
+     "end": 11.88
+    },
+    {
+     "text": "a",
+     "start": 11.88,
+     "end": 11.96
+    },
+    {
+     "text": "square",
+     "start": 11.96,
+     "end": 12.18
+    },
+    {
+     "text": "pattern,",
+     "start": 12.18,
+     "end": 12.68
+    },
+    {
+     "text": "each",
+     "start": 13.08,
+     "end": 13.34
+    },
+    {
+     "text": "tree",
+     "start": 13.34,
+     "end": 13.54
+    },
+    {
+     "text": "has",
+     "start": 13.54,
+     "end": 13.8
+    },
+    {
+     "text": "100",
+     "start": 13.8,
+     "end": 14.2
+    },
+    {
+     "text": "square",
+     "start": 14.2,
+     "end": 14.68
+    },
+    {
+     "text": "feet.",
+     "start": 14.68,
+     "end": 15.08
+    }
+   ]
+  },
+  {
+   "text": "One acre holds 43,560 square feet, so trees per acre equals 43,560 divided by spacing squared.",
+   "start": 15.364,
+   "end": 25.595,
+   "words": [
+    {
+     "text": "One",
+     "start": 15.6,
+     "end": 15.82
+    },
+    {
+     "text": "acre",
+     "start": 15.82,
+     "end": 16.08
+    },
+    {
+     "text": "holds",
+     "start": 16.08,
+     "end": 16.62
+    },
+    {
+     "text": "43,560",
+     "start": 17.36,
+     "end": 18.28
+    },
+    {
+     "text": "square",
+     "start": 18.28,
+     "end": 18.98
+    },
+    {
+     "text": "feet,",
+     "start": 18.98,
+     "end": 19.42
+    },
+    {
+     "text": "so",
+     "start": 19.7,
+     "end": 19.92
+    },
+    {
+     "text": "trees",
+     "start": 19.92,
+     "end": 20.22
+    },
+    {
+     "text": "per",
+     "start": 20.22,
+     "end": 20.46
+    },
+    {
+     "text": "acre",
+     "start": 20.46,
+     "end": 20.8
+    },
+    {
+     "text": "equals",
+     "start": 20.8,
+     "end": 21.56
+    },
+    {
+     "text": "43,560",
+     "start": 22.28,
+     "end": 23.46
+    },
+    {
+     "text": "divided",
+     "start": 23.46,
+     "end": 24.34
+    },
+    {
+     "text": "by",
+     "start": 24.34,
+     "end": 24.74
+    },
+    {
+     "text": "spacing",
+     "start": 24.74,
+     "end": 25.1
+    },
+    {
+     "text": "squared.",
+     "start": 25.1,
+     "end": 25.64
+    }
+   ]
+  },
+  {
+   "text": "Foresters also count trees in a sample plot and expand: a tenth-acre plot count times 10 estimates trees per acre.",
+   "start": 25.945,
+   "end": 33.784,
+   "words": [
+    {
+     "text": "Foresters",
+     "start": 26.38,
+     "end": 26.56
+    },
+    {
+     "text": "also",
+     "start": 26.56,
+     "end": 27.02
+    },
+    {
+     "text": "count",
+     "start": 27.02,
+     "end": 27.3
+    },
+    {
+     "text": "trees",
+     "start": 27.3,
+     "end": 27.58
+    },
+    {
+     "text": "in",
+     "start": 27.58,
+     "end": 27.8
+    },
+    {
+     "text": "a",
+     "start": 27.8,
+     "end": 27.96
+    },
+    {
+     "text": "sample",
+     "start": 27.96,
+     "end": 28.08
+    },
+    {
+     "text": "plot",
+     "start": 28.08,
+     "end": 28.6
+    },
+    {
+     "text": "and",
+     "start": 28.6,
+     "end": 28.88
+    },
+    {
+     "text": "expand:",
+     "start": 28.88,
+     "end": 29.48
+    },
+    {
+     "text": "a",
+     "start": 30.1,
+     "end": 30.29
+    },
+    {
+     "text": "tenth-acre",
+     "start": 30.29,
+     "end": 30.89
+    },
+    {
+     "text": "plot",
+     "start": 30.89,
+     "end": 31.0
+    },
+    {
+     "text": "count",
+     "start": 31.0,
+     "end": 31.44
+    },
+    {
+     "text": "times",
+     "start": 31.44,
+     "end": 31.74
+    },
+    {
+     "text": "10",
+     "start": 31.74,
+     "end": 32.32
+    },
+    {
+     "text": "estimates",
+     "start": 32.32,
+     "end": 32.76
+    },
+    {
+     "text": "trees",
+     "start": 32.76,
+     "end": 33.18
+    },
+    {
+     "text": "per",
+     "start": 33.18,
+     "end": 33.4
+    },
+    {
+     "text": "acre.",
+     "start": 33.4,
+     "end": 33.82
+    }
+   ]
+  },
+  {
+   "text": "The expansion factor is 1 divided by the plot size in acres.",
+   "start": 34.134,
+   "end": 38.355,
+   "words": [
+    {
+     "text": "The",
+     "start": 34.34,
+     "end": 34.54
+    },
+    {
+     "text": "expansion",
+     "start": 34.54,
+     "end": 34.88
+    },
+    {
+     "text": "factor",
+     "start": 34.88,
+     "end": 35.4
+    },
+    {
+     "text": "is",
+     "start": 35.4,
+     "end": 35.96
+    },
+    {
+     "text": "1",
+     "start": 35.96,
+     "end": 36.2
+    },
+    {
+     "text": "divided",
+     "start": 36.2,
+     "end": 36.56
+    },
+    {
+     "text": "by",
+     "start": 36.56,
+     "end": 36.86
+    },
+    {
+     "text": "the",
+     "start": 36.86,
+     "end": 36.96
+    },
+    {
+     "text": "plot",
+     "start": 36.96,
+     "end": 37.22
+    },
+    {
+     "text": "size",
+     "start": 37.22,
+     "end": 37.64
+    },
+    {
+     "text": "in",
+     "start": 37.64,
+     "end": 37.92
+    },
+    {
+     "text": "acres.",
+     "start": 37.92,
+     "end": 38.26
+    }
+   ]
+  },
+  {
+   "text": "Count chairs in one marked square of the classroom, then expand to estimate chairs in the whole room.",
+   "start": 38.705,
+   "end": 44.294,
+   "words": [
+    {
+     "text": "Count",
+     "start": 38.88,
+     "end": 39.2
+    },
+    {
+     "text": "chairs",
+     "start": 39.2,
+     "end": 39.54
+    },
+    {
+     "text": "in",
+     "start": 39.54,
+     "end": 39.8
+    },
+    {
+     "text": "one",
+     "start": 39.8,
+     "end": 40.04
+    },
+    {
+     "text": "marked",
+     "start": 40.04,
+     "end": 40.26
+    },
+    {
+     "text": "square",
+     "start": 40.26,
+     "end": 40.54
+    },
+    {
+     "text": "of",
+     "start": 40.54,
+     "end": 40.7
+    },
+    {
+     "text": "the",
+     "start": 40.7,
+     "end": 40.84
+    },
+    {
+     "text": "classroom,",
+     "start": 40.84,
+     "end": 41.28
+    },
+    {
+     "text": "then",
+     "start": 41.8,
+     "end": 41.96
+    },
+    {
+     "text": "expand",
+     "start": 41.96,
+     "end": 42.3
+    },
+    {
+     "text": "to",
+     "start": 42.3,
+     "end": 42.76
+    },
+    {
+     "text": "estimate",
+     "start": 42.76,
+     "end": 42.96
+    },
+    {
+     "text": "chairs",
+     "start": 42.96,
+     "end": 43.38
+    },
+    {
+     "text": "in",
+     "start": 43.38,
+     "end": 43.62
+    },
+    {
+     "text": "the",
+     "start": 43.62,
+     "end": 43.76
+    },
+    {
+     "text": "whole",
+     "start": 43.76,
+     "end": 43.96
+    },
+    {
+     "text": "room.",
+     "start": 43.96,
+     "end": 44.42
+    }
+   ]
+  },
+  {
+   "text": "Check by counting all of them.",
+   "start": 44.644,
+   "end": 46.308,
+   "words": [
+    {
+     "text": "Check",
+     "start": 44.88,
+     "end": 45.1
+    },
+    {
+     "text": "by",
+     "start": 45.1,
+     "end": 45.34
+    },
+    {
+     "text": "counting",
+     "start": 45.34,
+     "end": 45.7
+    },
+    {
+     "text": "all",
+     "start": 45.7,
+     "end": 45.98
+    },
+    {
+     "text": "of",
+     "start": 45.98,
+     "end": 46.08
+    },
+    {
+     "text": "them.",
+     "start": 46.08,
+     "end": 46.54
+    }
+   ]
+  }
+ ],
+ "wordTimings": "measured (forced alignment of recorded audio)"
+}
