@@ -1,7 +1,7 @@
 {
   "seat": "range seat",
   "waiver": "Owner beta waiver dated 2026-12-27. Human signature fields stay empty. educatorVerdict stays UNVERIFIED. This file is not player-facing.",
-  "aggregateContentHash": "d8270de104192c23c3427406464c2281ef330dd4f4732d7095394c7f35c72db2",
+  "aggregateContentHash": "1f43ad170266bc38724a1776b4856af42ff73204660d66db4d42a089da45360a",
   "canonicalization": "sha256 of JSON.stringify with recursively sorted keys, no extra whitespace, contentHash omitted from each record. Lesson hashes use the same canonical JSON. Aggregate hashes the sorted lesson and record id/hash lists.",
   "lessonHashes": [
     {

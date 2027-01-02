@@ -2,7 +2,7 @@
 
 - Station / seat / prompt: Range / range seat / FW-11.5
 - Records: 70 · Lessons: 7 · Films: 7 scripts, motion owed
-- Content hash (sha256 of canonical lesson hashes + record hashes): d8270de104192c23c3427406464c2281ef330dd4f4732d7095394c7f35c72db2
+- Content hash (sha256 of canonical lesson hashes + record hashes): 1f43ad170266bc38724a1776b4856af42ff73204660d66db4d42a089da45360a
 - Canonicalization: JSON with recursively sorted keys, no extra whitespace. Each record hash omits contentHash. Lessons are hashed the same way. The aggregate hashes the two id/hash lists.
 - Reviewers: expert ____ · HS teacher ____ · Dates: ____
 - Owner beta waiver (2026-12-27): real human educator sign-off is waived for this beta. It does not verify facts by itself, it does not replace the owner's release word, and it does not waive films. educatorVerdict stays UNVERIFIED. Signature lines stay blank. No human review is marked done.
@@ -127,9 +127,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:rangeland-basics:07 / field-ready / 10-18 |
 | Plate | rangeland-basics-07.svg · 10516 bytes · alt: Pip frowns in afternoon light beside native grasses kept instead of a wheat field. |
-| Question | A 100-acre pasture was never plowed. Grasses cover 70 acres, shrubs cover 20, and the manager keeps native plants as a natural ecosystem. The next 100 acres are plowed for wheat every year. Which choice keeps the unplowed pasture a rangeland? |
-| Choices | Plow the 70 grass acres so both fields follow the wheat plan · Keep the native grasses and shrubs, and do not turn the pasture into a yearly crop · Remove the 20 shrub acres, because any shrub ends a natural ecosystem · Stop all management, because a manager's decision makes the land a crop |
-| Answer | Keep the native grasses and shrubs, and do not turn the pasture into a yearly crop |
+| Question | Reed walks a pasture that was never plowed. Native grasses and shrubs still cover it, and the next field is planted to wheat each year. What should Reed do with the unplowed pasture? |
+| Choices | Turn that pasture into a yearly wheat field · Leave the native grasses and shrubs in place as a natural ecosystem · Pull the shrubs out and leave bare ground · Stop looking after the plants and call the pasture a crop |
+| Answer | Leave the native grasses and shrubs in place as a natural ecosystem |
 | Why-feedback | A rangeland keeps native grasses, forbs, or shrubs and is managed as a natural ecosystem. Plowing it into wheat each year makes it a crop field. |
 | Taught concepts | rangeland |
 | Official source | Society for Range Management: Glossary: rangeland — https://rangelandsgateway.org/taxonomy/term/24779 |
@@ -143,9 +143,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:rangeland-basics:08 / field-ready / 18+ |
 | Plate | rangeland-basics-08.svg · 10576 bytes · alt: Pip and Reed looks closely in dusk light beside short grass, open soil, and a herd notebook. |
-| Question | A dry year leaves the grass shorter, and the herd stays the same size. The record has cattle weight only. Which addition links the animals to the plants and the soil? |
-| Choices | Add a second cattle weight and leave the shorter grass out · Add the shorter grass, the soil cover, and the dry weather beside the herd · Drop the herd and keep only a note that the year felt dry · Add a note that animals stand outside the plants and the soil |
-| Answer | Add the shorter grass, the soil cover, and the dry weather beside the herd |
+| Question | A dry year left the grass shorter, and Reed's notes list cattle weight alone. What should he add so the herd, the plants, and the soil stay in one picture? |
+| Choices | Another cattle weight, and leave the shorter grass out · The shorter grass, the open soil, and the dry weather next to the herd record · A note that drops the herd and keeps the weather · A note that the animals stand apart from the plants and the soil |
+| Answer | The shorter grass, the open soil, and the dry weather next to the herd record |
 | Why-feedback | Climate and soil are tied to the plants and the animals. A herd record that skips the shorter grass and the soil misses that link. |
 | Taught concepts | prairie-links |
 | Official source | Society for Range Management: Glossary: rangeland — https://rangelandsgateway.org/taxonomy/term/24779 |
@@ -159,9 +159,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:rangeland-basics:09 / master / 7-10 |
 | Plate | rangeland-basics-09.svg · 10593 bytes · alt: Reed smiles in morning light beside grass left standing for next spring. |
-| Question | The manager wants more animals this season and also wants grass left for next spring. Which plan meets both wants? |
-| Choices | Graze every leaf now and plan to start next spring from bare soil · Leave enough grass standing so the land can feed animals again next spring · Remove the herd forever, because any grazing spends next spring · Mow the leftover grass so animals cannot use it later |
-| Answer | Leave enough grass standing so the land can feed animals again next spring |
+| Question | Reed can put more animals on the pasture this season, and he also needs grass standing next spring. What should he do? |
+| Choices | Use the standing grass now and start next spring on bare ground · Leave a share of the grass standing for the animals next spring · Take the herd off for good, because grazing uses next spring's grass · Cut the leftover grass so nothing is left to eat later |
+| Answer | Leave a share of the grass standing for the animals next spring |
 | Why-feedback | Using some grass now and leaving some standing serves both the herd this season and the plants next spring. |
 | Taught concepts | prairie-links |
 | Official source | Society for Range Management: Glossary: rangeland — https://rangelandsgateway.org/taxonomy/term/24779 |
@@ -175,9 +175,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:rangeland-basics:10 / master / 10-18 |
 | Plate | rangeland-basics-10.svg · 10544 bytes · alt: Pip looks closely in afternoon light beside one grass hill and one shrub hill in one plan. |
-| Question | Hill A is 80 acres of grasses. Hill B is 40 acres of shrubs. Neither hill is plowed, and both are managed as natural ecosystems. One plan must cover both. Which choice fits? |
-| Choices | Write a wheat plan, because 120 acres of plants should be plowed together · Plan only the 80 grass acres, because shrubs cannot share a natural-ecosystem plan · Manage both hills as rangeland, because each keeps native plants as a natural ecosystem · Plan only the 40 shrub acres, because grasses are outside a natural ecosystem |
-| Answer | Manage both hills as rangeland, because each keeps native plants as a natural ecosystem |
+| Question | Reed must write one plan for two unplowed hills. One hill is mostly grasses. The other is mostly shrubs. Both are managed as natural ecosystems. What should the plan cover? |
+| Choices | A wheat crop on both hills · The grass hill, and leave the shrub hill out of the plan · Both hills, since each one keeps native plants as a natural ecosystem · The shrub hill, and leave the grass hill out of the plan |
+| Answer | Both hills, since each one keeps native plants as a natural ecosystem |
 | Why-feedback | Grassland and shrubland can both be rangeland when native plants are managed as a natural ecosystem and the land is not a yearly crop. |
 | Taught concepts | rangeland |
 | Official source | Society for Range Management: Glossary: rangeland — https://rangelandsgateway.org/taxonomy/term/24779 |
@@ -300,9 +300,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:plant-identification:07 / field-ready / 10-18 |
 | Plate | plant-identification-07.svg · 10502 bytes · alt: Pip and Reed looks closely in afternoon light beside an 8-millimeter narrow leaf beside a wider leaf. |
-| Question | You measure two leaves for a grass row. One leaf is 8 millimeters wide and has no wood. The other is 40 millimeters wide. Which choice uses the measurement? |
-| Choices | Seed the 8-millimeter leaf in the grass row, and keep the 40-millimeter leaf out · Seed the 40-millimeter leaf in the grass row, because wider means a grass · Seed both leaves in the grass row, because width does not change the plant · Reject the 8-millimeter leaf, because a grass row needs a woody stem |
-| Answer | Seed the 8-millimeter leaf in the grass row, and keep the 40-millimeter leaf out |
+| Question | Reed is filling a grass row. One leaf is about 8 millimeters wide and has no wood. The leaf beside it is about 40 millimeters wide. What should he put in the grass row? |
+| Choices | The narrow leaf that has no wood · The wider leaf, because a wide leaf is the grass form · Both leaves, because width does not sort a grass · Neither leaf, because a grass row needs a woody stem |
+| Answer | The narrow leaf that has no wood |
 | Why-feedback | A grass usually has a long narrow leaf and no wood. The 8-millimeter leaf matches that clue. The 40-millimeter leaf does not. |
 | Taught concepts | grass |
 | Official source | Society for Range Management: Glossary: grass — https://rangelandsgateway.org/taxonomy/term/24498 |
@@ -316,9 +316,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:plant-identification:08 / field-ready / 18+ |
 | Plate | plant-identification-08.svg · 10521 bytes · alt: Reed frowns in dusk light beside a woody shrub beside a soft stem. |
-| Question | A shelter row needs a woody plant. One plant is 50 centimeters tall with several woody stems from one base. Another is 30 centimeters tall, soft, and has no wood. Which choice uses both clues? |
-| Choices | Plant the 50-centimeter woody stems, because several woody stems make the shrub form · Plant the 30-centimeter soft stem, because the shorter plant is the woody one · Plant either one, because height alone shows which stem is wood · Skip both, because a shrub must be one tall trunk with no side stems |
-| Answer | Plant the 50-centimeter woody stems, because several woody stems make the shrub form |
+| Question | Reed needs a shrub for a shelter row. One plant has several woody stems from one base. The other is soft and has no wood. What should he plant? |
+| Choices | The clump of woody stems · The soft stem, because the shorter plant is the woody one · Either plant, because height alone shows which stem is wood · Neither plant, because a shrub must be one tall trunk |
+| Answer | The clump of woody stems |
 | Why-feedback | A shrub is a woody plant with several stems, shorter than a tree. Wood plus several stems is the clue, not height alone. |
 | Taught concepts | shrub |
 | Official source | Society for Range Management: Glossary: grass — https://rangelandsgateway.org/taxonomy/term/24498 |
@@ -332,10 +332,10 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:plant-identification:09 / master / 7-10 |
 | Plate | plant-identification-09.svg · 10516 bytes · alt: Pip looks closely in afternoon light beside a 150-centimeter grass beside a 70-centimeter bunch. |
-| Question | A filter strip should reach about 150 centimeters by late summer. Little bluestem stays near 70 centimeters in a bunch. Big bluestem is the taller grass whose head splits into 3 parts. Which choice meets the height? |
-| Choices | Use only the 70-centimeter bunch, because that height already meets 150 centimeters · Use the taller grass with the 3-part head, because 150 centimeters meets the strip and 70 does not · Use a wide-leaved flower, because a broad leaf is counted as 150 centimeters of grass · Cut both grasses to the soil, because height should not decide the strip |
-| Answer | Use the taller grass with the 3-part head, because 150 centimeters meets the strip and 70 does not |
-| Why-feedback | The strip needs about 150 centimeters. The 3-part grass reaches that height. The 70-centimeter bunch does not. |
+| Question | Reed must mark big bluestem for a filter strip. He sees a tall grass whose seed head splits three ways, a shorter bunchgrass, and a wide-leaved flower. What should he mark? |
+| Choices | The shorter bunchgrass · The tall grass with the three-part seed head · The wide-leaved flower · None of them, and leave the strip unplanted |
+| Answer | The tall grass with the three-part seed head |
+| Why-feedback | Big bluestem is the taller grass whose seed head splits three ways. The shorter bunch and the wide-leaved flower are different plants. |
 | Taught concepts | big-bluestem |
 | Official source | Society for Range Management: Glossary: grass — https://rangelandsgateway.org/taxonomy/term/24498 |
 | ID/measurement x2 | yes |
@@ -348,10 +348,10 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:plant-identification:10 / master / 10-18 |
 | Plate | plant-identification-10.svg · 10538 bytes · alt: Pip and Reed looks closely in morning light beside a short bunchgrass holding a dry ridge. |
-| Question | A dry ridge needs a waist-high bunch that holds the soil. A 150-centimeter grass with a 3-part head lodges there. Little bluestem is the bunch near 70 centimeters. Which choice fits the ridge? |
-| Choices | Plant the 150-centimeter grass, because taller grass always holds soil better · Plant the 70-centimeter bunch, because the ridge needs that shorter bunch form · Plant both at 150 centimeters, because the bunch will grow to match the taller grass · Skip the bunch, because a 3-part head is the form that stays near 70 centimeters |
-| Answer | Plant the 70-centimeter bunch, because the ridge needs that shorter bunch form |
-| Why-feedback | Little bluestem is the shorter bunch. On this ridge the 70-centimeter bunch holds the soil, and the taller grass lodges. |
+| Question | Reed is seeding a dry ridge that needs a short bunch to hold the soil. He also sees a much taller grass whose seed head splits three ways. What should he plant on the ridge? |
+| Choices | The taller grass with the split seed head · The shorter bunchgrass · Both grasses, and treat them as the same plant · Leave the ridge bare so neither grass is used |
+| Answer | The shorter bunchgrass |
+| Why-feedback | Little bluestem is the shorter bunch. On this ridge that bunch holds the soil, and the taller three-part grass lodges. |
 | Taught concepts | little-bluestem |
 | Official source | Society for Range Management: Glossary: grass — https://rangelandsgateway.org/taxonomy/term/24498 |
 | ID/measurement x2 | yes |
@@ -473,9 +473,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:ecological-sites:07 / field-ready / 10-18 |
 | Plate | ecological-sites-07.svg · 10607 bytes · alt: Pip looks closely in morning light beside two bare-soil counts along one line. |
-| Question | Along one line you count bare soil at many steps, then you repeat the count after a wet month. Which reading of the two counts is plant cover? |
-| Choices | The two counts compare how much ground the plants cover · The two counts compare only the color of the soil, not the plant cover · The two counts compare how the tape stretched, not how much ground was bare · The two counts compare a species list, because cover means the number of names |
-| Answer | The two counts compare how much ground the plants cover |
+| Question | Reed steps a line and counts bare soil, then counts again after a wet month. What should the two counts tell him? |
+| Choices | Whether the plants hide more or less of the ground · The color of the soil, not the plant cover · How far the tape stretched, not how much ground was bare · How many plant names he can list |
+| Answer | Whether the plants hide more or less of the ground |
 | Why-feedback | Plant cover is how much of the ground the plants hide. Repeating the bare-soil count shows whether that cover changed. |
 | Taught concepts | plant-cover |
 | Official source | Society for Range Management: Glossary: rangeland health — https://rangelandsgateway.org/taxonomy/term/24780 |
@@ -489,9 +489,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:ecological-sites:08 / field-ready / 18+ |
 | Plate | ecological-sites-08.svg · 10583 bytes · alt: Reed frowns in afternoon light beside thick cover beside a bare site with rills. |
-| Question | After one hard rain, a site with thick cover shows little washing, and a bare site shows tiny rills. What should you conclude about the soil? |
-| Choices | Both sites lost the same soil, because the rain was one storm · The thick site lost more soil, because plants keep water from soaking in · The bare site lost no soil, because a rill means the water stayed put · Cover changes how the rain moves, and the bare site lost more soil |
-| Answer | Cover changes how the rain moves, and the bare site lost more soil |
+| Question | After one hard rain, Reed compares a site with thick cover and little washing to a bare site with tiny rills. What should he conclude? |
+| Choices | Both sites lost the same soil, because it was one storm · The thick site lost more soil, because plants block the rain · The bare site lost no soil, because a rill means the water stayed put · The bare site lost more soil, because cover changes how rain moves |
+| Answer | The bare site lost more soil, because cover changes how rain moves |
 | Why-feedback | Plant cover helps a site catch water. A bare site with rills lost more soil in the same rain. |
 | Taught concepts | rain-capture |
 | Official source | Society for Range Management: Glossary: rangeland health — https://rangelandsgateway.org/taxonomy/term/24780 |
@@ -505,9 +505,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:ecological-sites:09 / master / 7-10 |
 | Plate | ecological-sites-09.svg · 10548 bytes · alt: Pip and Reed looks closely in dusk light beside soil, plants, and water kept working together. |
-| Question | A team wants more grazing and a site that still holds its soil, its plants, and its water. Which plan weighs those wants? |
-| Choices | Remove the plants so the soil is easy to see and graze the bare ground · Keep soil, plants, and water working, and fit the grazing to that cover · Treat water as outside the health of the site and graze by herd size only · Graze harder whenever it rains, because rain replaces any lost soil |
-| Answer | Keep soil, plants, and water working, and fit the grazing to that cover |
+| Question | Reed's team wants more grazing and a site that still holds its soil, its plants, and its water. What should the plan do? |
+| Choices | Graze the ground after the plants are taken off so the soil is easy to see · Fit the grazing to the cover that is already working · Set the herd size and leave water out of the health check · Graze harder after every rain and treat lost soil as replaced |
+| Answer | Fit the grazing to the cover that is already working |
 | Why-feedback | Rangeland health is soil, plants, and water working together. Grazing has to fit that, not strip it away. |
 | Taught concepts | rangeland-health |
 | Official source | Society for Range Management: Glossary: rangeland health — https://rangelandsgateway.org/taxonomy/term/24780 |
@@ -521,9 +521,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:ecological-sites:10 / master / 10-18 |
 | Plate | ecological-sites-10.svg · 10538 bytes · alt: Pip frowns in morning light beside a greener site's herd number beside this site's soil. |
-| Question | A manager wants to copy a stocking number from a greener site and skip this site's soil and plants. Which risk fits an ecological site? |
-| Choices | Copy the stocking number, because nearby sites share one herd size · Check this site's soil and plants first, because sites do not answer management the same way · Skip the soil, because a stocking number stays right on every site · Use the greener site's plant list as this site's stocking plan |
-| Answer | Check this site's soil and plants first, because sites do not answer management the same way |
+| Question | Reed is handed a stocking number from a greener site and told to skip this site's soil and plants. What should he do? |
+| Choices | Use the greener site's number on this site · Look at this site's own soil and plants, then decide if that number fits · Skip the soil check, because one stocking number fits every site · Copy the greener site's plant list as this site's plan |
+| Answer | Look at this site's own soil and plants, then decide if that number fits |
 | Why-feedback | An ecological site grows its own plant community and answers management in its own way. A number from a greener site may not fit. |
 | Taught concepts | ecological-site |
 | Official source | Society for Range Management: Glossary: rangeland health — https://rangelandsgateway.org/taxonomy/term/24780 |
@@ -646,9 +646,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:grazing-and-recovery:07 / field-ready / 10-18 |
 | Plate | grazing-and-recovery-07.svg · 10532 bytes · alt: Pip frowns in afternoon light beside a short patch with cattle still standing on it. |
-| Question | A patch is eaten short and the herd is still on it day after day, with no rest planned. Which grazing reading fits? |
-| Choices | The patch is in a completed rest, because the animals are still present · The patch is rotating, because short leaves prove the herd already left · The patch is under repeated grazing without a rest · The patch has finished recovery, because short leaves mean the roots are done |
-| Answer | The patch is under repeated grazing without a rest |
+| Question | Reed sees a patch eaten short, and the herd is still standing on it day after day. No rest is on the calendar. What should he call this? |
+| Choices | A finished rest, because the animals are still there · A finished recovery, because the leaves are short · Grazing that keeps going with no rest between bites · A move to a new paddock, because short leaves mean the herd already left |
+| Answer | Grazing that keeps going with no rest between bites |
 | Why-feedback | Grazing is animals eating the plants. Rest is a time with no grazing. Staying on a short patch is grazing without that rest. |
 | Taught concepts | grazing |
 | Official source | Society for Range Management: Glossary: rest — https://rangelandsgateway.org/taxonomy/term/24799 |
@@ -662,9 +662,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:grazing-and-recovery:08 / field-ready / 18+ |
 | Plate | grazing-and-recovery-08.svg · 10550 bytes · alt: Reed looks closely in morning light beside a wet-spring rest beside a dry-spell grazing. |
-| Question | Two paddocks were grazed the same week. One is then rested in a wet spring. The other is grazed again during a dry spell. Which caution about recovery fits? |
-| Choices | Both paddocks finish recovery on the same day, because the grazing week matched · Rain cannot change recovery, because a rest has the same length in every season · Recovery finishes overnight, even when the rested paddock is in a dry spell · Recovery depends on the rest and also on the rain and the season |
-| Answer | Recovery depends on the rest and also on the rain and the season |
+| Question | Reed rested one paddock during a wet spring and kept grazing the other during a dry spell. Both had been grazed the same week before that. What should he expect? |
+| Choices | Both paddocks recover on the same day · The dry spell does not change how fast the grass returns · The rested paddock recovers overnight even in the dry spell · The rested paddock still needs rain and the season before it has recovered |
+| Answer | The rested paddock still needs rain and the season before it has recovered |
 | Why-feedback | Moving the herd starts a rest. Leaves and roots still need rain and the season before the paddock has recovered. |
 | Taught concepts | root-recovery |
 | Official source | Society for Range Management: Glossary: rest — https://rangelandsgateway.org/taxonomy/term/24799 |
@@ -678,9 +678,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:grazing-and-recovery:09 / master / 7-10 |
 | Plate | grazing-and-recovery-09.svg · 10544 bytes · alt: Pip and Reed smiles in dusk light beside leaves and roots kept for next season. |
-| Question | The plan wants forage next season, not only a short pasture today. Which tradeoff fits recovery? |
-| Choices | Keep the herd grazing until the rest never starts and no leaf remains · Give the patch a rest so leaves and roots can recover for next season · Skip the rest, because the season cannot change how fast grass returns · Harvest the roots now, because next season only needs the soil surface |
-| Answer | Give the patch a rest so leaves and roots can recover for next season |
+| Question | Reed wants forage next season, not a pasture that is grazed down today and empty tomorrow. What should he do? |
+| Choices | Keep the herd on the plants until nothing green is left · Rest the patch so the leaves and the roots can grow back · Skip the rest, because the season does not change regrowth · Dig up the roots now and save the soil surface for next year |
+| Answer | Rest the patch so the leaves and the roots can grow back |
 | Why-feedback | A rest lets leaves and roots recover. Taking every leaf today spends the forage the next season needs. |
 | Taught concepts | root-recovery |
 | Official source | Society for Range Management: Glossary: rest — https://rangelandsgateway.org/taxonomy/term/24799 |
@@ -694,9 +694,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:grazing-and-recovery:10 / master / 10-18 |
 | Plate | grazing-and-recovery-10.svg · 10604 bytes · alt: Pip looks closely in afternoon light beside three paddocks used in turn. |
-| Question | Three paddocks share one herd. The herd uses one, then another, and the unused paddocks are rested. A neighbor's herd stays in one pasture all season. Which plan includes a rest? |
-| Choices | Both plans include a paddock rest, because standing on the plants all season is enough · Only the single pasture is a rested paddock, because staying put replaces a grazing plan · The three-paddock plan, because each paddock is grazed and then rested · Neither plan, because a paddock cannot be both grazed and rested |
-| Answer | The three-paddock plan, because each paddock is grazed and then rested |
+| Question | Reed's herd uses one paddock, then another, and the unused paddocks wait. A neighbor's herd stays in a single pasture all season. What should Reed keep doing? |
+| Choices | Leave his herd in one pasture, the same way the neighbor does · Copy the neighbor, because staying put rests the plants · Move the herd so each paddock is used and then left alone · Stop moving, because a paddock cannot be used and later rested |
+| Answer | Move the herd so each paddock is used and then left alone |
 | Why-feedback | Rotational grazing moves the herd so each paddock gets a rest. Staying all season in one pasture does not. |
 | Taught concepts | rotational-grazing |
 | Official source | Society for Range Management: Glossary: rest — https://rangelandsgateway.org/taxonomy/term/24799 |
@@ -819,7 +819,7 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:stocking-and-measurement:07 / field-ready / 10-18 |
 | Plate | stocking-and-measurement-07.svg · 10504 bytes · alt: Pip looks closely in afternoon light beside a harvest share taken from a forage stack. |
-| Question | A practice run has 120,000 pounds of dry forage and a stated harvest fraction of 40 percent. How many pounds are usable? |
+| Question | Reed measured 120,000 pounds of dry forage. The harvest share he was given is 40 percent. What should he count as usable pounds? |
 | Choices | 120,000 pounds · 40 pounds · 48,000 pounds · 4,800 pounds |
 | Answer | 48,000 pounds |
 | Why-feedback | Usable forage is total times the harvest fraction you were given. 120,000 times 0.40 is 48,000. The fraction is an input for this site, not a universal rule. |
@@ -835,10 +835,10 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:stocking-and-measurement:08 / field-ready / 18+ |
 | Plate | stocking-and-measurement-08.svg · 10592 bytes · alt: Reed looks closely in dusk light beside animal-unit months marked on a board. |
-| Question | A problem states 48,000 pounds of usable forage and 800 pounds per animal unit month. How many animal unit months are available? |
+| Question | Reed has 48,000 pounds of usable forage. He was told one animal unit month is 800 pounds. What should he count as available animal unit months? |
 | Choices | 48 animal unit months · 800 animal unit months · 6 animal unit months · 60 animal unit months |
 | Answer | 60 animal unit months |
-| Why-feedback | Available animal unit months are usable pounds divided by the stated pounds per animal unit month. 48,000 divided by 800 is 60. Another problem may state a different conversion. |
+| Why-feedback | Available animal unit months are usable pounds divided by the stated pounds per animal unit month. 48,000 divided by 800 is 60. |
 | Taught concepts | aum |
 | Official source | Society for Range Management: Glossary of terms used in range management — https://rangelandsgateway.org/glossary |
 | ID/measurement x2 | yes |
@@ -851,9 +851,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:stocking-and-measurement:09 / master / 7-10 |
 | Plate | stocking-and-measurement-09.svg · 10558 bytes · alt: Pip and Reed frowns in morning light beside demand compared with available forage. |
-| Question | The herd's demand is 30 animal unit months. The land's available forage in this practice problem is 60 animal unit months. Which reading fits? |
-| Choices | Demand is double the available forage, so the herd is over the offer · Demand is under the available forage, so the applied stocking is below what this example can offer · The available demand cannot be compared with the forage number · Available forage is zero whenever demand is also a number of months |
-| Answer | Demand is under the available forage, so the applied stocking is below what this example can offer |
+| Question | Reed's herd needs 30 animal unit months. This pasture can offer 60 animal unit months. What should he decide? |
+| Choices | The herd's need is double what this pasture can offer · The herd's need sits under what this pasture can offer · The two month-counts cannot be compared · The pasture offers nothing when the herd's need is also counted in months |
+| Answer | The herd's need sits under what this pasture can offer |
 | Why-feedback | 30 animal unit months of demand is under 60 available. The applied stocking in this example sits below the forage on offer. |
 | Taught concepts | stocking-rate |
 | Official source | USDA NRCS: National Range and Pasture Handbook, Chapter 5 — https://www.nrcs.usda.gov/sites/default/files/2022-09/Chapter%205%20-%20Management%20of%20Grazing%20Lands.pdf |
@@ -867,9 +867,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:stocking-and-measurement:10 / master / 10-18 |
 | Plate | stocking-and-measurement-10.svg · 10520 bytes · alt: Pip frowns in afternoon light beside a dry year beside a smaller forage pile. |
-| Question | Next year is dry and the same acres grow less forage, but the manager keeps last year's animal numbers for the same months. Which risk fits carrying capacity? |
-| Choices | Carrying capacity rises in a dry year, so last year's stocking still fits · Carrying capacity cannot change, so the animal numbers are safe · The stocking rate may now be above the land's carrying capacity · Carrying capacity ignores stocking, so the animal numbers can stay |
-| Answer | The stocking rate may now be above the land's carrying capacity |
+| Question | Next year looks dry, so the same acres will grow less forage. Reed is about to keep last year's animal numbers for the same months. What should he watch for? |
+| Choices | A dry year raises what the land can carry, so last year's numbers still fit · What the land can carry cannot change, so the numbers are safe · The animal numbers may now sit above what the land can carry · Animal numbers and what the land can carry are separate, so the numbers can stay |
+| Answer | The animal numbers may now sit above what the land can carry |
 | Why-feedback | Carrying capacity is what the land can sustain. Less forage with the same animals and months can push stocking above that capacity. |
 | Taught concepts | carrying-capacity |
 | Official source | USDA NRCS: National Range and Pasture Handbook, Chapter 5 — https://www.nrcs.usda.gov/sites/default/files/2022-09/Chapter%205%20-%20Management%20of%20Grazing%20Lands.pdf |
@@ -992,9 +992,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:invasives-and-succession:07 / field-ready / 10-18 |
 | Plate | invasives-and-succession-07.svg · 10527 bytes · alt: Pip frowns in morning light beside an introduced plant on open soil beside intact prairie. |
-| Question | An introduced plant is spreading on bare ground, while the intact prairie beside it has almost no open soil. Where did that plant more likely get its start? |
-| Choices | On the intact prairie, because thick cover leaves the most open ground for the plant · On both places equally, because cover never changes where a new plant starts · On the bare ground, where the disturbance left room for the introduced plant · On the intact prairie, because bare soil resists an introduced plant |
-| Answer | On the bare ground, where the disturbance left room for the introduced plant |
+| Question | Reed sees an introduced plant spreading where the ground is bare. The prairie beside it has almost no open soil. What should he treat as the likely start? |
+| Choices | The intact prairie, because thick cover leaves the most room · Both places the same, because cover does not change where a new plant starts · The open ground, where bare soil gave the new plant room · The intact prairie, because bare soil stops a new plant |
+| Answer | The open ground, where bare soil gave the new plant room |
 | Why-feedback | Disturbance that opens soil gives an introduced plant room. Thick native cover leaves little open soil. |
 | Taught concepts | introduced-plant |
 | Official source | Society for Range Management: Glossary: introduced species — https://rangelandsgateway.org/taxonomy/term/24591 |
@@ -1008,9 +1008,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:invasives-and-succession:08 / field-ready / 18+ |
 | Plate | invasives-and-succession-08.svg · 10500 bytes · alt: Reed looks closely in afternoon light beside a small patch with native grass still around it. |
-| Question | Early checking finds a small patch of an introduced plant, and native grass is still around it. Which next step matches the lesson? |
-| Choices | Wait until the native grass is gone, then start the work · Open more bare ground around the native grass so the patch is easier to see · Leave the patch, because the native grass has already finished changing · Act while the native grass can still be helped |
-| Answer | Act while the native grass can still be helped |
+| Question | Reed finds a small patch of an introduced plant while native grass is still growing around it. What should he do next? |
+| Choices | Wait until the native grass is gone, then start · Scrape more soil bare around the native grass so the patch is easier to see · Leave the patch, because the native grass has finished changing · Start care now, while the native grass can still be helped |
+| Answer | Start care now, while the native grass can still be helped |
 | Why-feedback | Early care works while native plants are still present. Waiting until they are gone makes the return harder. |
 | Taught concepts | restoration |
 | Official source | Society for Range Management: Glossary: introduced species — https://rangelandsgateway.org/taxonomy/term/24591 |
@@ -1024,9 +1024,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:invasives-and-succession:09 / master / 7-10 |
 | Plate | invasives-and-succession-09.svg · 10549 bytes · alt: Pip and Reed looks closely in dusk light beside one bare site and one thick native site. |
-| Question | One site lost its cover and an introduced plant spread. A second site kept thick native cover and the new plant is rare. What should a plan accept? |
-| Choices | Both sites must end up with the same cover and the same plants · The two sites can follow different paths, and cover changes the odds · Cover never changes whether an introduced plant spreads · Early care is useless, because every site follows one fixed path |
-| Answer | The two sites can follow different paths, and cover changes the odds |
+| Question | One site lost its cover and an introduced plant spread. A second site kept thick native cover, and that plant is rare there. What should Reed's plan accept? |
+| Choices | Both sites must end with the same plants · The two sites can head different ways, and cover changes the odds · Cover does not change whether an introduced plant spreads · Every site follows one fixed path, so early care will not matter |
+| Answer | The two sites can head different ways, and cover changes the odds |
 | Why-feedback | Succession is not one fixed ending. Cover changes the chance that an introduced plant spreads. |
 | Taught concepts | succession |
 | Official source | Society for Range Management: Glossary: introduced species — https://rangelandsgateway.org/taxonomy/term/24591 |
@@ -1040,9 +1040,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:invasives-and-succession:10 / master / 10-18 |
 | Plate | invasives-and-succession-10.svg · 10507 bytes · alt: Pip smiles in morning light beside native cover returning on a repaired patch. |
-| Question | A note lists bare ground, a spreading introduced plant, and a goal of native cover. Which plan holds all three together? |
-| Choices | Open more bare ground and wait for the introduced plant to fade · Replace the native grass with more bare ground · Catch the introduced plant early and help the native cover return · Let the damaged acres set the native cover goal for every other acre |
-| Answer | Catch the introduced plant early and help the native cover return |
+| Question | Reed's note lists bare ground, a spreading introduced plant, and a goal of native cover. What should the plan do with all three? |
+| Choices | Open more bare ground and wait for the introduced plant to fade · Trade the native grass for more bare ground · Catch the introduced plant early and help native cover come back · Let the damaged acres set the cover goal for every other acre |
+| Answer | Catch the introduced plant early and help native cover come back |
 | Why-feedback | The goal is native cover. Early action on the introduced plant and the bare ground aims at that return. |
 | Taught concepts | restoration |
 | Official source | Society for Range Management: Glossary: introduced species — https://rangelandsgateway.org/taxonomy/term/24591 |
@@ -1165,9 +1165,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:adaptive-stewardship:07 / field-ready / 10-18 |
 | Plate | adaptive-stewardship-07.svg · 10511 bytes · alt: Pip frowns in afternoon light beside cattle in the creek strip and a thin bank. |
-| Question | Cattle spend the hot season in the green strip along the creek, and the bank plants thin out. Which concern fits the riparian land? |
-| Choices | Bank plants do not affect the water, so the thin strip is fine · A bare bank is the health goal, so losing plants helps the creek · The plants that protect the bank and the water are being lost · A creek has no riparian bank, so the green strip can be ignored |
-| Answer | The plants that protect the bank and the water are being lost |
+| Question | Cattle spend the hot season in the green strip along the creek, and Reed sees the bank plants thinning. What should he treat as the concern? |
+| Choices | The thin bank is fine, because those plants do not affect the water · Losing bank plants helps the creek, because a bare bank is the goal · The plants that hold the bank and shield the water are thinning away · The green strip can be ignored, because a creek has no bank to protect |
+| Answer | The plants that hold the bank and shield the water are thinning away |
 | Why-feedback | Riparian health watches the plants that hold the bank and protect the water. A herd that stays there can thin those plants. |
 | Taught concepts | riparian |
 | Official source | Society for Range Management: Riparian health: hydrologic function and soil stability — https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health |
@@ -1181,9 +1181,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:adaptive-stewardship:08 / field-ready / 18+ |
 | Plate | adaptive-stewardship-08.svg · 10602 bytes · alt: Reed smiles in dusk light beside grass left standing for wildlife cover. |
-| Question | A plan keeps grass on the upland and plants on the stream bank, and it leaves a rest after grazing. Which part of that plan is wildlife cover? |
-| Choices | Removing the bank plants so the soil is easier to see · Grazing the standing plants every day and skipping the cover they give · Cutting the standing plants to the soil before animals can use the cover · The plants left standing, which give animals cover |
-| Answer | The plants left standing, which give animals cover |
+| Question | Reed's plan keeps grass on the upland, plants on the stream bank, and a rest after grazing. What should he count as wildlife cover? |
+| Choices | Bare bank soil that is easier to see · Grazing the standing plants every day · Cutting the standing plants down before animals use them · The plants left standing after the animals move on |
+| Answer | The plants left standing after the animals move on |
 | Why-feedback | Wildlife cover is the plants left standing. The rest and the bank plants keep that cover in the plan. |
 | Taught concepts | wildlife-cover |
 | Official source | Society for Range Management: Riparian health: hydrologic function and soil stability — https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health |
@@ -1197,9 +1197,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:adaptive-stewardship:09 / master / 7-10 |
 | Plate | adaptive-stewardship-09.svg · 10550 bytes · alt: Pip and Reed frowns in morning light beside a dry year, a tired bank, and a resting paddock. |
-| Question | A dry year, a tired stream bank, and a herd that has not moved all season arrive together. Which plan uses the rest, the forage, and the bank? |
-| Choices | Add animals and graze the bank harder while the forage is short · Rest a paddock, lower the herd to the smaller forage, and let the bank plants recover · Keep last year's herd and stop looking at the bank and the forage · Graze only the bank, because the upland forage no longer counts |
-| Answer | Rest a paddock, lower the herd to the smaller forage, and let the bank plants recover |
+| Question | Reed faces a dry year, a tired stream bank, and a herd that has not moved all season. What should he do? |
+| Choices | Add animals and graze the bank harder while the forage is short · Rest one paddock, match the herd to the smaller forage, and let the bank plants recover · Keep last year's herd and stop checking the bank · Graze the bank and leave the upland out of the plan |
+| Answer | Rest one paddock, match the herd to the smaller forage, and let the bank plants recover |
 | Why-feedback | A dry year grows less forage. The plan changes the herd or the time, rests a paddock, and protects the stream bank. |
 | Taught concepts | capstone-plan |
 | Official source | Society for Range Management: Riparian health: hydrologic function and soil stability — https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health |
@@ -1213,9 +1213,9 @@ Do not set educatorVerdict to VERIFIED to represent this waiver. A later owner-a
 |---|---|
 | id / tier / band | range:adaptive-stewardship:10 / master / 10-18 |
 | Plate | adaptive-stewardship-10.svg · 10605 bytes · alt: Pip looks closely in afternoon light beside a covered bank and a drought note in a notebook. |
-| Question | In a normal year, demand sits under the available forage and the creek bank is still covered. A drought might come. Which written plan is the careful one? |
-| Choices | Never look again, because one good forage year fixes the trend · Remove the bank plants so the creek has less cover to watch · Keep the normal-year stocking, keep watching the bank, and reduce animals or months if forage falls · Double the herd now, because the drought forage is still unknown |
-| Answer | Keep the normal-year stocking, keep watching the bank, and reduce animals or months if forage falls |
+| Question | In a normal year, demand sits under the forage on offer and the creek bank is still covered. A drought might come. What should the written plan say? |
+| Choices | Stop checking, because one good year fixes the trend · Remove the bank plants so there is less cover to watch · Keep this year's stocking, keep watching the bank, and cut animals or months if forage falls · Double the herd now, before anyone knows how much forage a drought would leave |
+| Answer | Keep this year's stocking, keep watching the bank, and cut animals or months if forage falls |
 | Why-feedback | Monitoring is the repeat look. The drought note reduces animals or months if forage falls, and the covered bank stays in the plan. |
 | Taught concepts | capstone-plan |
 | Official source | Society for Range Management: Riparian health: hydrologic function and soil stability — https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health |

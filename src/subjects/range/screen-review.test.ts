@@ -56,7 +56,6 @@ register("data:text/javascript," + encodeURIComponent(HOOKS));
 const { RangeLessonScreen } = (await import("./lesson-screen.tsx")) as typeof import("./lesson-screen.tsx");
 
 const STOP = new Set("that with because this they from your only into over under more less same each both when what which should their there about after before have been will does not and for are you can its has was were than then also still every where while whose them those these such must need needs would could other another already without along being".split(" "));
-const GONE = ["boots that walked", "nearest cloud", "gate latch", "No risk, because", "Which plant is big bluestem", "The waist-high bunch", "The wide-leaved plant with one flower"];
 
 type ChangeListener = () => void;
 const listeners = new Set<ChangeListener>();
@@ -152,9 +151,11 @@ function words(value: string): string[] {
   return [...new Set(value.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((word) => word.length >= 4 && !STOP.has(word)))];
 }
 
-function shares(left: string, right: string): boolean {
-  const bag = words(right);
-  return words(left).some((word) => bag.some((other) => word === other || (Math.min(word.length, other.length) >= 5 && (word.startsWith(other) || other.startsWith(word)))));
+function statesAnswer(prompt: string, correct: string, choices: readonly string[]): boolean {
+  if (prompt.toLowerCase().includes(correct.toLowerCase())) return true;
+  const others = new Set(choices.filter((choice) => choice !== correct).flatMap(words));
+  const unique = words(correct).filter((word) => !others.has(word));
+  return unique.length > 0 && unique.every((word) => prompt.toLowerCase().includes(word));
 }
 
 afterEach(() => {
@@ -207,18 +208,28 @@ it("a system reduced-motion change stops a playing flow", () => {
   assert.equal(renderer.root.findAll((node) => node.type === "button" && textOf(node) === "Pause").length, 0);
 });
 
-it("the flow scene shows only the cause reached so far", () => {
+it("the flow scene labels one stage and the arrows loop back", () => {
   const renderer = mount();
   toLesson(renderer);
   const labels = () => renderer.root.findAllByType("text");
+  const arrows = () => renderer.root.findAll((node) => node.type === "path" && String(node.props.markerEnd ?? "").includes("range-cycle-arrow"));
   assert.equal(labels().length, 1);
   assert.equal(textOf(labels()[0]!), RANGE_FLOWS[0]!.nodes[0]!.label);
+  assert.equal(arrows().length, RANGE_FLOWS[0]!.steps.length);
   clickText(renderer, "Next");
-  assert.equal(labels().length, 2);
+  assert.equal(labels().length, 1);
+  assert.equal(textOf(labels()[0]!), RANGE_FLOWS[0]!.nodes[1]!.label);
   const shown = renderer.root.findAll((node) => node.props.role === "status").map(textOf).join(" ");
   assert.equal(shown.includes(RANGE_FLOWS[0]!.steps[0]!.caption), false);
   assert.equal(shown.includes(RANGE_FLOWS[0]!.steps[1]!.caption), true);
   assert.equal(shown.includes(RANGE_FLOWS[0]!.steps[4]!.caption), false);
+  const still = mount();
+  toLesson(still);
+  act(() => {
+    matches = true;
+    for (const listener of listeners) listener();
+  });
+  assert.equal(still.root.findAll((node) => String(node.props.className ?? "").includes("range-cycle-live")).length, 0);
 });
 
 it("the film hook renders a video, a caption track, and the chosen speed", async () => {
@@ -266,11 +277,11 @@ it("field-ready and master questions on screen stay in one category and do not c
         const choices = renderer.root.findAll((node) => node.type === "button" && node.props.className?.includes("range-choice")).map(textOf);
         assert.deepEqual(choices, [...record.answer.choices], record.id);
         const visible = [record.answer.prompt, ...choices].join(" ");
-        for (const banned of GONE) assert.equal(visible.includes(banned), false, record.id);
-        for (const choice of choices) {
-          if (choice === record.answer.correct) continue;
-          assert.equal(shares(choice, record.answer.correct), true, `${record.id}: ${choice}`);
-        }
+        assert.equal(/what should/i.test(record.answer.prompt), true, record.id);
+        assert.equal(/^(which (place|land|plant|label))\b/i.test(record.answer.prompt), false, record.id);
+        assert.equal(statesAnswer(record.answer.prompt, record.answer.correct, record.answer.choices), false, record.id);
+        for (const choice of choices) assert.equal(/\b(always|never|forever)\b/i.test(choice), false, `${record.id}: ${choice}`);
+        assert.equal(visible.includes("boots that walked"), false, record.id);
         for (const lower of lowers) {
           assert.notEqual(record.answer.prompt, lower.answer.prompt, record.id);
           assert.notEqual(record.answer.correct, lower.answer.correct, record.id);

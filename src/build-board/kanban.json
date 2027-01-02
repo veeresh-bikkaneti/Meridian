@@ -5394,7 +5394,7 @@
       "story": "envirothon-scale",
       "title": "[range] Envirothon prompt 05 Range station",
       "lane": "product",
-      "col": "In progress",
+      "col": "In review",
       "phase": null,
       "prompt": "05",
       "owner": "range",
@@ -5416,7 +5416,7 @@
       "branches": [
         "range/envirothon-range-beta"
       ],
-      "evidence": "Dark Range station stays unreleased on range/envirothon-range-beta. Review notes on plates, flow, film hook, quiz scoring, speech, reduced motion, keys, saved progress, tier resume, harder items, and lesson sources are in draft PR 978 for ticket 987. educatorVerdict stays UNVERIFIED.",
+      "evidence": "Round 3 on range/envirothon-range-beta: the flow is a looping cycle with one labelled stage, and field-ready and master questions ask the learner to decide. Plates stay the current drawings because no Range film clips are in the repo to extract. released stays false. educatorVerdict stays UNVERIFIED. Draft PR 978. Ticket 987.",
       "v1": {
         "index": 94,
         "id": "envirothon-prompt-05-range",

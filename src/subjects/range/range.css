@@ -50,6 +50,9 @@
 .range-scene { width: 100%; height: auto; display: block; }
 .range-walker { transition: transform 200ms ease-out; }
 .range-flow-still .range-walker { transition: none; }
+.range-cycle-live { stroke-dasharray: 14 10; animation: range-dash 0.9s linear infinite; }
+.range-flow-still .range-cycle-live { animation: none; stroke-dasharray: none; }
+@keyframes range-dash { to { stroke-dashoffset: -48; } }
 .range-frames { margin: 8px 0 8px 1.2em; }
 .range-vtt { white-space: pre-wrap; font-size: 0.85rem; background: #fff3bf; border-radius: 12px; padding: 8px; }
 .range-live { min-height: 1.4em; }

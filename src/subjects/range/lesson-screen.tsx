@@ -380,54 +380,47 @@ function coverLabel(lesson: Lesson, id: string): string {
 function FlowView({ session, act, flow }: { session: RangeSession; act: (next: RangeSession) => void; flow: NonNullable<ReturnType<typeof flowFor>> }) {
   const cause = visibleCause(flow, session.flow.step);
   const count = flow.steps.length;
-  const xFor = (index: number) => 72 + index * (500 / Math.max(1, count - 1));
-  const yFor = (index: number) => 148 - (index % 2) * 34;
-  const path = flow.steps.map((_, index) => `${index === 0 ? "M" : "L"} ${xFor(index)} ${yFor(index)}`).join(" ");
+  const still = session.reducedMotion;
+  const ring = (index: number) => {
+    const angle = -Math.PI / 2 + (index * 2 * Math.PI) / count;
+    return { x: 320 + Math.cos(angle) * 168, y: 128 + Math.sin(angle) * 78 };
+  };
+  const edge = (index: number) => {
+    const a = ring(index);
+    const b = ring((index + 1) % count);
+    const mx = (a.x + b.x) / 2;
+    const my = (a.y + b.y) / 2;
+    return `M ${a.x} ${a.y} Q ${320 + (mx - 320) * 0.42} ${128 + (my - 128) * 0.42} ${b.x} ${b.y}`;
+  };
+  const label = flow.nodes[cause.index]?.label ?? flow.steps[cause.index]!.title;
   return (
-    <div className={session.reducedMotion ? "range-flow range-flow-still" : "range-flow"}>
+    <div className={still ? "range-flow range-flow-still" : "range-flow"}>
       <h2>{flow.title}</h2>
-      <svg className="range-scene" viewBox="0 0 640 220" role="img" aria-label={cause.caption}>
+      <svg className="range-scene" viewBox="0 0 640 300" role="img" aria-label={cause.caption}>
         <defs>
-          <linearGradient id="range-flow-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#e7a15a" />
-            <stop offset="0.45" stopColor="#f6d7a8" />
-            <stop offset="1" stopColor="#d7c4a4" />
-          </linearGradient>
-          <linearGradient id="range-flow-hill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#b7d48a" />
-            <stop offset="1" stopColor="#3d6b32" />
-          </linearGradient>
-          <radialGradient id="range-flow-sun" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stopColor="#fff4c4" />
-            <stop offset="1" stopColor="#f0a44a" />
-          </radialGradient>
+          <marker id="range-cycle-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#1d4f3a" />
+          </marker>
         </defs>
-        <rect width="640" height="220" fill="url(#range-flow-sky)" />
-        <circle cx="520" cy="42" r="22" fill="url(#range-flow-sun)" />
-        <path d="M0 120 C 140 78, 280 132, 430 96 C 520 78, 580 110, 640 100 L 640 150 L 0 150 Z" fill="#c4b48a" opacity="0.7" />
-        <path d="M0 156 C 90 118, 210 168, 340 140 C 470 112, 560 150, 640 132 L 640 220 L 0 220 Z" fill="url(#range-flow-hill)" />
-        <path d="M70 188 q 8 -28 2 -46 M110 196 q -6 -32 4 -50 M540 190 q 10 -26 2 -44" stroke="#245c28" strokeWidth="2.4" fill="none" />
-        <path d={path} fill="none" stroke="#6b4a2a" strokeWidth="8" strokeLinecap="round" />
-        {flow.steps.map((step, index) => index <= cause.index ? (
-          <g key={step.title}>
-            <circle cx={xFor(index)} cy={yFor(index)} r="16" fill={index === cause.index ? "#ef6f8e" : "#ffd56a"} stroke="#1c2a22" strokeWidth="3" />
-            <text x={xFor(index)} y={yFor(index) + 32} textAnchor="middle" fontSize="12" fill="#1c2a22">{flow.nodes[index]?.label ?? step.title}</text>
-          </g>
-        ) : null)}
-        <g className="range-walker" style={{ transform: `translate(${xFor(cause.index)}px, ${yFor(cause.index) - 52}px)` }}>
-          <path d="M-7 16 q -4 14 0 22 h 6 q 2 -10 -1 -22 z" fill="#c4a574" />
-          <path d="M4 16 q 2 14 5 22 h 6 q 1 -12 -2 -22 z" fill="#c4a574" />
-          <path d="M-12 -4 q 2 18 12 20 q 10 -2 12 -20 q -6 8 -12 8 q -6 0 -12 -8 z" fill="#1f7a8a" />
-          <circle cx="0" cy="-16" r="11" fill="#e0a070" />
-          <circle cx="-8" cy="-26" r="5" fill="#5a3418" />
-          <circle cx="1" cy="-29" r="5.5" fill="#5a3418" />
-          <circle cx="8" cy="-25" r="4.5" fill="#5a3418" />
-          <ellipse cx="-3.5" cy="-16" rx="1.6" ry="2" fill="#fff" />
-          <ellipse cx="3.5" cy="-16" rx="1.6" ry="2" fill="#fff" />
-          <circle cx="-3.2" cy="-15.6" r="0.8" fill="#2a211c" />
-          <circle cx="3.8" cy="-15.6" r="0.8" fill="#2a211c" />
-          <path d="M-4 -10 q 4 4 8 0" fill="none" stroke="#a15b45" strokeWidth="1.3" />
-        </g>
+        <rect width="640" height="300" rx="16" fill="#f6e7c8" />
+        {flow.steps.map((step, index) => (
+          <path
+            key={`${step.title}-arrow`}
+            d={edge(index)}
+            fill="none"
+            stroke={index === cause.index ? "#1d4f3a" : "#8a7355"}
+            strokeWidth={index === cause.index ? 7 : 4}
+            strokeLinecap="round"
+            markerEnd="url(#range-cycle-arrow)"
+            className={!still && index === cause.index ? "range-cycle-live" : undefined}
+          />
+        ))}
+        {flow.steps.map((step, index) => {
+          const point = ring(index);
+          const on = index === cause.index;
+          return <circle key={`${step.title}-node`} cx={point.x} cy={point.y} r={on ? 16 : 11} fill={on ? "#f0c14a" : "#fff7e8"} stroke="#1d4f3a" strokeWidth="3" />;
+        })}
+        <text x="320" y="286" textAnchor="middle" fontSize="16" fontWeight="700" fill="#1c2a22">{label}</text>
       </svg>
       <p>Cause {cause.index + 1} of {count}</p>
       <p role="status">{cause.caption}</p>
