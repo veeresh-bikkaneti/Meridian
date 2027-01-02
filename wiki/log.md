@@ -167,3 +167,62 @@ standards posture (techniques, nearest content named),
 educator-review queue Q7-Q10. Updated [[us-education-curriculum]]
 and [[index]].
 (source: raw/us-education-curriculum/REVISION-2026-12-11-replacement-speed-tricks.md)
+
+## [2026-12-27] update | Envirothon Water dark beta (FW-11.2)
+
+Recorded the Water & Watershed station summary [[entities/envirothon-water]]:
+7 teach-first topics, 70 schema-v1 records, educator packet complete
+with owner beta waiver, educatorVerdict UNVERIFIED, released false,
+film slots owed. Updated [[index]].
+(source: src/subjects/water-watershed/EDUCATOR-PACKET.md)
+
+## [2026-12-27] update | Envirothon Water ready for review (FW-11.2)
+
+PR 979 cycles 1-4 landed: schema v1, packet, lesson flow, diagrams,
+narration, film slots with honest fallback. Board card In review.
+Updated [[entities/envirothon-water]] status remains dark UNVERIFIED.
+(source: src/subjects/water-watershed/EDUCATOR-PACKET.md)
+
+## [2026-12-27] update | Envirothon Water rock fixes (FW-11.2)
+
+PR 979 rock required fixes cured: linear lesson lock, skip is
+preview-only, reload resumes phase/tier, corrupt store never
+overwritten, cleaned narration with sentence highlight, quiz clue
+grid/plates, kid-friendly feedback, real guided practice, readable
+diagrams with lesson plates, curation row linked to PR 979. Films
+still owed (7), dark UNVERIFIED, re-review requested.
+(source: src/subjects/water-watershed/EDUCATOR-PACKET.md)
+
+## [2026-12-27] update | Envirothon Water rock round 2 fixes (FW-11.2)
+
+PR 979 rock round 2 cured: quiz resume persists question index,
+answered choice and correct count (reload cannot re-answer or farm
+the streak), flow diagrams are warm illustrated SVG scene cards
+with non-overlapping label pills, lesson 7 plate alt matches the
+picture and packet. All 7 films still owed, honest fallback kept;
+owner OK needed to merge the dark beta with films owed. Dark
+UNVERIFIED, re-review requested.
+(source: src/subjects/water-watershed/EDUCATOR-PACKET.md)
+
+## [2026-12-28] update | Envirothon Water narration pushed (FW-11.2)
+
+PR 979: 7 narration opus files (natural-tone US male narrator
+voiceover over mouths-closed characters; casting conflict with the
+locked Dr. Mara female / Kai youth voices recorded on the PR),
+speaker-labelled WebVTT captions, transcripts and word-timing
+manifest pushed to public/assets/water/. True-motion films still
+owed for all 7 slugs; slots stay honest unavailable, dark
+UNVERIFIED, released false.
+(source: src/subjects/water-watershed/film/SCRIPTS.md)
+
+## [2026-12-28] update | Envirothon Water kick-net film wired (FW-11.2)
+
+PR 979: kick-net-sampling true-motion film compressed and wired
+(public/assets/water/kick-net-sampling.mp4, 15s, 902664 bytes,
+audible audio verified; muted 4s loop 133593 bytes). Narration
+stays 7/7 pushed. The other 6 films are still needed (generation
+hit the per-request video limit / 503); their slots stay honest
+unavailable. Casting conflict note stands (US male narrator vs
+locked Dr. Mara female / Kai youth voices). Dark UNVERIFIED,
+released false.
+(source: src/subjects/water-watershed/film/SCRIPTS.md)

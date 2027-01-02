@@ -1,0 +1,9 @@
+KAI: Fish breathe air from water? And a probe can measure it?
+DR. MARA: Fish use dissolved oxygen: oxygen gas mixed into water, measured in milligrams per litre. It enters from the air, especially where water tumbles over rocks, and plants and algae release it during photosynthesis. Warm water holds less of it than cold water, which is one reason shade matters.
+KAI: So a sunny, still pool and a shady riffle could read very differently?
+DR. MARA: Let's measure properly. First, calibration: checking the probe against a known standard, so we can trust the reading. Rinse, lower the probe below the surface, keep it moving gently, and wait for a stable number. This riffle reads higher than the still pool. The same probe measures pH, how acidic or basic water is, on a scale from zero to fourteen. Seven is neutral. Most aquatic life does best near neutral, roughly six point five to eight point five.
+[Pause: Predict: which site has more dissolved oxygen, and what evidence would change your mind?]
+KAI: One reading is not a verdict. Time of day and temperature matter too.
+DR. MARA: Recap. Dissolved oxygen is oxygen available to aquatic life. pH measures acidity or basicity. Calibration makes both readings trustworthy. Measure carefully, record conditions, and repeat before you conclude.
+[Pause: Record both readings with time, temperature, and site. What would you measure next?]
+KAI: Numbers with context. That is how a probe becomes evidence.
