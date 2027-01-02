@@ -451,3 +451,10 @@ export function flowFor(topicId: string): RangeFlow | null {
   return RANGE_FLOWS.find((flow) => flow.topicId === topicId) ?? null;
 }
 export const FLOW_STEP_COUNT = 5;
+
+/** One cause at a time. Future captions stay hidden. */
+export function visibleCause(flow: RangeFlow, step: number): { index: number; caption: string; title: string } {
+  const index = Math.min(flow.steps.length - 1, Math.max(0, step));
+  const current = flow.steps[index]!;
+  return { index, caption: current.caption, title: current.title };
+}

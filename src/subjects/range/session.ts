@@ -20,7 +20,7 @@ import {
   type TopicProgress,
 } from "../../game/envirothon/progression.ts";
 import { RANGE_TOPIC_IDS } from "./items.ts";
-import { applyNarrationTime, emptyNarration, pauseNarration, playNarration, seekNarration, setNarrationRate, stepNarrationBlock, stopNarration, type NarrationBlock, type NarrationPlayer } from "./narration.ts";
+import { applyNarrationTime, emptyNarration, pauseNarration, playNarration, seekNarration, setNarrationRate, stepNarrationBlock, stopNarration, NARRATION_RATES, type NarrationBlock, type NarrationPlayer } from "./narration.ts";
 
 export { ENVIROTHON_PROGRESS_KEY };
 
@@ -57,6 +57,11 @@ export interface FilmPlayback {
   /** Unscored pause waiting for a tap. */
   pause: "predict" | "identify" | null;
   skippedOnce: boolean;
+  captionsOn: boolean;
+  transcriptOpen: boolean;
+  rate: number;
+  mediaUrl: string | null;
+  mediaRequested: boolean;
 }
 
 export interface RangeSession {
@@ -68,6 +73,8 @@ export interface RangeSession {
   quizAnswered: number;
   /** First miss on this question shows a hint and does not score. */
   quizRetry: boolean;
+  /** The first attempt is already scored. Further taps wait for Continue. */
+  quizHold: boolean;
   practiceTried: boolean;
   flow: FlowPlayback;
   film: FilmPlayback;
@@ -86,6 +93,60 @@ export interface SessionPorts {
 
 const FILM_STEPS = 6;
 const DEFAULT_FLOW_STEPS = 5;
+const PROGRESS_TIERS: readonly LadderTier[] = ["beginner", "explorer", "field-ready", "master"];
+
+export const QUIZ_MISS_HINT = "Not this one. Look back at the lesson clue, then continue.";
+export const CORRUPT_PROGRESS_MESSAGE = "Saved progress could not be read. This topic starts fresh.";
+
+export function isPrimaryQuizClick(detail: number): boolean {
+  return detail <= 1;
+}
+
+/** Arrow keys from a slider or field belong to that control. */
+export function lessonKeysMove(target: EventTarget | null): boolean {
+  if (!target || typeof target !== "object") return true;
+  const tag = "tagName" in target && typeof target.tagName === "string" ? target.tagName.toUpperCase() : "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return false;
+  if ("isContentEditable" in target && target.isContentEditable === true) return false;
+  return true;
+}
+
+export function parseTopicProgress(value: unknown): TopicProgress | null {
+  if (!value || typeof value !== "object") return null;
+  const row = value as Record<string, unknown>;
+  if (typeof row.lessonDone !== "boolean" || typeof row.practiceDone !== "boolean") return null;
+  if (!row.tierBest || typeof row.tierBest !== "object" || Array.isArray(row.tierBest)) return null;
+  if (typeof row.streak !== "number" || !Number.isFinite(row.streak)) return null;
+  if (row.streakTier !== null && (typeof row.streakTier !== "string" || !PROGRESS_TIERS.includes(row.streakTier as LadderTier))) return null;
+  if (!Array.isArray(row.earnedUnlocks) || row.earnedUnlocks.some((tier) => typeof tier !== "string" || !PROGRESS_TIERS.includes(tier as LadderTier))) return null;
+  if (typeof row.revisitStep !== "number" || !Number.isFinite(row.revisitStep)) return null;
+  if (row.revisitDueAt !== null && (typeof row.revisitDueAt !== "number" || !Number.isFinite(row.revisitDueAt))) return null;
+  const tierBest: Partial<Record<LadderTier, number>> = {};
+  for (const [key, score] of Object.entries(row.tierBest as Record<string, unknown>)) {
+    if (!PROGRESS_TIERS.includes(key as LadderTier)) return null;
+    if (typeof score !== "number" || !Number.isFinite(score)) return null;
+    tierBest[key as LadderTier] = score;
+  }
+  return {
+    lessonDone: row.lessonDone,
+    practiceDone: row.practiceDone,
+    tierBest,
+    streak: row.streak,
+    streakTier: (row.streakTier as LadderTier | null) ?? null,
+    earnedUnlocks: [...(row.earnedUnlocks as LadderTier[])],
+    revisitStep: row.revisitStep,
+    revisitDueAt: row.revisitDueAt,
+  };
+}
+
+/** First tier that is unlocked and not yet mastered. */
+export function firstUnmasteredTier(progress: TopicProgress): LadderTier {
+  const mastered = highestMasteredTier(progress);
+  if (!mastered) return "beginner";
+  const next = TIER_ORDER[TIER_ORDER.indexOf(mastered) + 1];
+  if (next && tierUnlocked(progress, next)) return next;
+  return mastered;
+}
 
 export function memoryProgressPort(): ProgressPort {
   const store = new Map<string, TopicProgress>();
@@ -115,8 +176,19 @@ export function stationMastered(progress: readonly TopicProgress[]): boolean {
   return progress.length === RANGE_TOPIC_COUNT && progress.every((row) => highestMasteredTier(row) === "master");
 }
 
-function loadAll(port: ProgressPort): TopicProgress[] {
-  return RANGE_TOPIC_IDS.map((id) => port.load(id) ?? emptyProgress());
+function loadAll(port: ProgressPort): { progress: TopicProgress[]; corrupt: boolean } {
+  let corrupt = false;
+  const progress = RANGE_TOPIC_IDS.map((id) => {
+    const raw: unknown = port.load(id);
+    if (raw == null) return emptyProgress();
+    const parsed = parseTopicProgress(raw);
+    if (!parsed) {
+      corrupt = true;
+      return emptyProgress();
+    }
+    return parsed;
+  });
+  return { progress, corrupt };
 }
 
 function persist(port: ProgressPort, progress: readonly TopicProgress[]): void {
@@ -124,24 +196,25 @@ function persist(port: ProgressPort, progress: readonly TopicProgress[]): void {
 }
 
 export function createSession(ports: SessionPorts, reducedMotion = false, flowSteps = DEFAULT_FLOW_STEPS): RangeSession {
-  const progress = loadAll(ports.progress);
+  const loaded = loadAll(ports.progress);
   const name = ports.readCertificateName?.() ?? "";
   return {
-    phase: stationMastered(progress) ? "certificate" : "map",
+    phase: stationMastered(loaded.progress) ? "certificate" : "map",
     topicIndex: 0,
-    progress,
+    progress: loaded.progress,
     quizTier: "beginner",
     quizCorrect: 0,
     quizAnswered: 0,
     quizRetry: false,
+    quizHold: false,
     practiceTried: false,
     flow: { step: 0, stepCount: flowSteps, playing: false },
-    film: { step: 0, stepCount: FILM_STEPS, playing: false, pause: null, skippedOnce: false },
+    film: { step: 0, stepCount: FILM_STEPS, playing: false, pause: null, skippedOnce: false, captionsOn: true, transcriptOpen: false, rate: 1, mediaUrl: null, mediaRequested: false },
     narration: emptyNarration(),
     audioOwner: "none",
     reducedMotion,
     certificateName: name,
-    feedback: null,
+    feedback: loaded.corrupt ? CORRUPT_PROGRESS_MESSAGE : null,
   };
 }
 
@@ -153,14 +226,16 @@ function withTopic(session: RangeSession, index: number, progress: TopicProgress
 
 export function openTopic(session: RangeSession, index: number): RangeSession {
   if (!topicUnlocked(session.progress, index)) return session;
+  const row = session.progress[index] ?? emptyProgress();
   return {
     ...session,
     phase: "checklist",
     topicIndex: index,
-    quizTier: "beginner",
+    quizTier: firstUnmasteredTier(row),
     quizCorrect: 0,
     quizAnswered: 0,
     quizRetry: false,
+    quizHold: false,
     practiceTried: false,
     feedback: null,
     film: { ...session.film, step: 0, playing: false, pause: null, skippedOnce: false },
@@ -255,7 +330,7 @@ export function finishPractice(session: RangeSession, ports: SessionPorts): Rang
   const progress = completePractice(session.progress[id]!);
   const next = withTopic({ ...session, practiceTried: true }, id, progress);
   persist(ports.progress, next.progress);
-  return { ...next, phase: "quiz", quizTier: "beginner", quizCorrect: 0, quizAnswered: 0, quizRetry: false, feedback: null };
+  return { ...next, phase: "quiz", quizTier: firstUnmasteredTier(next.progress[id] ?? emptyProgress()), quizCorrect: 0, quizAnswered: 0, quizRetry: false, quizHold: false, feedback: null };
 }
 
 export function answerPractice(session: RangeSession): RangeSession {
@@ -263,34 +338,46 @@ export function answerPractice(session: RangeSession): RangeSession {
   return { ...session, practiceTried: true, feedback: "Practice stays off the score." };
 }
 
-export function answerQuiz(session: RangeSession, ports: SessionPorts, correct: boolean, feedback: string): RangeSession {
-  if (session.phase !== "quiz") return session;
-  const row = session.progress[session.topicIndex]!;
-  if (!tierUnlocked(row, session.quizTier)) return session;
-  if (!correct && !session.quizRetry) {
-    return { ...session, quizRetry: true, feedback };
-  }
-  const progress = recordAnswer(row, session.quizTier, correct);
-  let next = withTopic(session, session.topicIndex, progress);
-  const quizAnswered = session.quizAnswered + 1;
-  const quizCorrect = session.quizCorrect + (correct ? 1 : 0);
+function settleQuiz(session: RangeSession, ports: SessionPorts): RangeSession {
   const need = QUIZ_PER_TIER[session.quizTier];
-  next = { ...next, quizAnswered, quizCorrect, quizRetry: false, feedback };
-  if (quizAnswered < need) {
+  let next: RangeSession = { ...session, quizHold: false, feedback: null };
+  if (next.quizAnswered < need) {
     persist(ports.progress, next.progress);
     return next;
   }
-  const fraction = quizCorrect / need;
-  const scored = recordTierScore(next.progress[session.topicIndex]!, session.quizTier, fraction);
-  next = withTopic(next, session.topicIndex, scored);
+  const fraction = next.quizCorrect / need;
+  const scored = recordTierScore(next.progress[next.topicIndex]!, next.quizTier, fraction);
+  next = withTopic(next, next.topicIndex, scored);
   persist(ports.progress, next.progress);
-  const tierIndex = TIER_ORDER.indexOf(session.quizTier);
+  const tierIndex = TIER_ORDER.indexOf(next.quizTier);
   const upcoming = TIER_ORDER[tierIndex + 1];
-  if (upcoming && tierUnlocked(next.progress[session.topicIndex]!, upcoming)) {
-    return { ...next, quizTier: upcoming, quizCorrect: 0, quizAnswered: 0, quizRetry: false };
+  if (upcoming && tierUnlocked(next.progress[next.topicIndex]!, upcoming)) {
+    return { ...next, quizTier: upcoming, quizCorrect: 0, quizAnswered: 0, quizRetry: false, quizHold: false };
   }
   if (stationMastered(next.progress)) return { ...next, phase: "certificate" };
   return { ...next, phase: "map" };
+}
+
+export function answerQuiz(session: RangeSession, ports: SessionPorts, correct: boolean, _feedback: string): RangeSession {
+  if (session.phase !== "quiz" || session.quizHold) return session;
+  const row = session.progress[session.topicIndex]!;
+  if (!tierUnlocked(row, session.quizTier)) return session;
+  const progress = recordAnswer(row, session.quizTier, correct);
+  const next = withTopic(session, session.topicIndex, progress);
+  if (!correct) {
+    const held = { ...next, quizRetry: true, quizHold: true, feedback: QUIZ_MISS_HINT };
+    persist(ports.progress, held.progress);
+    return held;
+  }
+  const quizAnswered = session.quizAnswered + 1;
+  const quizCorrect = session.quizCorrect + 1;
+  return settleQuiz({ ...next, quizAnswered, quizCorrect, quizRetry: false }, ports);
+}
+
+/** Leave the hint. The miss is already on the score. */
+export function continueAfterMiss(session: RangeSession, ports: SessionPorts): RangeSession {
+  if (session.phase !== "quiz" || !session.quizHold) return session;
+  return settleQuiz({ ...session, quizAnswered: session.quizAnswered + 1, quizHold: false }, ports);
 }
 
 export function flowStep(session: RangeSession, step: number): RangeSession {
@@ -324,6 +411,58 @@ export function advanceFlow(session: RangeSession): RangeSession {
 
 export function replayFlow(session: RangeSession): RangeSession {
   return { ...session, flow: { ...session.flow, step: 0, playing: false } };
+}
+
+export function applyReducedMotion(session: RangeSession, reducedMotion: boolean): RangeSession {
+  if (!reducedMotion) {
+    if (session.reducedMotion === false) return session;
+    return { ...session, reducedMotion: false };
+  }
+  if (session.reducedMotion && !session.flow.playing && !session.film.playing) return session;
+  return {
+    ...session,
+    reducedMotion: true,
+    flow: { ...session.flow, playing: false },
+    film: { ...session.film, playing: false },
+  };
+}
+
+export function advanceFilm(session: RangeSession): RangeSession {
+  if (!session.film.playing || session.reducedMotion || session.film.pause) {
+    if (session.reducedMotion && session.film.playing) return { ...session, film: { ...session.film, playing: false } };
+    return session;
+  }
+  if (session.film.step >= session.film.stepCount - 1) {
+    return { ...session, film: { ...session.film, playing: false } };
+  }
+  const step = session.film.step + 1;
+  const pause = step === 2 ? "predict" : step === 4 ? "identify" : null;
+  return { ...session, film: { ...session.film, step, pause, playing: pause ? false : true } };
+}
+
+/** Pause choices are unscored. A tap moves the storyboard on. */
+export function chooseFilmPause(session: RangeSession, _choice: string): RangeSession {
+  if (session.phase !== "film" || !session.film.pause) return session;
+  const step = Math.min(session.film.stepCount - 1, session.film.step + 1);
+  const pause = step === 2 ? "predict" : step === 4 ? "identify" : null;
+  return { ...session, film: { ...session.film, step, pause, playing: pause ? false : true } };
+}
+
+export function toggleFilmCaptions(session: RangeSession): RangeSession {
+  return { ...session, film: { ...session.film, captionsOn: !session.film.captionsOn } };
+}
+
+export function toggleFilmTranscript(session: RangeSession): RangeSession {
+  return { ...session, film: { ...session.film, transcriptOpen: !session.film.transcriptOpen } };
+}
+
+export function setFilmRate(session: RangeSession, rate: number): RangeSession {
+  if (!NARRATION_RATES.includes(rate as (typeof NARRATION_RATES)[number])) return session;
+  return { ...session, film: { ...session.film, rate } };
+}
+
+export function attachFilmMedia(session: RangeSession, url: string | null): RangeSession {
+  return { ...session, film: { ...session.film, mediaUrl: url, mediaRequested: true } };
 }
 
 export function startNarration(session: RangeSession): RangeSession {

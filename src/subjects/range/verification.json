@@ -1,7 +1,7 @@
 {
   "seat": "range seat",
   "waiver": "Owner beta waiver dated 2026-12-27. Human signature fields stay empty. educatorVerdict stays UNVERIFIED. This file is not player-facing.",
-  "aggregateContentHash": "10640c03acea2821f361c04a43772181a562255b6c90727f9096bff6e9cd08ad",
+  "aggregateContentHash": "8db32fda3170a1d377738e17b5a7c2d7a3e83a85e6e651ba4d7b26cf24aad0f8",
   "canonicalization": "sha256 of JSON.stringify with recursively sorted keys, no extra whitespace, contentHash omitted from each record. Lesson hashes use the same canonical JSON. Aggregate hashes the sorted lesson and record id/hash lists.",
   "lessonHashes": [
     {
@@ -829,5 +829,84 @@
     }
   ],
   "films": "owed",
-  "narrationAudio": "fallback until a local recording is added"
+  "narrationAudio": "fallback until a local recording is added",
+  "lessons": [
+    {
+      "id": "range-lesson-rangeland-basics",
+      "contentHash": "b307e4e53a70d00187b69d2ddc5d02c83f0686b65b8003ab59964aba7ecfe607",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24779"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range-lesson-plant-identification",
+      "contentHash": "e6b8fa201608f4d79fbf2dd81963b89f06ec9fc20f593160695f94bef81b7724",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: grass",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24498"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range-lesson-ecological-sites",
+      "contentHash": "a737f581dea61e79e794980345066b6d15f3c70ea10aa302543052e246431db4",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rangeland health",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24780"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range-lesson-grazing-and-recovery",
+      "contentHash": "cf50b963dfb07fcceec87212a6fcfdb0283bb20cec767d14c7d7a023c1328c2c",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: rest",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24799"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range-lesson-stocking-and-measurement",
+      "contentHash": "bf5a8c50ea82e2073c57a01fe91f9e5f1fb9fd5db4aa869c7aece2c4832f50ad",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary of terms used in range management",
+        "url": "https://rangelandsgateway.org/glossary"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range-lesson-invasives-and-succession",
+      "contentHash": "0c6b5555f7425c33e39e97620a772913d7070329fd104cc6d92c287368944991",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Glossary: introduced species",
+        "url": "https://rangelandsgateway.org/taxonomy/term/24591"
+      },
+      "note": "Background check against the cited primary page."
+    },
+    {
+      "id": "range-lesson-adaptive-stewardship",
+      "contentHash": "ecd921ce141876e3f042979e6359b7bc3af946379637737c58f1f6d268c7d1a5",
+      "tag": "[Moderate 1/1]",
+      "source": {
+        "agency": "Society for Range Management",
+        "title": "Riparian health: hydrologic function and soil stability",
+        "url": "https://rangelandsgateway.org/topics/rangeland-ecology/riparian-areas/riparian-health"
+      },
+      "note": "Background check against the cited primary page."
+    }
+  ]
 }

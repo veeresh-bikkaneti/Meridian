@@ -213,6 +213,8 @@ export interface SpeechRequest {
   text: string;
   rate: number;
   voiceName: string | null;
+  /** Character index to start at so resume and seek do not replay earlier words. */
+  charOffset: number;
 }
 
 export interface SpeechHandle {
@@ -233,6 +235,10 @@ export interface SpeechPort {
     onEnd?: () => void;
     onError?: () => void;
   }): SpeechHandle;
+  /** Keep the utterance and its spoken offset. */
+  pause(): void;
+  /** Continue the paused utterance from that offset. */
+  resume(): void;
   cancel(): void;
 }
 
@@ -242,3 +248,133 @@ export interface NarrationLoadPort {
 }
 
 export const NO_LOCAL_VOICE_MESSAGE = "A local US voice is not available on this device. You can still read the lesson.";
+
+export interface SpeechCue {
+  text: string;
+  rate: number;
+  voiceName: string | null;
+  charOffset: number;
+}
+
+/** Spoken position for one paragraph. `live` moves with boundaries; `anchor` is where this utterance began. */
+export interface SpeechEngine {
+  mode: "idle" | "speaking" | "paused";
+  blockIndex: number;
+  anchor: number;
+  live: number;
+  rate: number;
+  anchorTime: number;
+  /** False after a seek while paused: the next play must speak, not resume a dead utterance. */
+  utterance: boolean;
+}
+
+export function emptySpeechEngine(): SpeechEngine {
+  return { mode: "idle", blockIndex: 0, anchor: 0, live: 0, rate: 1, anchorTime: 0, utterance: false };
+}
+
+/** Character where `time` falls inside the visible paragraph. */
+export function charOffsetAt(block: NarrationBlock, time: number): number {
+  const words = block.words;
+  if (words.length === 0 || !Number.isFinite(time)) return 0;
+  let cursor = 0;
+  const text = block.text;
+  for (let i = 0; i < words.length; i += 1) {
+    const word = words[i]!;
+    const at = text.indexOf(word.text, cursor);
+    const start = at < 0 ? cursor : at;
+    if (time < word.end) return start;
+    cursor = start + word.text.length;
+    while (cursor < text.length && text[cursor] === " ") cursor += 1;
+  }
+  return text.length;
+}
+
+export function noteSpeechBoundary(engine: SpeechEngine, charIndex: number): SpeechEngine {
+  if (engine.mode !== "speaking" || !Number.isFinite(charIndex) || charIndex < 0) return engine;
+  return { ...engine, live: charIndex };
+}
+
+export type SpeechAct = "none" | "speak" | "pause" | "resume" | "cancel";
+
+const TIME_SLACK = 0.001;
+
+/**
+ * Decide the next speech-port call from the player clock.
+ * Pause and resume keep the utterance. Seek and speed start at the spoken character.
+ */
+export function planSpeech(
+  engine: SpeechEngine,
+  phase: NarrationPhase,
+  blockIndex: number,
+  block: NarrationBlock | undefined,
+  time: number,
+  rate: number,
+  voiceName: string | null,
+): { engine: SpeechEngine; act: SpeechAct; cue: SpeechCue | null } {
+  if (!block) {
+    return { engine: emptySpeechEngine(), act: engine.mode === "idle" ? "none" : "cancel", cue: null };
+  }
+  const fromTime = charOffsetAt(block, time);
+  const timeMoved = Math.abs(time - engine.anchorTime) > TIME_SLACK;
+  const blockMoved = engine.mode === "idle" || engine.blockIndex !== blockIndex;
+  const rateMoved = engine.mode !== "idle" && engine.rate !== rate;
+  const startAt = !timeMoved && !blockMoved ? engine.live : fromTime;
+  const cue = (offset: number): SpeechCue => ({ text: block.text, rate, voiceName, charOffset: offset });
+  if (phase !== "playing") {
+    if (engine.mode === "speaking" && !timeMoved && !blockMoved && !rateMoved) {
+      return { engine: { ...engine, mode: "paused" }, act: "pause", cue: cue(engine.live) };
+    }
+    if (timeMoved || blockMoved || rateMoved) {
+      return {
+        engine: {
+          mode: engine.mode === "idle" ? "idle" : "paused",
+          blockIndex,
+          anchor: fromTime,
+          live: fromTime,
+          rate,
+          anchorTime: time,
+          utterance: false,
+        },
+        act: engine.mode === "speaking" ? "pause" : "none",
+        cue: cue(fromTime),
+      };
+    }
+    return { engine, act: "none", cue: cue(engine.live) };
+  }
+  const same = !timeMoved && !blockMoved && !rateMoved;
+  if (engine.mode === "paused" && same && engine.utterance) {
+    return { engine: { ...engine, mode: "speaking" }, act: "resume", cue: cue(engine.live) };
+  }
+  if (engine.mode === "speaking" && same) {
+    return { engine, act: "none", cue: cue(engine.live) };
+  }
+  return {
+    engine: { mode: "speaking", blockIndex, anchor: startAt, live: startAt, rate, anchorTime: time, utterance: true },
+    act: "speak",
+    cue: cue(startAt),
+  };
+}
+
+export function driveSpeech(
+  port: SpeechPort,
+  engine: SpeechEngine,
+  player: NarrationPlayer,
+  block: NarrationBlock | undefined,
+  voiceName: string | null,
+  handlers: {
+    onStart?: () => void;
+    onBoundary?: (charIndex: number) => void;
+    onEnd?: () => void;
+    onError?: () => void;
+  },
+): SpeechEngine {
+  const planned = planSpeech(engine, player.phase, player.blockIndex, block, player.time, player.rate, voiceName);
+  if (planned.act === "pause") port.pause();
+  else if (planned.act === "resume") port.resume();
+  else if (planned.act === "cancel") port.cancel();
+  else if (planned.act === "speak" && planned.cue) {
+    port.cancel();
+    port.speak(planned.cue, handlers);
+  }
+  return planned.engine;
+}

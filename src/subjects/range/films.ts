@@ -195,3 +195,60 @@ function stamp(totalSeconds: number): string {
   const seconds = totalSeconds % 60;
   return `00:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.000`;
 }
+
+/** Same-origin motion path. The file may still be owed; nothing is fetched here. */
+export function sameOriginFilmPath(slug: string): string {
+  return `/media/range/${slug}.mp4`;
+}
+
+/** Ask for media only after play, and only once. */
+export function filmLoadRequest(playing: boolean, requested: boolean, slug: string): string | null {
+  if (!playing || requested) return null;
+  return sameOriginFilmPath(slug);
+}
+
+export interface FilmMediaPort {
+  load(path: string): Promise<string | null>;
+}
+
+export interface FilmHookState {
+  step: number;
+  playing: boolean;
+  pause: "predict" | "identify" | null;
+  captionsOn: boolean;
+  transcriptOpen: boolean;
+  rate: number;
+  mediaUrl: string | null;
+  mediaRequested: boolean;
+}
+
+export interface FilmHookModel {
+  caption: string;
+  vtt: string;
+  transcript: string;
+  rate: number;
+  mediaUrl: string | null;
+  request: string | null;
+  frames: readonly string[];
+  choices: readonly string[];
+  prompt: string;
+  reducedStill: boolean;
+}
+
+/** What the film screen shows: captions, transcript, speed, storyboard, lazy media. */
+export function filmHookModel(film: RangeFilmScript, state: FilmHookState, reduced: boolean): FilmHookModel {
+  const step = Math.min(film.cues.length - 1, Math.max(0, state.step));
+  const pause = state.pause ? film.pauses[state.pause === "predict" ? 0 : 1] : null;
+  return {
+    caption: state.captionsOn ? film.cues[step]?.caption ?? "" : "",
+    vtt: state.captionsOn ? filmWebVtt(film) : "",
+    transcript: state.transcriptOpen ? film.transcript : "",
+    rate: state.rate,
+    mediaUrl: state.mediaUrl,
+    request: filmLoadRequest(state.playing, state.mediaRequested, film.slug),
+    frames: film.cues.slice(0, step + 1).map((cue) => cue.caption),
+    choices: pause?.choices ?? [],
+    prompt: pause?.prompt ?? "",
+    reducedStill: reduced,
+  };
+}

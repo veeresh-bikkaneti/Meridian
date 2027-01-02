@@ -47,6 +47,11 @@
 .range-token { font-size: 28px; display: inline-block; transition: transform 200ms ease-out; }
 .range-track { margin: 8px 0; min-height: 36px; }
 .range-app.range-reduced .range-token { transition: none; }
+.range-scene { width: 100%; height: auto; display: block; }
+.range-walker { transition: transform 200ms ease-out; }
+.range-flow-still .range-walker { transition: none; }
+.range-frames { margin: 8px 0 8px 1.2em; }
+.range-vtt { white-space: pre-wrap; font-size: 0.85rem; background: #fff3bf; border-radius: 12px; padding: 8px; }
 .range-live { min-height: 1.4em; }
 .range-note { font-size: 0.95rem; }
 @media (prefers-reduced-motion: reduce) {

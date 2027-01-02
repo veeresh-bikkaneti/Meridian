@@ -249,15 +249,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "You visit a pasture that was never plowed. Native grasses and shrubs still dominate, and people manage it as a natural ecosystem. Which label fits?",
+      "prompt": "A pasture was never plowed. Grasses cover most of it, shrubs a smaller share, and the manager treats it as a natural ecosystem. The next field is plowed and planted to wheat every year. Which label fits the unplowed pasture?",
       "choices": [
-        "A tomato greenhouse",
-        "A paved street",
-        "Rangeland",
-        "Open ocean"
+        "A yearly crop, because people make decisions on both fields",
+        "Only shrubland, because any shrub blocks the rangeland label",
+        "Rangeland, because native plants are managed as a natural ecosystem",
+        "Only grassland, because a few shrubs cancel the grasses"
       ],
-      "correct": "Rangeland",
-      "derivation": "Native grasses and shrubs managed as a natural ecosystem are the rangeland pattern from the lesson."
+      "correct": "Rangeland, because native plants are managed as a natural ecosystem",
+      "derivation": "Rangeland keeps native grasses, forbs, or shrubs and is managed as a natural ecosystem. A field plowed and planted every year is a different kind of land."
     },
     "topicId": "range:rangeland-basics",
     "tier": "field-ready",
@@ -274,7 +274,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "5d1b76225f71e688867ac3ef185dd8cb941b675ee703c94eef58c411cc1a6c7f"
+    "contentHash": "54262e1278441bcf868f6b7afa44d6e1bcdbadd6afdd7b9d464a46dfb5d1aa8f"
   },
   {
     "id": "range:rangeland-basics:08",
@@ -286,15 +286,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A plan watches only how fat the cattle look and never looks at the plants or the soil. What is missing?",
+      "prompt": "A dry year leaves the grass shorter, and the herd stays the same size. The plan records cattle weight and skips the plants and the soil. Which missing link should the plan add?",
       "choices": [
-        "Nothing, cattle are the only part of a rangeland",
-        "A second parking lot",
-        "A greenhouse heater",
-        "The links among animals, plants, soil, and weather"
+        "A second weighing of the same cattle and nothing else",
+        "The plants, the soil cover, and the weather, together with the herd",
+        "A note that animals are the only part of a prairie",
+        "A decision to ignore the shorter grass"
       ],
-      "correct": "The links among animals, plants, soil, and weather",
-      "derivation": "Animals are one part. Plants, soil, and climate still have to be in the picture."
+      "correct": "The plants, the soil cover, and the weather, together with the herd",
+      "derivation": "Animals are one link. Plants, soil, and weather still belong in the same picture."
     },
     "topicId": "range:rangeland-basics",
     "tier": "field-ready",
@@ -311,7 +311,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "ff2b98fd2c61d9889a05b99d3d8612e02dadf72431ffcce6841976a236ca5e6d"
+    "contentHash": "1e6f49f82339fe2fd30ad77ad1e94809f85b1ab0c9b9c023afeaff058165abc1"
   },
   {
     "id": "range:rangeland-basics:09",
@@ -323,15 +323,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A manager wants more animals this season but also wants grass again next year. Which choice fits the lesson?",
+      "prompt": "The manager wants more animals this season and also wants grass left for next spring. Which plan weighs both wants?",
       "choices": [
-        "Remove every plant so the soil is bare",
-        "Leave enough plants so the land can feed animals again later",
-        "Ignore next year because weather never changes",
-        "Pave the prairie to save time"
+        "Graze the last of the plants now and start next spring from bare soil",
+        "Leave enough plants standing so the land can feed animals again later",
+        "Add animals until no grass remains, then hope the weather repairs it",
+        "Mow the leftover grass so it cannot be grazed later"
       ],
-      "correct": "Leave enough plants so the land can feed animals again later",
-      "derivation": "Plants, animals, and the next season are connected. Leaving plants standing is part of that link."
+      "correct": "Leave enough plants standing so the land can feed animals again later",
+      "derivation": "This season's animals and next season's plants are linked. Leaving plants standing is the trade that keeps both."
     },
     "topicId": "range:rangeland-basics",
     "tier": "master",
@@ -348,7 +348,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "d4bd633fcbd421466ea4c55ec079c8dcd3bd3ef9d2a7bc35fa235869fe0d0d76"
+    "contentHash": "9994d0d55f35a904292ff6eadb34e47cdb0a362ad75ec58676bc85c4746841ab"
   },
   {
     "id": "range:rangeland-basics:10",
@@ -360,15 +360,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A grassland and a shrubland sit side by side. Both keep native plants and are managed as natural ecosystems. What can both be?",
+      "prompt": "Hill A is mostly grasses. Hill B is mostly shrubs. Neither hill is plowed, and both are managed as natural ecosystems. Which label can both hills share?",
       "choices": [
-        "Greenhouses",
-        "Oceans",
-        "Rangeland",
-        "Paved lots"
+        "Yearly cropland, because both hills grow plants",
+        "Shrubland only, because a grassland cannot be rangeland",
+        "Rangeland, because each one keeps native plants as a natural ecosystem",
+        "Grassland only, because a shrubland cannot be rangeland"
       ],
-      "correct": "Rangeland",
-      "derivation": "Rangeland includes natural grasslands and shrublands when they are managed as natural ecosystems."
+      "correct": "Rangeland, because each one keeps native plants as a natural ecosystem",
+      "derivation": "A grassland and a shrubland can both be rangeland when native plants are managed as a natural ecosystem."
     },
     "topicId": "range:rangeland-basics",
     "tier": "master",
@@ -385,7 +385,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "7e3a09571a226884038443415895e836aa6fdeed3e491bdb2b9b4cbc4761bf4a"
+    "contentHash": "d4e74d0699dbe9a2f28078ba6669550e5d0e7fda277b96fb13f915db143dd1be"
   },
   {
     "id": "range:plant-identification:01",
@@ -619,15 +619,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "On a walk you see long narrow leaves, no wood, and a jointed stem. Which group do you use?",
+      "prompt": "You compare two plants. One has long narrow leaves and no wood. The other has a wide flat leaf. Which label fits the narrow-leaved plant?",
       "choices": [
-        "Shrub",
-        "Forb",
-        "Grass",
-        "Fish"
+        "Forb, because every green leaf is a forb",
+        "Shrub, because a narrow leaf means the stem is wood",
+        "Grass, because the leaf is long and narrow and there is no wood",
+        "Forb, because a wide leaf and a narrow leaf are the same shape"
       ],
-      "correct": "Grass",
-      "derivation": "Long narrow leaves and no wood match the grass lesson, not the shrub or the forb."
+      "correct": "Grass, because the leaf is long and narrow and there is no wood",
+      "derivation": "A grass usually has a long narrow leaf and is not woody. A wide leaf points to a forb."
     },
     "topicId": "range:plant-identification",
     "tier": "field-ready",
@@ -644,7 +644,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "1546190231e7d41ab83a894fdb71c0e28c6e375d32ec40bff541e7a59bb1a60c"
+    "contentHash": "a8b3e6c5404c2c69035b218112c48eeefccfdf6323ed45248a53db87559cf1ad"
   },
   {
     "id": "range:plant-identification:08",
@@ -656,15 +656,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A plant has hard stems that last through winter and several shoots from the base. It stays well under tree height. Which group fits?",
+      "prompt": "One plant is knee high with several woody stems from one base. The plant beside it has a soft green stem and no wood. Which label fits the woody plant?",
       "choices": [
-        "Grass",
-        "Forb",
-        "Puddle",
-        "Shrub"
+        "Shrub, because several woody stems share one low base",
+        "Grass, because any short plant is a grass",
+        "Forb, because a brown stem means a broad leaf",
+        "Grass, because wood and a narrow leaf are the same clue"
       ],
-      "correct": "Shrub",
-      "derivation": "Woody stems and several basal shoots are the shrub marks from the lesson."
+      "correct": "Shrub, because several woody stems share one low base",
+      "derivation": "A shrub is a woody plant with several stems, shorter than a tree. A soft green stem is not that clue."
     },
     "topicId": "range:plant-identification",
     "tier": "field-ready",
@@ -681,7 +681,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "949a7e920ad6048cada63ce1a204ae2eb76c085734312032501370e7e424ff75"
+    "contentHash": "89dce7a633c8ba187dc9047c1c6ded31443b706b0ef9a40d7c924cec30252555"
   },
   {
     "id": "range:plant-identification:09",
@@ -693,15 +693,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "You need a native grass for a prairie planting. One choice is very tall with a three-part seed head. The other is a broad-leaved flower. Which one is big bluestem?",
+      "prompt": "A planting needs the tall native grass. One plant is waist high and grows as a bunch. Another is much taller and its seed head splits three ways. A third has one wide leaf and a flower. Which plant is big bluestem?",
       "choices": [
-        "The broad-leaved flower",
-        "The tall grass with the three-part seed head",
-        "A sheet of metal",
-        "A fish"
+        "The wide-leaved plant with one flower",
+        "The waist-high bunch",
+        "The much taller plant whose seed head has three parts",
+        "The wide leaf counted together with the bunch"
       ],
-      "correct": "The tall grass with the three-part seed head",
-      "derivation": "Big bluestem is the tall native grass with the three-part seed head, not a forb."
+      "correct": "The much taller plant whose seed head has three parts",
+      "derivation": "Big bluestem is the tall native grass with the three-part seed head. The bunch form is little bluestem, and the wide leaf is a forb."
     },
     "topicId": "range:plant-identification",
     "tier": "master",
@@ -718,7 +718,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "d3f42c7090374901a9075dda82eb282f26afbbc0e72637ef5f968ea8140d6096"
+    "contentHash": "c7fa00aa8bf049baa02620f060db4f8f6465ba1e1e3a51263ea1fe713881facf"
   },
   {
     "id": "range:plant-identification:10",
@@ -730,15 +730,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A planting mixes a waist-high bunchgrass with a much taller three-part grass. You want the bunch form that the lesson calls little bluestem. Which do you mark?",
+      "prompt": "The mix has a waist-high bunchgrass and a taller grass whose seed head splits three ways. You need the bunch form the lesson calls little bluestem. Which plant do you mark?",
       "choices": [
-        "The much taller three-part grass",
-        "A woody shrub",
         "The waist-high bunchgrass",
-        "A broad leaf with no bunch"
+        "The taller three-part grass",
+        "Both grasses, because height does not separate them",
+        "The taller one, because three parts mean a bunch"
       ],
       "correct": "The waist-high bunchgrass",
-      "derivation": "Little bluestem is the bunchgrass. Big bluestem is the taller three-part one. The lesson taught both shapes."
+      "derivation": "Little bluestem is the bunchgrass. Big bluestem is the taller three-part grass."
     },
     "topicId": "range:plant-identification",
     "tier": "master",
@@ -755,7 +755,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "546d42172e16dd1f8ad16d994d50d0c1fd699020b7972281cb8a7dbc6807d8d5"
+    "contentHash": "7ddd2d6d047bf8f8bb27cdfe63474b14a4ed813f39744884be720ea27829d552"
   },
   {
     "id": "range:ecological-sites:01",
@@ -989,15 +989,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "You step a line across a pasture and note bare soil at many steps, then again after a wet month. What are you checking?",
+      "prompt": "Along one line you count bare soil at many steps, then you repeat the count after a wet month. Which clue are the two counts comparing?",
       "choices": [
-        "The brand of a boot",
-        "The name of a cloud only",
-        "Plant cover, as a clue to the site",
-        "A greenhouse thermostat"
+        "How much of the ground the plants hide",
+        "The color of the boots that walked the line",
+        "Only the name of the nearest cloud",
+        "Whether the gate latch is new"
       ],
-      "correct": "Plant cover, as a clue to the site",
-      "derivation": "Repeating a look at bare ground tells you about cover. Cover is part of how the site is doing."
+      "correct": "How much of the ground the plants hide",
+      "derivation": "Plant cover is how much of the ground the plants hide. Repeating the line compares that cover, not gear or the sky."
     },
     "topicId": "range:ecological-sites",
     "tier": "field-ready",
@@ -1014,7 +1014,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "94fdd5cc98d7d8cb655ae19396056aa8729336e145e0e68fee941ac932e17a04"
+    "contentHash": "797a5edcc39842003391c2ce419016fe161c4e3c4f004df2ffdbe501f359a07b"
   },
   {
     "id": "range:ecological-sites:08",
@@ -1026,15 +1026,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "After a hard rain, one site with thick cover has little washing, and a bare site has tiny rills. What should you conclude?",
+      "prompt": "After one hard rain, compare a site with thick cover and little washing to a bare site with tiny rills. What should you conclude?",
       "choices": [
-        "Every prairie sheds water the same way",
-        "Rain never reaches the soil",
-        "Rills mean the site has no soil",
-        "Cover and site change how water moves, and there is no single number for every prairie"
+        "Both sites shed water in exactly the same way",
+        "Rain never reaches soil that has plants on it",
+        "Rills mean the bare site has no soil left to manage",
+        "Cover and site change how the rain moves, and the bare site lost more soil"
       ],
-      "correct": "Cover and site change how water moves, and there is no single number for every prairie",
-      "derivation": "Sites differ. The lesson does not give one infiltration number for every acre."
+      "correct": "Cover and site change how the rain moves, and the bare site lost more soil",
+      "derivation": "Plant cover helps a site catch rain. A bare site can wash, so the two sites are not answering the storm the same way."
     },
     "topicId": "range:ecological-sites",
     "tier": "field-ready",
@@ -1051,7 +1051,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "9550ef7e4022b9ee8a04151c6829cf81973747c5ee065e81af76cff24597f340"
+    "contentHash": "b42c0c56e151fb276e89d6afe5ef58cab8d5420d95888c44f9a15766771d1c8f"
   },
   {
     "id": "range:ecological-sites:09",
@@ -1063,15 +1063,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A team wants both more grazing and a site that still holds its soil and its plants. Which statement fits?",
+      "prompt": "A team wants both more grazing and a site that still holds its soil and its plants. Which plan weighs those wants?",
       "choices": [
-        "Health means removing all plants",
-        "Health means soil, plants, and water still work, so the grazing plan has to leave that possible",
-        "Soil is outside the health idea",
-        "Water is never part of a rangeland"
+        "Remove the plants so the soil is easy to see",
+        "Keep soil, plants, and water working, and fit the grazing to that",
+        "Treat soil as outside the health of the site",
+        "Graze harder, because water is never part of health"
       ],
-      "correct": "Health means soil, plants, and water still work, so the grazing plan has to leave that possible",
-      "derivation": "The definition of rangeland health includes soil, vegetation, and water. A plan that ignores them is not a health plan."
+      "correct": "Keep soil, plants, and water working, and fit the grazing to that",
+      "derivation": "Rangeland health is soil, plants, and water still working. A grazing plan has to leave that possible."
     },
     "topicId": "range:ecological-sites",
     "tier": "master",
@@ -1088,7 +1088,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "eaaa0729ab931c541d698b4d4f4f83c4887de0699c8ff7a3b2d7a3edfb2dde95"
+    "contentHash": "1656caaa6dd43a418c2d35af0b1ad4dc1f654c8ee770d9a57a6af51e92aa1e61"
   },
   {
     "id": "range:ecological-sites:10",
@@ -1100,15 +1100,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A manager copies a stocking number from a different site without looking at this site's soil or plants. What is the risk?",
+      "prompt": "A manager copies a stocking number from a greener site and does not check this site's soil or plants. Which risk fits?",
       "choices": [
-        "Every site must share one number",
-        "Soil cannot change a plan",
-        "This ecological site may not match the place the number came from",
-        "Plants are the same on all land"
+        "No risk, because every site must share one stocking number",
+        "No risk, because soil cannot change a plan",
+        "This ecological site may not grow the same plants or answer management the same way",
+        "No risk, because plants are the same on all land"
       ],
-      "correct": "This ecological site may not match the place the number came from",
-      "derivation": "Ecological sites differ in what they can grow and how they respond. A borrowed number can miss this site."
+      "correct": "This ecological site may not grow the same plants or answer management the same way",
+      "derivation": "An ecological site has its own soil and its own plant potential. A number from another site can miss both."
     },
     "topicId": "range:ecological-sites",
     "tier": "master",
@@ -1125,7 +1125,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "fa033281304d9894fbd4533e9a927d0e9e44e00a5ed2eb2e70ca33ca7d338ff0"
+    "contentHash": "ccc43281ac8ef906d2844524a25bc5e59b77c65f4c46e52f6d935977a956b888"
   },
   {
     "id": "range:grazing-and-recovery:01",
@@ -1359,15 +1359,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "You watch a patch eaten short, with the herd still standing on it day after day and no rest planned. What is the field clue?",
+      "prompt": "A patch is eaten short and the herd is still standing on it day after day, with no rest planned. Which field clue is that?",
       "choices": [
-        "A full rest year",
-        "A paved road",
+        "A completed rest, because the animals are present",
+        "A rest rotation, because the patch is short",
         "Repeated grazing without a rest",
-        "A greenhouse"
+        "Recovery already finished, because the leaves are short"
       ],
       "correct": "Repeated grazing without a rest",
-      "derivation": "The lesson contrasts a move-and-rest pattern with staying on one patch. This visit shows the second pattern."
+      "derivation": "Grazing is animals eating the plants. Rest means a time with no grazing. Staying on a short patch is grazing without that rest."
     },
     "topicId": "range:grazing-and-recovery",
     "tier": "field-ready",
@@ -1384,7 +1384,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "1d1d554ca56297a82e1041197ddc61d5ed84902e17f0236c0e33bb91f7235fd9"
+    "contentHash": "54819337ab3cbea0a21ef890a1df6eecdd3903f578add7995270a391b06ccd16"
   },
   {
     "id": "range:grazing-and-recovery:08",
@@ -1396,15 +1396,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "Two paddocks were grazed the same week. One is rested in a wet spring. One is grazed again during a dry spell. Which caution fits?",
+      "prompt": "Two paddocks were grazed the same week. Compare the one rested in a wet spring with the one grazed again during a dry spell. Which caution fits?",
       "choices": [
-        "Every paddock recovers on the same day no matter the weather",
-        "Rain cannot affect grass",
-        "Rest always finishes overnight in a drought",
-        "Recovery depends on the rest and also on the season and the rain"
+        "Both paddocks recover on the same day no matter the weather",
+        "Rain cannot change how fast grass returns",
+        "Rest always finishes overnight, even in a dry spell",
+        "Recovery depends on the rest and also on the rain and the season"
       ],
-      "correct": "Recovery depends on the rest and also on the season and the rain",
-      "derivation": "The lesson says recovery is not guaranteed by the calendar alone. Season and rainfall still matter."
+      "correct": "Recovery depends on the rest and also on the rain and the season",
+      "derivation": "Moving the herd starts a rest. Leaves and roots still need rain and the season before the paddock has recovered."
     },
     "topicId": "range:grazing-and-recovery",
     "tier": "field-ready",
@@ -1421,7 +1421,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "f9fc58aced8f64e8c358467ff4154596431c18e55ae41741a0e11f16bbc506b2"
+    "contentHash": "21fe66d7da73866865f646d51a589e6224c2565c7a60c75671ed4f8f08c24963"
   },
   {
     "id": "range:grazing-and-recovery:09",
@@ -1433,15 +1433,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A plan wants forage next season, not only a short pasture today. Which tradeoff fits?",
+      "prompt": "The plan wants forage next season, not only a short pasture today. Which tradeoff fits?",
       "choices": [
-        "Keep animals on the same plants until nothing green remains",
+        "Keep animals on the same plants until nothing green is left",
         "Give the patch a rest so leaves and roots can recover",
-        "Remove the soil to help the roots",
-        "Skip rest because weather never matters"
+        "Scrape the soil away to make the roots easier to see",
+        "Skip the rest because the season cannot change regrowth"
       ],
       "correct": "Give the patch a rest so leaves and roots can recover",
-      "derivation": "Leaves, roots, and the next season's forage are one chain. Rest is the step that lets that chain happen, when season and rain allow."
+      "derivation": "A rest lets leaves and roots recover. Taking every leaf today spends the forage the next season needs."
     },
     "topicId": "range:grazing-and-recovery",
     "tier": "master",
@@ -1458,7 +1458,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "f3f6f11d9bdae9003ffdfa93b1727acc7fdbf30312f754056ce338ef19d88002"
+    "contentHash": "6b4d7e344946232084f07b7b9078b2edd7b4be84a49f3732411e9a72f652fa92"
   },
   {
     "id": "range:grazing-and-recovery:10",
@@ -1470,15 +1470,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A ranch has three paddocks. The herd uses one, then another, and the unused ones are rested. A neighbor's herd stays in a single pasture all season. Which statement fits?",
+      "prompt": "Three paddocks share one herd. The herd uses one, then another, and the unused ones are rested. A neighbor's herd stays in a single pasture all season. Which plan includes a rest?",
       "choices": [
-        "Both plans rest every plant every day",
-        "The single pasture is a rest plan",
-        "The three-paddock plan includes rest, and the single pasture does not",
-        "Paddocks cannot be rested"
+        "Both plans, because every herd rests the plants by standing on them",
+        "Only the single pasture, because staying put is a rest",
+        "The three-paddock plan, because each paddock is grazed and then left",
+        "Neither plan, because a paddock cannot be rested"
       ],
-      "correct": "The three-paddock plan includes rest, and the single pasture does not",
-      "derivation": "Rotational grazing needs more than one paddock and a rest. Staying all season is the contrast from the lesson."
+      "correct": "The three-paddock plan, because each paddock is grazed and then left",
+      "derivation": "Rotational grazing moves animals so each paddock is grazed and then rested. One pasture all season does not give that rest."
     },
     "topicId": "range:grazing-and-recovery",
     "tier": "master",
@@ -1495,7 +1495,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "baf2e445b7ea62fe57518d11ac369ff0ff369a0f84750b15ca0972d37df95647"
+    "contentHash": "56de29232b984557019837719d9c2b5b4d1443d5184dbfd4841ed94b30ddafec"
   },
   {
     "id": "range:stocking-and-measurement:01",
@@ -2099,15 +2099,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "You find a plant the lesson called introduced, spreading in a bare patch, while the nearby intact prairie has almost no open soil. Where is the new plant more likely to have started?",
+      "prompt": "An introduced plant is spreading on bare ground, while the intact prairie beside it has almost no open soil. Where did that plant more likely get its start?",
       "choices": [
-        "Only on the intact prairie with no open soil",
-        "In the sky",
-        "In the bare patch",
-        "On a paved road with no soil"
+        "On the intact prairie, because thick cover leaves the most open soil",
+        "On both places equally, because cover never matters",
+        "On the bare ground, where the disturbance left room",
+        "On the intact prairie, because bare soil resists a new plant"
       ],
-      "correct": "In the bare patch",
-      "derivation": "Open soil is the easier start in the lesson. Intact cover is the branch that resists."
+      "correct": "On the bare ground, where the disturbance left room",
+      "derivation": "Disturbance opens soil. An introduced plant finds room there more easily than in intact cover."
     },
     "topicId": "range:invasives-and-succession",
     "tier": "field-ready",
@@ -2124,7 +2124,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "2218644976c938ab812194f4c191e32de24d9358209d78fbcdf257e60f5bea6d"
+    "contentHash": "9e697b93bb21143cdeb672270c6386aa4e22f12f8a1a3cbfc61f1151a5992b13"
   },
   {
     "id": "range:invasives-and-succession:08",
@@ -2136,15 +2136,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "Early detection finds a small patch of an introduced plant. Which next step matches the lesson?",
+      "prompt": "Early checking finds a small patch of an introduced plant, with native grass still around it. Which next step matches the lesson?",
       "choices": [
-        "Wait until native plants are gone everywhere",
-        "Pave the whole pasture",
-        "Ignore the patch because every site is doomed",
-        "Act while native plants can still recover space"
+        "Wait until the native plants are gone, then start",
+        "Open more bare ground so the patch is easier to see",
+        "Leave the patch, because every site is already finished",
+        "Act while the native plants can still be helped"
       ],
-      "correct": "Act while native plants can still recover space",
-      "derivation": "The lesson's last step is early detection and restoration, helping natives recover. Waiting for a total loss is the opposite."
+      "correct": "Act while the native plants can still be helped",
+      "derivation": "Restoration is the early help. A small patch is the time to care for the native plants, not after the grass is gone."
     },
     "topicId": "range:invasives-and-succession",
     "tier": "field-ready",
@@ -2161,7 +2161,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "67f68bbd0c205dd4a33ef84ec55de6af3c579a87ae3e7a153c84756513472381"
+    "contentHash": "40933b8724f05a733b889dbb2c04d3dffa29ef738bd8b482275d065545594b88"
   },
   {
     "id": "range:invasives-and-succession:09",
@@ -2173,15 +2173,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A site lost its cover, an introduced plant spread, and native grasses are now a thin remainder. A second site kept its cover and the new plant is rare. What should a plan accept?",
+      "prompt": "One site lost its cover and an introduced plant spread. A second site kept thick native cover and the new plant is rare. What should a plan accept?",
       "choices": [
-        "Both sites must end identical",
-        "The two sites can follow different paths, so one sequence is not a law",
-        "Cover never affects a new plant",
-        "Restoration is useless on every site"
+        "Both sites must end up identical",
+        "The two sites can follow different paths, and cover changes the odds",
+        "Cover never changes whether a new plant spreads",
+        "Early care is useless on every site"
       ],
-      "correct": "The two sites can follow different paths, so one sequence is not a law",
-      "derivation": "Combine disturbance, the introduced plant, and the intact branch. The lesson refuses a single ending."
+      "correct": "The two sites can follow different paths, and cover changes the odds",
+      "derivation": "Succession is not one path for every site. Intact cover leaves less open soil than a scraped site."
     },
     "topicId": "range:invasives-and-succession",
     "tier": "master",
@@ -2198,7 +2198,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "70771f71d3cf893e3453a3d9e84af5aa33d75addaf550ea60ea999f1a803bd36"
+    "contentHash": "c53aac632b67386c1f310525c0af885a40d3ed59e24066f1e71875685a1f7a89"
   },
   {
     "id": "range:invasives-and-succession:10",
@@ -2210,15 +2210,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A capstone note for this topic: bare ground, a spreading introduced plant, and a goal of native cover. Which plan fits all three?",
+      "prompt": "A note lists bare ground, a spreading introduced plant, and a goal of native cover. Which plan holds all three together?",
       "choices": [
-        "Open more bare ground on purpose and walk away",
-        "Replace natives with pavement",
-        "Catch the new plant early and help native plants fill the gap",
-        "Assume every acre will match the damaged one"
+        "Open more bare ground and wait",
+        "Replace the native grasses with a bare lot",
+        "Catch the new plant early and help the native cover return",
+        "Assume every acre will come to match the damaged one"
       ],
-      "correct": "Catch the new plant early and help native plants fill the gap",
-      "derivation": "Restoration plus the intact-cover idea answers all three parts. More bare ground without care continues the easy path for the new plant."
+      "correct": "Catch the new plant early and help the native cover return",
+      "derivation": "Bare ground gave the new plant room. Early care aims at native cover instead of more open soil."
     },
     "topicId": "range:invasives-and-succession",
     "tier": "master",
@@ -2235,7 +2235,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "1a982a408b568ab00f349ab9c8a7f9d413d2a21e140e67ec24ead6610fd5834a"
+    "contentHash": "321aab86aa27b9abe81d7e892d996e121844bec658f3d63f369d00634e760df5"
   },
   {
     "id": "range:adaptive-stewardship:01",
@@ -2469,15 +2469,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "Cattle spend the whole hot season in the green strip along the creek, and the bank plants disappear. Which concern fits?",
+      "prompt": "Cattle spend the hot season in the green strip along the creek, and the bank plants thin out. Which concern fits the riparian land?",
       "choices": [
-        "Stream plants do not matter to water",
-        "A bare bank is the health goal",
-        "The riparian plants that protect the bank and the water are being lost",
-        "Creeks have no banks"
+        "Bank plants do not matter to the water",
+        "A bare bank is the health goal for a stream",
+        "The plants that protect the bank and the water are being lost",
+        "A creek has no bank to watch"
       ],
-      "correct": "The riparian plants that protect the bank and the water are being lost",
-      "derivation": "The riparian lesson says the right vegetation protects hydrologic function and bank stability. Losing it is a warning."
+      "correct": "The plants that protect the bank and the water are being lost",
+      "derivation": "Riparian land is the stream side, where plants and water work together. Losing those plants is the concern."
     },
     "topicId": "range:adaptive-stewardship",
     "tier": "field-ready",
@@ -2494,7 +2494,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "826ec73d3940bce628488c19681d858a981d8b91501e41248b7a0c8a39ef00d4"
+    "contentHash": "fcecf3b34ac2183258298474b609d9b4127661b007a4d7dca82b551b8ca46339"
   },
   {
     "id": "range:adaptive-stewardship:08",
@@ -2506,15 +2506,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A plan keeps grass on the upland and plants on the stream bank, and it leaves a rest after grazing. Which animals benefit from the cover the lesson named?",
+      "prompt": "A plan keeps grass on the upland and plants on the stream bank, and it leaves a rest after grazing. Which part of that plan is wildlife cover?",
       "choices": [
-        "Only animals that need pavement",
-        "No animals, because plants are not cover",
-        "Only fish that live in dust",
-        "Wildlife that uses the plants for cover"
+        "Removing the bank plants to see the soil",
+        "Grazing the same bank every day with no rest",
+        "Cutting the upland grass to the soil before the rest",
+        "The plants left standing, which give animals cover"
       ],
-      "correct": "Wildlife that uses the plants for cover",
-      "derivation": "Wildlife cover in this lesson is the plants, including the stream-side ones. Rest keeps some of that cover growing."
+      "correct": "The plants left standing, which give animals cover",
+      "derivation": "The lesson treats standing plants as cover for animals, on the upland and along the bank."
     },
     "topicId": "range:adaptive-stewardship",
     "tier": "field-ready",
@@ -2531,7 +2531,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "2c9404a03cffc08e87cef8daed15b86d54292dac93d4e1b1bd9178d8191cd90d"
+    "contentHash": "23af9393f3785e794a6dbf5eb77812f89779ccb72878b43ef7cc73d832d85044"
   },
   {
     "id": "range:adaptive-stewardship:09",
@@ -2543,15 +2543,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "A dry year, a tired stream bank, and a herd that has not moved all season. Which plan uses the most of the station?",
+      "prompt": "A dry year, a tired stream bank, and a herd that has not moved all season arrive together. Which plan uses the rest, the forage, and the bank?",
       "choices": [
         "Add animals and graze the bank harder",
-        "Rest a paddock, lower demand to the smaller forage offer, and protect the stream plants",
-        "Pave the creek",
-        "Stop looking at the land"
+        "Rest a paddock, lower the herd to the smaller forage, and let the bank plants recover",
+        "Keep last year's herd and stop looking at the bank",
+        "Graze only the bank, because the upland no longer counts"
       ],
-      "correct": "Rest a paddock, lower demand to the smaller forage offer, and protect the stream plants",
-      "derivation": "The capstone stacks rest, stocking, drought, and the riparian bank. One of those alone misses the scene."
+      "correct": "Rest a paddock, lower the herd to the smaller forage, and let the bank plants recover",
+      "derivation": "A dry year grows less forage. The plan changes the herd or the time, rests a paddock, and protects the stream bank."
     },
     "topicId": "range:adaptive-stewardship",
     "tier": "master",
@@ -2568,7 +2568,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "53866b9d7b4f58d2bb19d008763a7f3aa789f0cc4f8779c2dff99f557201ab36"
+    "contentHash": "74ece68730cb224f7dc8149cd7a455149c4a245f548fd048bc5f29c5865a67fb"
   },
   {
     "id": "range:adaptive-stewardship:10",
@@ -2580,15 +2580,15 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "buildsOn": [],
     "useElsewhere": [],
     "answer": {
-      "prompt": "Pip must leave a written plan. The pasture's demand is under the available forage in a normal year, the creek bank is still covered, and a drought might come. Which sentence is the careful one?",
+      "prompt": "In a normal year, demand sits under the available forage and the creek bank is still covered. A drought might come. Which written plan is the careful one?",
       "choices": [
-        "Never look again because one good year is forever",
+        "Never look again, because one good year fixes the trend",
         "Remove the bank plants to help the creek",
-        "Keep the normal-year stocking, watch the bank, and be ready to reduce animals or months if forage drops",
-        "Double the herd with the rain still unknown"
+        "Keep the normal-year stocking, keep watching the bank, and reduce animals or months if forage falls",
+        "Double the herd while the rain is still unknown"
       ],
-      "correct": "Keep the normal-year stocking, watch the bank, and be ready to reduce animals or months if forage drops",
-      "derivation": "Monitoring plus a drought plan plus the riparian cover is the careful sentence. A forever promise is the one the lessons refused."
+      "correct": "Keep the normal-year stocking, keep watching the bank, and reduce animals or months if forage falls",
+      "derivation": "Monitoring is the repeat look. The drought note reduces animals or months if forage falls, and the covered bank stays in the plan."
     },
     "topicId": "range:adaptive-stewardship",
     "tier": "master",
@@ -2605,7 +2605,7 @@ export const RANGE_RECORDS: SubjectItem[] = asRecords([
     "provenance": "UNVERIFIED",
     "media": [],
     "leadPolicy": "answer-not-in-lead",
-    "contentHash": "a78d1c9b62bc15ddd22d8d46cece80898b3bd0776f43f7c1f8739708d9bc9ae5"
+    "contentHash": "0adff275c529498d93ac4f5eb4ae6800e52fef9ef559ed2202aafd9f5e4b1d74"
   }
 ]);
 
